@@ -1,0 +1,248 @@
+{
+ "id": "B12.13",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.2,
+ "frames": 133,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Yes",
+   "sounds": "Y EH1 S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.25
+  },
+  {
+   "word": "Pal",
+   "sounds": "P AE1 L",
+   "from": "dictionary",
+   "start": 0.363,
+   "end": 0.533
+  },
+  {
+   "word": "you're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0.647,
+   "end": 0.987
+  },
+  {
+   "word": "driving",
+   "sounds": "D R AY1 V IH0 NG",
+   "from": "dictionary",
+   "start": 1.043,
+   "end": 1.44
+  },
+  {
+   "word": "me",
+   "sounds": "M IY1",
+   "from": "dictionary",
+   "start": 1.497,
+   "end": 1.61
+  },
+  {
+   "word": "home",
+   "sounds": "HH OW1 M",
+   "from": "dictionary",
+   "start": 1.667,
+   "end": 1.893
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.113
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.113,
+   "end": 0.195
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.195,
+   "end": 0.25
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.363,
+   "end": 0.404
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.404,
+   "end": 0.492
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.492,
+   "end": 0.533
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.647,
+   "end": 0.72
+  },
+  {
+   "word": 2,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.72,
+   "end": 0.902
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.902,
+   "end": 0.987
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.043,
+   "end": 1.088
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.088,
+   "end": 1.134
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.134,
+   "end": 1.256
+  },
+  {
+   "word": 3,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.256,
+   "end": 1.321
+  },
+  {
+   "word": 3,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.321,
+   "end": 1.388
+  },
+  {
+   "word": 3,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.388,
+   "end": 1.44
+  },
+  {
+   "word": 4,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.497,
+   "end": 1.536
+  },
+  {
+   "word": 4,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.536,
+   "end": 1.61
+  },
+  {
+   "word": 5,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.667,
+   "end": 1.696
+  },
+  {
+   "word": 5,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.696,
+   "end": 1.835
+  },
+  {
+   "word": 5,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.835,
+   "end": 1.893
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 1,
+ "pastTop": 58,
+ "wordless": [],
+ "leanedOn": [
+  "Yes",
+  "Pal",
+  "you're",
+  "driving"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "58 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

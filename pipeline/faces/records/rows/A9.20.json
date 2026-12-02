@@ -1,0 +1,151 @@
+{
+ "id": "A9.20",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Trips",
+   "sounds": "T R IH1 P S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.322
+  },
+  {
+   "word": "count",
+   "sounds": "K AW1 N T",
+   "from": "dictionary",
+   "start": 0.467,
+   "end": 0.708
+  },
+  {
+   "word": "'em",
+   "sounds": "AH0 M",
+   "from": "dictionary",
+   "start": 0.757,
+   "end": 0.902
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.117
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.117,
+   "end": 0.154
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.154,
+   "end": 0.232
+  },
+  {
+   "word": 0,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.232,
+   "end": 0.269
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.269,
+   "end": 0.322
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.508
+  },
+  {
+   "word": 1,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.508,
+   "end": 0.62
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.62,
+   "end": 0.667
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.667,
+   "end": 0.708
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.757,
+   "end": 0.839
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.839,
+   "end": 0.902
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Trips",
+  "count"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

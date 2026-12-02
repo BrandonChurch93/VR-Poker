@@ -1,0 +1,1099 @@
+# Sal from the neck down, built from the numbers of body.json. Run by Blender with no window:
+#
+#   .tools/blender/blender --background --factory-startup --python pipeline/blender/sal/build_body.py -- \
+#       config/showcase.json pipeline/blender/sal/body.json out/work/sal --pose=seated --level=film --export --stills
+#
+#   --pose=standing   the same numbers built standing with his arms hanging (for the sheet beside P1 and L);
+#                     no skeleton, nothing exported
+#   --pose=seated     the exported rest pose: seated, arms hanging; with the skeleton and the skin weights
+#   --level=film|rough   how many points (body.json density)
+#   --actions=<actions.json>   key the actions (actions.py), run the checks, export them with the body
+#   --stills[=names]  draw stills with Cycles on the processor
+#
+# How a piece is made: rings of points along a line (a trunk, a limb, a finger), or a patch laid on the
+# trunk's surface and given thickness. Each garment is its own mesh. Every point gets its bone weights
+# from where it is, by the same rule for every layer, so the layers of one limb move as one.
+import bpy, json, math, os, sys, time
+import numpy as np
+from mathutils import Vector, Matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+argv = sys.argv[sys.argv.index('--') + 1:]
+CONFIG, BODY, OUT = argv[:3]
+OPT = {}
+for a in argv[3:]:
+    k, _, v = a.lstrip('-').partition('=')
+    OPT[k] = v if v else True
+POSE = OPT.get('pose', 'seated')
+LEVEL = OPT.get('level', 'film')
+C = json.load(open(CONFIG))
+B = json.load(open(BODY))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+DENS = B['density'][LEVEL]
+T0 = time.time()
+REC = {'man': 'Sal', 'pose': POSE, 'level': LEVEL, 'blender': bpy.app.version_string, 'notes': []}
+
+# ---------------------------------------------------------------- sizes
+H = B['sources']['vinceStandingM'] * C['seat']['heightsRelativeToVince']['Sal']
+TABLE_Z = C['seat']['tableHeightM']
+TABLE_R = C['seat']['tableDiameterM'] / 2
+SEAT_Z = B['sources']['seatHeightM']
+LEG = B['legs']
+DZ = 0.0 if POSE == 'standing' else (SEAT_Z + B['hipAboveSeatM']) - LEG['hipZ']   # the trunk's move when seated
+
+
+def nrm(v):
+    v = np.asarray(v, float)
+    n = np.linalg.norm(v)
+    return v / n if n > 1e-12 else v
+
+
+def smooth(t):
+    t = min(max(t, 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def curve(keys):
+    """A smooth line through rows [x, values...]."""
+    ks = np.array(keys, float)
+    x, y = ks[:, 0], ks[:, 1:]
+    m = np.zeros_like(y)
+    for i in range(len(x)):
+        a, b = max(i - 1, 0), min(i + 1, len(x) - 1)
+        m[i] = (y[b] - y[a]) / (x[b] - x[a])
+
+    def f(t):
+        t = min(max(t, x[0]), x[-1])
+        i = int(min(max(np.searchsorted(x, t, side='right') - 1, 0), len(x) - 2))
+        h = x[i + 1] - x[i]
+        u = (t - x[i]) / h
+        return ((2 * u ** 3 - 3 * u ** 2 + 1) * y[i] + (u ** 3 - 2 * u ** 2 + u) * h * m[i]
+                + (-2 * u ** 3 + 3 * u ** 2) * y[i + 1] + (u ** 3 - u ** 2) * h * m[i + 1])
+    return f
+
+
+# ---------------------------------------------------------------- the head's neck, read at build time
+def read_head():
+    """The head's top, bottom and neck opening, in the head's own frame (origin between the eyes)."""
+    glb = os.path.join(ROOT, B['sources']['headGlb'])
+    out = {}
+    if os.path.exists(glb):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=glb)
+        new = [o for o in bpy.data.objects if o not in before]
+        head = [o for o in new if o.name.split('.')[0] == 'head'][0]
+        co = np.array([head.matrix_world @ v.co for v in head.data.vertices])
+        zmin = co[:, 2].min()
+        low = co[(co[:, 2] < zmin + 0.022) & (co[:, 2] > zmin + 0.006)]
+        out = {'from': 'MEASURED from ' + B['sources']['headGlb'], 'top': float(co[:, 2].max()), 'bottom': float(zmin),
+               'cut': float(zmin + 0.012), 'rx': float((low[:, 0].max() - low[:, 0].min()) / 2),
+               'ry': float((low[:, 1].max() - low[:, 1].min()) / 2), 'cy': float((low[:, 1].max() + low[:, 1].min()) / 2),
+               'width': float(co[:, 0].max() - co[:, 0].min()), 'points': int(len(co))}
+        roots = [o for o in new if o.parent is None]
+        return out, roots, new
+    look = json.load(open(os.path.join(HERE, '..', 'look', 'look.json')))
+    sal = json.load(open(os.path.join(HERE, 'sal.json')))
+    cut = -look['neckCutBelowEyesM']
+    r = sal['stand']['neckRadiusM']
+    out = {'from': 'STATED by look.json neckCutBelowEyesM and sal.json stand, sculpt.dome (the head file was not found)',
+           'top': sal['sculpt']['dome']['topM'], 'bottom': cut - 0.02, 'cut': cut, 'rx': r[0] * 0.8, 'ry': r[1] * 0.7,
+           'cy': sal['stand']['neckBackM'], 'width': 0.25, 'points': 0}
+    return out, [], []
+
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+HEAD, HEAD_ROOTS, HEAD_OBJS = read_head()
+REC['head'] = HEAD
+EYE = np.array([0.0, -B['eyeForwardOfHipsM'], H - HEAD['top'] + DZ])       # midway between the eyes
+NECK_C = EYE[1] + HEAD['cy']                                                 # the neck's middle, front to back
+
+# ---------------------------------------------------------------- parts
+class Part:
+    def __init__(self, name):
+        self.name = name
+        self.v, self.w, self.f, self.uv = [], [], [], []
+
+    def add(self, verts, faces, uvs, weights, mirror=False):
+        """verts [n,3]; faces lists of indices; uvs per face a list of (u, v) per corner; weights per point a dict."""
+        o = len(self.v)
+        self.v += [tuple(p) for p in verts]
+        self.w += weights
+        self.f += [tuple(o + i for i in f) for f in faces]
+        self.uv += uvs
+        if mirror:
+            o = len(self.v)
+            self.v += [(-p[0], p[1], p[2]) for p in verts]
+            self.w += [{swap_side(k): x for k, x in w.items()} for w in weights]
+            self.f += [tuple(o + i for i in reversed(f)) for f in faces]
+            self.uv += [list(reversed(u)) for u in uvs]
+
+
+def swap_side(k):
+    return k[:-2] + '_R' if k.endswith('_L') else k
+
+
+PARTS = {}
+
+
+def part(name):
+    if name not in PARTS:
+        PARTS[name] = Part(name)
+    return PARTS[name]
+
+
+def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, False), mirror=False, uvscale=1.0):
+    """A sheet of points P[rows][cols][3] with weights W[rows][cols]. closed: the columns go round.
+    thick: a second sheet that far under the first, joined at the open edges (cloth with a real edge).
+    centre: rows of middles (a tube) or out: a direction, to tell which side is the outside.
+    caps: close the first / last ring with a fan (tubes)."""
+    P = np.asarray(P, float)
+    nj, ni = P.shape[:2]
+    cols = ni if closed else ni - 1
+    idx = lambda j, i: j * ni + (i % ni)
+    faces, fij = [], []
+    for j in range(nj - 1):
+        for i in range(cols):
+            faces.append([idx(j, i), idx(j, i + 1), idx(j + 1, i + 1), idx(j + 1, i)])
+            fij.append((j, i))
+    # which way is out
+    nsum = 0.0
+    for f, (j, i) in zip(faces[::max(1, len(faces) // 60)], fij[::max(1, len(faces) // 60)]):
+        a, b, c, d = [P.reshape(-1, 3)[k] for k in f]
+        n = np.cross(c - a, d - b)
+        mid = (a + b + c + d) / 4
+        ref = (mid - np.asarray(centre[j])) if centre is not None else np.asarray(out, float)
+        nsum += float(np.dot(n, ref))
+    flip = nsum < 0
+    # lengths for the UVs: metres along the rows and the columns
+    du = np.zeros((nj, ni + 1))
+    for i in range(1, ni + 1):
+        du[:, i] = du[:, i - 1] + np.linalg.norm(P[:, i % ni] - P[:, i - 1], axis=1) if (closed or i < ni) else du[:, i - 1]
+    um = du.mean(axis=0)
+    dv = np.zeros(nj)
+    for j in range(1, nj):
+        dv[j] = dv[j - 1] + np.linalg.norm(P[j] - P[j - 1], axis=1).mean()
+    uvs = []
+    for (j, i) in fij:
+        uvs.append([(um[i] * uvscale, dv[j] * uvscale), (um[i + 1] * uvscale, dv[j] * uvscale),
+                    (um[i + 1] * uvscale, dv[j + 1] * uvscale), (um[i] * uvscale, dv[j + 1] * uvscale)])
+    if flip:
+        faces = [list(reversed(f)) for f in faces]
+        uvs = [list(reversed(u)) for u in uvs]
+    verts = [tuple(x) for x in P.reshape(-1, 3)]
+    weights = [W[j][i] for j in range(nj) for i in range(ni)]
+    n0 = len(verts)
+    if thick > 0:
+        # point normals from the sheet itself
+        N = np.zeros_like(P)
+        for j in range(nj):
+            for i in range(ni):
+                a = P[j, (i + 1) % ni if closed else min(i + 1, ni - 1)] - P[j, (i - 1) % ni if closed else max(i - 1, 0)]
+                b = P[min(j + 1, nj - 1), i] - P[max(j - 1, 0), i]
+                N[j, i] = nrm(np.cross(a, b))
+        if not flip:
+            pass
+        # make N point out: compare with the first face's normal
+        f0 = faces[0]
+        a, b, c, d = [np.array(verts[k]) for k in f0]
+        fn = np.cross(c - a, d - b)
+        j0, i0 = fij[0]
+        if np.dot(fn, N[j0, i0]) < 0:
+            N = -N
+        inner = P - N * thick
+        verts += [tuple(x) for x in inner.reshape(-1, 3)]
+        weights += weights
+        faces += [[n0 + k for k in reversed(f)] for f in faces]
+        uvs += [list(reversed(u)) for u in uvs[:len(fij)]]
+
+        def rim(seq):          # seq: (j, i) pairs along an open edge
+            for (a, b) in zip(seq[:-1], seq[1:]):
+                ia, ib = idx(*a), idx(*b)
+                q = [ia, ib, n0 + ib, n0 + ia]
+                pa, pb, pc = np.array(verts[q[0]]), np.array(verts[q[1]]), np.array(verts[q[2]])
+                fn = np.cross(pb - pa, pc - pa)
+                mid = (pa + pb + pc) / 3
+                inside = P.reshape(-1, 3)[[ia, ib]].mean(axis=0)
+                # the rim's outside points away from the sheet's own middle
+                away = mid - P.mean(axis=(0, 1)) if centre is None else mid - (np.asarray(centre[a[0]]) + np.asarray(centre[b[0]])) / 2
+                edge_dir = nrm(P.reshape(-1, 3)[ib] - P.reshape(-1, 3)[ia])
+                ref = np.cross(edge_dir, N[a[0], a[1] % ni])
+                # choose the side that looks away from the neighbours inside the sheet
+                jn = min(max(a[0] + (1 if a[0] == 0 else -1 if a[0] == nj - 1 else 0), 0), nj - 1)
+                inn = min(max(a[1] + (1 if (a[1] == 0 and not closed) else -1 if (a[1] == ni - 1 and not closed) else 0), 0), ni - 1)
+                toward_in = P[jn, inn % ni] - P[a[0], a[1] % ni]
+                if np.dot(fn, toward_in) > 0:
+                    q = list(reversed(q))
+                faces.append(q)
+                uvs.append([(0, 0), (0.01, 0), (0.01, 0.01), (0, 0.01)])
+        last = ni if closed else ni - 1
+        rim([(0, i) for i in range(last + 1)])
+        rim([(nj - 1, i) for i in range(last + 1)])
+        if not closed:
+            rim([(j, 0) for j in range(nj)])
+            rim([(j, ni - 1) for j in range(nj)])
+    for end, j in ((0, 0), (1, nj - 1)):
+        if caps[end] and closed:
+            mid = P[j].mean(axis=0)
+            verts.append(tuple(mid))
+            weights.append(W[j][0])
+            k = len(verts) - 1
+            want = nrm(P[0].mean(axis=0) - P[1].mean(axis=0)) if j == 0 else nrm(P[-1].mean(axis=0) - P[-2].mean(axis=0))
+            for i in range(ni):
+                tri = [idx(j, i), idx(j, i + 1), k]
+                a, b, c = [np.array(verts[q]) for q in tri]
+                if np.dot(np.cross(b - a, c - a), want) < 0:
+                    tri = list(reversed(tri))
+                faces.append(tri)
+                uvs.append([(0, 0), (0.01, 0), (0.005, 0.01)])
+    p.add(verts, faces, uvs, weights, mirror=mirror)
+
+
+def sup(a, e):
+    c, s = math.cos(a), math.sin(a)
+    return math.copysign(abs(c) ** (2 / e), c), math.copysign(abs(s) ** (2 / e), s)
+
+
+def nring(n):
+    return max(6, int(round(n * DENS / 2)) * 2)
+
+
+# ---------------------------------------------------------------- the trunk
+TOR = curve(B['trunk']['profile'])
+TB = B['trunk']['bones']
+ARM = B['arm']
+S_L = np.array(ARM['shoulder']) + [0, 0, DZ]
+E_L = S_L + ARM['upperM'] * nrm(ARM['upperDir'])
+W_L = E_L + ARM['foreM'] * nrm(ARM['foreDir'])
+FD = nrm(ARM['foreDir'])
+
+
+def trunk_pt(a, z, off=0.0):
+    rx, ryf, ryb, cy, e = TOR(z)
+    cs, sn = sup(a, e)
+    ry = ryf if sn < 0 else ryb
+    return np.array([(rx + off) * cs, cy + (ry + off) * sn, z + DZ])
+
+
+def a_front(x, z, off=0.0):
+    """The angle of the point on the front of the trunk that is x to his left of the middle."""
+    rx, ryf, ryb, cy, e = TOR(z)
+    t = min(abs(x) / (rx + off), 1.0)
+    a = math.acos(min(t ** (e / 2), 1.0))
+    return -a if x >= 0 else -math.pi + a
+
+
+def front_pt(x, z, off=0.0):
+    return trunk_pt(a_front(x, z, off), z, off)
+
+
+def trunk_w(pt):
+    """Bone weights of a point of the trunk's clothes, from where it is."""
+    z = pt[2] - DZ
+    b = TB['blendM']
+    cuts = [('hips', -1e9), ('spine_1', TB['hipsBelow']), ('spine_2', TB['spine_1Below']), ('chest', TB['spine_2Below'])]
+    w = {}
+    for k, (name, lo) in enumerate(cuts):
+        hi = cuts[k + 1][1] if k + 1 < len(cuts) else 1e9
+        x = smooth((z - (lo - b)) / (2 * b)) * (1 - smooth((z - (hi - b)) / (2 * b)))
+        if x > 1e-4:
+            w[name] = x
+    for side, sx in (('_L', 1), ('_R', -1)):
+        d = np.linalg.norm(np.asarray(pt) - S_L * [sx, 1, 1])
+        s = 0.6 * smooth(1 - d / 0.15)
+        if s > 1e-4:
+            for k in w:
+                w[k] *= (1 - s)
+            w['shoulder' + side] = s
+    t = sum(w.values())
+    return {k: x / t for k, x in w.items()}
+
+
+LAY = B['trunk']['layers']
+J = B['jacket']
+
+
+def x_open(z):
+    """Half the width of the jacket's open front at a height."""
+    if z >= J['openNarrowsFromZ']:
+        t = (z - J['openNarrowsFromZ']) / (J['topZ'] - J['openNarrowsFromZ'])
+        return J['openHalfM'] + t * (J['openHalfTopM'] - J['openHalfM'])
+    if z < J['cutawayFromZ']:
+        return J['openHalfM'] + J['cutawayM'] * ((J['cutawayFromZ'] - z) / (J['cutawayFromZ'] - J['hemZ'])) ** 2
+    return J['openHalfM']
+
+
+def lap(P):
+    """Seated: the skirts of the jacket and the waistcoat lie on his lap instead of passing through his thighs."""
+    if POSE != 'seated':
+        return P
+    P = np.array(P, float)
+    lap_z = SEAT_Z + B['hipAboveSeatM'] + B['trousers']['thighR'] + 0.012
+    flat = P.reshape(-1, 3)
+    for q in flat:
+        if q[2] < lap_z and q[1] < 0.08:
+            k = smooth((0.27 - abs(q[0])) / 0.05) * smooth((0.08 - q[1]) / 0.08)
+            dz = lap_z - q[2]
+            q[2] += dz * 0.88 * k
+            q[1] -= dz * 0.55 * k
+    return flat.reshape(P.shape)
+
+
+def wgrid(P):
+    return [[trunk_w(q) for q in row] for row in P]
+
+
+def build_trunk_clothes():
+    nz = lambda a, b: max(4, int(round((b - a) / 0.022 * DENS)))
+    # ---- jacket shell: open at the front, with real thickness at every edge
+    jk = part('sal_jacket')
+    off, th = LAY['jacket']
+    rows = np.linspace(J['hemZ'], J['topZ'], nz(J['hemZ'], J['topZ']) + 1)
+    ni = nring(72)
+    P = []
+    for z in rows:
+        a0 = a_front(x_open(z), z)
+        a1 = a_front(-x_open(z), z) + 2 * math.pi
+        P.append([trunk_pt(a0 + (a1 - a0) * i / (ni - 1), z, off) for i in range(ni)])
+    P = lap(P)
+    grid(jk, P, wgrid(P), thick=th, centre=[(0, 0, r[0][2]) for r in P])
+    # ---- lapels: a folded-back strip along each front edge, widest below the notch
+    L = J['lapel']
+    nt, ns = max(8, int(22 * DENS)), max(3, int(6 * DENS))
+    P = []
+    for jt in range(nt + 1):
+        t = jt / nt
+        z = L['breakZ'] + t * (L['topZ'] - L['breakZ'])
+        if t < L['notchAt'][0]:
+            w = L['widthM'] * (t / L['notchAt'][0]) ** 0.9
+        elif t < L['notchAt'][1]:
+            w = L['notchWidthM']
+        else:
+            w = L['collarEndWidthM']
+        rx = TOR(z)[0]
+        row = []
+        for js in range(ns + 1):
+            s = js / ns
+            x = min(x_open(z) - 0.004 + s * (w + 0.004), rx * 0.93)
+            row.append(front_pt(x, z, off + L['liftM'] + 0.004 * math.sin(math.pi * s) ** 0.5))
+        P.append(row)
+    grid(jk, P, wgrid(P), thick=th, out=(0, -1, 0.2), mirror=True)
+    # ---- the jacket's collar round the back of the neck
+    K = J['collar']
+    rows = np.linspace(K['fromZ'], K['toZ'], 4)
+    ni = nring(40)
+    P = []
+    for z in rows:
+        a0 = a_front(min(K['frontX'], TOR(z)[0] * 0.9), z)
+        a1 = a_front(-min(K['frontX'], TOR(z)[0] * 0.9), z) + 2 * math.pi
+        P.append([trunk_pt(a0 + (a1 - a0) * i / (ni - 1), z, off + K['liftM']) for i in range(ni)])
+    grid(jk, P, wgrid(P), thick=th, centre=[(0, NECK_C, r[0][2]) for r in P])
+    # ---- pocket flaps, the chest pocket's welt
+    F = J['flap']
+    P = [[front_pt(x, z, off + F['liftM'] + F['thickM']) for x in np.linspace(F['x'][0], F['x'][1], max(3, int(7 * DENS)))]
+         for z in np.linspace(F['z'][0], F['z'][1], 3)]
+    P = lap(P)
+    grid(jk, P, wgrid(P), thick=F['thickM'], out=(0.3, -1, 0), mirror=True)
+    Q = J['chestPocket']
+    P = [[front_pt(x, z, off + 0.0045) for x in np.linspace(Q['x'][0], Q['x'][1], max(3, int(6 * DENS)))]
+         for z in np.linspace(Q['z'][0], Q['z'][1], 2)]
+    grid(jk, P, wgrid(P), thick=0.003, out=(0.3, -1, 0))
+    # ---- seams as raised welts: the middle of the back, the two sides
+    sw, sh = J['seamM']
+    for a_seam, mir in ((math.pi / 2, False), (0.0, True)):
+        zs = np.linspace(J['hemZ'] + 0.004, J['topZ'] - 0.03, max(8, int(30 * DENS)))
+        P = []
+        for z in zs:
+            da = sw / max(TOR(z)[0], 0.05)
+            P.append([trunk_pt(a_seam - da, z, off + 0.0003), trunk_pt(a_seam, z, off + sh), trunk_pt(a_seam + da, z, off + 0.0003)])
+        P = lap(P)
+        grid(jk, P, wgrid(P), out=(math.cos(a_seam), math.sin(a_seam), 0), mirror=mir)
+    # ---- pocket square
+    sq = part('sal_pocket_square')
+    S = J['square']
+    nx = max(5, int(9 * DENS))
+    P = []
+    for v in (0.0, 0.5, 1.0):
+        row = []
+        for i in range(nx):
+            u = i / (nx - 1)
+            x = S['x'][0] + u * (S['x'][1] - S['x'][0])
+            top = S['z'][1] + S['peakM'] * abs(math.sin(math.pi * S['peaks'] * u + 0.6))
+            z = S['z'][0] + v * (top - S['z'][0])
+            row.append(front_pt(x, z, off + 0.0085 + 0.004 * v))
+        P.append(row)
+    grid(sq, P, wgrid(P), thick=0.003, out=(0.3, -1, 0))
+
+    # ---- waistcoat: two front panels that meet at the buttons, a V at the top, two points at the hem
+    wc = part('sal_waistcoat')
+    Wc = B['waistcoat']
+    off, th = LAY['waistcoat']
+    a_side = math.radians(Wc['sideAngleDeg'])
+    nu, nv = max(6, int(16 * DENS)), nz(Wc['hemZ'], Wc['topZ'])
+    for sgn in (1, -1):
+        P = []
+        for jv in range(nv + 1):
+            v = jv / nv
+            row = []
+            for iu in range(nu + 1):
+                s = iu / nu
+                hem = Wc['hemZ'] - Wc['pointM'] * max(0.0, 1 - abs(s - Wc['pointAt']) / Wc['pointAt'])
+                z = hem + v * (Wc['topZ'] - hem)
+                xe = (-Wc['overlapM'] if sgn > 0 else Wc['overlapM'] * 0.2) if z < Wc['vFromZ'] else \
+                    (z - Wc['vFromZ']) / (Wc['topZ'] - Wc['vFromZ']) * Wc['vHalfTopM']
+                o = off + (0.0012 if sgn > 0 else 0.0) * (1 - s)          # his left panel laps over the right
+                a0 = a_front(xe, z, o) if xe >= 0 else a_front(-xe, z, o) * -1 - math.pi
+                a1 = -math.pi / 2 + a_side
+                a = a0 + (a1 - a0) * s
+                q = trunk_pt(a, z, o)
+                row.append(q * [sgn, 1, 1])
+            P.append(row)
+        P = lap(P)
+        grid(wc, P, wgrid(P), thick=th, out=(0, -1, 0))
+
+    # ---- shirt front
+    sh_ = part('sal_shirt')
+    Sh = B['shirt']
+    off, th = LAY['shirt']
+    a_s = math.radians(Sh['sideAngleDeg'])
+    rows = np.linspace(Sh['fromZ'], Sh['collarBaseZ'] + 0.012, nz(Sh['fromZ'], Sh['collarBaseZ']) + 1)
+    ni = nring(28)
+    P = [[trunk_pt(-math.pi / 2 - a_s + 2 * a_s * i / (ni - 1), z, off) for i in range(ni)] for z in rows]
+    grid(sh_, P, wgrid(P), thick=th, out=(0, -1, 0))
+    # ---- collar band round the neck: clear of the head's neck opening, read from the head
+    ctop = EYE[2] - Sh['collarBelowEyesM']
+    cbase = Sh['collarBaseZ'] + DZ
+    crx, cry = HEAD['rx'] + Sh['collarClearM'], HEAD['ry'] + Sh['collarClearM']
+    REC['collar'] = {'topZ': float(ctop), 'baseZ': float(cbase), 'halfWidth': float(crx), 'halfDepth': float(cry),
+                     'coversHeadCutByM': float(ctop - (EYE[2] + HEAD['cut']))}
+    ni = nring(40)
+
+    def collar_pt(a, z, o=0.0):
+        t = (z - cbase) / (ctop - cbase)
+        k = 1.0 + 0.10 * (1 - t)                       # a little wider at its base
+        return np.array([(crx * k + o) * math.cos(a), NECK_C + (cry * k + o) * math.sin(a), z])
+    rows = np.linspace(cbase, ctop, 4)
+    P = [[collar_pt(2 * math.pi * i / ni, z) for i in range(ni)] for z in rows]
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=True, thick=0.003, centre=[(0, NECK_C, z) for z in rows])
+    # ---- two collar leaves, folded down to their points
+    Lf = Sh['leaf']
+    a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
+    a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
+    lo = LAY['waistcoat'][0] + 0.0045
+    nu, nv = max(3, int(6 * DENS)), max(3, int(6 * DENS))
+    P = []
+    for jv in range(nv + 1):
+        v = jv / nv
+        row = []
+        for iu in range(nu + 1):
+            u = iu / nu
+            top = collar_pt(a_in + (a_out - a_in) * u, ctop + 0.001, 0.0045)
+            bx = Lf['innerX'] + u * (Lf['pointX'] - Lf['innerX'])
+            bz = Lf['innerZ'] + u * (Lf['pointZ'] - Lf['innerZ'])
+            bot = front_pt(bx, bz, lo) + [0, 0, 0]
+            q = top + (bot - top) * v
+            q[1] -= 0.007 * math.sin(math.pi * v)       # the fold stands off the neck
+            # never under the trunk's own surface at this place
+            row.append(q)
+        P.append(row)
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.003, out=(0, -1, 0.3), mirror=True)
+
+    # ---- tie: a knot between the leaves and a blade that goes under the waistcoat
+    tie = part('sal_tie')
+    off, th = LAY['tie']
+    ni = nring(16)
+    P, cen = [], []
+    for (z, rx, ry) in B['tie']['stations']:
+        fy = front_pt(0.0, z, LAY['shirt'][0])[1]
+        cfront = NECK_C - cry * (1.0 + 0.10 * (1 - (z + DZ - cbase) / (ctop - cbase)))
+        y0 = min(fy, cfront) if z + DZ >= cbase else fy
+        c = np.array([0.0, y0 - ry - 0.0005, z + DZ])
+        cen.append(c)
+        P.append([c + [rx * sup(2 * math.pi * i / ni, 3.0)[0], ry * sup(2 * math.pi * i / ni, 3.0)[1], 0] for i in range(ni)])
+    grid(tie, P, wgrid(P), closed=True, centre=cen, caps=(True, True))
+
+    # ---- trousers: the seat (under the waistcoat) down to the crotch
+    tr = part('sal_trousers')
+    Tr = B['trousers']
+    off = LAY['trousers'][0]
+    zs = list(np.linspace(Tr['topZ'], Tr['crotchZ'] + 0.02, nz(Tr['crotchZ'], Tr['topZ']) + 1)) + [Tr['crotchZ'] - 0.012, Tr['crotchZ'] - 0.03]
+    sc = [1.0] * (len(zs) - 2) + [0.86, 0.55]
+    ni = nring(48)
+    P = [[trunk_pt(2 * math.pi * i / ni, z, off) * [k, k, 1] for i in range(ni)] for z, k in zip(zs, sc)]
+    grid(tr, P, wgrid(P), closed=True, centre=[(0, 0, z + DZ) for z in zs], caps=(True, True))
+
+    # ---- buttons
+    bt = part('sal_buttons')
+    for z in Wc['buttonsZ']:
+        o = LAY['waistcoat'][0] + 0.0012
+        button(bt, front_pt(0.001, z, o), nrm(front_pt(0.001, z, o + 0.01) - front_pt(0.001, z, o)), 0.0095, 0.004, trunk_w)
+    for z in J['frontButtonsZ']:
+        p0 = front_pt(J['frontButtonX'], z, 0.0)
+        button(bt, p0, nrm(front_pt(J['frontButtonX'], z, 0.01) - p0), 0.012, 0.0045, trunk_w)
+
+
+def button(p, at, n, r, h, wfun, k=None):
+    k = k or max(6, int(10 * DENS))
+    a = nrm(np.cross(n, (0, 0, 1) if abs(n[2]) < 0.9 else (1, 0, 0)))
+    b = np.cross(n, a)
+    w = wfun(at)
+    rings = [(r, -0.001), (r, h * 0.7), (r * 0.7, h)]
+    P = [[at + n * hh + rr * (a * math.cos(2 * math.pi * i / k) + b * math.sin(2 * math.pi * i / k)) for i in range(k)] for rr, hh in rings]
+    grid(p, P, [[w for _ in row] for row in P], closed=True, centre=[at + n * hh for _, hh in rings], caps=(False, True))
+
+
+# ---------------------------------------------------------------- limbs: rings along a line of joints
+def path(joints, fillet):
+    joints = [np.asarray(j, float) for j in joints]
+    seg = [np.linalg.norm(b - a) for a, b in zip(joints[:-1], joints[1:])]
+    cum = np.concatenate([[0], np.cumsum(seg)])
+
+    def raw(s):
+        if s <= 0:
+            return joints[0] + nrm(joints[1] - joints[0]) * s
+        if s >= cum[-1]:
+            return joints[-1] + nrm(joints[-1] - joints[-2]) * (s - cum[-1])
+        i = int(np.searchsorted(cum, s, side='right') - 1)
+        return joints[i] + (joints[i + 1] - joints[i]) * ((s - cum[i]) / seg[i])
+
+    def pos(s):
+        if fillet <= 0:
+            return raw(s)
+        return sum(raw(s + fillet * k / 3) for k in (-3, -2, -1, 0, 1, 2, 3)) / 7
+
+    def frame(s, ref):
+        t = nrm(pos(s + 0.002) - pos(s - 0.002))
+        u = nrm(np.asarray(ref, float) - np.dot(ref, t) * t)
+        return pos(s), t, u, np.cross(t, u)
+    return frame, cum
+
+
+def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05):
+    """Weights at a distance s along a chain. bones[i] carries joint i to joint i+1."""
+    w = {}
+    for i, b in enumerate(bones):
+        lo = cum[i] if i > 0 else -1e9
+        hi = cum[i + 1] if i + 1 < len(bones) else 1e9
+        x = smooth((s - (lo - blend)) / (2 * blend)) * (1 - smooth((s - (hi - blend)) / (2 * blend)))
+        if x > 1e-4:
+            w[b] = w.get(b, 0) + x
+    if pre:
+        k = 1 - smooth((s - (pre_until - pre_blend)) / (2 * pre_blend))
+        if k > 1e-4:
+            for b in w:
+                w[b] *= (1 - k)
+            for b, x in pre.items():
+                w[b] = w.get(b, 0) + k * x
+    t = sum(w.values())
+    return {b: x / t for b, x in w.items() if x / t > 1e-4}
+
+
+def tube(p, joints, stations, n, bones, ref, fillet=0.03, blend=0.03, pre=None, pre_until=0.0, pre_blend=0.05, e=2.0,
+         caps=(True, True), mirror=False, thick=0.0):
+    """stations: [distance along, half width (along ref), half depth]."""
+    frame, cum = path(joints, fillet)
+    P, Wt, cen = [], [], []
+    for (s, rx, ry) in stations:
+        c, t, u, v = frame(s, ref)
+        w = chain_w(s, cum, bones, blend, pre, pre_until, pre_blend)
+        P.append([c + u * rx * sup(2 * math.pi * i / n, e)[0] + v * ry * sup(2 * math.pi * i / n, e)[1] for i in range(n)])
+        Wt.append([w] * n)
+        cen.append(c)
+    grid(p, P, Wt, closed=True, centre=cen, caps=caps, mirror=mirror, thick=thick)
+    return frame, cum
+
+
+def stations_between(s0, s1, r0, r1, step):
+    k = max(1, int(round(abs(s1 - s0) / step * DENS)))
+    out = []
+    for i in range(k + 1):
+        t = i / k
+        out.append([s0 + (s1 - s0) * t, r0[0] + (r1[0] - r0[0]) * t, r0[1] + (r1[1] - r0[1]) * t])
+    return out
+
+
+LEGJ = {}
+
+
+def leg_joints():
+    hz = LEG['hipZ'] + DZ
+    hip = np.array([LEG['hipHalfM'], 0, hz])
+    if POSE == 'standing':
+        knee = np.array([LEG['standingKneeX'], 0, LEG['kneeZ']])
+        ankle = np.array([LEG['standingAnkleX'], 0, LEG['ankleZ']])
+    else:
+        thigh = LEG['hipZ'] - LEG['kneeZ']
+        shin = LEG['kneeZ'] - LEG['ankleZ']
+        knee = hip + nrm([LEG['seatedKneeX'] - LEG['hipHalfM'], -thigh, -LEG['seatedThighDropM']]) * thigh
+        ankle = knee + nrm([0, -LEG['seatedShinForwardM'], -shin]) * shin
+    return hip, knee, ankle
+
+
+def build_legs():
+    tr = part('sal_trousers')
+    Tr = B['trousers']
+    hip, knee, ankle = leg_joints()
+    LEGJ.update(hip=hip, knee=knee, ankle=ankle)
+    l1, l2 = np.linalg.norm(knee - hip), np.linalg.norm(ankle - knee)
+    hem = l1 + l2 - Tr['hemAboveAnkleM']
+    st = [[-0.03, Tr['thighR'] * 0.8, Tr['thighR'] * 0.8]]
+    st += stations_between(0.0, l1, [Tr['thighR']] * 2, [Tr['kneeR']] * 2, 0.03)
+    st += stations_between(l1 + 0.03, hem, [Tr['kneeR'] * 0.98] * 2, [Tr['hemR']] * 2, 0.03)[0:]
+    # the hem: the cloth turns in and goes a little way up inside, so the edge is real
+    st += [[hem, Tr['hemR'] - 0.004, Tr['hemR'] - 0.004], [hem - 0.03, Tr['hemR'] - 0.006, Tr['hemR'] - 0.006]]
+    ref = (1, 0, 0)
+    frame, cum = tube(tr, [hip, knee, ankle], st, nring(28), ['thigh_L', 'shin_L'], ref, fillet=0.05, blend=0.05,
+                      pre={'hips': 1.0}, pre_until=0.02, mirror=True)
+    # the outer seam of the leg, a raised welt
+    P, Wt = [], []
+    for s in np.linspace(0.04, hem - 0.005, max(8, int(24 * DENS))):
+        c, t, u, v = frame(s, ref)
+        r = Tr['thighR'] + (Tr['hemR'] - Tr['thighR']) * min(s / hem, 1) + 0.0004
+        w = chain_w(s, cum, ['thigh_L', 'shin_L'], 0.05, {'hips': 1.0}, 0.02)
+        P.append([c + u * r + v * 0.006, c + u * (r + 0.0018), c + u * r - v * 0.006])
+        Wt.append([w] * 3)
+    grid(tr, P, Wt, out=(1, 0, 0), mirror=True)
+    # ---- shoes
+    shp = part('sal_shoes')
+    Sp = B['shoe']
+    toe = math.radians(LEG['toeOutDeg']) if POSE == 'standing' else 0.0
+    fwd = np.array([math.sin(toe), -math.cos(toe), 0.0])
+    side = np.array([math.cos(toe), math.sin(toe), 0.0])
+    up = np.array([0, 0, 1.0])
+    sole_top = ankle[2] - LEG['ankleZ'] + Sp['soleM']
+    base = np.array([ankle[0], ankle[1], sole_top])
+    n = nring(20)
+    w = {'foot_L': 1.0}
+    P, cen = [], []
+    for (y, hw, hh) in Sp['stations']:
+        c = base - fwd * y
+        cen.append(c + up * hh * 0.4)
+        row = []
+        for i in range(n):
+            cs, sn = sup(2 * math.pi * i / n, 2.6)
+            row.append(c + side * hw * cs + up * (hh * sn if sn > 0 else 0.004 * sn))
+        P.append(row)
+    grid(shp, P, [[w] * n for _ in P], closed=True, centre=cen, caps=(True, True), mirror=True)
+    P, cen = [], []
+    for (y, hw, hh) in Sp['stations']:
+        c = base - fwd * y
+        cen.append(c - up * Sp['soleM'] * 0.5)
+        row = []
+        for i in range(n):
+            cs, sn = sup(2 * math.pi * i / n, 5.0)
+            row.append(c + side * (hw + Sp['soleWiderM']) * cs + up * (0.001 * sn if sn > 0 else Sp['soleM'] * sn))
+        P.append(row)
+    grid(shp, P, [[w] * n for _ in P], closed=True, centre=cen, caps=(True, True), mirror=True)
+    # sock: from the shoe up into the trouser leg
+    zs = np.linspace(sole_top + 0.05, ankle[2] - LEG['ankleZ'] + Sp['sockTopZ'], 3)
+    n = nring(14)
+    P = [[np.array([ankle[0], ankle[1] + 0.012, z]) + Sp['sockR'] * np.array([math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n), 0]) for i in range(n)] for z in zs]
+    ws = [[{'foot_L': 1.0}] * n, [{'foot_L': 0.5, 'shin_L': 0.5}] * n, [{'shin_L': 1.0}] * n]
+    grid(shp, P, ws, closed=True, centre=[(ankle[0], ankle[1] + 0.012, z) for z in zs], caps=(False, True), mirror=True)
+    LEGJ.update(toe=base - fwd * Sp['stations'][-1][0] - up * 0.0, fwd=fwd)
+
+
+HANDJ = {}
+
+
+def build_arms():
+    jk, shirt, body, bt = part('sal_jacket'), part('sal_shirt'), part('sal_body'), part('sal_buttons')
+    l1, l2 = ARM['upperM'], ARM['foreM']
+    r0, r1, r2 = ARM['sleeveR']
+    joints = [S_L, E_L, W_L, W_L + FD * 0.12]
+    ref = (0, -1, 0)                       # the ring's first axis looks forward; its second looks to the body
+    bones = ['upper_arm_L', 'forearm_L', 'hand_L']
+    pre = {'shoulder_L': 0.65, 'chest': 0.35}
+    hem = l1 + l2 - ARM['sleeveEndsBeforeWristM']
+    # ---- sleeve: a rounded top set into the shoulder, a hem that turns in
+    st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.04, r0 * 0.72, r0 * 0.72], [-0.02, r0 * 0.94, r0 * 0.94]]
+    st += stations_between(0.0, l1, [r0, r0], [r1, r1], 0.028)
+    st += stations_between(l1 + 0.028, hem, [r1 * 0.985] * 2, [r2, r2], 0.028)
+    st += [[hem, r2 - 0.004, r2 - 0.004], [hem - 0.035, r2 - 0.006, r2 - 0.006]]
+    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True)
+    # the seam where the sleeve is set into the shoulder, and the seam down the back of the sleeve
+    P, Wt = [], []
+    n = nring(24)
+    c, t, u, v = frame(0.012, ref)
+    w = chain_w(0.012, cum, bones, 0.045, pre, 0.03)
+    for i in range(n + 1):
+        a = 2 * math.pi * i / n
+        d = u * math.cos(a) + v * math.sin(a)
+        P.append([c + d * (r0 + 0.0003) - t * 0.005, c + d * (r0 + 0.002), c + d * (r0 + 0.0003) + t * 0.005])
+        Wt.append([w] * 3)
+    grid(jk, P, Wt, centre=[c] * len(P), mirror=True)
+    P, Wt = [], []
+    for s in np.linspace(0.03, hem - 0.004, max(8, int(20 * DENS))):
+        c, t, u, v = frame(s, ref)
+        r = (r0 + (r1 - r0) * s / l1) if s < l1 else (r1 + (r2 - r1) * (s - l1) / (hem - l1))
+        back = nrm(-u * 0.9 - v * 0.3)
+        sd = np.cross(t, back)
+        w = chain_w(s, cum, bones, 0.045, pre, 0.03)
+        P.append([c + back * (r + 0.0003) + sd * 0.005, c + back * (r + 0.002), c + back * (r + 0.0003) - sd * 0.005])
+        Wt.append([w] * 3)
+    grid(jk, P, Wt, out=(0, 1, 0), mirror=True)
+    for k in range(J['sleeveButtons']):
+        s = hem - 0.018 - 0.022 * k
+        c, t, u, v = frame(s, ref)
+        back = nrm(-u * 0.9 - v * 0.3)
+        sd = np.cross(t, back)
+        d = nrm(back + sd * 0.35)
+        for sx in (1, -1):
+            at = (c + d * (r2 + 0.001)) * [sx, 1, 1]
+            ww = chain_w(s, cum, bones, 0.045, pre, 0.03)
+            ww = ww if sx > 0 else {swap_side(a): x for a, x in ww.items()}
+            button(bt, at, d * [sx, 1, 1], 0.0075, 0.0035, lambda q, ww=ww: ww)
+    # ---- shirt cuff: shows past the sleeve, its edge turns in
+    cr = B['shirt']['cuffRadiusM']
+    cend = l1 + l2 + B['shirt']['cuffShowsM'] - ARM['sleeveEndsBeforeWristM']
+    st = [[hem - 0.05, cr - 0.004, cr - 0.004], [hem - 0.02, cr, cr], [cend - 0.004, cr, cr], [cend, cr - 0.002, cr - 0.002],
+          [cend, cr - 0.006, cr - 0.006], [cend - 0.03, cr - 0.008, cr - 0.008]]
+    tube(shirt, joints, st, nring(20), bones, ref, fillet=0.04, blend=0.045, mirror=True)
+    # ---- the clay: wrist and palm as one tube, then four fingers and a thumb
+    Hd = B['hand']
+    d = FD
+    ts0 = np.array(Hd['thumbSide'], float)
+    ts = nrm(ts0 - np.dot(ts0, d) * d)                                      # the thumb's side
+    pn = np.cross(d, ts)                                                     # the palm looks to the body
+    HANDJ.update(d=d, ts=ts, pn=pn)
+    wr = Hd['wristR']
+    st = [[l1 + l2 - 0.075, wr[0] * 0.9, wr[1] * 0.9], [l1 + l2 - 0.03, wr[0], wr[1]]]
+    palm = Hd['palm']
+    for a, b in zip(palm[:-1], palm[1:]):
+        st += [[l1 + l2 + x[0], x[1], x[2]] for x in stations_between(a[0], b[0], a[1:], b[1:], 0.014)][0 if a is palm[0] else 1:]
+    last = st[-1]
+    st += [[last[0] + 0.008, last[1] * 0.93, last[2] * 0.8], [last[0] + 0.013, last[1] * 0.75, last[2] * 0.45]]
+    tube(body, joints, st, nring(20), bones, ts, fillet=0.0, blend=0.02, e=2.6, mirror=True)
+    # fingers
+    names = ['index', 'middle', 'ring', 'little']
+    HANDJ['fingers'] = {}
+    nf = max(6, int(10 * DENS))
+    for k, name in enumerate(names):
+        lens, r = Hd['fingers'][name]
+        ang = math.radians(Hd['fingerSplayDeg'][k])
+        fd = nrm(d * math.cos(ang) + ts * math.sin(ang))
+        base = W_L + d * (palm[-1][0] - 0.004) + ts * Hd['fingerAcross'][k]
+        jts = [base, base + fd * lens[0], base + fd * (lens[0] + lens[1]), base + fd * sum(lens)]
+        HANDJ['fingers'][name] = jts
+        finger(body, jts, r, [f'{name}_{i}_L' for i in (1, 2, 3)], ts, nf)
+    T = Hd['thumb']
+    base = W_L + d * T['at'][0] + ts * T['at'][1] + pn * T['at'][2]
+    td = nrm(d * T['dir'][0] + ts * T['dir'][1] + pn * T['dir'][2])
+    lens = T['lengths']
+    jts = [base, base + td * lens[0], base + td * (lens[0] + lens[1]), base + td * sum(lens)]
+    HANDJ['fingers']['thumb'] = jts
+    finger(body, jts, T['r'], [f'thumb_{i}_L' for i in (1, 2, 3)], nrm(np.cross(pn, td)), nf)
+    # the ring: a band round one finger (built on his left and mirrored to the side the numbers name)
+    R = Hd['ring']
+    jts = HANDJ['fingers'][R['finger']]
+    r = Hd['fingers'][R['finger']][1] + 0.0015
+    c = jts[0] + (jts[1] - jts[0]) * R['alongShare']
+    t = nrm(jts[1] - jts[0])
+    u = nrm(ts - np.dot(ts, t) * t)
+    v = np.cross(t, u)
+    na, nb = max(8, int(16 * DENS)), max(4, int(8 * DENS))
+    P, cen = [], []
+    for i in range(na):
+        a = 2 * math.pi * i / na
+        dd = u * math.cos(a) + v * math.sin(a)
+        cc = c + dd * r
+        cen.append(cc)
+        P.append([cc + R['wireR'] * (dd * math.cos(2 * math.pi * k / nb) + t * 1.5 * math.sin(2 * math.pi * k / nb)) for k in range(nb)])
+    P.append(P[0])
+    cen.append(cen[0])
+    sx = -1 if R['side'] == 'R' else 1
+    wname = f"{R['finger']}_1_{R['side']}"
+    P = np.array(P) * [sx, 1, 1]
+    grid(part('sal_ring'), P, [[{wname: 1.0}] * nb for _ in P], closed=True, centre=[np.array(q) * [sx, 1, 1] for q in cen])
+
+
+def finger(p, jts, r, bones, ref, n):
+    lens = [np.linalg.norm(b - a) for a, b in zip(jts[:-1], jts[1:])]
+    L = sum(lens)
+    st = [[-0.01, r, r * 0.92]]
+    s = 0.0
+    for k, l in enumerate(lens):
+        st += [[s + l * 0.25, r * (1 - 0.05 * k), r * 0.9 * (1 - 0.05 * k)], [s + l * 0.75, r * (1 - 0.05 * k), r * 0.9 * (1 - 0.05 * k)]]
+        s += l
+    st += [[L - 0.004, r * 0.8, r * 0.72], [L + 0.001, r * 0.45, r * 0.4]]
+    tube(p, jts, st, n, bones, ref, fillet=0.006, blend=0.007, pre={'hand_L': 1.0}, pre_until=-0.004, pre_blend=0.006, mirror=True)
+
+
+def build_neck():
+    body = part('sal_body')
+    N = B['neck']
+    cut = EYE[2] + HEAD['cut']
+    zs = [cut - N['plugBelowCutM'], cut - 0.015, cut + N['plugAboveCutM']]
+    n = nring(24)
+    P = [[np.array([HEAD['rx'] * N['plugShare'] * math.cos(2 * math.pi * i / n), NECK_C + HEAD['ry'] * N['plugShare'] * math.sin(2 * math.pi * i / n), z]) for i in range(n)] for z in zs]
+    ws = [[{'chest': 1.0}] * n, [{'chest': 0.5, 'neck': 0.5}] * n, [{'neck': 1.0}] * n]
+    grid(body, P, ws, closed=True, centre=[(0, NECK_C, z) for z in zs], caps=(True, True))
+
+
+# ---------------------------------------------------------------- Blender objects
+def make_material(slot, colour):
+    m = bpy.data.materials.get(slot)
+    if m:
+        return m
+    m = bpy.data.materials.new(slot)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get('Principled BSDF')
+    bsdf.inputs['Base Color'].default_value = (*colour, 1)
+    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else 0.85
+    bsdf.inputs['Metallic'].default_value = 1.0 if 'metal' in slot else 0.0
+    return m
+
+
+def make_objects():
+    objs = {}
+    for name, p in PARTS.items():
+        slot, what, colour = B['names'][name]
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([Vector(v) for v in p.v], [], p.f)
+        uvl = me.uv_layers.new(name='UVMap')
+        k = 0
+        for poly, uvs in zip(me.polygons, p.uv):
+            for c, li in enumerate(poly.loop_indices):
+                uvl.data[li].uv = uvs[c]
+        for poly in me.polygons:
+            poly.use_smooth = True
+        me.materials.append(make_material(slot, colour))
+        me.update()
+        ob = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        if POSE == 'seated':
+            groups = {}
+            for i, w in enumerate(p.w):
+                for b, x in w.items():
+                    g = groups.get(b) or groups.setdefault(b, ob.vertex_groups.new(name=b))
+                    g.add([i], float(x), 'REPLACE')
+        objs[name] = ob
+    return objs
+
+
+def make_armature(objs):
+    arm = bpy.data.armatures.new('sal_skeleton')
+    ao = bpy.data.objects.new('sal_skeleton', arm)
+    bpy.context.scene.collection.objects.link(ao)
+    bpy.context.view_layer.objects.active = ao
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm.edit_bones
+    made = {}
+
+    def bone(name, head, tail, parent, zdir):
+        b = eb.new(name)
+        b.head, b.tail = Vector(head), Vector(tail)
+        b.align_roll(Vector(zdir))
+        if parent:
+            b.parent = made[parent]
+        made[name] = b
+        return b
+    hz = LEG['hipZ'] + DZ
+    front = (0, -1, 0)
+    cy = lambda z: float(TOR(z)[3])
+    bone('root', (0, 0, 0), (0, 0, 0.12), None, front)
+    bone('hips', (0, 0, hz), (0, 0, TB['hipsBelow'] + DZ), 'root', front)
+    bone('spine_1', (0, cy(TB['hipsBelow']), TB['hipsBelow'] + DZ), (0, cy(TB['spine_1Below']), TB['spine_1Below'] + DZ), 'hips', front)
+    bone('spine_2', (0, cy(TB['spine_1Below']), TB['spine_1Below'] + DZ), (0, cy(TB['spine_2Below']), TB['spine_2Below'] + DZ), 'spine_1', front)
+    nb = (0, NECK_C, B['shirt']['collarBaseZ'] + DZ)
+    bone('chest', (0, cy(TB['spine_2Below']), TB['spine_2Below'] + DZ), nb, 'spine_2', front)
+    skull = (0, NECK_C, EYE[2] + HEAD['cut'] + 0.03)
+    bone('neck', nb, skull, 'chest', front)
+    bone('head', skull, (0, NECK_C, EYE[2] + 0.06), 'neck', front)
+    for sx, sd in ((1, '_L'), (-1, '_R')):
+        m = np.array([sx, 1, 1])
+        bone('shoulder' + sd, np.array([ARM['collarBoneFromX'], S_L[1], S_L[2] + 0.02]) * m, S_L * m, 'chest', (0, 0, 1))
+        pn = HANDJ['pn'] * m
+        bone('upper_arm' + sd, S_L * m, E_L * m, 'shoulder' + sd, pn)
+        bone('forearm' + sd, E_L * m, W_L * m, 'upper_arm' + sd, pn)
+        bone('hand' + sd, W_L * m, (W_L + FD * 0.1) * m, 'forearm' + sd, pn)
+        for f, jts in HANDJ['fingers'].items():
+            zd = pn if f != 'thumb' else nrm(HANDJ['pn'] * 0.55 - HANDJ['ts'] * 0.75 + HANDJ['d'] * 0.35) * m
+            for i in range(3):
+                bone(f'{f}_{i + 1}{sd}', jts[i] * m, jts[i + 1] * m, ('hand' + sd) if i == 0 else f'{f}_{i}{sd}', zd)
+        bone('thigh' + sd, LEGJ['hip'] * m, LEGJ['knee'] * m, 'hips', front)
+        bone('shin' + sd, LEGJ['knee'] * m, LEGJ['ankle'] * m, 'thigh' + sd, front)
+        bone('foot' + sd, LEGJ['ankle'] * m, (LEGJ['ankle'] + LEGJ['fwd'] * 0.18 - [0, 0, 0.03]) * m, 'shin' + sd, (0, 0, 1))
+    names = list(made.keys())
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for ob in objs.values():
+        ob.parent = ao
+        md = ob.modifiers.new('skeleton', 'ARMATURE')
+        md.object = ao
+    # the node the head hangs from: midway between the eyes, the head's own axes
+    hm = bpy.data.objects.new(B['headMount']['node'], None)
+    bpy.context.scene.collection.objects.link(hm)
+    hm.parent = ao
+    hm.parent_type = 'BONE'
+    hm.parent_bone = B['headMount']['bone']
+    bpy.context.view_layer.update()
+    hm.matrix_world = Matrix.Translation(Vector(EYE))
+    for sd in ('_L', '_R'):
+        e = bpy.data.objects.new('sal_hold' + sd, None)
+        bpy.context.scene.collection.objects.link(e)
+        e.parent = ao
+        e.parent_type = 'BONE'
+        e.parent_bone = 'hand' + sd
+        bpy.context.view_layer.update()
+        m = np.array([1 if sd == '_L' else -1, 1, 1])
+        e.matrix_world = Matrix.Translation(Vector((W_L + HANDJ['d'] * 0.07 + HANDJ['pn'] * 0.03) * m))
+    return ao, names, hm
+
+
+# ---------------------------------------------------------------- stills
+def setup_render():
+    S = B['stills']
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    sc.cycles.device = 'CPU'
+    sc.cycles.samples = int(OPT.get('samples', S['samples']))
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y = S['sizePx']
+    sc.render.image_settings.file_format = 'PNG'
+    sc.view_settings.view_transform = 'Standard'
+    w = bpy.data.worlds.new('w')
+    w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[0].default_value = (0.8, 0.8, 0.82, 1)
+    w.node_tree.nodes['Background'].inputs[1].default_value = S['world']
+    sc.world = w
+    L = bpy.data.lights.new('key', 'AREA')
+    L.energy, L.size = S['key']['watts'], S['key']['sizeM']
+    lo = bpy.data.objects.new('key', L)
+    sc.collection.objects.link(lo)
+    lo.location = S['key']['at']
+    aim(lo, (0, 0, 0.9))
+
+
+def aim(ob, target):
+    d = Vector(target) - ob.location
+    ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+
+
+def shot(path, at, target, ortho=None, fov=None, size=None):
+    sc = bpy.context.scene
+    cam = bpy.data.cameras.new('c')
+    co = bpy.data.objects.new('c', cam)
+    sc.collection.objects.link(co)
+    co.location = at
+    aim(co, target)
+    if ortho:
+        cam.type = 'ORTHO'
+        cam.ortho_scale = ortho
+    else:
+        cam.sensor_fit = 'HORIZONTAL'
+        cam.angle = math.radians(fov)
+    cam.clip_start, cam.clip_end = 0.05, 50
+    sc.camera = co
+    if size:
+        sc.render.resolution_x, sc.render.resolution_y = size
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(co)
+
+
+def place_head(mount=None):
+    for o in HEAD_ROOTS:
+        if mount is not None:
+            o.parent = mount
+            o.matrix_parent_inverse = Matrix()
+            o.location = (0, 0, 0)
+        else:
+            o.location = Vector(EYE)
+
+
+def table_standin():
+    """A plain disc of the table's size and a plain box of the seat's, for the stills only. Never exported."""
+    y0 = B['sources']['seatPlaceRoom'][1]
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=TABLE_R, depth=0.09, location=(0, y0, TABLE_Z + B['sources']['railRiseM'] - 0.045))
+    t = bpy.context.object
+    t.name = 'standin_table'
+    t.data.materials.append(make_material('standin_table', (0.12, 0.3, 0.16)))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.02, SEAT_Z / 2))
+    s = bpy.context.object
+    s.name = 'standin_seat'
+    s.scale = (0.46, 0.44, SEAT_Z)
+    s.data.materials.append(make_material('standin_seat', (0.3, 0.2, 0.13)))
+    return [t, s]
+
+
+# ---------------------------------------------------------------- run
+build_trunk_clothes()
+build_legs()
+build_arms()
+build_neck()
+OBJS = make_objects()
+REC['parts'] = {}
+for name, ob in OBJS.items():
+    me = ob.data
+    tris = sum(len(p.vertices) - 2 for p in me.polygons)
+    co = np.array([v.co for v in me.vertices])
+    REC['parts'][name] = {'slot': B['names'][name][0], 'points': len(me.vertices), 'triangles': tris,
+                          'min': [round(float(x), 4) for x in co.min(0)], 'max': [round(float(x), 4) for x in co.max(0)]}
+allco = np.vstack([np.array([v.co for v in o.data.vertices]) for o in OBJS.values()])
+REC['sizes'] = {
+    'standingM (config share x vinceStandingM)': round(H, 4), 'eyeZ': round(float(EYE[2]), 4), 'headTopZ': round(float(EYE[2] + HEAD['top']), 4),
+    'trunkMoveSeatedM': round(DZ, 4), 'bodyLowestZ': round(float(allco[:, 2].min()), 4), 'bodyHighestZ': round(float(allco[:, 2].max()), 4),
+    'acrossShouldersM': round(float(np.ptp(np.array([v.co for v in OBJS['sal_jacket'].data.vertices])[:, 0])), 4),
+    'acrossHandsM': round(float(np.ptp(np.array([v.co for v in OBJS['sal_body'].data.vertices])[:, 0])), 4),
+    'trunkDepthM': round(float(np.ptp(np.array([v.co for v in OBJS['sal_jacket'].data.vertices])[:, 1])), 4),
+    'handLengthM (wrist to the tip of the middle finger)': round(float(np.linalg.norm(HANDJ['fingers']['middle'][3] - W_L)), 4),
+    'neckMiddleY': round(float(NECK_C), 4),
+}
+REC['totals'] = {'points': int(sum(p['points'] for p in REC['parts'].values())), 'triangles': int(sum(p['triangles'] for p in REC['parts'].values())),
+                 'meshes': len(OBJS), 'materialSlots': len(set(p['slot'] for p in REC['parts'].values()))}
+os.makedirs(OUT, exist_ok=True)
+tag = f'{POSE}.{LEVEL}'
+
+ARMO = None
+if POSE == 'seated':
+    ARMO, BONES, MOUNT = make_armature(OBJS)
+    REC['bones'] = {'count': len(BONES), 'names': BONES}
+    REC['headMount'] = {'node': MOUNT.name, 'bone': B['headMount']['bone'], 'at': [round(float(x), 4) for x in EYE]}
+    if OPT.get('actions'):
+        import actions
+        actions.run(globals())
+
+if OPT.get('export') and POSE == 'seated':
+    for o in bpy.data.objects:
+        o.select_set(o in OBJS.values() or o is ARMO or o.parent is ARMO)
+    glb = os.path.join(OUT, f'sal-body.{LEVEL}.glb')
+    kw = dict(filepath=glb, export_format='GLB', use_selection=True, export_apply=False, export_yup=True,
+              export_skins=True, export_morph=False, export_extras=True)
+    if OPT.get('actions'):
+        kw.update(export_animations=True, export_animation_mode='NLA_TRACKS', export_force_sampling=True, export_frame_step=1,
+                  export_optimize_animation_size=False, export_anim_slide_to_zero=True)
+    else:
+        kw.update(export_animations=False)
+    bpy.ops.export_scene.gltf(**kw)
+    REC['export'] = {'file': glb, 'bytes': os.path.getsize(glb)}
+    if OPT.get('actions'):
+        import actions
+        actions.after_export(globals(), glb)
+
+if OPT.get('stills'):
+    setup_render()
+    st = os.path.join(OUT, 'stills')
+    os.makedirs(st, exist_ok=True)
+    extra = []
+    if POSE == 'seated':
+        place_head(MOUNT)
+        extra = table_standin()
+    else:
+        place_head()
+    S = B['stills']
+    mid = (EYE[2] + HEAD['top']) / 2 if POSE == 'standing' else 0.86
+    o = S['orthoM']
+    if POSE == 'standing':
+        shot(f'{st}/{tag}.front.png', (0, -6, mid), (0, 0, mid), ortho=o)
+        shot(f'{st}/{tag}.side.png', (-6, 0, mid), (0, 0, mid), ortho=o)
+        shot(f'{st}/{tag}.back.png', (0, 6, mid), (0, 0, mid), ortho=o)
+    else:
+        ey = -(S['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
+        shot(f'{st}/{tag}.seat.png', (0, ey, C['seat']['eyeHeightM']), (0, -0.1, 1.02), fov=34, size=(860, 860))
+        shot(f'{st}/{tag}.front.png', (0, -6, 0.95), (0, 0, 0.95), ortho=1.5, size=(860, 860))
+        shot(f'{st}/{tag}.side.png', (-6, -0.2, 0.8), (0, -0.2, 0.8), ortho=1.7, size=(860, 860))
+        shot(f'{st}/{tag}.threeq.png', (-1.3, -1.9, 1.5), (0, -0.15, 0.95), fov=30, size=(860, 860))
+
+REC['seconds'] = round(time.time() - T0, 1)
+json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)
+print('RECORD', json.dumps({k: REC[k] for k in ('totals', 'sizes', 'seconds')}))

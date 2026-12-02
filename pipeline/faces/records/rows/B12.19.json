@@ -1,0 +1,268 @@
+{
+ "id": "B12.19",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.6,
+ "frames": 157,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "No",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.196
+  },
+  {
+   "word": "keys",
+   "sounds": "K IY1 Z",
+   "from": "dictionary",
+   "start": 0.255,
+   "end": 0.487
+  },
+  {
+   "word": "Then",
+   "sounds": "DH EH1 N",
+   "from": "dictionary",
+   "start": 0.604,
+   "end": 0.837
+  },
+  {
+   "word": "it's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 0.895,
+   "end": 1.128
+  },
+  {
+   "word": "good",
+   "sounds": "G UH1 D",
+   "from": "dictionary",
+   "start": 1.186,
+   "end": 1.419
+  },
+  {
+   "word": "night",
+   "sounds": "N AY1 T",
+   "from": "dictionary",
+   "start": 1.477,
+   "end": 1.768
+  },
+  {
+   "word": "new",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 1.884,
+   "end": 2.059
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 2.117,
+   "end": 2.292
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.114
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.114,
+   "end": 0.196
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.255,
+   "end": 0.306
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.306,
+   "end": 0.415
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.415,
+   "end": 0.487
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.604,
+   "end": 0.674
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.674,
+   "end": 0.78
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.78,
+   "end": 0.837
+  },
+  {
+   "word": 3,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.895,
+   "end": 1.004
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.004,
+   "end": 1.055
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.055,
+   "end": 1.128
+  },
+  {
+   "word": 4,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.186,
+   "end": 1.242
+  },
+  {
+   "word": 4,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.242,
+   "end": 1.363
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.363,
+   "end": 1.419
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.477,
+   "end": 1.545
+  },
+  {
+   "word": 5,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.545,
+   "end": 1.708
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.708,
+   "end": 1.768
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.884,
+   "end": 1.945
+  },
+  {
+   "word": 6,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.945,
+   "end": 2.059
+  },
+  {
+   "word": 7,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.117,
+   "end": 2.164
+  },
+  {
+   "word": 7,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.164,
+   "end": 2.292
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "keys",
+  "Then",
+  "night",
+  "new"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

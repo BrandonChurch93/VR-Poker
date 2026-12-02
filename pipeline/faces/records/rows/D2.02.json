@@ -1,0 +1,143 @@
+{
+ "id": "D2.02",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.09,
+ "frames": 186,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.02.timing.passed",
+  "file": "public/audio/opus/voice/D2.02.json",
+  "sha": "684af971fd8aa999"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Oh",
+   "sounds": "OW1",
+   "from": "dictionary",
+   "start": 1.685,
+   "end": 1.766
+  },
+  {
+   "word": "here",
+   "sounds": "HH IY1 R",
+   "from": "dictionary",
+   "start": 1.986,
+   "end": 2.247
+  },
+  {
+   "word": "we",
+   "sounds": "W IY1",
+   "from": "dictionary",
+   "start": 2.348,
+   "end": 2.448
+  },
+  {
+   "word": "go",
+   "sounds": "G OW1",
+   "from": "dictionary",
+   "start": 2.588,
+   "end": 2.95
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.623,
+   "end": 1.766
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.924,
+   "end": 2.026
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.026,
+   "end": 2.177
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.177,
+   "end": 2.247
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 2.348,
+   "end": 2.377
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.377,
+   "end": 2.448
+  },
+  {
+   "word": 3,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.588,
+   "end": 2.685
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.685,
+   "end": 2.95
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.75,
+   "from": 1,
+   "to": 98,
+   "pulses": 2
+  }
+ ],
+ "leanedOn": [
+  "Oh",
+  "here"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.02.wav"
+}

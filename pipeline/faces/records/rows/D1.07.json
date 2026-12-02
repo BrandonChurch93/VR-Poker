@@ -1,0 +1,251 @@
+{
+ "id": "D1.07",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.933,
+ "frames": 117,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.135
+  },
+  {
+   "word": "told",
+   "sounds": "T OW1 L D",
+   "from": "dictionary",
+   "start": 0.191,
+   "end": 0.412
+  },
+  {
+   "word": "him",
+   "sounds": "HH IH1 M",
+   "from": "dictionary",
+   "start": 0.467,
+   "end": 0.633
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.688,
+   "end": 0.743
+  },
+  {
+   "word": "quit",
+   "sounds": "K W IH1 T",
+   "from": "dictionary",
+   "start": 0.799,
+   "end": 1.02
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.075,
+   "end": 1.241
+  },
+  {
+   "word": "doctor",
+   "sounds": "D AA1 K T ER0",
+   "from": "dictionary",
+   "start": 1.296,
+   "end": 1.628
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.135
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.191,
+   "end": 0.229
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.229,
+   "end": 0.334
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.334,
+   "end": 0.373
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.373,
+   "end": 0.412
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.492
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.492,
+   "end": 0.584
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.584,
+   "end": 0.633
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.688,
+   "end": 0.743
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.799,
+   "end": 0.843
+  },
+  {
+   "word": 4,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.843,
+   "end": 0.881
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.881,
+   "end": 0.976
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.976,
+   "end": 1.02
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.075,
+   "end": 1.156
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.156,
+   "end": 1.241
+  },
+  {
+   "word": 6,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.296,
+   "end": 1.346
+  },
+  {
+   "word": 6,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.346,
+   "end": 1.453
+  },
+  {
+   "word": 6,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.453,
+   "end": 1.503
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.503,
+   "end": 1.553
+  },
+  {
+   "word": 6,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.553,
+   "end": 1.628
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "told",
+  "doctor"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.9
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

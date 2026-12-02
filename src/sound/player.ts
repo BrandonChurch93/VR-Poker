@@ -6,9 +6,14 @@
 //     follows world.hands.head); bed.room_tone has no place and is everywhere
 //   one short room for every dry sound (mix.roomReverbSeconds): voices, table sounds and the radio
 //     are sent to one convolver
-//   levels by `mix`: the voices are the reference (a line is brought to mix.voiceLufs where the list
-//     gives its measured loudness); the beds mix.bedsBelowVoiceDb under them; the radio
-//     mix.radioBelowVoiceDb under them; while a voice sounds, the table's sounds are turned down by
+//   levels by `mix`, from the one rule of src/sound/levels.ts (`gainDbOf`, the manager's call M31):
+//     a line is brought to mix.voiceLufs by its listed loudness and held under mix.truePeakMaxDb by
+//     its listed peak (decision B50); a bed to mix.bedsBelowVoiceDb under that and the radio to
+//     mix.radioBelowVoiceDb under it, each by its own listed loudness; a plain sound as loud as its
+//     file. The whole level is in the row's own gain: the four buses stand at 1. A row whose piece
+//     has no listed loudness is played at the plain level of its class and counted (`noLevel`).
+//     A voice, a bed and the radio keep their level wherever they are; a plain sound falls with
+//     its distance from the head. While a voice sounds, the table's sounds are turned down by
 //     mix.voiceOverRestMinDb
 //   loops by the list's loop points
 //   the radio as one small speaker: one channel, a narrow band, from its place, static under it;
@@ -19,12 +24,13 @@ import { createRandom } from "../core/random";
 import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
-import { SOUND } from "./book";
+import { BED_IDS } from "./book";
+import { classOf, fallsWithDistance, gainDbOf, gainOfDb, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
 
-const db = (v: number) => Math.pow(10, v / 20);
+const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
 
 interface Voice {
@@ -48,6 +54,10 @@ export interface PlayerStats {
   notLoaded: number;
   late: number;
   unknown: number;
+  /** Rows started at the plain level of their class: the list gave their piece no loudness. */
+  noLevel: number;
+  /** Lines started with a gain held under mix.voiceLufs by their own peak (decision B50). */
+  heldByPeak: number;
 }
 
 export interface PlayerDeps {
@@ -57,13 +67,36 @@ export interface PlayerDeps {
   clock: ClockNumbers;
 }
 
-/** Which of the four levels of `mix` a row belongs to. */
+/** The rule of levels a row falls under (src/sound/levels.ts): the same answer as the mixer's. */
+export const levelClassOf = (row: Pick<SoundEvent, "id" | "kind">): LevelClass => classOf(row, BED_IDS);
+
+/**
+ * Which part of the graph a row goes through. It sets no level: every bus stands at 1.
+ *   voice    a line: sent to the room
+ *   radio    out of one small speaker (one channel, a narrow band), sent to the room: the music, the
+ *            static of the radio and the hiss of the tape
+ *   beds     a bed: dry, and not turned down under a voice
+ *   effects  a plain sound: sent to the room, turned down under a voice
+ */
 export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
-  if (row.kind === "line") return "voice";
-  if (row.kind === "music" || row.id === "bed.radio_static" || row.id === "tape.hiss") return "radio";
-  return SOUND.get(row.id)?.group === "beds" ? "beds" : "effects";
+  const cls = levelClassOf(row);
+  if (cls === "voice") return "voice";
+  if (cls === "radio" || row.id === "bed.radio_static" || row.id === "tape.hiss") return "radio";
+  return cls === "bed" ? "beds" : "effects";
 };
 const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
+
+/**
+ * THE LEVEL THE LIVE PLAYER GIVES A ROW'S PIECE, in decibels, before the row's own gain: the one
+ * rule of src/sound/levels.ts, and for music played from a thing (Donnie's tape in the boombox,
+ * kit/12-SOUND.md, section 7: "wider and louder") TUNING.tapeAboveRadioDb over the radio's level.
+ * tape.hiss is no bed (decision B60): it is a plain sound at its file's own level, out of the tape's
+ * speaker, until the boombox is built and its level under the tape is set (Phase 6).
+ */
+export const liveLevelOf = (row: Pick<SoundEvent, "id" | "kind" | "source">, piece: LevelPiece | null | undefined, mix: MixLevels): LevelAnswer => {
+  const answer = gainDbOf(levelClassOf(row), piece, mix);
+  return answer.class === "radio" && isTape(row) ? { ...answer, gainDb: answer.gainDb + TUNING.tapeAboveRadioDb, targetLufs: (answer.targetLufs as number) + TUNING.tapeAboveRadioDb } : answer;
+};
 
 export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
   const mix = config.mix;
@@ -97,8 +130,9 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
   const buses: Record<Bus, GainLike> = {
     voice: gainNode(1),
     effects: gainNode(1),
-    beds: gainNode(db(-mix.bedsBelowVoiceDb)),
-    radio: gainNode(db(-mix.radioBelowVoiceDb)),
+    // The levels of `mix` are in each row's own gain (liveLevelOf): a bus sets none.
+    beds: gainNode(1),
+    radio: gainNode(1),
   };
   for (const b of Object.values(buses)) b.connect(master);
   // The one short room. Its tail is made from the config's seed, so it is the same room on every visit.
@@ -130,7 +164,7 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
   const loose = new Set<Voice>();
   /** Loops and music whose file had not arrived when their row came: started as soon as it has. */
   const waiting = new Map<string, SoundEvent>();
-  const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0 };
+  const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
 
   const place = (p: PannerLike, at: Vec3) => {
@@ -141,12 +175,12 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     } else p.setPosition?.(at[0], at[1], at[2]);
   };
 
-  const pieceOf = (row: SoundEvent): { buffer: BufferLike; loop: { start: number; end: number } | null; lufs: number | undefined } | "unknown" | "not loaded" => {
+  const pieceOf = (row: SoundEvent): { buffer: BufferLike; loop: { start: number; end: number } | null; listed: LevelPiece } | "unknown" | "not loaded" => {
     const pieces = loader.pieces(row.id);
     if (!pieces.length) return "unknown";
     const n = ((row.take % pieces.length) + pieces.length) % pieces.length;
     const buffer = loader.buffer(row.id, n);
-    return buffer ? { buffer, loop: pieces[n].loop, lufs: pieces[n].lufs } : "not loaded";
+    return buffer ? { buffer, loop: pieces[n].loop, listed: pieces[n] } : "not loaded";
   };
 
   const end = (v: Voice, fadeSeconds: number) => {
@@ -177,15 +211,14 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       return true;
     }
     if (found === "not loaded") return false;
-    const { buffer, loop, lufs } = found;
+    const { buffer, loop, listed } = found;
     const bus = busOf(row);
+    const answer = liveLevelOf(row, listed, mix);
     const source = audio.createBufferSource();
     source.buffer = buffer;
     set(source.playbackRate, row.rate);
-    // A line is brought to mix.voiceLufs where its measured loudness is on the list.
-    let level = row.kind === "line" && lufs !== undefined ? db(mix.voiceLufs - lufs) : 1;
-    if (row.id === "bed.radio_static" || row.id === "tape.hiss") level *= db(-TUNING.staticUnderMusicDb);
-    if (bus === "radio" && isTape(row)) level *= db(TUNING.tapeAboveRadioDb);
+    // The whole level of the row's class, by the one rule (src/sound/levels.ts).
+    const level = db(answer.gainDb);
     const gain = gainNode(0);
     const nodes: NodeLike[] = [gain];
     source.connect(gain);
@@ -213,7 +246,8 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       panner.panningModel = "HRTF";
       panner.distanceModel = "inverse";
       panner.refDistance = TUNING.pannerRefDistanceM;
-      panner.rolloffFactor = TUNING.pannerRolloff;
+      // Only a plain sound falls with its distance; a row with no listed loudness plays as before M31.
+      panner.rolloffFactor = fallsWithDistance(answer.class) || answer.missing === "lufs" ? TUNING.pannerRolloff : 0;
       place(panner, row.at);
       out.connect(panner);
       out = panner;
@@ -253,6 +287,8 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       keyed.set(row.key, voice);
     } else loose.add(voice);
     counts.started++;
+    if (answer.missing === "lufs") counts.noLevel++;
+    if (answer.heldByPeakDb > 0) counts.heldByPeak++;
     return true;
   };
 
@@ -397,7 +433,7 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
         ramp(buses.effects.gain, voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, heldByPeak: counts.heldByPeak }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,

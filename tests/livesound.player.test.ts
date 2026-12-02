@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { addSound, type FrameInfo, type World } from "../src/core/world";
-import { busOf, createSound } from "../src/sound/index";
+import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
 import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
@@ -183,18 +183,58 @@ describe("every sound from its place, heard from the player's head", () => {
 });
 
 describe("levels by mix", () => {
-  it("sets the beds mix.bedsBelowVoiceDb and the radio mix.radioBelowVoiceDb under the voices", async () => {
+  it("sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class", async () => {
     const { sound } = await page();
     const buses = sound.parts().player?.buses as unknown as Record<string, FakeGain>;
-    expect(buses.voice.gain.value).toBe(1);
-    expect(buses.beds.gain.value).toBeCloseTo(db(-config.mix.bedsBelowVoiceDb), 12);
-    expect(buses.radio.gain.value).toBeCloseTo(db(-config.mix.radioBelowVoiceDb), 12);
+    for (const name of ["voice", "effects", "beds", "radio"]) expect(buses[name].gain.value, name).toBe(1);
     expect(busOf({ id: "A1.01", kind: "line" })).toBe("voice");
     expect(busOf({ id: "bed.street", kind: "sound" })).toBe("beds");
     expect(busOf({ id: "fan.tick", kind: "sound" })).toBe("beds");
     expect(busOf({ id: "cards.deal", kind: "sound" })).toBe("effects");
+    // A loop of a thing done at the table is no bed (decision B60).
+    expect(busOf({ id: "pour.stream", kind: "sound" })).toBe("effects");
     expect(busOf({ id: "radio.apero_hour", kind: "music" })).toBe("radio");
+    // The static is a bed by its level and comes out of the radio's speaker.
     expect(busOf({ id: "bed.radio_static", kind: "sound" })).toBe("radio");
+    expect(levelClassOf({ id: "bed.radio_static", kind: "sound" })).toBe("bed");
+    expect(levelClassOf({ id: "tape.hiss", kind: "sound" })).toBe("sound");
+  });
+  it("brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is", async () => {
+    const listed = { "bed.street": [{ lufs: -31.5, peakDb: -12 }], "bed.radio_static": [{ lufs: -50, peakDb: -30 }], "bed.room_tone": [{ lufs: -43 }] };
+    const { audio, sound, night } = await page({ listed });
+    const world = night(30);
+    const gainOf = (id: string) => {
+      const at = world.sound.events.filter((e) => e.action === "play").findIndex((e) => e.id === id);
+      // The made-up night starts its beds in the log's order; every one is an 8 s file.
+      const source = audio.starts.filter((s) => fileOf(s) === 8)[world.sound.events.filter((e) => e.action === "play" && SOUND.get(e.id)?.loop).findIndex((e) => e.id === id)];
+      expect(at).toBeGreaterThanOrEqual(0);
+      return { gain: chain(source)[0] as FakeGain, panner: chain(source).find((n): n is FakePanner => n instanceof FakePanner) };
+    };
+    const target = config.mix.voiceLufs - config.mix.bedsBelowVoiceDb;
+    expect(gainOf("bed.street").gain.gain.value).toBeCloseTo(db(target - -31.5), 12);
+    expect(gainOf("bed.radio_static").gain.gain.value).toBeCloseTo(db(target - -50), 12);
+    expect(gainOf("bed.room_tone").gain.gain.value).toBeCloseTo(1, 12);
+    // A bed keeps its place and its level: the panner does not turn it down with distance.
+    expect(gainOf("bed.street").panner?.rolloffFactor).toBe(0);
+    // A bed the list gives no loudness plays as before M31 (24 dB down, falling with distance) and is counted.
+    expect(gainOf("bed.neon").gain.gain.value).toBeCloseTo(db(-config.mix.bedsBelowVoiceDb), 12);
+    expect(gainOf("bed.neon").panner?.rolloffFactor).toBe(TUNING.pannerRolloff);
+    const stats = sound.parts().player?.stats();
+    // bed.fan_motor and bed.neon, and each fan.tick so far.
+    expect(stats?.noLevel).toBe(2 + world.sound.events.filter((e) => e.id === "fan.tick").length);
+    expect(sound.statsLine()).toContain(`${stats?.noLevel} played with no listed level`);
+  });
+  it("holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50)", async () => {
+    // By loudness the line would get +7 dB; its peak of -3 allows +2.
+    const { audio, sound, night } = await page({ listed: { "A1.01": [{ lufs: -26, peakDb: -3 }], "A1.02": [{ lufs: -17, peakDb: -6 }] } });
+    // Read while both still speak: what has ended is taken out of the graph.
+    night(150, { lines: [{ tick: 100, speaker: "Sal", lineId: "A1.01", ticks: 90 }, { tick: 120, speaker: "Vince", lineId: "A1.02", ticks: 90 }] });
+    const [held, free] = startsOf(audio, 1.5).map((s) => chain(s)[0] as FakeGain);
+    const top = (g: FakeGain) => Math.max(...g.gain.calls.map((c) => c.value));
+    expect(top(held)).toBeCloseTo(db(config.mix.truePeakMaxDb - -3), 12);
+    expect(top(free)).toBeCloseTo(db(config.mix.voiceLufs - -17), 12);
+    expect(sound.parts().player?.stats().heldByPeak).toBe(1);
+    expect(sound.statsLine()).toContain("1 lines held by their peak");
   });
   it("turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after", async () => {
     const { sound, night } = await page();
@@ -319,11 +359,12 @@ describe("the radio and the one short room", () => {
     expect([(lowpass as FakeFilter).type, (lowpass as FakeFilter).frequency.value]).toEqual(["lowpass", TUNING.radioBandHz[1]]);
     expect((panner as FakePanner).at).toEqual(world.sound.events.find((e) => e.kind === "music")?.at);
     expect(bus).toBe(sound.parts().player?.buses.radio);
-    // The static runs through the same small speaker, TUNING.staticUnderMusicDb under the music.
+    // The static runs through the same small speaker. It is a bed, at the beds' level; the made-up
+    // list gives neither a loudness, so each plays at the plain level of its class.
     const hiss = startsOf(audio, 8).find((s) => chain(s).includes(bus)) as FakeSource;
     expect(chain(hiss).filter((n) => n instanceof FakeFilter).length).toBe(2);
-    expect((chain(hiss)[0] as FakeGain).gain.value).toBeCloseTo(db(-TUNING.staticUnderMusicDb), 12);
-    expect((gain as FakeGain).gain.value).toBe(1);
+    expect((chain(hiss)[0] as FakeGain).gain.value).toBeCloseTo(db(-config.mix.bedsBelowVoiceDb), 12);
+    expect((gain as FakeGain).gain.value).toBeCloseTo(db(-config.mix.radioBelowVoiceDb), 12);
   });
   it("plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it", async () => {
     const tape = config.music.tape;
@@ -348,7 +389,7 @@ describe("the radio and the one short room", () => {
     expect(TUNING.tapeBandHz[1]).toBeGreaterThan(TUNING.radioBandHz[1]);
     expect((panner as FakePanner).at).toEqual(at);
     expect(bus).toBe(sound.parts().player?.buses.radio);
-    expect((gain as FakeGain).gain.value).toBeCloseTo(db(TUNING.tapeAboveRadioDb), 12);
+    expect((gain as FakeGain).gain.value).toBeCloseTo(db(TUNING.tapeAboveRadioDb - config.mix.radioBelowVoiceDb), 12);
   });
   it("sends the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry", async () => {
     const { audio, sound } = await page();

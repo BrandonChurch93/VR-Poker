@@ -1,0 +1,127 @@
+{
+ "id": "D2.08",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.08,
+ "frames": 66,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.08.timing.passed",
+  "file": "public/audio/opus/voice/D2.08.json",
+  "sha": "e80ee1051ed43126"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Why'd",
+   "sounds": "W AY1 D",
+   "from": "dictionary",
+   "start": 0.224,
+   "end": 0.469
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 0.509,
+   "end": 0.609
+  },
+  {
+   "word": "end",
+   "sounds": "EH1 N D",
+   "from": "dictionary",
+   "start": 0.713,
+   "end": 0.863
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.162,
+   "end": 0.27
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.27,
+   "end": 0.415
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.415,
+   "end": 0.469
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.509,
+   "end": 0.577
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.577,
+   "end": 0.609
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.713,
+   "end": 0.788
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.788,
+   "end": 0.828
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.828,
+   "end": 0.863
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Why'd"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.08.wav"
+}
