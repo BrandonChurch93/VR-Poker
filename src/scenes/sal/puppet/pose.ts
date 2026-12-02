@@ -79,8 +79,8 @@ interface Trunk {
 const trunkOf = (fr: Frame, sz: Sizes, lean: number, side: number, twist: number, shrug: number, rise: number, bounce: number): Trunk => {
   const hips: V3 = [fr.seat[0], sz.hipY + bounce, fr.seat[2]];
   // Lean toward the table turns the trunk about his right; a lean to his right turns it about his forward.
-  let dir = turn(UP, fr.r, lean);
-  dir = norm(turn(dir, fr.f, -side));
+  let dir = turn(UP, fr.r, -lean);
+  dir = norm(turn(dir, fr.f, side));
   const across0 = norm(add(mul(fr.r, Math.cos(twist)), mul(fr.f, -Math.sin(twist))));
   const across = norm(sub(across0, mul(dir, dot(across0, dir))));
   const neckBase = add(add(hips, mul(dir, sz.trunk)), [0, rise, 0]);
@@ -390,8 +390,8 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   const reach = (sz.upperArm + sz.forearm) * 0.97;
   for (let i = 0; i < 3; i++) {
     const over = Math.max(len(sub(told.R, tr.shoulderR)), len(sub(told.L, tr.shoulderL))) - reach;
-    if (over <= 0.002 || lean > 0.7) break;
-    lean = Math.min(0.7, lean + (over / sz.trunk) * 0.9);
+    if (over <= 0.002 || lean > 0.5) break;
+    lean = Math.min(0.5, lean + (over / sz.trunk) * 0.9);
     tr = trunkOf(fr, sz, lean, side, twist, told.body.shrug, rise, bounce);
   }
   const down: V3 = [0, -1, 0];
