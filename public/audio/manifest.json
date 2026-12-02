@@ -2667,6 +2667,22 @@
     }
    ]
   },
+  "A1.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A1.02",
+     "seconds": 1.36,
+     "loop": null,
+     "lufs": -17.3,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "A1.02",
+     "take": 1,
+     "source": "audio/voice/cuts/A1.02.wav"
+    }
+   ]
+  },
   "A6.34": {
    "kind": "line",
    "pieces": [
@@ -16375,6 +16391,55 @@
    }
   ],
   "voice": [
+   {
+    "id": "A1.02",
+    "piece": "A1.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A1.02.wav",
+    "gainDb": 0,
+    "seconds": 1.36,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A1.02.ogg",
+      "bytes": 13343,
+      "sha256": "5da4b878255f5d8b",
+      "seconds": 1.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.360 s on disk against 1.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/opus/voice/A1.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A1.02.mp3",
+      "bytes": 11348,
+      "sha256": "e18b3b44f76511a8",
+      "seconds": 1.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.360 s on disk against 1.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/A1.02.json"
+     }
+    }
+   },
    {
     "id": "A6.34",
     "piece": "A6.34",

@@ -2,121 +2,123 @@
  "id": "A1.02",
  "speaker": "Sal",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A1.02",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A1.02.take1",
  "model": "eleven_v4",
  "voice_id": "KYrdQDcRTyzpYpK3dMOX",
  "text_sent": "[a dealer's call, brisk] Ante up, gentlemen.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 0.02,
-  "end": 1.245
+  "file": "audio/voice/source/A1.02.take1.wav",
+  "start": 0.16,
+  "end": 1.52
  },
- "seconds": 1.225,
+ "seconds": 1.36,
  "words": {
-  "start": 0.06,
-  "end": 1.34
+  "start": 0,
+  "end": 1.36
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.054,
-   "end": 0.06
+   "start": -0.007,
+   "end": 0
   },
   {
    "c": "A",
-   "start": 0.06,
-   "end": 0.113
+   "start": 0,
+   "end": 0.08
   },
   {
    "c": "n",
-   "start": 0.113,
-   "end": 0.167
+   "start": 0.08,
+   "end": 0.16
   },
   {
    "c": "t",
-   "start": 0.167,
-   "end": 0.22
+   "start": 0.16,
+   "end": 0.24
   },
   {
    "c": "e",
-   "start": 0.22,
-   "end": 0.3
+   "start": 0.24,
+   "end": 0.28
   },
   {
    "c": " ",
-   "start": 0.3,
-   "end": 0.38
+   "start": 0.28,
+   "end": 0.32
   },
   {
    "c": "u",
-   "start": 0.38,
-   "end": 0.42
+   "start": 0.32,
+   "end": 0.4
   },
   {
    "c": "p",
-   "start": 0.42,
-   "end": 0.46
+   "start": 0.4,
+   "end": 0.48
   },
   {
    "c": ",",
-   "start": 0.46,
-   "end": 0.5
+   "start": 0.48,
+   "end": 0.52
   },
   {
    "c": " ",
-   "start": 0.5,
-   "end": 0.54
+   "start": 0.52,
+   "end": 0.56
   },
   {
    "c": "g",
-   "start": 0.54,
-   "end": 0.58
+   "start": 0.56,
+   "end": 0.6
   },
   {
    "c": "e",
-   "start": 0.58,
-   "end": 0.62
+   "start": 0.6,
+   "end": 0.64
   },
   {
    "c": "n",
-   "start": 0.62,
-   "end": 0.66
+   "start": 0.64,
+   "end": 0.68
   },
   {
    "c": "t",
-   "start": 0.66,
-   "end": 0.7
+   "start": 0.68,
+   "end": 0.72
   },
   {
    "c": "l",
-   "start": 0.7,
-   "end": 0.748
+   "start": 0.72,
+   "end": 0.768
   },
   {
    "c": "e",
-   "start": 0.748,
-   "end": 0.796
+   "start": 0.768,
+   "end": 0.816
   },
   {
    "c": "m",
-   "start": 0.796,
-   "end": 0.844
+   "start": 0.816,
+   "end": 0.864
   },
   {
    "c": "e",
-   "start": 0.844,
-   "end": 0.892
+   "start": 0.864,
+   "end": 0.912
   },
   {
    "c": "n",
-   "start": 0.892,
-   "end": 0.94
+   "start": 0.912,
+   "end": 0.96
   },
   {
    "c": ".",
-   "start": 0.94,
-   "end": 1.34
+   "start": 0.96,
+   "end": 1.36
   }
  ],
  "matched": "letter for letter",
