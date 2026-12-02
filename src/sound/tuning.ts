@@ -4,6 +4,14 @@
 // (under `mix`) when the manager says so.
 import type { Vec3 } from "../core/world";
 
+/**
+ * Are the buyer's sound files on main (public/audio/manifest.json). While they are not, a site with
+ * no list of sounds runs silent and says so in the stats line. From the commit that puts the list on
+ * main, a site without it is a fault of the build and the page takes the failed start (the lead,
+ * Dec 2, 2026, 1:07 AM MT). tests/livesound.start.test.ts fails when this and the folder disagree.
+ */
+export const SOUND_IS_SHIPPED = false;
+
 export const TUNING = {
   /** kit/12-SOUND.md, section 8: "Speed and force choose the piece and its level; nothing plays at one
    *  fixed loudness every time." The straight gain of the softest event (force 0); the hardest (force 1)
@@ -46,6 +54,8 @@ export const TUNING = {
   duckSeconds: 0.08,
   /** A one-shot older than this when the player gets to it is not played late. */
   lateSeconds: 0.25,
+  /** How long before the radio comes to its next piece that piece is fetched and decoded. */
+  musicAheadSeconds: 30,
   /** How many files are fetched at once. */
   loaderParallel: 4,
   /** kit/02-SUBJECT.md, Progressive loading: "the first night's lines while the player reads the button;

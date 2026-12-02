@@ -7,6 +7,7 @@ export interface ParamLike {
   setValueAtTime(value: number, time: number): unknown;
   linearRampToValueAtTime(value: number, time: number): unknown;
   cancelScheduledValues(time: number): unknown;
+  cancelAndHoldAtTime?(time: number): unknown;
 }
 export interface NodeLike {
   connect(to: NodeLike | ParamLike): unknown;

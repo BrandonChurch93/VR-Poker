@@ -7,7 +7,8 @@
 //    and one sentence, and no game runs.
 // 2. The order (kit/02-SUBJECT.md, Progressive loading): the beds, the first night's lines and the
 //    game's own sounds while the player reads the button, up to budgets.site.firstLoadMb; then the
-//    radio, the rest of the lines, the stories and the bought things as the night goes on.
+//    radio, the rest of the lines, the stories and the bought things as the night goes on. Music is
+//    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
 // 3. "Is this line loaded": the talk engine asks before it calls a line, and picks another when it is not.
 // 4. A file that is not on the site, or that does not decode, is logged once and the game goes on
 //    without that sound.
@@ -61,6 +62,8 @@ export interface LoaderStats {
   missing: number;
   undecodable: number;
   waiting: number;
+  /** Music not asked for yet: it is fetched when the radio or the tape comes to it. */
+  onShelf: number;
   megabytes: number;
   buttonMegabytes: number;
   buttonDone: boolean;
@@ -113,6 +116,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const state = new Map<string, FileState>();
   const buffers = new Map<string, BufferLike>();
   let queue: Job[] = [];
+  /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
+   *  comes back here when it is let go. */
+  let shelf: Job[] = [];
   let running = 0;
   let begun = false;
   let bytes = 0;
@@ -204,7 +210,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       });
     }
     jobs.sort((a, b) => a.rank - b.rank || a.n - b.n);
-    queue = jobs;
+    queue = jobs.filter((j) => manifest.items[j.id].kind !== "music");
+    shelf = jobs.filter((j) => manifest.items[j.id].kind === "music");
     buttonLeft = jobs.filter((j) => j.stage === "button").length;
     if (!buttonLeft) buttonDone();
     if (begun) pump();
@@ -324,8 +331,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     },
     /** Brings these ids to the front of the order: a thing just bought, the radio's piece. */
     want(ids: readonly string[]) {
-      const front = queue.filter((j) => ids.includes(j.id));
+      const front = [...shelf, ...queue].filter((j) => ids.includes(j.id));
       if (!front.length) return;
+      shelf = shelf.filter((j) => !ids.includes(j.id));
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
     },
@@ -338,8 +346,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         if (state.get(key) !== "loaded") return;
         buffers.delete(key);
         state.set(key, "waiting");
-        const { stage, rank } = loadRank(id, item.kind);
-        queue.push({ id, piece: i, file: piece.file, rank, stage: stage === "button" ? "night" : stage });
+        const { rank } = loadRank(id, item.kind);
+        (item.kind === "music" ? shelf : queue).push({ id, piece: i, file: piece.file, rank, stage: "night" });
       });
     },
     stats(): LoaderStats {
@@ -354,7 +362,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         loaded: count("loaded"),
         missing: count("missing"),
         undecodable: count("undecodable"),
-        waiting: count("waiting"),
+        waiting: count("waiting") - shelf.length,
+        onShelf: shelf.length,
         megabytes: bytes / (1024 * 1024),
         buttonMegabytes: buttonBytes / (1024 * 1024),
         buttonDone: buttonLeft <= 0 && result !== null,
@@ -368,5 +377,5 @@ export type Loader = ReturnType<typeof createLoader>;
 export const statsLine = (s: LoaderStats, start: SoundStart | null): string => {
   if (!start) return "sound: not started";
   if (start.state !== "ready") return `sound: NONE (${start.state}): ${start.reason}`;
-  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.megabytes.toFixed(1)} MB`;
+  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB`;
 };
