@@ -203,6 +203,9 @@ if F and F.get('actions'):
     w("head's half width of his middle line, higher than his chin's line by more than 0.002 m and under the line of the top of")
     w("his head (a hand held over his head is not before his face). The number is how far over the chin's line the highest such")
     w("point stands, and for how many steps. The chin, the top and the width are read on the head's file at build time.")
+    w("The line of the top of his head stays in the measure (the lead, B143, Dec 2, 2026, 9:24 AM MT): a hand over his hair is not")
+    w("before his face. The count by the measure's first form, without that line, is not printed here: it needs a change of the")
+    w("measure and a build, more than ten minutes (NOT DONE).")
     w(f"{len(fc)} of {len(ps)} performances have such a step" + (': ' + ', '.join(f"`{p['name']}`" for p in fc) + '.' if fc else '.'))
     w('')
     w("### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)")
@@ -254,18 +257,55 @@ if F and F.get('actions'):
     w('| Id | What | Performances built | State here |')
     w('| --- | --- | --- | --- |')
     nb = n_stand = 0
-    STAND_INS = ('sal.act.E5.04', 'sal.act.H2.02', 'sal.act.H2.03')      # the lead, B108: his reach
+    STAND_INS = ('sal.act.E5.04', 'sal.act.H2.02', 'sal.act.H2.03', 'sal.answer.temper.sal.3')      # the lead, B108: his reach
+    # a hold (the lead, B143): a performance whose every beat holds the home pose; counted and named apart
+    HOLDS = {q['id'] for q in A['performances'] if all(b[0] == 'home' and b[1] == 0 for b in q['beats'])}
+    LNS = {r['id']: r for r in json.load(open(os.path.join(ROOT, 'script', 'lines.json')))}
+    cnt = {}
     for r in rows:
         n = built.get(r['id'], 0)
         asks = need if 'at least' in r['what'] else 1
         state = 'BUILT' if n >= asks else (f'PART BUILT: {n} of {asks}' if n else 'NOT BUILT')
+        kind = 'answers' if r['id'].startswith('sal.answer.') else 'actions and acts'
+        c = cnt.setdefault(kind, {'rows': 0, 'move': 0, 'hold': 0, 'standIn': 0, 'not': 0})
+        c['rows'] += 1
         if r['id'] in STAND_INS:
             state = 'STAND-IN, not the performance of the act' if n else 'NOT BUILT'
             n_stand += 1 if n else 0
+            c['standIn' if n else 'not'] += 1
+        elif n >= asks and r['id'] in HOLDS:
+            ln = LNS.get(r['id'].split('.', 2)[2])
+            wd = (f"when \"{ln['when']}\"; text \"{ln['text']}\"; act \"{ln['detail']}\"; how \"{ln['how']}\"" if ln
+                  else [q['what'] for q in A['performances'] if q['id'] == r['id']][0])
+            state = f"HOLD: he holds the home pose and nothing moves. The row's words: {wd}"
+            c['hold'] += 1
+        elif n >= asks:
+            c['move'] += 1
+        else:
+            c['not'] += 1
         nb += n >= asks and r['id'] not in STAND_INS
         w(f"| `{r['id']}` | {r['what']} | {n} | {state} |")
     w('')
     w(f"Count, MEASURED: {nb} of {len(rows)} rows built with the performances they ask; {len(rows) - nb} not, of which {n_stand} {'is' if n_stand == 1 else 'are'} built as a stand-in.")
+    w("A hold at home counts as built and is counted and named apart (the lead, B143, Dec 2, 2026, 9:24 AM MT):")
+    for kind, c in cnt.items():
+        w(f"- {kind}, {c['rows']} rows: {c['move'] + c['hold']} built: {c['move']} with a move, {c['hold']} hold{'' if c['hold'] == 1 else 's'}; {c['standIn']} stand-in{'' if c['standIn'] == 1 else 's'}; {c['not']} not built.")
+    w("What a hold is in the file: `HANDOVER.md`, section 5.")
+    w('')
+    w("THE 33 ANSWERS WERE MADE IN ONE PASS (Dec 2, 2026, 9:21 AM MT) AND NO REVIEWER HAS SEEN THEM. The lead, 9:27 AM MT: they")
+    w("stay in. Before them the count was 54 of 90 (51 with a move, 3 holds), with 3 stand-ins and 33 not built.")
+    w("- 10 take the move of their line's act: lighter.flame (C9.03), darts.hit (G3.04), camera.shot (G3.14), clippers.sides")
+    w("  (G5.07), tonic.grow (G5.13), hands.fist (H1.04), hands.drink (H1.10, a hold), hands.hair (H1.15), grab.cigar (H1.16),")
+    w("  temper.sal.3 (H2.02, a stand-in).")
+    w("- 16 share four moves: the flinch back (ball.hit, quarters.hit, hands.peanut, hands.cards, hands.throw); the duck")
+    w("  (ball.head, clippers.bald, clippers.newhair, tonic.nothing, hands.head); the larger flinch (hairspray.fire,")
+    w("  firecrackers.single, extinguisher.blast); the flinch to one side (hairspray.spray, clippers.skin, hands.slap).")
+    w("- 7 have beats of their own: hands.pat, hands.cash, hands.cutter, grab.glass, grab.cards, grab.money, temper.sal.2. Of")
+    w("  these, hands.cutter and grab.cards hold the pose of grab.cigar (`lean_back`) for other lengths, and hands.pat and")
+    w("  temper.sal.2 hold one pose (`toward_player`) for other lengths. So the poses that differ are fewer than the beats.")
+    ans = [q for q in A['performances'] if q['id'].startswith('sal.answer.')]
+    w(f"MEASURED on `actions.json`: {len(ans)} answers, {len({json.dumps(q['beats']) for q in ans})} different lists of beats among them.")
+    w('')
     for n in A['notBuilt']:
         w(f"- `{n['id']}`: {n['why']}")
     w('')
