@@ -329,13 +329,26 @@ export interface SoundSlice {
   events: SoundEvent[];
 }
 
+/** Where a caption hangs in the room (src/ui/placer.ts): its middle, its turn, its size in metres. */
+export interface CaptionPlace {
+  p: Vec3;
+  q: Quat;
+  widthM: number;
+  heightM: number;
+  /** True when the speaker is out of view and the caption sits at the edge of view on his side. */
+  atEdge: boolean;
+  /** The tick it was hung on: it stays there, in the room, until it would leave the view or cover a face or the cards. */
+  sinceTick: number;
+}
 export interface Caption {
   lineId: string;
   speaker: ManName;
-  /** The words showing now (a long line shows in parts). */
+  /** The words showing now (a long line shows in parts). Rows are parted by a line feed. */
   text: string;
   fromTick: number;
   toTick: number;
+  /** Where it hangs (written by the real ui system); null or absent when the view has no free place for it this tick: then it is not drawn. */
+  place?: CaptionPlace | null;
 }
 /** world.ui, owned by src/ui. */
 export interface UiSlice {
@@ -347,6 +360,10 @@ export interface UiSlice {
   watchUp: boolean;
   /** "page" before Sit down, "seated" in the night, "over" after it. */
   screen: "page" | "seated" | "over";
+  /** The tick the help last opened or closed, so the card folds out and in on the game clock. */
+  helpSince: number;
+  /** The press-and-hold item of the help card under a fingertip now and the tick the hold began; null when none. */
+  hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }
 
 /** world.shop, owned by src/shop (Phase 6; empty until then). */
@@ -491,7 +508,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
-    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page" },
+    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
     shop: { cardOpen: false, bought: [] },
   };
 };
