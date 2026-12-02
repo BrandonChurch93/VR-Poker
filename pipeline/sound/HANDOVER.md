@@ -1,5 +1,70 @@
 # Hand-over of the sound's owner
 
+## The fifth owner's hand-over (Dec 2, 2026, 2:22 PM MT): addendum 012's calls; 207 of 275 charged; no new take ships; the watch button plays 14 dB lower
+
+Written by the sound's owner that started at 1:11 PM MT (the fifth; its limit ends 3:11 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: no line below says how a sound or a voice sounds.
+
+### The rules to read first
+
+- THE ONLY PAID CALLS THAT ARE OPEN are those of `kit/addenda/012-his-answer-at-review-stop-2.md`, section 3.2 (the manager's M56): eight calls, each with at most one remake after a failed check or mark and one retry after a failed call, all inside 275 credits. 207 are charged. 68 are left.
+- Of those eight, three things are still unbought, and ALL THREE ARE HELD BY THE LEAD until the manager answers: `cigar.ash` piece 3's one remake (11 planned; the lead, 1:32 PM), `watch.button` piece 2 and piece 3 (6 each, 6 more a remake; the lead, 1:37 PM). Buy none of them without the lead's word.
+- CLOSED, nothing more is ever bought for them under addendum 012 (take and remake both missed): `cigar.ash` pieces 1 and 2, `watch.button` piece 1, `peanut.ashtray` piece 1, the laugh (C6.21). Never a third call for a piece.
+- NOT OPEN: row 10 (the rest of the script), anything else of row 9, `tape.load` and `rocket.launch` (M50 is a plan only), any piece Brandon did not name.
+- The key: only through `pplx credentials run '<handle>' -- <command>`, the handle from the lead's brief. Never printed, never in a file. On 401 or 403 stop and tell the lead.
+- THE SPEECH-TO-TEXT TOOL DOES NOT RUN INSIDE THAT WRAPPER (MEASURED twice). A voice take bought through it comes back kept and NOT measured. Measure it at once outside the wrapper, with no call: `node pipeline/sound/sound.mjs scene --piece peanut --note --measure`.
+
+### Where things stand (MEASURED unless labelled)
+
+- Branch `agent/pipeline-sound`; the tip is in the hand-over message. Everything is pushed. `origin/main` is merged in.
+- The whole test run, alone on the machine, on the tree of `f2bd22b1`, started 2:11:33 PM MT: 1,595 tests passed and 22 skipped of 1,617; 144 files passed and 3 skipped of 147; none failed; exit 0; 615 s (10 min 15 s). MEASURED. This text was added after it; no code changed after it.
+- The ledger: 376 rows, 10,895 of 25,000. Credits to takes not kept: 2,333 in all; all 207 of addendum 012.
+- Addendum 012, 11 calls: `cigar.ash` 55 (pieces 1 and 2 with their remakes, piece 3's first take), `watch.button` 12 (piece 1 and its remake), `peanut.ashtray` 22 (piece 1 and its remake), the laugh 118 (one call of two rows, C6.20 with C6.21, and its remake).
+- No take passed all its marks. NO NEW TAKE OF ADDENDUM 012 SHIPS. By sha256 against the list taken before the first call, after the whole ship command at 2:00 PM: 606 shipped sound files, 304 shipped voice files, 307 sound cuts, 160 voice cuts and `public/audio/manifest.json`: 0 differed. Since then only `watch.button`'s six files, three cuts and its part of the list changed (the level, below). `audio/voice/cuts/C6.21.wav` is 6de8c71f5ba6007c, as before.
+- Every take is kept as a file: `audio/sfx/source/<row>.piece<n>.note.wav` and `.note.remake.wav`; `audio/voice/source/peanut.note.take1.wav` and `.take1.remake.wav` with their `.json`. Each record (`audio/records/cigar.ash.md`, `watch.button.md`, `peanut.ashtray.md`, `talk.peanut.md`) has the take's own peak and loudness before levelling, the kit's checks, the marks.
+- The numbers of each take (the marks are in `tools/lib/audiochecks.mjs`, `NOTE_MARKS`):
+  - `cigar.ash` 1: 49% under 500 Hz, peak 27.3 dB over the mean, 0.810 s. Remake: 40%, 22.9 dB, 0.770 s.
+  - `cigar.ash` 2: 29%, 22.8 dB, 0.920 s. Remake: 73%, 20.6 dB, 0.820 s.
+  - `cigar.ash` 3: 21% (passed), 28.0 dB (missed), 0.860 s.
+  - `watch.button` 1: 13 ms near the peak (passed), cut 0.350 s (missed), 1% low (passed). Remake: 15 ms, 0.300 s (missed), 4%. Cause: two ticks 0.20 to 0.25 s apart; the louder tick alone would pass all three. Whether it is cut so is the manager's word; this owner did not cut it.
+  - `peanut.ashtray` 1: 3 sounds, 0.650 s (both missed). Remake: 2 sounds (missed), 0.460 s (passed). Piece 2 was not touched.
+  - The laugh, C6.21's cut: take 1 3.205 s, longest run 0.49 s (passed), silences up to 0.41 s (missed), length (missed). Remake 2.220 s, run 0.45 s (passed), silences 0.53 and 0.39 s (missed), length (passed). In the remake, the stretch from 1.54 to 2.13 s of the cut (0.590 s: the third sound's start to the word's end by the service's letter times) passes all three marks and holds the word. In take 1 no stretch that passes holds the word. The manager has these numbers; a cut is his word.
+- With the lead for the manager, sent and not yet answered: the two watch takes and the cut of the louder tick; the five cigar takes; both laugh takes sound by sound; the peanut's two takes.
+- Five blind descriptions of the `cigar.ash` takes were read and sent to the lead (STATED by a tool, not a hearing): "A person shushing"; "A computer mouse clicking."; "Paper crumpling."; "A zipper zipping."; "Wind blowing.". They are in this owner's mail and NOT in a record on disk; which take each belongs to is UNKNOWN from here (ask the lead for the mail of about 1:33 PM).
+- The key's handle is in the lead's brief (`sound_buyer_five.brief.txt`); it is not written in this repo.
+
+### What this owner built (all pushed)
+
+- `cb79a678`: job 1, the words of addendum 012 in `sound/sounds.json` and `sound/SOUNDS.md` (three rows, and `bed.radio_static`'s `when`). `b4ad16ae`: `sound/build_sounds.py` brought into line (by the lead's leave; it writes both files the same but for the time it stamps on line 3).
+- `ad30f58e`: the manager's pass marks as code, `marksAsh`, `marksWatch`, `marksPeanut`, `marksLaugh` in `tools/lib/audiochecks.mjs`; `tests/sound.notemarks.test.ts`.
+- `4bbd38aa` and after: the buying road on a note. `pipeline/sound/lib/note.mjs` (the ceiling, the guard, who may be bought, what was charged). `sound.mjs buy --id <row> --piece <n> --note [--remake "<what missed>"]` and `sound.mjs scene --piece peanut --note [--remake "..."]`. Exit 0: the take passed. Exit 3: a check or a mark missed. Any other exit: read the message; nothing was kept as passed. `tests/sound.notebuy.test.ts`.
+- `54fd28a2`, `660eef6e`: `scene --piece peanut --note --measure` (no call).
+- `05731579`: M50 as a plan only: `pipeline/sound/lib/parts.mjs`, `pipeline/sound/parts.mjs`, `tests/sound.parts.test.ts`; and `pipeline/sound/reports/one-hit-only.md` (the mark "one hit only" over 171 cuts: 69 in 40 rows hold more than one sound).
+- `7fa8f45b`: the ship command once; only the records' times changed.
+- `6a5f6219`: THE WATCH BUTTON PLAYS 14 dB LOWER (addendum 012, (2); the lead, 2:07 PM). `ROW_LEVEL` in `pipeline/sound/lib/pieces.mjs` gives the row `watch.button` one fixed loudness, -38.6 dB by the ship step's measure (the -24.6 dB the pieces shipped at, less 14), and a peak no cut passes, -20 dBFS; the piece road of `lib/ship.mjs` reads it. MEASURED after `ship --id watch.button`: the shipped files' loudest decoded samples, opus -6.5, -10.0, -8.1 dB became -20.4, -24.1, -21.9 dB; mp3 -7.1, -10.4, -8.0 dB became -20.8, -24.4, -22.4 dB; by sha256 over 1,395 files only the six files, their three cuts and the list differ; a second ship gave the same bytes. `tests/sound.rowlevel.test.ts`, 6 tests. STATED (read in the code, not rendered): the game (`gainDbOf` in `src/sound/levels.ts`) and `tools/mix.mjs` play a plain sound as loud as its file. It changes what the page plays: the lead takes it into join 32 after telling the manager (M35).
+
+### Not done, in the order a fresh owner should take it
+
+1. Wait for the lead's word on the three held buys and on the manager's cuts. Then, for a held piece: `pplx credentials run '<handle>' -- node pipeline/sound/sound.mjs buy --id watch.button --piece 2 --note` (and `--remake "<the mark that missed>"` once, only after a miss). After each call: `node pipeline/sound/sound.mjs gate`, then commit and push the ledger and the kept file before the next call.
+2. THE SHIP STEP DOES NOT YET SHIP A NOTE TAKE. `keptPieceFile` in `pipeline/sound/lib/ship.mjs` (about line 367) reads `<row>.piece<n>.wav` or `.remake.wav` only. When a note take passes (or the manager orders a cut), make it prefer the passing `<row>.piece<n>.note.wav` or `.note.remake.wav`; `take_file` in the list then reads that name (the tools' owner was told so at 1:38 PM). For `peanut.ashtray`: hold piece 2's shipped level fixed, bring the new piece 1 to it, and prove piece 2 by sha256 (the lead, 1:15 PM).
+3. The watch button's level is DONE (above, `6a5f6219`). When a new piece of `watch.button` ships, read its shipped peak and send it to the lead: the row's rule brings it to the same loudness as the present three and holds its cut's peak at or under -20 dBFS. The lead took the rule as built at 2:14 PM: loudness stays the measure, with the -20 dBFS ceiling on the row; no change to one peak.
+4. A cut by the manager's word (the louder tick of `watch.button` piece 1; a stretch of the laugh's remake) needs new code: nothing here cuts inside a take. Ask the lead for the exact words first.
+5. M50: BUILD NOTHING MORE until the manager's word comes through the lead (the lead, 2:07 PM; the two findings below are with the manager). When the lead says its calls are open: build the buying road for a part (`buy --id tape.load --part 1`, through `noteGuard`-like rules: one take a part, one remake), the trim of each part at head and tail, the blind description of each part; set `M50_OPEN` to true only then. Two open points for the manager from the dry run: the kit's length check (within 10% of the row's 3 s) fails a joined file of short parts (1.23 s and 2.34 s on made-up parts), while M50 asks "no longer than 3 s"; a crossfade of 30 ms into the pop fades the pop's first 30 ms.
+6. Row 10: nothing is bought. The count sent at 1:52 PM: 526 lines and 47 wordless sounds, 29,438 characters as sent (29,250 without the 4 filler characters after each wordless sound), 416 calls and 13,158 credits by the code's rule of who is voiced alone, at 0.43995 credits a character. `makePlan` has no units for row 10; `/tmp/row10.mjs` was a work file and is gone with the machine: the rule is in `pipeline/sound/lib/lines.mjs` and the prices in `lib/ledger.mjs` (`measuredPrice`) and `lib/plan.mjs` (`callCost`).
+
+### Every command, with its time (MEASURED on this machine)
+
+| Command | What it does | Time |
+| --- | --- | --- |
+| `npx tsc --noEmit` | types | about 3 s |
+| `npx vitest run tests/sound tests/audiochecks.test.ts tests/livesound.levels.test.ts tests/tools.sampler.test.ts` | this owner's tests: 434 of 434 in 33 files | about 27 s |
+| `npx vitest run` | the whole run; run it alone | 10 min 15 s |
+| `node pipeline/sound/sound.mjs plan` / `check` / `gate` | the plan; the ledger and list checked; the gate's record written again (a test holds it: run `gate` after every ledger change) | seconds |
+| `node pipeline/sound/sound.mjs buy --id <row> --piece <n> --note` (through the wrapper) | one paid call on Brandon's note, checked and marked | about 10 s |
+| `node pipeline/sound/sound.mjs scene --piece peanut --note --measure` | measures a kept voice take of the note, no call | about 25 s |
+| `node pipeline/sound/sound.mjs ship` | every row cut, levelled, encoded and read back; no cost | 5 min 36 s |
+| `node pipeline/sound/sound.mjs ship --id watch.button` | one row again from the takes on disk; no cost | 2 s |
+| `node pipeline/sound/parts.mjs plan` / `dry` | M50's six calls in the plan; the join on made-up parts; no call | seconds |
+
 ## The fourth owner's hand-over (Dec 2, 2026, 10:59 AM MT): the buy menu's sounds are bought; no paid call is allowed now
 
 Written by the sound's owner that started at 9:36 AM MT (the fourth; its limit ends 11:36 AM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds. Listening is UNKNOWN for every file.
