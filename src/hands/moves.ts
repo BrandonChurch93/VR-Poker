@@ -82,7 +82,13 @@ export const movesSystem = (port: TablePort): System => ({
         const hand = world.hands[side];
         if (hand.holds !== null) return false;
         const at = toRoom(hand.wrist, pinchPointLocal(side));
-        return cards.some((c) => c.inFan && c.heldBy !== null && c.heldBy !== side && dist(at, port.shape(world, c.id)?.p ?? [0, -9, 0]) <= T.fanReachM);
+        const v = more[side].v;
+        return cards.some((c) => {
+          if (!c.inFan || c.heldBy === null || c.heldBy === side) return false;
+          const to = sub(port.shape(world, c.id)?.p ?? [0, -9, 0], at);
+          // at the fan, or on its way back to it for another card
+          return dist(to, [0, 0, 0]) <= T.fanReachM || dot(v, norm(to)) >= T.fanApproachMetresPerSecond;
+        });
       });
       const busy = atFan || cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
       r.toldCards = r.toldCards.filter((id) => there.some((c) => c.id === id));

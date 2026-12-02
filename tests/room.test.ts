@@ -4,7 +4,7 @@ import soundList from "../sound/sounds.json";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { ticksPerFrame } from "../src/core/tick";
-import { emptyWorld, stillInputs, type Ctx, type Inputs, type Thing, type Vec3, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type Inputs, type System, type Thing, type Vec3, type World } from "../src/core/world";
 import {
   CHAIN_THING,
   PRESS,
@@ -23,6 +23,7 @@ import {
   radioPlaceInPiece,
   soundPlace,
   system,
+  systemAlone,
   ticksOf,
   timing,
 } from "../src/scenes/room";
@@ -36,10 +37,12 @@ interface Night {
   /** Steps the room `ticks` times. `change` may edit the inputs of a tick, or the world's hands and things, before the room steps. */
   step(ticks?: number, change?: (inputs: Inputs, world: World, tick: number) => void): void;
 }
-const night = (seed: number = config.seed): Night => {
+// The nights of this file run the room that writes every row itself (`systemAlone`), so that the fan's tick and the radio's
+// pieces can be read in the log. The last block holds the room that is registered beside the sound system (`system`).
+const night = (seed: number = config.seed, room: System = systemAlone): Night => {
   const world = emptyWorld(config, seed);
   const ctx: Ctx = { config, random: createRandom(seed), clock };
-  system.init(world, ctx);
+  room.init(world, ctx);
   return {
     world,
     ctx,
@@ -48,7 +51,7 @@ const night = (seed: number = config.seed): Night => {
         const tick = world.tick;
         const inputs = stillInputs(tick, config);
         change?.(inputs, world, tick);
-        system.step(world, inputs, tick, ctx);
+        room.step(world, inputs, tick, ctx);
         world.tick = tick + 1;
       }
     },
@@ -397,7 +400,9 @@ describe("the radio", () => {
     const q = n.world.room.radioQueue;
     expect(r.pieceId).toBe(q.order[0]);
     n.step(500);
-    expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBe(q.offsetTicks + n.world.tick - r.since);
+    // The first piece began before the night did: `since` lies that far before tick 0.
+    expect(r.since).toBe(-q.offsetTicks);
+    expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBe(q.offsetTicks + n.world.tick);
     n.step(q.endsAt - n.world.tick + 1);
     expect(n.world.room.radio.pieceId).toBeNull();
     expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBeNull();
@@ -428,8 +433,8 @@ describe("the room is the same for the same seed", () => {
       world.things.list = [thing([at[0] + 0.1, 1, at[2] + 0.6 - (tick - 1200) * 0.05], [0.2, 0, -3])];
     } else world.things.list = [];
   };
-  const run = (seed: number, ticks: number, group = 1) => {
-    const n = night(seed);
+  const run = (seed: number, ticks: number, group = 1, room: System = systemAlone) => {
+    const n = night(seed, room);
     const states: string[] = [JSON.stringify(n.world.room)];
     for (let t = 0; t < ticks; t += group) {
       n.step(group, script);
@@ -454,5 +459,73 @@ describe("the room is the same for the same seed", () => {
   });
   it("and differs for another seed", () => {
     expect(run(config.seed, 600).states[600]).not.toBe(run(config.seed + 1, 600).states[600]);
+  });
+  it("is the same room, tick for tick, whether it writes every sound row or leaves three kinds to the sound system", () => {
+    const alone = run(config.seed, 9000);
+    const beside = run(config.seed, 9000, 1, system);
+    for (let i = 0; i < alone.states.length; i++) if (alone.states[i] !== beside.states[i]) throw new Error(`the two rooms differ at tick ${i}`);
+  });
+});
+
+describe("the room beside the sound system (`system`)", () => {
+  // src/sound/system.ts writes what follows from world.room alone: fan.tick from fan.angle, the level of bed.neon from lamp.on,
+  // the radio's piece from radio.pieceId and radio.since. The room then writes only what it alone sees happen.
+  const pulled = () => {
+    const n = night(config.seed, system);
+    n.step(9000, (inputs, _world, tick) => {
+      if (tick === 300 || tick === 900) inputs.presses.push(PRESS.chain);
+      if (tick === 1500) inputs.presses.push(PRESS.knock);
+    });
+    return n;
+  };
+  it("writes no fan tick, no level of the neon's hum and no radio row: one writer each", () => {
+    const n = pulled();
+    expect(n.world.room.fan.turns).toBe(Math.floor(9000 / fanTurnTicks(hz)));
+    expect(n.world.room.lamp.pulls).toBe(2);
+    expect(sounds(n.world, SOUND.fanTick)).toEqual([]);
+    expect(sounds(n.world, SOUND.neonBed)).toEqual([]);
+    expect(n.world.sound.events.filter((e) => e.kind === "music")).toEqual([]);
+    // What only the room sees is still there.
+    expect(sounds(n.world, SOUND.lampChain).length).toBe(2);
+    expect(sounds(n.world, SOUND.lampSwing).length).toBeGreaterThan(0);
+  });
+  it("gives a reader of the fan's angle one turn every fanTurnTicks, none missed and none twice", () => {
+    // The reading src/sound/system.ts makes (stepFan): a turn has ended when the count of whole turns, read half a step on,
+    // moved on between the angle one step back and the angle now.
+    const n = night(config.seed, system);
+    const full = Math.PI * 2;
+    const at: number[] = [];
+    for (let t = 0; t < 2000; t++) {
+      n.step(1);
+      const f = n.world.room.fan;
+      const stepAngle = f.speed / hz;
+      const turnsAt = (angle: number) => Math.floor((angle + stepAngle / 2) / full);
+      if (turnsAt(f.angle) !== turnsAt(f.angle - stepAngle)) at.push(t);
+    }
+    expect(at.length).toBe(n.world.room.fan.turns);
+    expect(at.length).toBe(Math.floor(2000 / fanTurnTicks(hz)));
+    for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBe(fanTurnTicks(hz));
+  });
+  it("gives a reader of the radio's state the pieces the log of the room alone holds, each with its place in the piece", () => {
+    const ticks = 60000;
+    const alone = night(config.seed);
+    alone.step(ticks);
+    const plays = alone.world.sound.events.filter((e) => e.kind === "music" && e.action === "play");
+    const stops = alone.world.sound.events.filter((e) => e.kind === "music" && e.action === "stop");
+    expect(plays.length).toBeGreaterThan(2);
+    const n = night(config.seed, system);
+    const seen: { tick: number; id: string; offsetTicks: number }[] = [];
+    const ended: number[] = [];
+    let was: string | null = null;
+    for (let t = 0; t < ticks; t++) {
+      n.step(1);
+      const r = n.world.room.radio;
+      // The sound system steps after the room in the same tick: `t` is that tick.
+      if (r.pieceId !== null && r.pieceId !== was) seen.push({ tick: t, id: r.pieceId, offsetTicks: Math.max(0, t - r.since) });
+      if (r.pieceId === null && was !== null) ended.push(t);
+      was = r.pieceId;
+    }
+    expect(seen).toEqual(plays.map((e) => ({ tick: e.tick, id: e.id, offsetTicks: e.offsetTicks })));
+    expect(ended).toEqual(stops.map((e) => e.tick));
   });
 });

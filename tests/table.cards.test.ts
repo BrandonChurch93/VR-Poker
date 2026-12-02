@@ -9,7 +9,7 @@ import {
   FAN_ID, HAND, LINE, PATH, ROWS, SEAT_NAMES, TABLE, bringBackStrays, cardIdOf, cardOfThing, cardsAt, cardsOf, dealCard, dealHands, deckCards, discard, eyesOf, faceOf,
   fanShownTo, gatherCards, handOf, hold, holdPointOf, holdPoseOf, insideASolid, halfOf, isPastLineOf, isPastTheLine, layFanDown, lineNumbers, liquidOf, makeDeck, moneyOf,
   mostFillAt, pastTheLine, pathEnd, pickUpRow, placeOf, potOf, pushToPot, qAxis, radiusOf, release, rowPlace, spotOf, stacksWorth, stepFreeThings, stepPaths, system,
-  thingById, tiltOf, tipOver, undersideOf, lineFromPlayersEdgeM, VIEW_FROM_ABOVE,
+  thingById, tiltOf, tipOver, undersideOf, lineFromPlayersEdgeM, PLACES, REACH_LINE, SEATS, VIEW_FROM_ABOVE, VIEW_FROM_SEAT,
 } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -386,6 +386,13 @@ describe("money", () => {
     expect(VIEW_FROM_ABOVE.from[2]).toBe(0);
     expect(VIEW_FROM_ABOVE.from[1]).toBeGreaterThan(TABLE.feltY + 1);
     expect(VIEW_FROM_ABOVE.up).toEqual([0, 0, -1]);
+    // The names kit/07-QUALITY-BAR.md gives the table's views.
+    expect([VIEW_FROM_ABOVE.name, VIEW_FROM_SEAT.name]).toEqual(["table.top", "table.player"]);
+    expect(VIEW_FROM_SEAT.from).toEqual(eyesOf("You"));
+    // From above the whole of T's square is in the picture: half of it at the felt's height.
+    const half = (VIEW_FROM_ABOVE.from[1] - TABLE.feltY) * Math.tan((VIEW_FROM_ABOVE.fieldOfViewDegrees * Math.PI) / 360);
+    const farthest = Math.max(...REACH_LINE.flat().map(Math.abs), ...Object.values(PLACES).flatMap((place) => place.at.map(Math.abs)), ...SEAT_NAMES.flatMap((s) => SEATS[s].at.map(Math.abs)));
+    expect(half).toBeGreaterThan(farthest);
   });
 });
 

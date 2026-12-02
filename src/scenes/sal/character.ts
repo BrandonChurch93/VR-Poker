@@ -1,5 +1,6 @@
 // Big Sal's stand-in (kit/02-SUBJECT.md): the boss and the dealer. Short, heavy, takes up room: big
 // hands, big gestures. His own things: the cigar, the deck. His tell: he puffs faster when he is bluffing.
+import { SAL_FLAGS } from "./parts";
 import type { Character } from "./puppet/character";
 
 export const SAL: Character = {
@@ -17,6 +18,7 @@ export const SAL: Character = {
     { action: "square the deck", weight: 2 },
     { action: "lean back", weight: 1 },
   ],
+  flags: SAL_FLAGS,
   watchesPlayer: 0.5,
   colours: { trunk: 0x6d5a78, head: 0xd9a58c, arms: 0x5c4b66, mark: 0x2a1c12 },
 };

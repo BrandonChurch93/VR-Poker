@@ -416,15 +416,30 @@ export const lineNumbers = (): { lineFromPlayersEdgeM: number; moneyToLineM: num
 };
 
 /**
- * THE VIEW FROM ABOVE, as plain numbers (the views of a still live in the scene the lead owns): the camera
- * straight over the table's centre looking down, the player's edge at the bottom of the picture as in T.
- * At this height and field of view the whole of T's square (2.85 m) is in a square picture.
+ * THE TWO VIEWS OF THE TABLE THAT SHOW THE LINE, as plain numbers in room space (the views of a still live in
+ * the scene the lead owns; kit/07-QUALITY-BAR.md names them `table.top` and `table.player`).
+ *
+ * table.top: the camera straight over the table's centre looking down, the player's edge at the bottom of
+ * the picture as in T. At this height and field of view the whole of T's square (2.85 m) is in a square picture.
  */
+const ABOVE_M = 3.2;
 export const VIEW_FROM_ABOVE = {
-  name: "table.above",
-  from: [0, seat.tableHeightM + 3.2, 0] as [number, number, number],
+  name: "table.top",
+  from: [0, seat.tableHeightM + ABOVE_M, 0] as [number, number, number],
   aim: [0, seat.tableHeightM, 0] as [number, number, number],
   /** Looking straight down, "up" in the picture is away from the player. */
   up: [0, 0, -1] as [number, number, number],
   fieldOfViewDegrees: 48,
+  /** Nothing nearer the camera than this is drawn: it cuts the ceiling, the lamp and the smoke (all higher than 0.7 m over the felt) out of the picture. */
+  near: ABOVE_M - 0.7,
+} as const;
+
+/** table.player: the player's eyes (seat.eyeHeightM, over his chair) looking down at his cards, his money, his glass and the line. */
+export const VIEW_FROM_SEAT = {
+  name: "table.player",
+  from: [0, seat.eyeHeightM, SEATS.You.at[1]] as [number, number, number],
+  aim: [0, seat.tableHeightM, (LINE.radius + seat.tableDiameterM / 2) / 2] as [number, number, number],
+  up: [0, 1, 0] as [number, number, number],
+  fieldOfViewDegrees: config.formats.seatFovDegrees,
+  near: 0.05,
 } as const;

@@ -5,7 +5,7 @@ import { config as showcase, type ShowcaseConfig } from "../core/config";
 import { createEngine, type Engine } from "../core/engine";
 import type { HandSide, InputSource, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { gameSystem } from "../game/system";
+import { gameSystem, type GameSetup } from "../game/system";
 import { fakeTable, type FakeTable } from "./fake-table";
 import { depthInThing, gripBody, gripFor } from "./grips";
 import { dist } from "./math";
@@ -21,10 +21,10 @@ export interface Bench {
   /** Steps one tick and returns the world. */
   tick(): World;
 }
-export const handsBench = (o: { seed: number; game?: boolean; source?: InputSource; config?: ShowcaseConfig }): Bench => {
+export const handsBench = (o: { seed: number; game?: boolean | GameSetup; source?: InputSource; config?: ShowcaseConfig }): Bench => {
   const config = o.config ?? showcase;
   const table = fakeTable(config);
-  const systems = [handsSystem(table.port), table.system, movesSystem(table.port), ...(o.game ? [gameSystem()] : [])];
+  const systems = [handsSystem(table.port), table.system, movesSystem(table.port), ...(o.game ? [gameSystem(o.game === true ? {} : o.game)] : [])];
   const engine = createEngine({ seed: o.seed, config, systems, source: o.source });
   return { engine, world: engine.world, table, config, tick: () => engine.step(1) };
 };

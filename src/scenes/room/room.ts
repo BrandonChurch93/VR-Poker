@@ -27,6 +27,15 @@ export const SOUND = {
 } as const;
 /** The key of the radio's music in the sound log: one piece plays at a time under it. */
 export const RADIO_KEY = "radio";
+/**
+ * Which rows of the sound log the room writes.
+ * "seen": only what the room alone sees happen: the chain's click, the lamp's swing, the beads, the neon's stutter. The sound
+ * system (src/sound/system.ts) writes what follows from world.room alone: the beds, the fan's tick from fan.angle, the neon's
+ * hum from lamp.on, the radio's piece from radio.pieceId and radio.since.
+ * "all": those three kinds too (fan.tick, the `set` of bed.neon, the radio's play and stop), for a build with no sound system.
+ * Never register both writers: each turn would tick twice.
+ */
+export type RoomRows = "seen" | "all";
 /** The named source of the radio (CONTRACT.md, E). */
 export const RADIO_SOURCE = "radio";
 /** What a hand holds when the hands system says it holds the lamp's pull chain (config.hands.coreGrips, "lamp chain"). */
@@ -149,7 +158,7 @@ export const soundPlace = (id: string, room?: Pick<RoomSlice, "lamp">): Vec3 | n
 export const bedGain = (id: string, room: Pick<RoomSlice, "lamp">): number => (id === SOUND.neonBed ? 0.6 + 0.4 * (1 - room.lamp.level) : 1);
 
 /** How far the radio is into its piece's file at a tick, in ticks; null in the gap of static. */
-export const radioPlaceInPiece = (room: Pick<RoomSlice, "radio" | "radioQueue">, tick: number): number | null => (room.radio.pieceId === null ? null : room.radioQueue.offsetTicks + (tick - room.radio.since));
+export const radioPlaceInPiece = (room: Pick<RoomSlice, "radio">, tick: number): number | null => (room.radio.pieceId === null ? null : tick - room.radio.since);
 
 // ---- the night begins ----
 const shuffled = (ids: readonly string[], pick: (n: number) => number, notFirst: string | null): string[] => {
@@ -191,7 +200,7 @@ const distance = (a: Readonly<Vec3>, b: Readonly<Vec3>) => Math.hypot(a[0] - b[0
 const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
 const pickTake = (ctx: Ctx, stream: string, id: string) => (takesOf(id) > 1 ? ctx.random.stream(stream).int(takesOf(id)) : 0);
 
-const stepFan = (world: World, ctx: Ctx) => {
+const stepFan = (world: World, ctx: Ctx, rows: RoomRows) => {
   const f = world.room.fan;
   if (!f.on) return;
   const turnTicks = fanTurnTicks(ctx.clock.tickHz);
@@ -200,13 +209,13 @@ const stepFan = (world: World, ctx: Ctx) => {
     f.phase = 0;
     f.turns += 1;
     // Once on every turn, as the blade that wobbles comes round (sound/sounds.json, fan.tick).
-    addSound(world, { id: SOUND.fanTick, at: [...fanAt] as Vec3, take: pickTake(ctx, "room.fan", SOUND.fanTick), gain: 1 });
+    if (rows === "all") addSound(world, { id: SOUND.fanTick, at: [...fanAt] as Vec3, take: pickTake(ctx, "room.fan", SOUND.fanTick), gain: 1 });
   }
   f.angle = (turn * f.phase) / turnTicks;
 };
 
 /** One pull of the chain: the lamp is asked to go out, or to come on. The light follows over the ticks after. */
-const pullChain = (world: World, tick: number, ctx: Ctx) => {
+const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   const l = world.room.lamp;
   l.on = !l.on;
   l.pulls += 1;
@@ -214,6 +223,7 @@ const pullChain = (world: World, tick: number, ctx: Ctx) => {
   const hz = ctx.clock.tickHz;
   addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
   // The neon's hum comes up as the lamp goes out, and back down as it comes on, over the same ticks as the light.
+  if (rows !== "all") return;
   addSound(world, {
     action: "set",
     id: SOUND.neonBed,
@@ -233,7 +243,7 @@ const chainLetGo = (world: World, ctx: Ctx) => {
   addSound(world, { id: SOUND.lampSwing, at: lampPlaces(world.room).handle, gain: 0.6 });
 };
 
-const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx) => {
+const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows) => {
   const room = world.room;
   const l = room.lamp;
   const hz = ctx.clock.tickHz;
@@ -260,12 +270,12 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx) => {
       l.chainPull = clamp(l.chainGrabY - h.wrist.p[1], 0, T.maxPullM);
       if (l.chainArmed && l.chainPull >= T.pullM) {
         l.chainArmed = false;
-        pullChain(world, tick, ctx);
+        pullChain(world, tick, ctx, rows);
       } else if (!l.chainArmed && l.chainPull <= T.rearmM) l.chainArmed = true;
     }
   }
   if (presses.includes(PRESS.chain)) {
-    pullChain(world, tick, ctx);
+    pullChain(world, tick, ctx, rows);
     l.swingSpeed += T.pullKick;
     addSound(world, { id: SOUND.lampSwing, at: lampPlaces(room).handle, gain: 0.6 });
   }
@@ -390,7 +400,7 @@ const stepNeon = (world: World, tick: number, ctx: Ctx) => {
   n.level = !n.on ? 0 : tick + 1 < n.flickerUntil && neonStutter(world.seed, n.flickerFrom, tick + 1, hz) ? 1 - T.depth * l.level : 1;
 };
 
-const stepRadio = (world: World, tick: number, ctx: Ctx) => {
+const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   const r = world.room.radio;
   const q = world.room.radioQueue;
   const hz = ctx.clock.tickHz;
@@ -398,7 +408,7 @@ const stepRadio = (world: World, tick: number, ctx: Ctx) => {
   if (ids.length === 0) return;
   if (r.pieceId !== null && tick >= q.endsAt) {
     // The piece is over: a short gap of static (bed.radio_static plays on under it), then the next.
-    addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
+    if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
     q.nextAt = tick + ticksOf(span(ctx, "room.radio", timing.radio.gapSeconds), hz);
     r.pieceId = null;
   }
@@ -410,18 +420,20 @@ const stepRadio = (world: World, tick: number, ctx: Ctx) => {
       q.index = 0;
     }
     r.pieceId = q.order[q.index];
-    r.since = tick;
+    // `since` is the tick the piece's first sample sounded, or would have: the first piece of the night began before the
+    // player sat down, so its `since` lies before tick 0 and `tick - since` is the place in the piece for any reader.
+    r.since = tick - q.offsetTicks;
     q.endsAt = tick + Math.max(1, pieceTicks(ctx, r.pieceId) - q.offsetTicks);
-    addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, gain: 1, offsetTicks: q.offsetTicks });
+    if (rows === "all") addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, gain: 1, offsetTicks: q.offsetTicks });
   }
 };
 
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */
-export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
-  stepFan(world, ctx);
-  stepLamp(world, inputs, tick, ctx);
+export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows = "seen"): void => {
+  stepFan(world, ctx, rows);
+  stepLamp(world, inputs, tick, ctx, rows);
   stepBeads(world, inputs, tick, ctx);
   stepNeon(world, tick, ctx);
-  stepRadio(world, tick, ctx);
+  stepRadio(world, tick, ctx, rows);
   world.room.handsWas = { left: [...world.hands.left.wrist.p] as Vec3, right: [...world.hands.right.wrist.p] as Vec3 };
 };

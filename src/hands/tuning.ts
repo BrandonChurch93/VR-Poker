@@ -24,6 +24,8 @@ export const handsTuning = {
   watchTouchM: 0.022,
   /** A free hand this near a card of the held fan is still choosing cards: the draw is not counted yet. */
   fanReachM: 0.2,
+  /** And so is a free hand that is coming toward the held fan at least this fast, metres a second. */
+  fanApproachMetresPerSecond: 0.15,
   /** kit/02-SUBJECT.md, Help: "two things to press and hold for a second". */
   watchHoldSeconds: 1,
   /** The fan faces a man when its faces point at his eyes this squarely (cosine). */
