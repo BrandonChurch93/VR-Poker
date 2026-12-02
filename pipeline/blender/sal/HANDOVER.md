@@ -1,5 +1,7 @@
 # Sal's body: hand-over
 
+SECTION S6 (sal_body_six, Dec 2, 2026, 3:45 PM MT) IS THE NEWEST AND STANDS FIRST, before section A.
+
 Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:49 PM MT, on the file
 sal_body_four wrote at 12:07 PM MT (and sal_body_three before it, 9:37 AM MT). Labels: MEASURED (I ran it and read the
 number), STATED (a file or a person says so), UNKNOWN, SEEN (on a picture, with no judgement). Nothing here says a
@@ -7,6 +9,147 @@ body or a pose is good or finished. The numbers are in `RESULTS.md` (written by 
 last build); this file says what is next. SECTION A IS TODAY'S AND COMES FIRST. Section 0 is the fourth builder's and
 sections 1 to 8 the third builder's, kept where they still hold; where section A says a thing changed, section A
 holds. In sections 0 to 8 "today" is their writer's hour, and every count of "126" or "129" performances is 133 now.
+
+## S6. Today, by sal_body_six (the sixth builder), Dec 2, 2026, 2:18 PM MT on. THE NEWEST SECTION: read it first
+
+Written 3:45 PM MT. Where this section and a later one differ, this one holds. Labels as above: MEASURED, STATED,
+UNKNOWN, SEEN (looked at, not judged). Nothing here says a body, a pose or a picture is good or finished.
+
+Commits of mine on `agent/blender-sal`, oldest first: 37794f8c (the head larger by 1.18), ad2bc7af (merge of main
+fd119af6), d0eed555 (the laugh's number, laugh 1, `shares.py` by one rule, `rule_sheet.py`), 8f5a3509 (merge of main
+9012fed4), 3cb414af (the other four laughing rows, the sink of the pat on his head), and the commit that holds this file.
+
+### S6.0 What the files are now (MEASURED on my machine, quick build of 3:31 PM MT)
+
+- sha256 film `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60`; rough `cfd8418e37d6866e09a218b6607bd27c6e4d02728e9ba8893269b67d5dd17016`. Film built twice: the same.
+- 133 rows. Every count 0: layer points, table points, through points, reach short, wrist moved, hand in trunk,
+  lower sleeve in trunk, thigh, hand in head, cloth in head. `touchTried` 6 of 6. `handInHeadTried` 3 of 3 (it was 2
+  of 2 this morning: I added the third known case, a point in the open air 20 mm under the chin).
+- Head: node `sal_head_mount` at [0, -0.125, 1.302], scale 1.18 in both files (`body.json` `headMount.scale`). Eyes
+  1.3020 m. Crown 1.4259 m (before 1.4070). He stands 1.5129 m (before 1.494), 0.8405 of Vince; the config says 0.83
+  with tolerance 0.03. STATED by the lead, 3:25 PM: inside the tolerance, nothing to change, it goes to the manager.
+- Own test `tests/blender.sal.test.ts`: 13 of 13 pass. `npx tsc --noEmit`: 0 errors.
+
+### S6.1 Done today, in the brief's order
+
+1. THE HEAD LARGER BY 1.18 (B258, B262). One number, `body.json` `headMount.scale`, written as the node's scale. The
+   head's files keep their bytes. With the number alone and nothing else changed, MEASURED: 146 shirt points in the
+   head (deepest 23.0 mm), 46 tie points (7.0 mm), 9 jacket points (0.5 mm), 6 rows with a hand in the head (deepest
+   18.5 mm). Now 0 of each. What changed for it: `shirt.collarClearFrontM` 0.014, `shirt.facing` (a facing between
+   the two collars), `tie.knotFromZ` 1.155 (the knot follows the collar down), `jacket.collar.topLiftM` 0.006, the
+   shirt front's top edge at least 4 mm under the band's rim; in `actions.py` the cigar's places are divided by the
+   scale once, and the pose key `offHead` is in units of the head's half width (four poses use it).
+   At rest (lean back 2, step 14), my reader `head_clear.py`: chin to shirt 10.1 mm, to tie 26.0, to jacket 14.6;
+   jowls to shirt 13.4, to jacket 13.3; the back of the head to shirt 13.4, to jacket 5.2; 0 head points behind a
+   cloth face. The collar's rim to the skin behind the neck 10.9, 14.3, 16.7 mm (old head 10.4, 13.5, 15.7).
+   The hands at the head: the glass hand 37.9 mm from the head at glass up, 29.4 at the tilt, 29.2 at the toss; the
+   cigar hand of idle 2 57.7 mm at steps 5 and 49.
+2. `shares.py`: ONE rule by code on both pictures (the copy of P1 and my still), printed to
+   `out/work/sal/shares.txt`. P1 px / built px, and the share of the standing height: head with ears 256 / 130,
+   0.1702 / 0.1715; without ears 220 / 110, 0.1463 / 0.1451; over the ears 234 / 114, 0.1556 / 0.1504; crown to chin
+   295 / 139, 0.1961 / 0.1834; shoulder corners 540 / 282, 0.3590 / 0.3720. Head with ears over the corners: P1
+   0.4741, built 0.4610 (the old head by the same code 0.3929). The code's P1 numbers stand 1 to 8 px off the
+   hand-ruled ones of A.6.1 (255, 220, 233, 292, 532). The chin's rule is per picture: `fold` for P1, `narrowest` for
+   the still. No test reads `shares.py`: it is a printed table. `rule_sheet.py` draws the rule's lines on both
+   pictures (`sheets/sal-rule`) and the close pair with the collar and the knot (`sheets/sal-pair-close`).
+3. THE LAUGH (the lead, 3:04 PM and 3:25 PM). `body.json` `laughBeat`: at beat 1 the bones `shoulder_L` and
+   `shoulder_R` each turn 9 degrees about their own X axis, share 1.0 each; 27.1 mm up at the shoulder's joint (the
+   bone is 0.1732 m). A STARTING NUMBER, STATED. All five laughing rows now hold their posture with no shoulder pulse
+   of their own: laugh 1 (`e5ea523587b9`), laugh 2 (`164629c9e943`), laugh 3 (`0c9a8702a041`), act D2.10 (`9554fdc0b647`), act D2.38 (`772be75ec39a`); the
+   names in brackets are the new `moveSha`. Held steps and seconds did not change. The slap keeps its shoulder lift
+   (it is the arm's; the lead agreed). MEASURED on a trial with 9 degrees more on every pose of the five rows: every
+   count 0 on all 133 rows; the upper sleeve stands 34.5, 35.8, 28.2, 35.2, 24.2 mm in the trunk's side (a number,
+   not a count). THE LEAD HOLDS THESE ROWS AT THE JOIN until the scene's shoulder beat is built (the scene's next
+   owner; `man.ts`, `drawAt`, step 5). The scene has no bound for one tick at the shoulder (its owner, 3:22 PM).
+4. THE PAT ON HIS HEAD, `sal.answer.hands.head.sal` (A.4 point 8, A.5 point 5). A new pose key `slump` (degrees) and
+   the rule `rules.slumpShares` in `actions.json`: for one degree of slump each of the two low joints of the spine
+   turns half a degree BACK and the chest folds 1.7 degrees FORWARD. `ans_head_sink` is now home's lean of 10 with
+   `slump` 10 and `shrug` 12. MEASURED, the head's mount against step 0, mm down / mm forward, at each step to the
+   held sink: step 1: 0.0 / 0.0; step 2: 17.1 / 0.8; step 3: 26.9 / 0.6; step 4 (held): 24.4 / 0.7; step 5: 24.4 / 0.7. It was 17.4 mm HIGHER and 49.4 mm further back before. Step 1 stands where step 0 does (`rules.leadSteps`:
+   every row begins with that many steps at home). The ease runs past the pose and comes back 2.5 mm from step 3 to
+   step 4 (`rules.overshootShare`). NOT DONE, one build: a fourth number 0 in the row's first beat
+   (`["ans_head_sink", 1, 2, 0]`) takes that return out; then the mount never comes up before he draws back.
+   After the sink he draws back as before. The record holds it: key `mountDownForwardMm` in that row. A slump of 14
+   was tried: 20 shirt points come through the waistcoat at the fold (deepest 21.8 mm), so 10 stands. The neck does
+   not shorten: the neck and head have no key of mine (the face player owns the head's own duck).
+
+### S6.2 NOT done. The next builder's list, in order
+
+1. A.4 in its order: A2, A7 (shuffle 1's right wrist), A9, B. None of them touched today.
+2. A.5's other BODY points (the money's hand, call the ante 1's pat that does not reach the felt, and the rest).
+3. Strips of the six rows changed after 3:14 PM (five laughing rows, the pat on his head) were made and sent to the lead at 3:32 PM (strips 11 to 16 of `out/t/hb3`, not tracked); no reviewer has
+   seen them and I did not judge them. The strips of the 13 rows of the head are 1 to 10 of `out/t/hb2`, sent 3:14 PM.
+4. SEEN, not judged, on `out/work/sal/sheets/sal-pair-close.png`: at each side of the neck under the jowls a small
+   curled cream edge, and a dark gap between the skin and the collar's leaf; the neck's skin in shade between the
+   jowl and the jacket's collar. STATED by the lead: it goes to a fresh reviewer with the pair, not mended blind.
+5. The fold of the trunk at a slump over 10 (the shirt through the waistcoat at z 0.883 m before the belly).
+6. His reach: nothing (B108).
+
+### S6.3 Where each row's seconds stand (the lead asked, for the engine's owner)
+
+In `out/work/sal/record.seated.film.json`, `actions.performances[]`: `steps` (count), `seconds` (= steps / 15; the
+key `stepHz (config clock.puppetStepHz)` is 15), `held` (the steps at which a pose is held) and `heldNames`. The
+same lengths are the animations of both built files, by name. `actions.json` gives each row as `beats`: [pose, steps
+on the way to it, steps it is held, and an optional share the ease runs past it]; `rules.leadSteps` steps at home come first. The four rows the scene's owner named, MEASURED in the record:
+- "deal" 71 of 73: `sal.action.deal.2`, 73 steps, 4.867 s, last held steps 53, 58, 65.
+- "lean back" 21 of 42: `sal.action.lean-back.1`, 42 steps, 2.8 s, held 5, 17, 34.
+- "push the pot" 33 of 37: `sal.action.push-the-pot.1`, 37 steps, 2.467 s, last held 16, 24, 29.
+- "call the ante" 5 of 33: `sal.action.call-the-ante.1`, 33 steps, 2.2 s, last held 11, 14, 25.
+My files hold the whole of each row. I changed no row's length today.
+
+### S6.4 Other owners
+
+- The scene (`/root/sal_scene_three`): it built ad2bc7af with the same sha256 as mine. Its check "the cigar's tip
+  moves under 2 mm at each take" read 2.13 mm on the larger head; the lead ruled the mend the scene's (its 6e11de5e).
+  It adds no number of its own to the head's node.
+- The faces (`/root/faces_owner_four`): `src/faces/body.ts` not changed. `face.breath.beat` (0 to 1, up in 0.05 s,
+  down in 0.117 s) drives the shoulders' beat.
+- The head's builder: trial heads on `agent/blender-look` (1470e734, dd4bb3cb, 733d4ec4), not joined, not chased.
+  The head's size, place and the neck's cut are STATED the same.
+- Main's two failing tests are STATED not mine by the lead: `tests/pipeline-faces.test.ts` (the mood row) and
+  `tests/sound.notebuy.test.ts` (the laugh's string).
+
+### S6.5 The whole run, once, alone
+
+`npx vitest run`, began 3:31:55 PM MT, ended 3:43:50 PM MT, nothing else running, on 3cb414af with the built files
+of 3:31 PM in `out/work/sal`. MEASURED: 157 files, 152 pass, 5 fail; 1699 tests, 1692 pass, 5 fail, 2 skipped; 715 s.
+The five, by name:
+1. `tests/pipeline-faces.test.ts`, "row_moods.json is what the script's how and to give today...": STATED by the lead
+   as main's own (the manager's change of C6.21's direction). Not mine.
+2. `tests/sound.notebuy.test.ts`, "the laugh's string is the script's, and the two rows are in the scene's order":
+   the same, STATED by the lead. Not mine.
+3. `tests/scene.sal.places.test.ts`: "eyes[2] of src/scenes/sal/built/places.json is -0.659, the files give -0.6604:
+   run npm run sal:places". The scene's table on this branch is main's, made from an older body file.
+4. `tests/scene.sal.played.test.ts`: "sal.action.idle-at-the-table.4: expected [] to have a length of 1": the scene's
+   `PLAYED.md` and `cigar.json` on this branch are main's, made from an older body file.
+5. `tests/scene.sal.joined.test.ts`, "the cigar does not jump at moveOwnThing...": "expected 0 to be greater than 0".
+   The scene's owner mended its side of the cigar on its own branch (6e11de5e), not on main yet.
+3, 4 and 5 read MY built files against the SCENE's committed tables. They are skipped on a machine with no built
+body. They are the scene's to make again from the new files (`src/scenes/sal/`, not my folder). UNKNOWN: whether
+they pass on the scene's branch with 3cb414af; its owner was building 8f5a3509 at 3:22 PM.
+
+### S6.6 Every command, with its minutes (MEASURED on this machine)
+
+| Command | Minutes |
+| --- | --- |
+| clone, `npm ci` | about 1 |
+| install Blender into `.tools/blender` | about 1 |
+| `bash pipeline/blender/sal/make_body.sh` (full) | 9 min 54 s alone; 13 min 24 s beside other runs |
+| `bash pipeline/blender/sal/make_body.sh quick` | about 4 to 5 |
+| `build_body.py ... --pose=seated --level=film --export --actions=...` (all 133 rows, a trial folder) | 1 min 39 s to 1 min 56 s |
+| the same with `--only=<row id>[,<row id>]` | 5 to 40 s |
+| the same with `--stills --strips --side --stripSize=448 --samples=12 --only=...` (13 rows) | about 4.5 |
+| `answer_strips.py <trial> <out> sal. --one --first=1 --names=...` | seconds |
+| `head_clear.py` (film file, head file, out json, `rest:0,<row>:<step>`) | about 20 s |
+| `read_built.py ... --mouth` | about 30 s |
+| `shares.py`, `rule_sheet.py`, `results.py` | seconds |
+| `npx tsc --noEmit` | about 10 s |
+| `npx vitest run tests/blender.sal.test.ts` | under 1 s |
+| `npx vitest run` (the whole) | 11 min 55 s (715 s) |
+
+A trial is run on a copy of the folder (`cp -r pipeline/blender/sal out/t/sal`), never in the folder. `out/t/` is
+not tracked and not ignored: never `git add` it. `results.py` is not run by the quick build: run it by hand after
+(`python3 pipeline/blender/sal/results.py out/work/sal`) so `RESULTS.md` holds the last build.
 
 ## A. Today, by sal_body_five (12:27 PM MT on). Read this before every other section
 
