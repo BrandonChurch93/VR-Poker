@@ -6,7 +6,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf } from "../tools/talkreview.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE } from "../tools/lib/mixer.mjs";
 import { captionParts } from "../src/talk/captions";
@@ -320,3 +322,89 @@ describe("the sentences of the ninth file's levels card", () => {
   });
 });
 
+
+// kit/addenda/012, section 3.5 (the manager's call M59): two files of the nine are made again under new numbers.
+describe("a file of test talking made again: its new number and the gain given", () => {
+  const pieces = piecesOf(reviewSet, lines, manifest, momentOf);
+
+  it("the numbers are written once: 10 the hand in the room, 11 the peanut; none is one of the nine's", () => {
+    expect(AGAIN).toEqual({ inRoom: 10, dry: { peanut: 11 }, mostUnderDb: 0.5 });
+    expect(againFault(pieces)).toBe("");
+    // The nine keep their numbers: 1 to 8 by the review set's order, 9 the hand in the room.
+    expect(pieces.map((p: any) => p.nn)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(followsOf(pieces)).toEqual({ nn: 10, follows: 9 });
+    expect(followsOf(pieces, "peanut")).toEqual({ nn: 11, follows: 7 });
+    // A number of the nine, a number written twice and a key that is no piece are faults.
+    expect(againFault(pieces, { inRoom: 9, dry: { peanut: 11 } })).toMatch(/number 9 .* no name is used twice/);
+    expect(againFault(pieces, { inRoom: 10, dry: { peanut: 7 } })).toMatch(/number 7 /);
+    expect(againFault(pieces, { inRoom: 10, dry: { peanut: 10 } })).toMatch(/one number/);
+    expect(againFault(pieces, { inRoom: 10, dry: { boat: 11 } })).toMatch(/no piece boat/);
+  });
+
+  it("a film keeps its kind and its words; only the number is new", () => {
+    const peanut = pieces.find((p: any) => p.key === "peanut");
+    expect(nameOf(cfg, peanut)).toBe("VR Poker - Test Talk 07 - The Peanut In Sal's Glass - 1280x720");
+    expect(nameOf(cfg, { ...peanut, nn: AGAIN.dry.peanut })).toBe("VR Poker - Test Talk 11 - The Peanut In Sal's Glass - 1280x720");
+    const res = `${cfg.formats.preview.width}x${cfg.formats.preview.height}`;
+    expect(exportName(cfg, { key: "reviewTalkInRoom", nn: AGAIN.inRoom, resolution: res })).toBe("VR Poker - Test Talk 10 - One Hand At The Table In The Room - 1280x720");
+    expect(exportName(cfg, { key: "reviewTalkInRoom", nn: 9, resolution: res })).toBe("VR Poker - Test Talk 09 - One Hand At The Table In The Room - 1280x720");
+  });
+
+  const own = (ownGainDb: number, trimDb = 0, nn = 10) => ({ nn, name: `f${nn}.mp4`, ownGainDb, trimDb, effectiveDb: Number((ownGainDb - trimDb).toFixed(4)), tries: [] });
+
+  it("the one gain is the smaller of the gain given and the own gain of the hand in the room; both files are made with it", () => {
+    // The trial of Dec 2: the hand's own gain -1.90 dB (the mix's -1.4172 less 0.4847 of peak hold), the peanut's +1.65.
+    const room = own(-1.4172, 0.4847);
+    const peanut = own(1.6474, 0, 11);
+    const ten = givenGainOf(-1.78, room, room, followsOf(pieces));
+    const eleven = givenGainOf(-1.78, room, peanut, followsOf(pieces, "peanut"));
+    expect([ten.db, eleven.db]).toEqual([-1.9019, -1.9019]);
+    expect([ten.underTheNineDb, eleven.underTheNineDb]).toEqual([0.1219, 0.1219]);
+    expect([ten.fits, eleven.fits, ten.tooFarUnder, eleven.tooFarUnder]).toEqual([true, true, false, false]);
+    expect([ten.givenDb, ten.roomOwnDb, ten.floorDb]).toEqual([-1.78, -1.9019, -2.28]);
+    expect(ten.files).toEqual([room]);
+    expect(eleven.files).toEqual([room, peanut]);
+    expect(eleven.thisFile).toBe(peanut);
+    expect(ten.rule).toMatch(/GIVEN/);
+    expect(ten.rule).toMatch(/No limiter/);
+    expect(oneGainWords(eleven)).toBe("Made again, after Test Talk 07. The files made again share one gain, -1.90 dB: the smaller of the nine's (-1.78 dB, given to this tool) and the new hand in the room's own (-1.90 dB). So a voice is 0.12 dB lower in it than in files 01 to 09.");
+    expect(oneGainWords(ten)).toContain("Made again, after Test Talk 09.");
+    // Where the hand's own gain is not smaller than the gain given, the given one holds and a voice is as loud as in the nine.
+    const high = givenGainOf(-1.78, own(-1.35, 0.2), peanut, followsOf(pieces, "peanut"));
+    expect([high.db, high.underTheNineDb, high.fits]).toEqual([-1.78, 0, true]);
+    expect(oneGainWords(high)).toContain("share one gain, -1.78 dB");
+    expect(oneGainWords(high)).toContain("So a voice is as loud in it as in files 01 to 09.");
+    const stats = { lufs: -21.46, truePeakDb: -5.73, programGainDb: -1.78, heldByPeak: false };
+    expect(levelWords(stats, cfg.mix, 0, high)).toContain(oneGainWords(high));
+    expect(inRoomLevelWords(stats, cfg.mix, 0, ten)).toContain(oneGainWords(ten));
+    for (const w of [oneGainWords(ten), oneGainWords(high), ten.rule, ten.why]) expect(w).not.toMatch(/sounds? (good|right|clear|natural)|finished/i);
+    // The nine's own sentence is as it was.
+    expect(oneGainWords(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toContain("share one gain, -0.28 dB (the smallest of them");
+  });
+
+  it("makes nothing where the hand's own gain is more than 0.5 dB under the gain given, or a dry piece's own is under the shared one", () => {
+    const peanut = own(1.6474, 0, 11);
+    // -2.28 is the floor: at it the file is made, under it not.
+    expect(givenGainOf(-1.78, own(-2.28), peanut, followsOf(pieces, "peanut")).tooFarUnder).toBe(false);
+    expect(givenGainOf(-1.78, own(-2.2801), peanut, followsOf(pieces, "peanut")).tooFarUnder).toBe(true);
+    expect(givenGainOf(-1.78, own(-1.5, 0.79), own(-1.5, 0.79), followsOf(pieces)).tooFarUnder).toBe(true);
+    // The hand always fits under the smaller of the two; a dry piece with a smaller gain of its own does not.
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.9), followsOf(pieces)).fits).toBe(true);
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.95, 0, 11), followsOf(pieces, "peanut")).fits).toBe(false);
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.9, 0, 11), followsOf(pieces, "peanut")).fits).toBe(true);
+    expect(() => givenGainOf(Number.NaN, own(1), own(1), followsOf(pieces))).toThrow(/not a number/);
+  });
+
+  it("the command asks for the gain as a number and for the take, for one file, and keeps a trial under out/work/", async () => {
+    await expect(run(["--again", "--take", "x.take.json"])).rejects.toThrow(/--again needs --one-gain/);
+    await expect(run(["--take", "x.take.json", "--one-gain", "-1.78"])).rejects.toThrow(/--one-gain goes with --again only/);
+    await expect(run(["--again", "--one-gain", "loud", "--piece", "peanut"])).rejects.toThrow(/--one-gain is a number of decibels, not loud/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--all", "--take", "x.take.json"])).rejects.toThrow(/--again makes one file again/);
+    await expect(run(["--again", "--one-gain", "-1.78"])).rejects.toThrow(/--again needs --take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "peanut"])).rejects.toThrow(/--again needs --take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "pride", "--take", "x.take.json"])).rejects.toThrow(/--again --piece is one of peanut/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", join(repo, "out", "work", "no-such.take.json")])).rejects.toThrow(/There is no take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "peanut", "--take", "x.take.json", "--out", "deliver"])).rejects.toThrow(/--out is a folder under out\/work\//);
+    await expect(run(["--take", "x.take.json", "--out", "../elsewhere"])).rejects.toThrow(/--out is a folder under out\/work\//);
+  });
+});

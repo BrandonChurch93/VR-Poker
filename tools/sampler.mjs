@@ -23,11 +23,14 @@
 // - A row of the group with no kept file (no piece in the list of what ships) is not played: it is named on
 //   one silent card at the end, with what the ledger (audio/LEDGER.csv) says it cost and which check it failed
 //   (M48). The check `heldNamed` of the record holds it. A card's foot names the bought take where the list does.
-// - --remade: one sampler that is not a group's (kit/addenda/012, section 3.5; the manager's calls M56 and M59):
-//   the pieces named in REMADE_PIECES of tools/lib/samplers.mjs, each once, in that order, under the name
-//   "Remade Pieces" with the number written for it there. A named piece that does not ship stops the run. Each
-//   card's foot names the file the piece was made from (the list's `take_file`). No piece is marked "listen
-//   first" in it: that mark and its words stay on the group's own sampler.
+// - --remade: one sampler that is not a group's (kit/addenda/012, section 3.5; the manager's calls M56 and M59),
+//   under the name "Remade Pieces" with the number written for it in tools/lib/samplers.mjs. WHAT IS IN IT is
+//   read from the tree (the lead's ruling of Dec 2, 2026, 1:50 PM MT): every piece of a row of
+//   sound/sounds.json whose shipped take is a take bought again on a note (the list's `take_file` ends
+//   .note.wav or .note.remake.wav), each once, in the order of sound/sounds.json. So fewer than M56's seven is
+//   a film of fewer, not a failed check. The record and the opening card name which of the seven
+//   (REMADE_PIECES) are not in it. With no such piece nothing is made. Each card's foot names the file the
+//   piece was made from. No piece is marked "listen first" in it: that mark stays on the group's own sampler.
 // - --out DIR (under out/work/): a trial. The video and its record go there and nothing goes to deliver/.
 // Videos go to out/work/samplers/, with copies in deliver/ made by tools/keep.mjs. Nobody in the build can
 // hear: nothing here says how a sound sounds.
@@ -118,6 +121,42 @@ export const namedPlanOf = (sounds, manifest, list = REMADE_PIECES, { key = REMA
  * name's `.note` is the mark, and the list holds no other field for it. Pure.
  */
 export const onANote = (file) => typeof file === "string" && /\.note(\.remake)?\.wav$/.test(file);
+
+/**
+ * THE PIECES BOUGHT AGAIN THAT SHIP, read from the tree (the lead's ruling of Dec 2, 2026, 1:50 PM MT): every
+ * piece of a row of sound/sounds.json whose `take_file` in the list of what ships is a take bought on a note
+ * (onANote), in the order of sound/sounds.json and of the pieces. Lines and music are not sounds of a sampler.
+ * Returns the list in the shape of REMADE_PIECES: [{ row, pieces: [1, ...] }]. Pure.
+ */
+export const noteTakesOf = (sounds, manifest) => {
+  const takeFileOf = takeFilesOf(manifest);
+  const list = [];
+  for (const row of sounds.sounds) {
+    const item = manifest.items?.[row.id];
+    if (!item || item.kind === "line" || item.kind === "music") continue;
+    const pieces = [...item.pieces].sort((a, b) => a.index - b.index).filter((p) => onANote(takeFileOf.get(p.id))).map((p) => p.index + 1);
+    if (pieces.length) list.push({ row: row.id, pieces });
+  }
+  return list;
+};
+
+/**
+ * THE SAMPLER "REMADE PIECES" as the tree has it: the pieces of noteTakesOf, with what `asked` (REMADE_PIECES:
+ * the seven the manager's call M56 names) says beside it. `notInIt`: the asked pieces that do not ship from a
+ * take bought on a note, so are not played. `notAsked`: pieces played that are not among the asked. With no
+ * piece to play it throws: a film of nothing is not made. Pure.
+ */
+export const remadePlanOf = (sounds, manifest, asked = REMADE_PIECES, opts = {}) => {
+  const list = noteTakesOf(sounds, manifest);
+  const ids = (l) => l.flatMap((w) => w.pieces.map((n) => `${w.row}|${n}`));
+  const shown = (key) => { const [row, n] = key.split("|"); return manifest.items?.[row]?.pieces?.find((p) => p.index === Number(n) - 1)?.id ?? `${row} piece ${n}`; };
+  const have = new Set(ids(list));
+  const want = new Set(ids(asked));
+  const notInIt = [...want].filter((k) => !have.has(k)).map(shown);
+  if (!list.length) throw new Error(`No sound of the list of what ships is made from a take bought again on a note (a take_file ending .note.wav or .note.remake.wav): the sampler "${opts.name ?? REMADE_NAME}" has nothing to play, and nothing was made. The manager's call M56 names ${want.size}: ${notInIt.join(", ")}.`);
+  const group = namedPlanOf(sounds, manifest, list, opts);
+  return { ...group, asked: { count: want.size, pieces: asked.map((w) => ({ row: w.row, pieces: [...w.pieces] })), notInIt, notAsked: [...have].filter((k) => !want.has(k)).map(shown) } };
+};
 
 /** Whether a card's foot names the file a piece was made from: a bought take's name, or any `take_file` on the sampler of named pieces. Pure. */
 export const takeShown = (item, group = null) => takeNamed(item.takeFile) || (!!group?.named && typeof item.takeFile === "string" && item.takeFile !== "");
@@ -232,8 +271,10 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
   const cards = [{
     out: join(dir, "000.png"), header, counter: `${group.items.length} sounds`, title: group.label,
     blocks: [
-      { style: "body", text: group.named ? `${group.items.length} sounds of the game, each played once: the pieces the manager's call M56 names to be bought again (kit/addenda/012), as they ship on this tree.` : `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}${group.held?.length ? ` ${group.held.length === 1 ? "One row of this group has" : `${group.held.length} rows of this group have`} no kept file and ${group.held.length === 1 ? "is" : "are"} not played: the last card names ${group.held.length === 1 ? "it" : "them"}.` : ""}` },
-      { style: "dim", text: group.named ? "Each card: the sound's name, then what it is meant to sound like. Its foot names the file it was made from, as the list of what ships names it. Nobody in the build has heard any of these sounds." : "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
+      { style: "body", text: group.named ? `${group.items.length === 1 ? "1 sound of the game, played once" : `${group.items.length} sounds of the game, each played once`}: ${group.asked ? "every piece that ships from a take bought again on a note" : "the pieces named"} (kit/addenda/012, M56).` : `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}${group.held?.length ? ` ${group.held.length === 1 ? "One row of this group has" : `${group.held.length} rows of this group have`} no kept file and ${group.held.length === 1 ? "is" : "are"} not played: the last card names ${group.held.length === 1 ? "it" : "them"}.` : ""}` },
+      // Which of the pieces M56 names are not in it, in plain words; and a piece in it that M56 does not name.
+      ...(group.asked && (group.asked.notInIt.length || group.asked.notAsked.length) ? [{ style: "small", text: [group.asked.notInIt.length ? `M56 names ${group.asked.count}. Not bought again on this tree, and not played: ${group.asked.notInIt.join(", ")}.` : "", group.asked.notAsked.length ? `Not among M56's ${group.asked.count}: ${group.asked.notAsked.join(", ")}.` : ""].filter(Boolean).join(" ") }] : []),
+      { style: "dim", text: group.named ? "Each card: the sound's name, what it is meant to sound like, and at its foot the file it was made from. Nobody in the build has heard any of these." : "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
       // --mark: words on the file as a whole, set by whoever runs the command. They lead the block of the
       // levels: a block of their own takes room from the others and the card's first words are then cut.
       ...(level || mark ? [{ style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level ? levelWords(level) : ""].filter(Boolean).join(" ") }] : []),
@@ -428,7 +469,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
   if (heldCard) checks.heldNamed = heldPngs.length > 0 && group.held.every((r) => heldText.includes(`${r.id}: waiting.`) && (heldCosts?.get(r.id)?.calls ?? 0) > 0 && heldText.includes(`${heldCosts.get(r.id).creditsCharged} credit`));
   const record = await recordOf(import.meta.url, {
     what: group.named ? "sound sampler of named pieces" : "sound sampler", ...(mark ? { mark } : {}), group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
-    ...(group.named ? { named: { pieces: group.names, from: "REMADE_PIECES of tools/lib/samplers.mjs", rule: "kit/addenda/012, section 3.5 (the manager's calls M56 and M59): the pieces named to be bought again, each once, in the order named. It is not a group of sound/sounds.json. Each piece is played as it ships on the tree the tool runs on: `order[].file` and its sha256 say which file that is, `order[].takeFile` what the list says it was made from. The check everyPieceBoughtOnANote holds that each piece's `take_file` is a take bought on a note (its name ends .note.wav or .note.remake.wav: STATED by the sound's buyer, Dec 2, 2026, 1:40 PM MT); `order[].boughtOnANote` says it piece by piece. No piece is marked listen first here.", notBoughtOnANote: timeline.items.filter((item) => !onANote(item.takeFile)).map((item) => item.id) } } : {}),
+    ...(group.named ? { named: { pieces: group.names, from: group.asked ? "the tree: public/audio/manifest.json (record.sfx[].take_file) over the rows of sound/sounds.json" : "a list given", ...(group.asked ? { asked: { from: "REMADE_PIECES of tools/lib/samplers.mjs: the pieces the manager's call M56 names", ...group.asked } } : {}), rule: "kit/addenda/012, section 3.5 (the manager's calls M56 and M59; the lead's ruling of Dec 2, 2026, 1:50 PM MT): every piece that ships from a take bought again on a note, each once, in the order of sound/sounds.json. A take bought on a note is known by its name: `take_file` ends .note.wav or .note.remake.wav (STATED by the sound's buyer, Dec 2, 2026, 1:40 PM MT). It is not a group of sound/sounds.json. `asked.notInIt` names the pieces M56 names that do not ship from such a take on this tree: they are not played. `order[].file` and its sha256 say which file was played. No piece is marked listen first here.", notBoughtOnANote: timeline.items.filter((item) => !onANote(item.takeFile)).map((item) => item.id) } } : {}),
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
     format: { width, height, fps, frames: timeline.frames, seconds: num(timeline.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
     levels: "Each sound through renderMix of tools/lib/mixer.mjs with no place and no room: a bed (class bed) is set to mix.voiceLufs - mix.bedsBelowVoiceDb by the list's loudness of its piece (classLufsFrom; a list's number that is not of the sound as played here is in listNotUsed), every other sound (class sound) plays as its shipped file; then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb.",
@@ -463,6 +504,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
   console.log(`Sampler ${String(group.nn).padStart(2, "0")} ${group.name}: ${shown(out)}, ${group.items.length} sounds (${record.listenFirst.count} to listen to first), ${record.format.seconds} s, ${timeline.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB${held.trimDb ? ` (${held.trimDb.toFixed(2)} dB of it taken off to hold the peak after the coder)` : ""}${stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
   if (record.cardsRunOn.length) console.log(`  ${record.cardsRunOn.length} sound(s) have the tool's words on more than one card: ${record.cardsRunOn.map((c) => c.cards.length).join(", ")} cards.`);
+  if (group.asked?.notInIt.length) console.log(`  ${group.asked.notInIt.length} of the ${group.asked.count} pieces the manager's call M56 names are not bought again on this tree and are not in it: ${group.asked.notInIt.join(", ")}.`);
   if (group.named && record.named.notBoughtOnANote.length) console.log(`  ${record.named.notBoughtOnANote.length} of the ${timeline.items.length} pieces ship from a file that is not a take bought on a note: ${record.named.notBoughtOnANote.join(", ")}. The check everyPieceBoughtOnANote fails.`);
   if (record.cardsShortened.length) console.log(`  ${record.cardsShortened.length} card(s) could not hold all of their words: ${record.cardsShortened.join(", ")}. The check cardsWhole fails.`);
   if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
@@ -488,7 +530,7 @@ const run = async (argv) => {
   const without = Object.keys(sounds.groups).filter((k) => !plan.some((g) => g.key === k));
   if (o.group && !plan.some((g) => g.key === o.group)) throw new UsageError(`--group is one of ${plan.map((g) => g.key).join(", ")}${without.includes(o.group) ? ` (${o.group} has no kept sound)` : ""}, not ${o.group}.`);
   if (o.remade && o.group) throw new UsageError("--remade makes the sampler of the pieces bought again; --group one group's. Give one of the two.");
-  const chosen = o.remade ? [namedPlanOf(sounds, manifest)] : plan.filter((g) => !o.group || g.key === o.group);
+  const chosen = o.remade ? [remadePlanOf(sounds, manifest)] : plan.filter((g) => !o.group || g.key === o.group);
   if (o.list) {
     for (const g of chosen) {
       console.log(`${nameOf(cfg, g)}.mp4: ${g.items.length} sounds, ${g.items.filter((i) => i.listenFirst).length} to listen to first`);
@@ -496,6 +538,7 @@ const run = async (argv) => {
       if (g.held.length) console.log(`  not played, no kept file (named on one silent card at the end): ${g.held.map((r) => r.id).join(", ")}`);
     }
     if (without.length && !o.remade) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
+    if (o.remade && chosen[0].asked.notInIt.length) console.log(`Not bought again on this tree, and not in it (${chosen[0].asked.notInIt.length} of the ${chosen[0].asked.count} the manager's call M56 names): ${chosen[0].asked.notInIt.join(", ")}`);
     return 0;
   }
   needDisk(cfg);

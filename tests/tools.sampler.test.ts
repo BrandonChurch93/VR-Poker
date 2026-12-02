@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown, noteTakesOf, remadePlanOf } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper
 import { RADIO, RADIO_M57, REMADE, REMADE_NAME, REMADE_PIECES, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -662,7 +662,8 @@ describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; 
     expect(foot("chip.one.1")).toMatch(/bought take: chip\.one\.piece1\.note\.wav$/);
     expect(foot("chip.one.2")).toMatch(/bought take: chip\.one\.piece2\.wav$/);
     const opening = JSON.stringify(cards[0]);
-    expect(opening).toContain("2 sounds of the game, each played once: the pieces the manager's call M56 names to be bought again");
+    expect(opening).toContain("2 sounds of the game, each played once: the pieces named (kit/addenda/012, M56).");
+    expect(opening).toContain("at its foot the file it was made from");
     expect(opening).not.toContain("Why first");
     // On a group's own sampler a piece's own file is not named on the foot, as before.
     const cardsGroup = planOf(tinySounds, withTakes).find((x: any) => x.key === "cards");
@@ -671,6 +672,48 @@ describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; 
     // A piece with no named file has no such words, and the check of the feet would fail on it.
     const bare = namedPlanOf(tinySounds, tinyManifest, [{ row: "chip.one", pieces: [1] }]);
     expect(takeShown(bare.items[0], bare)).toBe(false);
+  });
+
+  // The lead's ruling of Dec 2, 2026, 1:50 PM MT: what is in the film is read from the tree.
+  const noted = (names: Record<string, string>) => ({ ...manifest, record: { ...manifest.record, sfx: manifest.record.sfx.map((x: any) => (names[x.id] ? { ...x, take_file: names[x.id] } : x)) } });
+
+  it("holds every piece that ships from a take bought on a note, read from the tree: fewer than seven is a film of fewer", () => {
+    const two = noted({ "watch.button.1": "watch.button.piece1.note.wav", "cigar.ash.2": "cigar.ash.piece2.note.remake.wav" });
+    // In the order of sound/sounds.json, not of the list of the seven.
+    const rowAt = (id: string) => sounds.sounds.findIndex((r: any) => r.id === id);
+    const want = [{ row: "cigar.ash", pieces: [2] }, { row: "watch.button", pieces: [1] }].sort((a, b) => rowAt(a.row) - rowAt(b.row));
+    expect(noteTakesOf(sounds, two)).toEqual(want);
+    const g = remadePlanOf(sounds, two);
+    expect(nameOf(cfg, g)).toBe("VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720");
+    expect(g.items.map((i: any) => i.id).sort()).toEqual(["cigar.ash.2", "watch.button.1"]);
+    expect(g.items.every((i: any) => onANote(i.takeFile) && takeShown(i, g))).toBe(true);
+    expect(g.asked.count).toBe(7);
+    expect(g.asked.notInIt).toEqual(["cigar.ash.1", "cigar.ash.3", "watch.button.2", "watch.button.3", "peanut.ashtray.1"]);
+    expect(g.asked.notAsked).toEqual([]);
+    expect(g.asked.pieces).toEqual(REMADE_PIECES);
+    // The opening card says in plain words which of the seven are not in it.
+    const opening = JSON.stringify(cardsOf(g, timelineOf(g.items, 30), "/tmp/x")[0]);
+    expect(opening).toContain("2 sounds of the game, each played once: every piece that ships from a take bought again on a note (kit/addenda/012, M56).");
+    expect(opening).toContain("M56 names 7. Not bought again on this tree, and not played: cigar.ash.1, cigar.ash.3, watch.button.2, watch.button.3, peanut.ashtray.1.");
+    // All seven bought again: seven, and nothing is named as left out.
+    const seven = remadePlanOf(sounds, noted(Object.fromEntries(REMADE_PIECES.flatMap((w: any) => w.pieces.map((n: number) => [`${w.row}.${n}`, `${w.row}.piece${n}.note.wav`])))));
+    expect(seven.items).toHaveLength(7);
+    expect(seven.asked.notInIt).toEqual([]);
+    expect(JSON.stringify(cardsOf(seven, timelineOf(seven.items, 30), "/tmp/x")[0])).not.toContain("not played");
+    // A piece bought on a note that is not one of the seven is played and named as such.
+    const other = remadePlanOf(sounds, noted({ "peanut.ashtray.2": "peanut.ashtray.piece2.note.wav" }));
+    expect(other.items.map((i: any) => i.id)).toEqual(["peanut.ashtray.2"]);
+    expect(other.asked.notAsked).toEqual(["peanut.ashtray.2"]);
+    expect(other.asked.notInIt).toHaveLength(7);
+    const otherOpening = JSON.stringify(cardsOf(other, timelineOf(other.items, 30), "/tmp/x")[0]);
+    expect(otherOpening).toContain("1 sound of the game, played once: every piece");
+    expect(otherOpening).toContain("Not among M56's 7: peanut.ashtray.2.");
+  });
+
+  it("makes no film of nothing: with no piece bought on a note it stops and names the seven", () => {
+    const none = noted(Object.fromEntries(manifest.record.sfx.filter((x: any) => onANote(x.take_file)).map((x: any) => [x.id, "old.piece1.wav"])));
+    expect(noteTakesOf(sounds, none)).toEqual([]);
+    expect(() => remadePlanOf(sounds, none)).toThrow(/nothing to play, and nothing was made\. The manager's call M56 names 7: cigar\.ash\.1, cigar\.ash\.2, cigar\.ash\.3, watch\.button\.1, watch\.button\.2, watch\.button\.3, peanut\.ashtray\.1\./);
   });
 
   it("knows a take bought on a note by its name, and nothing else as one", () => {
