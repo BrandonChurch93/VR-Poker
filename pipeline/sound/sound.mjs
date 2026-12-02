@@ -34,9 +34,11 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
 import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
+import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
+import { rowsInScene } from "./lib/words.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
-import { failedByDescription } from "./lib/described.mjs";
+import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
@@ -479,9 +481,40 @@ const historyOf = (requestId, sinceUnix, firstText) => {
 };
 
 /** Measures a kept scene, plans and checks its cuts, and writes one file a row with its timing data. No call is made. */
-const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts }) => {
+/** The name of the way a take is cut since kit/addenda/009, section 3 (M22): kept on the take's record, so a later check cuts it the same way. */
+const CUT_BY_WORDS = "the sound, and the words heard (kit/addenda/009, section 3)";
+
+/**
+ * What the speech-to-text tool heard on a kept scene, with the times of its words (kit/addenda/009, sections 3 and 5).
+ * Both models where the first does not hear every row's words; the hearing that finds more of the rows' words is used.
+ * A scene heard before (same sha256, same model) is read from audio/records/words-heard.json and the tool is not needed.
+ */
+const sceneHeard = (kept, sceneRows, data) => {
+  const { same } = sameWords();
+  const rowsOf = sceneRows.map((r) => ({ id: r.id, spoken: r.kind === "line" ? r.spoken ?? "" : "" }));
+  let best = null;
+  for (const model of STT_MODELS) {
+    let h;
+    try {
+      h = hearFiles([kept], model, data).get(kept);
+    } catch (e) {
+      fail(`${rel(kept)} has not been heard by ${model} and the speech-to-text tool is not set up here. Set it up (${STT_SETUP}) and run this again. ${String(e.message).slice(0, 200)}`, 3);
+    }
+    const place = rowsInScene(rowsOf, h.words, same);
+    const found = place.reduce((t, x) => t + x.heard, 0);
+    const whole = place.every((x) => x.heard === x.of);
+    if (!best || found > best.found) best = { model, words: h.words, text: h.text, same, found, of: place.reduce((t, x) => t + x.of, 0), place };
+    if (whole) break;
+  }
+  return best;
+};
+
+const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts, byWords = false }) => {
   const d = decode(kept);
-  const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks);
+  const heardData = byWords ? readHeard() : null;
+  const heardBefore = byWords ? JSON.stringify(heardData) : "";
+  const heard = byWords ? sceneHeard(kept, sceneRows, heardData) : null;
+  const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks, undefined, heard);
   const lines = checkCuts(cuts, d.seconds, E.checks);
   const top = Math.max(...d.chans.map((c) => peak(c)));
   const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
@@ -490,9 +523,10 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.
   const evidence = directionEvidence(cuts, config.talk.silentCharactersPerSecond);
   const aloud = evidence.filter((x) => x.verdict === "read aloud");
   const cannot = evidence.filter((x) => x.verdict === "cannot be told by timing");
-  lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: aloud.length === 0, detail: `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
+  lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: byWords || aloud.length === 0, detail: (byWords ? "A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; " : "") + `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
   const clipped = clippedRows(cuts);
-  const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || clipped.includes(c.id) || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)).map((c) => c.id))];
+  // kit/addenda/009, section 3: where the cuts are placed by the words heard, the service's letters fail no row.
+  const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || (!byWords && (clipped.includes(c.id) || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)))).map((c) => c.id))];
   const passed = lines.every((l) => l.pass);
   const loud = loudness(kept);
 
@@ -538,7 +572,23 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.
   const wrong = cuts.filter((c) => !c.written || Math.abs(c.written.seconds - Math.max(0.02, c.cut.end - c.cut.start)) > 0.002 || !(Math.abs(c.written.peakDb - c.written.scenePeakDb) <= 1) || (c.written.scenePeakDb > silenceLine && !(c.written.peakDb > silenceLine))).map((c) => c.id);
   lines.push({ name: "each file written holds its cut", pass: wrong.length === 0, detail: `${cuts.length - wrong.length} of ${cuts.length} files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (${f(silenceLine, 1)} dB: ${E.checks.silenceBelowPeakDb} dB under the scene's peak) where the scene is not (${cuts.map((c) => `${c.id} ${f(c.written?.peakDb, 1)} dB against ${f(c.written?.scenePeakDb, 1)} dB`).join("; ")}); files that do not: ${wrong.length ? wrong.join(", ") : "none"}` });
   for (const id of wrong) if (!failedRows.includes(id)) failedRows.push(id);
-  return { d, cuts, lines, top, failedRows, passed: lines.every((l) => l.pass), loud, made };
+  // kit/addenda/009, section 5 (M24): each cut file is heard by itself, twice where the first hearing is not the row's own words.
+  let words = null;
+  if (byWords) {
+    const real = path.resolve(cutsDir) === path.resolve(P.voiceCuts);
+    const { rows } = hearCuts({ cutsDir, ids: cuts.map((c) => c.id), data: heardData, record: real });
+    const list = cuts.map((c) => rows.get(c.id)).filter(Boolean);
+    const faults = list.filter((r) => r.fault);
+    const blind = cuts.flatMap((c, i) => (c.boundaryAfter?.withoutWords ? [c.id, cuts[i + 1].id] : []));
+    const listen = list.filter((r) => !r.fault && (r.listenFirst || r.remake || blind.includes(r.id)));
+    for (const id of blind) if (!listen.some((r) => r.id === id) && rows.get(id) && !rows.get(id).fault) listen.push(rows.get(id));
+    const said = (r) => `${r.id}: the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""} (${r.verdict})${blind.includes(r.id) ? "; a join of this row was placed without proof by words" : ""}`;
+    lines.push({ name: "the words heard in each cut file are the row's own words (speech-to-text, two hearings)", pass: faults.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}); the scene's words were placed by ${heard.model}, which heard ${heard.found} of the rows' ${heard.of} words in order. ${list.filter((r) => r.pass === true).length} of ${list.length} cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: ${faults.length ? faults.map(said).join(" | ") : "none"}. Not failed, to listen to first: ${listen.length ? listen.map(said).join(" | ") : "none"}.` });
+    for (const r of faults) if (!failedRows.includes(r.id)) failedRows.push(r.id);
+    words = { model: heard.model, sceneText: heard.text, faults: faults.map((r) => r.id), listen: listen.map((r) => ({ id: r.id, why: said(r) })), remake: list.filter((r) => !r.fault && r.remake).map((r) => r.id), rows: list };
+    if (JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
+  }
+  return { d, cuts, lines, top, failedRows, passed: lines.every((l) => l.pass), loud, made, words };
 };
 
 /** One row's cut, as the record writes it. */
@@ -575,7 +625,10 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
       }
     }),
   );
-  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows });
+  // Since kit/addenda/009, section 3 (M22), a scene is cut by its sound and the words heard, and the take's record says so.
+  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true });
+  take.cutBy = CUT_BY_WORDS;
+  take.wordsHeard = { tool: STT_TOOL, model: m.words.model, scene: m.words.sceneText, faults: m.words.faults, listenFirst: m.words.listen, remakeOfALineAlone: m.words.remake };
   const r3 = (x) => Math.round(x * 1000) / 1000;
   const moved = m.made.filter(({ c }) => !before[c.id] || before[c.id].start !== r3(c.cut.start) || before[c.id].end !== r3(c.cut.end));
   const still = m.made.filter((x) => !moved.includes(x)).map(({ c }) => c.id);
@@ -599,7 +652,10 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
     "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):",
     ...m.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
     `- Rows that failed a check: ${m.failedRows.length ? m.failedRows.join(", ") : "none"}`,
-    "- Wrong words by a speech-to-text check: not run",
+    `- How the cuts were placed: by the scene's measured silences, found by the words ${m.words.model} heard on the scene (\`kit/addenda/009\`, section 3, M22). The scene as heard (STATED by a tool): "${m.words.sceneText.trim()}"`,
+    ...m.cuts.filter((c) => c.boundaryAfter).map((c) => `  - after ${c.id}: ${c.boundaryAfter.how}; ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silenceAt.from, 3)} to ${f(c.boundaryAfter.silenceAt.to, 3)}` : "NO MEASURED SILENCE"}${c.boundaryAfter.withoutWords ? "; PLACED WITHOUT PROOF BY WORDS, both rows to listen to first" : ""}`),
+    `- Wrong words by a speech-to-text check (\`kit/addenda/009\`, section 5, M24; ${STT_TOOL}; ${STT_MODELS.join(" then ")}; a tool's word, not a hearing): ${m.words.faults.length ? `a fault by both hearings: ${m.words.faults.join(", ")}` : "no fault"}; to listen to first: ${m.words.listen.length ? "" : "none"}`,
+    ...m.words.listen.map((x) => `  - ${x.why}`),
     "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
     "",
   ].join("\n");
@@ -890,7 +946,7 @@ const shipContext = () => {
   const ledger = readLedger(P.ledger);
   // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
   const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
-  return { byDescription, state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { byDescription, firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */
@@ -1064,7 +1120,7 @@ const cmdRecheck = () => {
       continue;
     }
     voiceLooked++;
-    const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, cutsDir: scratch });
+    const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, cutsDir: scratch, byWords: take.cutBy === CUT_BY_WORDS });
     const failed = m.lines.filter((l) => !l.pass).map((l) => l.name);
     const now = failed.length ? "not passed" : "passed";
     const was = checksSay(r.note);
@@ -1094,7 +1150,7 @@ const cmdRecheck = () => {
     const stem = stemToCut(key, rows);
     const take = JSON.parse(fs.readFileSync(path.join(P.voiceSource, `${stem}.json`), "utf8"));
     lineOf = x.lineOfPiece;
-    measureScene({ key, stem, kept: path.join(P.voiceSource, `${stem}.wav`), answer: take.answer, inputs: x.inputs, sceneRows: x.sceneRows });
+    measureScene({ key, stem, kept: path.join(P.voiceSource, `${stem}.wav`), answer: take.answer, inputs: x.inputs, sceneRows: x.sceneRows, byWords: take.cutBy === CUT_BY_WORDS });
     lineOf = null;
     const others = rows.filter((r) => r.row_id === key && r.kind === "voice" && /\bkept ([^\s;]+)\.wav/.test(r.note) && !r.note.includes(`kept ${stem}.wav`) && !BAD_CALL.test(r.note)).map((r) => /\bkept ([^\s;]+\.wav)/.exec(r.note)[1]);
     const line = `${key}: the cuts under audio/voice/cuts/ are made from \`${stem}.wav\`${others.length ? `; not kept: ${others.map((o) => `\`${o}\``).join(", ")}` : ""}`;
@@ -1173,6 +1229,12 @@ const cmdShip = () => {
   const testOf = m.sfx.find((e) => e.row === E.priceTest.sound) ?? m.sfx.filter((e) => !e.loop).sort((a, b) => a.seconds - b.seconds)[0];
   if (testOf) m.decodeTest = shipDecodeTest(testOf, ctx);
   if (m.decodeTest) readBackOf("decode-test", m.decodeTest);
+  // The takes a tool's blind description names to listen to first (Decision B34, point 4; kit/addenda/006), with the
+  // tool's words, on every sound that ships, as audio/records/sounds-heard.json stands now.
+  {
+    const heardFile = path.join(P.records, "sounds-heard.json");
+    m.sfx = withDescribedFlags(m.sfx, fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : []);
+  }
   writeManifest(MANIFEST(), m);
 
   // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).

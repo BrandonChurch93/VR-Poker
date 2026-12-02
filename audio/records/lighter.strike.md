@@ -72,10 +72,43 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `lighter.strike.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A match being struck." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A lighter striking." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Opening a soda can." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: a flint wheel rasping once and a small flame catching. It must not be: a gas stove igniter, a match.
+- The buyer's reading of the texts side by side: FAILED, two of three: description 2 names the row's thing or its kind of sound and nothing the row must not be; description 1 names something the row must not be; description 3 names another thing and misses what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.strike.piece3.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Finger snapping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: no description came back ("No audio was provided for me to listen to."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A man speaking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:28 AM MT
+  - 4: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:28 AM MT
+  - 5: "Rhythmic squeaking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:29 AM MT
+- The row asks for: a flint wheel rasping once and a small flame catching. It must not be: a gas stove igniter, a match.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 3 and 5 name another thing and miss what the row asks for; asks 2, 4 came back with no description and are written not run. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.strike.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: no description came back ("No audio file was provided."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A lighter igniting." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A zipper." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 4: "Scissors snipping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: a flint wheel rasping once and a small flame catching. It must not be: a gas stove igniter, a match.
+- The buyer's reading of the texts side by side: not failed: description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:14:59 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:06 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Bought one event a call (Decision B19). Kind of event: several sounds (one event is more than one sound; the manager's reading (M15), the buyer's too). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest 0.05 s (a whole-file loudness does not hold for a sound this short); every piece is set to -22.6 dB by that measure (the middle piece's, or lower where a peak would pass -2 dB), so they are within 1 dB of each other
 - `lighter.strike.1`: from `lighter.strike.piece1.wav`; the piece starts 0.030 s and is 0.780 s long (the call held 2 whole stretches); brightness 6179 Hz (spectral centroid); loudness -22.6 dB, peak -3.6 dB, not turned up or down; cut 0.020 to 0.840 s, faded in over 0.005 s and out over 0.02 s; `public/audio/opus/sfx/lighter.strike.1.ogg` (14378 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/lighter.strike.1.mp3` (21332 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)). LISTEN TO FIRST at Review stop 2 (a number of the piece stands out; that buys no remake): its length 0.78 s against the row's middle 0.13 s

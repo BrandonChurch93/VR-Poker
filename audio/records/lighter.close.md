@@ -72,10 +72,41 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `lighter.close.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A lighter being struck." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Striking a lighter." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A lighter striking." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.close.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A clicking sound." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A clicking sound." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+  - 4: "A zipper." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1 and 3 name the row's thing or its kind of sound and nothing the row must not be; description 4 names another thing and misses what the row asks for; ask 2 came back with no description and is written not run; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.close.piece3.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Lighting a lighter." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A lighter being lit." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A lighter being struck." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:15:03 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:10 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Bought one event a call (Decision B19). Kind of event: one sound (one event is one sound; the buyer's reading, the manager's too). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest 0.05 s (a whole-file loudness does not hold for a sound this short); every piece is set to -22.0 dB by that measure (the middle piece's, or lower where a peak would pass -2 dB), so they are within 1 dB of each other
 - `lighter.close.1`: from `lighter.close.piece1.wav`; the piece starts 0.170 s and is 0.100 s long (the call held 1 whole stretch); brightness 7505 Hz (spectral centroid); loudness -21.8 dB, peak -1.7 dB, turned down 0.3 dB; cut 0.160 to 0.300 s, faded in over 0.005 s and out over 0.02 s; `public/audio/opus/sfx/lighter.close.1.ogg` (3857 bytes, decodes to 0.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/lighter.close.1.mp3` (4628 bytes, decodes to 0.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))

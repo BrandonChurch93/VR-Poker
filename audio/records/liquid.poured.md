@@ -23,10 +23,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `liquid.poured.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Pouring liquid into a glass." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Liquid pouring into a glass." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Liquid pouring." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: liquid poured slowly onto a head and running off cloth. It must not be: a shower.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:14:56 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:03 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `liquid.poured`: take 1, the whole take (3.000 s; its sound runs 0.11 to 2.88 s); not turned down or up (true peak -19.4 dB); `public/audio/opus/sfx/liquid.poured.ogg` (45020 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/liquid.poured.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `liquid.poured`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/liquid.poured.piece1.wav` (576044 bytes, sha256 79338bfb87432a1c); both sets are encoded from it with no filter added
