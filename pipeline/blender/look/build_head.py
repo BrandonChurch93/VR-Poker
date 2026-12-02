@@ -367,7 +367,11 @@ def make(levels):
     # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
     W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
     for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
-        if pname != "note":
+        if pname == "gums_lower":       # the lower gum is the part of the gums the jaw carries; it goes with its row of teeth
+            jo0 = H["shapes"].get("jawOpen")
+            if jo0 is not None:
+                W[(part == "gums") & (np.linalg.norm(jo0, axis=1) > 0.001)] += np.array(mv)
+        elif not pname.startswith("note") and not pname.endswith("Note"):
             W[part == pname] += np.array(mv)
     shapes = {}
     step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point

@@ -100,18 +100,77 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 - `rebuild_all.sh --only=<template id>` builds one head alone with the teeth-and-tongue table and both checks; no sheets, no key, no letters.
 - `build_head.py --through` writes the table `through` into `record.json`: for every shape alone, the points of teeth and tongue that sit inside the flesh, beyond those at rest; with `through` in `--stills=` the four worst are kept as crops `stills/through_1.png` to `through_4.png`. Its limits are in `RESULTS.md`.
 - `sal.json` `teeth.lowerShare` and `teeth.widthShare`: the lower row's size as a share of the upper row's, and a tooth's width as a share of its place on the arch.
-- `look.json` `templates.<id>.mouthPartsShiftM`: a part of the mouth (here `teeth_lower`) set lower for one template; the tongue keeps the jaw's height (`tongueOut`, `tongueTip` and `tongueBack` are lifted by as much).
+- `look.json` `templates.<id>.mouthPartsShiftM`: a part of the mouth (here `teeth_lower`, and `gums_lower`: the gum points that the template's `jawOpen` moves by more than 1 mm) set lower for one template; the tongue keeps the jaw's height (`tongueOut`, `tongueTip` and `tongueBack` are lifted by as much).
 - `make_sheets.py` prints, for every mix of `stretch.mixes`, the number of the mix beside the number of each of its shapes alone, and one line on how `mouthClose` is meant to be used.
 - `sal.json` is now tuned for the chosen head; the other head as last built is commit `aa3915b`.
 - `before_after_sheet.py`: F1's four panels over the four presets of an earlier build and of the build now; no letters on it.
 
-## Rounds 4 to 7 (2 December 2026): read `HANDOVER.md`
+## What the build does today (2 December 2026, after rounds 4 to 7 and the session of head_builder_four)
 
-`HANDOVER.md` in this folder is the written account of these rounds: what is pushed, every command with
-its minutes, the numbers of the head as pushed, where each thing is set, what is not done and the next
-steps. New files since the text above: `measure_face.py` (the outline's widths and where the features
-sit, a picture of F1 against stills of the build), `check_winding.py` (which way the eyeballs, teeth,
-tongue and cigar face; run by `rebuild_all.sh`), `HANDOVER.md`. The text above this section does not yet
-describe them, nor the record's new keys (`lids`, `speech_fit`, `mouth_checks`, `neck_edge`,
-`landmarks_common_frame_mm`, `cigar_lip_line_mm`), nor `sculpt.carriedAsTheJaw` and
-`sculpt.mouthPartsWidthShare` in `sal.json`.
+This section is the folder as it is now. Where the text above says otherwise, this section holds.
+`HANDOVER.md` has the commands with their minutes, the numbers and the next steps; `RESULTS.md` has the
+numbers of each session. Nothing here says a face is good or finished.
+
+Files added since the text above: `measure_face.py` (the outline's widths at each twentieth of the height
+and where the features sit, a picture of F1 against stills of the build), `check_winding.py` (which way the
+eyeballs, teeth, tongue and cigar face; `rebuild_all.sh` runs it and fails if an eyeball faces its middle),
+`HANDOVER.md`. Test added: `tests/look.winding.test.ts` (skips by name, with the reason, where no head is built).
+
+The steps of `build_head.py`, in their order, for `ict_facekit`:
+
+1. The template is read and put in the common frame (x to his left, -y front, z up, metres). `record.json`,
+   `landmarks_common_frame_mm`, says where its nose, lips, chin, mouth corner and brow are: every place in
+   `sal.json` is written in this frame, before the sculpt.
+2. The sculpt (`sculpt.py`, numbers in `pipeline/blender/sal/sal.json`, `sculpt`): `scale` and `dome`, then
+   `ops` (ramps, blobs, creases; summed), then `forms`, then `lateOps` (lids, pouches, the groove under each
+   bag; laid over the stiff eye regions), then `reliefs` (brow, hair band, lip tint).
+3. `forms` (new this session) are named volumes of the lower face: the hanging cheek (two blobs a side),
+   the chin's ball with its dimple, the second chin with the crease over it, the neck's ramp. Their places
+   are shares of `formsFrame` (the crown, the head's height and width). `formsKeep` holds the mouth's line
+   still while they move the flesh round it. The two ramps that widened the under-jaw and the neck to F1's
+   collar rows (1.19, and 1.52/1.45) are gone. The older lower-face pushes of `ops` (jowl blobs, groove,
+   double chin, chin knob, dimple, hollow, fold) are still there under the forms: not yet moved into forms.
+4. A crease may carry `fadeEndsM`: it rises from nothing over that length at both ends. The groove under
+   each bag has 16 mm (fault 18, the dark tick beside the nose, was this groove's inner end at full depth).
+   The thumb marks stop at the lids (they made sliver triangles at the lower lid's edge).
+5. The shapes. A shape is carried through the sculpt point by point, except: `sculpt.carriedAsTheJaw`
+   (the jaw's shapes keep the template's own move, scaled as the teeth are), and `sculpt.jawSwing`
+   (new): below the lips (`fromShare` 0.72 to `toShare` 0.80 of the head's height the two rules blend) the
+   jaw's shapes are the lower teeth's own stiff swing (a fit on the lower teeth; `record.json`, `jaw_swing`:
+   jawOpen 20.67 degrees) and every other shape there moves as the template's move times the teeth's scale
+   (`lipShapesBelowAsTheTeeth`). Before this the chin travelled 36.97 mm at jawOpen 1 (58.6 mm on 2aa71f1)
+   and the faces' jaw check read 29 of 30; now 57.8 mm and 30 of 30.
+6. Teeth, gums and tongue: `sculpt.mouthPartsWidthShare` (0.85 of the widened jaw), `look.json`,
+   `templates.ict_facekit.mouthPartsShiftM` (the lower row 3 mm back and 8 mm down).
+7. The 15 speech shapes: the recipe of `speech_from_units.json`; `speechJawShare` (1.19 in `sal.json`, the
+   builder's own choice, in the record) multiplies jawOpen's share in every recipe mix so that the lips open
+   as far as on 2aa71f1 at the widest speech shape. `viseme_PP` and `viseme_FF` are not mixed: `fit_speech`
+   searches their weights on the mesh (record, `speech_fit`). The blink is fitted too (`fit_blink`, record `lids`).
+8. The cigar is its own node. Its middle line crosses the lips `cigar.acrossFromMiddleM` (24.1 mm) from the
+   middle of the face and lies ON the lip line there (`axisOnTheLipLine`). `sal_cigarClench` parts both lips
+   round it (1,389 points of the skin and the mouth's inside, most 11.8 mm: MEASURED).
+   **`sal_cigarClench` at 0 is the face without the clench**: with every shape at 0 the lips are shut along
+   their whole line and the cigar's mesh passes through them (MEASURED on the points: at the cigar's place,
+   18 to 30 mm left of the middle, the lips stand 12.5 mm apart with the clench at 1 and are not apart at 0;
+   the record's `mouth_checks` numbers are all read WITH the clench at 1). So a player
+   that takes the cigar out of the mouth sets `sal_cigarClench` to 0 and hides or moves the cigar node; the
+   stills' preset "neutral" is NOT every shape at 0: it has the clench at 1, both frowns at 0.4 and
+   `mouthShrugLower` at 0.6 (`sal.json`, `presets`).
+9. The cigar's ride (node `cigar`, extras `rideM`, one move for each shape, and its place in the stills):
+   the mean move of the 24 skin points nearest the cigar's own surface with every shape at 0, read on each
+   head by itself (`cigar.rideFromNearestSkinPoints`; record, `cigar_ride_ring`). Before, it was the mean
+   of a ring of both lips' points, which since step 8 was half the lower lip's move: at jawOpen 1 the film
+   cigar ended 10.4 mm from the skin beside it. The face player's test reads the same 24 points, so its
+   number is now near 0 by the way the ride is made: it no longer checks the ride from outside.
+10. Two exports (`sal-head.film.glb` 68 names, `sal-head.rough.glb` 53 names), `record.json`, the stills,
+    the stretch table, the teeth-and-tongue table (`through`), `check_winding.py`.
+
+`LOOK_DUMP=<path.npz>` in front of `build_head.py` also writes the points before and after the sculpt, the
+skin flag, the parts, the jawOpen and mouthClose moves, the eyes and the triangles, plus
+`<path.npz>.shapes.npz` (every shape as built) and `<path.npz>.template.npz` (the template's own shapes).
+
+Record keys a reader may need: `lids`, `speech_fit`, `mouth_checks`, `neck_edge`, `landmarks_common_frame_mm`,
+`cigar_lip_line_mm`, `forms`, `jaw_swing`, `cigar_corner_point`, `cigar_in_from_corner_mm`,
+`cigar_axis_raised_to_the_lip_line_mm`, `cigar_ride_ring`, `stretch`, `through`, `exports`.
+
+What is not built: see `HANDOVER.md`, "What is not done".
