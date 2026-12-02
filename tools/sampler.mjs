@@ -21,7 +21,7 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, ffmpeg, config, root, at } from "./lib/cli.mjs";
-import { RATE, OWN as MIX_OWN, integratedLufs, levelLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
+import { RATE, OWN as MIX_OWN, integratedLufs, levelLufs, listedAsPlayed, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
 import { decode } from "./lib/loader.mjs";
 import { bedIdsOf, classOf, fallsWithDistance, gainDbOf } from "./mix.mjs"; // which rows are beds and which rule a row falls under: the one rule the mix uses
 import { exportName, keepFile } from "./keep.mjs";
@@ -78,7 +78,7 @@ export const planOf = (sounds, manifest) => {
       if (!item || item.kind === "line" || item.kind === "music") continue;
       for (const p of [...item.pieces].sort((a, b) => a.index - b.index)) {
         const loop = p.loop && p.loop.end > p.loop.start ? { start: p.loop.start, end: p.loop.end } : null;
-        pieces.push({ id: p.id, row: row.id, index: p.index, take: p.take, kind: item.kind, file: shippedPath(manifest, p), seconds: Number((loop ? loop.end - loop.start : p.seconds).toFixed(4)), loop, soundsLike: row.sounds_like, listPeakDb: p.peakDb ?? null, listed: { ...(typeof p.lufs === "number" ? { lufs: p.lufs } : {}), ...(typeof p.peakDb === "number" ? { peakDb: p.peakDb } : {}), ...(typeof p.measure === "string" ? { measure: p.measure } : {}) } });
+        pieces.push({ id: p.id, row: row.id, index: p.index, take: p.take, kind: item.kind, file: shippedPath(manifest, p), seconds: Number((loop ? loop.end - loop.start : p.seconds).toFixed(4)), loop, soundsLike: row.sounds_like, listPeakDb: p.peakDb ?? null, listed: { ...(typeof p.lufs === "number" ? { lufs: p.lufs } : {}), ...(typeof p.peakDb === "number" ? { peakDb: p.peakDb } : {}), ...(typeof p.measure === "string" ? { measure: p.measure } : {}), ...(p.lufsChannels === 2 ? { lufsChannels: 2, ...(typeof p.foldLufs === "number" ? { foldLufs: p.foldLufs } : {}) } : {}) } });
       }
     }
     if (!pieces.length) continue;
@@ -199,7 +199,8 @@ export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
   const listNotUsed = [];
   for (const item of timeline.items) {
     const key = `${item.row}|${item.index}`;
-    const says = item.listed ?? null;
+    // The sampler plays one channel in the middle: of a piece whose loudness is over both channels the list's fold number is the one (M42).
+    const says = listedAsPlayed(item.listed ?? null, { placed: false, noPlace: "middle" });
     if (says && typeof says.lufs === "number" && bedIds.has(item.row)) {
       const own = levelLufs([samples.get(key)]).lufs;
       if (Number.isFinite(own) && Math.abs(says.lufs - own) > OWN.listApartMaxDb) {

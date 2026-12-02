@@ -345,7 +345,22 @@ export const roomTailOverDryDb = (seconds, sendDb, rate = RATE) => {
 };
 
 /** Where a number of a row's level came from, for the record. */
-export const FROM = { listed: "listed", measured: "measured, not listed", listedAfterBand: "listed, after its band (lufsAfterBand)", measuredAfterBand: "measured after its band, not listed" };
+export const FROM = { listed: "listed", measured: "measured, not listed", listedAfterBand: "listed, after its band (lufsAfterBand)", measuredAfterBand: "measured after its band, not listed", listedFold: "listed, the one-channel fold's (foldLufs)" };
+
+/**
+ * The list's numbers of a piece as THIS player plays the row (the manager's call M42, the lead's ruling B115).
+ * A piece of the list that says `lufsChannels: 2` has its `lufs` read over BOTH channels of its file: that is
+ * the loudness of a row with no place played as the page plays it, both channels each at 1 (NO_PLACE.page).
+ * Played any other way (in the middle, one channel at 0.7071 a side; or at a place) the sound is the
+ * one-channel fold, and its loudness is the list's `foldLufs`. Where the list has none, the fold is measured.
+ * A piece without `lufsChannels` comes back as it is.
+ */
+export const listedAsPlayed = (piece, { placed = false, noPlace = "middle" } = {}) => {
+  if (!piece || piece.lufsChannels !== 2) return piece;
+  if (!placed && noPlace === "page") return piece;
+  const { lufs: _both, lufsChannels: _two, foldLufs, ...rest } = piece;
+  return { ...rest, ...(Number.isFinite(foldLufs) ? { lufs: foldLufs, lufsIs: "foldLufs" } : {}) };
+};
 
 /**
  * The level of one piece, without mixing anything: its loudness and (for a voice) its peak from the list of
@@ -376,7 +391,7 @@ export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf, through =
     } else if (Number.isFinite(piece?.lufs)) {
       lufs = piece.lufs;
       measure = piece.measure ?? null;
-      lufsFrom = FROM.listed;
+      lufsFrom = piece.lufsIs === "foldLufs" ? FROM.listedFold : FROM.listed;
     } else {
       const m = levelLufs([samplesOf()]);
       lufs = m.lufs;
@@ -561,7 +576,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
     const band = speakerBand(r);
     if (!levels.has(levelKey)) {
-      const l = levelOf(cls, listed(r), () => samples, mix, gainOf, band ? { band, id: r.id } : null);
+      // The list's loudness as this row is played: a number read over both channels is for a row with no place played as the page plays it (M42).
+      const l = levelOf(cls, listedAsPlayed(listed(r), { placed: !!r.at, noPlace }), () => samples, mix, gainOf, band ? { band, id: r.id } : null);
       const more = aboveDb(r, cls);
       if (!Number.isFinite(more)) throw new Error("What a row is played over its class's level is a number of decibels (aboveDb).");
       levels.set(levelKey, more ? { ...l, gainDbExact: l.gainDbExact + more, gain: l.gain * Math.pow(10, more / 20), targetLufs: l.targetLufs === null ? null : l.targetLufs + more, aboveItsClassDb: more } : l);

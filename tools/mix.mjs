@@ -185,7 +185,7 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
   const piece = row.kind === "sound" ? pieces.find((p) => p?.index === row.take) ?? null : pieces[0] ?? null;
   const file = piece ? inside(base, piece.source) : null;
   // What the list says of the shipped piece's level: the mix reads these before it measures anything (M31).
-  const listed = piece ? { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined, lufsAfterBand: typeof piece.lufsAfterBand === "number" ? piece.lufsAfterBand : undefined, listed: true } : null;
+  const listed = piece ? { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined, lufsAfterBand: typeof piece.lufsAfterBand === "number" ? piece.lufsAfterBand : undefined, ...(piece.lufsChannels === 2 ? { lufsChannels: 2, foldLufs: typeof piece.foldLufs === "number" ? piece.foldLufs : undefined } : {}), listed: true } : null;
   // A piece of music is what the game plays: the shipped file of the list, in the first of the list's sets that
   // has it (Decision B64). Its source stands in only where no shipped file is there.
   if (row.kind === "music" && piece && typeof piece.file === "string") {
