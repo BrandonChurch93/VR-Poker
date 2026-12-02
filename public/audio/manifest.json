@@ -2972,6 +2972,22 @@
     }
    ]
   },
+  "A10.18": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.18",
+     "seconds": 1.82,
+     "loop": null,
+     "lufs": -23.4,
+     "peakDb": -7.3,
+     "index": 0,
+     "id": "A10.18",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.18.wav"
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -17622,6 +17638,55 @@
       },
       "lufs": -20.7,
       "timing": "public/audio/mp3/voice/A9.16.json"
+     }
+    }
+   },
+   {
+    "id": "A10.18",
+    "piece": "A10.18",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.18.wav",
+    "gainDb": 0,
+    "seconds": 1.82,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.18.ogg",
+      "bytes": 16399,
+      "sha256": "2260bb8d8032c1b2",
+      "seconds": 1.82,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 87360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.820 s on disk against 1.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -23.4,
+      "timing": "public/audio/opus/voice/A10.18.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.18.mp3",
+      "bytes": 14996,
+      "sha256": "ea2570ab5168435d",
+      "seconds": 1.82,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 87360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.820 s on disk against 1.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.8 dB against -7.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/mp3/voice/A10.18.json"
      }
     }
    },
