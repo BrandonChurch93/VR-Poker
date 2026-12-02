@@ -12,7 +12,7 @@ right. No mouth shape is proven by a talking clip (addendum 009, section 4).
 
 ## 1. What is pushed
 
-Tip of `agent/faces`: the commit that holds this file; under it 1b1d941, the code as tested (origin/main f7d299f, join 26, merged in).
+Tip of `agent/faces`: the commit that holds this file; under it 1b1d941, the code as tested (origin/main f7d299f, join 26, merged in). After 1b1d941 only this file changed.
 
 | What | Where | State |
 | --- | --- | --- |
@@ -248,8 +248,9 @@ The test builds a body whose bones lie at odd turns on purpose. Open: requests 9
    (`pipeline/blender/look/rebuild_all.sh --only=ict_facekit`), run
    `npm run faces -- --all && npm run faces -- check && npm run faces -- choice` with no
    `--look-from`, and commit the records (`pipeline/faces/records/`) and `public/faces/` if a byte
-   changed (MEASURED today: against the look of 1db259f no byte changes). Then the two tests of
-   `tests/pipeline-faces.test.ts` that fail on `main`'s head pass again; nothing is to be loosened.
+   changed (MEASURED today: against the look of 1db259f and of a66dac7 no row file changes). If the
+   two jaw tests of `tests/pipeline-faces.test.ts` fail on the head built from `main`, the head is
+   at fault (the lead's ruling); nothing is to be loosened.
 3. When the lead names another head commit: `git -C /tmp/look2 checkout --detach <commit>`,
    `rm -rf /tmp/look2/out/work/look`, the head's one command there, then the gate, the bake, the check
    and the choice of section 6. Put the numbers beside the table of section 3. A number that got worse
