@@ -1287,6 +1287,41 @@
     }
    ]
   },
+  "cigar.ash": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cigar.ash.1",
+     "seconds": 0.45,
+     "loop": null,
+     "peakDb": -4.3,
+     "index": 0,
+     "id": "cigar.ash.1",
+     "take": 1,
+     "source": "audio/sfx/source/cigar.ash.piece1.wav"
+    },
+    {
+     "file": "sfx/cigar.ash.2",
+     "seconds": 0.2,
+     "loop": null,
+     "peakDb": -7.8,
+     "index": 1,
+     "id": "cigar.ash.2",
+     "take": 1,
+     "source": "audio/sfx/source/cigar.ash.piece2.wav"
+    },
+    {
+     "file": "sfx/cigar.ash.3",
+     "seconds": 0.43,
+     "loop": null,
+     "peakDb": -4.1,
+     "index": 2,
+     "id": "cigar.ash.3",
+     "take": 1,
+     "source": "audio/sfx/source/cigar.ash.piece3.wav"
+    }
+   ]
+  },
   "cigar.light": {
    "kind": "sound",
    "pieces": [
@@ -1992,11 +2027,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "cigar.ash",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -2061,6 +2091,14 @@
    "id": "cigar.draw.1",
    "why": [
     "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click"
+   ]
+  },
+  {
+   "row": "cigar.ash",
+   "id": "cigar.ash.2",
+   "why": [
+    "its length 0.17 s against the row's middle 0.40 s",
+    "its brightness 557 Hz against the row's middle 2402 Hz"
    ]
   },
   {
@@ -8292,6 +8330,193 @@
     }
    },
    {
+    "id": "cigar.ash.1",
+    "row": "cigar.ash",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cigar.ash.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.45
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.42
+    },
+    "seconds": 0.45,
+    "held": 1,
+    "loudDb": -21.8,
+    "brightHz": 2402,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cigar.ash.1.ogg",
+      "bytes": 8398,
+      "sha256": "0edca4777fb9418a",
+      "seconds": 0.45,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cigar.ash.1.mp3",
+      "bytes": 12116,
+      "sha256": "0344c9e452555157",
+      "seconds": 0.45,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cigar.ash.2",
+    "row": "cigar.ash",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cigar.ash.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.4,
+    "cut": {
+     "start": 0,
+     "end": 0.2
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.17
+    },
+    "seconds": 0.2,
+    "held": 1,
+    "loudDb": -18.4,
+    "brightHz": 557,
+    "listenFirst": [
+     "its length 0.17 s against the row's middle 0.40 s",
+     "its brightness 557 Hz against the row's middle 2402 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cigar.ash.2.ogg",
+      "bytes": 4578,
+      "sha256": "54ea96a505b6e149",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.9 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cigar.ash.2.mp3",
+      "bytes": 6356,
+      "sha256": "e6742e09df42da3e",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.2 dB against -7.9 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cigar.ash.3",
+    "row": "cigar.ash",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cigar.ash.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.6,
+    "cut": {
+     "start": 0,
+     "end": 0.43
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.4
+    },
+    "seconds": 0.43,
+    "held": 1,
+    "loudDb": -22.5,
+    "brightHz": 3191,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cigar.ash.3.ogg",
+      "bytes": 7372,
+      "sha256": "d50d35d2e6f19997",
+      "seconds": 0.43,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 20640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.430 s on disk against 0.430 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cigar.ash.3.mp3",
+      "bytes": 11540,
+      "sha256": "0a42783b4325d829",
+      "seconds": 0.43,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 20640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.430 s on disk against 0.430 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "cigar.light",
     "row": "cigar.light",
     "kind": "one",
@@ -11425,11 +11650,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "cigar.ash",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
