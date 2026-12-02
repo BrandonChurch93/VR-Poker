@@ -9,44 +9,44 @@
  "text_sent": "[one short laugh, it escapes him] [chuckles] Heh.",
  "scene": {
   "file": "audio/voice/source/peanut.take1.wav",
-  "start": 9.41,
-  "end": 10.088
+  "start": 7.35,
+  "end": 9.89
  },
- "seconds": 0.678,
+ "seconds": 2.54,
  "words": {
-  "start": 0.11,
-  "end": 0.678
+  "start": 2.17,
+  "end": 2.738
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.73,
-   "end": -0.61
+   "start": 1.33,
+   "end": 1.45
   },
   {
    "c": " ",
-   "start": -0.13,
-   "end": 0.11
+   "start": 1.93,
+   "end": 2.17
   },
   {
    "c": "H",
-   "start": 0.11,
-   "end": 0.15
+   "start": 2.17,
+   "end": 2.21
   },
   {
    "c": "e",
-   "start": 0.15,
-   "end": 0.19
+   "start": 2.21,
+   "end": 2.25
   },
   {
    "c": "h",
-   "start": 0.19,
-   "end": 0.67
+   "start": 2.25,
+   "end": 2.73
   },
   {
    "c": ".",
-   "start": 0.67,
-   "end": 0.678
+   "start": 2.73,
+   "end": 2.738
   }
  ],
  "matched": "letter for letter",

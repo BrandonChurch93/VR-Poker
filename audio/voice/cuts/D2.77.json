@@ -9,194 +9,194 @@
  "text_sent": "[flat, three plain facts] He stops. Walks over. Eats the hat.",
  "scene": {
   "file": "audio/voice/source/pride.take1.wav",
-  "start": 21.385,
+  "start": 21.8,
   "end": 25.27
  },
- "seconds": 3.885,
+ "seconds": 3.47,
  "words": {
-  "start": 0.044,
-  "end": 3.523
+  "start": -0.371,
+  "end": 3.108
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.031,
-   "end": 0.044
+   "start": -0.384,
+   "end": -0.371
   },
   {
    "c": "H",
-   "start": 0.044,
-   "end": 0.05
+   "start": -0.371,
+   "end": -0.365
   },
   {
    "c": "e",
-   "start": 0.05,
-   "end": 0.056
+   "start": -0.365,
+   "end": -0.359
   },
   {
    "c": " ",
-   "start": 0.056,
-   "end": 0.136
+   "start": -0.359,
+   "end": -0.279
   },
   {
    "c": "s",
-   "start": 0.136,
-   "end": 0.248
+   "start": -0.279,
+   "end": -0.167
   },
   {
    "c": "t",
-   "start": 0.248,
-   "end": 0.36
+   "start": -0.167,
+   "end": -0.055
   },
   {
    "c": "o",
-   "start": 0.36,
-   "end": 0.472
+   "start": -0.055,
+   "end": 0.057
   },
   {
    "c": "p",
-   "start": 0.472,
-   "end": 0.584
+   "start": 0.057,
+   "end": 0.169
   },
   {
    "c": "s",
-   "start": 0.584,
-   "end": 0.696
+   "start": 0.169,
+   "end": 0.281
   },
   {
    "c": ".",
-   "start": 0.696,
-   "end": 0.936
+   "start": 0.281,
+   "end": 0.521
   },
   {
    "c": " ",
-   "start": 0.936,
-   "end": 1.176
+   "start": 0.521,
+   "end": 0.761
   },
   {
    "c": "W",
-   "start": 1.176,
-   "end": 1.236
+   "start": 0.761,
+   "end": 0.821
   },
   {
    "c": "a",
-   "start": 1.236,
-   "end": 1.296
+   "start": 0.821,
+   "end": 0.881
   },
   {
    "c": "l",
-   "start": 1.296,
-   "end": 1.356
+   "start": 0.881,
+   "end": 0.941
   },
   {
    "c": "k",
-   "start": 1.356,
-   "end": 1.416
+   "start": 0.941,
+   "end": 1.001
   },
   {
    "c": "s",
-   "start": 1.416,
-   "end": 1.496
+   "start": 1.001,
+   "end": 1.081
   },
   {
    "c": " ",
-   "start": 1.496,
-   "end": 1.576
+   "start": 1.081,
+   "end": 1.161
   },
   {
    "c": "o",
-   "start": 1.576,
-   "end": 1.656
+   "start": 1.161,
+   "end": 1.241
   },
   {
    "c": "v",
-   "start": 1.656,
-   "end": 1.736
+   "start": 1.241,
+   "end": 1.321
   },
   {
    "c": "e",
-   "start": 1.736,
-   "end": 1.816
+   "start": 1.321,
+   "end": 1.401
   },
   {
    "c": "r",
-   "start": 1.816,
-   "end": 1.896
+   "start": 1.401,
+   "end": 1.481
   },
   {
    "c": ".",
-   "start": 1.896,
-   "end": 2.176
+   "start": 1.481,
+   "end": 1.761
   },
   {
    "c": " ",
-   "start": 2.176,
-   "end": 2.456
+   "start": 1.761,
+   "end": 2.041
   },
   {
    "c": "E",
-   "start": 2.456,
-   "end": 2.576
+   "start": 2.041,
+   "end": 2.161
   },
   {
    "c": "a",
-   "start": 2.576,
-   "end": 2.616
+   "start": 2.161,
+   "end": 2.201
   },
   {
    "c": "t",
-   "start": 2.616,
-   "end": 2.656
+   "start": 2.201,
+   "end": 2.241
   },
   {
    "c": "s",
-   "start": 2.656,
-   "end": 2.696
+   "start": 2.241,
+   "end": 2.281
   },
   {
    "c": " ",
-   "start": 2.696,
-   "end": 2.776
+   "start": 2.281,
+   "end": 2.361
   },
   {
    "c": "t",
-   "start": 2.776,
-   "end": 2.803
+   "start": 2.361,
+   "end": 2.388
   },
   {
    "c": "h",
-   "start": 2.803,
-   "end": 2.829
+   "start": 2.388,
+   "end": 2.414
   },
   {
    "c": "e",
-   "start": 2.829,
-   "end": 2.856
+   "start": 2.414,
+   "end": 2.441
   },
   {
    "c": " ",
-   "start": 2.856,
-   "end": 2.936
+   "start": 2.441,
+   "end": 2.521
   },
   {
    "c": "h",
-   "start": 2.936,
-   "end": 3.123
+   "start": 2.521,
+   "end": 2.708
   },
   {
    "c": "a",
-   "start": 3.123,
-   "end": 3.309
+   "start": 2.708,
+   "end": 2.894
   },
   {
    "c": "t",
-   "start": 3.309,
-   "end": 3.496
+   "start": 2.894,
+   "end": 3.081
   },
   {
    "c": ".",
-   "start": 3.496,
-   "end": 3.523
+   "start": 3.081,
+   "end": 3.108
   }
  ],
  "matched": "letter for letter",

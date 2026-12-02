@@ -1,0 +1,134 @@
+{
+ "id": "C6.22",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[stunned, hushed] Did Vince just laugh?",
+ "scene": {
+  "file": "audio/voice/source/peanut.take1.wav",
+  "start": 10.12,
+  "end": 11.76
+ },
+ "seconds": 1.64,
+ "words": {
+  "start": 0.04,
+  "end": 1.728
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.032,
+   "end": 0.04
+  },
+  {
+   "c": "D",
+   "start": 0.04,
+   "end": 0.093
+  },
+  {
+   "c": "i",
+   "start": 0.093,
+   "end": 0.147
+  },
+  {
+   "c": "d",
+   "start": 0.147,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "V",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "i",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "c": "n",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "c": "c",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "c": "e",
+   "start": 0.54,
+   "end": 0.6
+  },
+  {
+   "c": " ",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": "j",
+   "start": 0.68,
+   "end": 0.74
+  },
+  {
+   "c": "u",
+   "start": 0.74,
+   "end": 0.8
+  },
+  {
+   "c": "s",
+   "start": 0.8,
+   "end": 0.86
+  },
+  {
+   "c": "t",
+   "start": 0.86,
+   "end": 0.92
+  },
+  {
+   "c": " ",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "c": "l",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "a",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "c": "u",
+   "start": 1.24,
+   "end": 1.4
+  },
+  {
+   "c": "g",
+   "start": 1.4,
+   "end": 1.56
+  },
+  {
+   "c": "h",
+   "start": 1.56,
+   "end": 1.72
+  },
+  {
+   "c": "?",
+   "start": 1.72,
+   "end": 1.728
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

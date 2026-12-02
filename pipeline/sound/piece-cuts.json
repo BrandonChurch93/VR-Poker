@@ -1,0 +1,6 @@
+{
+ "note": "kit/addenda/009 and the manager's call M29 (Dec 2, 2026; the lead's mail of 3:53 AM MT): a piece bought one event a call that holds more events than the row asks for is cut at a measured silence to the number asked, at no cost. The whole piece stays in audio/sfx/source/ for Brandon, and the row is named among those to listen to first. Which events are kept is measured by pipeline/sound/lib/ship.mjs (eventsToKeep): the first ones, unless the first begins with the call's file, then the last ones. No number of elevenlabs.checks moves: silence is still 40 dB under the piece's own peak.",
+ "rows": {
+  "table.knock": { "decision": "M29", "events": 2, "pieces": [2, 3, 4], "why": "the row asks for two knuckles rapping twice; pieces 2, 3 and 4 hold three knocks, piece 1 two (MEASURED)" }
+ }
+}

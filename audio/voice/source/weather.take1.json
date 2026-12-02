@@ -81,13 +81,7 @@
   "source": "TTS",
   "charged": 392
  },
- "failedRows": [
-  "D2.06",
-  "D2.07",
-  "D2.10",
-  "D2.11",
-  "D2.12"
- ],
+ "failedRows": [],
  "answer": {
   "alignment": {
    "characters": [
@@ -5569,6 +5563,188 @@
    "when": "Dec 2, 2026, 2:36:01 AM MT",
    "reason": "the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of",
    "moved": []
+  },
+  {
+   "when": "Dec 2, 2026, 3:57:27 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": [
+    {
+     "id": "D2.01",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 0.04,
+      "end": 4.49
+     },
+     "now": {
+      "start": 0.04,
+      "end": 3.34
+     }
+    },
+    {
+     "id": "D2.02",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 4.64,
+      "end": 6.48
+     },
+     "now": {
+      "start": 3.39,
+      "end": 6.48
+     }
+    },
+    {
+     "id": "D2.03",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 8.71,
+      "end": 14.445
+     },
+     "now": {
+      "start": 8.76,
+      "end": 14.48
+     }
+    },
+    {
+     "id": "D2.04",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 14.48,
+      "end": 15.92
+     },
+     "now": {
+      "start": 14.64,
+      "end": 15.935
+     }
+    },
+    {
+     "id": "D2.05",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 15.99,
+      "end": 19.405
+     },
+     "now": {
+      "start": 16.02,
+      "end": 19.455
+     }
+    },
+    {
+     "id": "D2.06",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 19.441,
+      "end": 24.395
+     },
+     "now": {
+      "start": 19.53,
+      "end": 24.52
+     }
+    },
+    {
+     "id": "D2.07",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 24.395,
+      "end": 26.965
+     },
+     "now": {
+      "start": 24.57,
+      "end": 26.985
+     }
+    },
+    {
+     "id": "D2.08",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 27.042,
+      "end": 28.125
+     },
+     "now": {
+      "start": 27.07,
+      "end": 28.15
+     }
+    },
+    {
+     "id": "D2.09",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 28.163,
+      "end": 32.535
+     },
+     "now": {
+      "start": 28.26,
+      "end": 32.535
+     }
+    },
+    {
+     "id": "D2.10",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 32.59,
+      "end": 35.825
+     },
+     "now": {
+      "start": 32.59,
+      "end": 36.13
+     }
+    },
+    {
+     "id": "D2.11",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 35.825,
+      "end": 37.043
+     },
+     "now": {
+      "start": 36.19,
+      "end": 37.21
+     }
+    },
+    {
+     "id": "D2.12",
+     "before": {
+      "file": "audio/voice/source/weather.take1.wav",
+      "start": 37.043,
+      "end": 39.81
+     },
+     "now": {
+      "start": 37.27,
+      "end": 39.81
+     }
+    }
+   ]
+  },
+  {
+   "when": "Dec 2, 2026, 3:59:39 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": []
+  },
+  {
+   "when": "Dec 2, 2026, 4:00:24 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": []
   }
- ]
+ ],
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "medium.en",
+  "scene": "Did I ever tell you guys I dated the weather girl? Channel 9. Oh, here we go. True story. Six weeks. And when she pointed at the map on TV, that was a signal. For me. A signal for what? Like if she pointed at the coast, that meant she was thinking about me. Kid, she pointed at the coast because that's where the rain was. That's what she wanted the public to think. Why'd it end? She got transferred. She cried on the air. They said it was allergies. Oooooooh, ha, ha, allergies! You're an idiot. I got it on tape! I'll bring the tape!",
+  "faults": [],
+  "listenFirst": [
+   {
+    "id": "D2.02",
+    "why": "D2.02: the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\" (both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended)"
+   },
+   {
+    "id": "D2.04",
+    "why": "D2.04: the row \"A signal for what?\"; small.en heard \"The signal for what?\"; medium.en heard \"The signal for what?\" (both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended)"
+   },
+   {
+    "id": "D2.10",
+    "why": "D2.10: the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\" (the two hearings differ from the row and from each other: not a failed take, no remake unattended)"
+   }
+  ],
+  "remakeOfALineAlone": []
+ }
 }

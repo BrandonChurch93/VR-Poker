@@ -45,9 +45,7 @@
   "source": "TTS",
   "charged": 80
  },
- "failedRows": [
-  "C14.04"
- ],
+ "failedRows": [],
  "answer": {
   "alignment": {
    "characters": [
@@ -1197,6 +1195,60 @@
    "when": "Dec 2, 2026, 2:36:03 AM MT",
    "reason": "the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of",
    "moved": []
+  },
+  {
+   "when": "Dec 2, 2026, 3:58:04 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": [
+    {
+     "id": "C14.01",
+     "before": {
+      "file": "audio/voice/source/head.take1.wav",
+      "start": 0.15,
+      "end": 3.865
+     },
+     "now": {
+      "start": 0.15,
+      "end": 3.175
+     }
+    },
+    {
+     "id": "C14.02",
+     "before": {
+      "file": "audio/voice/source/head.take1.wav",
+      "start": 3.89,
+      "end": 6.97
+     },
+     "now": {
+      "start": 3.26,
+      "end": 6.73
+     }
+    },
+    {
+     "id": "C14.03",
+     "before": {
+      "file": "audio/voice/source/head.take1.wav",
+      "start": 6.97,
+      "end": 8.615
+     },
+     "now": {
+      "start": 6.95,
+      "end": 8.51
+     }
+    },
+    {
+     "id": "C14.04",
+     "before": {
+      "file": "audio/voice/source/head.take1.wav",
+      "start": 8.81,
+      "end": 10
+     },
+     "now": {
+      "start": 8.81,
+      "end": 9.92
+     }
+    }
+   ]
   }
  ],
  "rechecks": [
@@ -1209,5 +1261,14 @@
     "no bracketed direction is spoken aloud, as far as timing can tell"
    ]
   }
- ]
+ ],
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "Kid, your friend touched the head. Nobody touches the head, pal! Lou touched the head. Florida.",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
 }

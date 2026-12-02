@@ -1,0 +1,30 @@
+{
+ "note": "Words the manager added to a row's own prompt for a remake he answered for in writing (kit/addenda/009, section 6; the lead's Decision B38, Dec 2, 2026, 3:53 AM MT). `sound/sounds.json` is not edited: the remake's prompt is the row's own prompt with `add` put in after `anchor`, which must be found exactly once. Bought with: npm run sound -- buy --id <row> --take <n> --manager <call>. One remake a take named here and no more.",
+ "remakes": [
+  {
+   "row": "glass.tip",
+   "takes": [
+    1,
+    2
+   ],
+   "call": "M28",
+   "anchor": "and stopping.",
+   "add": "It opens at once with the dull clunk of the thick glass landing on its side on the felt, then the spill, then the short roll to rest. The glass stays whole.",
+   "characters": 353,
+   "judged": {
+    "firstSoundWithinSeconds": 0.3,
+    "loudestWithinSeconds": 1,
+    "descriptions": 3,
+    "atMostNaming": 1,
+    "naming": "breaking glass"
+   },
+   "why": "the manager's measure: the takes do not have the row's shape (about two seconds of small sounds, then the loudest event at 2.57 s in take 1 and 2.16 s in take 2, then near silence); the row plays when a glass is knocked over, so the knock comes first and the roll ends it",
+   "ships": {
+    "call": "M30",
+    "what": "remakes",
+    "until": "Brandon has heard the row at Review stop 2",
+    "words": "The manager's call M30 (Dec 2, 2026, 4:21 AM MT; it replaces the last two sentences of M28's point on this row and nothing else): the two remakes ship as glass.tip.1 and glass.tip.2 in place of the first takes, checked as every shipped file is, until Brandon has heard the row at Review stop 2. The row stays at the head of those to listen to first; its note gives where the loudest sound lies and the tool's words for all four files; all four are kept and offered to him at Review stop 2. No third buy, no trim and no other edit of these files, beyond what the kit does to every shipped file, before he has heard them. The first takes' 88 credits become the takes not kept, in place of the remakes' 88."
+   }
+  }
+ ]
+}
