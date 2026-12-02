@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
+import { bedGain } from "../src/scenes/room/index";
 import { SOUND } from "../src/sound/book";
 import { forceOfSpeed, gainOfForce, indexOf, isSounding, pieceOfForce, quiet, sounding } from "../src/sound/log";
 import { radioAt, radioRound } from "../src/sound/radio";
@@ -67,7 +68,7 @@ describe("the event log", () => {
     const { sound } = stepNight(1987, "capture", TICKS);
     const sets = sound.events.filter((e) => e.id === "bed.neon" && e.action === "set");
     expect(sets.map((e) => [e.tick, e.gain])).toEqual([[TICKS / 2, 1]]);
-    expect(sound.events.find((e) => e.id === "bed.neon" && e.action === "play")?.gain).toBe(TUNING.neonGainLampOn);
+    expect(sound.events.find((e) => e.id === "bed.neon" && e.action === "play")?.gain).toBe(bedGain("bed.neon", { lamp: { ...emptyWorld(config, 1987, "capture").room.lamp, level: 1 } }));
   });
 });
 
