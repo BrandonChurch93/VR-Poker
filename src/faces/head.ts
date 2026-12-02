@@ -6,7 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { PARTS } from "./names";
+import { OWN_THING, PARTS, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 
 export interface Head {
@@ -27,6 +27,8 @@ export interface Head {
   /** From the file's own extras when it has them; else the STATED numbers (CONTRACT, section 8). */
   numbers: HeadNumbers;
   numbersFrom: "file" | "stated";
+  /** The man's own thing (Sal's cigar): its node, where it rests, and how it rides the lip when the file says (`extras.rideM`). */
+  own: { node: THREE.Object3D; rest: [number, number, number]; rideM: Record<string, number[]> | null } | null;
 }
 
 /** The rough tier loads the rough head; preview and film load the film head. */
@@ -62,6 +64,10 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const right = root.getObjectByName(PARTS.eyeRight) ?? null;
   if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
   const own = numbersOf(headNode);
+  // The own thing, by the name of its node. Its ride comes from the file or not at all: STATED by the
+  // head's builder (Dec 2, 5:00 AM MT) as `extras.rideM` on the node, not in the file yet.
+  const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+  const ride = (thing?.userData as Record<string, unknown> | undefined)?.rideM;
   return {
     man,
     set,
@@ -73,6 +79,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest: { left: left ? left.quaternion.clone() : new THREE.Quaternion(), right: right ? right.quaternion.clone() : new THREE.Quaternion() },
     numbers: own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
+    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: ride && typeof ride === "object" ? (ride as Record<string, number[]>) : null } : null,
   };
 };
 
@@ -93,6 +100,11 @@ export const applyFace = (head: Head, face: Face): void => {
   }
   if (head.missing.length === 0) {
     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
+  }
+  // The own thing rides the lip by the head's own numbers. With none in the file it keeps its place.
+  if (head.own?.rideM) {
+    const at = rideOf(head.own.rest, head.own.rideM, face.shapes);
+    head.own.node.position.set(at[0], at[1], at[2]);
   }
   // The head looks down its own +z; +x is his left. Yaw to his left is a turn about +y; pitch down is a turn about +x.
   for (const side of ["left", "right"] as const) {

@@ -273,3 +273,15 @@ describe("the files of the bake, when they are there", () => {
     expect(phaseOf(5, config.clock.tickHz, STEP_HZ, HZ)).toBe(1);
   });
 });
+
+describe("the own thing on the lip", () => {
+  it("moves by the head's own numbers for each shape name, and stays put with none", async () => {
+    const { rideOf } = await import("../src/faces");
+    const rest = [0.01, -0.03, 0.09] as const;
+    expect(rideOf(rest, {}, { jawOpen: 1 })).toEqual([0.01, -0.03, 0.09]);
+    const at = rideOf(rest, { jawOpen: [0, -0.02, 0.001], mouthPucker: [0, 0, 0.004], notAShape: [1, 1, 1] }, { jawOpen: 0.5, mouthPucker: 1 });
+    expect(at[0]).toBeCloseTo(0.01, 9);
+    expect(at[1]).toBeCloseTo(-0.04, 9);
+    expect(at[2]).toBeCloseTo(0.0945, 9);
+  });
+});

@@ -10,20 +10,23 @@ Labels: MEASURED (run here and read), STATED (a page or a person says so), UNKNO
 
 | Function | File | Runs in | What it does |
 | --- | --- | --- | --- |
-| `faceAt(input)` | `face.ts` | Node and browser | The whole face of one man at one tick: every shape's value, the two eye turns, the numbers for head, neck, shoulders and chest. Plain data out |
-| `liveAt(input)` | `live.ts` | Node and browser | The live layer alone (section 6 of the kit): blinks, darts, the look, lids that follow the eye, listening, breathing, the tell, the temper |
-| `lineAt(performance, lineTick, setting)` | `line.ts` | Node and browser | A line's performance at a tick of the line, stepped or smooth |
-| `stepOf(...)`, `stepPlan(...)` | `step.ts` | Node and browser | The stepping rule of section 5: which instant each step shows |
-| `mixFace(...)` | `mix.ts` | Node and browser | Adds the layers and keeps the sum inside what the face can do |
-| `shapeNames(config, man)`, `partOf(name)` | `names.ts` | Node and browser | The man's shape names from `faces.shapes`, and which part of the face each belongs to (mouth, eyes, lids, brows) |
-| `readPerformance(json)` | `performance.ts` | Node and browser | Checks one performance file and gives it as typed data. Fails loudly on a file that is not in the format |
-| `readGlb(bytes)`, `headFacts(glb)` | `glb.ts` | Node and browser | Reads a head file with no three.js: the names, the points, the shapes, the parts. For tests and measures |
-| `loadHead(options)` | `head.ts` | browser | Loads a man's head (film or rough by the tier), finds every shape by name and every part by name |
+| `faceAt(input)` | `face.ts` | Node and browser | The whole face of one man at one tick: every shape's value, the two eye turns, the numbers for head, shoulders and chest. Plain data out |
+| `blinkFace(input)` | `face.ts` | Node and browser | The rest face with the player's own blink fully on. For the lid check on the head |
+| `lineAt(performance, frame)` | `line.ts` | Node and browser | A line's values at one frame of its file |
+| `pickSteps`, `shownFrame`, `phaseOf`, `digitsOf`, `framesOfDigits`, `stepCount`, `stepSpan` | `step.ts` | Node and browser | The stepping of section 5: which frame each step shows, from the file's digits or from the rule |
+| `readPerformance(json, note?)` | `performance.ts` | Node and browser | Checks one performance file and gives it as typed data, or null with a note when it is not format 1 |
+| `valuesAt`, `curveAt`, `closedAt`, `moodAt`, `lookMarkedAt` | `performance.ts` | Node and browser | Reads of a `Performance` at a frame: all values, one curve, the closure, the mood, whether a look is marked |
+| `LIVE`, `HEAD_NUMBERS_STATED`, `manSeed`, `blinkStarts`, `blinkAt`, `lookBlinkStart`, `dartAt`, `lookAtTick`, `turnTo`, `eyeShapes`, `listenAt`, `breathAt`, `accentAt` | `live.ts` | Node and browser | The live layer in parts (section 7), each a plain function of the seed and the tick |
+| `MEN`, `PARTS`, `ownShapes`, `isMouthShape`, `isEyeLook`, `emptyShapes` | `names.ts` | Node and browser | The names this folder depends on: the men, the head's parts, which shapes are the mouth's |
+| `restOf(man, config)` | `rest.ts` | Node and browser | The man's face between lines. Sal: `presets.neutral` of `pipeline/blender/sal/sal.json`. Vince, Donnie: all 0 until their sheets exist (STATED) |
+| `readGlb(bytes)`, `posed(primitive, shapes)`, `eyeShowing(skin, indices, eye)` | `glb.ts` | Node and browser | Reads a head file with no three.js, by names: parts, points, shapes. For tests and measures |
+| `loadHead({ man, tier, url })`, `headOf(man, set, root)` | `head.ts` | browser | Loads a man's head (`<url>.film.glb` or `<url>.rough.glb` by the tier), finds every shape by name and every part by name |
 | `applyFace(head, face)` | `head.ts` | browser | Sets the head's shapes and turns its eyeballs from a `Face`. Changes nothing else |
-| `loadPerformances(options)` | `store.ts` | browser | Fetches the performance files a scene asks for and keeps them by line id |
-| `mountFaceViewer(options)` | `viewer.ts` | browser | The inside of `?mode=face` (section 9 below) |
+| `loadPerformances({ url, ids })`, `loadPerformance(url, id)`, `loadFaceIndex(url)` | `store.ts` | browser | Fetches the performance files a scene asks for and keeps them by row id; a row with no file gives null |
+| `shapesView(face)`, `gazeView(face, seat)` | `views.ts` | Node and browser | The data of the two diagnostic views (section 9) |
+| `mountFaceViewer(options)` | `viewer.ts` | browser | The inside of `?mode=face` (section 9) |
 
-`index.ts` gives out everything that runs in Node. `head.ts`, `store.ts` and `viewer.ts` are imported only from `build` and `draw` code paths, because they import three.js or fetch.
+`index.ts` gives out everything that runs in Node. `glb.ts`, `head.ts`, `store.ts`, `views.ts` and `viewer.ts` are imported by their own paths. `viewer.html` and `viewer.page.ts` are a bench page of this folder for the dev server; the game's page does not use them.
 
 ## 2. What `faceAt` reads, and what it never reads
 
@@ -37,7 +40,8 @@ faceAt({
   seat,                     // from the man's scene: where his eyes are and which way his trunk faces (below)
   body,                     // from the man's scene, optional: the face numbers of a body action (a puff, a grin of an action)
   stepped,                  // true: steps of faces.stepHz. false: smooth. Left out: true
-  lastPerformance,          // optional: the performance of the line he said last, for the breath after a laugh
+  lastPerformance,          // optional: the performance of the line he said last: the ease out of a cut or ended line, the breath after a laugh
+  head,                     // optional: the head's own numbers (head.numbers of loadHead). Left out: HEAD_NUMBERS_STATED
 }): Face
 ```
 
@@ -67,11 +71,11 @@ interface Face {
   eyes: { left: Turn; right: Turn };    // radians in the head's own space: yaw to his left is positive, pitch down is positive
   head: { yaw: number; pitch: number; roll: number };   // radians from the trunk's own facing: what the scene turns the head by
   shoulders: { yaw: number };           // radians: the share of a big look that the shoulders take, last
-  breath: { chest: number; depth: number };   // chest -1 (out) to 1 (in); depth 1 is plain, more after a laugh
+  breath: { chest: number; depth: number; beat: number };   // chest -1 (out) to 1 (in); depth 1 is plain, more after a laugh; beat 0 to 1, a pulse of a laugh now
   blink: number;                        // 0 open to 1 shut, both lids
   gaze: { point: Vec3; held: boolean; away: boolean };   // room space: where the eyes aim this tick
-  line: { id: string | null; state: "none" | "playing" | "no-file" | "over" | "cut"; second: number };
-  layers: { mouth: "line" | "live"; lids: "live" | "line-look"; missing: string[] };   // for the views `shapes` and `gaze`
+  line: { id: string | null; state: "none" | "playing" | "no-file" | "over" | "cut"; frame: number; closed: boolean; silent: boolean; mood: string | null };   // frame: the frame of the file on the face, or -1
+  layers: { mouth: "line" | "live"; lids: "live" | "line-look"; ease: number };   // who has the mouth and the lids; ease 1 to 0 on the way out of a line
 }
 ```
 
@@ -84,20 +88,25 @@ In `build` (browser):
 ```ts
 import { loadHead, applyFace } from "../../faces/head";
 import { loadPerformances } from "../../faces/store";
-const head = await loadHead({ man: "Sal", tier: stage.tier, url: "assets/men/sal-head" });   // adds ".film.glb" or ".rough.glb"
+const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}models/sal/sal-head` });   // adds ".film.glb" or ".rough.glb"
 neck.add(head.root);                                 // the scene places and sizes head.root
-const lines = await loadPerformances({ man: "Sal", url: "faces", ids });   // ids: the rows this night or take may say
+const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
+
+Where the shipped head file lives is UNKNOWN to this folder (it is the head builder's and the lead's to say); the path above is the viewer's default and one argument.
 
 In `draw(world, frame)`:
 
 ```ts
 import { faceAt } from "../../faces";
 const face = faceAt({ man: "Sal", world, tick: frame.tick, config: ctx.config,
-  performance: lines.get(world.men.Sal.lineId), seat: seatOf(pose), body: { puff: pose.puff } });
+  performance: lines.get(world.men.Sal.lineId), lastPerformance: lines.get(lastLineId),
+  seat: seatOf(pose), body: { puff: pose.puff }, head: head.numbers });
 applyFace(head, face);                               // shapes and eyeballs
 // then the scene turns its own head by face.head, its shoulders by face.shoulders, its chest by face.breath
 ```
+
+`lines.get(id)` gives the `Performance`, or null for a row with no file and for a null id. `lastPerformance` is the file of the line he said last: with it a cut or ended line shows its last frame and eases out; without it the mouth goes to rest at once (both stop within one step). `lastLineId` is the scene's to keep (request 6).
 
 `seat` is `{ eyes: Vec3, forward: Vec3, up: Vec3 }` in room space: the point between his eyes, the way his trunk faces and its up, at this tick, before any look is added. The scene knows them; this folder does not guess a body.
 
@@ -109,10 +118,10 @@ The file of a row is `public/faces/<row id>.json`, as `pipeline/faces/FORMAT.md`
 
 - The line that plays is `world.men[man].lineId`. Its frame 0 is the tick `lineSince`. The frame of the line at a tick is `(tick - lineSince) * hz / clock.tickHz`.
 - Smooth: every curve is read at that frame, as a straight blend of the two frames around it.
-- Stepped: the face changes only on a face step. The steps sit on the night's own tick grid (`faceStep` of `src/core/tick.ts`), not on the line's start, so that every change lands on a whole drawn frame (`clock.note`). A line may begin part way through a step: `phase` is the count of frames from the last grid line to the line's frame 0, 0 to 3.
+- Stepped: the face changes only on a face step. The steps sit on the night's own tick grid (`faceStep` of `src/core/tick.ts`), not on the line's start, so that every change lands on a whole drawn frame (`clock.note`). A line may begin part way through a step: `phase` is the count of frames from the last grid line to the line's frame 0, 0 to 3. Inside a step everything the face shows is read at the step's first tick, so nothing changes between grid lines; a blink is the one thing looked for over the whole step (the most shut tick wins), so a blink is never stepped over. A stepped line is first on the face at the first grid line at or after `lineSince`: the part-step before it is never shown (request 7, last point).
 - Which frame a step shows is the file's to say: `steps.picks[phase]`, one digit a step, and the WHOLE face comes from that one frame, every curve alike. The player reads the digit. It never takes the step's first instant as a rule.
 - The player also holds the same rule in code (`pickSteps` in `step.ts`): closures first, each a step of its own, then lip-to-teeth, then the widest moment, then a rest; a free step shows its middle; the last step shows the last frame. It is used when the file's `steps.hz` is not `faces.stepHz` (with a console note that the files are stale), and the tests hold it against the digits of every file there is, both ways.
-- Cut off: when `lineId` is null, or the tick is at or past `lineUntil`, the next step shows the LAST frame of the file (a resting mouth, FORMAT section 5) and from there the face eases to the live layer over `LIVE.lineEaseSeconds`. That is one step at most, never frozen open. MEASURED in `src/scenes/sal/puppet/system.ts`: the scene clears `lineId` on its next puppet step after `cutTick` is set. To ease out, the scene keeps handing the line's performance as `lastPerformance` (it costs it nothing: `performanceOf` holds it).
+- Cut off: when `lineId` is null, the next step shows the LAST frame of the file (a resting mouth, FORMAT section 5), holds it until `lineUntil` if that is still ahead, and from there the face eases to the live layer over `LIVE.lineEaseSeconds`. That is one step at most to a resting mouth, never frozen open. MEASURED in `src/scenes/sal/puppet/system.ts`: the scene clears `lineId` on its next puppet step after a cut and leaves `lineSince` and `lineUntil` as they were. To ease out, the scene hands the line's performance as `lastPerformance`; with none in hand the mouth is the resting mouth at once. `face.line.state` is `"cut"` or `"over"` while the last frame shows.
 - Over: past the file's last frame the same thing happens: the last frame, then the ease.
 - A row with no performance file, or with a file this player cannot read: nothing is made up at run time. The live layer plays in full (eyes, lids, blinks, the look, the temper, the tell), the mouth rests (with the man's own shape at its hold: Sal's clench), and `face.line.state` is `"no-file"` so that the view `shapes`, the viewer and the gate can count such rows. The silent mouth made from the letters is a file the pipeline makes (`silent: true`); it plays like any other.
 - Nothing in this folder reads a letter time or a word time. `words` of the file is passed through for a caption and for the viewer, and is not used to move anything.
@@ -123,7 +132,7 @@ The file's values are final and absolute (FORMAT section 3): mouth, jaw, laugh, 
 
 1. A shape the file lists takes the file's value at the shown frame. A shape the file does not list is the live layer's.
 2. Mouth and jaw shapes (`viseme_*`, `jaw*`, `mouth*`, `tongueOut`, `cheekPuff`, the man's own shape): while a line plays the live layer adds nothing to them. A spoken line owns the mouth.
-3. Eyes: `eyeLook*` are always the live layer's (the bake never writes them; no file marks a look in format 1, see the requests). `eyeBlink*`: the larger of the file and the live lids, so a blink always goes through. At a blink a wide-eyed shape is scaled down by the blink.
+3. Eyes: `eyeLook*` are always the live layer's (the bake never writes them). `eyeBlink*`: the larger of the file and the live lids, so a blink always goes through. At a blink a wide-eyed shape is scaled down by the blink. On a frame inside a span of `looks` the file's `eyeBlink*`, `eyeSquint*` and `eyeWide*` win over the live lids (`layers.lids` is `"line-look"`); a blink of the live layer still closes the lids over them.
 4. Brows, cheeks, nose, squint: the file's value, and on top what only the night knows and the bake cannot: the temper step and the tell (`kit/14`, section 6). The mood is not added again.
 5. Kept inside what the face can do. On a frame inside a `closed` mark, every shape that parts the lips is held to the file's own value, whatever the scene's `body` numbers say: nothing added may open a closure. Pairs of one muscle that pull against each other (in and out, up and down of an eye) are netted. Then every value is cut to 0 up to `faces.checks.maxShapeValue`.
 6. Accents (FORMAT section 6): `nod` and `lift` are added to the head's pitch, with a quick change and a small settle; `beat` deepens the breath; `brow` is only known, not added.
@@ -139,6 +148,51 @@ Every man, every tick, with or without a line. Numbers from `faces.live`; the nu
 - Breathing: `faces.live.breathsPerMinute`, each man's own phase, deeper for a few breaths after a laugh the file marks.
 - The tell (`world.men[man].tells`): `sal_puffs_faster` shortens the time between the face's puff beats; `vince_toothpick_stops` holds the toothpick still; `donnie_grins` is a grin that stays; `donnie_goes_quiet` takes his smile and his brow accents down.
 - The temper (`world.men[man].temper`, 0 up to `shop.tempers.steps`): a share of each man's scowl mix between lines.
+
+### The live numbers this folder holds until the config has them
+
+They live in `LIVE` in `live.ts`. Each key below is the name it would have in the config, so the move is a copy. All are starting numbers: STATED by this folder's builder, none judged by a reviewer.
+
+| Key | Value | Unit | Reason |
+| --- | --- | --- | --- |
+| `faces.live.blinkCloseShare` | 1/3 | share of a blink | The lids close faster than they open; the rest of the blink opens |
+| `faces.live.blinkShutTicks` | 2 | ticks | The lids stay fully shut this long, so one face step always holds a full closure |
+| `faces.live.bigLookDegrees` | 35 | degrees | A look that turns further than this brings a blink with it (kit/14, section 6: "one more at a big change of look") |
+| `faces.live.lookBlinkDelaySeconds` | 0.05 | seconds | The blink of a big look starts just after the eyes leave |
+| `faces.live.eyeSeconds` | 0.13 | seconds | How long the eyes take to a new look: they lead |
+| `faces.live.headDelaySeconds` | 0.1 | seconds | The head starts after the eyes |
+| `faces.live.headSeconds` | 0.5 | seconds | How long the head takes |
+| `faces.live.shoulderDelaySeconds` | 0.25 | seconds | The shoulders start last |
+| `faces.live.shoulderSeconds` | 0.9 | seconds | How long the shoulders take |
+| `faces.live.headShare` | 0.6 | share | The share of a look the head takes; the eyes keep the rest |
+| `faces.live.eyeComfortDegrees` | yaw 22, up 14, down 18 | degrees | The most the eyes keep of a look once the head has come round |
+| `faces.live.headMaxDegrees` | yaw 60, up 20, down 28 | degrees | The most the head turns from the trunk |
+| `faces.live.shoulderFromDegrees` | 30 | degrees | Past this yaw the shoulders join in |
+| `faces.live.shoulderShare` | 0.35 | share | The share of the rest of the turn the shoulders take |
+| `faces.live.shoulderMaxDegrees` | 20 | degrees | The most the shoulders turn |
+| `faces.live.eyeUse` | 0.9 | share of an `eyeLook*` shape | The most of an eye shape a look may use, so the iris stays inside the lids |
+| `faces.live.dartDegrees` | yaw 4, pitch 2.5 | degrees | The size of a small dart of the eyes; every second dart comes back |
+| `faces.live.glanceHoldSeconds` | 3.5 to 7 | seconds | How long he holds the player's eye before he looks off (kit/14: "Nobody stares at the player all night") |
+| `faces.live.glanceAwaySeconds` | 0.4 to 1 | seconds | How long he looks off |
+| `faces.live.glanceDegrees` | yaw 11, pitch 5 | degrees | How far off he looks |
+| `faces.live.listenDelaySeconds` | 0.4 to 1.5 | seconds | When a listener answers a line of another man |
+| `faces.live.listenRiseSeconds` | 0.3 | seconds | The answer comes on |
+| `faces.live.listenHoldSeconds` | 1.0 | seconds | The answer stays |
+| `faces.live.listenFallSeconds` | 0.5 | seconds | The answer goes |
+| `faces.live.listenShakeDegrees` | 4 | degrees | The small shake or nod of a listener |
+| `faces.live.laughBreath` | 0.6 | added to depth 1 | How much deeper he breathes after a laugh |
+| `faces.live.laughBreathSeconds` | 4 | seconds | For how long |
+| `faces.live.lineEaseSeconds` | 0.2 | seconds | The way from the last frame of a line to the face between lines |
+| `faces.live.accentSettle` | 0.15 | share of the nod | The small settle after a nod or lift |
+| `faces.live.listenMixes` | 5 mixes (none; smirk; brow; narrowed eye; frown), largest value 0.3 | shape values | The small faces of a man who listens, one picked by seed for each line |
+| `faces.live.temperMix` | brows down 0.6, squint 0.3, sneer 0.25, frown 0.3, press 0.25 | shape values at the top temper step | The scowl between lines; a lower step shows its share |
+| `faces.live.tellMixes` | one mix a tell of `game.men`, largest value 0.35 | shape values | What each tell puts in the face |
+| `faces.live.stillTells` | `vince_toothpick_stops`, `donnie_goes_quiet` | names | Tells under which the eyes stop darting |
+| `faces.live.puffMix`, `smileMix`, `browUpMix`, `browDownMix` | largest value 0.7 | shape values at a body number of 1 | What the scene's `body` numbers put in the face |
+
+Two more are not live numbers but the head's own, held as `HEAD_NUMBERS_STATED` until the head file carries them (requests 1 and 2): `eyeTurnDegrees` in 30, out 32, up 22, down 26; `blinkShutAt` 1 and 1.
+
+The own thing (Sal's cigar): when its node carries `extras.rideM` (one [x, y, z] in metres a shape name, STATED by the head's builder as planned, not in the file on Dec 2, 5:00 AM MT), `applyFace` puts it at its rest place plus the sum of value times move (`rideOf` in `names.ts`). With none it keeps its place.
 
 ## 8. What the head file must carry, and what it carries today
 
@@ -160,19 +214,36 @@ A shape named in a `Face` that the loaded head does not carry is left out and li
 
 ## 9. The viewer and the two views
 
-`mountFaceViewer({ container, renderer?, config, man, lineId, stepped, url })` builds the inside of `?mode=face`: the head, any row on any man, stepped or smooth, the shapes on sliders, and `play(tick0)` / `at(second)` for the page, which starts the sound itself and tells the viewer the line's second. It returns `{ setLine, setMan, setStepped, setShape, at, face, dispose }`. It draws on the renderer it is given, or makes one on a canvas inside `container`.
+```ts
+import { mountFaceViewer } from "./faces/viewer";
+const viewer = mountFaceViewer({ container, renderer?, config, man, lineId, stepped, url });
+```
+
+- `container`: the element the viewer fills. `renderer`: the engine's, if it has one; left out, the viewer makes its own on a canvas inside the container and draws on its own loop. With the engine's renderer the engine calls `viewer.draw()` once a drawn frame and keeps the size of its canvas itself.
+- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>models/<man>/<man>-head.film.glb`.
+- Three more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1).
+- It gives back `{ ready, setMan, setLine, setStepped, setShape, at, play, stop, face, draw, dispose }`.
+- What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks).
+- The sound is started by the page: the Play button (a press) starts the row's sound file and the row together, and the row then follows the sound's own clock. A silent row plays on the page's clock. The viewer makes no sound of its own and reads no letter or word time.
+- The viewer turns the head root by `face.head` and `face.shoulders`, so nods and looks show; in the game the man's scene does that.
 
 For the diagnostic views of `kit/04-LOOK.md`, section 9: `shapesView(face)` gives rows of name and value, largest first; `gazeView(face, seat)` gives the two lines to draw (eyes and head), room space. Drawing them over the picture is the engine's.
 
+MEASURED Dec 2, 2026, about 4:57 AM MT, on the bench page in the build's own software browser (`tools/lib/browser.mjs`): the film head loads; 68 shapes found by name; a test row held on its closure shows `viseme_PP` 1 and `jawOpen` 0, held on its widest moment `jawOpen` 0.59; 31 pictures a second at 1568 by 900. UNKNOWN: the sound, which a headless browser does not play; the picture with the engine's renderer.
+
 ## 10. Requests to other owners
 
-1. Head builder (`pipeline/blender/look/`): write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. Until then `head.ts` uses the four numbers of `look.json` as written above, named `EYE_TURN_DEGREES_STATED`.
-2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. Why: a blink must close fully and not push the lid through the lower lid. Until then the player uses `faces.checks.maxShapeValue`.
-3. Head builder: name the ring the own thing rides on (a list of point numbers, or better a small bone or empty that the lip shapes move), and, for the checks of section 9 of the kit, keep the parts `teeth_upper`, `teeth_lower`, `tongue` findable (a point attribute or separate primitives). Why: the cigar must move with the lip in the browser as it does in the stills. Until then the cigar keeps its place on the head.
-4. Lead (config): the numbers in `LIVE` in `live.ts` belong in `faces.live` (eye and head limits, the times of eyes, head and shoulders, the dart size, the glance away, the listening and temper mixes). They are listed there with reasons.
-5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. Today the rough head's eyeballs still turn (by code) and its lids stay.
-6. Men's scenes (`src/scenes/<man>/`): two fields in their own slice, both optional for this folder: `startledAt` (the tick of a loud noise near him: a blink follows) and `lastLineId` (the line he said last: deeper breaths after a laugh). Without them the player plays without those two things.
-7. Pipeline of faces (`pipeline/faces/FORMAT.md`), through the lead. Where format 1 and `kit/14` differ, or lack something this folder needs:
-   - A mark for a look. `kit/14`, section 6: "the live layer owns the eyes and lids unless a line marks a look". Format 1 has no such mark. Field asked: a mark `["look", first, last, best]`, or a list `looks` of `[first, last]`. Meaning: over these frames the file's own lid, squint and wide curves win over the live layer's lids (a blink still goes through). Why: without it the player cannot tell a lid the line means from one it does not. Until then: the larger of file and live for `eyeBlink*`, the file's value for squint and wide.
-   - Rule 4 of the steps ("the last step always shows the last frame") against "a closure always gets a whole step of its own": a `closed` mark whose only free step is the last one loses it. The bake stops on such a row, so no file can carry the fault; the player's own rule does the same and the test says which rows, if any.
-   - Rule 3 ("a step that no mark took shows its middle frame") is the reading of "the most important moment inside it" for a step with no mark. The player follows it. Said here because the kit does not say it.
+State on Dec 2, 2026, 5:00 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
+
+1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. PASSED ON by the lead (4:51 AM). Until it is built: `HEAD_NUMBERS_STATED` in `live.ts` (in 30, out 32, up 22, down 26), STATED.
+2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. PASSED ON. Until then: 1 and 1, STATED. MEASURED on the head built here: at 1 the film head shows 0 of 160 front points of each eyeball; the rough head shows 1 of 160 of the right eyeball (`tests/faces.head.test.ts`, which fails on it and stays strict).
+3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. PASSED ON; planned by the head's builder (STATED, 5:00 AM): `extras.rideM` on the node `cigar` and a point attribute `_PART` on the head. The player reads `rideM` when it is there (section 7). Until then the cigar keeps its place in the head and does not ride the lip.
+4. Lead (config): the numbers of `LIVE` in `live.ts` belong in `faces.live`. ANSWERED: they stay in `LIVE` with their names as `faces.live.*`; the table in section 7 is the list, so the move is a copy.
+5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. PASSED ON. Today the rough head's eyeballs still turn (by code) and its lids stay.
+6. Men's scenes: two fields in their own slice, both optional here: `startledAt` (the tick of a loud noise near him: a blink follows) and `lastLineId` (the line he said last: the ease out of a cut line, deeper breaths after a laugh). GOES TO the engine's owner. The player plays without them. One more, small: on a cut the scene may set `lineUntil` to the cut tick; today it leaves it, and the player then holds the last frame (a resting mouth) until the old `lineUntil` before it eases.
+7. Pipeline of faces, settled with its owner by message (4:46 AM) and written in both files:
+   - A look: the key `looks`, `[[first frame, last frame], ...]`. On those frames the file's `eyeBlink*`, `eyeSquint*`, `eyeWide*` win over the live lids (a blink still goes through, section 6). Not a mark, never in a step's pick.
+   - Rule 4 stays: the last step shows the last frame; the bake keeps every `closed` mark a whole step clear of it.
+   - Rule 3 stays: a free step shows its middle frame.
+   - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
+8. Where the shipped head file lives is UNKNOWN (no head is under `public/` yet). The viewer's default is `<url>models/<man>/<man>-head.{film|rough}.glb`, and `headUrl` overrides it.
