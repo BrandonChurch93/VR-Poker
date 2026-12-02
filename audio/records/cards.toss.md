@@ -53,3 +53,22 @@
 - Take 1: NOTHING SHIPS: take 1 (`cards.toss.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Cut again at no cost before the third buy (Dec 2, 2026, 2:22 AM MT; kit/addenda/007, section 3.4)
+
+- No call was made and no credits were spent. The row keeps 3 pieces. Both takes failed "separate pieces" at the kit's numbers: silence 40 dB under the take's peak for 0.3 s or longer between two pieces; a stretch under 0.05 s is not a piece.
+- Each take cut again at shorter silences (MEASURED; whole pieces found, each as start + length in seconds):
+  - `cards.toss.take1.wav` (5.00 s), silences of 0.3 s or longer: 1 piece: 0.16 + 4.54
+  - `cards.toss.take1.wav` (5.00 s), silences of 0.2 s or longer: 1 piece: 0.16 + 4.54
+  - `cards.toss.take1.wav` (5.00 s), silences of 0.15 s or longer: 1 piece: 0.16 + 4.54
+  - `cards.toss.take1.wav` (5.00 s), silences of 0.1 s or longer: 1 piece: 0.16 + 4.54
+  - `cards.toss.take1.wav` (5.00 s), silences of 0.05 s or longer: 1 piece: 0.16 + 4.48
+  - `cards.toss.take1.remake.wav` (5.00 s), silences of 0.3 s or longer: 1 piece: 0.11 + 4.48
+  - `cards.toss.take1.remake.wav` (5.00 s), silences of 0.2 s or longer: 1 piece: 0.11 + 4.48
+  - `cards.toss.take1.remake.wav` (5.00 s), silences of 0.15 s or longer: 1 piece: 0.11 + 4.48
+  - `cards.toss.take1.remake.wav` (5.00 s), silences of 0.1 s or longer: 3 pieces: 0.11 + 3.92, 4.14 + 0.29, 4.53 + 0.06
+  - `cards.toss.take1.remake.wav` (5.00 s), silences of 0.05 s or longer: 5 pieces: 0.11 + 0.51, 0.67 + 2.24, 2.97 + 1.06, 4.14 + 0.29, 4.53 + 0.06
+- The cause (MEASURED): the service did not make 3 separate events with silence between them. At the kit's 0.3 s the most found in a take is 1 piece of the 3 the row keeps, and the longest stretch with no silence in it is 4.54 s of sound: the events run into each other, or the take is one long movement.
+- A shorter silence does find 3 pieces or more: `cards.toss.take1.remake.wav` at 0.1 s (3 pieces); `cards.toss.take1.remake.wav` at 0.05 s (5 pieces). It is not used: `perfGapMinSeconds` is a number of `elevenlabs.checks` and is not the buyer's to change, and stretches parted by less than 0.3 s are not proven to be whole events (nobody in the build can hear). The numbers are here for the manager.
+- So the cut at no cost does not mend the row, and the cause is the shape of the take, not the cutting. The third buy is made one event a call (Decision B19; one call for each piece the row keeps, the same words every call, each no longer than the kit's planned price for the row allows), under the 500 credits of section 3.4.
+- Listening: UNKNOWN (nobody in the build can hear).

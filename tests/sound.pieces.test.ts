@@ -86,7 +86,7 @@ describe("the third buys of the six rows (kit/addenda/007, sections 3.4 and 5)",
   const six = THIRD_BUY_ROWS.map((id: string) => sounds.find((s) => s.id === id) as Sound);
   const twice = () => six.reduce((l: Ledger, s: Sound) => failedTwice(l, s), priced());
   it("a third buy waits until a second cut at no cost was tried and the cause is in the row's record", () => {
-    const plan = makePlan({ config, sounds, pieces, lines, ledger: twice() });
+    const plan = makePlan({ config, sounds, pieces, lines, ledger: twice(), thirdReady: {} });
     for (const s of six) expect(all(plan).filter((u) => u.id === s.id && u.piece).every((u) => u.state === "held"), s.id).toBe(true);
     expect(guard(plan, { kind: "sound", id: six[0].id, take: 1, piece: true }, before10).ok).toBe(false);
   });

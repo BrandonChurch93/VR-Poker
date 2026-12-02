@@ -110,6 +110,11 @@
   - PASS: not silent: the loudest peak is -6.0 dB (silent is under -45 dB: kit/addenda/007, M13)
   - PASS: one sound, no hole: 4 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s), with 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s; the main sound ends at 0.76 s and 1.30 s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: 5 sounding parts; the longest silence between two is 1.300 s (allowed 0.75 s)
 
+## The one take that no road passes (Dec 2, 2026, 2:24 AM MT)
+
+- `dice.floor.take2.wav` (MEASURED): sound 0.00 to 0.65 s (peak -5 dB), then a hole of 1.43 s, then 2.08 to 2.15 s (peak -39 dB). It was replaced by its remake at 1:35:53 AM MT before kit/addenda/008 was written, so it is a take not kept (28 credits); take 1's first file (28 credits) is the other, replaced by its remake the same way. Both remakes ship, each cut at the end of its main sound (below).
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

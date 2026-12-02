@@ -121,3 +121,9 @@
 - Rows that failed a check: none
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- cues heard: written by pipeline/sound/heard.mjs; made again each time -->
+## Cues and wordless sounds, described blind
+
+- `D1.r03` (Sal, cue). The script's tag: "a real laugh, three or four beats". Sent as: "[a real laugh, three or four beats] ...". The cut alone (`audio/voice/cuts/D1.r03.wav`, 5.84 to 8.12 s of the scene, 2.28 s), described blind by `evaluate_audio` on a copy under `out/work/`, asked earlier on Dec 2, 2026, between 12:54 and 1:36 AM MT (the minute was not kept); written here 2:23 AM MT; asked: "In a few words, what is heard in this recording? Say only what is heard."; it answered (STATED by the tool, not a hearing): "A man laughing loudly". Reads as the kind of sound the tag asks for. Not a machine check; no remake is bought on a description alone
+<!-- end of cues heard -->

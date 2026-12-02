@@ -63,6 +63,17 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## Take 2 tried by the no-cost roads, with no call (Dec 2, 2026, 1:40 to 2:24 AM MT; Decisions B20 and B22, the manager's call M16, kit/addenda/008)
+
+- No call was made and no credits were spent. Take 2 and its one remake both failed "one sound, no hole" (allowed 0.75 s).
+- The stretches of sound (MEASURED; silence is 40 dB under the take's peak):
+  - `beer.cap.take2.wav`: 0.12 to 0.42 s (peak -8 dB) and 1.28 to 1.62 s (peak -1 dB); the hole between them is 0.86 s
+  - `beer.cap.take2.remake.wav`: 0.08 to 0.40 s (peak -2 dB) and 1.39 to 1.63 s (peak 0 dB); the hole between them is 0.99 s
+- Stray ticks trimmed with the tail (kit/addenda/008, section 3.2): does not apply. The second stretch is 0.34 s and 0.24 s long and as loud as the first or louder: it is a second sound, not a tick.
+- The row's own silence (Decision B22): both holes are under the 1.5 s the decision allows, so each take was described blind, three times, by a tool on a copy under `out/work/` (kit/addenda/006). The descriptions failed for both files: at least two of the three for each named something the row's `must_not` forbids or missed what `sounds_like` asks for; one names a can (STATED by a tool; the word-for-word answers went to the lead in the 2:03 AM MT report and were not kept in a file: a fault of this record). So no number was written for the row in `pipeline/sound/one-silence.json`.
+- Result: failed twice and no road passes. Nothing of take 2 ships, take 1 ships, and no further call is made for it (kit/addenda/008, section 3.4; confirmed by the lead Dec 2, 2026, 2:06 AM MT, who takes it to the manager). 44 credits went to the two files not kept.
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

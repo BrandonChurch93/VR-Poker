@@ -14,7 +14,14 @@ export const THIRD_BUY_CAP = 500;
  * A third buy is made only after road (a) (a second cut at no cost) was tried and the cause is in the row's record.
  * The buyer adds a row here when that is done, with where the cause is written.
  */
-export const THIRD_BUY_READY = {};
+export const THIRD_BUY_READY = {
+  "cards.deal": "audio/records/cards.deal.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+  "cards.toss": "audio/records/cards.toss.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+  "cards.flip": "audio/records/cards.flip.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+  "cards.pickup": "audio/records/cards.pickup.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+  "money.push": "audio/records/money.push.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+  "cards.slide": "audio/records/cards.slide.md, \"Cut again at no cost before the third buy\" (Dec 2, 2026, 2:22 AM MT): the cut at shorter silences does not mend the row at the kit's numbers; the cause is the shape of the take",
+};
 
 /**
  * What one event of a row is, read from its `sounds_like` row by row (kit/addenda/007, section 3.6):

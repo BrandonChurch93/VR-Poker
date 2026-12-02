@@ -53,3 +53,22 @@
 - Take 1: NOTHING SHIPS: take 1 (`money.push.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Cut again at no cost before the third buy (Dec 2, 2026, 2:22 AM MT; kit/addenda/007, section 3.4)
+
+- No call was made and no credits were spent. The row keeps 4 pieces. Both takes failed "separate pieces" at the kit's numbers: silence 40 dB under the take's peak for 0.3 s or longer between two pieces; a stretch under 0.05 s is not a piece.
+- Each take cut again at shorter silences (MEASURED; whole pieces found, each as start + length in seconds):
+  - `money.push.take1.wav` (6.00 s), silences of 0.3 s or longer: 1 piece: 0.12 + 5.79
+  - `money.push.take1.wav` (6.00 s), silences of 0.2 s or longer: 1 piece: 0.12 + 5.79
+  - `money.push.take1.wav` (6.00 s), silences of 0.15 s or longer: 1 piece: 0.12 + 5.79
+  - `money.push.take1.wav` (6.00 s), silences of 0.1 s or longer: 1 piece: 0.12 + 5.79
+  - `money.push.take1.wav` (6.00 s), silences of 0.05 s or longer: 1 piece: 0.12 + 5.79
+  - `money.push.take1.remake.wav` (6.00 s), silences of 0.3 s or longer: 1 piece: 0.20 + 5.75
+  - `money.push.take1.remake.wav` (6.00 s), silences of 0.2 s or longer: 1 piece: 0.20 + 5.75
+  - `money.push.take1.remake.wav` (6.00 s), silences of 0.15 s or longer: 1 piece: 0.20 + 5.75
+  - `money.push.take1.remake.wav` (6.00 s), silences of 0.1 s or longer: 1 piece: 0.20 + 5.64
+  - `money.push.take1.remake.wav` (6.00 s), silences of 0.05 s or longer: 1 piece: 0.20 + 5.64
+- The cause (MEASURED): the service did not make 4 separate events with silence between them. At the kit's 0.3 s the most found in a take is 1 piece of the 4 the row keeps, and the longest stretch with no silence in it is 5.79 s of sound: the events run into each other, or the take is one long movement.
+- No shorter silence down to 0.05 s finds the 4 pieces either. Cutting again gives nothing for this row.
+- So the cut at no cost does not mend the row, and the cause is the shape of the take, not the cutting. The third buy is made one event a call (Decision B19; one call for each piece the row keeps, the same words every call, each no longer than the kit's planned price for the row allows), under the 500 credits of section 3.4.
+- Listening: UNKNOWN (nobody in the build can hear).
