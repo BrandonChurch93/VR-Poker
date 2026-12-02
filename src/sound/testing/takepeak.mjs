@@ -40,6 +40,9 @@ try {
   const { browser, page } = await launch({ width: 320, height: 200 });
   try {
     await page.goto(served.address, { waitUntil: "load" });
+    // The browser's table of head shapes first, or a placed render can hang for good (the finding in offline.ts).
+    const proved = await Promise.race([page.evaluate(() => soundOffline.loadPlaces(2000)), new Promise((done) => setTimeout(() => done(null), 30000))]);
+    if (proved === null) throw new Error("The browser did not end one placed render in 30 s. Run it again: the fault is the browser's first load of its table of head shapes.");
     const a = await page.evaluate(([t, m, r, g]) => soundOffline.renderTake(t, m, { room: r, guard: g }), [basename(takeFile), "audio/manifest.json", room, guard]);
     const channels = [];
     for (let ch = 0; ch < 2; ch++) {

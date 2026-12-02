@@ -4,7 +4,7 @@
 //
 // Made-up sound files: a few bytes of text, "FAKE <format> <seconds> <channels>". The made-up decoder
 // decodes a format only while that format is in `decodes`; a test takes one out to make the decode fail.
-import type { AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike, ShaperLike } from "../audio-types";
+import type { AnalyserLike, AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike, ShaperLike } from "../audio-types";
 
 export const fakeFile = (format: string, seconds: number, channels = 1): ArrayBuffer => {
   const bytes = new TextEncoder().encode(`FAKE ${format} ${seconds} ${channels}`);
@@ -35,12 +35,16 @@ export class FakeNode implements NodeLike {
   readonly outputs: (NodeLike | ParamLike)[] = [];
   connected = true;
   constructor(readonly kind: string) {}
-  connect(to: NodeLike | ParamLike) {
+  /** Which output each connection left by, in the order of `outputs` (0 unless said). */
+  readonly outputOf: number[] = [];
+  connect(to: NodeLike | ParamLike, output = 0) {
     this.outputs.push(to);
+    this.outputOf.push(output);
   }
   disconnect() {
     this.connected = false;
     this.outputs.length = 0;
+    this.outputOf.length = 0;
   }
   /** True when sound from this node can reach `end` through what is connected. */
   reaches(end: NodeLike, seen = new Set<NodeLike>()): boolean {
@@ -130,9 +134,27 @@ export class FakeShaper extends FakeNode implements ShaperLike {
     super("shaper");
   }
 }
+/** Reads nothing by itself: a test writes into `heard` what ran through it last. */
+export class FakeAnalyser extends FakeNode implements AnalyserLike {
+  fftSize = 2048;
+  heard = new Float32Array(0);
+  constructor() {
+    super("analyser");
+  }
+  /** The newest samples last, as the browser gives them; what was never heard is silence. */
+  getFloatTimeDomainData(into: Float32Array) {
+    into.fill(0);
+    const n = Math.min(into.length, this.heard.length);
+    into.set(this.heard.subarray(this.heard.length - n), into.length - n);
+  }
+}
 export class FakeConvolver extends FakeNode implements ConvolverLike {
   buffer: BufferLike | null = null;
   normalize = true;
+  // The browser's own first values for a convolver.
+  channelCount = 2;
+  channelCountMode = "clamped-max";
+  channelInterpretation = "speakers";
   constructor() {
     super("convolver");
   }
@@ -205,6 +227,12 @@ export class FakeAudio implements AudioLike {
   }
   createWaveShaper() {
     return this.keep(new FakeShaper());
+  }
+  createAnalyser() {
+    return this.keep(new FakeAnalyser());
+  }
+  createChannelSplitter(_outputs: number) {
+    return this.keep(new FakeNode("splitter"));
   }
 }
 

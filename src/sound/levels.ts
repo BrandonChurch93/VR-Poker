@@ -7,7 +7,7 @@
 //
 // Pure: no browser, no file, no clock, no random number, and nothing imported from outside this
 // folder. The numbers come in from the caller: the piece's from the list of what ships
-// (public/audio/manifest.json: `lufs`, `peakDb`), the mix's from config/showcase.json, `mix`.
+// (public/audio/manifest.json: `lufs`, `lufsAfterBand`, `peakDb`), the mix's from config/showcase.json, `mix`.
 // Nobody in the build can hear: a level here is arithmetic on measured numbers, never a judgement.
 
 /** Which rule of levels a row falls under. */
@@ -18,6 +18,35 @@ export type LevelClass = "voice" | "bed" | "radio" | "sound";
 export interface LevelPiece {
   lufs?: number | null;
   peakDb?: number | null;
+  /** The loudness of the same file after the speaker's band it plays through (addendum 011, M39).
+   *  Only a piece that plays through a band has it: the four songs, the tape, the radio's static. */
+  lufsAfterBand?: number | null;
+}
+
+/** A row that plays through a speaker's band: the band in Hz, and the row's id for the error. */
+export interface Through {
+  band: readonly [number, number] | null;
+  id: string;
+}
+
+/**
+ * THE LIST CANNOT BE PLAYED AS IT IS. The reason carries a short code and the row's name, for
+ * whoever catches it (the page's start is src/main.ts's; the lead's word, 2 December 2026).
+ *   code "no-lufs-after-band": the row plays through `band` (Hz), has a loudness, and the list
+ *   gives it no lufsAfterBand (M39).
+ * `message` is the same plain sentence as before; it is for the log, not for the page.
+ */
+export class SoundListError extends Error {
+  readonly code: "no-lufs-after-band";
+  readonly row: string;
+  readonly band: readonly [number, number];
+  constructor(code: "no-lufs-after-band", row: string, band: readonly [number, number], message: string) {
+    super(message);
+    this.name = "SoundListError";
+    this.code = code;
+    this.row = row;
+    this.band = [band[0], band[1]];
+  }
 }
 
 /** The four numbers of config `mix` that set a level. The config's `mix` fits as it is. */
@@ -60,15 +89,28 @@ export const plainDbOf = (cls: LevelClass, mix: MixLevels): number => (cls === "
  *   voice  the smaller of (mix.voiceLufs - lufs) and (mix.truePeakMaxDb - peakDb): no row is played
  *          with a gain that puts its own peak over the limit; no limiter (decision B50)
  *   bed    mix.voiceLufs - mix.bedsBelowVoiceDb - lufs
- *   radio  mix.voiceLufs - mix.radioBelowVoiceDb - lufs, from the whole file's listed loudness,
- *          before the speaker's narrow band (decision B56)
+ *   radio  mix.voiceLufs - mix.radioBelowVoiceDb - lufs
  *   sound  0: as loud as its file
+ * LEVELLED AS HEARD (addendum 011, the manager's call M39): a piece that plays through a band is
+ * levelled by its loudness after that band. `through` says the row plays through one: then the
+ * loudness read is the list's `lufsAfterBand`, not `lufs`, and nothing else changes. A piece that
+ * has a `lufs` and no `lufsAfterBand` is an error that names the row: the number is measured once
+ * when the files ship and is never guessed here. A plain sound is set by no loudness, so a band
+ * changes nothing for it (tape.hiss).
  * A missing number is never a silent 0: the answer names it in `missing`.
  */
-export const gainDbOf = (cls: LevelClass, piece: LevelPiece | null | undefined, mix: MixLevels): LevelAnswer => {
+export const gainDbOf = (cls: LevelClass, piece: LevelPiece | null | undefined, mix: MixLevels, through: Through | null = null): LevelAnswer => {
   const targetLufs = targetLufsOf(cls, mix);
   if (targetLufs === null) return { class: cls, gainDb: 0, targetLufs, heldByPeakDb: 0, missing: null };
-  const lufs = piece?.lufs;
+  const band = through?.band ?? null;
+  if (band && has(piece?.lufs) && !has(piece?.lufsAfterBand))
+    throw new SoundListError(
+      "no-lufs-after-band",
+      through?.id ?? "(no id)",
+      band,
+      `The row ${through?.id ?? "(no id)"} plays through a band (${band[0]} to ${band[1]} Hz) and the list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after that band (the manager's call M39, kit/addenda/011). The number is written when the files ship; it is never guessed.`,
+    );
+  const lufs = band ? piece?.lufsAfterBand : piece?.lufs;
   if (!has(lufs)) return { class: cls, gainDb: plainDbOf(cls, mix), targetLufs, heldByPeakDb: 0, missing: "lufs" };
   const byLoudness = targetLufs - lufs;
   if (cls !== "voice") return { class: cls, gainDb: byLoudness, targetLufs, heldByPeakDb: 0, missing: null };
