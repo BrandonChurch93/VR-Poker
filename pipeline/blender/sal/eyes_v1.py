@@ -35,13 +35,34 @@ def share(y, z):
 
 
 head = R['head']
+
+
+def chin_of(glb):
+    """The chin in the head builder's file: the lowest point of the mesh `head` within 6 cm of its front and 2 cm of
+    its middle, in metres under the eye line (the head file's origin). The roll under the chin hangs lower and is not it."""
+    import struct
+    import numpy as np
+    f = open(glb, 'rb').read()
+    n = struct.unpack('<I', f[12:16])[0]
+    g = json.loads(f[20:20 + n])
+    b0 = 20 + n + 8
+    m = [m for m in g['meshes'] if m['name'] == 'head'][0]
+    a = g['accessors'][m['primitives'][0]['attributes']['POSITION']]
+    bv = g['bufferViews'][a['bufferView']]
+    off = b0 + bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+    v = np.frombuffer(f[off:off + a['count'] * 12], dtype='<f4').reshape(-1, 3)
+    fr = v[(v[:, 2] > v[:, 2].max() - 0.06) & (np.abs(v[:, 0]) < 0.02)]
+    return float(fr[:, 1].min())
+
+
+CHIN = chin_of(os.path.join(ROOT, head['from'].split('from ')[-1]))
 eye_y = -B['eyeForwardOfHipsM']
 now = B['hipAboveSeatM']
-out = {'camera': {'from (his frame)': [0, cam_y, eye_h], 'pitchDeg': PITCH_DEG, 'fovUprightDeg': fov}, 'V1 (read off the copy)': V1_READ, 'rows': {}}
+out = {'chinUnderEyesM (MEASURED on the head file)': round(CHIN, 4), 'camera': {'from (his frame)': [0, cam_y, eye_h], 'pitchDeg': PITCH_DEG, 'fovUprightDeg': fov}, 'V1 (read off the copy)': V1_READ, 'rows': {}}
 for hip in (0.10, 0.023):
     ez = R['sizes']['eyeZ'] + (hip - now)
     row = {'eyeZ': round(ez, 4), 'top': share(eye_y + head['cy'], ez + head['top']), 'eyes': share(eye_y - 0.06, ez),
-           'chin': share(eye_y - 0.03, ez + head['bottom'])}
+           'chin': share(eye_y - 0.05, ez + CHIN)}
     row['gap to V1'] = {k: round(row[k] - V1_READ[k], 4) for k in V1_READ}
     row['head, top to chin'] = round(row['chin'] - row['top'], 4)
     out['rows'][f'hipAboveSeatM {hip}'] = row
