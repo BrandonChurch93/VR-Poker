@@ -102,6 +102,10 @@ for (;;) {
   // Ship what was kept (no call), then commit and push before the next call.
   const ship = sh("node", ["pipeline/sound/sound.mjs", "ship", ...(u.kind === "sound" ? ["--id", u.id] : ["--piece", u.id])]);
   log(`---- ship (exit ${ship.status})\n${ship.stdout || ""}${ship.stderr || ""}`);
+  // The gate's table counts the ledger and the list: it is written again (no call, under a second), so the
+  // record in the repo is this run's and `tests/sound.gate.test.ts` holds on every pushed commit.
+  const gate = sh("node", ["pipeline/sound/sound.mjs", "gate"]);
+  log(`---- gate (exit ${gate.status})`);
   git("add", "-A", "audio", "public/audio");
   if (git("status", "--short", "references/approved").stdout.trim()) stop("references/approved shows a change: nothing is committed", 13);
   const total = runningTotal(after);

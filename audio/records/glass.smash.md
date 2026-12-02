@@ -66,7 +66,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 6:31:09 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 6:47:11 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `glass.smash.1`: held to the peak on the file that ships (Decision B59), at no cost: the shipped files' loudest decoded samples were opus -0.7 dB, mp3 -1.1 dB against the limit -1 dB; the lossless cut was turned down 0.8 dB in 2 steps (each step: the overshoot then measured and 0.1 dB) and both sets encoded again; now opus -1.5 dB, mp3 -1.8 dB.
 - `glass.smash.1`: take 1, the whole take (2.480 s; its sound runs 0 to 1.55 s); turned down 0.1 dB (true peak -0.9 dB, over -1 dB); `public/audio/opus/sfx/glass.smash.1.ogg` (42217 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/glass.smash.1.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
