@@ -47,7 +47,16 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
 
-export const makeManSystem = (ch: Character): System => {
+export interface ManSystemOptions {
+  /**
+   * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
+   * (the pose). For a night nobody draws and no caption is laid in; everything else of his state is the same.
+   */
+  places?: boolean;
+}
+
+export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
+  const writesPlaces = options.places ?? true;
   const me = ch.name;
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
@@ -113,7 +122,7 @@ export const makeManSystem = (ch: Character): System => {
     start(s, "idle", [], 0, world, ctx, k);
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
-    places(s, 0, world, ctx);
+    if (writesPlaces) places(s, 0, world, ctx);
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -254,7 +263,7 @@ export const makeManSystem = (ch: Character): System => {
     }
     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
-    if (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined) places(s, T, world, ctx);
+    if (writesPlaces && (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined)) places(s, T, world, ctx);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

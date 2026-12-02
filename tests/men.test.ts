@@ -663,6 +663,15 @@ describe("the men: what they do", () => {
       // And twice the same.
       if (seed === config.seed) expect(play(seed, true).men).toBe(men.men);
     }
+    // A man whose places are not written (the cheap step, for a night nobody draws) is the same man in everything else.
+    const texts = (places: boolean): string[] => {
+      const out: string[] = [];
+      playMenNight({ seed: 3, maxTicks: 12000, places, each: (w) => void (w.tick % 600 === 0 && out.push(JSON.stringify(MEN.map((m) => ({ ...w.men[m], head: 0, mouth: 0, handL: 0, handR: 0 }))))) });
+      return out;
+    };
+    const cheap = texts(false);
+    expect(cheap.length).toBe(20);
+    expect(cheap).toEqual(texts(true));
   }, 120000);
 
   it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {
