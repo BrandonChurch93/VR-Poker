@@ -9,6 +9,7 @@ The buying, cutting, checking and shipping of every sound, voice line and music 
 - `node pipeline/sound/sound.mjs ship [--id <row>]`: cuts, levels, encodes and reads back what ships; writes `public/audio/manifest.json` and the records.
 - `node pipeline/sound/sound.mjs events --id <row>`: counts the whole events of a row named in `whole-events.json` over its take and its one remake (Decision B82), and writes the count on the ledger rows. No call.
 - `node pipeline/sound/second-cut.mjs --id <row> [--take <n>] [--remake]`: measures a take's stretches at shorter silences and the bumps inside each (addendum 007, section 3.3). No call; it changes no file that ships.
+- `node pipeline/sound/sound.mjs gate [--out <file>]`: the Phase 5 gate's table, counted from the lists, the ledger and the records; writes `audio/records/PHASE5-GATE.md` (or the file named by `--out`, which `tests/sound.gate.test.ts` uses so that a test never writes the record). No call.
 - `node pipeline/sound/sound.mjs buy ...`: the only command that spends credits. Only on the lead's written word, through the saved credential, plan first.
 
 ## Numbers that are the build's, not the kit's
@@ -39,3 +40,8 @@ Nothing of `tools/` is copied here, so the list and the offline mix cannot part.
 
 - `whole-events.json`: rows whose pieces are counted as whole events, with the stretches measured not to be one (Decision B82).
 - `measured-flags.json`: pieces flagged by a measure for the list to listen to first.
+
+## Two notes for whoever reads the records
+
+- A music piece's `source` in `public/audio/manifest.json` (`record.music[]`) names the mp3 as it came, before the match to `music.matchLufs`. The gain that was laid on it is `record.music[].gainDb`; the numbers of the file that ships are under `record.music[].files`.
+- The forced aligner's one-line install fails on a fresh machine; the steps that worked are in the comments of `pipeline/sound/align/requirements.txt`. Without the aligner and the speech-to-text tool on the machine, do not run the whole `ship`: it would mark the 76 voice rows' timing as not checked. `ship --id <row>` and `ship --music` do not need them.

@@ -1524,10 +1524,11 @@ const cmdJudge = () => {
   }
 };
 
-/** The Phase 5 gate's table, measured from the files and the records. No call. */
+/** The Phase 5 gate's table, measured from the files and the records. No call. `--out <file>` writes it there and leaves the repo's record alone. */
 const cmdGate = () => {
   const rows = readLedger(P.ledger);
-  console.log(writeGate({ ledger: rows, plan: planNow(rows), notKept: notKeptNow(rows) }));
+  const out = flag("out");
+  console.log(writeGate({ ledger: rows, plan: planNow(rows), notKept: notKeptNow(rows), out: typeof out === "string" ? out : null }));
 };
 
 const commands = { gate: cmdGate, events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
