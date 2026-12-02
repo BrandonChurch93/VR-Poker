@@ -796,14 +796,16 @@ const cmdPlan = () => {
       continue;
     }
     const what = r.units.length ? `${r.ids.length} ${r.units[0].kind === "sound" ? "sound rows" : "scenes"}, ${r.calls} calls, ${f(r.amount, 1)} ${r.units[0].kind === "sound" ? "s" : "characters"}, ${r.atPrice} credits at the price` : "not counted here: never bought by this command";
-    const state = !r.above ? "below the stop: not bought" : r.open ? (plan.nextOpen === r ? "OPEN: the next to buy" : "waiting its turn") : r.failed ? "closed, with failed takes" : "bought";
+    const state = !r.above ? "below the stop: not bought" : r.open ? (plan.nextOpen === r ? "OPEN: the next to buy" : "waiting its turn") : r.held ? `NOT WHOLE: ${r.held} calls held${r.failed ? ", and failed takes" : ""}` : r.failed ? "closed, with failed takes" : "bought";
     console.log(`${r.above ? "" : "  (below) "}"${r.words}"`);
     console.log(`    ${what}`);
-    if (r.units.length) console.log(`    bought ${r.bought}, failed ${r.failed}, still to make ${r.waiting}; spent ${r.spent} (remakes and failed calls counted); left ${r.left}. ${state}`);
+    if (r.units.length) console.log(`    bought ${r.bought}, failed ${r.failed}, still to make ${r.waiting}${r.held ? `, held ${r.held} (${r.heldCost} credits at the price)` : ""}; spent ${r.spent} (remakes and failed calls counted); left ${r.left}. ${state}`);
     if (r.key === "shop" && r.above) {
       const may = shopMayOpen(plan, now);
       console.log(`    the manager's call M7: ${may.ok ? `may be bought (it is after ${SHOP_NOT_BEFORE.words}, and the projection ${plan.projection} is at or under the cap)` : `REFUSED now: ${may.why}`}`);
     }
+    const held = r.units.filter((u) => u.state === "held");
+    if (held.length) console.log(`    held, ${[...new Set(held.map((u) => u.decision))].join(", ")}: ${held[0].why}: ${[...new Set(held.map((u) => u.id))].join(", ")}${held.some((u) => u.was === "remake due") ? `. Of these, a failed take with no remake bought: ${held.filter((u) => u.was === "remake due").map((u) => u.id).join(", ")}` : ""}`);
     const failed = r.units.filter((u) => u.state === "failed");
     if (failed.length) console.log(`    failed: ${failed.map((u) => `${u.id}${u.takes > 1 ? ` take ${u.take}` : ""} (${u.why})`).join("; ")}`);
   }
@@ -812,7 +814,7 @@ const cmdPlan = () => {
   const voice = plan.rows.filter((r) => r.above && r.units[0]?.kind === "voice");
   const sum = (list, k) => list.reduce((t, r) => t + r[k], 0);
   console.log(`Above the stop at the price, one call a take and no remake: sounds ${sum(sound, "atPrice")} (${sum(sound, "calls")} calls, ${f(sum(sound, "amount"), 1)} s); talking ${sum(voice, "atPrice")} (${sum(voice, "calls")} scenes, ${sum(voice, "amount")} characters); together ${sum(sound, "atPrice") + sum(voice, "atPrice")}.`);
-  console.log(`Spent: ${plan.spent} of ${plan.cap} (the ledger). Left to buy above the stop: ${plan.left}. Projection: ${plan.projection} of ${plan.cap}${plan.projection <= plan.cap ? `; ${plan.cap - plan.projection} of the cap stays unspent ("The cap is a ceiling, not a target")` : ": OVER THE CAP"}. Without the buy menu's sounds: ${plan.projectionWithoutShop}.`);
+  console.log(`Spent: ${plan.spent} of ${plan.cap} (the ledger). Left to buy above the stop: ${plan.left}${plan.held ? `, and ${plan.held} held (kept in the projection: a hold is not a saving)` : ""}. Projection: ${plan.projection} of ${plan.cap}${plan.projection <= plan.cap ? `; ${plan.cap - plan.projection} of the cap stays unspent ("The cap is a ceiling, not a target")` : ": OVER THE CAP"}. Without the buy menu's sounds: ${plan.projectionWithoutShop}.`);
   const next = nextCall(plan, now);
   console.log(next.unit ? `Next call: ${next.unit.kind} ${next.unit.id}, take ${next.unit.take}${next.remake ? ", its one remake" : next.retry ? ", its one retry" : ""}, ${next.unit.cost} credits, in the row "${next.row.words}".` : `Next call: none: ${next.why}.`);
 

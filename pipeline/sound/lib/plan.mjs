@@ -12,6 +12,16 @@ import { wordlessFiller } from "./scene.mjs";
  */
 export const SHOP_NOT_BEFORE = { utc: "2026-12-02T17:00:00Z", words: "Dec 2, 2026, 10:00 AM MT" };
 
+/**
+ * Decision B17 (the lead, Dec 2, 2026, 1:09 AM MT): "stop the unattended buyer for every row that keeps more than
+ * one piece (the rows the "separate pieces" check reads). No first take and no remake of such a row until the
+ * cause is settled. Rows that keep one piece, and everything else in the order, go on."
+ * A held take is not bought, not remade and not counted as failed; it waits on the lead. To lift the hold, the
+ * lead says so and this list is emptied.
+ */
+export const HOLDS = [{ decision: "B17", words: "a row that keeps more than one piece is not bought and not remade until the cause of the failed \"separate pieces\" checks is settled (Decision B17, Dec 2, 2026, 1:09 AM MT)", holds: (sound) => sound.kind === "perf" && sound.keep > 1 }];
+export const holdOf = (sound, holds = HOLDS) => holds.find((h) => h.holds(sound)) ?? null;
+
 /** What a row of the order holds, told from its words. Anything not known here is never bought. */
 export const rowKey = (words) => {
   if (/^stop\b/i.test(words)) return "stop";
@@ -78,9 +88,9 @@ export const pieceCharacters = (piece, lines) => {
 
 /**
  * The whole plan: every row of the order with its units, their states, what is spent and what is left.
- * `data`: { config, sounds, pieces, lines, ledger }.
+ * `data`: { config, sounds, pieces, lines, ledger, holds }. `holds` is HOLDS unless a test gives its own.
  */
-export const makePlan = ({ config, sounds, pieces, lines, ledger }) => {
+export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS }) => {
   const E = config.elevenlabs;
   const prices = {
     sound: measuredPrice(ledger, "sound") ?? E.statedPrices.soundCreditsPerSecond,
@@ -93,7 +103,9 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger }) => {
     list.flatMap((s) =>
       Array.from({ length: s.takes }, (_, i) => {
         const st = unitState(ledger, s.id, "sound", i + 1, E.paidRetries);
-        return { kind: "sound", id: s.id, take: i + 1, takes: s.takes, amount: s.seconds, cost: callCost(s.seconds, prices.sound), ...st };
+        // A hold stops what is still to buy: a take that is bought or failed stays what it is.
+        const hold = st.state === "bought" || st.state === "failed" ? null : holdOf(s, holds);
+        return { kind: "sound", id: s.id, take: i + 1, takes: s.takes, amount: s.seconds, cost: callCost(s.seconds, prices.sound), ...st, ...(hold ? { was: st.state, state: "held", why: hold.words, decision: hold.decision } : {}) };
       }),
     );
   const voiceUnits = (list) =>
@@ -120,6 +132,7 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger }) => {
     // What the row has cost: every ledger row of its ids, failed calls and remakes too.
     const spent = ledger.filter((r) => ids.includes(r.row_id)).reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
     const left = above ? units.filter(due).reduce((t, u) => t + u.cost, 0) : 0;
+    const heldUnits = units.filter((u) => u.state === "held");
     const count = (state) => units.filter((u) => u.state === state).length;
     return {
       index,
@@ -136,11 +149,14 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger }) => {
       bought: count("bought"),
       failed: count("failed"),
       waiting: units.filter(due).length,
+      held: heldUnits.length,
+      heldCost: above ? heldUnits.reduce((t, u) => t + u.cost, 0) : 0,
       open: above && units.some(due),
     };
   });
   const spent = runningTotal(ledger);
   const left = rows.reduce((t, r) => t + r.left, 0);
+  const held = rows.reduce((t, r) => t + r.heldCost, 0);
   const shop = rows.find((r) => r.key === "shop");
   return {
     prices,
@@ -148,8 +164,10 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger }) => {
     stopAt,
     spent,
     left,
-    projection: spent + left,
-    projectionWithoutShop: spent + left - (shop && shop.above ? shop.left : 0),
+    held,
+    // The projection keeps what is held in it: a hold is not a saving until the lead says the rows are dropped.
+    projection: spent + left + held,
+    projectionWithoutShop: spent + left + held - (shop && shop.above ? shop.left + shop.heldCost : 0),
     cap: E.cap,
     remakeDue: rows.filter((r) => r.above).flatMap((r) => r.units.filter((u) => u.state === "remake due")),
     nextOpen: rows.find((r) => r.open) ?? null,
@@ -175,6 +193,7 @@ export const guard = (plan, ask, now = new Date()) => {
   if (!row.above) return no(`The order (elevenlabs.order): "${ask.id}" is in the row "${row.words}", below the stop row. Nothing below the stop is bought until Brandon says what is next`);
   const unit = row.units.find((u) => u.kind === ask.kind && u.id === ask.id && u.take === (ask.take ?? 1));
   if (!unit) return no(`"${ask.id}" has no take ${ask.take} in the row "${row.words}"`);
+  if (unit.state === "held") return no(`"${ask.id}", take ${unit.take}, is held: ${unit.why}`);
   const due = plan.remakeDue[0];
   if (due && !(due.kind === ask.kind && due.id === ask.id && due.take === unit.take && ask.remake)) return no(`A take that failed a machine check is remade at once, once (kit/12-SOUND.md, section 4): ${due.id}, take ${due.take}, is due its remake (or, for a voice scene whose cut is at fault, its second cut) before anything else is bought`);
   const next = plan.nextOpen;
@@ -196,7 +215,7 @@ export const nextCall = (plan, now = new Date()) => {
   const due = plan.remakeDue[0];
   if (due) return { unit: due, remake: true, row: plan.rows.find((r) => r.units.includes(due)) };
   const row = plan.nextOpen;
-  if (!row) return { unit: null, why: "every row above the stop row is bought, failed or waiting on the manager: the stop row is reached" };
+  if (!row) return { unit: null, why: `every row above the stop row is bought, failed, held or waiting on the manager${plan.rows.some((r) => r.above && r.held) ? ` (${plan.rows.filter((r) => r.above).reduce((t, r) => t + r.held, 0)} calls are held)` : ""}: the stop row is reached` };
   if (row.key === "shop") {
     const may = shopMayOpen(plan, now);
     if (!may.ok) return { unit: null, why: `the next open row is "${row.words}": ${may.why}` };

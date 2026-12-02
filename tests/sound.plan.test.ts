@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE } from "../pipeline/sound/lib/plan.mjs";
+import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, holdOf } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 
@@ -16,8 +16,8 @@ const sounds = read("sound/sounds.json").sounds;
 const pieces = read(config.talk.reviewSet).pieces;
 const lines = read("script/lines.json");
 type Ledger = Record<string, string>[];
-type Unit = { kind: string; id: string; take: number; cost: number; amount: number; state: string };
-type PlanRow = { words: string; key: string; units: Unit[]; above: boolean; atPrice: number; calls: number; left: number; open: boolean };
+type Unit = { kind: string; id: string; take: number; cost: number; amount: number; state: string; was?: string; why?: string };
+type PlanRow = { words: string; key: string; units: Unit[]; above: boolean; atPrice: number; calls: number; left: number; open: boolean; held: number; heldCost: number; failed: number; bought: number; waiting: number };
 
 /** One closed ledger row. */
 const add = (ledger: Ledger, id: string, kind: string, amount: number, charged: number, why: string, close: string): Ledger => {
@@ -34,7 +34,9 @@ const start = (): Ledger => {
   l = add(l, "mustache", "voice", 257, 113, "retry of take 1 of 1: The first call was refused before any sound was made", "charged by the API's character-cost header; kept mustache.take1.wav");
   return l;
 };
-const planOf = (ledger: Ledger, cfg = config) => makePlan({ config: cfg, sounds, pieces, lines, ledger });
+// The order and the guard are tested with no hold; Decision B17 has its own tests at the end.
+const planOf = (ledger: Ledger, cfg = config) => makePlan({ config: cfg, sounds, pieces, lines, ledger, holds: [] });
+const planHeld = (ledger: Ledger) => makePlan({ config, sounds, pieces, lines, ledger });
 const row = (plan: { rows: PlanRow[] }, key: string) => plan.rows.find((r) => r.key === key) as PlanRow;
 /** Buys every unit of the rows named, each passing its checks. */
 const buyRows = (ledger: Ledger, keys: string[]): Ledger => {
@@ -182,5 +184,69 @@ describe("the order guard", () => {
     expect(no.why).toContain("below the stop row");
     expect(row(moved, "shop").left).toBe(0);
     expect(nextCall(moved, at10).unit).toBeNull();
+  });
+});
+
+describe("Decision B17: a row that keeps more than one piece is held", () => {
+  type Sound = { id: string; kind: string; keep: number; group: string; order: number; takes: number; seconds: number };
+  const many = (s: Sound) => s.kind === "perf" && s.keep > 1;
+  it("holds every `perf` row that keeps more than one piece, and no other", () => {
+    expect(HOLDS.length).toBe(1);
+    for (const s of sounds as Sound[]) expect(holdOf(s) !== null).toBe(many(s));
+    expect((sounds as Sound[]).some(many)).toBe(true);
+    expect((sounds as Sound[]).some((s) => !many(s))).toBe(true);
+  });
+  it("buys no first take of a held row: the guard refuses it and the next call passes over it", () => {
+    let l = buyRows(start(), ["order1"]);
+    const plan = planHeld(l);
+    const held = row(plan, "order2").units.filter((u) => u.state === "held");
+    expect(held.length).toBeGreaterThan(0);
+    for (const u of held) {
+      expect(many((sounds as Sound[]).find((s) => s.id === u.id) as Sound)).toBe(true);
+      const g = guard(plan, { kind: "sound", id: u.id, take: u.take, remake: false }, before10);
+      expect(g.ok).toBe(false);
+      expect(g.why).toContain("Decision B17");
+    }
+    // Every call the buyer is given, to the stop, is of a row that keeps one piece or is a voice scene.
+    for (let i = 0; i < 400; i++) {
+      const n = nextCall(planHeld(l), before10);
+      if (!n.unit) break;
+      if (n.unit.kind === "sound") expect(many((sounds as Sound[]).find((s) => s.id === n.unit.id) as Sound)).toBe(false);
+      l = add(l, n.unit.id, n.unit.kind, n.unit.amount, n.unit.cost, `take ${n.unit.take} of ${n.unit.takes}`, "kept the file; checks passed");
+    }
+    const end = planHeld(l);
+    expect(nextCall(end, before10).unit).toBeNull();
+    for (const key of ["order2", "order3"]) {
+      expect(row(end, key).waiting).toBe(0);
+      expect(row(end, key).held).toBeGreaterThan(0);
+    }
+    expect(row(end, "review").bought).toBe(6);
+  });
+  it("buys no remake of a held row: a failed take waits, and nothing else is stopped by it", () => {
+    let l = buyRows(start(), ["order1"]);
+    const id = row(planHeld(l), "order2").units.find((u) => u.state === "held")!.id;
+    const s = (sounds as Sound[]).find((x) => x.id === id) as Sound;
+    l = add(l, id, "sound", s.seconds, 55, `take 1 of ${s.takes}; format pcm_48000`, "kept the file; check not passed: separate pieces");
+    const plan = planHeld(l);
+    const u = row(plan, "order2").units.find((x) => x.id === id && x.take === 1) as Unit;
+    expect(u.state).toBe("held");
+    expect(u.was).toBe("remake due");
+    expect(plan.remakeDue.length).toBe(0);
+    expect(guard(plan, { kind: "sound", id, take: 1, remake: true }, before10).ok).toBe(false);
+    const n = nextCall(plan, before10);
+    expect(n.remake).toBe(false);
+    expect(n.unit.id).not.toBe(id);
+    // With no hold the same ledger asks for the remake first.
+    expect(nextCall(planOf(l), before10).remake).toBe(true);
+  });
+  it("leaves a take that is bought or failed as it is, and keeps what is held in the projection", () => {
+    const l = start();
+    const held = planHeld(l);
+    const free = planOf(l);
+    expect(held.projection).toBe(free.projection);
+    expect(held.held).toBeGreaterThan(0);
+    expect(held.left + held.held).toBe(free.left);
+    // The price test (a row of three pieces) is bought: the hold does not unmake it.
+    expect(row(held, "priceTest").units[0].state).toBe("bought");
   });
 });
