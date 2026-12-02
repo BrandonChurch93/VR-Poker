@@ -3433,6 +3433,21 @@
     }
    ]
   },
+  "crackers.fuse": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/crackers.fuse",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -6.1,
+     "index": 0,
+     "id": "crackers.fuse",
+     "take": 1,
+     "source": "audio/sfx/cuts/crackers.fuse.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -27563,6 +27578,58 @@
         "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
         "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.3 dB against -25.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "crackers.fuse",
+    "row": "crackers.fuse",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/crackers.fuse.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "crackers.fuse.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 1.75
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/crackers.fuse.ogg",
+      "bytes": 25699,
+      "sha256": "051225e0d54e1cb2",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/crackers.fuse.mp3",
+      "bytes": 49556,
+      "sha256": "c81b188b39f2e2c6",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.4 dB against -6.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
