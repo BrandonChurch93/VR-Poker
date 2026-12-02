@@ -5,6 +5,31 @@ seventh owner's, written Dec 2, 2026, 3:05 PM Mountain Time. The sixth owner's h
 unchanged, then the fifth's and the fourth's, and each is right where this part does not say otherwise. Every number here is MEASURED on
 this machine by me unless it says STATED or UNKNOWN.
 
+## ADDED AFTER THE HAND-OVER: `tellSince` (Dec 2, 2026, 3:15 PM MT; the lead's word of 3:08 PM MT). BUILT.
+
+`world.men[man].tellSince` is a `Record<string, number>` beside `tells`, default `{}`. It has one key for each
+word of `tells`, in the same order, and no other. The number is the tick the word was put on: the tick the
+slice is written for, the same count as `actionSince`, always a puppet step. A word already showing keeps its
+tick. A word that is taken off loses its key. WHAT THE SCENE READS: `world.tick - tellSince[word]` is how many
+ticks the tell has shown (60 ticks a second, `clock.tickHz` of the config; a puppet step is 4 ticks), so
+the built man can start the tell's row on the step the word comes and know where in it he is on every later
+tick. Written only at the two places of
+src/scenes/sal/puppet/system.ts that read `r.tellOn` and `r.tellOff`; CONTRACT.md section M; the test is
+tests/men.tells.test.ts. Code commit dbf2e9fc, pushed inside 291395bb (main 9012fed4 merged in).
+MEASURED on 291395bb: tsc 0. The men's files, now 10 with the new one: 60 tests passed in 138 s. The new test
+alone, 3 s, whole nights, every tick, the three men: seed 2, 67,300 ticks, 11 words put on and 11 taken off;
+seed 1987, 114,162 ticks, 20 and 20; seed 3, 96,765 ticks, 14 and 14; each count the same as the game's own
+"a tell shows" and "a tell stops". With the line that writes the key taken out the test fails (tried once, put
+back). The chained sha256 of the game and the talk did not move (seed 2 e2a102439332e890…, 1987
+ce02366e72ee7eff…, 3 a62cb5907cf039ee…). The takes moved, as with every new field (the table of the takes below
+has the row): determinism hand.whole seed 1987, every check passed in 42 s,
+f02d2151e25fd49db26043e5534ba417325cb2101c614fc2fc657e8e3c9ed6d6 (86,769,459 characters); review.hand seed 27,
+03feea3e55f40fab80f9603e81c1222614f8b095b7b8fb71bb5826a993b870b2 (190,314,931 characters), 26 s. In that take
+the field stands in 5,871 places of the file and 3,679 of them carry a key (Vince's toothpick from tick 9960, Donnie's quiet from
+10248, Sal's puffs from 11284).
+NOT BUILT, the next owner's: `befores` (step 2 (a)), the door after M69 (step 1), the bounds' `toldAt(s, T - k)`
+(step 3), and the measure the lead names item 116 (STATED by the lead; step 5 holds what I measured for it).
+
 ## START HERE: YOUR FIRST STEPS, IN ORDER
 
 1. M54'S DOOR (the lead, 2:27 PM MT: only the door; the quiet is the manager's ruling, not built). NOT BUILT.
@@ -62,7 +87,8 @@ this machine by me unless it says STATED or UNKNOWN.
    every take of such a night move. Open with the lead and the manager: the quiet, whether D1.m15 is said for
    sure, and one number for the talk's 12 s and the sound's own length.
 
-2. TWO ASKS OF THE SCENE'S THIRD OWNER (/root/sal_scene_three), NOT BUILT. Both are fields of the man's slice
+2. TWO ASKS OF THE SCENE'S THIRD OWNER (/root/sal_scene_three). (a) NOT BUILT. (b) `tellSince` IS BUILT
+   since 3:13 PM MT (the part on top of this list). Both are fields of the man's slice
    (src/core/world.ts `ManState`, written in src/scenes/sal/puppet/system.ts), so they are the engine's:
    (a) 2:45 PM MT, its words: "an action that starts inside the ease of the start before. I can ease only
        from the old row's own pose, because the slice names one start back. ... To ease from it I need every
@@ -358,6 +384,7 @@ THE TAKES (their sha256 moves with every field of the men's slices and with ever
 | 47f366c7 | 718d772d3cf7e0465dc91ecf1397262205d06df0d637428a9bf960499b56dd68 (86,064,526) | e370e0fea38e090c1b4bc8a71fe878a734b54875da8b73821be91208afa3f715 (189,172,662) |
 | 31267ef4 | ab6339b1c4b509a92ba7313dbb071330c3d452f01cf65928d9d233e5f224659c (86,416,817) | 66a67f06f76b5cf612bbaef5c0d6eba353f9b0da86e26db38e73ce4cc3fde592 (189,697,887) |
 | 58e3bfe0 (the look's three from-points in) | b614e1ca4e8d40dec1c9c80e1f160464310fb54273429f689f3887beaacaf057 (86,710,824) | f26d614971e74f351b5526d5abbe79a5ccd79be576b3c99a8d7a24c08b9770f2 (190,131,148) |
+| 291395bb (`tellSince` in) | f02d2151e25fd49db26043e5534ba417325cb2101c614fc2fc657e8e3c9ed6d6 (86,769,459) | 03feea3e55f40fab80f9603e81c1222614f8b095b7b8fb71bb5826a993b870b2 (190,314,931) |
 
 Determinism at 31267ef4 and again at 58e3bfe0: every check passed, the take the same on two fresh loads, 42 s
 and 41 s. The take: 27 s and 26 s.
@@ -434,7 +461,7 @@ Inside it the men's files, on the commit that was then pushed: men.test 27 passe
 | Command | Time |
 | --- | --- |
 | `npx tsc --noEmit` | 10 s |
-| `npx vitest run tests/men.test.ts tests/men.cuts.test.ts tests/men.sipcut.test.ts tests/men.idle.test.ts tests/men.rest.test.ts tests/men.seconds.test.ts tests/men.limit.test.ts tests/men.asked.test.ts tests/copy.note.test.ts` (run before every push) | 142 to 158 s; 9 files, 58 tests |
+| `npx vitest run tests/men.test.ts tests/men.cuts.test.ts tests/men.sipcut.test.ts tests/men.idle.test.ts tests/men.rest.test.ts tests/men.seconds.test.ts tests/men.limit.test.ts tests/men.asked.test.ts tests/men.tells.test.ts tests/copy.note.test.ts` (run before every push) | 138 to 158 s; 10 files, 60 tests |
 | `npx vitest run tests/men.cuts.test.ts` | 126 to 138 s |
 | `npx vitest run tests/men.test.ts` | 137 to 156 s |
 | `npx vitest run tests/men.idle.test.ts` | 16 to 21 s |
