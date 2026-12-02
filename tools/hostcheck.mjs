@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run hostcheck -- [--skip-build] [--dist DIR] [--live [--url ADDRESS]]
+// npm run hostcheck -- [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]
 // Run it as: node tools/hostcheck.mjs
 // The clean build against budgets.site, and the headset-permission check named in host.xrCheck
 // (kit/05-ARCHITECTURE.md, Hosting and the live address; kit/07-QUALITY-BAR.md, Machine checks).
@@ -18,7 +18,7 @@ import { spawnSync } from "node:child_process";
 import { extname, join, normalize, relative, resolve, sep } from "node:path";
 import { UsageError, main, parse, lines, mb, recordOf, writeJson, shown, oneLine, root, config, at } from "./lib/cli.mjs";
 
-export const USAGE = "Usage: node tools/hostcheck.mjs [--skip-build] [--dist DIR] [--live [--url ADDRESS]]";
+export const USAGE = "Usage: node tools/hostcheck.mjs [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]";
 
 export const walk = (dir) => {
   const files = [];
@@ -145,11 +145,13 @@ const visitLive = async (url, feature) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["dist", "url"], switches: ["skip-build", "live"] });
+  const o = parse(argv, { valued: ["dist", "url", "record"], switches: ["skip-build", "live"] });
   if (o._.length) throw new UsageError(`Unexpected: ${o._.join(" ")}`);
   const cfg = config();
   const dist = o.dist ? resolve(o.dist) : at("dist");
   const feature = cfg.host.xrCheck;
+  // The record the gate reads is written only for the repo's own dist/; any other folder gets its own file.
+  const recordFile = o.record ? resolve(o.record) : join(at("out", "work", "hostcheck"), o.dist ? "hostcheck.other.json" : "hostcheck.json");
   const l = lines();
   let build = { ran: false };
   if (!o["skip-build"]) {
@@ -162,7 +164,7 @@ const run = async (argv) => {
   }
   if (!existsSync(join(dist, "index.html"))) {
     l.say(false, "the site has files", `${shown(dist)} has no index.html`);
-    writeJson(join(at("out", "work", "hostcheck"), "hostcheck.json"), await recordOf(import.meta.url, { what: "hostcheck", pass: false, dist: shown(dist), build, lines: l.all }, { browser: true }));
+    writeJson(recordFile, await recordOf(import.meta.url, { what: "hostcheck", pass: false, dist: shown(dist), build, lines: l.all }, { browser: true }));
     return 1;
   }
   const files = walk(dist);
@@ -206,9 +208,10 @@ const run = async (argv) => {
   console.log(`NOTE  the headset permission ${feature} at the live address: ${live.result}${live.asked ? ` (${live.asked}; served: ${live.served})` : ""}`);
 
   const failed = l.failed();
-  const out = writeJson(join(at("out", "work", "hostcheck"), "hostcheck.json"), await recordOf(import.meta.url, {
+  const out = writeJson(recordFile, await recordOf(import.meta.url, {
     what: "hostcheck",
     pass: failed === 0,
+    cleanBuild: build.ran && build.exit === 0,
     dist: shown(dist),
     build,
     budgets: cfg.budgets.site,
