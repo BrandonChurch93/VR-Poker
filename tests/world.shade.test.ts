@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { look } from "../src/core/config";
-import { buildLights, type LightsNow } from "../src/world";
+import { buildLights, eyeMaterial, worldMaterial, type LightsNow } from "../src/world";
 import { WIDE_SHADOW_INDEX, wideShade, wideShadeLines } from "../src/world/lights";
 
 /** three.js's own lines, read before any light is built (building the lights changes the chunk when a key asks). */
@@ -22,7 +22,7 @@ describe("what takes the wide light's shade", () => {
     const stock = STOCK_CHUNK;
     // The line is in three.js's chunk once (the test fails here when three.js is changed for another).
     expect(stock.split(STOCK).length - 1).toBe(1);
-    const lines = wideShadeLines(stock, { takeBelow: true, fadeFromDepth: 0.8 }) as string;
+    const lines = wideShadeLines(stock, { takeBelow: true, fadeFromDepth: 0.8, eyesFromBulbM: 0 }) as string;
     expect(lines).not.toBeNull();
     expect(lines).not.toContain(STOCK);
     // Everything before and after the changed line is three.js's own.
@@ -37,7 +37,7 @@ describe("what takes the wide light's shade", () => {
     expect(mid.endsWith("}")).toBe(true);
     expect(mid.split("{").length).toBe(mid.split("}").length);
     // A chunk without three.js's line is not changed in silence.
-    expect(() => wideShadeLines("void main() {}", { takeBelow: true, fadeFromDepth: 1 })).toThrow();
+    expect(() => wideShadeLines("void main() {}", { takeBelow: true, fadeFromDepth: 1, eyesFromBulbM: 0 })).toThrow();
   });
   it("changes the wide light's shade only: the second spot with a shadow, after the lamp", () => {
     const lights = buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
@@ -53,7 +53,7 @@ describe("what takes the wide light's shade", () => {
       lights.set(now(level), frame);
       expect(lights.wide.castShadow && !lights.lamp.castShadow, `at ${level}`).toBe(false);
     }
-    const lines = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: 0.8 }) as string;
+    const lines = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: 0.8, eyesFromBulbM: 0 }) as string;
     expect(lines).toContain(`if ( UNROLLED_LOOP_INDEX == ${WIDE_SHADOW_INDEX} ) {`);
     // Outside that `if` the picture is read with the point's own place and no fade: the lamp's shade is as it was.
     expect(lines).toContain("vec4 wCoord = vSpotLightCoord[ i ];");
@@ -61,12 +61,12 @@ describe("what takes the wide light's shade", () => {
     expect(lines).toContain("spotLightShadow.shadowRadius, wCoord ), 1.0, wFade )");
   });
   it("changes nothing when no key asks", () => {
-    expect(wideShadeLines(STOCK_CHUNK, { takeBelow: false, fadeFromDepth: 1 })).toBeNull();
-    expect(wideShade({ nearM: 0.58, farM: 1.05 })).toEqual({ takeBelow: false, fadeFromDepth: 1 });
-    expect(wideShade({ nearM: 0.58, farM: 1.05, takeBelow: false, fadeM: 0 })).toEqual({ takeBelow: false, fadeFromDepth: 1 });
+    expect(wideShadeLines(STOCK_CHUNK, { takeBelow: false, fadeFromDepth: 1, eyesFromBulbM: 0 })).toBeNull();
+    expect(wideShade({ upM: 0.5, shadow: { nearM: 0.58, farM: 1.05 } })).toEqual({ takeBelow: false, fadeFromDepth: 1, eyesFromBulbM: 0 });
+    expect(wideShade({ upM: 0.5, eyesFromBulb: false, shadow: { nearM: 0.58, farM: 1.05, takeBelow: false, fadeM: 0 } })).toEqual({ takeBelow: false, fadeFromDepth: 1, eyesFromBulbM: 0 });
   });
   it("`takeBelow`: a point under the picture's floor reads the picture with its depth held at the floor's", () => {
-    const lines = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: 1 }) as string;
+    const lines = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: 1, eyesFromBulbM: 0 }) as string;
     // Before the divide by w: z at most w is depth at most 1, the floor's. Across the picture (x, y) nothing is changed.
     expect(lines).toContain("wCoord.z = min( wCoord.z, wCoord.w );");
     expect(lines).not.toContain("smoothstep");
@@ -83,7 +83,7 @@ describe("what takes the wide light's shade", () => {
     expect(key.bias).toBeLessThan(0);
   });
   it("`fadeM`: the shade fades to none over the last metres above the floor", () => {
-    const how = wideShade({ nearM: 0.58, farM: 1.05, fadeM: 0.14 });
+    const how = wideShade({ upM: 0.5, shadow: { nearM: 0.58, farM: 1.05, fadeM: 0.14 } });
     expect(how.takeBelow).toBe(false);
     expect(how.fadeFromDepth).toBeCloseTo(depthOf(0.91, 0.58, 1.05), 12);
     expect(how.fadeFromDepth).toBeCloseTo(0.8101, 3);
@@ -91,33 +91,70 @@ describe("what takes the wide light's shade", () => {
     expect(lines).toContain(`wFade = smoothstep( ${how.fadeFromDepth.toFixed(6)}, 1.0, wCoord.z / wCoord.w );`);
     expect(lines).not.toContain("min( wCoord.z");
     // The fade is read from the point's own depth, before it is held at the floor's.
-    const both = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: how.fadeFromDepth }) as string;
+    const both = wideShadeLines(STOCK_CHUNK, { takeBelow: true, fadeFromDepth: how.fadeFromDepth, eyesFromBulbM: 0 }) as string;
     expect(both.indexOf("smoothstep")).toBeLessThan(both.indexOf("min( wCoord.z"));
   });
-  it("is set where the lights are built, from config/look.json, and three.js's own lines come back when the key is taken away", () => {
+  it("`eyesFromBulb`: a material that says so takes the wide light from the bulb's place and none of its shade (M51)", () => {
     const stock = STOCK_CHUNK;
-    const key = look.lightGroups.lamp.wide.shadow as { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number };
-    const kept = { takeBelow: key.takeBelow, fadeM: key.fadeM };
+    const how = wideShade({ upM: 0.5, eyesFromBulb: true, shadow: { nearM: 0.58, farM: 1.05 } });
+    expect(how).toEqual({ takeBelow: false, fadeFromDepth: 1, eyesFromBulbM: 0.5 });
+    const lines = wideShadeLines(stock, how) as string;
+    // The light's place in the eye's own lines: `upM` under the wide light, straight down in the room (the view's turn of 0, up, 0).
+    expect(lines).toContain("#ifdef W_EYE_FROM_BULB\n\t\t\tif ( UNROLLED_LOOP_INDEX == 1 ) directLight.direction = normalize( spotLight.position - ( viewMatrix * vec4( 0.0, 0.500000, 0.0, 0.0 ) ).xyz - geometryPosition );\n#endif");
+    // No shade of the wide light's picture on such a material.
+    expect(lines).toContain("#ifdef W_EYE_FROM_BULB\n\t\t\t\twFade = 1.0;\n#endif");
+    // Every changed word stands behind the material's own word or inside the wide light's `if`: a material that does
+    // not say it is lit as before (with the two words taken out, the chunk is three.js's own but for an empty `if`).
+    const plain = lines.replace(/#ifdef W_EYE_FROM_BULB\n[^\n]*\n#endif\n?/g, "");
+    expect(plain).not.toContain("viewMatrix * vec4");
+    expect(plain).not.toContain("wFade = 1.0");
+    expect(plain).toContain("getSpotLightInfo( spotLight, geometryPosition, directLight );");
+    // The world's eye says the word when the file's key is on, and not when it is off.
+    const key = look.lightGroups.lamp.wide as { eyesFromBulb?: boolean };
+    const kept = key.eyesFromBulb;
     try {
-      delete key.takeBelow;
-      delete key.fadeM;
+      key.eyesFromBulb = true;
+      expect(eyeMaterial().defines?.W_EYE_FROM_BULB).toBe("");
+      expect(worldMaterial("clay", "rough").defines?.W_EYE_FROM_BULB).toBeUndefined();
+      key.eyesFromBulb = false;
+      expect(eyeMaterial().defines?.W_EYE_FROM_BULB).toBeUndefined();
+    } finally {
+      if (kept === undefined) delete key.eyesFromBulb;
+      else key.eyesFromBulb = kept;
+    }
+    // No light is added for it: the lights are the same five.
+    const lights = buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
+    let count = 0;
+    lights.group.traverse((o) => {
+      if ((o as THREE.Light).isLight) count++;
+    });
+    expect(count).toBe(5);
+  });
+  it("is set where the lights are built, from config/look.json, and three.js's own lines come back when the keys are taken away", () => {
+    const wide = look.lightGroups.lamp.wide as { eyesFromBulb?: boolean; shadow: { takeBelow?: boolean; fadeM?: number } };
+    const kept = { eyes: wide.eyesFromBulb, takeBelow: wide.shadow.takeBelow, fadeM: wide.shadow.fadeM };
+    try {
+      delete wide.eyesFromBulb;
+      delete wide.shadow.takeBelow;
+      delete wide.shadow.fadeM;
       buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
       const plain = THREE.ShaderChunk.lights_fragment_begin;
       expect(plain).toContain(STOCK);
-      key.takeBelow = true;
+      expect(plain).not.toContain("vec4 wCoord");
+      wide.shadow.takeBelow = true;
       buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
-      expect(THREE.ShaderChunk.lights_fragment_begin).toBe(wideShadeLines(plain, { takeBelow: true, fadeFromDepth: 1 }));
+      expect(THREE.ShaderChunk.lights_fragment_begin).toBe(wideShadeLines(plain, { takeBelow: true, fadeFromDepth: 1, eyesFromBulbM: 0 }));
       // Built twice: changed once.
       buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
       expect(THREE.ShaderChunk.lights_fragment_begin.split("wCoord.z = min(").length - 1).toBe(1);
-      delete key.takeBelow;
+      delete wide.shadow.takeBelow;
       buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
       expect(THREE.ShaderChunk.lights_fragment_begin).toBe(plain);
     } finally {
-      if (kept.takeBelow !== undefined) key.takeBelow = kept.takeBelow;
-      if (kept.fadeM !== undefined) key.fadeM = kept.fadeM;
+      if (kept.eyes !== undefined) wide.eyesFromBulb = kept.eyes;
+      if (kept.takeBelow !== undefined) wide.shadow.takeBelow = kept.takeBelow;
+      if (kept.fadeM !== undefined) wide.shadow.fadeM = kept.fadeM;
       buildLights(new THREE.Group(), [1.2, 2.0, -1.9]);
-      void stock;
     }
   });
 });

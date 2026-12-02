@@ -29,6 +29,7 @@
         "softness": 0.1,
         "decay": 0,
         "upM": 0.5,
+        "eyesFromBulb": true,
         "shadow": {
           "bias": -0.0005,
           "normalBias": 0.003,

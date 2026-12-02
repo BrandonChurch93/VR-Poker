@@ -25,51 +25,83 @@ export interface WorldLights {
 }
 
 /**
- * WHAT TAKES THE WIDE LIGHT'S SHADE (the sixth builder, Dec 2 2026; the step at the band's floor, found by the fifth).
- * The wide light's shadow picture holds the heads' height only (`nearM` to `farM`). three.js lets a point take shade
- * from a picture only while the point itself is inside the picture's box, so the shade stopped on one level line at
- * the band's floor: on a trunk that crosses the floor, 11 steps of 255 gone in one row of pixels (MEASURED by the
- * fifth at Donnie's place). What CASTS is still cut at the floor, as before. Two ways to end the line, each read
- * from config/look.json (`lightGroups.lamp.wide.shadow`), neither on unless its key says so:
+ * WHAT TAKES THE WIDE LIGHT'S SHADE, AND WHERE AN EYE TAKES THE WIDE LIGHT FROM (the sixth builder, Dec 2 2026).
+ *
+ * THE STEP AT THE BAND'S FLOOR (found by the fifth builder). The wide light's shadow picture holds the heads' height
+ * only (`nearM` to `farM`). three.js lets a point take shade from a picture only while the point itself is inside
+ * the picture's box, so the shade stopped on one level line at the band's floor, on a trunk that crosses the floor.
+ * What CASTS is still cut at the floor, as before. Two ways to end the line, each read from config/look.json
+ * (`lightGroups.lamp.wide.shadow`), neither on unless its key says so:
  *  - `takeBelow`: a point under the floor still reads the picture, with its own depth held at the floor's. So it
  *    takes the shade of what stands in the band over it, and of nothing else.
  *  - `fadeM`: the shade fades to none over the last `fadeM` metres of the picture's depth above the floor.
  * RULED by the lead on the measures (Dec 2 2026): `takeBelow` is on. `fadeM` is off and stays a key for the record:
  * at 0.14 m two level edges of the floor's own stayed and shade was lost on up to 45,164 pixels of a film still.
  * `takeBelow` costs: a film still 12.50 s against 12.22 s (means, alone); every point under the floor reads the picture.
- * Both are one change to three.js's own lines for spot lights (the chunk `lights_fragment_begin`), so every
- * material that takes the lights takes it, whoever made the material. The wide light is the second spot with a
- * shadow: the lamp is added first and the wide light casts only while the lamp does (three.js keeps the order of
- * the scene among lights with a shadow). `wideShadeLines` gives the changed chunk, or null when no key asks.
+ *
+ * THE POINT OF LIGHT IN AN EYE (the manager's word M51: whatever the wide light's height, no eye loses its point).
+ * `lightGroups.lamp.wide.eyesFromBulb`: a material that says `W_EYE_FROM_BULB` (the world's eye, `eyeMaterial`)
+ * takes the wide light from the bulb's place, `upM` under where the light stands, and takes no shade of the wide
+ * light's picture: as the eye was lit with the wide light at the bulb. No light and no draw is added on any tier.
+ * MEASURED on the close film stills of bench/men.mjs (Dec 2 2026): with the key every eye's count at 255, its spot and
+ * its lightest pixel are the ones with the wide light at the bulb (Sal 4 and 4 pixels at 255, Vince's right 12, Donnie
+ * 13 and 5; at 0.5 m without the key: 0 and 0, 5, 16 and 5). The eye's box is lighter than without the key by 7.6 to
+ * 14.5 L*, since the eyeball takes none of the cut shadow's shade. Taking the place only and keeping the shade was
+ * tried: Vince's right eye's spot stayed narrower than at the bulb (4 pixels against 5), so it is not what is built.
+ *
+ * All are changes to three.js's own lines for spot lights (the chunk `lights_fragment_begin`), so every material
+ * that takes the lights takes them, whoever made the material. The wide light is the second spot, and the second
+ * with a shadow: the lamp is added first and the wide light is lit and casts only while the lamp does (three.js
+ * keeps the order of the scene among lights of one kind). `wideShadeLines` gives the changed chunk, or null when
+ * no key asks.
  */
 const SPOT_SHADE = "directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;";
-/** The index of the wide light among the spots with a shadow. */
+const SPOT_INFO = "getSpotLightInfo( spotLight, geometryPosition, directLight );";
+/** The index of the wide light among the spots, and among the spots with a shadow. */
 export const WIDE_SHADOW_INDEX = 1;
+/** What a material says to take the wide light from the bulb's place (`material.defines`). */
+export const EYE_FROM_BULB = "W_EYE_FROM_BULB";
 export interface WideShade {
   takeBelow: boolean;
   /** The picture's depth (0 at `nearM`, 1 at `farM`) from which the shade fades; 1 or more: no fade. */
   fadeFromDepth: number;
+  /** How far under the wide light the bulb is, for a material that says `W_EYE_FROM_BULB`; 0: the eyes are lit as everything is. */
+  eyesFromBulbM: number;
 }
-export const wideShade = (shadow: { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number } = look.lightGroups.lamp.wide.shadow): WideShade => {
+export const wideShade = (wide: { upM: number; eyesFromBulb?: boolean; shadow: { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number } } = look.lightGroups.lamp.wide): WideShade => {
+  const shadow = wide.shadow;
   const fadeM = shadow.fadeM ?? 0;
   const z = shadow.farM - fadeM;
-  return { takeBelow: shadow.takeBelow === true, fadeFromDepth: fadeM > 0 ? (shadow.farM * (z - shadow.nearM)) / (z * (shadow.farM - shadow.nearM)) : 1 };
+  return {
+    takeBelow: shadow.takeBelow === true,
+    fadeFromDepth: fadeM > 0 ? (shadow.farM * (z - shadow.nearM)) / (z * (shadow.farM - shadow.nearM)) : 1,
+    eyesFromBulbM: wide.eyesFromBulb === true ? wide.upM : 0,
+  };
 };
 export const wideShadeLines = (chunk: string, how: WideShade = wideShade()): string | null => {
-  if (!how.takeBelow && how.fadeFromDepth >= 1) return null;
-  if (!chunk.includes(SPOT_SHADE)) throw new Error("three.js's lines for a spot light's shadow are not the ones src/world/lights.ts changes");
-  const lines = [
+  if (!how.takeBelow && how.fadeFromDepth >= 1 && how.eyesFromBulbM <= 0) return null;
+  if (!chunk.includes(SPOT_SHADE) || !chunk.includes(SPOT_INFO)) throw new Error("three.js's lines for a spot light are not the ones src/world/lights.ts changes");
+  const shade = [
     "{",
     "\tvec4 wCoord = vSpotLightCoord[ i ];",
     "\tfloat wFade = 0.0;",
     `\tif ( UNROLLED_LOOP_INDEX == ${WIDE_SHADOW_INDEX} ) {`,
     ...(how.fadeFromDepth < 1 ? [`\t\twFade = smoothstep( ${how.fadeFromDepth.toFixed(6)}, 1.0, wCoord.z / wCoord.w );`] : []),
     ...(how.takeBelow ? ["\t\twCoord.z = min( wCoord.z, wCoord.w );"] : []),
+    ...(how.eyesFromBulbM > 0 ? [`#ifdef ${EYE_FROM_BULB}`, "\t\twFade = 1.0;", "#endif"] : []),
     "\t}",
     "\tdirectLight.color *= ( directLight.visible && receiveShadow ) ? mix( getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, wCoord ), 1.0, wFade ) : 1.0;",
     "}",
   ];
-  return chunk.replace(SPOT_SHADE, lines.join("\n\t\t"));
+  const from = [
+    SPOT_INFO,
+    `#ifdef ${EYE_FROM_BULB}`,
+    `\tif ( UNROLLED_LOOP_INDEX == ${WIDE_SHADOW_INDEX} ) directLight.direction = normalize( spotLight.position - ( viewMatrix * vec4( 0.0, ${how.eyesFromBulbM.toFixed(6)}, 0.0, 0.0 ) ).xyz - geometryPosition );`,
+    "#endif",
+  ];
+  const lined = (lines: string[]): string => lines.map((l, i) => (i === 0 || l.startsWith("#") ? l : `\t\t${l}`)).join("\n");
+  const out = chunk.replace(SPOT_SHADE, lined(shade));
+  return how.eyesFromBulbM > 0 ? out.replace(SPOT_INFO, lined(from)) : out;
 };
 const STOCK_SPOT_LINES = THREE.ShaderChunk.lights_fragment_begin;
 

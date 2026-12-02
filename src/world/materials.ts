@@ -325,6 +325,8 @@ export const eyeMaterial = (): THREE.MeshPhysicalMaterial => {
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.eye";
+  // The point of light in the eye stays the bulb's while the wide light stands over it (M51; src/world/lights.ts).
+  if ((look.lightGroups.lamp.wide as { eyesFromBulb?: boolean }).eyesFromBulb === true) material.defines = { ...material.defines, W_EYE_FROM_BULB: "" };
+  material.customProgramCacheKey = () => (material.defines?.W_EYE_FROM_BULB === undefined ? "world.eye" : "world.eye.from-bulb");
   return material;
 };
