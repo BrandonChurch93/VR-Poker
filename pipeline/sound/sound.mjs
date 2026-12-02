@@ -170,10 +170,6 @@ const readAccountAfter = (before, tries = 1) => {
 };
 /** An answer that came back and is not yet kept: saved from the temporary folder if the command stops before it is. */
 let unkept = null;
-  const { status, json, curlError } = getJson("/v1/user/subscription");
-  if (status !== 200 || !json || typeof json.character_limit !== "number") fail(`The account could not be read (HTTP ${status}${curlError ? `; ${curlError}` : ""}). Nothing was bought.`);
-  return { tier: json.tier, used: json.character_count, limit: json.character_limit, left: json.character_limit - json.character_count };
-};
 
 // ---- sound files ----
 
@@ -903,7 +899,8 @@ const cmdPlan = () => {
 };
 
 const cmdNext = () => {
-  const plan = planNow(readLedger(P.ledger));
+  const rows = readLedger(P.ledger);
+  const plan = planNow(rows);
   const next = nextCall(plan, new Date());
   console.log(JSON.stringify(next.unit ? { kind: next.unit.kind, id: next.unit.id, take: next.unit.take, cost: next.unit.cost, remake: next.remake, retry: Boolean(next.retry), row: next.row.words, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection } : { kind: null, why: next.why, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection }));
 };
