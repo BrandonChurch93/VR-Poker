@@ -12,8 +12,11 @@ import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, p
 // @ts-expect-error plain JavaScript helper
 import { gainDbOf, heldVoicesOf, heldWords } from "../tools/lib/levels.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, pieceOf, readManifest, roadOf, soundLogOf, speakerBand, whyNot } from "../tools/mix.mjs";
+import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, fallsWithDistance, referenceDistanceM, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, pieceOf, readManifest, roadOf, soundLogOf, speakerBand, whyNot } from "../tools/mix.mjs";
 import { TUNING as PLAYER_TUNING } from "../src/sound/tuning";
+
+/** Where a placed sound is as loud as its file: the game's own number, never one of tools/. */
+const REF = PLAYER_TUNING.pannerRefDistanceM;
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf, busyClips, whenOf } from "../tools/clip.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -72,15 +75,15 @@ describe("the mixer", () => {
   });
   it("puts a sound between the ears by where it is, and lets it fall with distance", () => {
     const here = [0, 1.2, 0.9];
-    const left = placeOf([-1, 1.2, 0.9], here);
-    const right = placeOf([1, 1.2, 0.9], here);
-    const ahead = placeOf([0, 1.2, -1.1], here);
+    const left = placeOf([-1, 1.2, 0.9], here, REF);
+    const right = placeOf([1, 1.2, 0.9], here, REF);
+    const ahead = placeOf([0, 1.2, -1.1], here, REF);
     expect(left.left).toBeCloseTo(1, 6);
     expect(left.right).toBeCloseTo(0, 6);
     expect(right.right).toBeCloseTo(1, 6);
     expect(ahead.left).toBeCloseTo(ahead.right, 6);
     expect(ahead.distanceM).toBeCloseTo(2, 6);
-    expect(ahead.fall).toBeCloseTo(OWN.referenceDistanceM / 2, 6);
+    expect(ahead.fall).toBeCloseTo(REF / 2, 6);
     expect(placeOf(null, here)).toMatchObject({ distanceM: null, fall: 1 });
   });
   it("ends a keyed sound at its stop, and notes a stop that names nothing", () => {
@@ -100,7 +103,7 @@ describe("the mixer", () => {
       { tick: 90, id: "not.made.yet", at: [0.3, 0.75, 0] },
       { tick: 100, id: "radio.9", kind: "music" },
     ];
-    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]), roomSendDb: PLAYER_TUNING.roomSendDb });
+    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]), roomSendDb: PLAYER_TUNING.roomSendDb, referenceDistanceM: REF });
     const a = once();
     expect(a.left).toHaveLength(240 * (RATE / 60));
     expect(a.stats.played).toBe(3);
@@ -175,7 +178,7 @@ describe("the mixer", () => {
     // band given (the plain renderMix) the two are level.
     const bank = { "radio.low": sine(low / 4, 2, -20), "radio.mid": sine(1000, 2, -20), "bed.radio_static": sine(high * 4, 2, -20) };
     const at = [-1.3, 1.17, -1];
-    const base = { ticks: 120, tickHz: 60, mix: { ...cfg.mix, programLufs: -60 }, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["bed.radio_static"]), reverb: false };
+    const base = { ticks: 120, tickHz: 60, mix: { ...cfg.mix, programLufs: -60 }, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["bed.radio_static"]), reverb: false, referenceDistanceM: REF };
     const level = (id: string, band: boolean, kind = "music") => {
       const m = renderMix({ ...base, events: [{ tick: 0, id, kind, at, key: "radio" }], ...(band ? { speakerBand } : {}) });
       const back = Math.pow(10, -m.stats.programGainDb / 20);
@@ -278,6 +281,20 @@ describe("the mixer", () => {
   it("holds the finished file's peak in every video the tools finish: the samplers, the test talking, the radio sampler and the clip (Decision B49)", () => {
     for (const f of ["sampler.mjs", "talkreview.mjs", "radiosampler.mjs", "clip.mjs"]) expect(readFileSync(join(repo, "tools", f), "utf8")).toMatch(/holdPeak\(\{[^}]*maxDb: cfg\.mix\.truePeakMaxDb/);
   });
+  it("takes the reference distance of a placed sound from the game's panner, never from a number of its own", () => {
+    expect(referenceDistanceM).toBe(PLAYER_TUNING.pannerRefDistanceM);
+    expect(OWN).not.toHaveProperty("referenceDistanceM");
+    const bank = { "chip.felt": sine(2000, 0.5, -20) };
+    const placed = { events: [{ tick: 0, id: "chip.felt", at: [0, 1.2, -3.1] }], ticks: 60, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], reverb: false };
+    expect(() => renderMix(placed)).toThrow("referenceDistanceM");
+    // Twice the reference distance: a plain sound half as loud again; a class that does not fall keeps its level.
+    // (Each mix is brought to the program level with one gain; the level before it is what is compared.)
+    const before = (options: object) => renderMix({ ...placed, ...options }).stats.beforeProgram.lufs;
+    expect(before({ referenceDistanceM: 2 }) - before({ referenceDistanceM: 1 })).toBeCloseTo(6.02, 1);
+    expect(before({ referenceDistanceM: 1, fallsWithDistance: () => false }) - before({ referenceDistanceM: 1 })).toBeCloseTo(12.04, 1);
+    expect(fallsWithDistance("sound")).toBe(true);
+    for (const cls of ["voice", "bed", "radio"]) expect(fallsWithDistance(cls)).toBe(false);
+  });
   it("says the gain the mix would play a row at without mixing (mixerGainOf), for a listed line and for a bed of the list", () => {
     const line = mixerGainOf({ tick: 0, id: "C6.21", kind: "line" }, cfg, { base: repo });
     if (line.gainDb !== null) {
@@ -293,7 +310,7 @@ describe("the mixer", () => {
   });
   it("puts a placed sound more in the ear it is nearer to", () => {
     const bank = { "chip.felt": sine(2000, 0.5, -20) };
-    const m = renderMix({ events: [{ tick: 0, id: "chip.felt", at: [-0.8, 1.2, 0.9] }], ticks: 60, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], reverb: false });
+    const m = renderMix({ events: [{ tick: 0, id: "chip.felt", at: [-0.8, 1.2, 0.9] }], ticks: 60, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], reverb: false, referenceDistanceM: REF });
     expect(rms(m.left, 0, RATE / 4)).toBeGreaterThan(rms(m.right, 0, RATE / 4) * 20);
   });
   it("hears what is left of a sound that began before tick 0, and never asks for one that had stopped by then", () => {

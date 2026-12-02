@@ -38,12 +38,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { CLICK, OWN, RATE, classOf, levelOf, plainRow, renderMix, roomTailOverDryDb, wavBytes } from "./lib/mixer.mjs";
+import { CLICK, OWN, RATE, classOf as ownClassOf, levelOf, plainRow, renderMix, roomTailOverDryDb, wavBytes } from "./lib/mixer.mjs";
 import * as ownLevels from "./lib/levels.mjs";
-import { decode, bedIdsOf } from "./lib/loader.mjs";
+import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
 
-export { decode, bedIdsOf };
+export { decode };
 
 /** The live player's own numbers (src/sound/tuning.ts): the band of the radio's speaker is read from here. */
 export const SOUND_TUNING = (await fromSrc("sound", "tuning.ts")).TUNING;
@@ -52,6 +52,13 @@ export const SOUND_TUNING = (await fromSrc("sound", "tuning.ts")).TUNING;
 // (tools/lib/levels.mjs). Every record says which one a render used (`levelRule.by`).
 const liveLevels = existsSync(join(root, "src", "sound", "levels.ts")) ? await fromSrc("sound", "levels.ts") : null;
 export const gainDbOf = liveLevels ? liveLevels.gainDbOf : ownLevels.gainDbOf;
+/** Which rows are beds: isBedRow of src/sound/levels.ts over sound/sounds.json, so the rule is written once (Decision B60). */
+export const bedIdsOf = (base = root) => (liveLevels ? ownBedIdsOf(base, liveLevels.isBedRow) : ownBedIdsOf(base));
+/** Which level rule a row falls under, and whether its class grows quieter with distance: the game's own, from the same file. */
+export const classOf = (row, bedIds = new Set()) => (liveLevels ? liveLevels.classOf(row, bedIds) : ownClassOf(row, bedIds));
+export const fallsWithDistance = (cls) => (liveLevels ? liveLevels.fallsWithDistance(cls) : cls === "sound");
+/** Where a placed sound is as loud as its file: the game's panner, never a number of tools/. */
+export const referenceDistanceM = SOUND_TUNING.pannerRefDistanceM;
 export const RULE = liveLevels ? "src/sound/levels.ts gainDbOf (the game's own, read through tsx)" : ownLevels.RULE;
 
 export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]";
@@ -275,7 +282,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -314,7 +321,7 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, room: roomOf(cfg.mix), levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
@@ -332,5 +339,5 @@ const run = async (argv) => {
   return 0;
 };
 
-export { classOf, plainRow };
+export { plainRow };
 await main(import.meta.url, "Mix", USAGE, run);
