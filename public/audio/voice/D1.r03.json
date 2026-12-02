@@ -1,0 +1,26 @@
+{
+ "id": "D1.r03",
+ "speaker": "Sal",
+ "kind": "cue",
+ "piece": "mustache",
+ "take": "mustache.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a real laugh, three or four beats] ...",
+ "scene": {
+  "file": "audio/voice/source/mustache.take1.wav",
+  "start": 5.925,
+  "end": 8.12
+ },
+ "seconds": 2.195,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 2.235,
+   "end": 2.395
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
