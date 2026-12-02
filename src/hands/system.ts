@@ -5,7 +5,7 @@
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
 import { standIn } from "../core/parts";
-import type { Ctx, FiveFingers, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
+import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { closeLimits, gripFor, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
@@ -254,6 +254,7 @@ export const handsSystem = (port: TablePort): System => {
     }
   };
 
+  let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
   return {
     name: "hands",
     slot: "hands",
@@ -269,6 +270,14 @@ export const handsSystem = (port: TablePort): System => {
       world.hands.head = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
       for (const side of HAND_SIDES) stepHand(world, side, inputs.hands[side], tick, ctx);
       stepWatch(world, tick, ctx);
+    },
+    // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
+    async build(stage) {
+      const { buildHands } = await import("./draw");
+      drawer = buildHands(stage);
+    },
+    draw(world, frame) {
+      drawer?.(world, frame);
     },
   };
 };

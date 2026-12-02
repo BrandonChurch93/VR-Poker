@@ -1,8 +1,40 @@
 {
-  "what": "One whole hand of poker for each seed, played by emulated tracked hands (IWER, Meta Quest 3 profile) against the real game and the FAKE table of src/hands/fake-table.ts. The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  "what": "One whole hand of poker for each seed, played by emulated tracked hands (IWER, Meta Quest 3 profile) against the real game and the real table of src/scenes/table (read through src/hands/table-port.ts). The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  "gate": {
+    "line": "emulator, not a headset",
+    "aWholeHandReachedItsEnd": true,
+    "seedsPlayed": [
+      2,
+      4,
+      5,
+      7,
+      3,
+      8
+    ],
+    "seedsEnded": [
+      2,
+      4,
+      5,
+      7,
+      3,
+      8
+    ],
+    "deviceProfile": "Meta Quest 3",
+    "emulator": "iwer 2.9.2",
+    "table": "real",
+    "game": "real (src/game/system.ts)",
+    "commit": "dfd479b",
+    "everyTick": {
+      "ticksWithoutJoints": 0,
+      "minBetweenHandsM": 0.01104,
+      "minHandToHeadM": 0.2879,
+      "maxUnderFeltM": 0,
+      "skippedSteps": 0
+    }
+  },
   "label": "MEASURED on this machine by tools/emulator/hands-play.mjs",
-  "when": "Dec 2, 2026, 1:38 AM MT",
-  "commit": "4cabdcb+changes",
+  "when": "Dec 2, 2026, 2:17 AM MT",
+  "commit": "dfd479b",
   "machine": {
     "host": "space-sandbox",
     "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
@@ -24,8 +56,9 @@
   "emulator": {
     "profile": "Meta Quest 3",
     "version": "2.9.2",
-    "xrFrames": 4363,
-    "tickHz": 60
+    "xrFrames": 4372,
+    "tickHz": 60,
+    "table": "real"
   },
   "fit": {
     "what": "What the tracked-hand reader reads off the emulator's joints for hands set through the mapping (right hand).",
@@ -204,45 +237,45 @@
     {
       "seed": 2,
       "handEnded": true,
-      "endedAtTick": 4965,
-      "ticks": 4966,
-      "xrFramesStepped": 4975,
+      "endedAtTick": 5108,
+      "ticks": 5109,
+      "xrFramesStepped": 5118,
       "happenings": [
-        "528:ante_paid",
-        "1828:move:bet",
-        "3319:cards_swapped",
-        "3943:move:check",
-        "4965:hand_ended"
+        "537:ante_paid",
+        "1846:move:bet",
+        "3321:cards_swapped",
+        "4086:move:check",
+        "5108:hand_ended"
       ],
       "movesRead": [
-        "528:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1828:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "3319:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
-        "3943:{\"do\":\"knock\"}",
-        "4480:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
-        "4485:{\"do\":\"show\"}"
+        "537:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1846:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3321:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "4086:{\"do\":\"knock\"}",
+        "4622:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
+        "4628:{\"do\":\"show\"}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1344:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "2497:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
-        "3640:turn:{\"do\":\"knock\"}",
-        "4286:show:{\"do\":\"show\"}"
+        "1353:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2515:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "3642:turn:{\"do\":\"knock\"}",
+        "4429:show:{\"do\":\"show\"}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You",
-        "left:stack.You.60",
-        "left:card.You.1",
-        "left:card.You.2",
-        "left:card.You.3",
+        "left:stack.You.10",
+        "left:card.15",
+        "left:card.26",
+        "left:card.11",
         "right:fan.You"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.02232,
-        "minHandToHeadM": 0.25981,
+        "minBetweenHandsM": 0.01704,
+        "minHandToHeadM": 0.2879,
         "maxUnderFeltM": 0,
         "maxWristErrorM": 2e-7,
         "ticksWithoutJoints": 0
@@ -254,34 +287,34 @@
     {
       "seed": 4,
       "handEnded": true,
-      "endedAtTick": 4716,
-      "ticks": 4717,
-      "xrFramesStepped": 4719,
+      "endedAtTick": 4722,
+      "ticks": 4723,
+      "xrFramesStepped": 4725,
       "happenings": [
-        "568:ante_paid",
-        "1814:move:check",
-        "2686:move:fold",
-        "4716:hand_ended"
+        "574:ante_paid",
+        "1820:move:check",
+        "2692:move:fold",
+        "4722:hand_ended"
       ],
       "movesRead": [
-        "568:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1814:{\"do\":\"knock\"}",
-        "2686:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+        "574:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1820:{\"do\":\"knock\"}",
+        "2692:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1341:turn:{\"do\":\"knock\"}",
-        "2261:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
+        "1347:turn:{\"do\":\"knock\"}",
+        "2267:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.03435,
-        "minHandToHeadM": 0.30982,
+        "minBetweenHandsM": 0.04766,
+        "minHandToHeadM": 0.29329,
         "maxUnderFeltM": 0,
         "maxWristErrorM": 1e-7,
         "ticksWithoutJoints": 0
@@ -293,61 +326,65 @@
     {
       "seed": 5,
       "handEnded": true,
-      "endedAtTick": 6915,
-      "ticks": 6916,
-      "xrFramesStepped": 6918,
+      "endedAtTick": 7715,
+      "ticks": 7716,
+      "xrFramesStepped": 7718,
       "happenings": [
-        "560:ante_paid",
-        "1828:move:call",
-        "2623:move:call",
-        "3786:cards_swapped",
-        "4962:move:raise",
-        "5928:move:call",
-        "6915:hand_ended"
+        "573:ante_paid",
+        "1852:move:call",
+        "2656:move:call",
+        "3801:cards_swapped",
+        "5670:move:raise",
+        "6677:move:call",
+        "7715:hand_ended"
       ],
       "movesRead": [
-        "560:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1828:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "2623:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "3786:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
-        "4962:{\"do\":\"push_stacks\",\"stacks\":4}",
-        "5928:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "6429:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
-        "6435:{\"do\":\"show\"}"
+        "573:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1852:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2656:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3801:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "5670:{\"do\":\"push_stacks\",\"stacks\":4}",
+        "6677:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7229:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
+        "7235:{\"do\":\"show\"}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1359:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "2276:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "2919:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
-        "4156:turn:{\"do\":\"push_stacks\",\"stacks\":4}",
-        "5314:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "6226:show:{\"do\":\"show\"}"
+        "1372:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2300:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2952:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "4171:turn:{\"do\":\"push_stacks\",\"stacks\":4}",
+        "5559:turn:{\"do\":\"push_stacks\",\"stacks\":4}",
+        "6022:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "6975:show:{\"do\":\"show\"}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You",
-        "left:stack.You.60",
-        "left:stack.You.113",
-        "left:card.You.1",
-        "left:card.You.2",
+        "left:stack.You.10",
+        "left:stack.You.13",
+        "left:card.32",
+        "left:card.9",
         "right:fan.You",
-        "left:card.You.3",
-        "left:stack.You.138",
-        "left:stack.You.139",
-        "left:stack.You.140",
+        "left:card.21",
+        "left:stack.You.11",
+        "left:stack.You.8",
+        "left:stack.You.5",
         "right:fan.You",
-        "left:stack.You.141",
-        "left:stack.You.166",
-        "left:stack.You.167"
+        "left:stack.You.6",
+        "left:stack.You.11",
+        "left:stack.You.2",
+        "left:stack.You.9",
+        "right:fan.You",
+        "left:stack.You.0"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.02232,
-        "minHandToHeadM": 0.28616,
+        "minBetweenHandsM": 0.01704,
+        "minHandToHeadM": 0.28863,
         "maxUnderFeltM": 0,
-        "maxWristErrorM": 2e-7,
+        "maxWristErrorM": 1e-7,
         "ticksWithoutJoints": 0
       },
       "console": [
@@ -357,56 +394,57 @@
     {
       "seed": 7,
       "handEnded": true,
-      "endedAtTick": 8120,
-      "ticks": 8121,
-      "xrFramesStepped": 8123,
+      "endedAtTick": 7869,
+      "ticks": 7870,
+      "xrFramesStepped": 7872,
       "happenings": [
-        "914:ante_paid",
-        "3451:move:call",
-        "4079:move:call",
-        "5348:move_refused:too_many_cards",
-        "6301:cards_swapped",
-        "7096:move:call",
-        "8120:hand_ended"
+        "927:ante_paid",
+        "3471:move:call",
+        "4111:move:call",
+        "5363:move_refused:too_many_cards",
+        "5810:cards_swapped",
+        "6843:move:call",
+        "7869:hand_ended"
       ],
       "movesRead": [
-        "914:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "3451:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "4079:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "5348:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
-        "6301:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
-        "7096:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "7634:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
-        "7640:{\"do\":\"show\"}"
+        "927:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3471:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4111:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "5363:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
+        "5810:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
+        "6843:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7383:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
+        "7389:{\"do\":\"show\"}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1694:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "3790:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "4327:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
-        "5381:draw:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
-        "6677:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "7467:show:{\"do\":\"show\"}"
+        "1707:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3810:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4359:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
+        "5396:draw:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
+        "6186:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7214:show:{\"do\":\"show\"}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You",
-        "left:stack.You.60",
-        "left:stack.You.113",
-        "left:card.You.1",
-        "left:card.You.2",
+        "left:stack.You.10",
+        "left:stack.You.13",
+        "left:card.22",
+        "left:card.40",
         "right:fan.You",
-        "left:card.You.3",
-        "left:card.You.4",
-        "left:stack.You.150",
-        "left:stack.You.151",
-        "right:fan.You"
+        "left:card.6",
+        "left:card.19",
+        "left:card.22",
+        "left:stack.You.11",
+        "right:fan.You",
+        "left:stack.You.8"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.01499,
-        "minHandToHeadM": 0.28943,
+        "minBetweenHandsM": 0.01555,
+        "minHandToHeadM": 0.29127,
         "maxUnderFeltM": 0,
         "maxWristErrorM": 2e-7,
         "ticksWithoutJoints": 0
@@ -418,55 +456,55 @@
     {
       "seed": 3,
       "handEnded": true,
-      "endedAtTick": 7300,
-      "ticks": 7301,
-      "xrFramesStepped": 7303,
+      "endedAtTick": 7710,
+      "ticks": 7711,
+      "xrFramesStepped": 7713,
       "happenings": [
-        "484:ante_paid",
-        "2818:move:call",
-        "4219:cards_swapped",
-        "5222:move:call",
-        "6273:move:call",
-        "7300:hand_ended"
+        "492:ante_paid",
+        "2837:move:call",
+        "4242:cards_swapped",
+        "5496:move:call",
+        "6682:move:call",
+        "7710:hand_ended"
       ],
       "movesRead": [
-        "484:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "2818:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "4219:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
-        "5222:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "6273:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "6695:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
-        "6700:{\"do\":\"show\"}"
+        "492:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2837:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4242:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
+        "5496:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "6682:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7104:{\"do\":\"show_cards_to\",\"men\":[\"Sal\"]}",
+        "7110:{\"do\":\"show\"}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1245:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "3319:draw:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
-        "4807:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "5637:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
-        "6484:show:{\"do\":\"show\"}"
+        "1253:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3338:draw:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
+        "4830:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "5911:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "6893:show:{\"do\":\"show\"}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You",
-        "left:stack.You.60",
-        "left:card.You.3",
-        "left:card.You.4",
-        "left:card.You.5",
+        "left:stack.You.10",
+        "left:card.3",
+        "left:card.10",
+        "left:card.31",
         "right:fan.You",
-        "left:stack.You.113",
-        "left:stack.You.114",
-        "left:stack.You.159",
-        "left:stack.You.160",
+        "left:stack.You.13",
+        "left:stack.You.11",
+        "left:stack.You.8",
+        "left:stack.You.6",
         "right:fan.You"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.00797,
-        "minHandToHeadM": 0.28855,
+        "minBetweenHandsM": 0.01104,
+        "minHandToHeadM": 0.28825,
         "maxUnderFeltM": 0,
-        "maxWristErrorM": 1e-7,
+        "maxWristErrorM": 2e-7,
         "ticksWithoutJoints": 0
       },
       "console": [
@@ -476,34 +514,34 @@
     {
       "seed": 8,
       "handEnded": true,
-      "endedAtTick": 4360,
-      "ticks": 4361,
-      "xrFramesStepped": 4363,
+      "endedAtTick": 4369,
+      "ticks": 4370,
+      "xrFramesStepped": 4372,
       "happenings": [
-        "596:ante_paid",
-        "1810:move:check",
-        "2549:move:fold",
-        "4360:hand_ended"
+        "605:ante_paid",
+        "1819:move:check",
+        "2558:move:fold",
+        "4369:hand_ended"
       ],
       "movesRead": [
-        "596:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1810:{\"do\":\"knock\"}",
-        "2549:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+        "605:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1819:{\"do\":\"knock\"}",
+        "2558:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
       ],
       "plans": [
         "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
-        "1472:turn:{\"do\":\"knock\"}",
-        "2125:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
+        "1481:turn:{\"do\":\"knock\"}",
+        "2134:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
       ],
       "skipped": [],
       "notScripted": [],
       "held": [
-        "left:stack.You.31",
+        "left:stack.You.14",
         "right:fan.You"
       ],
       "everyTick": {
-        "minBetweenHandsM": 0.03422,
-        "minHandToHeadM": 0.30899,
+        "minBetweenHandsM": 0.04729,
+        "minHandToHeadM": 0.29035,
         "maxUnderFeltM": 0,
         "maxWristErrorM": 1e-7,
         "ticksWithoutJoints": 0
