@@ -39,7 +39,7 @@ SOURCES=(
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-TOOLS="$ROOT/.tools"
+TOOLS="${TOOLS_DIR:-$ROOT/.tools}"          # TOOLS_DIR is for testing the script elsewhere
 DEST="$TOOLS/blender"
 CACHE="$TOOLS/cache"
 BIN="$DEST/blender"
@@ -67,6 +67,7 @@ install_bpy_wheel() {
   # minor version it was built for, so `uv` (or python -m venv) picks it.
   say "falling back to the bpy wheel from PyPI"
   local venv="$TOOLS/bpy-venv"
+  rm -rf "$DEST"                             # a release build that cannot start is no use; make room for the wrapper
   mkdir -p "$TOOLS" "$DEST"
   local ok=0
   if command -v uv >/dev/null 2>&1; then
