@@ -380,6 +380,19 @@
     }
    ]
   },
+  "liquid.poured": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/liquid.poured",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -19.4,
+     "id": "liquid.poured",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -2518,6 +2531,57 @@
         "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "liquid.poured",
+    "row": "liquid.poured",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/liquid.poured.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.11,
+     "end": 2.88
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/liquid.poured.ogg",
+      "bytes": 45020,
+      "sha256": "ab1b1588438ba729",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/liquid.poured.mp3",
+      "bytes": 73172,
+      "sha256": "b8ab9c568151f0d4",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.8 dB against -19.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
