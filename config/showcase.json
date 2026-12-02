@@ -426,6 +426,7 @@
       45
     ],
     "keysHoldSeconds": 20,
+    "keysMatchStacks": 5,
     "stareSeconds": 5,
     "stareDuringHandSeconds": 10,
     "phases": {
@@ -466,7 +467,24 @@
       "winsInARow": 3,
       "lossesInARow": 3,
       "note": "the counts named in the script's When column; the script and these agree, and a change is made in both"
-    }
+    },
+    "pourTellHands": 2,
+    "splitNote": "A pot that cannot be split evenly leaves the odd stack in the middle for the next hand."
+  },
+  "seat": {
+    "tableDiameterM": 1.2,
+    "tableHeightM": 0.74,
+    "eyeAboveTableM": 0.46,
+    "eyeHeightM": 1.2,
+    "reachM": 0.6,
+    "layoutToleranceM": 0.05,
+    "heightTolerance": 0.03,
+    "heightsRelativeToVince": {
+      "Vince": 1.0,
+      "Donnie": 0.95,
+      "Sal": 0.83
+    },
+    "note": "tableDiameterM and reachM are written on picture T. The rest are starting numbers: the heights were read roughly from picture L by the planner, and the build measures L and V1 itself at Phase 2 and corrects them; the pictures win. In a headset the table is placed eyeAboveTableM below the player's own eyes when they sit down, so every player reaches the same things. In capture the eyes are at eyeHeightM."
   },
   "clock": {
     "tickHz": 60,
