@@ -13,6 +13,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { system } from "../src/scenes/room";
 import { buildRoomShapes, loadShapes, shapeFile, type RoomShapes } from "../src/scenes/room/shapes";
 import { benchAsk, buildBench } from "../src/world";
+import { ownWideShown } from "../src/world/bench/trial.mjs";
 
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
 const stageOf = (): Stage => {
@@ -83,5 +84,28 @@ describe("the look's bench", () => {
     const parent = new THREE.Group();
     expect(buildBench(parent, "rough", ["men"]).alone).toBe(false);
     expect(buildBench(parent, "rough", ["ball", "head"]).alone).toBe(true);
+  });
+});
+
+describe("a try of the men's light and the game's own wide light", () => {
+  it("leaves the game's wide light lit unless a try says `ownWide: false`", () => {
+    for (const trial of [undefined, {}, { name: "base" }, { name: "w3", wide: { strength: 3, decay: 0 }, bounce: 0.5 }, { name: "t", ownWide: true }]) expect(ownWideShown(trial), JSON.stringify(trial)).toBe(true);
+    expect(ownWideShown({ name: "up05", ownWide: false, wide: { strength: 3, decay: 0, up: 0.5 } })).toBe(false);
+  });
+  it("draws the page's own lights as they are with `built: true`, whatever else the try says", () => {
+    expect(ownWideShown({ name: "built", built: true })).toBe(true);
+    expect(ownWideShown({ name: "built", built: true, ownWide: false })).toBe(true);
+  });
+  it("is asked by men.mjs once a try, and the wide light is touched only where the page has one", () => {
+    const text = readFileSync(resolve(__dirname, "../src/world/bench/men.mjs"), "utf8");
+    expect(text).toContain("ownWide: ownWideShown(trial)");
+    expect(text).toContain("if (lights.wide) {");
+    expect(text.match(/lights\.wide\.visible = /g)).toHaveLength(1);
+  });
+  it("gives the try's wide light a shadow only when the try says `shadow: true`", () => {
+    const text = readFileSync(resolve(__dirname, "../src/world/bench/men.mjs"), "utf8");
+    expect(text).toContain("wide.castShadow = false;");
+    expect(text).toContain("const shadow = !!w && w.shadow === true;");
+    expect(text.match(/castShadow = /g)).toHaveLength(2);
   });
 });

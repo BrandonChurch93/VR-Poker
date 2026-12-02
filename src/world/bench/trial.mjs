@@ -17,6 +17,13 @@ const lampGroup = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.m
 /** The lamp's own light at its full level, in candela: the wide light dims and goes out with it. */
 const lampFull = lampGroup.baked * lampGroup.candelaPerBaked;
 
+/**
+ * Whether the game's own wide light (world.light.lamp-wide) stays lit in a try of men.mjs. It goes dark only when
+ * a try says `"ownWide": false`, so that the try's wide light stands in its place and not on top of it. A try that
+ * does not say the word, and a try with `"built": true` (the page's own lights as they are), change nothing.
+ */
+export const ownWideShown = (trial) => trial?.built === true || trial?.ownWide !== false;
+
 export const applyTrial = (page, trial) =>
   page.evaluate(({ trial, lampFull }) => {
     const lights = window.vrPokerWorld.lights;

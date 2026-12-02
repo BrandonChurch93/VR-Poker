@@ -7,8 +7,14 @@
 //                   wide.strength: the wide light's strength at the lamp's full level; wide.decay 0 (it does not
 //                   fall with distance) or 2 (a plain bulb: strength is then candela); wide.angleDegrees (89),
 //                   wide.softness (0.1); wide.up (0): metres above the bulb, a question to the lead only, since
-//                   M46 puts the wide light at the bulb; bounce and fill multiply the page's own lights. Default: [{ "name": "base" }].
+//                   M46 puts the wide light at the bulb; wide.shadow true: the try's wide light has a shadow
+//                   picture of its own (the lamp's size), covering wide.shadowFocus (0.9) of its cone; it falls
+//                   on what moves only (the room's baked light reads the lamp's shadow alone). Not set: no shadow.
+//                   wide.shadowBias, wide.shadowNormalBias, wide.shadowNearM: the lamp's own unless given.
+//                   bounce and fill multiply the page's own lights. Default: [{ "name": "base" }].
 //                   With `"built": true` nothing is tried: the page's own lights are drawn as they are.
+//                   `"ownWide": false`: the game's own wide light is not drawn in this try, so that the try's
+//                   wide light stands in its place (the game has had one since B167). Not set: nothing changes.
 //   --lamp 1,0      the lamp's levels to draw (default 1,0)
 //   --views close,v1   close: one still a head on the line from the seat, square, --px a side (default 1280);
 //                      v1: the seat's still room.v1 at --format (default 2720x1530). One kind a run is quickest.
@@ -22,6 +28,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "../../../tools/lib/page.mjs";
 import { root, config } from "../../../tools/lib/paths.mjs";
+import { ownWideShown } from "./trial.mjs";
 
 const a = args();
 const cfg = config();
@@ -201,10 +208,15 @@ for (const lamp of lamps) {
         }, NO_CIGAR.map((man) => MEN.indexOf(man)));
       }
       for (const trial of trials) {
-        const tried = await page.evaluate(({ trial, lampFull }) => {
+        const tried = await page.evaluate(({ trial, lampFull, ownWide }) => {
           const lights = window.vrPokerWorld.lights;
           const m = window.vrPokerMen;
           const done = {};
+          // The game's own wide light: drawn unless the try stands its own in its place.
+          if (lights.wide) {
+            lights.wide.visible = ownWide;
+            done.ownWide = ownWide;
+          }
           for (const key of ["bounce", "fill"]) {
             const by = trial.built ? 1 : (trial[key] ?? 1);
             m[key].light.color.copy(m[key].color).multiplyScalar(by);
@@ -243,10 +255,25 @@ for (const lamp of lamps) {
             m.wide.light.decay = w.decay ?? 0;
             done.wide = { strength: w.strength, up: m.wide.up, decay: m.wide.light.decay, angleDegrees: (m.wide.light.angle * 180) / Math.PI, softness: m.wide.light.penumbra };
           }
+          // A shadow picture of the try's own wide light, only when the try asks for one (M46: its cost is measured first).
+          const shadow = !!w && w.shadow === true;
+          if (shadow !== m.wide.light.castShadow) {
+            m.wide.light.castShadow = shadow;
+          }
+          if (shadow) {
+            // The lamp's own numbers unless the try gives its own: a face's folds are smaller than the lamp's bias.
+            const s = m.wide.light.shadow;
+            s.focus = w.shadowFocus ?? 0.9;
+            s.bias = w.shadowBias ?? lights.lamp.shadow.bias;
+            s.normalBias = w.shadowNormalBias ?? lights.lamp.shadow.normalBias;
+            s.camera.near = w.shadowNearM ?? lights.lamp.shadow.camera.near;
+            s.camera.updateProjectionMatrix();
+            done.wide.shadow = { focus: s.focus, mapPx: s.mapSize.x, bias: s.bias, normalBias: s.normalBias, nearM: s.camera.near };
+          }
           done.lampNow = lights.lamp.intensity;
           done.bulb = lights.lamp.position.toArray();
           return done;
-        }, { trial, lampFull });
+        }, { trial, lampFull, ownWide: ownWideShown(trial) });
         const shots = kind === "v1" ? [{ name: "v1", cam: null }] : MEN.map((man) => {
           const s = stood[man];
           const aim = [s.standInMiddle[0], s.at[1] - HEAD.skinMidDownM, s.standInMiddle[2]];
