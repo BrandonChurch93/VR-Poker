@@ -3,7 +3,8 @@
 // change is gone when the page closes. A trial is JSON:
 //   { "wide":   { "strength": 0.764, "angleDegrees": 89, "softness": 0.1, "shadow": false },
 //     "bounce": 0.5,     the lamp's bounce stand-in times this
-//     "fill":   4 }      the live fill times this
+//     "fill":   4,       the live fill times this
+//     "hide":   ["sal", "vince", "donnie"] }   every thing whose name starts with one of these is not drawn
 // `wide` is a twin of the bake's wide light for what moves: a copy of the lamp's own light at the bulb, as wide as
 // three.js lets a cone be, that does not fall with distance (`strength` is then the light that falls on a surface
 // facing it: the bake's wide light is a plain bulb's light 2.5 m away at half the lamp's weight, 0.5 x 2.4 x 3.98
@@ -58,6 +59,18 @@ export const applyTrial = (page, trial) =>
       light.color.multiplyScalar(trial[key]);
       light.groundColor.multiplyScalar(trial[key]);
       done[key] = trial[key];
+    }
+    if (trial.hide) {
+      // For a still of the room alone (the band's ends behind the men): the page's own things, switched off by name.
+      let top = group;
+      while (top.parent) top = top.parent;
+      done.hidden = [];
+      top.traverse((o) => {
+        if (o.visible && o.name && trial.hide.some((start) => o.name.startsWith(start)) && !done.hidden.some((n) => o.name.startsWith(n + "."))) {
+          o.visible = false;
+          done.hidden.push(o.name);
+        }
+      });
     }
     return done;
   }, { trial, lampFull });

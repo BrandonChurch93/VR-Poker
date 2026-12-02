@@ -53,7 +53,9 @@ const ledger = (() => {
   const total = cols.indexOf("running_total");
   const id = cols.indexOf("row_id");
   const kind = cols.indexOf("kind");
-  return { count: rows.length, charged: rows.reduce((a, r) => a + (Number(r[charged]) || 0), 0), last: Number(rows[rows.length - 1][total]), cols, width: rows.every((r) => r.length === cols.length), soundIds: new Set(rows.filter((r) => r[kind] === "sound").map((r) => r[id])) };
+  const note = cols.indexOf("note");
+  const notes = rows.filter((r) => r[kind] === "sound" && Number(r[charged]) > 0).map((r) => ({ id: r[id], note: r[note], charged: Number(r[charged]) }));
+  return { notes, count: rows.length, charged: rows.reduce((a, r) => a + (Number(r[charged]) || 0), 0), last: Number(rows[rows.length - 1][total]), cols, width: rows.every((r) => r.length === cols.length), soundIds: new Set(rows.filter((r) => r[kind] === "sound").map((r) => r[id])) };
 })();
 
 let run = { code: -1 as number | null, out: "", err: "" };
@@ -117,10 +119,43 @@ describe("the Phase 5 gate's table, counted again", () => {
     const head = run.out.match(/group `shop`\): (\d+) rows of (\d+), (\d+) calls .*?, ([\d.]+) s\./);
     expect(head, "the line of the buy menu's sounds").toBeTruthy();
     expect(Number(head![2])).toBe(shop.length);
-    // No shop sound is bought (the ledger names none), so every row waits with every call of it.
-    const bought = shop.filter((s) => ledger.soundIds.has(s.id));
-    expect(Number(head![1])).toBe(shop.length - bought.length);
-    if (bought.length === 0) expect(Number(head![3])).toBe(shop.reduce((a, s) => a + (s.kind === "perf" && s.keep > 1 ? s.keep : s.takes), 0));
+    // A call of a row is through when the ledger holds a paid row for that take or piece whose note ends on
+    // "checks passed" (the last word on its checks). A row waits while one of its calls is not through: a row of
+    // two pieces with one bought still waits, with one call. Counted here from the ledger's notes, by this file.
+    const calls = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? s.keep : s.takes);
+    const label = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? "piece" : "take");
+    const passed = (n: string) => n.lastIndexOf("checks passed") > n.lastIndexOf("check not passed");
+    const mine = (s: (typeof shop)[number], n: number) => ledger.notes.filter((r) => r.id === s.id && new RegExp(`\\b${label(s)} ${n} of\\b`).test(r.note));
+    const isRemake = (n: string) => /^remake of (take|piece)/.test(n);
+    const isThrough = (s: (typeof shop)[number], n: number) => mine(s, n).some((r) => passed(r.note));
+    // Held for good: the take and its one remake are both paid for and neither passed. No call is owed for it.
+    const isHeld = (s: (typeof shop)[number], n: number) => !isThrough(s, n) && mine(s, n).some((r) => !isRemake(r.note)) && mine(s, n).some((r) => isRemake(r.note));
+    const numbers = (s: (typeof shop)[number]) => Array.from({ length: calls(s) }, (_, i) => i + 1);
+    const owed = (s: (typeof shop)[number]) => numbers(s).filter((n) => !isThrough(s, n) && !isHeld(s, n)).length;
+    const waits = shop.filter((s) => owed(s) > 0);
+    expect(Number(head![1])).toBe(waits.length);
+    expect(Number(head![3])).toBe(waits.reduce((a, s) => a + owed(s), 0));
+    if (ledger.notes.every((r) => !shop.some((s) => s.id === r.id))) expect(Number(head![3])).toBe(shop.reduce((a, s) => a + calls(s), 0));
+    // Every held row is named as held and waiting, with its takes, what it cost, and whether it ships a file all the same.
+    const held = shop.flatMap((s) => numbers(s).filter((n) => isHeld(s, n)).map((n) => ({ s, n, cost: mine(s, n).reduce((a, r) => a + r.charged, 0) })));
+    const heldRows = [...new Set(held.map((h) => h.s.id))];
+    const heldLine = run.out.match(/Held and waiting in the buy menu's sounds: (\d+) rows? \((\d+) takes?\), (\d+) credits spent on them\./);
+    expect(heldLine, "the line of the held rows").toBeTruthy();
+    expect(Number(heldLine![1])).toBe(heldRows.length);
+    expect(Number(heldLine![2])).toBe(held.length);
+    expect(Number(heldLine![3])).toBe(held.reduce((a, h) => a + h.cost, 0));
+    // The manager's word (M48): a held row is logged as waiting, for the manager's word, with its cost.
+    for (const id of heldRows) {
+      const mineHeld = held.filter((h) => h.s.id === id);
+      const line = run.out.split("\n").find((l) => l.startsWith(`  - \`${id}\`: held and waiting for the manager's word;`));
+      expect(line, `${id} is named as held and waiting`).toBeTruthy();
+      for (const h of mineHeld) expect(line).toContain(`take ${h.n}: `);
+      expect(line).toContain(`no call owed until then; cost ${mineHeld.reduce((a, h) => a + h.cost, 0)} credits.`);
+      const ships = (m.items[id]?.pieces ?? []).length;
+      expect(line).toContain(ships ? `The row ships ${ships} ` : "No file of the row ships.");
+    }
+    // No row is said to wait and to be held at once.
+    for (const h of held) if (owed(h.s) === 0) expect(run.out).not.toContain(`| \`${h.s.id}\` | ${h.s.kind} |`);
 
     // The per-row table adds up to the two lines above it.
     const start = run.out.indexOf("| Row | Kind | Calls |");

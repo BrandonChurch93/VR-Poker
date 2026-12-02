@@ -12,7 +12,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
 import { makePlan, nextCall } from "./lib/plan.mjs";
-import { DESCRIPTION_CHECK, DESCRIPTION_REMAKE_CAP, descriptionRemakes, descriptionRemakeWords } from "./lib/described.mjs";
+import { DESCRIPTION_CHECK, DESCRIPTION_REMAKE_CAP, descriptionRemakes } from "./lib/described.mjs";
+import { remakeWords } from "./lib/remakewords.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -39,13 +40,8 @@ const mt = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", h
 const sh = (cmd, a) => spawnSync(cmd, a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
 const git = (...a) => sh("git", a);
 
-/** The remake's own words, written only in the record (kit/12-SOUND.md, section 4): the row's prompt and one sentence on what the check missed. */
-const remakeWords = (row, failed) => {
-  if (/separate pieces/.test(failed)) return `${row.prompt} Each one is separate: after each, complete silence for a full second before the next.`;
-  if (/one sound, no hole/.test(failed)) return `${row.prompt} One single continuous sound from start to finish, with no pause in it.`;
-  if (failed.includes(DESCRIPTION_CHECK)) return descriptionRemakeWords(row);
-  return null;
-};
+// The remake's own words, written only in the record (kit/12-SOUND.md, section 4): `remakeWords` of
+// lib/remakewords.mjs. The eight rows of M44 and M47 get the manager's own sentence of M48 there.
 
 let calls = 0;
 const stop = (why, code = 0) => {
@@ -117,6 +113,17 @@ for (;;) {
   if (p.status !== 0) stop(`the push failed: ${(p.stderr || "").slice(0, 300)}`, 15);
   const verdict = /checks passed$/.test(last.note) ? "checks passed" : /check not passed: ([^;]*)$/.test(last.note) ? `CHECK NOT PASSED: ${RegExp.$1}` : `NO KEPT TAKE: ${last.note.slice(-160)}`;
   const shipNote = ship.status === 0 ? "" : ` | ship: ${(ship.stdout || "").trim().split("\n").pop().slice(0, 200)}`;
-  console.log(`${mt()} | ${what} | charged ${last.credits_charged} | total ${total} | ${verdict}${shipNote} | ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  // A `one` take that did not pass whole has roads at no cost (kit/addenda/008, section 3.2; M44, M47). They are
+  // read here (no call, nothing written) and named on the line, so the buyer sees which take to settle. It never stops the loop.
+  let roadsNote = "";
+  const oneRow = u.kind === "sound" && !u.piece ? sounds.find((s) => s.id === u.id) : null;
+  if (oneRow && oneRow.kind === "one" && !oneRow.loop && /kept /.test(last.note)) {
+    const rd = sh("node", ["pipeline/sound/sound.mjs", "roads", "--id", u.id, "--take", String(u.take), ...(next.remake ? ["--remake"] : [])]);
+    const first = (rd.stdout || "").split("\n")[0];
+    log(`---- roads (exit ${rd.status})\n${rd.stdout || ""}${rd.stderr || ""}`);
+    const state = (/^ROADS ([A-Z, ]+):/.exec(first) || [])[1];
+    if (state && state !== "WHOLE") roadsNote = ` | ROADS ${state}: settle it with \`node pipeline/sound/sound.mjs roads --id ${u.id} --take ${u.take}${next.remake ? " --remake" : ""}\``;
+  }
+  console.log(`${mt()} | ${what} | charged ${last.credits_charged} | total ${total} | ${verdict}${shipNote}${roadsNote} | ${((Date.now() - started) / 1000).toFixed(0)} s`);
   if (r.status === 4 || r.status === 6 || r.status === 7 || r.status === 1) stop(`sound.mjs stopped with exit ${r.status}: ${out.trim().split("\n").pop().slice(0, 400)}`, 16);
 }

@@ -6,7 +6,7 @@
 import type { ShowcaseConfig } from "./config";
 import type { Random } from "./random";
 import type { ClockNumbers } from "./tick";
-import type { GameEvent, ManName, TableView } from "../game/events";
+import type { Card, GameEvent, ManName, SeatName, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { emptyHandsMore, type HandsMore } from "../hands/state";
 
@@ -127,7 +127,7 @@ export interface Thing {
 }
 /** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
 export interface ThingHappening {
-  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back";
+  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt";
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
   id: string;
   at: Vec3;
@@ -135,6 +135,20 @@ export interface ThingHappening {
   speed: number;
   /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
   on: string;
+  /**
+   * Only on "dealt" (the manager's call M49, ruling B165; the engine's owner, Dec 2, 2026): one row a card
+   * dealt, at the deal and at the draw, written once, on the tick the card's way is written, which is before
+   * it leaves. `id` is the card, `at` the place it comes to rest (on the felt the `at` of its own later "landed" row; in
+   * height the ground's own top, where the "landed" row can be up to a few cards' thickness higher),
+   * `speed` 0, `on` the ground there. `seat` and `slot` say whose row of cards and which place in it;
+   * `leaveTick` is the tick it leaves the hand or the deck, `restTick` the tick it comes to rest (the tick of
+   * its "landed" row); `draw` is false at the deal and true at the draw.
+   */
+  seat?: SeatName;
+  slot?: number;
+  leaveTick?: number;
+  restTick?: number;
+  draw?: boolean;
 }
 export interface ThingsSlice {
   list: Thing[];
@@ -144,6 +158,19 @@ export interface ThingsSlice {
   happened: ThingHappening[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number }>;
+  /**
+   * A deal the game has named and the dealer's hands have not begun (rulings B112 and B133): the cards of
+   * each seat dealt, the seats in the game's order, and the tick the table was told. Null when no deal
+   * waits. It lives here and not in the table's own memory, so that a take is made twice the same.
+   * (Added by the engine's owner, Dec 2, 2026.)
+   */
+  waitingDeal: WaitingDeal | null;
+}
+/** See ThingsSlice.waitingDeal. */
+export interface WaitingDeal {
+  hands: Partial<Record<SeatName, Card[]>>;
+  order: SeatName[];
+  since: number;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
@@ -238,9 +265,15 @@ export interface ManState {
   handL?: Vec3;
   handR?: Vec3;
   /** What happened since the last puppet step and has not been answered yet. */
-  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
+  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
   queue: { action: string; args: (string | number)[]; ticks: number }[];
+  /**
+   * Actions of the game that wait for his own cards to land at his place (rulings B159 and B161: he looks
+   * at his cards when he has them), each with the tick it began to wait. While one waits he is busy for
+   * the game (`busyUntil` is kept one puppet step ahead), so no step of his comes before it.
+   */
+  awaits: { action: string; args: (string | number)[]; cards?: string; since: number }[];
   // ---- asked by the face player (src/faces/CONTRACT.md, section 10, point 6), Dec 2, 2026. Both optional. ----
   /** The tick he was last startled on: a thrown or dropped thing hit him. Null until it happens. The face player blinks on it. */
   startledAt?: number | null;
@@ -561,6 +594,7 @@ const stillMan = (): ManState => ({
   playerMovedAt: null,
   inbox: [],
   queue: [],
+  awaits: [],
   startledAt: null,
   lastLineId: null,
 });
@@ -585,7 +619,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     mode,
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
-    things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } } },
+    things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } }, waitingDeal: null },
     hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
