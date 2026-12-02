@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 9:10 AM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 9:13 AM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -361,7 +361,7 @@ before the Look lock). Asked: at least 3 performances (config `acting.actionVari
 | `sal.answer.temper.sal.2` | Sal answers: Sal ends on step 2 of his temper, and the act that took him there got no line of its own | 0 | NOT BUILT |
 | `sal.answer.temper.sal.3` | Sal answers: Sal, at the last step, has taken his fine from the money in front of the player | 0 | NOT BUILT |
 
-Count, MEASURED: 54 of 90 rows built with the performances they ask; 36 not, of which 3 is built as a stand-in.
+Count, MEASURED: 54 of 90 rows built with the performances they ask; 36 not, of which 3 are built as a stand-in.
 - `sal.act.E5.04`: STAND-IN, not the act's performance (the lead, B108): the words are 'he covers the pot with both arms'; built is both hands at the pile's near edge, because his hands do not reach over the pile. One cause with the ashtray, Sal's winning draw, H2.02 and H2.03: his reach
 - `sal.act (12 rows that name no move of the body)`: A11.07, C2.09, C6.02, C8.02, C11.01, C11.04, C11.05, D1.58, G3.14, G4.08, G4.22 and H1.10: their words in script/lines.json name a look, a blink, the head, the mouth, a state of the room or of his skin. Built for each on Dec 2, 2026 is the smallest move of the body that carries the row (its own words say which); G4.08, G4.22 and H1.10 are holds in the home pose. The look, the blink, the head and the skin are not this folder's
 - `sal.act.H2.02 and sal.act.H2.03`: STAND-INS, not the act's performance (the lead, B108): 'he takes the money himself'; built is a reach of his right hand to the pile's near edge and back, because the player's money is 0.443 m beyond his right hand (MEASURED, REACH.md). One cause with E5.04: his reach
@@ -389,9 +389,15 @@ pile's own move is the engine's. The same for `sal.action.push-the-pot` and for 
 
 ### SEEN on the action sheets, with the frames (no judgement)
 
-- `sal.act.C6.20.1`, step 39 (`glass_grab`), and `sal.act.E8.06.1`, steps 5, 10 and 19 (`puff_reach`, `puff_hold`), and so
-  every step where his right hand is at the cigar (idle 1 and 2, the three sips): from the player's eye the right hand
-  stands before his mouth, his nose and the lower half of his glasses.
+- Seen on the sheets of the second builder (8:09 AM MT): in `sal.act.C6.20.1` and `sal.act.E8.06.1` the right hand stood
+  before his mouth, his nose and the lower half of his glasses. Both rows are mended and measured now (the table above).
+- `sal.action.idle-at-the-table.2`, `sal.act.G5.04.1` and the three sips: a hand stands before his face for the steps the
+  table above gives; kept, because the rows' own words ask it (B134).
+- `sal.act.G5.07.1`, step 7 (`act_head_side`), sheet 8: the hand stands beside and over the side of his head, with a gap
+  between hand and head on the picture. `sal.act.G5.13.1` and `sal.act.H1.15.1`, step 10: both hands stand over the top of
+  his head, palms in.
+- `sal.act.H2.02.1` and `sal.act.H2.03.1` (stand-ins), step 5 (`fine_reach`): his right hand flat on the felt on his own
+  side, short of the player's money.
 - `sal.act.E5.04.1`, step 5 (`pot_reach`): both hands at the pile's near edge, not over the pile.
 
 ### The cards that leave his hand (Decision B97)
