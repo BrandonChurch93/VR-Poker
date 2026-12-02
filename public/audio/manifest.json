@@ -827,6 +827,27 @@
     }
    ]
   },
+  "peanut.plop": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/peanut.plop.1",
+     "seconds": 0.83,
+     "loop": null,
+     "peakDb": -4.4,
+     "id": "peanut.plop.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/peanut.plop.2",
+     "seconds": 1.17,
+     "loop": null,
+     "peakDb": -5,
+     "id": "peanut.plop.2",
+     "take": 1
+    }
+   ]
+  },
   "dice.floor": {
    "kind": "sound",
    "pieces": [
@@ -1006,11 +1027,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut.plop",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -5675,6 +5691,128 @@
     }
    },
    {
+    "id": "peanut.plop.1",
+    "row": "peanut.plop",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/peanut.plop.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.01,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.8
+    },
+    "seconds": 0.83,
+    "held": 1,
+    "loudDb": -22.3,
+    "brightHz": 3207,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.plop.1.ogg",
+      "bytes": 15288,
+      "sha256": "8e6cf89f20804670",
+      "seconds": 0.83,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.830 s on disk against 0.830 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.plop.1.mp3",
+      "bytes": 21332,
+      "sha256": "de5da1e34cadf96c",
+      "seconds": 0.83,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.830 s on disk against 0.830 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.plop.2",
+    "row": "peanut.plop",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/peanut.plop.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.6,
+    "cut": {
+     "start": 0,
+     "end": 1.17
+    },
+    "sounding": {
+     "start": 0,
+     "end": 1.14
+    },
+    "seconds": 1.17,
+    "held": 1,
+    "loudDb": -20.6,
+    "brightHz": 4100,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.plop.2.ogg",
+      "bytes": 22238,
+      "sha256": "a61364dadf126bc3",
+      "seconds": 1.17,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.170 s on disk against 1.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.1 dB against -5.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.plop.2.mp3",
+      "bytes": 29396,
+      "sha256": "56b48d74c24c0912",
+      "seconds": 1.17,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.170 s on disk against 1.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "dice.floor.1",
     "row": "dice.floor",
     "kind": "one",
@@ -6304,11 +6442,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut.plop",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
