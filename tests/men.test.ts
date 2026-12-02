@@ -319,6 +319,7 @@ const emptyMan = (): ManState => ({
   nextBusinessAt: 0,
   inbox: [],
   queue: [],
+  awaits: [],
   playerAt: [],
   playerMovedAt: null,
 });
@@ -382,7 +383,8 @@ describe("the men: every happening of the game has its action, inside the game's
     // From the happening that starts it to the happening that ends it (src/game/night.ts, waitBefore).
     const spans: { action: string; from: GameEventKind; to: GameEventKind[]; seconds: number }[] = [
       { action: "shuffle", from: "shuffle_started", to: ["deal_started"], seconds: paceSeconds.shuffle },
-      { action: "deal", from: "deal_started", to: ["deal_done"], seconds: paceSeconds.deal },
+      // Rulings B112 and B133: his deal starts at `deal_done` (the cards have their names) and the round opens only after it.
+      { action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },
       { action: "push the pot", from: "pot_ended", to: ["pot_pushed"], seconds: paceSeconds.potPush },
       { action: "gather the cards", from: "pot_pushed", to: ["hand_ended"], seconds: paceSeconds.gatherCards },
     ];

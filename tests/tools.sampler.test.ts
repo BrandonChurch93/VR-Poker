@@ -5,7 +5,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf } from "../tools/sampler.mjs";
+// @ts-expect-error plain JavaScript helper
+import { RADIO, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, MEASURES, FROM, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper
@@ -94,7 +98,8 @@ describe("the samplers of the sounds that ship today", () => {
   it("every group with a kept sound has one, in the order of sound/sounds.json, and no other", () => {
     const withKept = Object.keys(sounds.groups).filter((k) => shippedOf(k).length > 0);
     expect(plan.map((g: any) => g.key)).toEqual(withKept);
-    expect(plan.map((g: any) => g.nn)).toEqual(withKept.map((_, i) => i + 1));
+    // The numbers are the ones written in tools/lib/samplers.mjs (Decision B166), not a group's place in a list.
+    expect(plan.map((g: any) => g.nn)).toEqual(withKept.map((k) => (SAMPLER_NUMBERS as any)[k]));
     for (const g of plan) expect(nameOf(cfg, g)).toMatch(/^VR Poker - Sound Sampler \d\d - [A-Z][a-z]+ - \d+x\d+$/);
     expect(new Set(plan.map((g: any) => nameOf(cfg, g))).size).toBe(plan.length);
   });
@@ -444,4 +449,173 @@ describe("a long note is never cut: it runs on to a next card (the lead's B145)"
       rmSync(dir, { recursive: true, force: true });
     }
   }, 120_000);
+});
+
+
+describe("the samplers' numbers, written once (Decision B166)", () => {
+  const res = `${cfg.formats.preview.width}x${cfg.formats.preview.height}`;
+  // The eight names Brandon has, and the ninth. Typed here on purpose: a delivered name never changes.
+  const delivered = [
+    "VR Poker - Sound Sampler 01 - Beds - 1280x720",
+    "VR Poker - Sound Sampler 02 - Cards - 1280x720",
+    "VR Poker - Sound Sampler 03 - Drinks - 1280x720",
+    "VR Poker - Sound Sampler 04 - Fire - 1280x720",
+    "VR Poker - Sound Sampler 05 - Small - 1280x720",
+    "VR Poker - Sound Sampler 06 - Room - 1280x720",
+    "VR Poker - Sound Sampler 07 - Hands - 1280x720",
+    "VR Poker - Sound Sampler 08 - The Radio - 1280x720",
+  ];
+  const ninth = "VR Poker - Sound Sampler 09 - Shop - 1280x720";
+  const radioName = () => exportName(cfg, { key: "radioSampler", nn: samplerNumberOf(RADIO), resolution: res });
+
+  it("holds the eight delivered names and the ninth, with the sounds that ship today", () => {
+    const names = [...planOf(sounds, manifest).map((g: any) => nameOf(cfg, g)), radioName()].sort();
+    expect(names).toEqual([...delivered, ninth].sort());
+    expect(new Set(names).size).toBe(9);
+  });
+
+  it("gives a group the same number whichever other groups have kept sounds", () => {
+    // The fault of before: with the shop's sounds on the list the shop took 08 and the radio moved to 09.
+    const only = (keys: string[]) => ({ ...manifest, items: Object.fromEntries(Object.entries(manifest.items).filter(([id]) => keys.includes(sounds.sounds.find((x: any) => x.id === id)?.group))) });
+    expect(planOf(sounds, only(["shop"])).map((g: any) => nameOf(cfg, g))).toEqual([ninth]);
+    expect(planOf(sounds, only(["hands", "fire"])).map((g: any) => nameOf(cfg, g))).toEqual([delivered[3], delivered[6]]);
+    expect(radioName()).toBe(delivered[7]);
+  });
+
+  it("fails when a new group would take a number: it has none until one is written for it", () => {
+    const more = { groups: { ...tinySounds.groups, boat: "On the water" }, sounds: [...tinySounds.sounds, { id: "boat.horn", group: "boat", kind: "one", sounds_like: "a horn" }] };
+    const list = { ...tinyManifest, items: { ...tinyManifest.items, "boat.horn": { kind: "sound", pieces: [piece("boat.horn", 0, 1)] } } };
+    expect(() => planOf(more, list)).toThrow(/"boat" has no number yet.*next free one, 10/);
+    expect(() => samplerNumberOf("boat")).toThrow(/no number yet/);
+    // Written at the end with the next free number, it has it; the nine stay as they are.
+    const withBoat = { ...SAMPLER_NUMBERS, boat: nextFreeNumber() };
+    expect(planOf(more, list, withBoat).map((g: any) => [g.key, g.nn])).toEqual([["beds", 1], ["cards", 2], ["boat", 10]]);
+  });
+
+  it("fails when two samplers would share a number, and when a number is not a whole number from 1 to 99", () => {
+    expect(numberFaults()).toEqual([]);
+    expect(numberFaults({ ...SAMPLER_NUMBERS, boat: 8 })).toEqual(["boat and the radio both have the number 8; a number is given once."]);
+    expect(() => samplerNumberOf("beds", { ...SAMPLER_NUMBERS, boat: 8 })).toThrow(/both have the number 8/);
+    expect(numberFaults({ beds: 0 }).length).toBe(1);
+    expect(numberFaults({ beds: 1.5 }).length).toBe(1);
+    expect(Object.isFrozen(SAMPLER_NUMBERS)).toBe(true);
+    expect(SAMPLER_NUMBERS).toEqual({ beds: 1, cards: 2, drinks: 3, fire: 4, small: 5, room: 6, hands: 7, "the radio": 8, shop: 9 });
+  });
+});
+
+describe("the rows of a group with no kept file (M48): found by the tool, named on one silent card", () => {
+  const ledger = [
+    "time_mt,row_id,kind,model,seconds_or_characters,planned_credits,credits_charged,running_total,account_remaining,note",
+    '"Dec 2, 2026, 10:00:00 AM MT",cards.lost,sound,m,3,34,33,33,1000,"take 1 of 1; format x; kept cards.lost.take1.wav; check not passed: one sound, no hole; more, with a comma"',
+    '"Dec 2, 2026, 10:01:00 AM MT",cards.deal,sound,m,3,34,33,66,967,"take 1 of 1; kept cards.deal.take1.wav"',
+    '"Dec 2, 2026, 10:02:00 AM MT",cards.lost,sound,m,3,34,33,99,934,"remake of take 1 of 1: failed check, one sound, no hole; kept cards.lost.take1.remake.wav; check not passed: one sound, no hole; ""quoted"" words"',
+    "",
+  ].join("\n");
+
+  it("finds a held row: a row of the group with no piece in the list of what ships", () => {
+    expect(heldRowsOf(tinySounds, tinyManifest, "cards")).toEqual([{ id: "cards.lost", kind: "one", soundsLike: "a sound that was not kept" }]);
+    expect(heldRowsOf(tinySounds, tinyManifest, "beds")).toEqual([]);
+    // A row whose item has an empty list of pieces is held too.
+    expect(heldRowsOf(tinySounds, { ...tinyManifest, items: { ...tinyManifest.items, "bed.hum": { kind: "loop", pieces: [] } } }, "beds").map((r: any) => r.id)).toEqual(["bed.hum"]);
+    const plan = planOf(tinySounds, tinyManifest);
+    expect(plan.map((g: any) => [g.key, g.held.map((r: any) => r.id)])).toEqual([["beds", []], ["cards", ["cards.lost"]]]);
+  });
+
+  it("reads what a held row cost and which check it failed from the ledger's text", () => {
+    expect(csvRows('a,"b, c",d\n"e ""f""",g\n')).toEqual([["a", "b, c", "d"], ['e "f"', "g"]]);
+    const costs = heldCostsOf(ledger, ["cards.lost", "nobody"]);
+    expect(costs.get("cards.lost")).toEqual({ calls: 2, takes: 1, remakes: 1, creditsCharged: 66, failed: 2, checksNotPassed: ["one sound, no hole"], lines: [2, 4] });
+    expect(costs.get("nobody")!.calls).toBe(0);
+    expect(() => heldCostsOf("a,b\n1,2\n", ["x"])).toThrow(/no column/);
+  });
+
+  it("writes the row's words from the ledger alone: waiting, the check, the cost", () => {
+    const row = { id: "cards.lost", kind: "one", soundsLike: "a sound that was not kept" };
+    const cost = heldCostsOf(ledger, ["cards.lost"]).get("cards.lost")!;
+    expect(heldWordsOf(row, cost)).toBe('cards.lost: waiting. Every take and its one remake failed the check "one sound, no hole" (1 take, 1 remake). Cost: 66 credits charged, for 2 calls.');
+    // The sentence is not written where the ledger does not say it: here one call of two passed.
+    expect(heldWordsOf(row, { ...cost, failed: 1 })).toBe('cards.lost: waiting. 1 of its 2 calls failed a check ("one sound, no hole") (1 take, 1 remake). Cost: 66 credits charged, for 2 calls.');
+    expect(heldWordsOf(row, { ...cost, calls: 0 })).toMatch(/waiting\. No file of it ships\. The ledger \(audio\/LEDGER\.csv\) has no call for it/);
+    expect(heldWordsOf(row, null)).toMatch(/waiting.*UNKNOWN/);
+  });
+
+  it("draws one card for them, at the end, with every row named, and says so on the opening card", () => {
+    const group = planOf(tinySounds, tinyManifest).find((g: any) => g.key === "cards");
+    const card = heldCardOf(group, "/tmp/x", heldCostsOf(ledger, ["cards.lost"]));
+    const text = card.blocks.map((b: any) => b.text).join("\n");
+    expect(card.out).toBe("/tmp/x/held.png");
+    expect(card.counter).toBe("1 waiting");
+    expect(card.title).toBe("Waiting: 1 row is not in this sampler");
+    expect(text).toContain("This card is silent.");
+    expect(text).toContain('cards.lost: waiting. Every take and its one remake failed the check "one sound, no hole"');
+    expect(text).toContain("66 credits charged");
+    expect(text).toContain("Meant to sound like: a sound that was not kept");
+    expect(card.footer).toContain("audio/LEDGER.csv");
+    // No word of it may be cut: every block runs on.
+    expect(card.blocks.length).toBe(2);
+    expect(card.blocks[1].runOn).toBe(true);
+    const tl = timelineOf(group.items, 30);
+    const cards = cardsOf(group, tl, "/tmp/x");
+    expect(cards.length).toBe(1 + group.items.length); // the held card is not among the sounds' cards
+    expect(cards[0].blocks[0].text).toContain("One row of this group has no kept file and is not played: the last card names it.");
+    // A group with no held row says nothing of it.
+    const beds = planOf(tinySounds, tinyManifest).find((g: any) => g.key === "beds");
+    expect(cardsOf(beds, timelineOf(beds.items, 30), "/tmp/x")[0].blocks[0].text).not.toContain("no kept file");
+  });
+
+  it("with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups", () => {
+    const plan = planOf(sounds, manifest);
+    const held = Object.fromEntries(plan.map((g: any) => [g.key, g.held.map((r: any) => r.id)]));
+    expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], small: [], room: [], hands: [], shop: ["tape.load", "rocket.launch"] });
+    const text = readFileSync(join(repo, "audio", "LEDGER.csv"), "utf8");
+    const costs = heldCostsOf(text, held.shop);
+    // The numbers are the ledger's own: what this test holds is that they add up from its lines.
+    for (const id of held.shop) {
+      const c = costs.get(id)!;
+      const lines = csvRows(text).filter((r: string[]) => r[1] === id);
+      expect(c.calls).toBe(lines.length);
+      expect(c.calls).toBeGreaterThan(0);
+      expect(c.creditsCharged).toBe(lines.reduce((a: number, r: string[]) => a + Number(r[6]), 0));
+      expect(c.takes + c.remakes).toBe(c.calls);
+      expect(heldWordsOf({ id }, c)).toContain(`${id}: waiting. Every take and its one remake failed the check "one sound, no hole"`);
+    }
+  });
+
+  it("names the bought take on a card's foot where the list names one, and only there", () => {
+    expect(takeNamed("camera.shot.take1.remake.wav")).toBe(true);
+    expect(takeNamed("camera.shot.take2.wav")).toBe(true);
+    expect(takeNamed("coins.single.piece3.wav")).toBe(false);
+    expect(takeNamed(undefined)).toBe(false);
+    const shop = planOf(sounds, manifest).find((g: any) => g.key === "shop");
+    const tl = timelineOf(shop.items, 30);
+    const foot = (id: string) => cardsOf(shop, tl, "/tmp/x").find((c: any) => c.title === id).footer;
+    expect(foot("camera.shot.1")).toMatch(/^public\/audio\/opus\/sfx\/camera\.shot\.1\.ogg {2}\| .* \| {2}bought take: camera\.shot\.take1\.remake\.wav$/);
+    expect(foot("camera.shot.2")).toMatch(/bought take: camera\.shot\.take2\.wav$/);
+    expect(foot("coins.single.3")).not.toContain("bought take");
+  });
+});
+
+describe("the list of a video's cards, as text beside its record", () => {
+  it("has one line a card in the order played, with the numbers of the record, and the silent card last", () => {
+    const record = {
+      name: "VR Poker - Sound Sampler 09 - Shop - 1280x720.mp4", format: { seconds: 20 },
+      order: [
+        { n: 1, id: "a.1", file: "public/audio/opus/sfx/a.1.ogg", cardFromSeconds: 3, cardSeconds: 4.5, startSeconds: 3.5, seconds: 0.9, loop: null, listenFirst: { n: 1, of: 1 } },
+        { n: 2, id: "b.1", file: "public/audio/opus/sfx/b.1.ogg", cardFromSeconds: 7.5, cardSeconds: 4.5, startSeconds: 8, seconds: 3, loop: null, listenFirst: null, takeFile: "b.take1.remake.wav" },
+      ],
+      held: { rows: [{ id: "c" }, { id: "d" }], card: { cards: ["held.png"], fromSeconds: 12, seconds: 8 } },
+    };
+    const lines = cardsListOf(record).split("\n");
+    expect(lines[0]).toBe(record.name);
+    expect(lines[1]).toContain("4 cards, 2 sounds, 20 s");
+    expect(lines.slice(3, 8)).toEqual([
+      "opening |    0.00 |    3.00 |       - |       - | no sound | - | what this video is, the mark, the levels",
+      "  1 of 2 |    3.00 |    4.50 |    3.50 |    0.90 | a.1 | public/audio/opus/sfx/a.1.ogg | listen first 1 of 1",
+      "  2 of 2 |    7.50 |    4.50 |    8.00 |    3.00 | b.1 | public/audio/opus/sfx/b.1.ogg | bought take: b.take1.remake.wav",
+      "waiting |   12.00 |    8.00 |       - |       - | no sound | - | silent; names the rows with no kept file: c, d",
+      "end |   20.00",
+    ]);
+    // A video with no held row has no such line.
+    expect(cardsListOf({ ...record, held: undefined })).not.toContain("waiting");
+  });
 });

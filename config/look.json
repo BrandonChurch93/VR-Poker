@@ -20,8 +20,15 @@
       "bounce": {
         "sky": "#4a382a",
         "ground": "#5d6e48",
-        "strength": 4.0,
-        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp. STATED from the lamp's own numbers: the table under the bulb throws back about a ninth of the bulb's candela as light from below."
+        "strength": 1.0,
+        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp. Lowered from 4.0 to 1.0 on the manager's word M46 (the bounce from below lowered): MEASURED on the built head at the three men's places with 4.0, the box under the chin was L* 47 to 50 and greenish, lighter than the forehead (33 to 37); with 1.0 it is 32 to 43 (the copies of V1 and F1: 28.6 and 34.7)."
+      },
+      "wide": {
+        "strength": 3.0,
+        "angleDegrees": 89,
+        "softness": 0.1,
+        "decay": 0,
+        "note": "The men's light (the manager's word M46): a second, wide light at the bulb for what moves, with NO shadow of its own, so that faces are lit from above. Its strength on the page is the lamp's level times `strength`, so it dims and goes out with the lamp. `decay` 0: it does not fall with distance (the three men's heads are 0.83 to 0.87 m from the bulb). The lamp's own spot keeps its one shadow. MEASURED on the built head at the three places from the seat (src/world/bench/men.mjs): see pipeline/look/bench/MEN-LIGHT.md. Not judged."
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,
