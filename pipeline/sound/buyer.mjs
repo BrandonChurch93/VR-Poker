@@ -12,7 +12,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
 import { makePlan, nextCall } from "./lib/plan.mjs";
-import { DESCRIPTION_CHECK, DESCRIPTION_REMAKE_CAP, descriptionRemakes, descriptionRemakeWords } from "./lib/described.mjs";
+import { DESCRIPTION_CHECK, DESCRIPTION_REMAKE_CAP, descriptionRemakes } from "./lib/described.mjs";
+import { remakeWords } from "./lib/remakewords.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -39,13 +40,8 @@ const mt = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", h
 const sh = (cmd, a) => spawnSync(cmd, a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
 const git = (...a) => sh("git", a);
 
-/** The remake's own words, written only in the record (kit/12-SOUND.md, section 4): the row's prompt and one sentence on what the check missed. */
-const remakeWords = (row, failed) => {
-  if (/separate pieces/.test(failed)) return `${row.prompt} Each one is separate: after each, complete silence for a full second before the next.`;
-  if (/one sound, no hole/.test(failed)) return `${row.prompt} One single continuous sound from start to finish, with no pause in it.`;
-  if (failed.includes(DESCRIPTION_CHECK)) return descriptionRemakeWords(row);
-  return null;
-};
+// The remake's own words, written only in the record (kit/12-SOUND.md, section 4): `remakeWords` of
+// lib/remakewords.mjs. The eight rows of M44 and M47 get the manager's own sentence of M48 there.
 
 let calls = 0;
 const stop = (why, code = 0) => {
