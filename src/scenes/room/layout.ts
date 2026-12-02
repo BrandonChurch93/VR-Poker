@@ -210,6 +210,52 @@ export const places: Place[] = [
   ...stack("crates.right.2", "room.crates", "box", 1.75, shell.zBack + crateSmall / 2 + 0.005, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
 ];
 
+// ---- the relief of the walls and the floor (the real shapes of pipeline/blender/room; Phase 4) ----
+/**
+ * Where the plaster has fallen or peeled, as relief the Blender script cuts into the walls. `wall` is a wall's row above;
+ * `along` runs along the wall in room space (x for the back wall, z for the side walls), `y` is the height, `across` the
+ * patch's widest reach, `deep` how far it lies under the paint.
+ */
+export interface WallMark {
+  wall: "wall.left" | "wall.right" | "wall.back.left" | "wall.back.right";
+  along: number;
+  y: number;
+  across: number;
+  deep: number;
+  read: string;
+}
+export const wallRelief = {
+  /** The line where the cream paint above meets the grey-green below: its height, and how far it wanders. */
+  twoToneY: 1.12,
+  twoToneWander: 0.02,
+  /** The lower coat stands this far proud of the upper one. */
+  twoToneStep: 0.002,
+  /** No wall is flat: it bellies in and out by this much over about a metre, and by a tenth of it over a hand's width. */
+  belly: 0.012,
+  baseboardHigh: 0.11,
+  marks: [
+    { wall: "wall.right", along: -1.25, y: 1.95, across: 0.3, deep: 0.012, read: "READ ROUGHLY. V1: the largest bare patch, upper right of the picture at 43 degrees right and 20 up, on the right wall." },
+    { wall: "wall.right", along: -1.6, y: 2.25, across: 0.14, deep: 0.01, read: "READ ROUGHLY. V1: a smaller patch above and left of it, near the corner." },
+    { wall: "wall.right", along: -0.75, y: 1.18, across: 0.26, deep: 0.01, read: "READ ROUGHLY. V1: the paint peels along the two-tone line at the right edge of the picture, behind Donnie." },
+    { wall: "wall.back.right", along: 1.72, y: 2.3, across: 0.16, deep: 0.01, read: "READ ROUGHLY. V1: a patch high on the back wall right of the door, above the phone." },
+    { wall: "wall.back.right", along: 1.78, y: 1.22, across: 0.12, deep: 0.008, read: "READ ROUGHLY. V1: a small one at the two-tone line under the phone." },
+    { wall: "wall.back.left", along: 0.05, y: 2.2, across: 0.12, deep: 0.008, read: "READ ROUGHLY. V1: spots of bare plaster left of the door's head, above Sal." },
+    { wall: "wall.left", along: -0.35, y: 0.95, across: 0.16, deep: 0.01, read: "READ ROUGHLY. V1: a bare patch low on the left wall at the picture's left edge, under the calendar's height." },
+    { wall: "wall.left", along: 0.5, y: 1.5, across: 0.22, deep: 0.008, read: "READ ROUGHLY. V3: the left wall is stained and scraped right of the shelf (toward the player); one shallow patch stands for it." },
+  ] as WallMark[],
+  read: "READ ROUGHLY. V1: cream plaster over a grey-green lower coat, the line between them at about the men's shoulders (1.1 m); V3: a wooden baseboard along the left wall, a hand high. Only relief is built before the Look lock; the stains that are colour wait for it.",
+};
+/** The floor's boards: they run along z, beside the left wall (V3), in rows of uneven width with staggered ends. */
+export const floorBoards = {
+  wide: [0.12, 0.17] as [number, number],
+  long: [1.1, 2.4] as [number, number],
+  gap: 0.004,
+  thick: 0.02,
+  /** A board's top lies this far above or below its neighbours'. */
+  step: 0.0015,
+  read: "READ ROUGHLY. V3: dark boards run beside the left wall, a hand wide, with open joints and worn ends. The floor's solid stays the flat floor at y 0; the boards' tops lie within `step` of it.",
+};
+
 // ---- what moves ----
 /** The lamp over the table: a green shade on a chain from the ceiling, a bulb, and the pull chain (T, item 10). */
 export const lamp = {

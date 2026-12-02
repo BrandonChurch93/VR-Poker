@@ -1,6 +1,7 @@
 // The room (unit `room`): the back room from the seat, as the blockout of Phase 2. Stand-ins only: the layout,
 // the sizes and the timing are real; the look is src/world's, in Phase 3.
-// This file is what other folders read. It holds no three.js: the shapes are in build.ts, loaded only in a browser.
+// This file is what other folders read. It holds no three.js: the shapes are in shapes.ts (the Blender-made shapes, the
+// second job's) and build.ts (the blockout's boxes, drawn if the shapes' file is missing), loaded only in a browser.
 //
 //   system              the room's System (CONTRACT.md, C and G): slot `room`, owner of world.room. It writes the sound rows only
 //                       the room sees (chain, swing, beads, neon stutter); the sound system derives the rest from world.room
@@ -32,8 +33,18 @@ let drawing: Drawing | null = null;
 const shown: Pick<System, "build" | "draw"> = {
   async build(stage: Stage, ctx) {
     // three.js is only ever loaded here (CONTRACT.md, C).
-    const { buildRoom } = await import("./build");
-    drawing = buildRoom(stage, ctx);
+    // The shapes made in Blender (pipeline/blender/room/), in the one plain stand-in material; every part still flagged.
+    // If the file is not there, the blockout's boxes are drawn instead, and the page says so.
+    try {
+      const { buildRoomShapes, loadShapes, shapeFile, shapeSetOf } = await import("./shapes");
+      const set = shapeSetOf(stage.tier);
+      const shapes = await loadShapes(`${import.meta.env.BASE_URL}${shapeFile(set)}`, set);
+      drawing = buildRoomShapes(stage, ctx, shapes);
+    } catch (problem) {
+      console.warn("room: the shapes could not be read; the blockout's boxes are drawn instead.", problem);
+      const { buildRoom } = await import("./build");
+      drawing = buildRoom(stage, ctx);
+    }
   },
   draw(world, frame) {
     drawing?.draw(world, frame);

@@ -1,0 +1,971 @@
+{
+ "note": "Written from src/scenes/room/layout.ts by tests/room.pipeline.test.ts. Do not edit: change layout.ts and write it again.",
+ "shell": {
+  "xLeft": -2,
+  "xRight": 2,
+  "zBack": -1.8,
+  "zOutside": 2,
+  "ceiling": 2.6,
+  "wallThick": 0.2
+ },
+ "door": {
+  "x": 0.85,
+  "width": 0.9,
+  "height": 2.05,
+  "frame": 0.08,
+  "alcoveDepth": 0.6
+ },
+ "lamp": {
+  "pivot": [
+   0,
+   2.6,
+   0
+  ],
+  "rimY": 1.6,
+  "shadeAcross": 0.45,
+  "shadeHigh": 0.16,
+  "bulbAboveRim": 0.04,
+  "pull": {
+   "x": -0.14,
+   "z": 0.03,
+   "below": 0.3,
+   "handleHigh": 0.06
+  },
+  "swingLength": 0.95
+ },
+ "fan": {
+  "hub": [
+   -0.95,
+   2.2,
+   -1.1
+  ],
+  "across": 1.2,
+  "blades": 4,
+  "turnsPerSecond": 0.75,
+  "wobble": 0.05
+ },
+ "beads": {
+  "strands": 30,
+  "swingLength": 1
+ },
+ "neon": {
+  "at": [
+   1,
+   1.72,
+   -2.5700000000000003
+  ],
+  "size": [
+   0.46,
+   0.16,
+   0.03
+  ],
+  "colour": 16732072
+ },
+ "shelf": {
+  "y": 1.7,
+  "z": -1.1,
+  "length": 0.9,
+  "depth": 0.2,
+  "bottles": 6,
+  "bottle": {
+   "across": 0.075,
+   "high": 0.28
+  }
+ },
+ "wallRelief": {
+  "twoToneY": 1.12,
+  "twoToneWander": 0.02,
+  "twoToneStep": 0.002,
+  "belly": 0.012,
+  "baseboardHigh": 0.11,
+  "marks": [
+   {
+    "wall": "wall.right",
+    "along": -1.25,
+    "y": 1.95,
+    "across": 0.3,
+    "deep": 0.012
+   },
+   {
+    "wall": "wall.right",
+    "along": -1.6,
+    "y": 2.25,
+    "across": 0.14,
+    "deep": 0.01
+   },
+   {
+    "wall": "wall.right",
+    "along": -0.75,
+    "y": 1.18,
+    "across": 0.26,
+    "deep": 0.01
+   },
+   {
+    "wall": "wall.back.right",
+    "along": 1.72,
+    "y": 2.3,
+    "across": 0.16,
+    "deep": 0.01
+   },
+   {
+    "wall": "wall.back.right",
+    "along": 1.78,
+    "y": 1.22,
+    "across": 0.12,
+    "deep": 0.008
+   },
+   {
+    "wall": "wall.back.left",
+    "along": 0.05,
+    "y": 2.2,
+    "across": 0.12,
+    "deep": 0.008
+   },
+   {
+    "wall": "wall.left",
+    "along": -0.35,
+    "y": 0.95,
+    "across": 0.16,
+    "deep": 0.01
+   },
+   {
+    "wall": "wall.left",
+    "along": 0.5,
+    "y": 1.5,
+    "across": 0.22,
+    "deep": 0.008
+   }
+  ]
+ },
+ "floorBoards": {
+  "wide": [
+   0.12,
+   0.17
+  ],
+  "long": [
+   1.1,
+   2.4
+  ],
+  "gap": 0.004,
+  "thick": 0.02,
+  "step": 0.0015
+ },
+ "places": [
+  {
+   "id": "floor",
+   "part": "room.floor",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0,
+    -0.1,
+    -0.3
+   ],
+   "size": [
+    4.4,
+    0.2,
+    5
+   ]
+  },
+  {
+   "id": "ceiling",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0,
+    2.7,
+    0.1
+   ],
+   "size": [
+    4.4,
+    0.2,
+    4.2
+   ]
+  },
+  {
+   "id": "wall.left",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -2.1,
+    1.3,
+    0.1
+   ],
+   "size": [
+    0.2,
+    2.6,
+    4.2
+   ]
+  },
+  {
+   "id": "wall.right",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    2.1,
+    1.3,
+    0.1
+   ],
+   "size": [
+    0.2,
+    2.6,
+    4.2
+   ]
+  },
+  {
+   "id": "wall.outside",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0,
+    1.3,
+    2.1
+   ],
+   "size": [
+    4,
+    2.6,
+    0.2
+   ]
+  },
+  {
+   "id": "wall.back.left",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -0.8,
+    1.3,
+    -1.9
+   ],
+   "size": [
+    2.4,
+    2.6,
+    0.2
+   ]
+  },
+  {
+   "id": "wall.back.right",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.65,
+    1.3,
+    -1.9
+   ],
+   "size": [
+    0.7,
+    2.6,
+    0.2
+   ]
+  },
+  {
+   "id": "wall.back.lintel",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.85,
+    2.325,
+    -1.9
+   ],
+   "size": [
+    0.9,
+    0.55,
+    0.2
+   ]
+  },
+  {
+   "id": "alcove.left",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.35,
+    1.025,
+    -2.3
+   ],
+   "size": [
+    0.1,
+    2.05,
+    0.6
+   ]
+  },
+  {
+   "id": "alcove.right",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.35,
+    1.025,
+    -2.3
+   ],
+   "size": [
+    0.1,
+    2.05,
+    0.6
+   ]
+  },
+  {
+   "id": "alcove.back",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.85,
+    1.025,
+    -2.65
+   ],
+   "size": [
+    1.1,
+    2.05,
+    0.1
+   ]
+  },
+  {
+   "id": "alcove.ceiling",
+   "part": "room.walls",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.85,
+    2.1,
+    -2.3
+   ],
+   "size": [
+    1.1,
+    0.1,
+    0.6
+   ]
+  },
+  {
+   "id": "door.jamb.left",
+   "part": "room.door",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.36,
+    1.065,
+    -1.77
+   ],
+   "size": [
+    0.08,
+    2.13,
+    0.06
+   ]
+  },
+  {
+   "id": "door.jamb.right",
+   "part": "room.door",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.34,
+    1.065,
+    -1.77
+   ],
+   "size": [
+    0.08,
+    2.13,
+    0.06
+   ]
+  },
+  {
+   "id": "door.head",
+   "part": "room.door",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.85,
+    2.09,
+    -1.77
+   ],
+   "size": [
+    0.9,
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "id": "beads",
+   "part": "room.beads",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    0.85,
+    1.025,
+    -1.82
+   ],
+   "size": [
+    0.9,
+    2.05,
+    0.04
+   ]
+  },
+  {
+   "id": "crates.back.1.1",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.62,
+    0.28,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.1.2",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.61,
+    0.84,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.1.3",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.64,
+    1.4,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.2.1",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.02,
+    0.28,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.2.2",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.04,
+    0.84,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.2.3",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -0.96,
+    1.4,
+    -1.5
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.back.3.1",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -0.47,
+    0.225,
+    -1.56
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "crates.back.3.2",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -0.47,
+    0.675,
+    -1.56
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "kegs.back.left.1",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.3,
+    0.275,
+    -1
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kegs.back.left.2",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.3,
+    0.825,
+    -1
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kegs.back.right.1",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -0.82,
+    0.275,
+    -1
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kegs.back.right.2",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -0.82,
+    0.825,
+    -1
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kegs.back.right.3",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -0.82,
+    1.375,
+    -1
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "radio",
+   "part": "room.radio",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.3,
+    1.17,
+    -1
+   ],
+   "size": [
+    0.26,
+    0.14,
+    0.08
+   ]
+  },
+  {
+   "id": "radio.aerial",
+   "part": "room.radio",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.38,
+    1.4,
+    -1
+   ],
+   "size": [
+    0.008,
+    0.32,
+    0.008
+   ]
+  },
+  {
+   "id": "dartboard",
+   "part": "room.dartboard",
+   "shape": "cylinder",
+   "axis": "z",
+   "at": [
+    -0.45,
+    1.75,
+    -1.785
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.03
+   ]
+  },
+  {
+   "id": "phone",
+   "part": "room.phone",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.58,
+    1.5,
+    -1.77
+   ],
+   "size": [
+    0.14,
+    0.22,
+    0.06
+   ]
+  },
+  {
+   "id": "phone.cord",
+   "part": "room.phone",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.56,
+    1.2,
+    -1.785
+   ],
+   "size": [
+    0.02,
+    0.4,
+    0.02
+   ]
+  },
+  {
+   "id": "shelf.board",
+   "part": "room.shelf",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.9,
+    1.7,
+    -1.1
+   ],
+   "size": [
+    0.2,
+    0.03,
+    0.9
+   ]
+  },
+  {
+   "id": "shelf.bracket.1",
+   "part": "room.shelf",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.93,
+    1.62,
+    -1.4
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.03
+   ]
+  },
+  {
+   "id": "shelf.bracket.2",
+   "part": "room.shelf",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.93,
+    1.62,
+    -0.8
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.03
+   ]
+  },
+  {
+   "id": "shelf.bottle.1",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -1.45
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "shelf.bottle.2",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -1.31
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "shelf.bottle.3",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -1.17
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "shelf.bottle.4",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -1.03
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "shelf.bottle.5",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -0.89
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "shelf.bottle.6",
+   "part": "room.shelf",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    -1.9,
+    1.855,
+    -0.75
+   ],
+   "size": [
+    0.075,
+    0.28,
+    0.075
+   ]
+  },
+  {
+   "id": "calendar",
+   "part": "room.calendar",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    -1.995,
+    1.2,
+    -0.95
+   ],
+   "size": [
+    0.01,
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "id": "kegs.right.1",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    1.74,
+    0.275,
+    -0.57
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "kegs.right.2",
+   "part": "room.kegs",
+   "shape": "cylinder",
+   "axis": "y",
+   "at": [
+    1.74,
+    0.825,
+    -0.57
+   ],
+   "size": [
+    0.4,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "id": "crates.right.1.1",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.7,
+    0.28,
+    -1.06
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.right.1.2",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.67,
+    0.84,
+    -1.06
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.right.1.3",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.72,
+    1.4,
+    -1.06
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  {
+   "id": "crates.right.2.1",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.75,
+    0.225,
+    -1.57
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "crates.right.2.2",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    1.75,
+    0.675,
+    -1.57
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ ]
+}

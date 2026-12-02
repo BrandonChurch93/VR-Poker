@@ -19,3 +19,10 @@ Stand-ins only. The layout, the sizes and the timing are real; the look is `src/
 - Table and loose things: `stopAtSolids`, `restUnder` and `solids`. A thing passes through the beads (kind `curtain`) and stops in the alcove; the lamp's shade (kind `hanging`) gives way and swings.
 - Scripts and tests: the presses `lamp.chain`, `lamp.knock`, `beads.pass` (`PRESS`).
 - Stills: `views.V1`, `views.V2`, `views.V3` from `eye`; `stillViews` under the frame interface's names.
+
+## The second job: the shapes from Blender (begun Dec 2, 2026; every part still a stand-in)
+
+- `shapes.ts` reads `public/models/room/room.<set>.glb` (made by `pipeline/blender/room/build_room.py`, see its README) and draws it in one plain stand-in material, lit by the plain stand-in light from where the bulb hangs now and from the neon. No scene lights, no final material, no texture.
+- `index.ts` builds the shapes; if the file cannot be read it warns and draws the blockout's boxes of `build.ts`.
+- Every part keeps its stand-in flag. A part is marked built only when its own checks of kit/03-METHOD.md pass and a fresh reviewer has judged it; never by the room builder alone.
+- `PROPOSED_SHARE` in `shapes.ts` (40,000 triangles, 20 draw calls of the rough budget) is the room builder's proposal to the lead, not yet a number of the config.
