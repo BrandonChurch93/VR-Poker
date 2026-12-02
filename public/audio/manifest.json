@@ -761,6 +761,43 @@
     }
    ]
   },
+  "peanut.crack": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/peanut.crack.1",
+     "seconds": 0.79,
+     "loop": null,
+     "peakDb": -0.9,
+     "id": "peanut.crack.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/peanut.crack.2",
+     "seconds": 0.83,
+     "loop": null,
+     "peakDb": -1,
+     "id": "peanut.crack.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/peanut.crack.3",
+     "seconds": 0.76,
+     "loop": null,
+     "peakDb": -3.2,
+     "id": "peanut.crack.3",
+     "take": 1
+    },
+    {
+     "file": "sfx/peanut.crack.4",
+     "seconds": 0.84,
+     "loop": null,
+     "peakDb": -1,
+     "id": "peanut.crack.4",
+     "take": 1
+    }
+   ]
+  },
   "dice.floor": {
    "kind": "sound",
    "pieces": [
@@ -940,11 +977,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut.crack",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -5182,6 +5214,250 @@
     }
    },
    {
+    "id": "peanut.crack.1",
+    "row": "peanut.crack",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crack.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "cut": {
+     "start": 0.01,
+     "end": 0.8
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.76
+    },
+    "seconds": 0.79,
+    "held": 1,
+    "loudDb": -23.9,
+    "brightHz": 7685,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crack.1.ogg",
+      "bytes": 17419,
+      "sha256": "2374a31787594c29",
+      "seconds": 0.79,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crack.1.mp3",
+      "bytes": 20180,
+      "sha256": "81f4a061049e2e66",
+      "seconds": 0.79,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.crack.2",
+    "row": "peanut.crack",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crack.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.06,
+     "end": 0.89
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.8
+    },
+    "seconds": 0.83,
+    "held": 1,
+    "loudDb": -24.1,
+    "brightHz": 6373,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crack.2.ogg",
+      "bytes": 18844,
+      "sha256": "53fa7a16df2f583f",
+      "seconds": 0.83,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.830 s on disk against 0.830 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 2.6 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crack.2.mp3",
+      "bytes": 21332,
+      "sha256": "dd60012dd3d2ff7a",
+      "seconds": 0.83,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.830 s on disk against 0.830 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.crack.3",
+    "row": "peanut.crack",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crack.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 1.6,
+    "cut": {
+     "start": 0.1,
+     "end": 0.86
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.73
+    },
+    "seconds": 0.76,
+    "held": 1,
+    "loudDb": -25.8,
+    "brightHz": 6948,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crack.3.ogg",
+      "bytes": 18378,
+      "sha256": "472f7db21ffd5b10",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crack.3.mp3",
+      "bytes": 19604,
+      "sha256": "6134eb1578800d04",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.crack.4",
+    "row": "peanut.crack",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crack.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.3,
+    "cut": {
+     "start": 0,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.81
+    },
+    "seconds": 0.84,
+    "held": 1,
+    "loudDb": -23.8,
+    "brightHz": 6394,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crack.4.ogg",
+      "bytes": 19888,
+      "sha256": "b3e302354beb471a",
+      "seconds": 0.84,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 3.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crack.4.mp3",
+      "bytes": 21332,
+      "sha256": "7d2c1916face15af",
+      "seconds": 0.84,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "dice.floor.1",
     "row": "dice.floor",
     "kind": "one",
@@ -5811,11 +6087,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut.crack",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
