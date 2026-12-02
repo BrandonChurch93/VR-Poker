@@ -57,8 +57,9 @@ Job 5 changed no code. Its numbers are below.
 
 ### Other numbers
 
-- The take `review.hand` on c55e833: sha256 711ce97d3a9f13289b0bf95265112d8acd87b303e933aeec5fb7048786f725a2,
-  181,867,624 characters. It moves whenever a field is added to the world. Row 7 came after it: make it again.
+- The take `review.hand`, made on c55e833 and again on d933e36 (after row 7): the same both times, sha256
+  711ce97d3a9f13289b0bf95265112d8acd87b303e933aeec5fb7048786f725a2, 181,867,624 characters, 27 s. It moves
+  whenever a field is added to the world (it moved with job 4).
 - `?mode=face` with no head file (`?mode=face&man=Sal&line=D1.79&stepped=1`, on c06bab6): the controls are
   drawn, the canvas is one flat colour (691,200 of 921,600 pixels are RGB 32,35,38), and the page says "no head
   file for Sal at /models/sal/sal-head.film.glb". No page error. That is the no-head-file state, not a fault.
@@ -66,6 +67,10 @@ Job 5 changed no code. Its numbers are below.
   (Decision B77: the shop's things set it themselves in Phase 6).
 
 ## What is not pushed, and what is not done
+
+- The merge commits of `origin/main` into `agent/core` (a34698b, 8611f14, c06bab6 and the earlier ones) carry
+  git's own message and no trailer line. They are pushed and cannot be changed without a forced push, which
+  the rules forbid. Every commit with work of mine in it has the trailer once.
 
 - Nothing of mine is left unpushed. The scripts and stills under `out/work/` are not in the repo (see below).
 - The look's builder's two calls (kit/REQUESTS.md row 5): `src/world/` was not on main when I stopped.
