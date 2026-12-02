@@ -22,7 +22,7 @@ export const NOTE_PIECES = [
   { id: "peanut.ashtray", pieces: [1], seconds: 1, characters: 222 },
 ];
 /** Vince's laugh: one call of two rows in the scene's order; only the last row's new cut is kept. */
-export const NOTE_VOICE = { piece: "peanut", rows: ["C6.20", "C6.21"], keep: "C6.21", v4: "[laughing, caught off guard, quick] [laughs] Heh.", model: "eleven_v4", stem: "peanut.note" };
+export const NOTE_VOICE = { piece: "peanut", rows: ["C6.20", "C6.21"], keep: "C6.21", v4: "[a real laugh, caught off guard, three beats] ...", model: "eleven_v4", stem: "peanut.note" };
 
 export const notePiece = (id, n) => {
   const e = NOTE_PIECES.find((p) => p.id === id && p.pieces.includes(n));

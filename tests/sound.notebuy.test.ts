@@ -39,8 +39,13 @@ describe("what may be bought on the note", () => {
   });
   it("the laugh's string is the script's, and the two rows are in the scene's order", () => {
     const lines = JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as { id: string; v4: string }[];
-    expect(lines.find((l) => l.id === "C6.21")!.v4).toBe("[laughing, caught off guard, quick] [laughs] Heh.");
-    expect(NOTE_VOICE.v4).toBe("[laughing, caught off guard, quick] [laughs] Heh.");
+    // The string is read from the script and held against the buying code's own copy, so a change of the row's
+    // direction in script/lines.json that the buying code has not followed fails here. By value it is the string of
+    // kit/addenda/013, section 3.5 (M65): a laugh with no word in it, 49 characters as the string before it.
+    const script = lines.find((l) => l.id === "C6.21")!.v4;
+    expect(NOTE_VOICE.v4).toBe(script);
+    expect(script).toBe("[a real laugh, caught off guard, three beats] ...");
+    expect(script.length).toBe(49);
     expect(NOTE_VOICE.rows).toEqual(["C6.20", "C6.21"]);
     expect(NOTE_VOICE.keep).toBe("C6.21");
     expect(NOTE_VOICE.model).toBe("eleven_v4");
