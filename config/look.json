@@ -30,6 +30,11 @@
         "decay": 0,
         "upM": 0.5,
         "eyesFromBulb": true,
+        "eyesPoint": {
+          "cornea": 0.1,
+          "roughness": 0.1,
+          "note": "THE POINT ON A BUILT EYE (the manager's M70; read only while `eyesFromBulb` is on; src/world/lights.ts). MEASURED on the built Sal from the player's eye (the scene's bench page, film, at rest, Dec 2 2026): his eyeball is 26.0 mm in radius in the room and has no cornea; the bulb's mirror point falls 6.54 mm above the ball's middle and the open eye ends 2.0 to 2.5 mm above it, so the upper lid covers the point (0 pixels at 255 in both eyes). `cornea`: a material that says the eyes' word takes the wide light's mirror term at the place a cornea of this share of the ball's radius would show it (about 6.7 mm x cornea above the ball's middle here: 0.67 mm), at the size the ball itself draws it. MEASURED with 0.1: 5 pixels at 255 in each eye's box of 5,220 (a spot of 3 by 3), lightest L* 100.0; lamp off: 0 at 255, lightest L* 9.1 and 10.9. At 0.08, 0.12, 0.15 and 0.2: 5 or 6 pixels at 255. It is a drawn stand-in for a cornea the head's file does not have: no light, no draw, no pass more on any tier. The world's own eye (the stand-in men) does not take it. Take the key away, or set `cornea` to 0, and the eye is lit as before. Not judged. `roughness` is the least roughness of that one mirror term (the point's width; the built eye's own is 0.06): MEASURED at 0.1 on the same still, 9 pixels at 255 in each eye's box of 116 by 45 and a spot of L* 90 and more 7 pixels wide, 0.060 of the box; at 0 (the material's own) 5 pixels and 0.043."
+        },
         "shadow": {
           "bias": -0.0005,
           "normalBias": 0.003,

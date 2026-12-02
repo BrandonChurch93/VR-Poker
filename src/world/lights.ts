@@ -49,6 +49,25 @@ export interface WorldLights {
  * 14.5 L*, since the eyeball takes none of the cut shadow's shade. Taking the place only and keeping the shade was
  * tried: Vince's right eye's spot stayed narrower than at the bulb (4 pixels against 5), so it is not what is built.
  *
+ * THE POINT ON A BUILT EYE (the manager's word M70: a built eye with no point is a fault; the seventh builder).
+ * MEASURED on the built Sal from the player's eye (Dec 2 2026, the scene's bench page, film, at rest): his eyeball is
+ * 26.0 mm in radius in the room (22.0 mm in the file, the head's scale 1.18) and has no cornea. The bulb's mirror
+ * point falls 6.5 mm above the ball's middle; the open eye ends 2.0 to 2.5 mm above it; the upper lid covers the
+ * point, so no roughness and no shade can show it (0 pixels at 255 in both eyes).
+ * `lightGroups.lamp.wide.eyesPoint` (read only while `eyesFromBulb` is on): a material that says `W_EYE_FROM_BULB`
+ * and does not say `W_EYE_OWN_POINT` takes the wide light's MIRROR term, and nothing else, at the place a cornea
+ * would show it: a dome on the eye's forward (the +Z of its own node) whose radius is `cornea` times the ball's.
+ * A dome's normal is the ball's own less (1 - cornea) of the forward, so its point falls about `cornea` times as far
+ * from the eye's middle as the ball's. The lines find the ball's normal at which that dome mirrors the light to the
+ * eye and read the mirror term with the ball's normal moved by that much, so the point keeps the SIZE the ball
+ * itself draws (a dome so small would draw it `cornea` times as wide: under a pixel) and takes only the PLACE of
+ * the dome. The eye's shading (what it gives back unmirrored) keeps the ball's own normal. The wide light's mirror
+ * term at the ball's own normal is not drawn on such a material: one point, not two.
+ * What it takes for granted of the eye's node: a ball about the node's own middle, looking along the node's +Z.
+ * It is a drawn stand-in for a cornea the head's file does not have. No light, no draw and no pass is added on any
+ * tier: the lines run in the eye's own pixels. The world's own eye (`eyeMaterial`) says `W_EYE_OWN_POINT` and is
+ * lit as before.
+ *
  * All are changes to three.js's own lines for spot lights (the chunk `lights_fragment_begin`), so every material
  * that takes the lights takes them, whoever made the material. The wide light is the second spot, and the second
  * with a shadow: the lamp is added first and the wide light is lit and casts only while the lamp does (three.js
@@ -57,25 +76,41 @@ export interface WorldLights {
  */
 const SPOT_SHADE = "directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;";
 const SPOT_INFO = "getSpotLightInfo( spotLight, geometryPosition, directLight );";
+const SPOT_DIRECT = "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
 /** The index of the wide light among the spots, and among the spots with a shadow. */
 export const WIDE_SHADOW_INDEX = 1;
 /** What a material says to take the wide light from the bulb's place (`material.defines`). */
 export const EYE_FROM_BULB = "W_EYE_FROM_BULB";
+/** What a material says to keep its eye's point on its own ball while `eyesPoint` is on (the world's own eye). */
+export const EYE_OWN_POINT = "W_EYE_OWN_POINT";
+/** When the eye's point is read on a cornea's curve: the material's words, for the preprocessor. */
+const EYE_ON_CORNEA = `defined( ${EYE_FROM_BULB} ) && defined( STANDARD ) && ! defined( ${EYE_OWN_POINT} )`;
+export interface EyesPoint {
+  /** The cornea's radius over the eyeball's, above 0 and under 1. */
+  cornea: number;
+  /** The least roughness of the wide light's mirror term on such an eye (the point's width); absent or 0: the material's own. */
+  roughness?: number;
+}
 export interface WideShade {
   takeBelow: boolean;
   /** The picture's depth (0 at `nearM`, 1 at `farM`) from which the shade fades; 1 or more: no fade. */
   fadeFromDepth: number;
   /** How far under the wide light the bulb is, for a material that says `W_EYE_FROM_BULB`; 0: the eyes are lit as everything is. */
   eyesFromBulbM: number;
+  /** The eye's point on a cornea's curve (`eyesPoint`); absent: the point is read on the ball as three.js reads it. */
+  eyesPoint?: EyesPoint;
 }
-export const wideShade = (wide: { upM: number; eyesFromBulb?: boolean; shadow: { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number } } = look.lightGroups.lamp.wide): WideShade => {
+export const wideShade = (wide: { upM: number; eyesFromBulb?: boolean; eyesPoint?: { cornea?: number; roughness?: number }; shadow: { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number } } = look.lightGroups.lamp.wide): WideShade => {
   const shadow = wide.shadow;
   const fadeM = shadow.fadeM ?? 0;
   const z = shadow.farM - fadeM;
+  const cornea = wide.eyesPoint?.cornea ?? 0;
+  const rough = wide.eyesPoint?.roughness ?? 0;
   return {
     takeBelow: shadow.takeBelow === true,
     fadeFromDepth: fadeM > 0 ? (shadow.farM * (z - shadow.nearM)) / (z * (shadow.farM - shadow.nearM)) : 1,
     eyesFromBulbM: wide.eyesFromBulb === true ? wide.upM : 0,
+    ...(wide.eyesFromBulb === true && cornea > 0 && cornea < 1 ? { eyesPoint: { cornea, ...(rough > 0 ? { roughness: Math.min(1, rough) } : {}) } } : {}),
   };
 };
 export const wideShadeLines = (chunk: string, how: WideShade = wideShade()): string | null => {
@@ -101,13 +136,64 @@ export const wideShadeLines = (chunk: string, how: WideShade = wideShade()): str
   ];
   const lined = (lines: string[]): string => lines.map((l, i) => (i === 0 || l.startsWith("#") ? l : `\t\t${l}`)).join("\n");
   const out = chunk.replace(SPOT_SHADE, lined(shade));
-  return how.eyesFromBulbM > 0 ? out.replace(SPOT_INFO, lined(from)) : out;
+  const placed = how.eyesFromBulbM > 0 ? out.replace(SPOT_INFO, lined(from)) : out;
+  if (how.eyesFromBulbM <= 0 || !how.eyesPoint) return placed;
+  // The spot lights' own call, and no other light's: the first one after the spot's own first line.
+  const at = placed.indexOf(SPOT_DIRECT, placed.indexOf(SPOT_INFO));
+  if (at < 0) throw new Error("three.js's call that lights a point from a spot light is not the one src/world/lights.ts changes");
+  const keep = 1 - how.eyesPoint.cornea;
+  const wet = how.eyesPoint.roughness ?? 0;
+  const point = [
+    `#if ${EYE_ON_CORNEA}`,
+    `\tif ( UNROLLED_LOOP_INDEX == ${WIDE_SHADOW_INDEX} ) {`,
+    "\t\tvec3 wForward = normalize( normalMatrix * vec3( 0.0, 0.0, 1.0 ) );",
+    "\t\tvec3 wHalf = normalize( directLight.direction + geometryViewDir );",
+    "\t\tfloat wLean = dot( wHalf, wForward );",
+    // The ball's normal at which the dome's normal is the half way between the light and the eye.
+    `\t\tvec3 wAt = ( sqrt( ${(keep * keep).toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
+    // The ball's own normal, from the pixel's place and the node's middle: the file's stored normals are not a ball's
+    // at the pupil's pole (MEASURED: they lean 2.5 degrees at the pole's own points; a point drawn there was a wedge).
+    "\t\tvec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
+    "\t\tvec3 wCornea = wBall - wAt + wHalf;",
+    "\t\twCornea /= max( length( wCornea ), 0.0001 );",
+    ...(wet > 0 ? ["\t\tPhysicalMaterial wWet = material;", `\t\twWet.roughness = max( material.roughness, ${wet.toFixed(6)} );`] : []),
+    "\t\tvec3 wMirrored = reflectedLight.directSpecular;",
+    "\t\t#ifdef USE_CLEARCOAT",
+    "\t\tvec3 wCoat = clearcoatSpecularDirect;",
+    "\t\t#endif",
+    `\t\t${SPOT_DIRECT}`,
+    "\t\tvec3 wGiven = reflectedLight.directDiffuse;",
+    "\t\treflectedLight.directSpecular = wMirrored;",
+    "\t\t#ifdef USE_CLEARCOAT",
+    "\t\tclearcoatSpecularDirect = wCoat;",
+    "\t\t#endif",
+    "\t\tif ( wLean > 0.0 ) {",
+    `\t\t\tRE_Direct( directLight, geometryPosition, wCornea, geometryViewDir, wCornea, ${wet > 0 ? "wWet" : "material"}, reflectedLight );`,
+    "\t\t\treflectedLight.directDiffuse = wGiven;",
+    "\t\t}",
+    "\t} else {",
+    `\t\t${SPOT_DIRECT}`,
+    "\t}",
+    "#else",
+    `\t${SPOT_DIRECT}`,
+    "#endif",
+  ];
+  return placed.slice(0, at) + lined(point).replace(/^#if/, "\n#if") + placed.slice(at + SPOT_DIRECT.length);
 };
+/**
+ * The eye's forward is its node's own +Z and the ball's middle its node's own middle: three.js hands a material's
+ * lines the node's turn and place (`normalMatrix`, `modelViewMatrix`) in the point shader only, so the eye's own
+ * lines ask for them by name. `eyesPointPars` gives the changed chunk
+ * (`lights_pars_begin`, read by lit materials' pixel lines only), or null when the key is off.
+ */
+export const eyesPointPars = (chunk: string, how: WideShade = wideShade()): string | null => (how.eyesFromBulbM > 0 && how.eyesPoint ? `#if ${EYE_ON_CORNEA}\nuniform mat3 normalMatrix;\nuniform mat4 modelViewMatrix;\n#endif\n${chunk}` : null);
 const STOCK_SPOT_LINES = THREE.ShaderChunk.lights_fragment_begin;
+const STOCK_LIGHT_PARS = THREE.ShaderChunk.lights_pars_begin;
 
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
   THREE.ShaderChunk.lights_fragment_begin = wideShadeLines(STOCK_SPOT_LINES) ?? STOCK_SPOT_LINES;
+  THREE.ShaderChunk.lights_pars_begin = eyesPointPars(STOCK_LIGHT_PARS) ?? STOCK_LIGHT_PARS;
   const group = new THREE.Group();
   group.name = "world.lights";
   const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(g.lamp.angleDegrees), g.lamp.softness, 2);

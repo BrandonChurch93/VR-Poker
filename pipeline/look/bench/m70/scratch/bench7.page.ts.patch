@@ -1,0 +1,39 @@
+--- /dev/fd/63	2026-12-02 23:11:13.661454370 +0000
++++ ../wt-scene/src/scenes/sal/built/bench7.page.ts	2026-12-02 23:04:33.029454370 +0000
+@@ -10,6 +10,9 @@
+ import type { Performances } from "../../../faces/store";
+ import type { Face } from "../../../faces/types";
+ import { buildLights, gradeNumbers } from "../../../world";
++import { wideShade as wideShade7, wideShadeLines as wideShadeLines7, eyesPointPars as eyesPointPars7 } from "../../../world/lights";
++const STOCK7 = THREE.ShaderChunk.lights_fragment_begin;
++const PARS7 = THREE.ShaderChunk.lights_pars_begin;
+ import { lampPlaces, neonAt } from "../../room/room";
+ import { VIEW_FROM_SEAT } from "../../table/layout";
+ import { shippedFiles } from "./index";
+@@ -78,6 +81,8 @@
+ let aim: "head" | "body" = "head";
+ let free: { from: [number, number, number]; at: [number, number, number] } | null = null;
+ let fov = 9;
++let lampLevel = 1;
++let neonLevel = 1;
+ const brightKept: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+ const heightLines: THREE.Line[] = [];
+ 
+@@ -99,7 +104,7 @@
+   if (size.x !== width || size.y !== height) renderer.setSize(width, height, false);
+   shown = man.drawAt(world, world.tick, { play, face: faceGiven });
+   const places = lampPlaces();
+-  lights.set({ lamp: 1, neon: 1, bulb: places.bulb, pivot: places.pivot }, frameInfo());
++  lights.set({ lamp: lampLevel, neon: neonLevel, bulb: places.bulb, pivot: places.pivot }, frameInfo());
+   camera.fov = fov;
+   camera.aspect = width / Math.max(1, height);
+   if (free) {
+@@ -410,6 +415,8 @@
+   return `body ${files.body}, head ${files.head}, tier ${tier}: ${man.names.size} performances, ${man.head.names.length} face shapes`;
+ })();
+ (window as unknown as { bench: typeof bench }).bench = bench;
++// SCRATCH (look_builder_seven, never pushed): the page's inner things, for a reading.
++(window as unknown as { inner: unknown }).inner = { THREE, scene, lights, renderer, camera, get man() { return man; }, get sampler() { return sampler; }, lamp(v: number, n = 1) { lampLevel = v; neonLevel = n; }, point(cornea: number, roughness: number) { const how = { ...wideShade7(), eyesPoint: cornea > 0 ? { cornea, roughness } : undefined }; if (!how.eyesPoint) delete how.eyesPoint; THREE.ShaderChunk.lights_fragment_begin = wideShadeLines7(STOCK7, how) ?? STOCK7; THREE.ShaderChunk.lights_pars_begin = eyesPointPars7(PARS7, how) ?? PARS7; man?.root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; for (const mat of Array.isArray(m.material) ? m.material : [m.material]) if (/clay_(eye|iris|pupil)/.test(mat.name)) { mat.defines = { ...mat.defines, W_TRY: `${cornea}_${roughness}` }; mat.needsUpdate = true; } }); }, places: lampPlaces, draw };
+ 
+ // ?still=1: the page draws only when it is asked to.
+ if (ask.get("still") !== "1") {

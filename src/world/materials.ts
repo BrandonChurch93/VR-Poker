@@ -326,7 +326,8 @@ export const eyeMaterial = (): THREE.MeshPhysicalMaterial => {
       );
   };
   // The point of light in the eye stays the bulb's while the wide light stands over it (M51; src/world/lights.ts).
-  if ((look.lightGroups.lamp.wide as { eyesFromBulb?: boolean }).eyesFromBulb === true) material.defines = { ...material.defines, W_EYE_FROM_BULB: "" };
+  // The world's own eye keeps its point on its own ball (W_EYE_OWN_POINT): `eyesPoint` is for a built eye under a lid.
+  if ((look.lightGroups.lamp.wide as { eyesFromBulb?: boolean }).eyesFromBulb === true) material.defines = { ...material.defines, W_EYE_FROM_BULB: "", W_EYE_OWN_POINT: "" };
   material.customProgramCacheKey = () => (material.defines?.W_EYE_FROM_BULB === undefined ? "world.eye" : "world.eye.from-bulb");
   return material;
 };
