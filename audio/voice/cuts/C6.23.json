@@ -1,0 +1,219 @@
+{
+ "id": "C6.23",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[shouting, thrilled] Vince laughed! Somebody write it down!",
+ "scene": {
+  "file": "audio/voice/source/peanut.take1.wav",
+  "start": 11.845,
+  "end": 14.565
+ },
+ "seconds": 2.72,
+ "words": {
+  "start": 0.075,
+  "end": 2.723
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.067,
+   "end": 0.075
+  },
+  {
+   "c": "V",
+   "start": 0.075,
+   "end": 0.155
+  },
+  {
+   "c": "i",
+   "start": 0.155,
+   "end": 0.215
+  },
+  {
+   "c": "n",
+   "start": 0.215,
+   "end": 0.275
+  },
+  {
+   "c": "c",
+   "start": 0.275,
+   "end": 0.335
+  },
+  {
+   "c": "e",
+   "start": 0.335,
+   "end": 0.395
+  },
+  {
+   "c": " ",
+   "start": 0.395,
+   "end": 0.555
+  },
+  {
+   "c": "l",
+   "start": 0.555,
+   "end": 0.635
+  },
+  {
+   "c": "a",
+   "start": 0.635,
+   "end": 0.715
+  },
+  {
+   "c": "u",
+   "start": 0.715,
+   "end": 0.768
+  },
+  {
+   "c": "g",
+   "start": 0.768,
+   "end": 0.822
+  },
+  {
+   "c": "h",
+   "start": 0.822,
+   "end": 0.875
+  },
+  {
+   "c": "e",
+   "start": 0.875,
+   "end": 0.955
+  },
+  {
+   "c": "d",
+   "start": 0.955,
+   "end": 1.035
+  },
+  {
+   "c": "!",
+   "start": 1.035,
+   "end": 1.155
+  },
+  {
+   "c": " ",
+   "start": 1.155,
+   "end": 1.275
+  },
+  {
+   "c": "S",
+   "start": 1.275,
+   "end": 1.315
+  },
+  {
+   "c": "o",
+   "start": 1.315,
+   "end": 1.355
+  },
+  {
+   "c": "m",
+   "start": 1.355,
+   "end": 1.395
+  },
+  {
+   "c": "e",
+   "start": 1.395,
+   "end": 1.435
+  },
+  {
+   "c": "b",
+   "start": 1.435,
+   "end": 1.495
+  },
+  {
+   "c": "o",
+   "start": 1.495,
+   "end": 1.555
+  },
+  {
+   "c": "d",
+   "start": 1.555,
+   "end": 1.615
+  },
+  {
+   "c": "y",
+   "start": 1.615,
+   "end": 1.675
+  },
+  {
+   "c": " ",
+   "start": 1.675,
+   "end": 1.755
+  },
+  {
+   "c": "w",
+   "start": 1.755,
+   "end": 1.771
+  },
+  {
+   "c": "r",
+   "start": 1.771,
+   "end": 1.787
+  },
+  {
+   "c": "i",
+   "start": 1.787,
+   "end": 1.803
+  },
+  {
+   "c": "t",
+   "start": 1.803,
+   "end": 1.819
+  },
+  {
+   "c": "e",
+   "start": 1.819,
+   "end": 1.835
+  },
+  {
+   "c": " ",
+   "start": 1.835,
+   "end": 1.915
+  },
+  {
+   "c": "i",
+   "start": 1.915,
+   "end": 1.955
+  },
+  {
+   "c": "t",
+   "start": 1.955,
+   "end": 1.995
+  },
+  {
+   "c": " ",
+   "start": 1.995,
+   "end": 2.355
+  },
+  {
+   "c": "d",
+   "start": 2.355,
+   "end": 2.445
+  },
+  {
+   "c": "o",
+   "start": 2.445,
+   "end": 2.535
+  },
+  {
+   "c": "w",
+   "start": 2.535,
+   "end": 2.625
+  },
+  {
+   "c": "n",
+   "start": 2.625,
+   "end": 2.715
+  },
+  {
+   "c": "!",
+   "start": 2.715,
+   "end": 2.723
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
