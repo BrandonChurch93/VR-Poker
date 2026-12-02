@@ -208,6 +208,25 @@ if F and F.get('actions'):
     w("measure and a build, more than ten minutes (NOT DONE).")
     w(f"{len(fc)} of {len(ps)} performances have such a step" + (': ' + ', '.join(f"`{p['name']}`" for p in fc) + '.' if fc else '.'))
     w('')
+    hh = [p for p in ps if any(p.get('handInHeadPoints', {}).values())]
+    if ps and 'handInHeadPoints' in ps[0]:
+        w("### A hand inside his head, in depth (the hand-over's step 5, built Dec 2, 2026)")
+        w('')
+        w("MEASURED at every step: each point of the clay hands and the ring against the mesh `head` of the head's file (a point is")
+        w("inside when a line from it crosses the skin an odd number of times; two of three lines decide; the depth is its distance")
+        w("to the nearest skin). The head stands as the chest carries it, looking straight ahead: where he looks is aimed live by the")
+        w("game and is not in this measure. The cigar and the eyeballs are not in it. This count is not part of the Counts line above.")
+        tried = a.get('handInHeadTried', {})
+        w(f"The measure tried on two points whose answer is known: {json.dumps(tried)}.")
+        w(f"{len(hh)} of {len(ps)} performances have a step with a hand point deeper than 0.002 m inside his head" + ('.' if not hh else ':'))
+        if hh:
+            w('')
+            w('| Performance | Left hand: deepest (m), most points at one step, steps | Right hand: deepest (m), most points at one step, steps | Of steps |')
+            w('| --- | --- | --- | --- |')
+            for p in hh:
+                cell = lambda k: f"{p['handInHeadM'][k]:.4f}, {p['handInHeadPoints'][k]}, {len(p['handInHeadSteps'][k])}"
+                w(f"| `{p['name']}` | {cell('L')} | {cell('R')} | {p['steps']} |")
+        w('')
     w("### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)")
     w('')
     w("The ruling: a row whose own words ask a hand or a thing at his face keeps it; where the words do not ask it, the hand")

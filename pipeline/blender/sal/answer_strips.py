@@ -1,6 +1,10 @@
 """Sal's answers: one strip of each DIFFERENT move among the rows sal.answer.*, for fresh reviewers. Plain Python with Pillow.
 
   python3 pipeline/blender/sal/answer_strips.py <trial folder> <out folder> [part of an id, default sal.answer]
+                                                 [--ids=<id>,<id>,...] [--first=<number of the first strip, default 1>]
+
+--ids: only these rows (the part after sal.answer. is enough), for a heartbeat that shows the rows that changed.
+It also writes CHECKS.md: the table of checks of every row drawn, a worse number first.
 
 <trial folder> holds record.seated.film.json and stills/actions/ of a run of build_body.py with
   --only=<part of an id> --stills --strips --side --stripSize=448 --samples=12
@@ -15,8 +19,12 @@ import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-TRIAL, OUT = sys.argv[1], sys.argv[2]
-PART = sys.argv[3] if len(sys.argv) > 3 else 'sal.answer'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OPT = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
+TRIAL, OUT = ARGS[0], ARGS[1]
+PART = ARGS[2] if len(ARGS) > 2 else 'sal.answer'
+IDS = [i for i in OPT.get('ids', '').split(',') if i]
+FIRST = int(OPT.get('first', 1))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 BG = (40, 40, 44)
 os.makedirs(OUT, exist_ok=True)
@@ -31,6 +39,8 @@ def font(size):
 
 rec = json.load(open(os.path.join(TRIAL, 'record.seated.film.json')))
 perfs = [p for p in rec['actions']['performances'] if PART in p['id']]
+if IDS:
+    perfs = [p for p in perfs if any(p['id'] == i or p['id'].endswith('.' + i) for i in IDS)]
 hz = rec['actions']['stepHz (config clock.puppetStepHz)']
 st = os.path.join(TRIAL, 'stills', 'actions')
 idx = json.load(open(os.path.join(st, 'index.json')))
@@ -85,7 +95,7 @@ key = ['# The different moves among the rows `%s*`' % PART, '',
        'Each strip shows the first step of the move and then each pose it holds, in order, left to right; under each picture its step and its time.',
        'One step is 1/%s s. `-eye` is from the player\'s eye; `-side` is from Sal\'s right side, level, with no depth. The table disc and the seat box are plain stand-ins.' % hz,
        '', 'The kit\'s words for every row (kit/13-SHOP.md, section 6, word for word):', ''] + ['- "%s"' % w for w in KIT6] + ['']
-for n, (sha, ps) in enumerate(moves.items(), 1):
+for n, (sha, ps) in enumerate(moves.items(), FIRST):
     shots = idx[ps[0]['name']]
     for view in ('eye', 'side'):
         ims = [Image.open(os.path.join(st, s['file'] if view == 'eye' else s['side'])).convert('RGB') for s in shots]
@@ -107,4 +117,33 @@ for n, (sha, ps) in enumerate(moves.items(), 1):
         key.append('- `%s`: %s' % (p['id'], words(p['id'])))
     key.append('')
 open(os.path.join(OUT, 'KEY.md'), 'w').write('\n'.join(key))
+
+
+def numbers(p):
+    """the checks of one row, as the record holds them; the first number is the count of those that are not 0"""
+    c = [('points through a layer', p['layerPointsThrough'] + p.get('throughPoints', 0)),
+         ('worst gap of a layer, m', p['layersWorstM']),
+         ('deepest in the table, m', p['tableWorstM']),
+         ('reach short, m', p['reachShortM']),
+         ('wrist moved by the trunk rule, m', p['wristMovedByTrunkRuleM']),
+         ('hand points in the trunk', p['inTrunkPoints']['hand']),
+         ('lower-sleeve points in the trunk', p['inTrunkPoints']['lowerSleeve']),
+         ('hand or sleeve points in a thigh', sum(v for k, v in p['inThighPoints'].items())),
+         ('face steps, left hand', len(p['handBeforeFaceSteps']['L'])),
+         ('face steps, right hand', len(p['handBeforeFaceSteps']['R']))]
+    if 'handInHeadPoints' in p:
+        c.append(('hand points inside his head', sum(p['handInHeadPoints'].values())))
+    return c, p['inTrunkM'].get('upperSleeve', 0.0)
+
+
+rows = sorted(((sum(1 for _, v in numbers(p)[0] if v), p) for p in perfs), key=lambda t: (-t[0], -numbers(t[1])[1]))
+head = [k for k, _ in numbers(perfs[0])[0]]
+chk = ['# The checks of every row drawn, MEASURED by the build (a worse number first)', '',
+       'Every number but the last column must be 0 (the face steps too, unless the row\'s own words ask a hand at his face).',
+       'The last column is not a count of the Counts line: the upper sleeve is set into the trunk by the build (at rest %.4f m), and the number is how much deeper than at rest its deepest point stands, over all steps (the lead, B143: it stays as it is).' % rec['actions'].get('armsInTrunkAtRest (deepest, metres: what the build itself sets into the trunk before any action)', {}).get('upperSleeve', 0.0), '',
+       '| row | steps | not 0 | ' + ' | '.join(head) + ' | upper sleeve deeper in the trunk than at rest, m |', '|' + ' --- |' * (len(head) + 4)]
+for bad, p in rows:
+    c, up = numbers(p)
+    chk.append('| `%s` | %d | %d | ' % (p['id'], p['steps'], bad) + ' | '.join(str(v) for _, v in c) + ' | %.4f |' % up)
+open(os.path.join(OUT, 'CHECKS.md'), 'w').write('\n'.join(chk) + '\n')
 print('moves', len(moves), 'rows', len(perfs), 'written', OUT)

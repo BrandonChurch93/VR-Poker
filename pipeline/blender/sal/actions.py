@@ -805,6 +805,63 @@ def _measure_face(v, ev):
     return out
 
 
+def _head_setup(G):
+    """For the check 'does a hand stand inside his head' (the hand-over's step 5, built Dec 2, 2026). The mesh `head` of the
+    head builder's file, in the body's frame at rest. The head goes with the chest, as _on_head places it: the neck and
+    the head carry no key in any action (where he looks is aimed live), so this is his head looking straight ahead."""
+    S['headIn'] = None
+    head = [o for o in G['HEAD_OBJS'] if o.name.split('.')[0] == 'head']
+    if not head or S.get('face') is None:
+        return
+    root = G['HEAD_ROOTS'][0].matrix_world.translation
+    eye = Vector(G['EYE'])
+    co = [eye + (head[0].matrix_world @ v.co - root) for v in head[0].data.vertices]
+    a = np.array(co)
+    S['headIn'] = {'bvh': BVHTree.FromPolygons(co, [tuple(f.vertices) for f in head[0].data.polygons]), 'lo': a.min(0), 'hi': a.max(0)}
+    # the measure tried on two points whose answer is known: one in the middle of the skull, one over the top of the head
+    mid = Vector(((a[:, 0].min() + a[:, 0].max()) / 2, a[:, 1].min() + 0.6 * (a[:, 1].max() - a[:, 1].min()), a[:, 2].min() + 0.7 * (a[:, 2].max() - a[:, 2].min())))
+    S['headIn']['tried'] = {'aPointInTheSkullIsInside': bool(_in_head(S['headIn']['bvh'], mid)),
+                            'aPointOverTheHeadIsOutside': not _in_head(S['headIn']['bvh'], Vector((0.0, mid.y, a[:, 2].max() + 0.05)))}
+    if not all(S['headIn']['tried'].values()):
+        raise SystemExit(f"STOP: the measure of a hand inside his head fails on a point whose answer is known: {S['headIn']['tried']}")
+
+
+def _in_head(bvh, p):
+    """Is the point inside the head's mesh: a line from the point crosses the skin an odd number of times. The mesh is open
+    at the neck, below, so the lines go up and to the sides; two of three decide."""
+    votes = 0
+    for d in (Vector((0.0, 0.0, 1.0)), Vector((0.31, 0.17, 0.93)).normalized(), Vector((-0.23, -0.29, 0.93)).normalized()):
+        n, o = 0, Vector(p)
+        for _ in range(40):
+            hit = bvh.ray_cast(o, d)
+            if hit[0] is None:
+                break
+            n += 1
+            o = hit[0] + d * 1e-5
+        votes += n % 2
+    return votes >= 2
+
+
+def _measure_head(v, ev):
+    """For each hand: how deep its deepest point stands inside the mesh of his head (0 when none is inside), in metres, and
+    how many of its points stand deeper than 0.002 m."""
+    H = S.get('headIn')
+    out = {'L': [0.0, 0], 'R': [0.0, 0]}
+    if not H:
+        return out
+    _, M = _spine(math.radians(v[0]), math.radians(v[1]), math.radians(v[2]), v[HIPS])
+    T = np.array((M['chest'] @ S['rest']['chest'].inverted()).inverted())           # from this step back to the head at rest
+    for name, sides in S['face']['pick'].items():
+        for sd, i in sides.items():
+            q = ev[name][0][i] @ T[:3, :3].T + T[:3, 3]
+            for pt in q[np.all((q > H['lo']) & (q < H['hi']), axis=1)]:
+                if _in_head(H['bvh'], pt):
+                    d = float(H['bvh'].find_nearest(Vector(pt))[3])
+                    out[sd][0] = max(out[sd][0], d)
+                    out[sd][1] += int(d > 0.002)
+    return out
+
+
 def run(G):
     A = json.load(open(G['OPT']['actions'] if os.path.isabs(G['OPT']['actions']) else os.path.join(G['ROOT'], G['OPT']['actions'])))
     S.update(A=A, vec={}, G=G)
@@ -826,6 +883,7 @@ def run(G):
     _solid_setup(G)
     _arm_rings_setup(G)
     _face_setup(G)
+    _head_setup(G)
     arm = G['ARMO']
     if G['OPT'].get('poses'):
         # a tool for the one who writes poses:  --poses  prints the checks of every pose on its own, held
@@ -867,6 +925,9 @@ def run(G):
         rec['handOverChinLineM'] = {'L': 0.0, 'R': 0.0}          # the highest point of each hand over his chin's line from the player's eye
         rec['handBeforeFaceM'] = {'L': 0.0, 'R': 0.0}            # the same for the points within his head's width
         rec['handBeforeFaceSteps'] = {'L': [], 'R': []}          # the steps at which a point of the hand stands before his face
+        rec['handInHeadM'] = {'L': 0.0, 'R': 0.0}                # the deepest point of each hand inside the mesh of his head
+        rec['handInHeadPoints'] = {'L': 0, 'R': 0}               # the most points of the hand deeper than 0.002 m in it at one step
+        rec['handInHeadSteps'] = {'L': [], 'R': []}              # the steps at which a point of the hand stands deeper than that
         deep_up = 0.0
         for istep, (v, held) in enumerate(steps):
             key = v.tobytes()
@@ -880,6 +941,7 @@ def run(G):
                 m = _measure(G, ev)
                 m['solid'] = _measure_solid(G, ev)
                 m['face'] = _measure_face(v, ev)
+                m['head'] = _measure_head(v, ev)
                 cachew[key] = dict(S['where'])
                 cache[key] = (Q, info, m)
             Q, info, m = cache[key]
@@ -927,6 +989,11 @@ def run(G):
                 rec['handBeforeFaceM'][sd] = round(max(rec['handBeforeFaceM'][sd], fc), 4)
                 if fc > 0.002:
                     rec['handBeforeFaceSteps'][sd].append(istep)
+            for sd, (dh, nh) in m['head'].items():
+                rec['handInHeadM'][sd] = round(max(rec['handInHeadM'][sd], dh), 4)
+                rec['handInHeadPoints'][sd] = max(rec['handInHeadPoints'][sd], nh)
+                if nh:
+                    rec['handInHeadSteps'][sd].append(istep)
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
             if max(info['moved']) > 0:                             # which steps, how far, and whether a pose is held there
@@ -1015,6 +1082,7 @@ def run(G):
         'ashtrayGapM (hold point of the right hand to the ashtray place, on the plan, at his furthest reach)': round(ash_gap, 3),
         'cigarPlace': S['cigarFrom'],
         'stepsSolved': len(cache),
+        'handInHeadTried': (S.get('headIn') or {}).get('tried', {}),
     }
     G['REC']['actions'] = S['record']
 
