@@ -5,7 +5,6 @@
 // appears, money past the line goes to the middle or comes back at once). It stands behind the
 // TablePort of src/hands/port.ts, which is all the hands read of the table.
 // Every number in FAKE_LAYOUT is a stand-in for the table's own layout data.
-import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { HandSide, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
@@ -52,7 +51,6 @@ export interface FakeTable {
 }
 
 export const fakeTable = (c: ShowcaseConfig): FakeTable => {
-  standIn("table.fake-things");
   const L = fakeLayout(c);
   const unitsOfRoll = c.game.rollValue / c.game.stackValue;
   const past = (p: Vec3) => Math.hypot(p[0], p[2]) <= L.tableRadius && (Math.hypot(p[0], p[2]) < L.lineRadius || p[2] < 0);
@@ -179,6 +177,7 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
       cards: port.playerCards(world).filter((card) => card.onFelt && card.pastLine && card.atRest && card.heldBy === null),
       keys: world.things.list.some((t) => t.kind === "keys" && t.where === "table" && t.heldBy === null && t.asleep && past(t.p)),
     }),
+    playerMoney: (world) => world.things.list.filter((t) => isMoney(t) && t.where === "table" && t.heldBy === null && t.asleep).map((t) => ({ id: t.id, units: unitsOf(t), pastLine: past(t.p), p: t.p })),
     playerCards: (world): PlayerCard[] =>
       world.things.list
         .filter((t) => t.kind === "card" && t.owner === "You")

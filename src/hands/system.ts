@@ -7,7 +7,7 @@
 import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { gripFor, type Grip } from "./grips";
+import { closeLimits, gripFor, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -149,34 +149,13 @@ export const handsSystem = (port: TablePort): System => {
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), hit.q) };
           m.thingInHand = copyPose(m.thingFrom);
-          standIn("hands.clay-hands");
         }
       }
     }
 
-    // ---- the clay hand: solid, and catching up ----
-    const shown = shownCurls(input.pinch, input.curl);
-    const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, input.pinch, input.curl);
-    const offsets: { d: Vec3; r: number }[] = [
-      { d: [0, 0, 0], r: HAND.wristRadius },
-      ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
-      ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
-    ];
-    let heldShape: ThingShape | null = null;
-    if (st.holds !== null) {
-      heldShape = port.shape(world, st.holds);
-      if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
-    }
-    // toward the real hand, no faster than the catch-up speed once it has been held back
-    const gap = sub(m.real.p, st.wrist.p);
-    const most = T.catchUpMetresPerSecond / hz;
-    const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, port.solids(world));
-    st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
-    m.lag = tidy(dist(kept.p, m.real.p));
-    m.blocked = kept.moved;
-
     // ---- the fingers, and the thing in the grip ----
+    const shown = shownCurls(input.pinch, input.curl);
+    const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
     if (st.holds !== null && heldShape && m.thingInHand) {
       const grip = gripOf(side, heldShape);
       const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
@@ -190,16 +169,37 @@ export const handsSystem = (port: TablePort): System => {
         m.stageSince = tick + 1;
       }
       const k = smooth(st.gripBlend);
-      st.curl = shown.map((c, i) => tidy(lerp(c, grip.curl[i], k))) as FiveFingers;
-      st.pinch = tidy(lerp(input.pinch, grip.pinch, k));
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
       m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : from.q) };
-      m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
+      // the fingers go from where the real ones are into the grip, and never further than the thing's skin
+      const limit = st.gripBlend < 1 ? closeLimits(side, m.thingInHand.p, heldShape) : grip.curl;
+      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      st.pinch = tidy(lerp(Math.min(input.pinch, grip.pinch), grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
       st.pinch = tidy(input.pinch);
     }
+    // ---- the clay hand: solid, and catching up ----
+    const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, st.pinch, st.curl);
+    const offsets: { d: Vec3; r: number }[] = [
+      { d: [0, 0, 0], r: HAND.wristRadius },
+      ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
+      ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
+    ];
+    if (st.holds !== null) {
+      if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    }
+    // toward the real hand, no faster than the catch-up speed once it has been held back
+    const gap = sub(m.real.p, st.wrist.p);
+    const most = T.catchUpMetresPerSecond / hz;
+    const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, port.solids(world));
+    st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
+    m.lag = tidy(dist(kept.p, m.real.p));
+    m.blocked = kept.moved;
+    if (st.holds !== null && m.thingInHand) m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
+
     m.wasClosed = closed;
 
     // ---- a knock: the real, empty hand meets the felt on the player's side ----
@@ -257,12 +257,14 @@ export const handsSystem = (port: TablePort): System => {
     name: "hands",
     slot: "hands",
     init(world) {
+      standIn("hands.left-hand");
+      standIn("hands.right-hand");
       world.hands.more = emptyHandsMore(world.hands.left.wrist, world.hands.right.wrist);
     },
     step(world, inputs: Inputs, tick, ctx) {
       const more = moreOf(world);
       more.knocks = [];
-      world.hands.presses = [...inputs.presses];
+      world.hands.presses = inputs.presses.filter((name) => !name.startsWith("move:"));
       world.hands.head = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
       for (const side of HAND_SIDES) stepHand(world, side, inputs.hands[side], tick, ctx);
       stepWatch(world, tick, ctx);

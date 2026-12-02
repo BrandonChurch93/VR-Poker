@@ -7,6 +7,7 @@
 // saw his cards".
 import type { PlayerInput } from "../game/game";
 type ManName = "Donnie" | "Vince" | "Sal";
+import { standIn } from "../core/parts";
 import type { Ctx, System, World } from "../core/world";
 import { dot, norm, sub } from "./math";
 import type { TablePort } from "./port";
@@ -21,17 +22,29 @@ export const movesSystem = (port: TablePort): System => ({
   name: "moves",
   slot: "moves",
   init(world) {
+    standIn("hands.move-reading");
     moreOf(world).reader = emptyReader();
     world.hands.reading = [];
     world.hands.moves = [];
   },
-  step(world: World, _inputs, tick, ctx) {
+  step(world: World, inputs, tick, ctx) {
     const more = moreOf(world);
     const r = more.reader;
     const out: PlayerInput[] = [];
     const reading: World["hands"]["reading"] = [];
     const commitTicks = ticksOf(ctx.config.game.commitSeconds, ctx);
     const stage = world.game.view?.stage ?? "none";
+
+    // For tests and scripts only (src/core/CONTRACT.md, section B): a press "move:<json of a PlayerInput>" is handed on as it is.
+    for (const press of inputs.presses) {
+      if (!press.startsWith("move:")) continue;
+      try {
+        const move = JSON.parse(press.slice(5)) as PlayerInput;
+        if (typeof move === "object" && move !== null && typeof move.do === "string") out.push(move);
+      } catch {
+        // a press that is not a move is no move
+      }
+    }
 
     // A knock commits on the strike.
     if (more.knocks.length > 0) out.push({ do: "knock" });

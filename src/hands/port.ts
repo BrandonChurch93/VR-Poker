@@ -63,6 +63,8 @@ export interface TablePort {
   /** Everything a hand can grab, for a mouse that aims at what it points to. */
   all(world: Readonly<World>): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;
+  /** The player's money that lies at rest on the table, on his side or past the line: for a script that picks what to push. */
+  playerMoney(world: Readonly<World>): { id: string; units: number; pastLine: boolean; p: Vec3 }[];
   /** All of the player's cards, wherever they are. */
   playerCards(world: Readonly<World>): PlayerCard[];
   /** True while one of the player's money things or cards is in a hand or still moving. */

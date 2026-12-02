@@ -50,13 +50,24 @@ const closeOnto = (chainTip: (curl: number) => Vec3, from: number, to: number, c
   return to;
 };
 
+/** The stand-in body the fingers close on: a plate for a flat thing, a ball for anything else. */
+export const gripBody = (shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">) =>
+  shape.flat ? { radius: shape.radius, halfHeight: shape.halfHeight, flat: true } : { radius: Math.min(shape.radius, 0.04), halfHeight: shape.halfHeight, flat: false };
+/** How far each finger (thumb first) can close before it touches the thing where it is in the hand now. */
+export const closeLimits = (side: HandSide, centreLocal: Vec3, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">): FiveFingers => {
+  const body = gripBody(shape);
+  const out = [closeOnto((c) => thumbChain(side, c)[3], 0, 1, centreLocal, body)];
+  for (let f = 1; f <= 4; f++) out.push(closeOnto((c) => fingerChain(side, f, c)[3], 0, 1, centreLocal, body));
+  return out as FiveFingers;
+};
+
 /** The generic grip of a thing for one hand. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
   standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
   if (name === "pinch") {
     const centre = pinchPointLocal(side);
-    const body = { radius: shape.flat ? shape.radius : Math.min(shape.radius, 0.022), halfHeight: shape.halfHeight, flat: shape.flat };
+    const body = gripBody(shape);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
     const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
@@ -73,9 +84,9 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
       thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
     };
   }
-  const r = Math.min(shape.radius, 0.04);
+  const body = gripBody(shape);
+  const r = body.radius;
   const centre = add(palmPointLocal(side), [0, -r * 0.55, -0.012]);
-  const body = { radius: r, halfHeight: shape.halfHeight, flat: false };
   const curls: number[] = [closeOnto((c) => thumbChain(side, c)[3], 0, 1, centre, body)];
   for (let f = 1; f <= 4; f++) curls.push(closeOnto((c) => fingerChain(side, f, c)[3], 0, 1, centre, body));
   const tip = thumbChain(side, curls[0])[3];
