@@ -20,6 +20,305 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "F",
+   "start": 0.12,
+   "end": 0.201
+  },
+  {
+   "c": "i",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "r",
+   "start": 0.221,
+   "end": 0.321
+  },
+  {
+   "c": "s",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": "t",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.482
+  },
+  {
+   "c": "r",
+   "start": 0.482,
+   "end": 0.582
+  },
+  {
+   "c": "a",
+   "start": 0.582,
+   "end": 0.662
+  },
+  {
+   "c": "c",
+   "start": 0.662,
+   "end": 0.702
+  },
+  {
+   "c": "e",
+   "start": 0.702,
+   "end": 0.722
+  },
+  {
+   "c": ",",
+   "start": 0.722,
+   "end": 0.722
+  },
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 0.983
+  },
+  {
+   "c": "h",
+   "start": 0.983,
+   "end": 1.044
+  },
+  {
+   "c": "e",
+   "start": 1.044,
+   "end": 1.104
+  },
+  {
+   "c": "'",
+   "start": 1.104,
+   "end": 1.124
+  },
+  {
+   "c": "s",
+   "start": 1.124,
+   "end": 1.164
+  },
+  {
+   "c": " ",
+   "start": 1.164,
+   "end": 1.264
+  },
+  {
+   "c": "o",
+   "start": 1.264,
+   "end": 1.284
+  },
+  {
+   "c": "u",
+   "start": 1.284,
+   "end": 1.345
+  },
+  {
+   "c": "t",
+   "start": 1.345,
+   "end": 1.365
+  },
+  {
+   "c": " ",
+   "start": 1.365,
+   "end": 1.425
+  },
+  {
+   "c": "i",
+   "start": 1.425,
+   "end": 1.445
+  },
+  {
+   "c": "n",
+   "start": 1.445,
+   "end": 1.465
+  },
+  {
+   "c": " ",
+   "start": 1.465,
+   "end": 1.585
+  },
+  {
+   "c": "f",
+   "start": 1.585,
+   "end": 1.626
+  },
+  {
+   "c": "r",
+   "start": 1.626,
+   "end": 1.706
+  },
+  {
+   "c": "o",
+   "start": 1.706,
+   "end": 1.726
+  },
+  {
+   "c": "n",
+   "start": 1.726,
+   "end": 1.786
+  },
+  {
+   "c": "t",
+   "start": 1.786,
+   "end": 1.826
+  },
+  {
+   "c": ",",
+   "start": 1.826,
+   "end": 1.826
+  },
+  {
+   "c": " ",
+   "start": 1.826,
+   "end": 2.067
+  },
+  {
+   "c": "t",
+   "start": 2.067,
+   "end": 2.187
+  },
+  {
+   "c": "e",
+   "start": 2.187,
+   "end": 2.228
+  },
+  {
+   "c": "n",
+   "start": 2.228,
+   "end": 2.268
+  },
+  {
+   "c": " ",
+   "start": 2.268,
+   "end": 2.388
+  },
+  {
+   "c": "l",
+   "start": 2.388,
+   "end": 2.488
+  },
+  {
+   "c": "e",
+   "start": 2.488,
+   "end": 2.529
+  },
+  {
+   "c": "n",
+   "start": 2.529,
+   "end": 2.569
+  },
+  {
+   "c": "g",
+   "start": 2.569,
+   "end": 2.609
+  },
+  {
+   "c": "t",
+   "start": 2.609,
+   "end": 2.629
+  },
+  {
+   "c": "h",
+   "start": 2.629,
+   "end": 2.669
+  },
+  {
+   "c": "s",
+   "start": 2.669,
+   "end": 2.689
+  },
+  {
+   "c": ".",
+   "start": 2.689,
+   "end": 2.689
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "First",
+   "start": 0.12,
+   "end": 0.381
+  },
+  {
+   "w": "race,",
+   "start": 0.482,
+   "end": 0.722
+  },
+  {
+   "w": "he's",
+   "start": 0.983,
+   "end": 1.164
+  },
+  {
+   "w": "out",
+   "start": 1.264,
+   "end": 1.365
+  },
+  {
+   "w": "in",
+   "start": 1.425,
+   "end": 1.465
+  },
+  {
+   "w": "front,",
+   "start": 1.585,
+   "end": 1.826
+  },
+  {
+   "w": "ten",
+   "start": 2.067,
+   "end": 2.268
+  },
+  {
+   "w": "lengths.",
+   "start": 2.388,
+   "end": 2.689
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a5abda5196e5fddf",
+  "sound": {
+   "from": 0.03,
+   "to": 2.81
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "he's",
+    "by": 0.342,
+    "timing": 0.641,
+    "tool": 0.983
+   },
+   "end": {
+    "w": "out",
+    "by": 0.324,
+    "timing": 1.041,
+    "tool": 1.365
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "First"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.165,
    "end": -0.159
   },
@@ -238,7 +537,5 @@
    "start": 2.588,
    "end": 2.774
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

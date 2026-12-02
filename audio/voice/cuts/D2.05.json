@@ -20,6 +20,475 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "L",
+   "start": 0.06,
+   "end": 0.121
+  },
+  {
+   "c": "i",
+   "start": 0.121,
+   "end": 0.161
+  },
+  {
+   "c": "k",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.261
+  },
+  {
+   "c": "i",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": "f",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": " ",
+   "start": 0.301,
+   "end": 0.362
+  },
+  {
+   "c": "s",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "h",
+   "start": 0.382,
+   "end": 0.422
+  },
+  {
+   "c": "e",
+   "start": 0.422,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 0.583
+  },
+  {
+   "c": "p",
+   "start": 0.583,
+   "end": 0.643
+  },
+  {
+   "c": "o",
+   "start": 0.643,
+   "end": 0.663
+  },
+  {
+   "c": "i",
+   "start": 0.663,
+   "end": 0.703
+  },
+  {
+   "c": "n",
+   "start": 0.703,
+   "end": 0.743
+  },
+  {
+   "c": "t",
+   "start": 0.743,
+   "end": 0.804
+  },
+  {
+   "c": "e",
+   "start": 0.804,
+   "end": 0.824
+  },
+  {
+   "c": "d",
+   "start": 0.824,
+   "end": 0.864
+  },
+  {
+   "c": " ",
+   "start": 0.864,
+   "end": 0.904
+  },
+  {
+   "c": "a",
+   "start": 0.904,
+   "end": 0.924
+  },
+  {
+   "c": "t",
+   "start": 0.924,
+   "end": 0.964
+  },
+  {
+   "c": " ",
+   "start": 0.964,
+   "end": 1.004
+  },
+  {
+   "c": "t",
+   "start": 1.004,
+   "end": 1.024
+  },
+  {
+   "c": "h",
+   "start": 1.024,
+   "end": 1.065
+  },
+  {
+   "c": "e",
+   "start": 1.065,
+   "end": 1.085
+  },
+  {
+   "c": " ",
+   "start": 1.085,
+   "end": 1.165
+  },
+  {
+   "c": "c",
+   "start": 1.165,
+   "end": 1.326
+  },
+  {
+   "c": "o",
+   "start": 1.326,
+   "end": 1.366
+  },
+  {
+   "c": "a",
+   "start": 1.366,
+   "end": 1.426
+  },
+  {
+   "c": "s",
+   "start": 1.426,
+   "end": 1.486
+  },
+  {
+   "c": "t",
+   "start": 1.486,
+   "end": 1.507
+  },
+  {
+   "c": ",",
+   "start": 1.507,
+   "end": 1.507
+  },
+  {
+   "c": " ",
+   "start": 1.507,
+   "end": 1.808
+  },
+  {
+   "c": "t",
+   "start": 1.808,
+   "end": 1.828
+  },
+  {
+   "c": "h",
+   "start": 1.828,
+   "end": 1.868
+  },
+  {
+   "c": "a",
+   "start": 1.868,
+   "end": 1.908
+  },
+  {
+   "c": "t",
+   "start": 1.908,
+   "end": 1.949
+  },
+  {
+   "c": " ",
+   "start": 1.949,
+   "end": 2.009
+  },
+  {
+   "c": "m",
+   "start": 2.009,
+   "end": 2.049
+  },
+  {
+   "c": "e",
+   "start": 2.049,
+   "end": 2.069
+  },
+  {
+   "c": "a",
+   "start": 2.069,
+   "end": 2.109
+  },
+  {
+   "c": "n",
+   "start": 2.109,
+   "end": 2.149
+  },
+  {
+   "c": "t",
+   "start": 2.149,
+   "end": 2.169
+  },
+  {
+   "c": " ",
+   "start": 2.169,
+   "end": 2.23
+  },
+  {
+   "c": "s",
+   "start": 2.23,
+   "end": 2.25
+  },
+  {
+   "c": "h",
+   "start": 2.25,
+   "end": 2.29
+  },
+  {
+   "c": "e",
+   "start": 2.29,
+   "end": 2.31
+  },
+  {
+   "c": " ",
+   "start": 2.31,
+   "end": 2.37
+  },
+  {
+   "c": "w",
+   "start": 2.37,
+   "end": 2.39
+  },
+  {
+   "c": "a",
+   "start": 2.39,
+   "end": 2.411
+  },
+  {
+   "c": "s",
+   "start": 2.411,
+   "end": 2.451
+  },
+  {
+   "c": " ",
+   "start": 2.451,
+   "end": 2.531
+  },
+  {
+   "c": "t",
+   "start": 2.531,
+   "end": 2.551
+  },
+  {
+   "c": "h",
+   "start": 2.551,
+   "end": 2.591
+  },
+  {
+   "c": "i",
+   "start": 2.591,
+   "end": 2.631
+  },
+  {
+   "c": "n",
+   "start": 2.631,
+   "end": 2.672
+  },
+  {
+   "c": "k",
+   "start": 2.672,
+   "end": 2.752
+  },
+  {
+   "c": "i",
+   "start": 2.752,
+   "end": 2.772
+  },
+  {
+   "c": "n",
+   "start": 2.772,
+   "end": 2.792
+  },
+  {
+   "c": "g",
+   "start": 2.792,
+   "end": 2.832
+  },
+  {
+   "c": " ",
+   "start": 2.832,
+   "end": 2.893
+  },
+  {
+   "c": "a",
+   "start": 2.893,
+   "end": 2.953
+  },
+  {
+   "c": "b",
+   "start": 2.953,
+   "end": 3.013
+  },
+  {
+   "c": "o",
+   "start": 3.013,
+   "end": 3.033
+  },
+  {
+   "c": "u",
+   "start": 3.033,
+   "end": 3.094
+  },
+  {
+   "c": "t",
+   "start": 3.094,
+   "end": 3.114
+  },
+  {
+   "c": " ",
+   "start": 3.114,
+   "end": 3.154
+  },
+  {
+   "c": "m",
+   "start": 3.154,
+   "end": 3.214
+  },
+  {
+   "c": "e",
+   "start": 3.214,
+   "end": 3.234
+  },
+  {
+   "c": ".",
+   "start": 3.234,
+   "end": 3.234
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Like",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "w": "if",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "w": "she",
+   "start": 0.362,
+   "end": 0.442
+  },
+  {
+   "w": "pointed",
+   "start": 0.583,
+   "end": 0.864
+  },
+  {
+   "w": "at",
+   "start": 0.904,
+   "end": 0.964
+  },
+  {
+   "w": "the",
+   "start": 1.004,
+   "end": 1.085
+  },
+  {
+   "w": "coast,",
+   "start": 1.165,
+   "end": 1.507
+  },
+  {
+   "w": "that",
+   "start": 1.808,
+   "end": 1.949
+  },
+  {
+   "w": "meant",
+   "start": 2.009,
+   "end": 2.169
+  },
+  {
+   "w": "she",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "w": "was",
+   "start": 2.37,
+   "end": 2.451
+  },
+  {
+   "w": "thinking",
+   "start": 2.531,
+   "end": 2.832
+  },
+  {
+   "w": "about",
+   "start": 2.893,
+   "end": 3.114
+  },
+  {
+   "w": "me.",
+   "start": 3.154,
+   "end": 3.234
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0ed153953b39e1d6",
+  "sound": {
+   "from": 0.03,
+   "to": 3.34
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "about",
+    "by": 0.273,
+    "timing": 2.62,
+    "tool": 2.893
+   },
+   "end": {
+    "w": "thinking",
+    "by": 0.292,
+    "timing": 2.54,
+    "tool": 2.832
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Like"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.04,
    "end": -0.03
   },
@@ -378,7 +847,5 @@
    "start": 3.34,
    "end": 3.345
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

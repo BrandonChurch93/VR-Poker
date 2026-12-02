@@ -20,40 +20,80 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.413,
-   "end": 0.467
+   "start": 0.164,
+   "end": 0.164
   },
   {
    "c": "S",
-   "start": 0.467,
-   "end": 0.484
+   "start": 0.164,
+   "end": 0.307
   },
   {
    "c": "i",
-   "start": 0.484,
-   "end": 0.502
+   "start": 0.307,
+   "end": 0.348
   },
   {
    "c": "x",
-   "start": 0.502,
-   "end": 0.52
+   "start": 0.348,
+   "end": 0.512
   },
   {
    "c": "t",
-   "start": 0.52,
-   "end": 0.76
+   "start": 0.512,
+   "end": 0.635
   },
   {
    "c": "y",
-   "start": 0.76,
-   "end": 1
+   "start": 0.635,
+   "end": 0.656
   },
   {
    "c": ".",
-   "start": 1,
-   "end": 1.014
+   "start": 0.656,
+   "end": 0.656
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sixty.",
+   "start": 0.164,
+   "end": 0.656
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0469680df120a24d",
+  "sound": {
+   "from": 0.03,
+   "to": 0.76
+  },
+  "firstWordAfterSound": 0.134,
+  "movedBy": {
+   "start": {
+    "w": "Sixty.",
+    "by": 0.303,
+    "timing": 0.467,
+    "tool": 0.164
+   },
+   "end": {
+    "w": "Sixty.",
+    "by": 0.344,
+    "timing": 1,
+    "tool": 0.656
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Sixty."
+  ]
+ }
 }
