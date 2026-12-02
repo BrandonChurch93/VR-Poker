@@ -1,6 +1,6 @@
 # The loudness after the band (M39)
 
-Written by `npm run sound -- ship` (Dec 2, 2026, 10:28:16 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
+Written by `npm run sound -- ship` (Dec 2, 2026, 10:28:36 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
 
 - The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness after that band." Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.
 - Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number), run by the mixer's own `lufsAfterBand`, which this command calls. The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.
@@ -22,6 +22,8 @@ Written by `npm run sound -- ship` (Dec 2, 2026, 10:28:16 AM MT). No call was ma
 | `tape.buttons.4` | mp3 | `public/audio/mp3/sfx/tape.buttons.4.mp3` | 90 to 9000 | -27.07 | -26.78 | 0.28 |
 | `tape.load` | opus | `public/audio/opus/sfx/tape.load.ogg` | 90 to 9000 | -26.66 | -26.29 | 0.37 |
 | `tape.load` | mp3 | `public/audio/mp3/sfx/tape.load.mp3` | 90 to 9000 | -26.91 | -26.53 | 0.38 |
+| `tape.hiss` | opus | `public/audio/opus/sfx/tape.hiss.ogg` | 90 to 9000 | -37.64 | -37.71 | -0.07 |
+| `tape.hiss` | mp3 | `public/audio/mp3/sfx/tape.hiss.mp3` | 90 to 9000 | -37.23 | -37.21 | 0.01 |
 | `radio.last_kiss_goodnight` | opus | `public/audio/opus/music/radio.last_kiss_goodnight.ogg` | 300 to 3400 | -22.07 | -24.71 | -2.64 |
 | `radio.last_kiss_goodnight` | mp3 | `public/audio/mp3/music/radio.last_kiss_goodnight.mp3` | 300 to 3400 | -22.34 | -24.98 | -2.64 |
 | `radio.in_your_arms` | opus | `public/audio/opus/music/radio.in_your_arms.ogg` | 300 to 3400 | -21.64 | -20.43 | 1.2 |
@@ -45,4 +47,6 @@ The offline mix plays `tape.buttons.4` from its source cut, not from a shipped f
 
 The offline mix plays `tape.load` from its source cut, not from a shipped file (STATED by the tools' owner, Dec 2, 2026, 6:50 AM MT). The same measure read on that cut, `audio/sfx/cuts/tape.load.piece1.wav`: -26.71 LUFS before the band, -26.35 after (the band changes it by 0.37 dB). MEASURED. Against the first set's shipped file that is -0.06 dB apart after the band. The list carries the shipped file's number.
 
-Rows through a band: 11. With `lufsAfterBand` on every set's file: 11.
+The offline mix plays `tape.hiss` from its source cut, not from a shipped file (STATED by the tools' owner, Dec 2, 2026, 6:50 AM MT). The same measure read on that cut, `audio/sfx/cuts/tape.hiss.piece1.wav`: -35.04 LUFS before the band, -35.49 after (the band changes it by -0.45 dB). MEASURED. Against the first set's shipped file that is 2.22 dB apart after the band. The list carries the shipped file's number.
+
+Rows through a band: 12. With `lufsAfterBand` on every set's file: 12.

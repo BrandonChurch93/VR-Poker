@@ -3278,6 +3278,25 @@
     }
    ]
   },
+  "tape.hiss": {
+   "kind": "loop",
+   "pieces": [
+    {
+     "file": "sfx/tape.hiss",
+     "seconds": 11,
+     "loop": {
+      "start": 0.5,
+      "end": 10.5
+     },
+     "lufsAfterBand": -37.71,
+     "peakDb": -0.6,
+     "index": 0,
+     "id": "tape.hiss",
+     "take": 1,
+     "source": "audio/sfx/cuts/tape.hiss.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -26627,6 +26646,128 @@
      ],
      "lufsBeforeBand": -26.71,
      "bandChangesDb": 0.37
+    }
+   },
+   {
+    "id": "tape.hiss",
+    "row": "tape.hiss",
+    "kind": "loop",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/tape.hiss.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "tape.hiss.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 10
+    },
+    "seconds": 10,
+    "loop": {
+     "seconds": 10,
+     "source": {
+      "pass": true,
+      "lines": [
+       "PASS: the loop's join: the step from the last sample to the first is 0.00050; the largest step between neighbours within 0.05 s of the join is 0.00404 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -49.8 dB and the last -50.1 dB (0.37 dB apart; allowed 1 dB)"
+      ]
+     },
+     "sets": {
+      "opus": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 10.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 528000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00046; the largest step between neighbours within 0.05 s of the join is 0.00448 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -49.7 dB and the last -50.1 dB (0.38 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      },
+      "mp3": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 10.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 528000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00039; the largest step between neighbours within 0.05 s of the join is 0.00400 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -50.0 dB and the last -50.4 dB (0.37 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/tape.hiss.ogg",
+      "bytes": 154904,
+      "sha256": "dc6258f055a1b6d2",
+      "seconds": 11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufsAfterBand": -37.71,
+      "bandHz": [
+       90,
+       9000
+      ],
+      "lufsBeforeBand": -37.64,
+      "bandChangesDb": -0.07
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/tape.hiss.mp3",
+      "bytes": 265556,
+      "sha256": "8310eb2cc9ff6a54",
+      "seconds": 11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufsAfterBand": -37.21,
+      "bandHz": [
+       90,
+       9000
+      ],
+      "lufsBeforeBand": -37.23,
+      "bandChangesDb": 0.01
+     }
+    },
+    "sourceAfterBand": {
+     "file": "audio/sfx/cuts/tape.hiss.piece1.wav",
+     "lufsAfterBand": -35.49,
+     "bandHz": [
+      90,
+      9000
+     ],
+     "lufsBeforeBand": -35.04,
+     "bandChangesDb": -0.45
     }
    }
   ],
