@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 9:28 AM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 10:45 AM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 

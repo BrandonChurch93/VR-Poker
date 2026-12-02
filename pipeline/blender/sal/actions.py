@@ -13,6 +13,7 @@ A beat is: a few quick steps on the way, one step a little past the pose, the po
 Blender holds no keys: this file writes the keys itself, one per step that changes, every one on the step grid, every
 one STEP (no in-betweens made by the player). The neck and the head get no key at all.
 """
+import hashlib
 import json
 import math
 import os
@@ -930,6 +931,8 @@ def run(G):
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
             if max(info['moved']) > 0:                             # which steps, how far, and whether a pose is held there
                 rec.setdefault('wristMovedSteps', []).append([istep, round(max(info['moved']), 4), held or 'between two poses'])
+        # the move's own mark: the same letters for two performances mean every step of the one is every step of the other
+        rec['moveSha'] = hashlib.sha256(b''.join(np.asarray(v, dtype=np.float64).tobytes() for v, _ in steps)).hexdigest()[:12]
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
         # the step at which his hands meet the pile's edge (the lead, B108): from there the pile's own move is the engine's
@@ -1023,6 +1026,8 @@ def pose_home(G, name='home'):
 
 def stills(G, shot, folder, size=300, most=6, cards=()):
     B, C = G['B'], G['C']
+    size = int(G['OPT'].get('stripSize', size))            # --stripSize=<pixels>: the side of each pose picture
+    side = bool(G['OPT'].get('side'))                      # --side: each pose also from his right side (file side.NNN.png)
     st = os.path.join(folder, 'actions')
     os.makedirs(st, exist_ok=True)
     ey = -(B['stills']['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
@@ -1046,8 +1051,12 @@ def stills(G, shot, folder, size=300, most=6, cards=()):
                     o.hide_render = not holds
                 f = f"pose.{len(done):03d}.png"
                 shot(os.path.join(st, f), (0, ey, C['seat']['eyeHeightM']), (0, -0.25, 1.0), fov=40, size=(size, size))
+                if side:                                   # the camera of the seated side still: on his right, level, no depth
+                    shot(os.path.join(st, 'side.' + f[5:]), (-6, -0.2, 0.8), (0, -0.2, 0.8), ortho=1.7, size=(size, size))
                 done[key] = f
             shots.append({'step': i, 'pose': steps[i][1], 'file': done[key]})
+            if side:
+                shots[-1]['side'] = 'side.' + done[key][5:]
         idx[rec['name']] = shots
     json.dump(idx, open(os.path.join(st, 'index.json'), 'w'), indent=1)
     # --stepStills=<performance>:<step, 'deep' or 'moved'>[,...]  larger stills of one step from the player's eye, room.v1's own
