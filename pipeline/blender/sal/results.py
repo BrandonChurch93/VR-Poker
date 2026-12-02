@@ -70,7 +70,7 @@ w('| What | Number | Label and source |')
 w('| --- | --- | --- |')
 if ST:
     z = ST['sizes']
-    w(f"| Standing height | {z['headTopZ']} | MEASURED on the build. Asked: config `seat.heightsRelativeToVince.Sal` {share} x 1.8 (`picture.ts` `NOT_IN_CONFIG.vinceStandingM`) = {round(share * 1.8, 3)} |")
+    w(f"| Standing height | {z['headTopZ']} | MEASURED on the build. Asked: config `seat.heightsRelativeToVince.Sal` {share} x {C['seat'].get('vinceStandingM', B['sources']['vinceStandingM'])} (config `seat.vinceStandingM`) = {round(share * 1.8, 3)} |")
     w(f"| Eyes, standing | {z['eyeZ']} | MEASURED |")
     w(f"| Across the jacket's sleeves | {z['acrossShouldersM']} | MEASURED |")
     w(f"| Across the hands, arms hanging | {z['acrossHandsM']} | MEASURED |")
@@ -80,7 +80,7 @@ if F:
     z = F['sizes']
     w(f"| Eyes, seated | {z['eyeZ']} | MEASURED, with `hipAboveSeatM` {B['hipAboveSeatM']} (this file's own number; see section 4) |")
     w(f"| Top of head, seated | {z['headTopZ']} | MEASURED |")
-    w(f"| Lowest point, seated (soles) | {z['bodyLowestZ']} | MEASURED: his soles hang this far above the floor on a seat {B['sources']['seatHeightM']} high (`layout.ts` `SEAT_HEIGHT_M`) |")
+    w(f"| Lowest point, seated (soles) | {z['bodyLowestZ']} | MEASURED: his soles hang this far above the floor on a seat {C['seat'].get('seatHeightM', B['sources']['seatHeightM'])} high (config `seat.seatHeightM`) |")
     w(f"| Collar over the head's neck cut | {round(F['collar']['coversHeadCutByM'], 4)} | MEASURED on the head's file at build time |")
 w('')
 w('## 3. The outline against P1')

@@ -2,6 +2,7 @@
   "man": "Sal",
   "note": "Sal from the neck down, by numbers. Frame: Blender, X is his own left, he faces -Y, Z is up, metres, the origin is on the floor under the middle of his hips (his seat's place on the floor). Heights (z) of the trunk are STANDING heights above the floor; seated, the whole trunk is moved by one number worked out from the seat. Every number was read off a COPY of P1 (front figure, hair top to sole = standingM) unless it says otherwise.",
   "sources": {
+    "sourcesNote": "vinceStandingM and seatHeightM are read from the config (seat.vinceStandingM, seat.seatHeightM) since 81120be; the two copies here are used only if a config lacks the keys",
     "vinceStandingM": 1.8,
     "vinceStandingNote": "copied from src/scenes/sal/puppet/picture.ts NOT_IN_CONFIG.vinceStandingM (the config has no key for it); Sal's share is read from config seat.heightsRelativeToVince at build time",
     "seatHeightM": 0.45,
@@ -29,7 +30,7 @@
     "rough": 0.5
   },
   "hipAboveSeatM": 0.023,
-  "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md. Those numbers were with the head file of 5:00 AM MT; with the head built from the head builder's script as of 041ea20 the eyes sit 0.008 m higher over the neck, so 0.023 gives seated eyes 1.294 m (MEASURED 6:16 AM MT). The ruled 0.023 is kept; 0.015 would give 1.286 m again.",
+  "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md. Those numbers were with the head file of 5:00 AM MT; with the head built from the head builder's script as merged in 64eda6e the eyes sit 0.008 m higher over the neck, so 0.023 gives seated eyes 1.294 m (MEASURED 6:16 and 6:21 AM MT). The ruled 0.023 is kept; 0.015 would give 1.286 m again.",
   "eyeForwardOfHipsM": 0.125,
   "headMount": {
     "node": "sal_head_mount",

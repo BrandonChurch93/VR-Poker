@@ -1,6 +1,6 @@
 # Sal's body: hand-over
 
-Written by SAL'S BODY BUILDER, Dec 2, 2026, 6:16 AM MT. Branch `agent/blender-sal`. Labels: MEASURED (I ran it and
+Written by SAL'S BODY BUILDER, Dec 2, 2026, 6:22 AM MT. Branch `agent/blender-sal`. Labels: MEASURED (I ran it and
 read the number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished.
 The numbers are in `RESULTS.md` (written by `results.py` from the records of the last build); this file says what is
 next.
@@ -52,21 +52,21 @@ triangles and rough 10,068. The built files are in `out/work/sal/` (git-ignored)
 6. UNKNOWN: "no hand passes through what it holds" (the cards, chips, glass and deck are the table's; the cigar is the
    head's). The layer checks do not see a hand entering the trunk, a sleeve against the trunk, or a finger against a
    finger.
-7. THE SIZE IN THE FRAME: every thing that is in both V1 and the build stands larger in V1 (the man 1.24 to 1.42, the
+7. THE SIZE IN THE FRAME: every thing that is in both V1 and the build stands larger in V1 (the man 1.24 to 1.44, the
    table 1.37 or more, his glass 1.6 to 1.8, a card 2.05; `RESULTS.md` section 4b). Nothing is scaled. The lead rules.
 8. The stand-in cards are drawn in the body sheet's stills only, not in the action strips (the left hand shows empty
    there). No look materials: plain preview colours.
-9. THE WHOLE TEST RUN HAS ONE FAILURE, in the head, not the body: `tests/faces.head.test.ts`, "lids close fully in a
-   blink ... no point of an eyeball shows from the front": `counts.right.shut` is 1, asked 0, on
-   `out/work/look/ict_facekit/sal-head.rough.glb`. That file was my 5:00 AM MT build of the head builder's script.
-   I then built the head again from the script as merged from `main` (041ea20, round 4b) and ran that one test file:
-   2 of its 4 tests fail, the same check on the film head and on the rough head (MEASURED, 6:12 AM MT). The test is
-   skipped when no head file is there, so a clean clone does not show it. It is the head builder's and the face
-   player's to rule; I changed nothing in it.
-10. THE HEAD MOVED UNDER THE RULING: with that newer head the eyes sit 0.008 m higher over the neck. At the ruled
-   0.023 the seated eyes are 1.294 m, not 1.286 m, and the six numbers are now: 0.10 gives top 0.247, eyes 0.291,
-   chin 0.365; 0.023 gives 0.282, 0.328, 0.401; V1 READ 0.262, 0.338, 0.432. The eye line stands 0.010 of the frame
-   from V1's (it was 0.006). 0.015 would give 1.286 m again. I kept the ruled 0.023; the lead rules.
+9. THE WHOLE TEST RUN HAD ONE FAILURE, from an old head file, not from the body: `tests/faces.head.test.ts`, "lids
+   close fully in a blink ... no point of an eyeball shows from the front": `counts.right.shut` was 1, asked 0, on
+   `out/work/look/ict_facekit/sal-head.rough.glb`, my 5:00 AM MT build of the head builder's script. Built again from
+   the script of 041ea20 (6:12 AM MT) that one test file failed 2 of 4 (film and rough). Built again from the script
+   as merged from `main` in 64eda6e (6:18 AM MT) the same file passes 8 of 8 (all MEASURED). The test is skipped when
+   no head file is there. The whole suite was not run a second time.
+10. THE HEAD MOVED UNDER THE RULING. B72 was ruled on the 5:00 AM head (0.023 gave seated eyes 1.286 m). With the head
+   of 64eda6e the eyes sit 0.008 m higher over the neck: at the ruled 0.023 the seated eyes are 1.294 m, and the six
+   numbers are now: 0.10 gives top 0.247, eyes 0.291, chin 0.363; 0.023 gives 0.282, 0.328, 0.399; V1 READ 0.262,
+   0.338, 0.432. The eye line stands 0.010 of the frame from V1's (it was 0.006). 0.015 would give 1.286 m again.
+   I kept the ruled 0.023; the lead rules.
 
 ## 3. Every command, with its minutes (MEASURED on this machine)
 
@@ -75,7 +75,7 @@ From the repo's root.
 | Command | What | Time |
 | --- | --- | --- |
 | `bash pipeline/blender/install.sh` | Blender with no window, once | not timed again here |
-| `bash pipeline/blender/sal/make_body.sh` (or `npm run sal:body`) | everything from text: head if missing, copies of the pictures, standing and seated stills, both levels, action strips, the other seat number's stills, outline, V1 measures, sheets, the film file a second time for the sha256, `RESULTS.md` | 3 min 35 s, 3 min 39 s, 3 min 44 s (three runs; the first from an empty `out/work/sal`) |
+| `bash pipeline/blender/sal/make_body.sh` (or `npm run sal:body`) | everything from text: head if missing, copies of the pictures, standing and seated stills, both levels, action strips, the other seat number's stills, outline, V1 measures, sheets, the film file a second time for the sha256, `RESULTS.md` | 3 min 35 s, 3 min 39 s, 3 min 44 s, 3 min 40 s (four runs; the first from an empty `out/work/sal`) |
 | `bash pipeline/blender/sal/make_body.sh quick` | the two files and the checks, no pictures | about 35 s (12 s film, 10 s rough, 12 s the second film build) |
 | `.tools/blender/blender --background --factory-startup --python pipeline/blender/sal/build_body.py -- config/showcase.json pipeline/blender/sal/body.json out/work/sal --pose=seated --level=film --export --actions=pipeline/blender/sal/actions.json` | one build with the checks, no pictures | about 12 s |
 | the same with `--stills` | with five stills | about 40 s |
@@ -93,10 +93,9 @@ From the repo's root.
   point 10, for what the newer head does to it). The six numbers stay in
   `eyes_v1.json` and `RESULTS.md` section 4.
 - The cards stay 0.0605 by 0.087 m until the table of section 4b is ruled on.
-- The standing height (0.83 x 1.8 = 1.494 m) and the seat (0.45 m) are not moved. The lead is putting
-  `seat.vinceStandingM` and `seat.seatHeightM` into the config (REQUESTS row 7). When they are on `main`, change
-  `body.json` `sources.vinceStandingM` and `sources.seatHeightM` to be read from the config in `build_body.py`
-  (today they are copies with a note of where they came from).
+- The standing height (0.83 x 1.8 = 1.494 m) and the seat (0.45 m) are not moved. Both numbers are now read from the
+  config (`seat.vinceStandingM`, `seat.seatHeightM`, on `main` since 81120be); `body.json` keeps copies that are used
+  only if a config lacks the keys.
 - `sal.json` and the head's record are read at build time; their numbers are never copied into `body.json`.
 - The ashtray is the table's. The cigar is the head's child.
 
@@ -113,7 +112,7 @@ From the repo's root.
 
 0. `make_body.sh` builds the head only when its file is missing. After any change to the head builder's script,
    delete `out/work/look/ict_facekit/` (or run the head builder's `rebuild_all.sh --only=ict_facekit`) before
-   `make_body.sh`, or the body is measured against an old head. This happened once today (section 2, point 10).
+   `make_body.sh`, or the body is measured against an old head. This happened twice today (section 2, points 9 and 10).
 1. Wait for the lead's ruling on section 4b (the size in the frame) before changing any size. If the camera is ruled
    to be the cause, nothing changes here. If his scale is, the numbers are in `body.json`; the standing height stays
    tied to the config.
