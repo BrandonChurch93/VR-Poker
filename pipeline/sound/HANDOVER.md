@@ -1,20 +1,20 @@
 # Hand-over of the sound's owner
 
-Written Dec 2, 2026, 8:38 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
+Written Dec 2, 2026, 8:46 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
 Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.
 
-## Where things stand (Dec 2, 2026, 8:38 AM MT)
+## Where things stand (Dec 2, 2026, 8:46 AM MT)
 
 - Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin && git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
 - THIS OWNER MADE NO PAID CALL, used no credential and bought nothing (MEASURED: the ledger has 274 rows and 8,556 credits, as it had at 7:56 AM MT).
 - Folders that are yours: `pipeline/sound/`, `audio/`, `public/audio/`, `tools/lib/audiochecks.mjs`, the tests named `tests/sound*`, and one line in `package.json` for each npm script you add. `sound/sounds.json`, `script/`, `kit/`, `config/showcase.json` are not yours: write the lead the exact request (file, what, why).
 - Credits (MEASURED, `node pipeline/sound/sound.mjs check` and `next`, 8:37 AM MT): 8,556 of 25,000 in 274 rows; 1,895 went to takes not kept; the projection with the shop in it is 10,614.
-- Tests (MEASURED): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/sound`: 260 of 260 in 24 files, 17 s. The whole `npx vitest run`, once, alone on the machine, on `ceabd86` (8:13:38 to 8:19:55 AM MT): exit 0; 1,281 passed, 10 skipped, none failed; 112 files passed and 1 skipped of 113; 6 min 17 s. What changed after that run is listed under "What is pushed by this owner", points 4 to 7. The whole run was not made again on the last tree unless the hand-over message says so.
+- Tests (MEASURED): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/sound`: 260 of 260 in 24 files, 17 s. The whole `npx vitest run`, alone on the machine, on the tree of `5007229` (8:39:53 to 8:45:45 AM MT): exit 0; 1,293 passed, 10 skipped, none failed; 113 files passed and 1 skipped of 114; 5 min 51 s. After it only this file changed. An earlier whole run on `ceabd86` (8:13:38 to 8:19:55 AM MT): 1,281 passed, 10 skipped, 112 files of 113, 6 min 17 s.
 - Disk: 17 GB free (MEASURED, 8:35 AM MT). Keep 3 GB free.
 - This machine has no Python tools (no aligner, no speech-to-text). So the whole `ship` was never run here: only `ship --id <row>`. The buying needs neither tool: the loop ships one sound row at a time.
 
-## What is pushed by this owner (7:56 to 8:38 AM MT), in the order it was done
+## What is pushed by this owner (7:56 to 8:46 AM MT), in the order it was done
 
 1. `69dfb0e`: the manager's call M42 in the list's maker: one number of the list changes and nothing else (`pipeline/sound/lib/noplace.mjs`, `audio/records/NO-PLACE.md`). No level of any sound was moved.
 2. `ceabd86`: the open items of the owner before. The `gate` command has a test (`tests/sound.gate.test.ts`: the record in the repo must equal a fresh run of `gate` but for its first line). The notes on `pipeline/sound/align/requirements.txt` are in the README. The buy menu's plan on paper and a dry run with no call.
@@ -22,7 +22,7 @@ Where this text and the text of the owner before differ, this text wins. The tex
 4. `311e143`, joined with main as `39daa32`: the 44 rows of the shop read before they are bought: `node pipeline/sound/shop-risk.mjs` writes `audio/records/SHOP-RISK.md`; `tests/sound.shoprisk.test.ts`. Sent to the lead at 8:31 AM MT.
 5. `a2dbe92`: the paper reads only the rows bought before the shop, so it and its test do not change while the shop is bought.
 6. `a2dbe92`: the buyer's loop (`pipeline/sound/buyer.mjs`) now runs `node pipeline/sound/sound.mjs gate` after `ship` and before `git add`. Why: the gate's record counts the ledger, and its test compares the record with a fresh run; without this step the test would fail after the first call. `node --check` passed (MEASURED). THE LOOP ITSELF WAS NOT RUN: it buys. Whether this step holds in a live run is UNKNOWN until the first call.
-7. This file.
+7. `3aaaa59`, joined with main as `5007229`, and one commit after it: this file.
 
 Every commit of this owner ends with the trailer line once, the merges too. One merge of the owner before, `b760e89`, has no trailer; it is not rewritten (never force).
 
@@ -146,7 +146,7 @@ Stop, buy nothing more, and write the lead what the last line and `out/work/soun
 
 - `node pipeline/sound/sound.mjs ship --id <row>`: about 3 s. `node pipeline/sound/sound.mjs gate`: under 1 s. `node pipeline/sound/shop-risk.mjs`: under 1 s.
 - `node pipeline/sound/sound.mjs plan`, `check`, `next`: seconds each. No call.
-- `npx tsc --noEmit -p .`: about 15 s. `npx vitest run tests/sound`: 17 s. The whole `npx vitest run`: 6 min 17 s, alone on the machine.
+- `npx tsc --noEmit -p .`: about 15 s. `npx vitest run tests/sound`: 17 s. The whole `npx vitest run`: 5 min 51 s and 6 min 17 s (two runs), alone on the machine.
 - `git fetch origin && git merge origin/main`: seconds.
 - STATED by the owner before, not run here: `ship --music` 1 min 18 s; the whole `ship` about 5 min 40 s (it needs `SOUND_ALIGN_PYTHON` and `SOUND_STT_PYTHON`); `npm run -s sound:timing` 5 s.
 - The buyer's loop: not run by this owner. About 7.5 s a call, STATED (step 3).
