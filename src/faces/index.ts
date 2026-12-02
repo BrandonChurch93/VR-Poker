@@ -1,6 +1,6 @@
 // src/faces: THE FACE PLAYER. Read src/faces/CONTRACT.md first.
 // This file has no three.js in it, so a test, a tool or a system can use it without a browser.
-// The head itself (three.js) is `./head`, the viewer is `./viewer`.
+// The head itself (three.js) is `./head`, the head on a man's body (three.js) is `./body`, the viewer is `./viewer`.
 export * from "./types";
 export { faceAt, blinkFace } from "./face";
 export { lineAt } from "./line";
