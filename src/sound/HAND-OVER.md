@@ -192,7 +192,7 @@ None of them is mine and why they skip was not looked into. ONE THING TO KNOW: n
 run (about 11:31) I edited `src/sound/testing/offline.ts` and `src/sound/testing/nightguard.mjs`
 (the "over" lines below), and after it `src/sound/testing/played.mjs`, `PLAYED.md` and
 tests/livesound.played.test.ts. The sound's own tests had started before the first edit. THE WHOLE
-RUN WAS NOT MADE AGAIN AFTER THOSE EDITS. After the edit, MEASURED: `npx tsc --noEmit` exit 0 and
+RUN WAS NOT MADE AGAIN AFTER THOSE EDITS UNTIL 12:04 PM MT (the second run, below). After the edit, MEASURED: `npx tsc --noEmit` exit 0 and
 `npx vitest run tests/livesound` (the numbers are in the table of commands).
 
 THE SECOND WHOLE RUN, on the last tip of code, MEASURED: started 12:04:19 PM MT on e7e04b5b, alone
