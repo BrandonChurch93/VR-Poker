@@ -3220,7 +3220,6 @@
      "file": "sfx/tape.buttons.1",
      "seconds": 0.3,
      "loop": null,
-     "lufsAfterBand": -26.11,
      "peakDb": -3.3,
      "index": 0,
      "id": "tape.buttons.1",
@@ -3231,7 +3230,6 @@
      "file": "sfx/tape.buttons.2",
      "seconds": 0.37,
      "loop": null,
-     "lufsAfterBand": -26.88,
      "peakDb": -1.7,
      "index": 1,
      "id": "tape.buttons.2",
@@ -3242,7 +3240,6 @@
      "file": "sfx/tape.buttons.3",
      "seconds": 0.29,
      "loop": null,
-     "lufsAfterBand": -26.49,
      "peakDb": -3.3,
      "index": 2,
      "id": "tape.buttons.3",
@@ -3253,7 +3250,6 @@
      "file": "sfx/tape.buttons.4",
      "seconds": 0.34,
      "loop": null,
-     "lufsAfterBand": -26.53,
      "peakDb": -3,
      "index": 3,
      "id": "tape.buttons.4",
@@ -26760,14 +26756,7 @@
         "PASS: the shipped file's length: 0.300 s on disk against 0.300 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.4 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
-      },
-      "lufsAfterBand": -26.11,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -26.34,
-      "bandChangesDb": 0.23
+      }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.buttons.1.mp3",
@@ -26784,25 +26773,8 @@
         "PASS: the shipped file's length: 0.300 s on disk against 0.300 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.4 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
-      },
-      "lufsAfterBand": -26.29,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -26.55,
-      "bandChangesDb": 0.25
+      }
      }
-    },
-    "sourceAfterBand": {
-     "file": "audio/sfx/cuts/tape.buttons.piece1.wav",
-     "lufsAfterBand": -26.11,
-     "bandHz": [
-      90,
-      9000
-     ],
-     "lufsBeforeBand": -26.34,
-     "bandChangesDb": 0.24
     }
    },
    {
@@ -26846,14 +26818,7 @@
         "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -6.2 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
-      },
-      "lufsAfterBand": -26.88,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -27.09,
-      "bandChangesDb": 0.21
+      }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.buttons.2.mp3",
@@ -26870,25 +26835,8 @@
         "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.3 dB against -6.2 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
-      },
-      "lufsAfterBand": -27.1,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -27.36,
-      "bandChangesDb": 0.25
+      }
      }
-    },
-    "sourceAfterBand": {
-     "file": "audio/sfx/cuts/tape.buttons.piece2.wav",
-     "lufsAfterBand": -26.89,
-     "bandHz": [
-      90,
-      9000
-     ],
-     "lufsBeforeBand": -27.13,
-     "bandChangesDb": 0.24
     }
    },
    {
@@ -26932,14 +26880,7 @@
         "PASS: the shipped file's length: 0.290 s on disk against 0.290 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.8 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
-      },
-      "lufsAfterBand": -26.49,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -26.43,
-      "bandChangesDb": -0.06
+      }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.buttons.3.mp3",
@@ -26956,25 +26897,8 @@
         "PASS: the shipped file's length: 0.290 s on disk against 0.290 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -3.8 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
-      },
-      "lufsAfterBand": -26.83,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -26.75,
-      "bandChangesDb": -0.08
+      }
      }
-    },
-    "sourceAfterBand": {
-     "file": "audio/sfx/cuts/tape.buttons.piece3.wav",
-     "lufsAfterBand": -26.55,
-     "bandHz": [
-      90,
-      9000
-     ],
-     "lufsBeforeBand": -26.49,
-     "bandChangesDb": -0.06
     }
    },
    {
@@ -27018,14 +26942,7 @@
         "PASS: the shipped file's length: 0.340 s on disk against 0.340 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -3.1 dB in the source (allowed 3 dB under); read in 6 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
-      },
-      "lufsAfterBand": -26.53,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -26.81,
-      "bandChangesDb": 0.27
+      }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.buttons.4.mp3",
@@ -27042,25 +26959,8 @@
         "PASS: the shipped file's length: 0.340 s on disk against 0.340 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.1 dB in the source (allowed 3 dB under); read in 6 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
-      },
-      "lufsAfterBand": -26.78,
-      "bandHz": [
-       90,
-       9000
-      ],
-      "lufsBeforeBand": -27.07,
-      "bandChangesDb": 0.28
+      }
      }
-    },
-    "sourceAfterBand": {
-     "file": "audio/sfx/cuts/tape.buttons.piece4.wav",
-     "lufsAfterBand": -26.53,
-     "bandHz": [
-      90,
-      9000
-     ],
-     "lufsBeforeBand": -26.81,
-     "bandChangesDb": 0.27
     }
    },
    {

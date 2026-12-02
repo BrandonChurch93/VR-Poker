@@ -16,6 +16,7 @@ import { speakerBand } from "../tools/mix.mjs";
 // @ts-expect-error a plain module of the tools
 import { decode as mixDecode } from "../tools/lib/loader.mjs";
 import { TUNING } from "../src/sound/tuning";
+import { bandOf as gameBandOf, levelClassOf } from "../src/sound/player";
 
 const root = path.join(__dirname, "..");
 type Piece = { file: string; lufs?: number; lufsAfterBand?: number };
@@ -122,14 +123,34 @@ describe("a piece that plays through a band carries its loudness after that band
     expect(bandLevelFaults(list.items)).toEqual([]);
   });
 
+  it("B173: the mixer's rule and the game's give the same band for every row of sound/sounds.json and every item of the list", () => {
+    const sounds = JSON.parse(fs.readFileSync(path.join(root, "sound/sounds.json"), "utf8")).sounds as { id: string; kind: string }[];
+    const game = (id: string, kind: string) => gameBandOf({ id, kind, source: null } as Parameters<typeof gameBandOf>[0]);
+    expect(sounds.length).toBeGreaterThan(100);
+    // A row of sounds.json, by its kind there and by each kind the list gives a sound (the game reads the list's).
+    for (const s of sounds) for (const kind of [s.kind, "sound", "loop"]) expect(speakerBand({ id: s.id, kind }), `${s.id} as ${kind}`).toEqual(game(s.id, kind));
+    for (const [id, item] of Object.entries(list.items)) expect(speakerBand(rowOf(id, item)), id).toEqual(game(id, item.kind));
+    // What the shop showed: the tape's hiss comes out of the tape's speaker; a hand on the machine does not.
+    expect(speakerBand({ id: "tape.hiss", kind: "loop" })).toEqual(TUNING.tapeBandHz);
+    expect(speakerBand({ id: "tape.buttons", kind: "sound" })).toBeNull();
+    expect(speakerBand({ id: "tape.load", kind: "sound" })).toBeNull();
+  });
+
   it("the list: every piece that plays through a band has lufsAfterBand, and no other piece has it", () => {
-    expect(through.map(([id]) => id).sort()).toEqual(["bed.radio_static", "radio.apero_hour", "radio.in_your_arms", "radio.last_kiss_goodnight", "radio.niles_blues", "tape.donnie"]);
+    // Which rows: from the rule, and the rule is the game's (the test above). No count is typed here.
+    const byGame = Object.entries(list.items).filter(([id, item]) => gameBandOf({ id, kind: item.kind, source: null } as Parameters<typeof gameBandOf>[0]) !== null).map(([id]) => id);
+    expect(through.map(([id]) => id).sort()).toEqual(byGame.sort());
+    expect(through.map(([id]) => id)).toEqual(expect.arrayContaining(["bed.radio_static", "radio.apero_hour", "radio.in_your_arms", "radio.last_kiss_goodnight", "radio.niles_blues", "tape.donnie"]));
     for (const [id, item] of Object.entries(list.items)) {
       const band = speakerBand(rowOf(id, item));
+      // A class the list levels (a voice, a bed, the radio's music: kit/12-SOUND.md, section 8) has `lufs`; a plain
+      // sound has none (Decision B60: `tape.hiss` plays at its file's own level), and the ship lists none for it (B173).
+      const levelled = levelClassOf({ id, kind: item.kind } as Parameters<typeof levelClassOf>[0]) !== "sound";
       for (const p of item.pieces) {
         if (band) {
           expect(typeof p.lufsAfterBand === "number" && Number.isFinite(p.lufsAfterBand), `${id} ${p.file} has lufsAfterBand`).toBe(true);
-          expect(typeof p.lufs, `${id} ${p.file} has lufs too`).toBe("number");
+          if (levelled) expect(typeof p.lufs, `${id} ${p.file} has lufs too`).toBe("number");
+          else expect("lufs" in p, `${id} ${p.file}, a plain sound through a band, has no lufs`).toBe(false);
         } else expect("lufsAfterBand" in p, `${id} ${p.file} has no lufsAfterBand`).toBe(false);
       }
     }

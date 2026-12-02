@@ -125,9 +125,10 @@ export const mixLevel = (file) => {
 };
 /**
  * The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness
- * after that band." Which row goes through which band is the mixer's own rule, `speakerBand` of tools/mix.mjs: an id
- * that starts with "tape." takes TUNING.tapeBandHz, a row of kind "music" and `bed.radio_static` take
- * TUNING.radioBandHz (both numbers are the game's, src/sound/tuning.ts), every other row none. The band is the
+ * after that band." Which row goes through which band is the mixer's own rule, `speakerBand` of tools/mix.mjs, which
+ * follows the game's `bandOf` (Decision B173): the radio's music and `bed.radio_static` take TUNING.radioBandHz, the
+ * tape's music and `tape.hiss` take TUNING.tapeBandHz (both numbers are the game's, src/sound/tuning.ts), every other
+ * row none (`tape.buttons` and `tape.load` too: a hand on the machine, through no speaker). The band is the
  * mixer's own, inside `lufsAfterBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
  */
 export const bandOf = (row) => speakerBand({ id: row.id, kind: row.kind });
