@@ -39,14 +39,14 @@
     "note": "the outside of the jacket: [height, half width, depth to the front, depth to the back, middle front-to-back (y), squareness]",
     "profile": [
       [0.46, 0.2, 0.11, 0.12, 0.0, 2.3],
-      [0.52, 0.225, 0.16, 0.14, 0.0, 2.3],
-      [0.565, 0.262, 0.235, 0.165, 0.0, 2.4],
-      [0.68, 0.266, 0.262, 0.175, 0.0, 2.4],
-      [0.8, 0.264, 0.268, 0.18, -0.005, 2.4],
-      [0.92, 0.258, 0.245, 0.185, -0.012, 2.4],
-      [1.04, 0.256, 0.2, 0.19, -0.025, 2.5],
-      [1.13, 0.262, 0.165, 0.18, -0.035, 2.8],
-      [1.18, 0.25, 0.135, 0.15, -0.042, 2.6],
+      [0.52, 0.225, 0.155, 0.14, 0.0, 2.3],
+      [0.565, 0.262, 0.225, 0.165, 0.0, 2.4],
+      [0.68, 0.266, 0.248, 0.175, 0.0, 2.4],
+      [0.8, 0.264, 0.252, 0.18, -0.005, 2.4],
+      [0.92, 0.258, 0.238, 0.185, -0.012, 2.4],
+      [1.04, 0.256, 0.19, 0.19, -0.025, 2.5],
+      [1.13, 0.262, 0.135, 0.18, -0.035, 2.8],
+      [1.18, 0.25, 0.105, 0.15, -0.042, 2.6],
       [1.21, 0.165, 0.105, 0.11, -0.046, 2.2],
       [1.235, 0.108, 0.09, 0.09, -0.046, 2.0]
     ],
@@ -143,9 +143,9 @@
   "trousers": {
     "topZ": 0.74,
     "crotchZ": 0.5,
-    "thighR": 0.118,
-    "kneeR": 0.106,
-    "hemR": 0.097,
+    "thighR": 0.112,
+    "kneeR": 0.1,
+    "hemR": 0.092,
     "hemAboveAnkleM": 0.018
   },
   "legs": {
@@ -153,8 +153,8 @@
     "hipZ": 0.56,
     "kneeZ": 0.3,
     "ankleZ": 0.07,
-    "standingKneeX": 0.102,
-    "standingAnkleX": 0.1,
+    "standingKneeX": 0.118,
+    "standingAnkleX": 0.122,
     "toeOutDeg": 18,
     "seatedKneeX": 0.15,
     "seatedThighDropM": 0.0,
@@ -162,7 +162,7 @@
   },
   "shoe": {
     "note": "[along the foot from the ankle (back is +), half width, height above the sole]",
-    "stations": [[0.085, 0.022, 0.03], [0.066, 0.052, 0.068], [0.02, 0.063, 0.088], [-0.05, 0.071, 0.072], [-0.125, 0.076, 0.056], [-0.19, 0.066, 0.044], [-0.218, 0.034, 0.024]],
+    "stations": [[0.09, 0.024, 0.03], [0.07, 0.056, 0.068], [0.02, 0.068, 0.088], [-0.055, 0.078, 0.074], [-0.14, 0.084, 0.058], [-0.215, 0.074, 0.046], [-0.25, 0.038, 0.026]],
     "soleM": 0.022,
     "soleWiderM": 0.005,
     "sockR": 0.05,
@@ -292,6 +292,15 @@
     },
     "world": 0.3,
     "eyeRoom": "config seat.eyeHeightM at the player's seat (layout SEATS.You.at = [0, 0.898])",
-    "youSeatRoomZ": 0.898
+    "youSeatRoomZ": 0.898,
+    "v1PitchDeg": -10.1,
+    "v1Note": "the view room.v1: from the player's eyes, straight ahead, this many degrees down (src/scenes/room/fit.ts FITTED.V1.pitch, copied Dec 2, 2026); the upright angle is config formats.seatFovDegrees, the shape config formats.seatStill",
+    "cards": {
+      "note": "stand-in cards for the seated stills only (63 x 88 mm); the real cards are the table's",
+      "sizeM": [0.063, 0.088],
+      "fanDeg": [-44, -22, 0],
+      "pivot": [-0.012, 0.0, 0.03],
+      "colour": [0.42, 0.4, 0.55]
+    }
   }
 }

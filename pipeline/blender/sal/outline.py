@@ -55,6 +55,39 @@ def widths(m):
     return out, int(h)
 
 
+def edges(m):
+    """Side view (he faces right): at each twentieth, how far the back edge and the front edge stand from the upright
+    line through the middle of the skull's top twentieth (it stands in for the ear's line), as shares of the height.
+    A row's edges are the first and the last point of its runs longer than a fiftieth of the height, so loose specks do not count."""
+    rows = np.where(m.sum(1) > max(2, m.shape[1] * 0.01))[0]
+    top, bot = rows.min(), rows.max()
+    h = bot - top + 1
+
+    def run(r):
+        xs = np.where(r)[0]
+        if not len(xs):
+            return None
+        cuts = np.where(np.diff(xs) > 1)[0]
+        starts = np.concatenate([[0], cuts + 1])
+        ends = np.concatenate([cuts, [len(xs) - 1]])
+        keep = (ends - starts) >= max(3, h * 0.02)        # runs shorter than a fiftieth of the height are specks
+        if not keep.any():
+            return None
+        return xs[starts[keep][0]], xs[ends[keep][-1]]
+    def band(k):
+        out = [run(r) for r in m[top + int(h * k / N): top + int(h * (k + 1) / N)]]
+        out = [o for o in out if o]
+        return float(np.median([o[0] for o in out])), float(np.median([o[1] for o in out]))
+    a, b = band(0)
+    line = (a + b) / 2
+    back, front = [], []
+    for k in range(N):
+        a, b = band(k)
+        back.append(round((a - line) / h, 4))
+        front.append(round((b - line) / h, 4))
+    return back, front
+
+
 res = {}
 p1 = Image.open(os.path.join(OUT, 'ref', 'P1.png'))
 m = mask_of(p1, P1_DIFF)
@@ -69,6 +102,12 @@ for v in ('front', 'side'):
     im = Image.open(os.path.join(OUT, 'stills', f'standing.{LEVEL}.{v}.png'))
     mm = mask_of(im, BUILT_DIFF)
     res['built.' + v], res['built.' + v + '.heightPx'] = widths(mm)
+res['P1.side.back'], res['P1.side.front'] = edges(m[:, figs[1][0]:figs[1][1]])
+res['built.side.back'], res['built.side.front'] = edges(mask_of(Image.open(os.path.join(OUT, 'stills', f'standing.{LEVEL}.side.png')), BUILT_DIFF))
+for e in ('back', 'front'):
+    g = np.array(res['built.side.' + e]) - np.array(res['P1.side.' + e])
+    k = 4 + int(np.argmax(np.abs(g[4:14])))               # twentieths 5 to 14: collar to hem
+    res['gap.side.' + e] = {'largest': round(float(g[k]), 4), 'atTwentieth': k + 1, 'meanAbs5to14': round(float(np.abs(g[4:14]).mean()), 4)}
 for v in ('front', 'side'):
     a, b = np.array(res['P1.' + v]), np.array(res['built.' + v])
     g = b - a
@@ -100,10 +139,20 @@ for i, v in enumerate(('front', 'side')):
     for key, col in (('P1.' + v, (255, 255, 255)), ('built.' + v, (255, 150, 40))):
         pts = [(ox + w * 600, 40 + (k + 0.5) * (Hh - 60) / N) for k, w in enumerate(res[key])]
         d.line(pts, fill=col, width=3)
+    if v == 'side':
+        for key, col in (('P1.side', (150, 200, 255)), ('built.side', (255, 90, 90))):
+            for e in ('back', 'front'):
+                pts = [(ox + 520 + w * 500, 40 + (k + 0.5) * (Hh - 60) / N) for k, w in enumerate(res[key + '.' + e])]
+                d.line(pts, fill=col, width=2)
+        d.line([(ox + 520, 40), (ox + 520, Hh - 20)], fill=(120, 120, 130))
+        d.text((ox + 250, Hh - 36), 'back | front edges from the skull line: blue P1, red build', fill=(200, 200, 200), font=f)
     g = res['gap.' + v]
     d.text((ox, 22), f"body (twentieths 5 to 20): largest gap {g['bodyLargest']:+.3f} of height at twentieth {g['bodyAtTwentieth']}; mean {g['bodyMeanAbs']:.3f}", fill=(230, 230, 230), font=f)
 os.makedirs(os.path.join(OUT, 'sheets'), exist_ok=True)
 ch.save(os.path.join(OUT, 'sheets', 'outline.png'))
+for e in ('back', 'front'):
+    print('side', e, 'edge from the skull line, P1   ', ' '.join(f'{x:+.2f}' for x in res['P1.side.' + e]))
+    print('side', e, 'edge from the skull line, built', ' '.join(f'{x:+.2f}' for x in res['built.side.' + e]), res['gap.side.' + e])
 print('P1 figures', figs)
 for v in ('front', 'side'):
     print(v, 'P1   ', ' '.join(f'{x:.2f}' for x in res['P1.' + v]))
