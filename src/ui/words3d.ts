@@ -102,6 +102,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
 
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
   const faces = new Map<string, Pixels>();
+  // The round picture on a caption is a stand-in (a round of the stand-in colour with the speaker's first
+  // letter) until a man's face picture is handed in by setFace: flagged from the build on, not only on the
+  // first tick one is drawn, so the list of stand-ins of a page names it whenever captions can be drawn.
+  if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
   const wristTurn = new THREE.Quaternion();
   // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.

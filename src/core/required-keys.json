@@ -200,6 +200,7 @@
   "captions.maxLines",
   "captions.charactersPerLine",
   "captions.textHeightDegrees",
+  "captions.heldDegrees",
   "captions.readingPixelsPerDegree",
   "captions.facePicture",
   "captions.captureSwitch",
