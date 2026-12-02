@@ -969,6 +969,15 @@
     "carryStep": 1.0,
     "mouthPartsWidthShare": 0.85,
     "mouthPartsWidthNote": "the tooth rows, gums and tongue are 0.85 as wide as the widened jaw would make them: at 1.0 the back teeth stood 5 to 8 mm outside the mouth's inner wall at rest (64 of 280 points of the upper row)",
+    "evenUnderTheLip": {
+      "note": "the groove under the lower lip (the dent, brief step 4 of the seventh builder). After every other shape is made (the speech mixes, the clench, the collar), every shape's move of the groove's skin points is made the even move of the skin round them: the rows just under the lip and on top of the chin, read as one affine move fitted near each point (weights fall off with sigmaM). topM and bottomM are heights in metres on the finished head (the fade in, then whole), acrossM the fade to the sides, frontYM keeps it to the front of the face, reachM is how far past the fades the skin is read. MEASURED on the film head, middle column, the outline's turn at the groove's bottom row: rest 64.5 degrees before, 65.9 after; frame 174 of D1.79 77.5 before, 67.8 after; frame 52 75.8, 68.0; frame 167 77.6, 72.3; jawOpen 1 83.1, 62.5. 43 points (26 whole), 491 points read; the largest change of a point 7.96 mm, in mouthRollLower. Stretch p99: jawOpen 3.375 both; mouthDimpleRight 1.466 to 1.467; the pass-through sum 881 both. The mouth check's count of lower lip points at the middle goes 66 to 64 (two groove points no longer move as the lip in mouthRollLower)",
+      "topM": [-0.080, -0.083],
+      "bottomM": [-0.0945, -0.092],
+      "acrossM": [0.034, 0.026],
+      "frontYM": -0.02,
+      "reachM": 0.012,
+      "sigmaM": 0.008
+    },
     "carriedAsTheJaw": [
       "jawOpen",
       "mouthClose",

@@ -463,6 +463,7 @@ def make(levels):
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
+    even_under_the_lip(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
     for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
@@ -1006,6 +1007,45 @@ def stretch_table(H, names):
                          worst_normal=[round(float(x), 3) for x in np.cross(V[tris[worst, 1]] - V[tris[worst, 0]], V[tris[worst, 2]] - V[tris[worst, 0]])
                                        / (2 * area[worst])]))
     return rows
+
+
+def even_under_the_lip(H):
+    """the groove under the lower lip (the dent). The rows of points in it lie where two rules of carrying meet
+    (jawSwing's band), and the sculpt drew the groove deep, so a shape moved its upper wall and its bottom row by
+    different amounts: at frame 174 of D1.79 the outline's turn at the bottom row went from 64.5 degrees (rest) to
+    77.5 and the groove read as a square dent. Here every shape's move of the groove's points becomes the move of
+    the skin round them (the rows under the lip and on top of the chin), read as one even (affine) move fitted near
+    each point. A stiff swing is such a move, so the groove keeps its form when the jaw opens. It runs after the
+    builder's own shapes (the speech mixes, the clench, the cigar's collar), so nothing but these points changes."""
+    ev = MANCFG["sculpt"].get("evenUnderTheLip")
+    if not ev:
+        return
+    W, part = H["verts"], H["part"]
+    zs, xs, ys = W[:, 2], np.abs(W[:, 0]), W[:, 1]
+    front = (part == "skin") & (ys < ev["frontYM"])
+    em = SC.smooth(ev["topM"][0], ev["topM"][1], zs) * SC.smooth(ev["bottomM"][0], ev["bottomM"][1], zs) * SC.smooth(ev["acrossM"][0], ev["acrossM"][1], xs) * front
+    core = np.where(em > 0)[0]
+    srcs = np.where(front & (em == 0) & (zs < ev["topM"][0] + ev["reachM"]) & (zs > ev["bottomM"][0] - ev["reachM"]) & (xs < ev["acrossM"][0] + ev["reachM"]))[0]
+    if not len(core) or len(srcs) < 12:
+        raise SystemExit("FAIL: evenUnderTheLip finds no groove or too little skin round it")
+    C = np.zeros((len(core), len(srcs)))
+    for a, i in enumerate(core):
+        q = W[srcs] - W[i]
+        w = np.exp(-0.5 * (q * q).sum(1) / ev["sigmaM"] ** 2)
+        X = np.concatenate([np.ones((len(srcs), 1)), q], 1)
+        C[a] = np.linalg.solve(X.T @ (w[:, None] * X) + np.diag([0, 1, 1, 1]) * 1e-9, (w[:, None] * X).T)[0]
+    most, name = 0.0, ""
+    for sh in [H["shapes"]] + list(H.get("speech_sets", {}).values()):
+        for k in sh:
+            was = sh[k][core]
+            if not (sh[k][srcs] != 0).any() and not (was != 0).any():
+                continue
+            sh[k][core] = was + em[core][:, None] * (C @ sh[k][srcs] - was)
+            far = float(np.linalg.norm(sh[k][core] - was, axis=1).max())
+            if far > most:
+                most, name = far, k
+    REC["even_under_the_lip"] = dict(points=int(len(core)), points_whole=int((em[core] > 0.999).sum()), points_read=int(len(srcs)),
+                                     largest_change_mm=round(most * 1000, 2), in_shape=name)
 
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh
