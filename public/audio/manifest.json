@@ -335,6 +335,43 @@
     }
    ]
   },
+  "glass.down_felt": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/glass.down_felt.1",
+     "seconds": 0.45,
+     "loop": null,
+     "peakDb": -2.4,
+     "id": "glass.down_felt.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/glass.down_felt.2",
+     "seconds": 0.41,
+     "loop": null,
+     "peakDb": -4.2,
+     "id": "glass.down_felt.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/glass.down_felt.3",
+     "seconds": 0.46,
+     "loop": null,
+     "peakDb": -1.7,
+     "id": "glass.down_felt.3",
+     "take": 1
+    },
+    {
+     "file": "sfx/glass.down_felt.4",
+     "seconds": 0.44,
+     "loop": null,
+     "peakDb": -3.3,
+     "id": "glass.down_felt.4",
+     "take": 1
+    }
+   ]
+  },
   "pour.short": {
    "kind": "sound",
    "pieces": [
@@ -721,11 +758,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "glass.down_felt",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -2576,6 +2608,250 @@
     }
    },
    {
+    "id": "glass.down_felt.1",
+    "row": "glass.down_felt",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/glass.down_felt.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.3,
+    "cut": {
+     "start": 0,
+     "end": 0.45
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.42
+    },
+    "seconds": 0.45,
+    "held": 1,
+    "loudDb": -15.1,
+    "brightHz": 187,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.down_felt.1.ogg",
+      "bytes": 7159,
+      "sha256": "a4135c6287e3e9ba",
+      "seconds": 0.45,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.down_felt.1.mp3",
+      "bytes": 12116,
+      "sha256": "0e580d7d87eb2483",
+      "seconds": 0.45,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.7 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.down_felt.2",
+    "row": "glass.down_felt",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/glass.down_felt.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.3,
+    "cut": {
+     "start": 0.01,
+     "end": 0.42
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.38
+    },
+    "seconds": 0.41,
+    "held": 1,
+    "loudDb": -11.6,
+    "brightHz": 177,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.down_felt.2.ogg",
+      "bytes": 5987,
+      "sha256": "5412aa357b02a6e2",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.down_felt.2.mp3",
+      "bytes": 11540,
+      "sha256": "f75f86bf65177581",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.down_felt.3",
+    "row": "glass.down_felt",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/glass.down_felt.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.46
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.43
+    },
+    "seconds": 0.46,
+    "held": 1,
+    "loudDb": -14.9,
+    "brightHz": 181,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.down_felt.3.ogg",
+      "bytes": 6192,
+      "sha256": "6fbd125200cc6859",
+      "seconds": 0.46,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.down_felt.3.mp3",
+      "bytes": 12692,
+      "sha256": "740e6953060e67d6",
+      "seconds": 0.46,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.down_felt.4",
+    "row": "glass.down_felt",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/glass.down_felt.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -1,
+    "cut": {
+     "start": 0,
+     "end": 0.44
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.41
+    },
+    "seconds": 0.44,
+    "held": 1,
+    "loudDb": -13.9,
+    "brightHz": 183,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.down_felt.4.ogg",
+      "bytes": 6655,
+      "sha256": "408e9673d6f41796",
+      "seconds": 0.44,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.440 s on disk against 0.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.5 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.down_felt.4.mp3",
+      "bytes": 12116,
+      "sha256": "c5a5cbf51274cd23",
+      "seconds": 0.44,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.440 s on disk against 0.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.5 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "pour.short.1",
     "row": "pour.short",
     "kind": "one",
@@ -4169,11 +4445,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "glass.down_felt",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
