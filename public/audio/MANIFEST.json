@@ -770,37 +770,77 @@
    "kind": "perf",
    "group": "cards",
    "take": 1,
-   "source": "audio/sfx/source/cards.pickup.take1.wav",
-   "machineChecks": "not passed: its one remake is due",
-   "gainDb": 0,
+   "source": "audio/sfx/source/cards.pickup.take1.remake.wav",
+   "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
+   "gainDb": -0.4,
    "piece": 1,
    "cut": {
-    "start": 0.06,
-    "end": 4.84
+    "start": 0.32,
+    "end": 1.11
    },
    "sounding": {
     "start": 0.01,
-    "end": 4.75
+    "end": 0.76
    },
-   "seconds": 4.78,
+   "seconds": 0.79,
    "files": {
     "opus": {
      "file": "public/audio/opus/sfx/cards.pickup.1.ogg",
-     "bytes": 77148,
-     "sha256": "22d1af5da8ba5391",
-     "seconds": 4.78,
+     "bytes": 14455,
+     "sha256": "1089733cc09b887a",
+     "seconds": 0.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.7
+     "peakDb": -5
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.pickup.1.mp3",
-     "bytes": 116372,
-     "sha256": "d20aed6b06c8589e",
-     "seconds": 4.78,
+     "bytes": 20180,
+     "sha256": "080744e24779cec6",
+     "seconds": 0.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.9
+     "peakDb": -5.1
+    }
+   }
+  },
+  {
+   "id": "cards.pickup.2",
+   "row": "cards.pickup",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.pickup.take1.remake.wav",
+   "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
+   "gainDb": -0.4,
+   "piece": 2,
+   "cut": {
+    "start": 1.43,
+    "end": 4.48
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 3.02
+   },
+   "seconds": 3.05,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.pickup.2.ogg",
+     "bytes": 48854,
+     "sha256": "b0bbe57484f48fe2",
+     "seconds": 3.05,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -1.7
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.pickup.2.mp3",
+     "bytes": 74900,
+     "sha256": "d69c63c6a4b693bc",
+     "seconds": 3.05,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -1.7
     }
    }
   }
