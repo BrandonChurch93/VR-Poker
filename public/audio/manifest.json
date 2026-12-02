@@ -523,7 +523,7 @@
      "file": "sfx/dice.floor.2",
      "seconds": 2.48,
      "loop": null,
-     "peakDb": -5,
+     "peakDb": -5.7,
      "id": "dice.floor.2",
      "take": 2
     }
@@ -3285,46 +3285,46 @@
     "kind": "one",
     "group": "small",
     "take": 2,
-    "source": "audio/sfx/source/dice.floor.take2.wav",
-    "machineChecks": "not passed: its one remake is due",
+    "source": "audio/sfx/source/dice.floor.take2.remake.wav",
+    "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
     "gainDb": 0,
     "sounding": {
-     "start": 0,
-     "end": 2.15
+     "start": 0.11,
+     "end": 2.08
     },
     "seconds": 2.48,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/dice.floor.2.ogg",
-      "bytes": 36841,
-      "sha256": "220f2b8f27a14e17",
+      "bytes": 43409,
+      "sha256": "c09d6ab40dd4ec30",
       "seconds": 2.48,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5,
+      "peakDb": -5.7,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.2 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/dice.floor.2.mp3",
       "bytes": 61076,
-      "sha256": "f52f57f65b593b4a",
+      "sha256": "23c0b373cbe8c279",
       "seconds": 2.48,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.3,
+      "peakDb": -5.9,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }

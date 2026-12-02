@@ -63,12 +63,32 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 2, the remake (Dec 2, 2026, 1:35:53 AM MT)
+
+- Why this call: remake of take 2 of 2: failed check, one sound, no hole
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A single small die bouncing on a wooden floor and rolling away. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices. One single continuous sound from start to finish, with no pause in it." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Settings: duration_seconds 2.5, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 28, charged 28 by the API's character-cost header; running total 4127 of 25000. The account read 96244 before and null after (a drop of 0). That is 11.20 credits a second asked for, 11.29 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:35:51 GMT; character-cost: 28; content-type: audio/pcm; content-length: 476160
+- File kept: `audio/sfx/source/dice.floor.take2.remake.wav` (476204 bytes, sha256 809ad0a2f66781ea); raw 16-bit PCM at 48000 Hz, read as 2 channels (2.480 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.96 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 2.480 s, 48000 Hz, 2 channels; loudest sample -5.6 dB; true peak -5.6 dB; loudness -32.1 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 2.480 s against the row's 2.5 s (off by 0.020 s; allowed 0.250 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -6.0 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - FAIL: one sound, no hole: 5 sounding parts; the longest silence between two is 1.300 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:35:47 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:35:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `dice.floor.1`: take 1, the whole take (2.480 s; its sound runs 0.02 to 2.18 s); not turned down or up (true peak -3.7 dB); `public/audio/opus/sfx/dice.floor.1.ogg` (46145 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.1.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `dice.floor.2`: take 2, the whole take (2.480 s; its sound runs 0 to 2.15 s); not turned down or up (true peak -5 dB); `public/audio/opus/sfx/dice.floor.2.ogg` (36841 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.2.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `dice.floor.2`: take 2, the whole take (2.480 s; its sound runs 0.11 to 2.08 s); not turned down or up (true peak -5.6 dB); `public/audio/opus/sfx/dice.floor.2.ogg` (43409 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.2.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
