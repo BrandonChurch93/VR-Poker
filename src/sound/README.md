@@ -224,6 +224,23 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   | hand.whole seed 1987 | 0 / 0 | -3.439 / -3.4394 | 0 of 5,520,000 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
 
   A voice sounds in every stretch. No deepest change is over 5 dB.
+- THE SAME ON THE TREE WITH JOIN 28 IN IT (main 3b25ed4c merged, 9:10 to 9:35 AM MT), MEASURED.
+  The table above was made before that merge. Proofs (i) and (ii) give the same numbers. Proof
+  (iii) there:
+
+  | take | samples over -1.0 dB before / after the limiter | highest sample before, dB | stretches, with no voice | deepest, dB | longest time back, ms | largest step, dB | frames that differ where it does not work | the count (M37): holds, samples, time, deepest |
+  |---|---|---|---|---|---|---|---|---|
+  | night.first seed 2 | 1071 / 0 | +2.666 | 23, 0 | -3.666 | 310.7 | 0.0147 | 0 | 27, 1044, 722 ms, -3.466 dB |
+  | night.first seed 3 | 1118 / 0 | +2.342 | 27, 0 | -3.342 | 300.0 | 0.0162 | 0 | 29, 1070, 881 ms, -3.142 dB |
+  | night.first seed 1987 | 1418 / 0 | +2.488 | 25, 0 | -3.488 | 308.1 | 0.0168 | 0 | 29, 1396, 971 ms, -3.288 dB |
+  | review.hand seed 27 | 778 / 0 | +1.857 | 14, 0 | -2.857 | 312.2 | 0.0139 | 0 | 19, 748, 509 ms, -2.657 dB |
+  | hand.whole seed 1987 | 0 / 0 | -3.462 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
+
+  Behind the curve there: 6, 4, 4 and 1 samples over -1.0 dB, by 0.0000015 dB at the most. The
+  review hand's loudness there: no guard -20.81 LUFS; the fixed curve alone -20.82 LUFS, true peak
+  -0.62 dB; the limiter and the curve -21.08 LUFS, true peak -0.87 dB. The small moves against the
+  table above came with join 28. STATED, not measured apart: its list plays `bed.room_tone` 3.2 dB
+  lower (M42).
 - BEHIND THE FIXED CURVE, MEASURED (the same takes with the page's guard, `--page`): the curve's own
   4x filters move a sample by a hair. review.hand: 3 samples over -1.0 dB, the highest at
   -0.9999985 dB. night.first seed 2: 1 sample, -0.9999974 dB. Seed 3: 3 samples, -0.9999997 dB.
