@@ -20,4 +20,6 @@ export default defineConfig({
   plugins: [facts()],
   build: { outDir: "dist", emptyOutDir: true, target: "es2022", sourcemap: false, chunkSizeWarningLimit: 4000 },
   server: { host: "127.0.0.1" },
-});
+  // The tests of the build live in tests/ and beside the pipelines; a scratch file under out/ never counts.
+  test: { include: ["tests/**/*.test.ts", "pipeline/**/*.test.mjs"] },
+} as Parameters<typeof defineConfig>[0] & { test: { include: string[] } });
