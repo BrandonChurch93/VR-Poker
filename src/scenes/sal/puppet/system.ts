@@ -8,11 +8,12 @@
 // changes only there too: a stepped puppet, never a still one.
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
@@ -35,8 +36,16 @@ export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as co
  * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
  */
 const CARDS_WAIT_AT_MOST_SECONDS = 8;
-/** The actions a man picked himself that a line of his own cuts (a trial, the lead's ruling B231): the sip only. */
-const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip"]);
+/**
+ * The actions a man picked himself that a line of his own cuts (the lead's rulings B231 and of Dec 2, 2026,
+ * 2:27 PM MT; the manager's aim: "he is not to speak with the glass or his hand at his mouth"): the sip, the
+ * puff that takes his hand to his mouth, and the peanut. The puff he takes with the cigar in his teeth and no
+ * hand (its variant 1) runs on: kit/14-FACES.md, section 3, Sal's row, "He talks around it".
+ */
+const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip", "puff his cigar", "eat a peanut"]);
+/** The variants of those actions that bring no hand to his mouth, and so are left alone. */
+const NO_HAND_AT_HIS_MOUTH: Readonly<Record<string, readonly number[]>> = { "puff his cigar": [1] };
+export const cutByHisOwnLine = (action: string, variant: number): boolean => CUT_BY_HIS_OWN_LINE.has(action) && !(NO_HAND_AT_HIS_MOUTH[action] ?? []).includes(variant);
 
 /**
  * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
@@ -111,7 +120,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
     s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
     if (same) return;
-    s.lookFromPoint = tidy3(headPointNow(s, T, k));
+    // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
+    // look is written: each part of the new look starts from where it is, so a look begun inside the look
+    // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
+    const from = lookFromNow(world, me, T, ctx.config);
+    s.lookFromEyes = tidy3(from.eyes);
+    s.lookFromPoint = tidy3(from.head);
+    s.lookFromShoulders = tidy3(from.shoulders);
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
@@ -204,6 +219,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
+    s.lookFromEyes = aheadOf(ch, ctx.config);
+    s.lookFromShoulders = aheadOf(ch, ctx.config);
     s.lookAt = "You";
     s.lookUntil = ticksOf(1.5, ctx);
     start(s, "idle", [], 0, world, ctx, k);
@@ -306,11 +323,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
-    // A TRIAL (the lead's ruling B231): a man does not speak with the glass at his lips. On the puppet step
-    // a line of his own starts while a sip he picked himself still runs, the sip is cut as an action of the
-    // game cuts it (above): what comes in its place, here his rest, starts from where his hands are now. A
-    // puff and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
-    if (s.lineId !== null && s.lineId !== wasSaying && CUT_BY_HIS_OWN_LINE.has(s.action) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+    // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
+    // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
+    // the hand or a peanut he picked himself still runs, it is cut as an action of the game cuts it (above):
+    // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
+    // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
+    if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;

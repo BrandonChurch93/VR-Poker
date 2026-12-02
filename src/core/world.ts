@@ -279,6 +279,13 @@ export interface ManState {
   /** The point he looks at and the point he looked at before, room space; the tick the look changed; the tick it may wander again; how he turns (0 to 2). */
   lookPoint: Vec3;
   lookFromPoint: Vec3;
+  /**
+   * Where his eyes and his shoulders aimed when the look began (the faces' `lookFromNow`, src/faces/live.ts).
+   * `lookFromPoint` is then where his head aimed. Null: a slice of the old kind, and the face starts the
+   * three parts from `lookFromPoint`. Never [0, 0, 0] for "none": the face reads that as a point in the room.
+   */
+  lookFromEyes: Vec3 | null;
+  lookFromShoulders: Vec3 | null;
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
@@ -628,6 +635,8 @@ const stillMan = (): ManState => ({
   lineUntil: 0,
   lookPoint: [0, 0, 0],
   lookFromPoint: [0, 0, 0],
+  lookFromEyes: null,
+  lookFromShoulders: null,
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,

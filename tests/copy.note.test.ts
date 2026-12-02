@@ -36,6 +36,17 @@ describe("the note under the picture says what is drawn (M53)", () => {
     expect(buildNote(["table", "room"], 1)).toBe("VR Poker, still being built. The room and the table are built but not finished; everything else is a plain stand-in shape.");
   });
 
+  it("a name that is plural by itself takes \"are\" also where it stands alone, with the sentence's capital (the manager, Dec 2, 2026, 2:36 PM MT)", () => {
+    expect(buildNote(["hands"], 1)).toBe("VR Poker, still being built. Your hands are built but not finished; everything else is a plain stand-in shape.");
+    // Every other name alone keeps "is".
+    for (const [unit, name] of copy.seated.units) {
+      if (unit === "hands") continue;
+      expect(buildNote([unit], 1)).toBe(`VR Poker, still being built. ${name[0].toUpperCase()}${name.slice(1)} is built but not finished; everything else is a plain stand-in shape.`);
+    }
+    // The plural names are units of the kit.
+    for (const unit of copy.seated.plural) expect(Object.keys(config.units)).toContain(unit);
+  });
+
   it("the names are the kit's units, every one and no other", () => {
     expect(copy.seated.units.map(([unit]) => unit).sort()).toEqual(Object.keys(config.units).sort());
     expect(copy.seated.units.map(([, name]) => name)).toEqual(["Sal", "Vince", "Donnie", "the room", "the table", "your hands", "the buy menu"]);

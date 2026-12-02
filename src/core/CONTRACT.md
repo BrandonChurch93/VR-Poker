@@ -186,3 +186,19 @@ A cut is an action started over one that had not run out: on the puppet step it 
 - A drawer that plays whole performances (the built man, `src/scenes/sal/built/`): `from` and `carried[].from` are the stand-in's places, not his. For him they say WHAT was held, not where. He finds the pose he was in from `cutOf` (the row as he named it while it ran, the step as above, held at the row's last step when the performance was shorter) and eases from it to the new action's pose over the same `CUT_MOVE_MOST_SECONDS`. The ease is drawing only: it changes no length and no tick.
 - The bound the test holds: at a cut no hand and no held thing of the stand-in moves further in one puppet step than the same man's largest move of that thing inside a whole action of the same night (the smallest of the three seeds), and no held thing leaves a hand without a move of its own.
 - `cutsForTest.eased` (`puppet/system.ts`) is the test's switch to step a night with the cuts as they were before. Nothing else may set it.
+
+## L. A look's three from-points (Dec 2, 2026, 2:46 PM MT; the lead's word of 2:30 PM MT)
+
+A new look can begin inside the look before. The drawn head waits and then takes its seconds (`look.headFollowSeconds`), the shoulders longer, so each part must start from where it is. The face keeps no memory: the slice holds it.
+
+| Field of `world.men[man]` | What it holds |
+| --- | --- |
+| `lookFromEyes` | `Vec3 \| null`. The room point his eyes aimed at on the tick the look began. |
+| `lookFromPoint` | As before by name. Now the point his HEAD aimed at on that tick. |
+| `lookFromShoulders` | `Vec3 \| null`. The point his shoulders aimed at on that tick. |
+
+- Who writes them: `look()` and `init` of `src/scenes/sal/puppet/system.ts`, and no one else. `look()` takes the three from the faces' `lookFromNow(world, man, T, config)` (`src/faces/live.ts`), read BEFORE `lookPoint`, `lookAt` and `lookSince` are written, with `T` the tick the slice is written for. `init` writes the same straight-ahead point into all three.
+- Null (the default of `stillMan`) means a slice of the old kind: the face starts the three parts from `lookFromPoint`. Never write `[0, 0, 0]` for "none": the face reads that as a point in the room.
+- The stand-in's own head and eyes (`puppet/pose.ts`) still start from `lookFromPoint`, so they start from where the drawn head is. `headPointNow` of `pose.ts` is no longer called by the engine.
+- MEASURED in the game itself, whole nights of seeds 2, 1987 and 3, every tick, the faces' `lookAtTick`, the largest turn in one tick: head yaw before 0.781 to 0.802 rad, after 0.054 to 0.060 rad (the config's seconds allow 0.1047); shoulders before 0.142 to 0.192 rad, after 0.0112 to 0.0117 rad (allowed 0.0194). The chained sha256 of `world.game` and `world.talk` did not move, and no bound of `tests/men.cuts.test.ts` moved by a millimetre.
+
