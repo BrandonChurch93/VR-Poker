@@ -52,6 +52,17 @@ describe("the record of whole hands played in the emulator", () => {
     const record = JSON.parse(readFileSync(file, "utf8")) as { label: string; hands: { seed: number; handEnded: boolean; xrFramesStepped: number; ticks: number; happenings: string[]; everyTick: { minBetweenHandsM: number; minHandToHeadM: number; maxUnderFeltM: number; maxWristErrorM: number; ticksWithoutJoints: number } }[] };
     expect(record.label).toMatch(/^MEASURED/);
     expect(record.hands.length).toBeGreaterThanOrEqual(4);
+    // what the Phase 2 gate reads: an emulator (never a headset), the device profile, the real table and game, the commit
+    const gate = (JSON.parse(readFileSync(file, "utf8")) as { gate: { line: string; aWholeHandReachedItsEnd: boolean; seedsPlayed: number[]; seedsEnded: number[]; deviceProfile: string; table: string; game: string; commit: string; everyTick: { ticksWithoutJoints: number; skippedSteps: number } } }).gate;
+    expect(gate.line).toBe("emulator, not a headset");
+    expect(gate.aWholeHandReachedItsEnd).toBe(true);
+    expect(gate.seedsEnded).toEqual(gate.seedsPlayed);
+    expect(gate.deviceProfile).toBe("Meta Quest 3");
+    expect(gate.table).toBe("real");
+    expect(gate.game).toMatch(/^real/);
+    expect(gate.commit).toMatch(/^[0-9a-f]{7}/);
+    expect(gate.everyTick.ticksWithoutJoints).toBe(0);
+    expect(gate.everyTick.skippedSteps).toBe(0);
     for (const h of record.hands) {
       expect(h.handEnded, `seed ${h.seed}`).toBe(true);
       expect(h.happenings[h.happenings.length - 1]).toMatch(/hand_ended$/);

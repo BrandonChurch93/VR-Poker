@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "emulator:hands": "node tools/emulator/hands-play.mjs",
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "build": "node tools/build.mjs",
     "gate": "node tools/gate.mjs",

@@ -9,9 +9,22 @@
 //   - a placed sound sits between the ears by where it is; the room answers for mix.roomReverbSeconds;
 //   - the whole is brought to mix.programLufs and held under mix.truePeakMaxDb (true peak);
 //   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb).
-// It reads the WAV sources under audio/, never the files that ship: audio/sfx/source/<id>.take<N>.wav
-// (the .remake.wav of the same take when there is one), audio/voice/source/<line id>.take<N>.wav, and the
-// music of `music` in the config. --sounds DIR is looked in first, for <id>.wav.
+// It reads the WAV sources under audio/, never the files that ship, and it never builds a source's path
+// (Decision B26): public/audio/manifest.json names each kept piece's `source` and its `index`, and a row's
+// `take` is the index of the piece the game chose (src/sound/log.ts). Two roads, the first that fits (the
+// lead, Dec 2, 2026, 2:34 AM MT), and the mix's record names the road each sound took:
+//   (a) the source is a cut of its own: a file in a folder named `cuts` (audio/voice/cuts, audio/sfx/cuts)
+//       whose length is within 0.03 s of the piece's `seconds` (of its loop's stretch, for a loop shipped
+//       wrapped). It is played whole, with no gain and no fade added: the cutting is the shipping command's.
+//   (b) otherwise the list's `record.sfx` says which stretch of the source the piece is (`cut`, seconds in the
+//       source) and by how much it was turned to ship (`gainDb`): the mix plays that stretch at that level with
+//       the shipping command's two fades, and where the record names a shorter length than the source (a tail
+//       trimmed away) it stops there. With nothing in the record the source is played whole.
+// A file of the piece's own length outside a `cuts` folder goes by (b): by length alone a whole take that is
+// as long as its piece would lose the gain it ships at (MEASURED on the buyer's list of 2:26 AM MT: 13 pieces).
+// A line the list does not hold yet is read from audio/voice/cuts/<line id>.wav, where the voice cuts live;
+// music the list does not hold from `music` in the config. --sounds DIR is looked in first, for
+// <id>.take<N>.wav and <id>.wav.
 // A take of the game (vr-poker-world-take) keeps the night's sound rows so far: what began before the take and
 // still sounds at its start is heard from where it then is.
 // With no sound file yet, the row is logged and skipped: a missing file is never a failure. A take with no
@@ -19,31 +32,128 @@
 // The mix is out/work/mix/<take>.mix.wav (48 kHz, 16-bit, two channels) with its record. Nobody in the build
 // can hear (mix.note): the record holds what was measured, not how it sounds.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { OWN, RATE, classOf, plainRow, renderMix, wavBytes } from "./lib/mixer.mjs";
 
 export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]";
 
-/** The files a row's sound may be in, the first that exists is used. Pure but for the list of music in the config. */
-export const candidates = (row, cfg, { sounds = null, base = root } = {}) => {
-  const n = row.take + 1;
+/** The fades at the two ends of a stretch cut out of a source, in seconds: the shipping command's own (pipeline/sound/lib/ship.mjs). */
+export const CUT_FADE = { in: 0.005, out: 0.02 };
+
+/**
+ * The list of what ships, as the mix reads it: the items, and for each piece's id what the list's own record
+ * says of its source (`cut`, `gainDb`, `seconds`). Null when there is no list, or it cannot be read.
+ */
+export const readManifest = (base = root) => {
+  const file = join(base, "public", "audio", "manifest.json");
+  if (!existsSync(file)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(file, "utf8"));
+    const items = raw && typeof raw.items === "object" && raw.items ? raw.items : {};
+    const facts = new Map();
+    for (const e of [...(raw.record?.sfx ?? []), ...(raw.record?.voice ?? [])]) if (e && typeof e.id === "string") facts.set(e.id, e);
+    return { file, items, facts };
+  } catch {
+    return null;
+  }
+};
+
+/** A path the list names, from the repo's root; null when it is not a path inside the repo. */
+const inside = (base, path) => {
+  if (typeof path !== "string" || !path || isAbsolute(path)) return null;
+  const file = resolve(base, path);
+  const rel = relative(resolve(base), file);
+  return rel && !rel.startsWith("..") && !isAbsolute(rel) ? file : null;
+};
+
+/** How far a source's length may be from its piece's and still be the piece's own cut, in seconds. */
+export const OWN_CUT_WITHIN_SECONDS = 0.03;
+
+/**
+ * Where a row's sound is, in the order it is looked for. Each is { file, by, piece, cut, gainDb, seconds }:
+ * `by` which road named the file; `piece` what the list says of the piece that ships ({ seconds, loopSeconds },
+ * or null); `cut`, `gainDb` and `seconds` what the list's record says of its source (the stretch that is the
+ * piece, what it was turned by to ship, the length it ships at).
+ * Pure but for the config and the list handed in: no path of a sound is built here.
+ */
+export const candidates = (row, cfg, { sounds = null, base = root, manifest = null } = {}) => {
+  const whole_ = (file, by) => ({ file, by, piece: null, cut: null, gainDb: 0, seconds: null });
   const list = [];
-  if (sounds) list.push(join(sounds, `${row.id}.take${n}.wav`), join(sounds, `${row.id}.wav`));
-  if (row.kind === "music") {
-    const piece = [...(cfg.music?.radio ?? []), ...(cfg.music?.tape ? [cfg.music.tape] : [])].find((m) => m.id === row.id);
-    if (piece) list.push(join(base, cfg.music.sourceDir, piece.file));
-  } else if (row.kind === "line") {
-    list.push(join(base, "audio", "voice", "source", `${row.id}.take${n}.wav`), join(base, "audio", "voice", "source", `${row.id}.wav`));
-  } else {
-    list.push(join(base, "audio", "sfx", "source", `${row.id}.take${n}.remake.wav`), join(base, "audio", "sfx", "source", `${row.id}.take${n}.wav`));
+  if (sounds) list.push(whole_(join(sounds, `${row.id}.take${row.take + 1}.wav`), "--sounds"), whole_(join(sounds, `${row.id}.wav`), "--sounds"));
+  const item = manifest?.items?.[row.id];
+  const pieces = Array.isArray(item?.pieces) ? item.pieces : [];
+  // A line and a piece of music have one piece; a sound's row names the piece by its `index`.
+  const piece = row.kind === "sound" ? pieces.find((p) => p?.index === row.take) ?? null : pieces[0] ?? null;
+  const file = piece ? inside(base, piece.source) : null;
+  if (file) {
+    const fact = manifest.facts?.get(piece.id) ?? null;
+    const cut = fact?.cut && typeof fact.cut.start === "number" && typeof fact.cut.end === "number" && fact.cut.end > fact.cut.start && fact.cut.start >= 0 ? { start: fact.cut.start, end: fact.cut.end } : null;
+    const loop = piece.loop && typeof piece.loop.start === "number" && typeof piece.loop.end === "number" && piece.loop.end > piece.loop.start ? piece.loop.end - piece.loop.start : null;
+    list.push({
+      file, by: "the list's source",
+      piece: { seconds: typeof piece.seconds === "number" && piece.seconds > 0 ? piece.seconds : null, loopSeconds: loop },
+      cut, gainDb: typeof fact?.gainDb === "number" ? fact.gainDb : 0, seconds: typeof fact?.seconds === "number" && fact.seconds > 0 && !fact.loop ? fact.seconds : null,
+    });
+  }
+  if (row.kind === "line" && !file) list.push(whole_(join(base, "audio", "voice", "cuts", `${row.id}.wav`), "audio/voice/cuts"));
+  if (row.kind === "music" && !file) {
+    const m = [...(cfg.music?.radio ?? []), ...(cfg.music?.tape ? [cfg.music.tape] : [])].find((x) => x.id === row.id);
+    if (m) list.push(whole_(join(base, cfg.music.sourceDir, m.file), "music in the config"));
   }
   return list;
 };
 
-/** One channel of a sound file at 48 kHz, as numbers from -1 to 1. */
+/**
+ * The road a source takes, by its own length in seconds: "a" it is the piece's own cut and is played whole;
+ * "b" the list's record says what of it is the piece; "whole" nothing is known of it but its file. Pure.
+ */
+export const roadOf = (c, lengthSeconds) => {
+  if (c.by !== "the list's source") return { road: "whole", why: `named by ${c.by}; played whole` };
+  const near = (want) => want !== null && Math.abs(lengthSeconds - want) <= OWN_CUT_WITHIN_SECONDS;
+  const ownLength = near(c.piece?.seconds ?? null) || near(c.piece?.loopSeconds ?? null);
+  const inCuts = c.file.split(/[\\/]/).slice(0, -1).includes("cuts");
+  if (ownLength && inCuts) return { road: "a", why: "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added" };
+  const what = [c.cut ? `its stretch ${c.cut.start} to ${c.cut.end} s` : c.seconds !== null && c.seconds < lengthSeconds - 1e-6 ? `its first ${c.seconds} s` : "the whole of it", c.gainDb ? `turned by ${c.gainDb} dB` : "not turned up or down"].join(", ");
+  return { road: "b", why: `the source is ${!inCuts ? "not in a folder named cuts" : "not of the piece's length"}; by the list's record: ${what}` };
+};
+
+/** Why a row has no file, in words for the record. */
+export const whyNot = (row, { manifest = null } = {}) => {
+  if (row.kind === "music") return "no file of this music is there";
+  const item = manifest?.items?.[row.id];
+  if (row.kind === "line") return item ? "the list's source of this line is not there" : "the list of what ships does not hold this line, and audio/voice/cuts has no cut of it";
+  if (!manifest) return "there is no list of what ships (public/audio/manifest.json)";
+  if (!item) return "the list of what ships does not hold this sound";
+  if (!(item.pieces ?? []).some((p) => p?.index === row.take)) return `the list holds ${(item.pieces ?? []).length} piece(s) of this sound and none with index ${row.take}`;
+  return "the list's source of this piece is not there";
+};
+
+/** The stretch of a decoded source that is the piece, turned as it was to ship, faded at an edge that is not the file's own. */
+export const pieceOf = (samples, { cut = null, gainDb = 0, seconds = null } = {}) => {
+  let from = 0, to = samples.length;
+  if (cut) {
+    from = Math.min(samples.length, Math.round(cut.start * RATE));
+    to = Math.min(samples.length, Math.round(cut.end * RATE));
+  } else if (seconds !== null) to = Math.min(samples.length, Math.round(seconds * RATE));
+  if (from === 0 && to === samples.length && gainDb === 0) return samples;
+  const y = samples.slice(from, to);
+  const g = 10 ** (gainDb / 20);
+  if (g !== 1) for (let i = 0; i < y.length; i++) y[i] *= g;
+  const a = from > 0 ? Math.min(Math.round(CUT_FADE.in * RATE), y.length >> 1) : 0;
+  const b = to < samples.length ? Math.min(Math.round(CUT_FADE.out * RATE), y.length >> 1) : 0;
+  for (let i = 0; i < a; i++) y[i] *= i / a;
+  for (let i = 0; i < b; i++) y[y.length - 1 - i] *= i / b;
+  return y;
+};
+
+/**
+ * One channel of a sound file at 48 kHz, as numbers from -1 to 1. A file of two channels is read as their
+ * mean: without -rematrix_maxval ffmpeg adds the two at 0.707 each when it writes floats, and a sound that is
+ * the same in both ears comes out 3 dB louder than either (MEASURED, Dec 2, 2026).
+ */
 export const decode = (file) => {
-  const bytes = ffmpeg(["-i", file, "-map", "0:a:0", "-ac", "1", "-ar", String(RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"]);
+  const bytes = ffmpeg(["-i", file, "-map", "0:a:0", "-rematrix_maxval", "1.0", "-ac", "1", "-ar", String(RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"]);
   return new Float32Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.length / 4)).slice();
 };
 
@@ -95,14 +205,21 @@ export const soundLogOf = (take) => {
 export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true } = {}) => {
   const span = ticks ?? take.ticks - fromTick;
   if (fromTick < 0 || span < 1 || fromTick + span > take.ticks) throw new UsageError(`The take has ${take.ticks} ticks; ticks ${fromTick} to ${fromTick + span} are not all inside it.`);
+  const manifest = readManifest(base);
   const cache = new Map();
+  const decoded = new Map();
   const used = {};
+  const missing = {};
   const load = (row) => {
     const key = `${row.kind}|${row.id}|${row.take}`;
     if (!cache.has(key)) {
-      const file = candidates(row, cfg, { sounds, base }).find((f) => existsSync(f));
-      cache.set(key, file ? decode(file) : null);
-      if (file) used[key] = { file: shown(file), sha256: sha256Of(file) };
+      const c = candidates(row, cfg, { sounds, base, manifest }).find((x) => existsSync(x.file));
+      if (c && !decoded.has(c.file)) decoded.set(c.file, decode(c.file));
+      const source = c ? decoded.get(c.file) : null;
+      const road = c ? roadOf(c, source.length / RATE) : null;
+      cache.set(key, c ? (road.road === "b" ? pieceOf(source, c) : source) : null);
+      if (c) used[key] = { file: shown(c.file), sha256: sha256Of(c.file), by: c.by, road: road.road, why: road.why, cut: road.road === "b" ? c.cut : null, gainDb: road.road === "b" ? c.gainDb : 0, sourceSeconds: Number((source.length / RATE).toFixed(4)), seconds: Number((cache.get(key).length / RATE).toFixed(4)) };
+      else missing[key] = whyNot(row, { manifest });
     }
     return cache.get(key);
   };
@@ -120,7 +237,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     if (fromTick + span < take.ticks) for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n;
     return y;
   };
-  return { ...all, left: cut(all.left), right: cut(all.right), used, fromTick, ticks: span, seconds: span / tickHz };
+  return { ...all, left: cut(all.left), right: cut(all.right), used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
 };
 
 const run = async (argv) => {
@@ -150,16 +267,18 @@ const run = async (argv) => {
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
     fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
-    whole: s.skipped === 0, stats: s, checks, used: m.used, played: m.played, skipped: m.skipped, notes: m.notes,
+    whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
   }));
   console.log(`Mix: ${shown(out)}, ${m.seconds.toFixed(3)} s, ${m.left.length} samples at ${RATE} Hz, two channels; sha256 ${sha256(bytes).slice(0, 12)}`);
   console.log(`Events ${s.events}: ${s.played} played, ${s.skipped} skipped for a missing file, ${m.notes.length} left out with a note.`);
-  const missing = [...new Set(m.skipped.map((k) => `${k.kind} ${k.id} take ${k.take + 1}`))];
+  const missing = [...new Set(m.skipped.map((k) => `${k.kind} ${k.id} take ${k.take + 1}${m.missing[`${k.kind}|${k.id}|${k.take}`] ? ` (${m.missing[`${k.kind}|${k.id}|${k.take}`]})` : ""}`))];
   for (const k of missing.slice(0, 12)) console.log(`  skipped, no file yet: ${k}`);
   if (missing.length > 12) console.log(`  and ${missing.length - 12} more (all in the record)`);
   for (const n of m.notes.slice(0, 6)) console.log(`  note, tick ${n.tick}, ${n.id}: ${n.note}`);
+  const roads = Object.values(m.used).reduce((a, u) => ({ ...a, [u.road]: (a[u.road] ?? 0) + 1 }), {});
+  if (Object.keys(m.used).length) console.log(`Sources: ${roads.a ?? 0} the piece's own cut played whole (road a), ${roads.b ?? 0} cut and turned by the list's record (road b), ${roads.whole ?? 0} named another way and played whole; each is in the record.`);
   if (s.skipped && !s.silent) console.log("The mix is not whole: the levels below are of the sounds that have a file, brought to the program level without the rest.");
   console.log(s.silent ? "The mix is silence: no sound of this take has a file yet." : `Loudness ${s.lufs === null ? "not measurable (under 0.4 s of sound)" : `${s.lufs} LUFS (mix.programLufs ${cfg.mix.programLufs}${s.heldByPeak ? "; held under it by the peak limit" : ""})`}, true peak ${s.truePeakDb} dB (mix.truePeakMaxDb ${cfg.mix.truePeakMaxDb}), program gain ${s.programGainDb} dB${overRest === null ? "" : `; the voices stand ${overRest} dB over the rest (mix.voiceOverRestMinDb ${cfg.mix.voiceOverRestMinDb}: ${checks.voiceOverRest ? "met" : "NOT met"})`}.`);
   return 0;
