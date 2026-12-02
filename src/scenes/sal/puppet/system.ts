@@ -1,0 +1,231 @@
+// THE SYSTEM OF ONE STAND-IN MAN (slot "men" of src/core/CONTRACT.md). It writes world.men.<his name> and
+// nothing else. It never guesses what the game does: an action of the game starts because a happening of
+// world.game.happenings said so. The game's own pace and the talk's mayMove are the truth of the timing
+// (src/game/night.ts); the men do not gate the game, their actions fit inside the time the game gives.
+//
+// His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
+// his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
+// changes only there too: a stepped puppet, never a still one.
+import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
+import type { ManName, SeatName } from "../../../game/events";
+import { LINE } from "../../../talk/data";
+import { actionOf, LOOK_VARIANTS, runMostSeconds } from "./actions";
+import type { Character } from "./character";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { respond, type Response } from "./respond";
+import { tidy3 } from "./vec";
+
+const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
+const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
+
+/** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
+export const lookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const c = ctx.config;
+  const fr = frameOf(ch.name, c);
+  const sz = sizesOf(ch, c);
+  const tr = trunkAtRest(ch, c);
+  if (target === null) return aheadOf(ch, c);
+  if (target === "You") {
+    const p = world.hands.head.p;
+    // A head that was never placed (a night with no player's body, as on paper) sits at the player's seat at eye height.
+    return p[0] === 0 && p[1] === 0 && p[2] === 0 ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]]) : tidy3([p[0], p[1], p[2]]);
+  }
+  if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "cards") return tidy3(pointOf(s.cards === "held" ? "fan" : "cards", ch, fr, sz, tr));
+  return tidy3(pointOf(target, ch, fr, sz, tr));
+};
+
+export const makeManSystem = (ch: Character): System => {
+  const me = ch.name;
+
+  const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
+    const point = lookPointOf(target, ch, s, world, ctx);
+    const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+    s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
+    if (same) return;
+    s.lookFromPoint = tidy3(headPointNow(s, T, k));
+    s.lookPoint = point;
+    s.lookAt = target;
+    if (target === "You") ch.flags.look("player");
+    else if (target !== null && isMan(target)) ch.flags.look("man");
+    s.lookSince = T;
+    s.lookUntil = T + holdTicks;
+    // Three ways of turning to look, never the same twice running.
+    const stream = ctx.random.stream(`${ch.unit}.look`);
+    let v = stream.int(LOOK_VARIANTS);
+    if (v === s.lookVariant) v = (v + 1) % LOOK_VARIANTS;
+    s.lookVariant = v;
+  };
+
+  const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    const def = actionOf(name);
+    // Every action starts from where his hands and trunk are now.
+    s.from = fromOf(toldAt(s, T, ch, ctx.config));
+    let v = 0;
+    if (def.variants > 1) {
+      v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
+      if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
+    }
+    if (name !== "idle") s.lastVariant[name] = v;
+    // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
+    ch.flags.action(name);
+    s.action = name;
+    s.variant = v;
+    s.args = args;
+    s.actionSince = T;
+    // An action ends on a puppet step.
+    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args), ctx)) / k) * k);
+    s.busyUntil = def.kind === "game" ? s.actionUntil : null;
+    if (def.look) {
+      const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
+      look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+    }
+  };
+
+  const init = (world: World, ctx: Ctx): void => {
+    const s = world.men[me];
+    const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    s.lookPoint = lookPointOf("You", ch, s, world, ctx);
+    s.lookFromPoint = aheadOf(ch, ctx.config);
+    s.lookAt = "You";
+    s.lookUntil = ticksOf(1.5, ctx);
+    start(s, "idle", [], 0, world, ctx, k);
+    const wait = ctx.random.stream(`${ch.unit}.business`);
+    s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
+  };
+
+  const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
+    const s = world.men[me];
+    const view = world.game.view;
+    const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    const T = tick + 1;
+
+    // What happened this tick waits in his inbox for the next puppet step.
+    if (world.game.happenings.length > 0) {
+      const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
+      const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
+      for (const e of world.game.happenings) for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+    }
+    if (T % k !== 0) return;
+
+    // ---- a puppet step ----
+    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
+    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
+    const wasSaying = s.lineId;
+    if (mine) {
+      s.lineId = mine.lineId;
+      s.lineSince = mine.startTick;
+      s.lineUntil = mine.endTick;
+    } else {
+      s.lineId = null;
+    }
+
+    // The happenings, in the order they came. The last action of the game among them is the one he does.
+    const inbox: Response[] = s.inbox;
+    s.inbox = [];
+    const musts: Response[] = [];
+    let may: Response | null = null;
+    let lookTo: string | null | undefined;
+    let cards: string | null = null;
+    for (const r of inbox) {
+      if (r.tellOn && !s.tells.includes(r.tellOn)) {
+        s.tells = [...s.tells, r.tellOn];
+        ch.flags.tell();
+      }
+      if (r.tellOff) s.tells = s.tells.filter((t) => t !== r.tellOff);
+      if (r.cards) cards = r.cards;
+      if (r.action) {
+        if (r.must) musts.push(r);
+        else if (!may) may = r;
+      } else if (r.look !== undefined) lookTo = r.look;
+    }
+    // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
+    const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
+    if (act && !may) may = { action: act.action };
+    const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game");
+    if (musts.length > 0) {
+      // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
+      const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
+      const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      s.queue = run.slice(1);
+      start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
+      if (cards) s.cards = cards;
+    } else if (T >= s.actionUntil && s.queue.length > 0) {
+      const next = s.queue[0];
+      s.queue = s.queue.slice(1);
+      start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      if (cards) s.cards = cards;
+    } else if (free && may?.action) {
+      start(s, may.action, may.args ?? [], T, world, ctx, k);
+      if (act && may.action === act.action) act.flag();
+      if (cards) s.cards = cards;
+      if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (cards && cards !== s.cards) {
+      // His cards came or went with no action of his own: his hands find their new rest.
+      if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+      s.cards = cards;
+    }
+    if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+
+    // ---- where he looks ----
+    const acting = T < s.actionUntil && s.action !== "idle";
+    const lookStream = ctx.random.stream(`${ch.unit}.look`);
+    const second = ctx.clock.tickHz;
+    if (lookTo !== undefined && !(acting && actionOf(s.action).look)) {
+      look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
+    } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
+      // He looks at the one he speaks to.
+      const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
+      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
+      if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);
+    } else if (T >= s.lookUntil && !acting) {
+      // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
+      const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
+      const playerBusy = world.hands.reading.length > 0 || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
+      const roll = lookStream.next();
+      let target: string;
+      if (view?.turn === me) target = roll < 0.7 ? "cards" : "pot";
+      else if (speaker && roll < 0.75) target = speaker.speaker;
+      else if (playerBusy && roll < ch.watchesPlayer) target = "You";
+      else {
+        const others = MEN.filter((m) => m !== me);
+        const wander = [s.cards === "held" ? "cards" : "table", "pot", "You", others[0], others[1], "glass"];
+        target = lookStream.pick(wander);
+        if (target === s.lookAt) target = wander[(wander.indexOf(target) + 1) % wander.length];
+      }
+      look(s, target, T, ticksOf(lookStream.range(1.2, 3.2) * ch.tempo, ctx), world, ctx, k);
+      void second;
+    }
+
+    // ---- his idle business, when nothing of the game is his to do ----
+    if (s.action === "idle" && T >= s.nextBusinessAt) {
+      const stream = ctx.random.stream(`${ch.unit}.business`);
+      const hisTurn = view?.turn === me;
+      const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
+      if (!hisTurn && !dealing && s.lineId === null) {
+        const weights = ch.business.map((b) => b.weight * (b.tell && s.tells.includes(b.tell) ? (b.times ?? 1) : 1));
+        let roll = stream.next() * weights.reduce((a, b) => a + b, 0);
+        let pick = ch.business[0];
+        for (let i = 0; i < ch.business.length; i++) {
+          pick = ch.business[i];
+          roll -= weights[i];
+          if (roll < 0) break;
+        }
+        if (pick) start(s, pick.action, [], T, world, ctx, k);
+      }
+      const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
+      s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
+    }
+  };
+
+  // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
+  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+  const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    const { buildMan } = await import("./draw");
+    drawer = buildMan(ch, stage, ctx);
+  };
+  const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);
+
+  return { name: ch.unit, slot: "men", init, step, build, draw };
+};

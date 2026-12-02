@@ -1,0 +1,712 @@
+// THE ACTION TABLE of the three stand-in men (kit/14-FACES.md, section 4; kit/02-SUBJECT.md).
+// An action is a short run of clear poses: where each hand goes, how the trunk leans, what the face
+// marks do. It is played pose to pose, like a puppet: a pose is held, changed quickly, settled, held.
+// STAND-INS, every one: only what a man does, to what, and how long it takes are real. The lengths are
+// shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it.
+import { madeUpPlayer, paceSeconds as P } from "../../../game/gaps";
+import type { Character } from "./character";
+
+/** A place a hand goes to, by name (src/scenes/sal/puppet/rig.ts, pointOf), nudged in his own frame: up, to his right, forward. Metres. */
+export interface Reach {
+  to: string;
+  up?: number;
+  right?: number;
+  fwd?: number;
+}
+/** One pose of an action. `at` is the share of the action's length at which the pose is reached. What a key leaves out stays as it was. */
+export interface Key {
+  at: number;
+  /** Seconds the change into this pose takes. Left out: the plain time, times his tempo. */
+  move?: number;
+  R?: Reach;
+  L?: Reach;
+  /** Radians: lean toward the table, to his right, a turn of the shoulders, a nod down, a tilt of the head. shrug 0 to 1. */
+  lean?: number;
+  side?: number;
+  twist?: number;
+  nod?: number;
+  tilt?: number;
+  shrug?: number;
+  /** Face marks, 0 to 1. */
+  open?: number;
+  smile?: number;
+  brow?: number;
+  puff?: number;
+  /** What the hand holds from this pose on: a kind of thing, or null. */
+  holdR?: string | null;
+  holdL?: string | null;
+  /** Something the table and the sound want to know the tick of: "release", "grab", "knock", "show", "card:<seat>". */
+  mark?: string;
+}
+
+export type ActionKind = "game" | "react" | "business" | "rest";
+export interface ActionDef {
+  /** game: the game's own happening, it cuts whatever he is doing. react: only when he is free. business: his idle business. */
+  kind: ActionKind;
+  /** How long it takes, in seconds, for these arguments. */
+  seconds(args: readonly (string | number)[]): number;
+  /** How many performances there are. */
+  variants: number;
+  keys(variant: number, args: readonly (string | number)[], ch: Character): Key[];
+  /** Where he looks while he does it: a look target, or "arg0" for the seat named first in the arguments. */
+  look?: string;
+}
+
+/** The plain time a change of pose takes, seconds. A stand-in number of the acting, held here once. */
+export const PLAIN_MOVE = 0.2;
+
+/**
+ * The most seconds a run of actions of the game takes when the game asks one man for several on one tick
+ * (he tops up and calls; Sal folds the last hand and the pot is his to push): two of a man's quickest
+ * moves, or the longest of the run when that is longer. The run is squeezed to fit.
+ */
+export const runMostSeconds = (seconds: readonly number[]): number => {
+  const sum = seconds.reduce((a, b) => a + b, 0);
+  return Math.max(...seconds, Math.min(sum, low(P.manMove) * 1.8));
+};
+
+function low(v: number | readonly [number, number]): number {
+  return typeof v === "number" ? v : v[0];
+}
+const R = (to: string, up = 0, right = 0, fwd = 0): Reach => ({ to, up, right, fwd });
+const fixed = (seconds: number) => () => seconds;
+const laughOpen = (ch: Character) => Math.min(1, Math.max(0.12, (ch.gesture - 0.5) * 2));
+
+/** Stacks pushed past his line: the ante, a bet, a call, the match against the keys. Three performances. */
+const push = (v: number, g: number, twice = false): Key[] => {
+  const one = (a: number, b: number, mark: string): Key[] => {
+    const s = (x: number) => a + (b - a) * x;
+    if (v === 1)
+      // a toss: lifted and dropped
+      return [
+        { at: s(0.3), R: R("money", 0.03), holdR: "stack", mark: "grab" },
+        { at: s(0.55), R: R("money", 0.13) },
+        { at: s(0.8), R: R("line", 0.1), holdR: null, mark, lean: 0.04 * g },
+      ];
+    if (v === 2)
+      // a slow slide with a lean and a look down
+      return [
+        { at: s(0.25), R: R("money", 0.02), holdR: "stack", mark: "grab", lean: 0.08 * g },
+        { at: s(0.7), R: R("line", 0.02), lean: 0.18 * g, nod: 0.12, holdR: null, mark },
+        { at: s(0.88), R: R("line", 0.07), lean: 0.1 * g },
+      ];
+    // a straight push
+    return [
+      { at: s(0.3), R: R("money", 0.03), holdR: "stack", mark: "grab" },
+      { at: s(0.68), R: R("line", 0.03), lean: 0.1 * g, holdR: null, mark },
+    ];
+  };
+  return twice ? [...one(0, 0.5, "release"), ...one(0.46, 0.96, "release")] : one(0, 1, "release");
+};
+
+/** The cards Sal deals in one action: card j goes to seats[j % seats.length]. */
+const dealKeys = (v: number, seats: readonly string[], cards: number, from: number, to: number, g: number): Key[] => {
+  const keys: Key[] = [];
+  const each = (to - from) / Math.max(1, cards);
+  const up = v === 1 ? 0.12 : v === 2 ? 0.03 : 0.07;
+  for (let j = 0; j < cards; j++) {
+    const seat = seats[j % seats.length];
+    const a = from + each * j;
+    keys.push({ at: a + each * 0.4, move: 0.07, R: R("deckhand", 0.02), holdR: "card", mark: "grab" });
+    keys.push({ at: a + each * 0.95, move: 0.09, R: R(`toss:${seat}`, up), holdR: null, mark: `card:${seat}`, lean: v === 2 ? 0.1 * g : 0.04 * g });
+  }
+  return keys;
+};
+
+const seatsOf = (args: readonly (string | number)[]): string[] => args.filter((a): a is string => typeof a === "string");
+const countOf = (args: readonly (string | number)[], fallback = 1): number => {
+  const n = args.find((a): a is number => typeof a === "number");
+  return n === undefined ? fallback : n;
+};
+
+export const ACTIONS: Readonly<Record<string, ActionDef>> = {
+  // ---- at rest ----
+  idle: { kind: "rest", seconds: fixed(0.3), variants: 1, keys: () => [] },
+
+  // ---- the dealer (config key game.dealer) ----
+  "call the ante": {
+    kind: "game",
+    seconds: fixed(P.manAnte * 0.9),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [{ at: 0.55, move: 0.12, R: R("knock", 0.01), lean: 0.06 * ch.gesture, mark: "knock" }],
+  },
+  shuffle: {
+    kind: "game",
+    seconds: fixed(P.shuffle * 0.95),
+    variants: 3,
+    look: "deck",
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      const keys: Key[] = [{ at: 0.07, R: R("deck", 0.04, 0.05), L: R("deck", 0.04, -0.05), holdL: "deck", lean: 0.1 * g, mark: "grab" }];
+      const n = v === 0 ? 3 : v === 1 ? 5 : 2;
+      for (let i = 0; i < n; i++) {
+        const a = 0.12 + (0.7 * i) / n;
+        const b = a + 0.35 / n;
+        // v0 riffles, v1 overhand strips, v2 two long cuts
+        keys.push({ at: a + 0.12 / n, R: R("deck", v === 1 ? 0.16 : 0.1, 0.09), L: R("deck", v === 1 ? 0.07 : 0.1, -0.09), holdR: "deck" });
+        keys.push({ at: b, R: R("deck", 0.05, 0.03), L: R("deck", 0.05, -0.03), mark: "riffle" });
+      }
+      keys.push({ at: 0.88, R: R("deck", 0.03, 0.04), L: R("deck", 0.03, -0.04), holdR: null, holdL: null, mark: "release" });
+      keys.push({ at: 0.94, R: R("deck", 0.06, 0.04), nod: 0.05 });
+      return keys;
+    },
+  },
+  deal: {
+    kind: "game",
+    seconds: fixed(P.deal * 0.96),
+    variants: 3,
+    look: "deck",
+    keys: (v, args, ch) => {
+      const seats = seatsOf(args);
+      return [{ at: 0.05, L: R("deckhand", 0, -0.07), R: R("deckhand", 0.02), holdL: "deck", mark: "grab" }, ...dealKeys(v, seats, seats.length * 5, 0.06, 0.94, ch.gesture), { at: 0.985, L: R("deck", 0.03), holdL: null, mark: "release" }];
+    },
+  },
+  "take a fold": {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.9),
+    variants: 1,
+    look: "arg0",
+    keys: (_v, args) => [
+      { at: 0.4, R: R(`seat:${seatsOf(args)[0] ?? "You"}`, 0.02), holdR: "cards", mark: "grab" },
+      { at: 0.8, R: R("discards", 0.03), holdR: null, mark: "release" },
+    ],
+  },
+  "deal the draw": {
+    kind: "game",
+    seconds: fixed(low(P.manDraw) * 0.9),
+    variants: 1,
+    look: "arg0",
+    keys: (v, args, ch) => {
+      const seat = seatsOf(args)[0] ?? "You";
+      const n = countOf(args, 0);
+      if (n === 0) return [{ at: 0.4, R: R(`seat:${seat}`, 0.14), nod: 0.08 }];
+      return [
+        { at: 0.18, R: R(`seat:${seat}`, 0.02), holdR: "cards", mark: "grab" },
+        { at: 0.36, R: R("discards", 0.03), holdR: null, mark: "release" },
+        { at: 0.44, L: R("deckhand", 0, -0.07), holdL: "deck" },
+        ...dealKeys(v, [seat], n, 0.45, 0.9, ch.gesture),
+        { at: 0.97, L: R("deck", 0.03), holdL: null },
+      ];
+    },
+  },
+  "dealer draws": {
+    kind: "game",
+    seconds: fixed(P.beforeBetting * 0.9),
+    variants: 1,
+    look: "cards",
+    keys: (v, args, ch) => {
+      const n = countOf(args, 0);
+      if (n === 0) return [{ at: 0.45, R: R("cards", 0.01, 0.1), mark: "knock" }];
+      return [
+        { at: 0.2, R: R("fan", 0, 0.05), holdR: "cards", mark: "grab" },
+        { at: 0.38, R: R("discards", 0.03), holdR: null, mark: "release" },
+        ...dealKeys(v, [ch.name], n, 0.42, 0.86, ch.gesture),
+        { at: 0.95, R: R("cards", 0.02), nod: 0.2 },
+      ];
+    },
+  },
+  "call for the cards": {
+    kind: "game",
+    seconds: fixed(madeUpPlayer.show[0] * 0.9),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [
+      { at: 0.4, R: R("pot", 0.16), brow: 0.6, lean: 0.05 * ch.gesture },
+      { at: 0.7, R: R("pot", 0.13, 0.16) },
+    ],
+  },
+  "read a hand": {
+    kind: "game",
+    seconds: fixed(madeUpPlayer.show[0] * 0.9),
+    variants: 1,
+    look: "arg0",
+    keys: (_v, args) => [{ at: 0.45, R: R(`seat:${seatsOf(args)[0] ?? "You"}`, 0.13), nod: 0.12, brow: 0.3 }],
+  },
+  "push the pot": {
+    kind: "game",
+    seconds: fixed(P.potPush * 0.92),
+    variants: 1,
+    look: "pot",
+    keys: (_v, args) => {
+      const to = seatsOf(args);
+      const keys: Key[] = [{ at: 0.18, R: R("pot", 0.03, 0.08), L: R("pot", 0.03, -0.08), holdR: "stack", holdL: "stack", mark: "grab" }];
+      const each = 0.6 / Math.max(1, to.length);
+      to.forEach((seat, i) => {
+        keys.push({ at: 0.2 + each * (i + 0.8), move: 0.3, R: R(`pile:${seat}`, 0.03, 0.06), L: R(`pile:${seat}`, 0.03, -0.06), mark: `pot:${seat}` });
+        if (i < to.length - 1) keys.push({ at: 0.2 + each * (i + 1), R: R("pot", 0.03, 0.08), L: R("pot", 0.03, -0.08) });
+      });
+      keys.push({ at: 0.88, holdR: null, holdL: null, lean: -0.06 });
+      return keys;
+    },
+  },
+  "gather the cards": {
+    kind: "game",
+    seconds: fixed(P.gatherCards * 0.9),
+    variants: 1,
+    look: "table",
+    keys: (_v, args, ch) => {
+      const seats = seatsOf(args).filter((s) => s !== ch.name);
+      const keys: Key[] = [];
+      const each = 0.6 / Math.max(1, seats.length);
+      seats.forEach((seat, i) => keys.push({ at: 0.08 + each * (i + 0.85), R: R(`seat:${seat}`, 0.02), holdR: "cards", mark: "grab" }));
+      keys.push({ at: 0.8, R: R("discards", 0.03), L: R("deck", 0.03, -0.04), mark: "release" });
+      keys.push({ at: 0.93, R: R("deck", 0.03, 0.04), L: R("deck", 0.03, -0.04), holdR: null });
+      return keys;
+    },
+  },
+  "slide stacks back": {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.9),
+    variants: 1,
+    look: "arg0",
+    keys: (_v, args) => [
+      { at: 0.35, R: R("pot", 0.03), holdR: "stack", mark: "grab" },
+      { at: 0.75, R: R(`pile:${seatsOf(args)[0] ?? "You"}`, 0.03), holdR: null, mark: "release" },
+    ],
+  },
+  "break a roll": {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.9),
+    variants: 1,
+    look: "You",
+    keys: () => [
+      { at: 0.3, R: R("pile:You", 0.04), holdR: "roll", mark: "grab" },
+      { at: 0.55, R: R("money", 0.05), holdR: "stack" },
+      { at: 0.82, R: R("pile:You", 0.04), holdR: null, mark: "release" },
+    ],
+  },
+  "offer the keys hand": {
+    kind: "react",
+    seconds: fixed(1.2),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [{ at: 0.35, R: R("seat:You", 0.16), brow: 0.6, lean: 0.08 * ch.gesture }, { at: 0.8, R: R("seat:You", 0.14, 0.05) }],
+  },
+  "take the keys": {
+    kind: "react",
+    seconds: fixed(1.2),
+    variants: 1,
+    look: "pot",
+    keys: () => [
+      { at: 0.4, R: R("pot", 0.03), holdR: "keys", mark: "grab" },
+      { at: 0.8, R: R("money", 0.05, 0.1), holdR: null, mark: "release" },
+    ],
+  },
+  "take the money": {
+    kind: "react",
+    seconds: fixed(0.9),
+    variants: 1,
+    look: "You",
+    keys: () => [
+      { at: 0.4, R: R("seat:You", 0.04), holdR: "stack", mark: "grab" },
+      { at: 0.8, R: R("money", 0.04), holdR: null, mark: "release" },
+    ],
+  },
+  nudge: {
+    kind: "react",
+    seconds: fixed(0.8),
+    variants: 1,
+    look: "You",
+    keys: () => [
+      { at: 0.3, move: 0.1, R: R("pot", 0.01, 0, -0.05), mark: "knock", brow: 0.5 },
+      { at: 0.5, move: 0.1, R: R("pot", 0.06, 0, -0.05) },
+      { at: 0.7, move: 0.1, R: R("pot", 0.01, 0, -0.05), mark: "knock" },
+    ],
+  },
+  "wave it back": {
+    kind: "react",
+    seconds: fixed(0.8),
+    variants: 1,
+    look: "You",
+    keys: () => [
+      { at: 0.3, R: R("pot", 0.18), tilt: 0.1 },
+      { at: 0.55, R: R("pot", 0.18, 0.12), tilt: -0.1 },
+      { at: 0.8, R: R("pot", 0.18, -0.04), tilt: 0.06 },
+    ],
+  },
+
+  // ---- every man ----
+  ante: { kind: "game", seconds: fixed(P.beforeShuffle * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
+  "push a bet": { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
+  call: { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
+  raise: { kind: "game", seconds: fixed(low(P.manMove) * 0.95), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture, true) },
+  "match the keys": { kind: "game", seconds: fixed(P.manMatchesKeys * 0.6), variants: 1, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
+  "top up": {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.9),
+    variants: 1,
+    look: "table",
+    keys: () => [
+      { at: 0.25, R: R("jacket"), holdR: "roll", mark: "grab" },
+      { at: 0.55, R: R("money", 0.05), holdR: "stack", mark: "release" },
+      { at: 0.85, R: R("line", 0.03), holdR: null, mark: "release" },
+    ],
+  },
+  "take stacks back": {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.9),
+    variants: 1,
+    look: "pot",
+    keys: () => [
+      { at: 0.35, R: R("line", 0.03), holdR: "stack", mark: "grab" },
+      { at: 0.75, R: R("money", 0.03), holdR: null, mark: "release" },
+    ],
+  },
+  "look at his cards": {
+    kind: "game",
+    seconds: fixed(P.beforeBetting * 0.9),
+    variants: 3,
+    look: "cards",
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      if (v === 1)
+        // a peek at the corners first, then up
+        return [
+          { at: 0.25, L: R("cards", 0.01), R: R("cards", 0.02, 0.07), lean: 0.2 * g, nod: 0.4, mark: "grab" },
+          { at: 0.55, L: R("cards", 0.05), nod: 0.45, holdL: "cards" },
+          { at: 0.85, L: R("fan"), lean: 0.04 * g, nod: 0.25 },
+        ];
+      if (v === 2)
+        // swept up with one hand and fanned close to the chest, leaning back
+        return [
+          { at: 0.2, R: R("cards", 0.01), holdR: "cards", mark: "grab" },
+          { at: 0.5, R: R("fanUp", 0, 0.08), L: R("fanUp"), lean: -0.12 * g, nod: 0.22, holdL: "cards", holdR: null },
+          { at: 0.85, L: R("fan", 0.04), brow: 0.3 },
+        ];
+      return [
+        { at: 0.2, L: R("cards", 0.01), R: R("cards", 0.01, 0.07), mark: "grab" },
+        { at: 0.5, L: R("fanUp"), R: R("fanUp", 0, 0.1), nod: 0.3, holdL: "cards" },
+        { at: 0.85, L: R("fanUp", -0.03) },
+      ];
+    },
+  },
+  knock: {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.7),
+    variants: 3,
+    look: "pot",
+    keys: (v) => {
+      if (v === 1) return [{ at: 0.35, R: R("cards", 0.09, 0.12) }, { at: 0.55, move: 0.08, R: R("cards", 0.01, 0.12), nod: 0.1, mark: "knock" }];
+      if (v === 2)
+        return [
+          { at: 0.3, move: 0.1, R: R("restR", -0.02, 0, 0.05), mark: "knock" },
+          { at: 0.5, move: 0.1, R: R("restR", 0.04, 0, 0.05) },
+          { at: 0.7, move: 0.1, R: R("restR", -0.02, 0, 0.05), mark: "knock" },
+        ];
+      return [
+        { at: 0.25, R: R("cards", 0.08, 0.12) },
+        { at: 0.42, move: 0.08, R: R("cards", 0.01, 0.12), mark: "knock" },
+        { at: 0.6, move: 0.08, R: R("cards", 0.06, 0.12) },
+        { at: 0.78, move: 0.08, R: R("cards", 0.01, 0.12), mark: "knock" },
+      ];
+    },
+  },
+  fold: {
+    kind: "game",
+    seconds: fixed(low(P.manMove) * 0.85),
+    variants: 3,
+    look: "discards",
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      if (v === 1)
+        // laid face down and slid forward with one hand
+        return [
+          { at: 0.3, L: R("cards", 0.02), holdL: "cards" },
+          { at: 0.65, L: R("line", 0.02), lean: 0.1 * g, holdL: null, mark: "release" },
+          { at: 0.85, lean: -0.08 * g },
+        ];
+      if (v === 2)
+        // dropped, with a shrug
+        return [
+          { at: 0.3, L: R("fan", 0.06), shrug: 0.8, tilt: 0.12 },
+          { at: 0.55, L: R("line", 0.07, -0.08), holdL: null, mark: "release", shrug: 0.3, lean: 0.08 * g },
+          { at: 0.8, lean: -0.14 * g, shrug: 0 },
+        ];
+      // tossed at the discards
+      return [
+        { at: 0.3, R: R("fan", 0.02, 0.06), holdR: "cards", holdL: null, mark: "grab" },
+        { at: 0.6, move: 0.12, R: R("toss:discards", 0.08), holdR: null, mark: "release", lean: 0.06 * g },
+        { at: 0.82, lean: -0.1 * g },
+      ];
+    },
+  },
+  "ask for cards": {
+    kind: "game",
+    seconds: fixed(low(P.manDraw) * 0.45),
+    variants: 3,
+    look: "cards",
+    keys: (v, args, ch) => {
+      const n = countOf(args, 1);
+      const g = ch.gesture;
+      // Keeping all five: a tap on his cards.
+      if (n === 0) return [{ at: 0.4, move: 0.1, R: R("fan", 0.02, 0.04), mark: "knock" }, { at: 0.7, R: R("restR", 0.08), tilt: 0.1 * (v - 1) }];
+      if (v === 1)
+        return [
+          { at: 0.3, R: R("fan", 0.02, 0.05), holdR: "cards", mark: "grab", nod: 0.2 },
+          { at: 0.6, move: 0.12, R: R("toss:discards", 0.06), holdR: null, mark: "release" },
+          { at: 0.85, R: R("line", 0.1), brow: 0.4 },
+        ];
+      if (v === 2)
+        return [
+          { at: 0.25, R: R("fan", 0.02, 0.05), holdR: "cards", mark: "grab" },
+          { at: 0.5, R: R("cards", 0.02, 0.1), holdR: null, mark: "release", lean: 0.08 * g },
+          { at: 0.75, R: R("cards", 0.02, 0.1, 0.1), lean: 0.14 * g },
+        ];
+      return [
+        { at: 0.3, R: R("fan", 0.02, 0.05), holdR: "cards", mark: "grab", nod: 0.2 },
+        { at: 0.62, R: R("line", 0.02), holdR: null, mark: "release", lean: 0.1 * g },
+        { at: 0.85, R: R("line", 0.08) },
+      ];
+    },
+  },
+  "show his cards": {
+    kind: "game",
+    seconds: fixed(P.manShows * 0.6),
+    variants: 3,
+    look: "cards",
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      if (v === 1)
+        return [
+          { at: 0.25, L: R("fanUp", 0.03), nod: 0.2 },
+          { at: 0.55, move: 0.1, L: R("cards", 0.03), holdL: null, mark: "show", lean: 0.12 * g },
+          { at: 0.8, R: R("cards", 0.03, 0.12), lean: 0.05 * g, brow: 0.4 },
+        ];
+      if (v === 2)
+        return [
+          { at: 0.3, L: R("cards", 0.02), holdL: null, mark: "show" },
+          { at: 0.6, R: R("cards", 0.02, 0.14), L: R("cards", 0.02, -0.1), lean: 0.1 * g },
+          { at: 0.85, lean: -0.12 * g },
+        ];
+      return [
+        { at: 0.3, L: R("fanUp") },
+        { at: 0.62, L: R("cards", 0.02), R: R("cards", 0.02, 0.12), lean: 0.1 * g, holdL: null, mark: "show" },
+        { at: 0.85, lean: -0.05 * g },
+      ];
+    },
+  },
+  "pull in the pot": {
+    kind: "game",
+    seconds: fixed(P.gatherCards * 0.9),
+    variants: 3,
+    look: "pot",
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      if (v === 1)
+        // one arm, two rakes
+        return [
+          { at: 0.2, R: R("line", 0.03), holdR: "stack", mark: "grab", lean: 0.14 * g },
+          { at: 0.42, R: R("money", 0.03), holdR: null, mark: "release" },
+          { at: 0.62, R: R("line", 0.03, -0.08), holdR: "stack", mark: "grab" },
+          { at: 0.85, R: R("money", 0.03, -0.05), holdR: null, mark: "release", smile: 0.6 },
+        ];
+      if (v === 2)
+        // arms wide, then a lean back
+        return [
+          { at: 0.25, R: R("line", 0.03, 0.16), L: R("line", 0.03, -0.16), lean: 0.2 * g, holdR: "stack", holdL: "stack", mark: "grab" },
+          { at: 0.6, R: R("money", 0.03, 0.05), L: R("money", 0.03, -0.1), holdR: null, holdL: null, mark: "release" },
+          { at: 0.85, lean: -0.16 * g, smile: 0.8 },
+        ];
+      return [
+        { at: 0.28, R: R("line", 0.03, 0.08), L: R("line", 0.03, -0.08), lean: 0.16 * g, holdR: "stack", holdL: "stack", mark: "grab" },
+        { at: 0.7, move: 0.3, R: R("money", 0.03, 0.04), L: R("money", 0.03, -0.08), holdR: null, holdL: null, mark: "release", smile: 0.5 },
+      ];
+    },
+  },
+
+  // ---- answers: only when he is free ----
+  laugh: {
+    kind: "react",
+    seconds: fixed(1.6),
+    variants: 3,
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      const o = laughOpen(ch);
+      if (v === 1)
+        // forward, a slap on the felt
+        return [
+          { at: 0.2, lean: 0.2 * g, open: 0.9 * o, smile: 1, nod: 0.15 },
+          { at: 0.35, move: 0.1, R: R("cards", 0.01, 0.12), mark: "knock", open: 0.4 * o, shrug: 0.6 * o },
+          { at: 0.5, open: 0.9 * o, shrug: 0.1 },
+          { at: 0.65, open: 0.3 * o, shrug: 0.6 * o },
+          { at: 0.8, open: 0.7 * o, lean: 0.08 * g, shrug: 0 },
+          { at: 0.92, open: 0.1 * o, smile: 0.6 },
+        ];
+      if (v === 2)
+        // a chuckle with a shake of the head
+        return [
+          { at: 0.2, tilt: 0.14 * g, open: 0.5 * o, smile: 0.9, shrug: 0.5 * o },
+          { at: 0.4, tilt: -0.14 * g, open: 0.2 * o, shrug: 0 },
+          { at: 0.6, tilt: 0.1 * g, open: 0.5 * o, shrug: 0.5 * o },
+          { at: 0.8, tilt: 0, open: 0.15 * o, smile: 0.6, shrug: 0 },
+        ];
+      // thrown back, the whole body
+      return [
+        { at: 0.15, lean: -0.2 * g, nod: -0.25, open: 0.9 * o, smile: 1, shrug: 0.7 * o },
+        { at: 0.3, open: 0.4 * o, shrug: 0.1 },
+        { at: 0.45, open: 0.9 * o, shrug: 0.7 * o },
+        { at: 0.6, open: 0.4 * o, shrug: 0.1 },
+        { at: 0.75, open: 0.8 * o, lean: -0.1 * g, shrug: 0.6 * o },
+        { at: 0.9, open: 0.15 * o, smile: 0.6, shrug: 0 },
+      ];
+    },
+  },
+  "lean back": {
+    kind: "react",
+    seconds: fixed(1.5),
+    variants: 3,
+    keys: (v, _a, ch) => {
+      const g = ch.gesture;
+      if (v === 1) return [{ at: 0.3, lean: -0.2 * g, R: R("chest", 0, -0.04), L: R("chest", -0.03, 0.04), nod: -0.05 }, { at: 0.85, lean: -0.16 * g }];
+      if (v === 2) return [{ at: 0.3, lean: -0.18 * g, side: 0.1 * g, R: R("restR", 0.02, 0.18, -0.22), tilt: 0.08 }, { at: 0.85, side: 0.06 * g }];
+      return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
+    },
+  },
+  "lean in": { kind: "react", seconds: fixed(1), variants: 1, look: "You", keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.25 * ch.gesture, nod: -0.05, brow: 0.5 }, { at: 0.8, lean: 0.2 * ch.gesture }] },
+  nod: { kind: "react", seconds: fixed(0.8), variants: 1, keys: () => [{ at: 0.4, move: 0.15, nod: 0.22 }, { at: 0.75, nod: 0.04 }] },
+  "good night": {
+    kind: "react",
+    seconds: fixed(P.goodNight * 0.5),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [
+      { at: 0.25, lean: -0.15 * ch.gesture, R: R("chest", 0.2, 0.2, 0.1), smile: 0.4 },
+      { at: 0.45, R: R("chest", 0.2, 0.28, 0.1) },
+      { at: 0.65, R: R("chest", 0.2, 0.2, 0.1) },
+    ],
+  },
+
+  // ---- idle business ----
+  sip: {
+    kind: "business",
+    seconds: fixed(2.2),
+    variants: 3,
+    keys: (v) => {
+      if (v === 1)
+        // a swirl first
+        return [
+          { at: 0.15, R: R("glass", 0.04), holdR: "glass", mark: "grab" },
+          { at: 0.28, R: R("glass", 0.1, 0.03) },
+          { at: 0.38, R: R("glass", 0.1, -0.03) },
+          { at: 0.55, R: R("mouth", -0.02), nod: -0.18 },
+          { at: 0.8, R: R("glass", 0.04), nod: 0, mark: "release", holdR: null },
+        ];
+      if (v === 2)
+        // knocked back
+        return [
+          { at: 0.2, R: R("glass", 0.04), holdR: "glass", mark: "grab" },
+          { at: 0.42, move: 0.14, R: R("mouth", 0), nod: -0.35 },
+          { at: 0.62, R: R("glass", 0.04), nod: 0.05, mark: "release", holdR: null, open: 0.3 },
+          { at: 0.8, open: 0 },
+        ];
+      return [
+        { at: 0.2, R: R("glass", 0.04), holdR: "glass", mark: "grab" },
+        { at: 0.45, R: R("mouth", -0.02), nod: -0.2 },
+        { at: 0.62, nod: -0.24 },
+        { at: 0.85, R: R("glass", 0.04), nod: 0, mark: "release", holdR: null },
+      ];
+    },
+  },
+  "puff his cigar": {
+    kind: "business",
+    seconds: fixed(2),
+    variants: 3,
+    keys: (v) => {
+      // v1: no hands, the cigar stays in his teeth
+      if (v === 1) return [{ at: 0.25, puff: 1, nod: -0.06 }, { at: 0.5, puff: 0.2, open: 0.25 }, { at: 0.7, puff: 0.8 }, { at: 0.9, puff: 0, open: 0 }];
+      if (v === 2)
+        // taken out and the ash knocked off to the side
+        return [
+          { at: 0.2, R: R("mouth", -0.02, 0.03), puff: 1 },
+          { at: 0.4, R: R("restR", 0.06, 0.2, -0.05), holdR: "cigar", puff: 0, open: 0.3 },
+          { at: 0.55, move: 0.08, R: R("restR", 0.02, 0.2, -0.05), mark: "knock", open: 0 },
+          { at: 0.8, R: R("mouth", -0.02, 0.03), holdR: null },
+        ];
+      return [
+        { at: 0.2, R: R("mouth", -0.02, 0.03), puff: 1 },
+        { at: 0.42, R: R("chest", 0.05, 0.22, 0.1), holdR: "cigar", puff: 0, open: 0.35, nod: -0.1 },
+        { at: 0.62, open: 0.1 },
+        { at: 0.82, R: R("mouth", -0.02, 0.03), holdR: null, open: 0 },
+      ];
+    },
+  },
+  "square the deck": {
+    kind: "business",
+    seconds: fixed(1.2),
+    variants: 1,
+    look: "deck",
+    keys: () => [
+      { at: 0.3, R: R("deck", 0.03, 0.04), L: R("deck", 0.03, -0.04) },
+      { at: 0.5, move: 0.1, R: R("deck", 0.05, 0.03), L: R("deck", 0.05, -0.03) },
+      { at: 0.7, move: 0.1, R: R("deck", 0.02, 0.04), L: R("deck", 0.02, -0.04), mark: "knock" },
+    ],
+  },
+  "shoot his cuffs": {
+    kind: "business",
+    seconds: fixed(1.6),
+    variants: 1,
+    keys: () => [
+      { at: 0.25, R: R("handL", 0.03, 0, -0.06) },
+      { at: 0.4, move: 0.1, R: R("handL", 0.03, 0, -0.1) },
+      { at: 0.65, R: R("restR"), L: R("restR", 0.03, 0, -0.06) },
+      { at: 0.8, move: 0.1, L: R("restR", 0.03, 0, -0.1) },
+    ],
+  },
+  "smooth his jacket": {
+    kind: "business",
+    seconds: fixed(1.6),
+    variants: 1,
+    keys: () => [{ at: 0.3, R: R("jacket", 0.06) }, { at: 0.65, move: 0.35, R: R("jacket", -0.1) }],
+  },
+  "fix his hair": {
+    kind: "business",
+    seconds: fixed(1.4),
+    variants: 3,
+    keys: (v) => {
+      if (v === 1) return [{ at: 0.3, R: R("hair", 0, 0.05), L: R("hair", 0, -0.05), nod: 0.1 }, { at: 0.65, R: R("hair", -0.02, 0.07, -0.1), L: R("hair", -0.02, -0.07, -0.1), nod: -0.05 }];
+      if (v === 2) return [{ at: 0.3, R: R("hair", 0, 0.06), tilt: -0.15 }, { at: 0.5, move: 0.1, R: R("hair", 0.02, 0.1, -0.08), tilt: 0.12 }];
+      return [{ at: 0.3, R: R("hair") }, { at: 0.65, move: 0.3, R: R("hair", -0.02, 0, -0.1) }];
+    },
+  },
+  "play with his chain": {
+    kind: "business",
+    seconds: fixed(1.6),
+    variants: 1,
+    keys: () => [{ at: 0.25, R: R("chain") }, { at: 0.45, R: R("chain", 0, 0.04) }, { at: 0.62, R: R("chain", 0, -0.02) }, { at: 0.8, R: R("chain", 0.02, 0.04) }],
+  },
+  "drum the rail": {
+    kind: "business",
+    seconds: fixed(1.2),
+    variants: 1,
+    keys: () => {
+      const keys: Key[] = [];
+      for (let i = 0; i < 6; i++) keys.push({ at: 0.12 + i * 0.13, move: 0.07, R: R("restR", i % 2 ? 0.04 : 0), L: R("restL", i % 2 ? 0 : 0.04), mark: "knock" });
+      return keys;
+    },
+  },
+  "eat a peanut": {
+    kind: "business",
+    seconds: fixed(1.8),
+    variants: 1,
+    keys: () => [
+      { at: 0.2, R: R("pocket"), holdR: "peanut", mark: "grab" },
+      { at: 0.45, R: R("mouth", -0.02), open: 0.6 },
+      { at: 0.55, holdR: null, open: 0.1 },
+      { at: 0.68, open: 0.4 },
+      { at: 0.8, open: 0.05 },
+      { at: 0.9, open: 0.3 },
+    ],
+  },
+};
+
+/** The frequent actions of config key acting.frequentActions that are a turn of the head, not a run of poses. */
+export const LOOK_ACTIONS: readonly string[] = ["look at the player", "look at another man"];
+/** How many ways he has of turning to look at somebody: eyes then head; head and shoulders; eyes first, the head late. */
+export const LOOK_VARIANTS = 3;
+
+export const actionOf = (name: string): ActionDef => {
+  const def = ACTIONS[name];
+  if (!def) throw new Error(`men: no action "${name}" in the action table`);
+  return def;
+};

@@ -1,0 +1,407 @@
+// LIVE PLAYING with the browser's own audio (kit/12-SOUND.md, section 8). It reads the rows of the
+// event log and nothing else, and gives nothing back: no state of the game, no pixel and no tick
+// depends on it. The audio clock is used only to say when a file starts on the sound card.
+//
+//   every sound from its source's place, heard from the player's head (a panner each; the listener
+//     follows world.hands.head); bed.room_tone has no place and is everywhere
+//   one short room for every dry sound (mix.roomReverbSeconds): voices, table sounds and the radio
+//     are sent to one convolver
+//   levels by `mix`: the voices are the reference (a line is brought to mix.voiceLufs where the list
+//     gives its measured loudness); the beds mix.bedsBelowVoiceDb under them; the radio
+//     mix.radioBelowVoiceDb under them; while a voice sounds, the table's sounds are turned down by
+//     mix.voiceOverRestMinDb
+//   loops by the list's loop points
+//   the radio as one small speaker: one channel, a narrow band, from its place, static under it;
+//     the tape wider and louder (kit/12-SOUND.md, section 7)
+// In capture this file is never made: nothing plays, and `npm run mix` reads the same log.
+import type { ShowcaseConfig } from "../core/config";
+import { createRandom } from "../core/random";
+import type { ClockNumbers } from "../core/tick";
+import type { SoundEvent, Vec3, World } from "../core/world";
+import type { AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
+import { SOUND } from "./book";
+import type { Loader } from "./loader";
+import { placeOf } from "./places";
+import { TUNING } from "./tuning";
+
+const db = (v: number) => Math.pow(10, v / 20);
+type Bus = "voice" | "effects" | "beds" | "radio";
+
+interface Voice {
+  row: SoundEvent;
+  source: SourceLike;
+  gain: GainLike;
+  panner: PannerLike | null;
+  nodes: NodeLike[];
+  level: number;
+  bus: Bus;
+  /** On the audio clock: when the file runs out by itself; Infinity for a loop. */
+  endsAt: number;
+  moves: string | null;
+}
+
+export interface PlayerStats {
+  running: boolean;
+  started: number;
+  playing: number;
+  waitingForFile: number;
+  notLoaded: number;
+  late: number;
+  unknown: number;
+}
+
+export interface PlayerDeps {
+  audio: AudioLike;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
+  config: ShowcaseConfig;
+  clock: ClockNumbers;
+}
+
+/** Which of the four levels of `mix` a row belongs to. */
+export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
+  if (row.kind === "line") return "voice";
+  if (row.kind === "music" || row.id === "bed.radio_static" || row.id === "tape.hiss") return "radio";
+  return SOUND.get(row.id)?.group === "beds" ? "beds" : "effects";
+};
+const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
+
+export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
+  const mix = config.mix;
+  // Where each level was last sent. An AudioParam's own `value` is not read back or written while a
+  // ramp runs: writing it would end the ramp at once.
+  const sent = new WeakMap<ParamLike, number>();
+  const set = (p: ParamLike, v: number) => {
+    sent.set(p, v);
+    p.setValueAtTime(v, audio.currentTime);
+  };
+  const ramp = (p: ParamLike, to: number, seconds: number) => {
+    const now = audio.currentTime;
+    if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(now);
+    else {
+      p.cancelScheduledValues(now);
+      p.setValueAtTime(sent.get(p) ?? p.value, now);
+    }
+    if (seconds > 0) p.linearRampToValueAtTime(to, now + seconds);
+    else p.setValueAtTime(to, now);
+    sent.set(p, to);
+  };
+  const gainNode = (v: number) => {
+    const g = audio.createGain();
+    set(g.gain, v);
+    return g;
+  };
+
+  // ---- the graph that never changes ----
+  const master = gainNode(0);
+  master.connect(audio.destination);
+  const buses: Record<Bus, GainLike> = {
+    voice: gainNode(1),
+    effects: gainNode(1),
+    beds: gainNode(db(-mix.bedsBelowVoiceDb)),
+    radio: gainNode(db(-mix.radioBelowVoiceDb)),
+  };
+  for (const b of Object.values(buses)) b.connect(master);
+  // The one short room. Its tail is made from the config's seed, so it is the same room on every visit.
+  const room = audio.createConvolver();
+  const tail = audio.createBuffer(2, Math.max(1, Math.round(mix.roomReverbSeconds * audio.sampleRate)), audio.sampleRate);
+  const noise = createRandom(config.seed).stream("sound.room");
+  for (let ch = 0; ch < tail.numberOfChannels; ch++) {
+    const data = tail.getChannelData(ch);
+    // Down 60 dB at the end of mix.roomReverbSeconds.
+    for (let i = 0; i < data.length; i++) data[i] = (noise.next() * 2 - 1) * Math.pow(10, (-3 * i) / data.length);
+  }
+  room.normalize = true;
+  room.buffer = tail;
+  const roomReturn = gainNode(1);
+  room.connect(roomReturn);
+  roomReturn.connect(master);
+  const sends: Partial<Record<Bus, GainLike>> = {};
+  for (const name of ["voice", "effects", "radio"] as const) {
+    const send = gainNode(db(TUNING.roomSendDb));
+    buses[name].connect(send);
+    send.connect(room);
+    sends[name] = send;
+  }
+
+  let running = false;
+  let events: readonly SoundEvent[] | null = null;
+  let cursor = 0;
+  const keyed = new Map<string, Voice>();
+  const loose = new Set<Voice>();
+  /** Loops and music whose file had not arrived when their row came: started as soon as it has. */
+  const waiting = new Map<string, SoundEvent>();
+  const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0 };
+  let ducked = false;
+
+  const place = (p: PannerLike, at: Vec3) => {
+    if (p.positionX && p.positionY && p.positionZ) {
+      set(p.positionX, at[0]);
+      set(p.positionY, at[1]);
+      set(p.positionZ, at[2]);
+    } else p.setPosition?.(at[0], at[1], at[2]);
+  };
+
+  const pieceOf = (row: SoundEvent): { buffer: BufferLike; loop: { start: number; end: number } | null; lufs: number | undefined } | "unknown" | "not loaded" => {
+    const pieces = loader.pieces(row.id);
+    if (!pieces.length) return "unknown";
+    const n = ((row.take % pieces.length) + pieces.length) % pieces.length;
+    const buffer = loader.buffer(row.id, n);
+    return buffer ? { buffer, loop: pieces[n].loop, lufs: pieces[n].lufs } : "not loaded";
+  };
+
+  const end = (v: Voice, fadeSeconds: number) => {
+    const now = audio.currentTime;
+    ramp(v.gain.gain, 0, fadeSeconds);
+    try {
+      v.source.stop(now + fadeSeconds);
+    } catch {
+      // It had ended already.
+    }
+    v.endsAt = now + fadeSeconds;
+    if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
+    loose.add(v);
+  };
+  const drop = (v: Voice) => {
+    loose.delete(v);
+    if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
+    for (const n of [v.source, ...v.nodes]) n.disconnect();
+    // A piece of music is long: its decoded sound is let go when it has ended.
+    if (v.row.kind === "music") loader.release(v.row.id);
+  };
+
+  /** Starts a row's file now. `lateTicks`: how far into it the night already is. */
+  const begin = (row: SoundEvent, lateTicks: number): boolean => {
+    const found = pieceOf(row);
+    if (found === "unknown") {
+      counts.unknown++;
+      return true;
+    }
+    if (found === "not loaded") return false;
+    const { buffer, loop, lufs } = found;
+    const bus = busOf(row);
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    set(source.playbackRate, row.rate);
+    // A line is brought to mix.voiceLufs where its measured loudness is on the list.
+    let level = row.kind === "line" && lufs !== undefined ? db(mix.voiceLufs - lufs) : 1;
+    if (row.id === "bed.radio_static" || row.id === "tape.hiss") level *= db(-TUNING.staticUnderMusicDb);
+    if (bus === "radio" && isTape(row)) level *= db(TUNING.tapeAboveRadioDb);
+    const gain = gainNode(0);
+    const nodes: NodeLike[] = [gain];
+    source.connect(gain);
+    let out: NodeLike = gain;
+    if (bus === "radio") {
+      // One small speaker: one channel and a narrow band. The tape's band is wider.
+      const [low, high] = isTape(row) ? TUNING.tapeBandHz : TUNING.radioBandHz;
+      gain.channelCount = 1;
+      gain.channelCountMode = "explicit";
+      gain.channelInterpretation = "speakers";
+      const highpass = audio.createBiquadFilter();
+      highpass.type = "highpass";
+      set(highpass.frequency, low);
+      const lowpass = audio.createBiquadFilter();
+      lowpass.type = "lowpass";
+      set(lowpass.frequency, high);
+      out.connect(highpass);
+      highpass.connect(lowpass);
+      out = lowpass;
+      nodes.push(highpass, lowpass);
+    }
+    let panner: PannerLike | null = null;
+    if (row.at) {
+      panner = audio.createPanner();
+      panner.panningModel = "HRTF";
+      panner.distanceModel = "inverse";
+      panner.refDistance = TUNING.pannerRefDistanceM;
+      panner.rolloffFactor = TUNING.pannerRolloff;
+      place(panner, row.at);
+      out.connect(panner);
+      out = panner;
+      nodes.push(panner);
+    }
+    out.connect(buses[bus]);
+
+    const now = audio.currentTime;
+    const into = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
+    let offset = into;
+    let endsAt = Infinity;
+    if (row.loop) {
+      source.loop = true;
+      // The length of a loop is read from the decoded sound, never from the source's length (pipeline/format).
+      const from = loop ? Math.min(loop.start, buffer.duration) : 0;
+      const to = loop ? Math.min(loop.end, buffer.duration) : buffer.duration;
+      source.loopStart = from;
+      source.loopEnd = loop ? to : 0;
+      offset = from + (to > from ? into % (to - from) : 0);
+    } else {
+      if (into >= buffer.duration) {
+        for (const n of [source, ...nodes]) n.disconnect();
+        counts.late++;
+        return true;
+      }
+      endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
+    }
+    // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
+    const fade = row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
+    ramp(gain.gain, row.gain * level, fade);
+    source.start(now, offset);
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null };
+    if (row.key !== null) {
+      const before = keyed.get(row.key);
+      // A key names one playing sound: what sounded under it ends as the new one starts.
+      if (before) end(before, TUNING.stopFadeSeconds);
+      keyed.set(row.key, voice);
+    } else loose.add(voice);
+    counts.started++;
+    return true;
+  };
+
+  const canCome = (row: SoundEvent): boolean => {
+    const pieces = loader.pieces(row.id);
+    const state = loader.fileState(row.id, pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0);
+    return state === "waiting" || state === "fetched";
+  };
+
+  const play = (row: SoundEvent, worldTick: number) => {
+    // A row is written during its own tick and read after it: one tick old is on time.
+    const lateTicks = Math.max(0, worldTick - row.tick - 1);
+    const late = lateTicks / clock.tickHz > TUNING.lateSeconds;
+    const long = row.loop || row.kind === "music" || row.kind === "line";
+    if (late && !long) {
+      counts.late++;
+      return;
+    }
+    if (begin(row, late ? lateTicks : 0)) return;
+    // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
+    // held and started when it is here, at the place in the file the night has come to by then.
+    if (row.key !== null && long && canCome(row)) {
+      waiting.set(row.key, row);
+      loader.want([row.id]);
+    } else counts.notLoaded++;
+  };
+
+  const handle = (row: SoundEvent, world: Readonly<World>) => {
+    if (row.action === "play") return play(row, world.tick);
+    if (row.key === null) return;
+    if (row.action === "stop") {
+      waiting.delete(row.key);
+      const v = keyed.get(row.key);
+      if (v && v.row.id === row.id) end(v, row.fadeTicks / clock.tickHz);
+      return;
+    }
+    const v = keyed.get(row.key);
+    const held = waiting.get(row.key);
+    if (held) waiting.set(row.key, { ...held, gain: row.gain, rate: row.rate, at: row.at ?? held.at, source: row.source ?? held.source });
+    if (!v) return;
+    const seconds = row.fadeTicks / clock.tickHz;
+    ramp(v.gain.gain, row.gain * v.level, seconds);
+    ramp(v.source.playbackRate, row.rate, seconds);
+    if (row.at && v.panner) place(v.panner, row.at);
+    v.row = { ...v.row, gain: row.gain, rate: row.rate };
+  };
+
+  const hear = (world: Readonly<World>) => {
+    const { p, q } = world.hands.head;
+    const turn = (v: Vec3): Vec3 => {
+      const [x, y, z, w] = q;
+      const [vx, vy, vz] = v;
+      const tx = 2 * (y * vz - z * vy);
+      const ty = 2 * (z * vx - x * vz);
+      const tz = 2 * (x * vy - y * vx);
+      return [vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx)];
+    };
+    const f = turn([0, 0, -1]);
+    const u = turn([0, 1, 0]);
+    const l = audio.listener;
+    if (l.positionX && l.positionY && l.positionZ) {
+      set(l.positionX, p[0]);
+      set(l.positionY, p[1]);
+      set(l.positionZ, p[2]);
+    } else l.setPosition?.(p[0], p[1], p[2]);
+    if (l.forwardX && l.forwardY && l.forwardZ && l.upX && l.upY && l.upZ) {
+      set(l.forwardX, f[0]);
+      set(l.forwardY, f[1]);
+      set(l.forwardZ, f[2]);
+      set(l.upX, u[0]);
+      set(l.upY, u[1]);
+      set(l.upZ, u[2]);
+    } else l.setOrientation?.(f[0], f[1], f[2], u[0], u[1], u[2]);
+  };
+
+  /** Ends everything that sounds, `after` seconds from now. */
+  const silence = (after = 0) => {
+    for (const v of [...keyed.values(), ...loose]) {
+      try {
+        v.source.stop(audio.currentTime + after);
+      } catch {
+        // It had ended already.
+      }
+      // Cut at once, a voice is taken out of the graph; faded, it is left to run out under the closed master.
+      if (after <= 0) for (const n of [v.source, ...v.nodes]) n.disconnect();
+    }
+    keyed.clear();
+    loose.clear();
+    waiting.clear();
+  };
+
+  return {
+    /** "Sit down" was pressed: from the press itself. Until now the page was silent. */
+    async resume() {
+      running = true;
+      if (audio.state !== "running") await audio.resume();
+      ramp(master.gain, 1, TUNING.bedFadeSeconds);
+    },
+    /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
+    standUp() {
+      running = false;
+      ramp(master.gain, 0, TUNING.stopFadeSeconds);
+      silence(TUNING.stopFadeSeconds);
+      events = null;
+      cursor = 0;
+      if (ducked) ramp(buses.effects.gain, 1, 0);
+      ducked = false;
+    },
+    /**
+     * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
+     * listener with the player's head and the sources that are carried, and lets go of what has ended.
+     */
+    sync(world: Readonly<World>) {
+      if (!running) return;
+      if (world.sound.events !== events || cursor > world.sound.events.length) {
+        silence();
+        events = world.sound.events;
+        cursor = 0;
+      }
+      hear(world);
+      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
+      for (const [key, row] of [...waiting]) {
+        if (begin(row, Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
+        else if (!canCome(row)) {
+          // Its file turned out not to be on the site, or not to decode.
+          waiting.delete(key);
+          counts.notLoaded++;
+        }
+      }
+      const now = audio.currentTime;
+      for (const v of [...keyed.values(), ...loose]) {
+        if (v.endsAt <= now) drop(v);
+        else if (v.moves && v.panner) {
+          const at = placeOf(v.moves, world, config);
+          if (at) place(v.panner, at);
+        }
+      }
+      // In any stretch with a voice, the table's sounds stand at least mix.voiceOverRestMinDb under it.
+      const voice = [...keyed.values()].some((v) => v.bus === "voice");
+      if (voice !== ducked) {
+        ducked = voice;
+        ramp(buses.effects.gain, voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
+      }
+    },
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown }),
+    /** For tests: the keys sounding now. */
+    sounding: (): string[] => [...keyed.keys()].sort(),
+    buses,
+    master,
+  };
+};
+export type Player = ReturnType<typeof createPlayer>;

@@ -1,0 +1,592 @@
+// The three stand-in men in the three kept nights (config.seed, 2 and 3: the nights `npm run night`
+// keeps). The men are stepped on every tick as the engine steps them (src/scenes/sal/puppet/night.ts).
+// No test here waits on wall time: the night steps its own tick clock.
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import type { ManState } from "../src/core/world";
+import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
+import { paceSeconds } from "../src/game/gaps";
+import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
+import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint } from "../src/scenes/sal/puppet/api";
+import { playMenNight } from "../src/scenes/sal/puppet/night";
+import { fromPictureT, HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T, TABLE_STAND_IN, THING_PX } from "../src/scenes/sal/puppet/picture";
+import { frameOf, poseOf, sizesOf, type ManPose } from "../src/scenes/sal/puppet/pose";
+import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respond";
+import { system as donnie } from "../src/scenes/donnie";
+import { DONNIE_FLAGGED } from "../src/scenes/donnie/parts";
+import { SAL_FLAGGED } from "../src/scenes/sal/parts";
+import { VINCE_FLAGGED } from "../src/scenes/vince/parts";
+import { system as sal } from "../src/scenes/sal";
+import { system as vince } from "../src/scenes/vince";
+
+const clock = clockNumbers(config);
+const K = clock.tickHz / clock.puppetStepHz;
+const SEEDS = [config.seed, 2, 3];
+/** "A few puppet steps": the longest a man may hold exactly the same pose. */
+const STILL_STEPS_MOST = 4;
+/** Ticks at the start of each night, and after every happening, on which the pose of every single tick is compared. */
+const EVERY_TICK_FIRST = 60 * clock.tickHz;
+const EVERY_TICK_AFTER = 3 * K;
+
+/**
+ * The actions of the puppet's table that parts/PARTS.json has no row for (said to the lead, Dec 2, 2026):
+ * the dealer's smaller steps, a man taking back stacks the round does not allow, the good night, and the
+ * nod, which is only ever the act of a line (its part is that line's act row).
+ */
+const NO_PART_OF_ITS_OWN = ["take a fold", "call for the cards", "read a hand", "gather the cards", "slide stacks back", "break a roll", "offer the keys hand", "take the keys", "take the money", "nudge", "wave it back", "take stacks back", "good night", "nod"];
+/** The actions that push stacks past the man's line. */
+const PUSHES = ["ante", "push a bet", "call", "raise", "match the keys"];
+
+interface Started {
+  man: ManName;
+  action: string;
+  kind: string;
+  variant: number;
+  since: number;
+  until: number;
+}
+interface Expected {
+  man: ManName;
+  action: string;
+  from: GameEventKind;
+  eventTick: number;
+  /** The puppet step the action must begin on. */
+  at: number;
+}
+interface Read {
+  seed: number;
+  ticks: number;
+  events: readonly GameEvent[];
+  kinds: Map<GameEventKind, number>;
+  started: Started[];
+  expected: Expected[];
+  /** Kinds some man answered (an action, a look, his cards, a tell). */
+  answered: Set<GameEventKind>;
+  stillMost: Record<ManName, number>;
+  changesOffStep: number;
+  posesOffStep: number;
+  ticksComparedEach: number;
+  digest: string;
+  hips: Record<ManName, [number, number]>;
+  spoke: Record<ManName, { lines: number; opened: number; openAfter: number }>;
+  apiProblems: string[];
+  marks: { man: ManName; action: string; mark: string; tick: number; since: number; until: number }[];
+  /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
+  releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
+  /** Every line begun that has an act of the puppet's table, and whether the man began the act on that step. */
+  acts: { man: ManName; lineId: string; action: string; done: boolean }[];
+  jsonSafe: boolean;
+}
+
+const signature = (p: ManPose): string => JSON.stringify({ ...p, step: 0, faceStep: 0 });
+const stateOf = (s: ManState): string => JSON.stringify({ ...s, inbox: 0 });
+
+const readNight = (seed: number): Read => {
+  const hash = createHash("sha256");
+  const r: Read = {
+    seed,
+    ticks: 0,
+    events: [],
+    kinds: new Map(),
+    started: [],
+    expected: [],
+    answered: new Set(),
+    stillMost: { Sal: 0, Vince: 0, Donnie: 0 },
+    changesOffStep: 0,
+    posesOffStep: 0,
+    ticksComparedEach: 0,
+    digest: "",
+    hips: { Sal: [0, 0], Vince: [0, 0], Donnie: [0, 0] },
+    spoke: { Sal: { lines: 0, opened: 0, openAfter: 0 }, Vince: { lines: 0, opened: 0, openAfter: 0 }, Donnie: { lines: 0, opened: 0, openAfter: 0 } },
+    apiProblems: [],
+    marks: [],
+    releases: [],
+    acts: [],
+    jsonSafe: true,
+  };
+  const lastState: Partial<Record<ManName, string>> = {};
+  const lastSig: Partial<Record<ManName, string>> = {};
+  const stepSig: Partial<Record<ManName, string>> = {};
+  const still: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+  const lastStart: Partial<Record<ManName, string>> = {};
+  const line: Partial<Record<ManName, { id: string; since: number; opened: boolean }>> = {};
+  let everyTickUntil = EVERY_TICK_FIRST;
+
+  const played = playMenNight({
+    seed,
+    each: (world, happenings) => {
+      const tick = world.tick;
+      const onStep = tick % K === 0;
+      for (const m of marksNow(world)) {
+        if (m.mark !== "release" || !PUSHES.includes(m.action)) continue;
+        const hand = handPoints(world, m.man).right;
+        r.releases.push({ man: m.man, action: m.action, tick, fromCentreM: Math.hypot(hand[0], hand[2]) });
+      }
+      if (happenings.length > 0) {
+        everyTickUntil = Math.max(everyTickUntil, tick + EVERY_TICK_AFTER);
+        const view = world.game.view;
+        const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
+        const seatsIn = inHand.length > 0 ? inHand : (config.game.order as SeatName[]);
+        for (const e of happenings) {
+          r.kinds.set(e.kind, (r.kinds.get(e.kind) ?? 0) + 1);
+          for (const man of MEN) {
+            const answers = respond(e, man, { seatsIn });
+            if (answers.length > 0) r.answered.add(e.kind);
+            for (const a of answers) if (a.action && a.must) r.expected.push({ man, action: a.action, from: e.kind, eventTick: tick - 1, at: Math.ceil(tick / K) * K });
+          }
+        }
+      }
+      for (const man of MEN) {
+        const s = world.men[man];
+        // His state changes only on a puppet step (what waits in his inbox is not his pose).
+        const state = stateOf(s);
+        if (!onStep && lastState[man] !== undefined && state !== lastState[man]) r.changesOffStep++;
+        lastState[man] = state;
+        const key = `${s.action}|${s.actionSince}`;
+        if (key !== lastStart[man]) {
+          lastStart[man] = key;
+          if (s.action !== "idle") {
+            r.started.push({ man, action: s.action, kind: actionOf(s.action).kind, variant: s.variant, since: s.actionSince, until: s.actionUntil });
+            for (const m of actionMarks(world, man)) r.marks.push({ man, action: s.action, mark: m.mark, tick: m.tick, since: s.actionSince, until: s.actionUntil });
+            if (!isActing(world, man)) r.apiProblems.push(`${man} started ${s.action} at ${tick} and isActing says no`);
+            if (actionOf(s.action).kind === "game" && !isBusy(world, man)) r.apiProblems.push(`${man} started ${s.action} at ${tick} and isBusy says no`);
+          }
+        }
+        if (onStep) {
+          const pose = poseOf(s, tick, world.seed, CHARACTERS[man]);
+          const sig = signature(pose);
+          hash.update(sig);
+          still[man] = sig === lastSig[man] ? still[man] + 1 : 1;
+          r.stillMost[man] = Math.max(r.stillMost[man], still[man]);
+          lastSig[man] = sig;
+          stepSig[man] = sig;
+          r.hips[man] = [pose.hips[0], pose.hips[2]];
+          // The mouth while he says a line, and after it.
+          const now = line[man];
+          if (s.lineId !== null) {
+            if (!now || now.id !== s.lineId || now.since !== s.lineSince) {
+              line[man] = { id: s.lineId, since: s.lineSince, opened: false };
+              r.spoke[man].lines++;
+              const act = CHARACTERS[man].flags.acts[s.lineId];
+              if (act) r.acts.push({ man, lineId: s.lineId, action: act.action, done: s.action === act.action && s.actionSince === tick });
+            }
+            const l = line[man];
+            if (l && !l.opened && pose.mouthOpen > 0) {
+              l.opened = true;
+              r.spoke[man].opened++;
+            }
+          } else {
+            line[man] = undefined;
+            if (pose.mouthOpen > 0 && !isActing(world, man)) r.spoke[man].openAfter++;
+          }
+          // What the other folders read, on every 50th step.
+          if ((tick / K) % 50 === 0) {
+            const box = headBox(world, man);
+            const mouth = mouthPoint(world, man);
+            const hands = handPoints(world, man);
+            const inside = (p: readonly number[]) => p.every((v, i) => v >= box.min[i] && v <= box.max[i]);
+            if (!inside(mouth)) r.apiProblems.push(`${man} at ${tick}: his mouth is outside his head box`);
+            if (!inside(pose.head)) r.apiProblems.push(`${man} at ${tick}: his head is outside his head box`);
+            const reach = sizesOf(CHARACTERS[man]).upperArm + sizesOf(CHARACTERS[man]).forearm;
+            for (const [hand, shoulder] of [
+              [hands.left, pose.shoulderL],
+              [hands.right, pose.shoulderR],
+            ] as const) {
+              const d = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1], hand[2] - shoulder[2]);
+              if (d > reach + 0.001) r.apiProblems.push(`${man} at ${tick}: a hand is ${d.toFixed(3)} m from its shoulder, the arm is ${reach.toFixed(3)} m`);
+            }
+            const solids = manSolids(world, man);
+            if (solids.length < 8 || solids.some((x) => !(x.radius > 0))) r.apiProblems.push(`${man} at ${tick}: his solid is not whole`);
+            if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
+          }
+        } else if (tick < everyTickUntil) {
+          // Between two puppet steps the pose is the pose of the step, number for number.
+          const sig = signature(poseOf(s, tick, world.seed, CHARACTERS[man]));
+          // (The ticks before the first step of the night are held against each other.)
+          if (stepSig[man] === undefined) stepSig[man] = sig;
+          if (sig !== stepSig[man]) r.posesOffStep++;
+          r.ticksComparedEach++;
+        }
+      }
+    },
+  });
+  r.ticks = played.ticks;
+  r.events = played.night.events;
+  hash.update(JSON.stringify(played.world.men));
+  r.digest = hash.digest("hex");
+  return r;
+};
+
+const nights = new Map<number, Read>();
+beforeAll(() => {
+  for (const seed of SEEDS) nights.set(seed, readNight(seed));
+}, 120_000);
+const all = (): Read[] => SEEDS.map((seed) => nights.get(seed) as Read);
+
+describe("the men: where they sit and how tall they are (pictures T and L)", () => {
+  it("each man's seat is within seat.layoutToleranceM of picture T, read as the table helper reads it", () => {
+    for (const man of MEN) {
+      const px = HEAD_CIRCLE_PX[man];
+      const x = (px[0] - PICTURE_T.centre[0]) / PICTURE_T.pixelsPerMetre;
+      const z = (px[1] - PICTURE_T.centre[1]) / PICTURE_T.pixelsPerMetre;
+      for (const night of all()) {
+        expect(Math.hypot(night.hips[man][0] - x, night.hips[man][1] - z), `${man}'s hips in night ${night.seed}`).toBeLessThanOrEqual(config.seat.layoutToleranceM);
+      }
+      // He faces the table's centre, which is the room's origin (CONTRACT.md, A).
+      const fr = frameOf(man);
+      expect(Math.hypot(fr.seat[0] + fr.f[0] * Math.hypot(x, z), fr.seat[2] + fr.f[2] * Math.hypot(x, z))).toBeLessThan(1e-6);
+    }
+    // Sal at -z, Vince at -x, Donnie at +x; the player at +z.
+    expect(frameOf("Sal").seat[2]).toBeLessThan(0);
+    expect(frameOf("Vince").seat[0]).toBeLessThan(0);
+    expect(frameOf("Donnie").seat[0]).toBeGreaterThan(0);
+    expect(frameOf("You").seat[2]).toBeGreaterThan(0);
+  });
+
+  it("each man's height against Vince's is within seat.heightTolerance of picture L and of the config", () => {
+    const vinceM = sizesOf(CHARACTERS.Vince).standing;
+    expect(vinceM).toBeCloseTo(NOT_IN_CONFIG.vinceStandingM, 6);
+    for (const man of MEN) {
+      const built = sizesOf(CHARACTERS[man]).standing / vinceM;
+      expect(Math.abs(built - HEIGHT_PX[man] / HEIGHT_PX.Vince), `${man} against picture L`).toBeLessThanOrEqual(config.seat.heightTolerance);
+      expect(Math.abs(built - config.seat.heightsRelativeToVince[man]), `${man} against the config`).toBeLessThanOrEqual(config.seat.heightTolerance);
+      // The puppet itself is that tall: its pieces, as posed, add up to his height.
+      const b = CHARACTERS[man].build;
+      const pose = poseOf(emptyMan(), 0, config.seed, CHARACTERS[man]);
+      const d = (a: readonly number[], c: readonly number[]) => Math.hypot(a[0] - c[0], a[1] - c[1], a[2] - c[2]);
+      const pieces = b.legs * sizesOf(CHARACTERS[man]).standing + d(pose.hips, pose.neck) + d(pose.neck, pose.head) + pose.headRadius;
+      expect(Math.abs(pieces / sizesOf(CHARACTERS[man]).standing - 1), `${man}'s pieces`).toBeLessThanOrEqual(config.seat.heightTolerance);
+      // Seated, his eyes are above the felt and his hands can lie on it.
+      expect(pose.head[1]).toBeGreaterThan(config.seat.tableHeightM + 0.3);
+    }
+  });
+});
+
+const emptyMan = (): ManState => ({
+  action: "idle",
+  variant: 0,
+  actionSince: 0,
+  busyUntil: null,
+  lookAt: null,
+  lineId: null,
+  lineSince: 0,
+  temper: 0,
+  tells: [],
+  args: [],
+  actionUntil: 0,
+  from: [],
+  cards: "none",
+  lineUntil: 0,
+  lookPoint: [0, 1, 0],
+  lookFromPoint: [0, 1, 0],
+  lookSince: 0,
+  lookUntil: 0,
+  lookVariant: 0,
+  lastVariant: {},
+  nextBusinessAt: 0,
+  inbox: [],
+  queue: [],
+});
+
+describe("the men: every happening of the game has its action, inside the game's own time", () => {
+  it("the three folders each export a system for the slot of the men", () => {
+    expect([sal.name, vince.name, donnie.name]).toEqual(["sal", "vince", "donnie"]);
+    for (const s of [sal, vince, donnie]) expect(s.slot).toBe("men");
+  });
+
+  it("every kind of happening the game has is in the table of answers, and every action named there is in the action table", () => {
+    for (const kind of EVENT_KINDS) expect(typeof RESPONSES[kind]).toBe("function");
+    for (const night of all()) for (const e of night.expected) expect(ACTIONS[e.action], e.action).toBeDefined();
+  });
+
+  it("every kind the three kept nights give out is answered by a man, but the ones that are not something done at the table", () => {
+    // Not happenings at the table (src/game/events.ts): a line of the talk, the reader's cards; and the opening of a betting round, which the first turn_started answers.
+    const notAtTheTable: GameEventKind[] = ["line_said", "reader_cards", "betting_round_started"];
+    const seen = new Set<GameEventKind>();
+    for (const night of all()) for (const kind of night.kinds.keys()) seen.add(kind);
+    expect(seen.size).toBeGreaterThanOrEqual(30);
+    for (const kind of seen) {
+      if (notAtTheTable.includes(kind)) continue;
+      expect(
+        all().some((night) => night.answered.has(kind)),
+        kind,
+      ).toBe(true);
+    }
+  });
+
+  it("every action of the game a happening asks for starts on the next puppet step", () => {
+    for (const night of all()) {
+      // Two actions of the game asked of one man on one step (he tops up, then he calls) are done one after the other.
+      const sameStep = (e: Expected) => night.expected.filter((o) => o.man === e.man && o.at === e.at);
+      const starts = new Map<string, number[]>();
+      for (const s of night.started) starts.set(`${s.man}|${s.action}`, [...(starts.get(`${s.man}|${s.action}`) ?? []), s.since]);
+      const missing = night.expected.filter((e) => {
+        const group = sameStep(e);
+        const mostLate = group.slice(0, group.indexOf(e)).reduce((sum, o) => sum + Math.round(actionOf(o.action).seconds([]) * clock.tickHz), 0);
+        return !(starts.get(`${e.man}|${e.action}`) ?? []).some((since) => since >= e.at && since <= e.at + mostLate);
+      });
+      expect(missing.slice(0, 5), `night ${night.seed}: ${missing.length} of ${night.expected.length}`).toEqual([]);
+      for (const e of night.expected) expect(e.at - e.eventTick).toBeLessThanOrEqual(K);
+    }
+  });
+
+  it("every action of the game ends before the game asks the same man for the next one", () => {
+    for (const night of all()) {
+      for (const man of MEN) {
+        const mine = night.started.filter((s) => s.man === man && s.kind === "game");
+        expect(mine.length).toBeGreaterThan(50);
+        for (let i = 0; i < mine.length; i++) {
+          const next = i + 1 < mine.length ? mine[i + 1].since : night.ticks;
+          expect(mine[i].until, `night ${night.seed}: ${man}'s ${mine[i].action} of tick ${mine[i].since} against his ${mine[i + 1]?.action} of tick ${next}`).toBeLessThanOrEqual(next);
+        }
+      }
+    }
+  });
+
+  it("the dealer's long actions end inside the time the game's pace gives them", () => {
+    // From the happening that starts it to the happening that ends it (src/game/night.ts, waitBefore).
+    const spans: { action: string; from: GameEventKind; to: GameEventKind[]; seconds: number }[] = [
+      { action: "shuffle", from: "shuffle_started", to: ["deal_started"], seconds: paceSeconds.shuffle },
+      { action: "deal", from: "deal_started", to: ["deal_done"], seconds: paceSeconds.deal },
+      { action: "push the pot", from: "pot_ended", to: ["pot_pushed"], seconds: paceSeconds.potPush },
+      { action: "gather the cards", from: "pot_pushed", to: ["hand_ended"], seconds: paceSeconds.gatherCards },
+    ];
+    for (const span of spans) {
+      expect(actionOf(span.action).seconds(["Donnie", "You", "Vince", "Sal"])).toBeLessThanOrEqual(span.seconds);
+      for (const night of all()) {
+        const dealer = config.game.dealer as ManName;
+        const mine = night.started.filter((s) => s.man === dealer && s.action === span.action);
+        expect(mine.length).toBeGreaterThan(5);
+        for (const s of mine) {
+          const end = night.events.find((e) => e.tick >= s.since - K && span.to.includes(e.kind) && e.tick > s.since - K);
+          if (end) expect(s.until, `night ${night.seed}: ${span.action} of tick ${s.since}`).toBeLessThanOrEqual(end.tick + K);
+        }
+      }
+    }
+    // A man's move, his draw and his show each end inside the shortest time the pace gives before the next seat's.
+    const low = (v: number | readonly [number, number]) => (typeof v === "number" ? v : v[0]);
+    for (const action of ["knock", "push a bet", "call", "raise", "fold", "take a fold"]) expect(actionOf(action).seconds([])).toBeLessThanOrEqual(low(paceSeconds.manMove));
+    for (const action of ["ask for cards", "deal the draw", "dealer draws"]) expect(actionOf(action).seconds(["Donnie", config.game.maxSwap])).toBeLessThanOrEqual(low(paceSeconds.manDraw));
+    for (const action of ["show his cards", "read a hand"]) expect(actionOf(action).seconds([])).toBeLessThanOrEqual(low(paceSeconds.manShows));
+    expect(actionOf("look at his cards").seconds([])).toBeLessThanOrEqual(low(paceSeconds.beforeBetting));
+    expect(actionOf("ante").seconds([])).toBeLessThanOrEqual(low(paceSeconds.beforeShuffle));
+    expect(actionOf("match the keys").seconds([])).toBeLessThanOrEqual(low(paceSeconds.manMatchesKeys));
+  });
+
+  it("the marks of an action (a card let go toward a seat, stacks grabbed and let go) fall inside the action", () => {
+    for (const night of all()) {
+      for (const m of night.marks) {
+        expect(m.tick).toBeGreaterThanOrEqual(m.since);
+        expect(m.tick).toBeLessThanOrEqual(m.until);
+      }
+      // A deal lets go five cards toward every seat dealt in.
+      const deals = night.started.filter((s) => s.action === "deal");
+      for (const deal of deals.slice(0, 3)) {
+        const cards = night.marks.filter((m) => m.action === "deal" && m.since === deal.since && m.mark.startsWith("card:"));
+        const seats = new Set(cards.map((m) => m.mark));
+        const shown = night.events.find((e) => e.kind === "hand_shown");
+        expect(cards.length).toBe(seats.size * (shown && shown.kind === "hand_shown" ? shown.cards.length : 0));
+        expect(seats.size).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+});
+
+describe("the men: the table they act on, and the parts they stand in for", () => {
+  it("stacks a man pushes are let go past his line: his hand is inside the line's ring on the tick of every release", () => {
+    for (const night of all()) {
+      expect(night.releases.length).toBeGreaterThan(20);
+      for (const man of MEN) expect(night.releases.some((x) => x.man === man)).toBe(true);
+      for (const x of night.releases) expect(x.fromCentreM, `${x.man} ${x.action} at tick ${x.tick} of seed ${night.seed}`).toBeLessThan(TABLE_STAND_IN.lineRadiusM);
+    }
+    // A raise is two pushes.
+    const raises = all().flatMap((n) => n.started.filter((s) => s.action === "raise").map((s) => n.releases.filter((x) => x.action === "raise" && x.tick >= s.since && x.tick <= s.until).length));
+    expect(raises.length).toBeGreaterThan(0);
+    for (const n of raises) expect(n).toBe(2);
+  });
+
+  it("the places the men's hands go to are the table helper's own, as soon as its layout is in the repo", async () => {
+    const file = join(__dirname, "..", "src", "scenes", "table", "layout.ts");
+    // Until src/scenes/table is merged there is nothing to hold the men's stand-in numbers against.
+    if (!existsSync(file)) return;
+    const path = "../src/scenes/table/layout";
+    const table = (await import(/* @vite-ignore */ path)) as {
+      LINE: { radius: number };
+      ROWS: Record<SeatName, { at: [number, number] }>;
+      SEATS: Record<SeatName, { at: [number, number] }>;
+      placeOf(id: string): { at: [number, number] };
+    };
+    const tol = config.seat.layoutToleranceM;
+    expect(TABLE_STAND_IN.lineRadiusM).toBe(table.LINE.radius);
+    for (const seat of config.game.order as SeatName[]) {
+      expect(Math.hypot(TABLE_STAND_IN.rows[seat][0] - table.ROWS[seat].at[0], TABLE_STAND_IN.rows[seat][1] - table.ROWS[seat].at[1])).toBeLessThanOrEqual(tol);
+      const mine = frameOf(seat).seat;
+      expect(Math.hypot(mine[0] - table.SEATS[seat].at[0], mine[2] - table.SEATS[seat].at[1])).toBeLessThanOrEqual(tol);
+    }
+    const near = (px: readonly number[], id: string): void => {
+      let at: [number, number];
+      try {
+        at = table.placeOf(id).at;
+      } catch {
+        return;
+      }
+      const m = fromPictureT(px);
+      expect(Math.hypot(m[0] - at[0], m[1] - at[1]), id).toBeLessThanOrEqual(tol);
+    };
+    near(THING_PX.deck, "deck");
+    near(THING_PX.discards, "discards");
+    for (const seat of config.game.order as SeatName[]) {
+      near(THING_PX.glass[seat], `glass.${seat}`);
+      near(THING_PX.money[seat], `money.${seat}`);
+    }
+  });
+
+  it("every stand-in flag of the men names a part of parts/PARTS.json, written out as a plain string, and every action of the table is flagged or known to have no part", () => {
+    const register = JSON.parse(readFileSync(join(__dirname, "..", "parts", "PARTS.json"), "utf8")) as { rows: { id: string; unit: string; group: string }[] };
+    const ids = new Set(register.rows.map((row) => row.id));
+    const root = join(__dirname, "..", "src", "scenes");
+    const flagged = new Set<string>();
+    for (const unit of ["sal", "vince", "donnie"]) {
+      const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".ts") ? [join(dir, e.name)] : []));
+      for (const f of walk(join(root, unit))) {
+        const text = readFileSync(f, "utf8");
+        for (const m of text.matchAll(/(?<![A-Za-z0-9_$])standIn\(\s*(["'`])([^"'`]+)\1/g)) {
+          expect(ids.has(m[2]), `${m[2]} in ${f}`).toBe(true);
+          expect(m[2].startsWith(`${unit}.`), `${m[2]} in ${f}`).toBe(true);
+          flagged.add(m[2]);
+        }
+      }
+      // His shapes, his frequent actions (config.acting.frequentActions) and the rest of his action rows are all flagged.
+      for (const part of ["body", "head", "skeleton", "clothes", "face-shapes"]) expect(flagged.has(`${unit}.${part}`), `${unit}.${part}`).toBe(true);
+      for (const row of register.rows.filter((x) => x.id.startsWith(`${unit}.action.`))) expect(flagged.has(row.id), row.id).toBe(true);
+    }
+    // Every action of the puppet's table flags a part of the man who does it, or is one of the dealer's and the men's small steps the register has no row for.
+    const flaggedNames = new Set([...SAL_FLAGGED, ...VINCE_FLAGGED, ...DONNIE_FLAGGED]);
+    const unflagged = Object.keys(ACTIONS).filter((name) => !flaggedNames.has(name));
+    expect(unflagged.sort()).toEqual([...NO_PART_OF_ITS_OWN].sort());
+  });
+});
+
+describe("the men: stepped like a puppet, and never still", () => {
+  it("no man holds exactly the same pose for longer than a few puppet steps, anywhere in a kept night", () => {
+    for (const night of all()) for (const man of MEN) expect(night.stillMost[man], `${man} in night ${night.seed}`).toBeLessThanOrEqual(STILL_STEPS_MOST);
+  });
+
+  it("a man's state changes only on a puppet step, on every tick of the three nights", () => {
+    for (const night of all()) {
+      expect(night.ticks).toBeGreaterThan(10_000);
+      expect(night.changesOffStep, `night ${night.seed}`).toBe(0);
+    }
+  });
+
+  it("between two puppet steps the pose is the same, number for number", () => {
+    for (const night of all()) {
+      expect(night.ticksComparedEach).toBeGreaterThan(EVERY_TICK_FIRST);
+      expect(night.posesOffStep, `night ${night.seed}`).toBe(0);
+    }
+  });
+
+  it("the same seed gives the same poses at every puppet step, and another seed gives others", () => {
+    const again = readNight(2);
+    expect(again.digest).toBe(nights.get(2)!.digest);
+    expect(new Set(all().map((n) => n.digest)).size).toBe(SEEDS.length);
+  }, 60_000);
+
+  it("the world of the men stays plain data", () => {
+    for (const night of all()) expect(night.jsonSafe).toBe(true);
+  });
+
+  it("the men's code reads no wall clock and draws no number outside the seeded streams", () => {
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) walk(join(dir, entry.name));
+        else if (entry.name.endsWith(".ts")) files.push(join(dir, entry.name));
+      }
+    };
+    for (const folder of ["sal", "vince", "donnie"]) walk(join("src", "scenes", folder));
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) {
+      const code = readFileSync(file, "utf8")
+        .split("\n")
+        .filter((l) => !l.trim().startsWith("//") && !l.trim().startsWith("*") && !l.trim().startsWith("/*"))
+        .join("\n");
+      expect(/Math\.random|Date\.now|performance\.now|new Date\(|setTimeout|setInterval/.test(code), file).toBe(false);
+    }
+  });
+});
+
+describe("the men: what they do", () => {
+  it("each frequent action has at least acting.actionVariantsMin performances, and no man does one the same way twice running", () => {
+    const least = config.acting.actionVariantsMin;
+    for (const name of config.acting.frequentActions) {
+      if (name.startsWith("look at ")) expect(LOOK_VARIANTS, name).toBeGreaterThanOrEqual(least);
+      else expect(actionOf(name).variants, name).toBeGreaterThanOrEqual(least);
+    }
+    for (const night of all()) {
+      const last = new Map<string, number>();
+      let checked = 0;
+      for (const s of night.started) {
+        if (actionOf(s.action).variants < 2) continue;
+        const key = `${s.man}|${s.action}`;
+        expect(s.variant === last.get(key), `night ${night.seed}: ${key} at ${s.since}`).toBe(false);
+        last.set(key, s.variant);
+        checked++;
+      }
+      expect(checked).toBeGreaterThan(100);
+    }
+  });
+
+  it("each man does his own business between the game's actions: Sal his cigar, Donnie his fidgeting, Vince his cuffs", () => {
+    for (const night of all()) {
+      for (const man of MEN) {
+        const business = night.started.filter((s) => s.man === man && s.kind === "business");
+        expect(business.length, `${man} in night ${night.seed}`).toBeGreaterThan(10);
+        const names = new Set(business.map((s) => s.action));
+        for (const b of CHARACTERS[man].business) expect(ACTIONS[b.action], b.action).toBeDefined();
+        expect(names.size).toBeGreaterThanOrEqual(2);
+      }
+      expect(night.started.some((s) => s.man === "Sal" && s.action === "puff his cigar")).toBe(true);
+      expect(night.started.some((s) => s.action === "sip")).toBe(true);
+    }
+  });
+
+  it("a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line", () => {
+    const lines = JSON.parse(readFileSync(join(__dirname, "..", "script", "lines.json"), "utf8")) as { id: string; speaker: string; detail: string | null }[];
+    const byId = new Map(lines.map((l) => [l.id, l]));
+    for (const man of MEN) {
+      const acts = CHARACTERS[man].flags.acts;
+      expect(Object.keys(acts).length).toBeGreaterThan(0);
+      for (const [lineId, act] of Object.entries(acts)) {
+        // The line is his, the script gives it something to do, and the action is one of the table.
+        expect(byId.get(lineId)?.speaker, lineId).toBe(man);
+        expect(byId.get(lineId)?.detail, lineId).toBeTruthy();
+        expect(ACTIONS[act.action], act.action).toBeDefined();
+        expect(ACTIONS[act.action].kind).not.toBe("game");
+      }
+    }
+    const begun = all().flatMap((n) => n.acts);
+    expect(begun.length).toBeGreaterThanOrEqual(6);
+    // He does it unless the game has him at something on that very step.
+    expect(begun.filter((x) => x.done).length).toBeGreaterThanOrEqual(begun.length - 2);
+  });
+
+  it("a man's mouth opens while he says a line and is shut when he has none", () => {
+    for (const night of all()) {
+      for (const man of MEN) {
+        const spoke = night.spoke[man];
+        expect(spoke.lines, `${man} in night ${night.seed}`).toBeGreaterThan(5);
+        // A line too short to have a step between its first and its last is the one kind that may not open it.
+        expect(spoke.opened / spoke.lines).toBeGreaterThan(0.9);
+        expect(spoke.openAfter).toBe(0);
+      }
+    }
+  });
+
+  it("what the other folders read of the men holds on every sampled step", () => {
+    for (const night of all()) expect(night.apiProblems.slice(0, 5)).toEqual([]);
+  });
+});

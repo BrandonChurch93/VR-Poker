@@ -1,0 +1,82 @@
+// What makes one man's stand-in his own (kit/02-SUBJECT.md, What makes each man himself; kit/14-FACES.md,
+// section 4). Each man's folder holds one of these; the shared puppet code reads it.
+import type { Object3D } from "three";
+import type { Stage } from "../../../core/world";
+import type { ManName } from "../../../game/events";
+
+/** Shares of his standing height, read by eye off picture L. The first four add up to 1. */
+export interface Build {
+  /** Floor to hip joint. */
+  legs: number;
+  /** Hip joint to the base of the neck (the shoulder line). */
+  trunk: number;
+  /** Shoulder line to the centre of the head (his eyes). */
+  neck: number;
+  /** Centre of the head to the top of his hair. Also the radius of the stand-in head. */
+  headTop: number;
+  /** Half the distance between the shoulder joints. */
+  shoulderHalf: number;
+  upperArm: number;
+  /** Elbow to the middle of the palm. */
+  forearm: number;
+  /** Half the depth of the chest, front to back. */
+  chestDepth: number;
+}
+
+export interface Business {
+  /** A name of the action table. */
+  action: string;
+  /** How often against the others. */
+  weight: number;
+  /** A tell that makes it come this many times as often while it shows. */
+  tell?: string;
+  times?: number;
+}
+
+/**
+ * How the man's stand-ins flag themselves (src/core/CONTRACT.md, F). Each man's folder writes these with
+ * his part ids as plain strings, because the parts check reads the source for them.
+ */
+export interface Flags {
+  /** The shapes: the whole puppet, his head (inside the puppet), and the thing in his mouth if he has one. */
+  shapes(stage: Stage, shapes: { body: Object3D; head: Object3D; own: Object3D | null }): void;
+  /** An action of the action table has begun. A name with no part of its own flags nothing. */
+  action(name: string): void;
+  /** He turns to look at the player or at another man. */
+  look(at: "player" | "man"): void;
+  /** One of his tells is showing. */
+  tell(): void;
+  /** By the id of a line of his: the action he does as he begins to say it, and the flag of that act's part. */
+  acts: Readonly<Record<string, { action: string; flag(): string }>>;
+}
+
+export interface Character {
+  name: ManName;
+  /** The unit of config.units, also the first word of his part ids and of his random streams. */
+  unit: "sal" | "vince" | "donnie";
+  build: Build;
+  /** How big his gestures are (1 is plain), and how long his changes of pose take against the plain time. */
+  gesture: number;
+  tempo: number;
+  idle: {
+    /** Seconds between two shifts of his weight, and how far he shifts (radians). */
+    shiftSeconds: number;
+    shiftSize: number;
+    /** How far his chest rises with a breath, metres, and the seconds of one breath. */
+    breathM: number;
+    breathSeconds: number;
+    /** Seconds between blinks, on average; seconds between small darts of the eyes. */
+    blinkSeconds: number;
+    dartSeconds: number;
+    /** A restless bounce of the knee, metres. 0 for a man who sits still. */
+    bounceM: number;
+  };
+  /** Seconds between two pieces of idle business, lowest and highest. */
+  businessSeconds: readonly [number, number];
+  business: readonly Business[];
+  /** How often he looks at the player when the player's hands move, 0 to 1. */
+  watchesPlayer: number;
+  flags: Flags;
+  /** Flat colours of the stand-in: trunk, head, arms. */
+  colours: { trunk: number; head: number; arms: number; mark: number };
+}
