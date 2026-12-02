@@ -5,45 +5,45 @@
  "piece": "A5.07",
  "of": "hand",
  "made": "one line alone",
- "take": "A5.07.take1",
+ "take": "A5.07.take1.remake",
  "model": "eleven_v4",
  "voice_id": "C9irrDLknTy8Zt3d9QPK",
  "text_sent": "[flat, no hurry] One.",
  "scene": {
-  "file": "audio/voice/source/A5.07.take1.wav",
-  "start": 0.09,
-  "end": 2
+  "file": "audio/voice/source/A5.07.take1.remake.wav",
+  "start": 0.38,
+  "end": 2.24
  },
- "seconds": 1.91,
+ "seconds": 1.86,
  "words": {
-  "start": 1.11,
-  "end": 1.91
+  "start": 1.22,
+  "end": 1.94
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.79,
-   "end": 1.11
+   "start": 0.98,
+   "end": 1.22
   },
   {
    "c": "O",
-   "start": 1.11,
-   "end": 1.243
+   "start": 1.22,
+   "end": 1.353
   },
   {
    "c": "n",
-   "start": 1.243,
-   "end": 1.377
+   "start": 1.353,
+   "end": 1.487
   },
   {
    "c": "e",
-   "start": 1.377,
-   "end": 1.51
+   "start": 1.487,
+   "end": 1.62
   },
   {
    "c": ".",
-   "start": 1.51,
-   "end": 1.91
+   "start": 1.62,
+   "end": 1.94
   }
  ],
  "matched": "letter for letter",
