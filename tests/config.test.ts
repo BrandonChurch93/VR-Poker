@@ -1,5 +1,6 @@
 // Startup validation of the config: the real config passes, and each failure the kit names fails loudly
 // (kit/05-ARCHITECTURE.md, The config; kit/08-BUILD-ORDER.md, Phase 0 step 8).
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import config from "../config/showcase.json";
 import { ConfigError, assertConfig, validateConfig, type ConfigFacts, type LineRow } from "../src/core/validate";
@@ -44,7 +45,21 @@ describe("startup validation fails loudly on", () => {
     failsWith(changed((c) => c.units.sal.keys.push("P9")), facts, /unit sal names key P9/);
   });
   it("a part that names a unit that does not exist", () => {
-    failsWith(config, { ...facts, parts: { parts: [{ id: "sal.head", unit: "salvatore", state: "planned" }] } }, /part sal\.head belongs to unit salvatore/);
+    failsWith(config, { ...facts, parts: { rows: [{ id: "sal.head", unit: "salvatore", state: "planned" }] } }, /part sal\.head belongs to unit salvatore/);
+  });
+  it("the committed parts register passes, its code and sound rows belonging to no unit", () => {
+    const register = JSON.parse(readFileSync(new URL("../parts/PARTS.json", import.meta.url), "utf8")) as { rows: { id: string; unit: string; state: string }[] };
+    expect(register.rows.length).toBeGreaterThan(1000);
+    expect(register.rows.some((r) => r.unit === "code")).toBe(true);
+    expect(register.rows.some((r) => r.unit === "sound")).toBe(true);
+    expect(validateConfig(config, { ...facts, parts: register })).toEqual([]);
+  });
+  it("a row of the register with a made-up unit", () => {
+    const register = JSON.parse(readFileSync(new URL("../parts/PARTS.json", import.meta.url), "utf8")) as { rows: { id: string; unit: string; state: string }[] };
+    const rows = [...register.rows, { id: "music.band", unit: "music", state: "stand-in" }];
+    failsWith(config, { ...facts, parts: { ...register, rows } }, /part music\.band belongs to unit music, which is not in units/);
+    // "none" itself is not a name the register uses: only code and sound are let through.
+    failsWith(config, { ...facts, parts: { rows: [{ id: "x.y", unit: "none", state: "stand-in" }] } }, /part x\.y belongs to unit none/);
   });
   it("a voice that does not exist", () => {
     failsWith(changed((c) => (c.game.dealer = "Tony")), facts, /game\.dealer Tony has no voice/);
@@ -86,10 +101,10 @@ describe("startup validation fails loudly on", () => {
     failsWith(config, { ...facts, lines }, /gapSeconds\["right away"\] is 0\.2 but script\/lines\.json has 0\.3/);
   });
   it("a core grip with no authored grip once its thing is built", () => {
-    const parts = { parts: [{ id: "table.whiskey_glass", unit: "table", state: "built", grip: "whiskey glass" }] };
+    const parts = { rows: [{ id: "table.whiskey_glass", unit: "table", state: "built", grip: "whiskey glass" }] };
     failsWith(config, { ...facts, parts, grips: ["card fan"] }, /grip "whiskey glass" is in hands\.coreGrips and its thing \(table\.whiskey_glass\) is built/);
     expect(validateConfig(config, { ...facts, parts, grips: ["whiskey glass"] })).toEqual([]);
-    expect(validateConfig(config, { ...facts, parts: { parts: [{ ...parts.parts[0], state: "planned" }] }, grips: [] })).toEqual([]);
+    expect(validateConfig(config, { ...facts, parts: { rows: [{ ...parts.rows[0], state: "planned" }] }, grips: [] })).toEqual([]);
   });
   it("a shop thing with no price", () => {
     failsWith(changed((c) => delete c.shop.items[3].price), facts, /shop item beer has no price/);
