@@ -5,12 +5,16 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 // @ts-expect-error a plain script of node, with no types of its own
-import { gameRows, holdsWhere, KIT_TABLE, kitTable, kitWordsOf, phaseOfUnits, planCell, planFaults, planHolds, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText, unitsOf } from "../src/sound/testing/played.mjs";
+import { gameRows, holdsWhere, KIT_TABLE, kitTable, kitWordsOf, MARKS, notRuled, phaseOfUnits, planCell, planCounts, planFaults, planHolds, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText, unitsOf, willOf } from "../src/sound/testing/played.mjs";
 
 const own = (soundsRaw as { sounds: { id: string; group: string }[] }).sounds.filter((r) => r.group !== "shop");
 const file = readFileSync("src/sound/PLAYED.md", "utf8");
 /** The table's rows: [id, group, plays, will, named, words]. */
 const tableRows = file.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| sound |")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+
+// B234: the lead ruled every row nothing plays, so the cell of such a row is his ruling (unit or units, phase, the decision) and none says UNKNOWN.
+const SEVEN = "(?:sal|room|table|hands|vince|donnie|shop)";
+const RULING = new RegExp(`^(?:${SEVEN}(?:, ${SEVEN})*, Phase \\d|${SEVEN} Phase \\d(?:, ${SEVEN} Phase \\d)+) \\(RULED B\\d+\\)$`);
 
 describe("src/sound/PLAYED.md", () => {
   it("the game's own is 88 rows of the list, and every one of them is in the table once", () => {
@@ -23,9 +27,9 @@ describe("src/sound/PLAYED.md", () => {
     for (const row of tableRows) expect(ids.has(row[0]), row[0]).toBe(true);
   });
 
-  it("a row either names the line that plays it or says UNKNOWN; none is left empty and none says both", () => {
+  it("a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN", () => {
     for (const [id, , plays, will] of tableRows) {
-      if (plays === "nothing") expect(will, id).toBe("UNKNOWN");
+      if (plays === "nothing") expect(will, id).toMatch(RULING);
       else {
         expect(will, id).toBe("plays today");
         expect(plays, id).toMatch(/^src\/[\w./-]+\.ts:\d+ \(/);
@@ -38,8 +42,10 @@ describe("src/sound/PLAYED.md", () => {
     expect(now.missingRoads).toEqual([]);
     const marked = tableRows.filter((row) => row[3] === "plays today").map((row) => row[0]);
     expect(marked).toEqual(now.played);
-    expect(tableRows.filter((row) => row[3] === "UNKNOWN").map((row) => row[0])).toEqual(now.unknown);
-    expect(file).toContain(`Rows: 88. Played today by a line of the code: ${now.played.length}. UNKNOWN: ${now.unknown.length}.`);
+    // The rows nothing plays are the rows the tool finds no line for; since B234 each has a ruling and none says UNKNOWN.
+    expect(tableRows.filter((row) => row[2] === "nothing").map((row) => row[0])).toEqual(now.unknown);
+    expect(tableRows.filter((row) => row[3] === "UNKNOWN").map((row) => row[0])).toEqual([]);
+    expect(file).toContain(`Rows: 88. Played today by a line of the code: ${now.played.length}. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): ${now.unknown.length}.`);
     // Every line it names is in a file of the tree, and that line is there.
     const tree = new Map(readTree() as [string, string][]);
     for (const [id, , plays] of tableRows)
@@ -166,13 +172,15 @@ describe("the tool, on a made-up tree", () => {
       if (r.plays.length) expect(r.plays[0].file.length > 0 && r.plays[0].line > 0, r.id).toBe(true);
     }
     expect(ids.length).toBe(t.unknown.length);
-    // The seven are the config's own, and each entry's unit is one of them or the word UNKNOWN.
+    // The seven are the config's own, and each entry's unit is one of them (since B234 none is the word UNKNOWN).
     expect(Object.keys(plan.units)).toEqual(["sal", "room", "table", "hands", "vince", "donnie", "shop"]);
     expect(plan.phaseOf).toEqual({ sal: 3, room: 4, table: 4, hands: 4, vince: 4, donnie: 4, shop: 6 });
     for (const e of plan.entries) {
-      expect(["PROPOSED", "UNKNOWN"], e.id).toContain(e.mark);
-      // B215: an entry names one unit (`unit`) or, for "the man", two or more (`units`). Every name is still one of the seven or the word UNKNOWN.
-      for (const u of unitsOf(e)) expect([...Object.keys(plan.units), "UNKNOWN"], e.id).toContain(u);
+      // B234: the lead ruled every entry, so each is RULED and names a decision; PROPOSED and UNKNOWN are faults.
+      expect(e.mark, e.id).toBe("RULED");
+      expect(e.ruling, e.id).toMatch(/^B\d+$/);
+      // B215: an entry names one unit (`unit`) or, for "the man", two or more (`units`). Every name is one of the seven.
+      for (const u of unitsOf(e)) expect(Object.keys(plan.units), e.id).toContain(u);
       if (e.units !== undefined) {
         expect(e.unit, e.id).toBeUndefined();
         expect(e.units.length, e.id).toBeGreaterThan(1);
@@ -181,7 +189,7 @@ describe("the tool, on a made-up tree", () => {
     }
     // The file on disk is what the tool writes with the plan, and no plan entry is printed as "plays today".
     expect(playedText(t)).toBe(file);
-    for (const row of tableRows) if (row[7]) expect(row[3], row[0]).toBe("UNKNOWN");
+    for (const row of tableRows) if (row[7]) expect(row[3], row[0]).toMatch(RULING);
     for (const row of tableRows) if (row[3] === "plays today") expect(row[7] ?? "", row[0]).toBe("");
   });
 
@@ -206,7 +214,7 @@ describe("the tool, on a made-up tree", () => {
     expect(faults([{ ...first, thing: "typed by hand" }, ...good.slice(1)]).join("\n")).toContain("is not the row's own source");
     expect(faults([{ id: first.id, thing: first.thing, mark: "UNKNOWN", unit: "UNKNOWN", phase: "UNKNOWN" }, ...good.slice(1)]).join("\n")).toContain("does not say what is missing");
     expect(faults([{ id: first.id, thing: first.thing, mark: "UNKNOWN", unit: "UNKNOWN", phase: 6, missing: "which man" }, ...good.slice(1)]).join("\n")).toContain("is stated for it by no page of the kit");
-    expect(faults([{ ...first, mark: "RULED" }, ...good.slice(1)]).join("\n")).toContain('the mark "RULED" is not one of PROPOSED, UNKNOWN');
+    expect(faults([{ ...first, mark: "DONE" }, ...good.slice(1)]).join("\n")).toContain('the mark "DONE" is not one of RULED, PROPOSED, UNKNOWN');
   });
 
   // B215: the kit's own table of parts, the words that may stand in it, and more than one unit for "the man".
@@ -322,7 +330,7 @@ describe("the tool, on a made-up tree", () => {
     expect(faults({ ...first, says: "words of another row" })).toContain("is not in the row's own words");
     expect(faults({ ...first, why: "" })).toContain("PROPOSED with no line of why");
     expect(faults({ ...first, mark: "UNKNOWN", missing: "which man" })).toContain("marked UNKNOWN and names units");
-    expect(faults({ ...first, mark: "RULED" })).toContain('the mark "RULED" is not one of PROPOSED, UNKNOWN');
+    expect(faults({ ...first, mark: "DONE" })).toContain('the mark "DONE" is not one of RULED, PROPOSED, UNKNOWN');
     // An entry with one unit takes no list of phases; and a thing that is not "the man" takes no list of units.
     expect(planFaults(table, { ...plan, entries: [first, { ...rest[0], phase: { table: 4 } }, ...rest.slice(1)] }).join("\n")).toContain("a phase for each unit is for an entry with `units`");
     const plain = playedTable(rows, files).rows; // the thing of each row is "s"
@@ -333,6 +341,100 @@ describe("the tool, on a made-up tree", () => {
     expect(planCell(two, planHolds(two, plan))).toBe(`PROPOSED. Thing: the man's hand. Units: vince, donnie. Phase: 6. Holds "every action": the kit's table (every unit: ${KIT_TABLE}:6, by "the same" of line 7). Why: made up`);
     expect(unitsOf(first)).toEqual(["sal", "vince", "donnie"]);
     expect(unitsOf(rest[0])).toEqual(["table"]);
+  });
+
+  it("B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan", () => {
+    expect(MARKS).toEqual(["RULED", "PROPOSED", "UNKNOWN"]);
+    const plan = { entries: [], units: kitUnits, phaseOf: kitPhaseOf, kitWords: kitWordsOf(kitTable(kitText)) };
+    const men = rows.map((r) => ({ ...r, source: "the man's hand" }));
+    const table = playedTable(men, files).rows;
+    const unplayed = table.filter((r: { plays: unknown[] }) => !r.plays.length);
+    expect(unplayed.length).toBe(2);
+    const one = { id: unplayed[0].id, thing: "the man's hand", mark: "RULED", ruling: "B234", units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 }, says: "the man's hand", holds: "every action", why: "made up", lead: "all three men." };
+    const two = { id: unplayed[1].id, thing: "the man's hand", mark: "RULED", ruling: "B234", unit: "table", phase: 4, says: "the man's hand", holds: "felt", why: "made up." };
+    const faults = (a: unknown, b: unknown = two) => planFaults(table, { ...plan, entries: [a, b] }).join("\n");
+    expect(faults(one)).toBe("");
+    // The decision is named, and only by a RULED entry.
+    expect(faults({ ...one, ruling: undefined })).toContain("marked RULED and names no decision of the lead");
+    expect(faults({ ...one, ruling: "the lead said so" })).toContain("marked RULED and names no decision of the lead");
+    expect(faults({ ...one, mark: "PROPOSED" })).toContain("names the decision B234 and is not marked RULED");
+    // A ruling does not lift a check: the unit, the phase, the row's words, the unit's words and the why are held as before.
+    expect(faults({ ...one, units: ["sal", "piano"], phase: 3 })).toContain('the unit "piano" is not one of the seven');
+    expect(faults({ ...one, phase: 4 })).toContain("is not the phase that builds every one of sal, vince, donnie");
+    expect(faults({ ...one, says: "words of another row" })).toContain("is not in the row's own words");
+    expect(faults({ ...one, holds: "piano keys" })).toContain('"piano keys" is not in a row of the kit\'s table for the unit sal');
+    expect(faults({ ...one, why: "" })).toContain("RULED with no line of why");
+    expect(faults(one, { ...two, phase: 6 })).toContain("the phase 6 is not the phase that builds table (4)");
+    // Entries that are not ruled: each is told, by its id and its mark.
+    expect(notRuled([one, two])).toEqual([]);
+    const open = notRuled([one, { ...two, mark: "PROPOSED" }, { id: "x.y", mark: "UNKNOWN" }]);
+    expect(open).toHaveLength(2);
+    expect(open[0]).toContain(`${two.id}: marked PROPOSED`);
+    expect(open[1]).toContain("x.y: marked UNKNOWN");
+    // The table made with a plan carries those faults, and a row that is not ruled still says UNKNOWN.
+    const good = playedTable(men, files, null, { ...plan, entries: [one, two] });
+    expect(good.faults).toEqual([]);
+    expect(good.ruled).toEqual([one.id, two.id]);
+    expect(good.open).toEqual([]);
+    expect(good.unknown).toEqual([one.id, two.id]); // the rows nothing plays, as before
+    const half = playedTable(men, files, null, { ...plan, entries: [one, { ...two, mark: "PROPOSED", ruling: undefined }] });
+    expect(half.faults).toEqual([`${two.id}: marked PROPOSED; since the lead's ruling B234 every entry is RULED, and one that is not is a fault`]);
+    expect(half.ruled).toEqual([one.id]);
+    expect(half.open).toEqual([two.id]);
+    // The cell "the unit and phase that will": the ruling, or UNKNOWN where there is none.
+    expect(willOf(one)).toBe("sal Phase 3, vince Phase 4, donnie Phase 4 (RULED B234)");
+    expect(willOf(two)).toBe("table, Phase 4 (RULED B234)");
+    expect(willOf({ ...one, units: ["vince", "donnie"], phase: 6 })).toBe("vince, donnie, Phase 6 (RULED B234)");
+    expect(willOf({ ...two, mark: "PROPOSED" })).toBe("UNKNOWN");
+    expect(willOf(null)).toBe("UNKNOWN");
+    // The plan's cell names the decision and ends with the lead's own words where he gave some.
+    expect(planCell(one, planHolds(one, plan))).toBe(`RULED (B234). Thing: the man's hand. Units: sal, vince, donnie. Phase: sal 3, vince 4, donnie 4. Holds "every action": the kit's table (sal: ${KIT_TABLE}:6; vince: ${KIT_TABLE}:6, by "the same" of line 7; donnie: ${KIT_TABLE}:6, by "the same" of line 7). Why: made up. The lead's words (B234): all three men.`);
+    expect(planCell(two)).toBe("RULED (B234). Thing: the man's hand. Unit: table. Phase: 4. Why: made up.");
+    // The counts and the file's text.
+    const c = planCounts(good);
+    expect(c).toMatchObject({ entries: 2, ruled: 2, proposed: 0, unknown: 0, many: 1, kitHeld: 2 });
+    expect(c.byKey).toEqual([["sal and vince and donnie", 1], ["table", 1]]);
+    expect(c.byUnit).toEqual([["donnie", 1], ["sal", 1], ["table", 1], ["vince", 1]]);
+    expect(c.byPhase).toEqual([["Phase 4", 1], ["sal Phase 3, vince Phase 4, donnie Phase 4", 1]]);
+    expect(planCounts(half)).toMatchObject({ entries: 2, ruled: 1, proposed: 1, unknown: 0 });
+    const text = playedText(good);
+    expect(text).toContain("Rows: 6. Played today by a line of the code: 4. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 2.");
+    expect(text).toContain(`| ${two.id} | g | nothing | table, Phase 4 (RULED B234) |`);
+    expect(text).toContain("Rows played today: 4. Rows planned: 2. Planned rows by unit, each unit counted in every row that names it: donnie 1, sal 1, table 1, vince 1 (1 rows name more than one unit, so the sum is 4). Planned rows by phase: Phase 4: 1; sal Phase 3, vince Phase 4, donnie Phase 4: 1.");
+    expect(text).toContain("## The rows that say UNKNOWN\n\nnone\n");
+    expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
+  });
+
+  it("B234, the file: all 69 entries are RULED by B234, the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+    const plan = readPlan();
+    const t = playedTable(gameRows(), readTree(), readPapers(), plan);
+    expect(t.faults).toEqual([]);
+    expect(notRuled(plan.entries)).toEqual([]);
+    expect(plan.entries.length).toBe(69);
+    for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED B234`);
+    expect(t.open).toEqual([]);
+    expect(t.ruled).toEqual(t.unknown);
+    const at = (id: string) => plan.entries.find((e: { id: string }) => e.id === id);
+    for (const id of ["street.car_pass", "street.horn_far", "street.siren_pass"]) {
+      expect(at(id)).toMatchObject({ unit: "room", phase: 4, holds: "walls", says: "the street beyond the wall" });
+      expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
+      expect(tableRows.find((r) => r[0] === id)![3]).toBe("room, Phase 4 (RULED B234)");
+    }
+    expect(at("peanut.head")).toMatchObject({ units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } });
+    for (const id of ["cigar.cut", "cigar.light", "peanut.crunch", "peanut.bowl", "beer.crate"]) expect(at(id), id).toMatchObject({ unit: "table", phase: 4 });
+    expect(at("felt.brush")).toMatchObject({ unit: "hands", phase: 4 });
+    // The lead's own words stand in the ten entries he gave words for, and in each one's cell.
+    const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
+    expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
+    for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain("The lead's words (B234): ");
+    // The counts: every planned row is counted once by phase, and once for each unit it names.
+    const c = planCounts(t);
+    expect(c).toMatchObject({ entries: 69, ruled: 69, proposed: 0, unknown: 0 });
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(69);
+    expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 69.`);
+    expect(t.played.length + c.ruled).toBe(88);
+    expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });
 
   it("B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was", () => {
