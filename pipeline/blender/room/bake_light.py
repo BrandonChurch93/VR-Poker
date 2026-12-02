@@ -343,7 +343,8 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
         level = math_node("SQRT", math_node("ADD", math_node("MULTIPLY", x, x), math_node("MULTIPLY", y, y)))
         xh = math_node("DIVIDE", x, math_node("MAXIMUM", level, 1e-6))
         right = math_node("POWER", math_node("MAXIMUM", xh, 0.0), float(sides["power"]))
-        left = math_node("POWER", math_node("MAXIMUM", math_node("MULTIPLY", xh, -1.0), 0.0), float(sides["power"]))
+        # `leftPower` (if it is there) is the power for the left wall alone: a low power makes the cut wide.
+        left = math_node("POWER", math_node("MAXIMUM", math_node("MULTIPLY", xh, -1.0), 0.0), float(sides.get("leftPower", sides["power"])))
         weight = math_node("SUBTRACT", math_node("SUBTRACT", 1.0, math_node("MULTIPLY", right, 1.0 - float(sides["right"]))), math_node("MULTIPLY", left, 1.0 - float(sides["left"])))
         strength = math_node("MULTIPLY", strength, weight)
     if mix.get("evenAtM"):

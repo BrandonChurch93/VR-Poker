@@ -14,7 +14,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { lampPlaces } from "./room";
-import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
+import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -304,6 +304,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const baked = light !== null;
   // The live lights that match the groups, for what moves and wears the shared materials.
   const lights = buildLights(stage.scene, [neon.at[0], neon.at[1], neon.at[2]]);
+  showLights(lights);
   const ask = benchAsk();
   // The look's bench (test ball, cloths, a head): only when a still's address asks for it.
   const bench = ask.things.length > 0 ? buildBench(stage.root, stage.tier, ask.things) : null;
