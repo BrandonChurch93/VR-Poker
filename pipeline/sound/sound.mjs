@@ -579,7 +579,7 @@ const cmdScene = () => {
       const ratio = channelRatio(bytes);
       // One channel if the timing data's last moment fits the length read as one channel better than as two.
       const channels = lastEnd > 0 ? (Math.abs(monoSeconds / 2 - lastEnd) < Math.abs(monoSeconds - lastEnd) ? 2 : 1) : ratio <= 0.9 ? 2 : 1;
-      shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""}: ${f(monoSeconds / channels, 3)} s that way, and the timing data's last moment is at ${f(lastEnd, 3)} s (as ${channels > 1 ? "one channel" : "two channels"} it would be ${f(channels > 1 ? monoSeconds : monoSeconds / 2, 3)} s); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1)`;
+      shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""}: ${f(monoSeconds / channels, 3)} s that way, and the timing data's last moment is at ${f(lastEnd, 3)} s (as ${channels > 1 ? "one channel" : "two channels"} it would be ${f(channels > 1 ? monoSeconds : monoSeconds / 2, 3)} s); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: ${ratioSays(ratio)}; the channel count of a scene is told from its timing data, not from the ratio`;
       kept = path.join(P.voiceSource, `${stem}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
