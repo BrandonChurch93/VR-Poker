@@ -848,6 +848,35 @@
     }
    ]
   },
+  "dice.roll": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/dice.roll.1",
+     "seconds": 1.1,
+     "loop": null,
+     "peakDb": -4.4,
+     "id": "dice.roll.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/dice.roll.2",
+     "seconds": 1.06,
+     "loop": null,
+     "peakDb": -8,
+     "id": "dice.roll.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/dice.roll.3",
+     "seconds": 0.78,
+     "loop": null,
+     "peakDb": -7.6,
+     "id": "dice.roll.3",
+     "take": 1
+    }
+   ]
+  },
   "dice.floor": {
    "kind": "sound",
    "pieces": [
@@ -1027,11 +1056,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "dice.roll",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -5818,6 +5842,189 @@
     }
    },
    {
+    "id": "dice.roll.1",
+    "row": "dice.roll",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/dice.roll.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.08,
+     "end": 1.18
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.07
+    },
+    "seconds": 1.1,
+    "held": 1,
+    "loudDb": -25,
+    "brightHz": 6061,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/dice.roll.1.ogg",
+      "bytes": 26867,
+      "sha256": "4da2dd02d60f9d61",
+      "seconds": 1.1,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 52800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.100 s on disk against 1.100 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/dice.roll.1.mp3",
+      "bytes": 27668,
+      "sha256": "a362d4339e4576ad",
+      "seconds": 1.1,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 52800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.100 s on disk against 1.100 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "dice.roll.2",
+    "row": "dice.roll",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/dice.roll.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.1,
+    "cut": {
+     "start": 0.08,
+     "end": 1.14
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.03
+    },
+    "seconds": 1.06,
+    "held": 1,
+    "loudDb": -25.1,
+    "brightHz": 5836,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/dice.roll.2.ogg",
+      "bytes": 22370,
+      "sha256": "3acda9cca3357232",
+      "seconds": 1.06,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 50880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.060 s on disk against 1.060 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.0 dB against -8.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/dice.roll.2.mp3",
+      "bytes": 27092,
+      "sha256": "a1d1925c24100c7b",
+      "seconds": 1.06,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 50880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.060 s on disk against 1.060 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.2 dB against -8.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "dice.roll.3",
+    "row": "dice.roll",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/dice.roll.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.1,
+    "cut": {
+     "start": 0.1,
+     "end": 0.88
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.75
+    },
+    "seconds": 0.78,
+    "held": 1,
+    "loudDb": -21.9,
+    "brightHz": 6262,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/dice.roll.3.ogg",
+      "bytes": 16747,
+      "sha256": "26051684316f8681",
+      "seconds": 0.78,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.780 s on disk against 0.780 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/dice.roll.3.mp3",
+      "bytes": 20180,
+      "sha256": "92b5bdd7da1f08e9",
+      "seconds": 0.78,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.780 s on disk against 0.780 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.2 dB against -7.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "dice.floor.1",
     "row": "dice.floor",
     "kind": "one",
@@ -6447,11 +6654,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "dice.roll",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
