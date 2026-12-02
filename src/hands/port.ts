@@ -1,0 +1,73 @@
+// What the hands need from the table (src/scenes/table owns world.things). The hands never write a
+// thing: they say in their own slice what each hand holds, where the grip puts it and how fast the
+// real hand was moving, and the table moves its things from that. Everything the hands READ about
+// things goes through this one interface, so the table's own functions can be fitted in one place.
+// Until src/scenes/table is merged, src/hands/fake-table.ts stands behind it.
+import type { HandSide, Quat, Vec3, World } from "../core/world";
+
+/** A thing as a hand meets it. */
+export interface ThingShape {
+  id: string;
+  kind: string;
+  p: Vec3;
+  q: Quat;
+  /** The stand-in's size: a round thing's radius; for a flat thing its half width. Metres. */
+  radius: number;
+  /** Half its height when it stands or lies at rest. */
+  halfHeight: number;
+  /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
+  flat: boolean;
+  /** Where it is now, as world.things says. */
+  where: string;
+}
+/** A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room). */
+export type Solid = { kind: "ball"; name: string; c: Vec3; r: number } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
+
+export interface TableLayout {
+  /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */
+  feltY: number;
+  tableRadius: number;
+  lineRadius: number;
+  /** Where each man's eyes are, for "turned to face the men". */
+  menEyes: Record<"Donnie" | "Vince" | "Sal", Vec3>;
+}
+export interface PlayerCard {
+  id: string;
+  /** Its place 0 to 4 in the player's hand as dealt (world.game.view.seats.You.cards order). */
+  place: number;
+  /** Lying on the felt: its face is up. In a hand: undefined meaning; see `faceNormal`. */
+  faceUp: boolean;
+  /** The way its face points, room space. */
+  faceNormal: Vec3;
+  heldBy: HandSide | null;
+  /** Still one of the fan (the row of five, or what is left of it), not a single card on its own. */
+  inFan: boolean;
+  onFelt: boolean;
+  pastLine: boolean;
+  atRest: boolean;
+}
+export interface PastTheLine {
+  /** The player's money past the line, at rest and in nobody's hand: ids and stack units (a roll is rollValue / stackValue). */
+  money: { id: string; units: number }[];
+  /** The player's cards past the line, at rest, in nobody's hand. */
+  cards: PlayerCard[];
+  keys: boolean;
+}
+
+export interface TablePort {
+  layout(world: Readonly<World>): TableLayout;
+  /** The shape of a thing, or null if there is none of that id. */
+  shape(world: Readonly<World>, id: string): ThingShape | null;
+  /** What this hand can grab within `reach` of a point, nearest first. Things in the other hand are left out, except single cards of a fan it holds. */
+  near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide): ThingShape[];
+  /** Everything a hand can grab, for a mouse that aims at what it points to. */
+  all(world: Readonly<World>): ThingShape[];
+  pastTheLine(world: Readonly<World>): PastTheLine;
+  /** The player's money that lies at rest on the table, on his side or past the line: for a script that picks what to push. */
+  playerMoney(world: Readonly<World>): { id: string; units: number; pastLine: boolean; p: Vec3 }[];
+  /** All of the player's cards, wherever they are. */
+  playerCards(world: Readonly<World>): PlayerCard[];
+  /** True while one of the player's money things or cards is in a hand or still moving. */
+  playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
+  solids(world: Readonly<World>): Solid[];
+}

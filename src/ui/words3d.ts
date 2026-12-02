@@ -1,0 +1,204 @@
+// The words in the room, drawn (kit/03-METHOD.md, Words in the world): the captions where the ui
+// system hung them, the help card on the left wrist, and the name of the hand under the fan.
+// Everything is posed from the world alone, on the game clock: the same world gives the same picture.
+// This is the only file of src/ui with three.js in it; the system loads it from build().
+import * as THREE from "three";
+import { config, type ShowcaseConfig } from "../core/config";
+import { standIn } from "../core/parts";
+import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
+import { capPxFor, captionCard, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import type { Pixels } from "./lettering/lettering";
+import { handsTuning } from "../hands/tuning";
+import { helpOnWrist } from "./help";
+import { capMetresFor, turnedTo } from "./placer";
+import { captionRows, playerCardsBox } from "./system";
+import { ui } from "./tuning";
+
+const KEEP = 24;
+
+/** A texture of a card of words: the bytes as they are, top row first, in sRGB. */
+export const textureOf = (card: WordCard): THREE.DataTexture => {
+  const t = new THREE.DataTexture(card.pixels.data, card.pixels.width, card.pixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  return t;
+};
+
+/**
+ * The worn ranking card's face, for the table's own thing (src/scenes/table) to wear. This texture is
+ * the right way up on an ordinary three.js surface (its bottom row first, as three.js reads a picture),
+ * so a plain PlaneGeometry of widthM by heightM shows it as it is read. At that size every capital letter
+ * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
+ */
+export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
+  standIn("table.words.ranking-card");
+  const card = rankingCard(capPxFor(tier, c));
+  const { data, width, height } = card.pixels;
+  const turned = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
+  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.ranking.readingDistanceM, c.captions.textHeightDegrees);
+  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM: card.widthCaps * capM, heightM: card.heightCaps * capM };
+};
+
+export const buildWords = (stage: Stage, ctx: Ctx) => {
+  const c = ctx.config;
+  const capPx = capPxFor(stage.tier, c);
+  const group = new THREE.Group();
+  group.name = "ui.words";
+  stage.root.add(group);
+
+  // One flat square, its picture's top row at the top.
+  const square = new THREE.PlaneGeometry(1, 1);
+  const uv = square.getAttribute("uv");
+  for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+  uv.needsUpdate = true;
+
+  const kept = new Map<string, { texture: THREE.DataTexture; card: WordCard }>();
+  const cardOf = (key: string, make: () => WordCard) => {
+    let have = kept.get(key);
+    if (!have) {
+      const card = make();
+      have = { texture: textureOf(card), card };
+      kept.set(key, have);
+      if (kept.size > KEEP) {
+        const oldest = kept.keys().next().value as string;
+        kept.get(oldest)?.texture.dispose();
+        kept.delete(oldest);
+      }
+    }
+    return have;
+  };
+
+  const sheet = (name: string, overAll: boolean) => {
+    const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(square, material);
+    mesh.name = name;
+    mesh.visible = false;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = overAll ? 1000 : 900;
+    group.add(mesh);
+    return mesh;
+  };
+  const show = (mesh: THREE.Mesh, texture: THREE.Texture) => {
+    const m = mesh.material as THREE.MeshBasicMaterial;
+    if (m.map !== texture) {
+      m.map = texture;
+      m.needsUpdate = true;
+    }
+    mesh.visible = true;
+  };
+
+  // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
+  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
+  const helpSheet = sheet("ui.help", false);
+  const handSheet = sheet("ui.handName", false);
+  for (const s of captionSheets) stage.standIn("table.words.captions", s);
+  stage.standIn("table.words.watch-help", helpSheet);
+  stage.standIn("table.words.watch-help", handSheet);
+
+  /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
+  const faces = new Map<string, Pixels>();
+
+  const wristTurn = new THREE.Quaternion();
+  // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.
+  const axes = helpOnWrist(c);
+  const onWrist = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...axes.right), new THREE.Vector3(...axes.up), new THREE.Vector3(...axes.facing)));
+  const offset = new THREE.Vector3();
+  const mid = new THREE.Vector3();
+  const sight = new THREE.Vector3();
+  const down = new THREE.Vector3();
+
+  const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+    const u = world.ui;
+    const eye = world.hands.head.p;
+
+    // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+    captionSheets.forEach((s) => (s.visible = false));
+    if (frame.captions && u.captionsOn) {
+      u.captions.forEach((caption, i) => {
+        const s = captionSheets[i];
+        if (!s || !caption.place) return;
+        const face = faces.get(caption.speaker) ?? null;
+        if (!face) standIn("table.words.caption-face-pictures");
+        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}`, () => captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx }, c));
+        show(s, texture);
+        s.position.fromArray(caption.place.p);
+        s.quaternion.fromArray(caption.place.q);
+        s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+      });
+    }
+
+    // The help card: folds out of the watch on the left wrist and back in, on the game clock.
+    const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * ctx.clock.tickHz));
+    const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
+    const open = u.helpOpen ? since : 1 - since;
+    helpSheet.visible = false;
+    if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
+      const holdTicks = Math.max(1, Math.round(handsTuning.watchHoldSeconds * ctx.clock.tickHz));
+      // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
+      const share = u.hold ? Math.min(1, Math.round(((frame.tick - u.hold.fromTick) / holdTicks) * 8) / 8) : 0;
+      const { texture } = cardOf(`help|${u.hold ? u.hold.item : ""}|${share}`, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
+      const on = helpOnWrist(c);
+      const wrist = world.hands.left.wrist;
+      wristTurn.fromArray(wrist.q);
+      show(helpSheet, texture);
+      helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
+      // It unfolds from its lower edge, which stays at the watch.
+      offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
+      helpSheet.position.fromArray(wrist.p).add(offset);
+      offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
+      helpSheet.position.add(offset);
+      helpSheet.scale.set(on.widthM, on.heightM * open, 1);
+    }
+
+    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned to the eyes,
+    // and a little nearer than the cards so the fan never hides it.
+    handSheet.visible = false;
+    const fan = u.handName ? playerCardsBox(world) : null;
+    if (u.handName && fan) {
+      const { texture, card } = cardOf(`hand|${u.handName}`, () => handNameCard(u.handName as string, capPx));
+      mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
+      sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
+      const away = Math.max(sight.length(), 1e-6);
+      sight.divideScalar(away);
+      // Down as the eyes see it: the room's down, with the part along the line of sight taken out.
+      down.set(0, -1, 0).addScaledVector(sight, sight.y);
+      if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
+      down.normalize();
+      // How far the fan's box reaches down the view and toward the eyes, from its middle.
+      const half = [(fan.max[0] - fan.min[0]) / 2, (fan.max[1] - fan.min[1]) / 2, (fan.max[2] - fan.min[2]) / 2];
+      const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
+      const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
+      const near = Math.max(away - reachNear, away / 2);
+      // Brought nearer along the line of sight, a place keeps its spot in the view when its offset shrinks
+      // in step. The card's size is set for how far it then hangs from the eyes, which its own drop changes a little.
+      let capM = capMetresFor(card.widthCaps, card.heightCaps, near, c.captions.textHeightDegrees);
+      let heightM = card.heightCaps * capM;
+      let drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      for (let i = 0; i < 3; i++) {
+        capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
+        heightM = card.heightCaps * capM;
+        drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      }
+      capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
+      heightM = card.heightCaps * capM;
+      mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
+      const at: Vec3 = [mid.x, mid.y, mid.z];
+      show(handSheet, texture);
+      handSheet.position.copy(mid);
+      handSheet.quaternion.fromArray(turnedTo(eye, at));
+      handSheet.scale.set(card.widthCaps * capM, heightM, 1);
+    }
+  };
+
+  return {
+    draw,
+    group,
+    /** Gives a man's round face picture, drawn from his built head. */
+    setFace: (man: string, picture: Pixels) => void faces.set(man, picture),
+  };
+};

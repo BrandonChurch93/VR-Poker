@@ -1,0 +1,378 @@
+// WHAT THE HANDS AND THE GAME NEED FROM THE TABLE, as functions over world.things (src/core/CONTRACT.md):
+// what lies past the line, what a hand can grab near a point, holding and letting go with a velocity, a
+// knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
+// every answer is read from the list it is given.
+import type { ClockNumbers } from "../../core/tick";
+import type { HandSide, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
+import type { ManName, SeatName } from "../../game/events";
+import { config } from "../../core/config";
+import { valueAt } from "../../core/random";
+import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { kindOf, qAxis, qLying, qMul, qTurn, yawOf } from "./kinds";
+import { SIM, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
+import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
+import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
+import { moneySpots } from "./layout";
+
+/**
+ * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
+ * grips; until it gives the grip point of each grip, a held thing sits this far in front of the wrist.
+ */
+export const HAND = {
+  /** From the wrist to the middle of what the hand holds, in the hand's own frame (fingers along -z, palm down -y). */
+  gripOffset: [0, -0.02, -0.08] as Vec3,
+  /** How near a thing must be to the grip point to be grabbed, metres. */
+  grabRadiusM: 0.07,
+  /** The flat of the hand as a pusher: a circle of this radius, this far under the grip point. */
+  pushRadiusM: 0.045,
+  palmBelowM: 0.025,
+  /** A push faster than this puts a tall thing on its side. */
+  tipPushSpeed: 1.2,
+} as const;
+export const KNOCK = {
+  /** The knuckles are on the felt when the grip point is this near the top, metres. */
+  nearM: 0.03,
+  /** Slower than this it is a hand set down, not a knock. Metres a second. */
+  minSpeed: 0.5,
+  /** Light things this near a knock hop. */
+  hopRadiusM: 0.25,
+  hopLightestKg: 0.07,
+  /** Upward speed given per metre a second of the knock, right at the knock. 0.3: a knock of 1.4 m/s a hand's breadth away lifts a die about 4 mm (0.12 was a hop too small to last a tick: MEASURED in tests/table.hands.test.ts). */
+  hopPerSpeed: 0.3,
+  hopMost: 0.9,
+} as const;
+
+/** The point of a hand that grabs, pushes and knocks. */
+export const gripPointOf = (wrist: Pose): Vec3 => {
+  const o = qTurn(wrist.q, HAND.gripOffset);
+  return [wrist.p[0] + o[0], wrist.p[1] + o[1], wrist.p[2] + o[2]];
+};
+export const gripPoseOf = (wrist: Pose): Pose => ({ p: gripPointOf(wrist), q: wrist.q });
+
+/** The name a hand holds the player's five cards by, as one fan. */
+export const FAN_ID = "fan.You";
+
+// ---- what lies past the line ----
+export interface PastTheLine {
+  /** Stacks counted: a roll counts as game.rollValue / game.stackValue stacks. */
+  stacks: number;
+  dollars: number;
+  money: string[];
+  /** The seat's cards past the line, with their places 0 to 4 in the hand as dealt. */
+  cards: { id: string; place: number; faceUp: boolean }[];
+  faceDown: number[];
+  faceUp: number[];
+  keys: boolean;
+  /** True when every one of them lies at rest and none is held or on its way. */
+  settled: boolean;
+}
+const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+/** What of a seat's lies past its line now. The move reader (src/hands) reads the player's moves from this. */
+export const pastTheLine = (things: ThingsSlice, seat: SeatName = "You"): PastTheLine => {
+  const past = (t: Thing) => lies(t) && isPastLineOf(seat, [t.p[0], t.p[2]]);
+  const money = moneyOf(things, seat).filter(past);
+  const cards = cardsOf(things)
+    .filter((t) => t.data.seat === seat && (spotOf(t) === "row" || spotOf(t) === "loose") && past(t))
+    .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+  const keys = things.list.filter((t) => t.kind === "keys" && past(t));
+  const all = [...money, ...cards, ...(seat === "You" ? keys : [])];
+  return {
+    stacks: money.reduce((sum, t) => sum + stacksWorth(t), 0),
+    dollars: money.reduce((sum, t) => sum + dollarsWorth(t), 0),
+    money: money.map((t) => t.id),
+    cards: cards.map((t) => ({ id: t.id, place: Number(t.data.slot), faceUp: t.data.faceUp === true })),
+    faceDown: cards.filter((t) => t.data.faceUp !== true).map((t) => Number(t.data.slot)),
+    faceUp: cards.filter((t) => t.data.faceUp === true).map((t) => Number(t.data.slot)),
+    keys: seat === "You" && keys.length > 0,
+    settled: all.every((t) => t.asleep),
+  };
+};
+
+// ---- what a hand can grab near a point ----
+export interface Grabbable {
+  /** A thing's id, or FAN_ID for the player's row of cards (they pick up as one fan). */
+  id: string;
+  distance: number;
+  grip: string;
+}
+const reachTo = (t: Thing, point: Vec3): number => {
+  const kind = kindOf(t.kind);
+  const dx = point[0] - t.p[0];
+  const dz = point[2] - t.p[2];
+  let flatFar: number;
+  if (isFlat(t) && kind.shape === "box" && (t.where === "table" || t.where === "floor")) {
+    // A sheet lying down is its own rectangle, turned as it lies: a wide card does not reach over its neighbour.
+    const yaw = yawOf(t.q);
+    const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+    const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    flatFar = Math.hypot(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
+  } else flatFar = Math.max(0, Math.hypot(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
+  const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
+  return Math.hypot(flatFar, tall);
+};
+/** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
+export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
+  const out: (Grabbable & { y: number })[] = [];
+  for (const t of things.list) {
+    const inPlayersFan = isCard(t) && spotOf(t) === "fan" && t.data.seat === "You";
+    if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
+    const distance = reachTo(t, point);
+    if (distance > radius) continue;
+    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && !t.data.path;
+    const id = row ? FAN_ID : t.id;
+    if (out.some((g) => g.id === id)) continue;
+    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1] });
+  }
+  out.sort((a, b) => a.distance - b.distance || b.y - a.y || (a.id < b.id ? -1 : 1));
+  return out.map(({ id, distance, grip }) => ({ id, distance, grip }));
+};
+export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): string | null => grabbable(things, point, radius)[0]?.id ?? null;
+
+// ---- hold, carry, let go ----
+const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "fan");
+
+/** A hand takes a thing. The row of cards (FAN_ID) comes up as one fan; a card of the fan held by the other hand is pinched out. */
+export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose): boolean => {
+  if (id === FAN_ID) {
+    for (const t of cardsOf(things)) if (t.data.seat === "You" && spotOf(t) === "row" && !t.data.path) t.data.spot = "fan";
+    return poseFan(things, "You", grip, side).length > 0;
+  }
+  const t = thingById(things, id);
+  if (!t || t.where === "away" || t.where === "man") return false;
+  if (isCard(t)) {
+    if (spotOf(t) === "fan") pinchOut(things, id);
+    else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
+    else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
+  }
+  t.heldBy = side;
+  t.where = "hand";
+  t.data.path = false;
+  t.data.tip = false;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  wake(t);
+  carry(things, id, side, grip);
+  return true;
+};
+
+/**
+ * The hands' fan plate lies this far below the middles of its cards (the hands unit's own number, its
+ * FAN_OUT_M in src/hands/table-port.ts and its fake table: kept here so that the hands can read it from the table).
+ */
+export const FAN_PLATE_BELOW_MIDDLES_M = 0.05;
+/**
+ * The hands unit says where a held thing is (world.hands.more.<side>.thing): the thing's own pose, as the
+ * grip holds it. For the fan it gives a plate whose own y is the way the faces look and whose own -z runs
+ * up the cards; a single card is such a plate at its own middle. This folder's hold of a fan (and of a card,
+ * a fan of one) has z the way the faces look, y up the cards, and lies at the fan's pivot. The same thing,
+ * turned and moved down the cards: exactly what src/hands/table-port.ts `tableGripOf` gives.
+ */
+export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose => {
+  const down = id === FAN_ID ? FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M : thingById(things, id)?.kind === "card" ? FAN.pivotM : null;
+  if (down === null) return thing;
+  const d = qTurn(thing.q, [0, 0, down]);
+  return { p: [thing.p[0] + d[0], thing.p[1] + d[1], thing.p[2] + d[2]], q: qMul(thing.q, qAxis([1, 0, 0], -Math.PI / 2)) };
+};
+
+/** What a hand holds goes where the hand is. */
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
+  if (id === FAN_ID) return void poseFan(things, "You", grip, side);
+  const t = thingById(things, id);
+  if (!t || t.heldBy !== side) return;
+  // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
+  const pose = isCard(t) ? fanCardPose(grip, 0, 1) : grip;
+  // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+  const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
+  t.p = keepOut(pose.p, half, radiusOf(t));
+  t.q = [pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
+};
+
+/** Gentler than this over the table, the fan is laid down as a row; faster, or over the floor, the cards fly. */
+const LAY_DOWN_SPEED = 1.5;
+/** The player's own row is found again when the fan is let go this near it. */
+const OWN_ROW_NEAR_M = 0.15;
+
+const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
+  const kind = kindOf(t.kind);
+  // A tall thing let go on its side stays on its side.
+  if (kind.tips && qTurn(t.q, [0, 1, 0])[1] < 0.5) t.data.tip = true;
+  letFly(t, v, w);
+};
+
+/** A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it. */
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
+  if (id === FAN_ID) {
+    const cards = playersFan(things).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    if (cards.length === 0) return;
+    const mid: Flat = [cards.reduce((s, t) => s + t.p[0], 0) / cards.length, cards.reduce((s, t) => s + t.p[2], 0) / cards.length];
+    const speed = Math.hypot(v[0], v[1], v[2]);
+    const ground = groundAt(mid[0], mid[1]);
+    // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
+    const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
+    if (ground.name === "felt" && speed < LAY_DOWN_SPEED) {
+      const own = ROWS.You;
+      const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
+      const step = Math.hypot(own.step[0], own.step[1]);
+      cards.forEach((t, i) => {
+        const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
+        const far = Math.hypot(at[0], at[1]);
+        const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
+        const keep = far > most ? most / far : 1;
+        t.data.spot = "row";
+        layAt(things, t, at[0] * keep, at[1] * keep, qLying(own.yaw, faceUp));
+        t.data.faceUp = faceUp;
+      });
+      return;
+    }
+    // Thrown, or let go over the edge: each card goes its own way, a little apart, the same from the same cards.
+    for (const t of cards) {
+      t.data.spot = "loose";
+      const n = Number(t.data.index);
+      const spread: Vec3 = [(valueAt(config.seed, n, 21) - 0.5) * 0.6, (valueAt(config.seed, n, 22) - 0.5) * 0.3, (valueAt(config.seed, n, 23) - 0.5) * 0.6];
+      dropFree(t, [v[0] + spread[0], v[1] + spread[1], v[2] + spread[2]], [valueAt(config.seed, n, 24) * 8 - 4, valueAt(config.seed, n, 25) * 8 - 4, 0]);
+    }
+    return;
+  }
+  const t = thingById(things, id);
+  if (!t || t.heldBy === null) return;
+  dropFree(t, v, w);
+};
+
+// ---- a knock ----
+/**
+ * A knock: the knuckles of an empty hand come down onto the felt or the rail faster than KNOCK.minSpeed.
+ * It is read on the tick they arrive (nothing to let go of, so nothing to wait for). Light things near it hop.
+ */
+export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: Vec3, holds: string | null, tickHz: number): ThingHappening | null => {
+  if (holds !== null) return null;
+  if (Math.hypot(now[0], now[2]) > TABLE.radius) return null;
+  const ground = groundAt(now[0], now[2]);
+  const speed = (was[1] - now[1]) * tickHz;
+  if (!(was[1] - ground.y > KNOCK.nearM && now[1] - ground.y <= KNOCK.nearM && speed >= KNOCK.minSpeed)) return null;
+  return knockAt(things, side, now, speed);
+};
+/**
+ * A knock that has been read (here, or by the hands unit from the real knuckles: world.hands.more.knocks):
+ * it is written into world.things.happened and the light things near it hop.
+ */
+export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: number): ThingHappening => {
+  const ground = groundAt(at[0], at[2]);
+  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [at[0], ground.y, at[2]], speed, on: ground.name };
+  things.happened.push(knock);
+  for (const t of things.list) {
+    if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
+    const far = Math.hypot(t.p[0] - at[0], t.p[2] - at[2]);
+    if (far > KNOCK.hopRadiusM) continue;
+    wake(t);
+    t.v[1] = Math.min(KNOCK.hopMost, speed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
+  }
+  return knock;
+};
+
+// ---- a push ----
+/**
+ * The flat of an empty hand moving low over the table pushes what is in front of it. The pushed thing is
+ * given the hand's own speed and is then the solver's: a stack drags over the felt and stops like paper as
+ * soon as the hand stops or leaves it. A whole pile goes together when the hand is lower than its top.
+ */
+export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number): string[] => {
+  if (holds !== null) return [];
+  const mx = now[0] - was[0];
+  const mz = now[2] - was[2];
+  const moved = Math.hypot(mx, mz);
+  if (moved < 1e-6) return [];
+  const palm = now[1] - HAND.palmBelowM;
+  let vx = mx * tickHz;
+  let vz = mz * tickHz;
+  const speed = Math.hypot(vx, vz);
+  if (speed > SIM.maxSpeed) { vx *= SIM.maxSpeed / speed; vz *= SIM.maxSpeed / speed; }
+  const pushed: string[] = [];
+  for (const t of things.list) {
+    if (!isFree(t) || t.where === "air") continue;
+    if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
+    const dx = t.p[0] - now[0];
+    const dz = t.p[2] - now[2];
+    const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
+    if (Math.hypot(dx, dz) > reach || dx * mx + dz * mz <= 0) continue;
+    // Never slower than the hand along the hand's way: it is pushed, not passed through.
+    const along = (t.v[0] * vx + t.v[2] * vz) / Math.max(1e-9, Math.hypot(vx, vz));
+    if (along < Math.hypot(vx, vz)) { t.v[0] = vx; t.v[2] = vz; }
+    wake(t);
+    if (kindOf(t.kind).tips && Math.hypot(vx, vz) > HAND.tipPushSpeed) tipOver(things, t);
+    pushed.push(t.id);
+  }
+  return pushed;
+};
+
+// ---- putting a thing back ----
+const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
+/** The kinds of thing behind each name of the config's shop.alwaysComeBack. */
+const KINDS_OF: Record<string, string[]> = { cards: ["card"], money: ["stack", "roll", "bill"], "ranking card": ["ranking_card"], "car keys": ["keys"], "house card": ["house_card"] };
+export const alwaysComesBack = (t: Thing): boolean => config.shop.alwaysComeBack.some((name) => (KINDS_OF[name] ?? []).includes(t.kind));
+
+/** Where a thing belongs: a card in its hand, the deck or the discards; money in its pile or the pot; anything else where it was set. */
+export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | null => {
+  if (isCard(t)) {
+    const seat = t.data.seat as SeatName | "";
+    if (seat !== "" && spotOf(t) !== "deck" && spotOf(t) !== "discards") return { at: rowPlace(seat, Number(t.data.slot)), q: qLying(ROWS[seat].yaw, false) };
+    if (spotOf(t) === "discards") {
+      const spots = placeOf("discards").parts;
+      const spot = spots[Number(t.data.slot) % spots.length];
+      return { at: spot.at, q: qLying(spot.yaw, false) };
+    }
+    return { at: placeOf("deck").at, q: qLying(0, false) };
+  }
+  if (isMoney(t)) {
+    if (moneySpotOf(t) === "gone") return null;
+    if (moneySpotOf(t) === "pot" || t.owner === null) {
+      const place = potPlace(Number(t.data.potPlace ?? 0));
+      return { at: place.at, q: qLying(place.yaw) };
+    }
+    const spots = moneySpots(t.owner as SeatName);
+    const spot = t.kind === "roll" ? spots.roll : spots.stacks[Math.max(0, Number(t.data.pile ?? 0)) % spots.stacks.length];
+    return { at: spot.at, q: qLying(spot.yaw) };
+  }
+  if (typeof t.data.homeX === "number" && typeof t.data.homeZ === "number") return { at: [t.data.homeX, t.data.homeZ], q: qLying(Number(t.data.homeYaw ?? 0)) };
+  return null;
+};
+
+/**
+ * Puts a thing back in the world: the man nearest to where it lies takes it and tosses it to its place, and
+ * it is there within shop.returnSeconds. It is never popped in front of the player: it comes from a man's
+ * hand along a computed path. (The man's reach for it and his look are the men's units' acting.)
+ */
+export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
+  const home = homeOf(things, t);
+  if (!home) return false;
+  let man = by ?? MEN[0];
+  if (!by) for (const m of MEN) if (Math.hypot(t.p[0] - SEATS[m].at[0], t.p[2] - SEATS[m].at[1]) < Math.hypot(t.p[0] - SEATS[man].at[0], t.p[2] - SEATS[man].at[1])) man = m;
+  const hold = holdPointOf(man);
+  const from: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  t.p = [hold[0], hold[1], hold[2]];
+  t.heldBy = null;
+  t.data.tip = false;
+  if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
+  startPath(t, home.at, home.q, tick, clock, { waitsWith: "man" });
+  // It leaves his hand as late as still lands it inside the time allowed.
+  const most = Math.round(config.shop.returnSeconds * clock.tickHz);
+  const takes = pathEnd(t) - tick;
+  t.data.pathT0 = tick + Math.max(1, most - takes);
+  things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
+  return true;
+};
+/** The same, by id: for the shop and the game to call. */
+export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
+  const t = thingById(things, id);
+  return t ? comeBack(things, t, tick, clock, by) : false;
+};
+
+/** Every thing of shop.alwaysComeBack that has come to rest off the table (the floor, or out of the player's reach on it) is put back. */
+export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers): string[] => {
+  const back: string[] = [];
+  for (const t of things.list) {
+    if (t.where !== "floor" || !t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
+    if (comeBack(things, t, tick, clock)) back.push(t.id);
+  }
+  return back;
+};
+export { yawOf };

@@ -1,10 +1,10 @@
-// Opens the page in capture mode for a helper command: a Vite server on a free port and the workspace's
-// pinned browser drawing WebGL2 in software (kit/05-ARCHITECTURE.md, Stack). Nothing here waits on wall
-// time except the load itself.
+// Opens the page in capture mode for a helper command: a built copy of the site, frozen for the run, on
+// a free port, and the workspace's pinned browser drawing WebGL2 in software (kit/05-ARCHITECTURE.md,
+// Stack). Nothing here waits on wall time except the build and the load.
 import { createServer as netServer } from "node:net";
 import { statfsSync, writeFileSync } from "node:fs";
-import { createServer } from "vite";
-import { launch, browserVersion } from "./browser.mjs";
+import { browserVersion } from "./browser.mjs";
+import { frozenSite, openSite } from "./frozen.mjs";
 import { root, config, commit, dirty, machine, mountainTime, agentName } from "./paths.mjs";
 import { sha256File } from "./facts.mjs";
 import { at } from "./paths.mjs";
@@ -36,27 +36,16 @@ export const formatOf = (text, cfg = config()) => {
   return { width: Number(m[1]), height: Number(m[2]), name: text };
 };
 
-export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, dist = false, timeoutMs = 600000 } = {}) => {
-  const port = await freePort();
-  const server = await createServer({ root, logLevel: "error", clearScreen: false, server: { host: "127.0.0.1", port, strictPort: true } });
-  await server.listen();
-  const { browser, page, consoleLines } = await launch({ width: Math.min(width, 1920), height: Math.min(height, 1080) });
-  const q = new URLSearchParams({ mode: "capture", tier, w: String(width), h: String(height), ...query });
-  if (seed !== undefined) q.set("seed", String(seed));
-  const close = async () => {
-    await browser.close().catch(() => {});
-    await server.close().catch(() => {});
-  };
-  try {
-    await page.goto(`http://127.0.0.1:${port}/?${q}`, { waitUntil: "load" });
-    await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: timeoutMs });
-    await page.evaluate(() => window.vrPoker.ready);
-  } catch (e) {
-    const tail = consoleLines.slice(-12).join("\n  ");
-    await close();
-    throw new Error(`The page did not get ready: ${e.message}\n  ${tail}`);
-  }
-  return { page, browser, server, port, consoleLines, close };
+/**
+ * Opens the page in capture. The page is a built copy of the site, made once for the process when the
+ * first page is opened and served by a server that watches nothing: a file changed under src/ while a
+ * run is going neither loads the page again nor changes what the run draws (tools/lib/frozen.mjs).
+ * `from` is the tree that is built, the repo unless a test gives its own.
+ */
+export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, from = root } = {}) => {
+  const site = await frozenSite(from);
+  const opened = await openSite(site.dir, { width, height, tier, seed, query, timeoutMs, beside: [site.publicDir] });
+  return { ...opened, site };
 };
 
 export const pngOf = (dataUrl) => Buffer.from(dataUrl.split(",")[1], "base64");

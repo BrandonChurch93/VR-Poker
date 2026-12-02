@@ -1,0 +1,603 @@
+// THE LOOSE THINGS: a small solver of this folder's own (kit/03-METHOD.md, The table and loose things).
+//
+// Why our own and not the SDK's physics: the end state must be the same from the same seed twice, and the
+// whole state must be plain data in world.things (src/core/CONTRACT.md, A), stepped in Node with no browser.
+// An engine that keeps its bodies inside itself cannot be written into a take or rebuilt from the world.
+// This solver keeps nothing outside the list it is given, uses only + - * / and Math.sqrt on doubles in a
+// fixed order, and takes clock.physicsSubsteps steps of the same length every tick.
+//
+// How nothing gets through anything:
+//   - The table, the two side spots and the floor are one height map: at every place seen from above there
+//     is one top. A thing's underside may never be lower than the top under its middle.
+//   - The sides of those solids, the walls and the men are upright faces. A thing lower than a solid's top
+//     may never move its middle (with its radius) into that solid.
+//   - Every step's move is cut into pieces no longer than SIM.pieceM and each piece is tested, so a fast
+//     thing is swept along its path. A thin thing is safe however thin: the test compares its underside
+//     with the top, it does not ask the step to notice an overlap.
+//   - Flat things (cards, bills, stacks, caps) are laid to rest by rule on whatever flat things lie under
+//     their middle.
+import type { ClockNumbers } from "../../core/tick";
+import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
+import { CRATE, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
+import { kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+
+export const SIM = {
+  gravity: 9.81,
+  /** The longest piece of path tested at once, metres. */
+  pieceM: 0.02,
+  /** Heights closer than this are the same height. */
+  eps: 1e-7,
+  /** Slower than this, on something, for restTicks ticks: asleep. */
+  restSpeed: 0.02,
+  restTicks: 6,
+  /** A fall slower than this does not bounce. */
+  bounceMin: 0.35,
+  /** No thing is thrown faster than this, metres a second. */
+  maxSpeed: 18,
+  /** A knock from another thing faster than this puts a tall thing on its side. */
+  tipSpeed: 0.45,
+  /** A held thing dipped less than this into a top lies on the top; deeper, it is put outside the side. */
+  dipM: 0.12,
+  /** How much of its speed a thing keeps off a wall, a man or the side of the table. */
+  wallBounce: 0.25,
+} as const;
+
+export const isFlat = (t: Thing): boolean => kindOf(t.kind).flat;
+export const tipped = (t: Thing): boolean => t.data.tip === true;
+/** Half the height of a thing as it stands or lies now. */
+export const halfOf = (t: Thing): number => {
+  const kind = kindOf(t.kind);
+  return tipped(t) ? kind.size[0] / 2 : kind.size[1] / 2;
+};
+export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
+export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
+/** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
+export const isFree = (t: Thing): boolean => t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data.path;
+
+// ---- the solids ----
+export interface Ground {
+  y: number;
+  name: "felt" | "rail" | "side table" | "crate" | "floor";
+}
+const inBox = (b: Box, x: number, z: number) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1;
+/** The top of whatever solid lies under a place seen from above. */
+export const groundAt = (x: number, z: number): Ground => {
+  const d = Math.hypot(x, z);
+  if (d <= TABLE.feltRadius) return { y: TABLE.feltY, name: "felt" };
+  if (d <= TABLE.radius) return { y: TABLE.feltY + TABLE.railRise, name: "rail" };
+  if (inBox(SIDE_TABLE, x, z)) return { y: SIDE_TABLE.top, name: "side table" };
+  if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
+  return { y: 0, name: "floor" };
+};
+export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius }));
+
+/** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
+export const insideASolid = (p: Vec3, half: number, radius = 0): string | null => {
+  const under = p[1] - half;
+  const tol = 1e-5;
+  if (under < groundAt(p[0], p[2]).y - tol) return groundAt(p[0], p[2]).name;
+  if (p[0] < ROOM.x0 - tol || p[0] > ROOM.x1 + tol || p[2] < ROOM.z0 - tol || p[2] > ROOM.z1 + tol || p[1] + half > ROOM.ceiling + tol) return "wall";
+  for (const m of MEN_SOLIDS) if (Math.hypot(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+  return null;
+};
+
+// ---- flat things lie on flat things ----
+/** No flat thing is wider than this from its middle. */
+const FAR = 0.13;
+const footprintHolds = (g: Thing, x: number, z: number): boolean => {
+  const kind = kindOf(g.kind);
+  const dx = x - g.p[0];
+  const dz = z - g.p[2];
+  if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
+  const d2 = dx * dx + dz * dz;
+  if (kind.shape === "disc") return d2 <= (kind.size[0] / 2) ** 2;
+  // Inside the circle that fits in the box: held, however the box is turned.
+  const least = Math.min(kind.size[0], kind.size[2]) / 2;
+  if (d2 <= least * least) return true;
+  const yaw = yawOf(g.q);
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const lx = dx * c - dz * s;
+  const lz = dx * s + dz * c;
+  return Math.abs(lx) <= kind.size[0] / 2 && Math.abs(lz) <= kind.size[2] / 2;
+};
+/**
+ * How high above the top under its middle a flat thing rests: up to the top of the highest flat thing that
+ * lies lower than it and covers its middle. (The highest top, not a sum: the answer does not change when a
+ * thing is laid somewhere else in the pile.)
+ */
+export const pileUnder = (list: readonly Thing[], self: Thing): number => {
+  let top = -Infinity;
+  const x = self.p[0];
+  const y = self.p[1];
+  const z = self.p[2];
+  let selfAt = -1;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    const dx = x - g.p[0];
+    if (dx > FAR || dx < -FAR) continue;
+    const dz = z - g.p[2];
+    if (dz > FAR || dz < -FAR) continue;
+    if (g === self || g.p[1] > y) continue;
+    // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
+    if (g.heldBy !== null || g.data.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
+    if (g.p[1] === y) {
+      // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
+      if (selfAt < 0) selfAt = list.indexOf(self);
+      if (i > selfAt) continue;
+    }
+    const gTop = g.p[1] + kindOf(g.kind).size[1] / 2;
+    if (gTop > top && footprintHolds(g, x, z)) top = gTop;
+  }
+  return Math.max(0, top - groundAt(x, z).y);
+};
+/** Lays every flat thing at rest again by the rule, lowest first, until nothing moves: for a table that was set by hand. */
+export const settlePiles = (things: ThingsSlice): void => {
+  for (let pass = 0; pass < 12; pass++) {
+    let moved = false;
+    const flats = things.list.filter((t) => isFlat(t) && isFree(t) && t.asleep).sort((a, b) => a.p[1] - b.p[1]);
+    for (const t of flats) {
+      const y = supportOf(things.list, t) + halfOf(t);
+      if (Math.abs(y - t.p[1]) > 1e-9) { t.p[1] = y; moved = true; }
+    }
+    if (!moved) return;
+  }
+};
+/** The height a thing's underside rests at, where it is now. */
+export const supportOf = (list: readonly Thing[], t: Thing): number => groundAt(t.p[0], t.p[2]).y + pileUnder(list, t);
+
+/**
+ * Where a thing in a hand may be: the hand goes where the player's own hand goes, but what it holds stays
+ * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
+ */
+export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
+  let [x, y, z] = p;
+  x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
+  z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
+  y = Math.min(ROOM.ceiling - half, y);
+  for (const m of MEN_SOLIDS) {
+    const d = Math.hypot(x - m.x, z - m.z);
+    if (d < m.r + radius) {
+      const nx = d > 1e-9 ? (x - m.x) / d : 0;
+      const nz = d > 1e-9 ? (z - m.z) / d : 1;
+      x = m.x + nx * (m.r + radius);
+      z = m.z + nz * (m.r + radius);
+    }
+  }
+  const ground = groundAt(x, z);
+  if (y - half < ground.y) {
+    const deep = ground.y - (y - half);
+    if (ground.name === "floor" || deep <= SIM.dipM) y = ground.y + half;
+    else if (ground.name === "felt" || ground.name === "rail") {
+      const d = Math.hypot(x, z);
+      const nx = d > 1e-9 ? x / d : 0;
+      const nz = d > 1e-9 ? z / d : 1;
+      x = nx * (TABLE.radius + radius + 1e-6);
+      z = nz * (TABLE.radius + radius + 1e-6);
+      // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
+      if (insideASolid([x, y, z], half, radius) !== null) { x = p[0]; z = p[2]; y = ground.y + half; }
+    } else y = ground.y + half;
+  }
+  return [x, y, z];
+};
+
+// ---- making and waking ----
+export const wake = (t: Thing) => {
+  t.asleep = false;
+  t.data.rest = 0;
+};
+const say = (things: ThingsSlice, row: ThingHappening) => void things.happened.push(row);
+const q3 = (p: Vec3): Vec3 => [p[0], p[1], p[2]];
+
+export const makeThing = (things: ThingsSlice, kind: string, at: Vec3, more: Partial<Pick<Thing, "id" | "q" | "owner" | "data" | "where">> = {}): Thing => {
+  kindOf(kind);
+  const n = things.made[kind] ?? 0;
+  things.made[kind] = n + 1;
+  const thing: Thing = {
+    id: more.id ?? `${kind}.${n}`,
+    kind,
+    p: [at[0], at[1], at[2]],
+    q: more.q ?? [0, 0, 0, 1],
+    v: [0, 0, 0],
+    w: [0, 0, 0],
+    asleep: true,
+    heldBy: null,
+    where: more.where ?? "table",
+    owner: more.owner ?? null,
+    data: { rest: 0, on: groundAt(at[0], at[2]).name, ...(more.data ?? {}) },
+  };
+  things.list.push(thing);
+  return thing;
+};
+export const thingById = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t.id === id);
+
+/** Sets a thing down at rest at a place, by rule: on the top under it and on any flat things there. */
+export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
+  const ground = groundAt(x, z);
+  t.p = [x, 1e9, z];
+  t.q = q;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  t.heldBy = null;
+  t.data.path = false;
+  t.asleep = true;
+  t.data.rest = 0;
+  t.where = ground.name === "floor" ? "floor" : "table";
+  t.data.on = ground.name;
+  t.p[1] = ground.y + pileUnder(things.list, t) + halfOf(t);
+};
+
+// ---- one thing, one piece of its path ----
+const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
+  const vn = t.v[0] * nx + t.v[2] * nz;
+  if (vn < 0) {
+    t.v[0] -= (1 + keep) * vn * nx;
+    t.v[2] -= (1 + keep) * vn * nz;
+  }
+};
+
+/** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
+const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind) => {
+  const half = halfOf(t);
+  const r = radiusOf(t);
+  const under = t.p[1] - half;
+  const px = t.p[0];
+  const pz = t.p[2];
+  let x = px + dx;
+  let z = pz + dz;
+  let touched: string | null = null;
+  const speed = Math.hypot(t.v[0], t.v[2]);
+
+  // The walls.
+  if (x < ROOM.x0 + r) { x = ROOM.x0 + r; bounceOff(t, 1, 0, SIM.wallBounce); touched = "wall"; }
+  if (x > ROOM.x1 - r) { x = ROOM.x1 - r; bounceOff(t, -1, 0, SIM.wallBounce); touched = "wall"; }
+  if (z < ROOM.z0 + r) { z = ROOM.z0 + r; bounceOff(t, 0, 1, SIM.wallBounce); touched = "wall"; }
+  if (z > ROOM.z1 - r) { z = ROOM.z1 - r; bounceOff(t, 0, -1, SIM.wallBounce); touched = "wall"; }
+
+  // The men: upright solids, floor to ceiling.
+  for (const m of MEN_SOLIDS) {
+    const ex = x - m.x;
+    const ez = z - m.z;
+    const d = Math.hypot(ex, ez);
+    if (d < m.r + r) {
+      const nx = d > 1e-9 ? ex / d : 0;
+      const nz = d > 1e-9 ? ez / d : 1;
+      x = m.x + nx * (m.r + r);
+      z = m.z + nz * (m.r + r);
+      bounceOff(t, nx, nz, SIM.wallBounce);
+      touched = m.name;
+    }
+  }
+
+  // The table: its side from outside, and the rail's inner face from the felt.
+  const railTop = TABLE.feltY + TABLE.railRise;
+  const was = Math.hypot(px, pz);
+  const now = Math.hypot(x, z);
+  if (under < railTop - SIM.eps) {
+    if (was >= TABLE.radius && now < TABLE.radius + r) {
+      const nx = now > 1e-9 ? x / now : 0;
+      const nz = now > 1e-9 ? z / now : 1;
+      x = nx * (TABLE.radius + r);
+      z = nz * (TABLE.radius + r);
+      bounceOff(t, nx, nz, SIM.wallBounce);
+      touched = "table";
+    } else if (was <= TABLE.feltRadius && now > TABLE.feltRadius) {
+      const nx = -x / now;
+      const nz = -z / now;
+      x = -nx * TABLE.feltRadius;
+      z = -nz * TABLE.feltRadius;
+      bounceOff(t, nx, nz, 0.1);
+      touched = "rail";
+    }
+  }
+
+  // The two side spots: boxes.
+  for (const [b, name] of [[SIDE_TABLE, "side table"], [CRATE, "crate"]] as const) {
+    if (under >= b.top - SIM.eps) continue;
+    if (x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r) {
+      const outs = [x - (b.x0 - r), b.x1 + r - x, z - (b.z0 - r), b.z1 + r - z];
+      let least = 0;
+      for (let i = 1; i < 4; i++) if (outs[i] < outs[least]) least = i;
+      if (least === 0) { x = b.x0 - r; bounceOff(t, -1, 0, SIM.wallBounce); }
+      else if (least === 1) { x = b.x1 + r; bounceOff(t, 1, 0, SIM.wallBounce); }
+      else if (least === 2) { z = b.z0 - r; bounceOff(t, 0, -1, SIM.wallBounce); }
+      else { z = b.z1 + r; bounceOff(t, 0, 1, SIM.wallBounce); }
+      touched = name;
+    }
+  }
+
+  // Pushed out of one solid it may not land in another (a man sits a hand's breadth from the table's edge):
+  // then it stays where it was, seen from above.
+  for (const m of MEN_SOLIDS) {
+    if (Math.hypot(x - m.x, z - m.z) < m.r + r - 1e-9) {
+      x = px;
+      z = pz;
+      t.v[0] = 0;
+      t.v[2] = 0;
+      break;
+    }
+  }
+
+  // Up and down: never lower than the top under its middle.
+  let ground = groundAt(x, z);
+  let top = ground.y;
+  if (under < top - SIM.eps) {
+    // The top there is higher than it is: it may not go there. It stays where it was, seen from above.
+    x = px;
+    z = pz;
+    t.v[0] = 0;
+    t.v[2] = 0;
+    ground = groundAt(x, z);
+    top = ground.y;
+  }
+  t.p[0] = x;
+  t.p[2] = z;
+  top += pileUnder(things.list, t);
+  let y = t.p[1] + dy;
+  if (y - half <= top) {
+    y = top + half;
+    const fall = -t.v[1];
+    if (fall > SIM.bounceMin) {
+      say(things, { what: "landed", id: t.id, at: [x, y, z], speed: fall, on: ground.name });
+      t.v[1] = fall * kind.bounce;
+      t.v[0] *= 0.8;
+      t.v[2] *= 0.8;
+      t.w = [t.w[0] * 0.5, t.w[1] * 0.5, t.w[2] * 0.5];
+    } else {
+      t.v[1] = 0;
+    }
+    t.data.on = ground.name;
+  }
+  if (y + half > ROOM.ceiling) {
+    y = ROOM.ceiling - half;
+    if (t.v[1] > 0) t.v[1] = -t.v[1] * SIM.wallBounce;
+    touched = "wall";
+  }
+  t.p[1] = y;
+  if (touched && speed > SIM.bounceMin) say(things, { what: "hit", id: t.id, at: q3(t.p), speed, on: touched });
+  return touched;
+};
+
+/** The rule for how a thing lies once it is on something: flat on its face, upright, or on its side. */
+const settleTurn = (t: Thing, kind: Kind) => {
+  const yaw = yawOf(t.q);
+  if (t.kind === "card") {
+    const faceUp = qTurn(t.q, [0, 1, 0])[1] >= 0;
+    t.data.faceUp = faceUp;
+    t.q = qLying(yaw, faceUp);
+  } else if (kind.tips && tipped(t)) t.q = qOnItsSide(yaw);
+  else t.q = qLying(yaw, true);
+  t.w = [0, 0, 0];
+};
+
+const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
+  const kind = kindOf(t.kind);
+  const half = halfOf(t);
+  const top = supportOf(things.list, t);
+  const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
+  if (onSomething) {
+    t.p[1] = top + half;
+    t.v[1] = 0;
+    // Sliding or rolling: the surface slows it by a fixed amount each step and stops it dead at the end.
+    const speed = Math.hypot(t.v[0], t.v[2]);
+    const slow = (tipped(t) ? 0.08 : kind.drag) * SIM.gravity * h;
+    if (speed <= slow) {
+      t.v[0] = 0;
+      t.v[2] = 0;
+    } else {
+      const keep = (speed - slow) / speed;
+      t.v[0] *= keep;
+      t.v[2] *= keep;
+    }
+    if (t.w[0] !== 0 || t.w[1] !== 0 || t.w[2] !== 0 || t.kind === "card") settleTurn(t, kind);
+  } else {
+    t.v[1] -= SIM.gravity * h;
+    const keep = Math.max(0, 1 - kind.air * h);
+    t.v[0] *= keep;
+    t.v[2] *= keep;
+    if (kind.flat && t.v[1] < 0) t.v[1] *= Math.max(0, 1 - kind.air * 2 * h);
+    // Tumbling in the air.
+    const wn = Math.hypot(t.w[0], t.w[1], t.w[2]);
+    if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
+  }
+  const speed = Math.hypot(t.v[0], t.v[1], t.v[2]);
+  if (speed > SIM.maxSpeed) {
+    const keep = SIM.maxSpeed / speed;
+    t.v = [t.v[0] * keep, t.v[1] * keep, t.v[2] * keep];
+  }
+  const dx = t.v[0] * h;
+  const dy = t.v[1] * h;
+  const dz = t.v[2] * h;
+  const far = Math.hypot(dx, dy, dz);
+  if (far === 0) return;
+  const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
+  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind);
+};
+
+/** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
+const pushApart = (things: ThingsSlice) => {
+  // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
+  // free, so the pairs are the same pairs in the same order as over the whole list.
+  const list = things.list.filter((t) => isFree(t) && !isFlat(t));
+  for (let i = 0; i < list.length; i++) {
+    const a = list[i];
+    for (let j = i + 1; j < list.length; j++) {
+      const b = list[j];
+      if (a.asleep && b.asleep) continue;
+      const ha = halfOf(a);
+      const hb = halfOf(b);
+      if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;
+      const ra = radiusOf(a);
+      const rb = radiusOf(b);
+      let nx = b.p[0] - a.p[0];
+      let nz = b.p[2] - a.p[2];
+      const d = Math.hypot(nx, nz);
+      if (d >= ra + rb) continue;
+      if (d > 1e-9) { nx /= d; nz /= d; } else { nx = 1; nz = 0; }
+      const ma = kindOf(a.kind).mass;
+      const mb = kindOf(b.kind).mass;
+      const closing = (a.v[0] - b.v[0]) * nx + (a.v[2] - b.v[2]) * nz;
+      if (closing > 0) {
+        const push = (1.3 * closing) / (1 / ma + 1 / mb);
+        a.v[0] -= (push / ma) * nx;
+        a.v[2] -= (push / ma) * nz;
+        b.v[0] += (push / mb) * nx;
+        b.v[2] += (push / mb) * nz;
+        for (const [t, dv] of [[a, push / ma], [b, push / mb]] as const) {
+          if (kindOf(t.kind).tips && !tipped(t) && dv > SIM.tipSpeed) tipOver(things, t);
+        }
+        if (closing > SIM.bounceMin) say(things, { what: "hit", id: a.id, at: q3(a.p), speed: closing, on: b.id });
+      }
+      // Apart, by weight, each along the line between them; a solid in the way stops its share.
+      const over = ra + rb - d;
+      const shareA = mb / (ma + mb);
+      wake(a);
+      wake(b);
+      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind));
+      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind));
+    }
+  }
+};
+
+/** A tall thing goes onto its side: it lies lower, rolls easily, and a glass empties. */
+export const tipOver = (things: ThingsSlice, t: Thing) => {
+  if (tipped(t) || !kindOf(t.kind).tips) return;
+  const under = undersideOf(t);
+  t.data.tip = true;
+  t.p[1] = under + halfOf(t);
+  t.q = qOnItsSide(Math.atan2(t.v[0], t.v[2]) + Math.PI / 2);
+  wake(t);
+  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[2]), on: String(t.data.on) });
+  if (typeof t.data.fill === "number" && t.data.fill > 0) {
+    say(things, { what: "spill", id: t.id, at: q3(t.p), speed: t.data.fill, on: String(t.data.on) });
+    t.data.fill = 0;
+  }
+};
+/** Stood back up, by a hand or between hands. */
+export const standUp = (t: Thing) => {
+  if (!tipped(t)) return;
+  const under = undersideOf(t);
+  t.data.tip = false;
+  t.p[1] = under + halfOf(t);
+  t.q = qLying(yawOf(t.q), true);
+};
+
+/**
+ * One tick of every free thing: clock.physicsSubsteps steps of the same length. Things on a computed path,
+ * in a hand, with a man or put away are not touched here.
+ */
+// ---- what a tick may skip ----
+// A night is hundreds of thousands of ticks, and in most of them every loose thing sleeps. What the step
+// last saw of each thing is kept here (its place, its turn, whether it sleeps, is held, is on a path, where it
+// is), so that the next step looks only at what has changed and at what lies near it. This memory is NOT
+// state: it is compared value by value with the things as they are, and a slice it has never seen (a
+// loaded take, a new world) is simply looked at whole. With it or without it the things come out the same.
+const SEEN_PER = 8;
+interface Seen {
+  ids: string[];
+  kinds: string[];
+  n: Float64Array;
+}
+const seen = new WeakMap<ThingsSlice, Seen>();
+const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
+const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data.path ? 4 : 0) + (t.data.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+const remember = (things: ThingsSlice) => {
+  const list = things.list;
+  let s = seen.get(things);
+  if (!s || s.ids.length !== list.length) {
+    s = { ids: new Array<string>(list.length), kinds: new Array<string>(list.length), n: new Float64Array(list.length * SEEN_PER) };
+    seen.set(things, s);
+  }
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const o = i * SEEN_PER;
+    s.ids[i] = t.id;
+    s.kinds[i] = t.kind;
+    s.n[o] = t.p[0]; s.n[o + 1] = t.p[1]; s.n[o + 2] = t.p[2];
+    s.n[o + 3] = t.q[0]; s.n[o + 4] = t.q[1]; s.n[o + 5] = t.q[2]; s.n[o + 6] = t.q[3];
+    s.n[o + 7] = flagsOf(t);
+  }
+};
+/**
+ * The places (x, z, old and new) where something is not as the last step left it; null when the slice
+ * was never seen or its list is another list (then everything is looked at).
+ */
+const changedSince = (things: ThingsSlice): number[] | null => {
+  const s = seen.get(things);
+  const list = things.list;
+  if (!s || s.ids.length !== list.length) return null;
+  const out: number[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const o = i * SEEN_PER;
+    if (s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
+    const n = s.n;
+    if (n[o] === t.p[0] && n[o + 1] === t.p[1] && n[o + 2] === t.p[2] && n[o + 3] === t.q[0] && n[o + 4] === t.q[1] && n[o + 5] === t.q[2] && n[o + 6] === t.q[3] && n[o + 7] === flagsOf(t)) continue;
+    out.push(n[o], n[o + 2], t.p[0], t.p[2]);
+  }
+  return out;
+};
+
+/** Forgets what the step last saw of a slice, so that the next step looks at everything: for the test that the memory changes nothing. */
+export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
+
+/** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
+export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
+  const h = 1 / (clock.tickHz * clock.physicsSubsteps);
+  const list = things.list;
+  // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
+  let awake = false;
+  for (let i = 0; i < list.length && !awake; i++) awake = !list[i].asleep && isFree(list[i]);
+  if (awake) {
+    for (let s = 0; s < clock.physicsSubsteps; s++) {
+      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
+      pushApart(things);
+    }
+    for (const t of list) {
+      if (!isFree(t) || t.asleep) continue;
+      const ground = groundAt(t.p[0], t.p[2]);
+      const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
+      const was = t.where;
+      t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
+      if (on) t.data.on = ground.name;
+      if (t.where === "floor" && was !== "floor") say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
+      t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
+      if (slow && Number(t.data.rest) >= SIM.restTicks) {
+        t.v = [0, 0, 0];
+        settleTurn(t, kindOf(t.kind));
+        // Laid to rest by rule: on the top under it and on the flat things lying lower there.
+        t.p[1] = supportOf(list, t) + halfOf(t);
+        t.asleep = true;
+      }
+    }
+  }
+  // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
+  // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
+  // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
+  const changed = changedSince(things);
+  if (changed === null || changed.length > 0) {
+    for (const t of list) {
+      if (!t.asleep || !isFree(t)) continue;
+      if (changed !== null) {
+        let near = false;
+        for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;
+        if (!near) continue;
+      }
+      if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
+    }
+    remember(things);
+  }
+};
+
+/** Throws or drops a thing: free, awake, with this speed and spin. */
+export const letFly = (t: Thing, v: Vec3, w: Vec3 = [0, 0, 0]) => {
+  t.heldBy = null;
+  t.data.path = false;
+  t.where = "air";
+  const speed = Math.hypot(v[0], v[1], v[2]);
+  const keep = speed > SIM.maxSpeed ? SIM.maxSpeed / speed : 1;
+  t.v = [v[0] * keep, v[1] * keep, v[2] * keep];
+  t.w = [w[0], w[1], w[2]];
+  wake(t);
+};

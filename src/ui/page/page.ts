@@ -1,0 +1,310 @@
+// The page of kit/02-SUBJECT.md, "The page and the seat": the picture of the room from the seat, one
+// main button "Sit down", under it, small, How to play and Credits, and nothing over the men. On a
+// phone or tablet, with no WebGL2, after a failed start or when the sound cannot be decoded
+// (kit/addenda/005): the picture and one sentence. Every word comes from src/copy.ts.
+//
+// The page is not the world: it may use the browser's frame callback for its own readout
+// (?stats=1, ?mode=probe) and to see the night end. Nothing here reaches a pixel of the game or a
+// decision, and nothing here makes a sound.
+import { copy } from "../../copy";
+import type { Page } from "../../core/world";
+import { ui } from "../tuning";
+import { createWindow, probeText, statsLine, summarise, type FrameSummary } from "./meter";
+import { STILL_STAND_IN, stillSvg } from "./still";
+
+export type PageState = "first" | "phone" | "noWebgl" | "failedStart" | "noSound" | "sitting" | "seated";
+export type Failure = "noWebgl" | "failedStart" | "noSound";
+
+export interface PageHandle {
+  /** src/main.ts hands over the Page (src/core/CONTRACT.md, section G). */
+  attach(page: Page): void;
+  /** The picture and one sentence. */
+  fail(kind: Failure): void;
+  /** The game has drawn the first view into #view: the still and its stand-in flag go. */
+  showGameFrame(): void;
+  /** One drawn frame's time stamp from the engine, for the readout and the probe (a headset's frames). */
+  noteFrame(stampMs: number): void;
+  state(): PageState | "bare";
+}
+
+type Tag = keyof HTMLElementTagNameMap;
+const el = <K extends Tag>(tag: K, attrs: Record<string, string> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+};
+
+const bare: PageHandle = { attach: () => {}, fail: () => {}, showGameFrame: () => {}, noteFrame: () => {}, state: () => "bare" };
+let built: PageHandle | null = null;
+
+/** True when this browser can give a WebGL2 context. Also reads the graphics card's name for the probe. */
+const graphics = (): { webgl2: boolean; renderer: string } => {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return { webgl2: false, renderer: "" };
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return { webgl2: true, renderer };
+  } catch {
+    return { webgl2: false, renderer: "" };
+  }
+};
+
+/** Builds the page once. In capture, autopilot and face modes the page stays the bare picture. */
+export const buildPage = (): PageHandle => {
+  if (built) return built;
+  const params = new URLSearchParams(location.search);
+  const mode = params.get("mode") ?? "live";
+  if (mode === "capture" || mode === "autopilot" || mode === "face") return (built = bare);
+  const probing = mode === "probe";
+  const stage = document.getElementById("stage");
+  if (!stage) return (built = bare);
+
+  document.title = copy.title;
+  let state: PageState = "first";
+  let page: Page | null = null;
+  let headset: boolean | null = null;
+  let inHeadset = false;
+  let engineFrames = false;
+
+  // ---- the picture ----
+  const still = el("div", { id: "still", role: "img", "aria-label": copy.page.pictureName, "data-stand-in": STILL_STAND_IN });
+  still.innerHTML = stillSvg();
+  stage.prepend(still);
+  const standInNote = el("p", { id: "stand-in-note" }, copy.page.standInNote);
+  stage.append(standInNote);
+  document.getElementById("view")?.setAttribute("aria-label", copy.page.pictureName);
+
+  // ---- the controls ----
+  const say = el("p", { id: "say", role: "status" });
+  const sit = el("button", { id: "sit", type: "button", "aria-label": copy.page.sitDownName }, copy.page.sitDown);
+  const howOpen = el("button", { id: "how-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.howToPlay);
+  const creditsOpen = el("button", { id: "credits-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.credits);
+  const controls = el("div", { id: "controls" }, sit, el("div", { id: "small" }, howOpen, creditsOpen));
+  const panel = el("div", { id: "panel" }, el("h1", { id: "title" }, copy.title), say, controls);
+  const main = el("main", { id: "page" });
+  stage.replaceWith(main);
+  main.append(stage, panel);
+
+  // ---- How to play and Credits ----
+  const dialog = (id: string, title: string, body: Node[]): HTMLDialogElement => {
+    const heading = el("h2", { id: `${id}-title` }, title);
+    const close = el("button", { type: "button", class: "close" }, copy.page.close);
+    const box = el("dialog", { id, "aria-labelledby": heading.id }, el("header", {}, heading, close), ...body);
+    close.addEventListener("click", () => box.close());
+    // A press on the dim around the card closes it, as Escape does.
+    box.addEventListener("click", (e) => {
+      if (e.target === box) box.close();
+    });
+    document.body.append(box);
+    return box;
+  };
+  const rows = (pairs: readonly (readonly [string, string])[]): HTMLElement => {
+    const list = el("dl");
+    for (const [name, what] of pairs) list.append(el("dt", {}, name), el("dd", {}, what));
+    return list;
+  };
+  const h = copy.howTo;
+  const howTo = dialog("how-to", h.title, [
+    el("p", {}, h.intro),
+    el("h3", {}, h.movesTitle),
+    rows(h.moves),
+    el("h3", {}, h.helpTitle),
+    el("p", {}, h.help),
+    el("h3", {}, h.headsetTitle),
+    el("p", {}, h.headset),
+    el("h3", {}, h.mouseTitle),
+    el("p", {}, h.mouseIntro),
+    Object.assign(rows(h.mouseKeys), { id: "mouse-keys" }),
+  ]);
+  const credits = dialog("credits-box", copy.credits.title, copy.credits.lines.map((line) => el("p", {}, line)));
+  howOpen.addEventListener("click", () => howTo.showModal());
+  creditsOpen.addEventListener("click", () => credits.showModal());
+
+  // ---- the readout and the probe's text end ----
+  const stats = params.get("stats") === "1" ? el("output", { id: "stats", "aria-label": copy.stats.name }, copy.stats.waiting) : null;
+  if (stats) document.body.append(stats);
+  const probeSay = el("p", { id: "probe-say", role: "status" }, copy.probe.running);
+  const probeOut = el("textarea", { id: "probe-text", readonly: "", rows: "14", "aria-label": copy.probe.textName });
+  const probeCopy = el("button", { id: "probe-copy", type: "button" }, copy.probe.copy);
+  const probeBox = el("section", { id: "probe", "aria-label": copy.probe.title, hidden: "" }, probeSay, probeOut, probeCopy);
+  if (probing) document.body.append(probeBox);
+  probeCopy.addEventListener("click", () => {
+    probeOut.select();
+    const done = (ok: boolean) => void (probeCopy.textContent = ok ? copy.probe.copied : copy.probe.notCopied);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(probeOut.value).then(() => done(true), () => done(false));
+    else done(false);
+  });
+
+  // ---- the states ----
+  const sentences: Partial<Record<PageState, string>> = {
+    phone: copy.page.phone,
+    noWebgl: copy.page.noWebgl,
+    failedStart: copy.page.failedStart,
+    noSound: copy.page.noSound,
+  };
+  const set = (next: PageState, sentence = sentences[next] ?? "") => {
+    state = next;
+    document.body.dataset.page = next;
+    say.textContent = sentence;
+    const playable = next === "first" || next === "sitting";
+    controls.hidden = !playable;
+    sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
+    sit.setAttribute("aria-busy", String(next === "sitting"));
+    panel.hidden = next === "seated";
+    if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
+  };
+  const now = (): PageState => state;
+  const failed = (): boolean => state === "noWebgl" || state === "failedStart" || state === "noSound";
+  const fail = (kind: Failure) => {
+    if (state === "noWebgl") return;
+    if ((state === "seated" || state === "sitting") && page) {
+      try {
+        page.standUp();
+      } catch {
+        // The start had already failed; the sentence is what the visitor needs.
+      }
+    }
+    set(kind);
+  };
+
+  const narrow = matchMedia(`(max-width: ${ui.page.phoneMaxWidthPx}px)`);
+  const touchOnly = matchMedia("(hover: none) and (pointer: coarse)");
+  const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
+  const isPhone = () => narrow.matches || (touchOnly.matches && !headsetBrowser);
+  const fit = () => {
+    if (state === "first" && isPhone()) set("phone");
+    else if (state === "phone" && !isPhone()) set("first");
+  };
+  narrow.addEventListener("change", fit);
+  touchOnly.addEventListener("change", fit);
+
+  const card = graphics();
+  set("first");
+  document.body.dataset.picture = "still";
+  if (!card.webgl2) set("noWebgl");
+  else fit();
+  // A start that throws before the Page is handed over (src/main.ts marks it on window.vrPoker.failed).
+  window.addEventListener("error", () => {
+    const api = (window as unknown as { vrPoker?: { failed?: string } }).vrPoker;
+    if (api?.failed && !failed() && state !== "seated") fail("failedStart");
+  });
+
+  // ---- Sit down ----
+  const seated = () => {
+    set("seated");
+    sit.blur();
+    if (probing) startProbe();
+  };
+  const go = (withHeadset: boolean) => {
+    if (!page) return seated();
+    inHeadset = withHeadset;
+    page.sitDown({ headset: withHeadset }).then(seated, () => fail("failedStart"));
+  };
+  sit.addEventListener("click", () => {
+    if (state !== "first") return;
+    set("sitting");
+    // The press itself starts the night. The headset check was asked for when the Page came; if its
+    // answer is not in yet, the short wait for it still counts as this press for the browser.
+    if (!page || headset !== null) go(headset === true);
+    else page.canHeadset().then(go, () => go(false));
+  });
+
+  // ---- the page's own frame callback: the readout, the probe, and the end of the night ----
+  const window120 = createWindow(ui.stats.window);
+  let drawn = 0;
+  let probeStamps: number[] | null = null;
+  let probeLeft = 0;
+  const info = (): { tier?: string; format?: { width: number; height: number }; hashes?: { commit?: string } } => {
+    try {
+      return (window as unknown as { vrPoker?: { info?: () => ReturnType<typeof info> } }).vrPoker?.info?.() ?? {};
+    } catch {
+      return {};
+    }
+  };
+  const tierNow = () => info().tier ?? params.get("tier") ?? copy.probe.unknown;
+  const finishProbe = (summary: FrameSummary | null) => {
+    const view = document.getElementById("view") as HTMLCanvasElement | null;
+    const size = info().format ?? { width: view?.width ?? 0, height: view?.height ?? 0 };
+    probeOut.value = probeText({
+      commit: info().hashes?.commit ?? "",
+      tier: tierNow(),
+      width: size.width,
+      height: size.height,
+      renderer: card.renderer,
+      userAgent: navigator.userAgent,
+      emulator: params.get("xr") === "emulator",
+      inHeadset,
+      summary,
+      settleFrames: ui.probe.settle,
+    });
+    probeSay.textContent = copy.probe.done;
+    probeBox.dataset.done = "1";
+  };
+  const startProbe = () => {
+    probeBox.hidden = false;
+    probeLeft = ui.probe.settle;
+    probeStamps = [];
+  };
+  const frame = (stamp: number) => {
+    drawn++;
+    if (stats) {
+      window120.add(stamp);
+      if (drawn % ui.stats.every === 0) stats.textContent = statsLine(window120.summary(), tierNow());
+    }
+    if (probeStamps) {
+      if (probeLeft > 0) probeLeft--;
+      else {
+        probeStamps.push(stamp);
+        if (probeStamps.length > ui.probe.frames) {
+          finishProbe(summarise(probeStamps));
+          probeStamps = null;
+        }
+      }
+    }
+  };
+  const loop = (stamp: number) => {
+    if (!engineFrames) frame(stamp);
+    if (state === "seated" && page) {
+      let over = false;
+      try {
+        over = page.world().ui.screen === "over";
+      } catch {
+        over = false;
+      }
+      if (over) {
+        page.standUp();
+        inHeadset = false;
+        set("first", copy.page.over);
+        fit();
+        if (now() === "first") sit.focus();
+      }
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  return (built = {
+    attach(given) {
+      page = given;
+      given.canHeadset().then(
+        (can) => void (headset = can),
+        () => void (headset = false),
+      );
+      given.ready.catch(() => fail("failedStart"));
+    },
+    fail,
+    showGameFrame() {
+      document.body.dataset.picture = "game";
+      still.removeAttribute("data-stand-in");
+      standInNote.hidden = true;
+    },
+    noteFrame(stampMs) {
+      engineFrames = true;
+      frame(stampMs);
+    },
+    state: () => state,
+  });
+};
