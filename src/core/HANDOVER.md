@@ -1,6 +1,199 @@
+# Hand-over of the engine's owner (the fifth one)
+
+Started Dec 2, 2026, 9:47 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+fifth owner's; it is brought up to date at the end of his time. The fourth owner's hand-over stands below it,
+unchanged, and is right where this part does not say otherwise.
+
+Every claim is labelled MEASURED, STATED or UNKNOWN. "The browser" is headless Chromium on the build machine,
+drawing in software: a desktop browser, never a headset. Nobody heard a sound or judged a picture.
+
+## THE DEAL (B112 with B133, B158, B159, B161, B162, B163)
+
+What it is now. The game names the cards at `deal_done`. The table keeps that deal waiting in the world
+(`world.things.waitingDeal`) until Sal's hands begin his "deal" (the first puppet step after, at most one step
+later), and then each card waits in the deck until its own mark of his deal and leaves from the place of his
+right hand as the page draws him. With no puppet at the dealer's seat the cards are dealt on the tick the
+table is told, from the deck, as before. Each man looks at his cards from the tick his own fifth card has
+landed (B159); Sal from the later of his deal's end and his own fifth card's landing (B161). The pace (B162,
+src/game/night.ts `waitBefore`): the wait before `finish_deal` is 0 and `paceSeconds.deal` is waited before
+the `open_round` that comes after the deal, less one tick (a wait of 0 is still one tick); no number of the
+config or the kit changed and the round opens on the very tick it opened on before (MEASURED against 320a385b,
+seed 1987, 1074 happenings: only the 23 `deal_done` and 4 `tell_shows` that stand on `deal_done`'s tick moved,
+each 299 ticks earlier; every other happening is on its old tick). A SLIP of mine: my first build made each hand
+one tick longer and I wrote to the lead "a hand is as long as it was"; the whole run found it and it is mended.
+A tell that the game shows on the tick of `deal_done` now shows 299 ticks before the round opens, before the
+man's cards lie on the felt: said to the lead, not changed. The note under
+the picture names the player's cards only from the tick his fifth card lies still (B163,
+src/capture/pagewords.ts `cardsStillDealt`). The sound row `cards.deal` moved from `deal_started` to
+`deal_done` (B158, src/sound/system.ts `soundOfHappening`, the one line, in a commit of its own): it keeps the
+event's tick; the cards now leave his hand from that tick on, so the row stands at the deal's start.
+
+MEASURED ticks (60 a second). Seed 2 (night.first): deal_started 4066, deal_done 4067, Sal's deal 4068 to
+4356, first card leaves 4098, fifth cards land Donnie 4330, You 4351, Vince 4355, Sal 4368; looks Donnie 4332
+to 4412, Vince 4356 to 4436, Sal 4368 to 4448; round opened 4457 (deal_done + 390); first turn Donnie 4457.
+The review hand (seed 27): deal_started 9651, deal_done 9652, Sal's deal 9656 to 9944, first card leaves 9686,
+fifths land Donnie 9918, You 9939, Vince 9943, Sal 9956; looks Donnie 9920 to 10000, Vince 9944 to 10024, Sal
+9956 to 10036; round opened 10042. THOSE WERE THE FIRST BUILD'S. AFTER THE ONE-TICK MEND (this push), MEASURED:
+seed 2: deal_started 4066, deal_done 4067, Sal's deal 4068 to 4356, first card leaves 4098, fifths land Donnie
+4330, You 4351, Vince 4355, Sal 4368, looks Donnie 4332 to 4412, Vince 4356 to 4436, Sal 4368 to 4448, round
+opened 4456 (deal_started + 390), first turn Donnie 4456. Seed 27 (review.hand): deal_started 9650, deal_done
+9651, Sal's deal 9652 to 9940, first card leaves 9682, fifths land Donnie 9914, You 9935, Vince 9939, Sal 9952,
+looks Donnie 9916 to 9996, Vince 9940 to 10020, Sal 9952 to 10032, round opened 10040. Every card leaves within 0.0332 m of his right hand. Over the three kept
+nights (seeds 1987, 2, 3; 23, 12 and 18 deals) no man's look ends after the round opens; the thinnest time is
+5 ticks (Sal), held by a test (tests/table.dealjoin.test.ts, "no man's look at his cards ends after the round
+opens").
+
+Tests that changed with the rulings, old and new words:
+- tests/men.test.ts line 386. OLD `{ action: "deal", from: "deal_started", to: ["deal_done"], seconds: paceSeconds.deal },`
+  NEW `{ action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },`. And `emptyMan` gets `awaits: []`.
+- tests/copy.seated.test.ts, the kept line of tick 2400 of hand.whole. OLD "Hand 1, deal | pot $40 | you $190 | Sal: finish deal".
+  NEW "Hand 1, deal | pot $40 | you $190 | Sal: open round". The other five kept lines are the same.
+- tests/game.night.test.ts, "rule: nothing else about a night changes": the three kept sha256s of 5139c1b are
+  NOT changed. The test now puts each `deal_done`, and a `tell_shows` on its tick, back by 299 ticks before it
+  makes the sha256, and says so in a comment that names B162.
+New tests: tests/table.dealjoin.test.ts (5 tests), one in tests/copy.seated.test.ts (B163: the line reads as the
+deal for 284, 285 and 283 steps in seeds 1987, 2 and 27, MEASURED), tests/table.cardrows.test.ts (3 tests, M49).
+
+## THE CARD ROWS (M49's engine side, B165, commit b6b0eefb)
+
+One row a card in `world.things.happened`, written once in `dealCard` (src/scenes/table/cards.ts) on the tick
+the card's way is written, in the deal and in the draw: `{ what: "dealt", id: "card.<index>", at, speed: 0, on:
+"felt", seat, slot, leaveTick, restTick, draw }`. `at` is the place the card comes to rest; its height is the
+felt's top, while the card's own "landed" row is up to 0.0012 m higher (left so by the lead's word; said in the
+comment in src/core/world.ts). No card leaves later than before (B172). MEASURED (seed 2, the first hand): the
+deal, 20 cards, flight 13 to 22 ticks, slide 17, from leaving to rest 30 to 39, from the row to the rest 58 to
+299 ticks; the draw, 8 cards, flight 13 to 24, slide 17, leaving to rest 30 to 41, row to rest 48 to 83 ticks.
+The sound's half is /root/sound_engine_five's (branch `agent/sound-limiter`); the shape above was agreed with it.
+
+## THE LOST CONTEXT (M45, B154)
+
+Built: src/core/contexthold.ts (`CONTEXT_LOST_ENDS_AFTER_SECONDS = 5`, a named number with a comment that names
+M45 and says it is a starting number; `config/showcase.json` is not touched; it is counted by a timer, not by
+frames) and its joins in src/capture/api.ts: the page calls `preventDefault()` on `webglcontextlost`; while the
+context is lost the loop steps no tick and draws nothing; a press and a mouse move are dropped; at
+`webglcontextrestored` the night goes on; still lost after the time, the session ends by the road a session's
+end takes (in a headset session `headset.end()`, so `Page.onSessionEnd`; at a desktop with mouse hands the same
+`onHeadsetEnd` after `stand()`). No new sentence. No file under `tools/` changed.
+Tests: tests/core.contexthold.test.ts (5 tests, the timer fired by the test) and tests/page.contextlost.test.ts
+(2 tests at the real desktop page with the browser's own WEBGL_lose_context, one task between the loss and the
+restore).
+MEASURED at the desktop page (headless Chromium in software, seed 2; not a headset): lost at tick 204; 30 frames
+later tick 204; restored; 30 frames later tick 324; 4188 colours counted in the picture before the loss, 4175
+after the restore; 0 page errors, 0 errors on the console. In this browser a frame is longer than the ticks the
+page gives a frame, so that run does not show by itself that the time away is dropped: the loop's code drops it;
+on a fast machine and on a headset UNKNOWN.
+What "Sit down" does with the night after such an end, MEASURED by that run: THE NIGHT GOES ON. Before the end:
+seed 2, hand 0, tick 380, stacks Donnie 20, You 20, Vince 20, Sal 20, pot 0. After "Sit down": seed 2, hand 0,
+tick 400, the same stacks; 30 frames later tick 528, hand 0, the same stacks, pot 0. (The loss in that run falls
+before the first hand's deal: the stacks did not move in it. A run with the loss in the middle of a hand was not
+made.)
+The game's own hold on a lost context is proved at a desktop page and not in the emulator.
+NOT BUILT: the emulator test with the pump's `expectLoss` / `handOnLost` (`held().handedOnFaults` 0), and so
+`origin/agent/tools-m36` (c5b0015e) was NOT merged into agent/core. On a real headset: UNKNOWN.
+
+## RESULTS
+
+| What | Before (320a385b) | After the deal (this push) | How |
+| --- | --- | --- | --- |
+| The take `review.hand`, seed 27, 9600 ticks, sha256 | 70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186 (181,867,611 characters) | 0ebf0e3ae61b9cecf868fa6fc9e64ebdbb0fc29e5b2d688f645ecdedaa068dc0 (188,492,099 characters) | `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`, 30 s, MEASURED 10:26 AM MT |
+| Determinism `hand.whole`: the take made twice | 6426c51e800b40c74ee5a75d39900257b8d960063e72a2e29467653512ac862f | ab2ff969a09bebe0e74695b8dcd7274207dfd3f72e3b10628c680f539bd945a9, twice the same; every check passed | `npm run -s determinism -- --preset hand.whole`, 42 s, MEASURED 10:23 AM MT |
+| `npx vitest run tests/livesound` | 13 files, 175 passed, 0 skipped, 25.73 s | 13 files, 175 passed, 0 skipped, 26.59 s | MEASURED |
+
+The two rows above are the FIRST BUILD's (before M49's rows and the one-tick mend). On the pushed tree (the
+merge 22a69cbc of main bee133db, with the deal, B158, M49's rows, the mend and M45), MEASURED:
+- The take `review.hand`, seed 27: 9600 ticks, 188,379,801 characters, sha256
+  769fb36b3c9c64acc59c05ffecde83274b3653e10e9256db0cb7542d867ff062 (28 s, 11:08 AM MT).
+- Determinism `hand.whole`: every check passed in 42 s; the take made twice on two fresh loads, 6840 ticks,
+  85,392,440 characters, sha256 2ded72df6b2173fe166b73c83e2c94a5f39033f1b90515d8b726ebe02d293ebd both times.
+- The whole `npx vitest run`, alone on the machine, 10:58 to 11:07 AM MT: 131 files passed, 3 skipped (134);
+  1433 tests passed, 22 skipped, 0 failed (1455); 531.80 s; exit 0. The 22 skipped, by what was not there
+  (MEASURED: `ls` finds none of the four files): 8 in tests/faces.body.sal.test.ts (Sal's built body,
+  out/work/sal/sal-body.film.glb and sal-body.rough.glb, 4 each); 8 in tests/faces.head.test.ts and 4 in
+  tests/look.winding.test.ts (Sal's built head, out/work/look/ict_facekit/sal-head.film.glb and
+  sal-head.rough.glb); 2 in tests/pipeline-faces.test.ts (the pinned dictionary on the machine; Sal's head).
+  The names are in the push mail to the lead.
+
+## WHAT IS PUSHED, WHAT IS NOT (the fifth owner, at the end)
+
+Pushed on `origin/agent/core`, each commit with the trailer once, `npx tsc --noEmit` 0 before the push:
+f18b64e4 the deal (B112, B133, B159, B161, B162, B163); 98b13c8c B158, the one line of src/sound/system.ts, a
+commit of its own (the lead, 11:02 AM MT: at the join the sound engine's side of `soundOfHappening` is kept where
+its deal of one sound a card is in; where it is not, this line stands); b6b0eefb M49's rows; b46de63e the
+one-tick mend; 2cc8aa38 M45; 22a69cbc the merge of main bee133db; 99f5ff7e this file; 59dfe0f8 the merge of main
+3e858126 (pushed 11:10 AM MT: 320a385b..59dfe0f8); and this file's last words after it (the stats note's
+measure), pushed about 11:14 AM MT. The whole run was made on 22a69cbc; after it came only this file and main's
+kit/CLOCK.json and kit/PROGRESS.md.
+
+THE TELL (B180) IS BUILT AND PUSHED after all: commit 6447fb6e, the second way of point 1 below (an option of
+the game, `holdDealTells`, that the night sets; `showDealTells()` on deal_done + 299 ticks; no new step, no new
+word). tests/game.night.test.ts puts back `deal_done` alone and the three kept sha256s hold. MEASURED on it:
+the whole run alone, 11:14 to 11:23 AM MT, 131 files passed, 3 skipped (134); 1433 passed, 22 skipped (the
+same 22), 0 failed (1455); 547.82 s; exit 0. Determinism hand.whole passed in 43 s, 6840 ticks, sha256
+2ded72df6b2173fe166b73c83e2c94a5f39033f1b90515d8b726ebe02d293ebd twice (the same as before the tell: no tell
+of a deal in that hand). The take review.hand, seed 27: 9600 ticks, 188,386,024 characters, sha256
+dc066ff591b462630e306dfa97015100a58c858bb9b5f55520a7d180a6b15963 (769fb36b... is dead). The tells, MEASURED
+(`npx tsx /tmp/meas/tells.ts <preset> <seed> <hands>`, a scratch script): review.hand seed 27: deal_started
+9650, deal_done 9651, Vince `vince_toothpick_stops` shows at 9950 (deal_started + 300; it stood on 9651 in the
+push before), round opened 10040, then Donnie `donnie_goes_quiet` 10239 and Sal `sal_puffs_faster` 11261.
+night.first seed 2, 12 hands: no tell of a deal; the first tell is Sal's at 10425 in hand 2. Also MEASURED
+there and not looked into: hand 11 opens its round 440 ticks after deal_started (55528 to 55968), the other
+eleven 390; why is UNKNOWN (whether it was so at 320a385b was not measured).
+Left for the next owner as a note (the lead): moving a tell to the man's own look at his cards.
+
+NOT built, NOT run (point 1 is DONE, kept here for its words):
+1. THE TELL ON `deal_done`'S TICK (the lead, 11:02 AM MT). A `tell_shows` that
+   stood on `deal_done`'s tick must keep the tick it had before B162 (deal_started + 300, the tick `deal_done`
+   stood on then), so that a man's face does not answer cards that do not lie yet. Today it shows on
+   deal_started + 1. The place: src/game/game.ts `updateTells()` (it emits `tell_shows` when the game is told
+   `finish_deal`), and src/game/night.ts `waitBefore` (`finish_deal` waits 0; `open_round` after the deal
+   waits deal + beforeBetting less one tick). One way: the game holds the tells of the deal back and the night
+   has it show them `seconds(paceSeconds.deal) - 1 / tickHz` after `deal_done` (a step of the night's own
+   between `finish_deal` and `open_round`, the two waits adding up to today's one). Another way, with no new
+   step and so no new word on the page: an option of the game that the night sets, by which `finish_deal` does
+   not call `updateTells()`, and the night calls it itself on `deal_done`'s tick + `ticksOf(paceSeconds.deal) - 1`
+   (299 ticks later); the tests that use the game without the night then see what they saw. Neither was tried.
+   Either moves the takes again: make determinism hand.whole and the take review.hand anew and send the sha256 to
+   the lead, to the tools' owner and to the sound engine's owner. Then
+   tests/game.night.test.ts puts back `deal_done` alone (take the `tell_shows` branch out of the map in "rule:
+   nothing else about a night changes"); the three kept sha256s must still hold. Moving the tell to the man's own
+   look at his cards is a note, not for now (the lead).
+2. M45 in the emulator: NOT RUN. It needs `origin/agent/tools-m36` (c5b0015e) merged (`git merge
+   origin/agent/tools-m36 -m "Merge origin/agent/tools-m36 (the pump's hold) into agent/core" -m "Co-authored-by:
+   Perplexity <noreply@perplexity.ai>"`), then a test after tests/engine.headset.test.ts with
+   `installEmulator({ expectContextLoss: true })`, `loseContext()`, one task, `restoreContext()`, and
+   `pump.held().handedOnFaults` 0; run it with `npx vitest run tests/engine.headset.test.ts`.
+3. M45, a loss in the middle of a hand: NOT RUN. In tests/page.contextlost.test.ts wait
+   `vrPoker.state().game.view.handNumber >= 1` and a pot above 0 before the loss, then the same three reads;
+   `npx vitest run tests/page.contextlost.test.ts` (103 s).
+4. The stats note's measure (B153): MADE, not mended. MEASURED at 11:10 AM MT on the pushed tree (59dfe0f8, so
+   with join 29 and the limiter's words in the sound's line) in the desktop browser, `/?seed=2&stats=1`, after
+   "Sit down", at tick 144; the note's six lines were 59, 98, 22, 238, 55 and 307 characters (the last one, the sound's, was 267 at 9:22 AM MT),
+   the sound's line ending "... playing 5, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (15.49 s not seen), limiter on, the
+   fixed curve behind it". Window 1280x720: 8 rows needed of the 8 held (the note 180 pixels high, its words 180):
+   nothing hidden, no row to spare. Window 1024x720: 9 rows needed of the 8 held (words 201 pixels, note 180): the
+   note scrolls and 1 row is not seen until it is scrolled (at 9:22 AM MT, before the limiter's words, it was 8
+   of 8 there). The script is `out/work/scratch/stats5.mjs` in the clone, not in the repo (`node
+   out/work/scratch/stats5.mjs`, about 60 s).
+   A note on step 1 above: the page's line shows the night's next step by name (`Sal: open round`); a new step
+   of the night would be a new word on the page, which is asked of the lead first (src/copy.ts).
+5. The hands in rows: not begun.
+
+Commands and their minutes, MEASURED today: `npx tsc --noEmit` 2 to 15 s; `npx vitest run` whole, alone, 433 s
+(run 3) and 532 s (run 4, with main's new tests); tests/men.test.ts 135 s; tests/table.dealjoin.test.ts 52 s;
+the four table and night tests together 56 s; tests/page.contextlost.test.ts with tests/core.contexthold.test.ts
+104 s; `npm run -s determinism -- --preset hand.whole` 42 s; `npm run -s take -- --preset review.hand --out
+out/work/takes/review.hand.s27.take.json` 28 to 30 s; tests/livesound 26 s.
+
+Slips of mine, so that they are not made again: two whole runs side by side for 11 minutes (a job started with a
+plain `&` stayed alive; start a job as `(set -m; sh -c '<command> > log 2>&1; echo "exit=$?" >> log' > /dev/null
+2>&1 &)` and count the `bin/vitest run` processes first); the one tick a hand (above); and the word
+"happenings" for `world.things.happened` in one mail to the sound engine's owner, put right two minutes later.
+
+---
+
 # Hand-over of the engine's owner (the fourth one)
 
-Written Dec 2, 2026, 9:05 AM Mountain Time (the sandbox clock; the lead's clock ran about 3 minutes
+Written Dec 2, 2026, 9:05 AM Mountain Time and brought up to 9:25 AM after join 28 (the sandbox clock; the lead's clock ran about 3 minutes
 ahead of it). Branch `agent/core`. Started 7:59 AM MT.
 
 Every claim is labelled MEASURED (I ran it and read the number), STATED (someone or some page says so) or
@@ -23,7 +216,10 @@ All on `origin/agent/core`. Every commit and every merge of mine ends with the t
 | 62a9f13 | The count of draws by part, a command that can be run again (`npm run draws`, src/capture/testing/draws.mjs; the page's `measure.draws`). CUT 1 of the draws (B109, B118): a card is 3 draws and not 6, a seat's stitches of the line are one shape, plain materials that are the same are one. | Eleven pairs of stills before and after, the same bytes (below). The lead compared six of them himself. In join 29 (STATED by the lead, 8:55 AM MT). |
 | a0c66db, 4da721f4, 2883e55f | Merges of origin/main (4da721f4 has join 27, c9eda71f; 2883e55f has the records of 3d905523). A slip of mine: 579b2dd0 was pushed at 8:58 without main's 3d905523 (records only) merged first; it is merged in 2883e55f. | |
 | 579b2dd0 | CUT 2 of the draws (B126): every loose thing of the table but the ranking card is a row of its kind's one shape (src/core/instances.ts, src/scenes/table/draw.ts); the liquids are one shape. Its own commit, so that a join can hold it out. | Twelve pairs and the two tool views, the same bytes (below). tests/table.draw.test.ts (6). ON A HEADSET: UNKNOWN. Instanced drawing in two eyes was never run on one. In the emulator's two eyes tests/engine.headset.test.ts passed 5 of 5 with the cut (MEASURED in the whole run); a pair of two-eye stills before and after was NOT made (two tries ran out of time on this machine). |
-| the commit after | This file. | |
+| dbcc5269 | This file, first written. | |
+| 0ba2a711, f1a71aa8 | Merges of origin/main: the records of e98305e5, then JOIN 28, THE SOUND JOIN (3b25ed4c). A second slip of the same kind: dbcc5269 was pushed while main had moved to e98305e5 (records only). | The ten files after each merge. |
+| f1929585 | B114's test, tests/page.soundlist.test.ts (2 tests), and this file brought up to date. | The whole vitest (below). |
+| after it | A merge of origin/main (2d3cd43a: records and one line of addendum 011, nothing of the code) and two words of this file. | The ten files and B114's file after the merge. |
 
 ## The draws (job 2), MEASURED
 
@@ -130,9 +326,9 @@ room (19) are next after that.
   9:00 AM MT: not started unless it lands whole with its test before 9:40. I judged it could not (two
   browser tests in the emulator, the whole vitest again and this file inside 40 minutes, and three things
   not yet measured). It is the second job below, with what I read in the code.
-- B114 (the test for a sound list with a bad row): NOT BUILT. The sound join (join 28) was not on main
-  when I stopped (at 9:02 AM MT main was 3d905523, records only; the lead said at 8:55 that join 28 was in its checks). Step 4 below.
-- The note with the guard's count at a narrower window (`/?seed=2&stats=1`): NOT DONE, for the same reason.
+- B114 (the test for a sound list with a bad row): DONE after join 28 came onto main at 9:11 AM MT.
+  Step 4 below has what was MEASURED, and one thing for the lead to weigh.
+- The note with the guard's count at a narrower window (`/?seed=2&stats=1`): MEASURED. Step 5 below.
 - The hands in rows: not done (above).
 
 ## Every command, with its minutes (MEASURED on this machine, 4 cores, 8 GB)
@@ -148,13 +344,17 @@ room (19) are next after that.
 | `npx vitest run tests/engine.headset.test.ts` | 75 s alone; 111 to 330 s beside other jobs |
 | config, engine.headsetgrade, engine.headset, engine.madeup, engine, men, men.asked, page.seatpress (8 files, 87 tests) | 3 min 42 s |
 | `npm run -s parts` | under 1 min |
-| The whole `npx vitest run`, alone | 6.4 min (383 s) |
+| `npx vitest run tests/page.soundlist.test.ts` (2 tests) | 10 s |
+| Those eight and tests/table.draw, tests/table.dealfrom (10 files, 96 tests) | 217 and 221 s |
+| The whole `npx vitest run`, alone | 383 s before join 28; 404 s (6.7 min) with it |
 
-The whole vitest, alone (MEASURED): at 579b2dd0, 8:51 to 8:58 AM MT: 111 test files passed and 2 skipped (113); 1,263 tests
-passed and 14 skipped (1,277); none failed; 383 s. After it came a merge of main that brings two records
-of the kit (kit/CLOCK.json, kit/PROGRESS.md) and this file; no line of `src/` or `tests/` changed, so the
-whole run was not made again. The eight files of the table were run on the merged tree before the push
-(ten files with the two of the table, 9:03 to 9:07 AM MT: 96 tests passed, none failed, 217 s; MEASURED).
+The whole vitest, alone (MEASURED), on the tree that is pushed (join 28 merged, f1a71aa8, with B114's new
+test file), 9:13 to 9:20 AM MT: 125 test files passed and 2 skipped (127); 1,393 tests passed and 14
+skipped (1,407); none failed; 404 s. After it: this file, and a merge of main that brings the kit's
+records and one line of addendum 011 (2d3cd43a; no line of `src/`, `tests/` or `tools/`). The ten files
+and B114's file were run after that merge, 9:24 to 9:28 AM MT: 98 tests passed, none failed, 219 s. Before join 28, at 579b2dd0 (8:51
+to 8:58 AM MT): 111 files passed and 2 skipped (113); 1,263 tests passed and 14 skipped (1,277); none
+failed; 383 s.
 
 Do not edit `src/` or `tests/` while a browser test or a whole run is going: the page reloads. The tools'
 pages (`npm run draws`, `take`, `determinism`) draw from a copy built when the command starts; `src/` may
@@ -165,7 +365,7 @@ link `node_modules` into it. A job left running behind a command must be started
 ## The exact next steps for a fresh owner
 
 1. `git fetch origin && git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`,
-   `npx tsc --noEmit`, the eight test files of the table above. `git status --short references/approved`
+   `npx tsc --noEmit`, the ten test files of the table above. `git status --short references/approved`
    must print nothing before every commit.
 2. B112, THE DEAL (rulings B112 and B133). Sal's "deal" plays on `deal_done`; the cards have their names
    when they fly; the night's wait on Sal before `open_round` stands (`world.men.Sal.busyUntil`,
@@ -246,7 +446,12 @@ link `node_modules` into it. A job left running behind a command must be started
    - Not yet measured, measure first: (i) in the emulator iwer throws inside its own frame on a lost
      context, before the game's loop is called (20 frames of 20). "No frame throws" in the test may need
      `renderer.setAnimationLoop(null)` at the loss and `setAnimationLoop(loop)` at the restore; whether
-     iwer then stays quiet is UNKNOWN. (ii) The 5 s must be counted by a timer and not by frames (the
+     iwer then stays quiet is UNKNOWN. SINCE JOIN 28 the emulator's own pump (tools/emulator/xr-emulator.ts,
+     README point 16; the tools' owner's) looks first and THROWS "The WebGL context is lost: frame N of
+     the session…" on a lost context, hands no frame on and does not try again. M45's test wants frames
+     to go on through a loss with no error, so the pump needs a way to be told that a loss is expected:
+     that is a request to the lead for the tools' owner, word for word, before the test can be written.
+     (ii) The 5 s must be counted by a timer and not by frames (the
      frames may stop). (iii) Whether "Sit down" starts a picture again after a context that never came
      back: UNKNOWN.
    - The road a session's end takes today: the session's `end` event (src/capture/headset.ts, line 46)
@@ -263,19 +468,75 @@ link `node_modules` into it. A job left running behind a command must be started
      (read to a screen reader as "Sit down at the table and start the night"), "How to play" and
      "Credits". Nothing says why the picture went. That is for the manager to weigh; a sentence for it
      would be Brandon's.
+   - WHAT "SIT DOWN" DOES WITH THE NIGHT AFTER SUCH AN END, AS IT IS TODAY (the manager's question, 9:42
+     AM MT; read on agent/core 49a3c685; nothing changed). The short answer: THE NIGHT GOES ON. It does
+     not start again.
+     1. What `Page.onSessionEnd` does to the game's state. STATED: the page's listener (`sessionEnded`,
+        src/ui/page/page.ts line 294) calls `page.standUp()` (line 302), which is src/main.ts line 360:
+        `sound.standUp()` (361), `api.stand()` (364), `api.headset.end()` (366). `stand` is one line
+        (src/capture/api.ts line 591): it sets `seated` to false. STATED: with `seated` false the live
+        loop steps no tick (`night.engine.follow` is called only when seated, line 315) and keeps
+        `before = ms` (line 329), so the time away is never played. STATED: nothing in that road makes a
+        new night, writes to the world, or saves anything. The one night of the page is made once at
+        load (`let night`, line 89; `startGame`, line 140) and again only by `reset()` (line 490), a
+        tool's call that the page never makes. MEASURED (tests/engine.headset.test.ts, in the emulator,
+        passed 5 of 5 in today's whole runs): after the end the ticks have stopped (line 329:
+        `ended.stopped`), `seated()` is false, the page's state is "first", "Sit down" is shown, not
+        disabled and has the focus.
+     2. What the press of "Sit down" does next. STATED: the click (page.ts line 206; `go`, line 201)
+        calls `page.sitDown` (line 204), which is src/main.ts line 337: `sound.sitDown()` in the press
+        itself (339), a new headset session where there is a headset (345 to 351), then `api.sit()`
+        (353). `sit` (api.ts line 586) sets `seated` to true and returns the night's tick; it makes
+        nothing. MEASURED (the same test, lines 334 to 350): a second session starts, the room is placed
+        again under the head, the page's state is "seated", and the night's tick goes on from where it
+        stood (`more.from >= tickBetween`) with no tick lost (`more.lostTicks` 0).
+     3. The seed, the hand number and the stacks. STATED, not run: all three are kept, because it is the
+        same world of the same night (steps 1 and 2; no line between them writes to it). The men stand
+        mid-move where they were and go on from there. MEASURED of this only: the tick goes on. No test
+        reads the seed, the hand number or the stacks before and after; M45's test can add those three
+        reads.
+     4. The sound. STATED from src/sound/index.ts (not the engine's folder): `standUp()` (line 207) makes
+        the player silent, `sitDown()` (line 200) resumes it. What is heard at the end and after the
+        second press (a line that was half said, the beds): UNKNOWN; nobody heard it.
+     5. After a night that is OVER. STATED, not run: the world's screen stays "over" (src/ui/system.ts
+        line 71), so a press of "Sit down" is followed at the next frame by the page standing up again
+        with "Good night. The chair is still warm if you want another go." (page.ts lines 270 to 283; in
+        a headset the loop ends the new session at once, api.ts line 337). A new night comes only with a
+        new load of the page; the count of nights played was saved once at the end (api.ts line 319).
+     6. For M45. STATED: if its end takes this road, the next "Sit down" takes the same night on from the
+        tick where it was held: the same seed, hand and stacks. Whether a picture is drawn then, after a
+        context that never came back: UNKNOWN (point iii above). On a headset: UNKNOWN; the emulator is
+        not a headset.
    - Where the 5 s lives: `config/showcase.json` is not the engine's. Ask the lead for the row, word for
      word, or keep it as a named number in src/core with his word.
    - The test: tests/engine.headset.test.ts is the pattern (iwer; 75 s alone). The loss is forced with
      the `WEBGL_lose_context` extension (`loseContext()`, `restoreContext()`); my scratch
      `lost-scratch.mjs` (not in the repo) did both and read the ticks before and after.
-4. B114, when the lead says the sound join is on main:
- one test (a sound list with a bad row makes the
-   note read `copy.loadFailed` followed by the reason's sentence naming the row, and `window.vrPoker.failed`
-   carries it; `SoundListError` from src/sound/index.ts: `name` "SoundListError", `code`
-   "no-lufs-after-band", `row`, `band` [lowHz, highHz], `message`) and one line here. Nothing is built in
-   src/main.ts: the rejection stays on the road a wrong config takes.
-5. Then open `/?seed=2&stats=1` at a narrower window and write the note with the guard's count (the
-   third owner's step 3 below).
+4. B114: DONE (tests/page.soundlist.test.ts, 2 tests, 10 s; nothing built in src/main.ts). MEASURED on
+   the real page in the desktop browser, with the shipped list and `lufsAfterBand` taken out of the one
+   piece of `radio.last_kiss_goodnight`: `window.vrPoker.failed` and the note's text both read "The test
+   page could not load: The row radio.last_kiss_goodnight plays through a band (300 to 3400 Hz) and the
+   list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after
+   that band (the manager's call M39, kit/addenda/011). The number is written when the files ship; it is
+   never guessed."; `vrPoker.ready` is rejected with the same words; with the shipped list as it is the
+   page starts. FOR THE LEAD TO WEIGH, not decided by me and nothing changed: that note is NOT SEEN. The
+   page of src/ui goes to its state "failedStart" (`given.ready.catch` in `attach`), where the style
+   sheet hides the note (`display: none`, a box of 0x0, MEASURED). What is seen is the stand-in still,
+   "Stand-in picture, not a frame of the game yet.", and the sentence "The game did not start here, so
+   try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset."; no button. So
+   the row's name reaches a helper command and the log, and a person at the page reads a sentence that
+   sends him to another browser. The third owner's line below ("no picture of the room is shown") was
+   STATED from reading; this is what was MEASURED.
+5. The note with `/?seed=2&stats=1`, MEASURED at 9:22 AM MT in the desktop browser, 120 ticks after
+   "Sit down" (tick 140; the six lines of text were 59, 98, 22, 238, 55 and 267 characters, the last one
+   the sound's line with "guard held 0 times"): window 1280x720, 8 rows used of the 8 held, nothing
+   hidden and no row to spare; 1024x720, the same 8 of 8; 821x720 (one pixel over the phone's width,
+   `phoneMaxWidthPx` 820 in src/ui/tuning.ts), 10 rows needed of the 8 held, so the note scrolls and 2
+   rows are not seen until it is scrolled; at 800 and 640 the page is the phone's page and "Sit down"
+   cannot be pressed (MEASURED: the press timed out). A longer line of the sound or of the talk at
+   1280 would not fit either: the 8 rows are full there. Not mended: `--note-rows` and the note's words
+   are for the lead to rule (a ninth row moves the picture). The scratch scripts are
+   `out/work/scratch/stats-scratch.mjs` and `badrow-scratch.mjs` in my clone, not in the repo.
 6. The hands in rows (above), with the lead's word on the test first.
 7. A headset, when one is worn: cut 2 in two eyes (UNKNOWN today), and the third owner's step 4 below.
 

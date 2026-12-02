@@ -73,17 +73,25 @@ export const gainOfForce = (force: number): number => Math.pow(TUNING.softestGai
  * Which piece a force asks for. The pieces run from soft to hard; the force names one, and the seeded
  * draw may move it one place to either side. The piece that played last is never taken again while
  * the sound has another (kit/12-SOUND.md, section 4).
+ * `poolOfForce` is the pieces the draw is made among (the likeliest twice); `pieceOfForce` draws one.
  */
-export const pieceOfForce = (ranked: readonly number[], force: number, last: number | undefined, draw: () => number): number => {
+export const poolOfForce = (ranked: readonly number[], force: number, last: number | undefined): number[] => {
   const n = ranked.length;
-  if (n <= 1) return ranked[0] ?? 0;
+  const pool: number[] = [];
+  if (n <= 1) return pool;
   const target = Math.round(clamp01(force) * (n - 1));
   // The target counts twice, so it is the likeliest; its neighbours once each.
-  const pool: number[] = [];
   for (const [place, weight] of [[target, 2], [target - 1, 1], [target + 1, 1]] as const) {
     if (place < 0 || place >= n || ranked[place] === last) continue;
     for (let i = 0; i < weight; i++) pool.push(ranked[place]);
   }
+  return pool;
+};
+
+export const pieceOfForce = (ranked: readonly number[], force: number, last: number | undefined, draw: () => number): number => {
+  const n = ranked.length;
+  if (n <= 1) return ranked[0] ?? 0;
+  const pool = poolOfForce(ranked, force, last);
   if (!pool.length) return ranked.find((p) => p !== last) ?? ranked[0];
   return pool[Math.floor(draw() * pool.length)];
 };
@@ -104,6 +112,9 @@ export interface Sounding {
   rate?: number;
   offsetTicks?: number;
   fadeTicks?: number;
+  /** The piece, where the caller drew it itself by `pieceOfForce` on an earlier tick (the deal,
+   *  src/sound/deal.ts). Left out, as everywhere else: the piece is drawn here. */
+  take?: number;
 }
 
 const unknown = new Set<string>();
@@ -116,6 +127,8 @@ let book: Book = plannedBook;
 export const useBook = (b: Book | null): void => {
   book = b ?? plannedBook;
 };
+/** The pieces of a sound from soft to hard, by the book in use. */
+export const rankedOf = (id: string): readonly number[] => book.ranked(id);
 
 /**
  * A thing made a sound. Adds the row and returns it, or null when the id is not on the list.
@@ -130,7 +143,7 @@ export const sounding = (world: World, ctx: Ctx, s: Sounding): SoundEvent | null
   }
   const ix = indexOf(world);
   const force = s.force !== undefined ? clamp01(s.force) : s.speed !== undefined ? forceOfSpeed(s.id, s.speed) : TUNING.plainForce;
-  const take = pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
+  const take = s.take !== undefined && ranked.includes(s.take) ? s.take : pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
   const spreadDb = (ctx.random.stream(`sound.level.${s.id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   const gain = Math.min(1, gainOfForce(force) * Math.pow(10, spreadDb / 20));
   const source = s.source ?? null;

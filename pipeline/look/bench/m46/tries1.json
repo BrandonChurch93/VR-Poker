@@ -1,0 +1,15 @@
+[
+ {"name":"base"},
+ {"name":"d0-0.764-b25","wide":{"strength":0.764,"decay":0},"bounce":0.25},
+ {"name":"d0-1.528-b50","wide":{"strength":1.528,"decay":0},"bounce":0.5},
+ {"name":"d0-1.528-b25","wide":{"strength":1.528,"decay":0},"bounce":0.25},
+ {"name":"d0-2.3-b50","wide":{"strength":2.3,"decay":0},"bounce":0.5},
+ {"name":"d0-2.3-b25","wide":{"strength":2.3,"decay":0},"bounce":0.25},
+ {"name":"d0-3.0-b50","wide":{"strength":3.0,"decay":0},"bounce":0.5},
+ {"name":"d0-3.0-b25","wide":{"strength":3.0,"decay":0},"bounce":0.25},
+ {"name":"d2-1.15-b25","wide":{"strength":1.15,"decay":2},"bounce":0.25},
+ {"name":"d2-1.75-b50","wide":{"strength":1.75,"decay":2},"bounce":0.5},
+ {"name":"d2-1.75-b25","wide":{"strength":1.75,"decay":2},"bounce":0.25},
+ {"name":"d2-2.25-b50","wide":{"strength":2.25,"decay":2},"bounce":0.5},
+ {"name":"d2-2.25-b25","wide":{"strength":2.25,"decay":2},"bounce":0.25}
+]

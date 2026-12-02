@@ -42,6 +42,7 @@ It writes `out/work/sal/` (git-ignored):
 | `make_sheets.py` | the sheets (copies of P1 and V1 beside the build; the strips of each action) |
 | `make_body.sh` | the one command |
 | `results.py` | writes `RESULTS.md` from the records of the last build (no number is typed by hand) |
+| `answer_strips.py` | one strip from the player's eye and one from his right side for each different move among the rows `sal.answer*` (or for the rows named), with `KEY.md` (number, row ids, the row's words) and `CHECKS.md` (the checks, a worse number first) |
 | `RESULTS.md`, `HANDOVER.md` | what was measured; what is next |
 
 ## Names (for the helper who puts the look's materials on by name)
@@ -170,3 +171,37 @@ python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and t
 - `job1/` and `job2/` hold the stills sent to the lead on Dec 2: the frames of C6.20 and E8.06 before and after, G5.04
   at the step its upper sleeve is deepest in the trunk, and the steps of G5.07 and G5.13 at which the trunk rule moved a
   wrist (before those two were given a way up round the outside).
+- The 33 answers (`sal.answer.*`, the rows of `script/shop_events.json`) were added on Dec 2, 2026, 9:21 AM MT, in one
+  pass; no reviewer has seen them. Four small poses carry the flinches: `ans_flinch`, `ans_flinch_big`,
+  `ans_flinch_side`, `ans_duck`. What each row is and which rows share a move: `HANDOVER.md`, section 2, point 1.
+- A hold (a performance whose every beat holds the home pose) is counted and named apart in `RESULTS.md` (the lead,
+  B143). What a hold is in the file: `HANDOVER.md`, section 5.
+
+## The answers move by move, and a hand inside his head (added Dec 2, 2026, 10:56 AM MT, the fourth builder)
+
+Which rows share a move is read from the record, not judged by eye: each performance's record carries `moveSha`, the
+first 12 signs of a sha256 over the numbers of every step. Two performances with the same `moveSha` are one move.
+
+The draw command takes two more switches: `--side` draws each pose a second time from his right side, level, with no
+depth (the camera of the seated side still; file `side.NNN.png`, key `side` in `stills/actions/index.json`), and
+`--stripSize=<pixels>` sets the side of each pose picture (300 without it).
+
+```
+.tools/blender/blender --background --factory-startup --python pipeline/blender/sal/build_body.py -- config/showcase.json pipeline/blender/sal/body.json out/work/ans --pose=seated --level=film --actions=pipeline/blender/sal/actions.json --only=sal.answer --stills --strips --side --stripSize=448 --samples=12
+python3 pipeline/blender/sal/answer_strips.py out/work/ans out/work/ans/strips
+python3 pipeline/blender/sal/answer_strips.py out/work/ans out/work/ans/changed --ids=hands.slap.sal,use.ball.head.sal --first=22
+```
+
+The first line draws every answer (3 min 16 s to 3 min 33 s, MEASURED). The second makes `strip-NN-eye` and
+`strip-NN-side`, each as `.png` (full size) and `.jpg` (at most 1568 pixels wide), `KEY.md` and `CHECKS.md`. The third
+makes them for the rows named only, numbered from 22. No file name and no label on a picture says who made it or what
+anyone thinks of it.
+
+A hand inside his head, in depth (step 5 of the third builder's hand-over). At every step each point of the clay hands and the ring
+is measured against the mesh `head` of the head's file: a point is inside when a line from it crosses the skin an odd
+number of times (three lines, up and to the sides, because the mesh is open at the neck; two of three decide), and its
+depth is its distance to the nearest skin. The record of each performance carries `handInHeadM`, `handInHeadPoints` and
+`handInHeadSteps` for each hand; `RESULTS.md` section 5 names the performances. The build stops if the measure fails on
+two points whose answer is known (one in the skull, one over the head). The head stands as the chest carries it,
+looking straight ahead: where he looks is aimed live by the game and is not in this measure. The cigar and the
+eyeballs are not in it. It is not a count of the Counts line.

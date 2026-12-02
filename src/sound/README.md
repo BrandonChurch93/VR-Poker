@@ -10,6 +10,9 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `index.ts` | What the rest of the build imports: `sound` (the page's own), `system`, `sounding`, `quiet`, `resound`, `radioAt`, `setPlaces`, `createSound` |
 | `system.ts` | The system of the slot "sound": the rows that follow from the world alone (beds, fan, radio, lines, the game's happenings) |
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
+| `deal.ts` | The cards dealt (M49): reads the table's `dealt` rows on every tick and sounds one piece of `cards.deal` a card, where it rests, timed to its landing |
+| `PLAYED.md` | What plays each of the 88 sounds of the game's own today, file and line. Made by `npm run sound:played`, never by hand |
+| `DEALT.md`, `dealt/` | The counts of the cards dealt and their sounds, one line a take, then each take's table. Made by `npm run sound:dealtable -- --preset P --seed N --keep` from the records in `dealt/`, never by hand. Each line names the tree it was run on |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
 | `limiter.ts` | The limiter in front of the fixed curve (M41): `limiterCore`, one pure function, and `limiterSource`, the same function as the text the sound's thread loads |
@@ -97,6 +100,42 @@ place among the pieces ranked soft to hard (stream `sound.piece.<id>`), and neve
 played last. The rank is the list's order until the shipped list gives every piece a measured
 `peakDb`; then it is by `peakDb` and by nothing else (`bookFromManifest`, `useBook`). A piece's `lufs`
 sets its level and never its rank.
+
+## The cards dealt (the manager's call M49; decisions B170 and B174)
+
+Every card dealt, at the deal and at the draw, sounds once, at the place where it comes to rest
+(`deal.ts`). The table writes one row a card into `world.things.happened` (`what: "dealt"`, with
+`at`, `seat`, `slot`, `leaveTick`, `restTick`, `draw`). The row lives one tick. The sound system
+steps on every tick, after the things (`SYSTEM_ORDER`), and calls `takeDealt` on each step, so the
+row is read on the tick it is written. A row left in the list for a second tick is still one card.
+
+- The piece: drawn by `pieceOfForce` at plain force from the stream `sound.piece.cards.deal`, as any
+  sound of today. The row's `speed` is 0 and is never read as a force. "Never the one before" is
+  the piece of the card that RESTS before this one. The log is in the order the pieces start, and
+  two cards can change places there, because the marks of the pieces differ.
+- The start: the rest tick less the piece's mark in whole ticks. THE MARK is the piece's loudest
+  sample (`TUNING.dealMarkSeconds`, MEASURED on the shipped files; the last sample within 20 dB of
+  the top is beside it and used by nothing). A tick is 16.7 ms, so the mark is within 8.3 ms of the
+  rest. What an ear takes as the card's stop is UNKNOWN.
+- The fit: a piece that would start before the card leaves the hand is not in the draw. Where no
+  piece is shut out, the draw is today's own: the same stream, one read, the same piece.
+- No piece left (every piece of the draw shut out, or the only one that fits played last): the card
+  takes today's draw with nothing shut out and starts on its leaving tick; its mark then falls
+  after the rest. Such cards are counted (`dealCounts(world).noneLeft`).
+- The tail: a piece rings on after the rest. Nothing cuts it.
+- The deal as a whole has no sound of its own: `soundOfHappening` gives none for `deal_started` or
+  `deal_done`. One sound a card.
+- KNOWN LIMIT: a planned card waits for its start tick in a list kept by the log
+  (as the lines' ends are), not in the world. A world that is copied or read back in the middle of
+  a deal loses the cards then in the air: they make no sound. Nothing else breaks.
+- UNKNOWN: whether the player's hand can catch a card before it rests. The row is then written and
+  no `landed` follows; the sound still plays at the planned tick.
+
+The proof is a table by a tool: `npm run sound:dealtable -- --preset hand.whole --seed 2` (about
+40 s). It runs the game in node, reads the `dealt` rows on every tick and the rows of `cards.deal`
+from the log, and writes `out/work/sound/dealtable.<preset>.s<seed>.md`: every card with its seat,
+slot, leaving tick, rest tick, piece, start tick, the mark's distance from the rest in ms and the
+place it sounds, and the counts. It exits 1 when the cards and the sounds are not equal in number.
 
 ## The start (addendum 005)
 
@@ -224,6 +263,28 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   | hand.whole seed 1987 | 0 / 0 | -3.439 / -3.4394 | 0 of 5,520,000 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
 
   A voice sounds in every stretch. No deepest change is over 5 dB.
+- THE SAME ON THE TREE WITH JOIN 28 IN IT (main 3b25ed4c merged, 9:10 to 9:35 AM MT), MEASURED.
+  The table above was made before that merge. Proofs (i) and (ii) give the same numbers. Proof
+  (iii) there:
+
+  | take | samples over -1.0 dB before / after the limiter | highest sample before, dB | stretches, with no voice | deepest, dB | longest time back, ms | largest step, dB | frames that differ where it does not work | the count (M37): holds, samples, time, deepest |
+  |---|---|---|---|---|---|---|---|---|
+  | night.first seed 2 | 1071 / 0 | +2.666 | 23, 0 | -3.666 | 310.7 | 0.0147 | 0 | 27, 1044, 722 ms, -3.466 dB |
+  | night.first seed 3 | 1118 / 0 | +2.342 | 27, 0 | -3.342 | 300.0 | 0.0162 | 0 | 29, 1070, 881 ms, -3.142 dB |
+  | night.first seed 1987 | 1418 / 0 | +2.488 | 25, 0 | -3.488 | 308.1 | 0.0168 | 0 | 29, 1396, 971 ms, -3.288 dB |
+  | review.hand seed 27 | 778 / 0 | +1.857 | 14, 0 | -2.857 | 312.2 | 0.0139 | 0 | 19, 748, 509 ms, -2.657 dB |
+  | hand.whole seed 1987 | 0 / 0 | -3.462 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
+
+  A few samples (1 to 7 per take) are over -1.0 dB behind the curve, by 0.0000015 dB at the most,
+  0.9 dB under the page's -0.1 dB. That count is printed and recorded only, is held by no test, and
+  moves from run to run, because two renders of one take differ by up to 0.00000012 in most frames
+  (cause UNKNOWN). Two readings of the same nights, seeds 2, 3 and 1987: this owner's on 7f21f1f8:
+  6, 4, 4, and 1 for the review hand; the lead's on 1a4ac866: 3, 4, 7, the review hand not counted
+  by the lead yet. The
+  review hand's loudness there: no guard -20.81 LUFS; the fixed curve alone -20.82 LUFS, true peak
+  -0.62 dB; the limiter and the curve -21.08 LUFS, true peak -0.87 dB. The small moves against the
+  table above came with join 28. STATED, not measured apart: its list plays `bed.room_tone` 3.2 dB
+  lower (M42).
 - BEHIND THE FIXED CURVE, MEASURED (the same takes with the page's guard, `--page`): the curve's own
   4x filters move a sample by a hair. review.hand: 3 samples over -1.0 dB, the highest at
   -0.9999985 dB. night.first seed 2: 1 sample, -0.9999974 dB. Seed 3: 3 samples, -0.9999997 dB.
