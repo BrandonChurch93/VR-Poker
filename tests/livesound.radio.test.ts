@@ -8,12 +8,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { FrameInfo, SoundEvent } from "../src/core/world";
-import { radioAt as radioPlace } from "../src/scenes/room/index";
+import { radioAt as radioPlace, timing } from "../src/scenes/room/index";
 import { createSound } from "../src/sound/index";
 import { gainDbOf } from "../src/sound/levels";
 import { createLoader } from "../src/sound/loader";
 import { readManifest } from "../src/sound/manifest";
-import { radioRound } from "../src/sound/radio";
+import { radioGapSeconds, radioRound } from "../src/sound/radio";
 import { FakeAudio, FakeBuffer, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeSource, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
@@ -22,7 +22,7 @@ const hz = config.clock.tickHz;
 const db = (v: number) => Math.pow(10, v / 20);
 const FOUR = config.music.radio.map((p) => p.id);
 const ticksOf = (id: string) => Math.max(1, Math.round((config.music.radio.find((p) => p.id === id)?.seconds ?? 0) * hz));
-const GAP = Math.round(TUNING.radioGapSeconds * hz);
+const GAP = Math.round(radioGapSeconds() * hz);
 /** One round of the four with its four gaps, and a little of the next. */
 const ROUND = FOUR.reduce((sum, id) => sum + ticksOf(id) + GAP, 0);
 const radioRows = (events: readonly SoundEvent[]) => events.filter((e) => e.kind === "music");
@@ -49,6 +49,11 @@ describe("the radio's four pieces in the log of a night", () => {
       expect(row.offsetTicks).toBe(0);
       if (n > 1) expect(stops[n - 1].tick - plays[n - 1].tick, `the length of ${plays[n - 1].id}`).toBe(ticksOf(plays[n - 1].id));
     }
+  });
+  it("has no gap of its own: the made-up night's gap is the low end of the room's span (decision B65)", () => {
+    expect(radioGapSeconds()).toBe(timing.radio.gapSeconds[0]);
+    expect(radioGapSeconds()).toBeLessThanOrEqual(timing.radio.gapSeconds[1]);
+    expect((TUNING as Record<string, unknown>).radioGapSeconds).toBeUndefined();
   });
   it("keeps the static on under the music and through every gap between two pieces", () => {
     const world = stepNight(1987, "live", ROUND + 600, { quietTable: true });
@@ -130,7 +135,10 @@ describe("the radio in the live player", () => {
       expect(20 * Math.log10(s.gain) + s.lufs, s.id).toBeCloseTo(target, 9);
       // One speaker: one channel, the narrow band; from the radio's place; no fall with distance (B61).
       const [gain, highpass, lowpass, panner, bus] = s.nodes;
-      expect([(gain as FakeGain).channelCount, (gain as FakeGain).channelCountMode]).toEqual([1, "explicit"]);
+      // Two channels are made one by the browser's own rule for "speakers": the mean of the two
+      // (0.5 x (left + right)), as the list's lufs and the mixer have it (decision B64). The sum in a
+      // real browser is measured in tests/livesound.browser.test.ts.
+      expect([(gain as FakeGain).channelCount, (gain as FakeGain).channelCountMode, (gain as FakeGain).channelInterpretation]).toEqual([1, "explicit", "speakers"]);
       expect([(highpass as FakeFilter).type, (highpass as FakeFilter).frequency.value]).toEqual(["highpass", TUNING.radioBandHz[0]]);
       expect([(lowpass as FakeFilter).type, (lowpass as FakeFilter).frequency.value]).toEqual(["lowpass", TUNING.radioBandHz[1]]);
       expect(panner).toBeInstanceOf(FakePanner);
