@@ -13,10 +13,20 @@ export const TUNING = {
   underLineAt: 0.5,
   /** Script block C1: "Four sips in a minute". The minute, in seconds. The script's own word. */
   sipWindowSeconds: 60,
-  /** Condition siren_passing: "is passing or has just passed". How long after the siren starts
-   *  the condition stays true. The kit gives no time. */
-  sirenSeconds: 12,
+  /** kit/addenda/014, section 3.3 (the manager's call M69): the first line of D1.m15 "lands its own beat
+   *  after that fall". The fall of the siren, in seconds from the top of its file. MEASURED by the manager,
+   *  Dec 2, 2026, 2:49 PM MT and again at 2:57 PM MT, on public/audio/opus/sfx/street.siren_pass.ogg as on
+   *  main at fd119af6 (178,776 bytes), one channel at 48,000 Hz, slices of 0.05 s: the last slice within
+   *  20 dB of the loudest ends at 6.45 s, and the level falls by 22.9 dB inside the next 0.1 s. A starting
+   *  number; a new take of the siren moves it (section 5). How long the siren sounds is NOT written here:
+   *  it is read from the shipped list through the sound's `soundingSpanOf` (TalkOptions.soundingSpan). */
+  sirenFallSeconds: 6.45,
 } as const;
+
+/** The sound of the siren outside, as sound/sounds.json names its row. */
+export const SIREN_SOUND = "street.siren_pass";
+/** The exchange a siren sets off (kit/addenda/014, section 3.1). */
+export const SIREN_MOMENT = "D1.m15";
 
 /** Measures of the player's head, hands and things (kit/11-TALK.md, section 4: "the distance, the
  *  angle or the time is set by the build in src/talk/triggers.ts and logged"). The talk has no

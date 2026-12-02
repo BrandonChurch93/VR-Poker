@@ -4,7 +4,7 @@
 import type { GameEvent, HookLine, NightHookObject, SeatName, TableView as GameView } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import { LINE, SHOP_EVENT } from "./data";
-import { createTalk, type Talk, type TalkNote, type TalkPicks } from "./engine";
+import { createTalk, type Talk, type TalkNote, type TalkOptions, type TalkPicks } from "./engine";
 import { TABLE_KINDS, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
 
 export interface NightTalkOptions {
@@ -18,6 +18,8 @@ export interface NightTalkOptions {
   lineReady?: (lineId: string) => boolean;
   /** For the take of a review piece only. See TalkPicks in the engine. */
   picks?: TalkPicks;
+  /** Where a shipped sound sounds (the sound's `soundingSpanOf`): how long the siren sounds. See TalkOptions. */
+  soundingSpan?: TalkOptions["soundingSpan"];
 }
 
 /** The hook a night takes, with the talk behind it for whoever wants more than the printed lines. */
@@ -33,6 +35,11 @@ export interface NightTalk extends Required<NightHookObject> {
    * What it starts is in the next `takeSaid()`, and the night is handed it with the talk's next answer.
    */
   sayLine(lineId: string, tick: number): boolean;
+  /**
+   * A siren is due (the room's schedule): see Talk.sirenDue. The talk starts it itself at the first calm
+   * table, and what it then says is in a later `takeSaid()` like any line. It moves no clock.
+   */
+  sirenDue(): boolean;
   /** Names the game raised that the talk does not know. Should stay empty. */
   readonly unknownNames: string[];
 }
@@ -169,7 +176,7 @@ const factsFrom = (latest: () => GameView | null): TableView => ({
  */
 export const talkForANight = (options: NightTalkOptions): NightTalk => {
   let view: GameView | null = null;
-  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, picks: options.picks, view: factsFrom(() => view) });
+  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, picks: options.picks, soundingSpan: options.soundingSpan, view: factsFrom(() => view) });
   const stackValue = (options.config?.game.stackValue ?? 0) || 10;
   let log: Said[] = [];
   let waiting: Said[] = [];
@@ -212,6 +219,7 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     },
     takeNotes: () => talk.takeNotes(),
     memory: () => talk.memory(),
+    sirenDue: () => talk.sirenDue(),
     sayLine: (lineId, tick) => {
       const answer = talk.sayLine(lineId, Math.max(tick, talk.tick));
       log.push(...answer.said);

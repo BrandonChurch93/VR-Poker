@@ -6,7 +6,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import { MOMENT, MOMENTS, SHOP_EVENTS, type Entry } from "./data";
 import type { Happening, HandKind, Man, Seat, TableView } from "./facts";
-import { MEASURES } from "./tuning";
+import { MEASURES, SIREN_MOMENT } from "./tuning";
 import startingRules from "./starting-rules.json";
 
 export type ChanceName = "shuffleLine" | "vinceSilent" | "sometimes";
@@ -373,7 +373,9 @@ const TABLE: TriggerRow[] = [
   ...MOMENTS.filter((m) => m.block === "D2").map((m) =>
     row(m.id, TRY, "Tried in place of an exchange once the gap of talk.storyEveryHands has passed since the last story started (or since the night started). Not told twice in a night. Stories heard on an earlier night are drawn last", (c) => c.storyGapPassed && !c.started(m.id) && !c.story && { pool: "story", as: "story" }),
   ),
-  ...MOMENTS.filter((m) => m.block === "D1").map((m) =>
+  // D1.m15 is said, not drawn (kit/addenda/014, the manager's call M69): it has left the draw of block D1.
+  row(SIREN_MOMENT, ["talk.siren"], "A siren starts to pass outside in the middle of the night, and the exchange has not been said tonight. Said, not drawn: it is that hand's one exchange. Its first line lands its own wait after the siren's fall (TUNING.sirenFallSeconds). Not started when the siren's sound ends, it is dropped and stays unsaid for the night's next siren", (c) => c.phase === "middle" && !c.started(SIREN_MOMENT) && { as: "exchange" }),
+  ...MOMENTS.filter((m) => m.block === "D1" && m.id !== SIREN_MOMENT).map((m) =>
     row(m.id, TRY, "Tried when Sal starts to shuffle on a hand with no shuffle line, and at the start of a turn of the player's: the table is calm and no exchange or story has started in this hand. Not started twice in a night. Which one is drawn by the seeded generator; ones heard on an earlier night are drawn last", (c) => !c.started(m.id) && !c.story && { pool: "exchange", as: "exchange" }),
   ),
   row("D3.m01", ["talk.story.resume"], "A paused story goes on at a calm table. The teller says his line the first time tonight"),
@@ -458,6 +460,7 @@ export const OWN_KINDS: Record<string, string> = {
   "talk.try.shuffle": "the table is calm after Sal started to shuffle, on a hand with no shuffle line, until the deal is done",
   "talk.try.turn": "the table is calm during a turn of the player's",
   "talk.quiet": "the table is calm and no line has been said for talk.fillerAfterSeconds",
+  "talk.siren": "a siren that was due starts to pass: the table is calm and no exchange or story has started in this hand",
   "talk.reply": "a line of another moment that this moment answers has been chosen",
   "talk.story.resume": "a paused story goes on",
 };

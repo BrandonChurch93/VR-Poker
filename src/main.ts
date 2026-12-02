@@ -15,7 +15,7 @@ import facts from "virtual:vr-poker-facts";
 import { copy } from "./copy";
 import { ConfigError, assertConfig } from "./core/validate";
 import { createStage, defaultGamePreset, defaultPreset, diagnostics, modeNames, stubModeNames, tierNames } from "./capture/api";
-import { tableLine } from "./capture/pagewords";
+import { buildNote, tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
@@ -151,7 +151,10 @@ const makeStage = (): Api => {
         shown = true;
         showGameFrame();
       }
-      const lines = [stubModes.includes(mode) ? copy.seated.stub(mode) : copy.seated.gameNote, tableLine(w, config.game.stackValue, marked)];
+      // The first line says what is drawn, from the page's own state (M53): nothing when no stand-in is drawn.
+      const drawn = api.drawn();
+      const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : copy.seated.gameNote;
+      const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, marked)];
       lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
       if (address.stats) {
         const cost = api.stats();
