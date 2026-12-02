@@ -1003,6 +1003,46 @@
      "peakDb": -5.4
     }
    }
+  },
+  {
+   "id": "money.push.1",
+   "row": "money.push",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.push.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0.11,
+    "end": 5.94
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 5.8
+   },
+   "seconds": 5.83,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.push.1.ogg",
+     "bytes": 85481,
+     "sha256": "f12337d75c51a266",
+     "seconds": 5.83,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -24
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.push.1.mp3",
+     "bytes": 141140,
+     "sha256": "7ed2104f46f68e5f",
+     "seconds": 5.83,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -24.2
+    }
+   }
   }
  ],
  "voice": [
