@@ -193,10 +193,23 @@ Do not edit `src/` or `tests/` while a browser test or a whole run is going: the
 5. The stills script `out/work/e3/seat.mjs` is not in the repo. To make a still of the seat again, write its
    like: `launch` from tools/lib/browser.mjs, `freePort` from tools/lib/page.mjs, a vite server with
    `hmr: false, watch: null`, open `/?seed=2`, press "Sit down", step 120 ticks, screenshot.
-6. The sound's `prepare()` when it rejects (the lead, 7:54 AM MT): the sound engine's owner sends the shape
-   of the reason. What the page does then is src/main.ts's, by kit/05's list of what startup fails loudly on
-   and addendum 005. No new sentence for the page is written without asking the lead. Nothing built; no
-   message from the sound engine's owner had come when I stopped.
+6. The sound's `prepare()` when it rejects (the lead, 7:54 AM MT). The shape came at 7:57 AM MT from the
+   sound engine's owner (STATED by it; on agent/sound-m39 ab0c113, not pushed and not on main when I
+   stopped): an `Error` subclass, `name` "SoundListError", `code` "no-lufs-after-band", `row` (the row's id),
+   `band` ([lowHz, highHz]), and a `message` that is one sentence for the log, not for the page. One case
+   today: a row that plays through a band has `lufs` and no `lufsAfterBand`. Tell it by
+   `e instanceof SoundListError` (from `./sound/index`) or `e?.code === "no-lufs-after-band"`. The same
+   rejection comes from `buttonReady()`.
+   What the page does with it today (STATED: read in src/main.ts, not run, because that code is not on my
+   branch): `start()` rejects at `await sound.prepare()` (line 264); `started.catch` (line 314) writes into
+   the note `copy.loadFailed` and then the error's own message, so the note reads "The test page could not
+   load: " followed by the sound's log sentence; no picture of the room is shown (`showFailedStart()` is
+   not called on this road); `window.vrPoker` gets `{ ready: rejected, failed: text }`; the same text goes
+   to the log. That is the road a wrong config takes (`fail()` at line 40: the named problem in the note).
+   The open question for the lead, not decided by me: whether the sound's sentence may stand in the note
+   (today's road, nothing to build), or the page shows the room's picture with the words of
+   `copy`'s `failedStart` (`showFailedStart()`; its words name browsers, which is not the cause here), or a
+   new sentence (Brandon's). Nothing built. No new sentence written.
 7. Draw calls (the lead, 7:54 AM MT; the look's owner's number, STATED to me): the rough tier draws 615 a
    frame against `budgets.rough.drawCalls` 100 (616 before the look's pass), in software drawing. My own
    reading at tick 4,550, seed 2, `?stats=1`: 647 draws, 55,296 triangles (MEASURED, the build machine's
