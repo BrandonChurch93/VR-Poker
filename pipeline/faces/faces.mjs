@@ -23,7 +23,11 @@ export const HEADS = { Sal: "out/work/look/ict_facekit/sal-head.film.glb" };
 export const OUT = "public/faces", RECORDS = "pipeline/faces/records";
 
 /** Everything the bake reads, loaded once. `dict` may be handed in (a test's small word list). */
-export function loadAll({ dict = null, needDict = true, soundFrom = null } = {}) {
+export function loadAll({ dict = null, needDict = true, soundFrom = null, lookFrom = null } = {}) {
+  // `lookFrom`: another checkout to read the men's rest and mood faces (pipeline/blender/<man>/<man>.json)
+  // and their built heads from (the head owner's branch before it is joined). For scoring ahead of a join.
+  const lookAt = (...p) => (lookFrom ? path.resolve(ROOT, lookFrom, ...p) : at(...p));
+  const heads = Object.fromEntries(Object.entries(HEADS).map(([m, f]) => [m, lookFrom ? path.join(lookFrom, f) : f]));
   // `soundFrom`: another checkout to read the sound, its manifest and its timing from (the sound
   // owner's branch before it is joined). The script, the config and the faces data stay this checkout's.
   const soundRoot = soundFrom ? path.resolve(ROOT, soundFrom) : ROOT;
@@ -37,11 +41,11 @@ export function loadAll({ dict = null, needDict = true, soundFrom = null } = {})
   const presets = {};
   for (const man of new Set(rows.map((r) => r.speaker))) {
     const file = `pipeline/blender/${man.toLowerCase()}/${man.toLowerCase()}.json`;
-    if (fs.existsSync(at(file))) { const text = fs.readFileSync(at(file)); presets[man] = { from: file, sha: sha16(text), presets: JSON.parse(text).presets }; }
+    if (fs.existsSync(lookAt(file))) { const text = fs.readFileSync(lookAt(file)); presets[man] = { from: file, sha: sha16(text), presets: JSON.parse(text).presets }; }
     else { const p = { ...data.moods.presetsWhenAManHasNone }; delete p.note; presets[man] = { from: "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)", sha: null, presets: p }; }
   }
   if (!dict && needDict) dict = loadDictionary(ROOT);
-  return { config, rows, manifest, data, rowMoods, own, presets, dict, soundRoot, soundFrom };
+  return { config, rows, manifest, data, rowMoods, own, presets, dict, soundRoot, soundFrom, lookFrom, heads };
 }
 
 /** The voice of a row, or null when it has none yet. */
@@ -172,7 +176,7 @@ function writeIndex(all) {
 }
 
 /** Score files on a head. Returns { rows: [...], totals }. */
-export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letters", prepared = {} } = {}) {
+export function scoreRows(all, rows, { dir = OUT, heads = all.heads || HEADS, route = "letters", prepared = {} } = {}) {
   const out = [], notRun = [];
   for (const row of rows) {
     const file = at(dir, `${row.id}.json`);
@@ -213,7 +217,7 @@ export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letter
 }
 
 /** The checks of kit/14, section 9, that are the bake's. Returns a list of { name, state: PASS|FAIL|NOT RUN, detail }. */
-export function runChecks(all, { heads = HEADS, dir = OUT } = {}) {
+export function runChecks(all, { heads = all.heads || HEADS, dir = OUT } = {}) {
   const lines = [], c = all.config.faces.checks;
   const say = (name, state, detail, more) => lines.push({ name, state, detail, ...more });
   // 1. every row has a file, well made, and every shape of it is a shape of its man
@@ -284,6 +288,7 @@ const HELP = `npm run faces -- <what>
   --row <id>[,<id>] | --piece <key> | --all   make the performance files (public/faces) and their records
         [--route letters|model|hybrid] [--out <folder>]   another route, another place (for the measured choice)
         [--sound-from <checkout>]   read the sound, its manifest and its timing from another checkout (any command)
+        [--look-from <checkout>]    read the men's rest and mood faces and their built heads from another checkout (any command)
   score [--row .. | --piece .. | --all] [--dir <folder>]  score voiced lines on the mesh; writes ${RECORDS}/score.json with --all
   check [--strict] [--dir <folder>]   the checks of kit/14, section 9; exit 1 on a FAIL (--strict: also on a NOT RUN)
   choice [--row <id>]           the measured choice "Which mouth": three routes on one voiced Sal line, scored
@@ -299,7 +304,7 @@ async function main() {
     return console.log(`faces: the dictionary is at ${DICT.file} and is the pinned one (sha256 ${DICT.sha256.slice(0, 16)}...)`);
   }
   if (what === "moods") { const all = loadAll({ needDict: false }); const text = makeRowMoods(all); writeIfChanged(at("pipeline/faces/row_moods.json"), text); const n = {}; for (const list of Object.values(JSON.parse(text).rows)) for (const [m] of list) n[m] = (n[m] || 0) + 1; return console.log(`faces: row_moods.json written for ${all.rows.length} rows; spans by mood: ${JSON.stringify(n)}`); }
-  const all = loadAll({ soundFrom: args["sound-from"] || null });
+  const all = loadAll({ soundFrom: args["sound-from"] || null, lookFrom: args["look-from"] || null });
   if (what === "score") {
     const rows = rowsWanted(all, args.row || args.piece ? args : { all: true });
     const s = scoreRows(all, rows, { dir: args.dir || OUT });

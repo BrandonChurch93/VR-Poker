@@ -1,0 +1,269 @@
+"""Writes pipeline/blender/sal/RESULTS.md from the records of the last build, so every number in it was MEASURED.
+
+  python3 pipeline/blender/sal/results.py out/work/sal
+
+Reads (never writes): the records in out/work/sal, config/showcase.json, parts/PARTS.json, the head's two files.
+"""
+import hashlib
+import json
+import os
+import struct
+import subprocess
+import sys
+
+OUT = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+C = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))
+B = json.load(open(os.path.join(HERE, 'body.json')))
+A = json.load(open(os.path.join(HERE, 'actions.json')))
+
+
+def rec(tag):
+    p = os.path.join(OUT, f'record.{tag}.json')
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def glb(path):
+    if not os.path.exists(path):
+        return None
+    b = open(path, 'rb').read()
+    n = struct.unpack('<I', b[12:16])[0]
+    g = json.loads(b[20:20 + n])
+    tris = sum(g['accessors'][p['indices']]['count'] // 3 for m in g['meshes'] for p in m['primitives'])
+    return {'bytes': len(b), 'meshes': len(g['meshes']), 'draws': sum(len(m['primitives']) for m in g['meshes']), 'triangles': tris,
+            'images': len(g.get('images', [])), 'animations': len(g.get('animations', [])), 'sha': hashlib.sha256(b).hexdigest()[:16]}
+
+
+now = subprocess.run(['date', '+%b %-d, %Y, %-I:%M %p MT'], env={**os.environ, 'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+F, R, ST = rec('seated.film'), rec('seated.rough'), rec('standing.film')
+L = []
+w = L.append
+w("# Sal's body: what was measured")
+w('')
+w(f'Written by `results.py` from the records of the last build, {now}. Labels: MEASURED (the build ran it and read the')
+w('number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:')
+w('the sheets go to fresh reviewers.')
+w('')
+w('## 1. The body')
+w('')
+w('| Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |')
+w('| --- | --- | --- | --- | --- | --- | --- | --- |')
+for name, r in (('film', F), ('rough', R)):
+    if r:
+        g = glb(os.path.join(ROOT, r['export']['file'])) if r.get('export') else None
+        t = r['totals']
+        w(f"| {name} | {t['points']} | {t['triangles']} | {t['meshes']} | {t['materialSlots']} | {r['bones']['count']} | {g['bytes'] if g else 'not exported'} | {g['animations'] if g else ''} |")
+w('')
+w('All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).')
+w('')
+if F:
+    w('| Mesh | Slot | Points (film) | Triangles (film) |')
+    w('| --- | --- | --- | --- |')
+    for k, p in F['parts'].items():
+        w(f"| `{k}` | `{p['slot']}` | {p['points']} | {p['triangles']} |")
+    w('')
+w('## 2. Sizes, in metres')
+w('')
+share = C['seat']['heightsRelativeToVince']['Sal']
+w('| What | Number | Label and source |')
+w('| --- | --- | --- |')
+if ST:
+    z = ST['sizes']
+    w(f"| Standing height | {z['headTopZ']} | MEASURED on the build. Asked: config `seat.heightsRelativeToVince.Sal` {share} x 1.8 (`picture.ts` `NOT_IN_CONFIG.vinceStandingM`) = {round(share * 1.8, 3)} |")
+    w(f"| Eyes, standing | {z['eyeZ']} | MEASURED |")
+    w(f"| Across the jacket's sleeves | {z['acrossShouldersM']} | MEASURED |")
+    w(f"| Across the hands, arms hanging | {z['acrossHandsM']} | MEASURED |")
+    w(f"| Trunk depth, standing | {z['trunkDepthM']} | MEASURED |")
+    w(f"| Hand, wrist to the tip of the middle finger | {z['handLengthM (wrist to the tip of the middle finger)']} | MEASURED |")
+if F:
+    z = F['sizes']
+    w(f"| Eyes, seated | {z['eyeZ']} | MEASURED, with `hipAboveSeatM` {B['hipAboveSeatM']} (this file's own number; see section 4) |")
+    w(f"| Top of head, seated | {z['headTopZ']} | MEASURED |")
+    w(f"| Lowest point, seated (soles) | {z['bodyLowestZ']} | MEASURED: his soles hang this far above the floor on a seat {B['sources']['seatHeightM']} high (`layout.ts` `SEAT_HEIGHT_M`) |")
+    w(f"| Collar over the head's neck cut | {round(F['collar']['coversHeadCutByM'], 4)} | MEASURED on the head's file at build time |")
+w('')
+w('## 3. The outline against P1')
+w('')
+op = os.path.join(OUT, 'outline.json')
+if os.path.exists(op):
+    o = json.load(open(op))
+    w('`outline.py`: the width of the silhouette as a share of the height at each twentieth of the height, on a copy of P1')
+    w('and on the standing stills. All MEASURED. Twentieths 1 to 4 are the head (the head builder\'s).')
+    w('')
+    w('```')
+    for v in ('front', 'side'):
+        w(f"{v:5} P1    " + ' '.join(f'{x:.2f}' for x in o['P1.' + v]))
+        w(f"{v:5} build " + ' '.join(f'{x:.2f}' for x in o['built.' + v]))
+        g = o['gap.' + v]
+        w(f"      body's largest gap {g['bodyLargest']:+.3f} of the height at twentieth {g['bodyAtTwentieth']}; mean {g['bodyMeanAbs']:.3f}")
+    for e in ('back', 'front'):
+        w(f"side, {e} edge from the skull's upright line, P1    " + ' '.join(f'{x:+.2f}' for x in o['P1.side.' + e]))
+        w(f"side, {e} edge from the skull's upright line, build " + ' '.join(f'{x:+.2f}' for x in o['built.side.' + e]))
+        g = o['gap.side.' + e]
+        w(f"      twentieths 5 to 14: largest gap {g['largest']:+.3f} at twentieth {g['atTwentieth']}; mean {g['meanAbs5to14']:.3f}")
+    w('```')
+    w('')
+    w("The upright line is through the middle of the skull's top twentieth; it stands in for the ear's line.")
+    w("The side gap at twentieth 19 is P1's shoe and its shadow on the floor. The roundness of the back in the light is")
+    w('not in this measure: UNKNOWN by number.')
+w('')
+w('## 4. The seated eyes in the view room.v1')
+w('')
+ep = os.path.join(OUT, 'eyes_v1.json')
+if os.path.exists(ep):
+    e = json.load(open(ep))
+    v = e['V1 (read off the copy)']
+    w('Shares of the frame\'s height from the top. Camera: from config `seat.eyeHeightM` over `layout.ts` `SEATS.You.at`,')
+    w(f"straight ahead, {abs(e['camera']['pitchDeg'])} degrees down (`fit.ts` `FITTED.V1.pitch`), upright angle config `formats.seatFovDegrees`.")
+    w('')
+    w('| | Top of head | Eye line | Chin | Seated eyes (m) | Label |')
+    w('| --- | --- | --- | --- | --- | --- |')
+    for k, r in e['rows'].items():
+        w(f"| {k} | {r['top']:.3f} | {r['eyes']:.3f} | {r['chin']:.3f} | {r['eyeZ']} | MEASURED (worked out with the camera; the top checked on the render) |")
+    w(f"| the copy of V1 | {v['top']:.3f} | {v['eyes']:.3f} | {v['chin']:.3f} | | READ by eye off a grid of fiftieths, about 0.005 either way |")
+    w('')
+    w(f"V1's head is {e['V1 head, top to chin']:.3f} of the frame from top to chin; the build's is {list(e['rows'].values())[0]['head, top to chin']:.3f}. The head's size is the head builder's and the")
+    w(f"distance is the table's. `body.json` holds `hipAboveSeatM` {B['hipAboveSeatM']} (the lead's ruling B72; STATED). Nothing is scaled; see section 4b.")
+fp = os.path.join(OUT, 'frame_v1.json')
+if os.path.exists(fp):
+    fv = json.load(open(fp))
+    w('')
+    w('### 4b. How big he and the table stand in V1 and in the build (frame_v1.py)')
+    w('')
+    w("Asked by the lead to tell apart: the whole man small in the frame, only his head, or the camera (then the table is")
+    w("off too). Nothing is scaled. A width is a share of the frame's width, a height or a row a share of its height.")
+    w("V1 is READ by eye off a grid of hundredths over a copy, about 0.005 either way. The build is at `hipAboveSeatM` " + str(fv['hipAboveSeatM']) + '.')
+    w('')
+    w('| | What | V1 (READ) | Build | V1 over build | How the build\'s number was got |')
+    w('| --- | --- | --- | --- | --- | --- |')
+    for x in fv['rows']:
+        ratio = x['V1 over build'] if x['V1 over build'] is not None else (f"row: V1 lower by {x['V1 minus build']}" if x.get('V1 minus build') is not None else 'none')
+        note = f" ({x['note']})" if x.get('note') else ''
+        w(f"| {x['key']} | {x['what']}{note} | {x['V1']} | {x['build'] if x['build'] is not None else 'not measured'} | {ratio} | {x['how']} |")
+    w('')
+    w('What the table says, as numbers only: every thing that is in both stands larger in V1 than in the build, the table')
+    w('included. The man by 1.24 to 1.37, the table by 1.37 or more, his glass by 1.6 to 1.8, a card by 2.05.')
+w('')
+w('## 5. The actions')
+w('')
+if F and F.get('actions'):
+    a = F['actions']
+    f = a['inTheFile']
+    w(f"MEASURED on the exported film file, read back: {f['animations']} animations, {f['samplers']} samplers, {f['samplersNotStep']} not STEP,")
+    w(f"{f['keysOffTheStepGrid']} keys off the grid of 1/{a['stepHz (config clock.puppetStepHz)']} s (config `clock.puppetStepHz`), {f['channelsOnNeckOrHead']} channels on `neck` or `head`,")
+    w(f"longest {f['longestSeconds']} s, {f['keysWritten']} keys. Keys are written only where a pose changes.")
+    w('')
+    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) |')
+    w('| --- | --- | --- | --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} |")
+    w('')
+    built = {}
+    for p in a['performances']:
+        built[p['id']] = built.get(p['id'], 0) + 1
+    rows = [r for r in json.load(open(os.path.join(ROOT, 'parts', 'PARTS.json')))['rows']
+            if r['unit'] == 'sal' and r['id'].split('.')[1] in ('action', 'act', 'answer')]
+    need = C['acting']['actionVariantsMin']
+    w('### The full list (every Sal row of `parts/PARTS.json` that asks his body to do something)')
+    w('')
+    w(f"`parts/PARTS.json` was read, not written; every row there is still `stand-in` (the built files are not committed")
+    w(f"before the Look lock). Asked: at least {need} performances (config `acting.actionVariantsMin`) for the rows that say so.")
+    w('')
+    w('| Id | What | Performances built | State here |')
+    w('| --- | --- | --- | --- |')
+    nb = 0
+    for r in rows:
+        n = built.get(r['id'], 0)
+        asks = need if 'at least' in r['what'] else 1
+        state = 'BUILT' if n >= asks else (f'PART BUILT: {n} of {asks}' if n else 'NOT BUILT')
+        nb += n >= asks
+        w(f"| `{r['id']}` | {r['what']} | {n} | {state} |")
+    w('')
+    w(f"Count, MEASURED: {nb} of {len(rows)} rows built with the performances they ask; {len(rows) - nb} not.")
+    for n in A['notBuilt']:
+        w(f"- `{n['id']}`: {n['why']}")
+w('')
+w('## 6. The checks of kit/14-FACES.md, section 9, that are about the body')
+w('')
+if F and F.get('actions'):
+    a = F['actions']
+    lay = [v for k, v in a.items() if k.startswith('layers (')][0]
+    thr = [v for k, v in a.items() if k.startswith('through (')][0]
+    tab = [v for k, v in a.items() if k.startswith('table (')][0]
+    watched = a['layerPointsWatched']
+    w('| Check | Number | Label |')
+    w('| --- | --- | --- |')
+    few = a['frequentActionsWithTooFew']
+    w(f"| Every action of `acting.frequentActions` has at least `acting.actionVariantsMin` performances | {len(C['acting']['frequentActions']) - len(few)} of {len(C['acting']['frequentActions'])} | MEASURED |")
+    w(f"| Every action of section 4 exists for Sal | see the full list above: not all | MEASURED: DOES NOT PASS |")
+    w('| No hand passes through what it holds | | UNKNOWN: the held things are the table\'s and are not in this file; the hold nodes are |')
+    w(f"| Bodies step at `clock.puppetStepHz` | {a['inTheFile']['samplersNotStep']} samplers not STEP, {a['inTheFile']['keysOffTheStepGrid']} keys off the grid | MEASURED |")
+    w(f"| Where he looks is not baked in | {a['inTheFile']['channelsOnNeckOrHead']} channels on `neck` or `head` | MEASURED |")
+    w('| The same input gives the same file | see the two hashes below | MEASURED |')
+    w('')
+    w('### No clothing through the body, over every step of every action (job 2)')
+    w('')
+    w('Two measures, both MEASURED on the film level. Neither is zero, so this check DOES NOT PASS yet.')
+    w('')
+    w('Measure 1, the layer gap: at rest, each point of an inner layer is paired with the point of the outer layer straight')
+    w('out over it (within 3 cm, the outermost face). In every pose the gap of the pair is read; negative means the inner')
+    w('point has passed the outer one.')
+    w('')
+    w('Measure 2, through: in every pose, a watched inner point counts when no face of the outer layer lies over it any more')
+    w('(5 cm) and a face of the outer layer lies behind it (3 cm).')
+    w('')
+    w('| Pair | Points watched | Measure 1: worst gap (m), most points past 1 mm, where | Measure 2: deepest (m), most points, where, the point at rest |')
+    w('| --- | --- | --- | --- |')
+    for k in lay:
+        t = thr.get(k, [0, 0, '', None])
+        w(f"| {k} | {watched.get(k)} | {lay[k][0]:.4f}, {lay[k][1]}, {lay[k][2] or 'none'} | {t[0]:.4f}, {t[1]}, {t[2] or 'none'}, {t[3] or ''} |")
+    w('')
+    w('What these measures do not see: a hand entering the trunk, a sleeve against the trunk, a finger against a finger.')
+    w('There is no clay under the clothes (only the hands, the wrists and the neck are clay), so a body cannot show')
+    w('through the trunk\'s cloth. The worst places are the front of the shoulder, where the sleeve is set into the jacket')
+    w('and turns with the arm over the waistcoat and shirt, and the wrist inside the cuff when the hand bends far.')
+    w('')
+    w('### Against the table (a plain stand-in: a disc of the table\'s size with the rail; the real table is the table owner\'s)')
+    w('')
+    w('| Mesh | Deepest point inside (m) | Most points deeper than 2 mm | Where |')
+    w('| --- | --- | --- | --- |')
+    for k, v in tab.items():
+        w(f"| `{k}` | {v[0]:.4f} | {v[1]} | {v[2] or 'none'} |")
+    w('')
+    w(f"- The ashtray: its place is `PLACES.ashtray` in `layout.ts`; at his furthest reach the hold point of his right hand stops {a[[k for k in a if k.startswith('ashtrayGapM')][0]]} m short of it (MEASURED). He taps the ash towards it, not into it.")
+    w(f"- The wrist solve against Blender's own bone places: {a[[k for k in a if k.startswith('wristSolveErrorM')][0]]} m (MEASURED).")
+w('')
+w('## 7. The cost against budgets.rough')
+w('')
+bud = C['budgets']['rough']
+w(f"Config `budgets.rough`: {bud['triangles']} triangles, {bud['drawCalls']} draw calls, {bud['textureMb']} MB of textures (STATED starting numbers).")
+w('The kit asks two levels; both are measured. A draw call is counted as one mesh with one material slot.')
+w('')
+w('| File | Triangles | Draw calls | Textures | Share of the triangle budget | Share of the draw calls |')
+w('| --- | --- | --- | --- | --- | --- |')
+tot = {}
+for lev in ('film', 'rough'):
+    for what, path in (('body', os.path.join(OUT, f'sal-body.{lev}.glb')), ('head (the head builder\'s)', os.path.join(ROOT, 'out/work/look/ict_facekit', f'sal-head.{lev}.glb'))):
+        g = glb(path)
+        if g:
+            w(f"| {what}, {lev} | {g['triangles']} | {g['draws']} | {g['images']} images, 0 MB | {g['triangles'] / bud['triangles']:.3f} | {g['draws'] / bud['drawCalls']:.2f} |")
+            t = tot.setdefault(lev, [0, 0])
+            t[0] += g['triangles']
+            t[1] += g['draws']
+for lev, t in tot.items():
+    w(f"| Sal whole, {lev} | {t[0]} | {t[1]} | 0 MB | {t[0] / bud['triangles']:.3f} | {t[1] / bud['drawCalls']:.2f} |")
+w('')
+w('All MEASURED on the files. The files hold plain colours and no texture: the look\'s materials are put on by name in')
+w('the browser, and their texture memory is not in this count (UNKNOWN here). The budget is for the whole scene: the')
+w('other two men, the table and the room share it.')
+w('')
+hp = os.path.join(OUT, 'same.json')
+if os.path.exists(hp):
+    h = json.load(open(hp))
+    w('## 8. The same input gives the same file')
+    w('')
+    w(f"MEASURED: the film file built twice from the same text: sha256 `{h['first']}` and `{h['second']}`: {'the same' if h['first'] == h['second'] else 'NOT the same'}.")
+    w('')
+open(os.path.join(HERE, 'RESULTS.md'), 'w').write('\n'.join(L) + '\n')
+print('wrote RESULTS.md,', len(L), 'lines')

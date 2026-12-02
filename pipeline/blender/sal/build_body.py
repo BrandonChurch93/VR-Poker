@@ -275,6 +275,12 @@ def trunk_pt(a, z, off=0.0):
     rx, ryf, ryb, cy, e = TOR(z)
     cs, sn = sup(a, e)
     ry = ryf if sn < 0 else ryb
+    if off < -0.001:
+        # near a shoulder joint the layers under the jacket lie deeper: the sleeve is set in there and turns with the
+        # arm, and the waistcoat and shirt must stay under it in every pose
+        p0 = np.array([rx * cs, cy + ry * sn, z + DZ])
+        d = min(np.linalg.norm(p0 - S_L), np.linalg.norm(p0 - S_L * [-1, 1, 1]))
+        off -= TB['underSleeveDeeperM'] * smooth(1 - d / TB['underSleeveWithinM'])
     return np.array([(rx + off) * cs, cy + (ry + off) * sn, z + DZ])
 
 
@@ -301,8 +307,14 @@ def trunk_w(pt):
         x = smooth((z - (lo - b)) / (2 * b)) * (1 - smooth((z - (hi - b)) / (2 * b)))
         if x > 1e-4:
             w[name] = x
+    # the shoulder's share is worked out for the point straight outside on the jacket, so that every layer under it
+    # (waistcoat, shirt, tie) gets the same weights as the cloth over it and they move as one
+    rx, ryf, ryb, cy, e = TOR(z)
+    yy = pt[1] - cy
+    f = (abs(pt[0] / rx) ** e + abs(yy / (ryf if yy < 0 else ryb)) ** e) ** (1 / e)
+    q = np.array([pt[0] / f, cy + yy / f, pt[2]]) if f > 0.5 else np.asarray(pt)
     for side, sx in (('_L', 1), ('_R', -1)):
-        d = np.linalg.norm(np.asarray(pt) - S_L * [sx, 1, 1])
+        d = np.linalg.norm(q - S_L * [sx, 1, 1])
         s = 0.6 * smooth(1 - d / 0.15)
         if s > 1e-4:
             for k in w:
@@ -1025,7 +1037,6 @@ def cards_standin():
     bpy.context.view_layer.update()
     h = [o for o in bpy.data.objects if o.name == 'sal_hold_L'][0].matrix_world.translation
     S = B['stills']['cards']
-    print('CARDS at', [round(x, 3) for x in h])
     out = []
     m = make_material('standin_card', tuple(S['colour']))
     for i, deg in enumerate(S['fanDeg']):

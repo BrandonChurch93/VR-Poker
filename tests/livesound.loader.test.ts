@@ -1,10 +1,11 @@
 // The loader (kit/02-SUBJECT.md, Progressive loading): its order, the first-load budget, "is this
 // line loaded", and a file that is not there. The site and the decoder are made up
 // (src/sound/testing); no file of the repo is read and no clock is waited on.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createLoader, isFirstNightLine, loadRank, statsLine } from "../src/sound/loader";
-import { bookFromManifest, lineSecondsFrom, readManifest, urlOfFile, urlOfProbe } from "../src/sound/manifest";
+import { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, urlOfFile, urlOfProbe } from "../src/sound/manifest";
 import { FakeAudio, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, type SiteOptions } from "../src/sound/testing/night";
 
@@ -226,5 +227,40 @@ describe("a file that is not there", () => {
     expect(loader.isLineLoaded("A1.01")).toBe(false);
     expect(loader.fileState("cards.deal", 0)).toBe("loaded");
     expect(said.length).toBe(1);
+  });
+});
+
+describe("the list's timing of a voice line, handed through as the list carries it", () => {
+  const raw = () => JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { items: Record<string, { kind: string; timing?: { passed: boolean; state: string; by: string; sound: { from: number; to: number }; firstWordAfterSound: number; words: { w: string; start: number; end: number }[] } }> };
+  it("gives every line of the shipped list its timing, the same numbers as the list's", () => {
+    const list = raw();
+    const { manifest, problems } = readManifest(list);
+    const lines = Object.entries(list.items).filter(([, item]) => item.kind === "line");
+    expect(lines.length).toBeGreaterThan(0);
+    let withTiming = 0;
+    let words = 0;
+    for (const [id, item] of lines) {
+      const got = lineTimingFrom(manifest)(id);
+      if (!item.timing) {
+        expect(got).toBeUndefined();
+        continue;
+      }
+      withTiming++;
+      words += item.timing.words.length;
+      expect(got).toEqual({ passed: item.timing.passed, state: item.timing.state, by: item.timing.by, sound: item.timing.sound, firstWordAfterSound: item.timing.firstWordAfterSound, words: item.timing.words });
+    }
+    expect(problems.filter((p) => p.includes("timing") || p.includes("word"))).toEqual([]);
+    console.log(`The list's timing: ${lines.length} lines on the list, ${withTiming} with a timing, ${words} words, ${lines.filter(([, i]) => i.timing?.passed === false).length} not passed.`);
+  });
+  it("gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read", () => {
+    const item = (timing: unknown) => ({ kind: "line", pieces: [{ file: "voice/A1.01", seconds: 1 }], ...(timing === undefined ? {} : { timing }) });
+    const { manifest, problems } = readManifest({ version: 1, sets: { first: { dir: "opus", ext: "ogg", probe: "probe" } }, items: { "A1.01": item(undefined), "A1.02": item("soon"), "A1.03": item({ passed: true, words: [{ w: "Ante", start: 0.1, end: 0.3 }, { w: "up", start: 0.5 }] }), "cards.deal": { kind: "sound", pieces: [{ file: "sfx/cards.deal.1", seconds: 0.2 }], timing: { passed: true } } } });
+    expect(lineTimingFrom(manifest)("A1.01")).toBeUndefined();
+    expect(lineTimingFrom(manifest)("A1.02")).toBeUndefined();
+    expect(lineTimingFrom(manifest)("cards.deal")).toBeUndefined();
+    expect(lineTimingFrom(manifest)("Z9.99")).toBeUndefined();
+    expect(lineTimingFrom(manifest)("A1.03")).toEqual({ passed: true, state: "", by: "", sound: null, firstWordAfterSound: null, words: [{ w: "Ante", start: 0.1, end: 0.3 }] });
+    expect(problems).toContain("A1.02: a timing that cannot be read; the line has none");
+    expect(problems).toContain("A1.03: a word without its text or its times is left out");
   });
 });
