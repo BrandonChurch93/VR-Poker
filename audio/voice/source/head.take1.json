@@ -1198,5 +1198,16 @@
    "reason": "the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of",
    "moved": []
   }
+ ],
+ "rechecks": [
+  {
+   "when": "Dec 2, 2026, 2:59:30 AM MT",
+   "why": "Decision B30 (the lead, Dec 2, 2026, 2:50 AM MT): the check 'the timing data covers the words that are said' reads letters and digits only, as Decision B11 and kit/addenda/004, section 4, do for 'no word is clipped'; a punctuation mark timed past the end of the take is no failure",
+   "was": "not passed",
+   "now": "not passed",
+   "failed": [
+    "no bracketed direction is spoken aloud, as far as timing can tell"
+   ]
+  }
  ]
 }

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, B17, holdOf, notKept } from "../pipeline/sound/lib/plan.mjs";
+import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, B17, holdOf, notKept, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
 import { descriptionVerdict, descriptionNote, mayDescribe, ASKS } from "../pipeline/sound/lib/described.mjs";
 // @ts-expect-error a plain module with no types
@@ -336,5 +336,51 @@ describe("credits that went to takes not kept (kit/addenda/007, section 3.5)", (
     const nk = notKept(l, shipped);
     expect(nk.credits).toBe(165 + 66 + 44 + 40);
     expect(nk.rows.map((r: { file: string | null }) => r.file)).toEqual(["bed.neon.take1.wav", "cards.deal.take1.wav", "hand.take1.wav", null]);
+  });
+});
+
+describe("a take checked again after its remake was bought (Decision B30)", () => {
+  const line = (l: Ledger, id: string, first: string, remake: string): Ledger => {
+    l = add(l, id, "voice", 52, 23, `take 1 of 1; one line alone, of the piece hand (${id})`, `charged by the API's character-cost header; kept ${id}.take1.wav; ${first}`);
+    return add(l, id, "voice", 52, 23, `remake of take 1 of 1: failed check, the timing data covers the words that are said; one line alone, of the piece hand (${id})`, `charged by the API's character-cost header; kept ${id}.take1.remake.wav; ${remake}`);
+  };
+  const failed = "check not passed: the timing data covers the words that are said";
+  const again = `${failed}; checked again with no call (Dec 2, 2026, 3:20:00 AM MT: Decision B30): checks passed`;
+  it("a row whose take and remake both failed is failed; checked again and passing, it is bought", () => {
+    expect(unitState(line([], "A5.16", failed, failed), "A5.16", "voice", 1).state).toBe("failed");
+    expect(unitState(line([], "A5.16", again, again), "A5.16", "voice", 1).state).toBe("bought");
+    // The first take passes when it is checked again and the remake does not: the row is bought by its first take.
+    expect(unitState(line([], "A5.16", again, failed), "A5.16", "voice", 1).state).toBe("bought");
+  });
+  it("the cuts are made from the first take where it passes, from the remake where only the remake does", () => {
+    const stems = ["A5.16.take1", "A5.16.take1.remake"];
+    expect(keptTake(stems, line([], "A5.16", again, again))).toBe("A5.16.take1");
+    expect(keptTake(stems, line([], "A5.16", again, failed))).toBe("A5.16.take1");
+    expect(keptTake(stems, line([], "A5.16", failed, again))).toBe("A5.16.take1.remake");
+    expect(keptTake(stems, line([], "A5.16", failed, failed))).toBe("A5.16.take1.remake"); // as before: the last take
+    expect(keptTake(["bottle.take1"], start())).toBe("bottle.take1");
+    expect(keptTake([], start())).toBe(null);
+  });
+  it("where both pass, the remake is the take not kept, and the first take is kept", () => {
+    const l = line([], "A5.16", again, again);
+    const shipped = { soundFiles: new Set<string>(), voicePieces: new Set(["A5.16"]), voiceTakes: new Map([["A5.16", "A5.16.take1.wav"]]) };
+    const nk = notKept(l, shipped);
+    expect(nk.credits).toBe(23);
+    expect(nk.rows.map((r: { file: string | null }) => r.file)).toEqual(["A5.16.take1.remake.wav"]);
+    expect(nk.rows[0].why).toContain("the first take");
+    // Where the cut that ships is made from the remake, the first take is the one not kept (as before).
+    const nk2 = notKept(line([], "A5.16", failed, again), { ...shipped, voiceTakes: new Map([["A5.16", "A5.16.take1.remake.wav"]]) });
+    expect(nk2.rows.map((r: { file: string | null }) => r.file)).toEqual(["A5.16.take1.wav"]);
+  });
+});
+
+describe("the row a kept source file belongs to, from its name (`npm run sound -- check`)", () => {
+  it("knows a take, a remake, a piece bought one event a call and a scene's timing file", () => {
+    expect(keptFileId("bed.neon.take1.wav")).toBe("bed.neon");
+    expect(keptFileId("beer.cap.take2.remake.wav")).toBe("beer.cap");
+    expect(keptFileId("table.knock.piece4.wav")).toBe("table.knock");
+    expect(keptFileId("cards.deal.piece5.remake.wav")).toBe("cards.deal");
+    expect(keptFileId("A5.16.take1.remake.json")).toBe("A5.16");
+    expect(keptFileId("mustache.take1.wav")).toBe("mustache");
   });
 });

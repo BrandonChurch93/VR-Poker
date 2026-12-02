@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readLedger, writeLedger, num } from "./lib/ledger.mjs";
-import { DESCRIPTION_CHECK } from "./lib/described.mjs";
+import { DESCRIPTION_CHECK, DESCRIBED_MARK } from "./lib/described.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -69,7 +69,7 @@ if (file) {
   // The row's record.
   const rec = path.join(root, "audio/records", `${row.id}.md`);
   const head = `## \`${file}\` described blind by a tool`;
-  const lines = [`${head} (${entry.when})`, "", `- No call was made and no credits were spent. STATED by a tool (\`evaluate_audio\`), on a copy under \`out/work/\` whose name says nothing. It is a model's text, not a hearing. Asked: "${entry.question}"`, ...entry.heard.map((h, i) => `  - ${i + 1}: "${h.heard}"${heard.length > 1 || fails.length ? (h.fails ? " (FAILS)" : " (does not fail)") : ""}`), `- The row asks for: ${row.sounds_like}. It must not be: ${row.must_not ?? "(nothing named)"}.`, `- The buyer's reading of the texts side by side: ${failed ? `FAILED, two of three: ${entry.why}. The take's one remake is due (kit/addenda/006; M19)` : `not failed${entry.why ? `: ${entry.why}` : ""}`}`, `- Listening: UNKNOWN (nobody in the build can hear).`];
+  const lines = [`${head} (${entry.when})`, "", `- No call was made and no credits were spent. STATED by a tool (\`evaluate_audio\`), on a copy under \`out/work/\` whose name says nothing. It is a model's text, not a hearing. Asked: "${entry.question}"`, ...entry.heard.map((h, i) => `  - ${i + 1}: "${h.heard}"${heard.length > 1 || fails.length ? (h.fails ? " (FAILS)" : " (does not fail)") : ""}`), `- The row asks for: ${row.sounds_like}. It must not be: ${row.must_not ?? "(nothing named)"}.`, `- The buyer's reading of the texts side by side: ${failed ? `FAILED, two of three: ${entry.why}. ${/\.remake\.wav$/.test(entry.file ?? "") ? "This file was the one remake: the row ships nothing of this take and is with the manager; no further call is made for it (kit/12-SOUND.md, section 6; kit/addenda/008)" : "The take's one remake is due (kit/addenda/006; M19)"}` : `not failed${entry.why ? `: ${entry.why}` : ""}`}`, `- Listening: UNKNOWN (nobody in the build can hear).`];
   const old = fs.existsSync(rec) ? fs.readFileSync(rec, "utf8") : "";
   if (!old.includes(head)) {
     const mark = old.indexOf("<!-- shipped:");
@@ -79,12 +79,30 @@ if (file) {
   if (failed) {
     const rows = readLedger(ledgerFile);
     const i = rows.findIndex((r) => r.kind === "sound" && r.note.includes(`kept ${file}`));
-    if (i >= 0 && !rows[i].note.includes(DESCRIPTION_CHECK)) {
-      rows[i].note = `${rows[i].note}; described blind with no call (${entry.when}): check not passed: ${DESCRIPTION_CHECK} (two of three fail, ${entry.why.replace(/;/g, ",")})`;
+    if (i >= 0 && !rows[i].note.includes(DESCRIBED_MARK)) {
+      rows[i].note = `${rows[i].note}; ${DESCRIBED_MARK} (${entry.when}): check not passed: ${DESCRIPTION_CHECK} (two of three fail, ${entry.why.replace(/;/g, ",")})`;
       writeLedger(ledgerFile, rows);
     }
   }
   console.log(`${file}: ${entry.verdict}.`);
+}
+
+// Every take that failed two of three has that written in its own ledger row. MEASURED Dec 2, 2026: the remake of
+// beer.cap take 1 failed two of three and its row was not marked, because the row's note already held the words
+// "blind description" as the reason it was bought, and the test above looked for those words. A remake's row
+// is marked like any other (the lead's ruling B, Dec 2, 2026, 2:50 AM MT).
+{
+  const rows = readLedger(ledgerFile);
+  let wrote = 0;
+  for (const d of data) {
+    if (!d.verdict.startsWith("failed")) continue;
+    const i = rows.findIndex((r) => r.kind === "sound" && r.note.includes(`kept ${d.file}`));
+    if (i < 0 || rows[i].note.includes(DESCRIBED_MARK)) continue;
+    rows[i].note = `${rows[i].note}; ${DESCRIBED_MARK} (${d.when}): check not passed: ${DESCRIPTION_CHECK} (two of three fail, ${String(d.why).replace(/;/g, ",")})`;
+    wrote++;
+    console.log(`${d.file}: its ledger row is marked now: failed two of three blind descriptions.`);
+  }
+  if (wrote) writeLedger(ledgerFile, rows);
 }
 
 const failedOnes = data.filter((d) => d.verdict.startsWith("failed"));

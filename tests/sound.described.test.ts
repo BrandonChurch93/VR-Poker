@@ -34,3 +34,22 @@ describe("the blind description of a kept take", () => {
     expect(descriptionRemakeWords(sounds.find((s) => s.id === "fan.tick")!)).toBeNull();
   });
 });
+
+describe("a failed description stays the last word on a take (the lead's ruling B, Dec 2, 2026)", () => {
+  it("knows a ledger note that says two of three descriptions failed, also on a remake bought for a description", async () => {
+    // @ts-expect-error a plain module with no types
+    const { failedByDescription, DESCRIBED_MARK, DESCRIPTION_CHECK } = await import("../pipeline/sound/lib/described.mjs");
+    // @ts-expect-error a plain module with no types
+    const { checksSay } = await import("../pipeline/sound/lib/plan.mjs");
+    const remake = "remake of take 1 of 2: failed check, the blind description (two of three fail, descriptions 2 and 3 name a can); format pcm_48000; kept beer.cap.take1.remake.wav; checks passed";
+    // The remake's own reason holds the words "blind description": that alone marks nothing.
+    expect(remake.includes(DESCRIPTION_CHECK)).toBe(true);
+    expect(failedByDescription(remake)).toBe(false);
+    expect(checksSay(remake)).toBe("passed");
+    const marked = `${remake}; ${DESCRIBED_MARK} (Dec 2, 2026, 2:42 AM MT): check not passed: ${DESCRIPTION_CHECK} (two of three fail, description 1 names a can)`;
+    expect(failedByDescription(marked)).toBe(true);
+    expect(checksSay(marked)).toBe("not passed");
+    expect(failedByDescription("take 1 of 1; kept bed.neon.take1.wav; check not passed: not silent")).toBe(false);
+    expect(failedByDescription(undefined)).toBe(false);
+  });
+});

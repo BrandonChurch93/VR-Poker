@@ -317,6 +317,7 @@ export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
   const untimed = [];
   const backwards = [];
   const beyond = [];
+  const marksBeyond = [];
   const strays = ids((c) => c.strays > 0);
   for (const c of cuts) {
     let before = -Infinity;
@@ -330,10 +331,19 @@ export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
       timed++;
       if ((ch.s < before - 1e-6 || ch.e < ch.s - 1e-6) && !backwards.includes(c.id)) backwards.push(c.id);
       before = ch.s;
-      if ((ch.s < -tolerance || ch.e > total + tolerance) && !beyond.includes(c.id)) beyond.push(c.id);
+      // Decision B30 (the lead, Dec 2, 2026, 2:50 AM MT), as Decision B11 and kit/addenda/004, section 4, read
+      // "no word is clipped": a spoken character is a letter or a digit. The timing data hands the silence after a
+      // word to its punctuation mark, so a mark's time may run past the end of the take (MEASURED: the last full
+      // stop of A5.16 ends 0.080 s past the end of the audio). A mark outside the take is no failure; a letter or
+      // a digit outside it still is.
+      if (ch.s < -tolerance || ch.e > total + tolerance) {
+        if (silentMark.test(ch.c)) {
+          if (!marksBeyond.includes(c.id)) marksBeyond.push(c.id);
+        } else if (!beyond.includes(c.id)) beyond.push(c.id);
+      }
     }
   }
-  add("the timing data covers the words that are said", spoken > 0 && timed === spoken && backwards.length === 0 && beyond.length === 0 && strays.length === 0, `${timed} of ${spoken} spoken characters of the sent text carry a start and an end time (rows with one that has none: ${list(untimed)}); rows whose times run backwards: ${list(backwards)}; rows with a time outside the scene's ${f(total, 3)} s: ${list(beyond)}; rows where the timing data holds characters that were not sent: ${list(strays)}`);
+  add("the timing data covers the words that are said", spoken > 0 && timed === spoken && backwards.length === 0 && beyond.length === 0 && strays.length === 0, `${timed} of ${spoken} spoken characters of the sent text carry a start and an end time (rows with one that has none: ${list(untimed)}); rows whose times run backwards: ${list(backwards)}; rows with a letter or digit timed outside the scene's ${f(total, 3)} s: ${list(beyond)}; rows where only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): ${list(marksBeyond)}; rows where the timing data holds characters that were not sent: ${list(strays)}`);
 
   const wrongVoice = ids((c) => c.voicesNamed.length > 0 && !(c.voicesNamed.length === 1 && c.voicesNamed[0] === c.voice_id));
   add("each row is in its own speaker's voice", wrongVoice.length === 0, `the answer's segments name the voice that was asked for on ${cuts.length - wrongVoice.length} of ${cuts.length} rows (another voice named: ${list(wrongVoice)})${cuts.every((c) => c.voicesNamed.length === 0) ? "; the answer named no voice for any row, so this is by the request only" : ""}`);

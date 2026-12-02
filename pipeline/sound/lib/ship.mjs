@@ -186,7 +186,10 @@ export const shipSound = (row, ctx) => {
     // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
     // and so did its one remake. The source stays under audio/ for Brandon to hear at Review stop 2.
     if (ctx.state && ctx.state(row.id, take) === "failed") {
-      const why = `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
+      const described = ctx.byDescription ? ctx.byDescription(row.id, take) : [];
+      const why = described.length
+        ? `take ${take} and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: ${described.map((f) => `\`${f}\``).join(" and ")}): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it`
+        : `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
       notShipped.push({ row: row.id, take, why });
       lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
       continue;

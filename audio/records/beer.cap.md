@@ -111,15 +111,24 @@
   - 2: "A fart followed by a click." (FAILS)
   - 3: "Opening a bottle." (does not fail)
 - The row asks for: a crown cap pried off with a steel opener: a short hiss and the cap tinking down. It must not be: a can tab, a champagne cork.
-- The buyer's reading of the texts side by side: FAILED, two of three: description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again). The take's one remake is due (kit/addenda/006; M19)
+- The buyer's reading of the texts side by side: FAILED, two of three: description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again). This file was the one remake: the row ships nothing of this take and is with the manager; no further call is made for it (kit/12-SOUND.md, section 6; kit/addenda/008)
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## The lead's ruling B: take 1 is marked failed and the row ships nothing (Dec 2, 2026, 3:04 AM MT)
+
+- No call was made and no credits were spent.
+- What was wrong (MEASURED in `audio/LEDGER.csv`): the ledger row of `beer.cap.take1.remake.wav` (22 credits, Dec 2, 2026, 2:36 AM MT) still ended in "checks passed" after its three blind descriptions failed two of three at 2:42 AM MT. The remake's own reason holds the words "blind description", and the step that marks a failed description took those words for its mark and wrote nothing. So the plan counted take 1 bought and `beer.cap.1` shipped from the remake.
+- What changed: the mark is now the words "described blind with no call", the row carries "check not passed: blind description (two of three fail, ...)", and `node pipeline/sound/described.mjs` writes the mark of every failed entry of `audio/records/sounds-heard.json` on each run. A check made again at no cost (`recheck`) never lifts a description's verdict.
+- Where the row stands: take 1 and its one remake failed two of three blind descriptions; take 2 and its one remake failed "one sound, no hole". Nothing of the row ships (kit/12-SOUND.md, section 6; kit/addenda/008), `beer.cap.1` is gone from both sets, the row is named in the manifest's `notShipped`, and the game treats it as a stand-in. The row is with the manager. No further call is made for beer.cap. The four files stay under `audio/sfx/source/` for Brandon to hear at Review stop 2.
+- Credits of the row, all to takes not kept: 88 in 4 calls.
 - Listening: UNKNOWN (nobody in the build can hear).
 
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:43:17 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:01:10 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `beer.cap.1`: take 1, the whole take (2.000 s; its sound runs 0.03 to 1.51 s); turned down 1.7 dB (true peak 0.7 dB, over -1 dB); `public/audio/opus/sfx/beer.cap.1.ogg` (28657 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.cap.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- Take 1: NOTHING SHIPS: take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it
 - Take 2: NOTHING SHIPS: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

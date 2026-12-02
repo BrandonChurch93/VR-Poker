@@ -1159,21 +1159,6 @@
     }
    ]
   },
-  "beer.cap": {
-   "kind": "sound",
-   "pieces": [
-    {
-     "file": "sfx/beer.cap.1",
-     "seconds": 2,
-     "loop": null,
-     "peakDb": -2.7,
-     "index": 0,
-     "id": "beer.cap.1",
-     "take": 1,
-     "source": "audio/sfx/source/beer.cap.take1.remake.wav"
-    }
-   ]
-  },
   "beer.crate": {
    "kind": "sound",
    "pieces": [
@@ -2731,6 +2716,22 @@
     }
    ]
   },
+  "A5.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.16",
+     "seconds": 3.54,
+     "loop": null,
+     "lufs": -21.6,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "A5.16",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.16.wav"
+    }
+   ]
+  },
   "A5.20": {
    "kind": "line",
    "pieces": [
@@ -3023,6 +3024,11 @@
  "notShipped": [
   {
    "row": "beer.cap",
+   "take": 1,
+   "why": "take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it"
+  },
+  {
+   "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   },
@@ -3030,11 +3036,6 @@
    "row": "A5.07",
    "take": 1,
    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "A5.16",
-   "take": 1,
-   "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
    "row": "hand",
@@ -8985,57 +8986,6 @@
         "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
-       ]
-      }
-     }
-    }
-   },
-   {
-    "id": "beer.cap.1",
-    "row": "beer.cap",
-    "kind": "one",
-    "group": "drinks",
-    "take": 1,
-    "source": "audio/sfx/source/beer.cap.take1.remake.wav",
-    "machineChecks": "passed",
-    "gainDb": -1.7,
-    "sounding": {
-     "start": 0.03,
-     "end": 1.51
-    },
-    "seconds": 2,
-    "files": {
-     "opus": {
-      "file": "public/audio/opus/sfx/beer.cap.1.ogg",
-      "bytes": 28657,
-      "sha256": "fc043a231a0713fa",
-      "seconds": 2,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -2.7,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
-       ]
-      }
-     },
-     "mp3": {
-      "file": "public/audio/mp3/sfx/beer.cap.1.mp3",
-      "bytes": 49556,
-      "sha256": "20c7b8f5317c9562",
-      "seconds": 2,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -2.5,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -16796,6 +16746,55 @@
     }
    },
    {
+    "id": "A5.16",
+    "piece": "A5.16",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.16.wav",
+    "gainDb": 0,
+    "seconds": 3.54,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.16.ogg",
+      "bytes": 31256,
+      "sha256": "222bfdaa3c38ec5f",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.6,
+      "timing": "public/audio/opus/voice/A5.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.16.mp3",
+      "bytes": 28820,
+      "sha256": "c426886c88a4ca2f",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/mp3/voice/A5.16.json"
+     }
+    }
+   },
+   {
     "id": "A5.20",
     "piece": "A5.20",
     "speaker": "Sal",
@@ -17681,6 +17680,11 @@
   "notShipped": [
    {
     "row": "beer.cap",
+    "take": 1,
+    "why": "take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it"
+   },
+   {
+    "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
    },
@@ -17688,11 +17692,6 @@
     "row": "A5.07",
     "take": 1,
     "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "A5.16",
-    "take": 1,
-    "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
     "row": "hand",

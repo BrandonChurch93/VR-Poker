@@ -137,3 +137,34 @@ describe("where the cuts go (addendum 004)", () => {
     expect(lines.every((l) => l.pass)).toBe(false);
   });
 });
+
+describe("the timing data covers the words that are said: letters and digits only (Decision B30; addendum 004, section 4)", () => {
+  const name = "the timing data covers the words that are said";
+  // One line voiced alone: 3.6 s of audio, sound from 0.3 to 3.3 s, silence at both ends.
+  const total = 3.6;
+  const mono = signal(total, [[0.3, 3.3]]);
+  const rows = [line("A5.16", "Sal", "I call.")];
+  it("passes a made-up take whose last full stop ends 0.08 s past the end of the audio", () => {
+    // The letters end at 3.3 s; the timing data hands the silence after them to the full stop, which ends at 3.68 s.
+    const timed = [...spread("I call", 0.3, 3.3), { c: ".", s: 3.3, e: total + 0.08 }];
+    const lines: Line[] = checkCuts(plan(rows, [timed], mono), total, checks);
+    expect(passed(lines, name)).toBe(true);
+    expect(lines.find((l) => l.name === name)?.detail).toContain("only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): A5.16");
+    expect(lines.every((l) => l.pass)).toBe(true);
+  });
+  it("fails a made-up take whose last letter ends past the end of the audio", () => {
+    // The same take, but the last letter itself runs to 3.68 s: a word that the audio does not hold whole.
+    const timed = [...spread("I cal", 0.3, 3.0), { c: "l", s: 3.0, e: total + 0.08 }, { c: ".", s: total + 0.08, e: total + 0.1 }];
+    const lines: Line[] = checkCuts(plan(rows, [timed], mono), total, checks);
+    expect(passed(lines, name)).toBe(false);
+    expect(lines.find((l) => l.name === name)?.detail).toContain(`rows with a letter or digit timed outside the scene's ${total.toFixed(3)} s: A5.16`);
+  });
+  it("still fails a digit past the end, and still passes a mark that ends inside the tolerance", () => {
+    const digit = [...spread("Bet ", 0.3, 2.0), { c: "5", s: 2.0, e: total + 0.08 }];
+    expect(passed(checkCuts(plan([line("A6.22", "Sal", "Bet 5")], [digit], mono), total, checks), name)).toBe(false);
+    const inside = [...spread("I call", 0.3, 3.3), { c: ".", s: 3.3, e: total + 0.01 }];
+    const lines: Line[] = checkCuts(plan(rows, [inside], mono), total, checks);
+    expect(passed(lines, name)).toBe(true);
+    expect(lines.find((l) => l.name === name)?.detail).toContain("(Decision B30; kit/addenda/004, section 4): none");
+  });
+});

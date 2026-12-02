@@ -85,8 +85,9 @@ export const unitState = (ledger, id, kind, take, paidRetries = 1, label = "take
   let state;
   let why = "";
   if (remade) {
-    state = checksSay(remade.note) === "passed" ? "bought" : "failed";
-    if (state === "failed") why = "the take and its one remake both failed a machine check";
+    // Decision B30: a first take that passes when it is checked again is kept, whatever its remake says.
+    state = checksSay(remade.note) === "passed" || (first && checksSay(first.note) === "passed") ? "bought" : "failed";
+    if (state === "failed") why = "the take and its one remake both failed a check";
   } else if (first) {
     if (checksSay(first.note) === "passed") state = "bought";
     else if (badRemake > paidRetries) {
@@ -342,8 +343,30 @@ export const notKept = (ledger, shipped) => {
     let why = null;
     if (!file || BAD.test(r.note)) why = "the call was charged and kept no file";
     else if (r.kind === "sound" && !shipped.soundFiles.has(file)) why = "no file cut from it ships";
-    else if (r.kind === "voice" && !(shipped.voicePieces.has(r.row_id) && lastOfPiece.get(r.row_id) === r)) why = shipped.voicePieces.has(r.row_id) ? "a later take of the scene replaced it" : "no cut of it ships";
+    else if (r.kind === "voice" && !shipped.voicePieces.has(r.row_id)) why = "no cut of it ships";
+    else if (r.kind === "voice" && shipped.voiceTakes?.has(r.row_id)) {
+      // The cut that ships names the take it was made from (Decision B30: the first take where both pass).
+      if (shipped.voiceTakes.get(r.row_id) !== file) why = lastOfPiece.get(r.row_id) === r ? "the build's own check misread the last full stop's time (Decision B30): the first take passes too and is the one kept, so this remake is not kept" : "a later take of the scene replaced it";
+    } else if (r.kind === "voice" && lastOfPiece.get(r.row_id) !== r) why = "a later take of the scene replaced it";
     if (why) rows.push({ row_id: r.row_id, kind: r.kind, file, credits: charged, why });
   }
   return { credits: rows.reduce((t, r) => t + r.credits, 0), rows };
 };
+
+/**
+ * The kept take the cuts of a scene (or of a line voiced alone) are made from. `stems`: the kept takes that exist,
+ * the first take first ("<key>.take1", "<key>.take1.remake"). Decision B30 (the lead, Dec 2, 2026, 2:50 AM MT):
+ * where the take and its remake both pass, the first take is kept. So: the first of them whose ledger row's last
+ * word on the checks is a pass; where none passes, the last one (the remake, as before).
+ */
+export const keptTake = (stems, ledger) => {
+  if (!stems.length) return null;
+  const says = (stem) => {
+    const r = ledger.filter((x) => x.kind === "voice" && !BAD.test(x.note) && x.note.includes(`kept ${stem}.wav`)).pop();
+    return r ? checksSay(r.note) : "not passed";
+  };
+  return stems.find((x) => says(x) === "passed") ?? stems[stems.length - 1];
+};
+
+/** The row a kept source file belongs to, from its name: "<id>.take2.remake.wav", "<id>.piece3.wav", "<id>.take1.json". */
+export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.remake)?)?\.[a-z0-9]+$/i, "");

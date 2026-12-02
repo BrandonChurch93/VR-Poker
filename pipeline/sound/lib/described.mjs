@@ -51,3 +51,9 @@ export const DESCRIPTION_REMAKE_WORDS = {
 
 /** The words sent by a remake on a description: the row's prompt and the manager's sentence; null where no words were given (same words again). */
 export const descriptionRemakeWords = (row) => (DESCRIPTION_REMAKE_WORDS[row.id] ? `${row.prompt} ${DESCRIPTION_REMAKE_WORDS[row.id]}` : null);
+
+/** The words a ledger note gets when a take was described: by them a row is known to carry its description's verdict. */
+export const DESCRIBED_MARK = "described blind with no call";
+
+/** True when a ledger note says the take failed two of three blind descriptions (the words described.mjs writes). */
+export const failedByDescription = (note) => new RegExp(`${DESCRIBED_MARK} \\([^)]*\\): check not passed: (the )?${DESCRIPTION_CHECK}`).test(note ?? "");

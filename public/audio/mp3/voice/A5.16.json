@@ -1,0 +1,186 @@
+{
+ "id": "A5.16",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A5.16",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A5.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[dithering out loud] Gimme three — no, two... three.",
+ "scene": {
+  "file": "audio/voice/source/A5.16.take1.wav",
+  "start": 0.06,
+  "end": 3.6
+ },
+ "seconds": 3.54,
+ "words": {
+  "start": 0.26,
+  "end": 3.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.23,
+   "end": 0.26
+  },
+  {
+   "c": "G",
+   "start": 0.26,
+   "end": 0.3
+  },
+  {
+   "c": "i",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "c": "m",
+   "start": 0.32,
+   "end": 0.34
+  },
+  {
+   "c": "m",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": "e",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": " ",
+   "start": 0.5,
+   "end": 0.66
+  },
+  {
+   "c": "t",
+   "start": 0.66,
+   "end": 0.772
+  },
+  {
+   "c": "h",
+   "start": 0.772,
+   "end": 0.884
+  },
+  {
+   "c": "r",
+   "start": 0.884,
+   "end": 0.996
+  },
+  {
+   "c": "e",
+   "start": 0.996,
+   "end": 1.108
+  },
+  {
+   "c": "e",
+   "start": 1.108,
+   "end": 1.22
+  },
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.54
+  },
+  {
+   "c": "—",
+   "start": 1.54,
+   "end": 1.58
+  },
+  {
+   "c": " ",
+   "start": 1.58,
+   "end": 1.62
+  },
+  {
+   "c": "n",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "c": "o",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": ",",
+   "start": 1.78,
+   "end": 1.94
+  },
+  {
+   "c": " ",
+   "start": 1.94,
+   "end": 2.1
+  },
+  {
+   "c": "t",
+   "start": 2.1,
+   "end": 2.233
+  },
+  {
+   "c": "w",
+   "start": 2.233,
+   "end": 2.367
+  },
+  {
+   "c": "o",
+   "start": 2.367,
+   "end": 2.5
+  },
+  {
+   "c": ".",
+   "start": 2.5,
+   "end": 2.593
+  },
+  {
+   "c": ".",
+   "start": 2.593,
+   "end": 2.687
+  },
+  {
+   "c": ".",
+   "start": 2.687,
+   "end": 2.78
+  },
+  {
+   "c": " ",
+   "start": 2.78,
+   "end": 3.06
+  },
+  {
+   "c": "t",
+   "start": 3.06,
+   "end": 3.108
+  },
+  {
+   "c": "h",
+   "start": 3.108,
+   "end": 3.156
+  },
+  {
+   "c": "r",
+   "start": 3.156,
+   "end": 3.204
+  },
+  {
+   "c": "e",
+   "start": 3.204,
+   "end": 3.252
+  },
+  {
+   "c": "e",
+   "start": 3.252,
+   "end": 3.3
+  },
+  {
+   "c": ".",
+   "start": 3.3,
+   "end": 3.62
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
