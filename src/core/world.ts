@@ -73,7 +73,7 @@ export interface Inputs {
 
 /** Where inputs come from. One source is active at a time; the engine asks it once a tick. */
 export interface InputSource {
-  readonly name: "tracked" | "controllers" | "mouse" | "scripted" | "still";
+  readonly name: "tracked" | "controllers" | "mouse" | "keys" | "scripted" | "still";
   /** The inputs of that tick. Must depend only on the tick and on what the source was given before it. */
   at(tick: number, world: Readonly<World>): Inputs;
 }
