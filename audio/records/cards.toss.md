@@ -48,8 +48,8 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:07:16 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:13:55 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `cards.toss.1`: take 1, piece 1, its sounding part 0.110 to 4.590 s; cut 0.100 to 4.620 s (4.520 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -14.7 dB); `public/audio/opus/sfx/cards.toss.1.ogg` (59620 bytes, decodes to 4.52 s); `public/audio/mp3/sfx/cards.toss.1.mp3` (110036 bytes, decodes to 4.52 s)
+- `cards.toss.1`: take 1, piece 1, its sounding part 0.110 to 4.590 s; cut 0.100 to 4.620 s (4.520 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -14.7 dB); `public/audio/opus/sfx/cards.toss.1.ogg` (59620 bytes, decodes to 4.52 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.toss.1.mp3` (110036 bytes, decodes to 4.52 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

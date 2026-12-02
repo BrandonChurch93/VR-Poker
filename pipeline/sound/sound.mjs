@@ -875,12 +875,17 @@ const cmdShip = () => {
   const all = sounds();
   const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`))));
   const loopFaults = [];
+  const readFaults = [];
+  const readBackOf = (id, files) => {
+    for (const [name, x] of Object.entries(files ?? {})) if (!x.readBack?.pass) readFaults.push(`${x.file} (${id}, set ${name}): ${(x.readBack?.lines ?? ["no read-back"]).filter((l) => !l.startsWith("PASS")).join("; ")}`);
+  };
   for (const row of rowsToShip) {
     for (const old of m.sfx.filter((e) => e.row === row.id)) for (const set of ctx.sets) fs.rmSync(path.join(root, old.files?.[set.name]?.file ?? "none"), { force: true });
     const { entries, lines } = shipSound(row, ctx);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
     putShipped(path.join(P.records, `${row.id}.md`), row.id, [...head, ...lines, "- Listening: UNKNOWN (nobody in the build can hear)"]);
+    for (const e of entries) readBackOf(e.id, e.files);
     for (const e of entries) if (e.loop) for (const [name, s] of Object.entries(e.loop.sets)) if (!s.proven) loopFaults.push(`${e.id} in the set ${name}${e.loop.source.pass ? "" : " (the source fails the loop check too)"}`);
     console.log(`Shipped ${row.id}: ${entries.map((e) => `${e.id}${e.loop ? ` (loop: ${Object.entries(e.loop.sets).map(([n, s]) => `${n} ${s.wrapped ? "wrapped" : "as it is"} ${s.proven ? "PASS" : "FAIL"}`).join(", ")})` : ""}`).join(", ") || "nothing kept"}`);
   }
@@ -894,6 +899,7 @@ const cmdShip = () => {
     for (const id of wanted) {
       const e = shipVoice(id, ctx);
       if (e) m.voice = [...m.voice.filter((v) => v.id !== id), e];
+      if (e) readBackOf(e.id, e.files);
     }
     m.voice.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
     console.log(`Shipped ${wanted.length} voice cuts${onlyPiece ? ` of the scene ${onlyPiece}` : ""}.`);
@@ -902,6 +908,7 @@ const cmdShip = () => {
   // The decode test of kit/addenda/005: one short shipped file a set, a copy of the first kept piece of the price test's sound.
   const testOf = m.sfx.find((e) => e.row === E.priceTest.sound) ?? m.sfx.filter((e) => !e.loop).sort((a, b) => a.seconds - b.seconds)[0];
   if (testOf) m.decodeTest = shipDecodeTest(testOf, ctx);
+  if (m.decodeTest) readBackOf("decode-test", m.decodeTest);
   writeManifest(MANIFEST(), m);
 
   // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).
@@ -912,8 +919,12 @@ const cmdShip = () => {
   fs.writeFileSync(P.format, JSON.stringify(format, null, 1) + "\n");
   const mb = megabytes(m);
   console.log(`On disk: ${ctx.sets.map((s) => `public/audio/${s.name}/ ${f(mb[s.name].mb, 3)} MB`).join("; ")}; ${m.sfx.length} sound files and ${m.voice.length} voice files a set.`);
+  // Every file written by this run was read back from disk (it decodes, has its source's length, sounds where its source does).
+  const written = [...m.sfx.filter((e) => rowsToShip.some((r) => r.id === e.row)), ...m.voice].flatMap((e) => Object.values(e.files ?? {}));
+  console.log(`Read back from disk: ${written.filter((x) => x.readBack?.pass).length} of ${written.length} files written or kept by this run pass${readFaults.length ? "" : " (decodes, length, sounds where its source does)"}.`);
+  if (readFaults.length) console.log(`READ BACK NOT PASSED: ${readFaults.join(" || ")}`);
   if (loopFaults.length) console.log(`LOOP NOT PROVEN on the shipped file: ${loopFaults.join("; ")}`);
-  process.exit(loopFaults.length ? 3 : 0);
+  process.exit(readFaults.length ? 5 : loopFaults.length ? 3 : 0);
 };
 
 const commands = { account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };

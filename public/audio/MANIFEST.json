@@ -39,13 +39,31 @@
    "file": "public/audio/opus/decode-test.ogg",
    "bytes": 4214,
    "seconds": 0.19,
-   "copyOf": "public/audio/opus/sfx/fan.tick.1.ogg"
+   "copyOf": "public/audio/opus/sfx/fan.tick.1.ogg",
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the copy on disk is its source byte for byte",
+     "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+     "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+    ]
+   }
   },
   "mp3": {
    "file": "public/audio/mp3/decode-test.mp3",
    "bytes": 5780,
    "seconds": 0.19,
-   "copyOf": "public/audio/mp3/sfx/fan.tick.1.mp3"
+   "copyOf": "public/audio/mp3/sfx/fan.tick.1.mp3",
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the copy on disk is its source byte for byte",
+     "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+     "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+    ]
+   }
   }
  },
  "sfx": [
@@ -117,7 +135,15 @@
      "seconds": 30,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -26
+     "peakDb": -26,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 1440000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 30.000 s on disk against 30.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.room_tone.mp3",
@@ -126,7 +152,15 @@
      "seconds": 31,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -26.3
+     "peakDb": -26.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 1488000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.5 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -198,7 +232,15 @@
      "seconds": 20,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -25.3
+     "peakDb": -25.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 960000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 20.000 s on disk against 20.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.8 dB against -28.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.fan_motor.mp3",
@@ -207,7 +249,15 @@
      "seconds": 21,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -25.7
+     "peakDb": -25.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 1008000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 21.000 s on disk against 21.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.8 dB against -28.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -238,7 +288,15 @@
      "seconds": 0.19,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -10.8
+     "peakDb": -10.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/fan.tick.1.mp3",
@@ -247,7 +305,15 @@
      "seconds": 0.19,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -11
+     "peakDb": -11,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -278,7 +344,15 @@
      "seconds": 0.18,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.2
+     "peakDb": -8.2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.5 dB against -8.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/fan.tick.2.mp3",
@@ -287,7 +361,15 @@
      "seconds": 0.18,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.5
+     "peakDb": -8.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.6 dB against -8.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -318,7 +400,15 @@
      "seconds": 0.63,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -6
+     "peakDb": -6,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 30240 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/fan.tick.3.mp3",
@@ -327,7 +417,15 @@
      "seconds": 0.63,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -6.3
+     "peakDb": -6.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 30240 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -399,7 +497,15 @@
      "seconds": 15,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -28.7
+     "peakDb": -28.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 720000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 15.000 s on disk against 15.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.7 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.neon.mp3",
@@ -408,7 +514,15 @@
      "seconds": 16,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -29.5
+     "peakDb": -29.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 768000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.6 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -480,7 +594,15 @@
      "seconds": 30,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -23.8
+     "peakDb": -23.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 1440000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 30.000 s on disk against 30.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.2 dB against -24.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.street.mp3",
@@ -489,7 +611,15 @@
      "seconds": 31,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -24.3
+     "peakDb": -24.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 1488000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.5 dB against -24.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -561,7 +691,15 @@
      "seconds": 15,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -28
+     "peakDb": -28,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 720000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 15.000 s on disk against 15.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.1 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.radio_static.mp3",
@@ -570,7 +708,15 @@
      "seconds": 16,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -28
+     "peakDb": -28,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 768000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.2 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -596,7 +742,15 @@
      "seconds": 4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -13.7
+     "peakDb": -13.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.3 dB against -15.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.riffle.1.mp3",
@@ -605,7 +759,15 @@
      "seconds": 4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -13.2
+     "peakDb": -13.2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.0 dB against -15.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -631,7 +793,15 @@
      "seconds": 4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -9.5
+     "peakDb": -9.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.6 dB against -11.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.riffle.2.mp3",
@@ -640,7 +810,15 @@
      "seconds": 4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -9.8
+     "peakDb": -9.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.9 dB against -11.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -671,7 +849,15 @@
      "seconds": 5.13,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.3
+     "peakDb": -5.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 246240 samples at 48000 Hz",
+       "PASS: the shipped file's length: 5.130 s on disk against 5.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.deal.1.mp3",
@@ -680,7 +866,15 @@
      "seconds": 5.13,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.6
+     "peakDb": -5.6,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 246240 samples at 48000 Hz",
+       "PASS: the shipped file's length: 5.130 s on disk against 5.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.4 dB against -7.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -711,7 +905,15 @@
      "seconds": 4.52,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -15.1
+     "peakDb": -15.1,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 216960 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.520 s on disk against 4.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.2 dB against -15.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.toss.1.mp3",
@@ -720,7 +922,15 @@
      "seconds": 4.52,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -15.3
+     "peakDb": -15.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 216960 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.520 s on disk against 4.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.3 dB against -15.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -751,7 +961,15 @@
      "seconds": 4.4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -16.6
+     "peakDb": -16.6,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 211200 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.400 s on disk against 4.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -16.9 dB against -17.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 1.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.flip.1.mp3",
@@ -760,7 +978,15 @@
      "seconds": 4.4,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -17.3
+     "peakDb": -17.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 211200 samples at 48000 Hz",
+       "PASS: the shipped file's length: 4.400 s on disk against 4.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.4 dB against -17.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -791,7 +1017,15 @@
      "seconds": 0.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5
+     "peakDb": -5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.pickup.1.mp3",
@@ -800,7 +1034,15 @@
      "seconds": 0.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.1
+     "peakDb": -5.1,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -831,7 +1073,15 @@
      "seconds": 3.05,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -1.7
+     "peakDb": -1.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 146400 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.050 s on disk against 3.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.pickup.2.mp3",
@@ -840,7 +1090,15 @@
      "seconds": 3.05,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -1.7
+     "peakDb": -1.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 146400 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.050 s on disk against 3.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -871,7 +1129,15 @@
      "seconds": 0.05,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -40
+     "peakDb": -40,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 2400 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.050 s on disk against 0.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -44.1 dB against -44.0 dB in the source (allowed 3 dB under); read in 1 parts, the part that lost most is 1.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.slide.1.mp3",
@@ -880,7 +1146,15 @@
      "seconds": 0.05,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -39.8
+     "peakDb": -39.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 2400 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.050 s on disk against 0.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -43.7 dB against -44.0 dB in the source (allowed 3 dB under); read in 1 parts, the part that lost most is 1.6 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -911,7 +1185,15 @@
      "seconds": 0.2,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -2
+     "peakDb": -2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.7 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.slide.2.mp3",
@@ -920,7 +1202,15 @@
      "seconds": 0.2,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -2.3
+     "peakDb": -2.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.1 dB against -4.7 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -951,7 +1241,15 @@
      "seconds": 0.36,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -17.5
+     "peakDb": -17.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 17280 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.360 s on disk against 0.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.0 dB against -20.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.slide.3.mp3",
@@ -960,7 +1258,15 @@
      "seconds": 0.36,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -18.2
+     "peakDb": -18.2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 17280 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.360 s on disk against 0.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.2 dB against -20.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.8 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -991,7 +1297,15 @@
      "seconds": 0.19,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.3
+     "peakDb": -5.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.0 dB against -7.9 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.slide.4.mp3",
@@ -1000,7 +1314,15 @@
      "seconds": 0.19,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.4
+     "peakDb": -5.4,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.2 dB against -7.9 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1031,7 +1353,15 @@
      "seconds": 5.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -20.7
+     "peakDb": -20.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 277920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 5.790 s on disk against 5.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.7 dB against -22.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.push.1.mp3",
@@ -1040,7 +1370,15 @@
      "seconds": 5.79,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -20.8
+     "peakDb": -20.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 277920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 5.790 s on disk against 5.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -23.0 dB against -22.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1071,7 +1409,15 @@
      "seconds": 0.61,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.4
+     "peakDb": -5.4,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.drop.1.mp3",
@@ -1080,7 +1426,15 @@
      "seconds": 0.61,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -5.9
+     "peakDb": -5.9,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1111,7 +1465,15 @@
      "seconds": 1.14,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.5
+     "peakDb": -8.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 54720 samples at 48000 Hz",
+       "PASS: the shipped file's length: 1.140 s on disk against 1.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.6 dB against -8.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.drop.2.mp3",
@@ -1120,7 +1482,15 @@
      "seconds": 1.14,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.5
+     "peakDb": -8.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 54720 samples at 48000 Hz",
+       "PASS: the shipped file's length: 1.140 s on disk against 1.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1151,7 +1521,15 @@
      "seconds": 0.41,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -25.7
+     "peakDb": -25.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.9 dB against -25.9 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.drop.3.mp3",
@@ -1160,7 +1538,15 @@
      "seconds": 0.41,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -26
+     "peakDb": -26,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -25.9 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1191,7 +1577,15 @@
      "seconds": 0.82,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -1
+     "peakDb": -1,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.drop.4.mp3",
@@ -1200,7 +1594,15 @@
      "seconds": 0.82,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -1.1
+     "peakDb": -1.1,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+       "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   },
@@ -1226,7 +1628,15 @@
      "seconds": 3,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -10.5
+     "peakDb": -10.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.1 dB against -11.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 5.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/money.rake.1.mp3",
@@ -1235,7 +1645,15 @@
      "seconds": 3,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -10.9
+     "peakDb": -10.9,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.2 dB against -11.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+      ]
+     }
     }
    }
   }
@@ -1258,6 +1676,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -2.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 153840 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.205 s on disk against 3.205 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.11.json"
     },
     "mp3": {
@@ -1268,6 +1694,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 153840 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.205 s on disk against 3.205 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.11.json"
     }
    }
@@ -1289,6 +1723,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -4.4,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 106320 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.215 s on disk against 2.215 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.12.json"
     },
     "mp3": {
@@ -1299,6 +1741,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -4.7,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 106320 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.215 s on disk against 2.215 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.12.json"
     }
    }
@@ -1320,6 +1770,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -2.2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 104880 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.185 s on disk against 2.185 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.13.json"
     },
     "mp3": {
@@ -1330,6 +1788,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -2.6,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 104880 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.185 s on disk against 2.185 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.13.json"
     }
    }
@@ -1351,6 +1817,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -1.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 156960 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.270 s on disk against 3.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.14.json"
     },
     "mp3": {
@@ -1361,6 +1835,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 156960 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.270 s on disk against 3.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.14.json"
     }
    }
@@ -1382,6 +1864,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -2.2,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 166080 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.460 s on disk against 3.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.79.json"
     },
     "mp3": {
@@ -1392,6 +1882,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -1.3,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 166080 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.460 s on disk against 3.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.79.json"
     }
    }
@@ -1413,6 +1911,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -1.4,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 184608 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.846 s on disk against 3.846 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.80.json"
     },
     "mp3": {
@@ -1423,6 +1929,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -1.9,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 184608 samples at 48000 Hz",
+       "PASS: the shipped file's length: 3.846 s on disk against 3.846 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.80.json"
     }
    }
@@ -1444,6 +1958,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -5.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 109920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.290 s on disk against 2.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.81.json"
     },
     "mp3": {
@@ -1454,6 +1976,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -5.9,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 109920 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.290 s on disk against 2.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.81.json"
     }
    }
@@ -1475,6 +2005,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -4.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 58560 samples at 48000 Hz",
+       "PASS: the shipped file's length: 1.220 s on disk against 1.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.82.json"
     },
     "mp3": {
@@ -1485,6 +2023,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -4.5,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 58560 samples at 48000 Hz",
+       "PASS: the shipped file's length: 1.220 s on disk against 1.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.82.json"
     }
    }
@@ -1506,6 +2052,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -3.6,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 109440 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.280 s on disk against 2.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/opus/voice/D1.r03.json"
     },
     "mp3": {
@@ -1516,6 +2070,14 @@
      "channels": 1,
      "rate": 48000,
      "peakDb": -3.8,
+     "readBack": {
+      "pass": true,
+      "lines": [
+       "PASS: the shipped file decodes: 109440 samples at 48000 Hz",
+       "PASS: the shipped file's length: 2.280 s on disk against 2.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+       "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+      ]
+     },
      "timing": "public/audio/mp3/voice/D1.r03.json"
     }
    }

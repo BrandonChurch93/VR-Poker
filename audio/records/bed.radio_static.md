@@ -48,12 +48,12 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:06:22 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:13:52 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.radio_static`: take 1, a loop of 15.000 s; not turned down (true peak -27.7 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00008; the largest step between neighbours within 0.05 s of the join is 0.00612 (allowed 1 times that); PASS: the loop's two ends: the first second is -44.5 dB and the last -45.1 dB (0.60 dB apart; allowed 1 dB)
-  - Set `opus`: `public/audio/opus/sfx/bed.radio_static.ogg` (224049 bytes, decodes to 15 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS
+  - Set `opus`: `public/audio/opus/sfx/bed.radio_static.ogg` (224049 bytes, decodes to 15 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - as it is: PASS; decoded to 720000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00031; the largest step between neighbours within 0.05 s of the join is 0.00588 (allowed 1 times that); PASS: the loop's two ends: the first second is -44.4 dB and the last -45.1 dB (0.63 dB apart; allowed 1 dB)
-  - Set `mp3`: `public/audio/mp3/sfx/bed.radio_static.mp3` (385364 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS
+  - Set `mp3`: `public/audio/mp3/sfx/bed.radio_static.mp3` (385364 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 768000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00032; the largest step between neighbours within 0.05 s of the join is 0.00601 (allowed 1 times that); PASS: the loop's two ends: the first second is -44.7 dB and the last -45.3 dB (0.58 dB apart; allowed 1 dB)
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

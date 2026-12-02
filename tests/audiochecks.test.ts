@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper shared with the tools
-import { FULL_SCALE, checkBasics, checkLoop, checkOne, checkPerf, checkSound, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
+import { FULL_SCALE, READBACK, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checks = JSON.parse(readFileSync(join(root, "config", "showcase.json"), "utf8")).elevenlabs.checks;
@@ -111,5 +111,54 @@ describe("the checks a row asks for, by its kind", () => {
     const loop = checkSound(tone(15, 100), rate, { kind: "loop", seconds: 15, keep: 1, loop: true }, checks).map((l: Line) => l.name);
     expect(loop).toContain("the loop's join");
     expect(loop).toContain("the loop's two ends");
+  });
+});
+
+describe("a shipped file is read back from disk (the manager's mail of Dec 2, 2026, 1:08 AM MT)", () => {
+  const NAME = "the shipped file sounds where its source does";
+  const source = tone(1, 440, 0.5);
+  it("passes a file that holds what its source holds", () => {
+    const lines: Line[] = checkReadBack(source, rate, tone(1, 440, 0.49), rate, checks);
+    expect(lines.map((l) => l.name)).toEqual(["the shipped file decodes", "the shipped file's length", NAME]);
+    expect(lines.every((l) => l.pass)).toBe(true);
+  });
+  it("fails a file that does not decode, and says no more about it", () => {
+    const lines: Line[] = checkReadBack(source, rate, null, 0, checks);
+    expect(lines.length).toBe(1);
+    expect(passed(lines, "the shipped file decodes")).toBe(false);
+    expect(passed(checkReadBack(source, rate, new Float32Array(0), rate, checks), "the shipped file decodes")).toBe(false);
+  });
+  it("fails a file whose length is not its source's, and allows the format's padding", () => {
+    expect(passed(checkReadBack(source, rate, tone(1 + READBACK.lengthSeconds - 0.005, 440), rate, checks), "the shipped file's length")).toBe(true);
+    expect(passed(checkReadBack(source, rate, tone(0.9, 440), rate, checks), "the shipped file's length")).toBe(false);
+    expect(passed(checkReadBack(source, rate, tone(1.1, 440), rate, checks), "the shipped file's length")).toBe(false);
+  });
+  it("fails a silent file whose source is not silent (Fault F2: row files at -91.0 dB)", () => {
+    const quiet = tone(1, 440, Math.pow(10, -91 / 20));
+    expect(passed(checkReadBack(source, rate, quiet, rate, checks), NAME)).toBe(false);
+    expect(passed(checkReadBack(source, rate, silence(1), rate, checks), NAME)).toBe(false);
+  });
+  it("fails a file that falls silent part of the way through, though its loudest sample is whole (Fault F2: D1.80)", () => {
+    const half = tone(1, 440, 0.5);
+    half.fill(0, rate / 2);
+    const lines: Line[] = checkReadBack(source, rate, half, rate, checks);
+    expect(peak(half)).toBeCloseTo(peak(source), 3);
+    expect(passed(lines, NAME)).toBe(false);
+    expect(lines.find((l) => l.name === NAME)?.detail).toContain("0.50 to 0.60 s");
+  });
+  it("does not ask for sound where the source is silent", () => {
+    const hits = ticks(2, [0.2, 1.2]);
+    expect(passed(checkReadBack(hits, rate, ticks(2, [0.2, 1.2]), rate, checks), NAME)).toBe(true);
+    expect(passed(checkReadBack(silence(1), rate, silence(1), rate, checks), NAME)).toBe(true);
+    // One of the two hits lost: a fail.
+    expect(passed(checkReadBack(hits, rate, ticks(2, [0.2]), rate, checks), NAME)).toBe(false);
+  });
+  it("counts the level a take was turned down by, and reads a file at another rate", () => {
+    const down = tone(1, 440, 0.5 * Math.pow(10, -8 / 20));
+    expect(passed(checkReadBack(source, rate, down, rate, checks, -8), NAME)).toBe(true);
+    expect(passed(checkReadBack(source, rate, down, rate, checks, 0), NAME)).toBe(false);
+    const at44 = new Float32Array(44100);
+    for (let i = 0; i < at44.length; i++) at44[i] = 0.5 * Math.sin((2 * Math.PI * 440 * i) / 44100);
+    expect(checkReadBack(source, rate, at44, 44100, checks).every((l: Line) => l.pass)).toBe(true);
   });
 });

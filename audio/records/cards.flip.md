@@ -48,8 +48,8 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:07:34 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:13:56 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `cards.flip.1`: take 1, piece 1, its sounding part 0.070 to 4.430 s; cut 0.060 to 4.460 s (4.400 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -16.6 dB); `public/audio/opus/sfx/cards.flip.1.ogg` (65939 bytes, decodes to 4.4 s); `public/audio/mp3/sfx/cards.flip.1.mp3` (107156 bytes, decodes to 4.4 s)
+- `cards.flip.1`: take 1, piece 1, its sounding part 0.070 to 4.430 s; cut 0.060 to 4.460 s (4.400 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -16.6 dB); `public/audio/opus/sfx/cards.flip.1.ogg` (65939 bytes, decodes to 4.4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.flip.1.mp3` (107156 bytes, decodes to 4.4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

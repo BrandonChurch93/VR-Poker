@@ -27,12 +27,12 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:05:26 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:13:46 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.fan_motor`: take 1, a loop of 20.000 s; not turned down (true peak -25.5 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00006; the largest step between neighbours within 0.05 s of the join is 0.00356 (allowed 1 times that); PASS: the loop's two ends: the first second is -42.5 dB and the last -42.6 dB (0.15 dB apart; allowed 1 dB)
-  - Set `opus`: `public/audio/opus/sfx/bed.fan_motor.ogg` (294617 bytes, decodes to 20 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS
+  - Set `opus`: `public/audio/opus/sfx/bed.fan_motor.ogg` (294617 bytes, decodes to 20 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - as it is: PASS; decoded to 960000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00191; the largest step between neighbours within 0.05 s of the join is 0.00392 (allowed 1 times that); PASS: the loop's two ends: the first second is -42.5 dB and the last -42.9 dB (0.43 dB apart; allowed 1 dB)
-  - Set `mp3`: `public/audio/mp3/sfx/bed.fan_motor.mp3` (505172 bytes, decodes to 21 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 20.5 s. The loop check on the decoded shipped file: PASS
+  - Set `mp3`: `public/audio/mp3/sfx/bed.fan_motor.mp3` (505172 bytes, decodes to 21 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 20.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 1008000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00084; the largest step between neighbours within 0.05 s of the join is 0.00356 (allowed 1 times that); PASS: the loop's two ends: the first second is -42.7 dB and the last -42.9 dB (0.14 dB apart; allowed 1 dB)
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
