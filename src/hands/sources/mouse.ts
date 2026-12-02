@@ -12,13 +12,19 @@ import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { gripFor } from "../grips";
 import keys from "../mouse-keys.json";
-import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { handsTuning as T } from "../tuning";
 
 export const mouseKeys = keys;
+/**
+ * How far outside a card of the lying row a press still takes the row, metres. 1 cm: a little more than the
+ * 5.5 mm by which the point the hand closes on (the port's fan shape) lies in front of the cards' near edge,
+ * so a press on that point takes the row as it always did, and far less than the 3 cm at which it must not.
+ */
+export const ROW_RIM_M = 0.01;
 export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "watch" | "help" | "seat" | "leave";
 export type MouseEvent =
   /** The pointer, -1 to 1 across the picture and -1 (bottom) to 1 (top). */
@@ -143,6 +149,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const cards = port.playerCards(world);
     let best: { shape: ThingShape; t: number; off: number } | null = null;
     for (const shape of port.all(world)) {
+      // The row lying on the felt is taken by a press on any of its cards (each card's own rectangle and
+      // ROW_RIM_M around it), not by a press near the one point the hand closes on: the row is 36 cm wide.
+      // A port that does not say how long its cards are (the stand-in table of src/hands/fake-table.ts, whose
+      // cards lie under one point) keeps the circle about the fan's point below.
+      const lyingRow = shape.kind === "fan" && shape.where === "table" ? cards.flatMap((k) => (k.inFan && k.heldBy === null ? [port.shape(world, k.id)] : [])).filter((x): x is ThingShape => x !== null && x.halfLength !== undefined) : [];
+      if (lyingRow.length > 0) {
+        for (const lying of lyingRow) {
+          const normal = rot(lying.q, [0, 1, 0]);
+          const fall = dot(d, normal);
+          if (Math.abs(fall) < 1e-6) continue;
+          const t = dot(sub(lying.p, headAt), normal) / fall;
+          if (t <= 0) continue;
+          const on = rot(qConj(lying.q), sub(add(headAt, scale(d, t)), lying.p));
+          if (Math.abs(on[0]) > lying.radius + ROW_RIM_M || Math.abs(on[2]) > lying.halfLength! + ROW_RIM_M) continue;
+          const off = Math.hypot(on[0], on[2]);
+          if (!best || off < best.off - 1e-9) best = { shape, t, off };
+        }
+        continue;
+      }
       const card = cards.find((k) => k.id === shape.id);
       const held = world.hands.left.holds === shape.id ? "left" : world.hands.right.holds === shape.id ? "right" : null;
       if (held !== null) continue;
