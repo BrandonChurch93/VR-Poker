@@ -10,7 +10,7 @@ import { cardOf, nameOf } from "../src/game/cards";
 import { LINES } from "../src/talk/data";
 import { captionParts } from "../src/talk/captions";
 import { PRESS_HELP, PRESS_HOLD_LEAVE, PRESS_HOLD_SEAT, faceBox, playerCardsBox, system } from "../src/ui/system";
-import { seatView, stillGood } from "../src/ui/placer";
+import { boxOfPlacement, overlaps, rectOfBox, seatView, stillGood } from "../src/ui/placer";
 import { captionSize } from "../src/ui/cards";
 
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
@@ -195,6 +195,29 @@ describe("the ui system", () => {
     expect(second.sinceTick).toBe(3);
     expect(second.atEdge).toBe(true);
     expect(second.p).not.toEqual(first.p);
+  });
+
+  it("hangs two men's captions clear of each other when they speak at once, and the first keeps its place", () => {
+    const longest = (man: string) => LINES.filter((row) => row.kind === "line" && row.speaker === man).sort((x, y) => y.spoken.length - x.spoken.length || (x.id < y.id ? -1 : 1))[0];
+    const pairs: [SpokenLine["speaker"], SpokenLine["speaker"]][] = [["Vince", "Donnie"], ["Sal", "Vince"], ["Donnie", "Sal"]];
+    for (const [first, second] of pairs) {
+      const world = fresh();
+      world.things.list = [0, 1, 2, 3, 4].map((n) => card(n));
+      world.talk.speaking = [says(longest(first).id, first, 0, 2000)];
+      step(world, 1);
+      const alone = world.ui.captions[0].place!;
+      expect(alone).not.toBeNull();
+      world.talk.speaking = [says(longest(first).id, first, 0, 2000), says(longest(second).id, second, 2, 2000)];
+      step(world, 2);
+      expect(world.ui.captions.length).toBe(2);
+      const [a, b] = world.ui.captions.map((caption) => caption.place!);
+      expect(a).toEqual(alone);
+      expect(b).not.toBeNull();
+      const view = seatView(stillInputs(2, config).head.p, stillInputs(2, config).head.q, config);
+      const ra = rectOfBox(view, boxOfPlacement(a))!;
+      const rb = rectOfBox(view, boxOfPlacement(b))!;
+      expect(overlaps(ra, rb)).toBe(false);
+    }
   });
 
   it("shows no caption for a sound or a cue, or once a line is cut off", () => {

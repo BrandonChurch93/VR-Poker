@@ -34,6 +34,8 @@ export interface PlacerInput {
   faces: Box[];
   /** The player's cards, or null when he has none. */
   cards: Box | null;
+  /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
+  taken?: Box[];
   /** The caption card's size in capital-letter heights (WordCard.widthCaps, heightCaps). */
   widthCaps: number;
   heightCaps: number;
@@ -150,13 +152,24 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 };
 
 /** Is a caption already hanging at `placed` still good for this view: inside it, off the faces and the cards? */
-export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
-  const { view } = input;
+const cornersOfPlacement = (placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): Vec3[] => {
   const right = turn([1, 0, 0], placed.q);
   const up = turn([0, 1, 0], placed.q);
   const hw = mul(right, placed.widthM / 2);
   const hh = mul(up, placed.heightM / 2);
-  const pts = [add(add(placed.p, hw), hh), add(sub(placed.p, hw), hh), sub(add(placed.p, hw), hh), sub(sub(placed.p, hw), hh)];
+  return [add(add(placed.p, hw), hh), add(sub(placed.p, hw), hh), sub(add(placed.p, hw), hh), sub(sub(placed.p, hw), hh)];
+};
+
+/** The box around a hanging caption, for the next caption to keep off (PlacerInput.taken). */
+export const boxOfPlacement = (placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): Box => {
+  const pts = cornersOfPlacement(placed);
+  const of = (pick: (...n: number[]) => number): Vec3 => [pick(...pts.map((p) => p[0])), pick(...pts.map((p) => p[1])), pick(...pts.map((p) => p[2]))];
+  return { min: of(Math.min), max: of(Math.max) };
+};
+
+export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
+  const { view } = input;
+  const pts = cornersOfPlacement(placed);
   if (pts.some((p) => seen(view, p)[2] <= NEAR)) return false;
   const rect = rectOfPoints(view, pts);
   return rect !== null && clearOf(input, rect);
@@ -165,7 +178,7 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
 const clearOf = (input: PlacerInput, rect: Rect): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
   if (!inside(rect, viewRect(input.view), margin)) return false;
-  for (const face of input.faces) {
+  for (const face of input.taken ? [...input.faces, ...input.taken] : input.faces) {
     const r = rectOfBox(input.view, face);
     if (r && overlaps(rect, r, margin)) return false;
   }
