@@ -15,7 +15,8 @@ import { VINCE } from "../../vince/character";
 import { SAL } from "../character";
 import { actionOf } from "./actions";
 import type { Character } from "./character";
-import { keysOf, MEN, poseOf, type ManPose } from "./pose";
+import { frameOf, keysOf, MEN, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "./pose";
+import { tidy3 } from "./vec";
 
 export const CHARACTERS: Readonly<Record<ManName, Character>> = { Sal: SAL, Vince: VINCE, Donnie: DONNIE };
 export { MEN };
@@ -36,6 +37,19 @@ export const headBox = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = 
   const p = manPose(world, man, c);
   const r = p.headRadius * 1.2;
   return { min: [p.head[0] - r, p.head[1] - r, p.head[2] - r], max: [p.head[0] + r, p.head[1] + r, p.head[2] + r] };
+};
+
+/**
+ * Each man's mouth as he sits at rest, by the source names of the sound (CONTRACT.md, E: "Sal.mouth"): for a
+ * helper that wants one place a man before the night starts. His mouth as it moves is mouthPoint, or world.men.<name>.mouth.
+ */
+export const mouthsAtRest = (c: ShowcaseConfig = config): Record<string, Vec3> => {
+  const out: Record<string, Vec3> = {};
+  for (const man of MEN) {
+    const ch = CHARACTERS[man];
+    out[`${man}.mouth`] = tidy3(pointOf("mouth", ch, frameOf(man, c), sizesOf(ch, c), trunkAtRest(ch, c)));
+  }
+  return out;
 };
 
 export interface HandPoints {

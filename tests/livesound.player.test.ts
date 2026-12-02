@@ -3,7 +3,7 @@
 // them says how anything sounds.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import type { FrameInfo, World } from "../src/core/world";
+import { addSound, type FrameInfo, type World } from "../src/core/world";
 import { busOf, createSound } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
 import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
@@ -324,6 +324,31 @@ describe("the radio and the one short room", () => {
     expect(chain(hiss).filter((n) => n instanceof FakeFilter).length).toBe(2);
     expect((chain(hiss)[0] as FakeGain).gain.value).toBeCloseTo(db(-TUNING.staticUnderMusicDb), 12);
     expect((gain as FakeGain).gain.value).toBe(1);
+  });
+  it("plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it", async () => {
+    const tape = config.music.tape;
+    const { audio, sound, night } = await page({ music: [tape.id] });
+    const at: [number, number, number] = [0.4, 0.8, -0.2];
+    const world = night(60, {
+      afterTick(w, tick) {
+        if (tick === 50) addSound(w, { id: tape.id, kind: "music", key: "tape", source: "thing:boombox", at });
+      },
+    });
+    // The tape is fetched when it is first played, and starts where it is by then.
+    expect(startsOf(audio, tape.seconds).length).toBe(0);
+    await sound.parts().loader?.idle();
+    audio.advance(1 / hz);
+    sound.system.draw?.(world, live);
+    const [music] = startsOf(audio, tape.seconds);
+    expect(music.started?.offset).toBeCloseTo(9 / hz, 9);
+    const [gain, highpass, lowpass, panner, bus] = chain(music);
+    expect((gain as FakeGain).channelCount).toBe(1);
+    expect([(highpass as FakeFilter).frequency.value, (lowpass as FakeFilter).frequency.value]).toEqual(TUNING.tapeBandHz);
+    expect(TUNING.tapeBandHz[0]).toBeLessThan(TUNING.radioBandHz[0]);
+    expect(TUNING.tapeBandHz[1]).toBeGreaterThan(TUNING.radioBandHz[1]);
+    expect((panner as FakePanner).at).toEqual(at);
+    expect(bus).toBe(sound.parts().player?.buses.radio);
+    expect((gain as FakeGain).gain.value).toBeCloseTo(db(TUNING.tapeAboveRadioDb), 12);
   });
   it("sends the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry", async () => {
     const { audio, sound } = await page();

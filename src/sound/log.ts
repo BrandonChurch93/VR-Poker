@@ -21,6 +21,10 @@ export interface LogIndex {
   open: Map<string, { id: string; tick: number; gain: number; loop: boolean; kind: SoundEvent["kind"] }>;
   /** The tick each key was last stopped on. */
   stoppedAt: Map<string, number>;
+  /** The tick each id was last started on. */
+  playedAt: Map<string, number>;
+  /** The tick a piece of music was last stopped on; -1 when none was. */
+  musicStoppedAt: number;
 }
 const indexes = new WeakMap<SoundEvent[], LogIndex>();
 
@@ -29,12 +33,13 @@ export const indexOf = (world: Readonly<World>): LogIndex => {
   const events = world.sound.events;
   let ix = indexes.get(events);
   if (!ix || ix.upTo > events.length) {
-    ix = { upTo: 0, lastPiece: new Map(), open: new Map(), stoppedAt: new Map() };
+    ix = { upTo: 0, lastPiece: new Map(), open: new Map(), stoppedAt: new Map(), playedAt: new Map(), musicStoppedAt: -1 };
     indexes.set(events, ix);
   }
   for (; ix.upTo < events.length; ix.upTo++) {
     const e = events[ix.upTo];
     if (e.action === "play") {
+      ix.playedAt.set(e.id, e.tick);
       if (e.kind === "sound") ix.lastPiece.set(e.id, e.take);
       // A line ends by itself and is stopped only by the talk (src/sound/system.ts): it is never "open" here.
       if (e.key !== null && e.kind !== "line") ix.open.set(e.key, { id: e.id, tick: e.tick, gain: e.gain, loop: e.loop, kind: e.kind });
@@ -42,6 +47,7 @@ export const indexOf = (world: Readonly<World>): LogIndex => {
       if (e.action === "stop") {
         ix.open.delete(e.key);
         ix.stoppedAt.set(e.key, e.tick);
+        if (e.kind === "music") ix.musicStoppedAt = e.tick;
       } else {
         const o = ix.open.get(e.key);
         if (o) o.gain = e.gain;

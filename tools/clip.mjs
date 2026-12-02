@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
 //                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions] [--sounds DIR] [--chunk N]
-//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]
+//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
 // A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
@@ -14,8 +14,11 @@
 //   - H.264 in MP4 with AAC sound, 4:2:0, the index at the front: playable on a phone;
 //   - free disk is checked against work.freeDiskGb before each chunk, and a chunk's frames are deleted once
 //     the chunk is encoded and its frame count checked;
-//   - it works in chunks and can be stopped and run again: a finished chunk is never drawn twice, as long as
-//     the take, the view, the tier, the size, the stretch and the code are the same (else it starts over);
+//   - it draws from its own built copy of the site, made when the clip begins (tools/lib/frozen.mjs): a
+//     change in the working tree while it draws neither stops it nor reaches a frame;
+//   - it works in chunks and can be stopped and run again: a finished chunk is never drawn twice. The same
+//     asking carries on from the site and the take the clip began with; --fresh starts over. Once a clip is
+//     done, the same asking makes it again only if the site now builds to something else;
 //   - when the second frame's time says the whole clip will outrun one step (work.stepMinutes) it carries on detached,
 //     with a log, and says so; --attached keeps it here, --detached sends it off at once;
 //   - no more clips are drawn at once on one machine than work.renderProcessesPerMachine;
@@ -24,15 +27,14 @@
 // (--dir DIR puts both somewhere else).
 // Only `keep` writes to a tracked folder.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { git } from "./lib/paths.mjs";
 import { mixTake } from "./mix.mjs";
 import { RATE, wavBytes } from "./lib/mixer.mjs";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -105,16 +107,16 @@ const status = (name) => {
     console.log(log ? `Clip ${name}: sent off, the page is not ready yet and no frame is drawn. Log: ${shown(join(dir, "clip.log"))}` : `Clip ${name}: nothing has been started under ${shown(dir)}.`);
     return log ? 0 : 1;
   }
-  const done = s.done.length, all = s.plan.chunks.length;
+  const done = s.done.length, all = s.plan ? s.plan.chunks.length : null;
   const frames = s.done.reduce((a, d) => a + d.frames, 0) + (s.now && !s.finished ? s.now.frames : 0);
-  const state = s.finished ? `finished at ${s.finished}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
-  console.log(`Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
+  const state = s.finished ? `finished at ${s.finished}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}. The same command carries on` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
+  console.log(all === null ? `Clip ${name}: the site is built, no frame is drawn yet; ${state}.` : `Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
   if (s.log) console.log(`Log: ${s.log}`);
   return 0;
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached", "fresh"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
@@ -135,7 +137,8 @@ const run = async (argv) => {
   const sounds = o.sounds ? resolve(o.sounds) : null;
   if (sounds && !existsSync(sounds)) throw new UsageError(`--sounds ${o.sounds} is not a folder that exists.`);
   if (o.take && !existsSync(o.take)) throw new Error(`Take not found: ${o.take}`);
-  const { formatOf, openPage, pngOf, now, seconds } = await import("./lib/page.mjs");
+  const { formatOf, pngOf, now, seconds } = await import("./lib/page.mjs");
+  const { buildSite, openSite, siteHash } = await import("./lib/frozen.mjs");
   let format;
   try {
     format = formatOf(o.format ?? "preview", cfg);
@@ -157,68 +160,81 @@ const run = async (argv) => {
     console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}${o.dir ? ` --dir ${o.dir}` : ""}`);
     return 0;
   };
-  // --detached with a name sends it off before a page is opened.
-  if (o.detached && o.name) return sendOff(safeName(o.name), join(clipsDir(), safeName(o.name)), "--detached was given");
-
+  // The name comes from what was asked, so the working folder is known before anything is built or drawn.
   const takeText = o.take ? readFileSync(resolve(o.take), "utf8") : null;
+  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
+  const dir = join(clipsDir(), name);
+  const out = join(clipsDir(), `${name}.mp4`);
+  const site = join(dir, "site");
+  if (o.detached) return sendOff(name, dir, "--detached was given");
+
   const started = now();
-  const opened = await openPage({ width: format.width, height: format.height, tier, seed, query: { preset } });
-  const { page, consoleLines } = opened;
-  let closed = false;
-  const close = async () => {
-    if (!closed) await opened.close();
-    closed = true;
-  };
-  let dir = null;
-  let state = null;
+  const base = await recordOf(import.meta.url, {}, { browser: true });
+  const code = { ...base.code, "tools/lib/frozen.mjs": sha256Of(at("tools", "lib", "frozen.mjs")) };
+  const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
+  // What was asked. A clip that was stopped carries on only for the same asking, from the site and the take
+  // it began with; what the pictures are made of is the built site, kept by its hash.
+  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, from, seconds: secondsAsked, chunk, code, browser: base.browser });
+  let state = readState(dir);
   const save = () => writeJson(join(dir, "clip.state.json"), state);
+  if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
+  // No more clips at once on one machine than work.renderProcessesPerMachine.
+  const others = busyClips(clipsDir(), name);
+  if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
+  const resumed = !!state && !o.fresh && !state.finished && state.request === request && !!state.plan && existsSync(join(dir, "take.json")) && existsSync(site) && siteHash(site).sha256 === state.site?.sha256;
+  if (!resumed) {
+    mkdirSync(dir, { recursive: true });
+    const fresh = join(dir, "site.new");
+    const built = await buildSite(fresh);
+    if (state && !o.fresh && state.finished && state.request === request && state.site?.sha256 === built.sha256 && existsSync(out) && sha256Of(out) === state.outputSha256) {
+      rmSync(fresh, { recursive: true, force: true });
+      console.log(`Clip: ${shown(out)} is already made from the same asking and the same built site (${state.plan.frames} frames).`);
+      return 0;
+    }
+    // Start over: everything of an older run goes, but for the log a detached run is writing.
+    for (const f of readdirSync(dir)) if (f !== "clip.log" && f !== "site.new") rmSync(join(dir, f), { recursive: true, force: true });
+    rmSync(out, { force: true });
+    rmSync(`${out}.record.json`, { force: true });
+    renameSync(fresh, site);
+    state = { name, request, site: { ...built, commit: base.commit, built: base.made }, plan: null, done: [], now: null, started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
+  } else console.log(`Clip ${name}: carrying on, ${state.done.length} of ${state.plan.chunks.length} chunks are done; the site is the one built at commit ${state.site.commit} when the clip began.`);
+  Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
+  save();
+
+  let opened = null;
+  let consoleLines = [];
+  const close = async () => {
+    const o2 = opened;
+    opened = null;
+    if (o2) await o2.close();
+  };
   try {
+    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset } });
+    const { page } = opened;
+    consoleLines = opened.consoleLines;
     const info = await page.evaluate(() => window.vrPoker.info());
-    const made = await page.evaluate(async ({ takeText, preset, seed }) => {
-      const text = takeText ?? (await window.vrPoker.makeTake({ preset, seed })).text;
+    // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
+    const kept = resumed ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
+    const made = await page.evaluate(async ({ kept, preset, seed }) => {
+      const text = kept ?? (await window.vrPoker.makeTake({ preset, seed })).text;
       const loaded = await window.vrPoker.loadTake(text);
       return { text, frames: loaded.frames };
-    }, { takeText, preset, seed });
+    }, { kept, preset, seed });
     const take = JSON.parse(made.text);
     const takeSha256 = sha256(made.text);
     const fps = take.clock.captureFps;
     const plan = planOf({ ticks: take.ticks, tickHz: take.clock.tickHz, fps, from, seconds: secondsAsked, chunk, width: format.width, height: format.height });
     if (plan.from + plan.frames > made.frames) throw new Error(`The page has ${made.frames} frames of this take; frames ${plan.from} to ${plan.from + plan.frames - 1} are not all there.`);
-    const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${take.preset}.s${take.seed}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : ""}.f${plan.from}.n${plan.frames}`);
-    dir = join(clipsDir(), name);
-    const out = join(clipsDir(), `${name}.mp4`);
-    const base = await recordOf(import.meta.url, {}, { browser: true });
-    const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
-    // What a picture is made from: the take, the plan, this command, the config, the look, the browser, and
-    // the game's own code and files (the tree of src and public at the commit, and any change not committed).
-    // A commit that touches none of them leaves the finished chunks good.
-    const drawn = { src: git("rev-parse", "HEAD:src"), public: git("rev-parse", "HEAD:public"), changes: sha256(git("status", "--porcelain", "--", "src", "public", "config", "index.html")) };
-    const signature = signatureOf({ take: takeSha256, view, tier, width: format.width, height: format.height, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, chunk: plan.chunk, drawn, code: base.code, config: base.configSha256, look: base.lookSha256, browser: base.browser, samples: info.samples });
-    state = readState(dir);
-    if (state && state.signature === signature && state.pid && state.pid !== process.pid && alive(state.pid) && !state.finished) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
-    if (!state || state.signature !== signature) {
-      // Start over: everything of an older plan goes, but for the log a detached run is writing.
-      mkdirSync(dir, { recursive: true });
-      for (const f of readdirSync(dir)) if (f !== "clip.log") rmSync(join(dir, f), { recursive: true, force: true });
-      rmSync(out, { force: true });
-      rmSync(`${out}.record.json`, { force: true });
-      state = { name, signature, plan, done: [], now: null, started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
-    }
-    // A chunk counts as done only while its file is there with every frame.
+    if (resumed && JSON.stringify(state.plan) !== JSON.stringify(plan)) throw new Error("The clip that was begun has another plan than this asking gives; run it with --fresh to start over.");
+    state.plan = plan;
+    state.take = { preset: take.preset, seed: take.seed, sha256: takeSha256 };
+    // A chunk counts as done only while its file is there as it was written.
     state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
-    if (state.finished && existsSync(out) && sha256Of(out) === state.outputSha256) {
-      console.log(`Clip: ${shown(out)} is already made from the same take, view, tier, size, stretch and code (${plan.frames} frames).`);
-      return 0;
-    }
-    // No more clips at once on one machine than work.renderProcessesPerMachine.
-    const others = busyClips(clipsDir(), name);
-    if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
-    Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
-    writeFileSync(join(dir, "take.json"), made.text);
+    if (!resumed) writeFileSync(join(dir, "take.json"), made.text);
     save();
+    const usedAgain = state.done.length;
     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
 
-    const resumed = state.done.length;
     const draw = async (i) => pngOf(await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i }));
     let where = null;
     let frameSeconds = null;
@@ -293,12 +309,13 @@ const run = async (argv) => {
     if (faults.length) throw new Error(`The clip is not what was asked: ${faults.join("; ")}.`);
     for (const d of state.done) rmSync(join(dir, d.file), { force: true });
     rmSync(list, { force: true });
+    rmSync(site, { recursive: true, force: true }); // its hash stays in the record
     const outSha256 = sha256Of(out);
     writeJson(`${out}.record.json`, {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
       view, tier, samples: info.samples, format, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
-      drawnAlone: true, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: resumed, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
+      drawnAlone: true, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: info.renderer, standIns: info.standIns, stats,
       sound: { mixCode, mix: cfg.mix, stats: m.stats, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
@@ -306,11 +323,11 @@ const run = async (argv) => {
     Object.assign(state, { pid: null, finished: base.made, output: shown(out), outputSha256: outSha256 });
     save();
     const missing = new Set(m.skipped.map((k) => `${k.kind} ${k.id}`)).size;
-    console.log(`Clip: ${shown(out)}, ${p.video.frames} frames = ${plan.seconds} s x ${fps}, ${format.width}x${format.height}, ${p.video.codec} ${p.video.pixFmt} with ${p.audio.codec}, ${(statSync(out).size / 1e6).toFixed(2)} MB; take ${take.preset} seed ${take.seed} (${takeSha256.slice(0, 12)}), view ${view}, tier ${tier}${resumed ? `; ${resumed} chunks used again` : ""}; ${seconds(started).toFixed(1)} s this run.`);
+    console.log(`Clip: ${shown(out)}, ${p.video.frames} frames = ${plan.seconds} s x ${fps}, ${format.width}x${format.height}, ${p.video.codec} ${p.video.pixFmt} with ${p.audio.codec}, ${(statSync(out).size / 1e6).toFixed(2)} MB; take ${take.preset} seed ${take.seed} (${takeSha256.slice(0, 12)}), view ${view}, tier ${tier}${usedAgain ? `; ${usedAgain} chunks used again` : ""}; ${seconds(started).toFixed(1)} s this run.`);
     console.log(m.stats.silent ? `Sound: silence${missing ? `, ${missing} sounds have no file yet (in the record)` : ", the take has no sound"}.` : `Sound: ${m.stats.played} played, ${m.stats.skipped} skipped for a missing file; ${m.stats.lufs} LUFS, true peak ${m.stats.truePeakDb} dB over the whole take.`);
     return 0;
   } catch (e) {
-    if (state && dir && existsSync(dir)) {
+    if (state && existsSync(dir)) {
       Object.assign(state, { pid: null, failed: String(e?.message ?? e).split("\n")[0] });
       save();
     }
