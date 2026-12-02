@@ -1442,6 +1442,41 @@
     }
    ]
   },
+  "peanut.crunch": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/peanut.crunch.1",
+     "seconds": 0.61,
+     "loop": null,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "peanut.crunch.1",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crunch.piece1.wav"
+    },
+    {
+     "file": "sfx/peanut.crunch.2",
+     "seconds": 0.74,
+     "loop": null,
+     "peakDb": -3.6,
+     "index": 1,
+     "id": "peanut.crunch.2",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crunch.piece2.wav"
+    },
+    {
+     "file": "sfx/peanut.crunch.3",
+     "seconds": 0.82,
+     "loop": null,
+     "peakDb": -5.5,
+     "index": 2,
+     "id": "peanut.crunch.3",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crunch.piece3.wav"
+    }
+   ]
+  },
   "peanut.head": {
    "kind": "sound",
    "pieces": [
@@ -2087,11 +2122,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut.crunch",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -9192,6 +9222,189 @@
     }
    },
    {
+    "id": "peanut.crunch.1",
+    "row": "peanut.crunch",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crunch.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.07,
+     "end": 0.68
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.58
+    },
+    "seconds": 0.61,
+    "held": 1,
+    "loudDb": -22.9,
+    "brightHz": 4256,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crunch.1.ogg",
+      "bytes": 11513,
+      "sha256": "afb3b80ef655560d",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crunch.1.mp3",
+      "bytes": 16148,
+      "sha256": "53cc684a5e225de5",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.crunch.2",
+    "row": "peanut.crunch",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crunch.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.6,
+    "cut": {
+     "start": 0.03,
+     "end": 0.77
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.71
+    },
+    "seconds": 0.74,
+    "held": 1,
+    "loudDb": -22.3,
+    "brightHz": 4206,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crunch.2.ogg",
+      "bytes": 18119,
+      "sha256": "a480d71e85d3d45c",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -5.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crunch.2.mp3",
+      "bytes": 19028,
+      "sha256": "342f92835ec5acf4",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.crunch.3",
+    "row": "peanut.crunch",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.crunch.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 5.5,
+    "cut": {
+     "start": 0.04,
+     "end": 0.86
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.79
+    },
+    "seconds": 0.82,
+    "held": 1,
+    "loudDb": -28.3,
+    "brightHz": 3275,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.crunch.3.ogg",
+      "bytes": 15049,
+      "sha256": "85df17cd7c013f5b",
+      "seconds": 0.82,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.crunch.3.mp3",
+      "bytes": 21332,
+      "sha256": "c5f9c1033c10e7da",
+      "seconds": 0.82,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "peanut.head.1",
     "row": "peanut.head",
     "kind": "perf",
@@ -12030,11 +12243,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut.crunch",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
