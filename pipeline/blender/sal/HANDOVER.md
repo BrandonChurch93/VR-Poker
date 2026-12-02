@@ -129,7 +129,9 @@ From the repo's root.
 5. The ashtray: ask the table's owner to move `PLACES.ashtray` 0.35 m towards Sal, or keep "taps towards it".
 6. A like-for-like hand measure for section 4b: draw the home pose's right hand flat on the rail and measure cuff to
    fingertip on the still, as V1 was read.
-7. Draw the stand-in cards in the action strips too (`--strips` in `build_body.py`), so reviewers see the fan.
+7. Draw the stand-in cards in the action strips too (`--strips` in `build_body.py`), so reviewers see the fan. On the
+   action sheets the first two step labels overlap on rows with long names (SEEN): shorten or move the label in
+   `make_sheets.py`.
 8. The 77 rows not built, in the order of `RESULTS.md` section 5: first the rest of Sal's deal (shuffle,
    deal-the-draw), then the money actions, then `sal.act.*`.
 9. After the Look lock: commit the built files, then ask the lead to change the states in `parts/PARTS.json`.
