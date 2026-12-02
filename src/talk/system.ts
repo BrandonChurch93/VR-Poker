@@ -9,7 +9,7 @@
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
 import { talkForANight, type NightTalk } from "./adapter";
-import type { TalkPicks } from "./engine";
+import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
 
 /** What the sound gives the talk. Both may be left out: every line then lasts its silent length and is ready. */
@@ -23,6 +23,11 @@ export interface TalkJoinOptions {
   lineReady?: (lineId: string) => boolean;
   /** For the take of a review piece only (src/talk/engine.ts, TalkPicks). Never given in live play: the hook below drops it outside a capture. */
   picks?: TalkPicks;
+  /**
+   * Where a shipped sound sounds, in seconds from the top of its file (the sound's `soundingSpanOf`). The talk
+   * reads how long the siren sounds from it (kit/addenda/014, section 3.5). Left out: no siren starts.
+   */
+  soundingSpan?: TalkOptions["soundingSpan"];
 }
 
 export interface TalkJoin {
@@ -38,6 +43,8 @@ export interface TalkJoin {
   sayLine(world: World, lineId: string): boolean;
   /** The same, under the name and shape the stand-in had. `ctx` is not read. */
   say(world: World, ctx: Ctx, lineId: string): boolean;
+  /** A siren is due: see `sirenDue` below. */
+  sirenDue(world: World): boolean;
 }
 
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
@@ -48,6 +55,26 @@ const joins = new WeakMap<World, TalkJoin>();
  * False for an id that is no row of script/lines.json, or for a world no talk system has been started on.
  */
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
+
+// ---- THE DOOR BETWEEN THE ROOM AND THE TALK (kit/addenda/014, the manager's call M69) ----
+// The room's schedule says from when a siren is due; the talk says when it starts: on the first tick the
+// table is calm in a hand where no exchange or story has started. Whoever writes the row of
+// `street.siren_pass` calls these two, in a system that steps after the game:
+//   sirenDue(world)        on the tick its seeded schedule says a siren is due;
+//   sirenStartTick(world)  each tick: on the one tick it equals the world's tick, the siren starts and the
+//                          row is written. The talk's clock stands at the world's tick once the game has stepped.
+// From that tick the men are quiet until the siren's sound ends by the shipped file's own numbers
+// (`soundingSpanOf`, handed in as `soundingSpan`), or until D1.m15 ends if that is later.
+
+/**
+ * A siren is due from this tick on. The talk starts it itself at the first calm table. False, and nothing is
+ * done, while a siren is already due or passing, outside a night, or for a world no talk has been started on.
+ */
+export const sirenDue = (world: World): boolean => joins.get(world)?.sirenDue(world) ?? false;
+/** The tick the siren that is passing now started on, or null when none is passing. */
+export const sirenStartTick = (world: World): number | null => joins.get(world)?.talk()?.talk.siren()?.startTick ?? null;
+/** Every siren of this world's night so far: when it was due, when it started, what its quiet held. */
+export const sirensOf = (world: World): readonly SirenRecord[] => joins.get(world)?.talk()?.talk.sirens() ?? [];
 
 export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
   let talk: NightTalk | null = null;
@@ -62,6 +89,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
       return true;
     },
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
+    sirenDue: () => talk?.sirenDue() ?? false,
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
@@ -75,6 +103,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         lineReady: world.mode === "capture" ? undefined : options.lineReady,
         // The picked rows of a review piece are for a take alone: a live night never has them.
         picks: world.mode === "capture" ? options.picks : undefined,
+        soundingSpan: options.soundingSpan,
       });
       return talk;
     },

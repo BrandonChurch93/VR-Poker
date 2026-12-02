@@ -10,9 +10,10 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
+import * as soundBook from "../sound/book";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
-import { talkJoin, type TalkJoin, type TalkPicks } from "../talk";
+import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
 
@@ -26,7 +27,16 @@ export interface SystemSet {
 }
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
-export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig } = {}): SystemSet => {
+/**
+ * How long a shipped sound sounds: the sound's `soundingSpanOf` (src/sound/book.ts; agreed with the sound
+ * engine's owner Dec 2, 2026, 3:41 PM MT; on agent/sound-limiter at b06bdb84). The talk reads the siren's
+ * span from it (kit/addenda/014, section 3.5). Read by name off the module, because the function reaches
+ * main in a join of its own: until then it is not there, the talk is given nothing, and no siren starts.
+ * Once it is on main this becomes the plain import `import { soundingSpanOf } from "../sound/book"`.
+ */
+const soundingSpanOf = (soundBook as unknown as { soundingSpanOf?: NonNullable<TalkJoinOptions["soundingSpan"]> }).soundingSpanOf;
+
+export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {
   // Ruling B205: where each man's lines sound from is given to the sound here, before the night starts, the
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else
   // the stand-in's mouth at rest (src/scenes/sal/puppet/rest.ts). A place is written into the sound's log.
@@ -35,8 +45,9 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
   // read by the talk in a capture alone (src/talk/system.ts).
-  const { playerByHands, picks, config: _config, ...rest } = setup;
-  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady, picks });
+  // `soundingSpan`: given by a test alone, in place of the sound's own.
+  const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
+  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady, picks, soundingSpan: soundingSpan ?? soundingSpanOf });
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
