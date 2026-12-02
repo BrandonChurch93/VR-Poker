@@ -21,6 +21,10 @@ interface Read {
   pot: number;
   page: string | undefined;
   seated: boolean;
+  /** Where the hand stands: its stage, the round being played and whose turn it is. */
+  stage: string;
+  round: string | null;
+  turn: string | null;
   /** The page's own clock, in milliseconds. */
   now: number;
   hold: { lost: boolean; waiting: boolean; losses: number; restores: number; ends: number; afterMs: number };
@@ -30,6 +34,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
   let server: ViteDevServer;
   let browser: Browser;
   let page: BrowserPage;
+  let port = 0;
   const errors: string[] = [];
   const consoleErrors: string[] = [];
   /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -40,7 +45,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
       const view = w.game.view;
       const stacks: Record<string, number> = {};
       for (const seat of Object.keys(view.seats)) stacks[seat] = view.seats[seat].stacks;
-      return { tick: w.tick, seed: w.seed, hand: view.handNumber, stacks, pot: view.potStacks, page: document.body.dataset.page, seated: v.seated(), now: performance.now(), hold: v.contextHold.state() };
+      return { tick: w.tick, seed: w.seed, hand: view.handNumber, stacks, pot: view.potStacks, page: document.body.dataset.page, seated: v.seated(), stage: view.stage, round: view.round, turn: view.turn, now: performance.now(), hold: v.contextHold.state() };
     });
   /** Lets the page draw that many frames of its own (the browser's frames; live play follows them). */
   const frames = (n: number) =>
@@ -75,7 +80,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
     });
 
   beforeAll(async () => {
-    const port = await freePort();
+    port = await freePort();
     server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
     await server.listen();
     const opened = await launch({ width: 1280, height: 720 });
@@ -220,4 +225,90 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
         `Ends by the hold: ${on.hold.ends}. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}.`,
     );
   }, 120_000);
+
+  // M45's point 5 for the case the two tests above do not run: the loss falls in the middle of a hand, with
+  // money in the pot. The page is opened again on the preset `hand.before-draw`: the made-up player plays the
+  // night from tick 0, without drawing, to the tick the betting before the draw opens in the first hand; from
+  // there the hands are the visitor's and the men play on by themselves. No test waits some thousands of live
+  // ticks for that hand (kit/05, Tests: nothing waits on wall time).
+  it("a loss in the middle of a hand, with money in the pot: the sitting ends, and 'Sit down' goes on with the same hand", async () => {
+    await page.goto(`http://127.0.0.1:${port}/?seed=2&preset=hand.before-draw`, { waitUntil: "load" });
+    await page.waitForFunction(() => (window as any).vrPoker?.ready);
+    await page.evaluate(() => (window as any).vrPoker.ready);
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+    // A hand above 0 and a pot above 0, before the loss.
+    await page.waitForFunction(() => {
+      const view = (window as any).vrPoker.state().game.view;
+      return view.handNumber >= 1 && view.potStacks > 0;
+    });
+    await frames(10);
+    const live = await read();
+    await frames(10);
+    expect((await read()).tick).toBeGreaterThan(live.tick);
+
+    expect(await context("lose")).toBe(true);
+    const before = await read();
+    expect(before.hand).toBeGreaterThanOrEqual(1);
+    expect(before.pot).toBeGreaterThan(0);
+    expect(before.hold).toEqual({ lost: true, waiting: true, losses: 1, restores: 0, ends: 0, afterMs: 5000 });
+    // The hold, in the middle of the hand: ten frames of the page and not one tick, nothing moved.
+    await frames(10);
+    const held = await read();
+    expect(held.tick).toBe(before.tick);
+    expect(held.stacks).toEqual(before.stacks);
+    expect(held.pot).toBe(before.pot);
+
+    // The timer's time is up (fired by the test): the sitting ends by the road a session's end takes.
+    expect(await page.evaluate(() => (window as any).vrPoker.contextHold.fire())).toBe(true);
+    await frames(10);
+    const ended = await read();
+    expect(ended.hold.ends).toBe(1);
+    expect(ended.seated).toBe(false);
+    expect(ended.page).toBe("first");
+    expect(ended.tick).toBe(before.tick);
+    expect([ended.seed, ended.hand, ended.stage, ended.round, ended.turn]).toEqual([before.seed, before.hand, before.stage, before.round, before.turn]);
+    expect(ended.stacks).toEqual(before.stacks);
+    expect(ended.pot).toBe(before.pot);
+
+    // The context comes back while the player stands: the hand does not go on by itself.
+    await page.evaluate(() => new Promise<void>((r) => setTimeout(r, 0)));
+    expect(await context("restore")).toBe(false);
+    await frames(20);
+    const stood = await read();
+    expect(stood.tick).toBe(before.tick);
+    expect(stood.page).toBe("first");
+    expect(stood.stacks).toEqual(before.stacks);
+    expect(stood.pot).toBe(before.pot);
+
+    // "Sit down": the same night and the same hand go on. The three reads (seed, hand number, stacks), with
+    // the pot and the tick, before and after.
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+    const sat = await read();
+    expect(sat.page).toBe("seated");
+    expect(sat.seed).toBe(before.seed);
+    expect(sat.hand).toBe(before.hand);
+    // Nothing starts again: the tick is never under the tick of the loss.
+    expect(sat.tick).toBeGreaterThanOrEqual(before.tick);
+    await frames(30);
+    const on = await read();
+    expect(on.tick).toBeGreaterThan(before.tick);
+    expect(on.seed).toBe(before.seed);
+    expect(on.hand).toBe(before.hand);
+    // Nothing was given back or taken at the end: what stands before the seats and in the pot together is what it was.
+    const sum = (r: Read) => Object.values(r.stacks).reduce((a, b) => a + b, 0) + r.pot;
+    expect(sum(sat)).toBe(sum(before));
+    expect(sum(on)).toBe(sum(before));
+    expect(on.pot).toBeGreaterThanOrEqual(before.pot);
+    expect(errors).toEqual([]);
+    const where = (r: Read) => `seed ${r.seed}, hand ${r.hand}, tick ${r.tick}, ${r.stage}${r.round ? ` (${r.round})` : ""}, turn ${r.turn ?? "nobody's"}, stacks ${JSON.stringify(r.stacks)}, pot ${r.pot}`;
+    console.log(
+      `"Sit down" after an end by a lost context IN THE MIDDLE OF A HAND, MEASURED at the desktop page (headless Chromium in software; not a headset): the night GOES ON, in the same hand. ` +
+        `Before the end: ${where(before)}. Ended, standing: ${where(ended)}. ` +
+        `After "Sit down": ${where(sat)}; 30 frames later: ${where(on)}. ` +
+        `Stacks and pot together: ${sum(before)} before, ${sum(sat)} after "Sit down", ${sum(on)} 30 frames later. ` +
+        `Ends by the hold: ${on.hold.ends}. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}.`,
+    );
+  }, 240_000);
 });

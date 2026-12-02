@@ -1,3 +1,50 @@
+# Hand-over of the engine's owner (the sixth one)
+
+Started Dec 2, 2026, 11:32 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+sixth owner's; it is brought up to date at the end of his time. The fifth owner's hand-over stands below it,
+unchanged, then the fourth's, and each is right where this part does not say otherwise.
+
+Every claim is labelled MEASURED, STATED or UNKNOWN. "The browser" is headless Chromium on the build machine,
+drawing in software: a desktop browser, never a headset. Nobody heard a sound or judged a picture.
+
+THE FOLDERS (the lead's ruling B191 as logged on main b821403e, and his mail of 11:36 AM MT): the engine's
+owner has `src/core/`, `src/capture/`, `src/game/`, `src/talk/`, `src/ui/`, `src/main.ts`, `src/copy.ts`,
+`src/scenes/vince/`, `src/scenes/donnie/` and `src/scenes/sal/puppet/` (it steps and draws all three stand-in
+men). Sal's scene's owner has `src/scenes/sal/built/` and `src/scenes/sal/index.ts`, and one file of the puppet
+is lent to it for one mend: `puppet/actions.ts`; change nothing in that file until its mend is pushed or handed
+over. `src/scenes/table/` is the table's owner's and `src/hands/` the hands' owner's.
+
+## M45, A LOSS IN THE MIDDLE OF A HAND (the fifth owner's open point 3; M45's point 5 for that case)
+
+Built: a third test in tests/page.contextlost.test.ts, "a loss in the middle of a hand, with money in the pot".
+It opens the same desktop page again at `/?seed=2&preset=hand.before-draw` (the made-up player plays the night
+from tick 0, without drawing, to the tick the betting before the draw opens in hand 1; from there the hands are
+the visitor's), presses "Sit down", waits for a hand above 0 and a pot above 0, takes the context away, fires
+the hold's timer, gives the context back while the player stands, presses "Sit down" again and reads the seed,
+the hand's number, the stacks, the pot and the tick each time. No line of `src/` changed for it.
+
+MEASURED (11:38 to 11:41 AM MT, headless Chromium in software, seed 2; not a headset):
+WHAT "SIT DOWN" DOES AFTER AN END THAT FALLS IN THE MIDDLE OF A HAND: THE NIGHT GOES ON, IN THE SAME HAND. It
+does not start again.
+
+| When | Seed | Hand | Tick | Where the hand stands | Stacks Donnie, You, Vince, Sal | Pot |
+| --- | --- | --- | --- | --- | --- | --- |
+| The context lost (before the end) | 2 | 1 | 4751 | before_draw, the player's turn | 19, 19, 19, 19 | 4 |
+| Ended by the hold, standing | 2 | 1 | 4751 | the same | 19, 19, 19, 19 | 4 |
+| The context back, standing, 20 frames | 2 | 1 | 4751 | the same | 19, 19, 19, 19 | 4 |
+| After "Sit down" | 2 | 1 | 4771 | the same | 19, 19, 19, 19 | 4 |
+| 30 frames later | 2 | 1 | 4899 | the same | 19, 19, 19, 19 | 4 |
+
+Stacks and pot together 80 at every read. Ends by the hold 1. Page errors 0, errors on the console 0. (The 20
+ticks between the end and the read after "Sit down" are the frames the page drew between the press and the
+read; the same 20 stand in the run before the first deal: 388 to 408.)
+This is what it does before the first deal too (the fifth owner's run, and mine again today: hand 0, tick 388,
+stacks 20 each, pot 0; after "Sit down" tick 408; 30 frames later tick 536): the night goes on in both cases.
+The whole file: 3 tests passed, 185 s (the two older tests 56 s and 49 s, the new one 64 s).
+On a real headset: UNKNOWN. In the emulator: see the next part.
+
+---
+
 # Hand-over of the engine's owner (the fifth one)
 
 Started Dec 2, 2026, 9:47 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
