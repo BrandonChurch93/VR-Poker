@@ -1,6 +1,6 @@
 # Hand-over of the engine's owner (the fourth one)
 
-Written Dec 2, 2026, 9:05 AM Mountain Time and brought up to 9:27 AM after join 28 (the sandbox clock; the lead's clock ran about 3 minutes
+Written Dec 2, 2026, 9:05 AM Mountain Time and brought up to 9:25 AM after join 28 (the sandbox clock; the lead's clock ran about 3 minutes
 ahead of it). Branch `agent/core`. Started 7:59 AM MT.
 
 Every claim is labelled MEASURED (I ran it and read the number), STATED (someone or some page says so) or
@@ -25,7 +25,8 @@ All on `origin/agent/core`. Every commit and every merge of mine ends with the t
 | 579b2dd0 | CUT 2 of the draws (B126): every loose thing of the table but the ranking card is a row of its kind's one shape (src/core/instances.ts, src/scenes/table/draw.ts); the liquids are one shape. Its own commit, so that a join can hold it out. | Twelve pairs and the two tool views, the same bytes (below). tests/table.draw.test.ts (6). ON A HEADSET: UNKNOWN. Instanced drawing in two eyes was never run on one. In the emulator's two eyes tests/engine.headset.test.ts passed 5 of 5 with the cut (MEASURED in the whole run); a pair of two-eye stills before and after was NOT made (two tries ran out of time on this machine). |
 | dbcc5269 | This file, first written. | |
 | 0ba2a711, f1a71aa8 | Merges of origin/main: the records of e98305e5, then JOIN 28, THE SOUND JOIN (3b25ed4c). A second slip of the same kind: dbcc5269 was pushed while main had moved to e98305e5 (records only). | The ten files after each merge. |
-| the commit after | B114's test, tests/page.soundlist.test.ts (2 tests), and this file brought up to date. | The whole vitest (below). |
+| f1929585 | B114's test, tests/page.soundlist.test.ts (2 tests), and this file brought up to date. | The whole vitest (below). |
+| after it | A merge of origin/main (2d3cd43a: records and one line of addendum 011, nothing of the code) and two words of this file. | The ten files and B114's file after the merge. |
 
 ## The draws (job 2), MEASURED
 
@@ -151,7 +152,7 @@ room (19) are next after that.
 | config, engine.headsetgrade, engine.headset, engine.madeup, engine, men, men.asked, page.seatpress (8 files, 87 tests) | 3 min 42 s |
 | `npm run -s parts` | under 1 min |
 | `npx vitest run tests/page.soundlist.test.ts` (2 tests) | 10 s |
-| The same ten files (96 tests) | 217 and 221 s |
+| Those eight and tests/table.draw, tests/table.dealfrom (10 files, 96 tests) | 217 and 221 s |
 | The whole `npx vitest run`, alone | 383 s before join 28; 404 s (6.7 min) with it |
 
 The whole vitest, alone (MEASURED), on the tree that is pushed (join 28 merged, f1a71aa8, with B114's new
@@ -169,7 +170,7 @@ link `node_modules` into it. A job left running behind a command must be started
 ## The exact next steps for a fresh owner
 
 1. `git fetch origin && git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`,
-   `npx tsc --noEmit`, the eight test files of the table above. `git status --short references/approved`
+   `npx tsc --noEmit`, the ten test files of the table above. `git status --short references/approved`
    must print nothing before every commit.
 2. B112, THE DEAL (rulings B112 and B133). Sal's "deal" plays on `deal_done`; the cards have their names
    when they fly; the night's wait on Sal before `open_round` stands (`world.men.Sal.busyUntil`,
