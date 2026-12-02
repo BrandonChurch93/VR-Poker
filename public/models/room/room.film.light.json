@@ -7,9 +7,9 @@
   "watts": 100.0,
   "halfAngleDegrees": 72.0,
   "blend": 0.7747,
-  "grey": 0.5
+  "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"
  },
- "unwrapSeconds": 0.5,
+ "unwrapSeconds": 0.6,
  "channels": {
   "lamp": "r",
   "neon": "g",
@@ -33,9 +33,44 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 164.1,
-   "top": 0.631194,
-   "mean": 0.06441
+   "seconds": 417.3,
+   "parts": {
+    "coneDirect": 86.7,
+    "coneBack": 114.4,
+    "wideDirect": 92.6,
+    "wideBack": 123.6
+   },
+   "mix": {
+    "cone": 1.0,
+    "wide": 0.5,
+    "back": 0.5,
+    "fullToDegrees": 4,
+    "goneByDegrees": 24,
+    "evenAtM": 2.5,
+    "doorCover": 0.9,
+    "sides": {
+     "left": 0.55,
+     "right": 0.78,
+     "power": 4
+    }
+   },
+   "greys": {
+    "room.walls": 0.4079,
+    "room.floor": 0.0426,
+    "room.door": 0.1243,
+    "room.kegs": 0.0789,
+    "room.crates": 0.1243,
+    "room.shelf": 0.1243,
+    "room.fan": 0.3845,
+    "room.neon-sign": 0.3845,
+    "room.dartboard": 0.3845,
+    "room.radio": 0.3845,
+    "room.phone": 0.3845,
+    "room.calendar": 0.3845,
+    "bake.table": 0.1
+   },
+   "top": 0.711531,
+   "mean": 0.074392
   },
   "neon": {
    "seconds": 233.4,
@@ -48,6 +83,6 @@
    "mean": 0.416531
   }
  },
- "heldShare": 0.4153,
- "bytes": 2103138
+ "heldShare": 0.4205,
+ "bytes": 1964802
 }

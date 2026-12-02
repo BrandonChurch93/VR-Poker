@@ -233,7 +233,7 @@ def reduce(H, budget, keep_names):
         ring = skin_i[dmin < 0.004]
         if len(ring) < 6:
             ring = skin_i[np.argsort(dmin)[:12]]
-        cg = dict(cg, ring=ring)
+        cg = dict({k: x for k, x in cg.items() if k != "ride_ring"}, ring=ring)      # the ride's points are read again on this head
     return dict(verts=newV, polys=Pn, uvs=Un if H["uvs"] else None, part=newpart,
                 shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln),
                 eyes=H["eyes"], cigar=cg)
@@ -367,7 +367,11 @@ def make(levels):
     # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
     W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
     for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
-        if pname != "note":
+        if pname == "gums_lower":       # the lower gum is the part of the gums the jaw carries; it goes with its row of teeth
+            jo0 = H["shapes"].get("jawOpen")
+            if jo0 is not None:
+                W[(part == "gums") & (np.linalg.norm(jo0, axis=1) > 0.001)] += np.array(mv)
+        elif not pname.startswith("note") and not pname.endswith("Note"):
             W[part == pname] += np.array(mv)
     shapes = {}
     step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
@@ -378,11 +382,55 @@ def make(levels):
         rs, rm = rows[soft[rows]], rows[~soft[rows]]
         if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
             nd[rs] = d[rs] * J
+            sw = MANCFG["sculpt"].get("jawSwing")
+            tl = np.where(part == "teeth_lower")[0]
+            if sw and np.linalg.norm(d[tl], axis=1).max() > 0.001:
+                # below the lips the flesh swings with the jaw from where it hangs on THIS man. His chin was sculpted
+                # far down and forward of the template's, out of points that lie under the template's chin, where the
+                # template's move has begun to fade; scaled as the teeth it moved less than the fold under his lip.
+                # A jaw is one stiff thing on a hinge: the further from the hinge, the further it goes. So the row of
+                # lower teeth gives the jaw's stiff move (turn R, shift t), each point keeps the share of that move
+                # the template gave it, and the move is read at the place the point has on this man.
+                Pt, Qt = P0[tl], P0[tl] + d[tl]
+                cp, cq = Pt.mean(0), Qt.mean(0)
+                U, _s, Vt = np.linalg.svd((Pt - cp).T @ (Qt - cq))
+                R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
+                tt = cq - R @ cp
+                r0 = P0[rs] @ R.T + tt - P0[rs]
+                share = np.clip((d[rs] * r0).sum(1) / np.maximum((r0 * r0).sum(1), 1e-12), 0, 1)
+                own = d[rs] - share[:, None] * r0                  # what is not the jaw's stiff move: the lips' own
+                Ps = cm + (W[rs] - Wc) / J                          # his point, seen in the frame the teeth are placed from
+                swing = share[:, None] * (Ps @ R.T + tt - Ps) * J + own * J
+                fr = MANCFG["sculpt"]["formsFrame"]
+                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                nd[rs] = nd[rs] + blend[:, None] * (swing - nd[rs])
+                REC.setdefault("jaw_swing", {})[k] = dict(turn_degrees=round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2),
+                                                          teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
+                                                          points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
         else:
             nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+            sw = MANCFG["sculpt"].get("jawSwing")
+            if sw and sw.get("lipShapesBelowAsTheTeeth"):
+                # below the lips the sculpt drew the chin far down, and a move carried through that stretch came out
+                # up to 2.75 times the template's (mouthShrugLower lifted the chin's underside 22.6 mm, the template's
+                # 8.2 mm). The flesh hangs lower; the muscles do not move it further. Below the band the lips' and the
+                # cheeks' shapes move a point as the template does, scaled as the teeth are.
+                fr = MANCFG["sculpt"]["formsFrame"]
+                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
+    cgf = MANCFG.get("cigar")
+    if cgf and S.forms:
+        # the cigar sits a set way in from the mouth's corner, and the corner is the point the smile moves most.
+        # A named form (a hanging cheek) changes how far points near it are carried, so the corner is found as it
+        # was before the forms: the same point of the mesh, which the forms then carry with the rest
+        d = H["shapes"][cgf["cornerFrom"] + cgf["side"]]
+        rs = np.where((d != 0).any(1) & (part == "skin"))[0]
+        nd0 = S.warp(P0[rs] + step * d[rs], forms=False) - S.warp(P0[rs], forms=False)
+        H["cigar_corner"] = int(rs[np.argmax(np.linalg.norm(nd0, axis=1))])
+        REC["forms"] = [dict(name=f["name"], readOn=f["readOn"], parts=len(f["parts"])) for f in MANCFG["sculpt"]["forms"]]
     # the clay surface: raised strips (brows, fringe) and thumb marks, along the normal
     N = vertex_normals(W, H["polys"])
     skin = part == "skin"
@@ -400,14 +448,20 @@ def make(levels):
             tints.append((m * r.get("share", 1.0), np.array(r["rgb"])))
         else:                               # "shade": the skin's own clay, darker (a hollow)
             shade = np.minimum(shade, 1 - m * (1 - r["shade"]))
-    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin
+    # thumb marks stop at the lids. They move a point along its own normal, and at a lid's edge two rows of points lie
+    # a third of a millimetre apart with normals that differ: the marks set one row onto the other and crushed the
+    # triangles between them (fault 18: a dark tick under one eye). The lids are kept to the ball there anyway.
+    calm = np.ones(len(P0))
+    for c, r_in, r_out, _s, _b in S.eyes:
+        calm = np.minimum(calm, SC.smooth(r_in, r_out, np.linalg.norm(P0 - c, axis=1)))
+    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin * calm
     W = W + N * lift[:, None]
     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
     colour = colour * shade[:, None]
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
-    H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0)
+    H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
@@ -596,13 +650,14 @@ def builder_shapes(H):
             sets["template"][name] = sh[name]
         d = np.zeros_like(H["verts"])
         for k, w in SPEECH["mixes"][name].items():
-            d += w * (helpers[k] if k in helpers else sh[k])
+            # a man whose jawOpen opens the lips less than the recipe was written for takes more of it in his speech shapes
+            d += w * (MANCFG.get("speechJawShare", 1.0) if k == "jawOpen" else 1.0) * (helpers[k] if k in helpers else sh[k])
         sets["units"][name] = d
     use = SPEECH_SET if len(sets[SPEECH_SET]) == len(FACES["shapes"]["visemes"]) else "units"
     for name in FACES["shapes"]["visemes"]:
         sh[name] = sets[use][name].copy()
         if use == "units":
-            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name])
+            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name]) + (f", jawOpen's share times {MANCFG['speechJawShare']}" if "speechJawShare" in MANCFG else "")
     H["speech_sets"] = {k: v for k, v in sets.items() if len(v) == len(FACES["shapes"]["visemes"])}
     REC["speech_set_in_files"] = use
     REC["speech_sets_built"] = sorted(H["speech_sets"])
@@ -617,8 +672,17 @@ def builder_shapes(H):
         V = H["verts"]
         skin = part == "skin"
         dsm = np.linalg.norm(sh[cg["cornerFrom"] + cg["side"]], axis=1) * skin
-        corner = V[np.argmax(dsm)]
+        corner = V[H["cigar_corner"]] if "cigar_corner" in H else V[np.argmax(dsm)]
+        REC["cigar_corner_point"] = int(H.get("cigar_corner", np.argmax(dsm)))
         a0 = corner + np.array([-side * cg["inFromCornerM"], 0, 0])
+        in_from_corner = cg["inFromCornerM"]
+        if "acrossFromMiddleM" in cg:
+            # the cigar's place across is read from the middle line, not from the mouth's corner: the corner moved
+            # 2.7 mm inward when the rest shape changed, the cigar went with it, and the lips' parting round it reached
+            # the middle of the lower lip, the part an F brings to the teeth
+            a0[0] = side * cg["acrossFromMiddleM"]
+            in_from_corner = abs(float(corner[0] - a0[0]))
+            REC["cigar_in_from_corner_mm"] = round(in_from_corner * 1000, 2)
         near = skin & (np.abs(V[:, 0] - a0[0]) < 0.005) & (np.abs(V[:, 2] - corner[2]) < 0.03) & (V[:, 1] < corner[1] + 0.01)
         # which lip a point belongs to is read from the jaw: what the jaw carries is the lower lip (1), what
         # it leaves is the upper lip (0); at the corner, where the two join, it is neither and is not parted
@@ -641,7 +705,7 @@ def builder_shapes(H):
         win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(cg["lipReachM"] * 0.4, cg["lipReachM"], t))
         # the gap across the lips: the cigar's own roundness, then a straight run (the tangent) that closes
         # at taperRadii radii from its middle, and always before the corner
-        T = min(cg["taperRadii"], 0.9 * cg["inFromCornerM"] / r)
+        T = min(cg["taperRadii"], 0.9 * in_from_corner / r)
         q = rho / r
         prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
         taper = T * r
@@ -662,6 +726,15 @@ def builder_shapes(H):
             if lo.any() and hi.any() and v[hi].min() - v[lo].max() < 0.012:
                 seam[b] = (v[lo].max() + v[hi].min()) / 2
         okb = ~np.isnan(seam)
+        if cg.get("axisOnTheLipLine") and okb.sum() >= 2:
+            # the cigar lies ON the line where his lips meet, at its own place. Its height used to be read from the top
+            # of the lower lip as the jaw marks it; since the jaw's shapes are the template's own (round 7) that mark
+            # sits 3.5 mm under the line, the lower lip alone was parted (9 to 11 mm at the middle of the mouth) and no
+            # F could bring it back to the teeth. MEASURED: lip to teeth at the 25 F and V sounds 4.48 to 8.10 mm.
+            s0 = float(np.interp(0.0, mids[okb], seam[okb]))
+            a0 = a0 + up * s0
+            v, seam = v - s0, seam - s0
+            REC["cigar_axis_raised_to_the_lip_line_mm"] = round(s0 * 1000, 2)
         s_at = np.interp(hs, mids[okb], seam[okb]) if okb.sum() >= 2 else np.zeros(len(V))
         REC["cigar_lip_line_mm"] = [None if np.isnan(x) else round(float(x) * 1000, 2) for x in seam]
         wv = np.abs(v - s_at)
@@ -673,6 +746,9 @@ def builder_shapes(H):
         d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"]] = 0.0
         sh[cg["shape"]] = d
         made[cg["shape"]] = "builder: lips parted round the thing he holds"
+        # tried on 2 December (head_builder_four) and taken out: the ring cut to the lower lip's points alone. At jawOpen 1
+        # the film cigar then ended 4.1 mm from the skin beside it (10.4 before) but the rough one 15.1 mm (1.7 before)
+        # and the face player's test failed on the rough head. The ride is read by ride_ring() below instead.
         ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
         H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
     for k in NAMES:
@@ -704,6 +780,50 @@ def clear_eyes(H, gap=0.0003):
             d[rows] = tgt - push(V[rows])[0]
         V[near] = newrest
     REC["eye_clearance_points_moved_at_rest"] = moved
+
+
+def cigar_mesh(c, axis):
+    """the cigar's own points (from its place a0), faces and materials."""
+    V, P, M = [], [], []
+    seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
+    stations = [(-c["insideM"], 0.45), (-c["insideM"] + 0.006, 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
+    z = axis
+    x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
+    y = np.cross(z, x)
+    for t, k in stations:
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            V.append(z * t + (x * math.cos(a) + y * math.sin(a)) * r * k)
+    for i in range(len(stations) - 1):
+        for j in range(seg):
+            P.append((i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j))
+            M.append(1 if i == 3 else 2 if i >= 7 else 0)
+    P.append(tuple(range(seg))[::-1]); M.append(0)
+    P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
+    return V, P, M
+
+
+def ride_ring(H):
+    """the skin points the cigar rides on: the mean of their move, shape by shape, is the cigar's ride (node cigar,
+    rideM) and its place in the stills. With cigar.rideFromNearestSkinPoints = N they are the N skin points nearest
+    the cigar's own surface with every shape at 0, read on each head (film, rough) by itself: the skin beside it,
+    as the face player's test reads it. Without the key: the ring of lip points round the axis (both lips)."""
+    cg, c = H["cigar"], MANCFG["cigar"]
+    n = int(c.get("rideFromNearestSkinPoints", 0))
+    if not n:
+        return cg["ring"]
+    if "ride_ring" not in cg:
+        pts = np.array(cigar_mesh(c, cg["axis"])[0]) + cg["a0"]
+        skin_i = np.where(H["part"] == "skin")[0]
+        S = H["verts"][skin_i]
+        dmin = np.full(len(S), np.inf)
+        for q in pts:
+            dmin = np.minimum(dmin, np.linalg.norm(S - q, axis=1))
+        order = np.argsort(dmin)[:n]
+        cg["ride_ring"] = skin_i[order]
+        REC.setdefault("cigar_ride_ring", []).append(dict(points=int(n), farthest_from_the_cigar_mm=round(float(dmin[order].max()) * 1000, 2),
+                                                           jawOpen_move_mm=[round(float(x) * 1000, 1) for x in H["shapes"]["jawOpen"][skin_i[order]].mean(0)] if "jawOpen" in H["shapes"] else None))
+    return cg["ride_ring"]
 
 
 def build_objects(H, names, one_material=False, extra=None):
@@ -761,22 +881,7 @@ def build_objects(H, names, one_material=False, extra=None):
     if cg:
         c = MANCFG["cigar"]
         cm = [clay("clay_cigar", CLAY["cigar"]), clay("clay_band", CLAY["band"]), clay("clay_ember", CLAY["ember"])]
-        V, P, M = [], [], []
-        seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
-        stations = [(-c["insideM"], 0.45), (-c["insideM"] + 0.006, 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
-        z = cg["axis"]
-        x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
-        y = np.cross(z, x)
-        for t, k in stations:
-            for j in range(seg):
-                a = 2 * math.pi * j / seg
-                V.append(z * t + (x * math.cos(a) + y * math.sin(a)) * r * k)
-        for i in range(len(stations) - 1):
-            for j in range(seg):
-                P.append((i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j))
-                M.append(1 if i == 3 else 2 if i >= 7 else 0)
-        P.append(tuple(range(seg))[::-1]); M.append(0)
-        P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
+        V, P, M = cigar_mesh(c, cg["axis"])
         ob = new_object("cigar", V, P, None, cm, M)
         ob.location = cg["a0"]
         ob.parent = head
@@ -799,7 +904,8 @@ def pose(H, objs, weights, carried=True):
         cg = H["cigar"]
         objs["cigar"].hide_render = not carried
         own = MANCFG["cigar"]["shape"]
-        off = sum((w(k) * H["shapes"][k][cg["ring"]].mean(0) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
+        ring = ride_ring(H)
+        off = sum((w(k) * H["shapes"][k][ring].mean(0) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
         objs["cigar"].location = cg["a0"] + off
 
 
@@ -958,7 +1064,9 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
-            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"],
+            np.savez(os.environ["LOOK_DUMP"] + ".shapes.npz", **{k: v.astype(np.float32) for k, v in H["shapes"].items() if not k.startswith("+")})
+            np.savez(os.environ["LOOK_DUMP"] + ".template.npz", **{k: v.astype(np.float32) for k, v in H["shapes0"].items()})
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"], close=H["shapes"]["mouthClose"], eyes=np.array([list(e["c"]) + [e["r"]] for e in H["eyes"].values()]),
                      tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
@@ -1166,6 +1274,8 @@ def fit_speech(H, tier):
             break
     u = max(u, 0.35)          # the recipe's own lift of the upper lip is kept: the teeth's edge is what an F shows
     best = None
+    # tried on 2 December (head_builder_four) and taken out: with 0.0 and 0.15 added to the rolls the fit chose less
+    # roll, and the lower lip stood 3.99 to 5.45 mm from the upper teeth at the F and V sounds (median 4.86; 0.84 with these)
     for roll in (0.3, 0.45, 0.6, 0.75):
         for jaw in (0.0, 0.03, 0.06, 0.1, 0.15, 0.2):
             for shrug in np.arange(0.0, 1.0001, 0.1):
@@ -1209,7 +1319,8 @@ def export(H, names, path):
     pa.data.foreach_set("value", np.array([PART_NUMBER.get(p, 0) for p in H["part"]], dtype=np.float32))
     if "cigar" in objs:        # the cigar rides on the lips: its place is its rest place plus, for each shape, weight x rideM
         cg, own = H["cigar"], MANCFG["cigar"]["shape"]
-        ride = {k: H["shapes"][k][cg["ring"]].mean(0) for k in names if k != own}
+        ring = ride_ring(H)
+        ride = {k: H["shapes"][k][ring].mean(0) for k in names if k != own}
         objs["cigar"]["rideM"] = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
         objs["cigar"]["ridesOn"] = "head"
     t = time.perf_counter()

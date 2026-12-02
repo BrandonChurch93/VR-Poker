@@ -126,7 +126,9 @@ if (renderer) {
     },
   };
 }
-if (renderer) {
+// ?still=1: the page draws only when it is asked to (faceBench.picture()). For a tool that takes stills:
+// the build's capture browser draws as fast as it can, and each still then waits behind those pictures.
+if (renderer && ask.get("still") !== "1") {
   const loop = () => {
     viewer.draw();
     requestAnimationFrame(loop);
