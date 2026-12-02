@@ -75,6 +75,10 @@ export interface SiteOptions {
   without?: readonly string[];
   /** Leaves the list itself off the site. */
   noList?: boolean;
+  /** What the made-up list says of an id's pieces, piece by piece: its loudness and its peak. A piece
+   *  not named here is listed as before: a sound with a peak and no loudness, a line at -23 LUFS
+   *  with no peak, music with neither. */
+  listed?: Readonly<Record<string, readonly { lufs?: number; peakDb?: number }[]>>;
   /** Bytes each made-up file is padded to, to test the first-load budget. */
   padBytes?: number;
 }
@@ -112,19 +116,19 @@ export const madeUpSite = (options: SiteOptions = {}) => {
     for (let i = 0; i < count; i++) {
       const file = `sfx/${id}.${i + 1}`;
       const seconds = loop ? 8 : 0.4;
-      pieces.push({ file, seconds, loop: loop ? { start: 1, end: 7 } : null, peakDb: -3 - i * 4 });
+      pieces.push({ file, seconds, loop: loop ? { start: 1, end: 7 } : null, ...(options.listed?.[id]?.[i] ?? { peakDb: -3 - i * 4 }) });
       put(file, seconds, 2);
     }
     manifest.items[id] = { kind: loop ? "loop" : "sound", pieces };
   }
   for (const id of lines) {
     const seconds = options.lineSeconds ?? 1.5;
-    manifest.items[id] = { kind: "line", pieces: [{ file: `voice/${id}`, seconds, loop: null, lufs: -23 }] };
+    manifest.items[id] = { kind: "line", pieces: [{ file: `voice/${id}`, seconds, loop: null, ...(options.listed?.[id]?.[0] ?? { lufs: -23 }) }] };
     put(`voice/${id}`, seconds, 1);
   }
   for (const id of music) {
     const seconds = config.music.radio.find((p) => p.id === id)?.seconds ?? config.music.tape.seconds;
-    manifest.items[id] = { kind: "music", pieces: [{ file: `sfx/${id}`, seconds, loop: null }] };
+    manifest.items[id] = { kind: "music", pieces: [{ file: `sfx/${id}`, seconds, loop: null, ...(options.listed?.[id]?.[0] ?? {}) }] };
     put(`sfx/${id}`, seconds, 2);
   }
   if (!options.noList) files["audio/manifest.json"] = JSON.stringify(manifest);
