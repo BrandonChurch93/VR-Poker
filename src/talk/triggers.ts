@@ -103,7 +103,7 @@ const row = (moment: string, on: string[], words: string, when?: TriggerRow["whe
 // ---- small helpers, each a plain question about the happening -------------------------------
 const isMan = (s: Seat | undefined | null): s is Man => s === "Sal" || s === "Vince" || s === "Donnie";
 const you = (c: Ctx) => c.h.who === "You";
-const firstHandEver = (c: Ctx) => c.firstNight && c.hand === 1;
+const firstHandEver = (c: Ctx) => c.firstNight && c.hand === 1 && !c.h.keysHand;
 const small = (c: Ctx) => (c.h.pot ?? 0) < c.game.smallPotUnder;
 const won = (c: Ctx) => (c.h.winners ?? []).includes("You");
 const oneWinner = (c: Ctx): Seat | null => ((c.h.winners ?? []).length === 1 && !c.h.tie ? (c.h.winners as Seat[])[0] : null);
@@ -160,7 +160,7 @@ const TABLE: TriggerRow[] = [
   // A hand starts: the ante.
   row("E1.m02", ["hand.start"], "The first hand of the first night. Its last line, E1.23, is the ante call of that hand", firstHandEver),
   row("E2.m01", ["hand.start"], "The first hand of the first night, after the house rules", firstHandEver),
-  row("A1.m01", ["hand.start"], "Every hand but the first hand of the first night", (c) => !firstHandEver(c)),
+  row("A1.m01", ["hand.start"], "Every hand but the first hand of the first night and the hand played for the keys", (c) => !firstHandEver(c) && !c.h.keysHand),
   row("A1.m02", ["talk.ante_nudge"], "The first time of game.anteNudgeSeconds has passed since the ante was called, and the player has not paid", (c) => c.h.count === 1),
   row("A1.m03", ["talk.ante_nudge"], "The second time of game.anteNudgeSeconds has passed, and the player has still not paid", (c) => c.h.count === 2),
 
@@ -294,7 +294,7 @@ const TABLE: TriggerRow[] = [
   row("B12.m02", ["keys.in"], "The player puts the keys past the line"),
   row("B12.m03", ["keys.won"], "The player wins the hand played for the keys"),
   row("B12.m04", ["keys.lost"], "The player loses the hand played for the keys"),
-  row("B12.m05", ["talk.keys_hold"], "game.keysHoldSeconds have passed since Sal offered the hand for the keys, and the keys are not in"),
+  row("B12.m05", ["talk.keys_hold", "keys.kept"], "game.keysHoldSeconds have passed since Sal offered the hand for the keys, and the keys are not in. Once a night", (c) => c.times("B12.m05") === 0),
   row("E9.m01", ["player.leaves"], "The player leaves with more money on the table than game.startMoney", (c) => (c.h.money ?? 0) > c.game.startMoney),
   row("E9.m02", ["player.leaves"], "The player leaves, from the help on his wrist"),
 

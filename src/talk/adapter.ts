@@ -1,0 +1,195 @@
+// THE JOIN WITH THE GAME. A thin adapter: it turns the happenings of src/game/events.ts into the
+// talk's own (src/talk/facts.ts) and the talk's answers into the lines the night prints.
+// It decides nothing. Everything that chooses a line is in the engine.
+import type { GameEvent, HookLine, NightHookObject, SeatName, TableView as GameView } from "../game/events";
+import type { ShowcaseConfig } from "../core/config";
+import { LINE, SHOP_EVENT } from "./data";
+import { createTalk, type Talk, type TalkNote } from "./engine";
+import { TABLE_KINDS, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
+
+export interface NightTalkOptions {
+  seed: number;
+  /** What the browser kept from earlier nights on this device. Left out, this is a first night. */
+  memory?: TalkMemory;
+  config?: ShowcaseConfig;
+  /** Seconds a row lasts once it has a voice file. */
+  lineSeconds?: (lineId: string) => number | undefined;
+}
+
+/** The hook a night takes, with the talk behind it for whoever wants more than the printed lines. */
+export interface NightTalk extends Required<NightHookObject> {
+  readonly talk: Talk;
+  /** Everything the talk answered with since the last call: lines, wordless sounds, cues, acts without a word, and lines stopped. */
+  takeSaid(): Said[];
+  takeNotes(): TalkNote[];
+  memory(): TalkMemory;
+  /** Names the game raised that the talk does not know. Should stay empty. */
+  readonly unknownNames: string[];
+}
+
+const kindOf = (k: string | null | undefined): HandKind | undefined => (k == null ? undefined : k === "high_card" ? "nothing" : (k as HandKind));
+const KNOWN: ReadonlySet<string> = new Set<string>(TABLE_KINDS);
+
+/** One happening of the game in the talk's words. Most have one; some have none; none decide anything. */
+export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackValue: number }, unknown: string[] = []): Omit<Happening, "tick">[] => {
+  switch (e.kind) {
+    case "night_started":
+      return [{ kind: "night.start", nightNumber: e.nightNumber, lastNightBust: e.lastNightBust }];
+    case "night_ended":
+      return [{ kind: "night.end" }];
+    case "player_left":
+      return [{ kind: "player.leaves", money: e.dollars }];
+    case "hand_started":
+      // The talk's hand starts at Sal's ante call. The hand for the keys has none, so it starts here.
+      return e.keysHand ? [{ kind: "hand.start", hand: e.hand, keysHand: true }] : [];
+    case "ante_called":
+      return [{ kind: "hand.start", hand: e.hand }];
+    case "ante_paid":
+      return e.seat === "You" ? [{ kind: "ante.paid" }] : [];
+    case "shuffle_started":
+      return [{ kind: "shuffle.start" }];
+    case "deal_done":
+      return [{ kind: "deal.done" }];
+    case "betting_round_started":
+      return [{ kind: "round.start", round: e.round, playerIn: view ? view.seats.You.inHand : true }];
+    case "turn_started":
+      return [{ kind: "turn.start", who: e.seat, toCall: e.toCallDollars, firstFacingBet: e.playersFirstTurnFacingABet }];
+    case "move":
+      return [
+        {
+          kind: "move",
+          who: e.seat,
+          move: e.move,
+          lastRaise: e.lastRaiseAllowed,
+          allIn: e.allIn,
+          raised: e.raisedWhose ?? undefined,
+          freeFold: e.foldedWhenCheckWasFree,
+          overBet: e.stacksSlidBack > 0,
+          saw: e.why?.code === "saw_strong" ? "strong" : e.why?.code === "saw_weak" ? "weak" : undefined,
+        },
+      ];
+    case "move_refused":
+      return e.reason === "out_of_turn" ? [{ kind: "move.out_of_turn" }] : e.reason === "too_many_cards" ? [{ kind: "draw.too_many" }] : [];
+    case "draw_started":
+      return [{ kind: "draw.start" }];
+    case "draw_turn_started":
+      return [{ kind: "draw.turn", who: e.seat }];
+    case "cards_swapped":
+      return [{ kind: "draw.swap", who: e.seat, count: e.count }];
+    case "showdown_started":
+      return [{ kind: "showdown.start" }];
+    case "hand_shown":
+      return [{ kind: "hand.shown", who: e.seat, handKind: kindOf(e.handKind) }];
+    case "pot_ended": {
+      const putIn: Partial<Record<Seat, number>> = {};
+      for (const seat of Object.keys(e.putInStacks) as SeatName[]) putIn[seat] = e.putInStacks[seat] * cfg.stackValue;
+      return [
+        {
+          kind: "pot.end",
+          winners: [...e.winners],
+          pot: e.potDollars,
+          by: e.endedBy === "showdown" ? "showdown" : "fold",
+          putIn,
+          losers: [...e.lostAtTheEnd],
+          tie: e.tie,
+          lastBetBy: e.lastBetOrRaiseBy,
+          called: e.lastBetOrRaiseCalled,
+          winnerBluffing: e.winnerWasBluffing,
+        },
+      ];
+    }
+    case "player_showed_after_win":
+      return [{ kind: "player.shows", handKind: e.lessThanAPair ? "nothing" : kindOf(e.handKind) }];
+    case "pot_pushed":
+      return [{ kind: "pot.pushed" }];
+    case "man_tops_up":
+      return [{ kind: "top_up", who: e.man }];
+    case "out_of_money":
+      return [{ kind: "player.broke" }];
+    case "keys_offered":
+      return [{ kind: "keys.offer" }];
+    case "keys_staked":
+      return [{ kind: "keys.in" }];
+    case "keys_won":
+      return [{ kind: "keys.won" }];
+    case "keys_lost":
+      return [{ kind: "keys.lost" }];
+    case "keys_kept":
+      return [{ kind: "keys.kept" }];
+    case "cards_seen":
+      return [{ kind: "cards.seen", seenBy: [...e.by] as Man[] }];
+    case "drink_poured_for":
+      return [{ kind: "pour.for", man: e.man }];
+    case "thing_done": {
+      // The name is the talk's own name for a thing of the room, or an event of script/shop_events.json.
+      if (!KNOWN.has(e.name) && !SHOP_EVENT.has(e.name)) {
+        if (!unknown.includes(e.name)) unknown.push(e.name);
+        return [];
+      }
+      return [{ kind: e.name as Happening["kind"], man: e.man ?? undefined, who: e.man ?? "You" }];
+    }
+    default:
+      // nudge_due (the talk times its own nudges from the same config keys), tells, rolls, money and
+      // the game's own notes carry nothing the talk answers.
+      return [];
+  }
+};
+
+/** The talk's read-only facts, read from the game's view of the table. */
+const factsFrom = (latest: () => GameView | null): TableView => ({
+  strength: (seat) => latest()?.seats[seat]?.strength ?? null,
+  bluffing: (seat) => latest()?.seats[seat]?.bluffing ?? false,
+  handKind: (seat) => kindOf(latest()?.seats[seat]?.handKind) ?? null,
+  stillIn: (seat) => latest()?.stillIn.includes(seat) ?? true,
+  // Hair that can be cut and grown is built in Phase 6. Until then both are true (addendum 001, section 3, item 5).
+  salBald: () => true,
+  donnieMustacheWhole: () => true,
+});
+
+/**
+ * Makes the talk for one night. Hand the answer to the night as its hook: it is called with what
+ * just happened and answers with the lines to say (line id, speaker, tick, moment, and why).
+ */
+export const talkForANight = (options: NightTalkOptions): NightTalk => {
+  let view: GameView | null = null;
+  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, view: factsFrom(() => view) });
+  const stackValue = (options.config?.game.stackValue ?? 0) || 10;
+  let log: Said[] = [];
+  let waiting: Said[] = [];
+  const unknownNames: string[] = [];
+  const lines = (said: Said[]): HookLine[] => {
+    const all = [...waiting, ...said];
+    waiting = [];
+    log.push(...all);
+    return all
+      .filter((s) => s.lineId && (s.what === "line" || s.what === "sound" || s.what === "cue"))
+      .map((s) => ({ speaker: s.speaker, lineId: s.lineId as string, words: LINE.get(s.lineId as string)?.text ?? "", why: s.reason, momentId: s.moment, startTick: s.tick }));
+  };
+  return {
+    talk,
+    unknownNames,
+    tell: (e, v) => {
+      view = v;
+      const tick = Math.max(e.tick, talk.tick);
+      return lines(talk.hook(tick, toHappenings(e, v, { stackValue }, unknownNames).map((h) => ({ ...h, tick }))));
+    },
+    step: (tick, v) => {
+      view = v;
+      return lines(talk.step(Math.max(tick, talk.tick)));
+    },
+    mayMove: (seat, tick, v) => {
+      view = v;
+      // What comes due on the way to this tick is kept and handed over with the next answer.
+      waiting.push(...talk.step(Math.max(tick, talk.tick)));
+      // A man who is talking is nudged only when it is his own turn, not when Sal is asked as the dealer.
+      return talk.mayMove(seat, v.turn === seat);
+    },
+    takeSaid: () => {
+      const taken = log;
+      log = [];
+      return taken;
+    },
+    takeNotes: () => talk.takeNotes(),
+    memory: () => talk.memory(),
+  };
+};

@@ -46,6 +46,7 @@ export const TABLE_KINDS = [
   "top_up", // who: a man pulls out more money
   "player.broke", // the player cannot pay the ante
   "keys.offer", // Sal has offered the last hand for the keys; the hold starts
+  "keys.kept", // the game's own word that the hold is over and the keys were kept (the talk also times it itself)
   "keys.in", // the player put the keys past the line
   "keys.won",
   "keys.lost",
@@ -98,6 +99,8 @@ export interface Happening {
   nightNumber?: number;
   lastNightBust?: boolean;
   hand?: number;
+  /** hand.start: this is the one hand played for the keys. No ante is called. */
+  keysHand?: boolean;
   round?: "before_draw" | "after_draw";
   /** round.start after the draw: the player is still in the hand. */
   playerIn?: boolean;
@@ -205,6 +208,8 @@ export interface Said {
   reason: string;
   /** The happening or the engine's own start that caused it. Lines of one cause share the number. */
   cause: number;
+  /** The tick on which it was set off. It may have waited since, for its turn or for a calm table. */
+  setOffTick: number;
   /** How it lands: "starts it", "cuts in", "under the line", or a wait. */
   lands: string;
   /** What the man does with it (the row's act and Detail), for the picture. */

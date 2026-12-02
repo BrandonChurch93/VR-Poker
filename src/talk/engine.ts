@@ -181,6 +181,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   let sips: number[] = [];
   let lastCauseOfMan = new Map<string, number>();
   let lastTriedCalm = -1;
+  let antePaid = false;
 
   const resetNight = () => {
     saidTonight = new Set();
@@ -312,20 +313,23 @@ export const createTalk = (options: TalkOptions): Talk => {
       const forThisTime = roots.filter((e) => e.nth === count);
       roots = forThisTime.length ? forThisTime : roots.filter((e) => e.nth === null);
     }
+    const fits = (e: Entry) => needsTrue(e.needs) && (!fire.only || fire.only(e));
+    const can = roots.filter((e) => fits(e) && lineFor(e) !== null);
     const wordless = (): Planned[] => {
-      // Rules 3 and 5: past the last written line the man does it without a word.
-      const e = roots.find((x) => x.repeat === "once" && saidTonight.has(x.id)) ?? roots[0];
-      return e && !fire.noAct ? [planned(e, m, e.id, true)] : [];
+      // Rules 3 and 5: past the last written line, or inside the lockout, the man does it without a word.
+      // The act is given only where the row has one, or where the act itself is the call (Vince, block A6).
+      const e = can[0] ?? roots.find((x) => fits(x) && x.repeat === "once" && wasSaid(x.id));
+      return e && !fire.noAct && (fire.silent || e.act || e.detail) ? [planned(e, m, e.id, true)] : [];
     };
     if (fire.silent) return wordless();
-    const can = roots.filter((e) => needsTrue(e.needs) && (!fire.only || fire.only(e)) && lineFor(e) !== null);
     let allowed = can.filter((e) => {
       const id = lineFor(e) as string;
-      return id !== lastLine && !(saidAt.has(id) && now - (saidAt.get(id) as number) < lockout);
+      // A line that is chosen and waiting counts as just said: it is not chosen again behind itself.
+      return id !== lastLine && !reserved.has(id) && !(saidAt.has(id) && now - (saidAt.get(id) as number) < lockout);
     });
     // Rule 1 beats rule 4: the game's own call is still said when its only line is locked out,
     // but never twice back to back.
-    if (!allowed.length && level === 1) allowed = can.filter((e) => lineFor(e) !== lastLine);
+    if (!allowed.length && level === 1) allowed = can.filter((e) => lineFor(e) !== lastLine && !reserved.has(lineFor(e) as string));
     if (!allowed.length) return wordless();
     const key = `${m.id}|${fire.who ?? ""}`;
     let bag = bags.get(key) ?? [];
@@ -415,6 +419,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       level: play.level,
       reason: play.reason,
       cause: play.cause,
+      setOffTick: play.raised,
       lands: item.entry.lands,
       act: [item.entry.act, item.entry.detail].filter((s) => s).join(": "),
     });
@@ -465,6 +470,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (play.kind === "story") nextStoryHand = hand + T.storyEveryHands[0] + rng.int(T.storyEveryHands[1] - T.storyEveryHands[0] + 1);
       }
     }
+    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23")) armAnteNudges(end - now);
     afterSaid(play, item);
     // A line of another play has the floor now: an exchange that had started is cut and dropped for
     // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
@@ -532,7 +538,7 @@ export const createTalk = (options: TalkOptions): Talk => {
             if (!main.cut) {
               main.cut = true;
               main.end = endOfWordTick(main.lineId, main.start, main.end, now);
-              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, lands: "", act: "" });
+              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
               if (queue.includes(main.play)) drop(main.play, "cut by a line of level 1 or 2 and dropped for the night");
             }
             if (now < main.end) return;
@@ -620,6 +626,14 @@ export const createTalk = (options: TalkOptions): Talk => {
     timers = timers.filter((t) => t.key !== key);
     timers.push({ at: now + ticks(seconds), kind, key, ...extra });
   };
+  /** The ante nudges count from the end of the ante call (the last line of the house rules on a first night). */
+  const armAnteNudges = (afterTicks: number) => {
+    G.anteNudgeSeconds.forEach((seconds, i) => timer(`ante.${i}`, seconds + afterTicks / hz, "talk.ante_nudge", { count: i + 1 }));
+  };
+  /** A nudge that is still waiting when the player has done the thing is not said. */
+  const dropWaiting = (moments: string[], why: string) => {
+    for (const p of [...queue]) if (!p.started && moments.includes(p.moment.id)) drop(p, `not said: ${why}`);
+  };
   const cancel = (prefix: string) => {
     timers = timers.filter((t) => !t.key.startsWith(prefix));
   };
@@ -656,11 +670,14 @@ export const createTalk = (options: TalkOptions): Talk => {
         // A story that could not get back in by the end of the next hand is dropped for the night.
         if (s && s.paused && hand > s.pausedHand + 1) drop(s, "the story could not go on in the same hand or the next, and is dropped for the night");
         talkStartedThisHand = !!story();
-        G.anteNudgeSeconds.forEach((seconds, i) => timer(`ante.${i}`, seconds, "talk.ante_nudge", { count: i + 1 }));
+        antePaid = !!h.keysHand; // the hand for the keys has no ante
+        if (!antePaid) armAnteNudges(0);
         break;
       }
       case "ante.paid":
+        antePaid = true;
         cancel("ante.");
+        dropWaiting(["A1.m02", "A1.m03"], "the player has paid");
         break;
       case "shuffle.start": {
         cancel("ante.");
@@ -700,6 +717,7 @@ export const createTalk = (options: TalkOptions): Talk => {
           betOnPlayerFirst = false;
           if (tryWindow === "turn") tryWindow = null;
           cancel("turn.");
+          dropWaiting(["B6.m01", "B6.m02", "B6.m03"], "the player has moved");
           if (h.move === "fold") {
             playerFolded = true;
             n.foldsInARow = (n.foldsInARow ?? 0) + 1;
@@ -740,6 +758,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         timer("keys", G.keysHoldSeconds, "talk.keys_hold");
         break;
       case "keys.in":
+      case "keys.kept":
         cancel("keys");
         break;
       case "keys.lost":
@@ -889,7 +908,11 @@ export const createTalk = (options: TalkOptions): Talk => {
         const u = unders.splice(i--, 1)[0];
         start(u.play, u.item, true);
       }
-    if (!inNight) return;
+    if (!inNight) {
+      // The night is over: nothing new is set off, and what was already chosen (the good night) is still said.
+      tryStart();
+      return;
+    }
     if (queue.length)
       for (const p of [...queue])
         if (p.level >= 3 && !p.started && now - p.raised > stale && p.keepUntilHand < hand) drop(p, "waited too long, went stale and was dropped (rule 1)");
