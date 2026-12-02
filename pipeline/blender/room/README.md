@@ -33,7 +33,10 @@ when `--light` is given:
 - One picture, three groups (config `look.lightGroups`), one in each channel: red the lamp, green the neon, blue the
   fill. A channel holds sqrt(value / top); the tops are in the `.json` beside it. Each group is white light of strength
   1 on plain grey shapes (grey 0.5): no colour and no material is baked in, since none is final before the Look lock.
-  The lamp is a point light where the bulb hangs, under the shade; the neon is the tube's own glow, behind the beads;
+  The lamp is the look's lamp (`config/look.json`, `lightGroups.lamp`): a cone straight down from where the bulb
+  hangs, its half angle `angleDegrees` and its soft edge `softness` read from that file, 100 of Blender's watts
+  (STATED: 4 pi of them are one candela of a three.js light). The first bake had a bare point light there and lit
+  the left wall much more than V3 shows; it was replaced. The neon is the tube's own glow, behind the beads;
   the fill is Cycles' ambient occlusion within 1.5 m (the room is closed: no sky reaches it).
 - `src/scenes/room/shapes.ts` draws the objects that stand still with it: colour times (lamp colour x lamp level x
   lamp + neon colour x neon level x neon + fill colour x fill), the colours from `config/look.json`, the levels from
@@ -56,17 +59,27 @@ when `--light` is given:
   here because the lead gave the room's owner the room's light before the Look lock; it bakes no colour and no
   material, so the Look lock can take it over or replace it.
 
-MEASURED on this machine (4 cores, Intel Xeon 2.9 GHz, no graphics card used by Cycles), seconds for each group:
+MEASURED on this machine (4 cores, Intel Xeon 2.9 GHz, no graphics card used by Cycles), seconds for each group.
+The rough set's seconds were taken while the test suite ran beside the bake, so they are long; the earlier bake of
+the same set with the point light, alone on the machine, took 161.2, 217.2 and 74.6 s (7 min 40 s in all):
 
 | Set | Picture | Samples | Lamp (s) | Neon (s) | Fill (s) | Picture (bytes) | Shapes with UVs (bytes) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| rough | 2048 by 2048 | 48 | 161.2 | 217.2 | 74.6 | 2,056,626 | 1,070,256 |
-| film | 2048 by 2048 | 48 | 176.4 | 233.3 | 77.1 | 2,117,567 | 6,946,868 |
+| rough | 2048 by 2048 | 48 | 215.7 | 346.4 | 76.5 | 2,051,421 | 1,070,256 |
+| film | 2048 by 2048 | 48 | 164.1 | 233.4 | 79.2 | 2,103,138 | 6,946,868 |
 
-Each whole run (shapes, unwrap, three groups, picture, file) took 7 min 40 s for the rough set and 8 min 16 s for the
-film set (MEASURED, `time`). The covered share of the picture is 0.45 (rough) and 0.42 (film). Both pictures and both
-shape files are under `repo.hostedFileMaxMb` (10 MB); the film shapes grew from 5,718,332 to 6,946,868 bytes with the
-UVs. An earlier trial at 1024 by 1024 and 64 samples took 156 s in all and gave a 1,112,824-byte picture with about
-30 texels to the metre and white specks high on the walls; it was not kept.
+Each whole run (shapes, unwrap, three groups, picture, file) took 8 min 6 s for the film set, alone on the machine,
+and 10 min 46 s for the rough set beside the test suite (MEASURED, `time`). The covered share of the picture is 0.45
+(rough) and 0.42 (film). Both pictures and both shape files are under `repo.hostedFileMaxMb` (10 MB); the film
+shapes grew from 5,718,332 to 6,946,868 bytes with the UVs. MEASURED: a second build writes the same shapes file
+byte for byte (sha256 equal for both sets), so the UVs do not move between bakes. An earlier trial at 1024 by 1024
+and 64 samples took 156 s in all and gave a 1,112,824-byte picture with about 30 texels to the metre and white specks
+high on the walls; it was not kept.
 
-Not done: KTX2; bounce light stored per group for the things that move (kit/03); the fallback (not needed).
+The room from nothing, one command: `bash pipeline/blender/room/make_room.sh` (Blender if it is missing, the layout
+file, both sets with their light maps, the room's tests): about 17 minutes on 4 cores, 1 more the first time for
+Blender. STATED: the script was written at the end of the second owner's time and was not run end to end; each of
+its lines was run by hand in this round.
+
+Not done: KTX2; bounce light stored per group for the things that move (kit/03); the fallback (not needed); more
+samples for the neon's group (its grain shows as blotches on the walls from a gain of 3 up).
