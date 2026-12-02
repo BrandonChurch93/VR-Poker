@@ -1,6 +1,6 @@
 # The buy menu's rows, read before they are bought
 
-Written Dec 2, 2026, 8:35:19 AM MT by `node pipeline/sound/shop-risk.mjs`. No call was made, no credential was read, nothing was bought, and `sound/sounds.json` was not changed: the build does not edit it. Nobody in the build can hear.
+Written Dec 2, 2026, 1:26:39 PM MT by `node pipeline/sound/shop-risk.mjs`. No call was made, no credential was read, nothing was bought, and `sound/sounds.json` was not changed: the build does not edit it. Nobody in the build can hear.
 
 What is what:
 
@@ -10,7 +10,7 @@ What is what:
 
 ## What the rows already bought show (MEASURED)
 
-The history is the 88 rows bought before the shop; a call for a row of the shop is not counted here, so this paper does not change as the shop is bought. A "failed" call is one whose note in the ledger names a check not passed at its first reading. A "no-cost road" is a second reading or cut of a take already bought, with no call.
+The history is the 88 rows bought before the shop; a call for a row of the shop is not counted here, so this paper does not change as the shop is bought. A new take bought on a note from Brandon (kit/addenda/012, M56) is not counted either: it is held to pass marks of its own. A "failed" call is one whose note in the ledger names a check not passed at its first reading. A "no-cost road" is a second reading or cut of a take already bought, with no call.
 
 | Kind | Bought rows | Calls | Calls that failed a check at first (which) | Rows with a remake (for which check) | Rows with a no-cost road |
 | --- | --- | --- | --- | --- | --- |

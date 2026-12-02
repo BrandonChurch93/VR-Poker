@@ -135,7 +135,7 @@ describe("the sound system beside the real room", () => {
     expect(ticks.length).toBe(Math.floor(TICKS / turn));
     for (let i = 1; i < ticks.length; i++) expect(ticks[i] - ticks[i - 1]).toBe(turn);
   });
-  it("plays one piece of the radio at a time, the night's first from part way in, with static under it", () => {
+  it("plays one piece of the radio at a time, the night's first from part way in, with static only in the gap after it (M57)", () => {
     const radio = config.music.radio.map((p) => p.id);
     let open = 0;
     let most = 0;
@@ -148,9 +148,21 @@ describe("the sound system beside the real room", () => {
     const first = log.find((e) => e.kind === "music" && e.action === "play");
     expect(first?.offsetTicks).toBe(engine.world.room.radioQueue.index === 0 ? engine.world.room.radioQueue.offsetTicks : first?.offsetTicks);
     expect(first?.source).toBe("radio");
-    const statics = log.filter((e) => e.id === "bed.radio_static" && e.action === "play");
-    expect(statics.length).toBe(1);
-    expect(statics[0].tick).toBe(first?.tick);
+    // The static (the manager's call M57): none while a piece plays. It starts on the tick a piece stops, and
+    // its stop's fade ends on the tick the next piece starts.
+    const pieces = log.filter((e) => e.kind === "music" && radio.includes(e.id));
+    const statics = log.filter((e) => e.id === "bed.radio_static");
+    expect(statics.filter((e) => e.action === "play").length).toBeGreaterThan(0);
+    let playing = false;
+    for (const e of log) {
+      if (e.kind === "music" && radio.includes(e.id)) playing = e.action === "play" ? true : e.action === "stop" ? false : playing;
+      if (e.id === "bed.radio_static" && e.action === "play") {
+        expect(playing, `static started at tick ${e.tick} while a piece plays`).toBe(false);
+        expect(pieces.some((m) => m.action === "stop" && m.tick === e.tick), `static at tick ${e.tick} starts as a piece ends`).toBe(true);
+        expect(e.fadeTicks).toBe(Math.round(config.mix.radioStaticFadeSeconds * config.clock.tickHz));
+      }
+      if (e.id === "bed.radio_static" && e.action === "stop") expect(pieces.some((m) => m.action === "play" && m.tick === e.tick + e.fadeTicks), `static stopped at tick ${e.tick} is gone as the next piece starts`).toBe(true);
+    }
   });
   it("sets the neon's hum once for each pull of the lamp's chain", () => {
     expect(engine.world.room.lamp.pulls).toBe(PULLS.length);

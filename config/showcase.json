@@ -492,6 +492,16 @@
     "roomTailBelowDryDb": 18.0,
     "roomTailToleranceDb": 0.5,
     "pageMasterDb": 0.0,
+    "trimDb": {
+      "bed.room_tone": -6,
+      "bed.fan_motor": -3,
+      "bed.neon": -3,
+      "bed.street": -3,
+      "bed.radio_static": -6,
+      "fan.tick": -3
+    },
+    "radioStaticFadeSeconds": 0.3,
+    "trimNote": "trimDb: decibels laid on one sound's own level, by its id, over the level its class has (Brandon's notes at Review stop 2, calls M57 and M58). The sound system writes it into the row's gain in the sound log, so the page and the offline mixer play the same number. radioStaticFadeSeconds: the fade in and the fade out of bed.radio_static in the gap between two pieces of the radio.",
     "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking."
   },
   "game": {

@@ -4,8 +4,8 @@ MADE BY A TOOL, not typed: `npm run sound:dealtable -- --preset P --seed N --kee
 
 | take | tree it ran on | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst, ms | mark to rest, each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| hand.whole, seed 2 | ae3e0d24 (a merge of cdb171ed and 9d48835a) | 27 | 27 | yes, one a card | 0, 0 | 0 | 6.0 | -3.4 (12), +3.8 (12), +6.0 (3) | 20 | 4 | 16 | 0 |
-| review.hand, seed 27 | ae3e0d24 (a merge of cdb171ed and 9d48835a) | 27 | 27 | yes, one a card | 0, 0 | 0 | 6.0 | -3.4 (11), +3.8 (11), +6.0 (5) | 22 | 3 | 15 | 0 |
+| hand.whole, seed 2 | 02c76266 (a merge of 7dcc3ef2 and ada20a52) | 27 | 27 | yes, one a card | 0, 0 | 0 | 6.0 | -3.4 (12), +3.8 (12), +6.0 (3) | 20 | 4 | 16 | 0 |
+| review.hand, seed 27 | 02c76266 (a merge of 7dcc3ef2 and ada20a52) | 27 | 27 | yes, one a card | 0, 0 | 0 | 6.0 | -3.4 (11), +3.8 (11), +6.0 (5) | 22 | 3 | 15 | 0 |
 
 Rule 3 (B174): a piece whose start would fall before the card leaves the hand is not in that card's draw; a shut-out is a card that had at least one such piece. No piece left: every piece was shut out, the card takes today's draw and starts on its leaving tick.
 
@@ -53,7 +53,7 @@ The plan's own counts: 27 cards read, 27 sounds written, 16 cards with a piece s
 The game's own happenings in the take: deal_started 4232; deal_done 4233; cards_swapped 5917 (Donnie); cards_swapped 6724 (You); cards_swapped 6862 (Sal).
 Before the take's first tick (1865) the game had already run from the night's start: 0 cards read and 0 sounds of cards.deal still in the log there; they are not in the counts above.
 
-Made Dec 2, 2026, 11:22 AM MT on the tree ae3e0d24 (a merge of cdb171ed and 9d48835a).
+Made Dec 2, 2026, 12:30 PM MT on the tree 02c76266 (a merge of 7dcc3ef2 and ada20a52).
 
 ## The cards dealt and their sounds: preset review.hand, seed 27, 9600 ticks from the night's tick 8252
 
@@ -99,4 +99,4 @@ The plan's own counts: 27 cards read, 27 sounds written, 15 cards with a piece s
 The game's own happenings in the take: deal_started 9650; deal_done 9651; cards_swapped 12279 (Donnie); cards_swapped 14312 (You); cards_swapped 14492 (Vince); cards_swapped 14677 (Sal).
 Before the take's first tick (8252) the game had already run from the night's start: 29 cards read and 29 sounds of cards.deal still in the log there; they are not in the counts above.
 
-Made Dec 2, 2026, 11:21 AM MT on the tree ae3e0d24 (a merge of cdb171ed and 9d48835a).
+Made Dec 2, 2026, 12:30 PM MT on the tree 02c76266 (a merge of 7dcc3ef2 and ada20a52).
