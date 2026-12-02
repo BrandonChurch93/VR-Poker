@@ -10,16 +10,16 @@ Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT). Every answer of every take is 
 
 ## Counts
 
-- Takes described: 217 (of them 2 failed and marked before this decision, the marks lifted by kit/addenda/009: `beer.cap`).
+- Takes described: 219 (of them 2 failed and marked before this decision, the marks lifted by kit/addenda/009: `beer.cap`).
 - Not failed at the first ask: 52.
 - Not failed, with one fail of three (to listen to first): 4.
-- Failed two of three, in this table: 159. (a) names something in `must_not`: 16. (b) only misses the thing in `sounds_like`: 143.
+- Failed two of three, in this table: 161. (a) names something in `must_not`: 16. (b) only misses the thing in `sounds_like`: 145.
 - Not run (every ask came back with no description): 0. Not decided (fewer than three descriptions came back and fewer than two fail): 0.
 - Single asks that came back with no description for a file that measures as not silent: 108.
 - Rows of `sound/sounds.json` with at least one take in this table: 68.
 - Takes where two of the three answers name something in `must_not`: 7. Takes where ALL THREE name the same `must_not` thing: 4 (`glass.tip`, `table.knock`, `cards.pickup`).
 
-## The table (159)
+## The table (161)
 
 | Row | Piece | Kept take | The row asks for (`sounds_like`) | Must not be (`must_not`) | The three answers (STATED by the tool) | Half |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -182,3 +182,5 @@ Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT). Every answer of every take is 
 | `cards.flip` (keeps 4) | 2 | `cards.flip.piece2.wav` | a card turned over and laid on felt with a small crisp snap | a loud slap on wood | 1: no description came back ("Silence."): not run<br>2: no description came back ("Nothing."): not run<br>3: A coin dropping (FAILS b)<br>4: A bell ringing. (FAILS b)<br>5: Typing on a keyboard. (FAILS b) | (b) |
 | `money.push` (keeps 4) | 4 | `money.push.piece4.wav` | a banded stack of paper bills pushed a short way across felt: soft paper weight dragging | coins, poker chips, plastic | 1: Hands rubbing together (FAILS b)<br>2: A stapler (FAILS b)<br>3: no description came back ("No audio was provided with your request. Please attach or upload the recording so I can tell you what is heard."): not run<br>4: no description came back ("No audio was provided."): not run<br>5: Crumpling paper (FAILS b) | (b) |
 | `cards.flip` (keeps 4) | 1 | `cards.flip.piece1.wav` | a card turned over and laid on felt with a small crisp snap | a loud slap on wood | 1: no description came back ("Nothing."): not run<br>2: A single chime. (FAILS b)<br>3: A page turning. (FAILS b)<br>4: Pages turning. (FAILS b) | (b) |
+| `glass.tip` (keeps 1) | 1 | `glass.tip.take1.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: Shaking a pill bottle. (FAILS b)<br>2: Ice cubes rattling in a glass, then the glass is set down. (FAILS b)<br>3: Ice clinking in a glass. (FAILS b) | (b) |
+| `glass.tip` (keeps 1) | 2 | `glass.tip.take2.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: A coin spinning and stopping. (FAILS b)<br>2: A coin spinning. (FAILS b)<br>3: A spinning top. (FAILS b) | (b) |

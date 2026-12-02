@@ -818,7 +818,13 @@ const cmdScene = () => {
   } else if (good.length) fail(`${key} has its one take in the ledger. A second is only the one remake after a failed check (--remake "<reason>"). Nothing was bought.`);
   else if (mine.some((r) => /failed call/.test(r.note) && num(r.credits_charged) > 0)) fail(`${key} has a failed call that was charged. One retry at most, once the failure is understood: --retry "<what failed>". Nothing was bought.`);
 
-  orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
+  // kit/addenda/009, section 5 (M24): a line voiced alone that both hearings of the speech-to-text check hear with
+  // the same other word has its one remake, alone. The order's guard knows only the remake after a failed machine
+  // check, so this one is let through here and nowhere else: the row's verdict in audio/records/words-heard.json
+  // must say so, for the cut file as it is now.
+  const heardRow = lineId ? (readHeard().rows ?? {})[lineId] : null;
+  const byWordsRemake = Boolean(remake && lineId && heardRow && heardRow.alone && heardRow.remake && !heardRow.fault && heardRow.sha256 === sha(path.join(P.voiceCuts, `${lineId}.wav`)).slice(0, 16));
+  if (!byWordsRemake) orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
 
   // The model must be one the account lists for voices (costs nothing to ask).
   if (!dry) {
@@ -1321,6 +1327,33 @@ const cmdShip = () => {
   process.exit(readFaults.length ? 5 : loopFaults.length ? 3 : 0);
 };
 
-const commands = { recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+/** The verdict of a row's remakes by the manager's measures, printed and written into the row's record. No call. */
+const cmdJudge = () => {
+  const id = flag("id");
+  const mr = managerRemake(id);
+  if (!mr) fail(`pipeline/sound/remake-words.json names no remake of "${id}".`);
+  const out = [
+    "",
+    `## The remakes by the manager's answer ${mr.call}, judged (${mtNow()})`,
+    "",
+    `- The rule (\`kit/addenda/009\`, section 6; ${mr.call}; Decision B38; \`pipeline/sound/remake-words.json\`): each remake is judged by its measured checks, by where its sounds lie (the first within ${mr.entry.judged.firstSoundWithinSeconds} s of the start, the loudest in the first ${mr.entry.judged.loudestWithinSeconds} s) and by three descriptions (at most ${mr.entry.judged.atMostNaming} names ${mr.entry.judged.naming}). The row ships the remakes that pass, and only them; if none passes the first takes ship as before, the row heads the list of those to listen to first and goes back to the manager. No third buy.`,
+    `- How the two places are measured: the file as one channel, in slices of 10 ms, each by its loudest sample. Silence as \`kit/12-SOUND.md\`, section 6, has it: under ${E.checks.silenceBelowPeakDb} dB below the file's own peak. The first sound: the start of the first slice that is not silent. The loudest: the start of the slice that holds the file's loudest sample.`,
+    ...Object.entries(mr.takes).flatMap(([take, v]) => [
+      `- Remake of take ${take}, \`${v.file}\` (charged ${v.charged}): ${v.pass ? "PASSES" : v.judged ? "DOES NOT PASS" : "NOT JUDGED YET"}. First sound at ${v.where.first} s; loudest slice at ${v.where.loudest} s.`,
+      ...v.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? `: ${l.detail}` : ""}`),
+      `  - The three descriptions (STATED by a tool, not a hearing): ${v.answers.map((a) => `"${a}"`).join("; ") || "none yet"}`,
+    ]),
+    `- What ships: ${mr.state}: ${Object.entries(mr.ships).map(([t, w]) => `take ${t}: ${w === "remake" ? "its remake" : w === "first" ? "the first take" : "nothing"}`).join("; ")}. All the files are kept for Brandon.`,
+    "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard them)",
+    "",
+  ];
+  console.log(out.join("\n"));
+  if (!flag("print")) {
+    const recordFile = path.join(P.records, `${id}.md`);
+    fs.writeFileSync(recordFile, fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" + out.join("\n"));
+  }
+};
+
+const commands = { judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();

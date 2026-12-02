@@ -10,7 +10,7 @@ The blind description of `kit/12-SOUND.md`, section 6 (the manager's calls M18 a
 
 - Written by `node pipeline/sound/described.mjs`.
 
-Counts: 217 takes described; 52 not failed at the first ask; 4 not failed with one fail of three; 159 failed two of three with the mark held (16 name something in `must_not`, 143 only miss the thing in `sounds_like`); 2 failed two of three and marked; 0 not run; 0 not decided; 0 not described yet. Asks that came back with no description: 108.
+Counts: 219 takes described; 52 not failed at the first ask; 4 not failed with one fail of three; 161 failed two of three with the mark held (16 name something in `must_not`, 145 only miss the thing in `sounds_like`); 2 failed two of three and marked; 0 not run; 0 not decided; 0 not described yet. Asks that came back with no description: 108.
 
 ## Failed two of three, marked in the ledger before kit/addenda/009 (the marks are lifted: a description fails no take) (2)
 
@@ -19,7 +19,7 @@ Counts: 217 takes described; 52 not failed at the first ask; 4 not failed with o
 | `beer.cap.take1.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a bottle.<br>2: Opening a soda can. (FAILS a)<br>3: Opening a beverage can. (FAILS a) | descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time) | Dec 2, 2026, 2:31 AM MT |
 | `beer.cap.take1.remake.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a soda can. (FAILS a)<br>2: A fart followed by a click. (FAILS b)<br>3: Opening a bottle. | description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again) | Dec 2, 2026, 2:42 AM MT |
 
-## Failed two of three, the mark held (Decision B34) (159)
+## Failed two of three, the mark held (Decision B34) (161)
 
 | Kept take | The row asks for | Must not be | What the tool says it hears (STATED) | The buyer's reading | Described |
 | --- | --- | --- | --- | --- | --- |
@@ -182,6 +182,8 @@ Counts: 217 takes described; 52 not failed at the first ask; 4 not failed with o
 | `cards.flip.piece2.wav` | a card turned over and laid on felt with a small crisp snap | a loud slap on wood | 1: no description came back ("Silence."): not run<br>2: no description came back ("Nothing."): not run<br>3: A coin dropping (FAILS b)<br>4: A bell ringing. (FAILS b)<br>5: Typing on a keyboard. (FAILS b) | descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run | Dec 2, 2026, 3:37 AM MT |
 | `money.push.piece4.wav` | a banded stack of paper bills pushed a short way across felt: soft paper weight dragging | coins, poker chips, plastic | 1: Hands rubbing together (FAILS b)<br>2: A stapler (FAILS b)<br>3: no description came back ("No audio was provided with your request. Please attach or upload the recording so I can tell you what is heard."): not run<br>4: no description came back ("No audio was provided."): not run<br>5: Crumpling paper (FAILS b) | descriptions 1, 2 and 5 name another thing and miss what the row asks for; asks 3, 4 came back with no description and are written not run | Dec 2, 2026, 3:37 AM MT |
 | `cards.flip.piece1.wav` | a card turned over and laid on felt with a small crisp snap | a loud slap on wood | 1: no description came back ("Nothing."): not run<br>2: A single chime. (FAILS b)<br>3: A page turning. (FAILS b)<br>4: Pages turning. (FAILS b) | descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run | Dec 2, 2026, 3:37 AM MT |
+| `glass.tip.take1.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: Shaking a pill bottle. (FAILS b)<br>2: Ice cubes rattling in a glass, then the glass is set down. (FAILS b)<br>3: Ice clinking in a glass. (FAILS b) | descriptions 1, 2 and 3 name another thing and miss what the row asks for | Dec 2, 2026, 4:02 AM MT |
+| `glass.tip.take2.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: A coin spinning and stopping. (FAILS b)<br>2: A coin spinning. (FAILS b)<br>3: A spinning top. (FAILS b) | descriptions 1, 2 and 3 name another thing and miss what the row asks for | Dec 2, 2026, 4:02 AM MT |
 
 ## Not failed: described three times and failed once (to listen to first) (4)
 

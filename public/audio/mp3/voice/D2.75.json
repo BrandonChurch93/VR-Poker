@@ -1,0 +1,319 @@
+{
+ "id": "D2.75",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slowing down, ominous] Then he sees a lady in the stands. Big hat, flowers on it.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 16.34,
+  "end": 20.61
+ },
+ "seconds": 4.27,
+ "words": {
+  "start": -0.259,
+  "end": 3.941
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.266,
+   "end": -0.259
+  },
+  {
+   "c": "T",
+   "start": -0.259,
+   "end": -0.239
+  },
+  {
+   "c": "h",
+   "start": -0.239,
+   "end": -0.219
+  },
+  {
+   "c": "e",
+   "start": -0.219,
+   "end": -0.199
+  },
+  {
+   "c": "n",
+   "start": -0.199,
+   "end": -0.179
+  },
+  {
+   "c": " ",
+   "start": -0.179,
+   "end": -0.099
+  },
+  {
+   "c": "h",
+   "start": -0.099,
+   "end": -0.059
+  },
+  {
+   "c": "e",
+   "start": -0.059,
+   "end": -0.019
+  },
+  {
+   "c": " ",
+   "start": -0.019,
+   "end": 0.061
+  },
+  {
+   "c": "s",
+   "start": 0.061,
+   "end": 0.101
+  },
+  {
+   "c": "e",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "e",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "s",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.301
+  },
+  {
+   "c": "a",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.461
+  },
+  {
+   "c": "l",
+   "start": 0.461,
+   "end": 0.541
+  },
+  {
+   "c": "a",
+   "start": 0.541,
+   "end": 0.621
+  },
+  {
+   "c": "d",
+   "start": 0.621,
+   "end": 0.701
+  },
+  {
+   "c": "y",
+   "start": 0.701,
+   "end": 0.781
+  },
+  {
+   "c": " ",
+   "start": 0.781,
+   "end": 0.821
+  },
+  {
+   "c": "i",
+   "start": 0.821,
+   "end": 0.841
+  },
+  {
+   "c": "n",
+   "start": 0.841,
+   "end": 0.861
+  },
+  {
+   "c": " ",
+   "start": 0.861,
+   "end": 0.941
+  },
+  {
+   "c": "t",
+   "start": 0.941,
+   "end": 0.968
+  },
+  {
+   "c": "h",
+   "start": 0.968,
+   "end": 0.994
+  },
+  {
+   "c": "e",
+   "start": 0.994,
+   "end": 1.021
+  },
+  {
+   "c": " ",
+   "start": 1.021,
+   "end": 1.181
+  },
+  {
+   "c": "s",
+   "start": 1.181,
+   "end": 1.261
+  },
+  {
+   "c": "t",
+   "start": 1.261,
+   "end": 1.341
+  },
+  {
+   "c": "a",
+   "start": 1.341,
+   "end": 1.421
+  },
+  {
+   "c": "n",
+   "start": 1.421,
+   "end": 1.501
+  },
+  {
+   "c": "d",
+   "start": 1.501,
+   "end": 1.581
+  },
+  {
+   "c": "s",
+   "start": 1.581,
+   "end": 1.661
+  },
+  {
+   "c": ".",
+   "start": 1.661,
+   "end": 1.901
+  },
+  {
+   "c": " ",
+   "start": 1.901,
+   "end": 2.141
+  },
+  {
+   "c": "B",
+   "start": 2.141,
+   "end": 2.194
+  },
+  {
+   "c": "i",
+   "start": 2.194,
+   "end": 2.248
+  },
+  {
+   "c": "g",
+   "start": 2.248,
+   "end": 2.301
+  },
+  {
+   "c": " ",
+   "start": 2.301,
+   "end": 2.461
+  },
+  {
+   "c": "h",
+   "start": 2.461,
+   "end": 2.541
+  },
+  {
+   "c": "a",
+   "start": 2.541,
+   "end": 2.621
+  },
+  {
+   "c": "t",
+   "start": 2.621,
+   "end": 2.701
+  },
+  {
+   "c": ",",
+   "start": 2.701,
+   "end": 2.901
+  },
+  {
+   "c": " ",
+   "start": 2.901,
+   "end": 3.101
+  },
+  {
+   "c": "f",
+   "start": 3.101,
+   "end": 3.158
+  },
+  {
+   "c": "l",
+   "start": 3.158,
+   "end": 3.215
+  },
+  {
+   "c": "o",
+   "start": 3.215,
+   "end": 3.272
+  },
+  {
+   "c": "w",
+   "start": 3.272,
+   "end": 3.33
+  },
+  {
+   "c": "e",
+   "start": 3.33,
+   "end": 3.387
+  },
+  {
+   "c": "r",
+   "start": 3.387,
+   "end": 3.444
+  },
+  {
+   "c": "s",
+   "start": 3.444,
+   "end": 3.501
+  },
+  {
+   "c": " ",
+   "start": 3.501,
+   "end": 3.581
+  },
+  {
+   "c": "o",
+   "start": 3.581,
+   "end": 3.661
+  },
+  {
+   "c": "n",
+   "start": 3.661,
+   "end": 3.741
+  },
+  {
+   "c": " ",
+   "start": 3.741,
+   "end": 3.821
+  },
+  {
+   "c": "i",
+   "start": 3.821,
+   "end": 3.861
+  },
+  {
+   "c": "t",
+   "start": 3.861,
+   "end": 3.901
+  },
+  {
+   "c": ".",
+   "start": 3.901,
+   "end": 3.941
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -8692,6 +8692,38 @@
    "model": "small.en",
    "when": "Dec 2, 2026, 3:58 AM MT",
    "file": "audio/voice/cuts/C14.04.wav"
+  },
+  "1c5896a2472720b166709d344d08ae2ee7d7ecffc0da5d78bfc7ec00f1a01a6a:small.en": {
+   "text": "Bets are 20 now.",
+   "words": [
+    {
+     "w": "Bets",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.436
+    },
+    {
+     "w": "are",
+     "start": 0.48,
+     "end": 0.6,
+     "p": 0.65
+    },
+    {
+     "w": "20",
+     "start": 0.6,
+     "end": 0.9,
+     "p": 0.825
+    },
+    {
+     "w": "now.",
+     "start": 0.9,
+     "end": 1.3,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 4:06 AM MT",
+   "file": "audio/voice/cuts/A5.33.wav"
   }
  },
  "rows": {
@@ -9205,20 +9237,20 @@
   "A5.33": {
    "id": "A5.33",
    "piece": "hand",
-   "take": "A5.33.take1",
+   "take": "A5.33.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "Bets are twenty now.",
    "cut": {
-    "file": "audio/voice/source/A5.33.take1.wav",
-    "start": 0,
-    "end": 1.52
+    "file": "audio/voice/source/A5.33.take1.remake.wav",
+    "start": 0.01,
+    "end": 1.6
    },
-   "sha256": "276b5acd2fd250b6",
+   "sha256": "1c5896a2472720b1",
    "first": {
     "model": "small.en",
-    "heard": "That's a 20 now.",
-    "pass": false,
+    "heard": "Bets are 20 now.",
+    "pass": true,
     "want": [
      "bets",
      "are",
@@ -9226,58 +9258,25 @@
      "now"
     ],
     "got": [
-     "thats",
-     "a",
-     "twenty",
-     "now"
-    ],
-    "missing": [
-     "bets",
-     "are"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "thats",
-     "a"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "That's a 20 now!",
-    "pass": false,
-    "want": [
      "bets",
      "are",
      "twenty",
      "now"
     ],
-    "got": [
-     "thats",
-     "a",
-     "twenty",
-     "now"
-    ],
-    "missing": [
-     "bets",
-     "are"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "thats",
-     "a"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-   "pass": false,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
-   "remake": true,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:59 AM MT"
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 4:06 AM MT"
   },
   "A6.11": {
    "id": "A6.11",

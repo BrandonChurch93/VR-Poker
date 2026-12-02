@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 76 cut files heard; 67 pass (6 of them by the second hearing only); 1 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 5 not failed and named to listen to first.
+Counts: 76 cut files heard; 68 pass (6 of them by the second hearing only); 1 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 5 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -15,11 +15,9 @@ Counts: 76 cut files heard; 67 pass (6 of them by the second hearing only); 1 a 
 | --- | --- | --- | --- | --- | --- |
 | `A5.07` | hand | One. | One. One. | One. One. | a fault of the take: both hearings hear a word said twice |
 
-## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (1)
+## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (0)
 
-| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
-| --- | --- | --- | --- | --- | --- |
-| `A5.33` | hand | Bets are twenty now. | That's a 20 now. | That's a 20 now! | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
+None.
 
 ## Not failed, to listen to first, with what was heard (5)
 
@@ -38,7 +36,7 @@ Counts: 76 cut files heard; 67 pass (6 of them by the second hearing only); 1 a 
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (67)
+## Passed (68)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -56,6 +54,7 @@ Counts: 76 cut files heard; 67 pass (6 of them by the second hearing only); 1 a 
 | `A5.16` | hand | Gimme three — no, two... three. | Gimme three. No, two. Three. | not needed | passed |
 | `A5.20` | hand | Dealer takes one. | Dealer takes one. | not needed | passed |
 | `A5.27` | hand | Two for the new guy. | Two for the new guy. | not needed | passed |
+| `A5.33` | hand | Bets are twenty now. | Bets are 20 now. | not needed | passed |
 | `A6.11` | hand | Check, I'm setting a trap — forget I said that. | Check. I'm setting a trap. Forget I said that. | not needed | passed |
 | `A6.22` | hand | Let's find out. | Let's find out. | not needed | passed |
 | `A6.27` | hand | I'm betting, I got a feeling! | I'm betting! I got a feeling! | not needed | passed |
