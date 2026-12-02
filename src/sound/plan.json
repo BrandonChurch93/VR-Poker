@@ -1,0 +1,651 @@
+{
+ "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's ruling B206, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit. PROPOSED: proposed by the sound engine's fifth owner from the row's own words; `says` is in the row's `source` or `when`, `holds` is in the unit's `what`. Nobody has ruled it: the lead rules each entry. UNKNOWN: the row's own words do not tell the unit; `missing` says what is missing. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md; an entry is never \"plays today\".",
+ "entries": [
+  {
+   "id": "street.car_pass",
+   "thing": "the street beyond the wall",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words in config/showcase.json name the street or what is beyond the wall; the nearest word is the room's \"walls\""
+  },
+  {
+   "id": "street.horn_far",
+   "thing": "the street beyond the wall",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the street or what is beyond the wall; the nearest word is the room's \"walls\""
+  },
+  {
+   "id": "street.siren_pass",
+   "thing": "the street beyond the wall",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the street or what is beyond the wall; the nearest word is the room's \"walls\""
+  },
+  {
+   "id": "cards.overhand",
+   "thing": "Sal's hands and the deck",
+   "mark": "PROPOSED",
+   "unit": "sal",
+   "phase": 3,
+   "says": "Sal's hands",
+   "holds": "acting",
+   "why": "the row says \"Sal's hands\"; the unit's words in config/showcase.json hold \"acting\"; the row names Sal's hands; the deck is the table's"
+  },
+  {
+   "id": "cards.pickup",
+   "thing": "the player's or a man's hand",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "five cards picked up",
+   "holds": "cards",
+   "why": "the row says \"five cards picked up\"; the unit's words in config/showcase.json hold \"cards\"; the cards are the table's; the hand that lifts them is the player's or a man's"
+  },
+  {
+   "id": "cards.floor",
+   "thing": "the cards on the floor",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the cards on the floor",
+   "holds": "cards",
+   "why": "the row says \"the cards on the floor\"; the unit's words in config/showcase.json hold \"cards\"; the cards are the table's; the floor is the room's"
+  },
+  {
+   "id": "money.drop",
+   "thing": "the pile in the middle",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "stacks dropped or tossed onto the pot",
+   "holds": "money",
+   "why": "the row says \"stacks dropped or tossed onto the pot\"; the unit's words in config/showcase.json hold \"money\""
+  },
+  {
+   "id": "money.roll",
+   "thing": "the roll",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "a roll of bills",
+   "holds": "money",
+   "why": "the row says \"a roll of bills\"; the unit's words in config/showcase.json hold \"money\""
+  },
+  {
+   "id": "money.handle",
+   "thing": "the bills in a hand",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bills in a hand",
+   "holds": "money",
+   "why": "the row says \"the bills in a hand\"; the unit's words in config/showcase.json hold \"money\"; the bills are the table's; the hand is the player's or a man's"
+  },
+  {
+   "id": "money.jacket",
+   "thing": "the man's jacket",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "which man: the row says \"the man's jacket\"; each of the three men is a unit of his own"
+  },
+  {
+   "id": "keys.handle",
+   "thing": "the car keys",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the car keys",
+   "holds": "keys",
+   "why": "the row says \"the car keys\"; the unit's words in config/showcase.json hold \"keys\""
+  },
+  {
+   "id": "table.slap",
+   "thing": "a man's palm on the rail",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "a man's palm on the rail",
+   "holds": "rail",
+   "why": "the row says \"a man's palm on the rail\"; the unit's words in config/showcase.json hold \"rail\"; the rail is the table's; the palm is a man's, and the row does not say which man"
+  },
+  {
+   "id": "card.ranking",
+   "thing": "the hand-ranking card",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the ranking card: the table's hold \"cards\", the shop's \"the house card\""
+  },
+  {
+   "id": "glass.down_felt",
+   "thing": "the glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\"; the unit's words in config/showcase.json hold \"glasses\""
+  },
+  {
+   "id": "glass.down_wood",
+   "thing": "the glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\"; the unit's words in config/showcase.json hold \"glasses\""
+  },
+  {
+   "id": "glass.clink",
+   "thing": "the two glasses",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the two glasses",
+   "holds": "glasses",
+   "why": "the row says \"the two glasses\"; the unit's words in config/showcase.json hold \"glasses\""
+  },
+  {
+   "id": "pour.short",
+   "thing": "the bottle mouth and the glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth and the glass",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth and the glass\"; the unit's words in config/showcase.json hold \"bottle\""
+  },
+  {
+   "id": "pour.stream",
+   "thing": "the bottle mouth and the glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth and the glass",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth and the glass\"; the unit's words in config/showcase.json hold \"bottle\""
+  },
+  {
+   "id": "pour.glug",
+   "thing": "the bottle neck",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle neck",
+   "holds": "bottle",
+   "why": "the row says \"the bottle neck\"; the unit's words in config/showcase.json hold \"bottle\""
+  },
+  {
+   "id": "pour.end",
+   "thing": "the bottle mouth",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth\"; the unit's words in config/showcase.json hold \"bottle\""
+  },
+  {
+   "id": "pour.overflow",
+   "thing": "the glass and the felt",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass and the felt",
+   "holds": "felt",
+   "why": "the row says \"the glass and the felt\"; the unit's words in config/showcase.json hold \"felt\""
+  },
+  {
+   "id": "glass.tip",
+   "thing": "the glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\"; the unit's words in config/showcase.json hold \"glasses\""
+  },
+  {
+   "id": "bottle.down",
+   "thing": "the whiskey bottle",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the whiskey bottle",
+   "holds": "bottle",
+   "why": "the row says \"the whiskey bottle\"; the unit's words in config/showcase.json hold \"bottle\""
+  },
+  {
+   "id": "beer.cap",
+   "thing": "the beer bottle and the opener",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer bottle and the opener",
+   "holds": "bottle",
+   "why": "the row says \"the beer bottle and the opener\"; the unit's words in config/showcase.json hold \"bottle\"; the table's words name a bottle, not a beer bottle or an opener; the shop sells `beer` again"
+  },
+  {
+   "id": "beer.crate",
+   "thing": "the beer case",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer case",
+   "holds": "crate",
+   "why": "the row says \"the beer case\"; the unit's words in config/showcase.json hold \"crate\"; the table's words name a crate; that the crate is the beer case is not said there"
+  },
+  {
+   "id": "beer.down",
+   "thing": "the beer bottle",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer bottle",
+   "holds": "bottle",
+   "why": "the row says \"the beer bottle\"; the unit's words in config/showcase.json hold \"bottle\"; the table's words name a bottle, not a beer bottle"
+  },
+  {
+   "id": "bottle.smash",
+   "thing": "where the bottle lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the whiskey bottle breaks",
+   "holds": "bottle",
+   "why": "the row says \"the whiskey bottle breaks\"; the unit's words in config/showcase.json hold \"bottle\"; the thing that breaks is the table's; where it lands is the room's floor or wall"
+  },
+  {
+   "id": "glass.smash",
+   "thing": "where the glass lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "a tumbler breaks",
+   "holds": "glasses",
+   "why": "the row says \"a tumbler breaks\"; the unit's words in config/showcase.json hold \"glasses\"; the thing that breaks is the table's; where it lands is not named"
+  },
+  {
+   "id": "beer.smash",
+   "thing": "where the bottle lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "a beer bottle breaks",
+   "holds": "bottle",
+   "why": "the row says \"a beer bottle breaks\"; the unit's words in config/showcase.json hold \"bottle\"; the thing that breaks is taken as the table's bottle"
+  },
+  {
+   "id": "glass.bounce",
+   "thing": "where the glass lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "a tumbler lands without breaking",
+   "holds": "glasses",
+   "why": "the row says \"a tumbler lands without breaking\"; the unit's words in config/showcase.json hold \"glasses\""
+  },
+  {
+   "id": "liquid.thrown",
+   "thing": "the man it lands on",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "which man it lands on; and whether this is \"hands on the men\" of Phase 6 (no page of the kit names the row)"
+  },
+  {
+   "id": "liquid.poured",
+   "thing": "the man it lands on",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "which man it lands on; and whether this is \"hands on the men\" of Phase 6 (no page of the kit names the row)"
+  },
+  {
+   "id": "lighter.open",
+   "thing": "the lighter",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\"; the unit's words in config/showcase.json hold \"lighter\""
+  },
+  {
+   "id": "lighter.strike",
+   "thing": "the lighter",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\"; the unit's words in config/showcase.json hold \"lighter\""
+  },
+  {
+   "id": "lighter.miss",
+   "thing": "the lighter",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\"; the unit's words in config/showcase.json hold \"lighter\""
+  },
+  {
+   "id": "lighter.flame",
+   "thing": "the flame",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "while the lighter burns",
+   "holds": "lighter",
+   "why": "the row says \"while the lighter burns\"; the unit's words in config/showcase.json hold \"lighter\""
+  },
+  {
+   "id": "lighter.close",
+   "thing": "the lighter",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\"; the unit's words in config/showcase.json hold \"lighter\""
+  },
+  {
+   "id": "cigar.draw",
+   "thing": "the tip of Sal's cigar",
+   "mark": "PROPOSED",
+   "unit": "sal",
+   "phase": 3,
+   "says": "the tip of Sal's cigar",
+   "holds": "cigar",
+   "why": "the row says \"the tip of Sal's cigar\"; the unit's words in config/showcase.json hold \"cigar\""
+  },
+  {
+   "id": "cigar.ash",
+   "thing": "the ashtray",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass ashtray",
+   "holds": "ashtray",
+   "why": "the row says \"the glass ashtray\"; the unit's words in config/showcase.json hold \"ashtray\"; the ashtray is the table's; the cigar is Sal's"
+  },
+  {
+   "id": "cigar.cut",
+   "thing": "the cutter",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name a cutter or the player's cigar (Sal's unit holds Sal's cigar); the row says the cigar is built last"
+  },
+  {
+   "id": "cigar.light",
+   "thing": "the cigar tip",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the player's cigar (Sal's unit holds Sal's cigar); the row says it is built last"
+  },
+  {
+   "id": "peanut.crack",
+   "thing": "the peanut in the fingers",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the peanuts; the shop sells `peanuts` again, the table's words hold \"side table\""
+  },
+  {
+   "id": "peanut.bowl",
+   "thing": "the bowl",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the peanut bowl; the shop sells `peanuts` again, the table's words hold \"side table\""
+  },
+  {
+   "id": "peanut.crunch",
+   "thing": "the player's own mouth",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name the peanuts or the player's mouth"
+  },
+  {
+   "id": "peanut.head",
+   "thing": "the man's head",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "which man: the row says \"the man's head\"; no unit's words name the peanuts"
+  },
+  {
+   "id": "peanut.leather",
+   "thing": "the man's jacket",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "which man: the row says \"the man's jacket\" (leather or satin: two men); no unit's words name the peanuts"
+  },
+  {
+   "id": "peanut.plop",
+   "thing": "Sal's glass",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "Sal's glass",
+   "holds": "glasses",
+   "why": "the row says \"Sal's glass\"; the unit's words in config/showcase.json hold \"glasses\"; the glass is the table's; the peanut is named by no unit"
+  },
+  {
+   "id": "peanut.ashtray",
+   "thing": "the ashtray",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the ashtray",
+   "holds": "ashtray",
+   "why": "the row says \"the ashtray\"; the unit's words in config/showcase.json hold \"ashtray\"; the ashtray is the table's; the peanut is named by no unit"
+  },
+  {
+   "id": "peanut.land",
+   "thing": "where it lands",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "where it lands is the felt (the table's) or the floor (the room's): two units; no unit's words name the peanuts"
+  },
+  {
+   "id": "dice.roll",
+   "thing": "the dice",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the dice",
+   "holds": "dice",
+   "why": "the row says \"the dice\"; the unit's words in config/showcase.json hold \"dice\""
+  },
+  {
+   "id": "dice.shake",
+   "thing": "the player's closed hand",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "dice shaken in the hand",
+   "holds": "dice",
+   "why": "the row says \"dice shaken in the hand\"; the unit's words in config/showcase.json hold \"dice\"; the dice are the table's; the closed hand is the player's"
+  },
+  {
+   "id": "dice.floor",
+   "thing": "the die on the floor",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the die on the floor",
+   "holds": "dice",
+   "why": "the row says \"the die on the floor\"; the unit's words in config/showcase.json hold \"dice\""
+  },
+  {
+   "id": "watch.button",
+   "thing": "the watch on the player's wrist",
+   "mark": "PROPOSED",
+   "unit": "hands",
+   "phase": 4,
+   "says": "the watch on the player's wrist",
+   "holds": "the player's two clay hands in denim cuffs",
+   "why": "the row says \"the watch on the player's wrist\"; the unit's words in config/showcase.json hold \"the player's two clay hands in denim cuffs\"; the hands' words name no watch; the wrist is the nearest word"
+  },
+  {
+   "id": "chair.creak",
+   "thing": "the man's chair",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name a chair; and which man's chair"
+  },
+  {
+   "id": "chair.scrape",
+   "thing": "the chair legs",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": "UNKNOWN",
+   "missing": "no unit's words name a chair"
+  },
+  {
+   "id": "cloth.leather",
+   "thing": "Vince's jacket",
+   "mark": "PROPOSED",
+   "unit": "vince",
+   "phase": 4,
+   "says": "Vince's jacket",
+   "holds": "clothes",
+   "why": "the row says \"Vince's jacket\"; the unit's words in config/showcase.json hold \"clothes\""
+  },
+  {
+   "id": "cloth.wool",
+   "thing": "Sal's suit",
+   "mark": "PROPOSED",
+   "unit": "sal",
+   "phase": 3,
+   "says": "Sal's suit",
+   "holds": "clothes",
+   "why": "the row says \"Sal's suit\"; the unit's words in config/showcase.json hold \"clothes\""
+  },
+  {
+   "id": "cloth.satin",
+   "thing": "Donnie's jacket",
+   "mark": "PROPOSED",
+   "unit": "donnie",
+   "phase": 4,
+   "says": "Donnie's jacket",
+   "holds": "clothes",
+   "why": "the row says \"Donnie's jacket\"; the unit's words in config/showcase.json hold \"clothes\""
+  },
+  {
+   "id": "felt.brush",
+   "thing": "the player's sleeve on the felt",
+   "mark": "PROPOSED",
+   "unit": "hands",
+   "phase": 4,
+   "says": "the player's sleeve on the felt",
+   "holds": "denim cuffs",
+   "why": "the row says \"the player's sleeve on the felt\"; the unit's words in config/showcase.json hold \"denim cuffs\"; the sleeve is the hands'; the felt is the table's"
+  },
+  {
+   "id": "drop.felt",
+   "thing": "where it lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "dropped on the felt",
+   "holds": "felt",
+   "why": "the row says \"dropped on the felt\"; the unit's words in config/showcase.json hold \"felt\""
+  },
+  {
+   "id": "drop.metal_floor",
+   "thing": "where it lands",
+   "mark": "PROPOSED",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter, or another small metal thing",
+   "holds": "lighter",
+   "why": "the row says \"the lighter, or another small metal thing\"; the unit's words in config/showcase.json hold \"lighter\"; the lighter is the table's; the floor is the room's"
+  },
+  {
+   "id": "drop.plastic_floor",
+   "thing": "where it lands",
+   "mark": "PROPOSED",
+   "unit": "shop",
+   "phase": 6,
+   "says": "camera, tape player",
+   "holds": "the eighteen things it sells",
+   "why": "the row says \"camera, tape player\"; the unit's words in config/showcase.json hold \"the eighteen things it sells\"; the shop sells `camera` and `boombox` (kit/13-SHOP.md, section 5); the floor is the room's"
+  },
+  {
+   "id": "drop.wall",
+   "thing": "where it hits",
+   "mark": "PROPOSED",
+   "unit": "room",
+   "phase": 4,
+   "says": "the plaster wall",
+   "holds": "walls",
+   "why": "the row says \"the plaster wall\"; the unit's words in config/showcase.json hold \"walls\"; the thrown thing is not named"
+  },
+  {
+   "id": "hit.slap",
+   "thing": "the man's cheek",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "which man: the row says \"the man's cheek\"; each of the three men is a unit of his own"
+  },
+  {
+   "id": "hit.pat",
+   "thing": "the man's shoulder or chest",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "which man: the row says \"the man's shoulder or chest\""
+  },
+  {
+   "id": "hit.head_pat",
+   "thing": "Sal's head",
+   "mark": "PROPOSED",
+   "unit": "sal",
+   "phase": 6,
+   "says": "Sal's head",
+   "holds": "head",
+   "why": "the row says \"Sal's head\"; the unit's words in config/showcase.json hold \"head\"; Phase 6 and not Sal's Phase 3: the kit names this row in kit/13-SHOP.md, read first in Phase 6, hands on the men"
+  },
+  {
+   "id": "hit.body",
+   "thing": "the man it hits",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "which man: the row says \"the man it hits\""
+  },
+  {
+   "id": "hair.ruffle",
+   "thing": "the man's hair",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "two men: the row says Donnie's or Vince's hair; each is a unit of his own"
+  },
+  {
+   "id": "catch.palm",
+   "thing": "the man's hand",
+   "mark": "UNKNOWN",
+   "unit": "UNKNOWN",
+   "phase": 6,
+   "missing": "which man: the row says \"the man's hand\""
+  }
+ ]
+}

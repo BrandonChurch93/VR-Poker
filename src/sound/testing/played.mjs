@@ -5,6 +5,8 @@
 // not the shop's: the lines of the game's code that write that sound into the log today, or, where
 // no line does, the unit and phase that will. The code names no unit and no phase for a sound that
 // nothing plays, so such a row says UNKNOWN. Nothing is guessed.
+// The plan for such a row (`src/sound/plan.json`, the lead's ruling B206) is read, checked and printed
+// in a column of its own: PROPOSED or UNKNOWN, never "plays today".
 // Beside it stands what the kit and the script STATE of such a row (`statedOf`): the lines that name
 // its id, and a phase where a page gives one. That is what a page says, not what the code does.
 //
@@ -66,7 +68,7 @@ const callText = (text, open) => {
  * The table's facts from the list's rows and the files. Pure: the test feeds it a made-up tree.
  * `rows`: [{ id, group, source, when }]. `files`: [[path, text]].
  */
-export const playedTable = (rows, files, papers = null) => {
+export const playedTable = (rows, files, papers = null, plan = null) => {
   const ids = new Set(rows.map((r) => r.id));
   const code = files.map(([path, text]) => [path, noComments(text)]);
   // Names that stand for an id: const NAME = "id", and OBJ.key of const OBJ = { key: "id" }.
@@ -127,9 +129,80 @@ export const playedTable = (rows, files, papers = null) => {
   const stated = papers ? statedOf(rows, papers) : null;
   const out = rows.map((r) => {
     const p = plays.get(r.id).sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
-    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN", stated: stated ? stated.get(r.id) : null };
+    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN", stated: stated ? stated.get(r.id) : null, plan: plan ? (plan.entries.find((e) => e.id === r.id) ?? null) : null };
   });
-  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), unread, missingRoads, files: files.length };
+  const faults = plan ? planFaults(out, plan, stated) : [];
+  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), unread, missingRoads, files: files.length, planned: !!plan, faults };
+};
+
+/**
+ * THE PLAN (the lead's ruling B206, 11:51 AM MT, Dec 2, 2026): `src/sound/plan.json` holds one entry
+ * for each row of the game's own that nothing plays today: the thing that makes the sound (the row's
+ * own `source`, word for word), the unit of config/showcase.json's seven that builds that thing, and
+ * the phase in which kit/08-BUILD-ORDER.md builds that unit. An entry is PROPOSED (with `says`, words
+ * of the row, and `holds`, words of the unit, and a line of why) until the lead rules it, or UNKNOWN
+ * with what is missing. The tool reads the file, checks it and prints it; nothing of it is typed here.
+ * `plan` is { entries, units: { name: { what, lookSample } }, phaseOf: { name: phase } }.
+ */
+export const PLAN = "src/sound/plan.json";
+export const MARKS = ["PROPOSED", "UNKNOWN"];
+
+/** The phase that builds each unit, READ in the build order's headings: the look sample's unit in the phase of "the look sample", the shop in the phase of "the buy menu", the others in the phase of "the remaining units". */
+export const phaseOfUnits = (units, orderText) => {
+  const heads = [...orderText.matchAll(/^## Phase (\d+) · (.+)$/gm)].map((m) => ({ n: Number(m[1]), title: m[2].toLowerCase() }));
+  const phase = (word) => heads.find((h) => h.title.includes(word))?.n ?? null;
+  const out = {};
+  for (const [name, u] of Object.entries(units)) out[name] = u.lookSample ? phase("look sample") : name === "shop" ? phase("buy menu") : phase("remaining units");
+  return out;
+};
+
+/** What is wrong with the plan, one line each; an empty list is a plan that holds. `rows` are the table's rows. */
+export const planFaults = (rows, plan, stated = null) => {
+  const faults = [];
+  const names = Object.keys(plan.units);
+  const count = new Map();
+  for (const e of plan.entries) count.set(e.id, (count.get(e.id) ?? 0) + 1);
+  for (const [id, n] of count) {
+    if (n > 1) faults.push(`${id}: ${n} entries in the plan; one is allowed`);
+    if (!rows.some((r) => r.id === id)) faults.push(`${id}: in the plan and not a row of the game's own`);
+  }
+  for (const r of rows) {
+    const e = plan.entries.find((x) => x.id === r.id);
+    if (r.plays.length && e) faults.push(`${r.id}: played today (${r.plays[0].file}:${r.plays[0].line}) and in the plan; it may be one only`);
+    if (!r.plays.length && !e) faults.push(`${r.id}: nothing plays it today and it has no entry in the plan`);
+    if (!e) continue;
+    const kitPhases = stated?.get(r.id)?.phases.map((p) => p.n) ?? [];
+    if (e.thing !== r.source) faults.push(`${r.id}: the plan's thing "${e.thing}" is not the row's own source "${r.source}"`);
+    if (!MARKS.includes(e.mark)) faults.push(`${r.id}: the mark "${e.mark}" is not one of ${MARKS.join(", ")}`);
+    if (e.mark === "UNKNOWN") {
+      if (e.unit !== "UNKNOWN") faults.push(`${r.id}: marked UNKNOWN and names the unit "${e.unit}"`);
+      if (!e.missing) faults.push(`${r.id}: marked UNKNOWN and does not say what is missing`);
+      if (e.phase !== "UNKNOWN" && !kitPhases.includes(e.phase)) faults.push(`${r.id}: the phase ${e.phase} is stated for it by no page of the kit the tool reads`);
+      continue;
+    }
+    if (!names.includes(e.unit)) {
+      faults.push(`${r.id}: the unit "${e.unit}" is not one of the seven (${names.join(", ")})`);
+      continue;
+    }
+    if (e.phase !== plan.phaseOf[e.unit] && !kitPhases.includes(e.phase)) faults.push(`${r.id}: the phase ${e.phase} is not the phase that builds ${e.unit} (${plan.phaseOf[e.unit]}) and no page of the kit states it for the row`);
+    if (!e.says || !(r.source.includes(e.says) || r.when.includes(e.says))) faults.push(`${r.id}: "${e.says}" is not in the row's own words`);
+    if (!e.holds || !plan.units[e.unit].what.includes(e.holds)) faults.push(`${r.id}: "${e.holds}" is not in the words of the unit ${e.unit}`);
+    if (!e.why) faults.push(`${r.id}: PROPOSED with no line of why`);
+  }
+  return faults;
+};
+
+export const planCell = (e) => {
+  if (!e) return "no entry";
+  if (e.mark === "UNKNOWN") return `UNKNOWN. Thing: ${e.thing}. Unit: UNKNOWN. Phase: ${e.phase === "UNKNOWN" ? "UNKNOWN" : `${e.phase} (STATED by the kit, see the column before)`}. Missing: ${e.missing}`;
+  return `${e.mark}. Thing: ${e.thing}. Unit: ${e.unit}. Phase: ${e.phase}. Why: ${e.why}`;
+};
+
+export const readPlan = (root = ROOT) => {
+  const units = JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8")).units;
+  const order = readFileSync(join(root, "kit/08-BUILD-ORDER.md"), "utf8");
+  const file = JSON.parse(readFileSync(join(root, PLAN), "utf8"));
+  return { entries: file.entries, units, phaseOf: phaseOfUnits(units, order) };
 };
 
 /**
@@ -210,9 +283,15 @@ export const playedText = (t) => {
   const withName = unplayed.filter((r) => r.stated && (r.stated.kit.length || r.stated.script.length));
   o.push("The last column is what the kit and the script STATE of a row nothing plays, found by this tool: the lines of `kit/NN-*.md` and `script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that names the id is in that phase's \"Read first\" line or where the name of the row's group stands in that phase's heading. It is what those pages say, not what the code does, and it is not an order to anyone. No page names a unit for a sound. The addenda are not read (they speak of how files are bought and cut).", "");
   o.push(`Of the ${unplayed.length} UNKNOWN rows: ${withName.length} are named by a page of the kit or the script; ${withPhase.length} have a phase STATED that way; ${unplayed.length - withPhase.length} have none.`, "");
-  o.push("| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it |", "|---|---|---|---|---|---|---|");
+  if (t.planned) {
+    const es = unplayed.map((r) => r.plan).filter(Boolean);
+    const by = (f) => es.filter(f).length;
+    o.push(`THE PLAN, in a column of its own (the lead's ruling B206): \`${PLAN}\` holds an entry for each row nothing plays today: the thing that makes the sound (the row's own source), the unit of config/showcase.json's seven that builds that thing, and the phase in which kit/08-BUILD-ORDER.md builds that unit. This tool reads the file and checks it (a row is played today or has an entry, never both; a unit is one of the seven; the phase is the unit's own, or one the kit states for the row; the words quoted are in the row and in the unit). A PROPOSED entry is a proposal of the sound engine's fifth owner from the row's own words: nobody has ruled it, and it is not "plays today". The lead rules each. An UNKNOWN entry says what is missing.`, "");
+    o.push(`Plan entries: ${es.length}. PROPOSED: ${by((e) => e.mark === "PROPOSED")} (${[...new Set(es.filter((e) => e.mark === "PROPOSED").map((e) => e.unit))].sort().map((u) => `${u} ${by((e) => e.mark === "PROPOSED" && e.unit === u)}`).join(", ")}). UNKNOWN unit: ${by((e) => e.mark === "UNKNOWN")}, of them ${by((e) => e.mark === "UNKNOWN" && e.phase !== "UNKNOWN")} with a phase the kit states. Faults of the plan: ${t.faults.length}.`, "");
+  }
+  o.push(`| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it |${t.planned ? " the plan (PROPOSED or UNKNOWN; never \"plays today\") |" : ""}`, `|---|---|---|---|---|---|---|${t.planned ? "---|" : ""}`);
   for (const r of t.rows)
-    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} | ${r.plays.length ? "" : cell(statedText(r.stated))} |`);
+    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} | ${r.plays.length ? "" : cell(statedText(r.stated))} |${t.planned ? ` ${r.plays.length ? "" : cell(planCell(r.plan))} |` : ""}`);
   o.push("", "## The rows that say UNKNOWN", "", t.unknown.length ? t.unknown.join(", ") : "none", "");
   o.push("## The UNKNOWN rows with a phase stated by the kit", "");
   for (const r of withPhase) o.push(`- ${r.id}: ${r.stated.phases.map((p) => `Phase ${p.n}`).join(", ")}`);
@@ -227,7 +306,11 @@ export const playedText = (t) => {
 export const gameRows = (root = ROOT) => JSON.parse(readFileSync(join(root, "sound/sounds.json"), "utf8")).sounds.filter((r) => r.group !== "shop");
 
 const main = () => {
-  const t = playedTable(gameRows(), readTree(), readPapers());
+  const t = playedTable(gameRows(), readTree(), readPapers(), readPlan());
+  if (t.faults.length) {
+    for (const f of t.faults) console.error(`sound:played: the plan (${PLAN}): ${f}`);
+    return 2;
+  }
   if (t.missingRoads.length) {
     for (const r of t.missingRoads) console.error(`sound:played: the stretch "${r.from}" of ${r.file} is not found; the tool must be taught where it went.`);
     return 2;

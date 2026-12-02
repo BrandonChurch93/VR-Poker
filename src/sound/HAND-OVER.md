@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's fifth owner, sound_engine_five)
 
-Written Dec 2, 2026, 11:05 AM to 11:50 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 11:05 AM to 11:58 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 Nobody in the build can hear: nothing here says how anything sounds. Every number is marked
 MEASURED (I ran it and read it), STATED (someone else said it, or it follows from reading code and
 was not run) or UNKNOWN. The fourth owner's hand-over is this file at commit 60658d12 (`git show
@@ -29,7 +29,8 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 | a531e3f4 | `testing/offline.ts` (`overLast` names where) and `testing/nightguard.mjs` (the "over" lines of `--page`); this file |
 | c7fbc118 | Merge of `origin/main` b821403e. PUSHED at 11:40 AM MT |
 | 98648c53 | `testing/played.mjs`: the last column of PLAYED.md (what the kit and the script state); tests; this file. PUSHED at 11:46 AM MT (`origin/main` was still b821403e) |
-| the commit after it | This file: B199 and the 45 ids as the lead ruled them |
+| 2d9cc7a5 | This file: B199 and the 45 ids as the lead ruled them. PUSHED at 11:48 AM MT |
+| the commit after it | B206: `plan.json`, the tool reads and checks it, the plan's column in PLAYED.md, two tests; this file |
 
 ## What was asked and what stands
 
@@ -140,6 +141,23 @@ The addenda are not read: they speak of how files are bought and cut. READ by me
 tool: kit/08-BUILD-ORDER.md line 108, Phase 5, says "Each sound is placed in the room"; it names no
 row and no unit, so the tool gives no row a phase from it.
 
+THE PLAN (the lead's ruling B206, 11:51 AM MT). The Phase 5 sentence is NOT read as naming a unit
+or a phase for a row. A row gets them from a plan, and the plan is a file the tool reads:
+`src/sound/plan.json`, one entry for each of the 69 rows nothing plays today. An entry holds the
+thing that makes the sound (the row's own `source` in sound/sounds.json, word for word; the tool
+fails when it differs), the unit of config/showcase.json's seven that builds that thing, the phase
+in which kit/08-BUILD-ORDER.md builds that unit (READ by the tool from the headings: sal 3; room,
+table, hands, vince, donnie 4; shop 6), and a mark: PROPOSED with `says` (words that must be in the
+row's source or when), `holds` (words that must be in the unit's `what`) and a line of why; or
+UNKNOWN with what is missing. The tool prints the entries in the last column of PLAYED.md, never
+as "plays today"; column 4 still reads UNKNOWN. `npm run sound:played` exits 2 and names each fault
+when the plan does not hold. MEASURED by the tool: 69 entries; 47 PROPOSED (table 37, sal 4, hands
+2, room 1, vince 1, donnie 1, shop 1); 22 with the unit UNKNOWN, 6 of them with Phase 6 stated by
+the kit; 0 faults. THE PROPOSED ENTRIES ARE MINE AND NOBODY HAS RULED THEM: I read the row's words
+and the unit's words and chose; the lead rules each and logs it. When the lead rules one, change
+its entry in plan.json (the mark is PROPOSED or UNKNOWN today; a ruled mark has to be added to
+`MARKS` in the tool, with the lead's word for what it is called) and run `npm run sound:played`.
+
 How the tool decides is at its head. Two things a fresh owner must know: an id built from parts at
 run time would be missed (there is none today; the 10 calls it could read no id from are listed
 at the foot of PLAYED.md, and all are rows of music, lines, or the writers' own insides); and the
@@ -234,7 +252,7 @@ Every command I ran, with its time (MEASURED on this machine):
 | `npm ci` | about 1 min |
 | `npm run build` | 2 s |
 | `npx tsc --noEmit` | 2 to 20 s |
-| `npx vitest run tests/livesound` | 42 to 45 s (18 files, 226 tests) |
+| `npx vitest run tests/livesound` | 42 to 45 s (18 files, 228 tests) |
 | `npx vitest run tests/livesound.deal` | 1.2 s |
 | `npx vitest run tests/tools.` (alone) | 51 s (18 files, 201 tests) |
 | `npx vitest run` (whole, alone) | 7.5 min (452 s; 133 files, 1480 tests) |
@@ -278,7 +296,9 @@ Every command I ran, with its time (MEASURED on this machine):
    draw is then true as written. If it is not: ask the lead whether the README's line "by peak" is
    to be corrected; I was told to leave it.
 4. The 69 rows of PLAYED.md that say UNKNOWN are with the lead: 7 have a phase stated by the kit
-   (Phase 6), 62 have none, no row has a unit. The command is `npm run sound:played` (0.4 s);
+   (Phase 6), 62 have none, and the code names no unit for any. Each has an entry in
+   `src/sound/plan.json` (B206): 47 PROPOSED and not ruled, 22 UNKNOWN with what is missing. The
+   lead's rulings go into that file, entry by entry, and the tool makes PLAYED.md again. The command is `npm run sound:played` (0.4 s);
    `npm run sound:played -- --check` exits 1 when PLAYED.md is stale. When a unit and a phase are
    named for a row, they belong in the code or in a page of the plan, and the tool should read
    them from there (`readPapers` and `statedOf` are where to add a page), not from a list typed

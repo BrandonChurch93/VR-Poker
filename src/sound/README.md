@@ -12,6 +12,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `deal.ts` | The cards dealt (M49): reads the table's `dealt` rows on every tick and sounds one piece of `cards.deal` a card, where it rests, timed to its landing |
 | `PLAYED.md` | What plays each of the 88 sounds of the game's own today, file and line. Made by `npm run sound:played`, never by hand |
+| `plan.json` | The plan for the sounds nothing plays today (B206): the thing, the unit of the seven, the phase; PROPOSED until the lead rules it, or UNKNOWN with what is missing. Read, checked and printed by `npm run sound:played` |
 | `DEALT.md`, `dealt/` | The counts of the cards dealt and their sounds, one line a take, then each take's table. Made by `npm run sound:dealtable -- --preset P --seed N --keep` from the records in `dealt/`, never by hand. Each line names the tree it was run on |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
