@@ -50,6 +50,87 @@
  },
  "sfx": [
   {
+   "id": "bed.room_tone",
+   "row": "bed.room_tone",
+   "kind": "loop",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/bed.room_tone.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0,
+    "end": 30
+   },
+   "seconds": 30,
+   "loop": {
+    "seconds": 30,
+    "source": {
+     "pass": true,
+     "lines": [
+      "PASS: the loop's join: the step from the last sample to the first is 0.00090; the largest step between neighbours within 0.05 s of the join is 0.00316 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.31 dB apart; allowed 1 dB)"
+     ]
+    },
+    "sets": {
+     "opus": {
+      "wrapped": false,
+      "start": 0,
+      "end": 30,
+      "proven": true,
+      "tried": [
+       {
+        "how": "as it is",
+        "pass": true,
+        "decodedSamples": 1440000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00218; the largest step between neighbours within 0.05 s of the join is 0.00309 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.23 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     },
+     "mp3": {
+      "wrapped": true,
+      "start": 0.5,
+      "end": 30.5,
+      "proven": true,
+      "tried": [
+       {
+        "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+        "pass": true,
+        "decodedSamples": 1488000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00091; the largest step between neighbours within 0.05 s of the join is 0.00312 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -39.0 dB and the last -38.7 dB (0.30 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/bed.room_tone.ogg",
+     "bytes": 429618,
+     "sha256": "9a56ded7966164fa",
+     "seconds": 30,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -26
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/bed.room_tone.mp3",
+     "bytes": 745364,
+     "sha256": "6abc11ea8725843b",
+     "seconds": 31,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -26.3
+    }
+   }
+  },
+  {
    "id": "fan.tick.1",
    "row": "fan.tick",
    "kind": "perf",

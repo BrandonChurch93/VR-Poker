@@ -1,0 +1,38 @@
+# bed.room_tone
+
+- Row: `sound/sounds.json`, `bed.room_tone` (group beds, order 1, kind loop, 30 s, takes 1, keep 1)
+- Source: the room itself. When: always, lowest layer; never drops out
+- Sounds like (the spec, not edited in the build): the quiet of a closed back room late at night: faint air, a low building hum, a refrigerator compressor somewhere beyond the wall
+- Must not: hiss, wind, drones that sound musical, any event you could point at
+
+## Take 1 (Dec 2, 2026, 1:04:59 AM MT)
+
+- Why this call: take 1 of 1
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "Room tone of a small closed back room of a bar late at night, very quiet air, faint low hum of a refrigerator compressor beyond a wall. Steady field recording, no music, no voices, no sudden events."
+- Settings: duration_seconds 30, prompt_influence 0.5, loop true, output_format pcm_48000
+- Credits: planned 330, charged 330 by the API's character-cost header; running total 653 of 25000. The account read 99992 before and 99992 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:04:53 GMT; character-cost: 330; content-type: audio/pcm; content-length: 5760000
+- File kept: `audio/sfx/source/bed.room_tone.take1.wav` (5760044 bytes, sha256 47ba83528c8a04bf); raw 16-bit PCM at 48000 Hz, read as 2 channels (30.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.99 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 30.000 s, 48000 Hz, 2 channels; loudest sample -26.1 dB; true peak -26.0 dB; loudness -37.2 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 30.000 s against the row's 30 s (off by 0.000 s; allowed 3.000 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -26.2 dB (must be above -30 dB)
+  - PASS: the loop's join: the step from the last sample to the first is 0.00090; the largest step between neighbours within 0.05 s of the join is 0.00316 (allowed 1 times that)
+  - PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.31 dB apart; allowed 1 dB)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 1:05:01 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- `bed.room_tone`: take 1, a loop of 30.000 s; not turned down (true peak -26 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00090; the largest step between neighbours within 0.05 s of the join is 0.00316 (allowed 1 times that); PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.31 dB apart; allowed 1 dB)
+  - Set `opus`: `public/audio/opus/sfx/bed.room_tone.ogg` (429618 bytes, decodes to 30 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS
+    - as it is: PASS; decoded to 1440000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00218; the largest step between neighbours within 0.05 s of the join is 0.00309 (allowed 1 times that); PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.23 dB apart; allowed 1 dB)
+  - Set `mp3`: `public/audio/mp3/sfx/bed.room_tone.mp3` (745364 bytes, decodes to 31 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 30.5 s. The loop check on the decoded shipped file: PASS
+    - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 1488000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00091; the largest step between neighbours within 0.05 s of the join is 0.00312 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.0 dB and the last -38.7 dB (0.30 dB apart; allowed 1 dB)
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->
