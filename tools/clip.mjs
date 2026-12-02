@@ -31,6 +31,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync,
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
+import { mountainTime } from "./lib/paths.mjs";
 import { mixTake } from "./mix.mjs";
 import { RATE, wavBytes } from "./lib/mixer.mjs";
 
@@ -99,6 +100,26 @@ export const busyClips = (dir, but = null, isAlive = alive) => {
   });
 };
 
+/** When the file at a path of the repo was last written, in Mountain Time; null when it is not there. */
+const fileTime = (path) => {
+  try {
+    return mountainTime(statSync(resolve(root, path)).mtime);
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The start and the true finish of a finished clip, for --status. The finish is when the clip's file was
+ * written; without the file, the finish the state holds. (A state written before `finishedAt` existed holds
+ * the START under `finished`: that is never shown as the finish when the file's own time can be read.) Pure.
+ */
+export const whenOf = (s, written = null) => {
+  const finished = written ?? s.finishedAt ?? null;
+  const started = s.started ?? (s.finishedAt ? null : s.finished) ?? null;
+  return `${started ? `started at ${started}, ` : ""}${finished ? `finished at ${finished}` : "finished, at a time that is not known (the clip's file is not there)"}`;
+};
+
 const status = (name) => {
   const dir = join(clipsDir(), safeName(name));
   const s = readState(dir);
@@ -109,7 +130,7 @@ const status = (name) => {
   }
   const done = s.done.length, all = s.plan ? s.plan.chunks.length : null;
   const frames = s.done.reduce((a, d) => a + d.frames, 0) + (s.now && !s.finished ? s.now.frames : 0);
-  const state = s.finished ? `finished at ${s.finished}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}. The same command carries on` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
+  const state = s.finished ? `${whenOf(s, fileTime(s.output))}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}. The same command carries on` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
   console.log(all === null ? `Clip ${name}: the site is built, no frame is drawn yet; ${state}.` : `Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
   if (s.log) console.log(`Log: ${s.log}`);
   return 0;
@@ -320,7 +341,7 @@ const run = async (argv) => {
       sound: { mixCode, mix: cfg.mix, stats: m.stats, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
     });
-    Object.assign(state, { pid: null, finished: base.made, output: shown(out), outputSha256: outSha256 });
+    Object.assign(state, { pid: null, finished: base.made, finishedAt: mountainTime(statSync(out).mtime), output: shown(out), outputSha256: outSha256 });
     save();
     const missing = new Set(m.skipped.map((k) => `${k.kind} ${k.id}`)).size;
     console.log(`Clip: ${shown(out)}, ${p.video.frames} frames = ${plan.seconds} s x ${fps}, ${format.width}x${format.height}, ${p.video.codec} ${p.video.pixFmt} with ${p.audio.codec}, ${(statSync(out).size / 1e6).toFixed(2)} MB; take ${take.preset} seed ${take.seed} (${takeSha256.slice(0, 12)}), view ${view}, tier ${tier}${usedAgain ? `; ${usedAgain} chunks used again` : ""}; ${seconds(started).toFixed(1)} s this run.`);
