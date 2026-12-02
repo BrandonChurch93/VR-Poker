@@ -3,14 +3,15 @@
 // config's seed) and of the review piece (review.hand, seed 27), through the eyes of that tick at 16:9
 // (Decision B29), with the placer's own rectangles (src/ui/placer.ts).
 //
-// Two readings, both counted:
-//   as hung   the head box the caption was hung against: the men as stepped that tick, the tick not yet
-//             moved on (the ui steps after the men, before the engine moves world.tick on).
-//   as drawn  the head box of the world that is drawn: the same men one tick on.
-// MEASURED Dec 2, 2026 on agent/core after join 24: as hung 0 of 4,296 and 0 of 2,016 caption-ticks.
-// As drawn 6 of 4,296 and 3 of 2,016, each for one tick of one line (a man's head moved into the hung
-// caption; the next tick the caption is hung again). The as-drawn count is the ui's to mend (src/ui is not
-// the engine's); it is held here so that it cannot grow unseen, and no line may stay over a head two ticks.
+// Two readings, both counted, both held at none:
+//   as stepped  the men as stepped that tick, the tick not yet moved on (the ui steps after the men,
+//               before the engine moves world.tick on).
+//   as drawn    the head box of the world that is drawn: the same men one tick on. The ui hangs a caption
+//               against this one (src/ui/system.ts; the lead, Dec 2, 2026, 6:59 AM MT).
+// MEASURED Dec 2, 2026 on agent/core. Before the mend (the caption hung against the men as stepped): as
+// stepped 0 of 4,296 and 0 of 2,016 caption-ticks; as drawn 6 of 4,296 (D4.05 and A6.23 over Donnie; B1.15,
+// A6.33, A7.01, A7.13 over Sal) and 3 of 2,016 (A5.20, A6.66, A7.01 over Sal), each for one tick. After the
+// mend: as stepped 0 and 0, as drawn 0 of 4,296 and 0 of 2,016.
 import { describe, expect, it } from "vitest";
 import { gamePresets } from "../src/capture/presets";
 import { startNight } from "../src/capture/worldtake";
@@ -50,7 +51,7 @@ const count = (preset: "hand.whole" | "review.hand", seed: number) => {
   }
   const drawnTicks = [...asDrawn.values()].reduce((n, list) => n + list.length, 0);
   const longest = Math.max(0, ...[...asDrawn.values()].map((list) => list.reduce((run, t, k) => (k > 0 && t === list[k - 1] + 1 ? run + 1 : Math.max(run, 1)), 0)));
-  console.log(`${preset} seed ${seed}: ${all} caption-ticks; over a head box as hung ${asHung}, as drawn ${drawnTicks} (${[...asDrawn.keys()].join(", ") || "none"}), the longest run ${longest} tick(s), the deepest ${deepest.toFixed(4)} of the placer's view units`);
+  console.log(`${preset} seed ${seed}: ${all} caption-ticks; over a head box as stepped ${asHung}, as drawn ${drawnTicks} (${[...asDrawn.keys()].join(", ") || "none"}), the longest run ${longest} tick(s), the deepest ${deepest.toFixed(4)} of the placer's view units`);
   return { all, asHung, drawnTicks, longest };
 };
 
@@ -59,15 +60,13 @@ describe("no caption covers a man's head box", () => {
     const got = count("hand.whole", config.seed);
     expect(got.all).toBeGreaterThan(2000);
     expect(got.asHung).toBe(0);
-    expect(got.longest).toBeLessThanOrEqual(1);
-    expect(got.drawnTicks).toBeLessThanOrEqual(6);
+    expect(got.drawnTicks).toBe(0);
   }, 180000);
 
   it("in the review piece (review.hand, seed 27)", () => {
     const got = count("review.hand", 27);
     expect(got.all).toBeGreaterThan(1000);
     expect(got.asHung).toBe(0);
-    expect(got.longest).toBeLessThanOrEqual(1);
-    expect(got.drawnTicks).toBeLessThanOrEqual(3);
+    expect(got.drawnTicks).toBe(0);
   }, 180000);
 });

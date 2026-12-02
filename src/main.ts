@@ -15,7 +15,7 @@ import facts from "virtual:vr-poker-facts";
 import { copy } from "./copy";
 import { ConfigError, assertConfig } from "./core/validate";
 import { createStage, defaultGamePreset, defaultPreset, diagnostics, modeNames, stubModeNames, tierNames } from "./capture/api";
-import { pageWords, tableLine } from "./capture/pagewords";
+import { tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
@@ -151,8 +151,8 @@ const makeStage = (): Api => {
         shown = true;
         showGameFrame();
       }
-      const lines = [stubModes.includes(mode) ? pageWords.stub(mode) : pageWords.gameNote, tableLine(w, config.game.stackValue, marked)];
-      lines.push(w.game.over ? pageWords.over : w.hands.autoplay ? pageWords.autopilot : pageWords.keys);
+      const lines = [stubModes.includes(mode) ? copy.seated.stub(mode) : copy.seated.gameNote, tableLine(w, config.game.stackValue, marked)];
+      lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
       if (address.stats) {
         const cost = api.stats();
         lines.push(`tick ${w.tick}, seed ${w.seed}, ${cost.calls} draws, ${cost.triangles} triangles, ${cost.samples} samples`);
@@ -170,7 +170,7 @@ const makeStage = (): Api => {
     noteBox.style.pointerEvents = "none";
     // Its rows: the three lines of the note take five rows at 1280 wide; ?stats=1 adds two lines, three rows.
     noteBox.style.setProperty("--note-rows", address.stats ? "8" : "5");
-    noteBox.textContent = isGamePreset(preset) ? pageWords.gameNote : copy.phase0Note;
+    noteBox.textContent = isGamePreset(preset) ? copy.seated.gameNote : copy.phase0Note;
     if (isGamePreset(preset)) {
       // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
       const focused = () => {
@@ -347,7 +347,7 @@ const page: Page = {
       try {
         await api.headset.start((navigator as unknown as { xr: { requestSession(mode: string, init: unknown): Promise<unknown> } }).xr);
       } catch (e) {
-        console.warn(`VR Poker: ${pageWords.noSession} ${e instanceof Error ? e.message : String(e)}`);
+        console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
       }
     }
     api.sit();
