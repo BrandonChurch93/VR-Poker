@@ -44,6 +44,9 @@ def _places(G):
     for k, (x, z) in src['places'].items():
         out['@' + k.split('.')[0]] = np.array([x, -(z - seat_z), top])
     out['@betline'] = np.array([0.0, -(0.0 - seat_z) + src['lineRadiusM'], top])
+    # the head's half width as it is drawn (the unit of a pose's `offHead`): measured on the head builder's file
+    hd_ = [o for o in G['HEAD_OBJS'] if o.name.split('.')[0] == 'head']
+    S['headHalf'] = float(max(abs((hd_[0].matrix_world @ v.co - G['HEAD_ROOTS'][0].matrix_world.translation)[0]) for v in hd_[0].data.vertices)) if hd_ else 0.1097
     # the cigar: measured on the head builder's file at build time
     eye = np.array(G['EYE'])
     cig = [o for o in G['HEAD_OBJS'] if o.name.split('.')[0] == 'cigar']
@@ -84,10 +87,17 @@ def _hand_spec(name, side, seen):
         if 'at' in own:
             out.pop('hold', None)
             out.pop('off', None)
+            out.pop('offHead', None)
         if 'hold' in own:
             out.pop('at', None)
             if 'off' not in own:
                 out.pop('off', None)
+            if 'offHead' not in own:
+                out.pop('offHead', None)
+        if 'off' in own:
+            out.pop('offHead', None)        # a pose that writes its own offset in metres does not keep its base's
+        if 'offHead' in own:
+            out.pop('off', None)
         out.update(own)
     return out
 
@@ -122,6 +132,10 @@ def pose_vec(name):
             if isinstance(h['hold'], str) and side == 'R' and S['A']['poses'][name].get('R') == 'mirror':
                 t[0] = -t[0] if h['hold'] in ('@pot', '@betline') else t[0]
             t = t + np.asarray(h.get('off', [0, 0, 0]), float)
+            if 'offHead' in h:
+                # a place beside or over his head, in the head's own number: one unit is the head's half width as it
+                # is drawn (MEASURED on the head file at build time, with headMount.scale), so the place follows its size
+                t = t + np.asarray(h['offHead'], float) * S['headHalf']
             at = t - d * hd - pn * hp
         else:
             at = np.asarray(h['at'], float)
@@ -860,17 +874,26 @@ def _head_setup(G):
     S['headIn'] = {'bvh': BVHTree.FromPolygons(co, [tuple(f.vertices) for f in head[0].data.polygons]), 'lo': a.min(0), 'hi': a.max(0)}
     # the measure tried on two points whose answer is known: one in the middle of the skull, one over the top of the head
     mid = Vector(((a[:, 0].min() + a[:, 0].max()) / 2, a[:, 1].min() + 0.6 * (a[:, 1].max() - a[:, 1].min()), a[:, 2].min() + 0.7 * (a[:, 2].max() - a[:, 2].min())))
+    chin = Vector(S['face']['chin'])
     S['headIn']['tried'] = {'aPointInTheSkullIsInside': bool(_in_head(S['headIn']['bvh'], mid)),
-                            'aPointOverTheHeadIsOutside': not _in_head(S['headIn']['bvh'], Vector((0.0, mid.y, a[:, 2].max() + 0.05)))}
+                            'aPointOverTheHeadIsOutside': not _in_head(S['headIn']['bvh'], Vector((0.0, mid.y, a[:, 2].max() + 0.05))),
+                            'aPointInTheOpenAir20mmUnderTheChinIsOutside': not _in_head(S['headIn']['bvh'], chin + Vector((0.0, 0.0, -0.02)))}
     if not all(S['headIn']['tried'].values()):
         raise SystemExit(f"STOP: the measure of a hand inside his head fails on a point whose answer is known: {S['headIn']['tried']}")
 
 
+IN_HEAD_LINES = [Vector(d).normalized() for d in ((0.0, 0.0, 1.0), (0.31, 0.17, 0.93), (-0.23, -0.29, 0.93), (-0.28, 0.24, 0.93), (0.12, 0.36, 0.93))]
+
+
 def _in_head(bvh, p):
     """Is the point inside the head's mesh: a line from the point crosses the skin an odd number of times. The mesh is open
-    at the neck, below, so the lines go up and to the sides; two of three decide."""
+    at the neck, below, so the lines go up and to the sides; THREE OF FIVE decide. Until Dec 2, 2:45 PM MT two of three
+    decided (straight up, up and back-left, up and forward-right): MEASURED on the head at 1.18, a point in the open
+    air 20 mm under the chin, on the head's middle line, then counted as inside, because the line straight up runs along
+    the seam of the mesh and the line up and forward leaves through the open mouth (the mesh has 1,636 open edges: the
+    mouth, the eyes, the neck). Two more lines go up and back, where the skull is closed; the known cases below hold."""
     votes = 0
-    for d in (Vector((0.0, 0.0, 1.0)), Vector((0.31, 0.17, 0.93)).normalized(), Vector((-0.23, -0.29, 0.93)).normalized()):
+    for d in IN_HEAD_LINES:
         n, o = 0, Vector(p)
         for _ in range(40):
             hit = bvh.ray_cast(o, d)
@@ -879,7 +902,7 @@ def _in_head(bvh, p):
             n += 1
             o = hit[0] + d * 1e-5
         votes += n % 2
-    return votes >= 2
+    return votes >= 3
 
 
 def _measure_head(v, ev):
@@ -1410,8 +1433,9 @@ def run(G):
     hold = np.array([o for o in bpy.data.objects if o.name == 'sal_hold_R'][0].matrix_world.translation)
     hm = [o for o in bpy.data.objects if o.name == G['B']['headMount']['node']][0].matrix_world
     eye0 = Vector(G['EYE'])
-    cig = np.array(hm @ (Vector(S['places']['@cigar']) - eye0))            # where the head carries them in this pose,
-    mouth = np.array(hm @ (Vector(S['places']['@cigarEnd']) - eye0))       # read from the mount node, not worked out
+    hk = float(G['B']['headMount'].get('scale', 1.0))                      # the places are measured on the head at its drawn
+    cig = np.array(hm @ ((Vector(S['places']['@cigar']) - eye0) / hk))     # size and the node carries that size, so the node's
+    mouth = np.array(hm @ ((Vector(S['places']['@cigarEnd']) - eye0) / hk))  # scale is taken out once: never scaled twice
     cigar_hold = {'from': S['cigarFrom'],
                   'holdNodeAt': [round(float(x), 4) for x in hold],
                   'cigarMiddleAt': [round(float(x), 4) for x in cig],
@@ -1655,7 +1679,10 @@ def check_file(glb, hz):
             mw = world(i)
             mount[nm] = {'under': names[parent[i]] if i in parent else None, 'at (file axes: x his left, y up, z the way he faces)': [round(float(v), 4) for v in mw[:3, 3]]}
             if nm == 'sal_head_mount':
-                mount[nm]['axesOffTheFileAxes (largest number of its turn minus the unit turn)'] = round(float(np.abs(mw[:3, :3] - np.eye(3)).max()), 6)
+                # the node's scale (the head's one number, body.json headMount.scale) is read off the file first; the turn is what is left
+                sc3 = np.linalg.norm(mw[:3, :3], axis=0)
+                mount[nm]['scale (read from the file: the head hangs under it at scale 1 and is drawn this much larger)'] = [round(float(v), 6) for v in sc3]
+                mount[nm]['axesOffTheFileAxes (largest number of its turn minus the unit turn)'] = round(float(np.abs(mw[:3, :3] / sc3 - np.eye(3)).max()), 6)
     return {'nodes': mount, 'animations': len(js.get('animations', [])), 'samplers': sum(len(a['samplers']) for a in js.get('animations', [])),
             'samplersNotStep': not_step, 'keysOffTheStepGrid': off_grid, 'worstOffGridInSteps': round(worst, 6),
             'channelsOnNeckOrHead': on_neck_head, 'longestSeconds': round(longest, 3),

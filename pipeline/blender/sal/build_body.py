@@ -78,6 +78,11 @@ def curve(keys):
 
 
 # ---------------------------------------------------------------- the head's neck, read at build time
+# The whole head is drawn larger by ONE number at its mount (the lead's B258): body.json headMount.scale. It is written as
+# the scale of the node sal_head_mount in both built files; the head's own files keep their bytes. Absent = 1.
+HEAD_K = float(B['headMount'].get('scale', 1.0))
+
+
 def read_head():
     """The head's top, bottom and neck opening, in the head's own frame (origin between the eyes)."""
     glb = os.path.join(ROOT, B['sources']['headGlb'])
@@ -86,6 +91,13 @@ def read_head():
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=glb)
         new = [o for o in bpy.data.objects if o not in before]
+        # the head at its drawn size (the lead's B258): the file keeps its bytes, the one number of body.json
+        # (headMount.scale) is put on the file's root here, so that every length below is read on the head as it is drawn
+        for o in new:
+            if o.parent is None:
+                o['fileScale'] = [float(c) for c in o.scale]
+                o.scale = [c * HEAD_K for c in o.scale]
+        bpy.context.view_layer.update()
         head = [o for o in new if o.name.split('.')[0] == 'head'][0]
         co = np.array([head.matrix_world @ v.co for v in head.data.vertices])
         zmin = co[:, 2].min()
@@ -93,7 +105,7 @@ def read_head():
         out = {'from': 'MEASURED from ' + B['sources']['headGlb'], 'top': float(co[:, 2].max()), 'bottom': float(zmin),
                'cut': float(zmin + 0.012), 'rx': float((low[:, 0].max() - low[:, 0].min()) / 2),
                'ry': float((low[:, 1].max() - low[:, 1].min()) / 2), 'cy': float((low[:, 1].max() + low[:, 1].min()) / 2),
-               'width': float(co[:, 0].max() - co[:, 0].min()), 'points': int(len(co))}
+               'width': float(co[:, 0].max() - co[:, 0].min()), 'points': int(len(co)), 'scale': HEAD_K}
         roots = [o for o in new if o.parent is None]
         return out, roots, new
     look = json.load(open(os.path.join(HERE, '..', 'look', 'look.json')))
@@ -102,14 +114,18 @@ def read_head():
     r = sal['stand']['neckRadiusM']
     out = {'from': 'STATED by look.json neckCutBelowEyesM and sal.json stand, sculpt.dome (the head file was not found)',
            'top': sal['sculpt']['dome']['topM'], 'bottom': cut - 0.02, 'cut': cut, 'rx': r[0] * 0.8, 'ry': r[1] * 0.7,
-           'cy': sal['stand']['neckBackM'], 'width': 0.25, 'points': 0}
+           'cy': sal['stand']['neckBackM'], 'width': 0.25, 'points': 0, 'scale': 1.0}
     return out, [], []
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 HEAD, HEAD_ROOTS, HEAD_OBJS = read_head()
 REC['head'] = HEAD
-EYE = np.array([0.0, -B['eyeForwardOfHipsM'], H - HEAD['top'] + DZ])       # midway between the eyes
+# THE EYES ARE HELD, not the crown (the lead's B262): the eyes stand where the head at scale 1 puts them (B72's seated
+# eye line), and the larger head's crown goes up by top * (1 - 1 / scale). H is the config's standing height, which the
+# head at scale 1 meets; STANDING_BUILT is what he stands with the head at its drawn size.
+EYE = np.array([0.0, -B['eyeForwardOfHipsM'], H - HEAD['top'] / HEAD_K + DZ])       # midway between the eyes
+STANDING_BUILT = float(EYE[2] - DZ + HEAD['top'])
 NECK_C = EYE[1] + HEAD['cy']                                                 # the neck's middle, front to back
 
 # ---------------------------------------------------------------- parts
@@ -413,7 +429,10 @@ def build_trunk_clothes():
     for z in rows:
         a0 = a_front(min(K['frontX'], TOR(z)[0] * 0.9), z)
         a1 = a_front(-min(K['frontX'], TOR(z)[0] * 0.9), z) + 2 * math.pi
-        P.append([trunk_pt(a0 + (a1 - a0) * i / (ni - 1), z, off + K['liftM']) for i in range(ni)])
+        # the collar stands a little further off the neck toward its rim (topLiftM at the rim, none at its foot): the
+        # larger head's nape comes back to within 1.5 mm of a collar that keeps one lift all the way up (MEASURED)
+        lift = K['liftM'] + K.get('topLiftM', 0.0) * ((z - K['fromZ']) / (K['toZ'] - K['fromZ'])) ** 2
+        P.append([trunk_pt(a0 + (a1 - a0) * i / (ni - 1), z, off + lift) for i in range(ni)])
     grid(jk, P, wgrid(P), thick=th, centre=[(0, NECK_C, r[0][2]) for r in P])
     # ---- pocket flaps, the chest pocket's welt
     F = J['flap']
@@ -483,25 +502,64 @@ def build_trunk_clothes():
     Sh = B['shirt']
     off, th = LAY['shirt']
     a_s = math.radians(Sh['sideAngleDeg'])
-    rows = np.linspace(Sh['fromZ'], Sh['collarBaseZ'] + 0.012, nz(Sh['fromZ'], Sh['collarBaseZ']) + 1)
+    # the front's top edge stands inside the band, 0.012 over its base, and never nearer than 0.004 under the band's rim
+    # (with the head at 1.18 the band is 10.6 mm high and the fold under the jaw met the old top edge: 9 points, 1.4 mm)
+    front_top = min(Sh['collarBaseZ'] + 0.012, EYE[2] - DZ - Sh['collarBelowEyesM'] * HEAD_K - 0.004)
+    rows = np.linspace(Sh['fromZ'], front_top, nz(Sh['fromZ'], Sh['collarBaseZ']) + 1)
     ni = nring(28)
     P = [[trunk_pt(-math.pi / 2 + a_side_clear(z, off, a_s) * (2 * i / (ni - 1) - 1), z, off) for i in range(ni)] for z in rows]
     grid(sh_, P, wgrid(P), thick=th, out=(0, -1, 0))
     # ---- collar band round the neck: clear of the head's neck opening, read from the head
-    ctop = EYE[2] - Sh['collarBelowEyesM']
+    # the collar's top hangs under the eyes by the head's own number (B258): collarBelowEyesM is the length on the head at
+    # scale 1, and the larger head's jaw comes down by the same share, so the rim keeps its place under the jaw
+    ctop = EYE[2] - Sh['collarBelowEyesM'] * HEAD_K
     cbase = Sh['collarBaseZ'] + DZ
-    crx, cry = HEAD['rx'] + Sh['collarClearM'], HEAD['ry'] + Sh['collarClearM']
+    # the band clears the head's neck opening by collarClearM at the sides and behind; BEFORE the throat the clear is a
+    # share of the head (collarClearFrontM x headMount.scale): the fold under the larger jaw comes forward by that share,
+    # and the rim must stand before it. MEASURED at 1.18 with 0.012 x 1.18 before the throat: 9 points of the band's inner
+    # skin up to 1.4 mm in the fold under the jaw; with 0.014 x 1.18: see RESULTS.md and HANDOVER.md.
+    crx, cry = HEAD['rx'] + Sh['collarClearM'], HEAD['ry'] + Sh.get('collarClearFrontM', Sh['collarClearM']) * HEAD_K
+    cry_back = HEAD['ry'] + Sh['collarClearM']
     REC['collar'] = {'topZ': float(ctop), 'baseZ': float(cbase), 'halfWidth': float(crx), 'halfDepth': float(cry),
-                     'coversHeadCutByM': float(ctop - (EYE[2] + HEAD['cut']))}
+                     'halfDepthBehind': float(cry_back), 'coversHeadCutByM': float(ctop - (EYE[2] + HEAD['cut']))}
     ni = nring(40)
+
+    # the band's slope is kept as the head grows: 10 percent wider at its base over the band's height at scale 1
+    cwide = 0.10 * (ctop - cbase) / (EYE[2] - Sh['collarBelowEyesM'] - cbase)
 
     def collar_pt(a, z, o=0.0):
         t = (z - cbase) / (ctop - cbase)
-        k = 1.0 + 0.10 * (1 - t)                       # a little wider at its base
-        return np.array([(crx * k + o) * math.cos(a), NECK_C + (cry * k + o) * math.sin(a), z])
+        k = 1.0 + cwide * (1 - t)                      # a little wider at its base
+        ry_ = cry if math.sin(a) < 0 else cry_back     # he faces -y: the front half and the half behind meet at the sides
+        return np.array([(crx * k + o) * math.cos(a), NECK_C + (ry_ * k + o) * math.sin(a), z])
     rows = np.linspace(cbase, ctop, 4)
     P = [[collar_pt(2 * math.pi * i / ni, z) for i in range(ni)] for z in rows]
     grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=True, thick=0.003, centre=[(0, NECK_C, z) for z in rows])
+    # ---- the facing: the shirt's own cloth from the collar band out to the inside of the jacket's collar, round the sides
+    # and the back of the neck. It closes the ring between the two collars (HANDOVER A.3 point 9; the lead, B262's brief):
+    # an eye over the rim meets the shirt there, not the inside of the jacket's shell.
+    Fc = Sh.get('facing')
+    if Fc:
+        Kc = J['collar']
+        zf = ctop - DZ - Fc['belowRimM']                                 # standing height of its inner edge, at the shirt's band
+        zj = Kc['toZ'] - Fc['jacketBelowRimM']                           # and of its outer edge, inside the jacket's collar
+        fx = min(Kc['frontX'], TOR(zj)[0] * 0.9)
+        a0 = a_front(fx, zj)
+        a1 = a_front(-fx, zj) + 2 * math.pi
+        nf = nring(40)
+        joff = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zj - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
+                - LAY['jacket'][1] - Fc['underTheJacketM'])
+        P = []
+        for u in np.linspace(0.0, 1.0, 4):
+            row = []
+            for i in range(nf):
+                a = a0 + (a1 - a0) * i / (nf - 1)
+                outer = trunk_pt(a, zj, joff)
+                d = outer[:2] - [0.0, NECK_C]
+                inner = collar_pt(math.atan2(d[1], d[0]), zf + DZ, 0.0005)
+                row.append(inner + (outer - inner) * u)
+            P.append(row)
+        grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.002, out=(0, 0, 1))
     # ---- two collar leaves, folded down to their points
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
@@ -530,9 +588,14 @@ def build_trunk_clothes():
     off, th = LAY['tie']
     ni = nring(16)
     P, cen = [], []
+    # the knot hangs under the collar's top: its stations (those at or over tie.knotFromZ) come down with the collar's top
+    # when the head is drawn larger; at scale 1 they stand where body.json writes them
+    knot_down = Sh['collarBelowEyesM'] * (HEAD_K - 1.0)
     for (z, rx, ry) in B['tie']['stations']:
+        if z >= B['tie'].get('knotFromZ', 1e9):
+            z -= knot_down
         fy = front_pt(0.0, z, LAY['shirt'][0])[1]
-        cfront = NECK_C - cry * (1.0 + 0.10 * (1 - (z + DZ - cbase) / (ctop - cbase)))
+        cfront = NECK_C - cry * (1.0 + cwide * (1 - (z + DZ - cbase) / (ctop - cbase)))
         y0 = min(fy, cfront) if z + DZ >= cbase else fy
         c = np.array([0.0, y0 - ry - 0.0005, z + DZ])
         cen.append(c)
@@ -986,7 +1049,7 @@ def make_armature(objs):
     hm.parent_type = 'BONE'
     hm.parent_bone = B['headMount']['bone']
     bpy.context.view_layer.update()
-    hm.matrix_world = Matrix.Translation(Vector(EYE))
+    hm.matrix_world = Matrix.Translation(Vector(EYE)) @ Matrix.Scale(HEAD_K, 4)     # the head's one number lives on this node
     for sd in ('_L', '_R'):
         e = bpy.data.objects.new('sal_hold' + sd, None)
         bpy.context.scene.collection.objects.link(e)
@@ -1056,6 +1119,7 @@ def place_head(mount=None):
             o.parent = mount
             o.matrix_parent_inverse = Matrix()
             o.location = (0, 0, 0)
+            o.scale = o.get('fileScale', (1.0, 1.0, 1.0))     # under the node the file has its own size: the node scales it
         else:
             o.location = Vector(EYE)
 
@@ -1131,6 +1195,7 @@ for name, ob in OBJS.items():
 allco = np.vstack([np.array([v.co for v in o.data.vertices]) for o in OBJS.values()])
 REC['sizes'] = {
     'standingM (config share x vinceStandingM)': round(H, 4), 'eyeZ': round(float(EYE[2]), 4), 'headTopZ': round(float(EYE[2] + HEAD['top']), 4),
+    'standingBuiltM (the eyes held, the head at headMount.scale)': round(STANDING_BUILT, 4), 'headScale': HEAD_K,
     'trunkMoveSeatedM': round(DZ, 4), 'bodyLowestZ': round(float(allco[:, 2].min()), 4), 'bodyHighestZ': round(float(allco[:, 2].max()), 4),
     'acrossShouldersM': round(float(np.ptp(np.array([v.co for v in OBJS['sal_jacket'].data.vertices])[:, 0])), 4),
     'acrossHandsM': round(float(np.ptp(np.array([v.co for v in OBJS['sal_body'].data.vertices])[:, 0])), 4),
@@ -1147,7 +1212,7 @@ ARMO = None
 if POSE == 'seated':
     ARMO, BONES, MOUNT = make_armature(OBJS)
     REC['bones'] = {'count': len(BONES), 'names': BONES}
-    REC['headMount'] = {'node': MOUNT.name, 'bone': B['headMount']['bone'], 'at': [round(float(x), 4) for x in EYE]}
+    REC['headMount'] = {'node': MOUNT.name, 'bone': B['headMount']['bone'], 'at': [round(float(x), 4) for x in EYE], 'scale': HEAD_K}
     if OPT.get('actions'):
         sys.path.insert(0, HERE)
         import actions
@@ -1215,6 +1280,7 @@ if OPT.get('stills'):
         shot(f'{st}/{tag}.seat.png', (0, ey, C['seat']['eyeHeightM']), (0, -0.1, 1.02), fov=34, size=(860, 860))
         shot(f'{st}/{tag}.front.png', (0, -6, 0.95), (0, 0, 0.95), ortho=1.5, size=(860, 860))
         shot(f'{st}/{tag}.side.png', (-6, -0.2, 0.8), (0, -0.2, 0.8), ortho=1.7, size=(860, 860))
+        shot(f'{st}/{tag}.back.png', (0, 6, 0.95), (0, 0, 0.95), ortho=1.5, size=(860, 860))      # from behind (the collar's rim on the nape)
         shot(f'{st}/{tag}.threeq.png', (-1.3, -1.9, 1.5), (0, -0.15, 0.95), fov=30, size=(860, 860))
         # the view room.v1 (the picture V1): the room's own camera numbers
         pv = math.radians(S['v1PitchDeg'])

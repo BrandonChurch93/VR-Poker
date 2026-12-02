@@ -507,7 +507,8 @@ if F and F.get('actions'):
     w('| --- | --- | --- |')
     at = [v for k, v in hm.items() if k.startswith('at ')]
     off = [v for k, v in hm.items() if k.startswith('axesOff')]
-    w(f"| (a) `sal_head_mount` under the bone `head`, at the head file's origin, with the head file's axes | under `{hm.get('under')}`, at {at[0] if at else '?'} in the file at rest; its axes differ from the file's (+x his left, +y up, +z the way he faces) by at most {off[0] if off else '?'}. The body is built round the head file's origin: the head's top, cut and collar are measured from it | MEASURED |")
+    hsc = [v for k, v in hm.items() if k.startswith('scale')]
+    w(f"| (a) `sal_head_mount` under the bone `head`, at the head file's origin, with the head file's axes | under `{hm.get('under')}`, at {at[0] if at else '?'} in the file at rest; its axes differ from the file's (+x his left, +y up, +z the way he faces) by at most {off[0] if off else '?'}; ITS SCALE in the file is {hsc[0] if hsc else '?'} (`body.json` `headMount.scale`, the lead's B258: the head hangs under it at scale 1 and is drawn that much larger; the head's files keep their bytes). The body is built round the head file's origin: the head's top, cut and collar are measured from it | MEASURED |")
     for sd in ('sal_hold_L', 'sal_hold_R'):
         h = nd.get(sd, {})
         at = [v for k, v in h.items() if k.startswith('at ')]

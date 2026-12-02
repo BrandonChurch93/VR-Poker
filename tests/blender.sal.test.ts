@@ -20,6 +20,10 @@
 //   4. A HAND BEFORE HIS FACE. Every row says how much of the face's box a hand covers from the player's eye and how
 //      far it stands over the line of his mouth; in the rows that take the cigar out the hand at the cigar stays
 //      under 0.25 of the box at every held pose.
+//   5. THE HEAD'S ONE NUMBER (the lead, B258 and B262). `body.json` `headMount.scale` is the scale of the node
+//      `sal_head_mount` in both built files, on all three axes, and nowhere else; the head's drawn width (the head
+//      file's own width times that number, MEASURED at build time) over the shoulder corners is what the one rule of
+//      HANDOVER.md A.6.1 gives: 0.393 before, times the number. P1's share by the same rule is 0.479.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SAL } from "../src/scenes/sal/character";
@@ -62,6 +66,7 @@ interface FileDoc {
   meshes?: { name?: string; primitives: { material?: number }[] }[];
   textures?: unknown[];
   animations?: { name?: string }[];
+  nodes?: { name?: string; scale?: number[]; children?: number[] }[];
 }
 const docOf = (file: string): FileDoc => {
   const bytes = readFileSync(file);
@@ -235,5 +240,36 @@ describe("Sal's built body: the record says when a hand has the cigar, and which
         expect(r.handOverMouthLineAtHeld!.R[k], `${r.name}, held pose ${k} (${pose}): over the mouth line`).toBeLessThan(0.06);
       });
     }
+  });
+});
+
+describe("Sal's built body: the head is drawn larger by ONE number, on the node sal_head_mount", () => {
+  const have = existsSync(FILM) && existsSync(ROUGH) && existsSync(RECORD);
+  /** HANDOVER.md A.6.1, MEASURED on the standing front still at 2.0 mm a pixel: the shoulder corners are 0.559 m apart. */
+  const SHOULDER_CORNERS_M = 0.559;
+  /** The same rule's share (head with the ears over the shoulder corners) on the head at scale 1, and on P1's copy. */
+  const BEFORE = 0.393;
+  const P1 = 0.479;
+
+  it.skipIf(!have)("the node's scale in both built files is body.json headMount.scale, and the drawn head over the shoulder corners is the one rule's share", () => {
+    const k = (JSON.parse(readFileSync(BODY, "utf8")) as { headMount: { scale: number } }).headMount.scale;
+    expect(k, "body.json headMount.scale").toBeGreaterThan(0);
+    for (const file of [FILM, ROUGH]) {
+      const nodes = docOf(file).nodes ?? [];
+      const mount = nodes.filter((n) => n.name === "sal_head_mount");
+      expect(mount.length, `${file}: one node sal_head_mount`).toBe(1);
+      const scale = mount[0].scale ?? [1, 1, 1];
+      for (const v of scale) expect(v, `${file}: the scale of sal_head_mount`).toBeCloseTo(k, 6);
+      // the number is in the file once: no other node carries it (the head hangs under the mount at scale 1)
+      const others = nodes.filter((n) => n.name !== "sal_head_mount" && (n.scale ?? [1, 1, 1]).some((v) => Math.abs(v - k) < 1e-6 && k !== 1));
+      expect(others.map((n) => n.name), `${file}: no other node has the head's number`).toEqual([]);
+    }
+    const rec = JSON.parse(readFileSync(RECORD, "utf8")) as { head: { width: number; scale: number }; headMount: { scale: number } };
+    expect(rec.headMount.scale, "the record's headMount.scale").toBe(k);
+    expect(rec.head.scale, "the record's head.scale").toBe(k);
+    // the head file's own width, MEASURED without the node: the record's width is that width times the number
+    const share = rec.head.width / SHOULDER_CORNERS_M;
+    expect(Math.abs(share - BEFORE * k), `drawn head ${rec.head.width.toFixed(4)} m over the shoulder corners ${SHOULDER_CORNERS_M} m = ${share.toFixed(3)}; the one rule gives ${BEFORE} x ${k} = ${(BEFORE * k).toFixed(3)}; P1 ${P1}`).toBeLessThanOrEqual(0.005);
+    if (k === 1.18) expect(Math.abs(share - P1), "at 1.18 the share stands nearer P1's than before").toBeLessThan(Math.abs(BEFORE - P1));
   });
 });

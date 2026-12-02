@@ -76,6 +76,7 @@ for spec in WHAT.split(','):
     row = {'performance': perf, 'step': int(step)}
     for n in ('sal_head_mount', 'sal_hold_L', 'sal_hold_R'):
         row[n] = [round(v, 4) for v in place(n)]
+    row['sal_head_mount_scale'] = [round(float(v), 6) for v in mount.matrix_world.to_scale()]   # the head's one number, on the node
     hd = [o for o in head_objs if o.type == 'MESH' and o.name.split('.')[0] == 'head'][0].evaluated_get(dg())
     hme = hd.to_mesh()
     HEAD_BVH = BVHTree.FromPolygons([hd.matrix_world @ v.co for v in hme.vertices], [tuple(f.vertices) for f in hme.polygons])

@@ -35,6 +35,8 @@
   "headMount": {
     "node": "sal_head_mount",
     "bone": "head",
+    "scale": 1.18,
+    "scaleNote": "the lead's rulings B258 and B262 (Dec 2, 2026): the whole head is drawn larger by this ONE number. It is written as the scale of the node sal_head_mount in both built files; the head's own files keep their bytes; every pose is solved against the head at this size. THE EYES ARE HELD (seated 1.3020 m in the build's rest pose, B72), so the crown goes up and he stands taller than the config's share by the head's top times (1 - 1/scale). Why 1.18: by one rule on P1's copy and the built man the head with its ears over the shoulder corners is 0.479 in P1 and 0.393 built (HANDOVER.md A.6.1).",
     "note": "the head's file hangs here: the node sits midway between the eyes with the head's own axes"
   },
   "trunk": {
@@ -93,6 +95,8 @@
       "fromZ": 1.185,
       "toZ": 1.235,
       "liftM": 0.006,
+      "topLiftM": 0.006,
+      "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026)",
       "frontX": 0.09
     },
     "flap": {
@@ -133,6 +137,10 @@
     "collarBelowEyesM": 0.158,
     "collarBaseZ": 1.192,
     "collarClearM": 0.012,
+    "collarClearFrontM": 0.014,
+    "collarClearFrontNote": "before the throat the band clears the head's neck opening by this number x headMount.scale (the fold under the jaw grows with the head); at the sides and behind by collarClearM as it stands",
+    "facing": {"belowRimM": 0.004, "jacketBelowRimM": 0.01, "underTheJacketM": 0.0005},
+    "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "leaf": {
       "innerTopX": 0.022,
       "outerDeg": 56,
@@ -145,6 +153,8 @@
     "cuffShowsM": 0.014
   },
   "tie": {
+    "knotFromZ": 1.155,
+    "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written",
     "stations": [[1.216, 0.022, 0.009], [1.192, 0.023, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.0035], [1.1, 0.028, 0.003], [1.0, 0.036, 0.003]]
   },
   "trousers": {
