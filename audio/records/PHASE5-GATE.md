@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 10:33 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 10:34 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -67,8 +67,8 @@ Kept takes that ship: 287 source files of 122 rows; shipped files read: 734 (two
   - `dice.floor.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96553; charged by the API's header; the account dropped 309; kept dice.floor.take1.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/
   - `dice.floor.take2.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96244; charged by the API's header; the account dropped 0; kept dice.floor.take2.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/ad
   - `camera.shot.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 91031; charged by the API's header; the account dropped 0; kept camera.shot.take1.remake.wav; checks passed
-  - `rocket.launch.take1.wav`: check not passed: one sound, no hole
-  - `rocket.launch.take2.wav`: check not passed: one sound, no hole
+  - `rocket.launch.take1.wav`: check not passed: one sound, no hole; the roads at no cost tried with no call (Dec 2, 2026, 10:34:32 AM MT: the one hole is 1.82 s, longer than 1.5 s, the most a row's own number may be: the first road is closed by the measure, and the take is not cut inside):
+  - `rocket.launch.take2.wav`: check not passed: one sound, no hole; the roads at no cost tried with no call (Dec 2, 2026, 10:34:32 AM MT: the blind descriptions miss one of the three sounds the row names (the thin rising whistle). One ask, then two more, Dec 2, 2026, 10:34 AM MT, all three
 - Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
 
 ## 4. The ledger
