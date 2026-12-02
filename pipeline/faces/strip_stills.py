@@ -87,20 +87,42 @@ def cigar_and_skin():
     he.to_mesh_clear()
     n = under = 0
     deepest, nearest_out = 0.0, None
+    # The TOP of the cigar: its points in the upper half, by the world's up, of the slice they stand in. The cigar's
+    # long way is the longest side of its box; a point is "top" when it stands above the middle line through the box
+    # along that way. Counted apart, for a fault seen at the cigar's top.
+    pts = []
     for o in [cigar] + list(cigar.children_recursive):
         if o.type != "MESH":
             continue
         oe = o.evaluated_get(dg)
         for v in oe.data.vertices:
-            p = oe.matrix_world @ v.co
-            loc, nor, _i, d = bvh.find_nearest(p)
-            n += 1
-            if (p - loc).dot(nor) < 0:
-                under += 1
-                deepest = max(deepest, d)
-            elif nearest_out is None or d < nearest_out:
-                nearest_out = d
-    return {"cigarPoints": n, "underTheSkin": under, "deepestUnderMm": round(deepest * 1000, 2), "nearestOutsideMm": None if nearest_out is None else round(nearest_out * 1000, 2)}
+            pts.append(oe.matrix_world @ v.co)
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    inv = cigar.matrix_world.inverted()
+    loc_pts = [inv @ p for p in pts]
+    ext = [max(q[i] for q in loc_pts) - min(q[i] for q in loc_pts) for i in range(3)]
+    long_axis = ext.index(max(ext))
+    axis_w = (cigar.matrix_world.to_3x3() @ Vector([1 if i == long_axis else 0 for i in range(3)])).normalized()
+    centre = sum(pts, Vector((0, 0, 0))) / len(pts)
+    up = (Vector((0, 0, 1)) - axis_w * axis_w.z).normalized()
+    top_n = top_under = 0
+    top_deepest = 0.0
+    for p in pts:
+        loc, nor, _i, d = bvh.find_nearest(p)
+        n += 1
+        is_top = (p - centre).dot(up) > 0
+        top_n += 1 if is_top else 0
+        if (p - loc).dot(nor) < 0:
+            under += 1
+            deepest = max(deepest, d)
+            if is_top:
+                top_under += 1
+                top_deepest = max(top_deepest, d)
+        elif nearest_out is None or d < nearest_out:
+            nearest_out = d
+    return {"cigarPoints": n, "underTheSkin": under, "deepestUnderMm": round(deepest * 1000, 2), "nearestOutsideMm": None if nearest_out is None else round(nearest_out * 1000, 2),
+            "topHalfPoints": top_n, "topHalfUnderTheSkin": top_under, "topHalfDeepestUnderMm": round(top_deepest * 1000, 2)}
 
 
 for s in JOB["stills"]:
