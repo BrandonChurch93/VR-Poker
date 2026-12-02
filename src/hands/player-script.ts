@@ -11,7 +11,7 @@
 // here takes longer than the same hand on paper by the time the hands take.
 import type { ShowcaseConfig } from "../core/config";
 import type { Random } from "../core/random";
-import type { Inputs, World } from "../core/world";
+import type { Inputs, InputSource, World } from "../core/world";
 import type { TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { gameNumbers, ticksOf } from "../game/numbers";
@@ -34,7 +34,20 @@ export interface PlayerHands extends ScriptedHands {
 /** The lines that make one move with the hands, from where the things are now. Null: no script for it. */
 export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<World>, input: PlayerInput, fanInRight: boolean): ScriptStep[] | null => {
   const layout = port.layout(world);
-  const lookFirst: ScriptStep[] = fanInRight || !port.shape(world, FAN) ? [] : [{ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }];
+  const all = port.playerCards(world);
+  // New cards dealt to his row while his hand holds the rest: the fan goes down on the row and all of it is taken up again.
+  const newOnes = all.filter((k) => k.inFan && k.heldBy === null && k.onFelt && !k.pastLine);
+  const rowAt = (): [number, number] => {
+    const places = newOnes.map((k) => port.shape(world, k.id)?.p ?? [0, 0, 0.4]);
+    // a hand's breadth to the right of them, clear of the left hand at rest: the table lays a fan let go near his row in the row's own places
+    return [places.reduce((s, at) => s + at[0], 0) / places.length + 0.08, places.reduce((s, at) => s + at[2], 0) / places.length + 0.03];
+  };
+  const lookFirst: ScriptStep[] =
+    fanInRight && newOnes.length > 0
+      ? [{ do: "put", hand: "right", at: rowAt() }, { do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }]
+      : fanInRight || !port.shape(world, FAN)
+        ? []
+        : [{ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }];
   // free spots past the line, on the player's side of the centre
   const taken = port
     .playerMoney(world)
@@ -55,7 +68,8 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
       const mine = port
         .playerMoney(world)
         .filter((m) => !m.pastLine)
-        .sort((a, b) => b.units - a.units || (a.id < b.id ? -1 : 1));
+        // the biggest first; of a pile, the one on top
+        .sort((a, b) => b.units - a.units || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
       let need = input.stacks;
       const out: ScriptStep[] = [];
       for (const m of mine) {
@@ -69,14 +83,19 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
         const cover = mine.filter((m) => m.units > need).sort((a, b) => a.units - b.units)[0];
         if (cover) out.push({ do: "take", hand: "left", thing: cover.id }, { do: "put", hand: "left", at: spot() });
       }
-      return out.length ? [...out, { do: "rest", hand: "left" }] : null;
+      return out.length ? [...(newOnes.length > 0 ? lookFirst : []), ...out, { do: "rest", hand: "left" }] : null;
     }
     case "knock":
-      return [{ do: "knock", hand: "left" }, { do: "rest", hand: "left" }];
+      return [...(newOnes.length > 0 ? lookFirst : []), { do: "knock", hand: "left" }, { do: "rest", hand: "left" }];
     case "cards_past_line": {
       if (input.cards.length === 0) return [...lookFirst, { do: "put", hand: "right", at: [0, 0.06] }, { do: "rest", hand: "right" }];
       const out: ScriptStep[] = [...lookFirst];
-      input.cards.forEach((place, i) => out.push({ do: "pull", hand: "left", card: place }, { do: "put", hand: "left", at: [-0.07 + 0.045 * i, 0.085] }));
+      // cards of his that already lie past the line on their own (slid over before, and refused): those he no longer wants come back to his side
+      const lying = all.filter((k) => !k.inFan && k.onFelt && k.pastLine && k.heldBy === null);
+      lying.filter((k) => !input.cards.includes(k.place)).forEach((k, i) => out.push({ do: "take", hand: "left", thing: k.id }, { do: "put", hand: "left", at: [-0.13 + 0.07 * i, 0.3] }));
+      input.cards
+        .filter((place) => !lying.some((k) => k.place === place))
+        .forEach((place, i) => out.push({ do: "pull", hand: "left", card: place }, { do: "put", hand: "left", at: [-0.07 + 0.045 * i, lying.length > 0 ? 0.03 : 0.085] }));
       return [...out, { do: "rest", hand: "left" }];
     }
     case "show":
@@ -133,7 +152,9 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
       if (!lines) notScripted.push(`${tick}: ${JSON.stringify(s.input)}`);
       else {
         // he looks at his cards before his first move with them in front of him
-        const looks: ScriptStep[] = s.lookedHand !== view.handNumber && inner.holding("right") !== FAN && port.shape(world, FAN) && s.input.do !== "cards_past_line" && s.input.do !== "show" ? [{ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }] : [];
+        const first = lines[0];
+        const takesFan = first !== undefined && first.do === "take" && first.thing === FAN;
+        const looks: ScriptStep[] = !takesFan && s.lookedHand !== view.handNumber && inner.holding("right") !== FAN && port.shape(world, FAN) && s.input.do !== "cards_past_line" && s.input.do !== "show" ? [{ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }] : [];
         if (port.shape(world, FAN)) s.lookedHand = view.handNumber;
         inner.add([...looks, ...lines]);
       }
@@ -173,3 +194,14 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
     },
   };
 };
+
+/**
+ * The made-up player at the table with real hands: while world.hands.autoplay is on, the inputs of a tick
+ * are the scripted player's (`player`, from playerHands); while it is off, they are `other`'s (the page's
+ * mouse hands, tracked hands or controllers). Turned on in the middle of a night, he starts from the
+ * step the game is waiting on at that tick.
+ */
+export const autoplayHands = (player: PlayerHands, other: InputSource): InputSource => ({
+  name: "scripted",
+  at: (tick: number, world: Readonly<World>): Inputs => (world.hands.autoplay ? player.at(tick, world) : other.at(tick, world)),
+});
