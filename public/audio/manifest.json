@@ -277,6 +277,43 @@
     }
    ]
   },
+  "table.knock": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/table.knock.1",
+     "seconds": 0.53,
+     "loop": null,
+     "peakDb": -5.6,
+     "id": "table.knock.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/table.knock.2",
+     "seconds": 0.91,
+     "loop": null,
+     "peakDb": -1.9,
+     "id": "table.knock.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/table.knock.3",
+     "seconds": 0.73,
+     "loop": null,
+     "peakDb": -7.2,
+     "id": "table.knock.3",
+     "take": 1
+    },
+    {
+     "file": "sfx/table.knock.4",
+     "seconds": 0.72,
+     "loop": null,
+     "peakDb": -2.7,
+     "id": "table.knock.4",
+     "take": 1
+    }
+   ]
+  },
   "pour.short": {
    "kind": "sound",
    "pieces": [
@@ -663,14 +700,16 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "table.knock",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
+  {
+   "row": "table.knock",
+   "id": "table.knock.3",
+   "why": [
+    "its brightness 256 Hz against the row's middle 580 Hz"
+   ]
+  },
   {
    "row": "dice.floor",
    "id": "dice.floor.1",
@@ -2136,6 +2175,253 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.knock.1",
+    "row": "table.knock",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/table.knock.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.6,
+    "cut": {
+     "start": 0.13,
+     "end": 0.66
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.5
+    },
+    "seconds": 0.53,
+    "held": 1,
+    "loudDb": -19.4,
+    "brightHz": 580,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.knock.1.ogg",
+      "bytes": 8421,
+      "sha256": "18c9327deb2067e3",
+      "seconds": 0.53,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 25440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.530 s on disk against 0.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.knock.1.mp3",
+      "bytes": 14420,
+      "sha256": "ccf9b84d98333675",
+      "seconds": 0.53,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 25440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.530 s on disk against 0.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.knock.2",
+    "row": "table.knock",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/table.knock.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 5.3,
+    "cut": {
+     "start": 0.04,
+     "end": 0.95
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.88
+    },
+    "seconds": 0.91,
+    "held": 1,
+    "loudDb": -25.3,
+    "brightHz": 673,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.knock.2.ogg",
+      "bytes": 15885,
+      "sha256": "107dbe200d9a2aef",
+      "seconds": 0.91,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.knock.2.mp3",
+      "bytes": 23060,
+      "sha256": "d7e7961b1962ed88",
+      "seconds": 0.91,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.knock.3",
+    "row": "table.knock",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/table.knock.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.2,
+    "cut": {
+     "start": 0.1,
+     "end": 0.83
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.7
+    },
+    "seconds": 0.73,
+    "held": 1,
+    "loudDb": -16.8,
+    "brightHz": 256,
+    "listenFirst": [
+     "its brightness 256 Hz against the row's middle 580 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.knock.3.ogg",
+      "bytes": 9121,
+      "sha256": "56bbbf8fcc24b00a",
+      "seconds": 0.73,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 2.7 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.knock.3.mp3",
+      "bytes": 19028,
+      "sha256": "53dd15cb534c7bdd",
+      "seconds": 0.73,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.4 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.knock.4",
+    "row": "table.knock",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/table.knock.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.7,
+    "cut": {
+     "start": 0,
+     "end": 0.72
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.69
+    },
+    "seconds": 0.72,
+    "held": 1,
+    "loudDb": -18.2,
+    "brightHz": 635,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.knock.4.ogg",
+      "bytes": 9718,
+      "sha256": "bd66e8a9e8dc6dd0",
+      "seconds": 0.72,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.knock.4.mp3",
+      "bytes": 18452,
+      "sha256": "68104324e8ff58b4",
+      "seconds": 0.72,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -3735,11 +4021,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "table.knock",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
