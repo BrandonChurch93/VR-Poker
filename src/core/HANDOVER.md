@@ -16,7 +16,13 @@ right hand as the page draws him. With no puppet at the dealer's seat the cards 
 table is told, from the deck, as before. Each man looks at his cards from the tick his own fifth card has
 landed (B159); Sal from the later of his deal's end and his own fifth card's landing (B161). The pace (B162,
 src/game/night.ts `waitBefore`): the wait before `finish_deal` is 0 and `paceSeconds.deal` is waited before
-the `open_round` that comes after the deal; no number changed and a hand is as long as it was. The note under
+the `open_round` that comes after the deal, less one tick (a wait of 0 is still one tick); no number of the
+config or the kit changed and the round opens on the very tick it opened on before (MEASURED against 320a385b,
+seed 1987, 1074 happenings: only the 23 `deal_done` and 4 `tell_shows` that stand on `deal_done`'s tick moved,
+each 299 ticks earlier; every other happening is on its old tick). A SLIP of mine: my first build made each hand
+one tick longer and I wrote to the lead "a hand is as long as it was"; the whole run found it and it is mended.
+A tell that the game shows on the tick of `deal_done` now shows 299 ticks before the round opens, before the
+man's cards lie on the felt: said to the lead, not changed. The note under
 the picture names the player's cards only from the tick his fifth card lies still (B163,
 src/capture/pagewords.ts `cardsStillDealt`). The sound row `cards.deal` moved from `deal_started` to
 `deal_done` (B158, src/sound/system.ts `soundOfHappening`, the one line, in a commit of its own): it keeps the
@@ -27,9 +33,14 @@ MEASURED ticks (60 a second). Seed 2 (night.first): deal_started 4066, deal_done
 to 4412, Vince 4356 to 4436, Sal 4368 to 4448; round opened 4457 (deal_done + 390); first turn Donnie 4457.
 The review hand (seed 27): deal_started 9651, deal_done 9652, Sal's deal 9656 to 9944, first card leaves 9686,
 fifths land Donnie 9918, You 9939, Vince 9943, Sal 9956; looks Donnie 9920 to 10000, Vince 9944 to 10024, Sal
-9956 to 10036; round opened 10042. Every card leaves within 0.0332 m of his right hand. Over the three kept
+9956 to 10036; round opened 10042. THOSE WERE THE FIRST BUILD'S. AFTER THE ONE-TICK MEND (this push), MEASURED:
+seed 2: deal_started 4066, deal_done 4067, Sal's deal 4068 to 4356, first card leaves 4098, fifths land Donnie
+4330, You 4351, Vince 4355, Sal 4368, looks Donnie 4332 to 4412, Vince 4356 to 4436, Sal 4368 to 4448, round
+opened 4456 (deal_started + 390), first turn Donnie 4456. Seed 27 (review.hand): deal_started 9650, deal_done
+9651, Sal's deal 9652 to 9940, first card leaves 9682, fifths land Donnie 9914, You 9935, Vince 9939, Sal 9952,
+looks Donnie 9916 to 9996, Vince 9940 to 10020, Sal 9952 to 10032, round opened 10040. Every card leaves within 0.0332 m of his right hand. Over the three kept
 nights (seeds 1987, 2, 3; 23, 12 and 18 deals) no man's look ends after the round opens; the thinnest time is
-6 ticks (Sal), held by a test (tests/table.dealjoin.test.ts, "no man's look at his cards ends after the round
+5 ticks (Sal), held by a test (tests/table.dealjoin.test.ts, "no man's look at his cards ends after the round
 opens").
 
 Tests that changed with the rulings, old and new words:
@@ -37,7 +48,48 @@ Tests that changed with the rulings, old and new words:
   NEW `{ action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },`. And `emptyMan` gets `awaits: []`.
 - tests/copy.seated.test.ts, the kept line of tick 2400 of hand.whole. OLD "Hand 1, deal | pot $40 | you $190 | Sal: finish deal".
   NEW "Hand 1, deal | pot $40 | you $190 | Sal: open round". The other five kept lines are the same.
-New tests: tests/table.dealjoin.test.ts (5 tests), and one in tests/copy.seated.test.ts (B163).
+- tests/game.night.test.ts, "rule: nothing else about a night changes": the three kept sha256s of 5139c1b are
+  NOT changed. The test now puts each `deal_done`, and a `tell_shows` on its tick, back by 299 ticks before it
+  makes the sha256, and says so in a comment that names B162.
+New tests: tests/table.dealjoin.test.ts (5 tests), one in tests/copy.seated.test.ts (B163: the line reads as the
+deal for 284, 285 and 283 steps in seeds 1987, 2 and 27, MEASURED), tests/table.cardrows.test.ts (3 tests, M49).
+
+## THE CARD ROWS (M49's engine side, B165, commit b6b0eefb)
+
+One row a card in `world.things.happenings`, written once in `dealCard` (src/scenes/table/cards.ts) on the tick
+the card's way is written, in the deal and in the draw: `{ what: "dealt", id: "card.<index>", at, speed: 0, on:
+"felt", seat, slot, leaveTick, restTick, draw }`. `at` is the place the card comes to rest; its height is the
+felt's top, while the card's own "landed" row is up to 0.0012 m higher (left so by the lead's word; said in the
+comment in src/core/world.ts). No card leaves later than before (B172). MEASURED (seed 2, the first hand): the
+deal, 20 cards, flight 13 to 22 ticks, slide 17, from leaving to rest 30 to 39, from the row to the rest 58 to
+299 ticks; the draw, 8 cards, flight 13 to 24, slide 17, leaving to rest 30 to 41, row to rest 48 to 83 ticks.
+The sound's half is /root/sound_engine_five's (branch `agent/sound-limiter`); the shape above was agreed with it.
+
+## THE LOST CONTEXT (M45, B154)
+
+Built: src/core/contexthold.ts (`CONTEXT_LOST_ENDS_AFTER_SECONDS = 5`, a named number with a comment that names
+M45 and says it is a starting number; `config/showcase.json` is not touched; it is counted by a timer, not by
+frames) and its joins in src/capture/api.ts: the page calls `preventDefault()` on `webglcontextlost`; while the
+context is lost the loop steps no tick and draws nothing; a press and a mouse move are dropped; at
+`webglcontextrestored` the night goes on; still lost after the time, the session ends by the road a session's
+end takes (in a headset session `headset.end()`, so `Page.onSessionEnd`; at a desktop with mouse hands the same
+`onHeadsetEnd` after `stand()`). No new sentence. No file under `tools/` changed.
+Tests: tests/core.contexthold.test.ts (5 tests, the timer fired by the test) and tests/page.contextlost.test.ts
+(2 tests at the real desktop page with the browser's own WEBGL_lose_context, one task between the loss and the
+restore).
+MEASURED at the desktop page (headless Chromium in software, seed 2; not a headset): lost at tick 204; 30 frames
+later tick 204; restored; 30 frames later tick 324; 4188 colours counted in the picture before the loss, 4175
+after the restore; 0 page errors, 0 errors on the console. In this browser a frame is longer than the ticks the
+page gives a frame, so that run does not show by itself that the time away is dropped: the loop's code drops it;
+on a fast machine and on a headset UNKNOWN.
+What "Sit down" does with the night after such an end, MEASURED by that run: THE NIGHT GOES ON. Before the end:
+seed 2, hand 0, tick 380, stacks Donnie 20, You 20, Vince 20, Sal 20, pot 0. After "Sit down": seed 2, hand 0,
+tick 400, the same stacks; 30 frames later tick 528, hand 0, the same stacks, pot 0. (The loss in that run falls
+before the first hand's deal: the stacks did not move in it. A run with the loss in the middle of a hand was not
+made.)
+The game's own hold on a lost context is proved at a desktop page and not in the emulator.
+NOT BUILT: the emulator test with the pump's `expectLoss` / `handOnLost` (`held().handedOnFaults` 0), and so
+`origin/agent/tools-m36` (c5b0015e) was NOT merged into agent/core. On a real headset: UNKNOWN.
 
 ## RESULTS
 
