@@ -94,8 +94,26 @@ const fault = (input: PlacerInput, placed: Placement): string => {
   }
   return "";
 };
-/** The height of a capital letter as the eyes see it, in degrees, from the card's place and size alone. */
+/**
+ * The height, in degrees as the eyes see it, of the capital letter that looks smallest on the card:
+ * the one in a far corner. Measured from the card's place, turn and size alone.
+ */
 const capDegreesSeen = (input: PlacerInput, placed: Placement): number => {
+  const capM = placed.heightM / input.heightCaps;
+  const q = new THREE.Quaternion(...placed.q);
+  const right = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
+  const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+  const eye = new THREE.Vector3(...input.view.eye);
+  let smallest = Infinity;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const corner = new THREE.Vector3(...placed.p).addScaledVector(right, (sx * placed.widthM) / 2).addScaledVector(up, (sy * placed.heightM) / 2);
+    const inward = corner.clone().addScaledVector(up, -sy * capM);
+    smallest = Math.min(smallest, THREE.MathUtils.radToDeg(corner.sub(eye).angleTo(inward.sub(eye))));
+  }
+  return smallest;
+};
+/** And the capital in the middle of the card. */
+const capDegreesMiddle = (input: PlacerInput, placed: Placement): number => {
   const capM = placed.heightM / input.heightCaps;
   const d = new THREE.Vector3(...placed.p).distanceTo(new THREE.Vector3(...input.view.eye));
   return THREE.MathUtils.radToDeg(2 * Math.atan(capM / 2 / d));
@@ -107,6 +125,7 @@ describe("the caption placer", () => {
     let none = 0;
     let atEdge = 0;
     let smallest = Infinity;
+    let tallest = 0;
     for (let seed = 1; seed <= CASES; seed++) {
       const input = makeCase(seed);
       const placed = placeCaption(input);
@@ -119,13 +138,16 @@ describe("the caption placer", () => {
       if (wrong) faults.push(`seed ${seed}: ${wrong}`);
       const degrees = capDegreesSeen(input, placed);
       smallest = Math.min(smallest, degrees);
+      tallest = Math.max(tallest, capDegreesMiddle(input, placed));
       if (degrees < config.captions.textHeightDegrees - 1e-6) faults.push(`seed ${seed}: letters ${degrees.toFixed(3)} degrees high`);
       if (Math.abs(placed.capDegrees - degrees) > 1e-6) faults.push(`seed ${seed}: says ${placed.capDegrees} degrees, is ${degrees}`);
       if (!stillGood(input, placed)) faults.push(`seed ${seed}: the placer does not call its own place good`);
     }
-    console.log(`caption placer: ${CASES} cases, ${none} with no free place (${((100 * none) / CASES).toFixed(2)} percent), ${atEdge} at the edge of view, smallest letters ${smallest.toFixed(4)} degrees`);
+    console.log(`caption placer: ${CASES} cases, ${none} with no free place (${((100 * none) / CASES).toFixed(2)} percent), ${atEdge} at the edge of view, smallest letters ${smallest.toFixed(4)} degrees (a capital in a far corner of the card), tallest ${tallest.toFixed(4)} degrees (in the middle)`);
     expect(faults).toEqual([]);
     expect(smallest).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-6);
+    // The card is no bigger than the far corner needs: the middle letters are within a tenth of the set height.
+    expect(tallest).toBeLessThan(config.captions.textHeightDegrees * 1.1);
     // No free place is rare: the caption is then not shown rather than laid over a face or the cards.
     expect(none / CASES).toBeLessThan(0.05);
     expect(atEdge).toBeGreaterThan(0);

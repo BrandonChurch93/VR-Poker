@@ -3,11 +3,12 @@
 // Everything is posed from the world alone, on the game clock: the same world gives the same picture.
 // This is the only file of src/ui with three.js in it; the system loads it from build().
 import * as THREE from "three";
+import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
 import { capPxFor, captionCard, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
 import type { Pixels } from "./lettering/lettering";
-import { turnedTo } from "./placer";
+import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
 
@@ -25,11 +26,20 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
   return t;
 };
 
-/** The worn ranking card's face as a texture, for the table's own thing (src/scenes/table) to wear. */
-export const rankingCardTexture = (tier: Stage["tier"]): { texture: THREE.DataTexture; card: WordCard } => {
+/**
+ * The worn ranking card's face, for the table's own thing (src/scenes/table) to wear. This texture is
+ * the right way up on an ordinary three.js surface (its bottom row first, as three.js reads a picture),
+ * so a plain PlaneGeometry of widthM by heightM shows it as it is read. At that size every capital letter
+ * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
+ */
+export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
   standIn("table.words.ranking-card");
-  const card = rankingCard(capPxFor(tier));
-  return { texture: textureOf(card), card };
+  const card = rankingCard(capPxFor(tier, c));
+  const { data, width, height } = card.pixels;
+  const turned = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
+  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.ranking.readingDistanceM, c.captions.textHeightDegrees);
+  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM: card.widthCaps * capM, heightM: card.heightCaps * capM };
 };
 
 export const buildWords = (stage: Stage, ctx: Ctx) => {
@@ -129,7 +139,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
       const share = u.hold ? Math.min(1, Math.round(((frame.tick - u.hold.fromTick) / holdTicks) * 8) / 8) : 0;
       const { texture, card } = cardOf(`help|${u.hold ? u.hold.item : ""}|${share}`, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
-      const capM = 2 * ui.help.readingDistanceM * Math.tan((c.captions.textHeightDegrees * Math.PI) / 360);
+      const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, c.captions.textHeightDegrees);
       const widthM = card.widthCaps * capM;
       const heightM = card.heightCaps * capM;
       const wrist = world.hands.left.wrist;
@@ -163,10 +173,18 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
       const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
       const near = Math.max(away - reachNear, away / 2);
-      const capM = 2 * near * Math.tan((c.captions.textHeightDegrees * Math.PI) / 360);
-      const heightM = card.heightCaps * capM;
-      // Brought nearer along the line of sight, a place keeps its spot in the view when its offset shrinks in step.
-      const drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      // Brought nearer along the line of sight, a place keeps its spot in the view when its offset shrinks
+      // in step. The card's size is set for how far it then hangs from the eyes, which its own drop changes a little.
+      let capM = capMetresFor(card.widthCaps, card.heightCaps, near, c.captions.textHeightDegrees);
+      let heightM = card.heightCaps * capM;
+      let drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      for (let i = 0; i < 3; i++) {
+        capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
+        heightM = card.heightCaps * capM;
+        drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      }
+      capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
+      heightM = card.heightCaps * capM;
       mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
       const at: Vec3 = [mid.x, mid.y, mid.z];
       show(handSheet, texture);

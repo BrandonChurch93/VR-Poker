@@ -14,7 +14,8 @@ import { freePort } from "../tools/lib/page.mjs";
 import { clockNumbers, config } from "../src/core/config";
 import { stillInputs } from "../src/core/world";
 import { LINES } from "../src/talk/data";
-import { captionSize, capPxFor, helpCard } from "../src/ui/cards";
+import { captionSize, capPxFor, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
+import { capMetresFor, seatView } from "../src/ui/placer";
 import { PRESS_HELP, PRESS_HOLD_LEAVE } from "../src/ui/system";
 import { ui } from "../src/ui/tuning";
 import type { BenchSpec, makeBench } from "../src/ui/words3d.harness";
@@ -46,7 +47,8 @@ beforeAll(async () => {
   consoleLines = opened.consoleLines;
   await page.route("**/bench.html", (route: { fulfill(r: object): Promise<void> }) => route.fulfill({ contentType: "text/html", body: benchPage }));
   await page.goto(`http://127.0.0.1:${port}/bench.html`, { waitUntil: "load" });
-  await page.waitForFunction(() => "bench" in window);
+  // The page's load waits for its own code, so the bench is there now; nothing is waited for.
+  if (!(await page.evaluate(() => "bench" in window))) throw new Error(`the test bench did not start: ${consoleLines.join(" | ")}`);
 }, 120000);
 
 afterAll(async () => {
@@ -74,6 +76,19 @@ const said = (man: string): NonNullable<BenchSpec["speaking"]> => [{ lineId: lon
 /** The head bowed a little, as a player's is with cards in his hand: the men's faces and his cards are both in the picture. */
 const bowed = (yawDegrees = 0, pitchDegrees = -14): [number, number, number, number] =>
   new THREE.Quaternion().setFromEuler(new THREE.Euler((pitchDegrees * Math.PI) / 180, (yawDegrees * Math.PI) / 180, 0, "YXZ")).toArray() as [number, number, number, number];
+/**
+ * The height in degrees, as the eyes see it, of the capital that looks smallest on a card of words:
+ * the one in a far corner. From the card's four corners as drawn, and how many capitals tall it is.
+ */
+const smallestCapital = (corners: number[][], heightCaps: number): number => {
+  const [ll, lr, ul, ur] = corners.map((c) => new THREE.Vector3(c[0], c[1], c[2]));
+  let smallest = Infinity;
+  for (const [corner, other] of [[ll, ul], [ul, ll], [lr, ur], [ur, lr]]) {
+    const inward = corner.clone().addScaledVector(other.clone().sub(corner), 1 / heightCaps);
+    smallest = Math.min(smallest, THREE.MathUtils.radToDeg(corner.angleTo(inward)));
+  }
+  return smallest;
+};
 const sheet = (got: Shown, name: string) => got.sheets.find((s) => s.name === name)!;
 const inside = (got: Shown, name: string) => {
   const r = sheet(got, name).rect;
@@ -101,8 +116,9 @@ describe("the words in the room, as drawn", () => {
       expect(got.wallPixels).toBeLessThan(bare.wallPixels - 2000);
       // A capital letter stands at least captions.textHeightDegrees tall to the eye.
       const rows = got.ui.captions[0].text.split("\n");
-      const capDegrees = drawn[0].degreesTall / captionSize(rows, config).heightCaps;
-      expect(capDegrees).toBeGreaterThanOrEqual(config.captions.textHeightDegrees * 0.995);
+      const heightCaps = captionSize(rows, config).heightCaps;
+      expect(smallestCapital(drawn[0].corners, heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
+      const capDegrees = drawn[0].degreesTall / heightCaps;
       // The texture has enough pixels that a capital is not stretched: at least a screen pixel a texture pixel.
       const capOnScreenPx = capDegrees * got.pixelsPerDegree;
       expect(capPxFor("rough")).toBeGreaterThanOrEqual(capOnScreenPx * 0.9);
@@ -145,14 +161,22 @@ describe("the words in the room, as drawn", () => {
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(turn);
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(turn);
     const card = helpCard({ capPx: capPxFor("rough"), hold: null });
-    const capM = 2 * ui.help.readingDistanceM * Math.tan((config.captions.textHeightDegrees * Math.PI) / 360);
-    // The card's lower edge is at the watch, so the wrist is half a card below the middle of the view.
-    const at = eye.clone().addScaledVector(gaze, ui.help.readingDistanceM).addScaledVector(up, (-card.heightCaps * capM) / 2).addScaledVector(right, -0.1);
+    const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, config.captions.textHeightDegrees);
+    // The card is read a little to the left of where he looks, facing his eyes from the reading distance.
+    const lean = (12 * Math.PI) / 180;
+    const line = gaze.clone().multiplyScalar(Math.cos(lean)).addScaledVector(right, -Math.sin(lean));
+    const middle = eye.clone().addScaledVector(line, ui.help.readingDistanceM);
+    // The wrist's own axes in the room: y out of its back (to the eyes), -z along the hand to the fingers
+    // (to his right), and the card stands up from the watch along -x.
+    const axisX = up.clone().negate();
+    const axisY = line.clone().negate();
+    const axisZ = new THREE.Vector3().crossVectors(up, axisY).negate();
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(axisX, axisY, axisZ)).toArray() as [number, number, number, number];
+    // The card's lower edge is at the watch, so the wrist is half a card below the card's middle.
+    const [ox, oy, oz] = ui.watch.cardOffsetM;
+    const p = middle.clone().addScaledVector(up, (-card.heightCaps * capM) / 2).addScaledVector(axisX, -ox).addScaledVector(axisY, -oy).addScaledVector(axisZ, -oz).toArray() as [number, number, number];
     // His cards are in his other hand, to the right of the card of words.
     const cardsAt = eye.clone().addScaledVector(gaze, 0.45).addScaledVector(right, 0.2).addScaledVector(up, 0.04).toArray() as [number, number, number];
-    const p = at.toArray() as [number, number, number];
-    // The wrist's own axes in the room: y out of its back (to the eyes), -z along the hand to the fingers.
-    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up.clone().negate(), gaze.clone().negate(), right.clone().negate())).toArray() as [number, number, number, number];
     const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * hz));
     const base: BenchSpec = { cards: true, cardsAt, handName: "Two pair", wrist: { p, q }, headQ, presses: { 1: [PRESS_HELP] }, toTick: 1 + foldTicks };
     const bare = await show({ ...base, hideWords: true });
@@ -166,10 +190,13 @@ describe("the words in the room, as drawn", () => {
     expect(help.ahead).toBe(true);
     expect(help.standIn).toBe("table.words.watch-help");
     expect(inside(open, "ui.help")).toBe(true);
+    console.log(`help card: ${help.degreesTall.toFixed(1)} degrees tall at its reading distance (the seat's view is ${seatView([0, 0, 0], [0, 0, 0, 1]).fovYDegrees.toFixed(1)} degrees tall), smallest capital ${smallestCapital(help.corners, card.heightCaps).toFixed(3)} degrees`);
     expect(hand.visible).toBe(true);
     expect(inside(open, "ui.handName")).toBe(true);
     // Read at the wrist, its capitals are at least the caption height.
-    expect(help.degreesTall / card.heightCaps).toBeGreaterThanOrEqual(config.captions.textHeightDegrees * 0.9);
+    expect(smallestCapital(help.corners, card.heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
+    // And the hand's name, where it hangs.
+    expect(smallestCapital(hand.corners, handNameCard("Two pair", capPxFor("rough")).heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
     // The name is under the fan and covers none of it.
     expect(open.cardsPixels).toBe(bare.cardsPixels);
     expect(open.wallPixels).toBeLessThan(bare.wallPixels - 2000);
@@ -195,6 +222,45 @@ describe("the words in the room, as drawn", () => {
     const closed = await show({ ...base, presses: { 1: [PRESS_HELP], [5 + foldTicks]: [PRESS_HELP] }, toTick: 5 + 2 * foldTicks + 1 });
     expect(closed.ui.helpOpen).toBe(false);
     expect(closed.sheets.filter((x) => x.visible).length).toBe(0);
+  });
+
+  it("the worn ranking card is the right way up on a plain surface, in the picture, with letters tall enough", async () => {
+    const got = await show({ ranking: true, toTick: 0 }, "ranking");
+    const seen = got.ranking!;
+    expect(seen).not.toBeNull();
+    expect(seen.rect.x0).toBeGreaterThanOrEqual(0);
+    expect(seen.rect.y0).toBeGreaterThanOrEqual(0);
+    expect(seen.rect.x1).toBeLessThanOrEqual(got.size.width);
+    expect(seen.rect.y1).toBeLessThanOrEqual(got.size.height);
+    const card = rankingCard(capPxFor("rough"));
+    expect(smallestCapital(seen.corners, card.heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
+    // How bright each band of the card's own picture is, from its top down, against what the frame shows.
+    const { data, width, height } = card.pixels;
+    const own = seen.bands.map((_, b) => {
+      const from = Math.round((height * b) / seen.bands.length);
+      const to = Math.max(from + 1, Math.round((height * (b + 1)) / seen.bands.length));
+      let sum = 0;
+      for (let i = from * width * 4; i < to * width * 4; i += 4) sum += data[i] + data[i + 1] + data[i + 2];
+      return sum / ((to - from) * width) / 3;
+    });
+    const likeness = (a: number[], b: number[]) => {
+      const mean = (v: number[]) => v.reduce((x, y) => x + y, 0) / v.length;
+      const [ma, mb] = [mean(a), mean(b)];
+      let top = 0;
+      let da = 0;
+      let db = 0;
+      a.forEach((v, i) => {
+        top += (v - ma) * (b[i] - mb);
+        da += (v - ma) ** 2;
+        db += (b[i] - mb) ** 2;
+      });
+      return top / Math.sqrt(da * db);
+    };
+    const upright = likeness(seen.bands, own);
+    const upsideDown = likeness(seen.bands, [...own].reverse());
+    expect(upright).toBeGreaterThan(0.9);
+    expect(upright).toBeGreaterThan(upsideDown + 0.3);
+    expect(got.standIns).toContain("table.words.ranking-card");
   });
 
   it("the same world gives the same picture, byte for byte", async () => {

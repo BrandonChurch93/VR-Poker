@@ -152,7 +152,9 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const card = ui.backing.card;
   const edge = edgePx("card", capPx);
   const pitch = linePitchPx(capPx);
-  const small = Math.max(6, Math.round(capPx * 0.8));
+  // The examples and the small print are told apart by their dimmer ink, not by smaller letters:
+  // every word on the card keeps the full text height (captions.textHeightDegrees).
+  const small = capPx;
   const nameW = Math.max(...r.rows.map(([n]) => measureText(n, capPx)));
   const exampleW = Math.max(...r.rows.map(([, e]) => measureText(e, small)));
   const colGap = Math.round(capPx * 1.6);

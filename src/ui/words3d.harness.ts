@@ -9,7 +9,8 @@ import { createRandom } from "../core/random";
 import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Inputs, type Quat, type SpokenLine, type Stage, type Thing, type World } from "../core/world";
 import { seatView } from "./placer";
 import { faceBox, playerCardsBox, system } from "./system";
-import { buildWords } from "./words3d";
+import { ui } from "./tuning";
+import { buildWords, rankingCardTexture } from "./words3d";
 
 export interface BenchSpec {
   /** The turn of the player's head. */
@@ -29,6 +30,8 @@ export interface BenchSpec {
   toTick: number;
   /** The capture switch. */
   captions?: boolean;
+  /** True to hold the worn ranking card up to the eyes on a plain surface, as the table's scene will wear it. */
+  ranking?: boolean;
   /** Hide the words, to see what is behind them. */
   hideWords?: boolean;
 }
@@ -64,6 +67,14 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
     mesh.position.set((box.min[0] + box.max[0]) / 2, (box.min[1] + box.max[1]) / 2, (box.min[2] + box.max[2]) / 2);
     mesh.scale.set(box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]);
   };
+
+  // The ranking card on an ordinary three.js surface, untouched: what src/scenes/table will do with it.
+  const worn = rankingCardTexture("rough");
+  const rankingMesh = new THREE.Mesh(new THREE.PlaneGeometry(worn.widthM, worn.heightM), new THREE.MeshBasicMaterial({ map: worn.texture, transparent: true, toneMapped: false }));
+  rankingMesh.name = "bench.ranking";
+  rankingMesh.visible = false;
+  scene.add(rankingMesh);
+  const BANDS = 48;
 
   const read = document.createElement("canvas");
   read.width = canvas.width;
@@ -108,7 +119,38 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
     fit(cardsMesh, playerCardsBox(world));
     words.draw(world, frame);
     words.group.visible = !spec.hideWords;
+    rankingMesh.visible = spec.ranking === true;
+    if (rankingMesh.visible) {
+      rankingMesh.position.set(0, 0, -ui.ranking.readingDistanceM).applyMatrix4(camera.matrixWorld);
+      rankingMesh.quaternion.copy(camera.quaternion);
+    }
     renderer.render(scene, camera);
+
+    // The ranking card as the frame shows it: how bright each band of it is, from its top down.
+    let ranking: { corners: number[][]; degreesTall: number; bands: number[]; rect: { x0: number; y0: number; x1: number; y1: number } } | null = null;
+    if (rankingMesh.visible) {
+      rankingMesh.updateMatrixWorld(true);
+      const corner = (x: number, y: number) => {
+        const p = new THREE.Vector3((x * worn.widthM) / 2, (y * worn.heightM) / 2, 0).applyMatrix4(rankingMesh.matrixWorld).project(camera);
+        return [((p.x + 1) / 2) * canvas.width, ((1 - p.y) / 2) * canvas.height];
+      };
+      const [x0, y0] = corner(-1, 1);
+      const [x1, y1] = corner(1, -1);
+      pen.drawImage(canvas, 0, 0);
+      const bands: number[] = [];
+      for (let b = 0; b < BANDS; b++) {
+        const top = Math.round(y0 + ((y1 - y0) * b) / BANDS);
+        const tall = Math.max(1, Math.round((y1 - y0) / BANDS));
+        const { data } = pen.getImageData(Math.round(x0), top, Math.round(x1 - x0), tall);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) sum += data[i] + data[i + 1] + data[i + 2];
+        bands.push(sum / (data.length / 4) / 3);
+      }
+      const low = new THREE.Vector3(0, -worn.heightM / 2, 0).applyMatrix4(rankingMesh.matrixWorld).sub(camera.position);
+      const high = new THREE.Vector3(0, worn.heightM / 2, 0).applyMatrix4(rankingMesh.matrixWorld).sub(camera.position);
+      const from = (x: number, y: number) => new THREE.Vector3((x * worn.widthM) / 2, (y * worn.heightM) / 2, 0).applyMatrix4(rankingMesh.matrixWorld).sub(camera.position).toArray();
+      ranking = { corners: [from(-1, -1), from(1, -1), from(-1, 1), from(1, 1)], degreesTall: (low.angleTo(high) * 180) / Math.PI, bands, rect: { x0, y0, x1, y1 } };
+    }
 
     const focalPx = canvas.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
     const sheets = words.group.children.map((object) => {
@@ -116,9 +158,12 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
       mesh.updateMatrixWorld(true);
       const xs: number[] = [];
       const ys: number[] = [];
+      /** The four corners from the eyes, in metres: lower left, lower right, upper left, upper right. */
+      const corners: number[][] = [];
       let ahead = true;
       for (const [x, y] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) {
         const p = new THREE.Vector3(x, y, 0).applyMatrix4(mesh.matrixWorld);
+        corners.push(p.clone().sub(camera.position).toArray());
         if (p.clone().applyMatrix4(camera.matrixWorldInverse).z >= 0) ahead = false;
         p.project(camera);
         xs.push(((p.x + 1) / 2) * canvas.width);
@@ -136,6 +181,7 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
         standIn: (mesh.userData[STAND_IN_MARK] as string | undefined) ?? null,
         ahead,
         degreesTall,
+        corners,
         rect: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) },
         texture: map ? { width: map.image.width, height: map.image.height } : null,
       };
@@ -146,6 +192,7 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
       pixelsPerDegree: (focalPx * Math.PI) / 180,
       ui: JSON.parse(JSON.stringify(world.ui)) as World["ui"],
       sheets,
+      ranking,
       facePixels: count(FACE),
       cardsPixels: count(CARDS),
       wallPixels: count(WALL),
