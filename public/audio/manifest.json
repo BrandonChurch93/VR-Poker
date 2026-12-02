@@ -1151,6 +1151,35 @@
     }
    ]
   },
+  "hit.body": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/hit.body.1",
+     "seconds": 0.21,
+     "loop": null,
+     "peakDb": -1.6,
+     "id": "hit.body.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/hit.body.2",
+     "seconds": 0.17,
+     "loop": null,
+     "peakDb": -1.9,
+     "id": "hit.body.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/hit.body.3",
+     "seconds": 0.24,
+     "loop": null,
+     "peakDb": -4.5,
+     "id": "hit.body.3",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -1296,11 +1325,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "hit.body",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -7952,6 +7976,189 @@
       }
      }
     }
+   },
+   {
+    "id": "hit.body.1",
+    "row": "hit.body",
+    "kind": "perf",
+    "group": "hands",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/hit.body.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.3,
+     "end": 0.51
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.18
+    },
+    "seconds": 0.21,
+    "held": 1,
+    "loudDb": -17.7,
+    "brightHz": 422,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/hit.body.1.ogg",
+      "bytes": 3562,
+      "sha256": "0dad23c5ba156a9f",
+      "seconds": 0.21,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.210 s on disk against 0.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/hit.body.1.mp3",
+      "bytes": 6356,
+      "sha256": "d2d54d5556520318",
+      "seconds": 0.21,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.210 s on disk against 0.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.0 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "hit.body.2",
+    "row": "hit.body",
+    "kind": "perf",
+    "group": "hands",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/hit.body.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -2,
+    "cut": {
+     "start": 0.21,
+     "end": 0.38
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.14
+    },
+    "seconds": 0.17,
+    "held": 1,
+    "loudDb": -15.7,
+    "brightHz": 455,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/hit.body.2.ogg",
+      "bytes": 2963,
+      "sha256": "34afa379738f468c",
+      "seconds": 0.17,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.170 s on disk against 0.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.0 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/hit.body.2.mp3",
+      "bytes": 5780,
+      "sha256": "e9b0a78f66a21724",
+      "seconds": 0.17,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.170 s on disk against 0.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.0 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "hit.body.3",
+    "row": "hit.body",
+    "kind": "perf",
+    "group": "hands",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/hit.body.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.9,
+    "cut": {
+     "start": 0.15,
+     "end": 0.39
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.21
+    },
+    "seconds": 0.24,
+    "held": 1,
+    "loudDb": -16.9,
+    "brightHz": 469,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/hit.body.3.ogg",
+      "bytes": 3952,
+      "sha256": "cc4a9374b5c667f2",
+      "seconds": 0.24,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 11520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.240 s on disk against 0.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/hit.body.3.mp3",
+      "bytes": 6932,
+      "sha256": "be814cc07911a1dd",
+      "seconds": 0.24,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 11520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.240 s on disk against 0.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -4.4 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -8424,11 +8631,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "hit.body",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
