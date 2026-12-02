@@ -22,7 +22,7 @@
   "use": "between words where the timing shows a gap, and at the start and end of a line"
  },
  "stutters": {
-  "added": "Dec 1, 2026, about 11:00 PM MT, after the manager's addendum 001 (kit/addenda/001-shop-lines.md, section 3, point 2)",
+  "added": "Dec 1, 2026, about 10:53 PM MT, after the manager's addendum 001 (kit/addenda/001-shop-lines.md, section 3, point 2)",
   "form": "one or more single letters joined by hyphens to a word that starts with the same letter, as in 'W-w-what' (row G4.24, Donnie). 't-shirt' and 'x-ray' are not stutters: the word starts with another letter.",
   "rule": "The mouth makes the word's first sound once for each single letter, then says the word. It never says the name of the letter.",
   "first_sound": "The first phoneme of the word's main dictionary entry, stress stripped; not the letter. 'what' is W AH1 T, so the sound is W (MEASURED from the dictionary). A word like 'know' gives N and 'phone' gives F (OWN reading of the rule; no such row exists).",

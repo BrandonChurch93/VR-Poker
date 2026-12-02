@@ -2,7 +2,7 @@
 
 Made Dec 1, 2026, between 9:29 PM and about 9:45 PM MT (America/Boise), by the faces helper, on branch `agent/pipeline-faces`. It covers the last two items of `kit/14-FACES.md`, section 8: the speed of the model candidate on this workspace's processor with its licence saved, and the pronouncing dictionary for the letters route with its licence.
 
-**Updated Dec 1, 2026, about 11:00 PM MT**, after the manager's addendum 001 (`kit/addenda/001-shop-lines.md`, section 3, point 2; main at `6ab76ac`). `script/lines.json` grew from 555 rows to 657. The dictionary coverage below was measured again on the 657 rows, and a rule for stutters was added for row G4.24. The earlier coverage numbers, made at 9:37 PM MT from 555 rows, are kept beside the new ones and inside the record under `previous_record`. Job 1, the model, was not run again: nothing in it depends on the script.
+**Updated Dec 1, 2026, about 10:53 PM MT**, after the manager's addendum 001 (`kit/addenda/001-shop-lines.md`, section 3, point 2; main at `6ab76ac`). `script/lines.json` grew from 555 rows to 657. The dictionary coverage below was measured again on the 657 rows, and a rule for stutters was added for row G4.24. The earlier coverage numbers, made at 9:37 PM MT from 555 rows, are kept beside the new ones and inside the record under `previous_record`. Job 1, the model, was not run again: nothing in it depends on the script.
 
 Every claim is labelled. **MEASURED**: run here. **STATED**: read somewhere, address given. **UNKNOWN**: not found out.
 
@@ -34,7 +34,7 @@ No paid call was made. Nothing under `script/` or `references/approved/` was tou
 | Model licence | Apache-2.0 on the card; the model repo has **no licence file** | STATED / MEASURED |
 | Dictionary | CMU Pronouncing Dictionary, `cmusphinx/cmudict` at commit `7479086`, 135,166 entries, 3.6 MB | MEASURED |
 | Dictionary licence | Carnegie Mellon's own two-clause BSD-style licence; use "completely unrestricted", credit asked for | MEASURED (text saved) / STATED (README) |
-| Coverage (657 rows, measured again at 10:51 PM MT) | 598 rows with speech, 3,489 words, 790 distinct, **782 found, 8 missing** (6 rows). Before, from 555 rows: 498 rows with speech, 2,690 words, 692 distinct, 685 found, 7 missing (5 rows) | MEASURED |
+| Coverage (657 rows, measured again at 10:52 PM MT) | 598 rows with speech, 3,489 words, 790 distinct, **782 found, 8 missing** (6 rows). Before, from 555 rows: 498 rows with speech, 2,690 words, 692 distinct, 685 found, 7 missing (5 rows) | MEASURED |
 | Stutters | 1 row, G4.24 ("W-w-what"): the sound W twice, then the word | MEASURED |
 
 ## Job 1. The model candidate, wav2arkit_cpu
@@ -166,7 +166,7 @@ Do not take it from the `cmudict` package on PyPI: that wrapper's own code is GP
 
 ### Coverage of the game's words (all MEASURED, `records/dict_coverage.json`)
 
-The script grew on Dec 1, 2026 (addendum 001: 100 spoken lines and 2 cues, blocks G1 to G5, H1, H2). "Now" was measured at 10:51 PM MT on the 657 rows. "Before" was measured at 9:37 PM MT on the 555 rows the script had then. The older rows were not changed: counted alone with today's script, they still give 2,690 words and 692 distinct (MEASURED).
+The script grew on Dec 1, 2026 (addendum 001: 100 spoken lines and 2 cues, blocks G1 to G5, H1, H2). "Now" was measured at 10:52 PM MT on the 657 rows. "Before" was measured at 9:37 PM MT on the 555 rows the script had then. The older rows were not changed: counted alone with today's script, they still give 2,690 words and 692 distinct (MEASURED).
 
 | | Now: 657 rows | Before: 555 rows |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ Suggested: the exceptions file plus the `'s` rule. With 8 missing words out of 7
 | Python 3.14 | Expected to have no onnxruntime wheel; it has one | Noted above. 3.12 was already in use |
 | First split of words | Broke `älskar` at the `ä` and counted `lskar` | Fixed to keep letters of any alphabet; the row is now grouped as foreign |
 | A compiled Python file (`__pycache__`) | Was committed by mistake in one commit on this branch (29 kB) | Removed in the next commit; `pipeline/faces/.gitignore` now keeps them out. History was not rewritten |
-| "W-w-what" (G4.24, added by addendum 001) | The first version of `dict_coverage.py` would have looked up the letter `w` and found its name, "double-u" | Stutter rule added on Dec 1 at about 11:00 PM MT; the row is listed in the record |
+| "W-w-what" (G4.24, added by addendum 001) | The first version of `dict_coverage.py` would have looked up the letter `w` and found its name, "double-u" | Stutter rule added on Dec 1 at about 10:53 PM MT; the row is listed in the record |
 | Jaw against loudness | Low (0.03; 0.23 at best) | Checked a shift of up to 20 frames and a smoothed version (0.09): still low. Recorded as a caution, not a verdict; one clip only |
 
 ## Not done, and UNKNOWN
