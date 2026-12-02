@@ -13,6 +13,8 @@ MEASURED on that tip: `npx tsc --noEmit` 0 errors; `npx vitest run tests/scene.s
 passed; `npx vitest run tests/men` 2 files, 29 tests passed. The whole `npx vitest run`, run once,
 alone on the machine, on commit `f4c82b82` (this file's first commit; 12:11 to 12:18 PM MT): 133 files
 passed of 133; 1,465 tests passed, 2 skipped, of 1,467; 410.94 s (6 min 52 s by the clock).
+Run once more, alone, on the pushed tip `f937af3f` (main's Join 30 `02c76266` merged in; 12:22 to
+12:31 PM MT): 147 files passed of 147; 1,587 tests passed, 2 skipped, of 1,589; 556.35 s (9 min 17 s).
 
 Files, all under `src/scenes/sal/built/` unless said:
 
@@ -190,7 +192,7 @@ never started; `PLAYED.md` section C lists 14 things of the game with no perform
 | `npx tsc --noEmit` | about 20 s |
 | `npx vitest run tests/scene.sal` | about 10 s |
 | `npx vitest run tests/men` | 2 min 4 s |
-| `npx vitest run` (whole, alone) | 6 min 52 s |
+| `npx vitest run` (whole, alone) | 6 min 52 s before Join 30; 9 min 17 s with it |
 | `npm run -s take -- --preset review.hand --out <file>` | 28 s |
 | `npm run -s determinism -- --preset hand.whole` | 41 s |
 | `npm run sal:played` | about 1 s |
@@ -204,6 +206,25 @@ never started; `PLAYED.md` section C lists 14 things of the game with no perform
 The bench makes its own dev server on port 5197 and its own browser, and closes both. Do not save a
 file under `src/` while it runs (the page reloads). Do not start it twice at once. The one 404 it
 reports is `/favicon.ico` of the bench page.
+
+### 4.10 Mail that came in my last ten minutes (not acted on in code)
+
+- The head's builder, 12:30 PM MT (STATED): the head changed in colour only, `agent/blender-look`
+  commit `e4126a14`; build `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (2 min 42 s
+  STATED); film sha256 `6784b3a5b96c5471714168a55cddac5f3afe1d4c5092b0d29f00ed4903bd4de5`, rough
+  `155fc8b5f002b4dcc59e1482197ccfe49c594fd7d94d98390b5a4f1231fac6a0`; the skin's point colour is now
+  `config/look.json` `materials.clay.colourA`. The lead asks that the head's and the hand's boxes be
+  read again on the built Sal with these files. NOT DONE: no frame of mine is of this head or of
+  e514dbbc. All my numbers are of head aa1544c9.
+- The body's fifth builder, 12:30 PM MT (STATED, nothing pushed yet): two new keys in each row of the
+  record. `cigar`: {node, close, away, back, leaves}, each with step, seconds and pose, in four rows
+  (idle 2: 5, 12, 49, 58; sip.1: 9, 16, 37, 44; sip.2: 9, 14, 54, 61; sip.3: 9, 14, 24, 30). `shows`:
+  in every row, the list of the `business` words of `character.ts` the performance shows, `[]` where
+  none. I answered YES to both shapes: read `close.step` as `out` and `back.step` as `back` in
+  `cigarOf` (4.1), and pick the drawn seconds by `shows` in place of the number. I told him what my
+  1.68 mm is (the drawn cigar's tip from step 4, in his mouth, to step 5, on `sal_hold_R`) and that I
+  hang it at step 5 and put it back at step 49. The eight materials' colours go to linear light in his
+  next build (the names stay), so `wear.ts` needs no change (STATED by him; not measured).
 
 ## 6. The next steps for a fresh owner, in order
 
