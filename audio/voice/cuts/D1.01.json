@@ -10,9 +10,9 @@
  "scene": {
   "file": "audio/voice/source/debt.take1.wav",
   "start": 0.03,
-  "end": 3.505
+  "end": 3.075
  },
- "seconds": 3.475,
+ "seconds": 3.045,
  "words": {
   "start": 0.21,
   "end": 3.181

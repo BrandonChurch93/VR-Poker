@@ -1,0 +1,244 @@
+{
+ "id": "D2.74",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[excited, calling the race] First race, he's out in front, ten lengths.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 13.04,
+  "end": 15.97
+ },
+ "seconds": 2.93,
+ "words": {
+  "start": -0.159,
+  "end": 2.774
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.165,
+   "end": -0.159
+  },
+  {
+   "c": "F",
+   "start": -0.159,
+   "end": -0.111
+  },
+  {
+   "c": "i",
+   "start": -0.111,
+   "end": -0.063
+  },
+  {
+   "c": "r",
+   "start": -0.063,
+   "end": -0.015
+  },
+  {
+   "c": "s",
+   "start": -0.015,
+   "end": 0.033
+  },
+  {
+   "c": "t",
+   "start": 0.033,
+   "end": 0.081
+  },
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.161
+  },
+  {
+   "c": "r",
+   "start": 0.161,
+   "end": 0.241
+  },
+  {
+   "c": "a",
+   "start": 0.241,
+   "end": 0.321
+  },
+  {
+   "c": "c",
+   "start": 0.321,
+   "end": 0.401
+  },
+  {
+   "c": "e",
+   "start": 0.401,
+   "end": 0.481
+  },
+  {
+   "c": ",",
+   "start": 0.481,
+   "end": 0.561
+  },
+  {
+   "c": " ",
+   "start": 0.561,
+   "end": 0.641
+  },
+  {
+   "c": "h",
+   "start": 0.641,
+   "end": 0.681
+  },
+  {
+   "c": "e",
+   "start": 0.681,
+   "end": 0.721
+  },
+  {
+   "c": "'",
+   "start": 0.721,
+   "end": 0.801
+  },
+  {
+   "c": "s",
+   "start": 0.801,
+   "end": 0.881
+  },
+  {
+   "c": " ",
+   "start": 0.881,
+   "end": 0.961
+  },
+  {
+   "c": "o",
+   "start": 0.961,
+   "end": 0.988
+  },
+  {
+   "c": "u",
+   "start": 0.988,
+   "end": 1.014
+  },
+  {
+   "c": "t",
+   "start": 1.014,
+   "end": 1.041
+  },
+  {
+   "c": " ",
+   "start": 1.041,
+   "end": 1.121
+  },
+  {
+   "c": "i",
+   "start": 1.121,
+   "end": 1.161
+  },
+  {
+   "c": "n",
+   "start": 1.161,
+   "end": 1.201
+  },
+  {
+   "c": " ",
+   "start": 1.201,
+   "end": 1.281
+  },
+  {
+   "c": "f",
+   "start": 1.281,
+   "end": 1.329
+  },
+  {
+   "c": "r",
+   "start": 1.329,
+   "end": 1.377
+  },
+  {
+   "c": "o",
+   "start": 1.377,
+   "end": 1.425
+  },
+  {
+   "c": "n",
+   "start": 1.425,
+   "end": 1.473
+  },
+  {
+   "c": "t",
+   "start": 1.473,
+   "end": 1.521
+  },
+  {
+   "c": ",",
+   "start": 1.521,
+   "end": 1.641
+  },
+  {
+   "c": " ",
+   "start": 1.641,
+   "end": 1.761
+  },
+  {
+   "c": "t",
+   "start": 1.761,
+   "end": 1.841
+  },
+  {
+   "c": "e",
+   "start": 1.841,
+   "end": 1.921
+  },
+  {
+   "c": "n",
+   "start": 1.921,
+   "end": 2.001
+  },
+  {
+   "c": " ",
+   "start": 2.001,
+   "end": 2.081
+  },
+  {
+   "c": "l",
+   "start": 2.081,
+   "end": 2.134
+  },
+  {
+   "c": "e",
+   "start": 2.134,
+   "end": 2.188
+  },
+  {
+   "c": "n",
+   "start": 2.188,
+   "end": 2.241
+  },
+  {
+   "c": "g",
+   "start": 2.241,
+   "end": 2.294
+  },
+  {
+   "c": "t",
+   "start": 2.294,
+   "end": 2.348
+  },
+  {
+   "c": "h",
+   "start": 2.348,
+   "end": 2.401
+  },
+  {
+   "c": "s",
+   "start": 2.401,
+   "end": 2.588
+  },
+  {
+   "c": ".",
+   "start": 2.588,
+   "end": 2.774
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

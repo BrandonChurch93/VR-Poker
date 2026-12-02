@@ -1,12 +1,12 @@
 {
  "note": "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs. kit/addenda/009, section 6: a blind description fails no take; nothing is marked.",
  "counts": {
-  "takesDescribed": 217,
+  "takesDescribed": 219,
   "notFailedAtTheFirstAsk": 52,
   "notFailedOneFailOfThree": 4,
-  "failedTwoOfThreeHeld": 159,
+  "failedTwoOfThreeHeld": 161,
   "failedNamesAMustNot_a": 16,
-  "failedOnlyMissesSoundsLike_b": 143,
+  "failedOnlyMissesSoundsLike_b": 145,
   "failedTwoOfThreeMarked": 2,
   "notRun": 0,
   "notDecided": 0,
@@ -5272,6 +5272,66 @@
    "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.tip.take1.remake.wav",
+   "row": "glass.tip",
+   "piece": "1",
+   "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "Shaking a pill bottle.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    },
+    {
+     "heard": "Ice cubes rattling in a glass, then the glass is set down.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    },
+    {
+     "heard": "Ice clinking in a glass.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    }
+   ],
+   "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 4:02 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.tip.take2.remake.wav",
+   "row": "glass.tip",
+   "piece": "2",
+   "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "A coin spinning and stopping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    },
+    {
+     "heard": "A coin spinning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    },
+    {
+     "heard": "A spinning top.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 4:02 AM MT"
+    }
+   ],
+   "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 4:02 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
   }
  ]

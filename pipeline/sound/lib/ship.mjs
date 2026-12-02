@@ -220,6 +220,30 @@ export const shipSound = (row, ctx) => {
   for (let take = 1; take <= row.takes; take++) {
     let src = keptTake(ctx.sourceDir, row.id, take);
     if (!src) continue;
+    // kit/addenda/009, section 6 (M28; Decision B38): a row with remakes the manager answered for ships the remakes
+    // that pass his measures, and only them; if none passes (or one is not judged yet) the first takes ship as before.
+    let managerFlag = null;
+    const mr = ctx.managerRemake ? ctx.managerRemake(row.id) : null;
+    if (mr && mr.ships[take]) {
+      const firstFile = path.join(ctx.sourceDir, `${row.id}.take${take}.wav`);
+      const v = mr.takes[take];
+      const said = v ? `${v.lines.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? ` (${l.detail})` : ""}`).join("; ")}; the three descriptions (STATED by a tool): ${v.answers.map((a) => `"${a}"`).join(", ") || "none yet"}` : "its remake is not bought";
+      if (mr.ships[take] === "nothing") {
+        const why = `take ${take}: its remake by the manager's answer ${mr.call} (\`${v.file}\`) did not pass his measures, and another remake of the row did: the row ships the remakes that pass, and only them (${said}). Both files are kept for Brandon`;
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+        continue;
+      }
+      if (mr.ships[take] === "first") {
+        if (fs.existsSync(firstFile)) src = firstFile;
+        if (mr.state === "no remake passed") managerFlag = `${REMAKE_NONE} (${mr.call}): the first take ships as before, the row heads the list and goes back to the manager; no third buy. Its remake \`${v.file}\`: ${said}`;
+        lines.push(`- Take ${take}: the first take ships (${mr.state}; the manager's answer ${mr.call}). ${said}`);
+      } else {
+        src = path.join(ctx.sourceDir, v.file);
+        managerFlag = `${REMAKE_SHIPS} (${mr.call}): \`${v.file}\` passed his measures and ships; the first take is a take not kept and its file stays for Brandon. ${said}`;
+        lines.push(`- Take ${take}: ${managerFlag}`);
+      }
+    }
     // kit/addenda/009, section 7 (M26): a remake bought on a description alone is a take not kept; the first take,
     // which passed its measured checks, is the one that ships, first among those to listen to first.
     let restored = null;
@@ -393,7 +417,7 @@ export const shipSound = (row, ctx) => {
     const own = ownChecks;
     const ownFlag = own.oneSilenceMaxSeconds !== ctx.checks.oneSilenceMaxSeconds ? [`passed "one sound, no hole" by the row's own number, ${own.oneSilenceMaxSeconds} s against the kit's ${ctx.checks.oneSilenceMaxSeconds} s (Decision B22; pipeline/sound/one-silence.json)`] : [];
     if (ownFlag.length) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${ownFlag[0]}; the take is not cut inside`);
-    const flags = [...(restored ? [restored] : []), ...ownFlag, ...strayFlag, ...loopFlag];
+    const flags = [...(restored ? [restored] : []), ...(managerFlag ? [managerFlag] : []), ...ownFlag, ...strayFlag, ...loopFlag];
     if (loopFlag.length) fs.rmSync(src, { force: true });
     lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : "the whole take at the level that ships")}`);
     entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files });
@@ -477,10 +501,23 @@ export const gameManifest = (m) => {
 };
 /** The first words of the flag of a take that ships again by kit/addenda/009, section 7 (M26). */
 export const FIRST_TAKE_SHIPS = "the first take ships";
+export const VOICE_FAULT = "a voice row both hearings hear wrong";
+export const VOICE_HEARD = "a voice row heard with another word";
+export const VOICE_TAIL = "a voice row passed with a breath heard where it asks for a wordless sound";
+export const VOICE_ORDER = [
+  "a voice row with a fault by both hearings of the speech-to-text check (kit/addenda/009, section 5, M24)",
+  "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+  "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
+];
+export const REMAKE_SHIPS = "a remake the manager answered for ships";
+export const REMAKE_NONE = "no remake the manager answered for passed";
+const MANAGER_ANSWER = "the manager's answer";
+const MANAGER_HEAD = "the manager's answer, to the head of the list";
 
 /** The classes of the list to listen to first, in its order (kit/addenda/009, section 6; M26 puts `beer.cap` first). */
 export const LISTEN_ORDER = [
   "a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26)",
+  "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
   "a row with a failed take",
   "a row passed by a no-cost road, or a piece flagged by a measure",
   "two of three blind descriptions name something in must_not",
@@ -494,21 +531,30 @@ export const LISTEN_ORDER = [
  */
 export const listenFirstOf = (m) => {
   const failedRows = new Set((m.notShipped ?? []).map((x) => x.row));
-  const described = (w) => String(w).startsWith("blind description");
+  const described = (w) => String(w).startsWith("blind description") || String(w).startsWith(MANAGER_ANSWER);
   const classOf = (e) => {
     if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 0;
-    if (failedRows.has(e.row)) return 1;
-    if (e.listenFirst.some((w) => !described(w))) return 2;
-    if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 3;
-    return 4;
+    if (e.listenFirst.some((w) => String(w).startsWith(MANAGER_HEAD) || String(w).startsWith(REMAKE_NONE))) return 1;
+    if (failedRows.has(e.row)) return 2;
+    if (e.listenFirst.some((w) => !described(w))) return 3;
+    if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 4;
+    return 5;
   };
   const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ e, c: classOf(e) }));
   const out = [];
-  for (let c = 0; c < 4; c++) for (const { e } of flagged.filter((x) => x.c === c)) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
+  for (let c = 0; c < 5; c++) for (const { e } of flagged.filter((x) => x.c === c)) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
   const byRow = new Map();
-  for (const { e } of flagged.filter((x) => x.c === 4)) byRow.set(e.row, [...(byRow.get(e.row) ?? []), e]);
-  for (const [row, list] of byRow) out.push({ row, id: list[0].id, ids: list.map((e) => e.id), order: LISTEN_ORDER[4], why: list.map((e) => `${e.id}: ${e.listenFirst.join(" | ")}`) });
-  return out;
+  for (const { e } of flagged.filter((x) => x.c === 5)) byRow.set(e.row, [...(byRow.get(e.row) ?? []), e]);
+  for (const [row, list] of byRow) out.push({ row, id: list[0].id, ids: list.map((e) => e.id), order: LISTEN_ORDER[5], why: list.map((e) => `${e.id}: ${e.listenFirst.join(" | ")}`) });
+  // The voice rows named by the speech-to-text check (kit/addenda/009, section 5): faults by both hearings first,
+  // then rows heard with another word, then (Decision B39) rows passed with a breath syllable, at the very tail.
+  const voice = (m.voice ?? []).filter((e) => e.listenFirst?.length);
+  const tailOf = (e) => e.listenFirst.every((w) => String(w).startsWith(VOICE_TAIL));
+  const faultOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_FAULT));
+  const voiceLine = (e, order) => ({ row: e.id, id: e.id, piece: e.piece, order, why: e.listenFirst });
+  const head = out.filter((x) => x.order !== LISTEN_ORDER[5]);
+  const rest = out.filter((x) => x.order === LISTEN_ORDER[5]);
+  return [...head, ...voice.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...voice.filter((e) => !faultOf(e) && !tailOf(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...voice.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
 };
 
 export const writeManifest = (file, m) => {

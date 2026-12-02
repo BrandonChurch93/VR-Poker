@@ -1,0 +1,15 @@
+{
+ "note": "Words the manager added to a row's own prompt for a remake he answered for in writing (kit/addenda/009, section 6; the lead's Decision B38, Dec 2, 2026, 3:53 AM MT). `sound/sounds.json` is not edited: the remake's prompt is the row's own prompt with `add` put in after `anchor`, which must be found exactly once. Bought with: npm run sound -- buy --id <row> --take <n> --manager <call>. One remake a take named here and no more.",
+ "remakes": [
+  {
+   "row": "glass.tip",
+   "takes": [1, 2],
+   "call": "M28",
+   "anchor": "and stopping.",
+   "add": "It opens at once with the dull clunk of the thick glass landing on its side on the felt, then the spill, then the short roll to rest. The glass stays whole.",
+   "characters": 353,
+   "judged": { "firstSoundWithinSeconds": 0.3, "loudestWithinSeconds": 1, "descriptions": 3, "atMostNaming": 1, "naming": "breaking glass" },
+   "why": "the manager's measure: the takes do not have the row's shape (about two seconds of small sounds, then the loudest event at 2.57 s in take 1 and 2.16 s in take 2, then near silence); the row plays when a glass is knocked over, so the knock comes first and the roll ends it"
+  }
+ ]
+}

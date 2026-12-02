@@ -36,9 +36,11 @@ import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, close
 import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
+import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } from "./lib/remake.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
+import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD } from "./lib/ship.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
@@ -295,7 +297,20 @@ const cmdBuy = () => {
   // Which take this is, and whether it may be bought (kit/12-SOUND.md, sections 4 and 5).
   const mine = rows.filter((r) => r.row_id === id);
   const good = mine.filter((r) => new RegExp(`\\b${label} \\d+ of\\b`).test(r.note) && num(r.credits_charged) > 0 && !/failed call|refused/i.test(r.note));
-  const remake = flag("remake");
+  // A remake the manager answered for in writing, with his words added to the row's own (kit/addenda/009, section 6,
+  // M28; Decision B38): --take <n> --manager <call>. It reads pipeline/sound/remake-words.json and nothing else names it.
+  const managerCall = flag("manager");
+  const managerEntry = managerCall ? remakeEntry(remakeWords(), id, Number(flag("take", 0))) : null;
+  if (managerCall && (!managerEntry || managerEntry.call !== managerCall || pieceN)) fail(`pipeline/sound/remake-words.json names no remake of "${id}", take ${flag("take", "?")}, by the call ${managerCall}. Nothing was bought.`);
+  let managerPrompt = null;
+  if (managerEntry) {
+    try {
+      managerPrompt = remakePrompt(baseRow.prompt, managerEntry);
+    } catch (e) {
+      fail(e.message);
+    }
+  }
+  const remake = managerEntry ? `the manager's written answer ${managerEntry.call} (kit/addenda/009, section 6; Decision B38): the row's own words with his added, ${managerPrompt.length} characters` : flag("remake");
   const retry = flag("retry");
   let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
   let why = `${label} ${take} of ${row.takes}`;
@@ -311,7 +326,10 @@ const cmdBuy = () => {
     why = `retry of ${label} ${take} of ${row.takes}: ${retry}`;
   }
   if (!remake && !retry && take > row.takes) fail(`${id} names ${row.takes} take(s) and the ledger has them. Extra takes are only the ones Brandon asks for at Review stop 2. Nothing was bought.`);
-  orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  if (managerEntry) {
+    // Not a remake after a failed machine check, so the order's guard does not know it: the first take must be there, and (above) no remake of it yet.
+    if (!good.some((r) => new RegExp(`^take ${take} of\\b`).test(r.note))) fail(`"${id}" has no first take ${take} in the ledger: the manager's remake is of a take that is there. Nothing was bought.`);
+  } else orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -324,7 +342,7 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const ownWords = !pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
+    const ownWords = managerPrompt ?? (!pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null);
     const promptSent = ownWords ?? row.prompt;
     const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
@@ -438,6 +456,7 @@ const cmdBuy = () => {
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
       `- Prompt as sent: "${promptSent}"${ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
+      ...(ownWords ? [`- Length of the prompt sent: ${promptSent.length} characters`] : []),
       `- Settings: duration_seconds ${row.seconds}, prompt_influence ${row.prompt_influence}, loop ${row.loop === true}, output_format ${format}`,
       `- Credits: planned ${planned}, charged ${charged} by ${how}; running total ${runningTotal(rows)} of ${E.cap}. The account read ${before.left} before and ${after.left} after (a drop of ${drop}). That is ${f(perAsked, 2)} credits a second asked for, ${f(perSecond, 2)} a second as measured; the stated price is ${E.statedPrices.soundCreditsPerSecond}`,
       `- Answer headers kept: ${Object.entries(res.headers).map(([k, v]) => `${k}: ${v}`).join("; ") || "none"}`,
@@ -507,6 +526,43 @@ const sceneHeard = (kept, sceneRows, data) => {
     if (whole) break;
   }
   return best;
+};
+
+/** The remakes the manager answered for, with the words he added: pipeline/sound/remake-words.json. */
+const remakeWords = () => {
+  const file = path.join(root, "pipeline/sound/remake-words.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { remakes: [] };
+};
+
+/**
+ * The verdict of a row's remakes by the manager's measures (M28), read from what is on disk: the ledger's word on
+ * the measured checks, where the sounds lie in the kept file, and the three descriptions in sounds-heard.json.
+ */
+const managerRemake = (id, ledger = readLedger(P.ledger)) => {
+  const entry = remakeWords().remakes.find((e) => e.row === id);
+  if (!entry) return null;
+  const heardFile = path.join(P.records, "sounds-heard.json");
+  const heard = fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : [];
+  const names = (t) => /glass/i.test(t) && /(break|broke|shatter|smash|crash)/i.test(t);
+  const takes = {};
+  for (const take of entry.takes) {
+    const name = `${id}.take${take}.remake.wav`;
+    const file = path.join(P.source, name);
+    const row = ledger.filter((r) => r.row_id === id && r.kind === "sound" && num(r.credits_charged) > 0 && new RegExp(`^remake of take ${take} of\\b`).test(r.note) && r.note.includes(`kept ${name}`)).pop();
+    if (!row || !fs.existsSync(file)) continue;
+    const d = decode(file);
+    const where = whereSoundsLie(d.mono, d.rate, E.checks);
+    const answers = (heard.find((h) => h.file === name)?.heard ?? []).filter((h) => !h.notRun).map((h) => h.heard);
+    const naming = answers.filter(names).length;
+    takes[take] = { file: name, charged: num(row.credits_charged), where, answers, naming, ...judgeRemake({ machinePassed: checksSay(row.note) === "passed", where, naming, described: answers.length }, entry.judged) };
+  }
+  return { call: entry.call, entry, takes, ...whatShips(entry.takes, takes) };
+};
+
+/** The manager's written answers on single takes (kit/addenda/009, section 6): pipeline/sound/manager-answers.json. */
+const managerAnswers = () => {
+  const file = path.join(root, "pipeline/sound/manager-answers.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).answers ?? [] : [];
 };
 
 const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts, byWords = false }) => {
@@ -762,7 +818,13 @@ const cmdScene = () => {
   } else if (good.length) fail(`${key} has its one take in the ledger. A second is only the one remake after a failed check (--remake "<reason>"). Nothing was bought.`);
   else if (mine.some((r) => /failed call/.test(r.note) && num(r.credits_charged) > 0)) fail(`${key} has a failed call that was charged. One retry at most, once the failure is understood: --retry "<what failed>". Nothing was bought.`);
 
-  orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
+  // kit/addenda/009, section 5 (M24): a line voiced alone that both hearings of the speech-to-text check hear with
+  // the same other word has its one remake, alone. The order's guard knows only the remake after a failed machine
+  // check, so this one is let through here and nowhere else: the row's verdict in audio/records/words-heard.json
+  // must say so, for the cut file as it is now.
+  const heardRow = lineId ? (readHeard().rows ?? {})[lineId] : null;
+  const byWordsRemake = Boolean(remake && lineId && heardRow && heardRow.alone && heardRow.remake && !heardRow.fault && heardRow.sha256 === sha(path.join(P.voiceCuts, `${lineId}.wav`)).slice(0, 16));
+  if (!byWordsRemake) orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
 
   // The model must be one the account lists for voices (costs nothing to ask).
   if (!dry) {
@@ -946,7 +1008,7 @@ const shipContext = () => {
   const ledger = readLedger(P.ledger);
   // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
   const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
-  return { byDescription, firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { byDescription, managerRemake: (id) => managerRemake(id, ledger), firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */
@@ -1233,7 +1295,19 @@ const cmdShip = () => {
   // tool's words, on every sound that ships, as audio/records/sounds-heard.json stands now.
   {
     const heardFile = path.join(P.records, "sounds-heard.json");
-    m.sfx = withDescribedFlags(m.sfx, fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : []);
+    m.sfx = withDescribedFlags(m.sfx, fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : [], managerAnswers());
+  }
+  // The voice rows the speech-to-text check names (kit/addenda/009, section 5, M24), with what was heard, as
+  // audio/records/words-heard.json stands now; and the joins of a scene placed without proof by words (section 3).
+  {
+    const rowsHeard = readHeard().rows ?? {};
+    m.voice = m.voice.map((e) => {
+      const r = rowsHeard[e.id];
+      const { listenFirst: _old, ...rest } = e;
+      if (!r || !(r.fault || r.remake || r.listenFirst)) return rest;
+      const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
+      return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`] };
+    });
   }
   writeManifest(MANIFEST(), m);
 
@@ -1253,6 +1327,33 @@ const cmdShip = () => {
   process.exit(readFaults.length ? 5 : loopFaults.length ? 3 : 0);
 };
 
-const commands = { recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+/** The verdict of a row's remakes by the manager's measures, printed and written into the row's record. No call. */
+const cmdJudge = () => {
+  const id = flag("id");
+  const mr = managerRemake(id);
+  if (!mr) fail(`pipeline/sound/remake-words.json names no remake of "${id}".`);
+  const out = [
+    "",
+    `## The remakes by the manager's answer ${mr.call}, judged (${mtNow()})`,
+    "",
+    `- The rule (\`kit/addenda/009\`, section 6; ${mr.call}; Decision B38; \`pipeline/sound/remake-words.json\`): each remake is judged by its measured checks, by where its sounds lie (the first within ${mr.entry.judged.firstSoundWithinSeconds} s of the start, the loudest in the first ${mr.entry.judged.loudestWithinSeconds} s) and by three descriptions (at most ${mr.entry.judged.atMostNaming} names ${mr.entry.judged.naming}). The row ships the remakes that pass, and only them; if none passes the first takes ship as before, the row heads the list of those to listen to first and goes back to the manager. No third buy.`,
+    `- How the two places are measured: the file as one channel, in slices of 10 ms, each by its loudest sample. Silence as \`kit/12-SOUND.md\`, section 6, has it: under ${E.checks.silenceBelowPeakDb} dB below the file's own peak. The first sound: the start of the first slice that is not silent. The loudest: the start of the slice that holds the file's loudest sample.`,
+    ...Object.entries(mr.takes).flatMap(([take, v]) => [
+      `- Remake of take ${take}, \`${v.file}\` (charged ${v.charged}): ${v.pass ? "PASSES" : v.judged ? "DOES NOT PASS" : "NOT JUDGED YET"}. First sound at ${v.where.first} s; loudest slice at ${v.where.loudest} s.`,
+      ...v.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? `: ${l.detail}` : ""}`),
+      `  - The three descriptions (STATED by a tool, not a hearing): ${v.answers.map((a) => `"${a}"`).join("; ") || "none yet"}`,
+    ]),
+    `- What ships: ${mr.state}: ${Object.entries(mr.ships).map(([t, w]) => `take ${t}: ${w === "remake" ? "its remake" : w === "first" ? "the first take" : "nothing"}`).join("; ")}. All the files are kept for Brandon.`,
+    "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard them)",
+    "",
+  ];
+  console.log(out.join("\n"));
+  if (!flag("print")) {
+    const recordFile = path.join(P.records, `${id}.md`);
+    fs.writeFileSync(recordFile, fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" + out.join("\n"));
+  }
+};
+
+const commands = { judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();

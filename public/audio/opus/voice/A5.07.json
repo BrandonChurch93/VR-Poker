@@ -1,0 +1,86 @@
+{
+ "id": "A5.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A5.07",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A5.07.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no hurry] One.",
+ "scene": {
+  "file": "audio/voice/source/A5.07.take1.remake.wav",
+  "start": 1.37,
+  "end": 2.22
+ },
+ "seconds": 0.85,
+ "words": {
+  "start": 0.23,
+  "end": 0.63
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.23
+  },
+  {
+   "c": "O",
+   "start": 0.23,
+   "end": 0.363
+  },
+  {
+   "c": "n",
+   "start": 0.363,
+   "end": 0.497
+  },
+  {
+   "c": "e",
+   "start": 0.497,
+   "end": 0.63
+  },
+  {
+   "c": ".",
+   "start": 0.63,
+   "end": 0.85
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 2, 2026, 4:10:42 AM MT",
+  "takeBefore": "A5.07.take1.remake",
+  "silence": {
+   "from": 1,
+   "to": 1.52
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.6,
+   "end": 2
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A5.07.wav",
+   "start": 0.26,
+   "end": 1.15
+  },
+  "heard": {
+   "first": {
+    "small.en": "1",
+    "medium.en": "One."
+   },
+   "second": {
+    "small.en": "1",
+    "medium.en": "1."
+   }
+  },
+  "tried": [
+   "A5.07.take1.remake"
+  ]
+ }
+}
