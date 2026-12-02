@@ -118,10 +118,25 @@ export interface Thing {
   /** Anything else the kind needs, plain data: a card's rank, suit and faceUp; a glass's fill; a stack's count. */
   data: Record<string, number | string | boolean | null>;
 }
+/** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
+export interface ThingHappening {
+  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back";
+  /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
+  id: string;
+  at: Vec3;
+  /** How hard, in metres a second. */
+  speed: number;
+  /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
+  on: string;
+}
 export interface ThingsSlice {
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;
+  /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
+  happened: ThingHappening[];
+  /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
+  handWas: Record<HandSide, { p: Vec3; holds: string | null }>;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
@@ -398,7 +413,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     mode,
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0 },
-    things: { list: [], made: {} },
+    things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } } },
     hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [] },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
