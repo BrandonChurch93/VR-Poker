@@ -2,101 +2,103 @@
  "id": "A6.22",
  "speaker": "Vince",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.22",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.22.take1",
  "model": "eleven_v4",
  "voice_id": "C9irrDLknTy8Zt3d9QPK",
  "text_sent": "[flat, a quiet dare] Let's find out.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 25.605,
-  "end": 27.37
+  "file": "audio/voice/source/A6.22.take1.wav",
+  "start": 0.03,
+  "end": 1.52
  },
- "seconds": 1.765,
+ "seconds": 1.49,
  "words": {
-  "start": 0.076,
-  "end": 1.283
+  "start": 0.21,
+  "end": 1.49
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.07,
-   "end": 0.076
+   "start": 0.199,
+   "end": 0.21
   },
   {
    "c": "L",
-   "start": 0.076,
-   "end": 0.129
+   "start": 0.21,
+   "end": 0.237
   },
   {
    "c": "e",
-   "start": 0.129,
-   "end": 0.183
+   "start": 0.237,
+   "end": 0.263
   },
   {
    "c": "t",
-   "start": 0.183,
-   "end": 0.236
+   "start": 0.263,
+   "end": 0.29
   },
   {
    "c": "'",
-   "start": 0.236,
-   "end": 0.276
+   "start": 0.29,
+   "end": 0.37
   },
   {
    "c": "s",
-   "start": 0.276,
-   "end": 0.316
+   "start": 0.37,
+   "end": 0.45
   },
   {
    "c": " ",
-   "start": 0.316,
-   "end": 0.396
+   "start": 0.45,
+   "end": 0.61
   },
   {
    "c": "f",
-   "start": 0.396,
-   "end": 0.456
+   "start": 0.61,
+   "end": 0.65
   },
   {
    "c": "i",
-   "start": 0.456,
-   "end": 0.516
+   "start": 0.65,
+   "end": 0.69
   },
   {
    "c": "n",
-   "start": 0.516,
-   "end": 0.576
+   "start": 0.69,
+   "end": 0.73
   },
   {
    "c": "d",
-   "start": 0.576,
-   "end": 0.636
+   "start": 0.73,
+   "end": 0.77
   },
   {
    "c": " ",
-   "start": 0.636,
-   "end": 0.716
+   "start": 0.77,
+   "end": 0.85
   },
   {
    "c": "o",
-   "start": 0.716,
-   "end": 0.903
+   "start": 0.85,
+   "end": 0.93
   },
   {
    "c": "u",
-   "start": 0.903,
-   "end": 1.089
+   "start": 0.93,
+   "end": 1.01
   },
   {
    "c": "t",
-   "start": 1.089,
-   "end": 1.276
+   "start": 1.01,
+   "end": 1.09
   },
   {
    "c": ".",
-   "start": 1.276,
-   "end": 1.283
+   "start": 1.09,
+   "end": 1.49
   }
  ],
  "matched": "letter for letter",
