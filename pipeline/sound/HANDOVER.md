@@ -1,8 +1,173 @@
 # Hand-over of the sound's owner
 
+Written Dec 2, 2026, 8:38 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
+
+Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.
+
+## Where things stand (Dec 2, 2026, 8:38 AM MT)
+
+- Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin && git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
+- THIS OWNER MADE NO PAID CALL, used no credential and bought nothing (MEASURED: the ledger has 274 rows and 8,556 credits, as it had at 7:56 AM MT).
+- Folders that are yours: `pipeline/sound/`, `audio/`, `public/audio/`, `tools/lib/audiochecks.mjs`, the tests named `tests/sound*`, and one line in `package.json` for each npm script you add. `sound/sounds.json`, `script/`, `kit/`, `config/showcase.json` are not yours: write the lead the exact request (file, what, why).
+- Credits (MEASURED, `node pipeline/sound/sound.mjs check` and `next`, 8:37 AM MT): 8,556 of 25,000 in 274 rows; 1,895 went to takes not kept; the projection with the shop in it is 10,614.
+- Tests (MEASURED): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/sound`: 260 of 260 in 24 files, 17 s. The whole `npx vitest run`, once, alone on the machine, on `ceabd86` (8:13:38 to 8:19:55 AM MT): exit 0; 1,281 passed, 10 skipped, none failed; 112 files passed and 1 skipped of 113; 6 min 17 s. What changed after that run is listed under "What is pushed by this owner", points 4 to 7. The whole run was not made again on the last tree unless the hand-over message says so.
+- Disk: 17 GB free (MEASURED, 8:35 AM MT). Keep 3 GB free.
+- This machine has no Python tools (no aligner, no speech-to-text). So the whole `ship` was never run here: only `ship --id <row>`. The buying needs neither tool: the loop ships one sound row at a time.
+
+## What is pushed by this owner (7:56 to 8:38 AM MT), in the order it was done
+
+1. `69dfb0e`: the manager's call M42 in the list's maker: one number of the list changes and nothing else (`pipeline/sound/lib/noplace.mjs`, `audio/records/NO-PLACE.md`). No level of any sound was moved.
+2. `ceabd86`: the open items of the owner before. The `gate` command has a test (`tests/sound.gate.test.ts`: the record in the repo must equal a fresh run of `gate` but for its first line). The notes on `pipeline/sound/align/requirements.txt` are in the README. The buy menu's plan on paper and a dry run with no call.
+3. `b65ce98` (the lead took it, Decision B127): `bed.room_tone` stands once on the list of things to listen to first, at the head of the beds, the words on its level first and its description behind them. The list still has 137 entries; `bed.room_tone` is at place 40 (MEASURED). The shipped files did not change (MEASURED: the same sha256).
+4. `311e143`, joined with main as `39daa32`: the 44 rows of the shop read before they are bought: `node pipeline/sound/shop-risk.mjs` writes `audio/records/SHOP-RISK.md`; `tests/sound.shoprisk.test.ts`. Sent to the lead at 8:31 AM MT.
+5. `a2dbe92`: the paper reads only the rows bought before the shop, so it and its test do not change while the shop is bought.
+6. `a2dbe92`: the buyer's loop (`pipeline/sound/buyer.mjs`) now runs `node pipeline/sound/sound.mjs gate` after `ship` and before `git add`. Why: the gate's record counts the ledger, and its test compares the record with a fresh run; without this step the test would fail after the first call. `node --check` passed (MEASURED). THE LOOP ITSELF WAS NOT RUN: it buys. Whether this step holds in a live run is UNKNOWN until the first call.
+7. This file.
+
+Every commit of this owner ends with the trailer line once, the merges too. One merge of the owner before, `b760e89`, has no trailer; it is not rewritten (never force).
+
+## Left as it is, on the lead's word (8:20 AM MT): evidence only
+
+- One kept take has no blind description: `fan.tick.take1.remake.wav`.
+- Three kept takes have fewer than three answers: `pour.stream.take1.remake.wav`, `dice.floor.take1.remake.wav`, `dice.floor.take2.remake.wav`.
+- A blind description fails no take and buys no remake (M25). Nothing is owed here.
+
+## Open, and not the buying
+
+- `lufsAfterBand` is not exported by `tools/lib/mixer.mjs` on main (MEASURED, 8:36 AM MT at main `ca36923`: the word is not in the file). Once it is there, `levelAfterBand` in `pipeline/sound/lib/ship.mjs` may call it in place of its own two steps. About 15 minutes with its test. Nothing fails without it.
+- `beer.cap` ships 1 of its 2 takes. No call is owed.
+
+## FIXED: do not touch (the lead's brief of 7:56 AM MT)
+
+- `sound/sounds.json` is not edited by the build.
+- The two `glass.tip` remakes ship as they are until Brandon has heard them (M30): no third buy, no trim, no edit.
+- `money.drop` piece 4: no third call.
+- A voice take is never marked failed, and never left silent in the game, on one hearing alone (addendum 009). The rows A5.07, D1.13 and C6.21 ship as they are. The voice model is `eleven_v4` and no voice call is made.
+- No level of any sound is moved.
+- Never open for writing, attach or hand to a tool any file inside `references/approved/`. Before every commit `git status --short references/approved` must print nothing.
+- Never write that a sound is good, clear, right, natural or finished. Say what was measured.
+
+## THE BUYING: steps for the buyer
+
+What is bought: the buy menu's sounds, group `shop` of `sound/sounds.json`: 44 rows, 87 calls, 2,058 credits at the measured price of 11.04 credits a second (MEASURED from the plan; no call made). The rows, their risk and what a remake adds are in `audio/records/SHOP-RISK.md`: read it first.
+
+### Step 0. The two locks. Both must be open, or nothing is bought
+
+1. The clock: not before Dec 2, 2026, 10:00 AM MT (the manager's call M7). The code holds it: `SHOP_NOT_BEFORE` = `2026-12-02T17:00:00Z` in `pipeline/sound/lib/plan.mjs`, read on the machine's clock. Never change it. Read `TZ=America/Boise date`.
+2. The word: the lead's written word that passes on the manager's. The code cannot see this lock. Until that message is in your hand, not one call is made, whatever the clock says.
+
+### Step 1. Where the buying ran before, and how the key reaches the command
+
+- STATED (`kit/PROGRESS.md`): the first buying was done by the helper `sandbox_tester`, the first sound buyer, on its own cloud machine, a helper's sandbox like this one. "Every machine calls itself `space-sandbox`"; the core count and the agent's name tell two machines apart. The owner of 6:00 to 7:08 AM MT made one call (`money.drop`, 6:22:53 AM MT; STATED in its text below, which does not name the machine). Each helper works on its own machine from its own clone. So the buying is not tied to one machine: it runs on the buyer's own sandbox, from a clone of this branch. Whether the saved credential is allowed on a new helper's sandbox is UNKNOWN until the buyer lists it (next point but two).
+- STATED (the first owner's hand-over, 4:22 AM MT, `git show ed27de1:pipeline/sound/HANDOVER.md`): "The key: calls go only through `pplx credentials run 'custom-cred:08b44ea8-85c9-4afc-a770-5985ca606785@api.elevenlabs.io' -- <command>`. It is never printed or written anywhere. Voice only on `eleven_v4`."
+- STATED (`kit/12-SOUND.md`, section 4): the key is Brandon's saved credential named "ElevenLabs" for `api.elevenlabs.io`. It is never printed, never written to a file, never put in a command that is logged.
+- The handle. Load the skill `custom-credentials` and list the saved credentials in your own session. Use the handle exactly as the list gives it; never build or edit one. It should be the one quoted above; if the list gives another for `api.elevenlabs.io`, use the list's and tell the lead. STATED by the skill: a helper can use only a credential set to "Always allow"; a grant lasts 15 minutes without renewal; on HTTP 401 or 403 list again and do not try other handles.
+- How the handle reaches the command. One call by hand: `pplx credentials run '<handle>' -- node pipeline/sound/sound.mjs buy --id <row> --piece <n>`. The loop: the handle is given in the variable `SOUND_CREDENTIAL`, and the loop itself runs `pplx credentials run <handle> -- node pipeline/sound/sound.mjs ...` for each call. Run the loop itself UNWRAPPED, so that `git push` and `ship` have the plain network.
+- `HTTPS_PROXY`: NEVER SET IT BY HAND and never print it. The wrapper `pplx credentials run` sets it for the command it starts, for the one host. `sound.mjs` speaks to the service with `curl`, which reads it. `sound.mjs` refuses a call when neither `HTTPS_PROXY` nor `https_proxy` is set ("This command calls the API. Run it through the saved credential"): that is the guard against a call outside the wrapper (MEASURED in the code, `wrapped` and `needWrapper`). Its value is UNKNOWN to this owner and need not be known: it was never read here, and it is not set on this machine outside the wrapper. STATED by the skill: a refused CONNECT to another host is the proxy doing its work, not a bad key.
+- Never run `env`, `printenv` or `set` inside the wrapper. Never paste the wrapper's output of anything but `sound.mjs` into a message.
+
+### Step 2. Set up (about 10 minutes; not timed alone here)
+
+1. `git clone https://github.com/BrandonChurch93/VR-Poker && cd VR-Poker && git checkout agent/pipeline-sound`
+2. `git config user.name "Brandon Church"` and `git config user.email "200545962+BrandonChurch93@users.noreply.github.com"`. Export `VRPOKER_AGENT=<your name>`.
+3. `npm ci`
+4. `git fetch origin && git merge origin/main --no-ff -m "Merge origin/main into agent/pipeline-sound" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"` (if the branch is behind main; the trailer once, on merges too).
+5. `npx tsc --noEmit -p .` (about 15 s; must exit 0) and `npx vitest run tests/sound` (about 17 s; 260 of 260 at this hand-over).
+6. `node pipeline/sound/sound.mjs check` (seconds): must say "The ledger adds up" and 8,556 of 25,000 in 274 rows, unless somebody bought since.
+7. `node pipeline/sound/sound.mjs next` (seconds, no call): before 10:00 AM MT it says the shop is not bought before 10:00 (MEASURED, 8:37 AM MT). After 10:00 it names the first call: `menu.pick` piece 1, 17 credits.
+8. `git status --short` must print nothing: the loop stops on a work tree that is not clean.
+9. `df -h .`: 3 GB free at the least.
+
+### Step 3. The loop, with its numbers
+
+The command, from the repo's main folder:
+
+`SOUND_CREDENTIAL='<handle>' node pipeline/sound/buyer.mjs --calls 15 --minutes 10 --kind sound`
+
+- `--calls`: the most calls of this run (the default is 1). `--minutes`: the run stops when they are up (the default is 15). `--kind sound`: it stops rather than make a voice call. No voice call is to be made.
+- Why 15 calls and 10 minutes a run: the grant lasts 15 minutes (STATED by the skill), and the loop pushes after every call without joining main (see step 4). Six such runs cover the 87 calls; remakes come on top.
+- What one turn does: reads the next call of the order (the clock's lock is in it); stops if the work tree is not clean; buys the one call through the wrapper; `ship --id <row>` (no call, about 3 s); `gate` (no call, under 1 s); `git add -A audio public/audio`; checks `references/approved`; commits with the trailer; `git push origin agent/pipeline-sound`; prints one line: the time, the row, the credits charged, the ledger's total, the checks' word, the seconds.
+- The log: `out/work/sound/buyer.log` (git-ignored). The key is not in it.
+- The first run: make it `--calls 1`. Then read the line it printed, `git log -1`, `git status --short` (must be empty) and run `npx vitest run tests/sound`. This is the first live run of the `gate` step (point 6 above). If the test of the gate fails after it, stop and tell the lead.
+- The order of the 44 rows and the credits of a call (MEASURED from the plan): menu.pick 2x17; menu.tap 4x6; shop.under 2x28; shop.slide 3x17; darts.board 4x12; darts.wall 3x12; darts.bounce 2x17; ball.floor 4x12; ball.table 3x12; ball.wall 3x12; ball.head 2x12; coins.break 34; coins.scatter 2x45; coins.single 3x12; camera.shot 2x34; camera.charge 34; camera.print 2x17; tape.buttons 4x12; tape.load 34; tape.hiss 111; spray.burst 3x17; spray.stream 45; spray.shake 2x17; fire.ball 2x23; flare.strike 34; flare.burn 111; crackers.fuse 23; crackers.string 2x45; crackers.single 3x12; rocket.launch 2x34; rocket.skitter 34; ext.pin 2x17; ext.start 17; ext.blast 89; ext.end 17; ext.down 2x12; clip.on 17; clip.buzz 89; clip.cut 67; clip.off 12; tonic.open 2x17; tonic.splash 2x34; tonic.grow 2x34; drop.can_floor 2x17.
+- The charge of record is the service's header `character-cost`. The account's own counter lags a call by up to a minute. The account read answers HTTP 429 when read too often; the command waits and reads again. A call that was cut off is closed by the command after a wait of 75 s.
+- How long: STATED in `kit/PROGRESS.md`: 29 calls of one event each ran from 1:52:14 to 1:55:52 AM MT, about 7.5 s a call with ship, commit and push. At that rate 87 calls are about 11 minutes; the long calls (`tape.hiss`, `flare.burn`, `ext.blast`, `clip.buzz`), the joins with main and the tests come on top. A guess of 25 to 40 minutes in all. UNKNOWN until run.
+
+### Step 4. Between two runs of the loop (about 1 minute)
+
+The lead's rule is: join main before every push. The loop pushes after each call and does not join main. So between two runs, and before the first and after the last:
+
+1. `git fetch origin && git merge origin/main --no-ff -m "Merge origin/main into agent/pipeline-sound" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"`
+2. `npx tsc --noEmit -p .` and `npx vitest run tests/sound tests/livesound.levels.test.ts tests/tools.sampler.test.ts` (288 of 288 in 26 files on `39daa32`, MEASURED).
+3. `git status --short references/approved` prints nothing; `git push origin agent/pipeline-sound`.
+4. One line to the lead: calls made, credits charged, the ledger's total, rows held or failed, the tip.
+
+If a push inside the loop fails because the branch moved (exit 15), do step 4 and start the loop again. Never rebase, never force.
+
+### Step 5. At a failed check
+
+The loop does this by itself; know what it does (kit/12-SOUND.md, sections 4 to 6; addendum 008; the manager's call M16; Decisions B20 and B22):
+
+- A check that is not of the take's shape (`not silent`, `length`, `no clipping`): the take is remade at once, once, with the row's words. The printed line says "the one remake".
+- `one sound, no hole` on a `one` take: the check first trims a stray tick after the main sound with the tail, at no cost (addendum 008, section 3.2). If it then passes, nothing more is bought. If it does not, THE TAKE IS HELD and the order moves on (M16): no remake is bought. By B22 two roads at no cost come first: the row's own number in `pipeline/sound/one-silence.json` (only where `sounds_like` names more than one sound, the one hole is no longer than 1.5 s, and the blind description misses nothing), or a cut at the hole. Do not take either road by yourself: send the lead the row, the measure of the hole from `audio/records/<row>.md`, and which road its words allow. The one remake is bought only when both roads fail.
+- `the loop's two ends` on a loop: the check tries the take's longest level stretch, joined by a crossfade, at no cost (section 3.3). If that passes, the take passes. If no cut passes, the ledger's note says "no cut of the take passes" and the loop buys the one remake.
+- A piece of a `perf` row with more events than asked: never cut by yourself. It is cut only on the manager's word, through `pipeline/sound/piece-cuts.json` (M29). Tell the lead.
+- A call that kept no file (the line says NO KEPT TAKE): the loop retries it once (`--retry`). If the retry fails too, the plan marks the row failed ("the call failed and its one retry failed") and the order moves on. Tell the lead. A third call by hand is refused: `sound.mjs` exit 5, "One retry at most".
+- A take and its one remake both fail: no second remake, ever. The row is failed in the plan and the order moves on. Send the lead the row and both measures.
+- A blind description fails no take and buys no remake (M25). None is asked for during the buying.
+- The words of a row are never changed in `sound/sounds.json`. The remake's own words live only in the record.
+
+The history says where to look (MEASURED, `SHOP-RISK.md`): 175 calls of one event each failed no check; 6 of 38 calls of kind `one` failed `one sound, no hole`; 2 of 10 loop calls failed `the loop's two ends`. The reading names 5 rows as likely (`crackers.string`, `coins.scatter`, `tonic.splash`, `clip.cut`, `tape.load`; their remakes add 349 credits at the most) and 9 as may (451 at the most). `crackers.string` asks for "one last straggler", which `one sound, no hole` reads as a second sound; the trim at no cost would cut it off. The manager was told. If it trips, hold it and tell the lead; do not remake it by hand.
+
+### Step 6. When to stop and tell the lead
+
+Stop, buy nothing more, and write the lead what the last line and `out/work/sound/buyer.log` say:
+
+- Before 10:00 AM MT, or with no written word of the lead that passes on the manager's.
+- The loop ends with an exit other than 0. Its exits: 10 a voice scene failed a check; 11 the work tree is not clean; 12 the call wrote no ledger row; 13 `references/approved` shows a change; 14 the commit failed; 15 the push failed; 16 `sound.mjs` stopped with 1, 4, 6 or 7; 17 the cap of remakes on a description alone (M19).
+- `sound.mjs` exits: 3 a file does not decode; 4 not bought (the cap or the account); 5 one retry at most; 6 the answer named another model, nothing kept; 7 the order's guard refused the call.
+- HTTP 401 or 403, or the wrapper is denied the credential. List the credentials once more; do not try other handles; do not ask for the key.
+- A call charged more than its planned cost, or the ledger's total and `check` do not agree ("The ledger adds up" is missing).
+- The projection comes near the cap of 25,000. It is 10,614 with the whole shop; every call remade once would add 2,058 more.
+- A row whose take and remake both failed; a held take; `crackers.string` if it trips.
+- The tests fail after a run and the cause is not plain in a minute.
+- The disk has less than 3 GB free.
+- The next call the order names is a voice call or a row that is not of group `shop`.
+
+### Step 7. When the 87 calls are made
+
+1. `node pipeline/sound/sound.mjs plan` and `check`: the money and what is held or failed.
+2. `node pipeline/sound/sound.mjs gate`, then step 4.
+3. The whole `npx vitest run` once, alone on the machine (6 min 17 s here), and its count to the lead.
+4. To the lead: calls, credits charged against 2,058 planned, rows bought whole, rows held, rows failed, credits to takes not kept, the tip. Label each number MEASURED. Say nothing of how a sound sounds: UNKNOWN.
+5. The whole `ship` needs the two Python tools (the text of the owner before, below). It is not needed for the buying. Do not run it without them: `ship --id <row>` is enough for a sound row.
+
+## Commands, with their minutes (MEASURED on this machine by this owner unless said)
+
+- `node pipeline/sound/sound.mjs ship --id <row>`: about 3 s. `node pipeline/sound/sound.mjs gate`: under 1 s. `node pipeline/sound/shop-risk.mjs`: under 1 s.
+- `node pipeline/sound/sound.mjs plan`, `check`, `next`: seconds each. No call.
+- `npx tsc --noEmit -p .`: about 15 s. `npx vitest run tests/sound`: 17 s. The whole `npx vitest run`: 6 min 17 s, alone on the machine.
+- `git fetch origin && git merge origin/main`: seconds.
+- STATED by the owner before, not run here: `ship --music` 1 min 18 s; the whole `ship` about 5 min 40 s (it needs `SOUND_ALIGN_PYTHON` and `SOUND_STT_PYTHON`); `npm run -s sound:timing` 5 s.
+- The buyer's loop: not run by this owner. About 7.5 s a call, STATED (step 3).
+- This owner's time: set-up and jobs 1 to 3 from 7:56 to 8:20 AM MT (the whole test run was 6 min 17 s of it); the list's line 8:20 to 8:23; the shop's paper 8:24 to 8:31; this hand-over 8:31 to 8:45.
+
+## Exact next steps for a fresh owner
+
+1. Step 2 above (set up), now.
+2. Wait for the lead's written word. Buy nothing before it and nothing before 10:00 AM MT.
+3. Steps 3 to 7.
+4. A heartbeat to the lead every 20 minutes: what is done with MEASURED numbers, what is next, the pushed commit.
+
+---
+
+# The hand-over of the owner before (7:08 AM MT), as it was written
+
+Kept whole for its facts on the timing check, on what ships and on the Python tools. Its "Not done" list stands now as follows: 1 and 3 are not this folder's; 2 is open (above); 4 stands; 5, 6 and 7 are done; 8 is the buying (above).
+
 Written Dec 2, 2026, 7:08 AM MT by the sound's owner that started at 6:00 AM MT (after the owner of 4:24 to 5:56 AM MT), for a fresh owner. Labels: MEASURED (read from a tool or a file by the build), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
-## Where things stand (Dec 2, 2026, 7:08 AM MT)
+### Where things stand (Dec 2, 2026, 7:08 AM MT)
 
 - Branch `agent/pipeline-sound`. Start with `git fetch origin && git checkout agent/pipeline-sound && git merge --no-edit origin/main`, and do the same merge before every push. Merge, never rebase, never force push. Only the lead writes `main`. The lead joins this branch to `main` in the M39 join, with the mixer's side and the live side, not before (his word, 6:59 AM MT).
 - Folders that are yours: `pipeline/sound/`, `audio/`, `public/audio/`, `tools/lib/audiochecks.mjs`, the tests named `tests/sound*`, and one line in `package.json` for each npm script you add. `sound/sounds.json`, `script/`, `kit/`, `config/showcase.json` are not yours: write the lead the exact request. No number of the kit or of the config is relaxed and no test is weakened. `git status --short references/approved` prints nothing before every commit. Every commit message ends with `Co-authored-by: Perplexity <noreply@perplexity.ai>`, once; the author is Brandon Church.
@@ -13,7 +178,7 @@ Written Dec 2, 2026, 7:08 AM MT by the sound's owner that started at 6:00 AM MT 
 - A whole ship exits 0 (MEASURED, Dec 2, 2026, 6:45 to 6:51 AM MT, about 5 min 40 s): 600 of 600 read-backs pass.
 - The Phase 5 gate's table is a command: `node pipeline/sound/sound.mjs gate` writes `audio/records/PHASE5-GATE.md` from the files and the records. It has no test of its own.
 
-## The timing check and its field (the sound's owner, Dec 2, 2026, 4:47 AM MT; kit/addenda/009, section 4; B44, B48)
+### The timing check and its field (the sound's owner, Dec 2, 2026, 4:47 AM MT; kit/addenda/009, section 4; B44, B48)
 
 - The field: `public/audio/manifest.json`, `items["<row id>"].timing.passed`, a boolean on every voice row. `true`: every word of the timing that ships starts and ends inside the file's sounding stretch, and each word's start and end lie within 0.1 s of where the pinned forced aligner finds it; or the row has no spoken word. `false`: the timing that ships did not pass, or could not be checked (no kept answer for this exact file and no tool on the machine). An item with no `timing` is not a voice row.
 - Beside it: `timing.state` (one of five strings, `STATE` in `pipeline/sound/lib/retime.mjs`), `timing.by` (whose times ship), `timing.sound.from` and `timing.sound.to` (the start of the file's first sounding slice and the end of its last, seconds from the file's start, MEASURED on the lossless cut; Decision B48), `timing.firstWordAfterSound` (first word's start minus `sound.from`; `null` on a wordless row), `timing.words` (`[{ w, start, end }]`, every word, seconds from the file's start).
@@ -21,7 +186,7 @@ Written Dec 2, 2026, 7:08 AM MT by the sound's owner that started at 6:00 AM MT 
 - The service's data stays as it came in `audio/voice/source/<take>.json`. The letters as they came, moved to the cut's start, stay in `audio/voice/cuts/<row>.json` under `charactersAsCame` on a row timed again. They do not ship.
 - The check is part of `ship`: `shipVoice` (`pipeline/sound/lib/ship.mjs`) checks the very file it ships. The rule is `pipeline/sound/lib/retime.mjs`; the tool, its licences and how it was proven: `pipeline/sound/align/TOOL.md`; the tables: `audio/records/TIMING.md`.
 
-## What is pushed by this owner (6:00 to 7:08 AM MT), in the order it was done
+### What is pushed by this owner (6:00 to 7:08 AM MT), in the order it was done
 
 1. `money.drop`, the second cut of the old piece 3 (addendum 007, section 3.3): MEASURED and recorded (`second-cut.mjs`, `lib/secondcut.mjs`, `audio/records/money.drop.second-cut.{json,md}`). No cut of take 1 gives a fourth whole event at any silence from 0.3 s to 0.05 s.
 2. The lead's ruling B82: the stretch 2.90 to 3.27 s of take 1 left the shipped set; the first cut's four files stay in `audio/sfx/cuts/first-cut/`; the row was short by one event, and the one call above bought `audio/sfx/source/money.drop.take1.remake.wav` (5.000 s, peak -3.4 dB, MEASURED).
@@ -36,14 +201,14 @@ Written Dec 2, 2026, 7:08 AM MT by the sound's owner that started at 6:00 AM MT 
 
 One merge commit on the branch, `b760e89`, has no trailer line. It was pushed before I saw it and is not rewritten (never force). Every other commit of mine has the trailer once.
 
-## What ships
+### What ships
 
 - `public/audio/` in two sets (MEASURED, 6:53 AM MT: opus 25.334 MB, mp3 34.070 MB): 219 sound files, 76 voice files and 5 music files a set. `public/audio/manifest.json` lists them and the 137 entries to listen to first.
 - Rows above the stop: 88 with a file, 87 whole; `beer.cap` ships 1 of its 2 takes. Review talk: 76 of 76 rows; the scene `hand` ships as 23 lines alone. Blind descriptions on the record: 214 of 215 kept takes (missing: `fan.tick.take1.remake.wav`, not run).
 - The rows A5.07, D1.13 and C6.21 ship as B48 has them: not failed, not remade. The two `glass.tip` remakes ship as they are until Brandon has heard them (M30): no third buy, no trim, no edit.
 - Nobody in the build has heard any of it. How any file sounds: UNKNOWN.
 
-## Not done, in order
+### Not done, in order
 
 1. The mixer's check on `bed.radio_static`: the offline mix plays the source cut and the list's number is read on the shipped file, 0.04 dB apart after the band (MEASURED). The tools' owner was told to allow for it or read the same file. If his check stops on it, the answer is in `AFTER-BAND.md`.
 2. The tools' owner's `agent/tools` 600292e exports `lufsAfterBand(samples, band, rate)` in `tools/lib/mixer.mjs` (STATED, 7:02 AM MT). Once it is on main, `levelAfterBand` in `lib/ship.mjs` may call it in place of its own two steps; they are the same code. Not needed for anything to pass.
@@ -55,7 +220,7 @@ One merge commit on the branch, `b760e89`, has no trailer line. It was pushed be
 8. At Dec 2, 2026, 10:00 AM MT or later, and only on the manager's word through the lead (M7): the buy menu's sounds, one event a call. `node pipeline/sound/sound.mjs next` prints the next call the order allows as one line of JSON and buys nothing. One call: `pplx credentials run '<handle>' -- node pipeline/sound/sound.mjs buy --id <sound id>`. The loop: one call, ship, commit, push, then the next.
    - The key: calls go only through `pplx credentials run 'custom-cred:08b44ea8-85c9-4afc-a770-5985ca606785@api.elevenlabs.io' -- <command>`. It is never printed or written anywhere. Voice only on `eleven_v4`.
 
-## Commands, with their minutes (MEASURED on this machine, Dec 2, 2026)
+### Commands, with their minutes (MEASURED on this machine, Dec 2, 2026)
 
 - Ship everything: `SOUND_ALIGN_PYTHON=$PWD/out/work/align/venv/bin/python SOUND_STT_PYTHON=$PWD/out/work/stt/venv/bin/python node pipeline/sound/sound.mjs ship`: 5 min 45 s, 5 min 41 s and about 5 min 40 s (three runs), 600 of 600 each. Run it alone and in the foreground; never two writers of the list at once. Exit 0 means every read-back passed.
 - One sound row: `node pipeline/sound/sound.mjs ship --id <row>`: about 3 s. One voice piece or line: `ship --piece <piece or row>`. The music: `ship --music`: 1 min 18 s.
