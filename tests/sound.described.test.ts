@@ -145,10 +145,16 @@ describe("every answer on the record, the mark held (the lead's Decision B34, De
     m.sfx.push({ row: "liquid.thrown", id: "liquid.thrown.1", listenFirst: [d("two of three fail, they only miss the thing in sounds_like"), ...marked[0].listenFirst] });
     m.sfx[1].listenFirst?.push(...marked[1].listenFirst);
     const list = listenFirstOf(m);
-    expect(list.map((x: { id: string }) => x.id)).toEqual(["beer.cap.1", "liquid.thrown.1", "pour.end.1", "bed.neon", "table.knock.2", "money.push.1"]);
+    // Decision B43: the manager's head stands before the M26 first take.
+    expect(list.map((x: { id: string }) => x.id)).toEqual(["liquid.thrown.1", "beer.cap.1", "pour.end.1", "bed.neon", "table.knock.2", "money.push.1"]);
     expect(list.map((x: { order: string }) => LISTEN_ORDER.indexOf(x.order))).toEqual([0, 1, 2, 3, 4, 5]);
     expect(list[5].ids).toEqual(["money.push.1", "money.push.2"]); // one line a row
-    expect(list[1].why.some((w: string) => w.startsWith(MANAGER_HEAD) && w.includes("M28"))).toBe(true);
+    expect(list[0].why.some((w: string) => w.startsWith(MANAGER_HEAD) && w.includes("M28"))).toBe(true);
+    // The row the manager's remakes were bought for (M28, M30) stands before a take his answer only sends to the head.
+    // @ts-expect-error a plain module with no types
+    const { REMAKE_BY_CALL } = await import("../pipeline/sound/lib/ship.mjs");
+    m.sfx.push({ row: "glass.tip", id: "glass.tip.1", listenFirst: [`${REMAKE_BY_CALL} (M30): x`] }, { row: "glass.tip", id: "glass.tip.2", listenFirst: [`${REMAKE_BY_CALL} (M30): x`] });
+    expect(listenFirstOf(m).slice(0, 4).map((x: { id: string }) => x.id)).toEqual(["glass.tip.1", "glass.tip.2", "liquid.thrown.1", "beer.cap.1"]);
     expect(list[4].why.some((w: string) => w.startsWith(MANAGER_ANSWER) && w.includes("named with the tool's words"))).toBe(true);
   });
   it("a held take is named to listen to first with the tool's words; a flag of an earlier run is taken away", async () => {
