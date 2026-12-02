@@ -6324,5 +6324,12 @@
     "dialogue_input_index": 22
    }
   ]
- }
+ },
+ "recuts": [
+  {
+   "when": "Dec 2, 2026, 1:38:25 AM MT",
+   "reason": "the take's first cut left 11 of 22 boundaries on sound: cut again from the kept timing data (kit/addenda/004: a fault of the cut is mended by a second cut, never a remake)",
+   "moved": []
+  }
+ ]
 }
