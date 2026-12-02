@@ -265,9 +265,12 @@ export function perform(inp) {
       const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : 0) : v;
       if (!top) continue;
       const c = curve(add, name);
-      // by the sheet, inside the laugh the jaw is the pulse's alone: the loudness of a voiced line would open it a second
-      // time on top (MEASURED on D1.14 before this: 0.639 in a laugh of size 0.75, past the sheet's 0.55)
-      const alone = bySheet && banned.has(name);
+      // By the sheet, in a row with NO word (a laugh and nothing else) the jaw is the pulse's alone, so the biggest
+      // pulse of the biggest laugh stops at the sheet's number. In a row WITH words the jaw the loudness of the voice
+      // gives stays, and the pulse's jaw is laid on top of it (kit/14, section 5: the jaw follows "the loudness of
+      // the voice", and the layers add; the manager's reading M72 and the lead's ruling of 2 December 2026, 3:25 PM
+      // MT). The sum is kept inside faces.checks.maxShapeValue where every curve is, in step 7.
+      const alone = bySheet && banned.has(name) && wordless;
       for (let f = 0; f < frames; f++) c[f] = (alone ? c[f] * (1 - Math.max(worn[f], beat[f])) : c[f]) + size * top * beat[f];
     }
     for (const [name, v] of Object.entries(kind.hold)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * worn[f]; }

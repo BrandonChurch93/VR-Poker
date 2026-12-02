@@ -58,14 +58,16 @@ describe("a laugh inside a line (sound_mid)", () => {
       const plain = makeRow(all, { ...row, sound_mid: [] }, { voice }).file;
       expect(plain.accents.filter((a: [string]) => a[0] === "beat")).toEqual([]);
       const smile = decode(f.curves.mouthSmileLeft, f.frames), smile0 = decode(plain.curves.mouthSmileLeft, f.frames);
-      const jaw = decode(f.curves.jawOpen, f.frames);
+      const jaw = decode(f.curves.jawOpen, f.frames), jaw0 = decode(plain.curves.jawOpen, f.frames);
       const levels = f.accents.filter((a: [string]) => a[0] === "beat").map((a: [string, number, number]) => a[2]);
       beats.forEach((b: number, n: number) => {
         const at = Math.round(b * hz);
         expect(smile[at]! - smile0[at]!).toBeGreaterThan(0.2);
-        // by the sheet: the jaw at a pulse is the pulse's alone (the loudness does not open it a second time):
-        // the laugh's size times the pulse's size times the sheet's own jawOpen 0.55, to a step of the file
-        expect(Math.abs(jaw[at]! - note.size * levels[n]! * 0.55)).toBeLessThan(0.03);
+        // by the sheet, in a row with words: the jaw the voice's loudness gives stays (the plain line's jaw there), and
+        // the pulse's jaw lies on top of it: the laugh's size times the pulse's size times the sheet's own jawOpen
+        // 0.55, to a step of the file; and the sum is inside the range of a shape
+        expect(Math.abs(jaw[at]! - (jaw0[at]! + note.size * levels[n]! * 0.55))).toBeLessThan(0.03);
+        expect(jaw[at]!).toBeLessThanOrEqual(all.config.faces.checks.maxShapeValue);
       });
       expect(Math.max(...levels)).toBe(1);
       // and not far from it: half a second before the laugh's first sound and after its last the face is the plain line's
