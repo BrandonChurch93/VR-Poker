@@ -1203,6 +1203,41 @@
      "peakDb": -1.1
     }
    }
+  },
+  {
+   "id": "money.rake.1",
+   "row": "money.rake",
+   "kind": "one",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.rake.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0.08,
+    "end": 2.81
+   },
+   "seconds": 3,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.rake.1.ogg",
+     "bytes": 44846,
+     "sha256": "b3a605b7af50b1f6",
+     "seconds": 3,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -10.5
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.rake.1.mp3",
+     "bytes": 73172,
+     "sha256": "5d5fc58fa627e9b8",
+     "seconds": 3,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -10.9
+    }
+   }
   }
  ],
  "voice": [
