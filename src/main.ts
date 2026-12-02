@@ -26,6 +26,7 @@ import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
+import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
 // address says ?xr=emulator, so a visitor's page never fetches it; a build made with VITE_XR_EMULATOR=off has
@@ -50,10 +51,15 @@ try {
   fail(e instanceof ConfigError ? e.message : String(e), e);
 }
 
+// The face viewer (?mode=face) is the face player's own (src/faces/viewer.ts). Where that file is not in this
+// build, `face` stays a stub: the page says so and shows the game.
+const faceViewer = faceViewerLoader();
+const stubModes = stubModeNames.filter((m) => m !== "face" || !faceViewer);
+
 // The address (the review menu). A bad value is repaired to the nearest good one with a console note; it never fails a visitor.
 const address = readAddress(location.search, {
-  modes: modeNames,
-  stubModes: stubModeNames,
+  modes: faceViewer ? [...modeNames, "face"] : modeNames,
+  stubModes,
   tiers: tierNames,
   presets: allPresetNames(),
   views: diagnostics,
@@ -144,7 +150,7 @@ const makeStage = (): Api => {
         shown = true;
         showGameFrame();
       }
-      const lines = [stubModeNames.includes(mode) ? pageWords.stub(mode) : pageWords.gameNote, tableLine(w, config.game.stackValue, marked)];
+      const lines = [stubModes.includes(mode) ? pageWords.stub(mode) : pageWords.gameNote, tableLine(w, config.game.stackValue, marked)];
       lines.push(w.game.over ? pageWords.over : w.hands.autoplay ? pageWords.autopilot : pageWords.keys);
       if (address.stats) {
         const cost = api.stats();
@@ -272,7 +278,35 @@ const start = async (): Promise<Api> => {
   return api;
 };
 
-const started = start();
+/**
+ * ?mode=face (kit/14-FACES.md, section 9): the viewer alone, no game, no night and no sound of the game.
+ * The viewer makes its own canvas and its own panel, and starts a row's sound itself from a press of
+ * "Play with sound"; the page gives it a place, the man, the row and stepped or smooth from the address,
+ * and takes it down on leaving. window.vrPoker tells a tool the mode and when the viewer is loaded.
+ */
+const showFace = (load: NonNullable<typeof faceViewer>): void => {
+  const ask = readFaceAsk(location.search, address.line, (id) => LINE.get(id)?.speaker ?? null);
+  for (const line of ask.notes) console.warn(line);
+  for (const id of ["stage", "note"]) document.getElementById(id)?.setAttribute("hidden", "");
+  const container = document.createElement("div");
+  container.id = "faces";
+  container.style.cssText = "position:fixed;inset:0";
+  document.body.appendChild(container);
+  const mounted = mountFace(load, { container, config, man: ask.man, lineId: ask.lineId, stepped: ask.stepped, url: import.meta.env.BASE_URL });
+  const ready = mounted.then(() => undefined);
+  ready.catch((e) => {
+    const text = `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
+    document.getElementById("note")?.removeAttribute("hidden");
+    if (noteBox) noteBox.textContent = text;
+    console.error(`VR Poker: ${text}`);
+  });
+  (window as unknown as { vrPoker: unknown }).vrPoker = { mode: "face", ready, face: { man: ask.man, lineId: ask.lineId, stepped: ask.stepped }, viewer: () => mounted };
+  window.addEventListener("pagehide", () => void mounted.then((viewer) => viewer.dispose(), () => {}), { once: true });
+};
+const faceMode = mode === "face" && faceViewer !== null;
+
+// In face mode no game is started: the start never answers, and nothing waits for it.
+const started = faceMode ? new Promise<Api>(() => {}) : start();
 started.catch((e) => {
   const text = e instanceof Error && e.message === "no-webgl2" ? copy.noWebgl2 : e instanceof NoSoundError ? e.message : `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
   if (noteBox) noteBox.textContent = text;
@@ -335,4 +369,5 @@ const page: Page = {
     return world;
   },
 };
-mountPage(page);
+if (faceMode) showFace(faceViewer);
+else mountPage(page);
