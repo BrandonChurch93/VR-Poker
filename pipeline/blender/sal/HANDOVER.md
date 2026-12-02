@@ -1,6 +1,6 @@
 # Sal's body: hand-over
 
-Brought up to date by sal_body_four (the fourth builder of Sal's body), Dec 2, 2026, 12:09 PM MT, on the file
+Brought up to date by sal_body_four (the fourth builder of Sal's body), Dec 2, 2026, 12:07 PM MT, on the file
 sal_body_three wrote at 9:37 AM MT. Branch `agent/blender-sal`, pushed at the commit that holds this file (the one
 before it: ed027e27; the third builder's last: 750a09e5). Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN,
 SEEN (on a picture, with no judgement). Nothing here says a body or a pose is good or finished. The numbers are in
