@@ -202,7 +202,7 @@ A new look can begin inside the look before. The drawn head waits and then takes
 - Null (the default of `stillMan`) means a slice of the old kind: the face starts the three parts from `lookFromPoint`. Never write `[0, 0, 0]` for "none": the face reads that as a point in the room.
 - The stand-in's own head and eyes (`puppet/pose.ts`) still start from `lookFromPoint`, so they start from where the drawn head is. `headPointNow` of `pose.ts` is no longer called by the engine.
 - MEASURED in the game itself, whole nights of seeds 2, 1987 and 3, every tick, the faces' `lookAtTick`, the largest turn in one tick: head yaw before 0.781 to 0.802 rad, after 0.054 to 0.060 rad (the config's seconds allow 0.1047); shoulders before 0.142 to 0.192 rad, after 0.0112 to 0.0117 rad (allowed 0.0194). The chained sha256 of `world.game` and `world.talk` did not move, and no bound of `tests/men.cuts.test.ts` moved by a millimetre.
-
+- Since Dec 2, 2026, 4:40 PM MT the three from-points are written WHOLE, not rounded to 0.1 mm as the poses are (asked by the faces' fifth owner through the lead). A rounded from-point moved the part by up to 0.087 mm on the tick a look begins, more than the room the faces' test of the largest turn in one tick has. `lookFromNow` is plus, minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint` is as it was.
 
 ## M. The tick each tell was put on (Dec 2, 2026, 3:10 PM MT; the lead's word of 3:08 PM MT, asked by the built man's owner)
 

@@ -132,9 +132,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // look is written: each part of the new look starts from where it is, so a look begun inside the look
     // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
     const from = lookFromNow(world, me, T, ctx.config);
-    s.lookFromEyes = tidy3(from.eyes);
-    s.lookFromPoint = tidy3(from.head);
-    s.lookFromShoulders = tidy3(from.shoulders);
+    // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
+    // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
+    // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
+    // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
+    // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
+    // stays as it was.
+    s.lookFromEyes = [from.eyes[0], from.eyes[1], from.eyes[2]];
+    s.lookFromPoint = [from.head[0], from.head[1], from.head[2]];
+    s.lookFromShoulders = [from.shoulders[0], from.shoulders[1], from.shoulders[2]];
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
