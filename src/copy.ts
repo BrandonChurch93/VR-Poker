@@ -1,5 +1,7 @@
 // Every word the page and the cards in the room show lives here (kit/05-ARCHITECTURE.md).
 // No em dashes and no exclamation points. The men's lines are the script's and are not here.
+import mouseKeys from "./hands/mouse-keys.json";
+
 export const copy = {
   title: "VR Poker",
   phase0Note: "VR Poker: Phase 0 test page. Plain stand-in shapes and test heads, not the game.",
@@ -46,21 +48,12 @@ export const copy = {
     mouseTitle: "At a desktop: mouse hands",
     mouseIntro: "The mouse aims a hand at what it points to.",
     /**
-     * THE MOUSE-HAND KEYS. This list is the hands helper's to fix (src/hands): each row is
-     * [key or mouse action, what it does]. The rows below are stand-ins from kit/05-ARCHITECTURE.md,
-     * Modes, until the hands helper gives the exact keys. Change the rows here and nowhere else.
+     * THE MOUSE-HAND KEYS. Each row is [key or mouse action, what it does]. The rows are the hands
+     * helper's own (src/hands/mouse-keys.json): the same file the mouse hands read their keys from,
+     * so the page never names a key the hands do not answer to. The words of these rows are written
+     * in that file and come onto the page through this list and nowhere else.
      */
-    mouseKeys: [
-      ["Move the mouse", "Aim the hand"],
-      ["Press and hold", "Grab what the hand points to"],
-      ["Move while holding", "Carry it over the table"],
-      ["Wheel", "Lift and tilt"],
-      ["Release", "Put down, or throw if the hand is moving"],
-      ["Drag on empty space", "Look around from the seat"],
-      ["Tab", "Switch hands"],
-      ["Space", "Knock"],
-      ["W", "Bring the watch up"],
-    ],
+    mouseKeys: [...mouseKeys.mouse.map((row) => [row.input, row.says] as const), ...mouseKeys.keys.map((row) => [row.label, row.says] as const)],
     /** END OF THE MOUSE-HAND KEYS. */
   },
 
