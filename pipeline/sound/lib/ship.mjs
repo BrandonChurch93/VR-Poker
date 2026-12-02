@@ -7,7 +7,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
-import { levelLufs } from "../../../tools/lib/mixer.mjs";
+import { levelLufs, RATE } from "../../../tools/lib/mixer.mjs";
+import { bedIdsOf, decode as mixDecode } from "../../../tools/lib/loader.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
 import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
@@ -102,25 +103,21 @@ export const readBackWords = (facts) => (facts.readBack.pass ? `read back from d
 export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
 
 /**
- * The manager's call M31. The beds, by the mix's own rule (`bedIdsOf` of the tools: order 1 of sound/sounds.json,
- * every loop, the group `beds`). The tools' own function is in tools/lib/loader.mjs once that file is on main;
- * until then this is the same rule, written here once.
+ * The manager's call M31 and Decision B60 (the lead, Dec 2, 2026, 5:12 AM MT). The beds are the rows of group
+ * `beds` in sound/sounds.json and no others: a loop of something done at the table (`pour.stream`,
+ * `lighter.flame`) is a plain sound at its own level. The rule and the decoding are the tools' own, imported and
+ * not copied (`bedIdsOf` and `decode` of tools/lib/loader.mjs), so the list's `lufs` and the offline mix cannot
+ * part. A row is asked by its id.
  */
-export const isBed = (row) => row.order === 1 || row.kind === "loop" || row.group === "beds";
-export const MIX_RATE = 48000;
-/** A file's samples as the mix decodes a file: ffmpeg to one channel (two are read as their mean), 48 kHz, 32-bit float. */
-export const mixDecode = (file) => {
-  const r = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-map", "0:a:0", "-rematrix_maxval", "1.0", "-ac", "1", "-ar", String(MIX_RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"], { maxBuffer: 1 << 30 });
-  if (r.status !== 0) throw new Error(`The file does not decode: ${file}`);
-  return new Float32Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.byteLength / 4)).slice();
-};
+const BED_IDS = bedIdsOf();
+export const isBed = (row) => BED_IDS.has(row?.id);
 /**
  * The loudness of a file by the mix's own measure, `levelLufs` of tools/lib/mixer.mjs, imported and not copied:
  * integrated and gated by BS.1770 for a file of one 0.4 s block or more, the same K-weighted formula over the whole
  * file for a shorter one (Decision B46). Returns { lufs, measure }; a silent file has no number.
  */
 export const mixLevel = (file) => {
-  const { lufs, measure } = levelLufs([mixDecode(file)], MIX_RATE);
+  const { lufs, measure } = levelLufs([mixDecode(file)], RATE);
   return Number.isFinite(lufs) ? { lufs: r1(lufs), measure } : { measure };
 };
 /** M31: every piece of a bed (a loop is one) carries `lufs` and `measure`, measured on each shipped file. A one-shot carries none. */
