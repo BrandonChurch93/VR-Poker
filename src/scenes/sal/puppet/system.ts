@@ -13,6 +13,7 @@ import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
@@ -78,6 +79,10 @@ export interface ManSystemOptions {
    * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
    */
   drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
+  filesTimer?: Timer;
+  /** For a test: the stand-in's builder, in place of draw.ts. */
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -319,10 +324,28 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (options.drawer) {
-      drawer = await options.drawer(ch, stage, ctx);
-      return;
-    }
-    const { buildMan } = await import("./draw");
+      // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
+      // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
+      // to the stage afterwards is not let in.
+      const limit = limitOf(stage, options.filesTimer);
+      const gate = { open: true };
+      const root = new Proxy(stage.root, {
+        get(to, key) {
+          if (key === "add") return (...things: Parameters<Stage["root"]["add"]>) => (gate.open ? to.add(...things) : to);
+          const value: unknown = Reflect.get(to, key);
+          return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
+        },
+      });
+      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      if (given) {
+        drawer = given.value;
+        noteDrawn(me, { drawn: "given", why: "" });
+        return;
+      }
+      gate.open = false;
+      noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
+    } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
+    const buildMan = options.standIn ?? (await import("./draw")).buildMan;
     drawer = buildMan(ch, stage, ctx);
   };
   const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);
