@@ -9,6 +9,8 @@ import { SOUND } from "../src/sound/book";
 import { createSound, createSoundSystem } from "../src/sound/index";
 import { FakeAudio, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite } from "../src/sound/testing/night";
+import { PRESS, fanTurnTicks, system as realRoom } from "../src/scenes/room/index";
+import type { System } from "../src/core/world";
 
 const TICKS = 9000;
 const night = (seed: number, mode: Mode, sound = createSoundSystem(), standIn = false) => {
@@ -88,5 +90,95 @@ describe("the sound system in the engine", () => {
     expect(stats?.late).toBe(0);
     expect(stats?.unknown).toBe(mine.filter((e) => e.action === "play" && e.kind === "line" && !["A1.01", "A1.02", "D2.01"].includes(e.id)).length);
     expect(audio.starts.length).toBeGreaterThan(20);
+  });
+});
+
+// The real room (src/scenes/room) in the place of its stand-in. The room writes some rows of its own
+// (the fan's tick, the neon's level on a pull of the chain, the radio's piece); whether it keeps doing so
+// is the lead's to rule. Either way each of them is in the log once.
+describe("the sound system beside the real room", () => {
+  // The lamp is put out and lit again.
+  const PULLS = [3000, 6000];
+  const pull: System = {
+    name: "test.pull",
+    slot: "room",
+    init() {},
+    step(world, _inputs, tick) {
+      if (PULLS.includes(tick)) world.hands.presses.push(PRESS.chain);
+    },
+  };
+  /** The other ruling, made up here: the room's own rows of these three kinds are taken out again
+   *  before the sound system steps, as if the room wrote none. */
+  const ofRoom = (e: SoundEvent) => e.id === "fan.tick" || e.kind === "music" || (e.action === "set" && e.key === "bed.neon");
+  let before = 0;
+  const mark: System = { name: "test.mark", slot: "room", init: (world) => void (before = world.sound.events.length), step: (world) => void (before = world.sound.events.length) };
+  const takeOut = (world: Parameters<System["init"]>[0]) => {
+    const kept = world.sound.events.slice(before).filter((e) => !ofRoom(e));
+    world.sound.events.length = before;
+    world.sound.events.push(...kept);
+  };
+  const drop: System = { name: "test.drop", slot: "room", init: takeOut, step: takeOut };
+  const run = (seed: number, mode: Mode, sound = createSoundSystem(), roomWritesNone = false) => {
+    const room = roomWritesNone ? [pull, mark, realRoom, drop] : [pull, realRoom];
+    const systems = makeSystems().systems.flatMap((s) => (s.slot === "sound" ? [sound] : s.slot === "room" ? room : [s]));
+    return createEngine({ seed, mode, preset: "night.first", config, systems, autoplay: true });
+  };
+  const engine = run(1987, "capture");
+  const log = engine.step(TICKS).sound.events;
+  it("gives the same log twice, and in live play as in capture", () => {
+    expect(JSON.stringify(run(1987, "capture").step(TICKS).sound.events)).toBe(JSON.stringify(log));
+    expect(JSON.stringify(run(1987, "live").step(TICKS).sound.events)).toBe(JSON.stringify(log));
+  });
+  it("ticks the fan once a turn, not twice", () => {
+    const ticks = log.filter((e) => e.id === "fan.tick").map((e) => e.tick);
+    const turn = fanTurnTicks(config.clock.tickHz);
+    expect(ticks.length).toBe(Math.floor(TICKS / turn));
+    for (let i = 1; i < ticks.length; i++) expect(ticks[i] - ticks[i - 1]).toBe(turn);
+  });
+  it("plays one piece of the radio at a time, the night's first from part way in, with static under it", () => {
+    const radio = config.music.radio.map((p) => p.id);
+    let open = 0;
+    let most = 0;
+    for (const e of log) {
+      if (e.kind !== "music" || !radio.includes(e.id)) continue;
+      open += e.action === "play" ? 1 : e.action === "stop" ? -1 : 0;
+      most = Math.max(most, open);
+    }
+    expect(most).toBe(1);
+    const first = log.find((e) => e.kind === "music" && e.action === "play");
+    expect(first?.offsetTicks).toBe(engine.world.room.radioQueue.index === 0 ? engine.world.room.radioQueue.offsetTicks : first?.offsetTicks);
+    expect(first?.source).toBe("radio");
+    const statics = log.filter((e) => e.id === "bed.radio_static" && e.action === "play");
+    expect(statics.length).toBe(1);
+    expect(statics[0].tick).toBe(first?.tick);
+  });
+  it("sets the neon's hum once for each pull of the lamp's chain", () => {
+    expect(engine.world.room.lamp.pulls).toBe(PULLS.length);
+    const sets = log.filter((e) => e.key === "bed.neon" && e.action === "set");
+    expect(sets.map((e) => e.tick)).toEqual(PULLS);
+    // Up when the lamp goes out, down again when it is lit.
+    expect(sets[0].gain).toBeGreaterThan(sets[1].gain);
+    expect(log.filter((e) => e.id === "bed.neon" && e.action === "play").length).toBe(1);
+  });
+  it("puts the static where the radio's music is, and the beds at the room's own places", () => {
+    const music = log.find((e) => e.kind === "music" && e.action === "play");
+    expect(log.find((e) => e.id === "bed.radio_static")?.at).toEqual(music?.at);
+    expect(log.find((e) => e.id === "bed.fan_motor")?.at).toEqual(log.find((e) => e.id === "fan.tick")?.at);
+  });
+  it("holds the same sounds on the same ticks from the same places where the room writes none of them", () => {
+    const other = run(1987, "capture", createSoundSystem(), true).step(TICKS).sound.events;
+    const fan = (l: SoundEvent[]) => l.filter((e) => e.id === "fan.tick").map((e) => `${e.tick} ${e.at}`);
+    expect(fan(other)).toEqual(fan(log));
+    // The radio: the same pieces on the same ticks, as far into their files, stopped on the same ticks.
+    const music = (l: SoundEvent[]) => l.filter((e) => e.kind === "music").map((e) => `${e.tick} ${e.action} ${e.id} ${e.action === "play" ? `${e.offsetTicks} ${e.at} ${e.source}` : ""}`);
+    expect(music(other)).toEqual(music(log));
+    expect(music(other).length).toBeGreaterThan(2);
+    expect(other.find((e) => e.kind === "music")?.offsetTicks).toBeGreaterThan(0);
+    const sets = (l: SoundEvent[]) => l.filter((e) => e.key === "bed.neon" && e.action === "set").map((e) => `${e.tick} ${e.gain}`);
+    expect(sets(other)).toEqual(sets(log));
+    expect(other.length).toBe(log.length);
+  });
+  it("starts every bed once", () => {
+    for (const id of ["bed.room_tone", "bed.fan_motor", "bed.neon", "bed.street"]) expect(log.filter((e) => e.id === id && e.action === "play").length, id).toBe(1);
   });
 });
