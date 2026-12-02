@@ -12,6 +12,7 @@ import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul,
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
+import { farFromSpot, watchSpots } from "./watch";
 import { handsTuning as T } from "./tuning";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
@@ -236,9 +237,12 @@ export const handsSystem = (port: TablePort): System => {
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
     if (w.up) {
-      for (const [name, spot] of Object.entries(T.watchSpots)) {
+      const at = toLocal(left.wrist, tip);
+      const spots = watchSpots(ctx.config);
+      // the open help's two items lie over the watch: they come first while it is open
+      for (const name of ["watch", "seat", "leave"] as const) {
         if (name !== "watch" && !world.ui.helpOpen) continue;
-        if (dist(tip, toRoom(left.wrist, spot)) <= T.watchTouchM) touching = name;
+        if (farFromSpot(at, spots[name]) <= T.watchTouchM) touching = name;
       }
     }
     if (touching !== w.touching) {
