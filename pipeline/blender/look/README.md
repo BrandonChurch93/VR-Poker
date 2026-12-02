@@ -94,3 +94,12 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 10. Round 2, second pass: `look.json` `stretch.mixes` lists shapes that are only meant to be used together; they are measured together and kept apart from the table of single shapes (`record.json` `stretch_mixes`). `jawOpen 1 + mouthClose 1` is the first: `mouthClose` alone is the worst single shape of one head because it shuts the lips over a jaw that is not open.
 11. Round 2, second pass, tried and left: brow pushes centred at the height of the lids (they lifted the lids with the brow and the laugh showed only the white of the eye); they are now centred above the brow strip, so the brow travels about 12 mm and the lid about 2 mm. A brow that comes down 9 mm shut the eye under it; it is 7.5 mm.
 12. UNKNOWN: whether either head reads as clay under the real light of the scene. The stills here are plain clay under one key.
+
+## Round 2, third pass (the chosen head, `ict_facekit`, decision B40)
+
+- `rebuild_all.sh --only=<template id>` builds one head alone with the teeth-and-tongue table and both checks; no sheets, no key, no letters.
+- `build_head.py --through` writes the table `through` into `record.json`: for every shape alone, the points of teeth and tongue that sit inside the flesh, beyond those at rest; with `through` in `--stills=` the four worst are kept as crops `stills/through_1.png` to `through_4.png`. Its limits are in `RESULTS.md`.
+- `sal.json` `teeth.lowerShare` and `teeth.widthShare`: the lower row's size as a share of the upper row's, and a tooth's width as a share of its place on the arch.
+- `look.json` `templates.<id>.mouthPartsShiftM`: a part of the mouth (here `teeth_lower`) set lower for one template; the tongue keeps the jaw's height (`tongueOut`, `tongueTip` and `tongueBack` are lifted by as much).
+- `make_sheets.py` prints, for every mix of `stretch.mixes`, the number of the mix beside the number of each of its shapes alone, and one line on how `mouthClose` is meant to be used.
+- `sal.json` is now tuned for the chosen head; the other head as last built is commit `aa3915b`.

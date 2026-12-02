@@ -5,6 +5,7 @@
   "deltaFloorM": 2e-05,
   "templates": {
     "ict_facekit": {
+      "mouthPartsShiftM": {"note": "round 2, third pass: the lower row sat high and showed under the cigar in the laugh", "teeth_lower": [0, 0, -0.008]},
       "repo": "https://github.com/USC-ICT/ICT-FaceKit",
       "commit": "da5f95a607f5e6b37755b38d3385d7f2853732e5",
       "folder": "ICT-FaceKit",

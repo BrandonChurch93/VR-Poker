@@ -3,6 +3,9 @@
 #
 #   pipeline/blender/look/rebuild_all.sh            # install, fetch, build both, check, sheets
 #   pipeline/blender/look/rebuild_all.sh --not=ABVZ # the same; letters of earlier rounds are left out of the draw
+#   pipeline/blender/look/rebuild_all.sh --only=ict_facekit
+#                                                   # THE CHOSEN HEAD ALONE (decision B40): install, fetch, build,
+#                                                   # the teeth-and-tongue table, check; no sheets, no key, no letters
 #
 # What it does, in order:
 #   1. Blender into .tools/blender and both templates into .tools/templates, if they are not there.
@@ -23,7 +26,8 @@ cd "$root"
 MAN=Sal
 W=out/work/look
 NOT=""
-for a in "$@"; do case "$a" in --not=*) NOT="$a";; esac; done
+ONLY=""
+for a in "$@"; do case "$a" in --not=*) NOT="$a";; --only=*) ONLY="${a#--only=}";; esac; done
 
 [ -x .tools/blender/blender ] || pipeline/blender/install.sh
 [ -d .tools/templates ] && [ -n "$(ls -A .tools/templates 2>/dev/null)" ] || pipeline/blender/look/fetch_templates.sh
@@ -45,12 +49,18 @@ PY
 CFG="$W/config_$(echo "$MAN" | tr '[:upper:]' '[:lower:]')_only.json"
 
 templates="$(python3 -c "import json; print(' '.join(json.load(open('$here/look.json'))['templates']))")"
+STILLS="presets,eyes,speech,stretch,rough"
+MORE=""
+if [ -n "$ONLY" ]; then
+  case " $templates " in *" $ONLY "*) ;; *) echo "FAIL: --only=$ONLY is not one of: $templates"; exit 1;; esac
+  templates="$ONLY"; STILLS="$STILLS,through"; MORE="--through"
+fi
 rm -rf "$W/sheets" "$W/chk" "$W/key.json"
 pids=""
 for t in $templates; do
   rm -rf "${W:?}/$t"
   .tools/blender/blender --background --factory-startup --python pipeline/blender/look/build_head.py -- \
-    config/showcase.json "$MAN" "$t" "$W/$t" --stills=presets,eyes,speech,stretch,rough --export > "$W/$t.log" 2>&1 &
+    config/showcase.json "$MAN" "$t" "$W/$t" --stills="$STILLS" --export $MORE > "$W/$t.log" 2>&1 &
   pids="$pids $!"
 done
 bad=0
@@ -95,5 +105,9 @@ PY
 done
 [ "$bad" = 0 ] || { echo "FAIL: a check failed; see $W/chk"; exit 1; }
 
+if [ -n "$ONLY" ]; then
+  echo "done: $W/$ONLY/ holds sal-head.film.glb, sal-head.rough.glb, record.json (every number) and stills/; checks under $W/chk/$ONLY/"
+  exit 0
+fi
 python3 pipeline/blender/look/make_sheets.py config/showcase.json "$W" "$MAN" $NOT
 echo "done: sheets, key.json and numbers.md under $W (key.json is never committed and never shown to a reviewer)"

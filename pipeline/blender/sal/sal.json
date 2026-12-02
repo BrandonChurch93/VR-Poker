@@ -63,7 +63,7 @@
           }
         ],
         "scale": [
-          0.93,
+          0.89,
           1.0,
           1.0
         ],
@@ -146,12 +146,12 @@
           -0.098
         ],
         "radius": [
-          0.035,
+          0.045,
           0.05,
           0.04
         ],
         "move": [
-          0.022,
+          0.027,
           -0.008,
           -0.012
         ]
@@ -229,8 +229,8 @@
         ],
         "move": [
           0,
-          -0.007,
-          -0.001
+          -0.008,
+          -0.006
         ],
         "swell": [
           0.6,
@@ -293,14 +293,14 @@
           0.04
         ],
         "move": [
-          0.006,
+          0.002,
           0,
-          -0.008
+          0.0
         ],
         "swell": [
-          0.35,
           0.1,
-          0.35
+          0.0,
+          0.1
         ]
       },
       {
@@ -343,8 +343,8 @@
         ],
         "swell": [
           0,
-          0.15,
-          0.3
+          0.3,
+          0.5
         ]
       },
       {
@@ -419,6 +419,50 @@
         "width": 0.005,
         "depth": 0.006,
         "frontUntilY": 0.01
+      },
+      {
+        "op": "blob",
+        "why": "full upper lip",
+        "at": [
+          0,
+          -0.03,
+          -0.066
+        ],
+        "radius": [
+          0.022,
+          0.012,
+          0.007
+        ],
+        "move": [
+          0,
+          -0.003,
+          0
+        ],
+        "swell": [
+          0,
+          0.2,
+          0.35
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "nose: the bridge is pinched between the eyes",
+        "mirror": true,
+        "at": [
+          0.012,
+          -0.022,
+          -0.008
+        ],
+        "radius": [
+          0.008,
+          0.012,
+          0.012
+        ],
+        "move": [
+          -0.004,
+          0,
+          0
+        ]
       }
     ],
     "eyeScale": 1.6,
@@ -541,7 +585,7 @@
         ],
         "move": [
           0,
-          -0.004,
+          -0.0065,
           0.0005
         ]
       },
@@ -564,7 +608,7 @@
           ]
         ],
         "width": 0.003,
-        "depth": 0.0022,
+        "depth": 0.0035,
         "frontUntilY": 0.0
       }
     ],
@@ -602,16 +646,16 @@
     "shape": "sal_cigarClench",
     "side": "Left",
     "cornerFrom": "mouthSmile",
-    "inFromCornerM": 0.02,
+    "inFromCornerM": 0.026,
     "behindLipM": 0.006,
     "direction": [
-      0.75,
-      -0.65,
-      -0.06
+      0.66,
+      -0.74,
+      -0.11
     ],
-    "radiusM": 0.012,
+    "radiusM": 0.0145,
     "lengthM": 0.1,
-    "insideM": 0.014,
+    "insideM": 0.03,
     "reachRadii": 2.8,
     "lipReachM": 0.016,
     "clearance": 1.0,
@@ -624,7 +668,7 @@
       "sal_cigarClench": 1,
       "mouthFrownLeft": 0.15,
       "mouthFrownRight": 0.15,
-      "mouthShrugLower": 0.3,
+      "mouthShrugLower": 0.6,
       "browDownLeft": 0,
       "browDownRight": 0
     },
@@ -642,10 +686,12 @@
       "browOuterUpLeft": 1.0,
       "browOuterUpRight": 1.0,
       "browInnerUp": 1.0,
-      "mouthUpperUpLeft": 0.45,
-      "mouthUpperUpRight": 0.3,
-      "mouthLowerDownLeft": 0.35,
-      "mouthLowerDownRight": 0.2
+      "mouthUpperUpLeft": 0.2,
+      "mouthUpperUpRight": 0.1,
+      "mouthLowerDownLeft": 0.1,
+      "mouthLowerDownRight": 0.2,
+      "eyeWideLeft": 0.4,
+      "eyeWideRight": 0.4
     },
     "scowl": {
       "sal_cigarClench": 1,
@@ -653,16 +699,16 @@
       "browDownRight": 1.0,
       "eyeSquintLeft": 0.4,
       "eyeSquintRight": 0.4,
-      "noseSneerLeft": 0.7,
-      "noseSneerRight": 1.0,
-      "mouthUpperUpRight": 0.8,
-      "mouthFrownLeft": 0.9,
-      "mouthFrownRight": 0.9,
-      "mouthShrugLower": 0.8,
-      "mouthPressLeft": 0.3,
-      "mouthPressRight": 0.3,
+      "noseSneerLeft": 0.5,
+      "noseSneerRight": 0.6,
+      "mouthFrownLeft": 1.0,
+      "mouthFrownRight": 1.0,
+      "mouthShrugLower": 1.0,
+      "mouthPressLeft": 0.5,
+      "mouthPressRight": 0.5,
       "mouthShrugUpper": 0.3,
-      "mouthUpperUpLeft": 0.25
+      "browOuterUpLeft": 0.25,
+      "browOuterUpRight": 0.25
     },
     "sceptical side-eye": {
       "sal_cigarClench": 1,
@@ -717,20 +763,24 @@
   },
   "restMix": {
     "note": "a share of the template's own units laid into the rest face, the same for every template: his eyes are wide open under the hood of the brow",
-    "eyeWideLeft": 0.18,
-    "eyeWideRight": 0.18
+    "eyeWideLeft": 0.0,
+    "eyeWideRight": 0.0,
+    "eyeBlinkLeft": 0.1,
+    "eyeBlinkRight": 0.1
   },
   "restMixByTemplate": {
     "note": "what one template's rest face needs and the other does not; counted in that head's minutes"
   },
   "teeth": {
     "note": "the builder's own teeth for every head, fitted to the template's arch",
-    "perJaw": 12,
+    "perJaw": 14,
     "archDegrees": 78,
-    "archShare": 0.92,
-    "heightM": 0.009,
+    "archShare": 0.97,
+    "heightM": 0.0078,
     "thickM": 0.005,
-    "boxy": 0.55
+    "boxy": 0.4,
+    "lowerShare": 0.7,
+    "widthShare": 0.5
   },
   "shapeOps": {
     "note": "Sal's corrections to the template's units, as pushes in the common frame (the same for every template). A name ending in * is made for Left as written and mirrored for Right.",
@@ -782,19 +832,19 @@
         "op": "blob",
         "why": "the brow comes down and in",
         "at": [
-          0.026,
+          0.018,
           -0.024,
           0.03
         ],
         "radius": [
-          0.028,
+          0.022,
           0.03,
           0.016
         ],
         "move": [
-          -0.005,
+          -0.004,
           -0.001,
-          -0.0075
+          -0.0085
         ]
       }
     ],

@@ -1,6 +1,143 @@
 # Sal, which starting head: what was measured
 
-Round 2 is on top; round 1 follows unchanged below it.
+The newest part is on top: round 2's third pass (the chosen head and the hand-over), then round 2 as reviewed (`ac9e80f`), then round 1, both unchanged.
+
+## Round 2, third pass: the chosen head alone, and the hand-over
+
+This part written 4:24 AM Mountain Time, Dec 2, 2026. The starting head is chosen (decision B40): `ict_facekit`. From 4:06 AM the builder worked on that head only; the other head's last record is commit `aa3915b` (its script, files and numbers are as they were there; `pipeline/blender/sal/sal.json` has since been tuned for the chosen head and no longer rebuilds the other one as it was). Every number is MEASURED unless it says STATED; what a still shows is SEEN, by the builder alone: a fault is closed only by a fresh reviewer. No number here was made with a voice file's letter times (kit/addenda/009, section 4, does not apply).
+
+### The one command
+
+From the root of a fresh clone, on Linux with python3 (and node and npm for the three.js check):
+
+```
+pipeline/blender/look/rebuild_all.sh --only=ict_facekit
+```
+
+It installs Blender into `.tools/blender`, fetches the template into `.tools/templates`, copies F1 and P1 into `out/work/look/ref/`, builds the head with every still and both exports, measures stretch and the teeth-and-tongue table, and runs `check_glb.py` and `check_three.mjs`. MEASURED on this machine (4 cores, 7 GiB, no graphics card) with Blender and the template already in place: exit code 0, 145.35 s for the build, about 150 s for the whole command by the clock. UNKNOWN: the time of the two downloads on a fresh machine (not timed in round 2). It writes `out/work/look/ict_facekit/`: `sal-head.film.glb`, `sal-head.rough.glb`, `record.json` (every number below), `stills/`; the checks' text is under `out/work/look/chk/ict_facekit/`. Without `--only` the same script builds both heads and the review sheets, as in the second pass.
+
+A quick look while tuning (about 20 s, 16 samples, four preset stills only):
+
+```
+.tools/blender/blender --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit out/work/try --stills=presets --samples=16
+```
+
+### Where each thing is set
+
+| what | file | key |
+| --- | --- | --- |
+| the four presets (which units, how much) | `pipeline/blender/sal/sal.json` | `presets` (`neutral`, `open laugh`, `scowl`, `sceptical side-eye`) |
+| what the rest face holds of the template's own units (lid over the iris) | `sal.json` | `restMix` |
+| how one unit is bent for Sal (brow drop, brow lift, squint, smile, sneer, lower-lip shrug) | `sal.json` | `shapeOps` |
+| the masses: skull, jowls, chin, nose, ears, lips, lid hood, bags | `sal.json` | `sculpt.dome`, `sculpt.ops`, `sculpt.lateOps` (after the stiff eye region), `sculpt.eyeScale`, `sculpt.eyeSetBackM` |
+| brows and hair fringe (reliefs on the rest surface) | `sal.json` | `sculpt.reliefs` |
+| teeth (count, height, width, how much smaller the lower row is) | `sal.json` | `teeth` (`perJaw`, `heightM`, `widthShare`, `lowerShare`, `boxy`, `archShare`) |
+| tongue (size and place) | `sal.json` | `tongue` |
+| cigar and the clench shape `sal_cigarClench` | `sal.json` | `cigar` |
+| the 15 speech shapes, each a mix of the head's units plus the builder's two tongue moves | `pipeline/blender/look/speech_from_units.json` | `mixes` (one row per `viseme_*`), `tongue` (`tipLiftM`, `backLiftM`, `outM`, `pastTeethM`) |
+| the template's own facts, and the lower row set lower for this template | `pipeline/blender/look/look.json` | `templates.ict_facekit` (`mouthPartsShiftM.teeth_lower`) |
+| shapes measured together | `look.json` | `stretch.mixes` |
+| camera, light, clay, sizes of the stills | `look.json` | `render`, `frame` in `sal.json` |
+
+### Numbers of the chosen head as it is now
+
+| file | head points | budget | shapes | MB | limit MB | check_glb.py | check_three.mjs |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| sal-head.film.glb | 17777 | 30000 | 68 | 7.31 | 10 | PASS: all 1 files carry all 68 shape names on the head | PASS: three.js finds every shape by name in every file |
+| sal-head.rough.glb | 7903 | 8000 | 47 | 2.48 | 10 | PASS: all 1 files carry all 47 shape names on the head | PASS: three.js finds every shape by name in every file |
+
+The rough head carries the 15 speech shapes and the shapes the presets use (47 names), checked against a config that lists those names; the film head carries all 68, checked against the repo's names for this man.
+
+Surface stretch, film head, each shape alone at value 1: 67 shapes move the skin; median p99 1.654; 63 of 67 over 1.25. The five worst: mouthClose 12.732, mouthRollUpper 3.308, jawOpen 3.256, mouthRight 3.133, mouthLeft 2.977. (First pass, `ac9e80f`: median 1.593, 63 of 67 over 1.25, worst mouthClose 12.393.)
+
+`mouthClose`: alone 12.732 now (12.393 on the first pass); `jawOpen 1 + mouthClose 1` 3.309 now (3.4 on the second pass), largest triangle 39.775, farthest point 44.2 mm. How the shape is meant to be used (STATED, from the ARKit set it belongs to): it is never driven alone; it shuts the lips over a jaw that `jawOpen` has opened, so its number alone is the lips pulled through a jaw that has not moved and is not a fault of the head. The number to judge it by is the mix. `numbers.md` now prints both side by side with this line (`make_sheets.py`).
+
+Seconds of this build: build_native 2.08, stretch 0.53, through 2.52, objects 0.36, stills_presets 13.31, stills_eyes 24.01, stills_speech 47.8, stills_through 12.37, stills_stretch 26.38, export_film 0.6, export_rough 2.28, rough_stills_presets 13.11, total 145.35.
+
+### Teeth and tongue inside the flesh, shape by shape (kit/14, sections 3 and 9)
+
+How it is measured (`build_head.py --through`, table `through` in `record.json`): for every shape alone at value 1, a ray is cast straight to the front from every point of the upper teeth, the lower teeth and the tongue; a point is counted when the ray crosses the soft surface (skin and the inside of the mouth) an odd number of times, which means the point sits inside the flesh of a lip or a cheek. Points counted at rest are taken off, so a row says what the shape alone adds; the depth is the distance from the deepest such point to the nearest soft surface.
+
+What the measure cannot yet be trusted for (STATED): at rest it counts 81 of 280 points of the upper teeth (deepest 11.02 mm), 14 of 280 of the lower teeth and 0 of 108 of the tongue. UNKNOWN whether those upper teeth are truly sunk in the gum and lip at rest or whether the template's soft surface is open there and the count is wrong. `jawOpen` alone adds 110 points of the upper teeth although the upper teeth do not move with the jaw: either the soft surface moves over them or the count flips where the inside of the mouth is open; this is why the table is a first measure and not yet a gate. Eyeballs against lids are not in the measure. A point inside the flesh is hidden from the camera; a point that shows through the outer skin would be a SEEN fault, and none is SEEN in the four crops.
+
+45 of 68 shapes add at least one point. The rows the reviewers asked about, and the shapes used most:
+
+| shape alone at 1 | upper teeth points | lower teeth points | tongue points | deepest mm |
+| --- | ---: | ---: | ---: | ---: |
+| viseme_TH | 29 | 0 | 0 | 1.43 |
+| viseme_FF | 43 | 107 | 24 | 10.09 |
+| viseme_DD | 23 | 0 | 0 | 1.02 |
+| viseme_nn | 22 | 0 | 0 | 0.78 |
+| viseme_kk | 23 | 0 | 0 | 1.22 |
+| viseme_RR | 43 | 0 | 0 | 4.38 |
+| viseme_aa | 63 | 0 | 0 | 4.43 |
+| viseme_E | 17 | 0 | 0 | 1.3 |
+| viseme_O | 69 | 0 | 0 | 7.74 |
+| jawOpen | 110 | 6 | 0 | 6.39 |
+| mouthClose | 0 | 18 | 0 | 2.45 |
+| tongueOut | 0 | 0 | 10 | 6.01 |
+
+The four worst, kept as crops `stills/through_1.png` to `through_4.png`: mouthRollLower (214 points, 13.63 mm), viseme_FF (174 points, 10.09 mm), mouthLeft (99 points, 8.61 mm), mouthRight (100 points, 8.52 mm). SEEN on the four crops: no tooth and no tongue shows through the outer skin; in FV the upper row shows between the lips and the lower lip covers the lower row.
+
+What this says of the two cases the reviewers could not rule out: TH adds no tongue point (0) after the tongue mend below; FV adds 107 points of the lower teeth and 24 of the tongue, up to 10.09 mm deep: the rolled-in lower lip (`mouthRollLower`, the worst single shape) passes over and into the lower row. That fault is true by this measure and is NOT mended.
+
+Minutes of the builder on the chosen head alone, from the lead's mail of 4:06 AM to the sheet sent at 4:25 AM: 19 (MEASURED from the two times; no other head was worked on in them).
+
+### What the third pass mended, with the still that shows it (SEEN by the builder; for fresh reviewers to close or keep)
+
+Sheet: `out/work/look/sheets3/chosen_head_before_after.png` and `.jpg` (F1 on top, the head of `ac9e80f` as reviewed at 3:55 AM in the middle, the head now at the bottom; same camera and light). Stills are under `out/work/look/ict_facekit/stills/`.
+
+1. (a) Rest, `preset_1.png`: the upper lid crosses the top of the iris and a bag line sits under the eye (`restMix` eyeBlink 0.1, eyeWide 0; bags and groove in `lateOps`). Before: a round stare with the whole iris.
+2. (a) Side-eye, `preset_4.png`: both eyes open and narrowed, both turned to his right; no eye is shut, so the smeared shut lid is not in the panel (mended in the pass of 3:59 to 4:06, kept).
+3. (a) Laugh, `preset_2.png`: some iris shows in each eye (before: pale slits with none).
+4. (b) Scowl, `preset_3.png`: the mouth is shut in a downward arc, no teeth and no gum; the brows slant down toward the nose (`browDown*` in `shapeOps`; `scowl` has no `mouthUpperUp`).
+5. (c) Laugh, `preset_2.png`: 14 teeth to a jaw in place of 10, lower and closer together; the lower row is set 8 mm lower and is smaller (`lowerShare` 0.7), and no lower tooth shows beside the cigar.
+6. (d) All four: the cigar is 29 mm across (before 20), tips down and forward, and enters the lips 26 mm in from the corner.
+7. Masses, `preset_1.png`: the jowls are wider than the temples; the dome is narrower (0.89); the ears are smaller and closer to the head; the nose ends lower.
+8. A fault of the third pass itself, found and mended: with the lower row set lower the tongue went down with it and no tongue showed in TH. The tongue now keeps the jaw's height (`build_head.py`, where `tongueOut`, `tongueTip` and `tongueBack` are made). SEEN, `speech_units_viseme_TH.png`: the tongue lies between the rows again.
+
+### What is not mended (SEEN on the same stills unless it says otherwise)
+
+1. (a) The laugh's top lid is a flat arc, not F1's crescent; the eyes show less iris than F1's.
+2. (a) Eyes closed (`eyes_2_closed.png`): a thin dark line where the lids meet; a sliver of eyeball still shows on his right eye. A short dark nick sits at the nose end of the bag line under his right eye in every eye still.
+3. (c) The teeth are still separate blocks with a dark gap between each, not a soft band partly under the lip. A dark crease still runs from the inner eye corner toward the nose wing in the laugh.
+4. (d) The lips do not wrap the cigar: its inner end shows as a wedge where it enters the mouth. The lips are fuller than before by a small amount only; the lower lip does not push up as F1's does. The cigar is still shorter and less tipped than F1's.
+5. Inside the mouth: the box with upright side walls and the paler wedge at one corner of AA were not touched. The lower row is now narrower than the upper and sits lower, and is not seen in the speech stills; UNKNOWN whether a real voice line needs it seen. The upper teeth are still mostly under the lip at the widest opening.
+6. Speech marks: NL and TD show the tongue filling the gap behind the upper teeth (`speech_units_viseme_nn.png`, `_DD.png`) but no distinct tip, and the two look alike; KG shows a paler raised tongue (`_kk.png`); R differs from them by rounder, narrower lips only (`_RR.png`). UNKNOWN whether a blind reviewer can now tell them apart: not reviewed.
+7. FV: the lower row inside the rolled lower lip, as measured above.
+8. Brows: a corner at the top of each arch and ragged edges; F1's are even wedges with combed strands.
+9. Masses: no distinct second chin and no ball of a chin; the dark side stripe still runs upright at each temple; the nose is still a wide wedge without F1's long hanging bulb; the ears are still lower than F1's; the crown is smooth, not lumpy.
+10. The rough head (`rough_preset_*.png`, the four presets only): a dark nick in one brow in the side-eye.
+11. UNKNOWN: how the head reads under the scene's own light; every still is plain clay under one key light.
+
+### Next steps for a fresh faces builder, toward the look sample of Phase 3
+
+1. Run the one command; open `out/work/look/ict_facekit/stills/` and the sheet recipe in `rebuild_all.sh`; read `README.md` in this folder for every option.
+2. Trust the pass-through measure before using it as a gate: render a cut through the mouth at rest (a camera from the side with the near half of the head hidden) and see whether the upper teeth the measure counts at rest are inside the gum. If the template's surface is open there, count against a closed copy (fill the open edge of `mouth_interior`) and then set a limit; add eyeballs against lids with the same ray test along each lid's normal.
+3. FV and `mouthRollLower`: limit the roll where the lip meets the lower row (a `shapeOps` entry for `mouthRollLower`, the way `mouthShrugLower` has one), or move the lower row back with the roll; re-measure until the row adds 0 points.
+4. Speech marks: in `speech_from_units.json` give `tongueTip` a higher lift and less jaw for NL than for TD, light the inside of the mouth enough for the tip to be seen, and have two blind reviewers name all 15 again (first pass: 13 of 15 each).
+5. Mouth box: replace the template's `mouth_interior` walls with a bag that follows the cheeks (the rule for a head without a mouth bag is `add_bag` in `build_head.py`), and remove the pale wedge at the corner of AA.
+6. Cigar: make `sal_cigarClench` wrap the lips round the cigar's whole section (now it parts them and closes along a tangent), then lengthen and tip the cigar (`cigar.lengthM`, `cigar.direction`).
+7. Teeth: one band per jaw with shallow notches in place of blocks (`teeth.boxy` toward 0 and a shared base), partly under the upper lip in the laugh.
+8. Lids: a crescent top lid for the laugh (`shapeOps` for `eyeSquint*` and `cheekSquint*`), a lid line when shut.
+9. Masses, in F1's order: hanging jowls and a second chin (`sculpt.ops`, keep each move under about 0.6 of its radius or the surface folds), the nose's bulb and pinched bridge, ears higher, a lumpier crown, the temple edge softened where the fringe relief runs.
+10. Brows as combed wedges (`sculpt.reliefs`).
+11. Only then the look sample: the scene's light and clay material, frame times measured on the target headset, and the three.js check on the files as shipped. Budgets stay as in `config/` (30,000 and 8,000 points, 10 MB).
+
+### Records of this pass
+
+`record.json` of the build holds the SHA-256 of `build_head.py`, `sculpt.py`, `templates.py`, `look.json`, `speech_from_units.json` and `sal.json` as built:
+
+| file | sha256 |
+| --- | --- |
+| `pipeline/blender/look/build_head.py` | `99038dc18a2cbca0a7392ad8f724dafadd8fce4b080ccf5a35a09c934e9cec7b` |
+| `pipeline/blender/look/sculpt.py` | `f13f8dfdc790dbfdd96ac36a8abd163a8071397dae906b89724f1487b6a9193c` |
+| `pipeline/blender/look/templates.py` | `c97de0a06332ea00ee886dadbcbc9c83765533a29fd924db0c6655d75e281023` |
+| `pipeline/blender/look/look.json` | `b434b1eb1f6b84003e57efbe37fe389a0e7ab0e16eea84cb174cdb8453e467cf` |
+| `pipeline/blender/look/speech_from_units.json` | `5d85fd9f808a18eb6bb23e66fdb203ffa78b2b94f85524e12e772283d68b5982` |
+| `pipeline/blender/sal/sal.json` | `0e30650832e28afdf2d5f8831aa9da29bdf34786fb55e0c1bb14452b82f534a8` |
+
+Licences: `ASSETS.md` is as round 1 left it; nothing under `references/approved/` was opened for writing or handed to a tool (copies in `out/work/look/ref/` were read).
 
 ## Round 2
 

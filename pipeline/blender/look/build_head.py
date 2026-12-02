@@ -382,7 +382,7 @@ def builder_teeth(H, spec):
         ii = np.where(H["part"] == jaw)[0]
         T = H["verts"][ii]
         xmax = np.abs(T[:, 0]).max()
-        xh = xmax * spec["archShare"]
+        xh = xmax * spec["archShare"] * (1.0 if up else spec.get("lowerShare", 1.0))   # the lower row is the narrower one
         yf = T[np.abs(T[:, 0]) < 0.004][:, 1].min()
         yb = T[np.abs(T[:, 0]) > 0.8 * xmax][:, 1].mean()
         front = T[T[:, 1] < yf + 0.005]
@@ -403,7 +403,7 @@ def builder_teeth(H, spec):
                                     for lm in [2 * math.pi * j / seg for j in range(seg)]] + [(0, 0, 1.0)]
             for q in pts:
                 b = [math.copysign(abs(v) ** spec["boxy"], v) for v in q]
-                V.append(c + tan * b[0] * w * 0.47 + nor * b[1] * spec["thickM"] / 2 + np.array([0, 0, b[2] * h / 2]))
+                V.append(c + tan * b[0] * w * spec.get("widthShare", 0.47) + nor * b[1] * spec["thickM"] / 2 + np.array([0, 0, b[2] * h / 2]))
             for j in range(seg):
                 P.append((base, base + 1 + (j + 1) % seg, base + 1 + j))
                 for r in range(rings - 1):
@@ -491,8 +491,10 @@ def builder_shapes(H):
     ty = P0[tmask > 0.5][:, 1] if (tmask > 0.5).any() else np.array([0.0, 0.01])
     front = 1 - SC.smooth(ty.min(), ty.min() + 0.6 * (ty.max() - ty.min()), P0[:, 1])
     J = np.array(REC["mouth_parts_scale"])
-    helpers = {"tongueTip": (tmask * front)[:, None] * np.array(tg["tipLiftM"]) * J,
-               "tongueBack": (tmask * (1 - front))[:, None] * np.array(tg["backLiftM"]) * J}
+    # a template whose lower row (and the tongue that rides with it) was set lower by hand lifts the tongue by as much more
+    low = np.array([0, 0, -float(LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).get("teeth_lower", [0, 0, 0])[2])])
+    helpers = {"tongueTip": (tmask * front)[:, None] * (np.array(tg["tipLiftM"]) * J + low),
+               "tongueBack": (tmask * (1 - front))[:, None] * (np.array(tg["backLiftM"]) * J + low)}
     if "tongueOut" not in sh:
         out = np.array(tg["outM"], dtype=float) * J
         W = H["verts"]                      # measured on the sculpted head: the sculpt moves teeth and tongue apart
@@ -503,6 +505,9 @@ def builder_shapes(H):
             # and up, so that it lies on the lower front teeth and not behind them
             teeth_y = min(W[tu][:, 1].min(), W[tl][:, 1].min())
             edge = W[tl & (W[:, 1] < W[tl][:, 1].min() + 0.004)][:, 2].max()
+            # a template whose lower row was set lower by hand (mouthPartsShiftM) keeps the tongue where the row was:
+            # the tongue rides on the jaw, not on the row's new edge
+            edge -= float(LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).get("teeth_lower", [0, 0, 0])[2])
             tip_y, tip_z = W[tip][:, 1].min(), np.median(W[tip][:, 2])
             at = tg.get("reachedAt", 1.0)            # the value of tongueOut at which the tip is there (TH uses less than 1)
             out[1] = -max(tip_y - (teeth_y - tg.get("pastTeethM", 0.004)), 0.0) / at
@@ -737,6 +742,59 @@ def stretch_table(H, names):
     return rows
 
 
+# ---------------------------------------------------------------- teeth and tongue through the flesh
+def through_table(H, names):
+    """kit/14, sections 3 and 9: teeth and tongue never pass through lips or cheeks, for every shape alone.
+    A point of the teeth or the tongue is counted as THROUGH when a ray from it straight to the front crosses
+    the soft surface (skin and the inside of the mouth) an odd number of times: it sits inside the flesh of a
+    lip or a cheek. Points that count so at rest are the baseline (where the template's own surface is open
+    or doubled) and are taken off, so a row says what the shape alone adds. Depth is the distance from such a
+    point to the nearest soft surface."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    hard = {n: np.where(part == n)[0] for n in ("teeth_upper", "teeth_lower", "tongue") if (part == n).any()}
+    front = Vector((0, -1, 0))
+
+    def odd(P):
+        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+        res = {}
+        for n, ii in hard.items():
+            flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
+            for a, i in enumerate(ii):
+                o, hits = Vector(tuple(float(x) for x in P[i])), 0
+                while hits < 12:
+                    hit = tree.ray_cast(o, front, 0.2)
+                    if hit[0] is None:
+                        break
+                    hits += 1
+                    o = hit[0] + front * 1e-5
+                if hits % 2:
+                    near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
+                    flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
+            res[n] = (flags, depth)
+        return res
+    rest = odd(V)
+    rows = [dict(shape="(rest)", **{n: dict(points=int(f.sum()), of=int(len(f)), deepest_mm=round(float(d.max()) * 1000, 2)) for n, (f, d) in rest.items()})]
+    for k in names:
+        d = H["shapes"][k]
+        if not np.abs(d).any():
+            continue
+        now = odd(V + d)
+        row = dict(shape=k, points=0, deepest_mm=0.0)
+        for n, (f, dep) in now.items():
+            new = f & ~rest[n][0]
+            row[n] = dict(points=int(new.sum()), of=int(len(f)), deepest_mm=round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
+            row["points"] += row[n]["points"]
+            row["deepest_mm"] = max(row["deepest_mm"], row[n]["deepest_mm"])
+            if new.any():
+                row.setdefault("at", [round(float(x), 4) for x in (V + d)[hard[n][new]][np.argmax(dep[new])]])
+        rows.append(row)
+    return rows
+
+
 # ---------------------------------------------------------------- stills
 def studio():
     sc = bpy.context.scene
@@ -833,6 +891,12 @@ def stills(H, objs, table, which, prefix=""):
             pose(H, objs, {f"{sname}:{name}": 1.0}, carried=False)
             shoot(cam, os.path.join(OUT, "stills", f"speech_{sname}_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
     lap("stills_speech")
+    worst = sorted([r for r in REC.get("through", [])[1:] if r["points"]], key=lambda r: (-r["deepest_mm"], -r["points"]))[: 4 if "through" in which else 0]
+    for n, r in enumerate(worst):
+        pose(H, objs, {r["shape"]: 1.0}, carried=False)
+        shoot(cam, os.path.join(OUT, "stills", f"through_{n + 1}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
+    REC["through_crops"] = [dict(rank=n + 1, shape=r["shape"], points=r["points"], deepest_mm=r["deepest_mm"]) for n, r in enumerate(worst)]
+    lap("stills_through")
     rank = sorted([r for r in table if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[: LOOK["stretch"]["worstCrops"] if "stretch" in which else 0]
     for o in bpy.data.objects:
         if o.name.startswith("stand_") and rank:
@@ -899,6 +963,9 @@ def main():
         row.update(shape=mix["name"], weights=mix["weights"])
         REC["stretch_mixes"].append(row)
     lap("stretch")
+    if "--through" in FLAGS:
+        REC["through"] = through_table(H, NAMES)
+        lap("through")
     objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
     lap("objects")
     WHICH = [f.split("=")[1].split(",") for f in FLAGS if f.startswith("--stills=")]
