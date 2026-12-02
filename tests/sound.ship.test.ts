@@ -166,6 +166,13 @@ describe("the manifest the game reads (the manager's mail of Dec 2, 2026, 1:15 A
       const item = m.items[row.id];
       if (item) expect(item.pieces.length).toBeGreaterThanOrEqual(row.keep);
     }
-    for (const n of m.notShipped) expect(m.items[n.row ?? n.id]).toBeUndefined();
+    // What is named as not shipped has no file: a row of several pieces has no item at all; a row of takes has no
+    // piece of the take that failed (its other take may ship); a scene has none of its rows.
+    const perf = new Set(sounds.filter((r: { kind: string }) => r.kind === "perf").map((r: { id: string }) => r.id));
+    for (const n of m.notShipped) {
+      const item = m.items[n.row ?? n.id];
+      if (perf.has(n.row)) expect(item, n.row).toBeUndefined();
+      else if (item) expect(item.pieces.some((p: { take?: number }) => p.take === n.take), `${n.row} take ${n.take}`).toBe(false);
+    }
   });
 });

@@ -1008,7 +1008,25 @@ const cmdShip = () => {
   if (!only && fs.existsSync(P.voiceCuts)) {
     const ids = fs.readdirSync(P.voiceCuts).filter((n) => n.endsWith(".wav")).map((n) => n.slice(0, -4)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
     const wanted = onlyPiece ? ids.filter((id) => JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")).piece === onlyPiece) : ids;
+    // A scene whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT; kit/addenda/004, section 5).
+    const voiceLedger = readLedger(P.ledger);
+    const sceneOf = (id) => JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")).piece;
+    const sceneOk = new Map();
     for (const id of wanted) {
+      const scene = sceneOf(id);
+      if (!sceneOk.has(scene)) {
+        const ok = unitState(voiceLedger, scene, "voice", 1, E.paidRetries).state === "bought";
+        sceneOk.set(scene, ok);
+        m.notShipped = (m.notShipped ?? []).filter((x) => x.row !== scene);
+        if (!ok) m.notShipped.push({ row: scene, take: 1, why: `the scene \`${scene}\` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins` });
+      }
+      if (!sceneOk.get(scene)) {
+        const old = m.voice.find((v) => v.id === id);
+        for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
+        for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
+        m.voice = m.voice.filter((v) => v.id !== id);
+        continue;
+      }
       const e = shipVoice(id, ctx);
       if (e) m.voice = [...m.voice.filter((v) => v.id !== id), e];
       if (e) readBackOf(e.id, e.files);

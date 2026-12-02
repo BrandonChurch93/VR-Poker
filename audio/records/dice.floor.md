@@ -83,12 +83,41 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `dice.floor.take1.wav` checked again with no call (Dec 2, 2026, 1:48:13 AM MT)
+
+- Why: kit/addenda/008, section 3.2 (the manager's call M16): a stray tick after the main sound is trimmed away with the tail and is not a second sound; the takes already bought are tried again at no cost
+- The ledger's row said the checks were not passed; they are now PASSED. No call was made and no credits were spent
+  - PASS: length: 2.480 s against the row's 2.5 s (off by 0.020 s; allowed 0.250 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -9.0 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.090 s (allowed 0.75 s), with 2 stray ticks after the main sound trimmed away with the tail (1.97 s for 0.020 s, 2.04 s for 0.020 s; the main sound ends at 0.86 s and 1.11 s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: 4 sounding parts; the longest silence between two is 1.110 s (allowed 0.75 s)
+
+## `dice.floor.take1.remake.wav` checked again with no call (Dec 2, 2026, 1:48:13 AM MT)
+
+- Why: kit/addenda/008, section 3.2 (the manager's call M16): a stray tick after the main sound is trimmed away with the tail and is not a second sound; the takes already bought are tried again at no cost
+- The ledger's row said the checks were not passed; they are now PASSED. No call was made and no credits were spent
+  - PASS: length: 2.480 s against the row's 2.5 s (off by 0.020 s; allowed 0.250 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -4.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 4 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s), with 4 stray ticks after the main sound trimmed away with the tail (1.72 s for 0.010 s, 2.00 s for 0.020 s, 2.08 s for 0.020 s, 2.16 s for 0.020 s; the main sound ends at 0.56 s and 1.16 s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: 8 sounding parts; the longest silence between two is 1.160 s (allowed 0.75 s)
+
+## `dice.floor.take2.remake.wav` checked again with no call (Dec 2, 2026, 1:48:13 AM MT)
+
+- Why: kit/addenda/008, section 3.2 (the manager's call M16): a stray tick after the main sound is trimmed away with the tail and is not a second sound; the takes already bought are tried again at no cost
+- The ledger's row said the checks were not passed; they are now PASSED. No call was made and no credits were spent
+  - PASS: length: 2.480 s against the row's 2.5 s (off by 0.020 s; allowed 0.250 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -6.0 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 4 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s), with 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s; the main sound ends at 0.76 s and 1.30 s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: 5 sounding parts; the longest silence between two is 1.300 s (allowed 0.75 s)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:35:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:48:53 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `dice.floor.1`: take 1, the whole take (2.480 s; its sound runs 0.02 to 2.18 s); not turned down or up (true peak -3.7 dB); `public/audio/opus/sfx/dice.floor.1.ogg` (46145 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.1.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `dice.floor.2`: take 2, the whole take (2.480 s; its sound runs 0.11 to 2.08 s); not turned down or up (true peak -5.6 dB); `public/audio/opus/sfx/dice.floor.2.ogg` (43409 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.2.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- LISTEN TO FIRST at Review stop 2: `dice.floor.1` cut again at no cost (kit/addenda/008, section 3.2): 4 stray ticks after the main sound trimmed away with the tail (1.72 s for 0.010 s, 2.00 s for 0.020 s, 2.08 s for 0.020 s, 2.16 s for 0.020 s); the main sound ends at 0.56 s, 1.16 s of silence follow, and the file ships as 0 to 0.59 s of the take's 2.48 s
+- `dice.floor.1`: take 1, the whole take (2.480 s; its sound runs 0.02 to 2.18 s); not turned down or up (true peak -3.7 dB); `public/audio/opus/sfx/dice.floor.1.ogg` (13146 bytes, decodes to 0.59 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.1.mp3` (15572 bytes, decodes to 0.59 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- LISTEN TO FIRST at Review stop 2: `dice.floor.2` cut again at no cost (kit/addenda/008, section 3.2): 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s); the main sound ends at 0.76 s, 1.30 s of silence follow, and the file ships as 0 to 0.79 s of the take's 2.48 s
+- `dice.floor.2`: take 2, the whole take (2.480 s; its sound runs 0.11 to 2.08 s); not turned down or up (true peak -5.6 dB); `public/audio/opus/sfx/dice.floor.2.ogg` (17629 bytes, decodes to 0.79 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.2.mp3` (20180 bytes, decodes to 0.79 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
