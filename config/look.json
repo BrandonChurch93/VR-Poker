@@ -6,12 +6,12 @@
   "shutterNote": "The share of a drawn frame's time the film shutter is open (0.5 is the usual half-open film shutter). The tier's samples are spread over it for hands, loose things, smoke and light. The men are stepped and get no blur.",
   "lightGroups": {
     "lamp": {
-      "colour": "#ffd9a0",
+      "colour": "#ffe6c2",
       "strength": 9.0,
       "angleDegrees": 72,
       "softness": 0.55,
       "shadowMapPx": 2048,
-      "baked": 3.4,
+      "baked": 2.8,
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
@@ -25,7 +25,10 @@
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,
-      "shadeInside": "#fff0c8"
+      "shadeInside": "#fff0c8",
+      "bulb": "#ffe9b0",
+      "bulbWhenOff": 0.12,
+      "shadeInsideWhenOff": 0.06
     },
     "neon": {
       "colour": "#ff3d8c",
@@ -33,7 +36,8 @@
       "baked": 3.0,
       "candelaPerBaked": 3.98,
       "reachM": 6,
-      "tube": "#ff58b4"
+      "tube": "#ff58b4",
+      "tubeWhenOff": 0.1
     },
     "fill": {
       "sky": "#6a5a4a",
@@ -135,8 +139,8 @@
       ],
       "metalness": 0,
       "tileM": 0.08,
-      "depthM": 0.0004,
-      "cavity": 0.22,
+      "depthM": 0.0009,
+      "cavity": 0.34,
       "stainTileM": 0.37,
       "stain": 0.08,
       "sheen": 0.25,
@@ -190,24 +194,24 @@
             "turn": 0.05,
             "spread": 0.5,
             "amount": -0.3,
-            "tone": 0.12
+            "tone": 0.0
           }
         ]
       }
     },
     "eye": {
       "white": "#e6dfd2",
-      "iris": "#5b3a21",
+      "iris": "#4a3a30",
       "irisEdge": "#24150c",
       "pupil": "#070504",
-      "irisRadians": 0.52,
-      "pupilRadians": 0.2,
+      "irisRadians": 0.38,
+      "pupilRadians": 0.15,
       "roughness": 0.05,
       "clearcoat": 1.0
     },
     "plaster": {
-      "colourA": "#cdc3b6",
-      "colourB": "#978a80",
+      "colourA": "#c6b08d",
+      "colourB": "#987f62",
       "roughness": [
         0.9,
         0.95
@@ -220,7 +224,7 @@
       "stain": 0.25,
       "bandY": 0.98,
       "bandSoft": 0.02,
-      "bandColour": "#a8a591",
+      "bandColour": "#7f7e68",
       "layer": {
         "seed": 4401,
         "steps": [
@@ -481,14 +485,14 @@
           {
             "kind": "weave",
             "pattern": "twill",
-            "threadsU": 150,
-            "threadsV": 150,
+            "threadsU": 60,
+            "threadsV": 60,
             "amount": 0.6
           },
           {
             "kind": "stripes",
-            "lines": 4,
-            "lineWidth": 0.07,
+            "lines": 3,
+            "lineWidth": 0.045,
             "amount": 0.25,
             "tone": 1
           },
@@ -520,7 +524,7 @@
         "steps": [
           {
             "kind": "dots",
-            "cells": 70,
+            "cells": 36,
             "share": 0.95,
             "radius": [
               0.5,
@@ -652,10 +656,10 @@
           {
             "kind": "weave",
             "pattern": "twill",
-            "threadsU": 100,
-            "threadsV": 100,
+            "threadsU": 56,
+            "threadsV": 56,
             "amount": 0.7,
-            "tone": 0.55
+            "tone": 0.35
           },
           {
             "kind": "noise",

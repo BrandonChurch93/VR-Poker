@@ -41,16 +41,16 @@ one a cell at most, with a slow mask so they come in patches; `strokes` long thi
 
 | Material | Seed | One repeat (m) | Depth (m) | Steps, in order | Why |
 | --- | --- | --- | --- | --- | --- |
-| `clay` | 1987 | 0.08 | 0.0004 | `noise` (cellsU 5, cellsV 5, octaves 3, amount 0.35); `dots` (cells 140, share 0.8, radius [0.3, 0.7], amount -0.1, tone 0.12, maskCells 4, maskLow 0.3, maskHigh 0.65); `dots` (cells 5, share 0.3, radius [0.1, 0.26], amount -0.45, tone 0.12); `strokes` (count 7, length [0.1, 0.35], width [0.006, 0.014], turn 0.05, spread 0.5, amount -0.3, tone 0.12) | The men's and hands' clay: matte, a slow unevenness (pressed by hand), fine stipple that comes and goes in patches, a few small dents, a few long shallow tool marks. Read from copies of F1 and P1. |
+| `clay` | 1987 | 0.08 | 0.0009 | `noise` (cellsU 5, cellsV 5, octaves 3, amount 0.35); `dots` (cells 140, share 0.8, radius [0.3, 0.7], amount -0.1, tone 0.12, maskCells 4, maskLow 0.3, maskHigh 0.65); `dots` (cells 5, share 0.3, radius [0.1, 0.26], amount -0.45, tone 0.12); `strokes` (count 7, length [0.1, 0.35], width [0.006, 0.014], turn 0.05, spread 0.5, amount -0.3, tone 0.0) | The men's and hands' clay: matte, a slow unevenness (pressed by hand), fine stipple that comes and goes in patches, a few small dents, a few long shallow tool marks. Read from copies of F1 and P1. |
 | `plaster` | 4401 | 1.7 | 0.004 | `noise` (cellsU 6, cellsV 6, octaves 5, amount 0.18); `peel` (cellsU 9, cellsV 9, octaves 4, level 0.73, amount -0.6, tone 1); `dots` (cells 90, share 0.5, radius [0.3, 0.7], amount -0.06); `strokes` (count 10, length [0.1, 0.35], width [0.0015, 0.003], turn 0.25, spread 0.3, amount -0.5, tone 0.5) | The walls: slow unevenness, patches where the top coat is gone and the plaster under it shows (second colour), fine pitting, a few cracks. A painted band below a line (bandY). Read from copies of V1 to V3. |
 | `wood` | 5120 | 0.62 | 0.003 | `planks` (lines 4, lineWidth 0.06, amount -0.8, tone 1); `noise` (cellsU 1, cellsV 90, octaves 2, amount 0.2, tone 0.3); `strokes` (count 40, length [0.03, 0.2], width [0.002, 0.004], turn 0, spread 0.06, amount -0.4, tone 0.4); `dots` (cells 9, share 0.3, radius [0.08, 0.2], amount -0.4, tone 0.5) | Bar, shelf, crates, door: boards with a dark gap, grain along the board, scratches along the grain, a few knocks. Read from copies of V1 to V3. |
 | `steel` | 6203 | 0.5 | 0.0012 | `noise` (cellsU 1, cellsV 160, octaves 2, amount 0.12, tone 0.25); `dots` (cells 6, share 0.5, radius [0.15, 0.45], amount -0.7, tone 0.15); `strokes` (count 30, length [0.02, 0.15], width [0.0015, 0.003], turn 0.1, spread 1, amount -0.3, tone 0.5); `noise` (cellsU 7, cellsV 7, octaves 3, amount 0, tone 0.3, maskCells 3, maskLow 0.45, maskHigh 0.7) | The kegs: brushed lines round the keg, a few wide dents, scratches, patches of dull stain. Read from the copy of V1. |
 | `floor` | 7307 | 1.1 | 0.003 | `noise` (cellsU 80, cellsV 1, octaves 2, amount 0.5, tone 0.3); `noise` (cellsU 9, cellsV 9, octaves 4, amount 0.2, tone 0.4, maskCells 3, maskLow 0.4, maskHigh 0.7); `strokes` (count 50, length [0.02, 0.12], width [0.001, 0.003], turn 0.25, spread 0.2, amount -0.5, tone 0.3); `dots` (cells 12, share 0.3, radius [0.05, 0.15], amount -0.4, tone 0.4) | The floor boards (the gaps are in the shapes and the bake, so the layer has none): grain along the boards, worn patches, scuffs, knocks. Read from copies of V2 and V3. |
-| `wool` | 8101 | 0.1 | 0.0003 | `weave` (pattern "twill", threadsU 150, threadsV 150, amount 0.6); `stripes` (lines 4, lineWidth 0.07, amount 0.25, tone 1); `noise` (cellsU 40, cellsV 40, octaves 2, amount 0.2) | Pinstripe wool: a twill weave, thin pale stripes, a little fuzz. Read from the copy of P1 (Sal's suit). |
-| `leather` | 8202 | 0.12 | 0.0006 | `dots` (cells 70, share 0.95, radius [0.5, 0.8], amount 0.25); `strokes` (count 26, length [0.15, 0.5], width [0.004, 0.01], turn 0.1, spread 0.6, amount -0.7, tone 0.6); `noise` (cellsU 5, cellsV 5, octaves 3, amount 0.25, tone 0.25, maskCells 3, maskLow 0.5, maskHigh 0.75) | Leather: fine pebbled grain, long soft creases, worn patches that are lighter and rougher. Read from the copy of P1 (Vince's jacket). |
+| `wool` | 8101 | 0.1 | 0.0003 | `weave` (pattern "twill", threadsU 60, threadsV 60, amount 0.6); `stripes` (lines 3, lineWidth 0.045, amount 0.25, tone 1); `noise` (cellsU 40, cellsV 40, octaves 2, amount 0.2) | Pinstripe wool: a twill weave, thin pale stripes, a little fuzz. Read from the copy of P1 (Sal's suit). |
+| `leather` | 8202 | 0.12 | 0.0006 | `dots` (cells 36, share 0.95, radius [0.5, 0.8], amount 0.25); `strokes` (count 26, length [0.15, 0.5], width [0.004, 0.01], turn 0.1, spread 0.6, amount -0.7, tone 0.6); `noise` (cellsU 5, cellsV 5, octaves 3, amount 0.25, tone 0.25, maskCells 3, maskLow 0.5, maskHigh 0.75) | Leather: fine pebbled grain, long soft creases, worn patches that are lighter and rougher. Read from the copy of P1 (Vince's jacket). |
 | `satin` | 8303 | 0.06 | 8e-05 | `weave` (pattern "satin", threadsU 220, threadsV 220, amount 0.5, tone 0.5); `noise` (cellsU 3, cellsV 3, octaves 3, amount 0.5) | Satin: a very fine satin weave under slow soft folds; the sheen is the material's (low roughness, sheen). Read from the copy of P1 (Donnie's jacket). |
 | `knit` | 8404 | 0.08 | 0.0011 | `weave` (pattern "rib", threadsU 22, threadsV 44, amount 0.8, tone 0.6); `noise` (cellsU 90, cellsV 90, octaves 2, amount 0.12) | Ribbed knit: wide ribs with stitches along them. Read from the copy of P1 (the turtleneck). |
-| `denim` | 8505 | 0.08 | 0.00035 | `weave` (pattern "twill", threadsU 100, threadsV 100, amount 0.7, tone 0.55); `noise` (cellsU 50, cellsV 50, octaves 2, amount 0.15, tone 0.1) | Denim: a twill weave with pale threads showing. Read from the copy of P1. |
+| `denim` | 8505 | 0.08 | 0.00035 | `weave` (pattern "twill", threadsU 56, threadsV 56, amount 0.7, tone 0.35); `noise` (cellsU 50, cellsV 50, octaves 2, amount 0.15, tone 0.1) | Denim: a twill weave with pale threads showing. Read from the copy of P1. |
 | `backdrop` | 9001 | 0.5 | 0.0002 | `noise` (cellsU 40, cellsV 40, octaves 2, amount 0.3) | The bench's grey card: nearly flat. |
 | `plain` | 9002 | 0.4 | 0.0005 | `noise` (cellsU 30, cellsV 30, octaves 3, amount 0.3, tone 0.2) | What a room shape wears that has no material of its own yet: nearly flat. |
 | `smoke` | 9107 | - | - | `noise` (cellsU 4, cellsV 4, octaves 5, amount 1.0) | Not a surface: the smoke's slow shapes; only the height is read. |
@@ -71,7 +71,7 @@ The cost is the lit material on every still shape (three layer reads and one sta
 The tiers name the samples (1, 4, 16) and the asset set (rough shapes and 512 px layers; 1024 px layers above). The lamp's
 one shadow map (2048 px) and the live lights (one spot, one point, one sky light) are the same in all tiers.
 Triangles and draw calls for each sample are unchanged by the look: rough 51,878 triangles and 616 draws; film 386,508 and 616
-(MEASURED at c6512b9; the smoke is now 2 draws where the stand-in was 14 sheets: not measured again).
+(MEASURED at c6512b9). With the smoke of this folder in the room (2 draws) and the shade's inside (1 draw): film 390,462 triangles and 614 draws (MEASURED, round 3).
 Against `budgets.rough` (200,000 triangles, 100 draw calls, 256 MB of textures; STATED starting numbers): the triangles are
 under; the draws are over as they were before the look (the room's and the stand-ins' shapes, not the materials).
 
@@ -97,16 +97,16 @@ The approved pictures are only ever read as copies under `out/work/`.
 
 ## Looks tried, by count
 
-Round 1 and 2 (Dec 2, 2026): room light and materials 7 looks (r1, three quick previews, r2, two previews after r2);
-clay 6 looks (three previews, two film sets, one eye preview). Cloths: 0. Smoke: 2 previews. The limit is 12 a part a round.
+Rounds 1 to 3 (Dec 2, 2026), all counted as one round against the limit of 12 a part: room light and materials 10 looks
+(r1, r2, r3 at full size and seven previews); clay and eye 10 looks; cloths 4 looks; smoke 3 looks.
 
 Patch distance, MEASURED (15 fixed patches, mean / largest), film tier, 2720x1530, frame 33, hand.before-draw, seed 1987:
 
-| View | c9c370d | round 1 | round 2 |
-| --- | --- | --- | --- |
-| V1 | 21.195 / 40.343 | 20.886 / 40.331 | 19.273 / 40.381 |
-| V2 | 18.139 / 36.249 | 30.685 / 54.585 | 17.998 / 36.249 |
-| V3 | 26.911 / 47.528 | 19.108 / 35.696 | 24.047 / 44.375 |
+| View | c9c370d | round 1 | round 2 | round 3 |
+| --- | --- | --- | --- | --- |
+| V1 | 21.195 / 40.343 | 20.886 / 40.331 | 19.273 / 40.381 | 18.746 / 39.489 |
+| V2 | 18.139 / 36.249 | 30.685 / 54.585 | 17.998 / 36.249 | 20.953 / 36.249 |
+| V3 | 26.911 / 47.528 | 19.108 / 35.696 | 24.047 / 44.375 | 18.957 / 35.696 |
 
 Most of V1's patches lie on the men's stand-ins, which this folder does not draw.
 
@@ -118,5 +118,6 @@ Most of V1's patches lie on the men's stand-ins, which this folder does not draw
 - The headset path applies no gain, lift or saturation; `gradeNumbers()` is the one place to ask (kit/REQUESTS.md row 5).
 - Sal's head file has its eyeballs inside out (MEASURED: every triangle and normal faces the middle); the bench draws their backs turned until the file is put right.
 - The bulb hangs below the shade's rim in the room's shapes; V1 hides it.
-- Two numbers of the glows' dimming (0.12 + 0.88, 0.06 + 0.94, 0.1 + 0.9 times the level) are still in `src/scenes/room/shapes.ts`, not in `config/look.json`.
+- The lamp's lit ceiling: the bake lights the ceiling above the shade more than V1 shows (crop `ceiling`, linear Y: V1 0.080, round 3 0.162). The bake is the pipeline's.
+- The eye's highlight from the lamp is not seen from the front at the bench: the lamp is overhead and the lid covers where it falls.
 - The grade and the live lamp were not checked against a grey card.

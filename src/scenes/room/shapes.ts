@@ -310,8 +310,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   if (bench) showBench(bench);
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
-  const bulbGlow = glow(0xffe9b0);
-  const tubeGlow = glow(neon.colour);
+  const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
+  const tubeGlow = glow(new THREE.Color(look.lightGroups.neon.tube).getHex());
 
   const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
     const g = new THREE.Group();
@@ -454,9 +454,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
-    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : 0.12 + 0.88 * lampLevel);
-    insideGlow.material.color.copy(flagged ? flagColour : insideGlow.base).multiplyScalar(flagged ? 1 : 0.06 + 0.94 * lampLevel);
-    tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : 0.1 + 0.9 * neonLevel);
+    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, 1, lampLevel));
+    insideGlow.material.color.copy(flagged ? flagColour : insideGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.shadeInsideWhenOff, 1, lampLevel));
+    tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz);
   };
 
