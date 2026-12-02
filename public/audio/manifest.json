@@ -193,6 +193,19 @@
     }
    ]
   },
+  "cards.overhand": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cards.overhand",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -4.7,
+     "id": "cards.overhand",
+     "take": 1
+    }
+   ]
+  },
   "money.drop": {
    "kind": "sound",
    "pieces": [
@@ -1610,6 +1623,57 @@
         "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
         "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.9 dB against -11.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.overhand",
+    "row": "cards.overhand",
+    "kind": "one",
+    "group": "cards",
+    "take": 1,
+    "source": "audio/sfx/source/cards.overhand.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.21,
+     "end": 2.4
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.overhand.ogg",
+      "bytes": 52144,
+      "sha256": "b73adaca32a78ce2",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.overhand.mp3",
+      "bytes": 73172,
+      "sha256": "db6e2b64f4687cd5",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
