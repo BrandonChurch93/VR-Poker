@@ -3,8 +3,9 @@
 
 HOW TO RUN (from the repo root; nothing here needs root, a GPU or a paid call)
 
-  1. A Python that onnxruntime has wheels for (3.14 had none on Dec 1, 2026 on this machine's
-     index; 3.12 works):
+  1. A virtual environment under .tools/ (git-ignored) with two packages. The record in
+     records/model_speed.json was made on Python 3.12.15; the machine's own Python 3.14.8 also
+     has wheels for both and gave the same output and the same speed on the short clip (MEASURED):
        uv venv --python 3.12 .tools/venv-faces
        uv pip install --python .tools/venv-faces/bin/python onnxruntime==1.32.0 numpy==2.5.5
 
@@ -23,8 +24,9 @@ HOW TO RUN (from the repo root; nothing here needs root, a GPU or a paid call)
        ffmpeg -ss 20   -t 30 -i gettysburg_address_lincoln.mp3 -ac 1 -ar 16000 -c:a pcm_s16le long_30s_16k.wav
        ffmpeg -ss 36.1 -t 3  -i gettysburg_address_lincoln.mp3 -ac 1 -ar 16000 -c:a pcm_s16le short_3s_16k.wav
 
-  4. Measure (writes pipeline/faces/records/model_speed.json):
-       .tools/venv-faces/bin/python pipeline/faces/measure_model.py
+  4. Measure (writes pipeline/faces/records/model_speed.json; about one minute):
+       .tools/venv-faces/bin/python pipeline/faces/measure_model.py --drop-caches
+     (--drop-caches is how the committed record was made; leave it off where sudo is not allowed)
 
      Options: --model PATH --long WAV --short WAV --warm N (default 5) --threads N (0 = runtime default)
               --drop-caches   also time a run with the operating system's file cache emptied first
