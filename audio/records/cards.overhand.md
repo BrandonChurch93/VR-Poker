@@ -23,10 +23,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `cards.overhand.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Shuffling cards" (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Shuffling cards." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Shuffling a deck of cards." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: an overhand shuffle: soft papery slaps of small packets of cards. It must not be: a riffle, a fan flourish.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:14:01 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:44:09 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `cards.overhand`: take 1, the whole take (3.000 s; its sound runs 0.21 to 2.4 s); not turned down or up (true peak -4.5 dB); `public/audio/opus/sfx/cards.overhand.ogg` (52144 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.overhand.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `cards.overhand`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/cards.overhand.piece1.wav` (576044 bytes, sha256 fdb0274d8c256e41); both sets are encoded from it with no filter added

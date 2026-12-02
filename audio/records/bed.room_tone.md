@@ -24,10 +24,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `bed.room_tone.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Airplane cabin humming." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "An engine running." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A continuous engine hum." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: the quiet of a closed back room late at night: faint air, a low building hum, a refrigerator compressor somewhere beyond the wall. It must not be: hiss, wind, drones that sound musical, any event you could point at.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 2 and 3 name another thing and miss what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:13:44 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:43:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.room_tone`: take 1, a loop of 30.000 s; not turned down or up (true peak -26 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00090; the largest step between neighbours within 0.05 s of the join is 0.00316 (allowed 1 times that); PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.31 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/bed.room_tone.ogg` (443839 bytes, decodes to 31 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 30.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)

@@ -23,10 +23,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `street.horn_far.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Car horn honking" (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A car horn honking." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A car horn honking." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: one far-off car horn, two blocks away, muffled. It must not be: a close horn, a comic honk.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:13:55 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:44:05 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `street.horn_far`: take 1, the whole take (3.000 s; its sound runs 0.09 to 2.94 s); not turned down or up (true peak -20.7 dB); `public/audio/opus/sfx/street.horn_far.ogg` (45387 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/street.horn_far.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `street.horn_far`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/street.horn_far.piece1.wav` (576044 bytes, sha256 6630f10cd3cf40eb); both sets are encoded from it with no filter added
