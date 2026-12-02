@@ -1,12 +1,308 @@
 # Sal's body: hand-over
 
-Brought up to date by sal_body_four (the fourth builder of Sal's body), Dec 2, 2026, 12:07 PM MT, on the file
-sal_body_three wrote at 9:37 AM MT. Branch `agent/blender-sal`, pushed at the commit that holds this file (the one
-before it: ed027e27; the third builder's last: 750a09e5). Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN,
-SEEN (on a picture, with no judgement). Nothing here says a body or a pose is good or finished. The numbers are in
-`RESULTS.md` (written by `results.py` from the records of the last build); this file says what is next. Section 0 is
-today's. Sections 1 to 8 are the third builder's, kept where they still hold; where today changed a thing, the line
-says so in capitals (TODAY).
+Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:52 PM MT, on the file
+sal_body_four wrote at 12:07 PM MT (and sal_body_three before it, 9:37 AM MT). Labels: MEASURED (I ran it and read the
+number), STATED (a file or a person says so), UNKNOWN, SEEN (on a picture, with no judgement). Nothing here says a
+body or a pose is good or finished. The numbers are in `RESULTS.md` (written by `results.py` from the records of the
+last build); this file says what is next. SECTION A IS TODAY'S AND COMES FIRST. Section 0 is the fourth builder's and
+sections 1 to 8 the third builder's, kept where they still hold; where section A says a thing changed, section A
+holds. In sections 0 to 8 "today" is their writer's hour, and every count of "126" or "129" performances is 133 now.
+
+## A. Today, by sal_body_five (12:27 PM MT on). Read this before every other section
+
+The fifth builder. Commits of mine on this branch, oldest first: 74dd2792 (the 8 colours as linear light), 50008704
+(the keys `cigar` and `shows`), 5b6e49a9 (idle 4, 5, 6), 37beef3b (the test, a reader of the built files), 1cb16b91
+(the skin's one number; laid stand-in cards in the strips), f000adfe (the face's share; the cigar on a still step;
+strips), 144722e6 (the reviewers' rows; the ante; match the keys), de980a1b and ccff29e4 (test and record of build 2),
+4739e234 (hands to the head), and the commit that holds this file. Where a line of sections 0 to 8 gives a number of
+an older build, today's number is here and in `RESULTS.md`. Nothing here says a move or a picture is good or finished.
+
+### A.1 What is pushed, and the last full build (all MEASURED)
+
+- Branch `agent/blender-sal`, pushed at the commit that holds this file; the one before it is b90f161a (a merge of
+  `origin/main` at 090b0b93). Everything in the folder is pushed.
+- BUILD 3, the last: `bash pipeline/blender/sal/make_body.sh`, 1:24:43 to 1:34:09 PM MT, 9 min 26 s with a strips
+  run of 4 rows beside it. 133 performances (129 at my start: idle 4, 5, 6 were added before build 1; then ante 1 to
+  3 and match-the-keys 1). EVERY COUNT 0 (the Counts line of `RESULTS.md` section 5); `touchTried` 6 of 6 true;
+  `handInHeadTried` 2 of 2 true; 0 hand points inside his head in any row. The film built twice from the same text
+  is the same file.
+- sha256, film: `3f1e34870deaec56bb8b2387a4219c5268877417d14a832ec704ae2b0ada3e06`; rough:
+  `a82151c051ef7d5d905479af3173ddf385f316fd82f8a164c9d0882cf6f9812b`. The scene's owner has the film's and the
+  changed rows in one message (1:35 PM MT). It had read build 2 (film `b4464cf4...1a25`, rough `9b18cf7f...cc30`) on
+  its own machine: the same two sha256 as mine, `npx vitest run tests/scene.sal` 40 passed (STATED by it, 1:36 PM
+  by its clock). It did not take build 3: its next owner does (`make_body.sh quick`, `npm run sal:played`,
+  `npm run sal:places`, `npx vitest run tests/scene.sal`: STATED by it).
+- 123 different moves among the 133 (`moveSha`). Against build 1 of today (129 rows, 12:49 PM): 108 `moveSha` the
+  same, 21 changed on purpose, 4 new. No deal row changed (steps, `round`, `cardLeaves`, `handsMeetThePile`). No
+  target moved. `sal.json` not written. The material names are as they were.
+- Longest performance: shuffle 2, 74 steps, 4.933 s. Upper sleeve in the trunk, deeper than at rest (B143, it
+  stays): most 0.0744 m (act G5.04), 0.0740 m at deal 2 and deal-the-draw 2.
+- `npx tsc --noEmit` clean; `npx vitest run tests/blender.sal.test.ts` 9 of 9 on the built file; the whole
+  `npx vitest run`: see A.7.
+- The three builds of today: build 1 at 0488fe0a (film `c5493140...7807c`, 129 rows), build 2 at ccff29e4 (film
+  `b4464cf4...1a25`, 133 rows), build 3 at b90f161a (above).
+
+### A.2 What is NOT pushed, not built, or not on any machine but mine
+
+- Nothing of the folder is unpushed. One mend was tried and is not in the folder: A.4 point 8. The built files (`out/work/sal/`), the strips (`out/work/hb1`, `hb2`, `hb2w`,
+  `hb3`) and the trial copies (`out/t/`, untracked, never added) lived on my machine only. The strips went to the lead
+  by message. A fresh owner builds again with `bash pipeline/blender/sal/make_body.sh`.
+- `parts/PARTS.json` has no row `sal.action.ante` (3 performances) or `sal.action.match-the-keys` (1). Not mine to
+  write. The lead took it as a request (1:13 PM MT) and places it with its owner.
+- Vince's and Donnie's eight rows of the table in section 0.3 stay unbuilt (the lead, 12:47 PM MT).
+
+### A.3 What was done today, in the lead's order
+
+1. THE COLOURS (B209, the fault of section 0.0): the 8 colours are written as linear light (`to_linear`). The skin has
+   ONE number (the lead, B236): `sal_clay_skin` is read from `config/look.json`, `materials.clay.colourA`; `body.json`
+   keeps none. `tests/blender.sal.test.ts` holds all 8 on the built file to 0.002. The skin's change moved no move:
+   114 of the 129 older `moveSha` were the same after it, and the other 15 were changed on purpose in the same build.
+2. THE KEY `cigar` (idle 2 and sips 1 to 3) and THE KEY `shows` (every performance), both written by the code from the
+   beats and the rows, none typed by hand. `cigar.close` and `cigar.back` are the SECOND step of the held pose at his
+   mouth (the scene's owner's test: the cigar's tip moves under 2 mm from the step before the take to the take). In
+   all four rows close and back are one pose; read on the built file to 0.1 mm, `sal_hold_R` and `sal_head_mount`
+   stand at one place at both. Steps: idle 2 close 6, away 12, back 50, leaves 57; sip 1: 10, 16, 43, 49; sip 2: 10,
+   14, 55, 61; sip 3: 10, 14, 26, 31. THE TAKE OF IDLE 2 (the last row of the table in 0.0) is mended with it.
+3. HIS OWN BUSINESS: idle 4 and 5 are two more puffs with the cigar in his mouth, idle 6 squares the deck (B228).
+   `shows` counts: puff 3, square the deck 1, sip 3, lean back 3; `[]` for idle 2, idle 3 and the tell. The scene picks
+   by the word in file order (the scene's owner, 12:53 PM MT): keep `shows` in every row and keep those counts.
+4. THE ANTE AND THE KEYS (the lead, 12:47 PM MT). `src/scenes/sal/respond.ts`: `ante_paid` asks "ante" (3 kinds),
+   `keys_matched` asks "match the keys" (1). `call-the-ante` is the dealer's call (`ante_called`) and is NOT what the
+   game asks at `ante_paid`. New rows, right after the three `call-the-ante` rows: `sal.action.ante.1` to `.3` (shows
+   "ante") and `sal.action.match-the-keys.1` (shows "match the keys").
+5. THE REVIEWERS (four of them, strips 38 to 122; the lead's notes of 12:40, 12:46 and 12:50 PM MT). Mended, each with
+   every count 0 after: N1 laugh 2 (the laugh is in the chest and shoulders, poses `laugh_dbl_a/b`); N2 shuffle 2 (one
+   hand works on the other); N3 call-the-ante 1 (no longer the move of push-a-bet); A1 the three sips and A6 idle 2
+   (the right hand takes the cigar from under it, palm up, at the corner of his mouth; the three sips differ); A4
+   use.hairspray.fire and use.extinguisher.blast (held 14 steps, back in 7); A5 look-at-the-player 2 (no palm up);
+   finding 1 hands.cash (reaches for the money and draws it in; no longer the pose of grab.money); finding 2
+   hands.fist with act H1.04 (`ans_fist_dodge`) and hands.head (ends 9 degrees to the side); finding 5 temper.sal.2
+   (a raised finger, then a finger pointed down); A3 and A10 the hands to his head (the table below).
+6. THE FACE'S SHARE (A1, A6), new in every record: `handCoversFaceShare`, `handCoversFaceAtHeld`,
+   `handOverMouthLineM`, `handOverMouthLineAtHeld`; the table is in `RESULTS.md` section 5. Right hand at the cigar:
+   0.389 to 0.413 of the face's box before, 0.151 (sips) and 0.196 (idle 2) now, 46 and 52 mm over the mouth's line.
+   The left hand with the glass: 0.253 (glass up), 0.316 to 0.335 (tilted). The test holds the right hand under 0.25
+   and under 0.06 m at the cigar's pose. In transit the sips reach 0.324 to 0.343 and idle 2 0.319; act G5.04
+   ("wiping his eyes") is the most, 0.513.
+7. THE HANDS THAT SHOULD TOUCH HIS HEAD (A3, A10). Nearest point of a hand to the mesh `head`, `read_built.py`:
+
+   | Row | Before | Now |
+   | --- | --- | --- |
+   | `sal.act.H1.15` and `hands.hair` (strips 101 and 58; 101 was passed) | 70 mm | 70 mm, LEFT AS IT IS (the lead, 1:13 PM MT: a passed row is not reopened on a number alone). It stands here beside the others for the next reviewer |
+   | `use.ball.head` | 79 mm | 14.0 mm |
+   | `use.clippers.sides` and act G5.07 | 65 mm | 12.8 mm |
+   | `use.tonic.grow` and act G5.13 | 62 mm | 13.2 mm left, 14.1 mm right |
+   | `use.clippers.newhair` | 55 mm | 9.6 mm left, 9.5 mm right |
+   | act G5.04 | 37 mm | not changed |
+
+   0 points of a hand in the head and 0 of one hand in the other, at every step. A hand flat on top of his head
+   (`use.ball.head`) was tried and dropped: elbow 168.5 degrees, the jacket 13 mm in the head.
+8. MEASURED AND SAID, nothing changed: finding 6, temper.sal.3 step 5: right elbow 138.5 degrees (84.8 at rest),
+   shoulder to wrist 0.449 of 0.480 m. A6, idle 2 at the ashtray (steps 26, 30, 36): elbow 122.8, 121.6, 121.6 degrees.
+   Finding 8, the fingertips at rest: the right hand's lowest point 3.6 mm over the table, the left 26.0 mm, 0 points
+   inside. push-a-bet 2 step 12: right elbow 65 degrees; push-a-bet 1 step 17: 121.1.
+9. THE DARK BANDS BESIDE THE NECK (0.4 point 2; the lead's 1:13 PM point 6), by the file, rays from the player's eye
+   into a box beside the neck (|x| 0.04 to 0.20, z 1.06 to 1.18): of 1,561 rays that meet `sal_jacket`, 0 meet a back
+   face first and no edge between joined faces folds more than 60 degrees; 472 meet first the INSIDE of the jacket's
+   shell behind his neck, and 604 the inner skin of the collar piece. The eye (1.2 m) stands over the collar's rim
+   (1.105 to 1.154) and looks down through the open ring between the shirt's collar (half width 0.088) and the
+   jacket's collar (0.114 to 0.146). So it is an opening with the jacket's inside seen through it; not faces turned
+   the wrong way, not a fold. An earlier grid of 61 by 41 rays at the neck found no gap to the room: 20 rays meet the
+   clay neck of `sal_body` between head and collar. NOT MENDED. The jacket is two skins 4 mm apart in 455 pieces not
+   joined to each other; the collar piece's lower edge runs over the shoulder and the chest and is closed by 39
+   strips of 2 faces. The look's builder SEES a dark curved line there with the men's shadow on and off: the edge is
+   the likely cause (STATED), UNKNOWN until a picture is laid over it.
+10. HEAD OVER SHOULDERS (the lead's 1:13 PM point 4; nothing changed, the lead rules). Collar's top to the head's
+    mount 0.158 m (`shirt.collarBelowEyesM`); the head file's neck ends 0.1694 m under the mount, so the collar's top
+    stands 0.0114 m over the head's cut and no neck can show. Jacket's widest row at the shoulders 0.524 m
+    (`trunk.profile`, half width 0.262 at 1.13 m); joints 0.424 m apart; sleeve tops to 0.600 m. The shares against
+    P1 (`RESULTS.md` section 2, P1 first): shoulder width over standing height 0.3837 and 0.4024; head width over
+    standing height 0.1965 and 0.1471; head width over shoulder width 0.5122 and 0.3654. The head is the head
+    builder's file; the body's share is 0.0187 over P1.
+11. FINDING 2 IN MILLIMETRES (hands.fist, grab.cigar, grab.cards, hands.head, each at its last held pose before the
+    way home: steps 4, 4, 9, 11), `read_built.py` on a file built from the pushed `actions.json`. Between the places
+    of `sal_head_mount`: fist and cigar 71.3 mm; fist and cards 93.4; fist and head 155.2; cigar and cards 37.8;
+    cigar and head 86.9; cards and head 92.8. The hands: grab.cigar and hands.head hold both hands at the same
+    places (0.0 mm), so only the trunk tells them apart (86.9 mm at the head, to his right and 6.5 mm lower);
+    grab.cigar and grab.cards: left hold 53.9 mm apart, right 62.9; hands.fist has the right hold 200 mm from the
+    other three (off the table, open). Their four `moveSha` differ (4bec6d970ba3, 9607b366f39e, 731267dc5ce3 and
+    the head's). The nearest pair is grab.cigar and grab.cards: NOT CHANGED.
+12. SIP 1 WITH A LINE SPOKEN IN IT (the scene's owner's sheet 7): at steps 18 to 33 the right hand covers 0.000 of the
+    mouth's own box (`read_built.py --mouth`; the box is round the lips, 0.0919 by 0.0398 m); the left hand with the
+    glass 0.581 to 0.81 at steps 18 to 29 and 0 at 30 to 33.
+
+### A.4 OPEN, in the lead's order (12:50 PM MT: "N, then your colours and keys and puffs, then A, the ante and the keys, B, C, D")
+
+1. A2, ROWS THAT SHOW ONE MOVE to the reviewers though their step lists differ. Not worked on: use.clippers.newhair
+   / use.tonic.grow / strip 49; use.ball.head / use.clippers.sides (their hands now stand at different places: 14 mm
+   on the crown's side and 12.8 mm at the side; no reviewer has seen them); the call, raise and pushed-bet rows
+   (strips 83 to 88 and 102); fold (strips 90, 91; the first held picture of 89 to 91 is step 0).
+2. A7, shuffle 1: the right wrist bent near a right angle at steps 15 to 46; the left cuff a wide ring. Not measured.
+3. A8: laugh 1 and act D2.10 share pictures and the hands and shoulders do not shake in laugh 1; act C6.02 is the
+   first and last picture of call-the-ante 2 (both end on `toward_player_palm`). Not worked on.
+4. A9: push-a-bet 1, the hand held in the air and the thumb at step 17 (elbow 121.1 degrees there). call-the-ante 2
+   and 3 put nothing in: by the game they are the dealer's call, and the paying rows are the new `ante` rows.
+5. B, measured and said only where A.3 says so. NOT MEASURED: the right forearm and cuff along the table (strips 86,
+   87, 102); the pale band under the right sleeve by the cuff; the left fingertips against the right thumb (90, 91);
+   the left hand behind the head's top (101); the chin over the collar and the tie's knot (38 step 5; 104, 109, 118,
+   121); the card hand against the chest (41, 42, 43, 51); the right thumb on the card hand's fingers (47 step 4);
+   the pale strip beside the tie (43, 44, 54); the trunk's front to the table's near edge at rest and at the deepest
+   lean; fingertips and palm at strip 110; the hand across the cards and the fingers at strip 116.
+6. C, said by the record, NOTHING BUILT, the lead rules: act D1.58 ("mouth full of peanuts": the row turns his chest
+   and opens his right hand; the words name no move of the body); hands.slap (the event names no cheek; built for
+   his own LEFT); use.quarters.hit and use.tonic.nothing (the events name no move; the kit asks only the flinch and
+   "the man still answers").
+7. D: KEY.md of the strips now says which thing each row waits for (`answer_strips.py`, `THINGS`). The laid stand-in
+   cards are drawn from the step his left hand leaves them. No chip, glass, dart, coin or peanut is in any strip:
+   they are the scene's.
+8. `sal.answer.hands.head.sal`: ITS WORDS AND ITS MOVE DIFFER (found by measure at 1:29 PM MT; no reviewer named
+   it). The row says "he sinks under the hand at once". Built, the head's mount at step 4 (`ans_head_sink`, lean 4)
+   stands 17.4 mm HIGHER and 49.4 mm further back than at step 0 (`home` leans 10). A lean of 16 was
+   tried on one row and NOT pushed: the mount then stands 21.6 mm lower and 43.4 mm further forward at step 4 (23.4
+   mm lower at step 3), every count 0, `moveSha` 798769e3ddbe; it is line 206 of `actions.json`, `"lean": 4` to
+   `"lean": 16`. Left as it is: no reviewer named it, the kit asks only "The man flinches at once", and it brings his
+   head toward the player's hand. The lead rules.
+9. THE OLDER LIST, section 0.4, as it stood: the close wrist pictures (NOT MADE); the stepped corner at the sleeve's
+   outer elbow and the ragged front edge of the jacket (not measured); the collar with `jawOpen` at 1 (not measured);
+   the 93 crossing face pairs (not mended); the upper sleeve at the deal rows (B143, stays).
+10. THE 47 PERFORMANCES NOT DRAWN AGAIN after the thumb's mend (0.4 point 9): none of them drawn by me. Today's strips
+    are 123 to 125 (idle 4, 5, 6), 126 to 146 and 147 to 150 (the four moves of A3 and A10, from the eye and from his right side).
+11. NO REVIEWER HAS SEEN strips 123 to 150. I did not judge them.
+
+### A.5 THE NEXT BUILDER'S LIST: reviewer r16 on strips 126 to 146 (the lead, 1:42 PM MT), row by row
+
+r16 (fresh, files only) against the rows' words: YES 8 (131, 132, 137, 140, 143, 144, 145, 146), IN PART 13 (126 to
+130, 133 to 136, 138, 139, 141, 142), NO 0. All 21 show from the player's eye (141's step 4 alone "BARELY"). No part
+through the table or the seat; no cigar in two places. Its answer is the lead's file `reviewer_r16.md`. NOTHING BELOW
+IS MENDED (the lead: "Do not start a mend now"). For each point: BODY (this folder's to mend), STRIP (only the
+picture's: a thing not drawn), or OTHER (another owner's). The numbers are MEASURED on build 3 with `read_built.py`.
+
+ABOUT THE STRIPS, first: a strip shows step 0 and then each DIFFERENT pose once. A pose that comes again (the way
+home) is not drawn again. So idle 2 (12 held poses) shows 6 pictures and ends on step 57 (`puff_away`); sip 2 (13)
+shows 6 and ends on step 33 (`glass_tilt`). No strip draws the glass, the chips, the money, the ashtray, soot or
+frost; the head file's cigar stays in his mouth in every picture (the scene moves it to the hand); the face is still.
+
+1. THE SIPS (127 to 129; sip 1, 2, 3).
+   - "the left hand lies on mouth and chin with the cigar running between its fingers, so there is no room for a glass
+     at the lips". The cigar between the fingers: STRIP (from step 10 the scene has it in the right hand). The hand on
+     mouth and chin: BODY. `glass_up` puts the left hold 0.09 m before and 0.10 m under the mouth; at step 21 of sip 1
+     the left hand's nearest point is 33 mm from the head, and the hand covers 0.58 to 0.81 of the mouth's own box at
+     steps 18 to 29. To mend: ask the scene's owner the glass's height and radius, then set the hold so the rim and
+     not the hand is at his lips, and read the mouth box's share again.
+   - "the fist is closed with no hollow seen": BODY. The grip `cup` must stand open by the glass's radius (the
+     scene's number). Not measured.
+   - "head hardly tips" (129 alone tips): the trunk leans back 3 degrees at `glass_tilt` and 11 at `glass_toss` (sip
+     3): that is the BODY's share. The head's own tip is OTHER: the film has 0 channels on `neck` or `head`; the face
+     player turns the head.
+   - THE MANAGER (1:26 PM MT): "he is not to speak with the glass or his hand at his mouth". Which line plays in a
+     sip is the scene's. What the body can give, NOT BUILT: one key in the record, written by the code, with the
+     first and the last step at which a hand covers the mouth's box (sip 1: left hand, steps 18 to 29; the right hand
+     covers 0.000 at steps 18 to 33). `read_built.py --mouth` measures it today on the built file, 6 s a step.
+   - 127 and 128 share five pictures, 127 and 129 four: sip 2's swirl (steps 14 to 23) is small in the picture (r16
+     saw one pose at step 17). BODY, if the lead wants the three told apart sooner.
+2. THE ANTES (134 to 136; ante 1, 2, 3).
+   - "a hand that touches or pokes a thing from above/behind; no fingers go round a stack": ante 1's own words are
+     "pushes one stack over the line with two fingers and taps it once", so the poke is the row. The stack: STRIP. At
+     step 5 the right hand's lowest point is 1.3 mm over the table. BODY only if the lead wants a grip round the stack.
+   - 135 and 136 "leave the table at once", "No carry along the table after the touch-down": by their words ante 2
+     lifts the stack and lets it fall (the hand 156 mm over the table at step 11) and ante 3 flips it in from where
+     he sits. No carry is asked. The pinch closes on nothing: its opening against the chip's width is NOT MEASURED
+     (the chip's size is the scene's). BODY after that number.
+   - 135 and 136 share their step 5 (both start on `ante_pinch_grab`): BODY, small: give ante 3 its own take.
+3. IDLE 2 (126).
+   - "open and pointing, not a pinch" over the table: the poses `ash_reach` and `ash_tap` ask the grips `pinch` and
+     `pinch_tap`, with the palm down; the cigar that would be in the pinch is not drawn there (STRIP). Whether the
+     pinch reads as one with the cigar in it is UNKNOWN until the scene's picture. At step 26 the right hand's lowest
+     point is 81 mm over the table.
+   - "no hand goes to the cards to square them": idle 2's words ask no squaring (it takes the cigar and taps the
+     ash). The strip's key gave one line for every idle row ("the ashtray, in the row that taps the ash; the deck, in
+     the row that squares it"), and r16 read both for 126. STRIP: the key's wording, mine (`THINGS` in
+     `answer_strips.py`); idle 2 waits for the ashtray only.
+   - "the last picture has the hand still up": STRIP (step 57 is the last different pose; he is home at step 61).
+4. THE MONEY (142, hands.cash): "The hand stays flat and open (never closes on anything)": the row's words are "his
+   right hand goes out flat over it, draws it in". `ans_cash_reach` and `ans_cash_draw` ask the grip `flat`. BODY if
+   the lead wants the hand to close on the money at the draw (one word in one pose, then every count and the strip).
+5. THE PAT ON HIS HEAD (141, hands.head): "Nothing ties it to the head: no hand goes to the head, the head does not
+   duck or pull away from above". BODY: A.4 point 8 is this from the measure's side (the "sink" lifts the mount 17.4
+   mm; a lean of 16 lowers it 21.6 mm, tried, not pushed). The head's own duck is OTHER (the face player).
+6. CALL THE ANTE 1 (133): "Nothing else marks a call" and "about one hand-height above the table". BODY, and the row
+   is mine (N3): its words are "pats the felt toward the middle twice with his flat right hand", and the hand does not
+   reach the felt: its lowest point is 122.5 mm over the table at step 5 and 72.5 mm at step 8 (`ante_pat_down`, hold
+   z 0.84). To mend: bring `ante_pat_down` to about 3 mm over the table (rest stands at 3.6 mm), read the table's
+   count, then the strip. The call itself (a word, a look) is the scene's and the face's.
+7. IN EVERY STRIP.
+   - "the right wrist bent down about a right angle in 132 (steps 36, 40)": shuffle 2, poses `deck_hold` and
+     `deck_square`. The record's `wristBendDeg` for the row is 38.4 right and 43.5 left, the most over all steps. So
+     the right angle r16 sees is not the wrist joint alone by the record: UNKNOWN whether it is the knuckles' curl
+     added to it. BODY: measure the angle between the forearm and the fingers' first bones at steps 36 and 40.
+   - "the black gap between shirt collar and jacket in the forward leans" (126 steps 21 and 26, 130 step 7, 144 step
+     6, 146 step 5): BODY: A.3 point 9, the open ring between the two collars; the eye looks deeper into it when he
+     leans. To mend, on the lead's word: a facing that closes the ring, in the shirt's or the jacket's material.
+   - "the pocket square cut by the lower edge of the left sleeve" (127 steps 16 and 21 and the like): NOT MEASURED
+     whether the sleeve stands before the square or passes through it. BODY: measure the left lower sleeve's points
+     against the pocket square's faces at those steps (`touch` in `actions.py` measures cards against it today).
+   - "the hair above his ear is a flat brown band with a straight top edge": OTHER (the head file).
+8. LAUGH 2 (130), THE FIRE (138), THE EXTINGUISHER (139): by r16's words the body's part is there (the trunk rocks
+   and the hand comes down; one held pose leaning back with the palm up; turned away with the palm before the
+   chest). What it misses is the laugh in the face, the soot, the frost and the cigar's tip: OTHER. I read no point
+   of r16's on these three as the body's. I do not judge them.
+
+### A.6 HEAD AGAINST SHOULDERS: the roads from the body's side (the manager, 1:26 PM MT: to be mended before the Look lock). NONE BUILT
+
+What the record says (`RESULTS.md` section 2, from `shares.py`; P1 first, built second), MEASURED on pictures:
+head width over shoulder width 0.5122 and 0.3654; head HEIGHT over standing height 0.1592 and 0.1591; head width
+over head height 1.2343 and 0.9244; shoulder width over standing height 0.3837 and 0.4024. In metres, built: the head
+file is 0.219 m wide; the sleeve tops stand 0.600 m apart; the jacket's widest row is 0.524 m; the shoulder joints
+are 0.424 m apart. So by the record the head's height is P1's and its WIDTH is short (0.75 of P1's for its height);
+the shoulders are 0.0187 of his height too wide (about 28 mm). UNKNOWN: whether P1's 295 px across the head count the
+ears and the built 110 px do: read `shares.py` before a millimetre is trusted.
+
+| Road | What changes | What it reaches | What it moves in the body | Minutes (mine, MEASURED for the builds, the rest a guess) |
+| --- | --- | --- | --- | --- |
+| 1. The head's size at its mount | The head file wider and not taller (about 1.34 times across: 0.219 to 0.293 m). The head builder's file, not this folder's. A plain scale at the mount cannot do it: it would make the head taller too (0.1591 is P1's share already) | 0.5122 only together with road 2; alone 0.293 / 0.600 = 0.488 | THE COLLAR follows by itself: the build reads the neck's half width at the head's cut and adds `shirt.collarClearM` (today 0.076 + 0.012 = 0.088), if the neck widens with the head. THE HANDS AT HIS HEAD (147 to 150, hands.hair/H1.15, G5.04, the shield): their places are offsets of 0.082 to 0.13 m from the mouth's place and would stand INSIDE a head 0.146 m in half width: 7 poses to set again, `handInHead` reads it. THE CIGAR'S TAKE and the glass: their places hang on the head file's cigar and mouth places and follow by themselves if the head's builder keeps those nodes; the face's box and the mouth's box widen, so the shares are read again. THE SLEEVES: nothing. No bone of the body moves, so the other rows keep their `moveSha` | one full build 9 to 10; the 7 poses with their trials and strips 30 to 40; the test's two limits (0.25, 0.06 m) read again 5. About 50 |
+| 2. The shoulders' width | `body.json`: `trunk.profile` at 1.13 and 1.18 m, the shoulder joints, the sleeve tops, 0.600 to about 0.572 m (P1's share of his height) | alone 0.219 / 0.572 = 0.383. It cannot reach 0.5122 alone: that asks 0.428 m, narrower than the jacket itself | EVERYTHING WITH AN ARM: the bones' rest places change, so every one of the 133 rows gets new keys and a new `moveSha`; the hands keep their asked places (they are places in the room), the elbows do not; THE SLEEVES in the trunk (B143's numbers, at rest and at the deal) move; the jacket's collar and lapels and the opening at the neck (A.3 point 9) are cut again; the hands at his head keep their gap to the head; the cigar's take keeps its place; the scene's owner reads every row again | the edit and a trial of all rows 20 to 30; one full build 9 to 10; each row whose count is not 0 after it 5 to 10 (how many: UNKNOWN); the strips of all 123 moves about 30. About 90 to 120 |
+| 3. Both | Road 2 first (the body is then P1's by its own share), then the head 0.293 m wide on it | 0.293 / 0.572 = 0.5122 | Both lists. In this order the hands at his head are set once, on the final head | About 150, two full builds |
+
+From the body's side road 1 is the larger share of the number and the smaller work here; it is the head builder's
+work and the look's. Road 2 alone moves the number from 0.365 to 0.383. The lead rules.
+
+### A.7 Every command of today, with its minutes (MEASURED on this machine, 4 cores)
+
+| Command | Minutes |
+| --- | --- |
+| `bash pipeline/blender/sal/make_body.sh` (the full build; it ends with `results.py`) | 8 min 34 s alone; 13 min with two strip runs beside it; 9 min 26 s with one strips run of 4 rows beside it |
+| A trial of all 133 rows, counts only: `.tools/blender/blender --background --factory-startup --python pipeline/blender/sal/build_body.py -- config/showcase.json pipeline/blender/sal/body.json <out> --pose=seated --level=film --actions=pipeline/blender/sal/actions.json` | 1 min 6 s |
+| The same with `--only=<id>,<id> --export` (a few rows, and the file to read back) | 13 to 25 s |
+| The same with `--only=... --stills --strips --side --stripSize=448 --samples=12 [--stripFov=60 --stripSideM=2.4]` | 1 min 40 s for 2 rows; 8 min 53 s for 35 rows with a full build beside it |
+| `python3 pipeline/blender/sal/answer_strips.py <trial> <out> sal. --one --first=<n> --names=<performance>,...` | 20 s for 19 strips |
+| `.tools/blender/blender --background --factory-startup --python pipeline/blender/sal/read_built.py -- <body.glb> out/work/look/ict_facekit/sal-head.film.glb <out.json> <performance>:<step>,... [--neck] [--mouth]` | 2 to 5 s; with `--mouth` about 6 s a step |
+| `python3 pipeline/blender/sal/results.py out/work/sal` (RESULTS.md again from the records) | under 5 s |
+| `npx tsc --noEmit` | 10 s |
+| `npx vitest run tests/blender.sal.test.ts` | 0.4 s |
+| `npx vitest run` (the whole, once, alone) | 9 min 54 s (1:34:57 to 1:44:51 PM MT, at b90f161a, build 3 on the machine): 144 files passed of 144; 1,566 tests passed, 2 skipped, 0 failed. `tests/engine.headset.test.ts` did not time out |
+
+A trial copy of the folder outside it (`out/t/sal/`, never added to git) let me try rows while a full build ran: the
+build reads the folder's own files, so nothing there is edited while it runs.
+
+### A.8 Exact next steps for a fresh owner, in order
+
+1. Section 6, step 0 as it stands: merge `origin/main` (always with both messages), `npm ci`, the full build, and read
+   the Counts line of `RESULTS.md` section 5: every count 0, `touchTried` 6 of 6, `handInHeadTried` 2 of 2,
+   133 performances. `npx vitest run tests/blender.sal.test.ts` must pass on the built file (9 tests).
+   Of the older sections: the colours (0.0, and section 6 step 1), the cigar's key (0.3, "THE RECORD HAS NO KEY"),
+   the take of idle 2 (0.0) and the 14 rows of 0.3's table that are Sal's own (the puffs, the squaring, the ante,
+   the keys) are DONE today; where those sections still call them open, this section holds.
+2. Tell the scene's owner, in one message, any change of the record's shape, of a node or of a file's sha256.
+3. The lead's rulings that are waited for: head over shoulders (A.3 point 10); the dark bands (A.3 point 9: the open
+   ring could be closed by a facing between the two collars, on the lead's word); the sink of hands.head (A.4 point
+   8); C (A.4 point 6). The rows of `parts/PARTS.json` for the ante and the keys are with the lead (A.2).
+4. A.5, row by row (the points marked BODY; the pat of call-the-ante 1 and the sink of hands.head are one pose
+   each), then A.4 in its order: A2, A7, A8, A9, then B (measure first), then the older list. A.6 on the lead's word.
+5. Mend one row at a time: try it in a copy with `--only`, read every count, then the whole 133 rows, then the full
+   build. Edit `actions.json` by hand, one item a line; never write it out again from code.
+6. Do not change a deal row's steps, `round`, `cardLeaves` or `handsMeetThePile`; move no target; never write
+   `sal.json`; keep the material names; keep `shows` in every row and the counts of A.3 point 3.
+
 
 ## 0. Today, by sal_body_four (10:37 AM MT on). Read this before the older sections
 
