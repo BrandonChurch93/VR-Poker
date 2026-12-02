@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 10:17 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 10:18 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -13,18 +13,18 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Named not shipped by the manifest: `shop.slide` take 1: 1 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then
+- Named not shipped by the manifest: `shop.slide` take 1: 2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then
 
 ## 2. Rows that wait, with their planned cost
 
-- The buy menu's sounds (group `shop`): 41 rows of 44, 78 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 169.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 1927 credits. Projection: 8687 + 1927 = 10614 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 6760 credits. Projection: 8687 + 6760 = 15447 of 25000.
+- The buy menu's sounds (group `shop`): 41 rows of 44, 77 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 167.5 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- At the measured price, 11.05 credits a second (the ledger): 1910 credits. Projection: 8704 + 1910 = 10614 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 6700 credits. Projection: 8704 + 6700 = 15404 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
-| `shop.slide` | perf | 2 | 3 | 34 | 120 |
+| `shop.slide` | perf | 1 | 1.5 | 17 | 60 |
 | `darts.board` | perf | 4 | 4 | 48 | 160 |
 | `darts.wall` | perf | 3 | 3 | 36 | 120 |
 | `darts.bounce` | perf | 2 | 3 | 34 | 120 |
@@ -99,9 +99,9 @@ Kept takes that ship: 223 source files of 91 rows; shipped files read: 606 (two 
 
 ## 4. The ledger
 
-- Rows (calls): 283. Credits charged, summed row by row: 8687. The last row's running total: 8687. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 281. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1912 of the 8687 spent, in 29 ledger rows.
+- Rows (calls): 284. Credits charged, summed row by row: 8704. The last row's running total: 8704. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 282. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1929 of the 8704 spent, in 30 ledger rows.
 
 ## 5. The music lines
 
