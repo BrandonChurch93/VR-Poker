@@ -12,8 +12,8 @@ import { dist } from "./math";
 import { movesSystem } from "./moves";
 import { HAND, handPoints, thumbChain } from "./skeleton";
 import { handsSystem, moreOf } from "./system";
-import { realTablePort, tableFollowingHands } from "./table-port";
 import { system as tableSystem } from "../scenes/table";
+import { tablePort } from "./table-port";
 
 export interface Bench {
   engine: Engine;
@@ -29,7 +29,7 @@ const noFake = (): never => {
 /** `real: true` stands the bench on src/scenes/table (carried by the hands' grips) instead of the fake table. */
 export const handsBench = (o: { seed: number; game?: boolean | GameSetup; source?: InputSource; config?: ShowcaseConfig; real?: boolean }): Bench => {
   const config = o.config ?? showcase;
-  const table: FakeTable = o.real ? { port: realTablePort(), system: tableFollowingHands(tableSystem), put: noFake, setMoney: noFake, dealRow: noFake } : fakeTable(config);
+  const table: FakeTable = o.real ? { port: tablePort, system: tableSystem, put: noFake, setMoney: noFake, dealRow: noFake } : fakeTable(config);
   const systems = [handsSystem(table.port), table.system, movesSystem(table.port), ...(o.game ? [gameSystem(o.game === true ? {} : o.game)] : [])];
   const engine = createEngine({ seed: o.seed, config, systems, source: o.source });
   return { engine, world: engine.world, table, config, tick: () => engine.step(1) };

@@ -1,6 +1,6 @@
 // A whole hand played to its end by scripted hands on the REAL table (src/scenes/table) against the REAL
-// game (src/game/system.ts): handsSystem and movesSystem over tablePort (src/hands/table-port.ts), the
-// table's own system carrying what a hand holds where the hand's grip has it. The made-up player's
+// game (src/game/system.ts): handsSystem and movesSystem over the table's own tablePort
+// (src/scenes/table/port.ts), the table's system carrying what a hand holds where the hand's grip has it. The made-up player's
 // decisions become a script, the hands pick the table's own stacks and cards up, and every move reaches
 // the game through the move reader only. Every tick is checked, never a sample.
 import { describe, expect, it } from "vitest";
@@ -12,7 +12,7 @@ import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { autoplayHands, playerHands, type PlayerHands } from "../src/hands/player-script";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { tablePort } from "../src/hands/table-port";
-import { LINE } from "../src/scenes/table/layout";
+import { LINE } from "../src/scenes/table";
 
 const LONG = 90_000;
 interface Played {
@@ -82,7 +82,7 @@ describe("the port over the real table", () => {
   it("takes the line from the table's layout data, never a number of its own", () => {
     const bench = handsBench({ seed: 2, real: true });
     expect(bench.table.port.layout(bench.world).lineRadius).toBe(LINE.radius);
-    expect(bench.table.port).not.toBe(tablePort); // a port keeps nothing: any two read the same things
+    expect(bench.table.port).toBe(tablePort); // the table's own port (src/scenes/table/port.ts), no fake table
     expect(bench.table.port.playerMoney(bench.world).length).toBeGreaterThan(0);
     expect(bench.table.port.playerMoney(bench.world).every((m) => !m.pastLine)).toBe(true);
   });
