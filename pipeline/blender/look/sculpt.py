@@ -40,6 +40,20 @@ def _seg_dist(X, Z, pts):
     return best
 
 
+def _seg_along(X, Z, pts):
+    """how far along the drawn line (metres from its first point) the nearest place of the line lies, and the line's length."""
+    best, along, run = np.full(len(X), 1e9), np.zeros(len(X)), 0.0
+    for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
+        dx, dz = x1 - x0, z1 - z0
+        ln = float(np.hypot(dx, dz))
+        t = np.clip(((X - x0) * dx + (Z - z0) * dz) / (dx * dx + dz * dz), 0, 1)
+        d = np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz))
+        nearer = d < best
+        best, along = np.where(nearer, d, best), np.where(nearer, run + t * ln, along)
+        run += ln
+    return along, run
+
+
 def displace(ops, P):
     """the sum of the pushes `ops` at the places P (common frame, metres)."""
     D = np.zeros_like(P)
@@ -69,6 +83,9 @@ def displace(ops, P):
             for sx in ((1, -1) if op.get("mirror") else (1,)):
                 dist = _seg_dist(P[:, 0] * sx, P[:, 2], op["line"])
                 g = np.exp(-(dist / op["width"]) ** 2) * (1 - smooth(op["frontUntilY"], op["frontUntilY"] + 0.02, P[:, 1]))
+                if op.get("fadeEndsM"):            # the groove runs out to nothing at both ends, and does not start as a pit
+                    s, ln = _seg_along(P[:, 0] * sx, P[:, 2], op["line"])
+                    g = g * smooth(0.0, op["fadeEndsM"], s) * smooth(0.0, op["fadeEndsM"], ln - s)
                 D[:, 1] += op["depth"] * g
         else:
             raise SystemExit(f"sculpt: unknown op {k}")

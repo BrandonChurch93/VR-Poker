@@ -958,7 +958,9 @@
         ],
         "width": 0.0038,
         "depth": 0.0045,
-        "frontUntilY": 0.0
+        "frontUntilY": 0.0,
+        "fadeEndsM": 0.009,
+        "fadeEndsNote": "fault 18, the dark tick beside the nose under the eye: the groove began at its full depth (4.5 mm) at its inner end, on the side wall of the nose, and showed there as a short dark notch. With the nose-to-mouth fold (ops 24) taken out the tick was still SEEN, so it was this groove. It now rises from nothing over its first and last 9 mm"
       }
     ],
     "eyeSetBackM": 0.004,
