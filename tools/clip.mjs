@@ -36,6 +36,9 @@ import { mixTake } from "./mix.mjs";
 import { RATE } from "./lib/mixer.mjs";
 import { holdPeak } from "./lib/cardvideo.mjs";
 
+// The name under which a kept take is served to the page, beside the site.
+export const HANDED_TAKE = "clip-take.json";
+
 export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
@@ -231,19 +234,31 @@ const run = async (argv) => {
     if (o2) await o2.close();
   };
   try {
-    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset } });
+    // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
+    const kept = resumed ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
+    // A kept take is big: the whole hand is 182 MB of text. Handed to the page as an argument it closed
+    // the browser after about 37 s (MEASURED three times, Dec 2, 2026). So the page reads it as a file,
+    // served beside the site, and says how long the text it read is.
+    const handed = join(dir, "handed");
+    rmSync(handed, { recursive: true, force: true });
+    if (kept !== null) {
+      mkdirSync(handed, { recursive: true });
+      writeFileSync(join(handed, HANDED_TAKE), kept);
+    }
+    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: kept !== null ? [handed] : [] });
     const { page } = opened;
     consoleLines = opened.consoleLines;
     const info = await page.evaluate(() => window.vrPoker.info());
-    // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
-    const kept = resumed ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
-    const made = await page.evaluate(async ({ kept, preset, seed }) => {
-      const text = kept ?? (await window.vrPoker.makeTake({ preset, seed })).text;
+    const made = await page.evaluate(async ({ file, preset, seed }) => {
+      const text = file ? await (await fetch(`/${file}`, { cache: "no-store" })).text() : (await window.vrPoker.makeTake({ preset, seed })).text;
       const loaded = await window.vrPoker.loadTake(text);
-      return { text, frames: loaded.frames };
-    }, { kept, preset, seed });
-    const take = JSON.parse(made.text);
-    const takeSha256 = sha256(made.text);
+      return { text: file ? null : text, length: text.length, frames: loaded.frames };
+    }, { file: kept !== null ? HANDED_TAKE : null, preset, seed });
+    rmSync(handed, { recursive: true, force: true });
+    if (kept !== null && made.length !== kept.length) throw new Error(`The page read ${made.length} characters of the take; the take has ${kept.length}.`);
+    const madeText = kept ?? made.text;
+    const take = JSON.parse(madeText);
+    const takeSha256 = sha256(madeText);
     const fps = take.clock.captureFps;
     const plan = planOf({ ticks: take.ticks, tickHz: take.clock.tickHz, fps, from, seconds: secondsAsked, chunk, width: format.width, height: format.height });
     if (plan.from + plan.frames > made.frames) throw new Error(`The page has ${made.frames} frames of this take; frames ${plan.from} to ${plan.from + plan.frames - 1} are not all there.`);
@@ -252,7 +267,7 @@ const run = async (argv) => {
     state.take = { preset: take.preset, seed: take.seed, sha256: takeSha256 };
     // A chunk counts as done only while its file is there as it was written.
     state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
-    if (!resumed) writeFileSync(join(dir, "take.json"), made.text);
+    if (!resumed) writeFileSync(join(dir, "take.json"), madeText);
     save();
     const usedAgain = state.done.length;
     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));

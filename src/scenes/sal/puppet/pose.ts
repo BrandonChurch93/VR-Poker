@@ -567,8 +567,8 @@ export const headPointNow = (s: ManState, tick: number, k: number): V3 => {
 };
 /** His trunk sitting plainly: for places on his own body when no pose is at hand. */
 export const trunkAtRest = (ch: Character, c: ShowcaseConfig = config) => trunkOf(frameOf(ch.name, c), sizesOf(ch, c), 0, 0, 0, 0, 0, 0);
-/** The centre of a man's head as he sits plainly, whoever asks. */
-export const seatedHead = (man: ManName, c: ShowcaseConfig = config): V3 => {
+/** The centre of a man's head as he sits plainly, whoever asks. Where the others look at a man is `seatedHead` of rest.ts (ruling B205). */
+export const plainSeatedHead = (man: ManName, c: ShowcaseConfig = config): V3 => {
   const fr = frameOf(man, c);
   const h = standingM(man, c);
   // The shares of the three builds differ by little; the plain seated head is at about 0.45 of his height above his hips.

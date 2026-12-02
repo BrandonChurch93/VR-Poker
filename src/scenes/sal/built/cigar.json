@@ -1,0 +1,11 @@
+{
+  "about": "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record reaches the pose `puff_reach` twice; `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
+  "performances": {
+    "sal.action.idle-at-the-table.2": {
+      "hand": "R",
+      "out": 5,
+      "back": 49,
+      "steps": 68
+    }
+  }
+}

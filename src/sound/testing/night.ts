@@ -6,7 +6,7 @@ import { emptyWorld, stillInputs, type Ctx, type Mode, type SpokenLine, type Sys
 import { SOUND } from "../book";
 import { sounding } from "../log";
 import type { Manifest, Piece } from "../manifest";
-import { radioAt } from "../radio";
+import { radioAt, radioGapSeconds } from "../radio";
 import { createSoundSystem } from "../system";
 import { fakeFile, fakeSite } from "./fake-audio";
 
@@ -37,6 +37,8 @@ export const stepNight = (seed: number, mode: Mode, ticks: number, options: Nigh
     world.tick = tick;
     world.room.fan.angle += world.room.fan.speed / ctx.clock.tickHz;
     world.room.radio = radioAt(seed, tick, ctx.clock, config);
+    // As the room does: in the gap it says when the next piece starts (the static reads it, M57).
+    if (world.room.radio.pieceId === null) world.room.radioQueue.nextAt = world.room.radio.since + Math.max(1, Math.round(radioGapSeconds() * ctx.clock.tickHz));
     if (tick === Math.round(ticks / 2)) world.room.lamp.on = false;
     // The talk, as src/talk would leave it this tick.
     world.talk.started = [];

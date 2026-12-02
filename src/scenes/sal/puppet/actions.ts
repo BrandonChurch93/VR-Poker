@@ -5,6 +5,9 @@
 // shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it.
 import { madeUpPlayer, paceSeconds as P } from "../../../game/gaps";
 import type { Character } from "./character";
+// The seconds of the performances of a man's built body, by action and variant: a committed table that
+// `npm run sal:played` writes from the body's record (never the built file at run time; the lead, B191).
+import builtSeconds from "../built/seconds.json";
 
 /** A place a hand goes to, by name (src/scenes/sal/puppet/rig.ts, pointOf), nudged in his own frame: up, to his right, forward. Metres. */
 export interface Reach {
@@ -40,11 +43,26 @@ export interface Key {
 }
 
 export type ActionKind = "game" | "react" | "business" | "rest";
+/** Whose action it is (the character's unit) and which of its variants was picked. */
+export interface Drawn {
+  unit: string;
+  variant: number;
+}
+/** The seconds of the built performance that is drawn for this man's action and variant; null where he has no built body or the action has no performance. */
+export const drawnSeconds = (unit: string, action: string, variant: number): number | null => {
+  const of = (builtSeconds.drawn as Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>)[unit];
+  return of?.[action]?.[variant] ?? null;
+};
 export interface ActionDef {
   /** game: the game's own happening, it cuts whatever he is doing. react: only when he is free. business: his idle business. */
   kind: ActionKind;
-  /** How long it takes, in seconds, for these arguments. */
-  seconds(args: readonly (string | number)[]): number;
+  /**
+   * How long it takes, in seconds, for these arguments. `drawn` says whose action it is and which variant
+   * was picked: an action he picks on his own (kind "business") then takes the seconds of the performance
+   * that is drawn for it, where his built body has one (drawnSeconds). Left out: the stand-in's seconds,
+   * as before. An action of the game, a reaction and the rest never read it: the game's pace sets those.
+   */
+  seconds(args: readonly (string | number)[], drawn?: Drawn): number;
   /** How many performances there are. */
   variants: number;
   keys(variant: number, args: readonly (string | number)[], ch: Character): Key[];
@@ -117,7 +135,7 @@ const countOf = (args: readonly (string | number)[], fallback = 1): number => {
   return n === undefined ? fallback : n;
 };
 
-export const ACTIONS: Readonly<Record<string, ActionDef>> = {
+const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   // ---- at rest ----
   idle: { kind: "rest", seconds: fixed(0.3), variants: 1, keys: () => [] },
 
@@ -698,6 +716,16 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
     ],
   },
 };
+/**
+ * The action table. An action he picks on his own takes the seconds of the performance drawn for it, when the
+ * caller says whose it is and which variant (ActionDef.seconds); every other action is the row above unchanged.
+ */
+export const ACTIONS: Readonly<Record<string, ActionDef>> = Object.fromEntries(
+  Object.entries(STAND_IN_ACTIONS).map(([name, def]): [string, ActionDef] => [
+    name,
+    def.kind !== "business" ? def : { ...def, seconds: (args, drawn) => (drawn ? drawnSeconds(drawn.unit, name, drawn.variant) : null) ?? def.seconds(args) },
+  ]),
+);
 
 /** The frequent actions of config key acting.frequentActions that are a turn of the head, not a run of poses. */
 export const LOOK_ACTIONS: readonly string[] = ["look at the player", "look at another man"];

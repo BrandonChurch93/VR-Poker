@@ -5,9 +5,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper
-import { RADIO, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
+import { RADIO, RADIO_M57, REMADE, REMADE_NAME, REMADE_PIECES, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -485,11 +485,11 @@ describe("the samplers' numbers, written once (Decision B166)", () => {
   it("fails when a new group would take a number: it has none until one is written for it", () => {
     const more = { groups: { ...tinySounds.groups, boat: "On the water" }, sounds: [...tinySounds.sounds, { id: "boat.horn", group: "boat", kind: "one", sounds_like: "a horn" }] };
     const list = { ...tinyManifest, items: { ...tinyManifest.items, "boat.horn": { kind: "sound", pieces: [piece("boat.horn", 0, 1)] } } };
-    expect(() => planOf(more, list)).toThrow(/"boat" has no number yet.*next free one, 10/);
+    expect(() => planOf(more, list)).toThrow(/"boat" has no number yet.*next free one, 12/);
     expect(() => samplerNumberOf("boat")).toThrow(/no number yet/);
-    // Written at the end with the next free number, it has it; the nine stay as they are.
+    // Written at the end with the next free number, it has it; the eleven stay as they are.
     const withBoat = { ...SAMPLER_NUMBERS, boat: nextFreeNumber() };
-    expect(planOf(more, list, withBoat).map((g: any) => [g.key, g.nn])).toEqual([["beds", 1], ["cards", 2], ["boat", 10]]);
+    expect(planOf(more, list, withBoat).map((g: any) => [g.key, g.nn])).toEqual([["beds", 1], ["cards", 2], ["boat", 12]]);
   });
 
   it("fails when two samplers would share a number, and when a number is not a whole number from 1 to 99", () => {
@@ -499,7 +499,10 @@ describe("the samplers' numbers, written once (Decision B166)", () => {
     expect(numberFaults({ beds: 0 }).length).toBe(1);
     expect(numberFaults({ beds: 1.5 }).length).toBe(1);
     expect(Object.isFrozen(SAMPLER_NUMBERS)).toBe(true);
-    expect(SAMPLER_NUMBERS).toEqual({ beds: 1, cards: 2, drinks: 3, fire: 4, small: 5, room: 6, hands: 7, "the radio": 8, shop: 9 });
+    // 10 and 11 are the two films made again after Review stop 2 (kit/addenda/012, section 3.5): lines added at the end, none changed.
+    expect(SAMPLER_NUMBERS).toEqual({ beds: 1, cards: 2, drinks: 3, fire: 4, small: 5, room: 6, hands: 7, "the radio": 8, shop: 9, "the radio, with M57": 10, "remade pieces": 11 });
+    expect(Object.entries(SAMPLER_NUMBERS).slice(0, 9)).toEqual([["beds", 1], ["cards", 2], ["drinks", 3], ["fire", 4], ["small", 5], ["room", 6], ["hands", 7], ["the radio", 8], ["shop", 9]]);
+    expect([samplerNumberOf(RADIO_M57), samplerNumberOf(REMADE)]).toEqual([10, 11]);
   });
 });
 
@@ -617,5 +620,65 @@ describe("the list of a video's cards, as text beside its record", () => {
     ]);
     // A video with no held row has no such line.
     expect(cardsListOf({ ...record, held: undefined })).not.toContain("waiting");
+  });
+});
+
+describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; M56 and M59)", () => {
+  it("is named Sound Sampler 11 - Remade Pieces and holds the seven named pieces, each once, in the order named", () => {
+    const g = namedPlanOf(sounds, manifest);
+    expect(nameOf(cfg, g)).toBe("VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720");
+    expect([g.nn, g.key, g.name, g.named]).toEqual([11, REMADE, REMADE_NAME, true]);
+    expect(g.items.map((i: any) => i.id)).toEqual(["cigar.ash.1", "cigar.ash.2", "cigar.ash.3", "watch.button.1", "watch.button.2", "watch.button.3", "peanut.ashtray.1"]);
+    expect(g.items.map((i: any) => i.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    // The list is written once, and piece 2 of peanut.ashtray is not in it.
+    expect(REMADE_PIECES).toEqual([{ row: "cigar.ash", pieces: [1, 2, 3] }, { row: "watch.button", pieces: [1, 2, 3] }, { row: "peanut.ashtray", pieces: [1] }]);
+    expect(g.names).toEqual(REMADE_PIECES);
+    // Each is the file that ships, and none is marked "listen first" here.
+    for (const i of g.items) {
+      expect(existsSync(join(repo, i.file))).toBe(true);
+      expect(i.listenFirst).toBeNull();
+    }
+    expect(g.held).toEqual([]);
+    // It is not one of the groups' samplers, and takes no number of theirs.
+    expect(planOf(sounds, manifest).map((x: any) => x.nn)).not.toContain(11);
+  });
+
+  it("stops on a named piece that does not ship, and on a piece named twice", () => {
+    expect(() => namedPlanOf(tinySounds, tinyManifest, [{ row: "chip.one", pieces: [1, 3] }])).toThrow(/chip\.one has no piece 3 in the list of what ships \(it has 2\)/);
+    expect(() => namedPlanOf(tinySounds, tinyManifest, [{ row: "cards.lost", pieces: [1] }])).toThrow(/cards\.lost has no kept sound/);
+    expect(() => namedPlanOf(tinySounds, tinyManifest, [{ row: "no.such", pieces: [1] }])).toThrow(/no\.such is not a row of sound\/sounds\.json/);
+    expect(() => namedPlanOf(tinySounds, tinyManifest, [{ row: "chip.one", pieces: [2, 2] }])).toThrow(/names a piece twice/);
+    // The order is the list's own, not the row's.
+    const g = namedPlanOf(tinySounds, tinyManifest, [{ row: "cards.deal", pieces: [3, 1] }, { row: "chip.one", pieces: [2] }]);
+    expect(g.items.map((i: any) => i.id)).toEqual(["cards.deal.3", "cards.deal.1", "chip.one.2"]);
+  });
+
+  it("every card's foot names the file the piece was made from, and the opening card says what the film is", () => {
+    const withTakes = { ...tinyManifest, record: { sfx: [{ id: "chip.one.1", take_file: "chip.one.piece1.note.wav" }, { id: "chip.one.2", take_file: "chip.one.piece2.wav" }] } };
+    const g = namedPlanOf(tinySounds, withTakes, [{ row: "chip.one", pieces: [1, 2] }]);
+    const tl = timelineOf(g.items, 30);
+    const cards = cardsOf(g, tl, "/tmp/x");
+    const foot = (id: string) => cards.find((c: any) => c.title === id).footer;
+    expect(foot("chip.one.1")).toMatch(/bought take: chip\.one\.piece1\.note\.wav$/);
+    expect(foot("chip.one.2")).toMatch(/bought take: chip\.one\.piece2\.wav$/);
+    const opening = JSON.stringify(cards[0]);
+    expect(opening).toContain("2 sounds of the game, each played once: the pieces the manager's call M56 names to be bought again");
+    expect(opening).not.toContain("Why first");
+    // On a group's own sampler a piece's own file is not named on the foot, as before.
+    const cardsGroup = planOf(tinySounds, withTakes).find((x: any) => x.key === "cards");
+    expect(takeShown(cardsGroup.items.find((i: any) => i.id === "chip.one.2"), cardsGroup)).toBe(false);
+    expect(takeShown(g.items[1], g)).toBe(true);
+    // A piece with no named file has no such words, and the check of the feet would fail on it.
+    const bare = namedPlanOf(tinySounds, tinyManifest, [{ row: "chip.one", pieces: [1] }]);
+    expect(takeShown(bare.items[0], bare)).toBe(false);
+  });
+
+  it("knows a take bought on a note by its name, and nothing else as one", () => {
+    expect(onANote("cigar.ash.piece1.note.wav")).toBe(true);
+    expect(onANote("cigar.ash.piece1.note.remake.wav")).toBe(true);
+    expect(onANote("cigar.ash.piece1.wav")).toBe(false);
+    expect(onANote("camera.shot.take1.remake.wav")).toBe(false);
+    expect(onANote("note.wav.ogg")).toBe(false);
+    expect(onANote(undefined)).toBe(false);
   });
 });

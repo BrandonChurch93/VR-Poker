@@ -1,13 +1,126 @@
 # Hand-over of tools/ (branch agent/tools)
 
-This file has four hand-overs. The newest is first.
+This file has five hand-overs. The newest is first.
 
+- Part 5: from /root/tools_owner_five to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 12:36 PM MT.
 - Part 4: from /root/tools_owner_four to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 10:22 AM MT.
 - Part 3: from /root/tools_owner_three to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 8:47 AM MT.
 - Part A: from /root/tools_owner_two to its successor. Written Wed Dec 2, 2026, 7:18 AM MT, brought up to the lead's mail of 7:20 at 7:24 AM MT.
 - Part B: the earlier hand-over, from sampler_builder to tools_owner_two, left as it was written (its parts 1 to 3).
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. Nobody in this build has heard a sound, and I could not hear either.
+
+---
+
+## Part 5. From tools_owner_five (10:52 AM to about 12:37 PM MT, Dec 2, 2026)
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples or off a file. I looked at two pictures of cards; I say what stood on them, not how they look.
+
+### 5.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). Nothing of mine is on main unless a join took it. Nothing was forced or rebased. Every merge was made with the two `-m` lines. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought.
+
+My commits, oldest first (merges of main stand between them):
+
+- 3f8dc7ae: the merge of `origin/agent/pipeline-sound` bc6ecf53 (the shop's list, 42 of 44 rows; the sound files' test of the band).
+- d8516ce8: the mixer's band (B173). `speakerBand` of tools/mix.mjs asks `isTape`, the game's rule word for word: a row with an id `tape.*` or a source that starts `thing:` gets the tape's band; a line gets no band. tests/tools.mix.test.ts holds `speakerBand` to the game's own `bandOf`, read and not copied, for every row of sound/sounds.json and every item of the list.
+- bc0fa1b6: three things.
+  - The samplers' numbers written once (B166). tools/lib/samplers.mjs: beds 01, cards 02, drinks 03, fire 04, small 05, room 06, hands 07, the radio 08, the shop 09. Both sampler tools read the number there. A group with kept sounds and no number throws; write its number in `SAMPLER_NUMBERS` (`nextFreeNumber` gives it).
+  - The shop's held rows (M48). A row of a group with no piece in the list of what ships gets one silent card at the end (8 s), with what audio/LEDGER.csv says it cost and the check it failed. The record has `held` and the check `heldNamed`. The first card says how many rows are not played. A card's foot ends with `bought take: X` where the list's record names one. `--out DIR` makes a trial under out/work/ and nothing goes to deliver/.
+  - The cards whole on the other two (B145). tools/talkreview.mjs and tools/radiosampler.mjs draw through `drawCardsWhole` and have the check `cardsWhole`. tools/lib/cards.py calls a card shortened also when its foot needs more than two rows, when its title, top line, badge, speaker or caption is wider than the card, or when a block runs under the foot; `cut` names the place.
+- 5eb6ceae: the sampler writes `NAME.mp4.cards.txt` beside the record: one line a card in the order played, with its seconds (the lead's word of 11:18 AM MT). `cardsListOf(record)` makes it from a record.
+- ca3955d8: the clip tool hands a kept take to the page as a file, not as an argument (tools/clip.mjs). `node tools/clip.mjs --take FILE` with the whole hand's take (182 MB of text) closed its browser after 37 s, three times of three, at two stretches: "page.evaluate: Target page, context or browser has been closed". `--preset review.hand`, where the page makes the take itself, drew. A clip that carries on walked the same road. Now the take is written into the clip's work folder (`handed/clip-take.json`), served beside the site, read by the page with `fetch` and taken away again. The page says how many characters it read; the tool stops if that is not the take's length. No test of the suite opens a browser for a clip, so no test holds this. The run that stands for it: `node tools/clip.mjs --take out/work/takes/review.hand.s27.take.json --from 1633 --seconds 0.5 --attached --name take-road` drew 15 frames, exit 0, 88.9 s; the record's take sha256 is the file's (70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186). Two more runs on the same road drew 30 frames each, exit 0 (below).
+- 16182f46: Part 5 as it stood at 11:52 AM MT, and job 6's edits as one helper script (deleted again in b54681e3).
+- b54681e3: job 6, the mixer's older room road goes out (after join 30, main 02c76266). tools/lib/mixer.mjs: `renderMix` has no `roomSendDb`, nor the branch that fed `reverbOf` at that send, nor `sendDb` in its record; a mix that asks for the room and hands no `room` throws. tools/mix.mjs: `roomArgsOf` and `roomOf` throw where src/sound/room.ts gives no `roomEars` (main gives them). tools/radiosampler.mjs: the record's `roomSendDb` goes. Three test lines that named `roomSendDb` changed (5.2).
+- The commit that holds these words.
+
+The lead ruled on all of it at 10:56 and 11:18 AM MT: the mark stands word for word; the bought take in the foot stands and shows only on files made from now on; the held rows' card stands as built; the stricter measure of cards.py stands.
+
+### 5.2 MEASURED
+
+Tests. `npx tsc --noEmit`: 0 errors. `npx vitest run tests/tools.`: 19 files, 223 pass, 0 failed, 52 to 70 s (on b54681e3, job 6's commit, with main 02c76266, join 30, in it). The whole `npx vitest run`, alone on the machine: on b54681e3 (job 6's commit, with main 02c76266, join 30, in it; the commit after it is this text only), alone on the machine, 12:25:31 to 12:35:06 PM MT, exit 0: 143 files: 140 pass, 3 skipped, 0 failed. 1,559 tests: 1,537 pass, 22 skipped, 0 failed. 574.2 s. The three skipped files are the three of Part 4.2 (tests/look.winding.test.ts, tests/faces.head.test.ts, tests/faces.body.sal.test.ts). An earlier whole run on ca3955d8 (before join 30), 11:41:15 to 11:48:25 AM MT, exit 0: 132 files: 129 pass, 3 skipped; 1,499 tests: 1,477 pass, 22 skipped, 0 failed; 429.0 s.
+
+The band (job 1). No row of a delivered file has a source that starts `thing:` (the take of Test Talk 09, review.hand seed 27, sha256 70b31622...: 0 of 310 rows; the radio sampler's rows are written with the source `radio`). So no delivered number moves. tests/sound.band.test.ts passes as it is.
+
+The shop's sampler, as a trial with the mark (job 3; `node tools/sampler.mjs --group shop --mark "..." --out out/work/trial-shop`, 77 s):
+
+- "VR Poker - Sound Sampler 09 - Shop - 1280x720.mp4": 328.1 s, 9,843 frames, 9,887,844 bytes, sha256 0ec9e5b241b49e8f...
+- 86 cards: 1 opening, 84 pieces of 42 rows, 1 for the held rows. 0 cards ran on to a next card. `cardsShortened` is empty.
+- -18.10 LUFS, true peak -1.55 dB. One gain, +1.22 dB. `heldByPeak` false: the peak hold took 0 dB off, in one try (handed -2.62 dB, read back out of the coder -1.549 dB; the limit is -1 dB, the margin 0.1 dB).
+- Checks frames, video, audio, program, truePeak, cardsWhole, heldNamed: all true.
+- The held rows: `tape.load` (66 credits, 2 calls; ledger lines 324, 337) and `rocket.launch` (132 credits, 4 calls; ledger lines 343, 344, 352, 353). Their card is up from 320.1 s to 328.1 s.
+- Listen-first notes come from `manifest.listenFirst` of the list. 3 pieces have one (coins.single.3, crackers.single.1, crackers.single.2); 81 have none.
+
+The cards on the other two, as a dry run (job 5). In a trial tree at join 28 (3b25ed4c) with my branch's tools: the nine Test Talks and the radio sampler made with `--no-deliver`. 10 files, 223 cards, 0 shortened, 0 run on. Nothing was delivered and none of the 17 delivered videos was made again.
+
+File 09's 0.24 dB (Part 4.3 item 5). The cause is the AAC coder, not the tools. The first pass (own.wav) and the finished sound (sound.wav) of Test Talk 09 have the same handed true peak, -1.3695 dB. 10,187 of 9,120,000 left samples differ, by 0.00002 dB in the mean (rounding: two multiplies against one, and a gain made from numbers rounded to 4 places). The coder gives the same peak twice for the same samples (-1.1065 dB twice; -1.3421 dB twice). But the finished sound moved by -0.01, -0.001, -0.0001, +0.0001, +0.001 and +0.01 dB reads back -1.366, -1.126, -1.201, -1.236, -0.980 and -0.896 dB: a scatter 0.47 dB wide for changes in the last bit. So a read-back peak is true only of the very samples that were coded. The tools do that: the last try of `holdPeak` and the finished file come from the same wav. Nothing was changed. One thing to know: `holdPeak`'s margin of 0.1 dB is smaller than this scatter, so never read a peak off one coding and trust it for another.
+
+`holdPeak` on a real clip (Part 4.3 item 7). Three clips through `node tools/clip.mjs`, all of the take review.hand seed 27 (sha256 70b31622...), 1280x720, h264 with aac, the frame count equal to length times rate on each:
+
+- `--preset review.hand --from 2490 --seconds 4 --attached --name step8-five`: 120 frames, 359 s. One try, trim 0 dB; handed true peak -19.91 dB, read back out of the coder -19.94 dB. A quiet stretch: I chose it wrongly (the hand's highest sample is at 54.45 s of the take, frame 1633).
+- `--take out/work/takes/review.hand.s27.take.json --from 1620 --seconds 1 --attached --name step8-lowered`: 30 frames, 123 s. One try, trim 0 dB; handed -1.047 dB, read back -1.17 dB. The same two numbers as the fourth owner's 4 s clip from 1620.
+- The same with `--from 1604`: 30 frames, 122 s. TWO tries. The first: trim 0, handed -1.047 dB, read back -0.232 dB, over the limit of -1 dB. The second: trim 0.8682 dB (the overshoot 0.768 and the margin 0.1), handed -1.915 dB, read back -1.554 dB. The record's `sound.finished.trimDb` is 0.8682. ffmpeg's own meter on the finished mp4: true peak -1.6 dBFS. So the road where `holdPeak` lowers the gain has now been walked once in a real clip, and the finished file holds the limit. The file is out/work/clips/step8-lowered.mp4 (690,308 bytes, sha256 413b3659...); a trial, sent to nobody.
+
+How the stretch was found, with no drawing: out/work/peaksearch2.mjs (not in git) mixes a stretch as the clip tool does (`mixTake` with `fromTick` and `ticks`) and hands it to `holdPeak`. About 27 s a stretch. Of the two it finished, 1 s from frame 1604 was lowered and 1 s from frame 1608 was not (read back -1.383 dB). A first search that cut the stretches plainly out of the whole mix gave wrong answers: `mixTake` fades a stretch in and out (960 of 48,000 samples of a 1 s stretch differ from the plain cut, at its two ends), and a plain cut's hard edge makes the coder read higher. Search with `mixTake`, never with a plain cut.
+
+What this shows beside item 5: the coder can read back 0.8 dB over what it was handed (-1.047 to -0.232 dB), on a clip that ends 0.02 s after the hand's highest sample. `holdPeak` caught it and held the limit in two tries.
+
+Job 6 (the mixer's older room road out, after join 30): DONE, b54681e3, on a tree with main 02c76266 (join 30) merged in.
+
+- tsc 0. Tools tests: 19 files, 223 pass, before the edits (62 s) and after (70 s).
+- The test lines that named `roomSendDb`: in tests/tools.media.test.ts `toThrow("roomSendDb")` is now `toThrow("The room needs its two ears")`, and the `else` branch that read `SOUND_TUNING.roomSendDb` is gone with `expect(LIVE_ROOM).toBe(true)` in its place; in tests/tools.room.test.ts `expect(args).not.toHaveProperty("roomSendDb")` is now `expect(Object.keys(args)).toEqual(["room"])`, which is stricter. No expected number changed. Every other test passes as it was.
+- `reverbOf`, the mixer's own `roomTailOverDryDb(seconds, sendDb)` and `CLICK` STAY in tools/lib/mixer.mjs: one test of tests/tools.media.test.ts that does not name `roomSendDb` uses them, and the brief says every other test passes unchanged. The import of `CLICK` in that test file is left unused (tsc 0). Taking these three out needs that test changed, so it needs the lead's word.
+- The proof that no number of a delivered file moves: `node tools/sampler.mjs --group fire --out out/work/NAME` before and after the edits on the same tree (37 s and 35 s, beside a test run). Both times: 93.5333 s; 4,526,416 bytes; -25.09 LUFS; true peak -1.1409 dB; one gain +3.75 dB; `heldByPeak` true; trim 0; every check true. sha256 of the mp4's decoded sound (32-bit floats, 48 kHz, two channels; `ffmpeg -v error -i FILE.mp4 -map 0:a:0 -ac 2 -ar 48000 -f f32le -c:a pcm_f32le - | sha256sum`): 8fba4507af98c47647460fdcd0fd52e3c9c987b8a2a6b51e1ec87141e278b3ab both times. The mp4 file itself has the same sha256 both times too (fb9a14328ea0...). The same numbers as on d7c7c375 before join 30. The sampler mixes with `reverb: false`, so it never walked the room road; the tests of tests/tools.room.test.ts and tests/tools.media.test.ts are what hold the room.
+
+The render (job 4): MADE on the lead's word of 12:21 PM MT, on main 02c76266 (join 30), and mailed to the lead at 12:27 PM MT with the mp4, its record, the cards list, the record of the copy in deliver/ and five stills (one of each kind of card). Not sent to Brandon.
+
+- A clean worktree: `git worktree add --detach /tmp/render30 02c76266`, `npm ci` (11 s), `git status --short` printed nothing before and after. The record's commit is "02c76266" with no "+changes".
+- One command: `node tools/sampler.mjs --group shop --mark "The sound of this video is the mixer's: one gain, held by the peak limit. The page's guard is not in it"`, exit 0, 89 s (a test run was going beside it).
+- "VR Poker - Sound Sampler 09 - Shop - 1280x720.mp4": 9,887,844 bytes; sha256 0ec9e5b241b49e8fe15b89efc1f7fec8d0e2aa0a7d8cd697d92660ce3352a1bb; 328.1 s, 9,843 frames, 1280x720, h264 with aac.
+- -18.10 LUFS; true peak -1.55 dB (exact -1.5493). One gain +1.22 dB. `heldByPeak` false; the peak hold took 0 dB off in one try (handed -2.62 dB, read back -1.549 dB).
+- Checks frames, video, audio, program, truePeak, cardsWhole, heldNamed: all true. `cardsShortened` and `cardsRunOn` are empty. 86 cards: 1 opening, 84 pieces of 42 rows, 1 for the held rows (`tape.load` 66 credits for 2 calls, `rocket.launch` 132 credits for 4 calls), up from 320.1 s to 328.1 s. 29 cards name a bought take at the foot.
+- Bytes and sha256 are the same as the trial's with the mark at 11:20 AM MT.
+- The files stay in /tmp/render30/deliver/ and /tmp/render30/out/work/samplers/ on my machine until the lead says it has them; the lead holds the copies that count.
+
+### 5.3 What is not done
+
+1. Nothing of the brief's jobs 1 to 6 is open. Whether the lead has copied the render and read its sha256 on its side: UNKNOWN when these words were written; ask before removing /tmp/render30.
+2. `reverbOf`, the mixer's own `roomTailOverDryDb` and `CLICK` are still in tools/lib/mixer.mjs with nothing but one test using them (5.2). Taking them out changes that test: the lead's word first.
+3. Part 4.3 items 3, 6 and 8 stand as they were (the bench page with Sal's real head; a handed-on lost frame in three.js and on a real Quest 3; the felt's +0.97 dB and a one-channel row with no place in a take). Items 1, 2, 4, 5 and 7 of Part 4.3 are closed: 1 by join 30, 2 by b54681e3, 4 by bc0fa1b6, 5 explained (5.2), 7 done (5.2).
+4. The clip mend (ca3955d8) has no test: no test of the suite opens a browser for a clip. It stands on the runs named in 5.1.
+5. tools/determinism.mjs, tools/seq.mjs and tools/budget.mjs also hand a take's text to the page as an argument. NOT MEASURED whether a whole hand's take closes their browser too. The engine's owner ran determinism on hand.whole today (6,840 ticks) and it passed (STATED by engine_owner_five).
+6. The take of review.hand seed 27 on my machine is the one of main before join 30 (sha256 70b31622...). The engine's owner says the take of its newer code is dc066ff5... (STATED, 11:26 AM MT). Make the take again before any new Test Talk: `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json` (27 s, STATED).
+
+### 5.4 Next steps for a fresh owner, in order
+
+1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then 4.6, 3.6 and A7 (still true).
+2. Ask the lead whether it holds the render (the sha256 above read on its side). Then `git worktree remove --force /tmp/render30` if you are on my machine.
+3. A new render only on the lead's word with a commit: a clean worktree (`git worktree add --detach /tmp/NAME COMMIT`, `npm ci` there, `git status --short` prints nothing), then the one command with the mark word for word, and nothing else. The files are in that tree's out/work/samplers/ (the mp4, its `.record.json`, its `.cards.txt`) and a copy of the mp4 with its own record in deliver/. Mail the lead, never Brandon: the mp4, the records, the cards list, a still of each kind of card (the tool's own pictures are in out/work/samplers/work/GROUP/: 000.png is the opening card, 001.png to NNN.png the pieces in order, held.png the held rows' card). Give name, bytes, sha256, seconds, LUFS, true peak, the one gain, `heldByPeak` and the dB the peak hold took off in plain words, the state, every check, the minutes. If a check is false, send the record and mend nothing in the render.
+4. If the two held rows of the shop get a kept file: they are played like every other piece and the silent card goes by itself (the tool finds held rows from the list; nothing to change). The shop's sampler is then made again only on the lead's word.
+5. If the lead says so: take `reverbOf`, `roomTailOverDryDb` and `CLICK` out of tools/lib/mixer.mjs with the one test that uses them (tests/tools.media.test.ts, the test of the room's tail on a click).
+6. Before any hand-over: the whole `npx vitest run`, alone on the machine, and state the count.
+7. Scratch things on my machine, all outside git or git-ignored, none needed by a fresh owner: /tmp/render30 (the render's worktree), out/work/trial-shop, out/work/trial-fire-before, trial-fire-before2 and trial-fire-after, out/work/clips/step8-five, take-road and step8-lowered, out/work/peaksearch.mjs and peaksearch2.mjs. The worktrees /tmp/t28 and /tmp/j6 are removed.
+
+### 5.5 Commands and their minutes (MEASURED today)
+
+- `npx tsc --noEmit`: about 0.3 minutes.
+- `npx vitest run tests/tools.`: 0.9 to 1.1 minutes (19 files).
+- The whole `npx vitest run`, alone: 9.6 minutes after join 30 (574.2 s); 7.2 minutes before it (429.0 s).
+- `node tools/sampler.mjs --group shop --mark "..."`: 1.3 minutes (86 cards, 328 s of video).
+- `node tools/sampler.mjs --group fire --out out/work/NAME`: 0.4 minutes.
+- A trial tree (`git worktree add --detach`, `npm ci`, one take, nine Test Talks, the radio sampler, all `--no-deliver`): 4.6 minutes. `npm ci` alone: about 0.1 minutes.
+- `node tools/clip.mjs ... --seconds 4 --attached` (120 frames): 6.0 minutes (37 to 40 s for each chunk of 15 frames, and about 0.7 minutes to build the site and load the take). `--seconds 1`: 2.0 minutes. `--seconds 0.5`: 1.5 minutes.
+
+### 5.6 Things that are easy to get wrong
+
+- A sampler's number is not its place any more. It is written in tools/lib/samplers.mjs. A new group with kept sounds throws until its number is written there.
+- `--out DIR` must be under out/work/. A run without it copies into `deliver/` of the tree it runs in. Make trials with `--out`, the render in its own clean worktree.
+- `NAME.mp4.cards.txt` is made from the record, so it can be made again for an older file with `cardsListOf(record)` without drawing anything.
+- The foot's `bought take` shows only on files made from now on. No delivered file was made again for it.
+- `node tools/clip.mjs --take FILE` with the whole hand's take closed the browser before ca3955d8 (5.1). After it the take goes to the page as a file. If a clip stops with "The page read N characters of the take", the file served is not the take: look in the clip's work folder for `handed/`.
+- A search for a stretch that makes `holdPeak` lower the gain must mix each stretch with `mixTake` (it fades the two ends). A plain cut out of the whole mix reads higher out of the coder and gives wrong answers (5.2).
+- Close only a browser you started, by its handle or its process number. The tools close their own.
+- The sandbox clock and the lead's clock can differ by a minute. Read `TZ=America/Boise date` before writing a time.
 
 ---
 
