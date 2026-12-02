@@ -1,0 +1,283 @@
+// A whole night as a program with no picture (kit/08-BUILD-ORDER.md, Phase 1): from sitting down to
+// going bust or leaving. The night steps the tick clock one tick at a time, lets the dealer, the men
+// and a made-up player each do their next thing when its time has come, and gives out a list of
+// everything that happened, in order, each with its tick.
+// Nothing random or clock-based decides anything here: the cards and the men use the seeded streams
+// of src/core/random.ts ("deal", "man.<name>"), the pace of the table uses the stream "pace", the
+// made-up player the stream "player", and time is the tick of src/core/tick.ts. The same seed gives
+// the same night, byte for byte.
+// The talk joins through a plain hook (src/game/events.ts, NightHook): the night calls it with each
+// happening and prints the lines it answers with. The night knows nothing else about the talk.
+import { clockNumbers, config as showcase } from "../core/config";
+import { createRandom } from "../core/random";
+import { TickClock } from "../core/tick";
+import type { GameEvent, HookLine, NightHook, NightHookObject, NudgeDue, SeatName, TableView } from "./events";
+import { Game, type PlayerInput, type Step, type StepKind } from "./game";
+import { paceSeconds } from "./gaps";
+import { gameNumbers, ticksOf, type GameNumbers } from "./numbers";
+import { madeUpNightPlayer, type NightPlayer, type ScriptedThing } from "./player";
+import { Referee } from "./referee";
+import type { Card } from "./events";
+
+export interface NightOptions {
+  /** The night's seed. Left out, it is the config's seed. */
+  readonly seed?: number;
+  /** The talk, or anything else that wants to hear each happening and may answer with lines. */
+  readonly hook?: NightHook;
+  readonly nightNumber?: number;
+  readonly lastNightBust?: boolean;
+  readonly numbers?: GameNumbers;
+  /** In place of the seeded made-up player. */
+  readonly player?: NightPlayer;
+  /** Things the player does at set points on top of his play (the buy menu's happenings, hands on the men). */
+  readonly things?: readonly ScriptedThing[];
+  /** For tests and presets only: the deck of a hand in place of a shuffled one. */
+  readonly stackedDeck?: (handNumber: number, deal: number) => Card[] | null;
+  /** A stop for a night that would not end: the night throws past this many ticks. Left out, it is 12 hours of ticks. */
+  readonly maxTicks?: number;
+}
+
+export interface NightResult {
+  readonly seed: number;
+  readonly nightNumber: number;
+  /** Everything that happened, in order, each with its tick. */
+  readonly events: readonly GameEvent[];
+  readonly ticks: number;
+  readonly seconds: number;
+  readonly handsPlayed: number;
+  readonly endReason: string;
+  readonly playerDollars: number;
+  /** What the referee (src/game/referee.ts) found against the rules. Empty in a night that went by the rules. */
+  readonly refereeProblems: readonly string[];
+  /** The last state of the table. */
+  readonly view: TableView;
+}
+
+/** Whose line a step waits on: a dealer's step is Sal's. */
+const DEALER_STEPS: ReadonlySet<StepKind> = new Set(["start_hand", "shuffle", "deal", "finish_deal", "open_round", "open_draw", "call_for_cards", "name_pot", "push_pot", "end_hand", "end_night"]);
+
+/** Plays one whole night and gives out its list. */
+export const runNight = (options: NightOptions = {}): NightResult => {
+  const n = options.numbers ?? gameNumbers();
+  const seed = options.seed ?? showcase.seed;
+  const random = createRandom(seed);
+  const pace = random.stream("pace");
+  const clock = new TickClock(clockNumbers());
+  const hook: NightHookObject | null = !options.hook ? null : typeof options.hook === "function" ? { tell: options.hook } : options.hook;
+  const player = options.player ?? madeUpNightPlayer(random, n);
+  const referee = new Referee(n);
+  const maxTicks = options.maxTicks ?? 12 * 3600 * n.tickHz;
+
+  const events: GameEvent[] = [];
+  // Lines the hook answered with that start on a later tick, kept in the order they came.
+  const waiting: HookLine[] = [];
+  let telling = false;
+  const toTell: GameEvent[] = [];
+
+  const game: Game = new Game({
+    seed,
+    random,
+    numbers: n,
+    nightNumber: options.nightNumber,
+    lastNightBust: options.lastNightBust,
+    stackedDeck: options.stackedDeck,
+    onEvent: (e) => record(e),
+  });
+
+  const say = (line: HookLine) => {
+    const event: GameEvent = { kind: "line_said", tick: clock.tick, hand: game.view().handNumber, line };
+    events.push(event);
+  };
+  const take = (lines: readonly HookLine[] | void) => {
+    if (!lines) return;
+    for (const line of lines) {
+      if (line.startTick !== undefined && line.startTick > clock.tick) waiting.push(line);
+      else say(line);
+    }
+  };
+  /** Puts a happening on the list and tells the hook. A happening raised while the hook is being told waits its turn. */
+  function record(e: GameEvent): void {
+    events.push(e);
+    referee.see(e);
+    if (!hook) return;
+    toTell.push(e);
+    if (telling) return;
+    telling = true;
+    while (toTell.length) take(hook.tell(toTell.shift()!, game.view()));
+    telling = false;
+  }
+
+  const seconds = (value: number | readonly [number, number]) => (typeof value === "number" ? value : pace.range(value[0], value[1]));
+  /** How long the table takes before a step of the dealer's or a man's. */
+  const waitBefore = (step: Step): number => {
+    switch (step.what) {
+      case "start_hand":
+        return seconds(paceSeconds.beforeAnteCall);
+      case "ante":
+        return seconds(paceSeconds.manAnte);
+      case "match_keys":
+        return seconds(paceSeconds.manMatchesKeys);
+      case "shuffle":
+        return seconds(paceSeconds.beforeShuffle);
+      case "deal":
+        return seconds(paceSeconds.shuffle);
+      case "finish_deal":
+        return seconds(paceSeconds.deal);
+      case "open_round":
+        return seconds(paceSeconds.beforeBetting);
+      case "turn":
+        return seconds(paceSeconds.manMove);
+      case "open_draw":
+        return seconds(paceSeconds.beforeDraw);
+      case "draw":
+        return seconds(paceSeconds.manDraw);
+      case "call_for_cards":
+        return seconds(paceSeconds.beforeShowdown);
+      case "show":
+        return seconds(paceSeconds.manShows);
+      case "name_pot":
+        return seconds(paceSeconds.readingTheHands);
+      case "push_pot":
+        return seconds(paceSeconds.potPush);
+      case "end_hand":
+        return seconds(paceSeconds.gatherCards);
+      case "end_night":
+        return seconds(paceSeconds.goodNight);
+      default:
+        return 0;
+    }
+  };
+
+  // The step being waited on, when it came up, and when its doer is ready.
+  let step: Step | null = null;
+  let stepCameTick = 0;
+  let dueTick = 0;
+  let meanwhileAsked = false;
+  // The player's plan for a step of his own.
+  let planInput: PlayerInput | "keep_keys" | null = null;
+  let refusedTries = 0;
+  let nudgesSaid = 0;
+  const thingsLeft = [...(options.things ?? [])];
+
+  const nudgeTimes = (s: Step): { about: NudgeDue["about"]; at: readonly number[] } | null => {
+    if (s.actor !== "You") return null;
+    if (s.what === "ante") return { about: "ante", at: n.anteNudgeSeconds };
+    if (s.what === "turn") return { about: "turn", at: n.turnNudgeSeconds };
+    if (s.what === "draw") return { about: "draw", at: n.turnNudgeSeconds };
+    if (s.what === "show") return { about: "show", at: n.turnNudgeSeconds };
+    return null;
+  };
+
+  const planPlayer = () => {
+    const plan = player.plan(step!, game.view(), refusedTries);
+    planInput = plan.input;
+    dueTick = clock.tick + ticksOf(n, plan.waitSeconds);
+  };
+  /** Looks at what is pending; when it is a new step, sets its clock. */
+  const look = () => {
+    const now = game.pending();
+    if (now === step) return;
+    step = now;
+    stepCameTick = clock.tick;
+    meanwhileAsked = false;
+    refusedTries = 0;
+    nudgesSaid = 0;
+    planInput = null;
+    if (!step) return;
+    if (step.actor === "You") planPlayer();
+    else dueTick = clock.tick + ticksOf(n, waitBefore(step));
+  };
+  const stillAt = (s: Step): boolean => step === s;
+  const tryInput = (input: PlayerInput): boolean => {
+    const counted = game.player(input);
+    look();
+    return counted;
+  };
+
+  game.tick = clock.tick;
+  game.startNight();
+  look();
+
+  while (!game.over) {
+    if (clock.tick > maxTicks) throw new Error(`The night with seed ${seed} did not end in ${maxTicks} ticks.`);
+    game.tick = clock.tick;
+    const view = game.view();
+
+    // Things the player's script holds for this point of this hand.
+    for (let i = 0; i < thingsLeft.length && !game.over; ) {
+      const thing = thingsLeft[i];
+      if (thing.hand < view.handNumber || (thing.hand === view.handNumber && thing.at === game.view().stage)) {
+        thingsLeft.splice(i, 1);
+        if (thing.hand === view.handNumber) tryInput(thing.input);
+      } else i++;
+    }
+
+    const current = step as Step | null;
+    if (current && !game.over) {
+      if (current.actor === "You") {
+        // The nudges for a slow player. The game never moves for him.
+        const nudges = nudgeTimes(current);
+        if (nudges && nudgesSaid < nudges.at.length && clock.tick - stepCameTick >= ticksOf(n, nudges.at[nudgesSaid])) {
+          record({ kind: "nudge_due", tick: clock.tick, hand: view.handNumber, about: nudges.about, which: nudgesSaid + 1, seconds: nudges.at[nudgesSaid] });
+          nudgesSaid++;
+        }
+        if (clock.tick >= dueTick) {
+          if (planInput === "keep_keys") {
+            game.keysHoldRanOut();
+            look();
+          } else if (planInput) {
+            const input: PlayerInput = planInput;
+            const counted = tryInput(input);
+            if (!counted && stillAt(current)) {
+              // A wrong try: the turn is still his, and he tries again.
+              refusedTries++;
+              if (refusedTries > 20) throw new Error(`The made-up player was refused 20 times in a row at ${current.what} (seed ${seed}, tick ${clock.tick}).`);
+              planPlayer();
+            }
+          }
+        }
+      } else if (current.what === "start_hand" && view.handNumber > 0 && !view.nightOver && player.leavesNow(view)) {
+        // Between hands he may get up.
+        tryInput({ do: "leave" });
+      } else {
+        if (!meanwhileAsked) {
+          meanwhileAsked = true;
+          const input = player.meanwhile(current, view);
+          if (input) tryInput(input);
+        }
+        if (stillAt(current) && clock.tick >= dueTick) {
+          // A man does not move while he is saying a line; a dealer's step waits on Sal.
+          const who: SeatName = DEALER_STEPS.has(current.what) ? n.dealer : current.actor;
+          if (!hook?.mayMove || hook.mayMove(who, clock.tick, game.view())) {
+            game.advance();
+            look();
+          }
+        }
+      }
+    }
+
+    // The hook's own step, and the lines that have come due.
+    if (hook?.step && !game.over) take(hook.step(clock.tick, game.view()));
+    for (let i = 0; i < waiting.length; ) {
+      if ((waiting[i].startTick ?? 0) <= clock.tick) say(waiting.splice(i, 1)[0]);
+      else i++;
+    }
+    if (!game.over) clock.advance();
+  }
+  // Lines still waiting when the night ended are printed at its last tick, so that none is lost.
+  for (const line of waiting.splice(0)) say(line);
+
+  const last = game.view();
+  return {
+    seed,
+    nightNumber: last.nightNumber,
+    events,
+    ticks: clock.tick,
+    seconds: clock.tick / n.tickHz,
+    handsPlayed: last.handNumber,
+    endReason: last.nightEndReason ?? "",
+    playerDollars: last.seats.You.stacks * n.stackValue,
+    refereeProblems: referee.problems,
+    view: last,
+  };
+};

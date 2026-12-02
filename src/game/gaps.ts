@@ -25,6 +25,8 @@ export const paceSeconds = {
   beforeBetting: 1.5,
   /** A man thinking before his move. */
   manMove: [1, 3.5] as const,
+  /** From the end of the first betting round to the first man's draw. */
+  beforeDraw: 1.5,
   /** A man picking his cards at the draw, and Sal dealing him new ones. */
   manDraw: [2, 3.5] as const,
   /** From the end of the betting to Sal's call for the cards. */
@@ -71,6 +73,10 @@ export const madeUpPlayer = {
   leavesAfterHands: [16, 26] as const,
   /** Out of money: how often he puts the keys in. Otherwise he keeps them and the hold runs out. */
   stakesKeysChance: 0.8,
+  /** Seconds between a wrong try of his and the next try. */
+  afterFumble: [1.5, 4] as const,
+  /** With a pair and nobody betting: how often he bets it. */
+  betsPairChance: 0.5,
   /** Seconds he takes to put the keys past the line. */
   keys: [3, 9] as const,
 } as const;
