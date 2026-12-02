@@ -1053,7 +1053,7 @@
               0.08
             ],
             "moveShare": [
-              0.03,
+              0.01,
               -0.01,
               0.05
             ],
@@ -1073,11 +1073,11 @@
               0.12
             ],
             "moveShare": [
-              0.045,
+              0.015,
               0,
               0.012
             ],
-            "why": "the outer side of the cheek comes out: the head is widest here below the ears, wider than the temples"
+            "why": "the outer side of the cheek comes out: the head is widest here below the ears, wider than the temples. Taken down from 0.045 to 0.015 (and the first part's from 0.03 to 0.01) after sheet 3: measure_face.py read the head 0.05 to 0.10 of the height wider than F1 at 0.65 to 0.80 down (0.755 against 0.656 at 0.75). The hang down is kept: it is what mends jawOpen's stretch"
           }
         ]
       },
