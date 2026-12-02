@@ -36,9 +36,10 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 4:03:59 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 5:35:01 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `beer.smash`: take 1, the whole take (3.000 s; its sound runs 0.11 to 1.46 s); turned down 0.4 dB (true peak -0.6 dB, over -1 dB); `public/audio/opus/sfx/beer.smash.ogg` (48187 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.smash.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `beer.smash`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/beer.smash.piece1.wav` (576044 bytes, sha256 3c17305511440ff2); both sets are encoded from it with no filter added
+- `beer.smash`: held to the peak on the file that ships (Decision B59), at no cost: the shipped files' loudest decoded samples were opus -0.9 dB, mp3 -0.7 dB against the limit -1 dB; the lossless cut was turned down 0.7 dB in 2 steps (each step: the overshoot then measured and 0.1 dB) and both sets encoded again; now opus -1.7 dB, mp3 -1.6 dB.
+- `beer.smash`: take 1, the whole take (3.000 s; its sound runs 0.11 to 1.46 s); turned down 0.4 dB (true peak -0.6 dB, over -1 dB); `public/audio/opus/sfx/beer.smash.ogg` (48220 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.smash.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `beer.smash`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/beer.smash.piece1.wav` (576044 bytes, sha256 5bc5daf87d7856ed); both sets are encoded from it with no filter added
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

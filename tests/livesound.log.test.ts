@@ -7,7 +7,7 @@ import { emptyWorld } from "../src/core/world";
 import { bedGain } from "../src/scenes/room/index";
 import { SOUND } from "../src/sound/book";
 import { forceOfSpeed, gainOfForce, indexOf, isSounding, pieceOfForce, quiet, sounding } from "../src/sound/log";
-import { radioAt, radioRound } from "../src/sound/radio";
+import { radioAt, radioGapSeconds, radioRound } from "../src/sound/radio";
 import { lineKey, RADIO_KEY, STATIC_KEY } from "../src/sound/system";
 import { ctxOf, stepNight } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
@@ -186,12 +186,12 @@ describe("the radio in the log", () => {
     expect(radioAt(1987, 0, clock, config)).toEqual({ pieceId: first, since: 0 });
     expect(radioAt(1987, length - 1, clock, config).pieceId).toBe(first);
     expect(radioAt(1987, length, clock, config)).toEqual({ pieceId: null, since: length });
-    const gap = Math.round(TUNING.radioGapSeconds * config.clock.tickHz);
+    const gap = Math.round(radioGapSeconds() * config.clock.tickHz);
     expect(radioAt(1987, length + gap, clock, config)).toEqual({ pieceId: radioRound(1987, 0, config)[1], since: length + gap });
   });
   it("puts each piece in the log once, as music from the radio's place, with static under it", () => {
     const first = radioRound(1987, 0, config)[0];
-    const ticks = Math.round(((config.music.radio.find((p) => p.id === first)?.seconds ?? 0) + TUNING.radioGapSeconds + 2) * config.clock.tickHz);
+    const ticks = Math.round(((config.music.radio.find((p) => p.id === first)?.seconds ?? 0) + radioGapSeconds() + 2) * config.clock.tickHz);
     const { sound } = stepNight(1987, "capture", ticks, { quietTable: true });
     const music = sound.events.filter((e) => e.kind === "music");
     expect(music.map((e) => [e.action, e.id, e.key])).toEqual([

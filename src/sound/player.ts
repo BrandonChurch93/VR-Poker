@@ -46,6 +46,15 @@ interface Voice {
   moves: string | null;
 }
 
+/** A row that was not played because its file was not loaded: which, when, and the state its file was in. */
+export interface SkippedRow {
+  id: string;
+  tick: number;
+  piece: number;
+  /** "waiting" or "fetched": on its way. "missing": not on the site. "undecodable". "absent": not on the list. */
+  file: string;
+}
+
 export interface PlayerStats {
   running: boolean;
   started: number;
@@ -56,6 +65,8 @@ export interface PlayerStats {
   unknown: number;
   /** Rows started at the plain level of their class: the list gave their piece no loudness. */
   noLevel: number;
+  /** The first rows skipped for a file not loaded (at most TUNING.skippedKept), each with the state its file was in. */
+  skipped: SkippedRow[];
   /** Lines started with a gain held under mix.voiceLufs by their own peak (decision B50). */
   heldByPeak: number;
 }
@@ -166,6 +177,15 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
   const waiting = new Map<string, SoundEvent>();
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
+  const skipped: SkippedRow[] = [];
+  /** Counts a row skipped for a file not loaded, and keeps the first few to name them in the stats line. */
+  const skip = (row: SoundEvent) => {
+    counts.notLoaded++;
+    if (skipped.length >= TUNING.skippedKept) return;
+    const pieces = loader.pieces(row.id);
+    const piece = pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0;
+    skipped.push({ id: row.id, tick: row.tick, piece, file: loader.fileState(row.id, piece) });
+  };
 
   const place = (p: PannerLike, at: Vec3) => {
     if (p.positionX && p.positionY && p.positionZ) {
@@ -313,7 +333,7 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     if (row.key !== null && long && canCome(row)) {
       waiting.set(row.key, row);
       loader.want([row.id]);
-    } else counts.notLoaded++;
+    } else skip(row);
   };
 
   const handle = (row: SoundEvent, world: Readonly<World>) => {
@@ -415,7 +435,7 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
         else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);
-          counts.notLoaded++;
+          skip(row);
         }
       }
       const now = audio.currentTime;
@@ -433,7 +453,7 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
         ramp(buses.effects.gain, voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, heldByPeak: counts.heldByPeak }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], heldByPeak: counts.heldByPeak }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,

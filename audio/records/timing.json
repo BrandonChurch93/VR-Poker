@@ -1,7 +1,7 @@
 {
  "note": "kit/addenda/009, section 4 (M23). Written by node pipeline/sound/timing.mjs. No call was made. Word times are a tool's (STATED); the sounding stretch is MEASURED.",
- "when": "Dec 2, 2026, 4:45 AM MT",
- "wrote": "the timing that ships was written into audio/voice/cuts/<row>.json",
+ "when": "Dec 2, 2026, 5:11 AM MT",
+ "wrote": "nothing: this run only measured",
  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
  "secondTool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
  "numbers": {
@@ -6319,11 +6319,21 @@
    "outsideTheSoundAsItCame": [
     "Heh."
    ],
+   "endMovedToTheSound": {
+    "words": [
+     {
+      "w": "Heh.",
+      "from": 2.73,
+      "to": 2.42
+     }
+    ],
+    "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
+   },
    "wordTimes": [
     {
      "w": "Heh.",
      "start": 2.17,
-     "end": 2.73
+     "end": 2.42
     }
    ],
    "toolWords": [

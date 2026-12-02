@@ -29,6 +29,31 @@ export interface TalkOptions {
    * depends on loading. A function that always answers true changes nothing, draw for draw.
    */
   lineReady?: (lineId: string) => boolean;
+  /**
+   * For the take of a review piece only (the preset `review.hand`, src/capture/presets.ts). Left out,
+   * always, in live play and in every other take: the talk then draws its lines as the kit says.
+   */
+  picks?: TalkPicks;
+}
+
+/**
+ * The rows of a review piece, said in one scripted hand in place of drawn ones (kit/11-TALK.md,
+ * section 8: the piece "as it sounds in the room"). In the picked hand a moment that is set off says
+ * the next row of the list, and only if that row is its own to say: a first line of the moment, the
+ * mover's, with its conditions true. If not, nothing is said. Outside the picked hand nothing is said.
+ * No exchange, story, answer or filler is said. The talk's facts are kept as always.
+ */
+export interface TalkPicks {
+  /** The hand of the night the rows are said in. */
+  hand: number;
+  /** The rows, in the order of the piece. */
+  rows: readonly string[];
+  /** A row said at a moment that is not its own: the row, and the moment it is said at. Each is a departure, named in the preset. */
+  moved?: Readonly<Record<string, string>>;
+  /** Rows said past a tell (the trigger's own filter of the moment's lines). Each is a departure, named in the preset. */
+  pastTell?: readonly string[];
+  /** Chances of talk.chances answered by the piece in the picked hand, in place of a draw of the seeded generator. */
+  chances?: Readonly<Record<string, boolean>>;
 }
 
 /** A note on a moment that was set off and gave no line, with the reason. For the night on paper. */
@@ -316,6 +341,38 @@ export const createTalk = (options: TalkOptions): Talk => {
 
   /** Set by plan() when a nudge between the men is left out inside the lockout: the note that says so. */
   let leftOut = "";
+
+  // ---- the picked rows of a review piece (options.picks; the preset review.hand and nothing else) ----
+  const picks = options.picks ?? null;
+  /** How many of the picked rows have been chosen so far. */
+  let pickAt = 0;
+  const pick = (m: Moment, fire: Fire, count: number): Planned[] => {
+    const p = picks as TalkPicks;
+    const no = (why: string): Planned[] => {
+      leftOut = `not said: ${why}`;
+      return [];
+    };
+    if (hand !== p.hand) return no(`this night says the picked rows of a review piece in hand ${p.hand} and nothing in any other hand`);
+    const id = p.rows[pickAt];
+    if (id === undefined) return no("the picked rows of the review piece have all been said");
+    const movedTo = p.moved?.[id];
+    if (movedTo !== undefined && movedTo !== m.id) return no(`the next picked row is ${id}, which the piece says at ${movedTo}`);
+    const home = movedTo !== undefined ? (MOMENT_OF_ENTRY.get(id) ?? m) : m;
+    const e = home.entries.find((x) => x.id === id);
+    if (!e) return no(`the next picked row is ${id}, and it is no row of this moment`);
+    if (!isRoot(home, e)) return no(`${id} answers another line and does not start its moment`);
+    if (fire.who && e.speaker !== fire.who) return no(`${id} is ${e.speaker}'s line and this is ${fire.who}'s moment`);
+    if (e.nth !== null && e.nth !== count) return no(`${id} is said the ${e.nth}. time only, and this is time ${count}`);
+    if (!needsTrue(e.needs)) return no(`the conditions of ${id} are not true (${e.needs.join(", ")})`);
+    if (lineFor(e) !== e.id) return no(`${id} is said once a night and has been said`);
+    if (fire.only && !fire.only(e)) {
+      if (!(p.pastTell ?? []).includes(id)) return no(`a tell keeps ${e.speaker} from ${id} now`);
+      note(m.id, `${id} is said past a tell: the piece's own row, named in the preset`);
+    }
+    if (movedTo !== undefined) note(m.id, `${id} is said here and not at its own moment ${home.id}: the piece's own row, named in the preset`);
+    pickAt++;
+    return [planned(e, m)];
+  };
   const plan = (m: Moment, fire: Fire, count: number, level: number): Planned[] => {
     const items: Planned[] = [];
     if (m.play === "sequence") {
@@ -420,13 +477,13 @@ export const createTalk = (options: TalkOptions): Talk => {
     counts.set(m.id, count);
     const level = m.level;
     leftOut = "";
-    const items = plan(m, fire, count, level);
+    const items = picks ? pick(m, fire, count) : plan(m, fire, count, level);
     if (leftOut) {
       note(m.id, leftOut);
       return null;
     }
     // The lines that answer one of these lines in another moment (a reply chain) follow in the same play.
-    for (const p of [...items]) {
+    for (const p of picks ? [] : [...items]) {
       if (p.actOnly) continue;
       for (const reply of REPLIES.get(p.lineId) ?? []) {
         const replyRow = (ROWS_BY_KIND.get("talk.reply") ?? []).find((r) => r.moment === reply.id);
@@ -736,7 +793,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     times: (id) => counts.get(id) ?? 0,
     started: (id) => startedTonight.has(id),
     heardBefore: (id) => heardBefore.has(id),
-    chance: (name) => rng.chance(T.chances[name]),
+    chance: (name) => (picks && hand === picks.hand && picks.chances && Object.prototype.hasOwnProperty.call(picks.chances, name) ? picks.chances[name] : rng.chance(T.chances[name])),
     coin: () => rng.chance(0.5),
     armed: (name) => armed.has(name) && (armed.get(name) as number) >= hand,
     disarm: (name) => void armed.delete(name),
