@@ -13,7 +13,7 @@ import { BODY_PARTS, moveOwnThing } from "../src/faces/body";
 import { faceAt } from "../src/faces/face";
 import { curveAt } from "../src/faces/performance";
 import type { Face } from "../src/faces/types";
-import { BREATH_M, seatSal, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
+import { BREATH_M, LOOK_STILL, lookWeight, seatSal, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import { boneNumbers, builtOnDisk, builtPaths, joinFromDisk, lineOnDisk } from "../src/scenes/sal/built/testing";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
@@ -378,6 +378,65 @@ describe("the built Sal, joined: his body's file, his head's file and the face p
     );
     expect(inHand).toBeLessThan(1e-6);
     expect(live.length).toBeGreaterThan(0);
+  });
+
+  built("the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm", async () => {
+    const man = await joinFromDisk("film");
+    seatSal(man, config);
+    const tip = cigarTipOf(man.head)!;
+    expect(Object.keys(man.cigar).length).toBeGreaterThan(0);
+    const world = emptyWorld(config, 1);
+    const wide = stillFace();
+    // the widest turn the look can ask of the head: the config's own number, to his left and down
+    const max = config.faces.live.headMaxDegrees;
+    wide.head = { yaw: (max.yaw * Math.PI) / 180, pitch: (max.down * Math.PI) / 180, roll: 0 };
+    const still = stillFace();
+    const said: string[] = [];
+    for (const [name, steps] of Object.entries(man.cigar)) {
+      const at = (face: Face, step: number): { tip: [number, number, number]; look: number; heading: number; eye: number } => {
+        const shown = man.drawAt(world, 0, { play: { name, step }, face });
+        const f = forwardOf(man.body.head);
+        return { tip: cigarTipNow(man.head, tip), look: shown.look, heading: Math.atan2(f.x, f.z), eye: shown.face.eyes.left.yaw };
+      };
+      // the weight is the step's alone: 0 at the take and the return and one step each side, 1 far from both, never outside 0 to 1
+      for (const step of [steps.out - LOOK_STILL.stillSteps, steps.out, steps.out + LOOK_STILL.stillSteps, steps.back - LOOK_STILL.stillSteps, steps.back, steps.back + LOOK_STILL.stillSteps]) expect(lookWeight(step, steps), `step ${step}`).toBe(0);
+      for (let step = 0; step < steps.steps; step++) {
+        const w = lookWeight(step, steps);
+        expect(w).toBeGreaterThanOrEqual(0);
+        expect(w).toBeLessThanOrEqual(1);
+        // no jump of the weight between two steps: at most one ease step's share
+        expect(Math.abs(w - lookWeight(step + 1, steps))).toBeLessThan(1.6 / LOOK_STILL.easeSteps);
+        expect(at(wide, step).look).toBe(w);
+      }
+      const far = steps.out + LOOK_STILL.stillSteps + LOOK_STILL.easeSteps;
+      if (far < steps.back - LOOK_STILL.stillSteps - LOOK_STILL.easeSteps) expect(lookWeight(far, steps)).toBe(1);
+      // the same step drawn after other steps: the same numbers (no history)
+      const once = at(wide, steps.out);
+      at(wide, 0);
+      at(wide, steps.steps - 1);
+      expect(at(wide, steps.out)).toEqual(once);
+      // the take and the return, the frame before and the frame of it
+      const wideOut = dist(at(wide, steps.out - 1).tip, at(wide, steps.out).tip);
+      const stillOut = dist(at(still, steps.out - 1).tip, at(still, steps.out).tip);
+      const wideBack = dist(at(wide, steps.back - 1).tip, at(wide, steps.back).tip);
+      const stillBack = dist(at(still, steps.back - 1).tip, at(still, steps.back).tip);
+      expect(wideOut, "the tip's move from the frame before the take to the frame of the take, the look at its widest").toBeLessThan(0.002);
+      expect(Math.abs(wideOut - stillOut), "what the look adds at the take").toBeLessThan(1e-6);
+      expect(Math.abs(wideBack - stillBack), "what the look adds at the return").toBeLessThan(1e-6);
+      // the head is as the performance leaves it at the take, and the eyes have taken the turn up to their limit
+      const taken = at(wide, steps.out);
+      const plain = at(still, steps.out);
+      expect(Math.abs(taken.heading - plain.heading)).toBeLessThan(1e-9);
+      expect(taken.eye).toBeGreaterThan(plain.eye);
+      // far from both, the whole turn is on the head
+      const farStep = Math.round((steps.out + steps.back) / 2);
+      const turned = at(wide, farStep);
+      const unturned = at(still, farStep);
+      said.push(
+        `${name} (out at step ${steps.out}, back at step ${steps.back}), a head turn of ${max.yaw} degrees to the side and ${max.down} down asked: the tip moves ${mm(wideOut)} from step ${steps.out - 1} to ${steps.out} (a still face: ${mm(stillOut)}) and ${mm(wideBack)} from step ${steps.back - 1} to ${steps.back} (a still face: ${mm(stillBack)}, the hand's own travel in the file); at step ${farStep} the weight is ${turned.look.toFixed(3)} and the head's heading is ${(((turned.heading - unturned.heading) * 180) / Math.PI).toFixed(2)} degrees off the still one; at the take the left eye's yaw is ${((taken.eye * 180) / Math.PI).toFixed(2)} degrees (a still face: ${((plain.eye * 180) / Math.PI).toFixed(2)})`,
+      );
+    }
+    console.log(`MEASURED the look held still (stillSteps ${LOOK_STILL.stillSteps}, easeSteps ${LOOK_STILL.easeSteps}): ${said.join("; ")}`);
   });
 
   built("MEASURED: where the built man's head and mouth are against the places the puppet writes into world.men.Sal", () => {

@@ -2,7 +2,7 @@
 // STILLS OF THE BUILT SAL FROM THE BENCH PAGE (bench.html), for the lead. Not for Brandon.
 //
 //   node src/scenes/sal/built/bench.shots.mjs [--files out/work] [--to out/work/sal_bench] [--port 5197]
-//        [--only d179,rest,hands] [--note "head of <commit>"]
+//        [--only d179,d179rest,rest,hands,look] [--note "head of <commit>"]
 //
 // It starts the dev server, opens the bench page in the workspace's own browser (launch, with the
 // frame limit left on: tools/lib/browser.mjs) and asks it for pictures:
@@ -43,6 +43,8 @@ const job = { files, note: args.note || "", url, sets: {}, seconds: {} };
 const { browser, page, consoleLines } = await launch({ width: 780, height: 780, frameLimit: true });
 const notFound = [];
 page.on("response", (r) => { if (r.status() >= 400) notFound.push(`${r.status()} ${r.url()}`); });
+page.on("console", (m) => { if (m.type() === "error") notFound.push(`console error at ${m.location().url}: ${m.text()}`); });
+page.on("requestfailed", (r) => notFound.push(`failed ${r.url()}`));
 try {
   await page.goto(url);
   await page.waitForFunction(() => window.bench && window.bench.ready, null, { timeout: 120000 });
@@ -86,6 +88,22 @@ try {
       return { ok: true, picture: b.picture(), numbers: b.numbers() };
     }, { view: "body", degrees: 38 });
     job.seconds.rest = (Date.now() - t0) / 1000;
+  }
+  // The look held still round the cigar's take: one performance, he looks far to his side the whole time.
+  if (only.includes("look")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 390, height: 390 });
+    const name = "sal.action.idle-at-the-table.2";
+    for (const step of [0, 2, 3, 4, 5, 6, 8, 12, 42, 44, 46, 47, 48, 49, 50, 56]) {
+      await shot("look", `look.step${String(step).padStart(2, "0")}`, ({ name, step, point }) => {
+        const b = window.bench;
+        b.view("body", 40);
+        const ok = b.performance(name, step);
+        b.lookAt(point[0], point[1], point[2]);
+        return { ok, picture: ok ? b.picture() : "", numbers: b.numbers() };
+      }, { name, step, point: [1.4, 1.2, -0.3], view: "body", degrees: 40 });
+    }
+    job.seconds.look = (Date.now() - t0) / 1000;
   }
   if (only.includes("hands")) {
     const t0 = Date.now();

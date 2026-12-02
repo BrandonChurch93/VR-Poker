@@ -49,6 +49,8 @@ interface BenchNumbers {
   line: { id: string | null; frame: number; state: string; closed: boolean };
   jawOpen: number;
   head: Face["head"];
+  look: number;
+  eyeLeft: { yaw: number; pitch: number };
   shoulders: number;
   breath: number;
   stepped: boolean;
@@ -142,6 +144,13 @@ const bench = {
     play = { name, step };
     return true;
   },
+  /** After `performance` or `rest`: he looks at this point of the room, and has for long (the live layer turns him). */
+  lookAt(x: number, y: number, z: number): void {
+    const s = world.men.Sal;
+    s.lookPoint = [x, y, z];
+    s.lookFromPoint = [x, y, z];
+    s.lookSince = 0;
+  },
   steps(name: string): number {
     return man?.clips.get(name)?.steps ?? 0;
   },
@@ -169,6 +178,8 @@ const bench = {
       line: { id: world.men.Sal.lineId, frame: shown.face.line.frame, state: shown.face.line.state, closed: shown.face.line.closed },
       jawOpen: shown.face.shapes.jawOpen ?? 0,
       head: shown.face.head,
+      look: shown.look,
+      eyeLeft: shown.face.eyes.left,
       shoulders: shown.face.shoulders.yaw,
       breath: shown.face.breath.chest * shown.face.breath.depth,
       stepped: man.stepped,

@@ -43,6 +43,24 @@ export interface Clip {
 /** Where the cigar is, by the body's record (cigar.json): in his mouth, or in a hand from step `out` up to step `back`. */
 export const CIGAR: Readonly<Record<string, CigarStepsRow>> = cigarSteps.performances as Record<string, CigarStepsRow>;
 
+/**
+ * THE LOOK HELD STILL WHILE A HAND IS AT HIS MOUTH (the lead, Dec 2, 2026, B191). The numbers, in one place.
+ * The cigar is taken at the pose of the step the body's record names, with the head as the performance
+ * leaves it. So the live look's turn of the neck and head is weighted to 0 for `stillSteps` puppet steps
+ * each side of the step the cigar leaves his mouth and of the step it is back, and eases from and to 1
+ * over `easeSteps` steps outside that. What the head gives up the eyes take, up to their own limits (the
+ * lids' follow shapes stay as faceAt gave them). A function of the performance's step alone: no history.
+ * STARTING NUMBERS: 6 steps is 0.4 s at 15 steps a second.
+ */
+export const LOOK_STILL = { stillSteps: 1, easeSteps: 6 } as const;
+/** 0 to 1: how much of the live look's head turn is laid on at this step of a performance whose cigar steps are `row`. */
+export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
+  if (!row) return 1;
+  const near = Math.min(Math.abs(step - row.out), Math.abs(step - row.back));
+  const t = Math.max(0, Math.min(1, (near - LOOK_STILL.stillSteps) / LOOK_STILL.easeSteps));
+  return t * t * (3 - 2 * t);
+};
+
 export interface JoinOptions {
   config: ShowcaseConfig;
   /** The body file's scene and its performances, as GLTFLoader gives them. */
@@ -66,6 +84,8 @@ export interface Shown {
   now: Now;
   face: Face;
   cigar: "head" | "L" | "R";
+  /** 0 to 1: how much of the look's head turn was laid on (LOOK_STILL); 1 away from the cigar's take. */
+  look: number;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
 }
@@ -257,6 +277,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       });
     }
     order.push("faceAt");
+    // The look held still round the cigar's take (LOOK_STILL): by this step of this performance alone.
+    const look = now.as === "PLAYS" && clips.get(now.name)?.steps === cigar[now.name]?.steps ? lookWeight(now.step, cigar[now.name]) : 1;
+    if (look < 1) {
+      const from: Face = face;
+      const lim = head.numbers.eyeTurnDegrees;
+      const use = c.faces.live.eyeUse;
+      const rad = Math.PI / 180;
+      const eye = (e: { yaw: number; pitch: number }, left: boolean): { yaw: number; pitch: number } => {
+        const yaw = e.yaw + (1 - look) * from.head.yaw;
+        const top = ((left ? yaw > 0 : yaw < 0) ? lim.out : lim.in) * rad * use;
+        return { yaw: Math.max(-top, Math.min(top, yaw)), pitch: Math.max(-lim.up * rad * use, Math.min(lim.down * rad * use, e.pitch + (1 - look) * from.head.pitch)) };
+      };
+      face = {
+        ...from,
+        eyes: { left: eye(from.eyes.left, true), right: eye(from.eyes.right, false) },
+        head: { yaw: from.head.yaw * look, pitch: from.head.pitch * look, roll: from.head.roll * look },
+      };
+    }
     // 3 and 4.
     applyFace(head, face);
     order.push("applyFace");
@@ -268,7 +306,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
     root.updateMatrixWorld(true);
-    return { now, face, cigar: want, order };
+    return { now, face, cigar: want, look, order };
   };
 
   const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };
