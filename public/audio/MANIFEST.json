@@ -499,8 +499,8 @@
    "kind": "loop",
    "group": "beds",
    "take": 1,
-   "source": "audio/sfx/source/bed.radio_static.take1.wav",
-   "machineChecks": "not passed: its one remake is due",
+   "source": "audio/sfx/source/bed.radio_static.take1.remake.wav",
+   "machineChecks": "passed",
    "gainDb": 0,
    "sounding": {
     "start": 0,
@@ -512,8 +512,8 @@
     "source": {
      "pass": true,
      "lines": [
-      "PASS: the loop's join: the step from the last sample to the first is 0.00040; the largest step between neighbours within 0.05 s of the join is 0.00224 (allowed 1 times that)",
-      "PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.43 dB apart; allowed 1 dB)"
+      "PASS: the loop's join: the step from the last sample to the first is 0.00008; the largest step between neighbours within 0.05 s of the join is 0.00612 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -44.5 dB and the last -45.1 dB (0.60 dB apart; allowed 1 dB)"
      ]
     },
     "sets": {
@@ -528,8 +528,8 @@
         "pass": true,
         "decodedSamples": 720000,
         "lines": [
-         "PASS: the loop's join: the step from the last sample to the first is 0.00009; the largest step between neighbours within 0.05 s of the join is 0.00233 (allowed 1 times that)",
-         "PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.41 dB apart; allowed 1 dB)"
+         "PASS: the loop's join: the step from the last sample to the first is 0.00031; the largest step between neighbours within 0.05 s of the join is 0.00588 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -44.4 dB and the last -45.1 dB (0.63 dB apart; allowed 1 dB)"
         ]
        }
       ]
@@ -545,8 +545,8 @@
         "pass": true,
         "decodedSamples": 768000,
         "lines": [
-         "PASS: the loop's join: the step from the last sample to the first is 0.00056; the largest step between neighbours within 0.05 s of the join is 0.00216 (allowed 1 times that)",
-         "PASS: the loop's two ends: the first second is -51.8 dB and the last -52.3 dB (0.42 dB apart; allowed 1 dB)"
+         "PASS: the loop's join: the step from the last sample to the first is 0.00032; the largest step between neighbours within 0.05 s of the join is 0.00601 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -44.7 dB and the last -45.3 dB (0.58 dB apart; allowed 1 dB)"
         ]
        }
       ]
@@ -556,21 +556,21 @@
    "files": {
     "opus": {
      "file": "public/audio/opus/sfx/bed.radio_static.ogg",
-     "bytes": 222824,
-     "sha256": "7f933c967abbbbe4",
+     "bytes": 224049,
+     "sha256": "6ed8a4fb0495908e",
      "seconds": 15,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -30.8
+     "peakDb": -28
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/bed.radio_static.mp3",
      "bytes": 385364,
-     "sha256": "3fadcd0ddc4658f6",
+     "sha256": "afca5f26e0b1ed6d",
      "seconds": 16,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -30.9
+     "peakDb": -28
     }
    }
   }
