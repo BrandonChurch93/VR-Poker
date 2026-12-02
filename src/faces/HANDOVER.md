@@ -37,9 +37,11 @@ No line was added to `package.json`: this folder has no npm script. Nothing outs
 
 All on this machine, Dec 2, 2026, between 4:50 and 5:10 AM MT.
 
-- `npx vitest run tests/faces`: 29 tests; 26 pass, 2 skipped (no `public/faces/` on this branch), 1 fails (the rough head's right lid: 1 of 160 front points of the eyeball shows at `eyeBlinkRight` 1; the film head shows 0 and 0; open eyes show 51 and 53). With no head file built, the head tests skip and say so.
+- `npx vitest run tests/faces`: 30 tests; 26 pass, 3 skipped (no `public/faces/` on this branch), 1 fails (the rough head's right lid: 1 of 160 front points of the eyeball shows at `eyeBlinkRight` 1; the film head shows 0 and 0; open eyes show 51 and 53). With no head file built, the head tests skip and say so.
 - On the real bake (`origin/agent/pipeline-faces` 31aface, unpacked to a scratch folder): 657 files read, 0 refused; the files' step digits equal the player's own rule at all 4 starts, 0 differences; 653 closures at 4 starts = 2,612 cases, each with a whole step that shows a frame of the closure through `faceAt`, 0 lost.
 - On the same bake: every file cut at its widest jaw, at 4 starts = 2,628 cuts: at the next step the face is on the file's last frame, every mouth shape at that frame's value, 0 faults; and in no file is the jaw of the last frame wider than the first.
+- On the same bake, every file played with the top temper, every tell and a grin, a puff and a brow of the body at 1: 84,163 faces, largest value 1, none under 0; 3,420 of them on a closure, each with every mouth shape at the file's own value.
+- The head of round 4a (`origin/agent/blender-look` 5cc202a, built in a scratch worktree at 5:14 AM, 2 min 23 s): this folder reads it with no change, by names alone (4 parts, 68 shapes film, 47 rough; the eyeball now has 240 front points). In a blink at `eyeBlink*` 1 the film head shows 0 points of the left eyeball and 1 of the right; the rough head shows 2 and 3. The points sit about a third of the eye's radius under its centre, at the front. So on that head the lid test fails on both files.
 - Blinks: gaps 2.10 to 5.90 s over 2,246 gaps (the config's range is 2 to 6); the nearest blinks of two men are 10 ticks apart (a blink is 9 ticks); in every blink the lids are fully shut for a whole face step.
 - The same seed and input give byte-equal faces: 3 men, 3,600 ticks, drawn in two orders.
 - Over 100,000 faces across the mood mixes, tempers, tells and body numbers: largest shape value 1.0, smallest 0.
@@ -56,7 +58,8 @@ All on this machine, Dec 2, 2026, between 4:50 and 5:10 AM MT.
 | `npx tsc --noEmit` | Types | under 1 minute |
 | `npx vitest run tests/faces` | This folder's tests | 5 seconds |
 | `mkdir -p out/work/faces-real && git archive origin/agent/pipeline-faces public/faces \| tar -x -C out/work/faces-real` | The pipeline's files into a scratch folder, before they are on `main` | seconds |
-| `FACES_DIR=out/work/faces-real/public/faces npx vitest run tests/faces.test.ts` | The files test on that folder | 5 seconds |
+| `FACES_DIR=out/work/faces-real/public/faces npx vitest run tests/faces.test.ts` | The files tests on that folder | 8 seconds |
+| `git worktree add --detach /tmp/look origin/agent/blender-look`, link `.tools` and `node_modules` into it, run the head's one command there, then `FACES_HEAD_DIR=/tmp/look/out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts` | The head tests on a head built from another branch | 2.5 minutes, then 2 seconds |
 | `npx vite --port 5199 --strictPort`, then open `/src/faces/viewer.html?man=Sal&line=D1.79&stepped=1&head=/out/work/look/ict_facekit/sal-head&faces=/out/work/faces-real/public/faces` | The bench page | starts in 1 second |
 | `npx vitest run` | The whole suite, alone on the machine | 4 minutes 15 seconds |
 
