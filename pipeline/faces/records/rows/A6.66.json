@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.66.json",
   "sha": "26c7a58cfabbf472"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Damn",
@@ -34,7 +39,7 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.91,
+   "start": 0.848,
    "end": 1.022
   },
   {
@@ -58,7 +63,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.87,
+   "start": 1.808,
    "end": 1.982
   },
   {

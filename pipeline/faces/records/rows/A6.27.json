@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.27.json",
   "sha": "76d818299024c2a4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "I'm",
@@ -62,7 +67,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
+   "start": 0.018,
    "end": 0.249
   },
   {
@@ -118,7 +123,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.04,
+   "start": 0.978,
    "end": 1.12
   },
   {

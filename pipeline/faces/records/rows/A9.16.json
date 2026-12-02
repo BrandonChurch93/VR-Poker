@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A9.16.json",
   "sha": "01e744e13cf0fa88"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Two",
@@ -95,7 +100,7 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.12,
+   "start": 1.058,
    "end": 1.264
   },
   {

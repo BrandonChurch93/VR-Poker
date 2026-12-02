@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.78.json",
   "sha": "115d605a532ec54b"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "The",
@@ -41,7 +46,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.364,
+   "start": 0.302,
    "end": 0.413
   },
   {
@@ -81,7 +86,7 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.871,
+   "start": 0.809,
    "end": 0.969
   },
   {

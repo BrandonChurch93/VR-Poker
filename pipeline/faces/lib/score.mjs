@@ -38,7 +38,10 @@ const pearson = (a, b) => {
  * and the timing, the same truth for every candidate). `loud` is the loudness of the sound on every
  * frame, or null for a silent row. Lengths in the result are millimetres.
  */
-export function scoreFile(file, sounds, loud, prepared, checks) {
+export function scoreFile(file, sounds, loud, prepared, checks, { alsoEarlierBy = 0 } = {}) {
+  // `alsoEarlierBy`: seconds, for knowing only. A mouth made from the sound alone may shut the lips
+  // before the time the dictionary and the tool give a sound. Each closure is looked for a second
+  // time in a span that starts this much earlier; the count is given beside the check, never as it.
   const { head, mouth, openGap, chin } = prepared;
   const frames = file.frames, per = file.steps.per, last = frames - 1;
   const missing = Object.keys(file.curves).filter((n) => !prepared.names.has(n));
@@ -67,7 +70,7 @@ export function scoreFile(file, sounds, loud, prepared, checks) {
     const series = s.closed ? gap : under;
     for (let f = a; f <= b; f++) if (series[f] < best) { best = series[f]; at = f; }
     const item = { sound: s.sound, word: s.word, frame: at, mm: Math.round(best * 1e5) / 100, reached: best <= tolerance };
-    if (s.closed) closures.push(item); else { item.lipsAlsoShut = gap[at] <= tolerance; teeth.push(item); }
+    if (s.closed) { let wide = best; for (let f = Math.max(0, frameOf(s.start - alsoEarlierBy) - per); f < a; f++) if (gap[f] < wide) wide = gap[f]; item.reachedIfLookedEarlier = wide <= tolerance; closures.push(item); } else { item.lipsAlsoShut = gap[at] <= tolerance; teeth.push(item); }
   }
   let jaw = null;
   if (loud) {
@@ -83,7 +86,7 @@ export function scoreFile(file, sounds, loud, prepared, checks) {
   return {
     id: file.id, route: file.made.route, timing: file.timing.from, timingChecked: file.timing.checked,
     openGapMm: Math.round(openGap * 1e5) / 100, toleranceMm: Math.round(tolerance * 1e5) / 100,
-    closures: { wanted: closures.length, reached: closures.filter((c) => c.reached).length, list: closures },
+    closures: { wanted: closures.length, reached: closures.filter((c) => c.reached).length, reachedIfLookedEarlier: closures.filter((c) => c.reachedIfLookedEarlier).length, list: closures },
     lipGapMaxMm: Math.round(Math.max(...gap) * 1e5) / 100,
     lipToTeeth: { wanted: teeth.length, reached: teeth.filter((c) => c.reached).length, lipsAlsoShut: teeth.filter((c) => c.lipsAlsoShut).length, list: teeth },
     jaw, topValue: Math.round(top * 1000) / 1000, pastTop: top > checks.maxShapeValue, shapesNotOnHead: missing,

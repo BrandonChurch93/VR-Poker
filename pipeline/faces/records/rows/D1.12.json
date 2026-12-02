@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.12.json",
   "sha": "027edac6a2908cd4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "It",
@@ -69,7 +74,7 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.09,
+   "start": 0.028,
    "end": 0.199
   },
   {

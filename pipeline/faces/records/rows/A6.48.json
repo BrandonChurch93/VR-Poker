@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.48.json",
   "sha": "95991c39f75ff9d1"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Raise",
@@ -48,7 +53,7 @@
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.434,
+   "start": 0.372,
    "end": 0.463
   },
   {
@@ -72,7 +77,7 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.85,
+   "start": 0.788,
    "end": 1
   },
   {
@@ -96,7 +101,7 @@
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.33,
+   "start": 1.268,
    "end": 1.377
   },
   {

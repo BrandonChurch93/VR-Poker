@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.84.json",
   "sha": "4aea681220083f6f"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Eventually",

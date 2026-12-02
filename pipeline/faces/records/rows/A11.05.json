@@ -12,6 +12,11 @@
   "file": null,
   "sha": null
  },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "You'll",

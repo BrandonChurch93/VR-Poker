@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.11.json",
   "sha": "69e614212aa1deed"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Be",
@@ -69,7 +74,7 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.16,
+   "start": 0.098,
    "end": 0.211
   },
   {
@@ -125,7 +130,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.08,
+   "start": 1.018,
    "end": 1.129
   },
   {
@@ -189,7 +194,7 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 2.133,
+   "start": 2.071,
    "end": 2.203
   },
   {
@@ -213,7 +218,7 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 2.44,
+   "start": 2.378,
    "end": 2.472
   },
   {

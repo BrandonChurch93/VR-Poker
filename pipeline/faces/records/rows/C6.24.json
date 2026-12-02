@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C6.24.json",
   "sha": "a92d82eee386450b"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "No",
@@ -41,7 +46,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.14,
+   "start": 0.078,
    "end": 0.17
   },
   {

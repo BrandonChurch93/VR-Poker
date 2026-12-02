@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.r01.json",
   "sha": "be5c394f62fe8554"
  },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [],
  "sounds": [],
  "closures": 0,

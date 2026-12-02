@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.33.json",
   "sha": "47e8a05afa175884"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Bets",
@@ -48,7 +53,7 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.23,
+   "start": 0.168,
    "end": 0.273
   },
   {

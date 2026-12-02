@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.14.json",
   "sha": "83a7360a3f12fbb4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Take",
@@ -41,7 +46,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.83,
+   "start": 1.768,
    "end": 1.864
   },
   {

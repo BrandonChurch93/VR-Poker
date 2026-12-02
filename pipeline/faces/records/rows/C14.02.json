@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C14.02.json",
   "sha": "0717a0c8a96d0f01"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Nobody",
@@ -55,7 +60,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.7,
+   "start": 1.638,
    "end": 1.734
   },
   {

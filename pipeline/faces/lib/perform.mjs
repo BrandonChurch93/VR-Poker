@@ -91,7 +91,7 @@ export function perform(inp) {
   const silent = !voice;
 
   // 1. how long, and when each word is said
-  let seconds, times = null, timing;
+  let seconds, times = null, timing, lead = 0;
   if (voice) {
     seconds = voice.seconds;
     const passed = !!(voice.timing && voice.timing.passed === true);
@@ -107,6 +107,7 @@ export function perform(inp) {
       // the tool that times the words can end a word early (a word of two sounds in 0.02 s): a word
       // takes the room its sounds need from the quiet after it, never from the next word
       t.words = roomForSounds(t.words, words, seconds);
+      lead = data.style.mouthLead.seconds;
       times = t.words; warnings.push(...t.warnings);
       timing = { from: passed ? "checked" : "service", checked: passed, field: passed ? `items.${row.id}.timing.passed` : null, file: voice.timingFile, sha: voice.timingSha };
     }
@@ -120,6 +121,32 @@ export function perform(inp) {
 
   // 2. the mouth from the words
   const spans = wordless ? [] : soundSpans(words, times, data.table);
+  // 3 (first half). loudness of the sound, needed here to hold a word to the end of its sound
+  const heard = voice ? relativeLoudness(loudness(voice, hz, frames)) : null;
+  let held = 0, led = 0;
+  if (heard && !wordless) {
+    // The tool marks the heart of a word, not its first and last sound (MEASURED, style.json
+    // mouthLead.note). So beside a quiet the mouth does not wait for the tool: the first sound of
+    // a word after a quiet starts `lead` seconds early, and the last sound of a word before a
+    // quiet is held to where the sound stops. A closure or a lip-to-teeth sound is not held on.
+    const quiet = data.style.mouthLead.quietSeconds;
+    for (let i = 0; i < spans.length; i++) {
+      const s = spans[i], before = spans[i - 1], next = spans[i + 1];
+      if (lead > 0 && (!before || (before.word !== s.word && times[s.word].start - times[before.word].end >= quiet))) {
+        const from = Math.max(before ? before.end + 0.03 : 0, s.start - lead);
+        if (from < s.start) { s.start = from; led++; }
+      }
+      if (next && next.word === s.word) continue; // not the last sound of its word
+      if (s.closed || s.teeth || data.style.mouthLead.holdToTheSound === false) continue;
+      if (next && times[next.word].start - times[s.word].end < quiet) continue; // no quiet after this word
+      const limit = next ? times[next.word].start - lead - 0.03 : seconds - 0.12;
+      let f = frameOf(s.end);
+      const stop = frameOf(limit);
+      while (f < stop && heard[f] > 0) f++;
+      const until = Math.min(limit, f / hz);
+      if (until > s.end + 1 / hz) { s.end = until; held++; }
+    }
+  }
   const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes });
   const { closed, teeth, talk } = mouth;
   if (mouth.dropped) warnings.push(`${mouth.dropped} lip-to-teeth hold(s) had no room beside a closure and were left out`);
@@ -131,7 +158,7 @@ export function perform(inp) {
 
   // 3. loudness: of the sound, or for a silent row a stand-in from the open sounds
   let loud;
-  if (voice) loud = relativeLoudness(loudness(voice, hz, frames));
+  if (voice) loud = heard;
   else { loud = new Float64Array(frames); for (let f = 0; f < frames; f++) { let v = 0; for (const n of OPEN_VOWELS) v += mouth.weights.get(n)[f]; loud[f] = Math.min(1, v) * 0.8; } }
 
   // every layer adds into `add`; the rest face and the mood stand in `base`
@@ -297,6 +324,8 @@ export function perform(inp) {
   for (const [kind, first, lastFrame] of marks) if (kind === "closed" && (lastFrame - first + 1 < per || lastFrame > last - per || first < per)) throw new Error(`row ${row.id}: a closure (${first} to ${lastFrame}) is shorter than a step or sits in the first or the last step`);
   const record = {
     id: row.id, man, route: file.made.route, silent, seconds, frames, timing,
+    // how far the mouth leads the tool's start of a word after a quiet, how many words it led, and how many were held to the end of their sound
+    lead: { seconds: lead, wordsLed: led, wordsHeldToTheSound: held },
     words: words.map((w, i) => ({ word: w.text, sounds: w.sounds.join(" "), from: w.from, start: Math.round(times[i].start * 1000) / 1000, end: Math.round(times[i].end * 1000) / 1000 })),
     sounds: spans.map((s) => ({ word: s.word, sound: s.sound, closed: s.closed, teeth: s.teeth, start: Math.round(s.start * 1000) / 1000, end: Math.round(s.end * 1000) / 1000 })),
     closures: marks.filter((m) => m[0] === "closed").length, lipToTeeth: marks.filter((m) => m[0] === "teeth").length,

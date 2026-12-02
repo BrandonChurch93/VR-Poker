@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.10.json",
   "sha": "1c5e2b4020f52762"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Allergies",
@@ -27,7 +32,7 @@
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 2.133,
+   "start": 2.071,
    "end": 2.381
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.81.json",
   "sha": "8b33716a78e9d97c"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "You",

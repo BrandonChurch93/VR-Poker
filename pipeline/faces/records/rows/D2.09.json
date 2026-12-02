@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.09.json",
   "sha": "ba4acd09976975f5"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "She",
@@ -151,7 +156,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.383,
+   "start": 0.321,
    "end": 0.421
   },
   {
@@ -215,7 +220,7 @@
    "sound": "SH",
    "closed": false,
    "teeth": false,
-   "start": 1.263,
+   "start": 1.201,
    "end": 1.327
   },
   {
@@ -311,7 +316,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 2.783,
+   "start": 2.721,
    "end": 2.838
   },
   {

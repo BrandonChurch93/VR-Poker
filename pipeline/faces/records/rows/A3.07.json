@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A3.07.json",
   "sha": "b79c62b92d0d45be"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Ten",
@@ -41,7 +46,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.03,
+   "start": 0,
    "end": 0.086
   },
   {

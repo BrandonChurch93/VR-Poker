@@ -184,7 +184,7 @@ export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letter
     prepared[row.speaker] ||= prepareHead(at(headFile));
     // the sounds and their times, and the loudness, as the bake has them (the same for every route)
     const again = makeRow(all, row, { route: "letters" });
-    const s = scoreFile(f, again.record.sounds, again.loud, prepared[row.speaker], all.config.faces.checks);
+    const s = scoreFile(f, again.record.sounds, again.loud, prepared[row.speaker], all.config.faces.checks, { alsoEarlierBy: all.data.style.mouthLead.seconds });
     delete s.series;
     out.push({ man: row.speaker, ...s });
   }

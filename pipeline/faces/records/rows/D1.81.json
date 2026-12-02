@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.81.json",
   "sha": "6a391212bd8520c8"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "And",
@@ -48,7 +53,7 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.02,
+   "start": 0,
    "end": 0.119
   },
   {
@@ -128,7 +133,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.06,
+   "start": 0.998,
    "end": 1.104
   },
   {

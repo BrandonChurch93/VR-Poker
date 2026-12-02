@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.11.json",
   "sha": "873cd28a45404f66"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "You're",

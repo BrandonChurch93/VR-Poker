@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.38.json",
   "sha": "e5f37c0cc4d0b8e7"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "I'll",
@@ -48,7 +53,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.16,
+   "start": 0.098,
    "end": 0.284
   },
   {

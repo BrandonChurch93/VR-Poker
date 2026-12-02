@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.01.json",
   "sha": "c11b787da13e2a7d"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Vince",
@@ -69,7 +74,7 @@
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.21,
+   "start": 0.148,
    "end": 0.322
   },
   {
@@ -101,7 +106,7 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.01,
+   "start": 0.948,
    "end": 1.087
   },
   {
@@ -157,7 +162,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.81,
+   "start": 1.748,
    "end": 1.875
   },
   {
@@ -197,7 +202,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 2.29,
+   "start": 2.228,
    "end": 2.37
   },
   {

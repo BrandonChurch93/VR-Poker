@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.77.json",
   "sha": "7f18b5eccb2811a4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "He",
@@ -125,7 +130,7 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.761,
+   "start": 0.699,
    "end": 0.812
   },
   {
@@ -181,7 +186,7 @@
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 2.041,
+   "start": 1.979,
    "end": 2.154
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.03.json",
   "sha": "7a75f0d9cc910f46"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Sixty",
@@ -62,7 +67,7 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.336,
+   "start": 0.274,
    "end": 0.386
   },
   {
@@ -134,7 +139,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.31,
+   "start": 1.248,
    "end": 1.38
   },
   {

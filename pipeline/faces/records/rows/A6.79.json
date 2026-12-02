@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.79.json",
   "sha": "2455f806d84a5f5d"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Aw",
@@ -48,7 +53,7 @@
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 1.05,
+   "start": 0.988,
    "end": 1.29
   },
   {
@@ -56,7 +61,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.53,
+   "start": 1.468,
    "end": 1.586
   },
   {
@@ -80,7 +85,7 @@
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.93,
+   "start": 1.868,
    "end": 2.191
   },
   {
@@ -96,7 +101,7 @@
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 2.73,
+   "start": 2.668,
    "end": 3.081
   },
   {

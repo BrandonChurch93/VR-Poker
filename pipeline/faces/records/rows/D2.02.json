@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.02.json",
   "sha": "1910e2e4f4b049a0"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Oh",
@@ -48,7 +53,7 @@
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 1.25,
+   "start": 1.188,
    "end": 1.57
   },
   {
@@ -56,7 +61,7 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 1.81,
+   "start": 1.748,
    "end": 1.847
   },
   {

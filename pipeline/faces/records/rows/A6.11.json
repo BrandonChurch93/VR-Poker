@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.11.json",
   "sha": "4ff2ecdc53cb52fb"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Check",
@@ -83,7 +88,7 @@
    "sound": "CH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
+   "start": 0.018,
    "end": 0.18
   },
   {
@@ -107,7 +112,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.64,
+   "start": 0.578,
    "end": 0.753
   },
   {
@@ -203,7 +208,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 2,
+   "start": 1.938,
    "end": 2.051
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.76.json",
   "sha": "f1a5f1ef5a5bf93c"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "No",

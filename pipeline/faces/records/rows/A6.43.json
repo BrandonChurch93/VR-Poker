@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.43.json",
   "sha": "1d78ff22003d465b"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Call",
@@ -55,7 +60,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
+   "start": 0.018,
    "end": 0.196
   },
   {
@@ -79,7 +84,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.96,
+   "start": 0.898,
    "end": 1.12
   },
   {

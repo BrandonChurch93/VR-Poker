@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.22.json",
   "sha": "c787cbcdd0e98c3d"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Let's",
@@ -41,7 +46,7 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.21,
+   "start": 0.148,
    "end": 0.253
   },
   {
@@ -73,7 +78,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.61,
+   "start": 0.548,
    "end": 0.655
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C6.20.json",
   "sha": "85853efa1c955e33"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "That",
@@ -90,7 +95,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.17,
+   "start": 0.108,
    "end": 0.245
   },
   {
@@ -250,7 +255,7 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 2.89,
+   "start": 2.828,
    "end": 2.919
   },
   {

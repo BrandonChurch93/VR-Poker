@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C14.03.json",
   "sha": "cff8813db041939a"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Lou",
@@ -48,7 +53,7 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.17,
+   "start": 0.108,
    "end": 0.246
   },
   {

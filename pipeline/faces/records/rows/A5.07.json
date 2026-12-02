@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.07.json",
   "sha": "8fa25e1efbba8d55"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "One",
@@ -27,7 +32,7 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.23,
+   "start": 0.168,
    "end": 0.313
   },
   {

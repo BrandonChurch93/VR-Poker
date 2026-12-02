@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.16.json",
   "sha": "417a8b69353fd4e5"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 5,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Gimme",
@@ -55,7 +60,7 @@
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.26,
+   "start": 0.198,
    "end": 0.301
   },
   {
@@ -87,7 +92,7 @@
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 0.66,
+   "start": 0.598,
    "end": 0.835
   },
   {
@@ -111,7 +116,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.62,
+   "start": 1.558,
    "end": 1.667
   },
   {
@@ -127,7 +132,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.1,
+   "start": 2.038,
    "end": 2.227
   },
   {
@@ -143,7 +148,7 @@
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 3.06,
+   "start": 2.998,
    "end": 3.135
   },
   {

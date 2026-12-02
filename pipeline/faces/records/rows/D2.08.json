@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.08.json",
   "sha": "a3082e614812b7dc"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Why'd",

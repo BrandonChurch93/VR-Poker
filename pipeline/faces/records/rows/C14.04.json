@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C14.04.json",
   "sha": "4da8749e8beb1725"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Florida",
@@ -27,7 +32,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.71,
+   "start": 0.648,
    "end": 0.758
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.74.json",
   "sha": "7754f5836ff162b7"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "First",
@@ -132,7 +137,7 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.641,
+   "start": 0.579,
    "end": 0.674
   },
   {
@@ -228,7 +233,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.761,
+   "start": 1.699,
    "end": 1.817
   },
   {

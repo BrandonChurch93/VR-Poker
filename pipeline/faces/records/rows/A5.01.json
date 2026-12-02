@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.01.json",
   "sha": "306a5f24807778d4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Cards",
@@ -41,7 +46,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.48,
+   "start": 0.418,
    "end": 0.51
   },
   {

@@ -36,7 +36,13 @@
   "lipToTeeth": "reached when, in the same kind of span, the top of the lower lip stands at or over the edge of the upper teeth by the same tolerance. The owner's own reading: the kit gives no measure for it. On this head the lower lip is at the teeth's edge at rest too, so this measure mostly proves the jaw and lip were not dropped away on an F or a V",
   "jaw": "the correlation, frame by frame over the whole line, of how far the chin point drops on the mesh with the loudness of the sound (40 ms windows); also the best one within a step either way",
   "range": "the largest value of any curve in the file against maxShapeValue",
-  "sounds": "which sounds a line has and when: the pinned dictionary and the row's word timing, the same for all three candidates"
+  "sounds": "which sounds a line has and when: the pinned dictionary and the row's word timing, the same for all three candidates. The first sound of a word after a quiet starts mouthLead.seconds before the tool's time. For knowing only, each closure is also looked for in a span that starts mouthLead.seconds earlier (closuresIfLookedEarlier): a mouth made from the sound alone may shut the lips before the dictionary's time. That count is not the check",
+  "mouthLead": "nobody in the build has heard the line or watched the mouth move. kit/14, section 7 has the lead judged on Sal by reviewers who can watch with sound"
+ },
+ "mouthLead": {
+  "seconds": 0.062,
+  "quietSeconds": 0.15,
+  "reason": "How far the mouth leads the tool that timed the words, on voiced lines. Reason, MEASURED Dec 2, 2026, 5:04 AM MT by the owner of pipeline/faces on the lossless cuts of the 69 rows whose timing passed the check (origin/agent/pipeline-sound at 28d0bdd; slices of 0.01 s; sounding = within 40 dB of the file's loudest slice): after a quiet of 0.15 s or more inside a line, the next word's start sits a median 0.062 s after the sound returns (29 words; lowest -0.004 s, highest 0.231 s, 6 over 0.1 s), and the word before the quiet ends a median 0.151 s before the sound stops (lowest 0.033 s, highest 0.369 s). The manager's own rough measure on 59 rows gave 0.065 s and 0.148 s. So the tool marks the heart of a word, not its first and last sound. `seconds` is that median: the first sound of the line's first word, and of every word that follows a quiet of `quietSeconds` or more, starts that much before the tool's time. Inside running speech nothing is known of the tool's lateness, so those sounds keep the tool's time. Two things were tried and not kept, MEASURED on Sal's 30 voiced lines on checked timing against faces.checks.jawLoudnessCorrelationMin 0.5: moving every sound of a line 0.062 s early left 29 of 30 lines at or over 0.5 (lowest 0.433; the open sounds leave the loud heart of their word); holding the last sound of a word to where the sound stops (`holdToTheSound` true) left 29 of 30 (lowest 0.489). As kept: 30 of 30, lowest 0.544, median 0.754 (with no lead at all: 30 of 30, lowest 0.554, median 0.753). After the tool's end of a word the jaw still follows the sound through jawFromLoudness. Nobody in the build has heard a line or watched a mouth move: kit/14, section 7 has this judged on Sal by reviewers who can watch with sound. To change it, change the numbers here and run `npm run faces -- --all`."
  },
  "table": [
   {
@@ -46,13 +52,14 @@
    "closures": "3 of 3",
    "closuresShare": 1,
    "widestClosureMm": 0,
+   "closuresIfLookedEarlier": "3 of 3",
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.717,
-   "jawBestWithinAStep": 0.722,
+   "jawCorrelation": 0.68,
+   "jawBestWithinAStep": 0.696,
    "jawBestLagFrames": -1,
-   "jawBestWithin20Frames": 0.722,
+   "jawBestWithin20Frames": 0.696,
    "jawBestWithin20LagFrames": -1,
    "chinDropMaxMm": 32.71,
    "lipGapMaxMm": 29.99,
@@ -64,7 +71,7 @@
     "range": true
    },
    "passesAll": true,
-   "bytes": 8613
+   "bytes": 8595
   },
   {
    "route": "model",
@@ -73,13 +80,14 @@
    "closures": "1 of 3",
    "closuresShare": 0.333,
    "widestClosureMm": 5.67,
+   "closuresIfLookedEarlier": "3 of 3",
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.237,
-   "jawBestWithinAStep": 0.287,
+   "jawCorrelation": 0.221,
+   "jawBestWithinAStep": 0.297,
    "jawBestLagFrames": -4,
-   "jawBestWithin20Frames": 0.395,
+   "jawBestWithin20Frames": 0.364,
    "jawBestWithin20LagFrames": 11,
    "chinDropMaxMm": 6.82,
    "lipGapMaxMm": 10.46,
@@ -91,7 +99,7 @@
     "range": true
    },
    "passesAll": false,
-   "bytes": 11545
+   "bytes": 11527
   },
   {
    "route": "hybrid",
@@ -100,13 +108,14 @@
    "closures": "3 of 3",
    "closuresShare": 1,
    "widestClosureMm": 0,
+   "closuresIfLookedEarlier": "3 of 3",
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.303,
-   "jawBestWithinAStep": 0.411,
+   "jawCorrelation": 0.289,
+   "jawBestWithinAStep": 0.414,
    "jawBestLagFrames": -4,
-   "jawBestWithin20Frames": 0.445,
+   "jawBestWithin20Frames": 0.456,
    "jawBestWithin20LagFrames": -6,
    "chinDropMaxMm": 6.76,
    "lipGapMaxMm": 10.46,
@@ -118,7 +127,7 @@
     "range": true
    },
    "passesAll": false,
-   "bytes": 12136
+   "bytes": 12118
   }
  ],
  "ruleOfSection7": "Only letters passes every check.",
@@ -133,21 +142,24 @@
      "word": 4,
      "frame": 79,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "M",
      "word": 9,
      "frame": 180,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "P",
      "word": 9,
      "frame": 180,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     }
    ],
    "lipToTeeth": [
@@ -179,21 +191,24 @@
      "word": 4,
      "frame": 77,
      "mm": 5.67,
-     "reached": false
+     "reached": false,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "M",
      "word": 9,
      "frame": 176,
      "mm": 0.88,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "P",
      "word": 9,
      "frame": 179,
      "mm": 2.75,
-     "reached": false
+     "reached": false,
+     "reachedIfLookedEarlier": true
     }
    ],
    "lipToTeeth": [
@@ -225,21 +240,24 @@
      "word": 4,
      "frame": 80,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "M",
      "word": 9,
      "frame": 178,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     },
     {
      "sound": "P",
      "word": 9,
      "frame": 179,
      "mm": 0,
-     "reached": true
+     "reached": true,
+     "reachedIfLookedEarlier": true
     }
    ],
    "lipToTeeth": [
@@ -266,10 +284,10 @@
   }
  },
  "tableAsText": [
-  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.54) | lip-to-teeth reached (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-  "| letters | 3 of 3 = 1 pass | 0 | 2 of 2 = 1 pass | 0 | 0.717 pass | 0.722 (-1) | 0.722 (-1) | 32.71 | 29.99 | 1 pass | pass |",
-  "| model | 1 of 3 = 0.333 FAIL | 5.67 | 2 of 2 = 1 pass | 0 | 0.237 FAIL | 0.287 (-4) | 0.395 (11) | 6.82 | 10.46 | 1 pass | FAIL |",
-  "| hybrid | 3 of 3 = 1 pass | 0 | 2 of 2 = 1 pass | 0 | 0.303 FAIL | 0.411 (-4) | 0.445 (-6) | 6.76 | 10.46 | 1 pass | FAIL |"
+  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.54) | closures if looked for 0.062 s earlier too (for knowing) | lip-to-teeth reached (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+  "| letters | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.68 pass | 0.696 (-1) | 0.696 (-1) | 32.71 | 29.99 | 1 pass | pass |",
+  "| model | 1 of 3 = 0.333 FAIL | 5.67 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.221 FAIL | 0.297 (-4) | 0.364 (11) | 6.82 | 10.46 | 1 pass | FAIL |",
+  "| hybrid | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.289 FAIL | 0.414 (-4) | 0.456 (-6) | 6.76 | 10.46 | 1 pass | FAIL |"
  ]
 }

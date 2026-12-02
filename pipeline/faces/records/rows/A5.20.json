@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.20.json",
   "sha": "b42c832218251cfd"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Dealer",
@@ -41,7 +46,7 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.358,
+   "start": 0.296,
    "end": 0.39
   },
   {

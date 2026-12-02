@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.82.json",
   "sha": "4ea7611003c088cf"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "New",
@@ -55,7 +60,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.02,
+   "start": 0,
    "end": 0.055
   },
   {

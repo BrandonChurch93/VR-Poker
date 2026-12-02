@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.72.json",
   "sha": "6e3eed400e2222c7"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Fastest",
@@ -90,7 +95,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.13,
+   "start": 0.068,
    "end": 0.199
   },
   {
@@ -234,7 +239,7 @@
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 2.05,
+   "start": 1.988,
    "end": 2.107
   },
   {
@@ -314,7 +319,7 @@
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 2.85,
+   "start": 2.788,
    "end": 2.941
   },
   {
@@ -330,7 +335,7 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 3.29,
+   "start": 3.228,
    "end": 3.329
   },
   {

@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.04.json",
   "sha": "e7ae45c70dd67fb4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "I",
@@ -69,7 +74,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.13,
+   "start": 0.068,
    "end": 0.21
   },
   {
@@ -93,7 +98,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.09,
+   "start": 1.028,
    "end": 1.203
   },
   {

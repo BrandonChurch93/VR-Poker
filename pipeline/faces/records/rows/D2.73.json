@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.73.json",
   "sha": "b2e2bb855cc19372"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "And",
@@ -48,7 +53,7 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.16,
+   "start": 0.098,
    "end": 0.325
   },
   {

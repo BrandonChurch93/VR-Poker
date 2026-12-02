@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A5.27.json",
   "sha": "5bd6c3ec2e69d668"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Two",
@@ -55,7 +60,7 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.05,
+   "start": 0,
    "end": 0.082
   },
   {

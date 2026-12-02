@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C6.22.json",
   "sha": "ef9256da66c7fd5b"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Did",
@@ -48,7 +53,7 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.04,
+   "start": 0,
    "end": 0.079
   },
   {
@@ -136,7 +141,7 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.08,
+   "start": 1.018,
    "end": 1.185
   },
   {

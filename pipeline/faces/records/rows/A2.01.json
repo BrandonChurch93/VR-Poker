@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A2.01.json",
   "sha": "de22b078e33a2425"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Five-card",
@@ -48,7 +53,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.267,
+   "start": 0.205,
    "end": 0.314
   },
   {
@@ -128,7 +133,7 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.32,
+   "start": 1.258,
    "end": 1.37
   },
   {
@@ -168,7 +173,7 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 1.84,
+   "start": 1.778,
    "end": 1.871
   },
   {

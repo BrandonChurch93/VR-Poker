@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.13.json",
   "sha": "4bce0609b1536f63"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "It",
@@ -55,7 +60,7 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.07,
+   "start": 0.008,
    "end": 0.179
   },
   {
@@ -127,7 +132,7 @@
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.43,
+   "start": 1.368,
    "end": 1.518
   },
   {

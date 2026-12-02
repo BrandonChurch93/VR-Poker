@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A10.41.json",
   "sha": "d9b426a50c942746"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Damn",
@@ -48,7 +53,7 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.01,
+   "start": 0,
    "end": 0.159
   },
   {
@@ -72,7 +77,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.93,
+   "start": 1.868,
    "end": 1.98
   },
   {

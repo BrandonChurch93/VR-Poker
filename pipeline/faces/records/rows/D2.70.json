@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.70.json",
   "sha": "8a3959cd93e8b8dc"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 5,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "I",
@@ -125,7 +130,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.01,
+   "start": 0,
    "end": 0.09
   },
   {
@@ -245,7 +250,7 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 1.41,
+   "start": 1.348,
    "end": 1.432
   },
   {
@@ -277,7 +282,7 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 2.09,
+   "start": 2.028,
    "end": 2.204
   },
   {
@@ -341,7 +346,7 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 3.69,
+   "start": 3.628,
    "end": 3.743
   },
   {
@@ -381,7 +386,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 4.21,
+   "start": 4.148,
    "end": 4.247
   },
   {

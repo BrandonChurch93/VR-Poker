@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.71.json",
   "sha": "18eab2a5fbbfb990"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "You",
@@ -55,7 +60,7 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.8,
+   "start": 0.738,
    "end": 0.846
   },
   {

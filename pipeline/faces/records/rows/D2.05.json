@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D2.05.json",
   "sha": "5fd6df2f4fb2286e"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Like",
@@ -286,7 +291,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.58,
+   "start": 1.518,
    "end": 1.63
   },
   {

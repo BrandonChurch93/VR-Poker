@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.02.json",
   "sha": "044ada24833b8ae4"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Sixty",
@@ -27,7 +32,7 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.467,
+   "start": 0.405,
    "end": 0.516
   },
   {

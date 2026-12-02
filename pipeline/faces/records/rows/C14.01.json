@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/C14.01.json",
   "sha": "28265d55d1f0aece"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Kid",
@@ -62,7 +67,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.09,
+   "start": 0.028,
    "end": 0.187
   },
   {
@@ -86,7 +91,7 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 1.21,
+   "start": 1.148,
    "end": 1.261
   },
   {
@@ -110,7 +115,7 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.65,
+   "start": 1.588,
    "end": 1.703
   },
   {

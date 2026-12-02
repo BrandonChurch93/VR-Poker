@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A6.34.json",
   "sha": "fdc0a5949b3b73cc"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Call",
@@ -27,7 +32,7 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.06,
+   "start": 0,
    "end": 0.157
   },
   {

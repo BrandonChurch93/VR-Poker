@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A7.09.json",
   "sha": "6559ce91b8d2926c"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Vince",
@@ -34,7 +39,7 @@
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.81,
+   "start": 0.748,
    "end": 0.931
   },
   {
@@ -66,7 +71,7 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.65,
+   "start": 1.588,
    "end": 1.816
   },
   {

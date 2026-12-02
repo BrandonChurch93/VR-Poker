@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/D1.80.json",
   "sha": "4ee745639bf68d11"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "It's",
@@ -161,7 +166,7 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.88,
+   "start": 0.818,
    "end": 0.975
   },
   {
@@ -193,7 +198,7 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 1.68,
+   "start": 1.618,
    "end": 1.726
   },
   {

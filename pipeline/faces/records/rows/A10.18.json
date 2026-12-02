@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A10.18.json",
   "sha": "be157e566de87234"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "That",
@@ -55,7 +60,7 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.06,
+   "start": 0,
    "end": 0.135
   },
   {

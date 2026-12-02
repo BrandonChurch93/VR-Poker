@@ -12,6 +12,11 @@
   "file": "public/audio/opus/voice/A7.01.json",
   "sha": "b084c5be9e456fa7"
  },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
  "words": [
   {
    "word": "Show",
@@ -34,7 +39,7 @@
    "sound": "SH",
    "closed": false,
    "teeth": false,
-   "start": 0.13,
+   "start": 0.068,
    "end": 0.185
   },
   {
@@ -50,7 +55,7 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.45,
+   "start": 0.388,
    "end": 0.541
   },
   {
