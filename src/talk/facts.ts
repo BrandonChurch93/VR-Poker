@@ -214,4 +214,8 @@ export interface Said {
   lands: string;
   /** What the man does with it (the row's act and Detail), for the picture. */
   act: string;
+  /** True on a line asked for by the address or the review menu: it is outside the game's own rules and changes no memory. */
+  asked?: boolean;
+  /** True on a line called while its sound was not loaded: it is said silent with its caption, for its silent length. */
+  notLoaded?: boolean;
 }

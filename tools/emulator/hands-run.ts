@@ -3,8 +3,9 @@
 // Each tick: the scripted player (src/hands/player-script.ts) says where both hands and the head are;
 // that is set on the emulator's Quest 3 device (hands-map.ts); one XR frame is stepped; the 25 joints of
 // each hand are read back out of the XRFrame with the page's own reader (jointsFromXR) and go through
-// the tracked-hand reader into the hands system. The game is the real one; the table is the FAKE one of
-// src/hands/fake-table.ts until src/scenes/table is merged. Nothing is drawn and no wall clock is read.
+// the tracked-hand reader into the hands system. The game is the real one (src/game); the table is the
+// real one (src/scenes/table, read through src/hands/table-port.ts). start(seed, "fake") stands the run on
+// the fake table of src/hands/fake-table.ts instead. Nothing is drawn and no wall clock is read.
 //
 // The emulator is not a headset: what a real Quest 3 does stays UNKNOWN.
 /// <reference types="vite/client" />
@@ -87,9 +88,11 @@ const drive = (side: HandSide, hand: Parameters<typeof emulatedHand>[0]) => {
   d.setPin({ anchor: "wrist", target: e.wrist as never, wristRotation: e.rotation as never });
 };
 
-const start = (seed: number) => {
+let tableKind: "real" | "fake" = "real";
+const start = (seed: number, table: "real" | "fake" = "real") => {
   if (!emulator) throw new Error("The emulator is not ready.");
-  bench = handsBench({ seed, game: true });
+  tableKind = table;
+  bench = handsBench({ seed, game: true, real: table === "real" });
   script = playerHands(config, bench.table.port, bench.engine.ctx.random, { fingersOnly: true });
   report = { seed, tick: 0, xrFrames: 0, ended: -1, happenings: [], read: [], skipped: script.skipped, notScripted: script.notScripted, plans: [], minHandsM: Infinity, minHeadM: Infinity, maxUnderFeltM: -Infinity, maxWristErrorM: 0, lostTicks: 0, held: [] };
   const first = stillInputs(0, config);
@@ -171,7 +174,7 @@ const fit = () => {
   return out;
 };
 
-const api = { ready, start, run, fit, info: () => ({ profile: emulator?.profile, version: emulator?.version, xrFrames, tickHz: config.clock.tickHz }) };
+const api = { ready, start, run, fit, info: () => ({ profile: emulator?.profile, version: emulator?.version, xrFrames, tickHz: config.clock.tickHz, table: tableKind }) };
 declare global {
   interface Window {
     emuHands: typeof api;
