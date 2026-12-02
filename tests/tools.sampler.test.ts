@@ -5,9 +5,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { RATE, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
+import { RATE, MEASURES, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (...p: string[]) => JSON.parse(readFileSync(join(repo, ...p), "utf8"));
@@ -178,5 +178,23 @@ describe("the samplers: the cards' times and the levels", () => {
     expect(bed.pieces[0].class).toBe("bed");
     expect(bed.pieces[0].decodedSeconds).toBe(2);
     expect(bed.stats.levels["sound|bed.hum|0"].targetLufs).toBe(cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb);
+    expect(bed.pieces[0].classMeasure).toBe(MEASURES.gated);
+  });
+
+  it("the opening card and the record say what was reached: the loudness, the gain, held by the peak, the beds", () => {
+    const held = levelOf({ lufs: -32.06, truePeakDb: -1.01, programGainDb: 10.47, heldByPeak: true }, [{ class: "bed" }, { class: "bed" }, { class: "sound" }], cfg.mix);
+    expect(held).toMatchObject({ shortOfProgramDb: Number((cfg.mix.programLufs + 32.06).toFixed(2)), beds: 2, bedGameLufs: cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb, bedsAboveGameDb: 10.47 });
+    const words = levelWords(held);
+    expect(words).toContain("-32.06 LUFS, true peak -1.01 dB");
+    expect(words).toContain("+10.47 dB");
+    expect(words).toContain(`held by the peak of its loudest sound, so the video is ${held.shortOfProgramDb.toFixed(2)} dB under the ${cfg.mix.programLufs} LUFS`);
+    expect(words).toContain(`The 2 beds in it play +10.47 dB from the level the game's own mix sets a bed (${held.bedGameLufs} LUFS)`);
+    const reached = levelOf({ lufs: cfg.mix.programLufs, truePeakDb: -6, programGainDb: 2, heldByPeak: false }, [{ class: "sound" }], cfg.mix);
+    expect(reached).toMatchObject({ shortOfProgramDb: 0, beds: 0, bedsAboveGameDb: null });
+    expect(levelWords(reached)).toContain(`It reaches the ${cfg.mix.programLufs} LUFS`);
+    expect(levelWords(reached)).not.toContain("bed");
+    const plan1 = planOf(tinySounds, tinyManifest)[1];
+    const cards = cardsOf(plan1, timelineOf(plan1.items, fps), "x", held);
+    expect(cards[0].blocks.some((b: any) => b.text === words)).toBe(true);
   });
 });
