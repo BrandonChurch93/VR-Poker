@@ -804,8 +804,107 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
 let lineOf = null;
 // The piece of the two rows bought on Brandon's note (kit/addenda/012, M56), while that call runs.
 let noteOf = null;
+/**
+ * The laugh's call of two rows on Brandon's note (kit/addenda/012, M56), measured: the cuts go to a work folder, the
+ * manager's pass marks run on the laugh's own cut as written, and only that cut is kept, and only if every check
+ * and every mark passes. The other row's shipped cut is never touched.
+ */
+const measureNoteScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
+  const noteCuts = path.join(base, "out/work/sound/note-cuts", stem);
+  const measured = measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true, cutsDir: noteCuts });
+  const { lines } = measured;
+  // The marks, on the laugh's own cut as it was just written; its own level before any levelling.
+  const from = path.join(noteCuts, `${NOTE_VOICE.keep}.wav`);
+  const cut = decode(from);
+  const marks = marksLaugh(cut.mono, cut.rate);
+  for (const m of marks) lines.push({ name: `mark, ${m.name}`, pass: m.pass, detail: m.detail });
+  const passed = lines.every((l) => l.pass);
+  const own = loudness(from);
+  const shipped = path.join(P.voiceCuts, `${NOTE_VOICE.keep}.wav`);
+  const laugh = { from, marks, seconds: cut.seconds, peakDb: db(peak(cut.mono)), lufs: own.lufs, kept: false, before: fs.existsSync(shipped) ? sha(shipped).slice(0, 16) : null };
+  if (passed) {
+    fs.mkdirSync(P.voiceCuts, { recursive: true });
+    fs.copyFileSync(from, shipped);
+    const timing = JSON.parse(fs.readFileSync(path.join(noteCuts, `${NOTE_VOICE.keep}.json`), "utf8"));
+    fs.writeFileSync(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.json`), JSON.stringify({ ...timing, piece: NOTE_VOICE.piece, onANote: `${NOTE.reason} (kit/addenda/012, ${NOTE.call}): made in one call with ${NOTE_VOICE.rows[0]}, whose cut was not kept` }, null, 1) + "\n");
+    laugh.kept = true;
+    laugh.after = sha(shipped).slice(0, 16);
+  }
+  return { ...measured, passed, laugh };
+};
+const laughLines = (laugh) => [
+  `- What is kept of it: only the new cut of ${NOTE_VOICE.keep}, and only if every check and every mark passes. ${NOTE_VOICE.rows[0]} was sent as it stands so that the laugh follows its line in the scene's order; its new cut lies in a work folder and is not kept, and its shipped cut is not touched`,
+  `- The new cut of ${NOTE_VOICE.keep} as it came, before any levelling (MEASURED): ${f(laugh.seconds, 3)} s, peak ${f(laugh.peakDb, 1)} dB, ${f(laugh.lufs, 1)} LUFS`,
+  `- The manager's pass marks on that cut (MEASURED): ${laugh.marks.map((m) => `${m.pass ? "PASSED" : "MISSED"}: ${m.name}: ${m.detail}`).join("; ")}`,
+  laugh.kept ? `- KEPT: \`audio/voice/cuts/${NOTE_VOICE.keep}.wav\` is the new cut (sha256 ${laugh.after}; it was ${laugh.before})` : `- NOT KEPT: a check or a mark was missed; \`audio/voice/cuts/${NOTE_VOICE.keep}.wav\` is as it was (sha256 ${laugh.before})`,
+];
+const laughSays = (laugh, rows) => {
+  console.log(`  the new cut of ${NOTE_VOICE.keep} as it came: ${f(laugh.seconds, 3)} s, peak ${f(laugh.peakDb, 1)} dB, ${f(laugh.lufs, 1)} LUFS`);
+  console.log(laugh.kept ? `  KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is the new cut (sha256 ${laugh.after}; it was ${laugh.before}). ${NOTE_VOICE.rows[0]} is untouched.` : `  NOT KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is as it was (sha256 ${laugh.before}).`);
+  console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
+};
+/**
+ * `scene --piece peanut --note --measure`: no call. A take of the note that was bought and kept, and whose checks
+ * are not in the ledger yet (the speech-to-text tool did not run when it came back), is measured here.
+ */
+const noteMeasure = ({ key, sceneRows, inputs }) => {
+  let rows = readLedger(P.ledger);
+  let index = -1;
+  rows.forEach((r, i) => {
+    if (r.row_id === key && r.kind === "voice" && isNoteRow(r) && /\bkept [^\s;]+\.wav/.test(r.note) && !/check not passed|checks passed/.test(r.note)) index = i;
+  });
+  if (index < 0) fail(`${key} has no kept take of the note that waits to be measured. Nothing was done.`, 7);
+  const stem = /\bkept ([^\s;]+)\.wav/.exec(rows[index].note)[1];
+  const kept = path.join(P.voiceSource, `${stem}.wav`);
+  const takeFile = path.join(P.voiceSource, `${stem}.json`);
+  if (!fs.existsSync(kept) || !fs.existsSync(takeFile)) fail(`${key}: the kept take ${stem} or its timing data is missing. Nothing was done.`, 7);
+  const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
+  if (JSON.stringify(take.inputs) !== JSON.stringify(inputs)) fail(`${key}: the texts of the kept take are not the texts of the script as it is now. Nothing was done.`, 7);
+  if (!toolThere()) fail(`The speech-to-text tool is not set up on this machine. Set it up: ${STT_SETUP}. Nothing was done.`);
+  const { d, cuts, lines, top, failedRows, passed, loud, made, words, laugh } = measureNoteScene({ key, stem, kept, answer: take.answer, inputs, sceneRows });
+  rows = noteChecks(rows, index, lines);
+  fs.writeFileSync(takeFile, JSON.stringify({ ...take, failedRows, cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: words.model, scene: words.sceneText, faults: words.faults, listenFirst: words.listen, remakeOfALineAlone: words.remake } }, null, 1) + "\n");
+  if (!dry && laugh.kept) spawnSync(process.execPath, [path.join(root, "pipeline/sound/hear.mjs"), "--cuts", "--piece", NOTE_VOICE.piece], { stdio: "ignore" });
+  const row = rows[index];
+  const recordFile = path.join(P.records, `talk.${NOTE_VOICE.piece}.md`);
+  const head = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" : `# talk.${NOTE_VOICE.piece}\n`;
+  const section = [
+    "",
+    `## On Brandon's note: the ${VOICE_UNIT} in one call${stem.endsWith(".remake") ? ", the remake" : ""} (bought ${row.time_mt}; measured ${mtNow()})`,
+    "",
+    `- Why this call: ${row.note.split(";")[0]}`,
+    ...laughLines(laugh),
+    "- Tool: ElevenLabs Text to Dialogue with timestamps, `POST /v1/text-to-dialogue/with-timestamps`; settings: none sent (the service's own), output_format " + take.output_format,
+    `- Model: sent as \`model_id\` \`${take.model_sent}\`; ${(take.model_named ?? []).length ? `named ${take.model_named.map((n) => `\`${n.model}\` by ${n.where}`).join(" and ")} (MEASURED)` : "the answer names no model: STATED by the request"}`,
+    "- Text as sent, one input a row:",
+    ...sceneRows.map((r, i) => `  - ${r.id} (${r.speaker}, \`${inputs[i].voice_id}\`, ${r.kind}): "${inputs[i].text}"`),
+    `- Credits: planned ${row.planned_credits}, charged ${row.credits_charged} (the ledger's row of ${row.time_mt}); running total ${runningTotal(rows)} of ${E.cap}`,
+    `- Answer headers kept: ${Object.entries(take.headers ?? {}).map(([k, v]) => `${k}: ${v}`).join("; ") || "none"}`,
+    `- Measured after the call, with no second call: the speech-to-text tool did not run as the take came back, so the kept take and its kept timing data were measured by \`npm run sound -- scene --piece ${NOTE_VOICE.piece} --note --measure\``,
+    `- Scene kept: \`${rel(kept)}\` (${fs.statSync(kept).size} bytes, sha256 ${sha(kept).slice(0, 16)}). Timing data kept: \`${rel(takeFile)}\``,
+    `- Measured: ${f(d.seconds, 3)} s, ${d.rate} Hz, ${d.channels} channel${d.channels > 1 ? "s" : ""}; loudest sample ${f(db(top), 1)} dB; true peak ${f(loud.truePeak, 1)} dB; loudness ${f(loud.lufs, 1)} LUFS`,
+    "- The cuts (seconds in the scene): ",
+    ...made.map(({ c, len }) => `  - ${c.id} ${c.speaker}: ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.boundaryAfter ? `, then ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silence, 3)} s` : "NO SILENCE"}` : ""}`),
+    "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6), and the marks:",
+    ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
+    `- Rows that failed a check: ${failedRows.length ? failedRows.join(", ") : "none"}`,
+    `- The scene as heard (STATED by a tool, ${words.model}): "${words.sceneText.trim()}"`,
+    ...words.listen.map((x) => `  - ${x.why}`),
+    "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
+    "",
+  ].join("\n");
+  fs.writeFileSync(recordFile, head + section);
+  console.log(`Measured the kept take ${stem} of the note; no call was made.`);
+  for (const { c, len } of made) console.log(`  ${c.id} ${c.speaker}: ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)`);
+  for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
+  laughSays(laugh, rows);
+  console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}`);
+  console.log(passed ? "Every machine check and every mark passed. Commit and push the ledger and the kept files." : 'A check or a mark was missed: the one remake is bought with --remake "<what missed>". Commit and push first.');
+  process.exit(passed ? 0 : 3);
+};
+
 const cmdScene = () => {
-  if (!flag("recut")) needWrapper();
+  if (!flag("recut") && !(flag("note") && flag("measure"))) needWrapper();
   let key = flag("piece");
   let piece = pieces().find((p) => p.key === key);
   if (!piece) fail(`No piece "${key}" in ${config.talk.reviewSet}. Nothing was bought.`);
@@ -862,6 +961,8 @@ const cmdScene = () => {
   if (characters !== counted) fail(`The piece ${key} is counted at ${piece.characters} characters in ${config.talk.reviewSet}${wordless ? `, ${counted} with the ${wordlessFiller.length} characters that follow each of its ${wordless} wordless rows` : ""}; the texts to send add up to ${characters}. Nothing was bought.`);
   if (characters > E.dialogueMaxCharacters) fail(`The piece ${key} is ${characters} characters, over elevenlabs.dialogueMaxCharacters (${E.dialogueMaxCharacters}). It is cut into scenes first. Nothing was bought.`);
 
+  // A kept take of the note that was not measured as it came back is measured here, with no call.
+  if (noteAsk && flag("measure")) return noteMeasure({ key, sceneRows, inputs });
   // A second cut of a kept take buys nothing: it comes before every rule of buying.
   const recut = flag("recut");
   if (recut) {
@@ -1043,30 +1144,9 @@ const cmdScene = () => {
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify(takeRecord, null, 1) + "\n");
     // kit/addenda/009, sections 3 and 5 (M22, M24): the take is heard as it comes back, its cuts are placed by its
     // measured silences and the words heard, and each cut file is heard by itself, twice where it must be. No hand.
-    const noteCuts = noteAsk ? path.join(base, "out/work/sound/note-cuts", stem) : null;
-    const measured = measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true, ...(noteAsk ? { cutsDir: noteCuts } : {}) });
-    const { d, cuts, lines, top, failedRows, loud, made, words } = measured;
-    let passed = measured.passed;
-    let laugh = null;
-    if (noteAsk) {
-      // The manager's pass marks for the laugh, on the laugh's own cut as it was just written; its own level before any levelling.
-      const from = path.join(noteCuts, `${NOTE_VOICE.keep}.wav`);
-      const cut = decode(from);
-      const marks = marksLaugh(cut.mono, cut.rate);
-      for (const m of marks) lines.push({ name: `mark, ${m.name}`, pass: m.pass, detail: m.detail });
-      passed = lines.every((l) => l.pass);
-      const own = loudness(from);
-      laugh = { from, marks, seconds: cut.seconds, peakDb: db(peak(cut.mono)), lufs: own.lufs, kept: false, before: fs.existsSync(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.wav`)) ? sha(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.wav`)).slice(0, 16) : null };
-      if (passed) {
-        // Only the laugh's new cut is kept: the other row of the call stays byte for byte as it shipped.
-        fs.mkdirSync(P.voiceCuts, { recursive: true });
-        fs.copyFileSync(from, path.join(P.voiceCuts, `${NOTE_VOICE.keep}.wav`));
-        const timing = JSON.parse(fs.readFileSync(path.join(noteCuts, `${NOTE_VOICE.keep}.json`), "utf8"));
-        fs.writeFileSync(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.json`), JSON.stringify({ ...timing, piece: noteOf, onANote: `${NOTE.reason} (kit/addenda/012, ${NOTE.call}): made in one call with ${NOTE_VOICE.rows[0]}, whose cut was not kept` }, null, 1) + "\n");
-        laugh.kept = true;
-        laugh.after = sha(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.wav`)).slice(0, 16);
-      }
-    }
+    const measured = noteAsk ? measureNoteScene({ key, stem, kept, answer, inputs, sceneRows }) : measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true });
+    const { d, cuts, lines, top, failedRows, loud, made, words, passed } = measured;
+    const laugh = measured.laugh ?? null;
     rows = noteChecks(rows, planned_.index, lines);
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify({ ...takeRecord, failedRows, cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: words.model, scene: words.sceneText, faults: words.faults, listenFirst: words.listen, remakeOfALineAlone: words.remake } }, null, 1) + "\n");
     // The list of what was heard, audio/records/WORDS-HEARD.md, is written again from the record (no tool needed: every file is heard by now).
@@ -1083,14 +1163,7 @@ const cmdScene = () => {
       noteAsk ? `## On Brandon's note: the ${VOICE_UNIT} in one call${remake ? ", the remake" : ""} (${mtNow()})` : `## Take 1${remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
-      ...(noteAsk
-        ? [
-            `- What is kept of it: only the new cut of ${NOTE_VOICE.keep}, and only if every check and every mark passes. ${NOTE_VOICE.rows[0]} was sent as it stands so that the laugh follows its line in the scene's order; its new cut lies in a work folder and is not kept, and its shipped cut is not touched`,
-            `- The new cut of ${NOTE_VOICE.keep} as it came, before any levelling (MEASURED): ${f(laugh.seconds, 3)} s, peak ${f(laugh.peakDb, 1)} dB, ${f(laugh.lufs, 1)} LUFS`,
-            `- The manager's pass marks on that cut (MEASURED): ${laugh.marks.map((m) => `${m.pass ? "PASSED" : "MISSED"}: ${m.name}: ${m.detail}`).join("; ")}`,
-            laugh.kept ? `- KEPT: \`audio/voice/cuts/${NOTE_VOICE.keep}.wav\` is the new cut (sha256 ${laugh.after}; it was ${laugh.before})` : `- NOT KEPT: a check or a mark was missed; \`audio/voice/cuts/${NOTE_VOICE.keep}.wav\` is as it was (sha256 ${laugh.before})`,
-          ]
-        : []),
+      ...(noteAsk ? laughLines(laugh) : []),
       `- Tool: ElevenLabs Text to Dialogue with timestamps, \`POST /v1/text-to-dialogue/with-timestamps\`${dry ? " (DRY RUN: no call was made)" : ""}; settings: none sent (the service's own), output_format ${format}`,
       `- Model: ${modelLine}`,
       "- Text as sent, one input a row:",
@@ -1124,11 +1197,7 @@ const cmdScene = () => {
     for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
     console.log(`  heard by speech-to-text (STATED by a tool, kit/addenda/009, section 5): ${words.faults.length ? `a fault by both hearings: ${words.faults.join(", ")}` : "no fault by both hearings"}; a line's one remake, alone: ${words.remake.join(", ") || "none"}; to listen to first: ${words.listen.map((x) => x.id).join(", ") || "none"}`);
-    if (noteAsk) {
-      console.log(`  the new cut of ${NOTE_VOICE.keep} as it came: ${f(laugh.seconds, 3)} s, peak ${f(laugh.peakDb, 1)} dB, ${f(laugh.lufs, 1)} LUFS`);
-      console.log(laugh.kept ? `  KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is the new cut (sha256 ${laugh.after}; it was ${laugh.before}). ${NOTE_VOICE.rows[0]} is untouched.` : `  NOT KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is as it was (sha256 ${laugh.before}).`);
-      console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
-    }
+    if (noteAsk) laughSays(laugh, rows);
     console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept files before the next call." : 'A machine check failed: the scene is remade at once, once: --remake "<the check that failed>" (kit/11-TALK.md, section 7). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }

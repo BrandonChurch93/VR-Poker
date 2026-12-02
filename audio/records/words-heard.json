@@ -8780,6 +8780,222 @@
    "model": "medium.en",
    "when": "Dec 2, 2026, 4:10 AM MT",
    "file": "out/work/halves/A5.07.take1.remake.second.wav"
+  },
+  "df543af3d10b2262f8e4d0d2f1218c26d4047479eddfb0c612fef979edd89b4f:small.en": {
+   "text": "That is now a three-dollar whiskey with a free peanut. Heh, heh, heh, heh, heh.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.884
+    },
+    {
+     "w": "is",
+     "start": 0.46,
+     "end": 0.72,
+     "p": 0.969
+    },
+    {
+     "w": "now",
+     "start": 0.72,
+     "end": 1.1,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 1.1,
+     "end": 1.34,
+     "p": 0.972
+    },
+    {
+     "w": "three",
+     "start": 1.34,
+     "end": 1.74,
+     "p": 0.481
+    },
+    {
+     "w": "-dollar",
+     "start": 1.74,
+     "end": 2.06,
+     "p": 0.651
+    },
+    {
+     "w": "whiskey",
+     "start": 2.06,
+     "end": 2.58,
+     "p": 0.826
+    },
+    {
+     "w": "with",
+     "start": 2.58,
+     "end": 3.06,
+     "p": 0.946
+    },
+    {
+     "w": "a",
+     "start": 3.06,
+     "end": 3.18,
+     "p": 0.997
+    },
+    {
+     "w": "free",
+     "start": 3.18,
+     "end": 3.54,
+     "p": 0.985
+    },
+    {
+     "w": "peanut.",
+     "start": 3.54,
+     "end": 4.02,
+     "p": 0.906
+    },
+    {
+     "w": "Heh,",
+     "start": 4.62,
+     "end": 4.82,
+     "p": 0.328
+    },
+    {
+     "w": "heh,",
+     "start": 5.02,
+     "end": 5.62,
+     "p": 0.971
+    },
+    {
+     "w": "heh,",
+     "start": 5.7,
+     "end": 6.44,
+     "p": 0.986
+    },
+    {
+     "w": "heh,",
+     "start": 6.44,
+     "end": 6.68,
+     "p": 0.985
+    },
+    {
+     "w": "heh.",
+     "start": 6.68,
+     "end": 7.06,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 1:45 PM MT",
+   "file": "audio/voice/source/peanut.note.take1.wav"
+  },
+  "435729ac4dd9eabbaa226e78d6891ef9d08036260564d868967557db584d33f7:small.en": {
+   "text": "That is now a $3 whiskey with a free peanut.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.889
+    },
+    {
+     "w": "is",
+     "start": 0.3,
+     "end": 0.56,
+     "p": 0.986
+    },
+    {
+     "w": "now",
+     "start": 0.56,
+     "end": 0.92,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 0.92,
+     "end": 1.18,
+     "p": 0.979
+    },
+    {
+     "w": "$3",
+     "start": 1.18,
+     "end": 1.78,
+     "p": 0.878
+    },
+    {
+     "w": "whiskey",
+     "start": 1.78,
+     "end": 2.44,
+     "p": 0.458
+    },
+    {
+     "w": "with",
+     "start": 2.44,
+     "end": 2.9,
+     "p": 0.969
+    },
+    {
+     "w": "a",
+     "start": 2.9,
+     "end": 3.02,
+     "p": 0.997
+    },
+    {
+     "w": "free",
+     "start": 3.02,
+     "end": 3.38,
+     "p": 0.975
+    },
+    {
+     "w": "peanut.",
+     "start": 3.38,
+     "end": 3.7,
+     "p": 0.759
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 1:45 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.take1/C6.20.wav"
+  },
+  "665382b142c7d6725b996df28b19f5143af6aa5e862dc52699e8f119f5ec242c:small.en": {
+   "text": "Heh heh heh heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.76,
+     "p": 0.322
+    },
+    {
+     "w": "heh",
+     "start": 0.76,
+     "end": 1.5,
+     "p": 0.702
+    },
+    {
+     "w": "heh",
+     "start": 1.5,
+     "end": 2.38,
+     "p": 0.867
+    },
+    {
+     "w": "heh",
+     "start": 2.38,
+     "end": 2.56,
+     "p": 0.825
+    },
+    {
+     "w": "heh",
+     "start": 2.56,
+     "end": 2.78,
+     "p": 0.772
+    },
+    {
+     "w": "heh.",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.61
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 1:45 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.take1/C6.21.wav"
   }
  },
  "rows": {

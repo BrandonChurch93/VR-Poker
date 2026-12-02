@@ -37,7 +37,7 @@
   "source": "TTS",
   "charged": 59
  },
- "failedRows": null,
+ "failedRows": [],
  "answer": {
   "alignment": {
    "characters": [
@@ -883,5 +883,14 @@
     "dialogue_input_index": 1
    }
   ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "That is now a three-dollar whiskey with a free peanut. Heh, heh, heh, heh, heh.",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
  }
 }
