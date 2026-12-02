@@ -1,9 +1,4 @@
 {
- "note": "A shipped piece that a measure names to listen to first, with the numbers and who measured them. Read by `sound.mjs ship`; the words go into the piece's `listenFirst` on the list and into the row's record. Nothing here changes a file and nothing here says how a piece sounds.",
- "pieces": {
-  "money.drop.3": {
-   "call": "M32",
-   "words": "MEASURED by the manager: 0.41 s, peak -25.9 dB, 0.27 s to its loudest point; the row's other three pieces peak at -5.5, -8.4 and -1.4 dB within 0.03 s of their start; 27 dB apart by RMS. MEASURED by the sound owner on the take (slices of 0.01 s, against the take's peak, Dec 2, 2026, 5:31 AM MT): it stands alone, 0.67 s after piece 2 and 0.51 s before piece 4, with the take at -53 dB or lower on both sides; it has no rise and fall as the other three have (they climb to their peak in 0.03 s and fall over 0.1 s or more); its body lies at -35 to -49 dB, the level of the take between its events, with two spikes of one slice each (-24 and -26 dB). Whether it is a whole event: UNKNOWN (nobody in the build can hear and no describing tool was callable). Not turned up and not cut again: cutting the take again at shorter silences (0.25 to 0.08 s, kit/addenda/007, section 3.3) finds no fourth piece with a rise and fall but one of 0.12 s that follows the first by 0.09 s (peak -14.4 dB)"
-  }
- }
+ "note": "A shipped piece that a measure names to listen to first, with the numbers and who measured them. Read by `sound.mjs ship`; the words go into the piece's `listenFirst` on the list and into the row's record. Nothing here changes a file and nothing here says how a piece sounds. Dec 2, 2026, 6:12 AM MT: the stretch that shipped as `money.drop.3` left the shipped set by the lead's Decision B82; its measures are in pipeline/sound/whole-events.json and audio/records/money.drop.second-cut.md.",
+ "pieces": {}
 }

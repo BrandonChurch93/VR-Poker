@@ -1,0 +1,178 @@
+// The real page at a desktop, in the workspace's headless browser (a desktop browser, not a headset): after
+// "Sit down" the view rests on room.v1's line, the player's own cards lie low in the picture, and a real
+// press there takes them. The page's note sits under the picture and covers nothing of it (kit/05,
+// Conventions; the lead's ruling B86, point 2, as amended): before, it lay over the player's cards
+// (MEASURED: rows 614 to 710 of 720 over cards at rows 670 to 720). Ticks are stepped by the test; nothing
+// waits on wall time.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createServer, type ViteDevServer } from "vite";
+import type { Browser, Page as BrowserPage } from "playwright-core";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { launch } from "../tools/lib/browser.mjs";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { freePort } from "../tools/lib/page.mjs";
+
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+interface Read {
+  tick: number;
+  actor: string | null;
+  what: string | null;
+  holds: [string | null, string | null];
+}
+describe("the seated page at a desktop", () => {
+  let server: ViteDevServer;
+  let browser: Browser;
+  let page: BrowserPage;
+  const errors: string[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const read = (): Promise<Read> =>
+    page.evaluate(() => {
+      const w = (window as any).vrPoker.state();
+      const p = w.game.pending;
+      return { tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, holds: [w.hands.left.holds, w.hands.right.holds] };
+    });
+  const step = (n: number) => page.evaluate((k) => void (window as any).vrPoker.step(k), n);
+  // Steps the night 30 ticks at a time, at most 400 times, until the game waits on the player for `what`.
+  // One trip to the page: the wait is then the game's steps alone, not the frames the page draws between
+  // two trips. (MEASURED Dec 2, 2026, alone on 4 cores, with a trip for every 30 ticks: this file took 51 s
+  // on main and 155 s with the room's look pass of agent/world 8cbfbbd merged, and it timed out at 240 s in
+  // the lead's whole run on 2 cores. The steps and what is asked of them are the same as before.)
+  const until = (what: string): Promise<Read> =>
+    page.evaluate((want) => {
+      const v = (window as any).vrPoker;
+      const look = () => {
+        const w = v.state();
+        const p = w.game.pending;
+        return { tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, holds: [w.hands.left.holds, w.hands.right.holds] as [string | null, string | null] };
+      };
+      let s = look();
+      for (let i = 0; i < 400 && !(s.actor === "You" && s.what === want); i++) {
+        v.step(30);
+        s = look();
+      }
+      return s;
+    }, what);
+
+  beforeAll(async () => {
+    const port = await freePort();
+    server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
+    await server.listen();
+    const opened = await launch({ width: 1280, height: 720 });
+    browser = opened.browser;
+    page = opened.page;
+    page.on("pageerror", (e: Error) => errors.push(String(e)));
+    await page.goto(`http://127.0.0.1:${port}/?seed=2`, { waitUntil: "load" });
+    await page.waitForFunction(() => (window as any).vrPoker?.ready);
+    await page.evaluate(() => (window as any).vrPoker.ready);
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+  }, 120_000);
+  afterAll(async () => {
+    await browser?.close();
+    await server?.close();
+  });
+
+  it("rests on room.v1's line, and a press on the player's own cards takes them; the note is not over them", async () => {
+    await until("ante");
+    await page.keyboard.press("a");
+    const turn = await until("turn");
+    expect(turn.what).toBe("turn");
+    // Given as text, so that the page's own import of the table's module runs in the page as it is written.
+    const at = (await page.evaluate(`(async () => {
+      const table = await import("/src/scenes/table/index.ts");
+      const v = window.vrPoker;
+      const w = v.state();
+      const [x, y, z, qw] = w.hands.head.q;
+      const down = (Math.atan2(2 * (y * z - qw * x), Math.hypot(2 * (x * z + qw * y), 1 - 2 * (x * x + y * y))) * 180) / Math.PI;
+      const row = table.cardsAt(w.things, "row", "You");
+      const scr = v.mouseAt(row[0].p);
+      const box = document.getElementById("view").getBoundingClientRect();
+      const px = [box.left + ((scr[0] + 1) / 2) * box.width, box.top + ((1 - scr[1]) / 2) * box.height];
+      const note = document.getElementById("note").getBoundingClientRect();
+      return { down, cards: row.length, scr, px, underNote: px[0] >= note.left && px[0] <= note.right && px[1] >= note.top && px[1] <= note.bottom };
+    })()`)) as { down: number; cards: number; scr: [number, number]; px: [number, number]; underNote: boolean };
+    /* eslint-enable @typescript-eslint/no-explicit-any */
+    expect(at.down).toBeCloseTo(10.1, 1);
+    expect(at.cards).toBe(5);
+    // the middle of the first card is in the picture, low, and the note does not lie over it
+    expect(at.scr[1]).toBeGreaterThan(-1);
+    expect(at.scr[1]).toBeLessThan(-0.7);
+    expect(at.underNote).toBe(false);
+    await page.mouse.move(at.px[0], at.px[1]);
+    await step(20);
+    expect((await read()).holds).toEqual([null, null]);
+    await page.mouse.down();
+    await step(300);
+    expect((await read()).holds).toEqual([null, "fan.You"]);
+    await page.mouse.up();
+    await step(60);
+    expect(errors).toEqual([]);
+  }, 240_000);
+
+  // Fails when the note's box overlaps the box of the player's cards or a man's head box, at 1280x720 and at
+  // 1920x1080. The boxes are those of what is drawn: each is cut to the picture's own box. Run after the test
+  // above, so the five cards lie in their row.
+  it("the note's box overlaps neither the cards' box nor a man's head box, and takes no pointer", async () => {
+    for (const [width, height] of [
+      [1280, 720],
+      [1920, 1080],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await step(2);
+      const got = (await page.evaluate(`(async () => {
+        const men = await import("/src/scenes/sal/puppet/api.ts");
+        const table = await import("/src/scenes/table/index.ts");
+        const v = window.vrPoker;
+        const w = v.state();
+        const view = document.getElementById("view").getBoundingClientRect();
+        const px = (p) => { const s = v.mouseAt(p); return s ? [view.left + ((s[0] + 1) / 2) * view.width, view.top + ((1 - s[1]) / 2) * view.height] : null; };
+        // The box of some points of the room, cut to the picture; null when nothing of it is in the picture.
+        const boxOf = (points) => {
+          const seen = points.map(px).filter(Boolean);
+          if (!seen.length) return null;
+          const box = { left: Math.max(view.left, Math.min(...seen.map((p) => p[0]))), right: Math.min(view.right, Math.max(...seen.map((p) => p[0]))), top: Math.max(view.top, Math.min(...seen.map((p) => p[1]))), bottom: Math.min(view.bottom, Math.max(...seen.map((p) => p[1]))) };
+          return box.left < box.right && box.top < box.bottom ? box : null;
+        };
+        const turn = (q, a) => { const [x, y, z, s] = q; const tx = 2 * (y * a[2] - z * a[1]), ty = 2 * (z * a[0] - x * a[2]), tz = 2 * (x * a[1] - y * a[0]); return [a[0] + s * tx + (y * tz - z * ty), a[1] + s * ty + (z * tx - x * tz), a[2] + s * tz + (x * ty - y * tx)]; };
+        const heads = {};
+        for (const man of men.MEN) {
+          const b = men.headBox(w, man);
+          const corners = [];
+          for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) corners.push([x, y, z]);
+          heads[man] = boxOf(corners);
+        }
+        // A card lies flat, 0.0605 m across and 0.087 m long (src/scenes/table/layout.ts).
+        const corners = [];
+        const row = table.cardsAt(w.things, "row", "You");
+        for (const card of row) for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const o = turn(card.q, [sx * 0.03025, 0, sz * 0.0435]); corners.push([card.p[0] + o[0], card.p[1] + o[1], card.p[2] + o[2]]); }
+        const el = document.getElementById("note");
+        const n = el.getBoundingClientRect();
+        const plain = (r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+        return { note: plain(n), words: el.textContent, pointer: getComputedStyle(el).pointerEvents, view: plain(view), cards: boxOf(corners), cardCount: row.length, heads };
+      })()`)) as { note: Box; words: string; pointer: string; view: Box; cards: Box | null; cardCount: number; heads: Record<string, Box | null> };
+      const over = (a: Box, b: Box | null) => b !== null && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const at = `${width}x${height}`;
+      // The note is shown, with its words, inside the window.
+      expect(got.words.length, at).toBeGreaterThan(40);
+      expect(got.note.bottom - got.note.top, at).toBeGreaterThan(10);
+      expect(got.note.bottom, at).toBeLessThanOrEqual(height);
+      // The boxes it must not cover are there to be covered.
+      expect(got.cardCount, at).toBe(5);
+      expect(got.cards, at).not.toBeNull();
+      for (const man of ["Sal", "Vince", "Donnie"]) expect(got.heads[man], `${man} at ${at}`).not.toBeNull();
+      expect(over(got.note, got.cards), `the note over the cards at ${at}`).toBe(false);
+      for (const man of ["Sal", "Vince", "Donnie"]) expect(over(got.note, got.heads[man]), `the note over ${man}'s head box at ${at}`).toBe(false);
+      // It covers nothing of the picture at all: it starts at or under the picture's lower edge.
+      expect(got.note.top, at).toBeGreaterThanOrEqual(got.view.bottom - 0.5);
+      // The pointer goes through it (5e557e4).
+      expect(got.pointer, at).toBe("none");
+      console.log(`${at}: the picture ${Math.round(got.view.right - got.view.left)}x${Math.round(got.view.bottom - got.view.top)}, rows ${Math.round(got.view.top)} to ${Math.round(got.view.bottom)}; the note rows ${Math.round(got.note.top)} to ${Math.round(got.note.bottom)}; the cards rows ${Math.round(got.cards!.top)} to ${Math.round(got.cards!.bottom)}`);
+    }
+    expect(errors).toEqual([]);
+  }, 240_000);
+});

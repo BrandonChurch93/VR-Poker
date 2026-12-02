@@ -11,6 +11,13 @@
 //   4. The sound that ships (kit/addenda/005, Decision B14): audio/manifest.json, two sets, and in each the
 //      short file the game decodes at the start; every shipped file the manifest names is in the site.
 //      Until the sound ships this is a warning, "not shipped yet"; with --strict it is a failure.
+//   4b. The music's credits (kit/12-SOUND.md, section 7: "A build without them is not shipped"; the manager's
+//      call M34). A build that holds any file under audio/*/music/ must carry the credit line of every piece of
+//      the config (music.radio, then music.tape): the piece's title, the author, the licence and its address.
+//      The check reads the TEXT of the built JavaScript (every .js, .mjs and .html file of the build): a line
+//      is carried when the text holds it whole, or holds what src/copy.ts makes it from (music.creditPattern,
+//      the piece's title, and the call that puts a title into the pattern). And no text file of the build may
+//      hold the words "supplied by Brandon Church". Both are failures with and without --strict.
 //   5. The page that holds the game is asked whether the browser feature host.xrCheck is allowed there.
 //      With --live the same question is put at the live address of kit/PROGRESS.md (or --url); a wall or a
 //      bot check there is recorded as UNKNOWN and is not a failure of this command.
@@ -106,6 +113,59 @@ export const soundRow = (manifest, files, { strict = false, where = "audio/manif
   if (missing.length) problems.push(`${missing.length} of ${namedFiles.size} files the manifest names are not in the site: ${missing.slice(0, 4).join(", ")}`);
   return { name, pass: problems.length === 0, warn: false, detail: problems.length ? problems.join("; ") : `${where}; sets ${sets.map((s) => `${s.set} (${s.probe})`).join(" and ")}; ${namedFiles.size} named files, all in the site`, sets, named: namedFiles.size, missing };
 };
+
+/** A shipped piece of music: any file under audio/<set>/music/. */
+export const MUSIC_FILE = /^audio\/[^/]+\/music\/[^/]+$/;
+/** The builder's old sentence about the music (the manager's call M34): in no file of the kit, and in no build. */
+export const OLD_SENTENCE = "supplied by Brandon Church";
+/** The files of a build that are read as text for the credits. */
+export const CODE_FILE = /\.(js|mjs|html)$/i;
+export const TEXT_FILE = /\.(js|mjs|html|css|json|txt|md|svg|map|webmanifest)$/i;
+/** The text as a reader of the page would have it: a quote the bundler escaped is the quote again. */
+const unescaped = (text) => text.replace(/\\(["'`])/g, "$1");
+
+/**
+ * The music's credits in a build, as two lines of the check. Pure: `files` is the build's list ({ file }),
+ * `texts` the text of its text files ([{ file, text }]), `music` the config's `music`.
+ * 1. Where the build holds a file under audio/<set>/music/, the built JavaScript's text must carry the credit
+ *    line of every piece: the line whole (music.creditPattern with the title in it), or the three things
+ *    src/copy.ts makes it from: the pattern, the piece's title, and the call that puts a title into the
+ *    pattern (`.replace("<Title>", ...)`). The title, the author, the licence and its address must each be in
+ *    that text. A build without the music has no credit line to miss: it passes.
+ * 2. No text file of the build holds the words of OLD_SENTENCE.
+ * What a text cannot show: that the Credits panel is drawn. That is seen on the page, not here.
+ */
+export const creditRows = (files, texts, music) => {
+  const shipped = files.filter((f) => MUSIC_FILE.test(f.file)).map((f) => f.file);
+  const code = unescaped(texts.filter((t) => CODE_FILE.test(t.file)).map((t) => t.text).join("\n"));
+  const pieces = [...music.radio, music.tape];
+  const made = code.includes(music.creditPattern) && /\.replace\(\s*["'`]<Title>["'`]\s*,/.test(code);
+  const lines = pieces.map((p) => {
+    const line = music.creditPattern.replace("<Title>", p.title);
+    const whole = code.includes(line);
+    const parts = { title: p.title, author: music.artist, licence: music.licence, address: music.licenceUrl };
+    const lacks = Object.entries(parts).filter(([, v]) => !line.includes(v) || !code.includes(v)).map(([k]) => k); // in the line as the config makes it, and in the build's text
+    return { id: p.id, title: p.title, line, carried: (whole || (made && code.includes(p.title))) && lacks.length === 0, how: whole ? "the line whole" : made ? "the pattern, the title and the call that joins them" : "not made", lacks };
+  });
+  const missing = lines.filter((l) => !l.carried);
+  const credits = {
+    name: "the music's credit lines are in the build",
+    pass: shipped.length === 0 || missing.length === 0,
+    detail: shipped.length === 0
+      ? "no file under audio/*/music/ in the build: no credit line is asked"
+      : missing.length
+        ? `${shipped.length} files of music are in the build and ${missing.length} of ${lines.length} credit lines are not in the built JavaScript's text: ${missing.map((l) => `"${l.title}"${l.lacks.length ? ` (no ${l.lacks.join(", no ")})` : ""}`).join("; ")}. kit/12-SOUND.md, section 7: a build without them is not shipped`
+        : `${shipped.length} files of music in the build; ${lines.length} of ${lines.length} credit lines in the built JavaScript's text, each with its title, author, licence and address`,
+    music: shipped.length, lines,
+  };
+  const words = new RegExp(OLD_SENTENCE.split(" ").join("\\s+"), "i");
+  const holds = texts.filter((t) => words.test(t.text)).map((t) => t.file);
+  const old = { name: `no file of the build says "${OLD_SENTENCE}"`, pass: holds.length === 0, detail: holds.length ? `the words are in ${holds.slice(0, 5).join(", ")}${holds.length > 5 ? ` and ${holds.length - 5} more` : ""}` : `${texts.length} text files read, none holds the words`, files: holds };
+  return [credits, old];
+};
+
+/** The same, read from a built folder on disk. */
+export const creditRowsOf = (dist, music, files = walk(dist)) => creditRows(files, files.filter((f) => TEXT_FILE.test(f.file)).map((f) => ({ file: f.file, text: readFileSync(join(dist, f.file), "utf8") })), music);
 
 export const absolutePaths = (html) => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^(\/|[a-z][a-z0-9+.-]*:)/i.test(u) && !/^(data|blob|#)/i.test(u));
 
@@ -260,6 +320,10 @@ const run = async (argv) => {
     l.all.push({ name: sound.name, pass: true, warn: true, detail: sound.detail });
   } else l.say(sound.pass, sound.name, sound.detail);
 
+  // The music's credits, and the old sentence (kit/12, section 7; M34): failures with and without --strict.
+  const credits = creditRowsOf(dist, cfg.music, files);
+  for (const row of credits) l.say(row.pass, row.name, row.detail);
+
   // What the deploy itself could take away: a Permissions-Policy header in vercel.json.
   let header = "vercel.json sets no Permissions-Policy header";
   let headerOk = true;
@@ -298,6 +362,7 @@ const run = async (argv) => {
     largest: [...files].sort((x, y) => y.bytes - x.bytes).slice(0, 6),
     firstLoad: seen ? { ...first, list: seen.asked } : null,
     sound: { strict: !!o.strict, manifest: manifestFile?.file ?? null, shipped: !!manifest, warn: sound.warn, sets: sound.sets, named: sound.named, missing: sound.missing },
+    credits: { read: "the text of the built JavaScript: every .js, .mjs and .html file of the build", music: credits[0].music, lines: credits[0].lines, oldSentence: { words: OLD_SENTENCE, files: credits[1].files } },
     xrCheck: { feature, servedAsItsOwnPage: seen ? seen.probe : null, liveAddress: live },
     lines: l.all,
   }, { browser: true }));

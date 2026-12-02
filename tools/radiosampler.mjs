@@ -32,7 +32,7 @@ import { exportName, keepFile } from "./keep.mjs";
 import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 import { planOf } from "./sampler.mjs";
 
-export const USAGE = "Usage: node tools/radiosampler.mjs [--list] [--no-deliver] [--replace]";
+export const USAGE = "Usage: node tools/radiosampler.mjs [--list] [--no-deliver] [--replace] [--mark \"WORDS\"]";
 
 /** Numbers the config and the game do not hold; each is a starting number of this tool (the lead's B52) and is in the record. */
 export const OWN = {
@@ -100,8 +100,19 @@ export const levelWords = (stats, mix, bandTakesDb = null) => {
   return `In the game each piece is set to ${game} LUFS by its whole file: ${mix.radioBelowVoiceDb} dB under a voice at ${mix.voiceLufs} LUFS.${band} ${reached} One gain for the whole video: ${signed(stats.programGainDb)} dB, so the radio here is that much above the game's level.${stats.heldByPeak ? ` The peak limit held it ${Math.max(0, mix.programLufs - stats.lufs).toFixed(2)} dB under the ${mix.programLufs} LUFS a finished video is brought to.` : ""} No limiter and no compressor.`;
 };
 
+/**
+ * The sentence on the static under the music, for the opening card and the record (the manager's answer on
+ * B58): how far under a piece the static is set, before the speaker's band. `musicLufs` and `staticLufs` are
+ * the levels the mix set the two to (their `targetLufs`), which come from the config's `mix`. Pure.
+ */
+export const staticWords = (musicLufs, staticLufs) => {
+  if (!Number.isFinite(musicLufs) || !Number.isFinite(staticLufs)) return "";
+  const under = musicLufs - staticLufs;
+  return `The static plays ${Math.abs(under)} dB ${under >= 0 ? "under" : "over"} its music before the speaker's band (the static at ${staticLufs} LUFS as a bed, a piece at ${musicLufs} LUFS).`;
+};
+
 /** The cards, for tools/lib/cards.py: the opening, one a piece, one for each gap of static. Pure but for the paths. */
-export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds, gameGapSeconds }) => {
+export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds, gameGapSeconds, underMusic = "", mark = "" }) => {
   const header = `VR Poker  |  Sound Sampler ${String(nn).padStart(2, "0")}  |  The Radio`;
   const f = (ticks) => Math.round((ticks / tickHz) * fps);
   const cards = [];
@@ -111,7 +122,9 @@ export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds, gameGap
     blocks: [
       { style: "body", text: `${plan.pieces.length} pieces, a stretch of each, out of the radio's one small speaker, from the seat, in the room. Static under it all, and static alone between two pieces: ${gapSeconds} s here; in the game ${gameGapSeconds[0]} to ${gameGapSeconds[1]} s, drawn by the seed.` },
       { style: "dim", text: "This is an event log written by the tool, not a take of the game. Nobody in the build has heard any of it." },
-      { style: "small", accent: true, text: level },
+      // The static's sentence and --mark (words on the file as a whole, set by whoever runs the command) ride
+      // in the block of the levels: a block of their own takes room from the others and the first words are cut.
+      { style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level, underMusic].filter(Boolean).join(" ") },
     ],
     footer: "Each card names its piece and the seconds of it that play, so a note can name the piece.",
   });
@@ -142,7 +155,8 @@ const game = async () => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: [], switches: ["list", "no-deliver", "replace"] });
+  const o = parse(argv, { valued: ["mark"], switches: ["list", "no-deliver", "replace"] });
+  const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
   const cfg = config();
   const { width, height, fps } = cfg.formats.preview;
@@ -201,7 +215,9 @@ const run = async (argv) => {
   const takes = pieces.map((x) => x.level.theSpeakersBandChangesDb);
   const bandTakesDb = [Math.min(...takes), Math.max(...takes)];
   const level = levelWords(stats, cfg.mix, bandTakesDb);
-  const cards = cardsOf(plan, work, { nn, fps, tickHz, level, gapSeconds: OWN.gapSeconds, gameGapSeconds: g.roomGapSeconds });
+  const staticLevel = mixed.stats.levels[`sound|${STATIC_ID}|0`];
+  const underMusic = staticWords(pieces[0]?.level.targetLufs, staticLevel?.targetLufs);
+  const cards = cardsOf(plan, work, { nn, fps, tickHz, level, gapSeconds: OWN.gapSeconds, gameGapSeconds: g.roomGapSeconds, underMusic, mark });
   const cardFrames = cards.reduce((a, c) => a + c.frames, 0);
   if (cardFrames !== frames) cards[cards.length - 1].frames += frames - cardFrames;
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
@@ -219,7 +235,7 @@ const run = async (argv) => {
     theSpeakersBand: mixed.played.filter((r) => r.class === "radio" || r.id === STATIC_ID).every((r) => Array.isArray(r.bandHz) && r.bandHz[0] === SOUND_TUNING.radioBandHz[0] && r.bandHz[1] === SOUND_TUNING.radioBandHz[1]),
   };
   const record = await recordOf(import.meta.url, {
-    what: "radio sampler", name: `${name}.mp4`, nn,
+    what: "radio sampler", ...(mark ? { mark } : {}), name: `${name}.mp4`, nn,
     notATake: "This is an event log of the tool's own, not a take of the game: the rows under `rows` were written by tools/radiosampler.mjs (the lead's Decision B52) and mixed by the game's own offline road, mixTake of tools/mix.mjs.",
     config: { sha256: sha256Of(at("config", "showcase.json")) }, list: manifest ? { file: shown(manifestFile), sha256: sha256Of(manifestFile) } : "none",
     format: { width, height, fps, frames, seconds: num(frames / fps, 4) }, own: OWN, mix: cfg.mix, music: { matchLufs: cfg.music.matchLufs, creditPattern: cfg.music.creditPattern, sourceDir: cfg.music.sourceDir },
@@ -228,7 +244,7 @@ const run = async (argv) => {
     levels: `Each piece is set by its loudness to mix.voiceLufs - mix.radioBelowVoiceDb (${gameLufs} LUFS): the same as bringing it to music.matchLufs (${cfg.music.matchLufs}) first and then ${num(gameLufs - cfg.music.matchLufs)} dB to the radio's level; both steps are under pieces[].level. The level is set before the speaker's band (Decision B56). The static is a bed: mix.voiceLufs - mix.bedsBelowVoiceDb. Then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb on the read-back of the finished file.`,
     program: { beforeProgram: mixed.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, gameRadioLufs: gameLufs, theSpeakersBandChangesDb: bandTakesDb,
       peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries, note: "The limit is checked on the finished file. Each try: the gain taken off the whole sound, its true peak as handed to the coder, its true peak read back after the coder. MEASURED." },
-      words: level },
+      words: level, theStaticUnderTheMusic: underMusic },
     readBack: { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(read)), seconds: num(read[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" },
     checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     pieces, gaps: plan.gaps.map((x) => ({ ...x, startSeconds: x.startTick / tickHz, seconds: x.ticks / tickHz })),
