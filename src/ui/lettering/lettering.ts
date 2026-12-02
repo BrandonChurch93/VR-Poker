@@ -53,10 +53,13 @@ const bitmapOf = (ch: string, capPx: number, variant: number): Bitmap => {
     const pts: number[] = [];
     const closed = stroke.length >= 6 && stroke[0] === stroke[stroke.length - 2] && stroke[1] === stroke[stroke.length - 1];
     const count = stroke.length / 2;
+    // The two ends of a stroke are moved a little and the points between follow evenly, so a stroke
+    // leans and stretches like a hand's but its curve stays smooth. A closed stroke moves as a whole.
+    const at = (end: number, axis: number) => (valueAt(code, variant, si, closed ? 0 : end, axis) - 0.5) * 2 * L.wobbleUnits;
     for (let p = 0; p < count; p++) {
-      const id = closed && p === count - 1 ? 0 : p;
-      const dx = (valueAt(code, variant, si, id, 1) - 0.5) * 2 * L.wobbleUnits;
-      const dy = (valueAt(code, variant, si, id, 2) - 0.5) * 2 * L.wobbleUnits;
+      const share = count > 1 ? p / (count - 1) : 0;
+      const dx = at(0, 1) + (at(1, 1) - at(0, 1)) * share;
+      const dy = at(0, 2) + (at(1, 2) - at(0, 2)) * share;
       const x = (stroke[p * 2] + dx) * sx;
       const y = -(stroke[p * 2 + 1] + dy) * sy;
       pts.push(x, y);
@@ -217,7 +220,7 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
       let t = inside / feather;
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       const edge = t * t * (3 - 2 * t);
-      const m = (mottleAt(x, y, cell, salt) - 0.5) * 2 * b.mottle + (mottleAt(x, y, cell / 5, salt + 1) - 0.5) * b.mottle;
+      const m = (mottleAt(x, y, cell, salt) - 0.5) * 2 * b.mottle + (mottleAt(x, y, cell / 4, salt + 1) - 0.5) * b.mottle * 0.5;
       // Worn card stock is darker toward its edge, where hands have held it.
       const wear = kind === "card" ? 1 - 0.22 * (1 - Math.min(1, inside / (capPx * 1.6))) ** 2 : 1;
       const i = (y * width + x) * 4;
