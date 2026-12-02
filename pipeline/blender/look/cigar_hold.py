@@ -10,7 +10,8 @@
 #          direction), at most 30 mm long. The skin's outer face met first = free, that far. The skin's inner face
 #          met first = the point is in the flesh, that deep along the ray. Nothing met = free.
 #   ring : a fine ring of rays round the cigar where it crosses the lips (36 round, every 1 mm from 8 mm inside
-#          its place to 6 mm outside), each from the middle line straight out. The flesh's face is met d from the
+#          its place, or from where the cigar reaches its full width if its held end stops short of that, to 6 mm
+#          outside), each from the middle line straight out. The flesh's face is met d from the
 #          middle line: the cigar's own face is d - radius clear of it (negative: bedded that deep in the flesh).
 #          For each direction round the cigar the least along that run; then the middle value of the quarter that looks DOWN (to the lower
 #          lip), UP (to the upper lip), to the mouth's CORNER and to the mouth's MIDDLE. "gap under" is the open
@@ -282,7 +283,10 @@ def measure(path, ride=None, poses=None, g=None):
     if up[1] < 0:
         up = -up
     ang = np.arange(36) * (2 * np.pi / 36)
-    runs = np.arange(-0.008, 0.0061, 0.001)
+    # the ring is read where the cigar is at its full width: from 8 mm inside the lips, or from the cigar's second ring
+    # (the end of its narrow first ring) when the held end stops short of that. A head whose cigar goes 24 mm in reads as before.
+    ring_from = max(-0.008, float(np.ceil(prof_t[1] * 1000 - 1e-6)) / 1000) if len(prof_t) > 1 else -0.008
+    runs = np.arange(ring_from, 0.0061, 0.001)
     rd = np.cos(ang)[:, None] * hz[None] + np.sin(ang)[:, None] * up[None]            # 36 directions round the cigar
     RO = (a0 + off)[None, None] + runs[None, :, None] * ax[None, None] + R * rd[:, None, :]   # 36 x 15 starts on its surface
     RD = np.repeat(rd[:, None, :], len(runs), 1)
@@ -368,7 +372,7 @@ def measure(path, ride=None, poses=None, g=None):
         allT = np.vstack([g['TA'], g['CT'] + len(X)])
         row['front'] = read_front(front_view(allX, allT, np.concatenate([g['TAp'], np.where((t[g['CT']] >= 0).all(1), 9, 8)]), a0 + mv))
         rows.append(row)
-    return dict(file=path, along_mm=sorted(set(round(float(x) * 1000, 1) for x in t)), cigar_points=int(len(Cg)), radius_mm=round(R * 1000, 2), skin_triangles=int(len(g['T'])), rows=rows)
+    return dict(file=path, ring_from_mm=round(ring_from * 1000, 1), ring_starts=int(36 * len(runs)), along_mm=sorted(set(round(float(x) * 1000, 1) for x in t)), cigar_points=int(len(Cg)), radius_mm=round(R * 1000, 2), skin_triangles=int(len(g['T'])), rows=rows)
 
 
 def line(r):
@@ -390,8 +394,8 @@ if __name__ == '__main__':
     for path in [a for a in sys.argv[1:] if not a.startswith('--')]:
         m = measure(path, poses=poses)
         out.append(m)
-        print('\n%s: %d cigar points, radius %.2f mm, %d skin triangles. Clench at 1 in every row. mm.' % (path, m['cigar_points'], m['radius_mm'], m['skin_triangles']))
-        print('| Shape | near: least; in the flesh, deepest | rays: least; in the flesh, deepest | ring under: middle (widest) | ring over: middle (widest) | ring, corner side | ring, middle side | ring: starts in the flesh of 540, deepest | front, under the cigar: tallest mm, mm2 | front, over it: tallest mm, mm2 | front: all inside seen mm2 | front: cigar seen mm2 | front: what shows under it, mm2 |')
+        print('\n%s: %d cigar points, radius %.2f mm, %d skin triangles. Clench at 1 in every row. The ring is read from %.0f mm along to +6. mm.' % (path, m['cigar_points'], m['radius_mm'], m['skin_triangles'], m['ring_from_mm']))
+        print('| Shape | near: least; in the flesh, deepest | rays: least; in the flesh, deepest | ring under: middle (widest) | ring over: middle (widest) | ring, corner side | ring, middle side | ring: starts in the flesh of %d, deepest | front, under the cigar: tallest mm, mm2 | front, over it: tallest mm, mm2 | front: all inside seen mm2 | front: cigar seen mm2 | front: what shows under it, mm2 |' % m['ring_starts'])
         print('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
         for r in m['rows']:
             print(line(r))
