@@ -30,3 +30,23 @@ Stand-ins only. The layout, the sizes and the timing are real; the look is `src/
 - After any change of `layout.ts`: `ROOM_WRITE_LAYOUT=1 npx vitest run tests/room.pipeline.test.ts` writes `pipeline/blender/room/room.layout.json`, then both sets are built again (commands in `pipeline/blender/room/README.md`); `tests/room.pipeline.test.ts` fails if that JSON is not the layout's, and `tests/room.shapes.test.ts` fails if the built files no longer have the shell, the fan, the lamp, the door, the neon, the keg and crate stacks, the dartboard, the phone and the radio where the layout has them (the other things are not checked).
 - The alcove behind the beads is wider than the door to the right and higher than its head (V1: the neon runs on behind the frame); `solids.ts` holds it as a third box of air.
 - The side table and the seat-height crate of picture T are the table's rows, not the room's.
+
+## The third job: views fitted, the room placed again, the light map (second owner, Dec 2, 2026, 3:04 to 5:00 AM MT)
+
+- `fit.ts`: the landmarks measured on copies of V1, V2 and V3, the rule, the fitted yaw and pitch (`FITTED`), and
+  what is left over for each landmark. `views` in `layout.ts` takes its directions from it. The angle is checked in
+  `tests/room.views.test.ts` against `eyesFovDegrees` of `src/capture/views.ts` (decision B29); `layout.ts` cannot
+  import that file, because it imports the room's `stillViews` (a circle of modules), so the room still works the
+  angle out from `formats.seatFovDegrees` itself. STATED to the lead.
+- The room was placed again by sending V1's pixels back through the fitted V1 (decision B25); what V1 does not show
+  was placed by V2. `DISAGREEMENTS.md` has every number, what cannot be true at once, and the list of every thing in
+  the pictures with "modelled", "stand-in" or "not yet".
+- The light: `pipeline/blender/room/bake_light.py` bakes the three groups (lamp, neon, fill) into one picture a set,
+  `shapes.ts` adds them (`LIGHT_MAP`, `addGroups`, the material `room.stand-in.baked`). Reached: the groups, not the
+  fallback. Bytes and seconds: `pipeline/blender/room/README.md`. If the picture or its record cannot be read, the
+  plain stand-in light of the second job is drawn and the page says so.
+- A look of the room: `npm run still -- --view room.v1 --preset hand.before-draw --format preview --tier film --out <png>`
+  (the default preset draws the Phase 0 test scene, which has no `room.v2` and `room.v3`). MEASURED Dec 2, 2026: the
+  png is written and the tool then fails on its record ("Cannot read properties of undefined (reading 'triangles')");
+  told to the lead, the tool is not the room's.
+- Every part is still a stand-in and flags itself. No final material.

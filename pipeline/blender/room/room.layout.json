@@ -2,7 +2,7 @@
  "note": "Written from src/scenes/room/layout.ts by tests/room.pipeline.test.ts. Do not edit: change layout.ts and write it again.",
  "shell": {
   "xLeft": -1.3,
-  "xRight": 2,
+  "xRight": 2.5,
   "zBack": -2,
   "zOutside": 2,
   "ceiling": 2.6,
@@ -160,12 +160,12 @@
    "shape": "box",
    "axis": null,
    "at": [
-    0,
+    0.6,
     -0.1,
     -0.4
    ],
    "size": [
-    3.7,
+    4.2,
     0.2,
     5.2
    ]
@@ -176,12 +176,12 @@
    "shape": "box",
    "axis": null,
    "at": [
-    0,
+    0.6,
     2.7,
     0
    ],
    "size": [
-    3.7,
+    4.2,
     0.2,
     4.4
    ]
@@ -208,7 +208,7 @@
    "shape": "box",
    "axis": null,
    "at": [
-    2.1,
+    2.6,
     1.3,
     0
    ],
@@ -224,12 +224,12 @@
    "shape": "box",
    "axis": null,
    "at": [
-    0,
+    0.6,
     1.3,
     2.1
    ],
    "size": [
-    3.3,
+    3.8,
     2.6,
     0.2
    ]
@@ -256,12 +256,12 @@
    "shape": "box",
    "axis": null,
    "at": [
-    1.6075,
+    1.8575,
     1.3,
     -2.1
    ],
    "size": [
-    0.785,
+    1.285,
     2.6,
     0.2
    ]
@@ -880,30 +880,14 @@
    "shape": "cylinder",
    "axis": "y",
    "at": [
-    1.79,
-    0.225,
-    -0.34
+    1.82,
+    0.3,
+    -0.6
    ],
    "size": [
-    0.36,
-    0.45,
-    0.36
-   ]
-  },
-  {
-   "id": "kegs.right.2",
-   "part": "room.kegs",
-   "shape": "cylinder",
-   "axis": "y",
-   "at": [
-    1.79,
-    0.675,
-    -0.34
-   ],
-   "size": [
-    0.36,
-    0.45,
-    0.36
+    0.4,
+    0.6,
+    0.4
    ]
   },
   {
@@ -912,14 +896,14 @@
    "shape": "box",
    "axis": null,
    "at": [
-    1.7,
-    0.28,
-    -1.06
+    2.26,
+    0.29,
+    -0.45
    ],
    "size": [
-    0.56,
-    0.56,
-    0.56
+    0.42,
+    0.58,
+    0.42
    ]
   },
   {
@@ -928,14 +912,30 @@
    "shape": "box",
    "axis": null,
    "at": [
-    1.67,
-    0.84,
-    -1.06
+    2.23,
+    0.87,
+    -0.45
    ],
    "size": [
-    0.56,
-    0.56,
-    0.56
+    0.42,
+    0.58,
+    0.42
+   ]
+  },
+  {
+   "id": "crates.right.1.3",
+   "part": "room.crates",
+   "shape": "box",
+   "axis": null,
+   "at": [
+    2.28,
+    1.45,
+    -0.45
+   ],
+   "size": [
+    0.42,
+    0.58,
+    0.42
    ]
   },
   {
@@ -944,7 +944,7 @@
    "shape": "box",
    "axis": null,
    "at": [
-    1.75,
+    2.25,
     0.225,
     -1.77
    ],
@@ -960,7 +960,7 @@
    "shape": "box",
    "axis": null,
    "at": [
-    1.75,
+    2.25,
     0.675,
     -1.77
    ],

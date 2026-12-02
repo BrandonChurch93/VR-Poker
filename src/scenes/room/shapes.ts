@@ -7,7 +7,7 @@
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { config } from "../../core/config";
+import { config, look } from "../../core/config";
 import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
@@ -43,6 +43,60 @@ export const SHAPE_PARTS: Record<string, RoomPart> = {
   "room.calendar": "room.calendar",
 };
 export const SHAPE_NAMES: readonly string[] = Object.keys(SHAPE_PARTS);
+
+/** The room's light map beside a set's shapes (pipeline/blender/room/bake_light.py): one picture, three groups. */
+export const lightFile = (set: ShapeSet): string => `models/room/room.${set}.light.png`;
+export const lightRecordFile = (set: ShapeSet): string => `models/room/room.${set}.light.json`;
+/** The objects that stand still and carry the map; what moves keeps the plain stand-in rule. */
+export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
+/** The record bake_light.py writes beside the picture. */
+export interface LightRecord {
+  set: string;
+  size: number;
+  samples: number;
+  bytes: number;
+  objects: string[];
+  groups: Record<"lamp" | "neon" | "fill", { top: number; mean: number; seconds: number }>;
+}
+export interface RoomLight {
+  record: LightRecord;
+  map: THREE.Texture;
+}
+/** Reads the light map in a page. Null (with a warning) if it is not there: the plain stand-in light is drawn then. */
+export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight | null> => {
+  try {
+    const answer = await fetch(`${base}${lightRecordFile(set)}`);
+    if (!answer.ok) throw new Error(`${lightRecordFile(set)}: ${answer.status}`);
+    const record = (await answer.json()) as LightRecord;
+    const map = await new THREE.TextureLoader().loadAsync(`${base}${lightFile(set)}`);
+    // Numbers, not a picture: no colour space; the file's UVs are glTF's (v down); no smaller copies, so that a
+    // piece's edge never takes its neighbour's light from a far copy.
+    map.colorSpace = THREE.NoColorSpace;
+    map.flipY = false;
+    map.generateMipmaps = false;
+    map.minFilter = THREE.LinearFilter;
+    map.magFilter = THREE.LinearFilter;
+    map.needsUpdate = true;
+    return { record, map };
+  } catch (problem) {
+    console.warn("room: the light map could not be read; the plain stand-in light is drawn instead.", problem);
+    return null;
+  }
+};
+
+/**
+ * How the three groups of the light map are added (kit/03-METHOD.md: the app adds the groups, so the lamp can dim and
+ * go out). Each group is white light of strength 1 in the map; its colour is config/look.json's, its level the
+ * world's, and `gain` brings the bake's units to the screen. Starting numbers of the room's owner so that the three
+ * groups can be seen and compared; not a look: the look's numbers are the quality team's at the Look lock.
+ */
+export const LIGHT_MAP = { lamp: 1.0, neon: 1.5, fill: 0.6, colour: 0xb8b0a0 } as const;
+/** What a point of the map is worth on the screen, by group: the sum the baked material draws, before the tone curve. */
+export const addGroups = (value: { lamp: number; neon: number; fill: number }, levels: { lamp: number; neon: number }): { lamp: number; neon: number; fill: number } => ({
+  lamp: levels.lamp * LIGHT_MAP.lamp * value.lamp,
+  neon: levels.neon * LIGHT_MAP.neon * value.neon,
+  fill: LIGHT_MAP.fill * value.fill,
+});
 
 /**
  * What the room may weigh in the rough set, of budgets.rough (200,000 triangles, 100 draw calls for the whole game).
@@ -153,9 +207,37 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+const BAKED_VERTEX = /* glsl */ `
+varying vec2 vLight;
+void main() {
+  #include <begin_vertex>
+  #include <project_vertex>
+  vLight = uv;
+}`;
+const BAKED_FRAGMENT = /* glsl */ `
+uniform sampler2D map;
+uniform vec3 tops; // what a full channel is worth: lamp, neon, fill
+uniform vec3 gain; // lamp, neon, fill
+uniform vec3 colour;
+uniform vec3 lampColour;
+uniform vec3 neonColour;
+uniform vec3 fillColour;
+uniform float lampLevel;
+uniform float neonLevel;
+uniform float flagged;
+varying vec2 vLight;
+void main() {
+  vec3 kept = texture2D(map, vLight).rgb;
+  vec3 value = kept * kept * tops;
+  vec3 light = lampColour * (lampLevel * gain.x * value.r) + neonColour * (neonLevel * gain.y * value.g) + fillColour * (gain.z * value.b);
+  gl_FragColor = vec4(mix(colour * light, colour, flagged), 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes): RoomDrawing => {
+export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, light: RoomLight | null = null): RoomDrawing => {
   const hz = ctx.clock.tickHz;
   const plainColour = new THREE.Color(LIGHT.colour);
   const flagColour = new THREE.Color(STAND_IN_COLOUR);
@@ -177,6 +259,21 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes): Roo
   };
   /** The one plain stand-in material: every shape of the room wears it. */
   const plain = new THREE.ShaderMaterial({ name: "room.stand-in.plain", uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide });
+  /** The light map's material: the three groups added, each with its colour and its level. Still no material of a thing: one flat colour. */
+  const bakedUniforms = {
+    map: { value: light?.map ?? null },
+    tops: { value: light ? new THREE.Vector3(light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top) : new THREE.Vector3(1, 1, 1) },
+    gain: { value: new THREE.Vector3(LIGHT_MAP.lamp, LIGHT_MAP.neon, LIGHT_MAP.fill) },
+    colour: { value: new THREE.Color(LIGHT_MAP.colour) },
+    lampColour: { value: new THREE.Color(look.lightGroups.lamp.colour) },
+    neonColour: { value: new THREE.Color(look.lightGroups.neon.colour) },
+    fillColour: { value: new THREE.Color(look.lightGroups.fill.sky) },
+    lampLevel: { value: 1 },
+    neonLevel: { value: 1 },
+    flagged: { value: 0 },
+  };
+  const baked = light ? new THREE.ShaderMaterial({ name: "room.stand-in.baked", uniforms: bakedUniforms, vertexShader: BAKED_VERTEX, fragmentShader: BAKED_FRAGMENT, side: THREE.DoubleSide }) : null;
+  const bakedColour = new THREE.Color(LIGHT_MAP.colour);
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
   const bulbGlow = glow(0xffe9b0);
@@ -193,9 +290,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes): Roo
   for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
 
   /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
-  const take = (name: string, material: THREE.Material = plain): THREE.Mesh => {
+  const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
-    const mesh = new THREE.Mesh(from.geometry, material);
+    // What stands still wears the light map when there is one and the file gave the object the map's UVs.
+    const mapped = baked !== null && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
+    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? (baked as THREE.Material) : plain));
     mesh.name = name;
     from.getWorldPosition(mesh.position);
     return mesh;
@@ -315,6 +414,10 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes): Roo
     // Everything here is a stand-in: in the `standins` view it is all the stand-in colour, whoever paints first.
     uniforms.flagged.value = flagged ? 1 : 0;
     uniforms.colour.value.copy(flagged ? flagColour : plainColour);
+    bakedUniforms.lampLevel.value = lampLevel;
+    bakedUniforms.neonLevel.value = neonLevel;
+    bakedUniforms.flagged.value = flagged ? 1 : 0;
+    bakedUniforms.colour.value.copy(flagged ? flagColour : bakedColour);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : 0.12 + 0.88 * lampLevel);
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : 0.1 + 0.9 * neonLevel);
     smokeGlow.color.setHex(flagged ? STAND_IN_COLOUR : 0xcfc8b8);

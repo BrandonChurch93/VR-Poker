@@ -197,6 +197,29 @@ section are kept as the record of that reading.
 Not read again under the fitted view (UNKNOWN): the plaster marks of `wallRelief.marks`, the right-wall kegs and
 crates (V2's, kept where the first owner put them), the calendar's exact size.
 
+### Settled by the lead, Dec 2, 2026, 3:29 AM MT (STATED)
+
+- V1 stays at the fitted pitch, -10.1. The lead's -17 is withdrawn. The engine's owner, from its own numbers, would
+  aim `room.v1` from (0, 1.2, 0.9) at (0, 1.016, -0.083), which is 10.6 degrees down: the two agree to half a degree,
+  and where they differ the room's fit rules.
+- The men's stand-ins standing larger and higher than the picture's men is the known disagreement between T and V1
+  (S1; B25 stands until Brandon answers). No seat and no table is moved. What the stand-ins cover in a look of V1,
+  seen on the pass-1 sheet: the shelf and its bottles, the calendar (Vince's head and shoulder); the dartboard's lower
+  half and the low crate beside Sal (Vince's hand and Sal); the phone's cord and the right wall's keg (Donnie).
+
+### V2's corner, keg and crates; V3's wall (second owner, 3:30 to 3:40 AM MT)
+
+| The thing | MEASURED under the fitted view | What cannot all be true | What the room does |
+| --- | --- | --- | --- |
+| V2's corner | The corner's foot is at pixel (1500, 920) of V2, which under the fitted V2 is the floor point x 2.15, z 0.04; the wall's foot right of it runs through x 2.32, z 0.12 and x 2.61, z 0.39 | A wall through z 0.04 would cross the table; V1 shows no right corner at all (its back wall runs to x 3.6 at the picture's right edge); V2 shows no door, where the fitted V2 looks at the door's right half | The right wall at x 2.5 (was 2.0), the back wall where V1 has it. In a look of V1 the right corner stands at 0.85 of the width (the picture: none); in a look of V2 at 0.36 (the picture: 0.55), and the doorway shows at V2's left edge (the picture: none) |
+| The keg behind Donnie | V1: a sliver from 0.97 of the width, 0.64 to 0.86 of the height: on the line x 2.0 a keg 0.59 m high at z -0.6. V2: one keg, pixels 1280 to 1510 by 570 to 920: near x 2.0, z -0.2, 0.77 m high | The two pictures put it 0.4 m apart and 0.18 m apart in height | V1's: one keg 0.4 across, 0.6 high at x 1.82, z -0.6 (was two kegs of the left stacks' size) |
+| The crates behind that keg | V2: pixels 1205 to 1500 across, tops at pixels 355 and 105: on the line x 2.3, z -0.85 to -0.32, tops 1.25 and 1.75 m | V1 shows no crate at its right edge | Three crates 0.42 across and 0.58 high at x 2.26, z -0.45, against the right wall and outside V1's frame |
+| V3's wall | The shelf's board is at 0.27 of V3's height, which on the left wall under the fitted V3 is about 0.96 m up; V1 has it 1.47 m up | The same shelf at two heights | V1's (B25): the board is above the top edge of a look of V3, its brackets and the calendar inside |
+
+Found on the way (MEASURED by the room's own test): with the left wall moved, the floor, the ceiling and the outside
+wall were still centred on x 0 in layout.ts, so the solids' floor ended 0.35 m short of the right wall in the commit
+of 3:26 AM MT (the built shapes were right: the script reads the shell). They are centred on the shell's middle now.
+
 ## Every thing the three pictures show (second owner, 3:20 AM MT)
 
 "modelled" means a shape built by `build_room.py` from a measured place; "stand-in" means a plain shape at a rough
@@ -213,15 +236,57 @@ place or size; "not yet" means nothing. No thing has its final material (decisio
 | Pink neon sign | V1, V2 | stand-in (a tube and a plate; the letters are not shaped) |
 | Green lamp, shade, bulb, chain and pull | V1, T | modelled |
 | Ceiling fan | V1 | modelled (hub and blades; smaller than the picture's, see above) |
-| Shelf, brackets and bottles | V1, V3 | modelled |
+| Shelf and brackets | V1, V3 | modelled |
+| Six bottles on the shelf | V1, V3 | stand-in (six equal cylinders; the pictures' six differ in shape and height) |
 | Calendar | V1, V3 | stand-in (a thin box) |
-| Dartboard | V1 | modelled (no darts) |
+| Dartboard | V1 | modelled (the picture shows no dart in it, looked at 3:50 AM MT) |
 | Wall phone and cord | V1, V2 | modelled |
 | Crates (corner column, back stacks, right wall) | V1, V2, V3 | modelled (slats as shapes) |
 | Kegs (two stacks left, one right) | V1, V2, V3 | modelled |
-| Radio and aerial | V1, V3 | stand-in (a box with an aerial) |
+| Radio and aerial | V1, V2 (behind Donnie's shoulder) | stand-in (a box with an aerial) |
 | Windows | none | none to model: kit/02 says no window shows the outside, and no picture shows one |
 | Smoke in the lamp's light | V1 | not yet (not a shape; the light's and the quality owner's) |
 | Stains and cracks of the plaster, posters or papers on the wall | V1, V2, V3 | not yet |
-| Pipes, wires and switch on the walls | V2 | not yet (not measured) |
+| Skirting board at the foot of the walls | V1 (lower left), V3 | modelled (`wallRelief.baseboardHigh`, 0.11 m; READ ROUGHLY, not measured on V3) |
+| Pink cast of the neon high on the walls | V2 (the corner), V1 (the door frame) | in the light map's neon group, not a shape |
 | Table, chairs, side table, seat-height crate, cards, chips, glasses, bottles on the table, the men | all | not the room's; room is left for them (tested: clear of the table by 0.3 m and of each seat by 0.4 m) |
+
+## The light map and pass 3 (second owner, 4:06 AM MT)
+
+Reached: the three groups of `look.lightGroups` (lamp, neon, fill) in one picture a set, not the fallback. How it is
+made, what it costs in bytes and seconds: `pipeline/blender/room/README.md`, The light map. MEASURED: rough set
+2,056,626 bytes of picture and 7 min 40 s; film set 2,117,567 bytes and 8 min 16 s (4 cores, no graphics card).
+
+MEASURED, lamp-off: a chain pull given through the page's `hands` rows brings `world.room.lamp` to on false, level 0
+after 240 ticks, and the still of V1 then shows the walls lit by the neon group and the fill alone (looked at: the
+walls near black, the door frame and the beads pink). The men, the table and what lies on it do not darken: they are
+other owners' and take no light from the room's map.
+
+MEASURED on the pass-3 stills (film set, film tier, preview size) against copies of the pictures, mean colour of six
+patches of my own choosing (not the fixed patches of `quality.measures.patchesPerView`, which are the quality
+team's), as red, green, blue of 255; the patch is given as shares of the width and height:
+
+| View | Patch | From, to | The picture | The look |
+| --- | --- | --- | --- | --- |
+| V1 | back wall above the phone | 0.80, 0.10 to 0.90, 0.20 | 130, 99, 76 | 128, 105, 86 |
+| V1 | back wall left of the lamp | 0.33, 0.06 to 0.40, 0.14 | 104, 69, 55 | 109, 99, 85 |
+| V2 | right wall, upper | 0.62, 0.10 to 0.80, 0.30 | 186, 138, 107 | 105, 77, 44 |
+| V2 | floor by the corner | 0.47, 0.62 to 0.52, 0.72 | 96, 59, 48 | 147, 116, 74 |
+| V3 | wall under the shelf | 0.36, 0.30 to 0.52, 0.48 | 113, 80, 59 | 195, 164, 113 |
+| V3 | floor | 0.36, 0.62 to 0.50, 0.75 | 105, 68, 48 | 178, 147, 102 |
+
+The three largest differences seen on each pass-3 sheet (the look has no material, by decision B21):
+
+- V1: (1) the walls are one pale ochre from floor to ceiling; the picture's have a pale upper part, a grey-green
+  lower part, peeled patches and stains, and are redder (table above). (2) The kegs and crates at the left are pale,
+  near-white blocks, the picture's are dark wood and grey steel; the shelf, calendar and dartboard are behind the
+  men's stand-ins. (3) The right corner stands at 0.85 of the width, where the picture has none.
+- V2: (1) the doorway, beads and neon fill the left edge, where the picture has plain wall and crates. (2) The corner
+  behind Donnie stands at 0.36 of the width against the picture's 0.55, and the crate stack reads to the right of
+  Donnie's head, the picture's keg and crates left of the corner. (3) The right wall is darker and browner than the
+  picture's, which is bright and pink from the neon (table above); the floor is paler than the picture's.
+- V3: (1) the wall is bare: the picture has the shelf, six bottles and the calendar in the frame (V1 puts the shelf
+  1.47 m up, above this frame; V3 reads 0.96 m). (2) The wall and floor are much paler than the picture's (table
+  above): the lamp's group is too strong low on the left wall, or the picture's lamp throws less sideways. (3) The
+  crate with the six-pack and the chair are other owners' stand-ins (plain blocks); the look's floor boards read
+  as wide pale strips, the picture's as dark worn wood with gaps.

@@ -75,7 +75,7 @@ const round = (v: number) => Math.round(v * 1e4) / 1e4;
 export const shell = {
   /** The left wall (Vince's side) and the right wall (Donnie's side), inner faces. */
   xLeft: -1.3,
-  xRight: 2.0,
+  xRight: 2.5,
   /** The back wall, behind Sal, with the doorway; and the outside wall, behind the player. */
   zBack: -2.0,
   zOutside: 2.0,
@@ -147,6 +147,8 @@ const stack = (id: string, part: RoomPart, shape: "box" | "cylinder", x: number,
 const midZ = (shell.zBack + shell.zOutside) / 2;
 const deep = shell.zOutside - shell.zBack;
 const wide = shell.xRight - shell.xLeft;
+/** The shell is not the same width each side of the table since the second owner read V1 (xLeft -1.3): its middle. */
+const midX = round((shell.xLeft + shell.xRight) / 2);
 const shellRead = "The shell: see `shell.read`.";
 const alcoveRead = "The alcove behind the beads: see `door.read`.";
 
@@ -176,11 +178,11 @@ export const shelf = {
 };
 
 export const places: Place[] = [
-  box("floor", "room.floor", [0, -t / 2, midZ - door.alcoveDepth / 2 - t / 2], [wide + 2 * t, t, deep + door.alcoveDepth + 3 * t], "floor", floorColour, shellRead + " The floor runs on under the beads into the alcove."),
-  box("ceiling", "room.walls", [0, shell.ceiling + t / 2, midZ], [wide + 2 * t, t, deep + 2 * t], "ceiling", 0x6f6850, shellRead),
+  box("floor", "room.floor", [midX, -t / 2, midZ - door.alcoveDepth / 2 - t / 2], [wide + 2 * t, t, deep + door.alcoveDepth + 3 * t], "floor", floorColour, shellRead + " The floor runs on under the beads into the alcove."),
+  box("ceiling", "room.walls", [midX, shell.ceiling + t / 2, midZ], [wide + 2 * t, t, deep + 2 * t], "ceiling", 0x6f6850, shellRead),
   box("wall.left", "room.walls", [shell.xLeft - t / 2, shell.ceiling / 2, midZ], [t, shell.ceiling, deep + 2 * t], "wall", plaster, shellRead + " V3 is this wall."),
   box("wall.right", "room.walls", [shell.xRight + t / 2, shell.ceiling / 2, midZ], [t, shell.ceiling, deep + 2 * t], "wall", plaster, shellRead + " V2 is this wall."),
-  box("wall.outside", "room.walls", [0, shell.ceiling / 2, shell.zOutside + t / 2], [wide, shell.ceiling, t], "wall", plaster, shellRead + " The street is heard through it (kit/12, section 8)."),
+  box("wall.outside", "room.walls", [midX, shell.ceiling / 2, shell.zOutside + t / 2], [wide, shell.ceiling, t], "wall", plaster, shellRead + " The street is heard through it (kit/12, section 8)."),
   box("wall.back.left", "room.walls", [(shell.xLeft + doorLeft) / 2, shell.ceiling / 2, shell.zBack - t / 2], [doorLeft - shell.xLeft, shell.ceiling, t], "wall", plaster, shellRead),
   box("wall.back.right", "room.walls", [(doorRight + shell.xRight) / 2, shell.ceiling / 2, shell.zBack - t / 2], [shell.xRight - doorRight, shell.ceiling, t], "wall", plaster, shellRead),
   box("wall.back.lintel", "room.walls", [door.x, (door.height + shell.ceiling) / 2, shell.zBack - t / 2], [door.width, shell.ceiling - door.height, t], "wall", plaster, shellRead),
@@ -217,9 +219,9 @@ export const places: Place[] = [
   box("calendar", "room.calendar", [shell.xLeft + 0.005, 1.15, -0.33], [0.01, 0.42, 0.26], null, 0xd8ceb4, "READ ROUGHLY. V1: the calendar hangs under the shelf, 45 to 50 degrees left of straight ahead, at the eye's height. V3 draws it right of the shelf and higher; V1 was followed."),
 
   // On the right wall, behind Donnie (V1's right edge, V2): a stack of kegs, crates behind it.
-  ...stack("kegs.right", "room.kegs", "cylinder", 1.79, -0.34, keg.across, keg.high, 2, kegColour, "MEASURED on the copy of V1, second job: only a sliver of this keg shows, from 0.97 of the width to the right edge, so it stands as far right as the wall lets it and 0.23 m nearer the player than first read (its left edge then falls at 0.96 to 0.975 of V1's width by the camera of views.V1, worked out, not looked at). V2 has the stack 62 degrees right of the seat's straight ahead, which would take it out of V1 altogether; V1 is the master (Decision B25). Before: READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
-  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.06, crateSize, crateSize, 2, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head. V1 shows bare wall right of Donnie down to 0.47 of the picture's height (MEASURED on the copy, second job), which a third crate here would cover; V1 is the master (Decision B25), so two crates, 1.12 m.", [0, -0.03, 0.02]),
-  ...stack("crates.right.2", "room.crates", "box", 1.75, shell.zBack + crateSmall / 2 + 0.005, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
+  ...stack("kegs.right", "room.kegs", "cylinder", 1.82, -0.6, 0.4, 0.6, 1, kegColour, "MEASURED under the fitted views (second owner, 3:35 AM MT): V1 shows a sliver of one keg from 0.97 of the width to the right edge, between 0.64 and 0.86 of the height, which on the line x 2.0 is a keg 0.59 m high at z -0.6; V2 draws one keg in front of the crates behind Donnie (pixels 1280 to 1510 across, 570 to 920 down), which under the fitted V2 stands near x 2.0, z -0.2, 0.77 m high. V1 rules (B25): one keg, 0.4 across and 0.6 high, at z -0.6, moved 0.18 m toward the table so that the crates fit between it and the wall (its sliver then begins at 0.934 of V1's width, 98 px of 2720 early). The first reading, kept: MEASURED on the copy of V1, second job: only a sliver of this keg shows, from 0.97 of the width to the right edge, so it stands as far right as the wall lets it and 0.23 m nearer the player than first read (its left edge then falls at 0.96 to 0.975 of V1's width by the camera of views.V1, worked out, not looked at). V2 has the stack 62 degrees right of the seat's straight ahead, which would take it out of V1 altogether; V1 is the master (Decision B25). Before: READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
+  ...stack("crates.right.1", "room.crates", "box", 2.26, -0.45, 0.42, 0.58, 3, crateColour, "MEASURED under the fitted V2 (second owner, 3:35 AM MT): the crates behind the keg run from pixel 1205 to 1500 across, the lower one's top at pixel 355 and the upper one's at 105; on the line x 2.3 that is z -0.85 to -0.32, tops at 1.25 m and 1.75 m. Three crates 0.58 high against the right wall, kept out of V1's frame, where the picture shows none. The first reading, kept: READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head. V1 shows bare wall right of Donnie down to 0.47 of the picture's height (MEASURED on the copy, second job), which a third crate here would cover; V1 is the master (Decision B25), so two crates, 1.12 m.", [0, -0.03, 0.02]),
+  ...stack("crates.right.2", "room.crates", "box", round(shell.xRight - 0.25), shell.zBack + crateSmall / 2 + 0.005, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
 ];
 
 // ---- the relief of the walls and the floor (the real shapes of pipeline/blender/room; Phase 4) ----
@@ -382,7 +384,7 @@ export const views: Record<ViewName, NamedView> = {
     "V2",
     FITTED.V2.yaw,
     FITTED.V2.pitch,
-    ["wall.right", "kegs.right.1", "kegs.right.2", "crates.right.1.2"],
+    ["wall.right", "kegs.right.1", "crates.right.1.2", "crates.right.1.3"],
     "FITTED to the picture by the second owner (fit.ts): 60.0 degrees right, 19.5 down. The first owner's reading was 63 right, 12 down: T puts Donnie 45 degrees right of straight ahead and the side table 82; a view turned 63 degrees holds both, as V2 does, and looks down at the table's edge and the side table (12 degrees). V2 also shows a corner of the lamp's shade at its upper left edge; its middle is outside the view here, as the lamp hangs straight ahead.",
   ),
   V3: view(

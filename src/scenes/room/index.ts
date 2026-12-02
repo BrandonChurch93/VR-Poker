@@ -36,10 +36,12 @@ const shown: Pick<System, "build" | "draw"> = {
     // The shapes made in Blender (pipeline/blender/room/), in the one plain stand-in material; every part still flagged.
     // If the file is not there, the blockout's boxes are drawn instead, and the page says so.
     try {
-      const { buildRoomShapes, loadShapes, shapeFile, shapeSetOf } = await import("./shapes");
+      const { buildRoomShapes, loadLight, loadShapes, shapeFile, shapeSetOf } = await import("./shapes");
       const set = shapeSetOf(stage.tier);
       const shapes = await loadShapes(`${import.meta.env.BASE_URL}${shapeFile(set)}`, set);
-      drawing = buildRoomShapes(stage, ctx, shapes);
+      // The light map of the three groups (pipeline/blender/room/bake_light.py); without it, the plain stand-in light.
+      const light = await loadLight(import.meta.env.BASE_URL, set);
+      drawing = buildRoomShapes(stage, ctx, shapes, light);
     } catch (problem) {
       console.warn("room: the shapes could not be read; the blockout's boxes are drawn instead.", problem);
       const { buildRoom } = await import("./build");
