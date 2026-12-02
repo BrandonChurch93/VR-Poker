@@ -987,7 +987,10 @@ const cmdRecheck = () => {
     if (r.kind !== "sound" || !kept || !row || !fs.existsSync(path.join(P.source, kept[1]))) continue;
     looked++;
     const d = decode(path.join(P.source, kept[1]));
-    const lines = checkSound(d.mono, d.rate, row, checksFor(row, E.checks, kept[1]));
+    // A file bought one event a call is one piece: it gets the checks of a piece, as when it was bought, and never
+    // the checks of the whole row (which would read it as a row with its pieces missing).
+    const isPiece = /\.piece(\d+)(\.remake)?\.wav$/.exec(kept[1]);
+    const lines = isPiece ? checkPiece(d.mono, d.rate, pieceRow(row, Number(isPiece[1]), soundPrice(rows)), E.checks) : checkSound(d.mono, d.rate, row, checksFor(row, E.checks, kept[1]));
     if (d.channels > 1) {
       const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
       const i = lines.findIndex((l) => l.name === "no clipping");

@@ -27,8 +27,10 @@
       "end": 30.5
      },
      "peakDb": -26,
+     "index": 0,
      "id": "bed.room_tone",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bed.room_tone.take1.wav"
     }
    ]
   },
@@ -43,8 +45,10 @@
       "end": 20.5
      },
      "peakDb": -25.3,
+     "index": 0,
      "id": "bed.fan_motor",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bed.fan_motor.take1.wav"
     }
    ]
   },
@@ -56,24 +60,30 @@
      "seconds": 0.19,
      "loop": null,
      "peakDb": -10.8,
+     "index": 0,
      "id": "fan.tick.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/fan.tick.take1.remake.wav"
     },
     {
      "file": "sfx/fan.tick.2",
      "seconds": 0.18,
      "loop": null,
      "peakDb": -8.2,
+     "index": 1,
      "id": "fan.tick.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/fan.tick.take1.remake.wav"
     },
     {
      "file": "sfx/fan.tick.3",
      "seconds": 0.63,
      "loop": null,
      "peakDb": -6,
+     "index": 2,
      "id": "fan.tick.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/fan.tick.take1.remake.wav"
     }
    ]
   },
@@ -88,8 +98,10 @@
       "end": 15.5
      },
      "peakDb": -28.7,
+     "index": 0,
      "id": "bed.neon",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bed.neon.take1.remake.wav"
     }
    ]
   },
@@ -101,16 +113,20 @@
      "seconds": 1.39,
      "loop": null,
      "peakDb": -11,
+     "index": 0,
      "id": "neon.flicker.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/neon.flicker.piece1.wav"
     },
     {
      "file": "sfx/neon.flicker.2",
      "seconds": 1.16,
      "loop": null,
      "peakDb": -11.1,
+     "index": 1,
      "id": "neon.flicker.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/neon.flicker.piece2.wav"
     }
    ]
   },
@@ -125,8 +141,10 @@
       "end": 30.5
      },
      "peakDb": -23.8,
+     "index": 0,
      "id": "bed.street",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bed.street.take1.wav"
     }
    ]
   },
@@ -138,16 +156,20 @@
      "seconds": 8,
      "loop": null,
      "peakDb": -23.5,
+     "index": 0,
      "id": "street.car_pass.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/street.car_pass.take1.wav"
     },
     {
      "file": "sfx/street.car_pass.2",
      "seconds": 8,
      "loop": null,
      "peakDb": -26.4,
+     "index": 1,
      "id": "street.car_pass.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/street.car_pass.take2.wav"
     }
    ]
   },
@@ -159,8 +181,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -20.8,
+     "index": 0,
      "id": "street.horn_far",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/street.horn_far.take1.wav"
     }
    ]
   },
@@ -172,8 +196,10 @@
      "seconds": 12,
      "loop": null,
      "peakDb": -1.5,
+     "index": 0,
      "id": "street.siren_pass",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/street.siren_pass.take1.wav"
     }
    ]
   },
@@ -188,8 +214,10 @@
       "end": 15.5
      },
      "peakDb": -28,
+     "index": 0,
      "id": "bed.radio_static",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bed.radio_static.take1.remake.wav"
     }
    ]
   },
@@ -201,16 +229,20 @@
      "seconds": 4,
      "loop": null,
      "peakDb": -13.7,
+     "index": 0,
      "id": "cards.riffle.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cards.riffle.take1.wav"
     },
     {
      "file": "sfx/cards.riffle.2",
      "seconds": 4,
      "loop": null,
      "peakDb": -9.5,
+     "index": 1,
      "id": "cards.riffle.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/cards.riffle.take2.wav"
     }
    ]
   },
@@ -222,8 +254,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -4.7,
+     "index": 0,
      "id": "cards.overhand",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cards.overhand.take1.wav"
     }
    ]
   },
@@ -235,8 +269,10 @@
      "seconds": 2,
      "loop": null,
      "peakDb": -1.4,
+     "index": 0,
      "id": "cards.floor",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cards.floor.take1.wav"
     }
    ]
   },
@@ -248,32 +284,40 @@
      "seconds": 0.61,
      "loop": null,
      "peakDb": -5.4,
+     "index": 0,
      "id": "money.drop.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.drop.take1.wav"
     },
     {
      "file": "sfx/money.drop.2",
      "seconds": 1.14,
      "loop": null,
      "peakDb": -8.5,
+     "index": 1,
      "id": "money.drop.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.drop.take1.wav"
     },
     {
      "file": "sfx/money.drop.3",
      "seconds": 0.41,
      "loop": null,
      "peakDb": -25.7,
+     "index": 2,
      "id": "money.drop.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.drop.take1.wav"
     },
     {
      "file": "sfx/money.drop.4",
      "seconds": 0.82,
      "loop": null,
      "peakDb": -1,
+     "index": 3,
      "id": "money.drop.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.drop.take1.wav"
     }
    ]
   },
@@ -285,16 +329,20 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -10.5,
+     "index": 0,
      "id": "money.rake.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.rake.take1.wav"
     },
     {
      "file": "sfx/money.rake.2",
      "seconds": 3,
      "loop": null,
      "peakDb": -1,
+     "index": 1,
      "id": "money.rake.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/money.rake.take2.wav"
     }
    ]
   },
@@ -306,24 +354,30 @@
      "seconds": 0.37,
      "loop": null,
      "peakDb": -10,
+     "index": 0,
      "id": "money.roll.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.roll.piece1.wav"
     },
     {
      "file": "sfx/money.roll.2",
      "seconds": 0.57,
      "loop": null,
      "peakDb": -13,
+     "index": 1,
      "id": "money.roll.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.roll.piece2.wav"
     },
     {
      "file": "sfx/money.roll.3",
      "seconds": 0.76,
      "loop": null,
      "peakDb": -6.5,
+     "index": 2,
      "id": "money.roll.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.roll.piece3.wav"
     }
    ]
   },
@@ -335,24 +389,30 @@
      "seconds": 0.9,
      "loop": null,
      "peakDb": -4.9,
+     "index": 0,
      "id": "money.handle.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.handle.piece1.wav"
     },
     {
      "file": "sfx/money.handle.2",
      "seconds": 0.8,
      "loop": null,
      "peakDb": -3.7,
+     "index": 1,
      "id": "money.handle.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.handle.piece2.wav"
     },
     {
      "file": "sfx/money.handle.3",
      "seconds": 0.82,
      "loop": null,
      "peakDb": -7.1,
+     "index": 2,
      "id": "money.handle.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.handle.piece3.wav"
     }
    ]
   },
@@ -364,16 +424,20 @@
      "seconds": 1.89,
      "loop": null,
      "peakDb": -23.7,
+     "index": 0,
      "id": "money.jacket.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.jacket.piece1.wav"
     },
     {
      "file": "sfx/money.jacket.2",
      "seconds": 1.88,
      "loop": null,
      "peakDb": -23.5,
+     "index": 1,
      "id": "money.jacket.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/money.jacket.piece2.wav"
     }
    ]
   },
@@ -385,32 +449,40 @@
      "seconds": 0.53,
      "loop": null,
      "peakDb": -5.6,
+     "index": 0,
      "id": "table.knock.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.knock.piece1.wav"
     },
     {
      "file": "sfx/table.knock.2",
      "seconds": 0.91,
      "loop": null,
      "peakDb": -1.9,
+     "index": 1,
      "id": "table.knock.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.knock.piece2.wav"
     },
     {
      "file": "sfx/table.knock.3",
      "seconds": 0.73,
      "loop": null,
      "peakDb": -7.2,
+     "index": 2,
      "id": "table.knock.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.knock.piece3.wav"
     },
     {
      "file": "sfx/table.knock.4",
      "seconds": 0.72,
      "loop": null,
      "peakDb": -2.7,
+     "index": 3,
      "id": "table.knock.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.knock.piece4.wav"
     }
    ]
   },
@@ -422,16 +494,20 @@
      "seconds": 0.61,
      "loop": null,
      "peakDb": -8.1,
+     "index": 0,
      "id": "keys.drop.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/keys.drop.piece1.wav"
     },
     {
      "file": "sfx/keys.drop.2",
      "seconds": 0.61,
      "loop": null,
      "peakDb": -7.3,
+     "index": 1,
      "id": "keys.drop.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/keys.drop.piece2.wav"
     }
    ]
   },
@@ -443,16 +519,20 @@
      "seconds": 0.99,
      "loop": null,
      "peakDb": -16.2,
+     "index": 0,
      "id": "keys.handle.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/keys.handle.piece1.wav"
     },
     {
      "file": "sfx/keys.handle.2",
      "seconds": 0.89,
      "loop": null,
      "peakDb": -14.7,
+     "index": 1,
      "id": "keys.handle.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/keys.handle.piece2.wav"
     }
    ]
   },
@@ -464,24 +544,30 @@
      "seconds": 0.18,
      "loop": null,
      "peakDb": -2.8,
+     "index": 0,
      "id": "table.slap.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.slap.piece1.wav"
     },
     {
      "file": "sfx/table.slap.2",
      "seconds": 0.22,
      "loop": null,
      "peakDb": -2.8,
+     "index": 1,
      "id": "table.slap.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.slap.piece2.wav"
     },
     {
      "file": "sfx/table.slap.3",
      "seconds": 0.2,
      "loop": null,
      "peakDb": -3.2,
+     "index": 2,
      "id": "table.slap.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/table.slap.piece3.wav"
     }
    ]
   },
@@ -493,16 +579,20 @@
      "seconds": 1.01,
      "loop": null,
      "peakDb": -4.4,
+     "index": 0,
      "id": "card.ranking.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/card.ranking.piece1.wav"
     },
     {
      "file": "sfx/card.ranking.2",
      "seconds": 0.59,
      "loop": null,
      "peakDb": -4.8,
+     "index": 1,
      "id": "card.ranking.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/card.ranking.piece2.wav"
     }
    ]
   },
@@ -514,32 +604,40 @@
      "seconds": 0.45,
      "loop": null,
      "peakDb": -2.4,
+     "index": 0,
      "id": "glass.down_felt.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_felt.piece1.wav"
     },
     {
      "file": "sfx/glass.down_felt.2",
      "seconds": 0.41,
      "loop": null,
      "peakDb": -4.2,
+     "index": 1,
      "id": "glass.down_felt.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_felt.piece2.wav"
     },
     {
      "file": "sfx/glass.down_felt.3",
      "seconds": 0.46,
      "loop": null,
      "peakDb": -1.7,
+     "index": 2,
      "id": "glass.down_felt.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_felt.piece3.wav"
     },
     {
      "file": "sfx/glass.down_felt.4",
      "seconds": 0.44,
      "loop": null,
      "peakDb": -3.3,
+     "index": 3,
      "id": "glass.down_felt.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_felt.piece4.wav"
     }
    ]
   },
@@ -551,24 +649,30 @@
      "seconds": 0.38,
      "loop": null,
      "peakDb": -3.2,
+     "index": 0,
      "id": "glass.down_wood.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_wood.piece1.wav"
     },
     {
      "file": "sfx/glass.down_wood.2",
      "seconds": 0.49,
      "loop": null,
      "peakDb": -1.7,
+     "index": 1,
      "id": "glass.down_wood.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_wood.piece2.wav"
     },
     {
      "file": "sfx/glass.down_wood.3",
      "seconds": 0.32,
      "loop": null,
      "peakDb": -3.5,
+     "index": 2,
      "id": "glass.down_wood.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.down_wood.piece3.wav"
     }
    ]
   },
@@ -580,24 +684,30 @@
      "seconds": 0.23,
      "loop": null,
      "peakDb": -3.5,
+     "index": 0,
      "id": "glass.clink.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.clink.piece1.wav"
     },
     {
      "file": "sfx/glass.clink.2",
      "seconds": 0.29,
      "loop": null,
      "peakDb": -1.8,
+     "index": 1,
      "id": "glass.clink.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.clink.piece2.wav"
     },
     {
      "file": "sfx/glass.clink.3",
      "seconds": 0.28,
      "loop": null,
      "peakDb": -4.2,
+     "index": 2,
      "id": "glass.clink.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.clink.piece3.wav"
     }
    ]
   },
@@ -609,16 +719,38 @@
      "seconds": 2,
      "loop": null,
      "peakDb": -16.7,
+     "index": 0,
      "id": "pour.short.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.short.take1.wav"
     },
     {
      "file": "sfx/pour.short.2",
      "seconds": 2,
      "loop": null,
      "peakDb": -12.7,
+     "index": 1,
      "id": "pour.short.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/pour.short.take2.wav"
+    }
+   ]
+  },
+  "pour.stream": {
+   "kind": "loop",
+   "pieces": [
+    {
+     "file": "sfx/pour.stream",
+     "seconds": 8.25,
+     "loop": {
+      "start": 0.5,
+      "end": 7.75
+     },
+     "peakDb": -18.3,
+     "index": 0,
+     "id": "pour.stream",
+     "take": 1,
+     "source": "audio/sfx/source/pour.stream.take1.remake.wav"
     }
    ]
   },
@@ -630,32 +762,40 @@
      "seconds": 0.87,
      "loop": null,
      "peakDb": -24.5,
+     "index": 0,
      "id": "pour.glug.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.glug.piece1.wav"
     },
     {
      "file": "sfx/pour.glug.2",
      "seconds": 0.8,
      "loop": null,
      "peakDb": -14.6,
+     "index": 1,
      "id": "pour.glug.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.glug.piece2.wav"
     },
     {
      "file": "sfx/pour.glug.3",
      "seconds": 0.95,
      "loop": null,
      "peakDb": -24,
+     "index": 2,
      "id": "pour.glug.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.glug.piece3.wav"
     },
     {
      "file": "sfx/pour.glug.4",
      "seconds": 0.81,
      "loop": null,
      "peakDb": -24.9,
+     "index": 3,
      "id": "pour.glug.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.glug.piece4.wav"
     }
    ]
   },
@@ -667,16 +807,20 @@
      "seconds": 1.1,
      "loop": null,
      "peakDb": -13,
+     "index": 0,
      "id": "pour.end.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.end.piece1.wav"
     },
     {
      "file": "sfx/pour.end.2",
      "seconds": 1.05,
      "loop": null,
      "peakDb": -11.1,
+     "index": 1,
      "id": "pour.end.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.end.piece2.wav"
     }
    ]
   },
@@ -688,8 +832,10 @@
      "seconds": 4,
      "loop": null,
      "peakDb": -19.4,
+     "index": 0,
      "id": "pour.overflow",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/pour.overflow.take1.wav"
     }
    ]
   },
@@ -701,16 +847,20 @@
      "seconds": 4,
      "loop": null,
      "peakDb": -1.1,
+     "index": 0,
      "id": "glass.tip.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.tip.take1.wav"
     },
     {
      "file": "sfx/glass.tip.2",
      "seconds": 4,
      "loop": null,
      "peakDb": -1.2,
+     "index": 1,
      "id": "glass.tip.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/glass.tip.take2.wav"
     }
    ]
   },
@@ -722,8 +872,10 @@
      "seconds": 2,
      "loop": null,
      "peakDb": -1.2,
+     "index": 0,
      "id": "beer.cap.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/beer.cap.take1.wav"
     }
    ]
   },
@@ -735,16 +887,20 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -10.9,
+     "index": 0,
      "id": "beer.crate.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/beer.crate.take1.wav"
     },
     {
      "file": "sfx/beer.crate.2",
      "seconds": 3,
      "loop": null,
      "peakDb": -0.9,
+     "index": 1,
      "id": "beer.crate.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/beer.crate.take2.wav"
     }
    ]
   },
@@ -756,16 +912,20 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -0.9,
+     "index": 0,
      "id": "bottle.smash.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/bottle.smash.take1.wav"
     },
     {
      "file": "sfx/bottle.smash.2",
      "seconds": 3,
      "loop": null,
      "peakDb": -1.2,
+     "index": 1,
      "id": "bottle.smash.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/bottle.smash.take2.wav"
     }
    ]
   },
@@ -777,16 +937,20 @@
      "seconds": 2.48,
      "loop": null,
      "peakDb": -0.7,
+     "index": 0,
      "id": "glass.smash.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/glass.smash.take1.wav"
     },
     {
      "file": "sfx/glass.smash.2",
      "seconds": 2.48,
      "loop": null,
      "peakDb": -1.1,
+     "index": 1,
      "id": "glass.smash.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/glass.smash.take2.wav"
     }
    ]
   },
@@ -798,8 +962,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -0.9,
+     "index": 0,
      "id": "beer.smash",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/beer.smash.take1.wav"
     }
    ]
   },
@@ -811,16 +977,20 @@
      "seconds": 2,
      "loop": null,
      "peakDb": -1.8,
+     "index": 0,
      "id": "liquid.thrown.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/liquid.thrown.take1.wav"
     },
     {
      "file": "sfx/liquid.thrown.2",
      "seconds": 2,
      "loop": null,
      "peakDb": -1.7,
+     "index": 1,
      "id": "liquid.thrown.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/liquid.thrown.take2.wav"
     }
    ]
   },
@@ -832,8 +1002,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -19.4,
+     "index": 0,
      "id": "liquid.poured",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/liquid.poured.take1.wav"
     }
    ]
   },
@@ -845,24 +1017,30 @@
      "seconds": 0.16,
      "loop": null,
      "peakDb": -1.7,
+     "index": 0,
      "id": "lighter.open.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.open.piece1.wav"
     },
     {
      "file": "sfx/lighter.open.2",
      "seconds": 0.15,
      "loop": null,
      "peakDb": -4.6,
+     "index": 1,
      "id": "lighter.open.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.open.piece2.wav"
     },
     {
      "file": "sfx/lighter.open.3",
      "seconds": 0.16,
      "loop": null,
      "peakDb": -6.2,
+     "index": 2,
      "id": "lighter.open.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.open.piece3.wav"
     }
    ]
   },
@@ -874,24 +1052,30 @@
      "seconds": 0.82,
      "loop": null,
      "peakDb": -2.7,
+     "index": 0,
      "id": "lighter.strike.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.strike.piece1.wav"
     },
     {
      "file": "sfx/lighter.strike.2",
      "seconds": 0.17,
      "loop": null,
      "peakDb": -5.9,
+     "index": 1,
      "id": "lighter.strike.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.strike.piece2.wav"
     },
     {
      "file": "sfx/lighter.strike.3",
      "seconds": 0.16,
      "loop": null,
      "peakDb": -4.4,
+     "index": 2,
      "id": "lighter.strike.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.strike.piece3.wav"
     }
    ]
   },
@@ -906,8 +1090,10 @@
       "end": 6.5
      },
      "peakDb": -6.8,
+     "index": 0,
      "id": "lighter.flame",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.flame.take1.wav"
     }
    ]
   },
@@ -919,24 +1105,30 @@
      "seconds": 0.14,
      "loop": null,
      "peakDb": -1.4,
+     "index": 0,
      "id": "lighter.close.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.close.piece1.wav"
     },
     {
      "file": "sfx/lighter.close.2",
      "seconds": 0.21,
      "loop": null,
      "peakDb": -3.2,
+     "index": 1,
      "id": "lighter.close.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.close.piece2.wav"
     },
     {
      "file": "sfx/lighter.close.3",
      "seconds": 0.16,
      "loop": null,
      "peakDb": -1.3,
+     "index": 2,
      "id": "lighter.close.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lighter.close.piece3.wav"
     }
    ]
   },
@@ -948,24 +1140,30 @@
      "seconds": 1.48,
      "loop": null,
      "peakDb": -31.8,
+     "index": 0,
      "id": "cigar.draw.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cigar.draw.piece1.wav"
     },
     {
      "file": "sfx/cigar.draw.2",
      "seconds": 1.15,
      "loop": null,
      "peakDb": -24.1,
+     "index": 1,
      "id": "cigar.draw.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cigar.draw.piece2.wav"
     },
     {
      "file": "sfx/cigar.draw.3",
      "seconds": 1.48,
      "loop": null,
      "peakDb": -30.9,
+     "index": 2,
      "id": "cigar.draw.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cigar.draw.piece3.wav"
     }
    ]
   },
@@ -977,8 +1175,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -29.2,
+     "index": 0,
      "id": "cigar.light",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/cigar.light.take1.wav"
     }
    ]
   },
@@ -990,32 +1190,40 @@
      "seconds": 0.79,
      "loop": null,
      "peakDb": -0.9,
+     "index": 0,
      "id": "peanut.crack.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crack.piece1.wav"
     },
     {
      "file": "sfx/peanut.crack.2",
      "seconds": 0.83,
      "loop": null,
      "peakDb": -1,
+     "index": 1,
      "id": "peanut.crack.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crack.piece2.wav"
     },
     {
      "file": "sfx/peanut.crack.3",
      "seconds": 0.76,
      "loop": null,
      "peakDb": -3.2,
+     "index": 2,
      "id": "peanut.crack.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crack.piece3.wav"
     },
     {
      "file": "sfx/peanut.crack.4",
      "seconds": 0.84,
      "loop": null,
      "peakDb": -1,
+     "index": 3,
      "id": "peanut.crack.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.crack.piece4.wav"
     }
    ]
   },
@@ -1027,24 +1235,30 @@
      "seconds": 0.85,
      "loop": null,
      "peakDb": -9.1,
+     "index": 0,
      "id": "peanut.head.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.head.piece1.wav"
     },
     {
      "file": "sfx/peanut.head.2",
      "seconds": 0.84,
      "loop": null,
      "peakDb": -8,
+     "index": 1,
      "id": "peanut.head.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.head.piece2.wav"
     },
     {
      "file": "sfx/peanut.head.3",
      "seconds": 0.89,
      "loop": null,
      "peakDb": -6.5,
+     "index": 2,
      "id": "peanut.head.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.head.piece3.wav"
     }
    ]
   },
@@ -1056,16 +1270,20 @@
      "seconds": 0.83,
      "loop": null,
      "peakDb": -4.4,
+     "index": 0,
      "id": "peanut.plop.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.plop.piece1.wav"
     },
     {
      "file": "sfx/peanut.plop.2",
      "seconds": 1.17,
      "loop": null,
      "peakDb": -5,
+     "index": 1,
      "id": "peanut.plop.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/peanut.plop.piece2.wav"
     }
    ]
   },
@@ -1077,24 +1295,30 @@
      "seconds": 1.1,
      "loop": null,
      "peakDb": -4.4,
+     "index": 0,
      "id": "dice.roll.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/dice.roll.piece1.wav"
     },
     {
      "file": "sfx/dice.roll.2",
      "seconds": 1.06,
      "loop": null,
      "peakDb": -8,
+     "index": 1,
      "id": "dice.roll.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/dice.roll.piece2.wav"
     },
     {
      "file": "sfx/dice.roll.3",
      "seconds": 0.78,
      "loop": null,
      "peakDb": -7.6,
+     "index": 2,
      "id": "dice.roll.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/dice.roll.piece3.wav"
     }
    ]
   },
@@ -1106,16 +1330,20 @@
      "seconds": 0.59,
      "loop": null,
      "peakDb": -3.7,
+     "index": 0,
      "id": "dice.floor.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/dice.floor.take1.remake.wav"
     },
     {
      "file": "sfx/dice.floor.2",
      "seconds": 0.79,
      "loop": null,
      "peakDb": -5.7,
+     "index": 1,
      "id": "dice.floor.2",
-     "take": 2
+     "take": 2,
+     "source": "audio/sfx/source/dice.floor.take2.remake.wav"
     }
    ]
   },
@@ -1127,24 +1355,30 @@
      "seconds": 0.73,
      "loop": null,
      "peakDb": -2.6,
+     "index": 0,
      "id": "lamp.chain.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lamp.chain.piece1.wav"
     },
     {
      "file": "sfx/lamp.chain.2",
      "seconds": 0.7,
      "loop": null,
      "peakDb": -1.4,
+     "index": 1,
      "id": "lamp.chain.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lamp.chain.piece2.wav"
     },
     {
      "file": "sfx/lamp.chain.3",
      "seconds": 0.84,
      "loop": null,
      "peakDb": -4.3,
+     "index": 2,
      "id": "lamp.chain.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lamp.chain.piece3.wav"
     }
    ]
   },
@@ -1156,8 +1390,10 @@
      "seconds": 3,
      "loop": null,
      "peakDb": -4.3,
+     "index": 0,
      "id": "lamp.swing",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/lamp.swing.take1.wav"
     }
    ]
   },
@@ -1169,24 +1405,30 @@
      "seconds": 0.25,
      "loop": null,
      "peakDb": -5.3,
+     "index": 0,
      "id": "watch.button.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/watch.button.piece1.wav"
     },
     {
      "file": "sfx/watch.button.2",
      "seconds": 0.19,
      "loop": null,
      "peakDb": -6.4,
+     "index": 1,
      "id": "watch.button.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/watch.button.piece2.wav"
     },
     {
      "file": "sfx/watch.button.3",
      "seconds": 0.25,
      "loop": null,
      "peakDb": -5.8,
+     "index": 2,
      "id": "watch.button.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/watch.button.piece3.wav"
     }
    ]
   },
@@ -1198,32 +1440,40 @@
      "seconds": 0.79,
      "loop": null,
      "peakDb": -4.2,
+     "index": 0,
      "id": "chair.creak.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/chair.creak.piece1.wav"
     },
     {
      "file": "sfx/chair.creak.2",
      "seconds": 0.88,
      "loop": null,
      "peakDb": -5.1,
+     "index": 1,
      "id": "chair.creak.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/chair.creak.piece2.wav"
     },
     {
      "file": "sfx/chair.creak.3",
      "seconds": 0.93,
      "loop": null,
      "peakDb": -6,
+     "index": 2,
      "id": "chair.creak.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/chair.creak.piece3.wav"
     },
     {
      "file": "sfx/chair.creak.4",
      "seconds": 0.74,
      "loop": null,
      "peakDb": -7.2,
+     "index": 3,
      "id": "chair.creak.4",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/chair.creak.piece4.wav"
     }
    ]
   },
@@ -1235,24 +1485,30 @@
      "seconds": 0.41,
      "loop": null,
      "peakDb": -5.6,
+     "index": 0,
      "id": "drop.felt.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.felt.piece1.wav"
     },
     {
      "file": "sfx/drop.felt.2",
      "seconds": 0.4,
      "loop": null,
      "peakDb": -5.6,
+     "index": 1,
      "id": "drop.felt.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.felt.piece2.wav"
     },
     {
      "file": "sfx/drop.felt.3",
      "seconds": 0.36,
      "loop": null,
      "peakDb": -6.1,
+     "index": 2,
      "id": "drop.felt.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.felt.piece3.wav"
     }
    ]
   },
@@ -1264,24 +1520,30 @@
      "seconds": 0.51,
      "loop": null,
      "peakDb": -1.5,
+     "index": 0,
      "id": "drop.metal_floor.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.metal_floor.piece1.wav"
     },
     {
      "file": "sfx/drop.metal_floor.2",
      "seconds": 0.64,
      "loop": null,
      "peakDb": -1.6,
+     "index": 1,
      "id": "drop.metal_floor.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.metal_floor.piece2.wav"
     },
     {
      "file": "sfx/drop.metal_floor.3",
      "seconds": 0.67,
      "loop": null,
      "peakDb": -2.1,
+     "index": 2,
      "id": "drop.metal_floor.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/drop.metal_floor.piece3.wav"
     }
    ]
   },
@@ -1293,24 +1555,30 @@
      "seconds": 0.12,
      "loop": null,
      "peakDb": -2,
+     "index": 0,
      "id": "hit.slap.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.slap.piece1.wav"
     },
     {
      "file": "sfx/hit.slap.2",
      "seconds": 0.15,
      "loop": null,
      "peakDb": -4.2,
+     "index": 1,
      "id": "hit.slap.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.slap.piece2.wav"
     },
     {
      "file": "sfx/hit.slap.3",
      "seconds": 0.16,
      "loop": null,
      "peakDb": -2,
+     "index": 2,
      "id": "hit.slap.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.slap.piece3.wav"
     }
    ]
   },
@@ -1322,24 +1590,30 @@
      "seconds": 0.85,
      "loop": null,
      "peakDb": -11,
+     "index": 0,
      "id": "hit.pat.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.pat.piece1.wav"
     },
     {
      "file": "sfx/hit.pat.2",
      "seconds": 0.63,
      "loop": null,
      "peakDb": -6.6,
+     "index": 1,
      "id": "hit.pat.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.pat.piece2.wav"
     },
     {
      "file": "sfx/hit.pat.3",
      "seconds": 0.8,
      "loop": null,
      "peakDb": -5.4,
+     "index": 2,
      "id": "hit.pat.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.pat.piece3.wav"
     }
    ]
   },
@@ -1351,24 +1625,30 @@
      "seconds": 0.69,
      "loop": null,
      "peakDb": -8.1,
+     "index": 0,
      "id": "hit.head_pat.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.head_pat.piece1.wav"
     },
     {
      "file": "sfx/hit.head_pat.2",
      "seconds": 0.46,
      "loop": null,
      "peakDb": -6.6,
+     "index": 1,
      "id": "hit.head_pat.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.head_pat.piece2.wav"
     },
     {
      "file": "sfx/hit.head_pat.3",
      "seconds": 0.91,
      "loop": null,
      "peakDb": -10.6,
+     "index": 2,
      "id": "hit.head_pat.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.head_pat.piece3.wav"
     }
    ]
   },
@@ -1380,24 +1660,30 @@
      "seconds": 0.21,
      "loop": null,
      "peakDb": -1.6,
+     "index": 0,
      "id": "hit.body.1",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.body.piece1.wav"
     },
     {
      "file": "sfx/hit.body.2",
      "seconds": 0.17,
      "loop": null,
      "peakDb": -1.9,
+     "index": 1,
      "id": "hit.body.2",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.body.piece2.wav"
     },
     {
      "file": "sfx/hit.body.3",
      "seconds": 0.24,
      "loop": null,
      "peakDb": -4.5,
+     "index": 2,
      "id": "hit.body.3",
-     "take": 1
+     "take": 1,
+     "source": "audio/sfx/source/hit.body.piece3.wav"
     }
    ]
   },
@@ -1408,7 +1694,12 @@
      "file": "voice/D1.11",
      "seconds": 3.205,
      "loop": null,
-     "peakDb": -2.5
+     "lufs": -19.8,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "D1.11",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.11.wav"
     }
    ]
   },
@@ -1419,7 +1710,12 @@
      "file": "voice/D1.12",
      "seconds": 2.215,
      "loop": null,
-     "peakDb": -4.4
+     "lufs": -19.7,
+     "peakDb": -4.4,
+     "index": 0,
+     "id": "D1.12",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.12.wav"
     }
    ]
   },
@@ -1430,7 +1726,12 @@
      "file": "voice/D1.13",
      "seconds": 2.185,
      "loop": null,
-     "peakDb": -2.2
+     "lufs": -17.4,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "D1.13",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.13.wav"
     }
    ]
   },
@@ -1441,7 +1742,12 @@
      "file": "voice/D1.14",
      "seconds": 3.27,
      "loop": null,
-     "peakDb": -1.3
+     "lufs": -20.2,
+     "peakDb": -1.3,
+     "index": 0,
+     "id": "D1.14",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.14.wav"
     }
    ]
   },
@@ -1452,7 +1758,12 @@
      "file": "voice/D1.79",
      "seconds": 3.46,
      "loop": null,
-     "peakDb": -2.2
+     "lufs": -18.6,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "D1.79",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.79.wav"
     }
    ]
   },
@@ -1463,7 +1774,12 @@
      "file": "voice/D1.80",
      "seconds": 3.846,
      "loop": null,
-     "peakDb": -1.4
+     "lufs": -18.1,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "D1.80",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.80.wav"
     }
    ]
   },
@@ -1474,7 +1790,12 @@
      "file": "voice/D1.81",
      "seconds": 2.29,
      "loop": null,
-     "peakDb": -5.5
+     "lufs": -26.7,
+     "peakDb": -5.5,
+     "index": 0,
+     "id": "D1.81",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.81.wav"
     }
    ]
   },
@@ -1485,7 +1806,12 @@
      "file": "voice/D1.82",
      "seconds": 1.22,
      "loop": null,
-     "peakDb": -4.5
+     "lufs": -23.7,
+     "peakDb": -4.5,
+     "index": 0,
+     "id": "D1.82",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.82.wav"
     }
    ]
   },
@@ -1496,7 +1822,12 @@
      "file": "voice/D1.r03",
      "seconds": 2.28,
      "loop": null,
-     "peakDb": -3.6
+     "lufs": -23,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "D1.r03",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.r03.wav"
     }
    ]
   }
@@ -1533,11 +1864,6 @@
    "why": "take 1 (`money.push.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   },
   {
-   "row": "pour.stream",
-   "take": 1,
-   "why": "take 1 (`pour.stream.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
@@ -1571,6 +1897,13 @@
    ]
   },
   {
+   "row": "pour.stream",
+   "id": "pour.stream",
+   "why": [
+    "cut again at no cost (kit/addenda/008, section 3.3; Decision B20): the whole take (`pour.stream.take1.remake.wav`, 8.000 s) failed only its two ends (the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)); kept is its stretch 0.50 to 8.00 s, the first 0.50 s and the last 0.00 s cut away, the ends joined by a crossfade of 0.25 s (equal power; fade laws tried: equal power), a loop of 7.250 s; the level across the crossfade is -47.9 dB, and stretches of the same length elsewhere in the loop run from -51.1 to -37.6 dB"
+   ]
+  },
+  {
    "row": "pour.glug",
    "id": "pour.glug.2",
    "why": [
@@ -1582,6 +1915,13 @@
    "id": "lighter.strike.1",
    "why": [
     "its length 0.78 s against the row's middle 0.13 s"
+   ]
+  },
+  {
+   "row": "cigar.draw",
+   "id": "cigar.draw.1",
+   "why": [
+    "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click"
    ]
   },
   {
@@ -4748,7 +5088,7 @@
        "lines": [
         "PASS: the shipped file decodes: 18240 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.380 s on disk against 0.380 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      },
@@ -4765,7 +5105,7 @@
        "lines": [
         "PASS: the shipped file decodes: 18240 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.380 s on disk against 0.380 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -5173,6 +5513,106 @@
         "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.1 dB against -12.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.stream",
+    "row": "pour.stream",
+    "kind": "loop",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/pour.stream.take1.remake.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0,
+     "end": 7.25
+    },
+    "seconds": 7.25,
+    "loop": {
+     "seconds": 7.25,
+     "source": {
+      "pass": true,
+      "lines": [
+       "PASS: the loop's join: the step from the last sample to the first is 0.00203; the largest step between neighbours within 0.05 s of the join is 0.00803 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -45.3 dB and the last -45.1 dB (0.24 dB apart; allowed 1 dB)"
+      ]
+     },
+     "sets": {
+      "opus": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 7.75,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 396000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00240; the largest step between neighbours within 0.05 s of the join is 0.00802 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -45.4 dB and the last -45.1 dB (0.30 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      },
+      "mp3": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 7.75,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 396000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00176; the largest step between neighbours within 0.05 s of the join is 0.00768 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -45.6 dB and the last -45.4 dB (0.28 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "listenFirst": [
+     "cut again at no cost (kit/addenda/008, section 3.3; Decision B20): the whole take (`pour.stream.take1.remake.wav`, 8.000 s) failed only its two ends (the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)); kept is its stretch 0.50 to 8.00 s, the first 0.50 s and the last 0.00 s cut away, the ends joined by a crossfade of 0.25 s (equal power; fade laws tried: equal power), a loop of 7.250 s; the level across the crossfade is -47.9 dB, and stretches of the same length elsewhere in the loop run from -51.1 to -37.6 dB"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.stream.ogg",
+      "bytes": 193975,
+      "sha256": "325436a34d745492",
+      "seconds": 8.25,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 396000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 8.250 s on disk against 8.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.stream.mp3",
+      "bytes": 199316,
+      "sha256": "bb96b6357aaf9907",
+      "seconds": 8.25,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 396000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 8.250 s on disk against 8.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -6934,6 +7374,9 @@
     "held": 1,
     "loudDb": -43.2,
     "brightHz": 4302,
+    "listenFirst": [
+     "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/cigar.draw.1.ogg",
@@ -6944,11 +7387,11 @@
       "rate": 48000,
       "peakDb": -31.8,
       "readBack": {
-       "pass": false,
+       "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -31.9 dB against -26.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.5 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 1.33 to 1.48 s: -53.7 dB on disk against -47.2 dB in the source"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -31.9 dB against -32.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 4.9 dB under its source (allowed 6 dB)"
        ]
       }
      },
@@ -6961,11 +7404,11 @@
       "rate": 48000,
       "peakDb": -32.3,
       "readBack": {
-       "pass": false,
+       "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -32.4 dB against -26.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 1.33 to 1.48 s: -53.7 dB on disk against -47.2 dB in the source"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -32.4 dB against -32.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -7070,7 +7513,7 @@
        "lines": [
         "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -30.9 dB against -30.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -30.9 dB against -30.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       }
      },
@@ -7087,7 +7530,7 @@
        "lines": [
         "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -31.0 dB against -30.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.8 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -31.0 dB against -30.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -9537,7 +9980,7 @@
        "lines": [
         "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.8 dB against -10.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.8 dB against -10.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
@@ -9770,6 +10213,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -19.8,
       "timing": "public/audio/opus/voice/D1.11.json"
      },
      "mp3": {
@@ -9788,6 +10232,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -19.9,
       "timing": "public/audio/mp3/voice/D1.11.json"
      }
     }
@@ -9817,6 +10262,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -19.7,
       "timing": "public/audio/opus/voice/D1.12.json"
      },
      "mp3": {
@@ -9835,6 +10281,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -19.9,
       "timing": "public/audio/mp3/voice/D1.12.json"
      }
     }
@@ -9864,6 +10311,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -17.4,
       "timing": "public/audio/opus/voice/D1.13.json"
      },
      "mp3": {
@@ -9882,6 +10330,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -17.6,
       "timing": "public/audio/mp3/voice/D1.13.json"
      }
     }
@@ -9911,6 +10360,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -20.2,
       "timing": "public/audio/opus/voice/D1.14.json"
      },
      "mp3": {
@@ -9929,6 +10379,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -20.4,
       "timing": "public/audio/mp3/voice/D1.14.json"
      }
     }
@@ -9958,6 +10409,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -18.6,
       "timing": "public/audio/opus/voice/D1.79.json"
      },
      "mp3": {
@@ -9976,6 +10428,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -18.6,
       "timing": "public/audio/mp3/voice/D1.79.json"
      }
     }
@@ -10005,6 +10458,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -18.1,
       "timing": "public/audio/opus/voice/D1.80.json"
      },
      "mp3": {
@@ -10023,6 +10477,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -18.3,
       "timing": "public/audio/mp3/voice/D1.80.json"
      }
     }
@@ -10052,6 +10507,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -26.7,
       "timing": "public/audio/opus/voice/D1.81.json"
      },
      "mp3": {
@@ -10070,6 +10526,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -27,
       "timing": "public/audio/mp3/voice/D1.81.json"
      }
     }
@@ -10099,6 +10556,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -23.7,
       "timing": "public/audio/opus/voice/D1.82.json"
      },
      "mp3": {
@@ -10117,6 +10575,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -24,
       "timing": "public/audio/mp3/voice/D1.82.json"
      }
     }
@@ -10146,6 +10605,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -23,
       "timing": "public/audio/opus/voice/D1.r03.json"
      },
      "mp3": {
@@ -10164,6 +10624,7 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
+      "lufs": -23.4,
       "timing": "public/audio/mp3/voice/D1.r03.json"
      }
     }
@@ -10199,11 +10660,6 @@
     "row": "money.push",
     "take": 1,
     "why": "take 1 (`money.push.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "pour.stream",
-    "take": 1,
-    "why": "take 1 (`pour.stream.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
    },
    {
     "row": "beer.cap",

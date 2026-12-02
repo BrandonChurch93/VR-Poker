@@ -58,7 +58,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:48:26 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:17:31 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.neon`: take 1, a loop of 15.000 s; not turned down or up (true peak -29.1 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00012; the largest step between neighbours within 0.05 s of the join is 0.00369 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.0 dB and the last -39.7 dB (0.69 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/bed.neon.ogg` (236926 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)

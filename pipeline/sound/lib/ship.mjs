@@ -135,14 +135,27 @@ const shipPieces = (row, ctx) => {
     const id = `${row.id}.${p.n}`;
     const filters = [...(gainDb ? [`volume=${gainDb}dB`] : []), `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
     const files = {};
+    // What the shipped file should hold: the cut with the same two fades the encoder is given. The read-back is
+    // against that, not against the cut as it lay in the call's file (MEASURED on cigar.draw.piece1.wav: its
+    // loudest sample is 0.0006 s before the end of the file, inside the fade out, and the read-back read the fade
+    // as a loss of 5 dB).
+    const want = Float32Array.from(p.d.mono.subarray(Math.round(start * p.d.rate), Math.round(end * p.d.rate)));
+    const fi = Math.round(PIECE.fadeIn * p.d.rate);
+    const fo = Math.round(PIECE.fadeOut * p.d.rate);
+    let loudestAt = 0;
+    for (let k = 1; k < want.length; k++) if (Math.abs(want[k]) > Math.abs(want[loudestAt])) loudestAt = k;
+    for (let k = 0; k < Math.min(fi, want.length); k++) want[k] *= k / fi;
+    for (let k = 0; k < Math.min(fo, want.length); k++) want[want.length - 1 - k] *= k / fo;
+    // A piece whose loudest sample lies inside a fade at its edge: the sound may begin with the file or be cut off by its end.
+    const edgeFlag = loudestAt < fi ? [`its loudest sample is in its first ${PIECE.fadeIn} s, inside the fade in: the sound may begin with the call's file`] : loudestAt >= want.length - fo ? [`its loudest sample is in its last ${PIECE.fadeOut} s, inside the fade out (${((want.length - loudestAt) / p.d.rate).toFixed(4)} s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click`] : [];
     for (const set of ctx.sets) {
       const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
       encode(p.src, out, set, set.sfx, { start, seconds, filters });
-      files[set.name] = fileFacts(ctx.root, out, { mono: p.d.mono.subarray(Math.round(start * p.d.rate), Math.round(end * p.d.rate)), rate: p.d.rate, gainDb }, ctx.checks);
+      files[set.name] = fileFacts(ctx.root, out, { mono: want, rate: p.d.rate, gainDb }, ctx.checks);
     }
-    const listenFirst = far[i];
+    const listenFirst = [...(far[i] ?? []), ...edgeFlag];
     entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
-    lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (it stands far from the others of its row; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
+    lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (a number of the piece stands out; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
   });
   return { entries, lines, notShipped };
 };
