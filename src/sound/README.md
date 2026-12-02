@@ -53,7 +53,8 @@ level moves evenly in decibels from `TUNING.softestGain` at force 0 to 1 at forc
 spread of `TUNING.levelSpreadDb` (stream `sound.level.<id>`). The piece is drawn near the force's
 place among the pieces ranked soft to hard (stream `sound.piece.<id>`), and never the piece that id
 played last. The rank is the list's order until the shipped list gives every piece a measured
-`peakDb` or `lufs` (`bookFromManifest`, `useBook`).
+`peakDb`; then it is by `peakDb` and by nothing else (`bookFromManifest`, `useBook`). A piece's `lufs`
+sets its level and never its rank.
 
 ## The start (addendum 005)
 
