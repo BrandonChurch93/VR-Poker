@@ -1364,6 +1364,12 @@
     "widthShare": 0.57,
     "sideHeightShare": 1.0
   },
+  "teethClearOfLipAtRest": {
+    "note": "kit/14, section 9 at rest: a point of these parts that stands in the flesh of a lip (through_table's own ray rule) is moved straight back into the mouth, 0.1 mm at a time, until it no longer counts and is gapM clear of the soft surface; never further than mostM; no skin is moved",
+    "parts": ["teeth_upper"],
+    "gapM": 0.0002,
+    "mostM": 0.003
+  },
   "shapeOps": {
     "note": "Sal's corrections to the template's units, as pushes in the common frame (the same for every template). A name ending in * is made for Left as written and mirrored for Right.",
     "browOuterUp*": [

@@ -1049,9 +1049,10 @@ def through_table(H, names):
         if not np.abs(d).any():
             continue
         now = odd(V + d)
-        row = dict(shape=k, points=0, deepest_mm=0.0)
+        row = dict(shape=k, points=0, deepest_mm=0.0, with_rest_points=0)     # with_rest_points: the same count with the rest's own points left in
         for n, (f, dep) in now.items():
             new = f & ~rest[n][0]
+            row["with_rest_points"] += int(f.sum())
             row[n] = dict(points=int(new.sum()), of=int(len(f)), deepest_mm=round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
             row["points"] += row[n]["points"]
             row["deepest_mm"] = max(row["deepest_mm"], row[n]["deepest_mm"])
@@ -1059,6 +1060,50 @@ def through_table(H, names):
                 row.setdefault("at", [round(float(x), 4) for x in (V + d)[hard[n][new]][np.argmax(dep[new])]])
         rows.append(row)
     return rows
+
+
+def teeth_clear_of_the_lip(H, label):
+    """kit/14, section 9 at rest: no point of the teeth stands in the flesh of a lip. The rule is through_table's own
+    (a ray from the point straight to the front crosses the soft surface an odd number of times). A point that counts
+    so at rest is moved straight back into the mouth, a tenth of a millimetre at a time, until it no longer counts and
+    stands gapM clear of the soft surface; never further than mostM, and a point that cannot be cleared in that is left
+    where it was and named in the record. Only the parts named in sal.json (teethClearOfLipAtRest); no skin is moved."""
+    spec = MANCFG.get("teethClearOfLipAtRest")
+    if not spec or H.get("teeth_cleared"):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in V], [p for p in H["polys"] if soft[p[0]]])
+    front = Vector((0, -1, 0))
+
+    def inside(q):
+        o, hits = Vector(q), 0
+        while hits < 12:
+            hit = tree.ray_cast(o, front, 0.2)
+            if hit[0] is None:
+                break
+            hits += 1
+            o = hit[0] + front * 1e-5
+        return hits % 2 == 1
+    moved, left = [], 0
+    for n in spec["parts"]:
+        for i in np.where(part == n)[0]:
+            q0 = tuple(float(x) for x in V[i])
+            if not inside(q0):
+                continue
+            for st in range(1, int(round(spec["mostM"] / 0.0001)) + 1):
+                q = (q0[0], q0[1] + st * 0.0001, q0[2])
+                if not inside(q) and tree.find_nearest(Vector(q))[3] >= spec["gapM"]:
+                    V[i] = q
+                    moved.append(st * 0.1)
+                    break
+            else:
+                left += 1
+    H["teeth_cleared"] = True
+    REC.setdefault("teeth_cleared_of_the_lip_at_rest", {})[label] = dict(points_moved=len(moved), furthest_mm=round(max(moved), 1) if moved else 0.0,
+                                                                        mean_mm=round(float(np.mean(moved)), 2) if moved else 0.0, not_cleared=left)
 
 
 # ---------------------------------------------------------------- stills
@@ -1408,6 +1453,7 @@ def main():
     H = make(levels) if levels else H0
     H["lids"] = fit_blink(H, "film")
     fit_speech(H, "film")
+    teeth_clear_of_the_lip(H, "film")
     lap("build_film")
     REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
@@ -1447,6 +1493,7 @@ def main():
         rn = [k for k in NAMES if k in used]
         if H0 is not H:
             fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
+        teeth_clear_of_the_lip(H0, "rough")
         HR = H0
         how = "template layout as it comes"
         target = rough_b
