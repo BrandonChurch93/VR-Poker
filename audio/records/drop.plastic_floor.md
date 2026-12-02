@@ -49,10 +49,33 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `drop.plastic_floor.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A dog barking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: no description came back ("No audio was provided."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:34 AM MT
+  - 4: "A dart hitting a dartboard." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:34 AM MT
+  - 5: "A mousetrap snapping" (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:33 AM MT
+- The row asks for: a heavy plastic case hitting a wood floor: a hollow knock. It must not be: breaking.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 4 and 5 name another thing and miss what the row asks for; asks 2, 3 came back with no description and are written not run. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `drop.plastic_floor.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: no description came back ("Nothing."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A mechanical click." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A book dropping." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 4: "A door sliding open." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:33 AM MT
+- The row asks for: a heavy plastic case hitting a wood floor: a hollow knock. It must not be: breaking.
+- The buyer's reading of the texts side by side: FAILED, two of three: description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 2 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:15:49 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:53 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Bought one event a call (Decision B19). Kind of event: one sound (one event is one sound; the buyer's reading, the manager's too). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest 0.05 s (a whole-file loudness does not hold for a sound this short); every piece is set to -18.0 dB by that measure (the middle piece's, or lower where a peak would pass -2 dB), so they are within 1 dB of each other
 - `drop.plastic_floor.1`: from `drop.plastic_floor.piece1.wav`; the piece starts 0.090 s and is 0.310 s long (the call held 1 whole stretch); brightness 877 Hz (spectral centroid); loudness -17.6 dB, peak -1.5 dB, turned down 0.5 dB; cut 0.080 to 0.430 s, faded in over 0.005 s and out over 0.02 s; `public/audio/opus/sfx/drop.plastic_floor.1.ogg` (6065 bytes, decodes to 0.35 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/drop.plastic_floor.1.mp3` (9812 bytes, decodes to 0.35 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))

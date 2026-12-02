@@ -43,10 +43,30 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `glass.tip.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A coin spinning, followed by glass breaking." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Coin spinning and glass breaking." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A coin spinning followed by glass breaking." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping. It must not be: breaking glass.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 2 and 3 name something the row must not be. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `glass.tip.take2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Liquid bubbling and glass breaking." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Slurping and a glass clinking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Glass being wiped, then shattering." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping. It must not be: breaking glass.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:14:44 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:44:51 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `glass.tip.1`: take 1, the whole take (4.000 s; its sound runs 0.22 to 3.1 s); not turned down or up (true peak -1 dB); `public/audio/opus/sfx/glass.tip.1.ogg` (60834 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/glass.tip.1.mp3` (97364 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `glass.tip.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/glass.tip.piece1.wav` (768044 bytes, sha256 98b0222545598e78); both sets are encoded from it with no filter added

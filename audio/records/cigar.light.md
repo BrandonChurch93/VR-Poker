@@ -23,10 +23,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `cigar.light.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A lighter striking and burning." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A gas stove burner igniting." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A burst of fire" (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: a flame held to a cigar while it is turned: soft roar of the flame and dry tobacco catching. It must not be: a firework fuse.
+- The buyer's reading of the texts side by side: not failed: descriptions 1 and 3 name the row's thing or its kind of sound and nothing the row must not be; description 2 names another thing and misses what the row asks for; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:15:09 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:15 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `cigar.light`: take 1, the whole take (3.000 s; its sound runs 0.21 to 3 s); TURNED UP 4.7 dB at no cost (a quiet take: its loudest sample is -34.6 dB, under -30 dB and not under -45 dB; kit/addenda/007, M13); `public/audio/opus/sfx/cigar.light.ogg` (42376 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cigar.light.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `cigar.light`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/cigar.light.piece1.wav` (576044 bytes, sha256 0ec4538a73d138b8); both sets are encoded from it with no filter added

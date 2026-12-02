@@ -72,10 +72,41 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `hit.pat.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Wood striking wood." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Hands clapping" (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Hands clapping." (does not fail); asked Dec 2, 2026, 3:30 AM MT
+- The row asks for: a hand patting a clothed shoulder: dull and soft. It must not be: a punch.
+- The buyer's reading of the texts side by side: not failed: one fail of three: descriptions 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; description 1 names another thing and misses what the row asks for
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `hit.pat.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A slapping sound." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Knocking on a door" (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:30 AM MT
+  - 4: "Knocking on a door." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:30 AM MT
+- The row asks for: a hand patting a clothed shoulder: dull and soft. It must not be: a punch.
+- The buyer's reading of the texts side by side: not failed: description 1 names the row's thing or its kind of sound and nothing the row must not be; descriptions 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `hit.pat.piece3.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Tapping on a microphone." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Tapping." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Tapping on a microphone." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:29 AM MT
+- The row asks for: a hand patting a clothed shoulder: dull and soft. It must not be: a punch.
+- The buyer's reading of the texts side by side: FAILED, two of three: description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:15:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:45:57 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Bought one event a call (Decision B19). Kind of event: several sounds (patting: more than one pat, as hit.head_pat; the buyer's reading (it differs from the manager's list, which does not name the row)). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest 0.05 s (a whole-file loudness does not hold for a sound this short); every piece is set to -23.7 dB by that measure (the middle piece's, or lower where a peak would pass -2 dB), so they are within 1 dB of each other
 - `hit.pat.1`: from `hit.pat.piece1.wav`; the piece starts 0.110 s and is 0.810 s long (the call held 1 whole stretch); brightness 357 Hz (spectral centroid); loudness -23.7 dB, peak -11.1 dB, not turned up or down; cut 0.100 to 0.950 s, faded in over 0.005 s and out over 0.02 s; `public/audio/opus/sfx/hit.pat.1.ogg` (13329 bytes, decodes to 0.85 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/hit.pat.1.mp3` (21908 bytes, decodes to 0.85 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))

@@ -168,3 +168,76 @@ describe("the timing data covers the words that are said: letters and digits onl
     expect(lines.find((l) => l.name === name)?.detail).toContain("(Decision B30; kit/addenda/004, section 4): none");
   });
 });
+
+describe("a cut is placed by the sound and proven by the words heard (kit/addenda/009, section 3; the manager's call M22)", () => {
+  const word = (w: string, start: number, end: number) => ({ w, start, end });
+  const planHeard = (rows: Row[], timed: Timed[][], mono: Float32Array, words: { w: string; start: number; end: number }[]) => planCuts(rows, sceneInputs(rows, voices), answerOf(rows, timed), mono, rate, checks, { lead: 0.03, tail: 0.12, reach: 0.1 }, { words, same: [] });
+  it("a scene whose timing data is shifted by 0.8 s is still cut in its silences and passes", () => {
+    const rows = [line("a", "Sal", "Hello there"), line("b", "Vince", "Yes"), line("c", "Sal", "Fine")];
+    const bursts: [number, number][] = [[0.4, 1.1], [1.5, 2.0], [2.5, 3.0]];
+    const mono = signal(4, bursts);
+    // The service's letters lie 0.8 s after the sound of their words.
+    const timed = [spread("Hello there", 1.2, 1.9), spread("Yes", 2.3, 2.8), spread("Fine", 3.3, 3.8)];
+    const words = [word("Hello", 0.42, 0.7), word("there", 0.7, 1.08), word("Yes.", 1.52, 1.95), word("Fine.", 2.55, 2.95)];
+    const cuts = planHeard(rows, timed, mono, words);
+    cuts.forEach((c: { cut: { start: number; end: number }; boundaryAfter: { t: number; silent: boolean; by: string } | null }, i: number) => {
+      expect(c.cut.start).toBeLessThanOrEqual(bursts[i][0]);
+      expect(c.cut.end).toBeGreaterThanOrEqual(bursts[i][1]);
+      if (i > 0) expect(c.cut.start).toBeGreaterThanOrEqual(bursts[i - 1][1]); // nothing of the row before
+      if (c.boundaryAfter) expect(c.boundaryAfter).toMatchObject({ silent: true, by: "the words heard" });
+    });
+    expect(cuts[0].boundaryAfter.t).toBeGreaterThan(1.1);
+    expect(cuts[0].boundaryAfter.t).toBeLessThan(1.5);
+    expect(cuts[1].boundaryAfter.t).toBeGreaterThan(2.0);
+    expect(cuts[1].boundaryAfter.t).toBeLessThan(2.5);
+    const lines: Line[] = checkCuts(cuts, 4, checks);
+    expect(lines.filter((l) => !l.pass).map((l) => l.name)).toEqual([]);
+    expect(passed(lines, "each boundary lies in a measured silence found by the words heard")).toBe(true);
+    // The rule it replaces, on the same scene: the first row's cut runs on through the second row's sound.
+    const old = plan(rows, timed, mono);
+    expect(old[0].cut.end).toBeGreaterThan(2.0);
+  });
+  it("a lead sound stays in its own row's file, and so does the sound of a cue row", () => {
+    // Row b opens with a wordless sound (1.3 to 1.8) before its word (2.1 to 2.6).
+    const b: Row & { sound_lead: string } = { ...line("b", "Vince", "[laughs] Yes"), sound_lead: "laughs" };
+    const rows = [line("a", "Sal", "Hello"), b];
+    const mono = signal(3.2, [[0.3, 0.9], [1.3, 1.8], [2.1, 2.6]]);
+    const timed = [spread("Hello", 0.3, 0.9), spread("[laughs] Yes", 1.3, 2.6)];
+    const words = [word("Hello.", 0.3, 0.9), word("Yes.", 2.1, 2.6)];
+    const cuts = planHeard(rows, timed, mono, words);
+    expect(cuts[0].boundaryAfter.t).toBeGreaterThan(0.9);
+    expect(cuts[0].boundaryAfter.t).toBeLessThan(1.3);
+    expect(cuts[0].boundaryAfter.how).toContain("first measured silence after the last word");
+    expect(cuts[1].cut.start).toBeLessThanOrEqual(1.3);
+    expect(cuts[1].cut.end).toBeGreaterThanOrEqual(2.6);
+    expect(cuts[0].cut.end).toBeLessThanOrEqual(1.3);
+    // The same sound with no lead named on the row: the boundary is the last silence before the row's first word.
+    const plainRows = [line("a", "Sal", "Hello"), line("b", "Vince", "[laughs] Yes")];
+    const plain = planHeard(plainRows, timed, mono, words);
+    expect(plain[0].boundaryAfter.t).toBeGreaterThan(1.8);
+    expect(plain[0].boundaryAfter.t).toBeLessThan(2.1);
+    // A cue row between two lines keeps its own sound: cut after the last word before it and before the first word after it.
+    const cue: Row = { id: "r", speaker: "Vince", kind: "cue", text: "a short laugh" };
+    const three = [line("a", "Sal", "Hello"), cue, line("c", "Sal", "Yes")];
+    const cuts3 = planHeard(three, [spread("Hello", 0.3, 0.9), spread(textSent(cue), 1.3, 1.8), spread("Yes", 2.1, 2.6)], mono, words);
+    expect(cuts3[1].cut.start).toBeGreaterThanOrEqual(0.9);
+    expect(cuts3[1].cut.start).toBeLessThanOrEqual(1.3);
+    expect(cuts3[1].cut.end).toBeGreaterThanOrEqual(1.8);
+    expect(cuts3[1].cut.end).toBeLessThanOrEqual(2.1);
+  });
+  it("a cut that holds a neighbour's word fails, by two hearings; and a join with no measured silence is a fault of the scene", async () => {
+    // @ts-expect-error a plain module with no types
+    const { hearing, twoHearings } = await import("../pipeline/sound/lib/words.mjs");
+    const first = hearing({ spoken: "Sixty.", heard: "Sixty. I'm", after: "I'm working on it." });
+    const second = hearing({ spoken: "Sixty.", heard: "60. I'm", after: "I'm working on it." });
+    expect(twoHearings(first, second)).toMatchObject({ pass: false, fault: true });
+    expect(first.neighbour).toEqual(["im"]);
+    // A cut without its first word fails too (both hear it missing).
+    expect(twoHearings(hearing({ spoken: "Sixty, right." , heard: "Right." }), hearing({ spoken: "Sixty, right.", heard: "right" }))).toMatchObject({ fault: true });
+    // No silence between the words of two rows: the boundary is not silent and the scene's check fails.
+    const rows = [line("a", "Sal", "Hello"), line("b", "Vince", "Yes")];
+    const cuts = planHeard(rows, [spread("Hello", 0.3, 1.0), spread("Yes", 1.0, 1.6)], signal(2, [[0.3, 1.6]]), [word("Hello.", 0.3, 1.0), word("Yes.", 1.0, 1.6)]);
+    expect(cuts[0].boundaryAfter.silent).toBe(false);
+    expect(passed(checkCuts(cuts, 2, checks), "each boundary lies in a measured silence found by the words heard")).toBe(false);
+  });
+});

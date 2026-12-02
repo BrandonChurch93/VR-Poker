@@ -1,0 +1,4 @@
+# The free speech-to-text tool of kit/addenda/009, section 5 (M24). A tool of the build: nothing of it ships.
+# Pinned. Models: small.en (first hearing), medium.en (second hearing); CPU, int8; the audio one channel at 16 kHz.
+faster-whisper==1.2.1
+ctranslate2==4.9.1
