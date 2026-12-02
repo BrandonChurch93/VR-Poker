@@ -19,6 +19,9 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
+import { manInfoOf, type ManInfo } from "./meninfo";
+import { builtState } from "../scenes/sal/built";
+import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
@@ -94,6 +97,8 @@ export const createStage = (o: StageOptions) => {
   let remembered = false;
   let gameScene: GameScene | null = null;
   let gameBuilding: Promise<GameScene> | null = null;
+  /** What info() says of the men of the scene in use (B208, 4c). */
+  let gameMen: Record<string, ManInfo> | null = null;
   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
   let seated = o.mode !== "live";
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
@@ -171,7 +176,11 @@ export const createStage = (o: StageOptions) => {
     if (!gameBuilding) {
       // The systems draw from the world they are given, so one set serves every night and every take of the page.
       const from = night ?? startNight({ preset: defaultGamePreset, seed, mode: engineMode, captions });
-      gameBuilding = buildGameScene(from.engine.systems, from.engine.ctx, tier).then((g) => (gameScene = g));
+      gameBuilding = buildGameScene(from.engine.systems, from.engine.ctx, tier).then((g) => {
+        // The scene's and the puppet's own word of which Sal this build drew, read before another build changes it.
+        gameMen = { Sal: manInfoOf(builtState(), menDrawn("Sal")) };
+        return (gameScene = g);
+      });
     }
     return gameBuilding;
   };
@@ -392,6 +401,8 @@ export const createStage = (o: StageOptions) => {
       game: night && !take ? { startTick: night.startTick, tick: night.engine.world.tick, autoplay: night.engine.world.hands.autoplay, over: night.engine.world.game.over, standInSystems: night.set.standIns } : null,
       tier,
       assets: stage?.set ?? setOf(tier),
+      /** Which Sal the game's scene draws and why (B208, 4c). Null with no game's scene. */
+      men: (night || worldTake) && gameScene ? gameMen : null,
       samples: config.tiers[tier].samples,
       seed: worldTake ? worldTake.seed : take ? take.seed : seed,
       preset: worldTake ? worldTake.preset : take ? take.preset : preset,
