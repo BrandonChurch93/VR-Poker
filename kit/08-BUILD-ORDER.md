@@ -26,6 +26,8 @@ Statuses: kit/shared/status.md; HOUSE-RULES 2 to 7, 5a. This project is a game t
 
 ## Phase 0 · Ground truth
 
+Read first: `kit/05-ARCHITECTURE.md`; `kit/14-FACES.md`, section 8; `kit/12-SOUND.md`, sections 4 and 5; `kit/11-TALK.md`, section 7; `kit/07-QUALITY-BAR.md`, The critics.
+
 1. Check the opener and switch to its mode (kit/shared/openers.md).
 2. Copy `HOUSE-RULES.md` and the whole `shared/` folder from studio-workflow into `kit/shared/`. Record its commit in `kit/PROGRESS.md`. If the fetch fails, use the repo's existing copy and say so.
 3. Write `in progress` under Build and push. If the push fails twice, stop as `AGENTS.md` says.
@@ -50,6 +52,8 @@ Review stop: no.
 
 ## Phase 1 · The game on paper
 
+Read first: `kit/02-SUBJECT.md`, Core parts and behaviour; `kit/11-TALK.md`.
+
 Builds: the poker and the talk as programs with no picture, proven before anything is drawn.
 
 - The rules of the game (`kit/02-SUBJECT.md`, The game; numbers in `game`): the deal, the two rounds of betting, the draw, the showdown, the money, the keys, the end of a night.
@@ -63,6 +67,8 @@ Review stop: no.
 
 ## Phase 2 · Engine and blockout
 
+Read first: `kit/02-SUBJECT.md`; `kit/03-METHOD.md`; `kit/05-ARCHITECTURE.md`.
+
 Builds: the whole game end to end on stand-ins; only the layout from picture T, the seat, the rules, the talk with captions, and the timing are real. A whole hand can be played by mouse hands in a desktop browser and by scripted hands in the headset emulator. Every part is listed as `stand-in` in `parts/PARTS.json`; the remaining helper commands are built; the rough tier is at the live address.
 
 From here two teams work at once; the lead builds nothing (quality-bar.md, rules 46 to 49). Sound continues by its order.
@@ -72,6 +78,8 @@ Gate: build, tests, `determinism` and `hostcheck` green; a scripted hand plays t
 Review stop: no.
 
 ## Phase 3 · The look sample (quality team)
+
+Read first: `kit/04-LOOK.md`; `kit/14-FACES.md`; `kit/03-METHOD.md`; `kit/07-QUALITY-BAR.md`.
 
 The quality team takes Sal at the table under the lamp toward the bar. He holds most of what the project shares: the clay, the cloth, the light of the lamp, the smoke, a moving face, a voice. The build team does not wait; Phase 4 runs alongside. The quality clock starts when the first scene has no placeholder [quality-bar.md, rule 8]. When the sample reaches 7, or a quarter of the quality hours are used, the quality team spreads to every unit [quality-bar.md, rule 50].
 
@@ -83,6 +91,8 @@ Review stop: yes, stop 1. It holds only the finish of Vince and Donnie.
 
 ## Phase 4 · The remaining units (build team)
 
+Read first: `kit/02-SUBJECT.md`; `kit/03-METHOD.md`; `kit/04-LOOK.md`; `kit/14-FACES.md`; "Look lock" in `kit/PROGRESS.md` once it is written.
+
 Builds, in this order where one waits on another: the room and the table (at once, from the start); the player's hands and the grips in `hands.coreGrips`; then Vince and Donnie from the Look lock's recipes, at once. Their skeletons, actions and stand-in heads are built without waiting. Their finished heads and faces wait for Brandon's answer at stop 1. No unit is marked finished while quality hours remain [quality-bar.md, rule 54].
 
 Brandon receives: each unit's screenshots beside its approved picture as it lands, and the live address.
@@ -90,6 +100,8 @@ Gate: every unit built with no stand-in left; parts check green for those units;
 Review stop: no.
 
 ## Phase 5 · Sound and the first talking (build team)
+
+Read first: `kit/12-SOUND.md`; `kit/11-TALK.md`, sections 7 and 8; `sound/SOUNDS.md`.
 
 Builds: by `elevenlabs.order`, top to bottom: the beds, the game's own sounds, then the rest of the review talking; each sound placed in the room; the radio with its four pieces; the mix by `mix`. Then the samplers and the review pieces (`kit/12-SOUND.md`, section 9; `kit/11-TALK.md`, section 8).
 
@@ -99,6 +111,8 @@ Review stop: yes, stop 2. It holds only further paid calls.
 
 ## Phase 6 · The buy menu and hands on the men (build team)
 
+Read first: `kit/13-SHOP.md`; every file in `kit/addenda/`.
+
 Builds: `kit/13-SHOP.md`, with the lines of `kit/addenda/001-shop-lines.md` when it has landed. The working sheet of the card and its eighteen things goes to Brandon first, attached to a status (`export.files.shopSheet`). The sounds of group `shop` are below the stop in `elevenlabs.order`; until they are bought the things work in silence and are logged as waiting.
 
 Brandon receives: the working sheet; then short clips of the menu in the hand, a thing bought and slid over, and three of the bad ideas with the men's answers.
@@ -106,6 +120,8 @@ Gate: all eighteen things buyable and usable; every answer of the men built as a
 Review stop: no.
 
 ## Phase 7 · The whole game
+
+Read first: `kit/01-BRIEF.md`; `kit/02-SUBJECT.md`, The app; `kit/05-ARCHITECTURE.md`, Hosting and the live address.
 
 Builds: one whole game, no stand-in path left: a first night from sitting down to going bust or leaving, the help on the watch, the ranking card, the introduction, the keys, every reaction of the script, the buy menu, the sound that exists. One visitor pass in a desktop browser with mouse hands and in the headset emulator. The shipped site fits `budgets.site`. `FILMING.md` is written (`kit/01-BRIEF.md`, What Brandon receives). Then the build freezes [quality-bar.md, rule 52].
 
@@ -135,6 +151,8 @@ At a review stop, log Brandon's notes in his words as severe faults [quality-bar
 Log his approval in his words with the date, and his choices (stepped or smooth faces at stop 1; what the next credits are for at stop 2), then carry on. A review item never causes a second stop; one not done is listed in the final block.
 
 ## Phase 8 · Quality finish and delivery
+
+Read first: `kit/07-QUALITY-BAR.md`; `kit/09-QA-GAUNTLET.md`; `kit/shared/closing-blocks.md`.
 
 1. The quality team finishes on the frozen build; the last round, in motion, gives the final scores [quality-bar.md, rules 53, 18 to 27; HOUSE-RULES 3c].
 2. Deploy, run the deploy check (HOUSE-RULES, Repos), open the live address signed out and play a hand there.
