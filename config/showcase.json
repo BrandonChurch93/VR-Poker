@@ -12,6 +12,12 @@
     "hostedFileMaxMb": 10,
     "public": true
   },
+  "host": {
+    "whileBuilding": "the build chat's own app hosting",
+    "after": "Vercel",
+    "xrCheck": "xr-spatial-tracking",
+    "note": "While the build runs the live address is a site published from the build chat, named by name and slug, public so it opens signed out. Afterwards the repo must deploy as it stands on Brandon's own hosting; his other projects are on Vercel (MEASURED Dec 1, 2026, from the addresses on his GitHub repos), and no Vercel project is connected to this repo yet. A headset can enter the game only from a page that is allowed the browser feature in xrCheck; Phase 0 measures that at the live address (kit/05-ARCHITECTURE.md, Hosting)."
+  },
   "quality": {
     "aim": 9,
     "minimum": 7,
@@ -67,7 +73,8 @@
     "statusScreenshots": {
       "count": 4,
       "longestEdgePx": 1280
-    }
+    },
+    "sharePsnrDb": 50
   },
   "units": {
     "sal": {
@@ -767,7 +774,7 @@
       "thumbSeatMm": 8,
       "blendInSeconds": 0.12,
       "returnToleranceMm": 2,
-      "note": "Starting numbers from what the Metal Cabin test measured (its REPORT.md). A grip passes when, at every tick of its reach, grab, use and put-down, no finger is deeper than skinDeepMm in the thing it holds, no part of the hand is inside the table or another thing, the thumb is within thumbSeatMm of its seat, and a thing put down rests within returnToleranceMm of where the grip says."
+      "note": "The planner's starting numbers (Dec 1, 2026), set beside what the Metal Cabin test measured (its REPORT.md): overlaps it called skin-deep were 3.5 to 4.6 mm, its wrench thumb sat 13 to 19 mm from its seat and was logged as an open issue, and its props came back to rest within 1 mm. A grip passes when, at every tick of its reach, grab, use and put-down, no finger is deeper than skinDeepMm in the thing it holds, no part of the hand is inside the table or another thing, the thumb is within thumbSeatMm of its seat, and a thing put down rests within returnToleranceMm of where the grip says. The build may tune these until Review stop 1, logged."
     },
     "motion": {
       "reachSecondsPerMetre": [

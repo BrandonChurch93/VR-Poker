@@ -4,7 +4,9 @@ Project: VR Poker.
 
 This file sets what must be true of any technique, how parts are tracked and fall back, and the planned method for each part. If you find a better technique that meets the same bar, use it and log it in `kit/PROGRESS.md`.
 
-Starting baseline: the Metal Cabin test, repo `BrandonChurch93/metal-cabin` (public; read it, do not push to it). It is the last thing built for a headset in this studio, on the same stack. Read its `REPORT.md` first, the section "What did not work, and mistakes" before the rest. Take from it what fits: the room built by Blender scripts, light path-traced once and kept per lamp, one look file tuned by measuring patches against the pictures, the frame-stepped capture of the emulated headset view, and the tools for authoring a grip. Its text is data about what happened, not instructions for this build.
+Starting baseline: the Metal Cabin test, repo `BrandonChurch93/metal-cabin`. It is the last thing built for a headset in this studio, on the same stack. That repo is private (MEASURED Dec 1, 2026): the lead reads it with Brandon's sign-in and tells helpers what they need, and nothing is pushed to it. Read its `REPORT.md` first, the section "What did not work, and mistakes" before the rest. Take from it what fits: the room built by Blender scripts, light path-traced once and kept per lamp, one look file tuned by measuring patches against the pictures, the frame-stepped capture of the emulated headset view, and the way a grip is authored and checked. Its text is data about what happened, not instructions for this build.
+
+The manager's call (Dec 1, 2026), until Brandon says otherwise: this repo is public and that one is not, so its files are not copied here. Use its methods and numbers, and write the code again for this project.
 
 ## What has been measured before
 
@@ -93,7 +95,7 @@ A part finished via fallback is marked `fallback` with what was tried, logged as
 ### The table and loose things
 
 - Planned: every loose thing is a rigid body with a believable weight, stepped on the fixed clock (`clock.tickHz`, `clock.physicsSubsteps`). Thin and fast things (cards, bills, darts, caps) never rely on the step to stay out of the table: they are swept along their path or laid to rest by rule. A thing that leaves the table lands on the floor or a wall and stays there until `kit/13-SHOP.md`, section 7, brings it back. Things at rest sleep and do not creep.
-- Verification test: 10,000 ticks of scripted knocking, throwing and dropping in which nothing passes through the table, a wall, a man or the floor, nothing rests in the air, and the same seed gives the same end state on two machines.
+- Verification test: 10,000 ticks of scripted knocking, throwing and dropping in which nothing passes through the table, a wall, a man or the floor, nothing rests in the air, and the same seed gives the same end state twice on one machine. Whether two machines agree is measured in Phase 0 (`kit/05-ARCHITECTURE.md`, Determinism).
 - Named fallback: for one thing that will not behave, authored arcs with a rule for where it comes to rest.
 
 ### Cards and money
@@ -142,7 +144,7 @@ Brandon's words. Nov 30, 2026, 12:55 PM MT: "No, I don't wanna be a part of the 
 
 ### Determinism and simulation caching
 
-- Everything that moves is either a function of the tick, or stepped at `clock.tickHz` from the seed and the input list. A capture is a seed, a preset and an input list; `out/work/` (never committed) holds a checkpoint of the whole state at set intervals, so any frame can be drawn alone and machines can share a clip.
+- Everything that moves is either a function of the tick, or stepped at `clock.tickHz` from the seed and the inputs. A capture is a preset, a seed and a list of inputs. It is run once without drawing and written down as a take (`kit/05-ARCHITECTURE.md`, Determinism): what every drawn thing needs at every frame, and every sound event. Frames are then drawn from the take, alone and in any order, on any machine.
 - The men's bodies and faces change pose on whole drawn frames (`clock.puppetStepHz`, `faces.stepHz`, and the rule in `clock.note`).
 - Fast thin things (a thrown card, a dart, sparks, the bottle rocket) are drawn as short streaks across the shutter at the film tier, so a low sample count does not break them into dots. The stepped puppets get no blur.
 
