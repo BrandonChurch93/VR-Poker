@@ -314,6 +314,27 @@
     }
    ]
   },
+  "keys.drop": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/keys.drop.1",
+     "seconds": 0.61,
+     "loop": null,
+     "peakDb": -8.1,
+     "id": "keys.drop.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/keys.drop.2",
+     "seconds": 0.61,
+     "loop": null,
+     "peakDb": -7.3,
+     "id": "keys.drop.2",
+     "take": 1
+    }
+   ]
+  },
   "pour.short": {
    "kind": "sound",
    "pieces": [
@@ -700,11 +721,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "keys.drop",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -2433,6 +2449,128 @@
     }
    },
    {
+    "id": "keys.drop.1",
+    "row": "keys.drop",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/keys.drop.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.23,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.58
+    },
+    "seconds": 0.61,
+    "held": 1,
+    "loudDb": -21.4,
+    "brightHz": 6922,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/keys.drop.1.ogg",
+      "bytes": 9404,
+      "sha256": "b266b9433df3dcc3",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.3 dB against -8.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/keys.drop.1.mp3",
+      "bytes": 16148,
+      "sha256": "413f7f0826460797",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.3 dB against -8.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "keys.drop.2",
+    "row": "keys.drop",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/keys.drop.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.9,
+    "cut": {
+     "start": 0.11,
+     "end": 0.72
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.58
+    },
+    "seconds": 0.61,
+    "held": 1,
+    "loudDb": -20.5,
+    "brightHz": 6138,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/keys.drop.2.ogg",
+      "bytes": 10762,
+      "sha256": "4dc9d7051d8d9a34",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.6 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/keys.drop.2.mp3",
+      "bytes": 16148,
+      "sha256": "a6f2ff9915a41f6e",
+      "seconds": 0.61,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.610 s on disk against 0.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "pour.short.1",
     "row": "pour.short",
     "kind": "one",
@@ -4026,11 +4164,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "keys.drop",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
