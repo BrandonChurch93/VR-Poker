@@ -80,7 +80,7 @@
     "agentsAtOnce": 10,
     "renderProcessesPerMachine": 2,
     "stepMinutes": 8,
-    "freeDiskGb": 10,
+    "freeDiskGb": 5,
     "takesPerAsset": 4,
     "studySources": 30,
     "tuningLooksPerPartPerRound": 12,
