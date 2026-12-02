@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
-import { PRESS, beads, fan, lamp, lampPlaces, shell, system } from "../src/scenes/room";
+import { PRESS, beads, door, fan, lamp, lampPlaces, neon, places, shell, system } from "../src/scenes/room";
 import { PROPOSED_SHARE, SHAPE_NAMES, buildRoomShapes, loadShapes, shapeFile, shapeSetOf, type RoomShapes, type ShapeSet } from "../src/scenes/room/shapes";
 
 const clock = clockNumbers();
@@ -119,6 +119,30 @@ describe("the room's shapes from Blender", () => {
     expect(floor.max.y).toBeLessThanOrEqual(0.002); // no board stands more than two millimetres above the plane loose things rest on
   });
 
+  it("were built from the layout as it is now: the door, the neon, the kegs, the crates, the dartboard, the phone and the radio stand where layout.ts has them, in both sets", () => {
+    const near = (got: number, want: number, within: number, what: string) => expect(Math.abs(got - want), `${what}: ${got.toFixed(3)} against ${want.toFixed(3)}`).toBeLessThanOrEqual(within);
+    const place = (id: string) => places.find((p) => p.id === id)!;
+    const topOf = (part: string) => Math.max(...places.filter((p) => p.part === part).map((p) => p.at[1] + p.size[1] / 2));
+    for (const set of [sets.rough, sets.film]) {
+      const box = (name: string) => boxOf(set.meshes.get(name) as THREE.Mesh);
+      const doorBox = box("room.door");
+      near(doorBox.max.y, door.height + door.headHigh, 0.03, `${set.set} door head's top`);
+      near((doorBox.min.x + doorBox.max.x) / 2, door.x, 0.03, `${set.set} door's middle`);
+      const tube = box("room.neon-sign.tube");
+      near((tube.min.x + tube.max.x) / 2, neon.at[0], 0.03, `${set.set} neon's middle x`);
+      near((tube.min.y + tube.max.y) / 2, neon.at[1], 0.03, `${set.set} neon's middle y`);
+      near(tube.max.x - tube.min.x, neon.size[0], 0.05, `${set.set} neon's length`);
+      near(box("room.kegs").max.y, topOf("room.kegs"), 0.05, `${set.set} tallest keg stack's top`);
+      near(box("room.crates").max.y, topOf("room.crates"), 0.05, `${set.set} tallest crate stack's top`);
+      const board = box("room.dartboard");
+      near((board.min.y + board.max.y) / 2, place("dartboard").at[1], 0.03, `${set.set} dartboard's middle y`);
+      near((board.min.x + board.max.x) / 2, place("dartboard").at[0], 0.03, `${set.set} dartboard's middle x`);
+      const phone = box("room.phone");
+      near(phone.max.y, place("phone").at[1] + place("phone").size[1] / 2, 0.03, `${set.set} phone's top`);
+      near(phone.max.x, place("phone").at[0] + place("phone").size[0] / 2, 0.04, `${set.set} phone's right side`);
+      near(box("room.radio").min.y, place("radio").at[1] - place("radio").size[1] / 2, 0.03, `${set.set} radio's foot`);
+    }
+  });
   it("flag every part as a stand-in still, with the ids of parts/PARTS.json and no other, in one plain material", () => {
     const roomParts = (partsFile.rows as { id: string; unit: string }[]).filter((r) => r.unit === "room").map((r) => r.id);
     const stage = stageOf();
