@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { addSound, type FrameInfo, type SoundEvent, type System, type World } from "../src/core/world";
+import { radioAt as radioPlace } from "../src/scenes/room/index";
 import { createSound, createSoundSystem, SOUND } from "../src/sound/index";
 import { trimDbOf, trimGainOf } from "../src/sound/levels";
 import { gainOfForce } from "../src/sound/log";
@@ -153,6 +154,12 @@ describe("the static of the radio sounds only in the gap between two pieces (M57
     expect(statics[1].tick).toBeLessThan(music[2].tick);
     // No row of the static lies inside a piece.
     for (const s of statics) expect(s.tick >= music[1].tick && s.tick <= music[2].tick).toBe(true);
+  });
+  it("the static's row in the gap carries a place of three numbers, the radio's own", () => {
+    expect(statics[0].at).toHaveLength(3);
+    expect(statics[0].at).toEqual([...radioPlace]);
+    expect(statics[0].at).toEqual(music[0].at);
+    expect(statics[0]).toMatchObject({ kind: "sound", loop: true, source: "radio", key: "bed.radio_static" });
   });
   it("the gap's level: 6 dB under the level it had, by the config's trim", () => {
     expect(statics[0].gain).toBe(trimGainOf("bed.radio_static", config.mix));
