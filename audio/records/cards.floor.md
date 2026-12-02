@@ -36,7 +36,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 5:34:14 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 6:30:11 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `cards.floor`: take 1, the whole take (2.000 s; its sound runs 0.04 to 1.51 s); turned down 0.4 dB (true peak -0.6 dB, over -1 dB); `public/audio/opus/sfx/cards.floor.ogg` (35957 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.floor.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `cards.floor`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/cards.floor.piece1.wav` (384044 bytes, sha256 34f8717b9afab60a); both sets are encoded from it with no filter added

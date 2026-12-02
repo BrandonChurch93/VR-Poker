@@ -86,3 +86,9 @@ export const rideOf = (
   }
   return [x, y, z];
 };
+
+/**
+ * Where a man's shipped head is, without ".film.glb": `<site>assets/men/<man>-head`, the man in
+ * small letters (kit/14, section 3; ruling B91). `site` is the base of the site and ends in "/".
+ */
+export const shippedHeadUrl = (site: string, man: string): string => `${site}assets/men/${man.toLowerCase()}-head`;

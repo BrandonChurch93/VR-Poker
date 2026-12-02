@@ -6,7 +6,7 @@
 // helper's layout, which is also where every place of a thing on the felt comes from (pose.ts).
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { ManName, SeatName } from "../../../game/events";
-import { PICTURE_T as TABLE_PICTURE, SEAT_HEIGHT_M } from "../../table/layout";
+import { PICTURE_T as TABLE_PICTURE } from "../../table/layout";
 
 export type V3 = [number, number, number];
 
@@ -34,19 +34,18 @@ export const fromPictureT = (px: readonly [number, number] | readonly number[]):
 export const HEIGHT_PX: Readonly<Record<ManName, number>> = { Vince: 1597, Sal: 1315, Donnie: 1531 };
 
 /**
- * STAND-IN NUMBERS THE CONFIG DOES NOT HOLD (the lead moves them into the config, key seat, at the merge).
- *   vinceStandingM  how tall Vince would stand, in metres. The pictures give only how the three compare
- *                   (L) and that the three men's seated eyes are about level with each other and a
- *                   little above the player's own (V1). Chosen so that, with each man's proportions read
- *                   off L, the seated eyes come out between 0.10 and 0.16 m above seat.eyeHeightM.
- *   chairSeatM      the height of a chair's seat above the floor. Picture T only says the crate is "seat
- *                   height"; this is an ordinary chair. The table helper holds the same number for the
- *                   crate (SEAT_HEIGHT_M of src/scenes/table/layout.ts), and it is read from there.
+ * TWO NUMBERS THAT WERE NOT IN THE CONFIG AND NOW ARE (key seat; their reasons are in seat.note). The name
+ * is kept for the files that read them from here; both are reads of the config.
+ *   vinceStandingM  seat.vinceStandingM: how tall Vince would stand, in metres. The pictures give only how
+ *                   the three compare (L) and that the three men's seated eyes are about level with each
+ *                   other and a little above the player's own (V1).
+ *   chairSeatM      seat.seatHeightM: the height of a chair's seat above the floor, the same number the
+ *                   table uses for the crate (SEAT_HEIGHT_M of src/scenes/table/layout.ts).
  */
-export const NOT_IN_CONFIG = { vinceStandingM: 1.8, chairSeatM: SEAT_HEIGHT_M } as const;
+export const NOT_IN_CONFIG: { readonly vinceStandingM: number; readonly chairSeatM: number } = { vinceStandingM: config.seat.vinceStandingM, chairSeatM: config.seat.seatHeightM };
 
 /** How tall a man stands, in metres: Vince's height times seat.heightsRelativeToVince. */
-export const standingM = (man: ManName, c: ShowcaseConfig = config): number => NOT_IN_CONFIG.vinceStandingM * c.seat.heightsRelativeToVince[man];
+export const standingM = (man: ManName, c: ShowcaseConfig = config): number => c.seat.vinceStandingM * c.seat.heightsRelativeToVince[man];
 
 /** Where a seat is on the floor, from picture T: room x and z. */
 export const seatPlace = (seat: SeatName): [number, number] => fromPictureT(HEAD_CIRCLE_PX[seat]);

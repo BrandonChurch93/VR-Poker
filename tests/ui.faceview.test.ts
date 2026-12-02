@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { LINE } from "../src/talk/data";
-import { faceViewerLoader, mountFace, readFaceAsk, type FaceViewerAsk } from "../src/ui/faceview";
+import { FACE_MEN, faceViewerLoader, headPlace, mountFace, readFaceAsk, type FaceViewerAsk } from "../src/ui/faceview";
 
 const speakerOf = (id: string) => LINE.get(id)?.speaker ?? null;
 
@@ -27,7 +27,7 @@ describe("?mode=face, the page side", () => {
     expect(ask.notes).toEqual(["VR Poker: man=Bob is not Sal, Vince or Donnie; Sal is shown.", "VR Poker: stepped=maybe is not 0 or 1; the row is shown stepped."]);
   });
 
-  it("mounts the viewer with the six fields of its signature, waits for it, and hands back its dispose", async () => {
+  it("mounts the viewer with the six fields of its signature and the head file's place, waits for it, and hands back its dispose", async () => {
     const seen: FaceViewerAsk[] = [];
     const order: string[] = [];
     const container = { id: "faces" } as unknown as HTMLElement;
@@ -43,8 +43,12 @@ describe("?mode=face, the page side", () => {
     order.push("mounted");
     viewer.dispose();
     expect(seen.length).toBe(1);
-    expect(Object.keys(seen[0]).sort()).toEqual(["config", "container", "lineId", "man", "stepped", "url"]);
-    expect(seen[0]).toEqual({ container, config, man: "Sal", lineId: "D1.79", stepped: true, url: "/VR-Poker/" });
+    expect(Object.keys(seen[0]).sort()).toEqual(["config", "container", "headUrl", "lineId", "man", "stepped", "url"]);
+    const { headUrl, ...rest } = seen[0];
+    expect(rest).toEqual({ container, config, man: "Sal", lineId: "D1.79", stepped: true, url: "/VR-Poker/" });
+    // The kit's place (kit/14, section 3; ruling B91): public/assets/men/<man>-head.film.glb and .rough.glb.
+    expect(FACE_MEN.map((man) => headUrl?.(man))).toEqual(["/VR-Poker/assets/men/sal-head", "/VR-Poker/assets/men/vince-head", "/VR-Poker/assets/men/donnie-head"]);
+    expect(headPlace("/site")("Sal")).toBe("/site/assets/men/sal-head");
     expect(order).toEqual(["ready", "mounted", "disposed"]);
   });
 
