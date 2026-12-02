@@ -30,11 +30,13 @@ export const BLOCKING: readonly SolidKind[] = ["floor", "wall", "ceiling", "big"
 const blocking = solids.filter((s) => BLOCKING.includes(s.kind));
 const big = solids.filter((s) => s.kind === "big");
 
-// The two boxes of air a thing or a hand can be in: the room, and the alcove behind the beads (they meet in the doorway).
+// The boxes of air a thing or a hand can be in: the room, the doorway through the back wall, and the alcove behind
+// the beads, which is wider than the door to the right behind the wall (they meet in the doorway).
 const alcoveBack = Math.max(...places.filter((p) => p.id === "alcove.back").map((p) => p.at[2] + p.size[2] / 2));
 const air: readonly { min: Vec3; max: Vec3 }[] = [
   { min: [shell.xLeft, 0, shell.zBack], max: [shell.xRight, shell.ceiling, shell.zOutside] },
   { min: [door.x - door.width / 2, 0, alcoveBack], max: [door.x + door.width / 2, door.height, shell.zBack + shell.wallThick] },
+  { min: [door.x - door.width / 2, 0, alcoveBack], max: [door.x + door.width / 2 + door.alcoveWiderRight, door.alcoveHigh, shell.zBack - shell.wallThick] },
 ];
 const nearestInside = (point: Readonly<Vec3>, radius: number): Vec3 => {
   let best: Vec3 = [point[0], point[1], point[2]];
