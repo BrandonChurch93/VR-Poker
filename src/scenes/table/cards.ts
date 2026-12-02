@@ -100,22 +100,35 @@ export const startPath = (
   toQ: Quat,
   tick: number,
   clock: ClockNumbers,
-  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away" } = {},
+  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3 } = {},
 ) => {
-  const far = Math.hypot(to[0] - t.p[0], to[1] - t.p[2]);
+  // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
+  const at: Vec3 = options.from ?? t.p;
+  const far = Math.hypot(to[0] - at[0], to[1] - at[2]);
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * clock.tickHz));
   // A slide is for a thing that lies on the top itself; from the top of a pile or from a hand it is a short flight.
-  const slideOnly = options.slideOnly === true && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(to[0], to[1]).y === groundAt(t.p[0], t.p[2]).y;
+  const slideOnly = options.slideOnly === true && options.from === undefined && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(to[0], to[1]).y === groundAt(t.p[0], t.p[2]).y;
   const slideM = slideOnly ? far : Math.min(PATH.slideM, far * 0.4);
-  const ux = far > 1e-9 ? (to[0] - t.p[0]) / far : 0;
-  const uz = far > 1e-9 ? (to[1] - t.p[2]) / far : 0;
+  const ux = far > 1e-9 ? (to[0] - at[0]) / far : 0;
+  const uz = far > 1e-9 ? (to[1] - at[2]) / far : 0;
   t.data.path = true;
   t.data.pathT0 = tick + (options.delayTicks ?? 0);
   t.data.pathFly = slideOnly ? 0 : ticks(Math.max(PATH.flyLeastSeconds, (far - slideM) * PATH.flySecondsPerMetre));
   t.data.pathSlide = slideOnly ? ticks(Math.max(PATH.dragLeastSeconds, far * PATH.dragSecondsPerMetre)) : ticks(PATH.slideSeconds);
-  t.data.fromX = t.p[0];
-  t.data.fromY = t.p[1];
-  t.data.fromZ = t.p[2];
+  t.data.fromX = at[0];
+  t.data.fromY = at[1];
+  t.data.fromZ = at[2];
+  // With a start point given, the thing waits where it lies until its start tick, and only then is at that
+  // point. These three are written only then, so a way with no start point is the same as it always was.
+  if (options.from) {
+    t.data.waitX = t.p[0];
+    t.data.waitY = t.p[1];
+    t.data.waitZ = t.p[2];
+  } else if ("waitX" in t.data) {
+    delete t.data.waitX;
+    delete t.data.waitY;
+    delete t.data.waitZ;
+  }
   t.data.landX = to[0] - ux * slideM;
   t.data.landZ = to[1] - uz * slideM;
   t.data.toX = to[0];
@@ -149,7 +162,7 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   const fromYaw = Number(t.data.fromYaw);
   const toYaw = Number(t.data.toYaw) + Number(t.data.turns) * Math.PI * 2;
   const n = tick - t0;
-  if (n <= 0) return { p: from, q: t.q, done: false };
+  if (n <= 0) return { p: "waitX" in t.data ? [Number(t.data.waitX), Number(t.data.waitY), Number(t.data.waitZ)] : from, q: t.q, done: false };
   const restY = (x: number, z: number) => groundAt(x, z).y + half;
   if (n < fly) {
     const s = n / fly;
@@ -201,7 +214,7 @@ export const DEAL_GAP_SECONDS = 0.16;
  * Deals one card from the deck to a seat's row: it leaves the deck's place, flies, lands and slides to the
  * slot. `card` names which card (the game decides the cards; the table only moves them).
  */
-export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0): Thing => {
+export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0, from?: Vec3): Thing => {
   const t = thingById(things, cardIdOf(card));
   if (!t) throw new Error(`There is no card ${card.rank}${card.suit} on the table.`);
   if (spotOf(t) !== "deck") throw new Error(`The ${card.rank}${card.suit} is not in the deck: it is ${spotOf(t)}.`);
@@ -212,12 +225,60 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   t.owner = seat;
   // One whole turn in the air for the look of a dealt card; the seed picks which way.
   const turns = valueAt(Number(t.data.index), tick, slot) < 0.5 ? 1 : -1;
-  startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, { turns, delayTicks });
+  startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, from ? { turns, delayTicks, from } : { turns, delayTicks });
   return t;
 };
 
+/**
+ * Where and when one dealt card leaves the dealer's hand (Decision B100): the start point in the room and
+ * the start tick, counted from the deal's own tick. Made from Sal's body's record, one entry a card, in the
+ * order the cards are dealt. The table only moves the card: which card goes to which seat is the game's.
+ */
+export interface CardLeave {
+  /** Ticks after the deal's own tick at which the card leaves the hand. */
+  afterTicks: number;
+  /** The point in the room it leaves from: the node of his hand at that step. */
+  from: Vec3;
+}
+
+/** One row of Sal's body's record for a deal performance: the card, the step it leaves at, the node, the seat. */
+export interface DealRecordRow {
+  card: number;
+  step: number;
+  seconds?: number;
+  node: string;
+  to: string;
+}
+
+/**
+ * The leaves of one deal from a record's rows. `seats` is the seat of every dealt card, in the game's order.
+ * The game's order stands: the k-th card that goes to a seat takes the k-th row of the record that names
+ * that seat. A card with no such row gets none and starts at the deck as it does today. `pointOf` gives the
+ * place in the room of a node at a step (the men's scene knows it); a step is `ticksPerStep` ticks.
+ */
+export const leavesOf = (rows: readonly DealRecordRow[], seats: readonly SeatName[], pointOf: (node: string, step: number) => Vec3 | null, ticksPerStep: number): (CardLeave | null)[] => {
+  const sorted = [...rows].sort((a, b) => a.step - b.step || a.card - b.card);
+  const used = new Set<number>();
+  return seats.map((seat) => {
+    const i = sorted.findIndex((r, n) => !used.has(n) && r.to === seat);
+    if (i < 0) return null;
+    used.add(i);
+    const from = pointOf(sorted[i].node, sorted[i].step);
+    return from ? { afterTicks: Math.round(sorted[i].step * ticksPerStep), from } : null;
+  });
+};
+
 /** Deals five cards to each seat, one at a time round the table, starting left of the dealer as the game orders. */
-export const dealHands = (things: ThingsSlice, hands: Partial<Record<SeatName, readonly Card[]>>, order: readonly SeatName[], tick: number, clock: ClockNumbers, gapSeconds: number = DEAL_GAP_SECONDS): number => {
+export const dealHands = (
+  things: ThingsSlice,
+  hands: Partial<Record<SeatName, readonly Card[]>>,
+  order: readonly SeatName[],
+  tick: number,
+  clock: ClockNumbers,
+  gapSeconds: number = DEAL_GAP_SECONDS,
+  /** One entry a card in the order dealt (Sal's body's record). Absent, or null for a card: the deck's place and the fixed gap, as before. */
+  leaves?: readonly (CardLeave | null)[],
+): number => {
   const gap = Math.max(1, Math.round(gapSeconds * clock.tickHz));
   let n = 0;
   let last = tick;
@@ -225,7 +286,8 @@ export const dealHands = (things: ThingsSlice, hands: Partial<Record<SeatName, r
     for (const seat of order) {
       const cards = hands[seat];
       if (!cards || !cards[slot]) continue;
-      const t = dealCard(things, cards[slot], seat, slot, tick, clock, n * gap);
+      const leave = leaves?.[n] ?? null;
+      const t = leave ? dealCard(things, cards[slot], seat, slot, tick, clock, Math.max(0, Math.round(leave.afterTicks)), leave.from) : dealCard(things, cards[slot], seat, slot, tick, clock, n * gap);
       last = Math.max(last, pathEnd(t));
       n++;
     }
