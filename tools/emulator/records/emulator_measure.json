@@ -1,0 +1,2237 @@
+{
+  "what": "Three morphing heads, plain page and WebXR emulator (IWER, Meta Quest 3 profile). The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  "label": "MEASURED on this machine by tools/emulator/measure.mjs",
+  "when": "Dec 1, 2026, 9:57 PM MT",
+  "commit": "347fb30+changes",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "browser": {
+    "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "packages": {
+    "three": "0.185.0",
+    "iwer": "2.9.2",
+    "gl-matrix": "3.4.4",
+    "webxr-layers-polyfill": "1.1.0",
+    "vite": "8.4.1",
+    "playwright-core": "1.65.2"
+  },
+  "timing": {
+    "drawMs": "set the face values, renderer.render, then a 1x1 gl.readPixels; performance.now() around the three",
+    "stepMs": "plain: the same as drawMs. emulator: around the one call that steps the frame pump, so the emulator's own frame work (its clear of the canvas, poses, input) is inside",
+    "framesTimed": 60,
+    "warmupFrames": 10,
+    "growth": "9 draws of frame 1000 with exactly n shapes in use on each head, after 3 settling frames",
+    "withoutHeads": "9 draws with the three heads hidden, after 3 settling frames: the room box, the table disc and the lamp's shadow pass alone",
+    "emulatorOwnMs": "stepMs minus drawMs of the same frame"
+  },
+  "cases": [
+    {
+      "case": "plain.film",
+      "mode": "plain",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": null,
+      "pointsPerHead": [
+        30000,
+        30000,
+        30000
+      ],
+      "trianglesPerHead": [
+        58904,
+        58904,
+        58904
+      ],
+      "morphTargetsPerHead": [
+        69,
+        69,
+        69
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        8,
+        12
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 1153.6,
+      "drawMs": {
+        "p10": 289.9,
+        "median": 299.4,
+        "p90": 321.4,
+        "min": 286.8,
+        "max": 567.2,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 289.9,
+        "median": 299.4,
+        "p90": 321.4,
+        "min": 286.8,
+        "max": 567.2,
+        "frames": 60
+      },
+      "drawCalls": 9,
+      "triangles": 353948,
+      "lastPixel": [
+        106,
+        66,
+        32,
+        255
+      ],
+      "growth": [
+        {
+          "activeShapesPerHead": 0,
+          "firstFrameDrawMs": 267.3,
+          "drawMs": {
+            "p10": 267,
+            "median": 271.7,
+            "p90": 283.6,
+            "min": 266.6,
+            "max": 293.9,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 267,
+            "median": 271.7,
+            "p90": 283.6,
+            "min": 266.6,
+            "max": 293.9,
+            "frames": 9
+          },
+          "readBack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "activeShapesPerHead": 1,
+          "firstFrameDrawMs": 274.8,
+          "drawMs": {
+            "p10": 274.8,
+            "median": 283.3,
+            "p90": 325.8,
+            "min": 274.8,
+            "max": 421,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 274.8,
+            "median": 283.3,
+            "p90": 325.8,
+            "min": 274.8,
+            "max": 421,
+            "frames": 9
+          },
+          "readBack": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "activeShapesPerHead": 10,
+          "firstFrameDrawMs": 305.6,
+          "drawMs": {
+            "p10": 296.6,
+            "median": 311.2,
+            "p90": 371.7,
+            "min": 291.6,
+            "max": 492.8,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 296.6,
+            "median": 311.2,
+            "p90": 371.7,
+            "min": 291.6,
+            "max": 492.8,
+            "frames": 9
+          },
+          "readBack": [
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "activeShapesPerHead": 35,
+          "firstFrameDrawMs": 383.8,
+          "drawMs": {
+            "p10": 375.4,
+            "median": 386.7,
+            "p90": 433.1,
+            "min": 372.8,
+            "max": 529.7,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 375.4,
+            "median": 386.7,
+            "p90": 433.1,
+            "min": 372.8,
+            "max": 529.7,
+            "frames": 9
+          },
+          "readBack": [
+            35,
+            35,
+            35
+          ]
+        },
+        {
+          "activeShapesPerHead": 69,
+          "firstFrameDrawMs": 613.5,
+          "drawMs": {
+            "p10": 594.9,
+            "median": 604.9,
+            "p90": 647.9,
+            "min": 593.4,
+            "max": 724.9,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 594.9,
+            "median": 604.9,
+            "p90": 647.9,
+            "min": 593.4,
+            "max": 724.9,
+            "frames": 9
+          },
+          "readBack": [
+            69,
+            69,
+            69
+          ]
+        }
+      ],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 68.2,
+          "median": 70.2,
+          "p90": 70.8,
+          "min": 68,
+          "max": 71.1,
+          "frames": 9
+        },
+        "drawCalls": 3,
+        "triangles": 524
+      },
+      "emulatorOwnMs": null,
+      "geometryBuildMs": 1174,
+      "morphFloatMbPerHead": 47.4,
+      "emulator": null,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "wallSeconds": 49.2
+    },
+    {
+      "case": "plain.rough",
+      "mode": "plain",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": null,
+      "pointsPerHead": [
+        8000,
+        8000,
+        8000
+      ],
+      "trianglesPerHead": [
+        15444,
+        15444,
+        15444
+      ],
+      "morphTargetsPerHead": [
+        69,
+        69,
+        69
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        8,
+        12
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 700.6,
+      "drawMs": {
+        "p10": 131,
+        "median": 137.6,
+        "p90": 148.1,
+        "min": 125,
+        "max": 315.7,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 131,
+        "median": 137.6,
+        "p90": 148.1,
+        "min": 125,
+        "max": 315.7,
+        "frames": 60
+      },
+      "drawCalls": 9,
+      "triangles": 93188,
+      "lastPixel": [
+        106,
+        66,
+        32,
+        255
+      ],
+      "growth": [
+        {
+          "activeShapesPerHead": 0,
+          "firstFrameDrawMs": 126.3,
+          "drawMs": {
+            "p10": 128.3,
+            "median": 132.4,
+            "p90": 184.4,
+            "min": 126.3,
+            "max": 282.2,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 128.3,
+            "median": 132.4,
+            "p90": 184.4,
+            "min": 126.3,
+            "max": 282.2,
+            "frames": 9
+          },
+          "readBack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "activeShapesPerHead": 1,
+          "firstFrameDrawMs": 133,
+          "drawMs": {
+            "p10": 128.3,
+            "median": 133,
+            "p90": 138.4,
+            "min": 126.7,
+            "max": 151.2,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 128.3,
+            "median": 133,
+            "p90": 138.4,
+            "min": 126.7,
+            "max": 151.2,
+            "frames": 9
+          },
+          "readBack": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "activeShapesPerHead": 10,
+          "firstFrameDrawMs": 135.2,
+          "drawMs": {
+            "p10": 131.6,
+            "median": 134.7,
+            "p90": 135.3,
+            "min": 131,
+            "max": 135.5,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 131.6,
+            "median": 134.7,
+            "p90": 135.3,
+            "min": 131,
+            "max": 135.5,
+            "frames": 9
+          },
+          "readBack": [
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "activeShapesPerHead": 35,
+          "firstFrameDrawMs": 160,
+          "drawMs": {
+            "p10": 148.6,
+            "median": 156.1,
+            "p90": 162.8,
+            "min": 148.6,
+            "max": 166.2,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 148.6,
+            "median": 156.1,
+            "p90": 162.8,
+            "min": 148.6,
+            "max": 166.2,
+            "frames": 9
+          },
+          "readBack": [
+            35,
+            35,
+            35
+          ]
+        },
+        {
+          "activeShapesPerHead": 69,
+          "firstFrameDrawMs": 214.9,
+          "drawMs": {
+            "p10": 204.1,
+            "median": 208.3,
+            "p90": 213.5,
+            "min": 202.3,
+            "max": 214.9,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 204.1,
+            "median": 208.3,
+            "p90": 213.5,
+            "min": 202.3,
+            "max": 214.9,
+            "frames": 9
+          },
+          "readBack": [
+            69,
+            69,
+            69
+          ]
+        }
+      ],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 70.2,
+          "median": 73.4,
+          "p90": 132.1,
+          "min": 68.5,
+          "max": 151.1,
+          "frames": 9
+        },
+        "drawCalls": 3,
+        "triangles": 524
+      },
+      "emulatorOwnMs": null,
+      "geometryBuildMs": 329,
+      "morphFloatMbPerHead": 12.6,
+      "emulator": null,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "wallSeconds": 22.5
+    },
+    {
+      "case": "emulator.film",
+      "mode": "emulator",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": [
+        {
+          "eye": "left",
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        },
+        {
+          "eye": "right",
+          "x": 640,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        }
+      ],
+      "pointsPerHead": [
+        30000,
+        30000,
+        30000
+      ],
+      "trianglesPerHead": [
+        58904,
+        58904,
+        58904
+      ],
+      "morphTargetsPerHead": [
+        69,
+        69,
+        69
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        8,
+        12
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 465.4,
+      "drawMs": {
+        "p10": 429.8,
+        "median": 442.8,
+        "p90": 535,
+        "min": 425.7,
+        "max": 654.2,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 434.6,
+        "median": 449.3,
+        "p90": 568.1,
+        "min": 431.7,
+        "max": 660.2,
+        "frames": 60
+      },
+      "drawCalls": 14,
+      "triangles": 530928,
+      "lastPixel": [
+        86,
+        155,
+        74,
+        255
+      ],
+      "growth": [
+        {
+          "activeShapesPerHead": 0,
+          "firstFrameDrawMs": 405.9,
+          "drawMs": {
+            "p10": 392,
+            "median": 405.9,
+            "p90": 461.1,
+            "min": 391.7,
+            "max": 627.5,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 397.8,
+            "median": 408.2,
+            "p90": 467.6,
+            "min": 397.6,
+            "max": 633.4,
+            "frames": 9
+          },
+          "readBack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "activeShapesPerHead": 1,
+          "firstFrameDrawMs": 422.6,
+          "drawMs": {
+            "p10": 406.7,
+            "median": 416,
+            "p90": 445.1,
+            "min": 406.1,
+            "max": 516.5,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 412.7,
+            "median": 423.4,
+            "p90": 450,
+            "min": 411.9,
+            "max": 517.2,
+            "frames": 9
+          },
+          "readBack": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "activeShapesPerHead": 10,
+          "firstFrameDrawMs": 455.1,
+          "drawMs": {
+            "p10": 442.2,
+            "median": 451.7,
+            "p90": 488.2,
+            "min": 440.4,
+            "max": 590.8,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 449.7,
+            "median": 454,
+            "p90": 495.7,
+            "min": 448.7,
+            "max": 597.6,
+            "frames": 9
+          },
+          "readBack": [
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "activeShapesPerHead": 35,
+          "firstFrameDrawMs": 693.3,
+          "drawMs": {
+            "p10": 551.7,
+            "median": 565,
+            "p90": 674.8,
+            "min": 550.6,
+            "max": 693.3,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 558.1,
+            "median": 573.3,
+            "p90": 676.9,
+            "min": 558,
+            "max": 700,
+            "frames": 9
+          },
+          "readBack": [
+            35,
+            35,
+            35
+          ]
+        },
+        {
+          "activeShapesPerHead": 69,
+          "firstFrameDrawMs": 927.1,
+          "drawMs": {
+            "p10": 926.9,
+            "median": 961.8,
+            "p90": 1076,
+            "min": 926,
+            "max": 1149.7,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 932.1,
+            "median": 968.9,
+            "p90": 1081.3,
+            "min": 927.2,
+            "max": 1150.4,
+            "frames": 9
+          },
+          "readBack": [
+            69,
+            69,
+            69
+          ]
+        }
+      ],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 71.4,
+          "median": 74.7,
+          "p90": 77.1,
+          "min": 70.4,
+          "max": 79.1,
+          "frames": 9
+        },
+        "drawCalls": 5,
+        "triangles": 792
+      },
+      "emulatorOwnMs": {
+        "p10": 1,
+        "median": 6.3,
+        "p90": 7.3,
+        "min": 0.7,
+        "max": 136.8,
+        "frames": 60
+      },
+      "geometryBuildMs": 1176,
+      "morphFloatMbPerHead": 47.4,
+      "emulator": {
+        "package": "iwer",
+        "version": "2.9.2",
+        "profile": "Meta Quest 3",
+        "stereoEnabled": true,
+        "ipdM": 0.063,
+        "fovyDegrees": 90,
+        "frameClearEnabled": true,
+        "supportedFrameRates": [
+          72,
+          80,
+          90,
+          120
+        ],
+        "sessionFrameRate": 90,
+        "enabledFeatures": [
+          "local-floor",
+          "hand-tracking",
+          "viewer",
+          "local"
+        ],
+        "presenting": true
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "wallSeconds": 79.7
+    },
+    {
+      "case": "emulator.rough",
+      "mode": "emulator",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": [
+        {
+          "eye": "left",
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        },
+        {
+          "eye": "right",
+          "x": 640,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        }
+      ],
+      "pointsPerHead": [
+        8000,
+        8000,
+        8000
+      ],
+      "trianglesPerHead": [
+        15444,
+        15444,
+        15444
+      ],
+      "morphTargetsPerHead": [
+        69,
+        69,
+        69
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        8,
+        12
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 222.8,
+      "drawMs": {
+        "p10": 176.4,
+        "median": 183.5,
+        "p90": 202,
+        "min": 173.5,
+        "max": 351.1,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 182.5,
+        "median": 189.1,
+        "p90": 203.6,
+        "min": 179.1,
+        "max": 358.3,
+        "frames": 60
+      },
+      "drawCalls": 14,
+      "triangles": 139788,
+      "lastPixel": [
+        86,
+        155,
+        74,
+        255
+      ],
+      "growth": [
+        {
+          "activeShapesPerHead": 0,
+          "firstFrameDrawMs": 203.5,
+          "drawMs": {
+            "p10": 175,
+            "median": 189.3,
+            "p90": 194.5,
+            "min": 172.1,
+            "max": 203.5,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 184.8,
+            "median": 192.9,
+            "p90": 199.2,
+            "min": 182.7,
+            "max": 211.3,
+            "frames": 9
+          },
+          "readBack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "activeShapesPerHead": 1,
+          "firstFrameDrawMs": 167,
+          "drawMs": {
+            "p10": 167.6,
+            "median": 175,
+            "p90": 201.2,
+            "min": 167,
+            "max": 279.6,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 172.9,
+            "median": 177.3,
+            "p90": 205.1,
+            "min": 167.9,
+            "max": 280.5,
+            "frames": 9
+          },
+          "readBack": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "activeShapesPerHead": 10,
+          "firstFrameDrawMs": 185.8,
+          "drawMs": {
+            "p10": 184.4,
+            "median": 188.6,
+            "p90": 211.8,
+            "min": 178.6,
+            "max": 219.2,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 187.6,
+            "median": 196.2,
+            "p90": 218.5,
+            "min": 185,
+            "max": 227.5,
+            "frames": 9
+          },
+          "readBack": [
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "activeShapesPerHead": 35,
+          "firstFrameDrawMs": 224.8,
+          "drawMs": {
+            "p10": 210.8,
+            "median": 214.5,
+            "p90": 249.5,
+            "min": 209.9,
+            "max": 348.3,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 215.5,
+            "median": 219.3,
+            "p90": 251.7,
+            "min": 214.8,
+            "max": 356.2,
+            "frames": 9
+          },
+          "readBack": [
+            35,
+            35,
+            35
+          ]
+        },
+        {
+          "activeShapesPerHead": 69,
+          "firstFrameDrawMs": 293.9,
+          "drawMs": {
+            "p10": 286.4,
+            "median": 303.4,
+            "p90": 347.4,
+            "min": 286.1,
+            "max": 438.4,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 291.6,
+            "median": 306,
+            "p90": 358.2,
+            "min": 287.8,
+            "max": 458,
+            "frames": 9
+          },
+          "readBack": [
+            69,
+            69,
+            69
+          ]
+        }
+      ],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 72.2,
+          "median": 76.5,
+          "p90": 81.8,
+          "min": 69.6,
+          "max": 82.4,
+          "frames": 9
+        },
+        "drawCalls": 5,
+        "triangles": 792
+      },
+      "emulatorOwnMs": {
+        "p10": 0.8,
+        "median": 6.1,
+        "p90": 7.4,
+        "min": 0.7,
+        "max": 13.8,
+        "frames": 60
+      },
+      "geometryBuildMs": 361,
+      "morphFloatMbPerHead": 12.6,
+      "emulator": {
+        "package": "iwer",
+        "version": "2.9.2",
+        "profile": "Meta Quest 3",
+        "stereoEnabled": true,
+        "ipdM": 0.063,
+        "fovyDegrees": 90,
+        "frameClearEnabled": true,
+        "supportedFrameRates": [
+          72,
+          80,
+          90,
+          120
+        ],
+        "sessionFrameRate": 90,
+        "enabledFeatures": [
+          "local-floor",
+          "hand-tracking",
+          "viewer",
+          "local"
+        ],
+        "presenting": true
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "wallSeconds": 31
+    },
+    {
+      "case": "plain.film.noShapes",
+      "mode": "plain",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": null,
+      "pointsPerHead": [
+        30000,
+        30000,
+        30000
+      ],
+      "trianglesPerHead": [
+        58904,
+        58904,
+        58904
+      ],
+      "morphTargetsPerHead": [
+        0,
+        0,
+        0
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        0,
+        0
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 524,
+      "drawMs": {
+        "p10": 116.6,
+        "median": 120.3,
+        "p90": 132,
+        "min": 112.3,
+        "max": 294,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 116.6,
+        "median": 120.3,
+        "p90": 132,
+        "min": 112.3,
+        "max": 294,
+        "frames": 60
+      },
+      "drawCalls": 9,
+      "triangles": 353948,
+      "lastPixel": [
+        106,
+        66,
+        32,
+        255
+      ],
+      "growth": [],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 73,
+          "median": 85.1,
+          "p90": 112.8,
+          "min": 68.4,
+          "max": 177.7,
+          "frames": 9
+        },
+        "drawCalls": 3,
+        "triangles": 524
+      },
+      "emulatorOwnMs": null,
+      "geometryBuildMs": 129,
+      "morphFloatMbPerHead": 0,
+      "emulator": null,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "wallSeconds": 11.6
+    },
+    {
+      "case": "emulator.film.noShapes",
+      "mode": "emulator",
+      "window": {
+        "width": 1280,
+        "height": 720
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "perEye": [
+        {
+          "eye": "left",
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        },
+        {
+          "eye": "right",
+          "x": 640,
+          "y": 0,
+          "width": 640,
+          "height": 720,
+          "fovYDegrees": 90,
+          "fovXDegrees": 83.267
+        }
+      ],
+      "pointsPerHead": [
+        30000,
+        30000,
+        30000
+      ],
+      "trianglesPerHead": [
+        58904,
+        58904,
+        58904
+      ],
+      "morphTargetsPerHead": [
+        0,
+        0,
+        0
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        0,
+        0
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 162.9,
+      "drawMs": {
+        "p10": 147.3,
+        "median": 153.8,
+        "p90": 191.1,
+        "min": 142.9,
+        "max": 286.9,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 153.6,
+        "median": 160.1,
+        "p90": 196.6,
+        "min": 149.8,
+        "max": 301.1,
+        "frames": 60
+      },
+      "drawCalls": 14,
+      "triangles": 530928,
+      "lastPixel": [
+        86,
+        155,
+        74,
+        255
+      ],
+      "growth": [],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 71.5,
+          "median": 76,
+          "p90": 97.8,
+          "min": 69.9,
+          "max": 97.9,
+          "frames": 9
+        },
+        "drawCalls": 5,
+        "triangles": 792
+      },
+      "emulatorOwnMs": {
+        "p10": 0.8,
+        "median": 6.9,
+        "p90": 7.9,
+        "min": 0.6,
+        "max": 41.3,
+        "frames": 60
+      },
+      "geometryBuildMs": 100,
+      "morphFloatMbPerHead": 0,
+      "emulator": {
+        "package": "iwer",
+        "version": "2.9.2",
+        "profile": "Meta Quest 3",
+        "stereoEnabled": true,
+        "ipdM": 0.063,
+        "fovyDegrees": 90,
+        "frameClearEnabled": true,
+        "supportedFrameRates": [
+          72,
+          80,
+          90,
+          120
+        ],
+        "sessionFrameRate": 90,
+        "enabledFeatures": [
+          "local-floor",
+          "hand-tracking",
+          "viewer",
+          "local"
+        ],
+        "presenting": true
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "wallSeconds": 14.9
+    },
+    {
+      "case": "emulator.film.bigWindow",
+      "mode": "emulator",
+      "note": "window size chosen by this script (1680x1760 an eye), not a size the emulator gives",
+      "window": {
+        "width": 3360,
+        "height": 1760
+      },
+      "canvas": {
+        "width": 3360,
+        "height": 1760
+      },
+      "perEye": [
+        {
+          "eye": "left",
+          "x": 0,
+          "y": 0,
+          "width": 1680,
+          "height": 1760,
+          "fovYDegrees": 90,
+          "fovXDegrees": 87.336
+        },
+        {
+          "eye": "right",
+          "x": 1680,
+          "y": 0,
+          "width": 1680,
+          "height": 1760,
+          "fovYDegrees": 90,
+          "fovXDegrees": 87.336
+        }
+      ],
+      "pointsPerHead": [
+        30000,
+        30000,
+        30000
+      ],
+      "trianglesPerHead": [
+        58904,
+        58904,
+        58904
+      ],
+      "morphTargetsPerHead": [
+        69,
+        69,
+        69
+      ],
+      "morphNamesMatchConfig": true,
+      "activeShapesPerHeadSeen": [
+        8,
+        12
+      ],
+      "warmupFrames": 10,
+      "firstFrameDrawMs": 928.8,
+      "drawMs": {
+        "p10": 821.7,
+        "median": 859.4,
+        "p90": 968.4,
+        "min": 802.4,
+        "max": 1055.1,
+        "frames": 60
+      },
+      "stepMs": {
+        "p10": 870.4,
+        "median": 906.4,
+        "p90": 993.5,
+        "min": 849.3,
+        "max": 1102.2,
+        "frames": 60
+      },
+      "drawCalls": 14,
+      "triangles": 530928,
+      "lastPixel": [
+        85,
+        154,
+        73,
+        255
+      ],
+      "growth": [
+        {
+          "activeShapesPerHead": 0,
+          "firstFrameDrawMs": 791.9,
+          "drawMs": {
+            "p10": 799.8,
+            "median": 820.9,
+            "p90": 919.4,
+            "min": 791.9,
+            "max": 1030,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 834.2,
+            "median": 863.4,
+            "p90": 1013.9,
+            "min": 822,
+            "max": 1082.5,
+            "frames": 9
+          },
+          "readBack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "activeShapesPerHead": 1,
+          "firstFrameDrawMs": 848.5,
+          "drawMs": {
+            "p10": 796.2,
+            "median": 823.4,
+            "p90": 954.1,
+            "min": 787.1,
+            "max": 1015.4,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 842,
+            "median": 874.6,
+            "p90": 1000,
+            "min": 833.2,
+            "max": 1061.1,
+            "frames": 9
+          },
+          "readBack": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "activeShapesPerHead": 10,
+          "firstFrameDrawMs": 859,
+          "drawMs": {
+            "p10": 833.5,
+            "median": 870,
+            "p90": 983,
+            "min": 825,
+            "max": 1049.1,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 867.1,
+            "median": 917.4,
+            "p90": 1035.7,
+            "min": 857.9,
+            "max": 1109.3,
+            "frames": 9
+          },
+          "readBack": [
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "activeShapesPerHead": 35,
+          "firstFrameDrawMs": 967,
+          "drawMs": {
+            "p10": 971.1,
+            "median": 977.6,
+            "p90": 1119.4,
+            "min": 967,
+            "max": 1160.6,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 1010.9,
+            "median": 1028.5,
+            "p90": 1157.2,
+            "min": 997.3,
+            "max": 1161.4,
+            "frames": 9
+          },
+          "readBack": [
+            35,
+            35,
+            35
+          ]
+        },
+        {
+          "activeShapesPerHead": 69,
+          "firstFrameDrawMs": 1521.8,
+          "drawMs": {
+            "p10": 1318.9,
+            "median": 1332.9,
+            "p90": 1525.9,
+            "min": 1314.2,
+            "max": 1542.5,
+            "frames": 9
+          },
+          "stepMs": {
+            "p10": 1354.4,
+            "median": 1380.6,
+            "p90": 1527.2,
+            "min": 1333.3,
+            "max": 1543.3,
+            "frames": 9
+          },
+          "readBack": [
+            69,
+            69,
+            69
+          ]
+        }
+      ],
+      "withoutHeads": {
+        "drawMs": {
+          "p10": 432.2,
+          "median": 450,
+          "p90": 483.4,
+          "min": 428.1,
+          "max": 519.1,
+          "frames": 9
+        },
+        "drawCalls": 5,
+        "triangles": 792
+      },
+      "emulatorOwnMs": {
+        "p10": 1.4,
+        "median": 47.4,
+        "p90": 53.9,
+        "min": 0.7,
+        "max": 62.3,
+        "frames": 60
+      },
+      "geometryBuildMs": 1273,
+      "morphFloatMbPerHead": 47.4,
+      "emulator": {
+        "package": "iwer",
+        "version": "2.9.2",
+        "profile": "Meta Quest 3",
+        "stereoEnabled": true,
+        "ipdM": 0.063,
+        "fovyDegrees": 90,
+        "frameClearEnabled": true,
+        "supportedFrameRates": [
+          72,
+          80,
+          90,
+          120
+        ],
+        "sessionFrameRate": 90,
+        "enabledFeatures": [
+          "local-floor",
+          "hand-tracking",
+          "viewer",
+          "local"
+        ],
+        "presenting": true
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "wallSeconds": 139.3
+    }
+  ],
+  "inputProof": {
+    "steps": [
+      {
+        "what": "set head to (0.1, 1.5, 0.4), turned 20 degrees about up",
+        "xrFrame": 146,
+        "read": {
+          "viewer": {
+            "position": [
+              0.1,
+              1.5,
+              0.4
+            ],
+            "orientation": [
+              0,
+              0.17365,
+              0,
+              0.98481
+            ]
+          },
+          "eyes": [
+            {
+              "eye": "left",
+              "position": [
+                0.0704,
+                1.5,
+                0.41077
+              ]
+            },
+            {
+              "eye": "right",
+              "position": [
+                0.1296,
+                1.5,
+                0.38923
+              ]
+            }
+          ]
+        },
+        "events": []
+      },
+      {
+        "what": "switch to tracked hands; right hand set to (0.2, 1.1, -0.3), left to (-0.2, 1.1, -0.3)",
+        "xrFrame": 147,
+        "read": {
+          "sources": [
+            {
+              "handedness": "left",
+              "hand": true,
+              "joints": 25,
+              "profiles": [
+                "oculus-hand",
+                "generic-hand",
+                "generic-hand-select",
+                "generic-trigger"
+              ],
+              "targetRayMode": "tracked-pointer"
+            },
+            {
+              "handedness": "right",
+              "hand": true,
+              "joints": 25,
+              "profiles": [
+                "oculus-hand",
+                "generic-hand",
+                "generic-hand-select",
+                "generic-trigger"
+              ],
+              "targetRayMode": "tracked-pointer"
+            }
+          ],
+          "right": {
+            "handedness": "right",
+            "targetRayMode": "tracked-pointer",
+            "profiles": [
+              "oculus-hand",
+              "generic-hand",
+              "generic-hand-select",
+              "generic-trigger"
+            ],
+            "hand": true,
+            "joints": 25,
+            "grip": {
+              "position": [
+                0.22879,
+                1.10171,
+                -0.25463
+              ],
+              "orientation": [
+                0.65554,
+                0.43437,
+                0.55821,
+                0.26458
+              ]
+            },
+            "targetRay": {
+              "position": [
+                0.2,
+                1.1,
+                -0.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "wrist": {
+              "position": [
+                0.24914,
+                1.10215,
+                -0.18298
+              ],
+              "radius": 0.02146
+            },
+            "thumbTip": {
+              "position": [
+                0.138,
+                1.10407,
+                -0.26678
+              ],
+              "radius": 0.00877
+            },
+            "indexTip": {
+              "position": [
+                0.16638,
+                1.16421,
+                -0.33346
+              ],
+              "radius": 0.00664
+            },
+            "thumbToIndexM": 0.09417,
+            "buttons": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "left": {
+            "handedness": "left",
+            "targetRayMode": "tracked-pointer",
+            "profiles": [
+              "oculus-hand",
+              "generic-hand",
+              "generic-hand-select",
+              "generic-trigger"
+            ],
+            "hand": true,
+            "joints": 25,
+            "grip": {
+              "position": [
+                -0.22879,
+                1.10171,
+                -0.25463
+              ],
+              "orientation": [
+                0.65554,
+                -0.43437,
+                -0.55821,
+                0.26458
+              ]
+            },
+            "targetRay": {
+              "position": [
+                -0.2,
+                1.1,
+                -0.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "wrist": {
+              "position": [
+                -0.24914,
+                1.10215,
+                -0.18298
+              ],
+              "radius": 0.02146
+            },
+            "thumbTip": {
+              "position": [
+                -0.138,
+                1.10407,
+                -0.26678
+              ],
+              "radius": 0.00877
+            },
+            "indexTip": {
+              "position": [
+                -0.16638,
+                1.16421,
+                -0.33346
+              ],
+              "radius": 0.00664
+            },
+            "thumbToIndexM": 0.09417,
+            "buttons": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "events": []
+      },
+      {
+        "what": "right hand pinch set to 1",
+        "xrFrame": 148,
+        "read": {
+          "thumbToIndexM": 0.00208,
+          "buttons": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targetRay": {
+            "position": [
+              0.2,
+              1.1,
+              -0.3
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "events": [
+          {
+            "type": "selectstart",
+            "handedness": "right",
+            "hand": true,
+            "xrFrame": 148
+          }
+        ]
+      },
+      {
+        "what": "right hand pinch held one more frame",
+        "xrFrame": 149,
+        "read": {
+          "thumbToIndexM": 0.00208,
+          "buttons": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": []
+      },
+      {
+        "what": "right hand pinch set to 0",
+        "xrFrame": 150,
+        "read": {
+          "thumbToIndexM": 0.09417,
+          "buttons": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "select",
+            "handedness": "right",
+            "hand": true,
+            "xrFrame": 150
+          },
+          {
+            "type": "selectend",
+            "handedness": "right",
+            "hand": true,
+            "xrFrame": 150
+          }
+        ]
+      },
+      {
+        "what": "right hand moved to (0.05, 0.95, -0.45)",
+        "xrFrame": 151,
+        "read": {
+          "targetRay": {
+            "position": [
+              0.05,
+              0.95,
+              -0.45
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "wrist": {
+            "position": [
+              0.09914,
+              0.95215,
+              -0.33298
+            ],
+            "radius": 0.02146
+          },
+          "grip": {
+            "position": [
+              0.07879,
+              0.95171,
+              -0.40463
+            ],
+            "orientation": [
+              0.65554,
+              0.43437,
+              0.55821,
+              0.26458
+            ]
+          }
+        },
+        "events": []
+      },
+      {
+        "what": "left hand pinch set to 1",
+        "xrFrame": 152,
+        "read": {
+          "thumbToIndexM": 0.00208,
+          "buttons": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "selectstart",
+            "handedness": "left",
+            "hand": true,
+            "xrFrame": 152
+          }
+        ]
+      },
+      {
+        "what": "left hand pinch set to 0",
+        "xrFrame": 153,
+        "read": {
+          "thumbToIndexM": 0.09417
+        },
+        "events": [
+          {
+            "type": "select",
+            "handedness": "left",
+            "hand": true,
+            "xrFrame": 153
+          },
+          {
+            "type": "selectend",
+            "handedness": "left",
+            "hand": true,
+            "xrFrame": 153
+          }
+        ]
+      },
+      {
+        "what": "switch to controllers; right set to (0.25, 1.0, -0.35), left to (-0.25, 1.0, -0.35)",
+        "xrFrame": 154,
+        "read": {
+          "sources": [
+            {
+              "handedness": "left",
+              "hand": false,
+              "profiles": [
+                "meta-quest-touch-plus",
+                "oculus-touch-v3",
+                "oculus-touch",
+                "generic-trigger-squeeze-thumbstick"
+              ],
+              "targetRayMode": "tracked-pointer"
+            },
+            {
+              "handedness": "right",
+              "hand": false,
+              "profiles": [
+                "meta-quest-touch-plus",
+                "oculus-touch-v3",
+                "oculus-touch",
+                "generic-trigger-squeeze-thumbstick"
+              ],
+              "targetRayMode": "tracked-pointer"
+            }
+          ],
+          "right": {
+            "handedness": "right",
+            "targetRayMode": "tracked-pointer",
+            "profiles": [
+              "meta-quest-touch-plus",
+              "oculus-touch-v3",
+              "oculus-touch",
+              "generic-trigger-squeeze-thumbstick"
+            ],
+            "hand": false,
+            "joints": 0,
+            "grip": {
+              "position": [
+                0.25398,
+                0.98414,
+                -0.30036
+              ],
+              "orientation": [
+                0.38197,
+                -0.0564,
+                0.02336,
+                0.92216
+              ]
+            },
+            "targetRay": {
+              "position": [
+                0.25,
+                1,
+                -0.35
+              ],
+              "orientation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "wrist": null,
+            "thumbTip": null,
+            "indexTip": null,
+            "thumbToIndexM": null,
+            "buttons": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "left": {
+            "handedness": "left",
+            "targetRayMode": "tracked-pointer",
+            "profiles": [
+              "meta-quest-touch-plus",
+              "oculus-touch-v3",
+              "oculus-touch",
+              "generic-trigger-squeeze-thumbstick"
+            ],
+            "hand": false,
+            "joints": 0,
+            "grip": {
+              "position": [
+                -0.25398,
+                0.98414,
+                -0.30036
+              ],
+              "orientation": [
+                0.38197,
+                0.0564,
+                -0.02336,
+                0.92216
+              ]
+            },
+            "targetRay": {
+              "position": [
+                -0.25,
+                1,
+                -0.35
+              ],
+              "orientation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "wrist": null,
+            "thumbTip": null,
+            "indexTip": null,
+            "thumbToIndexM": null,
+            "buttons": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "events": []
+      },
+      {
+        "what": "right trigger set to 1",
+        "xrFrame": 155,
+        "read": {
+          "buttons": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "selectstart",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 155
+          }
+        ]
+      },
+      {
+        "what": "right trigger set to 0",
+        "xrFrame": 156,
+        "read": {
+          "buttons": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "select",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 156
+          },
+          {
+            "type": "selectend",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 156
+          }
+        ]
+      },
+      {
+        "what": "right squeeze set to 1",
+        "xrFrame": 157,
+        "read": {
+          "buttons": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "squeezestart",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 157
+          }
+        ]
+      },
+      {
+        "what": "right squeeze set to 0",
+        "xrFrame": 158,
+        "read": {
+          "buttons": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "squeeze",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 158
+          },
+          {
+            "type": "squeezeend",
+            "handedness": "right",
+            "hand": false,
+            "xrFrame": 158
+          }
+        ]
+      },
+      {
+        "what": "left trigger and squeeze set to 1 in the same frame",
+        "xrFrame": 159,
+        "read": {
+          "buttons": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "selectstart",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 159
+          },
+          {
+            "type": "squeezestart",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 159
+          }
+        ]
+      },
+      {
+        "what": "left trigger and squeeze set to 0",
+        "xrFrame": 160,
+        "read": {
+          "buttons": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "events": [
+          {
+            "type": "select",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 160
+          },
+          {
+            "type": "selectend",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 160
+          },
+          {
+            "type": "squeeze",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 160
+          },
+          {
+            "type": "squeezeend",
+            "handedness": "left",
+            "hand": false,
+            "xrFrame": 160
+          }
+        ]
+      }
+    ],
+    "allEvents": [
+      {
+        "type": "selectstart",
+        "handedness": "right",
+        "hand": true,
+        "xrFrame": 148
+      },
+      {
+        "type": "select",
+        "handedness": "right",
+        "hand": true,
+        "xrFrame": 150
+      },
+      {
+        "type": "selectend",
+        "handedness": "right",
+        "hand": true,
+        "xrFrame": 150
+      },
+      {
+        "type": "selectstart",
+        "handedness": "left",
+        "hand": true,
+        "xrFrame": 152
+      },
+      {
+        "type": "select",
+        "handedness": "left",
+        "hand": true,
+        "xrFrame": 153
+      },
+      {
+        "type": "selectend",
+        "handedness": "left",
+        "hand": true,
+        "xrFrame": 153
+      },
+      {
+        "type": "selectstart",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 155
+      },
+      {
+        "type": "select",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 156
+      },
+      {
+        "type": "selectend",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 156
+      },
+      {
+        "type": "squeezestart",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 157
+      },
+      {
+        "type": "squeeze",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 158
+      },
+      {
+        "type": "squeezeend",
+        "handedness": "right",
+        "hand": false,
+        "xrFrame": 158
+      },
+      {
+        "type": "selectstart",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 159
+      },
+      {
+        "type": "squeezestart",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 159
+      },
+      {
+        "type": "select",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 160
+      },
+      {
+        "type": "selectend",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 160
+      },
+      {
+        "type": "squeeze",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 160
+      },
+      {
+        "type": "squeezeend",
+        "handedness": "left",
+        "hand": false,
+        "xrFrame": 160
+      }
+    ]
+  }
+}
