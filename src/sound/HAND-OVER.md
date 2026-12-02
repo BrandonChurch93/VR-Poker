@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's eighth owner, sound_engine_eight)
 
-Written Dec 2, 2026, 4:55 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 4:53 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 I started at 3:33 PM MT from 10e746ab (the seventh owner's last commit on the branch). Nobody in the
 build can hear: nothing here says how anything sounds. Every number is marked MEASURED (I ran it and
 read it), STATED (someone else said it, or it follows from reading code and was not run) or UNKNOWN.
@@ -32,7 +32,7 @@ passed, 0 failed, 66 s (run on cb4ce944's tree before its commit; after it the f
 again: 61 passed); `npm run -s sound:played -- --check`, `sound:ranked -- --check` and
 `sound:dealmark -- --check` exit 0; `git status --short references/approved` printed nothing.
 
-MEASURED before the push of this file (7a3b22ef, 4:58 PM MT): `npx tsc --noEmit` exit 0;
+MEASURED before the push of this file (7a3b22ef, 4:54 PM MT): `npx tsc --noEmit` exit 0;
 `npx vitest run tests/livesound` 24 files, 304 tests passed, 0 failed, 42 s; the three `--check`
 exit 0; `references/approved` untouched; `origin/main` still 7c7f3f10.
 
