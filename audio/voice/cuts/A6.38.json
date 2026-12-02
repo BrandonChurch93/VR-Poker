@@ -2,111 +2,113 @@
  "id": "A6.38",
  "speaker": "Vince",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.38",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.38.take1",
  "model": "eleven_v4",
  "voice_id": "C9irrDLknTy8Zt3d9QPK",
  "text_sent": "[flat, a little curious] I'll pay to look.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 6.401,
-  "end": 7.441
+  "file": "audio/voice/source/A6.38.take1.wav",
+  "start": 0.07,
+  "end": 1.52
  },
- "seconds": 1.04,
+ "seconds": 1.45,
  "words": {
-  "start": 0,
-  "end": 0.969
+  "start": 0.16,
+  "end": 1.45
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.006,
-   "end": 0
-  },
-  {
-   "c": "I",
-   "start": 0,
-   "end": 0.08
-  },
-  {
-   "c": "'",
-   "start": 0.08,
-   "end": 0.107
-  },
-  {
-   "c": "l",
-   "start": 0.107,
-   "end": 0.133
-  },
-  {
-   "c": "l",
-   "start": 0.133,
+   "start": 0.15,
    "end": 0.16
   },
   {
-   "c": " ",
+   "c": "I",
    "start": 0.16,
-   "end": 0.24
+   "end": 0.17
   },
   {
-   "c": "p",
-   "start": 0.24,
-   "end": 0.293
-  },
-  {
-   "c": "a",
-   "start": 0.293,
-   "end": 0.347
-  },
-  {
-   "c": "y",
-   "start": 0.347,
-   "end": 0.4
-  },
-  {
-   "c": " ",
-   "start": 0.4,
-   "end": 0.48
-  },
-  {
-   "c": "t",
-   "start": 0.48,
-   "end": 0.52
-  },
-  {
-   "c": "o",
-   "start": 0.52,
-   "end": 0.56
-  },
-  {
-   "c": " ",
-   "start": 0.56,
-   "end": 0.64
+   "c": "'",
+   "start": 0.17,
+   "end": 0.223
   },
   {
    "c": "l",
-   "start": 0.64,
-   "end": 0.72
+   "start": 0.223,
+   "end": 0.277
+  },
+  {
+   "c": "l",
+   "start": 0.277,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "p",
+   "start": 0.41,
+   "end": 0.437
+  },
+  {
+   "c": "a",
+   "start": 0.437,
+   "end": 0.463
+  },
+  {
+   "c": "y",
+   "start": 0.463,
+   "end": 0.49
+  },
+  {
+   "c": " ",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "t",
+   "start": 0.57,
+   "end": 0.61
   },
   {
    "c": "o",
-   "start": 0.72,
-   "end": 0.8
+   "start": 0.61,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "c": "l",
+   "start": 0.73,
+   "end": 0.81
   },
   {
    "c": "o",
-   "start": 0.8,
-   "end": 0.88
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "c": "o",
+   "start": 0.89,
+   "end": 0.97
   },
   {
    "c": "k",
-   "start": 0.88,
-   "end": 0.96
+   "start": 0.97,
+   "end": 1.05
   },
   {
    "c": ".",
-   "start": 0.96,
-   "end": 0.969
+   "start": 1.05,
+   "end": 1.45
   }
  ],
  "matched": "letter for letter",
