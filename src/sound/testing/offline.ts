@@ -11,7 +11,8 @@ import type { SoundEvent, World } from "../../core/world";
 import type { AudioLike, BufferLike } from "../audio-types";
 import type { Loader } from "../loader";
 import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest";
-import { createPlayer } from "../player";
+import { createPlayer, guardOut } from "../player";
+import { fallSeconds } from "./room-measures";
 import { TUNING } from "../tuning";
 
 const RATE = 48000;
@@ -35,6 +36,8 @@ const asAudio = (ctx: OfflineAudioContext): AudioLike =>
     createBiquadFilter: () => ctx.createBiquadFilter(),
     createConvolver: () => ctx.createConvolver(),
     createWaveShaper: () => ctx.createWaveShaper(),
+    createAnalyser: () => ctx.createAnalyser(),
+    createChannelSplitter: (outputs: number) => ctx.createChannelSplitter(outputs),
     createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
   }) as unknown as AudioLike;
 
@@ -66,7 +69,7 @@ export interface Shape {
 export interface RowJob {
   row: Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind">;
   /** What the list says of the piece. */
-  listed: { lufs?: number; peakDb?: number };
+  listed: { lufs?: number; peakDb?: number; lufsAfterBand?: number };
   shape: Shape;
   /** How long to render. */
   seconds: number;
@@ -107,7 +110,7 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
   await player.resume();
   // The master is open from the first sample: the fade of the press is not what is measured.
   player.master.gain.cancelScheduledValues(0);
-  player.master.gain.setValueAtTime(1, 0);
+  player.master.gain.setValueAtTime(player.masterLevel, 0);
   if (!job.room) {
     player.room.back.gain.cancelScheduledValues(0);
     player.room.back.gain.setValueAtTime(0, 0);
@@ -133,13 +136,48 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
   return { rmsDb, energy, peakDb: dbOf(top), started: player.stats().started, channelsOfFile: file.numberOfChannels, ...(keep ? { samples } : {}) };
 };
 
-/** The room's tail against the dry sound, for one row: two renders, with the room and without; the tail is their difference. */
-export const roomOfRow = async (job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number }> => {
+export interface RoomOfRow {
+  /** The tail's energy, both sides together, over the energy of the click's own samples before it is placed. M36's point e. */
+  tailOverClickDb: number;
+  /** The tail's energy over the energy of the dry sound as it leaves the player, both sides together: after the place and the fall with distance. */
+  tailOverDryDb: number;
+  clickEnergy: number;
+  dryEnergy: number;
+  tailEnergy: number;
+  dryPeakDb: number;
+  fallSeconds: number;
+  /** The tail's left side over its right, and the dry sound's. */
+  leftOverRightDb: number;
+  dryLeftOverRightDb: number;
+}
+
+// THE TAIL IS MEASURED AGAINST THE CLICK'S OWN SAMPLES BEFORE IT IS PLACED (the lead's word, 2 December
+// 2026): the sum of the squares of the file's samples, times the row's own gain. That is the click
+// measure of M36's point e, the one the pure function sets its gain by. It is not the dry sound as
+// it leaves the player: a sound with no place leaves at 1 on EACH side (3.01 dB more energy than its
+// own samples), and a placed sound leaves through the head's shape and its fall with distance.
+// `tailOverDryDb` is against the dry sound as it leaves, and is given beside it.
+/** The room's tail for one row: two renders, with the room and without; the tail is their difference. */
+export const roomOfRow = async (job: RowJob): Promise<RoomOfRow> => {
   const whole = await renderRow({ ...job, room: true }, true);
   const dry = await renderRow({ ...job, room: false }, true);
-  let tail = 0;
-  for (let ch = 0; ch < 2; ch++) for (let i = 0; i < dry.samples![ch].length; i++) tail += Math.pow(whole.samples![ch][i] - dry.samples![ch][i], 2);
-  return { tailOverDryDb: 10 * Math.log10(tail / dry.energy), dryEnergy: dry.energy, tailEnergy: tail, dryPeakDb: dry.peakDb };
+  const side = [0, 0];
+  const left = new Float32Array(dry.samples![0].length);
+  for (let ch = 0; ch < 2; ch++)
+    for (let i = 0; i < dry.samples![ch].length; i++) {
+      const v = whole.samples![ch][i] - dry.samples![ch][i];
+      side[ch] += v * v;
+      if (ch === 0) left[i] = v;
+    }
+  const tail = side[0] + side[1];
+  const drySide = [0, 1].map((ch) => dry.samples![ch].reduce((e, v) => e + v * v, 0));
+  // The click's own samples, as `renderRow` writes them into the file: the room is fed the mean of the file's channels.
+  const a = Math.pow(10, job.shape.db / 20) * (job.shape.channels.reduce((sum, share) => sum + share, 0) / job.shape.channels.length);
+  const n = job.shape.what === "tone" ? Math.round(job.seconds * RATE) : Math.min(Math.round(job.shape.seconds * RATE), Math.round(job.seconds * RATE));
+  let click = 0;
+  for (let i = 0; i < n; i++) click += Math.pow(a * (job.row.gain ?? 1) * Math.sin((2 * Math.PI * job.shape.hz * i) / RATE), 2);
+  // The tail's length: the time it takes to fall 60 dB (fallSeconds of room-measures.ts), read off the left side.
+  return { tailOverClickDb: 10 * Math.log10(tail / click), tailOverDryDb: 10 * Math.log10(tail / dry.energy), clickEnergy: click, dryEnergy: dry.energy, tailEnergy: tail, dryPeakDb: dry.peakDb, fallSeconds: fallSeconds(left, RATE), leftOverRightDb: 10 * Math.log10(side[0] / side[1]), dryLeftOverRightDb: 10 * Math.log10(drySide[0] / drySide[1]) };
 };
 
 // ---- a take through the player ----
@@ -248,7 +286,7 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   const player = createPlayer({ audio: asAudio(ctx), loader: held(pieces, buffers), config, clock, guard: options.guard !== false });
   await player.resume();
   player.master.gain.cancelScheduledValues(0);
-  player.master.gain.setValueAtTime(1, 0);
+  player.master.gain.setValueAtTime(player.masterLevel, 0);
   if (options.room === false) {
     player.room.back.gain.cancelScheduledValues(0);
     player.room.back.gain.setValueAtTime(0, 0);
@@ -292,5 +330,206 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   return { preset: take.preset, seed: take.seed, ticks: take.ticks, seconds, frames: out.length, rows: take.sound.length, files: buffers.size, notOnList: [...notOnList].sort(), notFetched, stats: player.stats(), samplePeakDb, peakTick, soundingAtPeak: soundingAt[peakTick] ?? [], overFullScale: over };
 };
 
+// ---- the guard's table over the last render (decision B83) ----
+export interface GuardHold {
+  /** The first frame over the threshold, and the last. */
+  firstFrame: number;
+  lastFrame: number;
+  /** How many frames in it have a sample over the threshold on either side: the samples the guard changes. */
+  changed: number;
+  /** The highest sample in it, in dB of full scale, and what the guard does to that sample, in dB. */
+  topDb: number;
+  deepestDb: number;
+}
+export interface GuardTable {
+  thresholdDb: number;
+  frames: number;
+  /** Frames with a sample over the threshold on either side, over the whole render. */
+  changed: number;
+  deepestDb: number;
+  /** Every hold when there are no more than `most`; else the `most` deepest. `holdCount` is all of them. */
+  holds: GuardHold[];
+  holdCount: number;
+}
+/**
+ * Reads the last render (made with the guard OFF) as the guard would meet it: every frame whose
+ * sample on either side is over mix.truePeakMaxDb is a sample the guard changes. Holds are joined
+ * as the player's own count joins them (TUNING.guardHoldJoinSeconds). It does not see the guard's
+ * finer steps between two samples.
+ */
+export const guardTable = (most = 200): GuardTable => {
+  const threshold = Math.pow(10, config.mix.truePeakMaxDb / 20);
+  const ceiling = Math.pow(10, TUNING.guardCeilingDb / 20);
+  const join = Math.round(TUNING.guardHoldJoinSeconds * RATE);
+  const [l, r] = last;
+  const holds: GuardHold[] = [];
+  let now: { firstFrame: number; lastFrame: number; changed: number; top: number } | null = null;
+  let changed = 0;
+  const close = () => {
+    if (!now) return;
+    holds.push({ firstFrame: now.firstFrame, lastFrame: now.lastFrame, changed: now.changed, topDb: dbOf(now.top), deepestDb: dbOf(guardOut(now.top, threshold, ceiling) / now.top) });
+    now = null;
+  };
+  const n = l ? l.length : 0;
+  for (let i = 0; i < n; i++) {
+    const v = Math.max(Math.abs(l[i]), Math.abs(r[i]));
+    if (!(v > threshold)) continue;
+    changed++;
+    if (now && i - now.lastFrame >= join) close();
+    if (!now) now = { firstFrame: i, lastFrame: i, changed: 0, top: 0 };
+    now.lastFrame = i;
+    now.changed++;
+    if (v > now.top) now.top = v;
+  }
+  close();
+  const deepestDb = holds.reduce((d, h) => Math.min(d, h.deepestDb), 0);
+  const kept = holds.length > most ? [...holds].sort((a, b) => a.deepestDb - b.deepestDb).slice(0, most).sort((a, b) => a.firstFrame - b.firstFrame) : holds;
+  return { thresholdDb: config.mix.truePeakMaxDb, frames: n, changed, deepestDb, holds: kept, holdCount: holds.length };
+};
+
+// ---- the browser's table of head shapes, loaded before any placed render ----
+// A FINDING (2 December 2026, MEASURED in the build's headless browser, 4 cores): the browser loads
+// its table of head shapes (HRTF) on a thread of its own the first time a panner asks for it. An
+// offline render that starts WHILE the table is still loading sometimes never ends, and after that
+// no placed render in that browser ends either: with 6 busy loops beside it, 2 of 12 first renders
+// gave no answer in 25 to 40 s; with the table loaded first, 0 of 19. With no load beside it the
+// table takes 0.3 s. A render with the panner's other law ("equalpower") never waited.
+// So: make one panner, keep it (the table stays loaded while a panner lives), wait, and only then
+// render once to see that a placed render ends. The caller starts a fresh browser if it does not.
+// This is the offline render's trouble only. A page that plays live never waits; MEASURED below
+// (liveFirstPlaced), a placed sound in a live context of this browser loses nothing at its start.
+const kept: unknown[] = [];
+/** Loads the table of head shapes and proves one placed render. Answers how long the proof took, in ms. */
+export const loadPlaces = async (waitMs: number): Promise<number> => {
+  const hold = new OfflineAudioContext(2, 128, RATE);
+  const first = hold.createPanner();
+  first.panningModel = "HRTF";
+  kept.push(hold, first);
+  await new Promise((done) => setTimeout(done, waitMs));
+  const from = performance.now();
+  const ctx = new OfflineAudioContext(2, 2400, RATE);
+  const source = ctx.createBufferSource();
+  const one = ctx.createBuffer(1, 240, RATE);
+  one.getChannelData(0).fill(0.25);
+  source.buffer = one;
+  const panner = ctx.createPanner();
+  panner.panningModel = "HRTF";
+  panner.positionX.value = 1;
+  panner.positionZ.value = -1;
+  source.connect(panner);
+  panner.connect(ctx.destination);
+  source.start();
+  await ctx.startRendering();
+  return performance.now() - from;
+};
+
+// ---- a live context: how long a placed sound gives nothing after the press ----
+export interface LivePlaced {
+  /** From the press until the context says it runs, in ms of the page's clock. */
+  runningMs: number;
+  /** From the press until the page saw signal after the place, in ms of the page's clock; null: never in the wait. */
+  afterPlaceMs: number | null;
+  /** The first sample of the tone before its place, in frames of the context from its start; null: never. */
+  beforePlaceFrame: number | null;
+  /** The same after its place. */
+  afterPlaceFrame: number | null;
+  /** The second less the first, in ms of the context's own time: how long the place gave nothing while the tone ran. */
+  silentMs: number | null;
+  /** true: the player made its panner at load (as built). false: it was told not to, for this measure. */
+  tableAtLoad: boolean;
+  /** How long the page waited between making the player and the press, in ms. */
+  loadToPressMs: number;
+  rate: number;
+}
+// Counts frames on the sound's own thread, so a busy page cannot blur the answer.
+const FIRST_SAMPLE = `registerProcessor("first-sample", class extends AudioWorkletProcessor {
+  constructor() { super(); this.n = 0; this.first = [-1, -1]; }
+  process(inputs) {
+    for (let k = 0; k < 2; k++) {
+      if (this.first[k] >= 0) continue;
+      const ch = inputs[k][0];
+      if (!ch) continue;
+      for (let i = 0; i < ch.length; i++) if (ch[i] !== 0) { this.first[k] = this.n + i; this.port.postMessage({ k, frame: this.first[k] }); break; }
+    }
+    this.n += 128;
+    return true;
+  }
+});`;
+/**
+ * The real player on a LIVE context of the page, made as the page makes it (src/sound/index.ts): the
+ * context waits, the press starts it, and on the same tick a voice plays at Sal's mouth. One counter
+ * on the sound's own thread reads the first sample of the tone before the place and after it. The
+ * counter's own output is shut: it changes nothing the output gets.
+ * `tableAtLoad` false: the player is told not to make its panner at load, to set the two side by
+ * side. `loadToPressMs`: how long the page waits between making the player and the press.
+ */
+export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadToPressMs = 0): Promise<LivePlaced> => {
+  const ctx = new AudioContext({ sampleRate: RATE, latencyHint: "interactive" });
+  await ctx.suspend(); // a browser gives no running context before a press; the build's own browser would
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([FIRST_SAMPLE], { type: "text/javascript" })));
+  const counter = new AudioWorkletNode(ctx, "first-sample", { numberOfInputs: 2, numberOfOutputs: 1 });
+  const shut = ctx.createGain();
+  shut.gain.value = 0;
+  counter.connect(shut);
+  shut.connect(ctx.destination);
+  const first: (number | null)[] = [null, null];
+  let seenAt: number | null = null;
+  let pressed = 0;
+  counter.port.onmessage = (e: MessageEvent<{ k: number; frame: number }>) => {
+    first[e.data.k] = e.data.frame;
+    if (e.data.k === 1) seenAt = performance.now() - pressed;
+  };
+  const audio = {
+    get currentTime() {
+      return ctx.currentTime;
+    },
+    get state() {
+      return ctx.state;
+    },
+    sampleRate: ctx.sampleRate,
+    destination: ctx.destination,
+    listener: ctx.listener,
+    resume: () => ctx.resume(),
+    suspend: () => ctx.suspend(),
+    createGain: () => ctx.createGain(),
+    createBufferSource: () => {
+      const s = ctx.createBufferSource();
+      s.connect(counter, 0, 0);
+      return s;
+    },
+    createPanner: () => {
+      const p = ctx.createPanner();
+      p.connect(counter, 0, 1);
+      return p;
+    },
+    createBiquadFilter: () => ctx.createBiquadFilter(),
+    createConvolver: () => ctx.createConvolver(),
+    createWaveShaper: () => ctx.createWaveShaper(),
+    createAnalyser: () => ctx.createAnalyser(),
+    createChannelSplitter: (outputs: number) => ctx.createChannelSplitter(outputs),
+    createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
+  } as unknown as AudioLike;
+  const seconds = waitMs / 1000 + 1;
+  const file = ctx.createBuffer(1, Math.round(seconds * RATE), RATE);
+  const data = file.getChannelData(0);
+  // A cosine: the very first sample is not zero.
+  for (let i = 0; i < data.length; i++) data[i] = 0.25 * Math.cos((2 * Math.PI * 1000 * i) / RATE);
+  const piece: Piece = { file: "made-up", seconds, loop: null, lufs: config.mix.voiceLufs, peakDb: -12 };
+  const loader = held(new Map([["made.tone", [piece]]]), new Map([["made.tone#0", file as unknown as BufferLike]]));
+  const player = createPlayer({ audio, loader, config, clock, tableAtLoad });
+  if (loadToPressMs > 0) await new Promise((done) => setTimeout(done, loadToPressMs));
+  kept.push(ctx, player, counter);
+  // The press.
+  pressed = performance.now();
+  let runningMs = -1;
+  void player.resume().then(() => (runningMs = performance.now() - pressed));
+  player.sync(bare(1, [row({ id: "made.tone", kind: "line", at: [0, 0.926, -0.9], source: "Sal.mouth" })]));
+  while (performance.now() - pressed < waitMs && first[1] === null) await new Promise((done) => setTimeout(done, 5));
+  await new Promise((done) => setTimeout(done, 50));
+  player.standUp();
+  const silentMs = first[0] !== null && first[1] !== null ? ((first[1] - first[0]) / ctx.sampleRate) * 1000 : null;
+  return { runningMs, afterPlaceMs: seenAt, beforePlaceFrame: first[0], afterPlaceFrame: first[1], silentMs, tableAtLoad, loadToPressMs, rate: ctx.sampleRate };
+};
+
 // `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, chunk, mix: config.mix, tuning: TUNING } });
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });

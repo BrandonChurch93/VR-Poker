@@ -10,7 +10,8 @@ export interface ParamLike {
   cancelAndHoldAtTime?(time: number): unknown;
 }
 export interface NodeLike {
-  connect(to: NodeLike | ParamLike): unknown;
+  /** `output`: which output of this node, for a node with more than one (a channel splitter). */
+  connect(to: NodeLike | ParamLike, output?: number): unknown;
   disconnect(): void;
 }
 export interface BufferLike {
@@ -54,6 +55,14 @@ export interface FilterLike extends NodeLike {
 export interface ConvolverLike extends NodeLike {
   buffer: BufferLike | null;
   normalize: boolean;
+  channelCount: number;
+  channelCountMode: string;
+  channelInterpretation: string;
+}
+/** Reads the last `fftSize` samples that ran through it. It changes nothing. */
+export interface AnalyserLike extends NodeLike {
+  fftSize: number;
+  getFloatTimeDomainData(into: Float32Array): void;
 }
 export interface ShaperLike extends NodeLike {
   curve: Float32Array | null;
@@ -88,4 +97,7 @@ export interface AudioLike {
   createBiquadFilter(): FilterLike;
   createConvolver(): ConvolverLike;
   createWaveShaper(): ShaperLike;
+  /** Only for the guard's count (M37). A context without them plays the same; the count is then not kept. */
+  createAnalyser?(): AnalyserLike;
+  createChannelSplitter?(outputs: number): NodeLike;
 }

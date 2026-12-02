@@ -1,12 +1,12 @@
 {
  "note": "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs. kit/addenda/009, section 6: a blind description fails no take; nothing is marked.",
  "counts": {
-  "takesDescribed": 219,
+  "takesDescribed": 220,
   "notFailedAtTheFirstAsk": 52,
   "notFailedOneFailOfThree": 4,
-  "failedTwoOfThreeHeld": 161,
+  "failedTwoOfThreeHeld": 162,
   "failedNamesAMustNot_a": 16,
-  "failedOnlyMissesSoundsLike_b": 145,
+  "failedOnlyMissesSoundsLike_b": 146,
   "failedTwoOfThreeMarked": 2,
   "notRun": 0,
   "notDecided": 0,
@@ -5332,6 +5332,36 @@
    "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 4:02 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.drop.take1.remake.wav",
+   "row": "money.drop",
+   "piece": "1",
+   "sounds_like": "a banded stack of bills landing on other bills: a dull papery pat",
+   "must_not": "coins, chips clattering",
+   "asks": [
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 6:24 to 6:26 AM MT, on a nameless copy of the stretch 0.09 to 1.28 s of the file, the stretch that ships as money.drop.4"
+    },
+    {
+     "heard": "Typing on a computer keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 6:24 to 6:26 AM MT, on the same copy"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 6:24 to 6:26 AM MT, on the same copy"
+    }
+   ],
+   "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 7:06 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
   }
  ]

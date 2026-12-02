@@ -78,7 +78,7 @@ export interface SiteOptions {
   /** What the made-up list says of an id's pieces, piece by piece: its loudness and its peak. A piece
    *  not named here is listed as before: a sound with a peak and no loudness, a line at -23 LUFS
    *  with no peak, music with neither. */
-  listed?: Readonly<Record<string, readonly { lufs?: number; peakDb?: number }[]>>;
+  listed?: Readonly<Record<string, readonly { lufs?: number; peakDb?: number; lufsAfterBand?: number }[]>>;
   /** Sounds and lines the made-up list marks `firstLoad: false`, as it marks all music. */
   afterFirstLoad?: readonly string[];
   /** Bytes each made-up file is padded to, to test the first-load budget. */

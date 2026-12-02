@@ -24,7 +24,7 @@ import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
-import { createPlayer, type Player } from "./player";
+import { checkBands, createPlayer, type Player } from "./player";
 import { radioAt } from "./radio";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED, TUNING } from "./tuning";
@@ -34,8 +34,8 @@ export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
 export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime } from "./manifest";
 export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
-export { createPlayer, busOf, levelClassOf, liveLevelOf, type Player } from "./player";
-export { gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
+export { createPlayer, bandOf, busOf, checkBands, levelClassOf, liveLevelOf, type Player } from "./player";
+export { SoundListError, gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
 export { SOUND, BED_IDS, plannedBook } from "./book";
 export { SOUND_IS_SHIPPED } from "./tuning";
@@ -135,6 +135,17 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       );
       start = await loader.start();
       if (start.state === "ready") {
+        // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
+        // start here, with the error that names it, and not a night in the middle.
+        const listed = loader.manifest();
+        if (listed) {
+          try {
+            checkBands(listed, c.mix);
+          } catch (e) {
+            (deps.log ?? ((t: string) => console.warn(`VR Poker sound: ${t}`)))((e as Error).message);
+            throw e;
+          }
+        }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
         player = createPlayer({ audio: context, loader, config: c, clock });
         loader.begin();
@@ -217,7 +228,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       const line = loader ? lineOf(loader.stats(), start) : `sound: NONE (${start.state}): ${start.reason}`;
       if (start.state === "nothing-shipped" && !shipped) return `${line} [the game runs silent: the sound files are not on main yet]`;
       const p = player?.stats();
-      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded${p.skipped.length ? ` (${p.skipped.map((r) => `${r.id} piece ${r.piece + 1} at tick ${r.tick}: its file was ${r.file}`).join("; ")})` : ""}` : ""}${p.noLevel ? `, ${p.noLevel} played with no listed level` : ""}${p.heldByPeak ? `, ${p.heldByPeak} lines held by their peak` : ""}` : line;
+      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded${p.skipped.length ? ` (${p.skipped.map((r) => `${r.id} piece ${r.piece + 1} at tick ${r.tick}: its file was ${r.file}`).join("; ")})` : ""}` : ""}${p.noLevel ? `, ${p.noLevel} played with no listed level` : ""}${p.heldByPeak ? `, ${p.heldByPeak} lines held by their peak` : ""}${p.guardWatched ? `, guard held ${p.guardHolds} times, ${(p.guardHeldSeconds * 1000).toFixed(1)} ms in all, deepest ${p.guardDeepestDb.toFixed(2)} dB${p.guardUnseenSeconds > 0 ? ` (${p.guardUnseenSeconds.toFixed(2)} s not seen)` : ""}` : ""}` : line;
     },
     /** For tests. */
     parts: () => ({ audio, loader, player }),

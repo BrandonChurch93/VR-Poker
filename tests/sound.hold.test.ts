@@ -80,14 +80,21 @@ describe("a word that ends after the file has stopped sounding ends at that edge
 });
 
 describe("a bed's loudness is the mix's own measure on the shipped file (M31)", () => {
-  it("the beds are order 1, every loop, and the group beds; nothing else", () => {
-    expect(isBed({ order: 1, kind: "one", group: "table" })).toBe(true);
-    expect(isBed({ order: 2, kind: "loop", group: "table" })).toBe(true);
-    expect(isBed({ order: 3, kind: "perf", group: "beds" })).toBe(true);
-    expect(isBed({ order: 2, kind: "one", group: "table" })).toBe(false);
-    const all = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../sound/sounds.json"), "utf8")).sounds;
-    expect(all.filter(isBed).length).toBeGreaterThan(0);
-    expect(all.filter((s: { kind: string }) => s.kind === "loop").every(isBed)).toBe(true);
+  it("the beds are the rows of group beds and no others (Decision B60); a loop done at the table is a plain sound", () => {
+    const all = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../sound/sounds.json"), "utf8")).sounds as { id: string; group: string; kind: string; order: number }[];
+    const beds = all.filter(isBed).map((s) => s.id);
+    // The ten rows the decision names, MEASURED by the lead.
+    expect(beds).toEqual(["bed.room_tone", "bed.fan_motor", "fan.tick", "bed.neon", "neon.flicker", "bed.street", "street.car_pass", "street.horn_far", "street.siren_pass", "bed.radio_static"]);
+    expect(all.filter((s) => s.group === "beds").map((s) => s.id)).toEqual(beds);
+    // The eight loops the old rule took for beds are not beds.
+    for (const id of ["pour.stream", "lighter.flame", "tape.hiss", "spray.stream", "flare.burn", "ext.blast", "clip.buzz", "clip.cut"]) {
+      const row = all.find((s) => s.id === id)!;
+      expect(row.kind).toBe("loop");
+      expect(isBed(row)).toBe(false);
+    }
+    // A row is asked by its id: a made row that is on no list is not a bed, whatever its group says.
+    expect(isBed({ id: "made.up", order: 1, kind: "loop", group: "beds" })).toBe(false);
+    expect(isBed({ id: "bed.room_tone" })).toBe(true);
   });
   it("the number is levelLufs on the file read as ONE channel, the mean of two, with its own word for the measure, long or short", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sound-level-"));
