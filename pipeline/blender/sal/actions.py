@@ -299,7 +299,7 @@ PAIRS = [('sal_body', 'sal_shirt'), ('sal_body', 'sal_jacket'), ('sal_shirt', 's
 
 def _cover_setup(G):
     """At rest: for every point of an inner layer, the point of the outer layer that lies over it (straight out along
-    the inner point's own normal, at most 3 cm). In a pose the same two points are found again and their gap is read."""
+    the inner point's own normal, at most 3 cm; the outermost face when there are several). In a pose the same two points are found again and their gap is read."""
     ev = _eval(G)
     S['cover'] = []
     region = {}
@@ -318,13 +318,22 @@ def _cover_setup(G):
         me = ob.data
         me.calc_loop_triangles()
         tris = [tuple(t.vertices) for t in me.loop_triangles]
+        S.setdefault('tris', {})[outer] = tris
         co_o = ev[outer][0]
         bvh = BVHTree.FromPolygons([Vector(c) for c in co_o], tris)
         co_i, nr_i = ev[inner]
         idx, tri, bary, gap0 = [], [], [], []
         for i in range(len(co_i)):
             p, n = Vector(co_i[i]), Vector(nr_i[i])
-            loc, nor, fi, dist = bvh.ray_cast(p + n * 0.0003, n, 0.03)
+            # the cover is the OUTERMOST face of the outer layer within 3 cm (a sleeve's buried end inside the jacket
+            # is passed by: nobody sees it), so the ray goes on after each hit
+            loc, fi, dist, start = None, None, 0.0, 0.0003
+            while start < 0.03:
+                l2, _, f2, d2 = bvh.ray_cast(p + n * start, n, 0.03 - start)
+                if l2 is None:
+                    break
+                loc, fi, dist = l2, f2, start + d2 - 0.0003
+                start += d2 + 0.0005
             if loc is None or any(region[outer][j] != region[inner][i] for j in tris[fi]):
                 continue                      # no cover, or the cover is another part of him (an arm beside the trunk)
             a, b, c = (co_o[j] for j in tris[fi])
@@ -334,7 +343,7 @@ def _cover_setup(G):
             tri.append(tris[fi])
             bary.append([1 - uv[0] - uv[1], uv[0], uv[1]])
             gap0.append(dist + 0.0003)
-        S['cover'].append({'inner': inner, 'outer': outer, 'idx': np.array(idx, int), 'tri': np.array(tri, int).reshape(-1, 3),
+        S['cover'].append({'inner': inner, 'outer': outer, 'rest': co_i[np.array(idx, int)].copy() if idx else np.zeros((0, 3)), 'idx': np.array(idx, int), 'tri': np.array(tri, int).reshape(-1, 3),
                            'bary': np.array(bary).reshape(-1, 3), 'gap0': np.array(gap0)})
 
 
@@ -347,7 +356,38 @@ def _measure(G, ev):
         co_o = ev[c['outer']][0]
         pt = (co_o[c['tri']] * c['bary'][:, :, None]).sum(1)
         gap = ((pt - co_i[c['idx']]) * nr_i[c['idx']]).sum(1)
+        k = int(gap.argmin())
+        S['where'][c['inner'] + ' under ' + c['outer']] = [round(float(x), 3) for x in c['rest'][k]]
+        if os.environ.get('SAL_DEBUG') and gap.min() < -0.008:
+            def wts(name, i):
+                ob = G['OBJS'][name]
+                gn = [g.name for g in ob.vertex_groups]
+                return {gn[g.group]: round(g.weight, 2) for g in ob.data.vertices[i].groups if g.weight > 0.01}
+            print('DEBUG', c['inner'], c['outer'], round(float(gap.min()), 4), 'gap at rest', round(float(c['gap0'][k]), 4), c['rest'][k].round(3),
+                  wts(c['inner'], int(c['idx'][k])), [wts(c['outer'], int(j)) for j in c['tri'][k]])
         out['layers'][c['inner'] + ' under ' + c['outer']] = (float(gap.min()), int((gap < -0.001).sum()))
+    # the second measure, made new in every pose: a watched inner point is THROUGH when no face of the outer layer lies
+    # over it any more (straight out, 5 cm) and a face of the outer layer lies behind it (straight in, 3 cm)
+    out['through'] = {}
+    trees = {}
+    for c in S['cover']:
+        if not len(c['idx']):
+            continue
+        if c['outer'] not in trees:
+            trees[c['outer']] = BVHTree.FromPolygons([Vector(x) for x in ev[c['outer']][0]], S['tris'][c['outer']])
+        bvh = trees[c['outer']]
+        co_i, nr_i = ev[c['inner']]
+        worst, n_thr, at = 0.0, 0, None
+        for kk, i in enumerate(c['idx']):
+            p, n = Vector(co_i[i]), Vector(nr_i[i])
+            if bvh.ray_cast(p + n * 0.0003, n, 0.05)[0] is not None:
+                continue
+            back = bvh.ray_cast(p - n * 0.0003, -n, 0.03)
+            if back[0] is not None and back[3] > 0.001:
+                n_thr += 1
+                if back[3] > worst:
+                    worst, at = back[3], [round(float(x), 3) for x in c['rest'][kk]]
+        out['through'][c['inner'] + ' under ' + c['outer']] = (worst, n_thr, at)
     r0, cy = S['tableR'], S['tableY']
     for name in ('sal_body', 'sal_jacket', 'sal_shirt', 'sal_waistcoat', 'sal_ring', 'sal_buttons', 'sal_trousers'):
         co = ev[name][0]
@@ -378,6 +418,7 @@ def run(G):
     worst_layers, worst_table = {}, {}
     cache = {}
     fk_err = 0.0
+    where_layers, cachew, worst_through = {}, {}, {}
     for perf in A['performances']:
         count[perf['id']] = count.get(perf['id'], 0) + 1
         name = f"{perf['id']}.{count[perf['id']]}"
@@ -391,7 +432,9 @@ def run(G):
                 apply(G, Q)
                 for k, sd in enumerate(('_L', '_R')):
                     fk_err = max(fk_err, (arm.pose.bones['hand' + sd].matrix.translation - Vector(info['wrist'][k])).length)
+                S['where'] = {}
                 m = _measure(G, _eval(G))
+                cachew[key] = dict(S['where'])
                 cache[key] = (Q, info, m)
             Q, info, m = cache[key]
             qs.append(Q)
@@ -401,6 +444,15 @@ def run(G):
                 w = worst_layers.setdefault(k, [0.0, 0, ''])
                 if g < w[0]:
                     worst_layers[k] = [g, max(n, w[1]), name]
+                    where_layers[k] = cachew[key].get(k)
+                elif n > w[1]:
+                    w[1] = n
+            for k, (dpt, n, at) in m['through'].items():
+                rec['throughWorstM'] = max(rec.get('throughWorstM', 0.0), round(dpt, 4))
+                rec['throughPoints'] = max(rec.get('throughPoints', 0), n)
+                w = worst_through.setdefault(k, [0.0, 0, '', None])
+                if dpt > w[0]:
+                    worst_through[k] = [round(dpt, 4), max(n, w[1]), name, at]
                 elif n > w[1]:
                     w[1] = n
             for k, (dpt, n) in m['table'].items():
@@ -438,6 +490,8 @@ def run(G):
         'notBuilt': A['notBuilt'],
         'layers (worst gap in metres over every step; negative means the inner point came out through its cover; points through by more than 1 mm; where)': {k: [round(v[0], 4), v[1], v[2]] for k, v in worst_layers.items()},
         'layerPointsWatched': {c['inner'] + ' under ' + c['outer']: int(len(c['idx'])) for c in S['cover']},
+        'through (a watched inner point with no outer face over it and one behind it: deepest in metres, most points, in which action, the place of that point at rest)': worst_through,
+        'layersWorstPointAtRest (x, y, z of the inner point at rest, metres)': where_layers,
         'table (deepest point inside the table stand-in, metres; points deeper than 2 mm; where)': {k: [round(v[0], 4), v[1], v[2]] for k, v in worst_table.items()},
         'tableStandIn': {'radiusM': S['tableR'], 'railTopZ': round(S['top'], 4), 'feltZ': S['felt'], 'feltRadiusM': S['feltR'], 'thickM': S['tableThick'],
                          'note': 'a plain disc: config seat.tableDiameterM and seat.tableHeightM (the felt), the rail rise and the felt radius copied from src/scenes/table/layout.ts into body.json; the thickness is this file\'s own number'},
