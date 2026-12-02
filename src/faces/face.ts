@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick, restUnderSmile } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { lookMarkedAt } from "./performance";
 import { restOf } from "./rest";
@@ -25,7 +25,8 @@ export const faceAt = (input: FaceInput): Face => {
   const numbers = input.head ?? HEAD_NUMBERS_STATED;
   const top = c.faces.checks.maxShapeValue;
   const names = shapeNames(man, c);
-  const rest = input.rest ?? restOf(man, c);
+  // His rest face, less what a body smile takes away from it (faces.live.smileTakesAway).
+  const rest = restUnderSmile(input.rest ?? restOf(man, c), c, input.body);
 
   const line = lineAt(input, c);
   const look = lookAtTick(world, man, tick, c, input.seat, numbers);

@@ -195,6 +195,7 @@ MEASURED Dec 2, 2026, 6:42 AM MT (`tests/faces.config.test.ts`): a broad run of 
 | `faces.live.tellMixes` | one mix a tell of `game.men`, largest value 0.35 | shape values | What each tell puts in the face |
 | `faces.live.stillTells` | `vince_toothpick_stops`, `donnie_goes_quiet` | names | Tells under which the eyes stop darting |
 | `faces.live.puffMix`, `smileMix`, `browUpMix`, `browDownMix` | largest value 0.7 | shape values at a body number of 1 | What the scene's `body` numbers put in the face |
+| `faces.live.smileTakesAway` (ASKED of the lead Dec 2, 2026; not a required key: a config without it takes nothing away) | 1, 1, 1 asked | the share of a rest-face shape that `body.smile` 1 takes away (`mouthFrownLeft`, `mouthFrownRight`, `mouthShrugLower`) | A body smile takes the rest face's frown and shrug away as it comes in, straight with the smile; nothing else of the rest face moves; a spoken line still owns the mouth (`restUnderSmile`, `tests/faces.smile.test.ts`) |
 
 Two more are not live numbers but the head's own, held as `HEAD_NUMBERS_STATED` until the head file carries them (requests 1 and 2): `eyeTurnDegrees` in 30, out 32, up 22, down 26; `blinkShutAt` 1 and 1.
 
