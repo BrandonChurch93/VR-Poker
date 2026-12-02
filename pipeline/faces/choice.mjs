@@ -44,12 +44,12 @@ export async function choice(all, args, h) {
   const final = table.every((t) => t.timingChecked);
   const rule = passing.length === 0 ? "None passes the checks: by kit/14, section 7, the letters route is kept and worked on." : passing.length === 1 ? `Only ${passing[0]} passes every check.` : `${passing.join(", ")} pass every check; the checks do not part them. kit/14, section 7: fresh reviewers judge next (the sheets), then the winner makes every line.`;
   const soundRef = all.soundFrom ? `${all.soundFrom} at ${execFileSync("git", ["-C", all.soundRoot, "rev-parse", "--short", "HEAD"]).toString().trim()}` : "this checkout";
-  const command = `npm run faces -- choice${args.row ? ` --row ${args.row}` : ""}${all.soundFrom ? ` --sound-from ${all.soundFrom}` : ""}`;
+  const command = `npm run faces -- choice${args.row ? ` --row ${args.row}` : ""}${all.soundFrom ? ` --sound-from ${all.soundFrom}` : ""}${all.lookFrom ? ` --look-from ${all.lookFrom}` : ""}`;
   const record = {
     note: "MEASURED by the command below: the three candidates of faces.curveSources.candidates on one voiced Sal line, on Sal's head, scored on the mesh with no camera by faces.checks. No number here was judged by eye or ear. A score on timing that did not pass the check of kit/addenda/009, section 4, is not final.",
     command, row: row.id, spoken: row.spoken, piece: "an early piece (faces.earlyPieces)",
     timing: { from: table[0].timing, checked: table[0].timingChecked, readFrom: soundRef, state: voice.timing ? voice.timing.state : null, by: voice.timing ? voice.timing.by : null },
-    final, head: heads.Sal, checks: { closedGapShareOfOpen: c.closedGapShareOfOpen, closuresHitShareMin: c.closuresHitShareMin, lipToTeethHitShareMin: c.lipToTeethHitShareMin, jawLoudnessCorrelationMin: c.jawLoudnessCorrelationMin, maxShapeValue: c.maxShapeValue },
+    final, head: heads.Sal, headFrom: all.lookFrom ? `${all.lookFrom} at ${execFileSync("git", ["-C", path.resolve(ROOT, all.lookFrom), "rev-parse", "--short", "HEAD"]).toString().trim()}` : "this checkout", checks: { closedGapShareOfOpen: c.closedGapShareOfOpen, closuresHitShareMin: c.closuresHitShareMin, lipToTeethHitShareMin: c.lipToTeethHitShareMin, jawLoudnessCorrelationMin: c.jawLoudnessCorrelationMin, maxShapeValue: c.maxShapeValue },
     howRead: {
       closure: "reached when the smallest gap between the lips at the middle of the mouth, inside the sound's own span widened by one step each side, is at or under closedGapShareOfOpen of the open gap (the gap with viseme_aa at 1)",
       lipToTeeth: "read on the mesh by HEIGHT ONLY: reached when, in the same kind of span, the top of the lower lip stands at or over the edge of the upper teeth by the same tolerance. It does not prove the lip touches the teeth; the point-to-point distance at each sound is in detail (pointDistanceMm) and the head's own numbers at rest and on viseme_FF are in head.lipToTeethPointToPointMm. Whether the head's F shape touches the teeth is the head's check. The owner's own reading: the kit gives no measure for it. On this head the lower lip is at the teeth's edge at rest too, so this measure mostly proves the jaw and lip were not dropped away on an F or a V",
@@ -82,7 +82,7 @@ export async function choice(all, args, h) {
 export async function sheet(all, args, h) {
   const row = all.rows.find((r) => r.id === args.row);
   if (!row) throw new Error("sheet: say the row: --row <id>");
-  const headFile = HEADS[row.speaker];
+  const headFile = (all.heads || HEADS)[row.speaker];
   if (!headFile || !fs.existsSync(h.at(headFile))) throw new Error(`sheet: no head for ${row.speaker} on this machine`);
   const blender = h.at(".tools/blender/blender");
   if (!fs.existsSync(blender)) throw new Error("sheet: Blender is not at .tools/blender/blender (the head's owner's command fetches it)");

@@ -28,6 +28,7 @@
    "upperTeeth": 9
   }
  },
+ "headFrom": "this checkout",
  "checks": {
   "closedGapShareOfOpen": 0.05,
   "closuresHitShareMin": 0.98,

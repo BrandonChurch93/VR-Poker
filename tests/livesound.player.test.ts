@@ -6,7 +6,8 @@ import { config } from "../src/core/config";
 import { addSound, type FrameInfo, type World } from "../src/core/world";
 import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
-import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
+import { guardCurve, guardOut } from "../src/sound/player";
+import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 
@@ -413,5 +414,57 @@ describe("the radio and the one short room", () => {
     expect(Array.from(again?.buffer?.getChannelData(0) ?? []).slice(0, 64)).toEqual(Array.from(a).slice(0, 64));
     const loud = (from: number, to: number) => Math.max(...Array.from(a.slice(from, to)).map(Math.abs));
     expect(loud(a.length - 500, a.length)).toBeLessThan(loud(0, 500) / 100);
+  });
+});
+
+describe("the guard at the master (decision B74)", () => {
+  const threshold = db(config.mix.truePeakMaxDb);
+  const ceiling = db(TUNING.guardCeilingDb);
+  it("gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling", () => {
+    for (const v of [0, 0.001, 0.1, 0.5, db(-2), threshold]) {
+      expect(guardOut(v, threshold, ceiling)).toBe(v);
+      expect(guardOut(-v, threshold, ceiling)).toBe(-v);
+    }
+    let last = threshold;
+    for (let v = threshold; v <= db(TUNING.guardReachDb); v += 0.001) {
+      const out = guardOut(v, threshold, ceiling);
+      expect(out).toBeGreaterThanOrEqual(last);
+      expect(out).toBeLessThanOrEqual(ceiling);
+      expect(guardOut(-v, threshold, ceiling)).toBe(-out);
+      last = out;
+    }
+    // No step at the threshold: just over it the answer is just over it.
+    expect(guardOut(threshold + 1e-6, threshold, ceiling) - threshold).toBeCloseTo(1e-6, 8);
+  });
+  it("never works on a voice that sounds alone: its threshold is mix.truePeakMaxDb, its ceiling over that and under full scale", () => {
+    expect(TUNING.guardCeilingDb).toBeGreaterThan(config.mix.truePeakMaxDb);
+    expect(TUNING.guardCeilingDb).toBeLessThanOrEqual(-0.1);
+    expect(TUNING.guardReachDb).toBeGreaterThan(0);
+  });
+  it("is one fixed table between the master and the output, made from the config and the tuning alone", async () => {
+    const { audio, sound } = await page();
+    const shapers = audio.made.filter((n): n is FakeShaper => n instanceof FakeShaper);
+    expect(shapers.length).toBe(1);
+    const master = sound.parts().player?.master as FakeGain;
+    expect(master.reaches(shapers[0])).toBe(true);
+    expect(shapers[0].reaches(audio.destination)).toBe(true);
+    // Nothing of the master goes round the guard.
+    expect(master.outputs.length).toBe(1);
+    expect(master.outputs[0]).not.toBe(audio.destination);
+    expect(shapers[0].oversample).toBe(TUNING.guardOversample);
+    const curve = shapers[0].curve as Float32Array;
+    expect(curve.length).toBe(TUNING.guardPoints);
+    expect(Array.from(curve)).toEqual(Array.from(guardCurve(config.mix.truePeakMaxDb, TUNING.guardCeilingDb, TUNING.guardReachDb, TUNING.guardPoints)));
+    // The table reads a sample brought down by the reach: its middle is silence, and it is the same both ways.
+    const mid = (curve.length - 1) / 2;
+    expect(curve[mid]).toBe(0);
+    const reach = db(TUNING.guardReachDb);
+    for (const i of [0, 100, 5000, mid - 1]) expect(curve[i]).toBeCloseTo(-curve[curve.length - 1 - i], 7);
+    // A point under the threshold gives its own sample back; the last point is held under the ceiling.
+    const at = mid + 400;
+    expect(curve[at]).toBeCloseTo(reach * ((2 * at) / (curve.length - 1) - 1), 6);
+    // The table holds 32-bit numbers: the ceiling as such a number.
+    expect(curve[curve.length - 1]).toBeLessThanOrEqual(Math.fround(db(TUNING.guardCeilingDb)));
+    expect(curve[curve.length - 1]).toBeGreaterThan(db(config.mix.truePeakMaxDb));
   });
 });

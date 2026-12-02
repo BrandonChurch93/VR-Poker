@@ -33,7 +33,7 @@
   "poses": {
     "table": { "lean": 10, "side": 0, "twist": 0, "shrug": [0, 0], "fwd": [0, 0],
       "L": { "at": [0.15, -0.34, 0.8], "dir": [-0.3, -1, 0.06], "palm": [0, 0, -1], "elbow": [1, 0.3, -0.3], "grip": "rest" }, "R": "mirror" },
-    "home": {"base": "table", "L": {"hold": [0.11, -0.32, 0.87], "dir": [-0.92, -0.12, 0.3], "palm": [0.1, 0.97, 0.2], "elbow": [1, 0.3, -0.5], "grip": "cards"}, "R": {"at": [-0.17, -0.325, 0.805], "dir": [0.28, -1, -0.08], "palm": [0, 0, -1], "elbow": [-1, 0.3, -0.3], "grip": "rest"}},
+    "home": {"base": "table", "L": {"hold": [0.1, -0.315, 0.84], "dir": [-0.92, -0.15, 0.2], "palm": [0.1, 0.8, 0.6], "elbow": [1, 0.3, -0.5], "grip": "cards"}, "R": {"at": [-0.17, -0.325, 0.805], "dir": [0.28, -1, -0.08], "palm": [0, 0, -1], "elbow": [-1, 0.3, -0.3], "grip": "rest"}},
 
 
     "cards_low": { "base": "home" },
@@ -74,10 +74,10 @@
     "pot_reach_one": { "base": "home", "lean": 32, "twist": 5, "fwd": [0, 20], "R": { "hold": "@pot", "off": [-0.05, 0.2, 0.04], "dir": [0.2, -1, -0.15], "palm": [0.2, 0.1, -1], "elbow": [-1, 0, -0.2], "grip": "claw" } },
     "pot_pull_one": { "base": "pot_reach_one", "lean": 18, "twist": 0, "fwd": [0, 4], "R": { "hold": [-0.1, -0.43, 0.8], "off": [0, 0, 0], "dir": [0.5, -1, -0.15] } },
 
-    "glass_grab": { "base": "table", "lean": 20, "fwd": [10, 0], "L": { "hold": "@glass", "off": [0.0, 0.0, 0.05], "dir": [-0.5, -0.85, 0.1], "palm": [-0.85, 0.5, 0], "elbow": [1, 0.2, -0.5], "grip": "cup" } },
-    "glass_swirl_a": { "base": "glass_grab", "lean": 10, "L": { "off": [0.02, 0.03, 0.13] } },
-    "glass_swirl_b": { "base": "glass_grab", "lean": 10, "L": { "off": [-0.02, 0.01, 0.13] } },
-    "glass_up": { "base": "table", "lean": 4, "L": { "hold": "@mouth", "off": [0.03, -0.06, -0.05], "dir": [-0.7, -0.3, 0.55], "palm": [-0.45, 0.85, -0.1], "elbow": [1, 0, -0.3], "grip": "cup" } },
+    "glass_grab": { "base": "table", "lean": 20, "fwd": [10, 0], "L": { "hold": "@glass", "off": [0.0, 0.0, 0.05], "dir": [-0.5, -0.85, 0.1], "palm": [-0.85, 0.5, 0], "elbow": [1, 0.2, -0.5], "grip": "cup" }, "R": { "hold": "@cigar", "off": [-0.02, -0.03, -0.02], "dir": [0.55, 0.1, 0.8], "palm": [0.35, 0.9, -0.2], "elbow": [-1, -0.1, -0.5], "grip": "pinch" } },
+    "glass_swirl_a": { "base": "glass_grab", "lean": 10, "L": { "off": [0.02, 0.03, 0.13] }, "R": { "hold": [-0.2, -0.4, 0.98], "dir": [0.3, -0.5, 0.8], "palm": [0.5, 0.6, -0.4], "elbow": [-1, 0, -0.5], "grip": "pinch" } },
+    "glass_swirl_b": { "base": "glass_grab", "lean": 10, "L": { "off": [-0.02, 0.01, 0.13] }, "R": { "hold": [-0.2, -0.4, 0.98], "dir": [0.3, -0.5, 0.8], "palm": [0.5, 0.6, -0.4], "elbow": [-1, 0, -0.5], "grip": "pinch" } },
+    "glass_up": { "base": "table", "lean": 4, "L": { "hold": "@mouth", "off": [0.03, -0.06, -0.05], "dir": [-0.7, -0.3, 0.55], "palm": [-0.45, 0.85, -0.1], "elbow": [1, 0, -0.3], "grip": "cup" }, "R": { "hold": [-0.2, -0.4, 0.98], "dir": [0.3, -0.5, 0.8], "palm": [0.5, 0.6, -0.4], "elbow": [-1, 0, -0.5], "grip": "pinch" } },
     "glass_tilt": { "base": "glass_up", "lean": -3, "L": { "off": [0.03, -0.06, -0.035], "dir": [-0.7, -0.1, 0.7], "palm": [-0.35, 0.75, -0.55] } },
 
     "lean_back": { "base": "home", "lean": -12, "L": { "hold": [0.13, -0.3, 0.92] }, "R": { "at": [-0.18, -0.275, 0.815], "dir": [0.35, -1, 0.05] } },
@@ -153,9 +153,9 @@
     { "id": "sal.action.pull-in-the-pot", "what": "one arm, two pulls", "beats": [["pot_reach_one", 3, 4], ["pot_pull_one", 2, 3], ["pot_reach_one", 2, 3], ["pot_pull_one", 2, 7], ["home", 2, 8]] },
     { "id": "sal.action.pull-in-the-pot", "what": "both arms, rakes it home and pats the pile", "beats": [["pot_reach", 3, 5], ["pot_pull", 2, 4], ["pot_pat", 1, 3], ["pot_pull", 0, 2], ["pot_pat", 0, 6], ["table", 2, 8]], "start": "table" },
 
-    { "id": "sal.action.sip", "what": "lays his cards down, takes the glass, a sip, puts it back, takes his cards", "beats": [["table", 1, 2], ["glass_grab", 2, 4], ["glass_up", 2, 3], ["glass_tilt", 1, 9], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
-    { "id": "sal.action.sip", "what": "swirls the glass, then a long sip", "beats": [["table", 1, 2], ["glass_grab", 2, 3], ["glass_swirl_a", 1, 2], ["glass_swirl_b", 0, 2], ["glass_swirl_a", 0, 2], ["glass_swirl_b", 0, 3], ["glass_up", 2, 2], ["glass_tilt", 1, 14], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
-    { "id": "sal.action.sip", "what": "a quick sip", "beats": [["table", 1, 2], ["glass_grab", 2, 2], ["glass_up", 2, 1], ["glass_tilt", 0, 5], ["glass_grab", 2, 3], ["table", 2, 3], ["home", 1, 6]] },
+    { "id": "sal.action.sip", "what": "lays his cards down, takes the glass and takes the cigar out, a sip, puts both back, takes his cards", "beats": [["table", 1, 2], ["glass_grab", 2, 4], ["glass_up", 2, 3], ["glass_tilt", 1, 9], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
+    { "id": "sal.action.sip", "what": "cigar out, swirls the glass, then a long sip", "beats": [["table", 1, 2], ["glass_grab", 2, 3], ["glass_swirl_a", 1, 2], ["glass_swirl_b", 0, 2], ["glass_swirl_a", 0, 2], ["glass_swirl_b", 0, 3], ["glass_up", 2, 2], ["glass_tilt", 1, 14], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
+    { "id": "sal.action.sip", "what": "cigar out, a quick sip", "beats": [["table", 1, 2], ["glass_grab", 2, 2], ["glass_up", 2, 1], ["glass_tilt", 0, 5], ["glass_grab", 2, 3], ["table", 2, 3], ["home", 1, 6]] },
 
     { "id": "sal.action.lean-back", "what": "leans back, hands at the table's edge", "beats": [["lean_back", 2, 10], ["lean_back_more", 1, 14], ["home", 2, 8]] },
     { "id": "sal.action.lean-back", "what": "leans back, hands on his belly", "beats": [["table", 1, 2], ["lean_back_belly", 3, 24], ["table", 3, 3], ["home", 1, 6]] },

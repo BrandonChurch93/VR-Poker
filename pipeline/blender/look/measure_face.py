@@ -120,9 +120,12 @@ def measure(path, chin_share=None):
         out["mouth_line"] = sh(mouth)
         thr = sm.min() + 0.35 * (np.median(sm) - sm.min())
         rowlum = lum[mouth - 2: mouth + 3, :mid].min(0)
-        x = mid - 1
-        while x > 0 and rowlum[x] < thr * 1.0 + 25:
+        x = last = mid - int(face_w * 0.06)       # start inside the strip the line was found in, not on the middle line
+        while x > 0 and last - x <= 4:            # the dark line may break for a few pixels (a tooth, a highlight)
+            if rowlum[x] < thr + 25:
+                last = x
             x -= 1
+        x = last
         out["mouth_width_of_width"] = round(2 * (mid - x) / face_w, 3)
         # the nose's underside: the darkest row on the middle line between the eye line + 0.08 and the mouth - 0.05
         y0, y1 = eye + int(hh * 0.08), mouth - int(hh * 0.05)
