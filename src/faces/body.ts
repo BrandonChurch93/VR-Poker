@@ -5,8 +5,10 @@
 // on top, so any action can be done while looking at anyone"); the node the head file hangs from,
 // `<man>_head_mount`; and the two nodes a held thing hangs from, `<man>_hold_L` and `<man>_hold_R`.
 import * as THREE from "three";
+import type { ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
 import type { Head } from "./head";
+import { liveOf } from "./live";
 import type { Face } from "./types";
 
 /** The names this folder looks for in a body. `man` in small letters stands before the mount and the holds. */
@@ -27,9 +29,11 @@ export interface Body {
 /**
  * Finds the five named things in a loaded body. Fails loudly, with the name, when one is not there,
  * when `head` does not hang under `neck`, or when the mount does not hang under `head`.
- * `neckShare` has no number in the kit or the config yet (CONTRACT.md, section 10, request 9): the scene gives it.
+ * `neckShare` is `faces.live.neckShare` of the config (Decision B96): give `{ config }` and it is read
+ * through `liveOf(config)`. A caller that gives `{ neckShare }` itself is taken at its word (a test, a
+ * viewer with a slider). One of the two must be given: this folder holds no number of its own.
  */
-export const bodyOf = (man: ManName, root: THREE.Object3D, options: { neckShare: number }): Body => {
+export const bodyOf = (man: ManName, root: THREE.Object3D, options: { config?: ShowcaseConfig; neckShare?: number }): Body => {
   const low = man.toLowerCase();
   const find = (name: string): THREE.Object3D => {
     const o = root.getObjectByName(name);
@@ -46,8 +50,10 @@ export const bodyOf = (man: ManName, root: THREE.Object3D, options: { neckShare:
   const holds = { L: find(`${low}${BODY_PARTS.holdLeft}`), R: find(`${low}${BODY_PARTS.holdRight}`) };
   if (!under(head, neck)) throw new Error(`faces: in the body of ${man} the bone ${BODY_PARTS.head} does not hang under ${BODY_PARTS.neck}`);
   if (mount !== head && !under(mount, head)) throw new Error(`faces: in the body of ${man} the node ${low}${BODY_PARTS.mount} does not hang under the bone ${BODY_PARTS.head}`);
-  if (!(options.neckShare >= 0 && options.neckShare <= 1)) throw new Error(`faces: neckShare must be 0 to 1, got ${options.neckShare}`);
-  return { man, root, neck, head, mount, holds, neckShare: options.neckShare };
+  if (options.neckShare === undefined && !options.config) throw new Error("faces: bodyOf needs { config } (it reads faces.live.neckShare) or { neckShare }");
+  const neckShare = options.neckShare ?? liveOf(options.config!).neckShare;
+  if (!(neckShare >= 0 && neckShare <= 1)) throw new Error(`faces: neckShare must be 0 to 1, got ${neckShare}`);
+  return { man, root, neck, head, mount, holds, neckShare };
 };
 
 /** Hangs a loaded head from the body's mount, at the mount's own place: the body's builder puts the mount where the head file's origin goes. */
