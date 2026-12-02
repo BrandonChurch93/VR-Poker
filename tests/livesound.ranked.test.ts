@@ -6,13 +6,16 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { plannedBook, SOUND } from "../src/sound/book";
+import { plannedBook, SOUND, soundingSpanOf } from "../src/sound/book";
+import { soundingSpanOf as givenOut } from "../src/sound/index";
 import { bookFromManifest, readManifest, type Manifest } from "../src/sound/manifest";
 
 interface Ranked {
   rankedOrders(m: unknown): { id: string; order: number[]; by: "peakDb" | "cut" }[];
   rankedCounts(rows: { id: string; order: number[]; by: string }[]): { sounds: number; several: number; byPeak: number; moved: number };
   rankedText(m: unknown): string;
+  soundingSpans(m: unknown): { id: string; spans: ([number, number, number] | null)[] }[];
+  spanCounts(rows: { id: string; spans: unknown[] }[]): { sounds: number; pieces: number; without: string[] };
   main(argv: string[]): number;
   OUT: string;
   LIST: string;
@@ -20,7 +23,15 @@ interface Ranked {
 const tool = async (): Promise<Ranked> => (await import("../src/sound/testing/ranked.mjs" as string)) as Ranked;
 const raw = () => JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
 const shipped = (): Manifest => readManifest(raw()).manifest;
-const file = () => JSON.parse(readFileSync("src/sound/ranked.json", "utf8")) as { orders: Record<string, number[]>; counts: Record<string, number>; inCutOrder: string[]; list: string };
+const file = () =>
+  JSON.parse(readFileSync("src/sound/ranked.json", "utf8")) as {
+    orders: Record<string, number[]>;
+    counts: Record<string, number>;
+    inCutOrder: string[];
+    list: string;
+    spans: Record<string, ([number, number, number] | null)[]>;
+    spanCounts: { sounds: number; pieces: number; without: string[] };
+  };
 
 describe("src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1)", () => {
   it("is what the tool writes now from the shipped list, and --check says so", async () => {
@@ -86,8 +97,8 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     expect(SOUND.get("beer.cap")!.pieces).toBe(2);
   });
 
-  it("TODAY NOTHING READS IT: no file of src/ names ranked.json but the tool that writes it, and the planned book still gives the order the pieces were cut", () => {
-    // This test changes on the day M52's step 1 makes plannedBook read the file (src/sound/HAND-OVER.md).
+  it("TODAY NOTHING READS THE ORDERS: one file of src/ reads ranked.json (src/sound/book.ts, for the spans), and the planned book still gives the order the pieces were cut", () => {
+    // This test changes on the day M52's step 1 makes plannedBook read the orders (src/sound/HAND-OVER.md).
     const names: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -97,7 +108,97 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
       }
     };
     walk("src");
-    expect(names).toEqual(["src/sound/testing/ranked.mjs"]);
+    expect(names.sort()).toEqual(["src/sound/book.ts", "src/sound/testing/ranked.mjs"]);
     expect([...plannedBook.ranked("cards.deal")]).toEqual([0, 1, 2, 3, 4]);
+  });
+});
+
+describe("the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5)", () => {
+  type Row = { id: string; seconds: number; sounding?: { start: number; end: number } };
+  const record = (): Row[] => raw().record.sfx as Row[];
+
+  it("the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop", async () => {
+    const t = await tool();
+    const list = raw() as { items: Record<string, { kind: string; pieces: { id: string; seconds: number }[] }> };
+    const f = file();
+    const want = Object.entries(list.items).filter(([, item]) => item.kind === "sound").map(([id]) => id).sort();
+    expect(Object.keys(f.spans)).toEqual(want);
+    const rows = record();
+    let pieces = 0;
+    for (const id of want) {
+      expect(f.spans[id].length, id).toBe(list.items[id].pieces.length);
+      list.items[id].pieces.forEach((p, i) => {
+        const own = rows.filter((r) => r.id === p.id);
+        expect(own.length, p.id).toBe(1);
+        // The record's own numbers, untouched, and the length of the shipped piece.
+        expect(f.spans[id][i], p.id).toEqual([own[0].sounding!.start, own[0].sounding!.end, p.seconds]);
+        // The span lies inside the file.
+        expect(own[0].sounding!.start).toBeGreaterThanOrEqual(0);
+        expect(own[0].sounding!.end).toBeGreaterThan(own[0].sounding!.start);
+        expect(own[0].sounding!.end).toBeLessThanOrEqual(p.seconds + 0.011);
+        pieces++;
+      });
+    }
+    // MEASURED today: 117 sounds that are not loops, 290 pieces, every one with a span.
+    expect(f.spanCounts).toEqual({ sounds: 117, pieces: 290, without: [] });
+    expect(pieces).toBe(290);
+    expect(t.spanCounts(t.soundingSpans(raw()))).toEqual(f.spanCounts);
+  });
+
+  it("soundingSpanOf gives them out: the siren sounds from 0.73 to 10.19 s of its 12 s today, read from the list and not written here by hand", () => {
+    const row = record().find((r) => r.id === "street.siren_pass")!;
+    const span = soundingSpanOf("street.siren_pass");
+    expect(span).toEqual({ start: row.sounding!.start, end: row.sounding!.end, seconds: row.seconds });
+    // Today's numbers, as kit/addenda/014 quotes them. A new take moves the list, the file and this line together.
+    expect(span).toEqual({ start: 0.73, end: 10.19, seconds: 12 });
+    // The same function is given out by the sound's own front door.
+    expect(givenOut).toBe(soundingSpanOf);
+    // Every shipped piece, by its number from 0.
+    const f = file();
+    for (const [id, spans] of Object.entries(f.spans)) spans.forEach((s, i) => expect(soundingSpanOf(id, i), `${id} ${i}`).toEqual({ start: s![0], end: s![1], seconds: s![2] }));
+  });
+
+  it("gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have", () => {
+    for (const id of ["bed.room_tone", "tape.hiss", "A6.11", "radio.apero_hour", "tape.load", "rocket.launch", "no.such.sound", "constructor", "__proto__"]) expect(soundingSpanOf(id), id).toBeNull();
+    expect(soundingSpanOf("street.siren_pass", 1)).toBeNull();
+    expect(soundingSpanOf("street.siren_pass", -1)).toBeNull();
+    expect(soundingSpanOf("cards.deal", 0.5)).toBeNull();
+    expect(soundingSpanOf("cards.deal", 5)).toBeNull();
+    expect(soundingSpanOf("cards.deal", 4)).not.toBeNull();
+  });
+
+  it("the tool leaves a piece without a span where the record cannot be trusted: no row, two rows, a span outside the file, another length", async () => {
+    const t = await tool();
+    const madeUp = {
+      items: {
+        "a.fine": { kind: "sound", pieces: [{ id: "a.fine.1", seconds: 1 }, { id: "a.fine.2", seconds: 2 }] },
+        "b.norow": { kind: "sound", pieces: [{ id: "b.norow", seconds: 1 }] },
+        "c.two": { kind: "sound", pieces: [{ id: "c.two", seconds: 1 }] },
+        "d.outside": { kind: "sound", pieces: [{ id: "d.outside", seconds: 1 }] },
+        "e.length": { kind: "sound", pieces: [{ id: "e.length", seconds: 1 }] },
+        "f.loop": { kind: "loop", pieces: [{ id: "f.loop", seconds: 31 }] },
+        "g.line": { kind: "line", pieces: [{ id: "g.line", seconds: 1 }] },
+      },
+      record: {
+        sfx: [
+          { id: "a.fine.1", seconds: 1, sounding: { start: 0.1, end: 0.9 } },
+          { id: "a.fine.2", seconds: 2, sounding: { start: 0, end: 2 } },
+          { id: "c.two", seconds: 1, sounding: { start: 0.1, end: 0.9 } },
+          { id: "c.two", seconds: 1, sounding: { start: 0.2, end: 0.8 } },
+          { id: "d.outside", seconds: 1, sounding: { start: 0.1, end: 1.5 } },
+          { id: "e.length", seconds: 3, sounding: { start: 0.1, end: 0.9 } },
+          { id: "f.loop", seconds: 30, sounding: { start: 0, end: 30 } },
+          { id: "g.line", seconds: 1, sounding: { start: 0, end: 1 } },
+        ],
+      },
+    };
+    expect(t.soundingSpans(madeUp)).toEqual([
+      { id: "a.fine", spans: [[0.1, 0.9, 1], [0, 2, 2]] },
+      { id: "b.norow", spans: [null] },
+      { id: "c.two", spans: [null] },
+      { id: "d.outside", spans: [null] },
+      { id: "e.length", spans: [null] },
+    ]);
+    expect(t.spanCounts(t.soundingSpans(madeUp))).toEqual({ sounds: 5, pieces: 6, without: ["b.norow", "c.two", "d.outside", "e.length"] });
   });
 });

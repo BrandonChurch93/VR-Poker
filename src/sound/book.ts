@@ -1,6 +1,7 @@
 // What the game knows about every sound before a file is loaded: the planner's list
 // (sound/sounds.json, read only) and the music of the config. Nothing here is a number of the build's.
 import soundsRaw from "../../sound/sounds.json";
+import rankedRaw from "./ranked.json";
 import { config, type ShowcaseConfig } from "../core/config";
 import { bedIdsFrom } from "./levels";
 
@@ -65,4 +66,41 @@ export const plannedBook: Book = {
     }
     return r;
   },
+};
+
+/**
+ * THE TOOL-WRITTEN FILE (src/sound/ranked.json, `npm run sound:ranked`): read here and nowhere else.
+ * It is in the code, so it is there from the first tick, in every mode, before any fetch.
+ */
+const written = rankedRaw as unknown as { orders: Record<string, number[]>; spans: Record<string, ([number, number, number] | null)[]> };
+
+/** Where a piece sounds inside its own file, in seconds from the top of the file. */
+export interface SoundingSpan {
+  /** The first sound. */
+  start: number;
+  /** The last sound: from here to `seconds` the file is silence (40 dB or more under its loudest peak). */
+  end: number;
+  /** The length of the whole file. */
+  seconds: number;
+}
+
+/**
+ * THE SOUNDING SPAN OF A SHIPPED SOUND (the manager's call M69, kit/addenda/014, section 3.5: "The
+ * quiet ends when the siren's sound ends, by the file's own numbers"). No number is written by hand:
+ * the span is the shipped list's own record of the piece, copied into src/sound/ranked.json by
+ * `npm run sound:ranked` and held to the list by tests/livesound.ranked.test.ts. A new take moves it
+ * with the next run of the tool.
+ *
+ * `piece` is the piece number from 0, as a row of the log has it in `take` (left out: piece 0, which
+ * is the whole sound where it has one piece, as `street.siren_pass` has). Null: the id is not a
+ * shipped sound, it is a loop, a line or a piece of music, or it has no such piece.
+ *
+ * A sound starts on the tick its row is written (`sounding`, src/sound/log.ts), at rate 1 unless the
+ * row says otherwise. So a row written on tick T sounds from T + start * tickHz to T + end * tickHz.
+ * It is the same in every mode and before the page has fetched anything.
+ */
+export const soundingSpanOf = (id: string, piece = 0): SoundingSpan | null => {
+  const spans = Object.prototype.hasOwnProperty.call(written.spans, id) ? written.spans[id] : undefined;
+  const s = spans && Number.isInteger(piece) ? spans[piece] : undefined;
+  return s ? { start: s[0], end: s[1], seconds: s[2] } : null;
 };

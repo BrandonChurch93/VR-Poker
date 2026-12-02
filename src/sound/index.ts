@@ -37,7 +37,7 @@ export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, ty
 export { createPlayer, bandOf, busOf, checkBands, levelClassOf, liveLevelOf, type Player } from "./player";
 export { SoundListError, gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
-export { SOUND, BED_IDS, plannedBook } from "./book";
+export { SOUND, BED_IDS, plannedBook, soundingSpanOf, type SoundingSpan } from "./book";
 export { peanutOnHead, PEANUT_ON_HAIR, PEANUT_ON_SCALP, type PeanutOnHead } from "./peanut";
 export { SOUND_IS_SHIPPED } from "./tuning";
 
