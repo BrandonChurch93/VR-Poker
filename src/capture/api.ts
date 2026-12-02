@@ -13,6 +13,7 @@ import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
 import { stillInputs, type InputSource, type Inputs, type Mode, type World } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
+import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
@@ -215,8 +216,8 @@ export const createStage = (o: StageOptions) => {
   /**
    * Draws one frame of a headset session: straight to the headset's two cameras (the renderer swaps them in
    * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
-   * shutter: the tone curve and the exposure are the renderer's own for the session; the grade's gain, lift
-   * and saturation are not applied there. FOR NOW.
+   * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
+   * material for the session (src/core/headsetgrade.ts).
    */
   const drawHeadset = (world: World) => {
     const g = gameScene;
@@ -548,11 +549,12 @@ export const createStage = (o: StageOptions) => {
             o.onHeadsetEnd?.();
           },
         });
-        // FOR NOW: in a session the Sampler's gain, lift, saturation, lens and shutter samples are not applied.
-        // Open item for the Look lock (Phase 3): the look in the headset must be the look of the page before the lock.
-        // The session draws straight to the headset: the look's tone curve and exposure are the renderer's own there.
-        if (look.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = look.exposure;
+        // The session draws straight to the headset, so the grade runs at the end of every material there
+        // (src/core/headsetgrade.ts): the tone curve at the exposure, then gain, lift and saturation, as the
+        // Sampler runs them on the page. No lens in a headset (kit/04, section 4). One sample a frame: whether
+        // a session wants the shutter's samples is not said in the kit. FOR NOW for that one point.
+        // Open item for the Look lock (Phase 3): the look in the headset, seen in a headset.
+        useHeadsetGrade(renderer, { exposure: look.exposure, toneCurve: look.toneCurve, gain: [look.grade.gain[0], look.grade.gain[1], look.grade.gain[2]], lift: [look.grade.lift[0], look.grade.lift[1], look.grade.lift[2]], saturation: look.grade.saturation });
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
         return api.headset.state();
