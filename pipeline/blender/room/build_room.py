@@ -43,6 +43,12 @@ def rng(name):
     return random.Random("room:" + name)
 
 
+def noise3(p):
+    """Three smooth noises of a place, as a vector. (mathutils' own noise_vector was MEASURED to give different numbers
+    on different runs of Blender 5.3.0; noise.noise gives the same ones every run.)"""
+    return Vector((noise.noise(p), noise.noise(p + Vector((31.7, -12.3, 7.9))), noise.noise(p + Vector((-17.1, 43.9, -28.6)))))
+
+
 def offset_of(name):
     r = rng("noise:" + name)
     return Vector((r.uniform(-50, 50), r.uniform(-50, 50), r.uniform(-50, 50)))
@@ -174,7 +180,7 @@ def thumbed(t, amount, size, name, keep=None):
     for v in t.verts:
         if keep and keep(v.co):
             continue
-        v.co += Vector(noise.noise_vector(v.co / size + off)) * amount
+        v.co += noise3(v.co / size + off) * amount
     return t
 
 
@@ -505,16 +511,18 @@ def build_lamp():
     # The chain it hangs by, from the ceiling to the shade's neck. (In its own space: the pivot is the origin.)
     for t in chain_links(0.0, top + 0.035, 0.034, 0.0032, 6 if FULL else 3, "lamp.chain"):
         into("room.lamp", t, pivot)
-    # The enamel shade: a shallow cone with a rolled rim and a neck, a thin shell with an inside.
+    # The enamel shade: a deep bowl with steep sides, a fat rolled rim and a neck (V1), a thin shell with an inside.
     wall = 0.003
+    H = LAMP["shadeHigh"]
     prof = [
-        (R - 0.004, rim + 0.004), (R + 0.004, rim - 0.001), (R + 0.007, rim + 0.004), (R + 0.003, rim + 0.01),
-        (R * 0.82, rim + LAMP["shadeHigh"] * 0.34), (R * 0.56, rim + LAMP["shadeHigh"] * 0.66), (0.085, top - 0.02), (0.052, top - 0.008), (0.05, top + 0.028), (0.03, top + 0.036), (0, top + 0.036),
+        (R - 0.007, rim + 0.007), (R + 0.003, rim - 0.003), (R + 0.011, rim + 0.004), (R + 0.006, rim + 0.014),
+        (R * 0.985, rim + H * 0.22), (R * 0.94, rim + H * 0.46), (R * 0.85, rim + H * 0.7), (R * 0.7, rim + H * 0.9), (R * 0.52, top),
+        (0.06, top + 0.004), (0.052, top + 0.008), (0.05, top + 0.028), (0.03, top + 0.036), (0, top + 0.036),
     ]
-    inner = [(0, top + 0.02), (0.042, top + 0.02), (0.046, top - 0.012), (0.08, top - 0.024), (R * 0.56 - wall, rim + LAMP["shadeHigh"] * 0.66 - wall), (R * 0.82 - wall, rim + LAMP["shadeHigh"] * 0.34 - wall)]
+    inner = [(0, top - 0.004), (R * 0.5, top - wall), (R * 0.7 - wall, rim + H * 0.9 - wall), (R * 0.85 - wall, rim + H * 0.7), (R * 0.94 - wall, rim + H * 0.46), (R * 0.985 - wall, rim + H * 0.22)]
     # One closed line: down the inside from the top, round the rim, up the outside to the neck's cap.
     outer_up = prof[:-1]  # from the rim up to the neck's cap
-    shell_line = [(0, top + 0.02)] + inner[1:] + outer_up[0:1]  # inside, from the top down to the rim
+    shell_line = inner + outer_up[0:1]  # inside, from the top down to the rim
     full_line = shell_line + outer_up[1:] + [(0, top + 0.036)]
     t = lathe(full_line, Q["round"] + 4, 0.3)
     # A rim that has been knocked: two dents, and no true circle anywhere.
@@ -633,7 +641,7 @@ def build_neon():
     pts.append((-w * 0.16, -h / 2, -0.03))
     # Bent by hand over a flame: the line wanders a little.
     off = offset_of("neon")
-    pts = [Vector(p) + Vector(noise.noise_vector(Vector(p) * 6 + off)) * 0.004 for p in pts]
+    pts = [Vector(p) + noise3(Vector(p) * 6 + off) * 0.004 for p in pts]
     t = tube(pts, rad, Q["tubeSides"])
     at(t, (cx, cy, cz + 0.012))
     into("room.neon-sign.tube", t)

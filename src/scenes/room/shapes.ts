@@ -7,6 +7,7 @@
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { config } from "../../core/config";
 import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
@@ -84,8 +85,9 @@ export const loadShapes = async (source: ArrayBuffer | string, set: ShapeSet): P
 /**
  * The plain stand-in light (part room.light-bake) and the one plain stand-in material, together: no scene lights
  * (so nobody else's material is touched), one flat colour for every part, made brighter or darker by where the bulb
- * hangs now and how bright it is, by the neon, and by a little fill. Nothing is shadowed; the bulb only lights what
- * the shade's rim lets it see. Starting numbers of the room builder; not a look, and not the clay.
+ * hangs now and how bright it is, by what the lit table throws back up, by the neon, and by a little fill. Nothing is
+ * shadowed; the bulb only lights what the shade's rim lets it see. It is here so that a shape can be read as a shape
+ * and the lamp going out can be seen. Starting numbers of the room builder; not a look, and not the clay.
  */
 const LIGHT = {
   colour: 0x9a968c,
@@ -96,6 +98,9 @@ const LIGHT = {
   lampFall: 1.0,
   /** What the lamp gives above the rim's line: the glow through and off the shade. */
   lampSpill: 0.05,
+  /** What the lit table and floor throw back into the room, from the table's middle, wrapped round every shape. */
+  bounce: 1.1,
+  bounceFall: 0.35,
   neon: 0.5,
   neonFall: 1.4,
 } as const;
@@ -121,7 +126,9 @@ uniform vec3 neonAt;
 uniform vec3 neonColour;
 uniform float neonLevel;
 uniform vec4 light; // fill, fill from above, lamp, lamp spill
-uniform vec2 fall; // lamp, neon
+uniform vec3 fall; // lamp, neon, bounce
+uniform vec3 bounceAt;
+uniform float bounce;
 uniform float flagged;
 varying vec3 vAt;
 varying vec3 vNormal;
@@ -136,8 +143,11 @@ void main() {
   float fromLamp = lampLevel * light.z * mix(light.w, 1.0, inCone) * lambert(n, toLamp) / (1.0 + fall.x * dot(toLamp, toLamp));
   vec3 toNeon = (viewMatrix * vec4(neonAt, 1.0)).xyz - vAt;
   float fromNeon = neonLevel * lambert(n, toNeon) / (1.0 + fall.y * dot(toNeon, toNeon));
+  vec3 toBounce = (viewMatrix * vec4(bounceAt, 1.0)).xyz - vAt;
+  float wrapped = 0.5 + 0.5 * dot(n, normalize(toBounce));
+  float fromBounce = lampLevel * bounce * wrapped * wrapped / (1.0 + fall.z * dot(toBounce, toBounce));
   float fill = light.x * (1.0 + light.y * dot(n, up));
-  vec3 lit = colour * (fill + fromLamp) + colour * neonColour * fromNeon;
+  vec3 lit = colour * (fill + fromLamp + fromBounce) + colour * neonColour * fromNeon;
   gl_FragColor = vec4(mix(lit, colour, flagged), 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -160,7 +170,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes): Roo
     neonColour: { value: new THREE.Color(neon.colour) },
     neonLevel: { value: 1 },
     light: { value: new THREE.Vector4(LIGHT.fill, LIGHT.fillFromAbove, LIGHT.lamp, LIGHT.lampSpill) },
-    fall: { value: new THREE.Vector2(LIGHT.lampFall, LIGHT.neonFall) },
+    fall: { value: new THREE.Vector3(LIGHT.lampFall, LIGHT.neonFall, LIGHT.bounceFall) },
+    bounceAt: { value: new THREE.Vector3(lamp.pivot[0], config.seat.tableHeightM, lamp.pivot[2]) },
+    bounce: { value: LIGHT.bounce },
     flagged: { value: 0 },
   };
   /** The one plain stand-in material: every shape of the room wears it. */
