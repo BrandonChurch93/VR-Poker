@@ -131,6 +131,87 @@
    }
   },
   {
+   "id": "bed.fan_motor",
+   "row": "bed.fan_motor",
+   "kind": "loop",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/bed.fan_motor.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0,
+    "end": 20
+   },
+   "seconds": 20,
+   "loop": {
+    "seconds": 20,
+    "source": {
+     "pass": true,
+     "lines": [
+      "PASS: the loop's join: the step from the last sample to the first is 0.00006; the largest step between neighbours within 0.05 s of the join is 0.00356 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -42.5 dB and the last -42.6 dB (0.15 dB apart; allowed 1 dB)"
+     ]
+    },
+    "sets": {
+     "opus": {
+      "wrapped": false,
+      "start": 0,
+      "end": 20,
+      "proven": true,
+      "tried": [
+       {
+        "how": "as it is",
+        "pass": true,
+        "decodedSamples": 960000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00191; the largest step between neighbours within 0.05 s of the join is 0.00392 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -42.5 dB and the last -42.9 dB (0.43 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     },
+     "mp3": {
+      "wrapped": true,
+      "start": 0.5,
+      "end": 20.5,
+      "proven": true,
+      "tried": [
+       {
+        "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+        "pass": true,
+        "decodedSamples": 1008000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00084; the largest step between neighbours within 0.05 s of the join is 0.00356 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -42.7 dB and the last -42.9 dB (0.14 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/bed.fan_motor.ogg",
+     "bytes": 294617,
+     "sha256": "c8602cec33946b79",
+     "seconds": 20,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -25.3
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/bed.fan_motor.mp3",
+     "bytes": 505172,
+     "sha256": "34faf99a04a21e6f",
+     "seconds": 21,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -25.7
+    }
+   }
+  },
+  {
    "id": "fan.tick.1",
    "row": "fan.tick",
    "kind": "perf",
