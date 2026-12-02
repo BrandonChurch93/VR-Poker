@@ -2,7 +2,7 @@
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
 import { ACTIONS } from "../puppet/actions";
-import { ACT_OF_LINE, BUSINESS, countOf, IDLE_ROWS_DRAWN, idleRows, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow, type Shows } from "./played";
+import { ACT_OF_LINE, BUSINESS, countOf, IDLE_ROWS_DRAWN, idleRows, LOOKS, PART_OF, playedFor, SIDE_PARTS, TELL_PERFORMANCE, type CigarStepsRow, type Shows } from "./played";
 
 export interface TableInput {
   /** Every performance name of the body's file, in the file's order, with its steps. */
@@ -81,12 +81,21 @@ export const gameRows = (input: TableInput): GameRow[] => {
     }
   }
   const tellWords = input.performances.filter((p) => /\bbluff|\btell\b/i.test(p.what ?? ""));
-  rows.push({
-    id: "tell sal_puffs_faster",
-    kind: "UNKNOWN",
-    name: null,
-    why: `a tell starts no action. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and the face's puff beats shorter (${w("contractTell")}). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell. Performances whose own words have "bluff" or "tell": ${tellWords.length === 0 ? "none" : tellWords.map((p) => `${p.name}: "${p.what}"`).join("; ")}. Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today`,
-  });
+  if (names.has(TELL_PERFORMANCE)) {
+    rows.push({
+      id: "tell sal_puffs_faster",
+      kind: "PLAYS",
+      name: TELL_PERFORMANCE,
+      why: `a tell starts no action of the puppet. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and the face's puff beats shorter (${w("contractTell")}). The built man draws this row himself while the word is in tells and his action is idle, from the tick the engine wrote for the word in tellSince (src/core/CONTRACT.md, section M), whole and once, eased in (played.ts, tellAt and easeAt; the lead, Dec 2, 2026, 3:25 PM MT). In any other action, and after the row's last step, he is drawn as without it`,
+    });
+  } else {
+    rows.push({
+      id: "tell sal_puffs_faster",
+      kind: "UNKNOWN",
+      name: null,
+      why: `a tell starts no action. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and the face's puff beats shorter (${w("contractTell")}). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell. Performances whose own words have "bluff" or "tell": ${tellWords.length === 0 ? "none" : tellWords.map((p) => `${p.name}: "${p.what}"`).join("; ")}. Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today`,
+    });
+  }
   for (const id of input.acts) {
     const line = id.slice("sal.act.".length);
     const action = ACT_OF_LINE[line];

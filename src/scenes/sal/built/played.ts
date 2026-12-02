@@ -53,7 +53,7 @@ export const SIDE_PARTS: Readonly<Record<string, string>> = {
   "sal.action.swap-cards": "flagged with \"ask for cards\" (parts.ts): the puppet has one action for the ask and the swap",
   "sal.action.look-at-the-player": "flagged by a look at the player (parts.ts, look) and by \"lean in\"",
   "sal.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
-  "sal.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
+  "sal.action.his-tell": "flagged when a tell shows (parts.ts, tell); drawn by the built man while the word shows and he is idle (tellAt)",
 };
 /** The line of his -> the puppet action that is its act (parts.ts, ACTS; the same test holds it). */
 export const ACT_OF_LINE: Readonly<Record<string, string>> = {
@@ -191,6 +191,35 @@ export const idleAt = (pick: number | undefined, since: number, tick: number, k:
   return count !== undefined && step < count ? { name, step, as: "PLAYS" } : null;
 };
 /**
+ * THE TELL'S ROW (the lead, Dec 2, 2026, 3:25 PM MT; the engine's `tellSince`, src/core/CONTRACT.md, section M).
+ * The kit's word (kit/02-SUBJECT.md): "He puffs faster when he is bluffing". The body's file holds one row for it,
+ * `sal.action.his-tell.1`. It is drawn while `tells` holds the word AND his action is `idle`, at the step
+ * floor((tick - tellSince[word]) / k): counted from the tick the word was put on, played whole and once. Before
+ * that tick, after the row's last step, with no word, with no tick for the word, or in any other action: null,
+ * and he is drawn as he was before this rule. An idle that begins with the word already on comes into the row at
+ * the step it has reached by then.
+ */
+export const TELL_WORD = "sal_puffs_faster";
+export const TELL_PERFORMANCE = "sal.action.his-tell.1";
+/** The engine's tick for each word of `tells`, on his slice: absent on a tree without it. */
+export interface TellSlice {
+  tellSince?: Readonly<Record<string, number>>;
+}
+/** The tick the word was put on, when the tell's row may be drawn in the idle he is in now; null when not. */
+export const tellSinceOf = (s: Readonly<ManState>, names: ReadonlySet<string>): number | null => {
+  if (s.action !== "idle" || !s.tells.includes(TELL_WORD) || !names.has(TELL_PERFORMANCE)) return null;
+  const since = (s as Readonly<ManState> & TellSlice).tellSince?.[TELL_WORD];
+  return since === undefined || !Number.isFinite(since) ? null : since;
+};
+/** The tell's row at the step it has reached at `tick`; null when it is not drawn (above). */
+export const tellAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, stepsOf?: (name: string) => number | undefined): Now | null => {
+  const since = tellSinceOf(s, names);
+  if (since === null || tick < since || tick < s.actionSince) return null;
+  const step = Math.floor((tick - since) / k);
+  const count = stepsOf?.(TELL_PERFORMANCE);
+  return count !== undefined && step < count ? { name: TELL_PERFORMANCE, step, as: "PLAYS" } : null;
+};
+/**
  * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
  * only on a puppet step. An action that is over (tick >= actionUntil) holds the home pose.
@@ -206,7 +235,8 @@ export const idleAt = (pick: number | undefined, since: number, tick: number, k:
  */
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Now => {
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
-  if (s.action === "idle") return !idles ? hold : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, s.actionSince, tick, k, names, shows, stepsOf) ?? hold;
+  // The tell's row first (tellAt): then the idle's own row, where those are drawn; then the home pose.
+  if (s.action === "idle") return tellAt(s, tick, k, names, stepsOf) ?? (!idles ? hold : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, s.actionSince, tick, k, names, shows, stepsOf) ?? hold);
   if (tick >= s.actionUntil || tick < s.actionSince) return hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names, shows).name;
   if (name === null) return hold;
@@ -260,6 +290,35 @@ export interface Ease {
  * pose, not from the pose in between that was drawn.
  */
 export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Ease | null => {
+  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+  // THE TELL'S ROW, EASED IN. The word was put on inside this idle: for `steps` puppet steps from that tick he is
+  // shown between what the idle held the tick before (the home pose, or the idle's own row) and the tell's row.
+  // ONE LEVEL ONLY, as below: an ease of the idle's own start that was still going is left where it stood.
+  const tell = steps > 0 ? tellSinceOf(s, names) : null;
+  if (tell !== null && tell > s.actionSince && tick >= tell && tellAt(s, tick, k, names, stepsOf)) {
+    const step = Math.floor((tick - tell) / k);
+    if (step < steps) {
+      const from = (idles ? idleAt((s as Readonly<ManState> & IdleSlice).idlePick, s.actionSince, tell - 1, k, names, shows, stepsOf) : null) ?? hold;
+      const u = step / steps;
+      return { from, step, steps, w: u * u * (3 - 2 * u) };
+    }
+  }
+  const start = easeOfStart(s, tick, k, names, shows, steps, stepsOf, idles);
+  if (start) return start;
+  // The idle began with the word already on, so he comes into the tell's row at a step past its first, and nothing
+  // above eases him (the action before had run out): he is eased from the home pose, from the idle's first tick.
+  if (tell !== null && tell <= s.actionSince && tick >= s.actionSince) {
+    const step = Math.floor((tick - s.actionSince) / k);
+    const into = tellAt(s, s.actionSince, k, names, stepsOf);
+    if (into && into.step > 0 && step < steps) {
+      const u = step / steps;
+      return { from: hold, step, steps, w: u * u * (3 - 2 * u) };
+    }
+  }
+  return null;
+};
+/** The ease out of what he did before this action's start (easeAt, above, says the whole rule). */
+const easeOfStart = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Ease | null => {
   const c = s as Readonly<ManState> & CutSlice;
   const cut = c.cut === true;
   const of = c.before ?? (cut ? c.cutOf : null);
@@ -273,7 +332,12 @@ export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: Re
   if (of.action === "idle") {
     // The idle before: `idlePick` is still that idle's number (it moves only when an idle begins), so it is read
     // only when the one before is an idle, never when this start is one.
-    const row = !idles || s.action === "idle" ? null : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, of.since, s.actionSince, k, names, shows, stepsOf);
+    // THE TELL'S ROW, EASED OUT OF: the word is still on and was put on before this start, so the idle before drew
+    // the tell's row from that tick (or from its own first tick). The step it had reached at this start is read
+    // as the idle's own row is. A word taken off since has no tick on the slice: then nothing is known of it here.
+    const since = s.action === "idle" ? undefined : s.tells.includes(TELL_WORD) && names.has(TELL_PERFORMANCE) ? (s as Readonly<ManState> & TellSlice).tellSince?.[TELL_WORD] : undefined;
+    const tellRow: Now | null = since !== undefined && since < s.actionSince && Math.floor((s.actionSince - since) / k) < (stepsOf?.(TELL_PERFORMANCE) ?? 0) ? { name: TELL_PERFORMANCE, step: Math.floor((s.actionSince - since) / k), as: "PLAYS" } : null;
+    const row = tellRow ?? (!idles || s.action === "idle" ? null : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, of.since, s.actionSince, k, names, shows, stepsOf));
     // Its last step is where the row ends of itself: nothing is eased out of there unless it is a cut.
     if (row && (cut || row.step < (stepsOf?.(row.name) ?? 0) - 1)) from = row;
   } else {

@@ -89,7 +89,7 @@ const WHERE: Record<string, [string, string]> = {
   manShoulders: ["src/scenes/sal/built/man.ts", "yawOnTop(chest, face.shoulders.yaw);"],
   idleFirst: ["src/scenes/sal/puppet/system.ts", 'start(s, "idle", [], 0, world, ctx, k);'],
   idleAfterAction: ["src/scenes/sal/puppet/system.ts", 'if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);'],
-  idleHeld: ["src/scenes/sal/built/played.ts", 'if (s.action === "idle") return !idles ? hold : idleAt('],
+  idleHeld: ["src/scenes/sal/built/played.ts", 'if (s.action === "idle") return tellAt(s, tick, k, names, stepsOf) ?? (!idles ? hold : idleAt('],
   businessList: ["src/scenes/sal/character.ts", "business: ["],
   businessPick: ["src/scenes/sal/puppet/system.ts", 'if (s.action === "idle" && T >= s.nextBusinessAt) {'],
   kitTell: ["kit/02-SUBJECT.md", "| His tell |"],

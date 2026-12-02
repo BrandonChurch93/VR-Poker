@@ -16,6 +16,9 @@ const points = (p: Places): Record<string, readonly number[]> => ({
   mouth: p.mouth,
   "head.centre": p.head.centre,
   "head.radiusM": [p.head.radiusM],
+  "head.top": p.head.top,
+  // a share of his standing height (1.494 m): held to a thousandth, which is 1.5 mm
+  headTop: [p.headTop],
   "grip.L": p.grip.L,
   "grip.R": p.grip.R,
   cigarTip: p.cigarTip ?? [],
@@ -25,7 +28,7 @@ const points = (p: Places): Record<string, readonly number[]> => ({
 describe("the built Sal's pinned points", () => {
   it("places.json holds every point as three numbers of the room, the radius as one, and says what pose and which files they are from", () => {
     for (const [name, v] of Object.entries(points(held))) {
-      expect(v.length, name).toBe(name === "head.radiusM" ? 1 : 3);
+      expect(v.length, name).toBe(name === "head.radiusM" || name === "headTop" ? 1 : 3);
       for (const n of v) expect(Number.isFinite(n), name).toBe(true);
     }
     expect(held.pose).toContain("sal.action.idle-at-the-table.1");

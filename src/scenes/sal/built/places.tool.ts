@@ -18,6 +18,9 @@ import { config } from "../../../core/config";
 import { emptyWorld } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
 import { boundsOf, type Bounds } from "./bounds";
+import { SAL } from "../character";
+import { standingM } from "../puppet/picture";
+import { trunkAtRest } from "../puppet/pose";
 import { seatSal, type BuiltSal } from "./man";
 import { cigarTipNow, cigarTipOf } from "./measure";
 import { builtOnDisk, builtPaths, joinFromDisk } from "./testing";
@@ -31,7 +34,15 @@ export interface Places {
   /** Metres, the room's own axes (x, y up, z). */
   eyes: P3;
   mouth: P3;
-  head: { centre: P3; radiusM: number };
+  /** centre and radiusM: the ball round the head's skin. top: the skin's highest point. */
+  head: { centre: P3; radiusM: number; top: P3 };
+  /**
+   * WHAT `headTop` OF HIS CHARACTER MUST BE TO FOLLOW THE MOUNTED HEAD (src/scenes/sal/character.ts, `build.headTop`:
+   * a share of his standing height, the radius of the stand-in's head ball): the height of `head.top` above the
+   * stand-in's head point at rest (src/scenes/sal/puppet/pose.ts, trunkAtRest), over his standing height
+   * (picture.ts, standingM). With it the stand-in's ball tops out where the mounted head does.
+   */
+  headTop: number;
   grip: { L: P3; R: P3 };
   cigarTip: P3 | null;
   mount: P3;
@@ -66,6 +77,8 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
   const box = new THREE.Box3().setFromPoints(room);
   const centre = box.getCenter(new THREE.Vector3());
   const radius = Math.max(...room.map((v) => v.distanceTo(centre)));
+  const top = room.reduce((a, v) => (v.y > a.y ? v : a));
+  const headTop = (top.y - trunkAtRest(SAL, config).head[1]) / standingM("Sal", config);
   // A lip: the skin's points that the shape moves more than half as far as the point it moves the most.
   const lip = (shape: string): THREE.Vector3[] => {
     const k = man.head.skins[0]!.at[shape];
@@ -87,12 +100,13 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
   const tip = cigarTipOf(man.head);
   return {
     about:
-      "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point; it is measured with the cigar in his mouth and with the head 10 degrees below level (forward), as the home pose holds it. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point, so the ball holds the whole skin mesh, with a share of neck that is UNKNOWN (not read). grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
+      "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. head.top: the highest point of the head's skin. headTop: what build.headTop of his character (src/scenes/sal/character.ts) must be for the stand-in's head ball to top out there: the height of head.top above the stand-in's head point at rest, over his standing height. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point; it is measured with the cigar in his mouth and with the head 10 degrees below level (forward), as the home pose holds it. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point, so the ball holds the whole skin mesh, with a share of neck that is UNKNOWN (not read). grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
     pose: "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
     from,
     eyes: p3(eyes),
     mouth: p3(mouth),
-    head: { centre: p3(centre), radiusM: round(radius) },
+    head: { centre: p3(centre), radiusM: round(radius), top: p3(top) },
+    headTop: round(headTop),
     grip: { L: p3(at(man.body.holds.L)), R: p3(at(man.body.holds.R)) },
     cigarTip: tip ? (cigarTipNow(man.head, tip).map(round) as P3) : null,
     mount: p3(at(man.body.mount)),

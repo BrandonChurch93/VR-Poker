@@ -13,9 +13,10 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
+import { breathAt } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
-import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
 import * as puppetPose from "../puppet/pose";
 import { frameOf, poseOf } from "../puppet/pose";
@@ -42,6 +43,30 @@ export interface Beat {
   shoulderTurnDegAtBeat1: number;
   bones: Readonly<Record<string, number>>;
 }
+/**
+ * THE BEAT AND THE FACE'S STEP (the lead, Dec 2, 2026, 4:16 PM MT). On the page the face is on its steps (15 a
+ * second: faceAt reads the beat at the first tick of the step and holds it), so the beat changes once a step, by as
+ * much as 1 from one tick to the next: 9 degrees of a shoulder bone. THREE WAYS to lay it on, and the first is the
+ * one drawn until the lead rules (BEAT_ACROSS):
+ *  - "none": the face's own beat, held for the step. The pose changes on a step and on no tick between two steps,
+ *    which tests/scene.sal.joined.test.ts holds for every bone ("the pose is the same, number for number, on every
+ *    tick between two puppet steps").
+ *  - "ticks": the lead's ruling as written: inside the face step the beat changes in, the shoulders go from the
+ *    step before's beat to this step's in equal parts, one a tick (beatLaid). It turns a shoulder a quarter as far
+ *    in one tick, and it moves two bones on ticks between two puppet steps: THAT TEST FAILS WITH IT.
+ *  - "steps": on the steps only, the mean of the step before's beat and this step's. The pose still changes on
+ *    steps alone; a shoulder turns at most half as far in one tick when the beat arrives in one step.
+ * No way holds a new number: the length is the face step's own. Each is a function of the tick alone: no history.
+ */
+export type BeatAcross = "none" | "ticks" | "steps";
+export const BEAT_ACROSS: BeatAcross = "none";
+export const beatLaid = (was: number, now: number, tick: number, per: number, across: BeatAcross = "ticks"): number => {
+  if (across === "none") return now;
+  if (across === "steps") return (was + now) / 2;
+  if (!(per > 1)) return now;
+  const inStep = tick - Math.floor(tick / per) * per;
+  return inStep + 1 >= per ? now : was + ((now - was) * (inStep + 1)) / per;
+};
 export const BEAT: Beat = { shoulderTurnDegAtBeat1: beatFile.shoulderTurnDegAtBeat1, bones: beatFile.bones };
 
 interface Track {
@@ -127,6 +152,8 @@ export interface JoinOptions {
   cutSeconds?: number;
   /** The laugh's shoulder beat, read from the body's own file (the tests do). Null: no beat is laid on (a test states the move without it). Left out: beat.json. */
   beat?: Beat | null;
+  /** How the beat is laid across the face's step (BEAT_ACROSS says the three ways). Left out: BEAT_ACROSS. */
+  beatAcross?: BeatAcross;
 }
 export interface DrawOptions {
   /** For a bench: play this performance at this step, whatever world.men.Sal says. */
@@ -142,6 +169,13 @@ export interface Shown {
   thingOut: number;
   /** 0 to 1: how much of the look's head turn was laid on (LOOK_STILL); 1 away from the cigar's take. */
   look: number;
+  /**
+   * 0 to 1: the laugh's beat as it was laid on the shoulders at this tick (BEAT_ACROSS, beatLaid). As drawn today
+   * it is `face.breath.beat` itself; so it is with a smooth face or a face handed in, whatever the way.
+   */
+  beat: number;
+  /** The seat as this frame gave it to faceAt (his eyes' point, half the distance between them, his forward and up); null when a face was handed in. */
+  seat: Seat | null;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
   /**
@@ -242,6 +276,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const shows = options.shows ?? SHOWS;
   // The laugh's beat: the bones it names, each with its turn at beat 1 (radians). A name the file does not hold is said aloud.
   const beat = options.beat === undefined ? BEAT : options.beat;
+  const beatAcross = options.beatAcross ?? BEAT_ACROSS;
   const beatBones = Object.entries(beat?.bones ?? {}).map(([name, share]) => {
     const bone = options.body.getObjectByName(name);
     if (!bone) throw new Error(`built Sal: the body's file holds no bone named ${name} (the laugh's beat, beat.json)`);
@@ -408,11 +443,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
+    let beatWas: number | null = null;
+    let seat: Seat | null = null;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
-      if (eyeL && eyeR) _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
-      else head.root.getWorldPosition(_v);
+      // The mounted head's two eyeballs (`eyeball_L`, `eyeball_R`, at the mount's scale): the point midway between
+      // them, and half the distance between them. With no eyeballs in the file: the head's own point, and the face
+      // player's own half (src/faces/live.ts, `seat.eyeHalfM ?? 0.04`).
+      let eyeHalfM: number | undefined;
+      if (eyeL && eyeR) {
+        _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
+        eyeHalfM = _a.distanceTo(_b) / 2;
+      } else head.root.getWorldPosition(_v);
       body.head.getWorldQuaternion(_now);
       root.getWorldQuaternion(_man);
       // the action's own turn of the head, in the room: where the bone stands now over where it stands at rest
@@ -427,11 +470,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         config: c,
         performance: options.lines?.get(s.lineId) ?? null,
         lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
+        seat: (seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z], ...(eyeHalfM === undefined ? {} : { eyeHalfM }) }),
         body: { puff: told.puff, smile: told.smile, brow: told.brow, thingOut },
         stepped: man.stepped,
         head: head.numbers,
       });
+      // The beat one face step earlier, for the ease across the step (beatLaid): read as the face reads this
+      // step's (src/faces/face.ts, `laughLine`: the file of the line he says, or of the one he said last), from
+      // the slice as it stands now. Where that file does not give the face's own beat at this step's first tick,
+      // nothing is eased. A line that began inside the step before has no beat there: the ease starts from 0.
+      if (man.stepped && beatAcross !== "none") {
+        const per = c.clock.tickHz / c.faces.stepHz;
+        const first = Math.floor(tick / per) * per;
+        const file = options.lines?.get(s.lineId) ?? options.lines?.get(s.lastLineId) ?? null;
+        if (breathAt(world, "Sal", first, c, file).beat === face.breath.beat) beatWas = breathAt(world, "Sal", first - per, c, file).beat;
+      }
     }
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL): by this step of this performance alone.
@@ -474,7 +527,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
     // The laugh's beat: each shoulder bone about its own X axis, on top of the action's turn. No beat: no bone is touched.
-    if (face.breath.beat !== 0) for (const b of beatBones) b.bone.quaternion.multiply(_about.setFromAxisAngle(X_AXIS, face.breath.beat * b.rad));
+    const laid = beatWas === null ? face.breath.beat : beatLaid(beatWas, face.breath.beat, tick, c.clock.tickHz / c.faces.stepHz, beatAcross);
+    if (laid !== 0) for (const b of beatBones) b.bone.quaternion.multiply(_about.setFromAxisAngle(X_AXIS, laid * b.rad));
     order.push("beat");
     root.updateMatrixWorld(true);
     // 6. The cigar's own move at a cut: from where it sat in the hand (riding the chest as it stands now) to
@@ -489,7 +543,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _n.compose(_p0, _q0, _s0).premultiply(_m.copy(own.node.parent!.matrixWorld).invert()).decompose(own.node.position, own.node.quaternion, own.node.scale);
       own.node.updateMatrixWorld(true);
     }
-    return { now, face, cigar: want, thingOut, look, order, ease: cut && from ? { ...cut, from, cigarFrom } : null };
+    return { now, face, cigar: want, thingOut, look, beat: laid, seat, order, ease: cut && from ? { ...cut, from, cigarFrom } : null };
   };
 
   const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };
