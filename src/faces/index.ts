@@ -1,0 +1,11 @@
+// src/faces: THE FACE PLAYER. Read src/faces/CONTRACT.md first.
+// This file has no three.js in it, so a test, a tool or a system can use it without a browser.
+// The head itself (three.js) is `./head`, the viewer is `./viewer`.
+export * from "./types";
+export { faceAt, blinkFace } from "./face";
+export { lineAt } from "./line";
+export { readPerformance, valuesAt, curveAt, closedAt, moodAt, lookMarkedAt, FORMAT_VERSION } from "./performance";
+export { pickSteps, digitsOf, framesOfDigits, shownFrame, phaseOf, stepCount, stepSpan } from "./step";
+export { LIVE, HEAD_NUMBERS_STATED, manSeed, blinkStarts, blinkTicks, blinkShape, blinkAt, lookBlinkStart, dartAt, lookAtTick, turnTo, eyeShapes, listenAt, breathAt, accentAt } from "./live";
+export { MEN, PARTS, ownShapes, isMouthShape, isEyeLook, emptyShapes } from "./names";
+export { restOf } from "./rest";

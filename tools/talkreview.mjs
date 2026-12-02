@@ -1,0 +1,325 @@
+#!/usr/bin/env node
+// npm run talkreview -- [--piece KEY] [--list] [--no-deliver] [--replace]
+// Run it as: node tools/talkreview.mjs
+// The test talking Brandon receives at Review stop 2 (kit/11-TALK.md, section 8; kit/08-BUILD-ORDER.md,
+// Phase 5): the eight pieces of script/review_set.json, each DRY (no room, no beds, no place), on a plain card
+// that shows the captions, named by export.files.reviewTalk.
+//   - The rows play in the piece's order. Two rows that follow each other inside one moment the game plays as a
+//     sequence (script/moments.json, play "sequence") stand as far apart as the game's engine would put them
+//     (src/talk/engine.ts): after the row before by talk.gapSeconds of the row's `lands`; a row that "cuts in"
+//     starts before the row before it has ended and does not stop it; a sound "under the line" starts under the
+//     line before it, TUNING.underLineAt of the way through (src/talk/tuning.ts), and never stops it.
+//   - Between two rows that are not of one sequence the game would wait for an action (a deal, a bet, a fold):
+//     there the file holds talk.reviewBetweenCallsSeconds of silence, in place of the action.
+//   - A row lasts as long as the list of what ships says its file is (`seconds`), as in the game (the sound's
+//     lineSeconds). Only voice files that ship are used (public/audio/manifest.json, kind "line"; the files of
+//     its first set). A piece with a row that does not ship is NOT filled with silence: the command says which
+//     rows are missing and makes no file for that piece.
+//   - Captions: a voice file's word times are not trusted until its timing is marked checked (kit/addenda/009,
+//     section 4), and the engine does not read them (src/talk/captions.ts: NOT BUILT). The parts of a caption
+//     and when each shows are asked of the engine's own captionParts, never worked out here. A sound without
+//     words and a cue have no caption, as in the game; the card names them in small type so a note can find them.
+//   - Levels: through renderMix of tools/lib/mixer.mjs, as the game's offline mix sets a voice (each file to
+//     mix.voiceLufs), no place, no room; then one gain for the whole file to mix.programLufs, held under
+//     mix.truePeakMaxDb. No limiter, no compressor.
+// The ninth file (export.files.reviewTalkInRoom: "One hand at the table" as it sounds in the room, from a
+// scripted take with its seed recorded, mixed from that take's event log) is NOT made by this command: the
+// game cannot yet be scripted to say the piece's rows in a take (src/capture/worldtake.ts takes one `line`).
+// It says so and never fakes one.
+// Videos and records go to out/work/talk-review/ with copies in deliver/ (both git-ignored). Nobody in the
+// build can hear (mix.note): a record holds what was measured, never how it sounds.
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, root, at } from "./lib/cli.mjs";
+import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
+import { decode } from "./mix.mjs";
+import { exportName, keepFile } from "./keep.mjs";
+import { drawCards, encodeCards } from "./lib/cardvideo.mjs";
+import { twoChannels } from "./sampler.mjs";
+
+export const USAGE = "Usage: node tools/talkreview.mjs [--piece KEY] [--list] [--no-deliver] [--replace]";
+
+/** This command's own numbers: nothing in the kit or the config gives them. Seconds. */
+export const OWN = {
+  openSeconds: 6, // the opening card (it holds the measured loudness), in silence
+  leadSeconds: 0.5, // silence before the first row
+  endSeconds: 1.5, // silence after the last row has ended
+};
+
+const num = (v, places = 2) => (Number.isFinite(v) ? Number(v.toFixed(places)) : null);
+const signed = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+
+/** The file of a shipped voice piece, from the repo's root. */
+export const shippedPath = (manifest, piece) => `public/audio/${manifest.sets.first.dir}/${piece.file}.${manifest.sets.first.ext}`;
+
+/**
+ * The eight pieces as they will be made. Pure. `lines` is script/lines.json, `momentOf` gives the moment of a
+ * row (script/moments.json: { id, play }), `has(path)` says whether a file is on disk.
+ * Returns [{ nn, key, name, rows: [{ n, id, speaker, kind, lands, moment, play, file, seconds }], missing: [{ id, why }] }].
+ */
+export const piecesOf = (reviewSet, lines, manifest, momentOf, has = () => true) => {
+  const row = new Map(lines.map((r) => [r.id, r]));
+  return reviewSet.pieces.map((p, i) => {
+    const missing = [];
+    const rows = p.ids.map((id, n) => {
+      const r = row.get(id);
+      if (!r) {
+        missing.push({ id, why: "no row of script/lines.json" });
+        return { n: n + 1, id };
+      }
+      const item = manifest?.items?.[id];
+      const piece = item?.kind === "line" ? item.pieces?.[0] : null;
+      const file = piece ? shippedPath(manifest, piece) : null;
+      if (!piece) missing.push({ id, why: "not in the list of what ships (public/audio/manifest.json)" });
+      else if (!has(file)) missing.push({ id, why: `${file} is in the list of what ships and is not on disk` });
+      const m = momentOf(id);
+      return { n: n + 1, id, speaker: r.speaker, kind: r.kind, lands: r.lands, moment: m?.id ?? null, play: m?.play ?? null, file, seconds: piece?.seconds ?? null, listLufs: piece?.lufs ?? null, listPeakDb: piece?.peakDb ?? null };
+    });
+    return { nn: i + 1, key: p.key, name: p.name, rows, missing };
+  });
+};
+
+/** The exported name of a piece, without its ending. Every word of the piece's name starts with a capital, as the pattern's own example does. */
+export const nameOf = (cfg, piece) => exportName(cfg, { key: "reviewTalk", nn: piece.nn, fill: { "Piece name": piece.name.replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase()) }, resolution: `${cfg.formats.preview.width}x${cfg.formats.preview.height}` });
+
+/**
+ * When each row starts and ends, in ticks from the start of the file, by the engine's rules (see the head).
+ * Pure. `talk` is the config's, `tuning` src/talk/tuning.ts's TUNING, `tickHz` the clock's.
+ * Returns { rows: [{ ...row, startTick, endTick, wait: { rule, seconds, afterRow } }], ticks }.
+ */
+export const scheduleOf = (rows, talk, tuning, tickHz, own = OWN) => {
+  const ticks = (s) => Math.round(s * tickHz);
+  const out = [];
+  let lastEnd = ticks(own.openSeconds);
+  let before = null; // the row before, not counting sounds under a line
+  for (const r of rows) {
+    const length = Math.max(1, ticks(r.seconds));
+    let startTick;
+    let wait;
+    if (!before) {
+      startTick = lastEnd + ticks(own.leadSeconds);
+      wait = { rule: "the first row: nothing is before it, its `lands` has nothing to follow", seconds: own.leadSeconds, afterRow: null };
+    } else if (r.lands === "under the line") {
+      startTick = before.startTick + Math.round((before.endTick - before.startTick) * tuning.underLineAt);
+      wait = { rule: `under the line before it, ${tuning.underLineAt} of the way through it (TUNING.underLineAt); it does not stop the line`, seconds: num((startTick - before.endTick) / tickHz, 4), afterRow: before.id };
+    } else if (r.moment && r.moment === before.moment && r.play === "sequence") {
+      const gap = talk.gapSeconds[r.lands];
+      const g = typeof gap === "number" ? gap : 0;
+      startTick = lastEnd + ticks(g);
+      wait = { rule: `the game's own wait inside one sequence: "${r.lands}"${typeof gap === "number" ? ` (talk.gapSeconds, ${g} s after the row before ends)` : " (no gap: when the row before ends)"}${g < 0 ? "; the row before is not stopped" : ""}`, seconds: g, afterRow: before.id };
+    } else {
+      startTick = lastEnd + ticks(talk.reviewBetweenCallsSeconds);
+      wait = { rule: "the game would wait for an action here (the two rows are not of one sequence): talk.reviewBetweenCallsSeconds of silence", seconds: talk.reviewBetweenCallsSeconds, afterRow: before.id };
+    }
+    const row = { ...r, startTick, endTick: startTick + length, wait };
+    out.push(row);
+    if (r.lands !== "under the line" || !before) {
+      lastEnd = row.endTick;
+      before = row;
+    }
+  }
+  const end = Math.max(lastEnd, ...out.map((r) => r.endTick));
+  return { rows: out, ticks: end + ticks(own.endSeconds) };
+};
+
+/**
+ * What the card shows at each frame: the caption part of the spoken line that started last and still runs, and
+ * any sound without words that runs. `partsOf(id, startTick, endTick)` is the engine's captionParts.
+ * Returns the stretches [{ fromFrame, frames, line: { n, id, speaker, part, parts, from, to, rows } | null, sounds: [{ n, id, speaker }] }],
+ * the first of them the opening card (`open: true`).
+ */
+export const stretchesOf = (schedule, tickHz, fps, partsOf, own = OWN) => {
+  const perFrame = tickHz / fps;
+  if (!Number.isInteger(perFrame)) throw new Error(`clock.tickHz ${tickHz} does not divide evenly by ${fps} frames a second.`);
+  const frames = Math.ceil(schedule.ticks / perFrame);
+  const open = Math.round(own.openSeconds * fps);
+  const parts = new Map(schedule.rows.filter((r) => r.kind === "line").map((r) => [r.id, partsOf(r.id, r.startTick, r.endTick)]));
+  const stateAt = (tick) => {
+    let line = null;
+    for (const r of schedule.rows) if (r.kind === "line" && r.startTick <= tick && tick < r.endTick && (!line || r.startTick >= line.startTick)) line = r;
+    let shown = null;
+    if (line) {
+      const ps = parts.get(line.id);
+      const i = ps.findIndex((p) => p.startTick <= tick && tick < p.endTick);
+      if (i >= 0) shown = { n: line.n, id: line.id, speaker: line.speaker, part: i + 1, parts: ps.length, from: ps[i].from, to: ps[i].to, rows: ps[i].rows };
+    }
+    const sounds = schedule.rows.filter((r) => r.kind !== "line" && r.startTick <= tick && tick < r.endTick).map((r) => ({ n: r.n, id: r.id, speaker: r.speaker }));
+    return { line: shown, sounds };
+  };
+  const out = [{ open: true, fromFrame: 0, frames: open, line: null, sounds: [] }];
+  let key = null;
+  for (let f = open; f < frames; f++) {
+    const s = stateAt(f * perFrame);
+    const k = `${s.line ? `${s.line.id}#${s.line.part}` : "-"}|${s.sounds.map((x) => x.id).join(",")}`;
+    if (k === key) out[out.length - 1].frames++;
+    else out.push({ fromFrame: f, frames: 1, ...s });
+    key = k;
+  }
+  return { stretches: out, frames, parts };
+};
+
+/** The words on the loudness reached, for the opening card and the record. Pure. Every number in them is measured. */
+export const levelWords = (stats, mix) => {
+  if (stats.lufs === null) return "The loudness of this file could not be measured.";
+  const short = Math.max(0, mix.programLufs - stats.lufs);
+  return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. Each voice file is set to ${mix.voiceLufs} LUFS, as the game's mix sets a voice; then one gain for the whole file: ${signed(stats.programGainDb)} dB.${stats.heldByPeak ? ` It was held by the peak of its loudest row, so the file is ${short.toFixed(2)} dB under the ${mix.programLufs} LUFS a finished video is brought to.` : ` It reaches the ${mix.programLufs} LUFS a finished video is brought to.`} No limiter and no compressor.`;
+};
+
+/** The cards of one piece, for tools/lib/cards.py. `spoken(id)` gives a row's words. Pure but for the paths. */
+export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "" }) => {
+  const header = `VR Poker  |  Test Talk ${String(piece.nn).padStart(2, "0")}  |  ${piece.name}`;
+  const count = piece.rows.length;
+  return shown.stretches.map((s, i) => {
+    const out = join(dir, `${String(i).padStart(3, "0")}.png`);
+    if (s.open) {
+      return {
+        out, header, counter: `${count} rows`, title: piece.name,
+        blocks: [
+          { style: "body", text: `${count} rows of the script, dry: the voices alone, no room and no other sound.` },
+          { style: "dim", text: `The captions are the game's own. The waits are the game's; where the game would wait for an action there is ${piece.betweenCalls} s of silence. Nobody in the build has heard any of these voices.` },
+          { style: "small", accent: true, text: level },
+        ],
+        footer: "Each card names the row at its foot, so a note like \"row 3\" can be found in the record beside this file.",
+      };
+    }
+    const row = s.line ? piece.schedule.rows[s.line.n - 1] : null;
+    const sounds = s.sounds.map((x) => `${x.speaker}: a sound without words (row ${x.n}, ${x.id}); the game shows no caption for it`).join("\n");
+    return {
+      out, header, counter: s.line ? `row ${s.line.n} of ${count}` : s.sounds.length ? `row ${s.sounds[0].n} of ${count}` : "",
+      blocks: [
+        ...(s.line ? [{ style: "speaker", text: s.line.speaker }, { style: "caption", text: s.line.rows.map(([a, b]) => spoken(s.line.id).slice(a, b)).join("\n") }] : []),
+        ...(sounds ? [{ style: "dim", text: sounds }] : []),
+      ],
+      footer: row ? `row ${row.n}  |  ${row.id}  |  ${row.speaker}  |  starts at ${(row.startTick / tickHz).toFixed(2)} s${s.line.parts > 1 ? `  |  caption part ${s.line.part} of ${s.line.parts}` : ""}` : s.sounds.length ? `row ${s.sounds[0].n}  |  ${s.sounds[0].id}  |  ${s.sounds[0].speaker}  |  a sound without words` : `silence  |  from ${(s.fromFrame / fps).toFixed(2)} s`,
+    };
+  });
+};
+
+/** The dry sound of one piece through the game's own offline mix. `read(file)` gives one channel of a shipped file at RATE. */
+export const soundOf = (schedule, cfg, read) => {
+  const samples = new Map(schedule.rows.map((r) => [r.id, read(r.file)]));
+  // One row of the log for each row, as the game writes a voice (src/sound/system.ts): kind "line", the man's own key.
+  const events = schedule.rows.map((r) => ({ tick: r.startTick, id: r.id, kind: "line", take: 0, key: `line:${r.speaker}:${r.id}` }));
+  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false });
+  if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} row(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
+  const rows = schedule.rows.map((r) => {
+    const own = samples.get(r.id);
+    const from = Math.round((r.startTick / cfg.clock.tickHz) * RATE);
+    const inFile = [mixed.left.slice(from, Math.min(mixed.left.length, from + own.length)), mixed.right.slice(from, Math.min(mixed.right.length, from + own.length))];
+    const level = mixed.stats.levels[`line|${r.id}|0`];
+    return { id: r.id, decodedSeconds: num(own.length / RATE, 4), file: { truePeakDb: num(truePeakDb([own])), lufs: num(integratedLufs([own])) }, inFile: { truePeakDb: num(truePeakDb(inFile)), lufs: num(integratedLufs(inFile)) }, classGainDb: level?.gainDb ?? null, classMeasure: level?.measure ?? null };
+  });
+  return { ...mixed, rows };
+};
+
+/** The engine's own caption parting and what it reads, loaded from src/ (TypeScript, through tsx). */
+const engine = async () => {
+  const { register } = await import("tsx/esm/api");
+  register();
+  const [captions, data, tuning] = await Promise.all(["captions.ts", "data.ts", "tuning.ts"].map((f) => import(pathToFileURL(at("src", "talk", f)).href)));
+  return { captionParts: captions.captionParts, hasCaption: captions.hasCaption, LINE: data.LINE, MOMENT_OF_ENTRY: data.MOMENT_OF_ENTRY, TUNING: tuning.TUNING };
+};
+
+const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, replace }) => {
+  const { width, height, fps } = cfg.formats.preview;
+  const tickHz = cfg.clock.tickHz;
+  const name = nameOf(cfg, piece);
+  const out = join(dir, `${name}.mp4`);
+  const work = join(dir, "work", safeName(piece.key));
+  const schedule = scheduleOf(piece.rows, cfg.talk, eng.TUNING, tickHz);
+  const shownAt = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b));
+  const sound = soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))));
+  // The sound is as long as the frames: the last frame may reach past the last tick.
+  const length = Math.round((shownAt.frames / fps) * RATE);
+  const fit = (ch) => (ch.length === length ? ch : (() => { const a = new Float32Array(length); a.set(ch.subarray(0, Math.min(length, ch.length))); return a; })());
+  const wav = join(work, "sound.wav");
+  const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(sound.stats, cfg.mix) });
+  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
+  writeFileSync(wav, wavBytes(fit(sound.left), fit(sound.right)));
+  const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: shownAt.stretches[i].frames })), wav, out, width, height, fps });
+  const p = video.probe;
+  const checks = {
+    frames: p.video?.frames === shownAt.frames,
+    video: p.video?.codec === "h264" && p.video?.pixFmt === "yuv420p" && p.video?.width === width && p.video?.height === height && p.video?.fps === fps,
+    audio: p.audio?.codec === "aac" && p.audio?.rate === RATE && p.audio?.channels === 2,
+    truePeak: sound.stats.truePeakDb !== null && sound.stats.truePeakDb <= cfg.mix.truePeakMaxDb,
+    program: sound.stats.lufs !== null && (Math.abs(sound.stats.lufs - cfg.mix.programLufs) <= 0.5 || sound.stats.heldByPeak),
+    everyLineCaptioned: schedule.rows.filter((r) => r.kind === "line").every((r) => shownAt.stretches.some((s) => s.line?.id === r.id)),
+  };
+  const back = twoChannels(out);
+  const readBack = { truePeakDb: num(truePeakDb(back)), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
+  const timing = (id) => manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null;
+  const record = await recordOf(import.meta.url, {
+    what: "test talking, dry", piece: piece.key, pieceName: piece.name, nn: piece.nn, name: `${name}.mp4`,
+    list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) }, lines: { file: "script/lines.json", sha256: sha256Of(at("script", "lines.json")) },
+    format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
+    talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt },
+    waits: "Inside one sequence of the game (script/moments.json, play \"sequence\") the engine's own waits (src/talk/engine.ts); between two rows that are not of one sequence, where the game waits for an action, talk.reviewBetweenCallsSeconds of silence. Each row's `wait` says which.",
+    captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied): shared out by characters over the row's length. No voice file's word times are used: none is marked checked (kit/addenda/009, section 4) and the engine does not read them. Positions in the row's words are recorded, never the words.",
+    levels: "Each row through renderMix of tools/lib/mixer.mjs with no place and no room: a voice file is set to mix.voiceLufs; then one gain for the whole file to mix.programLufs, held under mix.truePeakMaxDb.",
+    program: { beforeProgram: sound.stats.beforeProgram, programGainDb: sound.stats.programGainDb, heldByPeak: sound.stats.heldByPeak, lufs: sound.stats.lufs, truePeakDb: sound.stats.truePeakDb, programLufs: cfg.mix.programLufs, shortOfProgramDb: sound.stats.lufs === null ? null : num(Math.max(0, cfg.mix.programLufs - sound.stats.lufs)), measured: "MEASURED on the samples handed to the encoder", words: levelWords(sound.stats, cfg.mix) },
+    readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
+    rows: schedule.rows.map((r, i) => ({
+      n: r.n, id: r.id, speaker: r.speaker, kind: r.kind, lands: r.lands, moment: r.moment,
+      file: r.file, sha256: sha256Of(at(...r.file.split("/"))),
+      startSeconds: num(r.startTick / tickHz, 4), endSeconds: num(r.endTick / tickHz, 4), seconds: r.seconds, startTick: r.startTick, endTick: r.endTick, wait: r.wait,
+      caption: r.kind === "line" ? (shownAt.parts.get(r.id) ?? []).map((c) => ({ from: c.from, to: c.to, rows: c.rows, fromSeconds: num(c.startTick / tickHz, 4), toSeconds: num(c.endTick / tickHz, 4) })) : "none: a sound without words has no caption in the game",
+      timing: timing(r.id) ?? "the list of what ships gives no checked timing for this row",
+      classGainDb: sound.rows[i].classGainDb, classMeasure: sound.rows[i].classMeasure,
+      measured: { decodedSeconds: sound.rows[i].decodedSeconds, fileTruePeakDb: sound.rows[i].file.truePeakDb, fileLufs: sound.rows[i].file.lufs, inFileTruePeakDb: sound.rows[i].inFile.truePeakDb, inFileLufs: sound.rows[i].inFile.lufs, note: "MEASURED; a loudness of null is a file under 0.4 s, too short for the gated measure" },
+      listLufs: r.listLufs, listPeakDb: r.listPeakDb,
+    })),
+    output: { path: shown(out), bytes: readFileSync(out).length, sha256: sha256Of(out), probe: p },
+    heard: "UNKNOWN: nobody in the build can hear (mix.note)",
+  });
+  writeJson(`${out}.record.json`, record);
+  const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+  console.log(`Test Talk ${String(piece.nn).padStart(2, "0")} ${piece.name}: ${shown(out)}, ${piece.rows.length} rows, ${record.format.seconds} s, ${shownAt.frames} frames; ${sound.stats.lufs} LUFS, true peak ${sound.stats.truePeakDb} dB, gain ${sound.stats.programGainDb} dB${sound.stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
+  if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
+  if (deliver) {
+    const fill = { "Piece name": name.split(" - ")[2] };
+    const target = join(root, "deliver", `${name}.mp4`);
+    if (replace && existsSync(target) && sha256Of(target) !== record.output.sha256) for (const f of [target, `${target}.record.json`]) rmSync(f, { force: true });
+    const kept = await keepFile({ from: out, to: "deliver", key: "reviewTalk", nn: piece.nn, fill });
+    console.log(`  ${kept.already ? "already in" : "copied to"} ${shown(kept.target)}`);
+  }
+  return { piece, name, out, record };
+};
+
+const run = async (argv) => {
+  const o = parse(argv, { valued: ["piece"], switches: ["list", "no-deliver", "replace"] });
+  if (o._.length) throw new UsageError("Nothing is given without a name.");
+  const cfg = config();
+  const manifestFile = at("public", "audio", "manifest.json");
+  if (!existsSync(manifestFile)) throw new Error("There is no list of what ships (public/audio/manifest.json): no test talking can be made.");
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+  const reviewSet = JSON.parse(readFileSync(at(...cfg.talk.reviewSet.split("/")), "utf8"));
+  const lines = JSON.parse(readFileSync(at("script", "lines.json"), "utf8"));
+  const eng = await engine();
+  const pieces = piecesOf(reviewSet, lines, manifest, (id) => eng.MOMENT_OF_ENTRY.get(id) ?? null, (file) => existsSync(at(...file.split("/"))));
+  if (o.piece && !pieces.some((p) => p.key === o.piece)) throw new UsageError(`--piece is one of ${pieces.map((p) => p.key).join(", ")}, not ${o.piece}.`);
+  const chosen = pieces.filter((p) => !o.piece || p.key === o.piece);
+  if (o.list) {
+    for (const p of chosen) {
+      console.log(`${nameOf(cfg, p)}.mp4: ${p.rows.length} rows${p.missing.length ? `, ${p.missing.length} MISSING: no file would be made` : ""}`);
+      for (const r of p.rows) console.log(`  ${String(r.n).padStart(3)}  ${r.id}  ${r.speaker ?? "?"}  ${r.lands ?? ""}  ${r.file ?? "MISSING"}`);
+    }
+    return 0;
+  }
+  needDisk(cfg);
+  const dir = at("out", "work", "talk-review");
+  let notMade = 0;
+  for (const p of chosen) {
+    if (p.missing.length) {
+      notMade++;
+      console.log(`Test Talk ${String(p.nn).padStart(2, "0")} ${p.name}: NOT MADE. ${p.missing.length} of its ${p.rows.length} rows ${p.missing.length === 1 ? "does" : "do"} not ship: ${p.missing.map((m) => `${m.id} (${m.why})`).join("; ")}. A piece is never filled with silence.`);
+      continue;
+    }
+    await make(p, cfg, eng, { dir, manifestFile, manifest, deliver: !o["no-deliver"], replace: !!o.replace });
+  }
+  if (!o.piece) console.log(`The ninth file (${cfg.export.files.reviewTalkInRoom}) is not made by this command: the game cannot yet be scripted to say the rows of "One hand at the table" in a take (see the head of tools/talkreview.mjs).`);
+  return notMade ? 1 : 0;
+};
+
+await main(import.meta.url, "Test talking", USAGE, run);

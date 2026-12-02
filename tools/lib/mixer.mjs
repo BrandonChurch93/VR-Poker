@@ -78,6 +78,30 @@ export const integratedLufs = (channels, rate = RATE) => {
   return kept.length ? lufsOf(meanOf(kept)) : -Infinity;
 };
 
+/** The two ways a file's loudness is measured for its level, as the record's `levels` names them. */
+export const MEASURES = { gated: "integrated, gated (BS.1770)", whole: "whole file, under one block" };
+
+/**
+ * The loudness a file's level is set by: { lufs, measure }. A file of one 0.4 s block or more is measured as
+ * `integratedLufs` does. A shorter one has no block to gate: its loudness is the same K-weighted formula over
+ * its whole length as one block, with no gate (-0.691 + 10 log10 of the mean square, summed over the channels),
+ * so a short bed, voice or piece of music is set by its class like any other (kit/12-SOUND.md, section 8).
+ * Silence gives -Infinity either way.
+ */
+export const levelLufs = (channels, rate = RATE) => {
+  if (rate !== RATE) throw new Error(`Loudness is measured at ${RATE} Hz, not ${rate}.`);
+  const n = channels[0].length;
+  if (n >= Math.round(0.4 * rate)) return { lufs: integratedLufs(channels, rate), measure: MEASURES.gated };
+  if (!n) return { lufs: -Infinity, measure: MEASURES.whole };
+  let e = 0;
+  for (const ch of channels.map(kWeighted)) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += ch[i] * ch[i];
+    e += sum / n;
+  }
+  return { lufs: lufsOf(e), measure: MEASURES.whole };
+};
+
 const TAPS = 6;
 const PHASES = [1, 2, 3].map((p) => {
   const h = [];
@@ -230,9 +254,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const cls = classOf(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
     if (!levels.has(levelKey)) {
-      const lufs = cls === "sound" ? null : integratedLufs([samples]);
+      const measured = cls === "sound" ? { lufs: null, measure: null } : levelLufs([samples]);
+      const lufs = measured.lufs;
       const target = cls === "voice" ? mix.voiceLufs : cls === "bed" ? mix.voiceLufs - mix.bedsBelowVoiceDb : cls === "radio" ? mix.voiceLufs - mix.radioBelowVoiceDb : null;
-      levels.set(levelKey, { class: cls, fileLufs: lufs, targetLufs: target, gain: target !== null && Number.isFinite(lufs) ? gainDb(target - lufs) : 1 });
+      levels.set(levelKey, { class: cls, fileLufs: lufs, measure: measured.measure, targetLufs: target, gain: target !== null && Number.isFinite(lufs) ? gainDb(target - lufs) : 1 });
     }
     const fileGain = levels.get(levelKey).gain;
     const start = v.startTick * perTick;
@@ -334,7 +359,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       lufs: num(lufs),
       truePeakDb: num(peak),
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : voiceOverRestDb,
-      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), targetLufs: v.targetLufs, gainDb: num(20 * Math.log10(v.gain)) }])),
+      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, targetLufs: v.targetLufs, gainDb: num(20 * Math.log10(v.gain)) }])),
     },
     played,
     skipped,

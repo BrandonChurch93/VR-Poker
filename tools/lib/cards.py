@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Draws the plain cards of the samplers and the test talking (kit/12-SOUND.md, section 9;
+kit/11-TALK.md, section 8): text on a flat ground, written as PNG files (so no JPEG is ever a
+video's source; kit/PROGRESS.md, Workspace record, on colour range).
+
+Run by tools/lib/cardvideo.mjs as: python3 tools/lib/cards.py SPEC.json
+SPEC.json: { "width", "height", "cards": [ { "out", "header", "counter", "badge", "title",
+"blocks": [ { "text", "style" } ], "footer" } ] }. Every field but "out" may be left out.
+Styles: "body" (wrapped), "small" (wrapped, may shrink to fit), "caption" (the rows are given,
+one a line of the text, and are never wrapped again), "speaker", "dim".
+It prints one JSON line: the fonts used and, for each card, whether any text was shortened.
+Nothing here reads a clock or a random number: the same spec gives the same pictures.
+"""
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+GROUND = (20, 18, 16)
+TEXT = (237, 230, 214)
+DIM = (165, 156, 140)
+AMBER = (224, 170, 70)
+RULE = (70, 62, 52)
+
+FONTS = {
+    "regular": [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/lato/Lato-Medium.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+    ],
+    "bold": [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/lato/Lato-Bold.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+    ],
+}
+
+
+def font_file(kind):
+    for f in FONTS[kind]:
+        if os.path.exists(f):
+            return f
+    raise SystemExit("cards.py: no font found for " + kind + "; looked for " + ", ".join(FONTS[kind]))
+
+
+_cache = {}
+
+
+def font(kind, size):
+    key = (kind, size)
+    if key not in _cache:
+        _cache[key] = ImageFont.truetype(font_file(kind), size)
+    return _cache[key]
+
+
+def wrap(draw, text, fnt, width):
+    """Breaks text into rows no wider than `width` pixels, at spaces. A word wider than a row stands alone."""
+    rows = []
+    for para in str(text).split("\n"):
+        words = para.split(" ")
+        row = ""
+        for w in words:
+            trial = w if not row else row + " " + w
+            if draw.textlength(trial, font=fnt) <= width or not row:
+                row = trial
+            else:
+                rows.append(row)
+                row = w
+        rows.append(row)
+    return rows
+
+
+def draw_card(card, width, height):
+    img = Image.new("RGB", (width, height), GROUND)
+    d = ImageDraw.Draw(img)
+    s = height / 720.0  # every size below is for a card 720 high
+    px = lambda v: int(round(v * s))
+    margin = px(64)
+    inner = width - 2 * margin
+    shortened = False
+
+    # The top line: what this video is, and which card of how many.
+    top = px(40)
+    if card.get("header"):
+        d.text((margin, top), card["header"], font=font("regular", px(26)), fill=DIM)
+    if card.get("counter"):
+        f = font("bold", px(26))
+        d.text((width - margin - d.textlength(card["counter"], font=f), top), card["counter"], font=f, fill=DIM)
+    d.line([(margin, top + px(44)), (width - margin, top + px(44))], fill=RULE, width=max(1, px(2)))
+
+    # The bottom line.
+    foot_h = 0
+    if card.get("footer"):
+        f = font("regular", px(24))
+        rows = wrap(d, card["footer"], f, inner)[:2]
+        foot_h = len(rows) * px(32)
+        y = height - px(36) - foot_h
+        d.line([(margin, y - px(14)), (width - margin, y - px(14))], fill=RULE, width=max(1, px(2)))
+        for r in rows:
+            d.text((margin, y), r, font=f, fill=DIM)
+            y += px(32)
+
+    y = top + px(72)
+    bottom = height - px(36) - foot_h - (px(28) if foot_h else 0)
+
+    if card.get("badge"):
+        f = font("bold", px(28))
+        text = card["badge"]
+        w = int(d.textlength(text, font=f)) + px(28)
+        d.rectangle([margin, y, margin + w, y + px(44)], fill=AMBER)
+        d.text((margin + px(14), y + px(6)), text, font=f, fill=GROUND)
+        y += px(62)
+
+    if card.get("title"):
+        size = 64
+        while size > 34 and d.textlength(card["title"], font=font("bold", px(size))) > inner:
+            size -= 2
+        f = font("bold", px(size))
+        d.text((margin, y), card["title"], font=f, fill=TEXT)
+        y += px(size) + px(26)
+
+    blocks = card.get("blocks") or []
+    for i, b in enumerate(blocks):
+        style = b.get("style", "body")
+        text = b.get("text", "")
+        if not text:
+            continue
+        if style == "caption":
+            # The rows come from the game's own caption breaking; they are drawn as given.
+            size = 50
+            rows = text.split("\n")
+            while size > 28 and max(d.textlength(r, font=font("regular", px(size))) for r in rows) > inner:
+                size -= 2
+            f = font("regular", px(size))
+            for r in rows:
+                d.text((margin, y), r, font=f, fill=TEXT)
+                y += px(size) + px(16)
+            y += px(14)
+            continue
+        if style == "speaker":
+            f = font("bold", px(40))
+            d.text((margin, y), text, font=f, fill=AMBER)
+            y += px(40) + px(22)
+            continue
+        if style == "body":
+            size, lead, colour, kind, least = 40, 12, TEXT, "regular", 30
+        elif style == "dim":
+            size, lead, colour, kind, least = 30, 10, DIM, "regular", 24
+        else:  # small
+            size, lead, colour, kind, least = 26, 8, AMBER if b.get("accent") else DIM, "regular", 17
+        # What is left of the card for this block: an even share of the room left among the blocks still to come.
+        room = max(px(40), (bottom - y) // max(1, len([x for x in blocks[i:] if x.get("text")])))
+        if i == len(blocks) - 1 or all(not x.get("text") for x in blocks[i + 1 :]):
+            room = bottom - y
+        while True:
+            f = font(kind, px(size))
+            rows = wrap(d, text, f, inner)
+            need = len(rows) * (px(size) + px(lead))
+            if need <= room or size <= least:
+                break
+            size -= 1
+        f = font(kind, px(size))
+        step = px(size) + px(lead)
+        fit = max(1, room // step)
+        if len(rows) > fit:
+            rows = rows[:fit]
+            last = rows[-1]
+            tail = " ... (the rest is in the record)"
+            while last and d.textlength(last + tail, font=f) > inner:
+                last = last[:-1]
+            rows[-1] = last + tail
+            shortened = True
+        for r in rows:
+            d.text((margin, y), r, font=f, fill=colour)
+            y += step
+        y += px(16)
+
+    os.makedirs(os.path.dirname(os.path.abspath(card["out"])), exist_ok=True)
+    img.save(card["out"], format="PNG", optimize=False)
+    return shortened
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: python3 tools/lib/cards.py SPEC.json")
+    with open(sys.argv[1], "r", encoding="utf-8") as fh:
+        spec = json.load(fh)
+    width, height = int(spec["width"]), int(spec["height"])
+    out = []
+    for card in spec["cards"]:
+        out.append({"out": card["out"], "shortened": draw_card(card, width, height)})
+    print(json.dumps({"fonts": {k: font_file(k) for k in FONTS}, "cards": out}))
+
+
+if __name__ == "__main__":
+    main()
