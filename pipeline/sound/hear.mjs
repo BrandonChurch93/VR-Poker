@@ -16,15 +16,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { hearing, twoHearings } from "./lib/words.mjs";
+import { hearing, twoHearings, readSameWords } from "./lib/words.mjs";
 
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const MODELS = ["small.en", "medium.en"];
 export const TOOL = "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz";
 const dataFile = path.join(root, "audio/records/words-heard.json");
 const listFile = path.join(root, "audio/records/WORDS-HEARD.md");
-const sameFile = path.join(root, "pipeline/sound/stt/same-words.json");
-export const sameWords = () => JSON.parse(fs.readFileSync(sameFile, "utf8"));
+// Decision B39: the list lives in config/showcase.json under elevenlabs.checks.sameWords.
+export const sameWords = () => readSameWords(JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")));
 const python = () => process.env.SOUND_STT_PYTHON || path.join(root, "out/work/stt/venv/bin/python");
 const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()) + " MT";
@@ -84,14 +84,19 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
   };
   const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
   const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));
-  const again = cuts.filter((c) => !firstOf.get(c.id).pass);
+  // Decision B39: a breath syllable left out where the row asks for a wordless sound passes; both hearings stay on the record.
+  const breathOf = (h) => (h?.syllablesLeftOut ?? []).filter((w) => (wordless.breath ?? []).includes(w));
+  const again = cuts.filter((c) => !firstOf.get(c.id).pass || breathOf(firstOf.get(c.id)).length);
   const second = hearFiles(again.map(fileOf), MODELS[1], data);
   const rows = new Map();
   for (const c of cuts) {
     const a = firstOf.get(c.id);
     const b = second.has(fileOf(c)) ? one(c, second.get(fileOf(c))) : null;
     const alone = c.made === "one line alone";
-    const v = twoHearings(a, b, { alone });
+    let v = twoHearings(a, b, { alone });
+    if (v.pass && (breathOf(a).length || breathOf(b).length)) v = { ...v, listenFirst: true, tail: true, verdict: `passed: "${[...new Set([...breathOf(a), ...breathOf(b)])].join('", "')}" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first` };
+    // kit/addenda/009, section 6 (M27): a line cut at the silence between two sayings of its words ships named among those to listen to first.
+    if (c.halves && v.pass) v = { ...v, listenFirst: true, verdict: `passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the ${c.halves.kept} stretch kept (kit/addenda/009, M27); named among those to listen to first` };
     const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
     // The verdict of a file that has not changed keeps the time it was first given.
     const was = data.rows[c.id];
@@ -128,8 +133,9 @@ if (isMain) {
     const head = ["| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |", "| --- | --- | --- | --- | --- | --- |"];
     const faults = rows.filter((r) => r.fault);
     const remakes = rows.filter((r) => !r.fault && r.remake);
-    const listen = rows.filter((r) => !r.fault && !r.remake && r.listenFirst);
-    const passed = rows.filter((r) => r.pass === true);
+    const listen = rows.filter((r) => !r.fault && !r.remake && r.listenFirst && !r.tail);
+    const tail = rows.filter((r) => r.tail);
+    const passed = rows.filter((r) => r.pass === true && !r.tail);
     const section = (title, list) => [`## ${title} (${list.length})`, "", ...(list.length ? [...head, ...list.map(line)] : ["None."]), ""];
     fs.writeFileSync(
       listFile,
@@ -138,7 +144,7 @@ if (isMain) {
         "",
         `The speech-to-text check of \`kit/addenda/009\`, section 5 (the manager's call M24). STATED by a tool: ${TOOL}; models ${MODELS.join(" then ")}. No ElevenLabs call and no credits. It is a tool's word, not a hearing: nobody in the build can hear.`,
         "",
-        "- Each cut file is heard by itself. Compared: the row's `spoken` words with the words heard, letters and digits only, case aside, a number as digits or as words, and the spellings of `pipeline/sound/stt/same-words.json`. Laugh and breath syllables are not words where the row asks for a wordless sound.",
+        "- Each cut file is heard by itself. Compared: the row's `spoken` words with the words heard, letters and digits only, case aside, a number as digits or as words, and the spellings of `config/showcase.json, key elevenlabs.checks.sameWords`. Laugh and breath syllables are not words where the row asks for a wordless sound.",
         "- Two hearings: a row the first model does not hear as its own words is heard by the second. If either hears the row's words, the row passes. A take is never failed on one hearing alone.",
         "- A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.",
         "- Written by `node pipeline/sound/hear.mjs --cuts`.",
@@ -148,6 +154,7 @@ if (isMain) {
         ...section("A fault by both hearings", faults),
         ...section("A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7)", remakes),
         ...section("Not failed, to listen to first, with what was heard", listen),
+        ...section("Passed, and named at the tail of those to listen to first (Decision B39)", tail),
         ...section("Passed", passed),
       ].join("\n"),
     );

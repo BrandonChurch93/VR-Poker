@@ -9,114 +9,114 @@
  "text_sent": "[dry, almost kind] I was being polite.",
  "scene": {
   "file": "audio/voice/source/pride.take1.wav",
-  "start": 36.815,
+  "start": 37.77,
   "end": 39.24
  },
- "seconds": 2.425,
+ "seconds": 1.47,
  "words": {
-  "start": 0.148,
-  "end": 1.641
+  "start": -0.807,
+  "end": 0.686
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.128,
-   "end": 0.148
+   "start": -0.827,
+   "end": -0.807
   },
   {
    "c": "I",
-   "start": 0.148,
-   "end": 0.188
+   "start": -0.807,
+   "end": -0.767
   },
   {
    "c": " ",
-   "start": 0.188,
-   "end": 0.228
+   "start": -0.767,
+   "end": -0.727
   },
   {
    "c": "w",
-   "start": 0.228,
-   "end": 0.308
+   "start": -0.727,
+   "end": -0.647
   },
   {
    "c": "a",
-   "start": 0.308,
-   "end": 0.388
+   "start": -0.647,
+   "end": -0.567
   },
   {
    "c": "s",
-   "start": 0.388,
-   "end": 0.468
+   "start": -0.567,
+   "end": -0.487
   },
   {
    "c": " ",
-   "start": 0.468,
-   "end": 0.588
+   "start": -0.487,
+   "end": -0.367
   },
   {
    "c": "b",
-   "start": 0.588,
-   "end": 0.612
+   "start": -0.367,
+   "end": -0.343
   },
   {
    "c": "e",
-   "start": 0.612,
-   "end": 0.636
+   "start": -0.343,
+   "end": -0.319
   },
   {
    "c": "i",
-   "start": 0.636,
-   "end": 0.66
+   "start": -0.319,
+   "end": -0.295
   },
   {
    "c": "n",
-   "start": 0.66,
-   "end": 0.684
+   "start": -0.295,
+   "end": -0.271
   },
   {
    "c": "g",
-   "start": 0.684,
-   "end": 0.708
+   "start": -0.271,
+   "end": -0.247
   },
   {
    "c": " ",
-   "start": 0.708,
-   "end": 0.788
+   "start": -0.247,
+   "end": -0.167
   },
   {
    "c": "p",
-   "start": 0.788,
-   "end": 0.895
+   "start": -0.167,
+   "end": -0.06
   },
   {
    "c": "o",
-   "start": 0.895,
-   "end": 1.001
+   "start": -0.06,
+   "end": 0.046
   },
   {
    "c": "l",
-   "start": 1.001,
-   "end": 1.108
+   "start": 0.046,
+   "end": 0.153
   },
   {
    "c": "i",
-   "start": 1.108,
-   "end": 1.268
+   "start": 0.153,
+   "end": 0.313
   },
   {
    "c": "t",
-   "start": 1.268,
-   "end": 1.428
+   "start": 0.313,
+   "end": 0.473
   },
   {
    "c": "e",
-   "start": 1.428,
-   "end": 1.588
+   "start": 0.473,
+   "end": 0.633
   },
   {
    "c": ".",
-   "start": 1.588,
-   "end": 1.641
+   "start": 0.633,
+   "end": 0.686
   }
  ],
  "matched": "letter for letter",

@@ -53,10 +53,7 @@
   "source": "TTS",
   "charged": 140
  },
- "failedRows": [
-  "C6.23",
-  "C6.24"
- ],
+ "failedRows": [],
  "answer": {
   "alignment": {
    "characters": [
@@ -2038,6 +2035,89 @@
    "when": "Dec 2, 2026, 2:36:02 AM MT",
    "reason": "the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of",
    "moved": []
+  },
+  {
+   "when": "Dec 2, 2026, 3:57:53 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": [
+    {
+     "id": "C6.19",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 0,
+      "end": 2.969
+     },
+     "now": {
+      "start": 0,
+      "end": 2.82
+     }
+    },
+    {
+     "id": "C6.20",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 2.97,
+      "end": 9.1
+     },
+     "now": {
+      "start": 2.95,
+      "end": 7.2
+     }
+    },
+    {
+     "id": "C6.21",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 9.41,
+      "end": 10.088
+     },
+     "now": {
+      "start": 7.35,
+      "end": 9.89
+     }
+    },
+    {
+     "id": "C6.22",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 10.12,
+      "end": 11.845
+     },
+     "now": {
+      "start": 10.12,
+      "end": 11.76
+     }
+    },
+    {
+     "id": "C6.23",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 11.845,
+      "end": 14.565
+     },
+     "now": {
+      "start": 11.82,
+      "end": 14.465
+     }
+    },
+    {
+     "id": "C6.24",
+     "before": {
+      "file": "audio/voice/source/peanut.take1.wav",
+      "start": 14.565,
+      "end": 15.44
+     },
+     "now": {
+      "start": 14.5,
+      "end": 15.44
+     }
+    }
+   ]
+  },
+  {
+   "when": "Dec 2, 2026, 3:59:40 AM MT",
+   "reason": "kit/addenda/009, section 3 (the manager's call M22): cut by the scene's measured silences, found by the words heard; the take is not a failed take",
+   "moved": []
   }
  ],
  "rechecks": [
@@ -2051,5 +2131,14 @@
     "no word is clipped"
    ]
   }
- ]
+ ],
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "In the glass! He got it in the glass! That is now a three dollar whiskey with a free peanut. Heh, heh, heh, heh. Did Vince just laugh? Vince laughed! Somebody write it down! No, I didn't.",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
 }

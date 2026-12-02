@@ -10,9 +10,9 @@
  "scene": {
   "file": "audio/voice/source/peanut.take1.wav",
   "start": 10.12,
-  "end": 11.845
+  "end": 11.76
  },
- "seconds": 1.725,
+ "seconds": 1.64,
  "words": {
   "start": 0.04,
   "end": 1.728

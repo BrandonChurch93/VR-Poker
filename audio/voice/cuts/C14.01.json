@@ -10,9 +10,9 @@
  "scene": {
   "file": "audio/voice/source/head.take1.wav",
   "start": 0.15,
-  "end": 3.865
+  "end": 3.175
  },
- "seconds": 3.715,
+ "seconds": 3.025,
  "words": {
   "start": 0.09,
   "end": 3.09

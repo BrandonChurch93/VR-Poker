@@ -1,0 +1,144 @@
+{
+ "id": "D2.81",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[surprised, softer] You never told me that.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 36.4,
+  "end": 37.64
+ },
+ "seconds": 1.24,
+ "words": {
+  "start": -0.877,
+  "end": 0.416
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.884,
+   "end": -0.877
+  },
+  {
+   "c": "Y",
+   "start": -0.877,
+   "end": -0.85
+  },
+  {
+   "c": "o",
+   "start": -0.85,
+   "end": -0.824
+  },
+  {
+   "c": "u",
+   "start": -0.824,
+   "end": -0.797
+  },
+  {
+   "c": " ",
+   "start": -0.797,
+   "end": -0.677
+  },
+  {
+   "c": "n",
+   "start": -0.677,
+   "end": -0.653
+  },
+  {
+   "c": "e",
+   "start": -0.653,
+   "end": -0.629
+  },
+  {
+   "c": "v",
+   "start": -0.629,
+   "end": -0.605
+  },
+  {
+   "c": "e",
+   "start": -0.605,
+   "end": -0.581
+  },
+  {
+   "c": "r",
+   "start": -0.581,
+   "end": -0.557
+  },
+  {
+   "c": " ",
+   "start": -0.557,
+   "end": -0.477
+  },
+  {
+   "c": "t",
+   "start": -0.477,
+   "end": -0.397
+  },
+  {
+   "c": "o",
+   "start": -0.397,
+   "end": -0.37
+  },
+  {
+   "c": "l",
+   "start": -0.37,
+   "end": -0.344
+  },
+  {
+   "c": "d",
+   "start": -0.344,
+   "end": -0.317
+  },
+  {
+   "c": " ",
+   "start": -0.317,
+   "end": -0.237
+  },
+  {
+   "c": "m",
+   "start": -0.237,
+   "end": -0.197
+  },
+  {
+   "c": "e",
+   "start": -0.197,
+   "end": -0.157
+  },
+  {
+   "c": " ",
+   "start": -0.157,
+   "end": -0.077
+  },
+  {
+   "c": "t",
+   "start": -0.077,
+   "end": 0.043
+  },
+  {
+   "c": "h",
+   "start": 0.043,
+   "end": 0.163
+  },
+  {
+   "c": "a",
+   "start": 0.163,
+   "end": 0.283
+  },
+  {
+   "c": "t",
+   "start": 0.283,
+   "end": 0.403
+  },
+  {
+   "c": ".",
+   "start": 0.403,
+   "end": 0.416
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
