@@ -6,7 +6,11 @@
 //   - a line's voice is brought to mix.voiceLufs; a bed (order 1 of sound/sounds.json, and every loop) to
 //     mix.bedsBelowVoiceDb under it; the radio and the tape to mix.radioBelowVoiceDb under it; any other
 //     sound plays as loud as its kept file, times the row's gain, falling with distance from the head;
-//   - a placed sound sits between the ears by where it is; the room answers for mix.roomReverbSeconds;
+//   - the radio's music and the static under it come out of one small speaker: one channel through the narrow
+//     band TUNING.radioBandHz of src/sound/tuning.ts (the two filters of src/sound/player.ts), at its place;
+//   - a placed sound sits between the ears by where it is; the room answers for mix.roomReverbSeconds (the
+//     voices, the placed sounds and what comes out of the radio's speaker feed it);
+//   - a voice is never given a gain that puts its own true peak over mix.truePeakMaxDb (Decision B50);
 //   - the whole is brought to mix.programLufs and held under mix.truePeakMaxDb (true peak);
 //   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb).
 // It reads the WAV sources under audio/, never the files that ship, and it never builds a source's path
@@ -35,6 +39,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { OWN, RATE, classOf, plainRow, renderMix, wavBytes } from "./lib/mixer.mjs";
+import { fromSrc } from "./lib/src.mjs";
+
+/** The live player's own numbers (src/sound/tuning.ts): the band of the radio's speaker is read from here. */
+export const SOUND_TUNING = (await fromSrc("sound", "tuning.ts")).TUNING;
 
 export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]";
 
@@ -201,6 +209,15 @@ export const soundLogOf = (take) => {
   throw new Error(`Not a take this command can read: its format is ${take.format}.`);
 };
 
+/**
+ * The band of the one small speaker a row comes out of, or null: the radio's music and the static under it
+ * through TUNING.radioBandHz, the tape's hiss through TUNING.tapeBandHz. The numbers are the live player's
+ * own (src/sound/tuning.ts, read through tsx), never copied here. A piece of music played from a thing (the
+ * tape in the boombox) is told by the row's `source` in src/sound/player.ts; the log this command reads has
+ * no such field yet, so such a row gets the radio's band here: STATED, to be mended with the boombox.
+ */
+export const speakerBand = (row) => (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : row.kind === "music" || row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : null);
+
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
 export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true } = {}) => {
   const span = ticks ?? take.ticks - fromTick;
@@ -227,7 +244,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, speakerBand });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -266,7 +283,7 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
