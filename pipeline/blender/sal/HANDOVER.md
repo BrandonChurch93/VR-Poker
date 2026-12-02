@@ -149,8 +149,17 @@ an older build, today's number is here and in `RESULTS.md`. Nothing here says a 
    87, 102); the pale band under the right sleeve by the cuff; the left fingertips against the right thumb (90, 91);
    the left hand behind the head's top (101); the chin over the collar and the tie's knot (38 step 5; 104, 109, 118,
    121); the card hand against the chest (41, 42, 43, 51); the right thumb on the card hand's fingers (47 step 4);
-   the pale strip beside the tie (43, 44, 54); the trunk's front to the table's near edge at rest and at the deepest
-   lean; fingertips and palm at strip 110; the hand across the cards and the fingers at strip 116.
+   the pale strip beside the tie (43, 44, 54); fingertips and palm at strip 110; the hand across the cards and the fingers at strip 116.
+   MEASURED at 1:50 PM MT on build 3 (scratch scripts, nothing built or changed):
+   - THE TRUNK'S FRONT TO THE TABLE'S NEAR EDGE (no sleeve; the table stand-in is a disc of radius 0.6 m, 0.662 to
+     0.752 m high, its near edge at y -0.259). At rest the nearest point is a button, 0.9 mm; the waistcoat 4.1 mm;
+     the trousers 19.5 mm; the jacket's trunk 32.4 mm; the shirt 106.6; the tie 128.3. At the deepest leans (laugh 2
+     step 7, lean 24; idle 2 step 21; pull-in-the-pot 1 step 6; push-the-pot 1 step 11): a button 0.6 mm (1.7 at
+     idle 2), the waistcoat 2.7 mm (3.6), the jacket 31.5 to 32.0 mm (18.8 at idle 2 step 21). 0 points inside.
+   - THE CHIN OVER THE COLLAR AND THE KNOT (the head's points before the mount and 0.06 m or more under it, 0.02 m
+     or more over the neck cut; the set of points differs by step, since the box moves with the mount). At rest:
+     tie 36.1 mm, shirt 37.7, jacket 80.8. Laugh 2 step 7: tie 104.2, shirt 95.5. Idle 2 step 21: tie 99.8, shirt
+     89.3. Lean-back 2 step 14: tie 17.5 mm, SHIRT 2.2 mm, jacket 37.3.
 6. C, said by the record, NOTHING BUILT, the lead rules: act D1.58 ("mouth full of peanuts": the row turns his chest
    and opens his right hand; the words name no move of the body); hands.slap (the event names no cheek; built for
    his own LEFT); use.quarters.hit and use.tonic.nothing (the events name no move; the kit asks only the flinch and
@@ -268,8 +277,9 @@ head width over shoulder width 0.5122 and 0.3654; head HEIGHT over standing heig
 over head height 1.2343 and 0.9244; shoulder width over standing height 0.3837 and 0.4024. In metres, built: the head
 file is 0.219 m wide; the sleeve tops stand 0.600 m apart; the jacket's widest row is 0.524 m; the shoulder joints
 are 0.424 m apart. So by the record the head's height is P1's and its WIDTH is short (0.75 of P1's for its height);
-the shoulders are 0.0187 of his height too wide (about 28 mm). UNKNOWN: whether P1's 295 px across the head count the
-ears and the built 110 px do: read `shares.py` before a millimetre is trusted.
+the shoulders are 0.0187 of his height too wide (about 28 mm). ANSWERED at 1:58 PM MT in A.6.1 below: P1's 295 px
+count both ears AND 43 px of cigar smoke and ground, and the code's head height stops 53 px over P1's chin. Read A.6.1
+before a millimetre of this paragraph or of the roads is trusted.
 
 | Road | What changes | What it reaches | What it moves in the body | Minutes (mine, MEASURED for the builds, the rest a guess) |
 | --- | --- | --- | --- | --- |
@@ -279,6 +289,77 @@ ears and the built 110 px do: read `shares.py` before a millimetre is trusted.
 
 From the body's side road 1 is the larger share of the number and the smaller work here; it is the head builder's
 work and the look's. Road 2 alone moves the number from 0.365 to 0.383. The lead rules.
+
+#### A.6.1 What `shares.py` counts, and four lengths by one rule (the lead, 1:53 PM MT). MEASURED 1:54 to 1:58 PM MT, nothing built
+
+BY THE CODE (`shares.py`, 116 lines). The figure is every pixel that differs from the plain ground (the three
+colour differences summed: over 80 on P1, over 14 on the built still). The neck row is the narrowest row of the
+outline between 0.10 and 0.30 of the standing height. HEAD HEIGHT is the top row down to that neck row: not the chin.
+HEAD WIDTH is the widest row of the WHOLE outline over the neck row, from its leftmost to its rightmost pixel:
+whatever stands in that row is counted, skin or not. SHOULDER WIDTH is the whole outline's width at 0.24 of the
+height: the sleeves are in it.
+
+BY THE PIXELS (P1's copy `out/work/sal/ref/P1.png`, first figure, columns 112 to 915, rows 173 to 1673; x and y are
+the whole picture's):
+- P1's head width, 295 px, is row y 306, from x 386 to x 680. The left end is the OUTER EDGE OF THE EAR at picture
+  left (colour 133, 89, 80). The right end is CIGAR SMOKE (colour 189, 183, 181; the ground is paler): in that row
+  the head's own run is x 386 to 637 (252 px, ear to ear), then 29 px of plain ground, then smoke from x 667 to
+  680. So 43 of the 295 px are ground and smoke. The ears are counted, the jowls are
+  not in that row, there is no hat, the hair bands lie inside the ears' span.
+- P1's head height, 239 px, ends at y 411, the narrowest row, which lies ON THE JOWLS just over the collar. The fold
+  under the chin is at y 464 (the darkest row of the middle columns x 500, 520, 540: y 463, 466, 463). So the code's
+  head height is 53 px short of P1's chin.
+- The built still (`out/work/sal/stills/standing.film.front.png`, rows 56 to 803): the code's 110 px is row y 111,
+  x 265 to 374, EAR TO EAR, no smoke (the built man has none). Its neck row is y 174, at the chin (taken at y 176).
+- So the two numbers of the record that looked equal and unequal are both off: the head HEIGHT shares 0.1592 and
+  0.1591 compare P1's crown-to-jowl with the built crown-to-chin; the head WIDTH share of P1 has smoke in it.
+
+ONE RULE, the same on both pictures (rows picked by eye from a ruled copy, the ends read from the pixels; a "head
+run" is the unbroken run of figure pixels through the head's middle column):
+1. with the ears: the widest head run in the rows of the ears;
+2. without the ears: the widest head run in the rows under both ear lobes and under the cigar, over the collar
+   (the jowls; at the ears' own rows the ear hides the cheek's edge on both pictures);
+3. over the ears: the widest head run in the rows over the ears' tops (the hair band is in it), given as a second
+   reading of "without the ears";
+4. crown to chin: the top row of the head to the chin's lowest row (P1: the darkest row of the fold, plus or minus
+   3 px; built: there is no fold in the still, the row where the outline stops narrowing, plus or minus 4 px, which
+   is 8 mm);
+5. shoulder corners: on each side, going down from the neck row, the first row where the outline, having gone out
+   by more than 1.5 px a row, goes out by less than 1 px a row over the next 1 percent of the height; the width is
+   between the two corner pixels (the sleeve's top is in it, the arm's fall is not).
+
+| Length | P1 px (row, x to x) | P1 share of standing (1501 px) | Built px (row, x to x) | Built share (748 px) | Built metres (1.494 m standing, 2.0 mm a pixel) | P1's share on a 1.494 m man | P1 over built |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| The code's head width (for the record) | 295 (y 306, 386 to 680) | 0.1965 | 110 (y 111, 265 to 374) | 0.1471 | 0.220 | 0.294 | 1.336 |
+| Head with the ears | 255 (y 318, 384 to 638) | 0.1699 | 110 (y 111, 265 to 374) | 0.1471 | 0.220 | 0.254 | 1.155 |
+| Head without the ears, under the lobes | 220 (y 407, 405 to 624) | 0.1466 | 93 (y 153, 274 to 366) | 0.1243 | 0.186 | 0.219 | 1.179 |
+| Head over the ears, hair band in | 233 (y 274, 396 to 628) | 0.1552 | 97 (y 106, 272 to 368) | 0.1297 | 0.194 | 0.232 | 1.197 |
+| Crown to chin | 292 (y 173 to 464) | 0.1945 | 121 (y 56 to 176) | 0.1618 | 0.242 | 0.291 | 1.202 |
+| Shoulder corners apart | 532 (y 492, 248 to 779) | 0.3544 | 280 (y 220, 180 to 459) | 0.3743 | 0.559 | 0.530 | 0.947 |
+| The code's shoulder width (sleeves in, for the record) | 576 (y 533) | 0.3837 | 301 (y 235) | 0.4024 | 0.601 | 0.573 | 0.954 |
+
+Ratios, P1 then built: head with the ears over the shoulder corners 0.479 and 0.393; without the ears 0.414 and
+0.332; head with the ears over crown-to-chin 0.873 and 0.909; without the ears 0.753 and 0.769.
+
+What the numbers say, and no more (no picture was judged):
+- by this rule the built head is short of P1 in BOTH ways, by about the same share: 1.155 to 1.197 across, 1.202
+  crown to chin. The record's "the height is P1's already, only the width is short" came from the neck row and does
+  not hold by this rule; the record's 1.336 across had the smoke in it.
+- a plain scale of the head at its mount by about 1.18 would then move both lengths toward P1's shares (0.220 to
+  0.259 m with the ears, 0.242 to 0.285 m crown to chin). Road 1's "wider and not taller, 0.219 to 0.293 m" is
+  WITHDRAWN as written; whether one number or two (across, and up) is asked is the head builder's and the lead's.
+- the shoulder corners are 0.0199 of his height wider than P1's (0.559 m against 0.530 m, about 30 mm, 15 mm a
+  side); road 2's size stands, read at the corners and not at the sleeves.
+- UNKNOWN: the lens. P1 is a drawn picture; the still is a camera's. Shares along one row of one picture hold;
+  a width against a height carries the lens. UNKNOWN: the chin on the built still to better than 8 mm.
+- OPEN for the next builder, not done (no mend now): `shares.py` should leave smoke out (a run not joined to the
+  head) and take the chin, not the neck row; `RESULTS.md` section 2 then changes. MEASURED by a search: no file under
+  `tests/` or `src/` reads `shares.json` or `headWidth`; only `results.py` and `shares.py` do.
+
+Files (not in git, on this machine): `out/work/rule/head_rule.png` and `.jpg` (the ruled sheet, P1's copy at the
+left, the built still at the right, each line numbered with its pixels), `out/work/rule/head_rule.json` (every row
+and end), `out/work/rule/p1_grid.png`, `built_grid.png` (the ruled copies the rows were picked from). Scratch
+scripts `/tmp/rule1.py` to `/tmp/rule3.py`, `/tmp/grid.py` are not kept.
 
 ### A.7 Every command of today, with its minutes (MEASURED on this machine, 4 cores)
 
