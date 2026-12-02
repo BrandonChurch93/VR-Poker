@@ -1,4 +1,196 @@
-# src/world and the room's light: hand-over from the fifth builder of the look
+# src/world and the room's light: hand-over from the sixth builder of the look
+
+Written 2:16 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 12:59 PM, my limit 2:59 PM.
+Nothing here has been judged: every line says what was MEASURED (on my machine: 4 cores, software drawing, no
+headset), what is STATED, and what is UNKNOWN. The fifth builder's hand-over (12:58 PM) and the older ones are
+kept below this one, as written; I only put "(fifth builder)" in front of the fifth's first heading.
+
+## What is pushed
+
+- `850b9c04`: THE STEP AT THE BAND'S FLOOR, way (b), ruled in by the lead at 1:50 PM. The key
+  `lightGroups.lamp.wide.shadow.takeBelow` in `config/look.json`; `wideShade` and `wideShadeLines` in
+  `src/world/lights.ts`; `tests/world.shade.test.ts`. A point under the cut shadow's floor (1.06 m) reads the
+  picture with its depth held at the floor's, so it takes the shade of what stands in the band over it. What casts
+  is not changed. It is a change to three.js's own chunk `lights_fragment_begin`, set where the lights are built.
+- `5d54f46e`: merge of main `5786a043`.
+- `df83c136`: THE EYES KEEP THEIR POINT (M51). The key `lightGroups.lamp.wide.eyesFromBulb`. A material that says
+  `W_EYE_FROM_BULB` (the world's eye, `eyeMaterial` in `src/world/materials.ts`) takes the wide light from the
+  bulb's place, `upM` under where the light stands, and none of the shade of the wide light's picture. No light, no
+  draw, no texture more on any tier. Off: set the key false; the test holds that three.js's own lines come back.
+- The commit of this hand-over.
+
+## What is not pushed, or not done
+
+- Ways (a) `farM` 1.37 and (c) `fadeM` 0.14: OUT by the lead's word, on the numbers below. `fadeM` stays a key in
+  the code, unset.
+- NOT DONE: the rough tier's frame time in the page's own loop over 300 frames, tip against way b (the lead's
+  word of 1:50 PM). The page's own loop is `?mode=probe` (`src/ui/page/page.ts`, `meter.ts`); it wants a sit-down
+  in a live page. I did not write the script. It is the next owner's first measure.
+- NOT REACHED: job 4 (the draws, `npm run draws`, three cuts), job 6 (the kegs' steel; no look was spent), and
+  job 5 beyond the eyes' table below.
+- Job 3 (the casters with the built Sal on the scene's bounds): read, but on a body file of my own quick
+  rebuild, where the scene's bounds find no match (below). With the scene's own file: UNKNOWN.
+- The built Sal in the scene keeps his file's own eye materials (`clay_eye`, iris, pupil), not the world's eye:
+  `df83c136` does not reach him. One line in the scene's folder or the head's file would make it reach; I asked
+  for nothing and changed nothing outside my folders. What his eyes hold at 0.5 m: UNKNOWN, not measured.
+- The head's new files on `agent/blender-look` `e6aa005a`: not used. Every still of mine used the lead's 1:07 PM
+  files (film sha256 c625a318..., rough 0fc87c21...).
+
+## The step at the band's floor (job 2; all MEASURED; a worse number first)
+
+THE RULE of every count: shade = (the still with the cut shadow off - the still), the mean of R, G, B in steps of
+255, then the mean of 7 neighbouring columns. A CUT at a row of a column: 1.5 steps or more in the rows above
+(the middle one of three), under 0.1 in the three rows under, the shade not already falling (the row above at
+least 0.6 of the third row above), and no edge of the picture itself there (the still with the shadow off moves
+at most 8 steps from the row above to two rows under). A LEVEL EDGE: 12 or more neighbouring columns each with a
+cut, the row moving at most 1 a column. THE FLOOR'S OWN: not found on the same columns and rows with the floor at
+0.74 m. Stills: film 1920x1080, frame 33 of `hand.before-draw`, the built Sal in a scratch tree (the scene's
+`157112c1`, the body of `agent/blender-sal` `0488fe0a` rebuilt quick with the lead's heads). Which performance and
+step each still held: UNKNOWN, not read (the lead's word of 1:50 PM: from here on write it beside every still).
+
+Level edges, all / the floor's own:
+
+| | seat's eye | his right | his left | behind | Vince's place | Donnie's place |
+| --- | --- | --- | --- | --- | --- | --- |
+| tip `1b07a353` | 5/5 (longest 66 columns, rows 578-579, 3.2 steps, most 4.6) | 4/2 | 5/1 | 4/1 | 2/2 (21 columns, 3.2) | 4/4 (24 columns, 3.6) |
+| (a) `farM` 1.37 | 0 | 7/5 | 9/5 | 3/0 | 0 | 1/1 (12 columns, row 642, 37.3 steps) |
+| (b) `takeBelow` | 0 | 2/0 | 4/0 | 3/0 | 0 | 0 |
+| (b), the stand-ins of Vince and Donnie hidden | - | 0 | 0 | 1/0 | - | - |
+| (c) `fadeM` 0.14 | 0 | 1/0 | 5/1 | 3/1 | 0 | 0 |
+
+- WORSE for (b): a film still costs more. Alone: 12.50 and 12.49 s against the tip's 12.05, 12.19, 12.32,
+  12.33 s; +0.27 s on the means (2.2%); every read of b is over every read of the tip. My noise: 0.28 s between
+  the tip's four reads. Rough: 1.92 to 1.96 s against 1.85 to 1.96 s. Preview (4 samples): 4.32 s against 4.28 s,
+  one read each. Draws 254 a sample, triangles 393,126 film and 56,811 rough, 20 textures, 18 programs: the same.
+  Read again at 2:14 PM, one read each: the tip 12.63 s, way b 12.68 s (the machine read slower by then).
+  The lead: the +0.27 s stays, written as it is.
+- WORSE for (b): under the floor the shade ends over 5 to 6 rows (eye camera, column 950: 7.0, 6.0, 4.0, 4.7,
+  4.7, 2.3, 1.3, 0 steps; the tip 7.0, 1.0, 0); the largest fall is 2.4 steps a row.
+- (b)'s edges that stay with the stand-ins in the frame are the stand-ins' own: with them hidden his right 0, his
+  left 0, behind 1. The 1: columns 982 to 993, rows 470 to 472, 12 columns, 2.9 steps. SEEN: a one-pixel line of
+  shade on the back of his neck along the collar's rim; in the tip, (a) and (b) alike; not the band's. The lead:
+  a note to Sal's body's next builder, from behind only. The crop: `out/work/mail/back-edge.jpg` on my machine
+  (sent to the lead at 1:46 PM; not in the repo).
+- (b) against the tip: never lighter (0 px by more than 1 step); darker on 1,262 px (eye), 1,988, 2,145, 4,340,
+  381 (Vince's place), 402 (Donnie's place).
+- (b), its own tree, alone: M46's rows the tip's to the last figure (forehead 68.0, 67.7, 67.9; cheek 72.4,
+  64.6, 71.9; under brow 50.9, 48.7, 51.2; under nose 51.5, 46.3, 62.8; under chin 25.8, 31.8, 29.7; 0 at 255 on
+  skin; shadows under lit: yes, yes, yes). The seat's patches V1 16.414, V2 15.698, V3 19.519: the tip's. The
+  lamp-off still: byte for byte the tip's. Casters: 20 things, the tip's.
+- (b) from the seat with the stand-ins (the game's page, 2720x1530): darker than the tip on 12,137 px in V1 (rows
+  728 to 987, most 20.0 steps), 1,292 in V2 (most 34.0), 4,232 in V3 (most 12.7); lighter on 0.
+- (c) FAILS: two level edges of the floor's own stay (his left, columns 1422 to 1433, row 456, 3.0 steps; behind,
+  columns 1273 to 1285, row 314, 2.5 steps), and it is lighter than the tip by more than 1 step on 35,241 px
+  (eye; most 30.3 steps), 18,779 (right; 40.7), 5,494 (left; 19.3), 45,164 (behind; 34.0), 12,203 (Vince's place;
+  29.3), 11,171 (Donnie's place; 44.0). Its M46 rows, cost, patches and lamp-off still: NOT MEASURED.
+- (a): his right 7 edges (5 its own, rows 738 and 1035 to 1045), his left 9 (5 own); it fails
+  `tests/world.lights.test.ts` ("expected 0.74 to be greater than 0.9"). The test was not touched.
+- Why my step at Donnie's place read 1 to 3.8 steps where the fifth read 6 to 11: SEEN, the fifth's sheet has
+  another Sal (another head, no cigar, hung forward over his chest); mine sits upright, turned, with the cigar
+  (the scene's `31ad5ac0` between `f937af3f` and `157112c1` changed what he plays).
+- A hand over the band's top (1.53 m): his left arm LIFTED BY HAND, the thumb's tip bone at 1.575 m; NOT the
+  performance `sal.act.H1.15.1` (the game's page cannot hold one; the scene's owner said so). The tip and way b
+  differ on 1,162 px, all in rows 571 to 787 (his chest, under the floor); over row 571 the same pixel for pixel.
+  So way b changes nothing a hand over the top does. The seat's eye camera ends near 1.55 m, so the part over
+  1.53 m is mostly out of the frame: what it does in the picture is UNKNOWN from this still. STATED from
+  three.js's lines, not seen: a part nearer the light than `nearM` casts no shade and takes none.
+
+## The eyes' point (M51) and the lamp off (M60, point 2) (all MEASURED; a worse number first)
+
+Close film stills 1280x1280 of `bench/men.mjs`, lamp on, the head's file at the three places (the world's eye).
+Pixels at 255 in any channel in the eye's box (bound 20 in 5,220). Share = the width of the largest spot of L* 90
+and more over the box's width.
+
+| eye | box px | at the bulb | 0.5 m, no key | 0.5 m, `eyesFromBulb` | share: bulb / 0.5 m / key | lightest L*: bulb / 0.5 m / key |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sal L | 5,220 | 4 | 0 | 4 | 0.060 / 0.026 / 0.060 | 100.0 / 97.3 / 100.0 |
+| Sal R | 5,220 | 4 | 0 | 4 | 0.060 / 0.017 / 0.060 | 100.0 / 95.9 / 100.0 |
+| Vince L | 4,859 | 0 | 0 | 0 | 0 / 0 / 0 | 83.9 / 72.1 / 83.9 |
+| Vince R | 5,428 | 12 | 5 | 12 | 0.042 / 0.025 / 0.042 | 100.0 / 98.5 / 100.0 |
+| Donnie L | 5,474 | 13 | 16 | 13 | 0.025 / 0.025 / 0.025 | 100.0 / 100.0 / 100.0 |
+| Donnie R | 4,972 | 5 | 5 | 5 | 0.018 / 0.018 / 0.018 | 94.9 / 94.1 / 94.9 |
+
+- WORSE: with the key the eye's box is lighter than at 0.5 m without it: Sal 45.2 against 30.7 L*, Vince 42.2
+  against 31.9, Donnie 43.4 against 35.8 (at the bulb 48.9, 50.9, 51.5). The eyeball takes none of the cut
+  shadow's shade. SEEN: the dotted shade on the white of the eye at 0.5 m is not there with the key.
+- A second try (the bulb's place only, the shade kept) does not meet M51: Vince's right eye's spot is 4 px wide
+  against 5 at the bulb (share 0.034 against 0.042); Sal 1 and 1 px at 255. Not built.
+- Vince's left eye has no point at any setting. Donnie's right eye's 5 px are at 255 in one channel only.
+- From the seat (room.v1, 2720x1530, film), at 255, Sal L, Sal R, Vince L, Vince R, Donnie L, Donnie R: lamp on
+  at the bulb 0, 0, 0, 4, 5, 3; at 0.5 m no key 0, 0, 0, 2, 5, 3; with the key 0, 0, 0, 4, 5, 3.
+- THE LAMP OFF, before anything was changed (the same seat's still, tip `1b07a353`): 0, 0, 0, 2 of 455, 5 of 442,
+  3 of 372. SEEN: the three spots are pink. The same with the key (the wide light is out with the lamp).
+- Skin with the key: M46's rows unmoved; 0 at 255 on skin.
+- Cost at `df83c136`: 254 draws a sample, 56,811 triangles rough, 20 textures, 18 programs: the tip's. Rough
+  WORSE, the seconds: read alone at 2:12 to 2:14 PM, one after the other: `df83c136` film 12.48 and 12.76 s, rough
+  2.06, 2.02, 2.02, 2.01 s; a tree that draws as the tip (no key) film 12.63 s, rough 1.98 and 1.94 s; way b's
+  tree film 12.68 s, rough 1.98 and 1.99 s. So at that hour the rough still with both keys read 0.03 to 0.12 s
+  over the tip's two reads (about +0.07 s on the means; my noise on rough is 0.06 s between two reads), and the
+  machine itself read slower than at 1:37 PM (the tip's film 12.63 s against 12.05 to 12.33 s then). Earlier
+  reads of `df83c136`: film 13.15 s (NOT alone) and 12.74 s; rough 1.96, 1.92, 2.05, 1.97 s. Whether the eyes'
+  key costs on the rough tier is NOT settled by these reads: the frame time over 300 frames would say.
+
+## The casters with the built Sal (job 3; MEASURED on a scratch tree; the answer is not the one asked for)
+
+`node src/world/bench/casters.mjs` (rough) on the scratch tree, before and after merging the scene's bounds
+(`agent/scene-sal` at `cedf2319`, which holds `a6e8f595`): the same both times. The lamp's picture: 31 things, 31
+draws, 25,933 triangles. The cut shadow's: 33 things, 33 draws, 27,413 triangles; all 10 of Sal's skinned meshes
+are walked in (10 draws, 10,068 triangles), shoes (640) and trousers (1,144) with them. Every one of the ten read
+`frustumCulled = false`. Why: `cullByBounds` puts a ball on only when the loaded file has the counts
+`bounds.json` was read from, and my body file is my own quick rebuild (film sha256 156a9a13..., rough
+a271194d...), not the scene's. With the scene's own file: UNKNOWN to me. STATED from the counts: if the shoes and
+the trousers are culled, the cut shadow walks 2 draws and 1,784 triangles fewer.
+
+## Seen, and not this folder's to mend
+
+- The line of shade on the back of his neck along the collar's rim (above): the body's builder's.
+- Pink spots at 255 in three eyes with the lamp off (above): sent to the lead with 1:1 crops; nothing changed.
+- The dark curved line over the shoulder and chest of the built body: the lead said at 1:07 PM "not the step and
+  not yours".
+
+## Commands, with their minutes (MEASURED on this machine unless said)
+
+| what | command | time |
+| --- | --- | --- |
+| set-up | `npm ci`; `npx tsc --noEmit`; `npx vitest run tests/world tests/room` | tsc 2 s; 11 files, 81 tests, 4 s |
+| Blender, and the body rebuilt quick (scratch only) | as the fifth wrote below | 60 s; 2 min |
+| one film still 1920x1080 of the built Sal from a camera of my own | scratch script, one page | 24 to 28 s a still; the page up in 35 s |
+| the three heads, close, one lamp level | `node src/world/bench/men.mjs --head out/work/sal-head.film.glb --trials pipeline/look/bench/m46/built.json --lamp 1 --views close --out DIR` | 68 s; 97 s with two trials |
+| the seat's still with the heads, lamp on and off | the same with `--lamp 1,0 --views v1` | 2 min 46 s; 3 min 45 s with two trials |
+| the face's boxes | `python3 src/world/bench/boxes.py table DIR on built` | 2 s |
+| the eyes | `python3 src/world/bench/eyes.py close STILL...` and `... v1 STILL...` | 1 s |
+| what is drawn into the shadows | `node src/world/bench/casters.mjs` | 7 s with the site already built; about 40 s on a fresh tree |
+| the seat's three stills and patches | `bash pipeline/look/bench/m46/game.sh NAME` | about 2 min 35 s |
+| the frame's cost | `node src/world/bench/cost.mjs` (alone) | 35 s |
+| the lamp-off still | `node src/world/bench/still.mjs --view room.v1 --lamp 0 --format 1280x720 --tier film --out FILE` | 15 s |
+| the whole test run | `npx vitest run` (alone, at `df83c136`, 2:01 to 2:11 PM) | 585.90 s; 142 files passed, 3 skipped; 1,553 tests passed, 22 skipped |
+
+The trial trees were `git worktree add --detach out/work/way-X <commit>` with `node_modules` and `.tools` linked
+in, one key each in `config/look.json`. A tree's `src/` and `config/` must not change while a stills job loads
+its page. The scratch scripts (the cameras, the edges' rule, the sheets) are on my machine only and die with it;
+the rule is written whole above.
+
+## What differed from the brief, and faults of mine (said, not hidden)
+
+- I committed way (b) once with three of its six tests failing (the tests read three.js's chunk after the lights
+  had changed it, and I had never run them with the key on). Found before any push; the commit was amended while
+  it was still only on my machine, then fetched, merged, tested and pushed. Nothing with a failing test was pushed.
+- Two cost reads of way (b) (12.83 and 14.07 s) were made while I ran tsc and a test beside them. Not counted.
+- `heads.sheet.jpg` (sent 2:00 PM): its second row is labelled `5d54f46e` but was drawn on `1b07a353`.
+- In the 1:46 PM mail I wrote "1:49 PM" for the time: my clock in the text was 3 minutes fast.
+- The whole of way (c) was not measured (M46's rows, cost, patches, lamp off): it failed on the edges first.
+
+## Next steps for a fresh owner, in order
+
+1. The rough tier's frame time over 300 frames in the page's own loop, tip (`takeBelow` false) against way b.
+2. The lead's ruling on `df83c136` (the eye's box is lighter by 7.6 to 14.5 L*). If it is not wanted: the key
+   false. Then the built Sal's own eye materials: a request to the scene's owner or the head's builder.
+3. Job 3 again with the scene's own body file, so that `cullByBounds` matches: `node src/world/bench/casters.mjs`.
+4. Job 4, the draws: `npm run draws` on the tip at each tier; job 5's table at Vince's and Donnie's places is
+   above; job 6, the kegs' steel, on the lead's word only.
+5. Write the performance's id and step beside every still of the built Sal.
+
+# (fifth builder) src/world and the room's light: hand-over from the fifth builder of the look
 
 Written 12:58 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 11:28 AM, my limit 1:28 PM.
 Nothing here has been judged: every line says what was MEASURED (on my machine: 4 cores, software drawing, no
@@ -633,7 +825,7 @@ every still can be drawn again with the commands above and the lead's two head f
 Written 9:47 AM, last words 9:55 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` ("Looks 7 and 8",
 "Look 9"), `pipeline/blender/room/README.md` and `pipeline/look/bench/MEN-LIGHT.md` first. Nothing here has been
 judged: every line says what was MEASURED, what is STATED, and what is UNKNOWN. The second owner's hand-over (8:08 AM)
-and the first owner's (6:26 AM) are kept below this one, as written.
+and the first owner's (6:26 AM) are kept below this one, as written; I only put "(fifth builder)" in front of the fifth's first heading.
 
 ## The next owner's FIRST job: M46, the men's light
 
