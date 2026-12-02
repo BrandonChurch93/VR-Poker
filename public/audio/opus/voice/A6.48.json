@@ -1,0 +1,136 @@
+{
+ "id": "A6.48",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.48",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.48.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[firm, lordly] Raise, it's my table.",
+ "scene": {
+  "file": "audio/voice/source/A6.48.take1.wav",
+  "start": 0.03,
+  "end": 2.24
+ },
+ "seconds": 2.21,
+ "words": {
+  "start": 0.434,
+  "end": 2.21
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.338,
+   "end": 0.434
+  },
+  {
+   "c": "R",
+   "start": 0.434,
+   "end": 0.453
+  },
+  {
+   "c": "a",
+   "start": 0.453,
+   "end": 0.472
+  },
+  {
+   "c": "i",
+   "start": 0.472,
+   "end": 0.492
+  },
+  {
+   "c": "s",
+   "start": 0.492,
+   "end": 0.511
+  },
+  {
+   "c": "e",
+   "start": 0.511,
+   "end": 0.53
+  },
+  {
+   "c": ",",
+   "start": 0.53,
+   "end": 0.69
+  },
+  {
+   "c": " ",
+   "start": 0.69,
+   "end": 0.85
+  },
+  {
+   "c": "i",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "t",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "c": "'",
+   "start": 1.01,
+   "end": 1.09
+  },
+  {
+   "c": "s",
+   "start": 1.09,
+   "end": 1.17
+  },
+  {
+   "c": " ",
+   "start": 1.17,
+   "end": 1.33
+  },
+  {
+   "c": "m",
+   "start": 1.33,
+   "end": 1.41
+  },
+  {
+   "c": "y",
+   "start": 1.41,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.57
+  },
+  {
+   "c": "t",
+   "start": 1.57,
+   "end": 1.65
+  },
+  {
+   "c": "a",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "c": "b",
+   "start": 1.73,
+   "end": 1.81
+  },
+  {
+   "c": "l",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": "e",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": ".",
+   "start": 1.97,
+   "end": 2.21
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
