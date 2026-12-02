@@ -81,3 +81,59 @@ describe("loading the built Sal", () => {
     for (const man of ["vince", "donnie"]) expect(readFileSync(`src/scenes/${man}/index.ts`, "utf8")).not.toContain("drawer");
   });
 });
+
+// WHAT HE WEARS (src/scenes/sal/built/wear.ts; the lead's ruling B202): the look's materials by name.
+import * as THREE from "three";
+import { materialNumbers } from "../src/world/look";
+import { glbJson } from "../src/scenes/sal/built/played.tool";
+import { builtOnDisk, builtPaths } from "../src/scenes/sal/built/testing";
+import { KEPT, WORN, plainName, wearWorld, wornAs } from "../src/scenes/sal/built/wear";
+
+describe("what the built Sal wears", () => {
+  it("every name of the map is a material of the world (config/look.json), no name is in both lists, and the loader wears the world's unless a bench asks for the file's", () => {
+    for (const [file, world] of Object.entries(WORN)) {
+      expect(materialNumbers(world), `${file} -> ${world}`).toBeDefined();
+      expect(typeof materialNumbers(world).colourA).toBe("string");
+      expect(KEPT, file).not.toContain(file);
+    }
+    expect(WORN.sal_cloth_pinstripe).toBe("wool");
+    expect(WORN.sal_clay_skin).toBe("clay");
+    const source = readFileSync("src/scenes/sal/built/load.ts", "utf8");
+    expect(source).toContain("man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);");
+  });
+
+  it("wearWorld changes a material for the world's by its name, one world material for every mesh of that name, and leaves the kept and the unnamed as they are, saying which", () => {
+    const named = (name: string) => Object.assign(new THREE.MeshStandardMaterial(), { name });
+    const suit = named("sal_cloth_pinstripe");
+    const shirt = named("sal_cloth_shirt");
+    const odd = named("sal_new_thing");
+    const eye = named("clay_eye.001");
+    const root = new THREE.Group();
+    const meshes = [suit, suit, named("sal_clay_skin"), shirt, odd, eye].map((m) => new THREE.Mesh(new THREE.BufferGeometry(), m));
+    root.add(...meshes);
+    const made: string[] = [];
+    const wear = wearWorld(root, "film", (name, _tier, options) => (made.push(name), Object.assign(new THREE.MeshBasicMaterial(), { name: options.name })));
+    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool", sal_clay_skin: "clay" }, kept: ["sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
+    expect(made).toEqual(["wool", "clay"]);
+    expect((meshes[0]!.material as THREE.Material).name).toBe("sal.built.wool");
+    expect(meshes[1]!.material).toBe(meshes[0]!.material);
+    expect((meshes[2]!.material as THREE.Material).name).toBe("sal.built.clay");
+    expect(meshes[3]!.material).toBe(shirt);
+    expect(meshes[4]!.material).toBe(odd);
+    expect(meshes[5]!.material).toBe(eye);
+  });
+
+  it.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))("SKIPPED with no built files of Sal on this machine. With them: every material name of the body's and the head's files maps to a material of the world or is on the list of the kept", () => {
+    const said: string[] = [];
+    for (const set of ["film", "rough"] as const) {
+      const paths = builtPaths(set);
+      for (const file of [paths.body, paths.head]) {
+        const names = ((glbJson(file) as unknown as { materials?: { name: string }[] }).materials ?? []).map((m) => m.name);
+        expect(names.length, file).toBeGreaterThan(0);
+        for (const name of names) expect(wornAs(name).as, `${name} in ${file}: add it to WORN or to KEPT in src/scenes/sal/built/wear.ts`).not.toBe("NEITHER");
+        if (set === "film") said.push(...names.map((n) => `${n}: ${wornAs(n).as === "WORN" ? `the world's ${WORN[plainName(n)]}` : "kept"}`));
+      }
+    }
+    console.log(`MEASURED the material names of the film files: ${said.join("; ")}`);
+  });
+});

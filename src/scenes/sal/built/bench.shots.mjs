@@ -2,7 +2,7 @@
 // STILLS OF THE BUILT SAL FROM THE BENCH PAGE (bench.html), for the lead. Not for Brandon.
 //
 //   node src/scenes/sal/built/bench.shots.mjs [--files out/work] [--to out/work/sal_bench] [--port 5197]
-//        [--only d179,d179rest,rest,hands,look] [--cloth world] [--grade aces] [--note "head of <commit>"]
+//        [--only d179,d179rest,rest,hands,look] [--cloth file] [--grade aces] [--note "head of <commit>"]
 //
 // It starts the dev server, opens the bench page in the workspace's own browser (launch, with the
 // frame limit left on: tools/lib/browser.mjs) and asks it for pictures:
@@ -104,6 +104,19 @@ try {
       }, { name, step, point: [1.4, 1.2, -0.3], view: "body", degrees: 40 });
     }
     job.seconds.look = (Date.now() - t0) / 1000;
+  }
+  // The whole man from the front, level, as the approved picture P1 stands him (he sits here): not the player's eye.
+  if (only.includes("front")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 780, height: 1045 });
+    await shot("front", "front", () => {
+      const b = window.bench;
+      b.viewFrom([0, 0.72, 2.9], [0, 0.72, -0.67], 26);
+      b.rest();
+      return { ok: true, picture: b.picture(), numbers: b.numbers() };
+    }, { from: [0, 0.72, 2.9], at: [0, 0.72, -0.67], degrees: 26 });
+    job.seconds.front = (Date.now() - t0) / 1000;
+    job.wear = await page.evaluate(() => window.bench.wear());
   }
   if (only.includes("hands")) {
     const t0 = Date.now();

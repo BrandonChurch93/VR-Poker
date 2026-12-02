@@ -6,6 +6,7 @@ import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
 import { joinSal, type BuiltSal } from "./man";
+import { wearWorld } from "./wear";
 
 export interface BuiltFiles {
   /** The body's address without ".film.glb" or ".rough.glb" (as the head's: src/faces/head.ts, headFile). */
@@ -19,6 +20,8 @@ export interface LoadOptions {
   /** The folder of the baked face files ("<site>faces"). Left out: no line's file is loaded and every line plays with a resting mouth. */
   facesUrl?: string;
   stepped?: boolean;
+  /** True: the files' own materials, for a bench's reading. Left out: the look's materials by name (wear.ts, B202), as the game draws him. */
+  fileMaterials?: boolean;
 }
 
 export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
@@ -32,7 +35,9 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   }
   const man = joinSal({ config: o.config, body: gltf.scene, animations: gltf.animations, head, lines, stepped: o.stepped });
   man.root.userData.set = headSetOf(o.tier);
-  // The files carry their own materials (they name none of the world's). Every mesh throws and takes shadow as the
+  // He wears the look's materials (wear.ts): the body's suit and skin are changed for the world's wool and clay by name.
+  man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+  // Every mesh throws and takes shadow as the
   // stand-in's shapes do. A skinned mesh is never culled by its rest box: the bones move it out of it.
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;

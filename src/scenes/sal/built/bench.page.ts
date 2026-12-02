@@ -8,7 +8,7 @@ import { config, type Tier } from "../../../core/config";
 import { emptyWorld, type FrameInfo, type World } from "../../../core/world";
 import type { Performances } from "../../../faces/store";
 import type { Face } from "../../../faces/types";
-import { buildLights, gradeNumbers, worldMaterial } from "../../../world";
+import { buildLights, gradeNumbers } from "../../../world";
 import { lampPlaces, neonAt } from "../../room/room";
 import { VIEW_FROM_SEAT } from "../../table/layout";
 import { shippedFiles } from "./index";
@@ -70,6 +70,7 @@ let play: { name: string; step: number } | undefined;
 let faceGiven: Face | undefined;
 let shown: Shown | null = null;
 let aim: "head" | "body" = "head";
+let free: { from: [number, number, number]; at: [number, number, number] } | null = null;
 let fov = 9;
 
 const frameInfo = (): FrameInfo => ({ tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic: "none", captions: false });
@@ -93,9 +94,13 @@ const draw = (): void => {
   lights.set({ lamp: 1, neon: 1, bulb: places.bulb, pivot: places.pivot }, frameInfo());
   camera.fov = fov;
   camera.aspect = width / Math.max(1, height);
-  camera.position.set(EYE[0], EYE[1], EYE[2]);
-  const at = aim === "head" ? eyesNow() : man.root.getObjectByName("chest")!.getWorldPosition(new THREE.Vector3());
-  camera.lookAt(at);
+  if (free) {
+    camera.position.set(free.from[0], free.from[1], free.from[2]);
+    camera.lookAt(free.at[0], free.at[1], free.at[2]);
+  } else {
+    camera.position.set(EYE[0], EYE[1], EYE[2]);
+    camera.lookAt(aim === "head" ? eyesNow() : man.root.getObjectByName("chest")!.getWorldPosition(new THREE.Vector3()));
+  }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
   renderer.render(scene, camera);
@@ -122,6 +127,16 @@ const bench = {
   view(to: "head" | "body", degrees: number): void {
     aim = to;
     fov = degrees;
+    free = null;
+  },
+  /** A camera that is NOT the player's eye: from this point of the room, aimed at that one, this many degrees high. */
+  viewFrom(from: [number, number, number], at: [number, number, number], degrees: number): void {
+    free = { from, at };
+    fov = degrees;
+  },
+  /** What he wears: null with the files' own materials, else which names were changed and which kept. */
+  wear(): unknown {
+    return man?.root.userData.wear ?? null;
   },
   /** At rest: no line, the puppet's idle (the home pose), looking at the player. */
   rest(): void {
@@ -200,20 +215,8 @@ bench.ready = (async () => {
   const index = await loadFaceIndex("/faces");
   const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
   lines = await loadPerformances({ url: "/faces", ids });
-  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false });
-  // Address word `cloth=world`, for a reading and not for the game: the suit's material of the file is
-  // changed for the world's wool and the skin's for the world's clay, the two the stand-in Sal wears
-  // (src/scenes/sal/puppet/draw.ts). Left out: the file's own materials, as the game draws him.
-  if (ask.get("cloth") === "world") {
-    const wool = worldMaterial("wool", tier, { name: "bench.wool" });
-    const clay = worldMaterial("clay", tier, { name: "bench.clay" });
-    man.root.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      const name = (mesh.material as THREE.Material | undefined)?.name;
-      if (name === "sal_cloth_pinstripe") mesh.material = wool;
-      else if (name === "sal_clay_skin") mesh.material = clay;
-    });
-  }
+  // Address word `cloth=file`, for a reading: the files' own materials. Left out: the look's, as the game draws him (wear.ts).
+  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file" });
   seatSal(man, config);
   scene.add(man.root);
   tip = cigarTipOf(man.head);
