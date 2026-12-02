@@ -3656,6 +3656,21 @@
     }
    ]
   },
+  "clip.off": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/clip.off",
+     "seconds": 1,
+     "loop": null,
+     "peakDb": -8.9,
+     "index": 0,
+     "id": "clip.off",
+     "take": 1,
+     "source": "audio/sfx/cuts/clip.off.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -28853,6 +28868,58 @@
         "PASS: the shipped file decodes: 336000 samples at 48000 Hz",
         "PASS: the shipped file's length: 7.000 s on disk against 7.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.8 dB against -30.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "clip.off",
+    "row": "clip.off",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/clip.off.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "clip.off.take1.wav",
+    "sounding": {
+     "start": 0.09,
+     "end": 0.93
+    },
+    "seconds": 1,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/clip.off.ogg",
+      "bytes": 16571,
+      "sha256": "c924026bb5d93156",
+      "seconds": 1,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.000 s on disk against 1.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.5 dB against -14.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/clip.off.mp3",
+      "bytes": 25364,
+      "sha256": "f8fd377cb250c3c2",
+      "seconds": 1,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -9.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.000 s on disk against 1.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.0 dB against -14.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
