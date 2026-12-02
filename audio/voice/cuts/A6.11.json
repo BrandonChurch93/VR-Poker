@@ -2,261 +2,263 @@
  "id": "A6.11",
  "speaker": "Donnie",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.11",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.11.take1",
  "model": "eleven_v4",
  "voice_id": "WnFy9dfFzwMz87nythQR",
  "text_sent": "[sly, then panicked] Check, I'm setting a trap — forget I said that.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 22.515,
-  "end": 25.605
+  "file": "audio/voice/source/A6.11.take1.wav",
+  "start": 0,
+  "end": 3.12
  },
- "seconds": 3.09,
+ "seconds": 3.12,
  "words": {
-  "start": 0.046,
-  "end": 3.092
+  "start": 0.08,
+  "end": 3.12
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.039,
-   "end": 0.046
+   "start": 0.073,
+   "end": 0.08
   },
   {
    "c": "C",
-   "start": 0.046,
-   "end": 0.11
+   "start": 0.08,
+   "end": 0.144
   },
   {
    "c": "h",
-   "start": 0.11,
-   "end": 0.174
+   "start": 0.144,
+   "end": 0.208
   },
   {
    "c": "e",
-   "start": 0.174,
-   "end": 0.238
+   "start": 0.208,
+   "end": 0.272
   },
   {
    "c": "c",
-   "start": 0.238,
-   "end": 0.302
+   "start": 0.272,
+   "end": 0.336
   },
   {
    "c": "k",
-   "start": 0.302,
-   "end": 0.366
+   "start": 0.336,
+   "end": 0.4
   },
   {
    "c": ",",
-   "start": 0.366,
-   "end": 0.486
+   "start": 0.4,
+   "end": 0.52
   },
   {
    "c": " ",
-   "start": 0.486,
-   "end": 0.606
+   "start": 0.52,
+   "end": 0.64
   },
   {
    "c": "I",
-   "start": 0.606,
-   "end": 0.686
+   "start": 0.64,
+   "end": 0.72
   },
   {
    "c": "'",
-   "start": 0.686,
-   "end": 0.726
+   "start": 0.72,
+   "end": 0.76
   },
   {
    "c": "m",
-   "start": 0.726,
-   "end": 0.766
+   "start": 0.76,
+   "end": 0.8
   },
   {
    "c": " ",
-   "start": 0.766,
-   "end": 0.886
-  },
-  {
-   "c": "s",
-   "start": 0.886,
-   "end": 0.903
-  },
-  {
-   "c": "e",
-   "start": 0.903,
+   "start": 0.8,
    "end": 0.92
   },
   {
-   "c": "t",
+   "c": "s",
    "start": 0.92,
    "end": 0.937
   },
   {
-   "c": "t",
+   "c": "e",
    "start": 0.937,
-   "end": 0.955
+   "end": 0.954
   },
   {
-   "c": "i",
-   "start": 0.955,
-   "end": 0.972
+   "c": "t",
+   "start": 0.954,
+   "end": 0.971
   },
   {
-   "c": "n",
-   "start": 0.972,
+   "c": "t",
+   "start": 0.971,
    "end": 0.989
   },
   {
-   "c": "g",
+   "c": "i",
    "start": 0.989,
    "end": 1.006
   },
   {
-   "c": " ",
+   "c": "n",
    "start": 1.006,
-   "end": 1.046
-  },
-  {
-   "c": "a",
-   "start": 1.046,
-   "end": 1.086
-  },
-  {
-   "c": " ",
-   "start": 1.086,
-   "end": 1.166
-  },
-  {
-   "c": "t",
-   "start": 1.166,
-   "end": 1.246
-  },
-  {
-   "c": "r",
-   "start": 1.246,
-   "end": 1.326
-  },
-  {
-   "c": "a",
-   "start": 1.326,
-   "end": 1.406
-  },
-  {
-   "c": "p",
-   "start": 1.406,
-   "end": 1.486
-  },
-  {
-   "c": " ",
-   "start": 1.486,
-   "end": 1.806
-  },
-  {
-   "c": "—",
-   "start": 1.806,
-   "end": 1.886
-  },
-  {
-   "c": " ",
-   "start": 1.886,
-   "end": 1.966
-  },
-  {
-   "c": "f",
-   "start": 1.966,
-   "end": 2.006
-  },
-  {
-   "c": "o",
-   "start": 2.006,
-   "end": 2.046
-  },
-  {
-   "c": "r",
-   "start": 2.046,
-   "end": 2.086
+   "end": 1.023
   },
   {
    "c": "g",
-   "start": 2.086,
-   "end": 2.126
+   "start": 1.023,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "c": "a",
+   "start": 1.2,
+   "end": 1.307
+  },
+  {
+   "c": " ",
+   "start": 1.307,
+   "end": 1.413
+  },
+  {
+   "c": "t",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "c": "r",
+   "start": 1.44,
+   "end": 1.467
+  },
+  {
+   "c": "a",
+   "start": 1.467,
+   "end": 1.493
+  },
+  {
+   "c": "p",
+   "start": 1.493,
+   "end": 1.52
+  },
+  {
+   "c": " ",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "c": "—",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "c": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "c": "f",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "c": "o",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "c": "r",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "c": "g",
+   "start": 2.12,
+   "end": 2.16
   },
   {
    "c": "e",
-   "start": 2.126,
-   "end": 2.166
+   "start": 2.16,
+   "end": 2.2
   },
   {
    "c": "t",
-   "start": 2.166,
-   "end": 2.206
+   "start": 2.2,
+   "end": 2.24
   },
   {
    "c": " ",
-   "start": 2.206,
-   "end": 2.286
+   "start": 2.24,
+   "end": 2.4
   },
   {
    "c": "I",
-   "start": 2.286,
-   "end": 2.326
+   "start": 2.4,
+   "end": 2.453
   },
   {
    "c": " ",
-   "start": 2.326,
-   "end": 2.366
+   "start": 2.453,
+   "end": 2.507
   },
   {
    "c": "s",
-   "start": 2.366,
-   "end": 2.406
+   "start": 2.507,
+   "end": 2.52
   },
   {
    "c": "a",
-   "start": 2.406,
-   "end": 2.446
+   "start": 2.52,
+   "end": 2.533
   },
   {
    "c": "i",
-   "start": 2.446,
-   "end": 2.486
+   "start": 2.533,
+   "end": 2.547
   },
   {
    "c": "d",
-   "start": 2.486,
-   "end": 2.526
+   "start": 2.547,
+   "end": 2.56
   },
   {
    "c": " ",
-   "start": 2.526,
-   "end": 2.806
+   "start": 2.56,
+   "end": 2.64
   },
   {
    "c": "t",
-   "start": 2.806,
-   "end": 2.876
+   "start": 2.64,
+   "end": 2.68
   },
   {
    "c": "h",
-   "start": 2.876,
-   "end": 2.946
+   "start": 2.68,
+   "end": 2.72
   },
   {
    "c": "a",
-   "start": 2.946,
-   "end": 3.016
+   "start": 2.72,
+   "end": 2.76
   },
   {
    "c": "t",
-   "start": 3.016,
-   "end": 3.086
+   "start": 2.76,
+   "end": 2.8
   },
   {
    "c": ".",
-   "start": 3.086,
-   "end": 3.092
+   "start": 2.8,
+   "end": 3.12
   }
  ],
  "matched": "letter for letter",
