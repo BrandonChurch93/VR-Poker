@@ -196,18 +196,18 @@ The own thing (Sal's cigar): when its node carries `extras.rideM` (one [x, y, z]
 
 ## 8. What the head file must carry, and what it carries today
 
-Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` at `origin/agent/blender-look` 8a77c1c on Dec 2, 2026, 5:23 AM MT (MEASURED with `readGlb` and `tests/faces.head.test.ts`). The player depends on the names below and on nothing else of the file.
+Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` at `origin/agent/blender-look` 2aa71f1 on Dec 2, 2026, 5:39 AM MT (MEASURED with `readGlb` and `tests/faces.head.test.ts`). The player depends on the names below and on nothing else of the file.
 
 | Needed | Today | State |
 | --- | --- | --- |
-| One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece; film 68 names and 17,777 points; rough 53 names and 7,896 points | there |
+| One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece; film 68 names and 17,777 points; rough 53 names and 7,900 points | there |
 | Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0394, -0.0002, -0.0082) and mirrored, metres; the ball is 21.9 mm in radius | there |
 | A node for the man's own thing (`cigar`; later `toothpick`) | `cigar`, child of `head` | there |
 | Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; told apart by the point attribute `_PART` (0 skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums, 5 mouth_interior; the names in `extras.partNumbers` of `head`), on every point of both heads | there |
 | Lids | part of `head`, moved by `eyeBlink*`, `eyeSquint*`, `eyeWide*`, `eyeLook*` | there |
 | How far an eyeball turns at `eyeLook*` = 1 | `extras.eyeTurnDegrees` of `head`: in 30, out 32, up 22, down 26, on both heads. Read by `headNumbersOf` | there |
-| The value of `eyeBlink*` at which the lids meet | `extras.blinkShutAt` of `head`: left 1, right 1, on both heads. Read by `headNumbersOf`. At that value one point of the right eyeball still shows on both heads (request 2) | there; the lids fall short by one point |
-| How the own thing rides the lip (the cigar follows the mean move of a ring of lip points in the head's stills) | `extras.ridesOn` "head" and `extras.rideM` of `cigar`: 47 shapes (film), 51 (rough), metres. Read by `rideMOf`. Longest ride on the film head 30.7 mm at `mouthRight` 1; at `jawOpen` 1 it moves (0.9, -16.7, -11.5) mm | there |
+| The value of `eyeBlink*` at which the lids meet | `extras.blinkShutAt` of `head`: left 1, right 1, on both heads. Read by `headNumbersOf`. At that value 0 of 240 front points of either eyeball show, on both heads | there |
+| How the own thing rides the lip (the cigar follows the mean move of a ring of lip points in the head's stills) | `extras.ridesOn` "head" and `extras.rideM` of `cigar`: 47 shapes (film), 34 (rough), metres. Read by `rideMOf`. At `jawOpen` 1 the cigar ends 3.8 mm (film) and 6.2 mm (rough) from the skin that was beside it | there |
 | On the rough head: the eight `eyeLook*` shapes | all eight, and both `eyeBlink*` | there |
 
 A shape named in a `Face` that the loaded head does not carry is left out and listed in `head.missing`; nothing fails at run time. The gate's check "every file's shapes exist on its man's head" is for the film head.
@@ -233,11 +233,11 @@ MEASURED Dec 2, 2026, about 4:57 AM MT, on the bench page in the build's own sof
 
 ## 10. Requests to other owners
 
-State on Dec 2, 2026, 5:25 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
+State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
 
 1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. BUILT at blender-look 8a77c1c and read here (MEASURED: found on both heads). `HEAD_NUMBERS_STATED` in `live.ts` is now only the fall-back for a head file with no such numbers.
-2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. BUILT at 8a77c1c: the file says left 1, right 1, and the player reads it. OPEN: MEASURED on that build, at 1 both heads show 0 of 240 front points of the left eyeball and 1 of 240 of the right (the same point, number 46 of `eyeball_R`). The right eye shows 0 at 1.05 on the film head and at 1.02 on the rough head. `tests/faces.head.test.ts` fails on it on both heads and stays strict; the mend is the head's (the right blink a little further, or `blinkShutAt.right` at the value that shuts).
-3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. BUILT at 8a77c1c and read here (MEASURED: `ridesOn`, `rideM` and `_PART` found on both heads). With a head file that has no `rideM` the cigar keeps its place in the head.
+2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. BUILT at 8a77c1c: the file says left 1, right 1, and the player reads it. MEASURED at 8a77c1c: one point of the right eyeball (number 46 of `eyeball_R`, the inner lower corner) still showed on both heads. MENDED by the head's builder as a shape; MEASURED at 2aa71f1: 0 of 240 front points of either eyeball show in a blink, on both heads. `tests/faces.head.test.ts` passes on it, as strict as before.
+3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. BUILT at 8a77c1c and read here (MEASURED: `ridesOn`, `rideM` and `_PART` found on both heads). With a head file that has no `rideM` the cigar keeps its place in the head. MEASURED at 8a77c1c: the rough head's ride was a tenth of its lip's move (24.5 mm apart at `jawOpen` 1). MENDED by the head's builder; MEASURED at 2aa71f1: 6.2 mm apart (rough), 3.8 mm (film). The test for it allows half of the lip's move; that half is the test's own starting number, STATED there and logged by the lead.
 4. Lead (config): the numbers of `LIVE` in `live.ts` belong in `faces.live`. ANSWERED: they stay in `LIVE` with their names as `faces.live.*`; the table in section 7 is the list, so the move is a copy.
 5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. BUILT at 8a77c1c (MEASURED: the rough head carries all eight).
 6. Men's scenes: two fields in their own slice, both optional here: `startledAt` (the tick of a loud noise near him: a blink follows) and `lastLineId` (the line he said last: the ease out of a cut line, deeper breaths after a laugh). GOES TO the engine's owner. The player plays without them. One more, small: on a cut the scene may set `lineUntil` to the cut tick; today it leaves it, and the player then holds the last frame (a resting mouth) until the old `lineUntil` before it eases.
