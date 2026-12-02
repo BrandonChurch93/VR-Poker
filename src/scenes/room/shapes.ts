@@ -90,7 +90,7 @@ export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight 
  * world's, and `gain` brings the bake's units to the screen. Starting numbers of the room's owner so that the three
  * groups can be seen and compared; not a look: the look's numbers are the quality team's at the Look lock.
  */
-export const LIGHT_MAP = { lamp: 1.0, neon: 3.0, fill: 0.6, colour: 0xb8b0a0 } as const;
+export const LIGHT_MAP = { lamp: 1.0, neon: 1.5, fill: 0.6, colour: 0xb8b0a0 } as const;
 /** What a point of the map is worth on the screen, by group: the sum the baked material draws, before the tone curve. */
 export const addGroups = (value: { lamp: number; neon: number; fill: number }, levels: { lamp: number; neon: number }): { lamp: number; neon: number; fill: number } => ({
   lamp: levels.lamp * LIGHT_MAP.lamp * value.lamp,

@@ -20,75 +20,126 @@
  "characters": [
   {
    "c": " ",
-   "start": -0.041,
-   "end": -0.028
+   "start": 0.224,
+   "end": 0.224
   },
   {
    "c": "W",
-   "start": -0.028,
-   "end": 0.025
+   "start": 0.224,
+   "end": 0.245
   },
   {
    "c": "h",
-   "start": 0.025,
-   "end": 0.079
+   "start": 0.245,
+   "end": 0.346
   },
   {
    "c": "y",
-   "start": 0.079,
-   "end": 0.132
+   "start": 0.346,
+   "end": 0.428
   },
   {
    "c": "'",
-   "start": 0.132,
-   "end": 0.172
+   "start": 0.428,
+   "end": 0.448
   },
   {
    "c": "d",
-   "start": 0.172,
-   "end": 0.212
+   "start": 0.448,
+   "end": 0.469
   },
   {
    "c": " ",
-   "start": 0.212,
-   "end": 0.292
+   "start": 0.469,
+   "end": 0.509
   },
   {
    "c": "i",
-   "start": 0.292,
-   "end": 0.332
+   "start": 0.509,
+   "end": 0.55
   },
   {
    "c": "t",
-   "start": 0.332,
-   "end": 0.372
+   "start": 0.55,
+   "end": 0.571
   },
   {
    "c": " ",
-   "start": 0.372,
-   "end": 0.452
+   "start": 0.571,
+   "end": 0.713
   },
   {
    "c": "e",
-   "start": 0.452,
-   "end": 0.639
+   "start": 0.713,
+   "end": 0.754
   },
   {
    "c": "n",
-   "start": 0.639,
-   "end": 0.825
+   "start": 0.754,
+   "end": 0.815
   },
   {
    "c": "d",
-   "start": 0.825,
-   "end": 1.012
+   "start": 0.815,
+   "end": 0.835
   },
   {
    "c": "?",
-   "start": 1.012,
-   "end": 1.017
+   "start": 0.835,
+   "end": 0.835
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Why'd",
+   "start": 0.224,
+   "end": 0.469
+  },
+  {
+   "w": "it",
+   "start": 0.509,
+   "end": 0.571
+  },
+  {
+   "w": "end?",
+   "start": 0.713,
+   "end": 0.835
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0a4eaacd1f6d86d0",
+  "sound": {
+   "from": 0.03,
+   "to": 0.96
+  },
+  "firstWordAfterSound": 0.194,
+  "movedBy": {
+   "start": {
+    "w": "end?",
+    "by": 0.261,
+    "timing": 0.452,
+    "tool": 0.713
+   },
+   "end": {
+    "w": "Why'd",
+    "by": 0.257,
+    "timing": 0.212,
+    "tool": 0.469
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Why'd",
+   "end?"
+  ]
+ }
 }

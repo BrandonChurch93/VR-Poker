@@ -1,0 +1,108 @@
+// faceAt: THE FACE OF ONE MAN AT ONE TICK. A plain function: the same input gives the same face,
+// a frame asked for alone equals the same frame in a run (src/core/CONTRACT.md, the tick). It plays
+// the performance file and the tick, and reads no letter time and no word time.
+// The order of who owns what is kit/14-FACES.md, section 6, last point, and CONTRACT section 6.
+import { clockNumbers, shapeNames } from "../core/config";
+import { faceStep } from "../core/tick";
+import { lineAt, lineMood } from "./line";
+import { HEAD_NUMBERS_STATED, LIVE, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { isBlink, isEyeLook, isMouthShape } from "./names";
+import { lookMarkedAt } from "./performance";
+import { restOf } from "./rest";
+import type { Face, FaceInput } from "./types";
+
+const RAD = Math.PI / 180;
+const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
+
+export const faceAt = (input: FaceInput): Face => {
+  const { man, world, config: c } = input;
+  const clock = clockNumbers(c);
+  const per = clock.tickHz / clock.faceStepHz;
+  const stepped = input.stepped !== false;
+  const step = faceStep(clock, input.tick);
+  // Stepped, the face is read at the first tick of its step and holds for the step.
+  const tick = stepped ? step * per : input.tick;
+  const numbers = input.head ?? HEAD_NUMBERS_STATED;
+  const top = c.faces.checks.maxShapeValue;
+  const names = shapeNames(man, c);
+  const rest = input.rest ?? restOf(man, c);
+
+  const line = lineAt(input, c);
+  const look = lookAtTick(world, man, tick, c, input.seat, numbers);
+  const { adds, headYaw } = addsAt(world, man, tick, c, input.body);
+  // A blink always goes through: stepped, the step shows the most shut the lids are inside it.
+  let blink = 0;
+  if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat));
+  else blink = blinkAt(world, man, tick, c, input.seat);
+
+  const lineLook = line.file !== null && line.ease < 1 && line.frame >= 0 && lookMarkedAt(line.file, Math.round(line.frame));
+  const eyeLook: Record<string, number> = {};
+  eyeShapes(look.eyes, numbers, eyeLook);
+
+  const shapes: Record<string, number> = {};
+  for (const name of names) {
+    // The live side: his resting face and what the night adds to it.
+    const live = (rest[name] ?? 0) + (adds[name] ?? 0);
+    let v = live;
+    const fileValue = line.values ? line.values[name] : undefined;
+    if (line.values) {
+      let mine: number;
+      // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
+      if (isMouthShape(name, man, c)) mine = fileValue ?? 0;
+      // On a look the line marks, its lids are its own.
+      else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
+      // The rest: the file's value where it has one, and what only the night knows on top.
+      else mine = fileValue !== undefined ? fileValue + (adds[name] ?? 0) : live;
+      v = mine + (live - mine) * line.ease;
+    }
+    if (isEyeLook(name)) v = eyeLook[name] ?? 0;
+    shapes[name] = v;
+  }
+  // Lids. A blink always goes through, and a wide eye gives way to it.
+  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
+    if (name in shapes) shapes[name] = Math.max(shapes[name]!, blink * shut);
+  }
+  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
+  // Kept inside what the face can do.
+  for (const name of names) {
+    const v = shapes[name]!;
+    shapes[name] = v > top ? top : v > 0 ? v : 0;
+  }
+
+  // The head: where the look aims it, the listening, and the line's nods.
+  let pitch = look.head.pitch;
+  const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
+  if (accentsOf) {
+    const at = line.at;
+    for (const a of accentsOf.accents) {
+      if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at);
+      else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at);
+    }
+  }
+  const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
+  const breath = breathAt(world, man, tick, c, laughLine);
+
+  return {
+    man,
+    tick: input.tick,
+    step,
+    shapes,
+    eyes: look.eyes,
+    head: { yaw: look.head.yaw + headYaw, pitch, roll: 0 },
+    shoulders: look.shoulders,
+    breath,
+    blink,
+    gaze: { point: look.point, held: look.held, away: look.away },
+    line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
+    layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
+  };
+};
+
+/** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */
+export const blinkFace = (input: Omit<FaceInput, "tick"> & { tick?: number }): Record<string, number> => {
+  const face = faceAt({ ...input, tick: input.tick ?? 0 });
+  const numbers = input.head ?? HEAD_NUMBERS_STATED;
+  return { ...face.shapes, eyeBlinkLeft: numbers.blinkShutAt.left, eyeBlinkRight: numbers.blinkShutAt.right, eyeWideLeft: 0, eyeWideRight: 0 };
+};
+
+export { LIVE, isBlink };

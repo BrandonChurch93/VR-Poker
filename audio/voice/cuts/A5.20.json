@@ -22,6 +22,147 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "D",
+   "start": 0.081,
+   "end": 0.162
+  },
+  {
+   "c": "e",
+   "start": 0.162,
+   "end": 0.223
+  },
+  {
+   "c": "a",
+   "start": 0.223,
+   "end": 0.284
+  },
+  {
+   "c": "l",
+   "start": 0.284,
+   "end": 0.345
+  },
+  {
+   "c": "e",
+   "start": 0.345,
+   "end": 0.385
+  },
+  {
+   "c": "r",
+   "start": 0.385,
+   "end": 0.405
+  },
+  {
+   "c": " ",
+   "start": 0.405,
+   "end": 0.547
+  },
+  {
+   "c": "t",
+   "start": 0.547,
+   "end": 0.628
+  },
+  {
+   "c": "a",
+   "start": 0.628,
+   "end": 0.689
+  },
+  {
+   "c": "k",
+   "start": 0.689,
+   "end": 0.73
+  },
+  {
+   "c": "e",
+   "start": 0.73,
+   "end": 0.77
+  },
+  {
+   "c": "s",
+   "start": 0.77,
+   "end": 0.791
+  },
+  {
+   "c": " ",
+   "start": 0.791,
+   "end": 0.973
+  },
+  {
+   "c": "o",
+   "start": 0.973,
+   "end": 0.993
+  },
+  {
+   "c": "n",
+   "start": 0.993,
+   "end": 1.034
+  },
+  {
+   "c": "e",
+   "start": 1.034,
+   "end": 1.155
+  },
+  {
+   "c": ".",
+   "start": 1.155,
+   "end": 1.155
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dealer",
+   "start": 0.081,
+   "end": 0.405
+  },
+  {
+   "w": "takes",
+   "start": 0.547,
+   "end": 0.791
+  },
+  {
+   "w": "one.",
+   "start": 0.973,
+   "end": 1.155
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "323ac334fe546fe5",
+  "sound": {
+   "from": 0.03,
+   "to": 1.2
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "Dealer",
+    "by": 0.277,
+    "timing": 0.358,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "Dealer",
+    "by": 0.025,
+    "timing": 0.38,
+    "tool": 0.405
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.336,
    "end": 0.358
   },
@@ -110,7 +251,5 @@
    "start": 1.18,
    "end": 1.5
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

@@ -20,135 +20,192 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.002,
-   "end": 0.02
+   "start": 0.102,
+   "end": 0.102
   },
   {
    "c": "N",
-   "start": 0.02,
-   "end": 0.047
+   "start": 0.102,
+   "end": 0.142
   },
   {
    "c": "e",
-   "start": 0.047,
-   "end": 0.073
+   "start": 0.142,
+   "end": 0.183
   },
   {
    "c": "w",
-   "start": 0.073,
-   "end": 0.1
+   "start": 0.183,
+   "end": 0.203
   },
   {
    "c": " ",
-   "start": 0.1,
-   "end": 0.18
+   "start": 0.203,
+   "end": 0.244
   },
   {
    "c": "g",
-   "start": 0.18,
-   "end": 0.22
+   "start": 0.244,
+   "end": 0.305
   },
   {
    "c": "u",
-   "start": 0.22,
-   "end": 0.24
+   "start": 0.305,
+   "end": 0.325
   },
   {
    "c": "y",
-   "start": 0.24,
-   "end": 0.26
+   "start": 0.325,
+   "end": 0.346
   },
   {
    "c": " ",
-   "start": 0.26,
-   "end": 0.34
+   "start": 0.346,
+   "end": 0.427
   },
   {
    "c": "d",
-   "start": 0.34,
-   "end": 0.36
+   "start": 0.427,
+   "end": 0.468
   },
   {
    "c": "i",
-   "start": 0.36,
-   "end": 0.38
+   "start": 0.468,
+   "end": 0.508
   },
   {
    "c": "d",
-   "start": 0.38,
-   "end": 0.4
+   "start": 0.508,
+   "end": 0.549
   },
   {
    "c": "n",
-   "start": 0.4,
-   "end": 0.42
+   "start": 0.549,
+   "end": 0.569
   },
   {
    "c": "'",
-   "start": 0.42,
-   "end": 0.46
+   "start": 0.569,
+   "end": 0.59
   },
   {
    "c": "t",
-   "start": 0.46,
-   "end": 0.5
+   "start": 0.59,
+   "end": 0.63
   },
   {
    "c": " ",
-   "start": 0.5,
-   "end": 0.58
+   "start": 0.63,
+   "end": 0.651
   },
   {
    "c": "h",
-   "start": 0.58,
-   "end": 0.62
+   "start": 0.651,
+   "end": 0.712
   },
   {
    "c": "e",
-   "start": 0.62,
-   "end": 0.66
+   "start": 0.712,
+   "end": 0.732
   },
   {
    "c": "a",
-   "start": 0.66,
-   "end": 0.7
+   "start": 0.732,
+   "end": 0.773
   },
   {
    "c": "r",
-   "start": 0.7,
-   "end": 0.74
+   "start": 0.773,
+   "end": 0.793
   },
   {
    "c": " ",
-   "start": 0.74,
-   "end": 0.86
+   "start": 0.793,
+   "end": 0.854
   },
   {
    "c": "t",
-   "start": 0.86,
-   "end": 0.89
+   "start": 0.854,
+   "end": 0.874
   },
   {
    "c": "h",
-   "start": 0.89,
-   "end": 0.92
+   "start": 0.874,
+   "end": 0.956
   },
   {
    "c": "a",
-   "start": 0.92,
-   "end": 0.95
+   "start": 0.956,
+   "end": 0.996
   },
   {
    "c": "t",
-   "start": 0.95,
-   "end": 0.98
+   "start": 0.996,
+   "end": 1.057
   },
   {
    "c": ".",
-   "start": 0.98,
-   "end": 1.22
+   "start": 1.057,
+   "end": 1.057
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.102,
+   "end": 0.203
+  },
+  {
+   "w": "guy",
+   "start": 0.244,
+   "end": 0.346
+  },
+  {
+   "w": "didn't",
+   "start": 0.427,
+   "end": 0.63
+  },
+  {
+   "w": "hear",
+   "start": 0.651,
+   "end": 0.793
+  },
+  {
+   "w": "that.",
+   "start": 0.854,
+   "end": 1.057
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e7964bd884ce2c3e",
+  "sound": {
+   "from": 0.03,
+   "to": 1.07
+  },
+  "firstWordAfterSound": 0.072,
+  "movedBy": {
+   "start": {
+    "w": "didn't",
+    "by": 0.087,
+    "timing": 0.34,
+    "tool": 0.427
+   },
+   "end": {
+    "w": "didn't",
+    "by": 0.13,
+    "timing": 0.5,
+    "tool": 0.63
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
 }

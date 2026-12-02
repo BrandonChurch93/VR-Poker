@@ -20,6 +20,370 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "T",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": "h",
+   "start": 0.14,
+   "end": 0.301
+  },
+  {
+   "c": "a",
+   "start": 0.301,
+   "end": 0.341
+  },
+  {
+   "c": "t",
+   "start": 0.341,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.601
+  },
+  {
+   "c": "i",
+   "start": 0.601,
+   "end": 0.621
+  },
+  {
+   "c": "s",
+   "start": 0.621,
+   "end": 0.662
+  },
+  {
+   "c": " ",
+   "start": 0.662,
+   "end": 0.782
+  },
+  {
+   "c": "n",
+   "start": 0.782,
+   "end": 0.942
+  },
+  {
+   "c": "o",
+   "start": 0.942,
+   "end": 0.982
+  },
+  {
+   "c": "w",
+   "start": 0.982,
+   "end": 1.002
+  },
+  {
+   "c": " ",
+   "start": 1.002,
+   "end": 1.163
+  },
+  {
+   "c": "a",
+   "start": 1.163,
+   "end": 1.183
+  },
+  {
+   "c": " ",
+   "start": 1.183,
+   "end": 1.363
+  },
+  {
+   "c": "t",
+   "start": 1.363,
+   "end": 1.383
+  },
+  {
+   "c": "h",
+   "start": 1.383,
+   "end": 1.443
+  },
+  {
+   "c": "r",
+   "start": 1.443,
+   "end": 1.504
+  },
+  {
+   "c": "e",
+   "start": 1.504,
+   "end": 1.604
+  },
+  {
+   "c": "e",
+   "start": 1.604,
+   "end": 1.704
+  },
+  {
+   "c": "-",
+   "start": 1.704,
+   "end": 1.704
+  },
+  {
+   "c": "d",
+   "start": 1.704,
+   "end": 1.824
+  },
+  {
+   "c": "o",
+   "start": 1.824,
+   "end": 1.844
+  },
+  {
+   "c": "l",
+   "start": 1.844,
+   "end": 1.904
+  },
+  {
+   "c": "l",
+   "start": 1.904,
+   "end": 1.965
+  },
+  {
+   "c": "a",
+   "start": 1.965,
+   "end": 1.985
+  },
+  {
+   "c": "r",
+   "start": 1.985,
+   "end": 2.025
+  },
+  {
+   "c": " ",
+   "start": 2.025,
+   "end": 2.105
+  },
+  {
+   "c": "w",
+   "start": 2.105,
+   "end": 2.125
+  },
+  {
+   "c": "h",
+   "start": 2.125,
+   "end": 2.185
+  },
+  {
+   "c": "i",
+   "start": 2.185,
+   "end": 2.245
+  },
+  {
+   "c": "s",
+   "start": 2.245,
+   "end": 2.325
+  },
+  {
+   "c": "k",
+   "start": 2.325,
+   "end": 2.406
+  },
+  {
+   "c": "e",
+   "start": 2.406,
+   "end": 2.486
+  },
+  {
+   "c": "y",
+   "start": 2.486,
+   "end": 2.526
+  },
+  {
+   "c": " ",
+   "start": 2.526,
+   "end": 2.867
+  },
+  {
+   "c": "w",
+   "start": 2.867,
+   "end": 2.947
+  },
+  {
+   "c": "i",
+   "start": 2.947,
+   "end": 2.967
+  },
+  {
+   "c": "t",
+   "start": 2.967,
+   "end": 2.987
+  },
+  {
+   "c": "h",
+   "start": 2.987,
+   "end": 3.007
+  },
+  {
+   "c": " ",
+   "start": 3.007,
+   "end": 3.087
+  },
+  {
+   "c": "a",
+   "start": 3.087,
+   "end": 3.107
+  },
+  {
+   "c": " ",
+   "start": 3.107,
+   "end": 3.268
+  },
+  {
+   "c": "f",
+   "start": 3.268,
+   "end": 3.348
+  },
+  {
+   "c": "r",
+   "start": 3.348,
+   "end": 3.408
+  },
+  {
+   "c": "e",
+   "start": 3.408,
+   "end": 3.508
+  },
+  {
+   "c": "e",
+   "start": 3.508,
+   "end": 3.528
+  },
+  {
+   "c": " ",
+   "start": 3.528,
+   "end": 3.649
+  },
+  {
+   "c": "p",
+   "start": 3.649,
+   "end": 3.729
+  },
+  {
+   "c": "e",
+   "start": 3.729,
+   "end": 3.809
+  },
+  {
+   "c": "a",
+   "start": 3.809,
+   "end": 3.909
+  },
+  {
+   "c": "n",
+   "start": 3.909,
+   "end": 3.989
+  },
+  {
+   "c": "u",
+   "start": 3.989,
+   "end": 4.05
+  },
+  {
+   "c": "t",
+   "start": 4.05,
+   "end": 4.13
+  },
+  {
+   "c": ".",
+   "start": 4.13,
+   "end": 4.13
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That",
+   "start": 0.12,
+   "end": 0.381
+  },
+  {
+   "w": "is",
+   "start": 0.601,
+   "end": 0.662
+  },
+  {
+   "w": "now",
+   "start": 0.782,
+   "end": 1.002
+  },
+  {
+   "w": "a",
+   "start": 1.163,
+   "end": 1.183
+  },
+  {
+   "w": "three-dollar",
+   "start": 1.363,
+   "end": 2.025
+  },
+  {
+   "w": "whiskey",
+   "start": 2.105,
+   "end": 2.526
+  },
+  {
+   "w": "with",
+   "start": 2.867,
+   "end": 3.007
+  },
+  {
+   "w": "a",
+   "start": 3.087,
+   "end": 3.107
+  },
+  {
+   "w": "free",
+   "start": 3.268,
+   "end": 3.528
+  },
+  {
+   "w": "peanut.",
+   "start": 3.649,
+   "end": 4.13
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "41f9694397cc8015",
+  "sound": {
+   "from": 0.03,
+   "to": 4.13
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "is",
+    "by": 0.111,
+    "timing": 0.49,
+    "tool": 0.601
+   },
+   "end": {
+    "w": "peanut.",
+    "by": 0.28,
+    "timing": 4.41,
+    "tool": 4.13
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "peanut."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.161,
    "end": 0.17
   },
@@ -293,7 +657,5 @@
    "start": 4.41,
    "end": 4.45
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }
