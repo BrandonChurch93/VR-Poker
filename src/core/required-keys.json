@@ -125,6 +125,8 @@
   "mix.radioBelowVoiceDb",
   "mix.voiceOverRestMinDb",
   "mix.roomReverbSeconds",
+  "mix.roomTailBelowDryDb",
+  "mix.roomTailToleranceDb",
   "game.startMoney",
   "game.stackValue",
   "game.rollValue",

@@ -21,7 +21,8 @@ import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
-import { MANIFEST_URL, NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { wordTimesList } from "./capture/wordtimes";
 import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
@@ -164,9 +165,11 @@ const makeStage = (): Api => {
   (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
     noteBox.style.whiteSpace = "pre-line";
-    // The note is words only and lies over the lowest 106 of 720 rows of the picture, where the player's own
-    // cards are when the view rests on room.v1's line: a press there goes through it to the picture.
+    // The note is words only and sits under the picture (index.html), never on it. It takes no pointer, so a
+    // press that ends on it is never the note's own.
     noteBox.style.pointerEvents = "none";
+    // Its rows: the three lines of the note take five rows at 1280 wide; ?stats=1 adds two lines, three rows.
+    noteBox.style.setProperty("--note-rows", address.stats ? "8" : "5");
     noteBox.textContent = isGamePreset(preset) ? pageWords.gameNote : copy.phase0Note;
     if (isGamePreset(preset)) {
       // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
@@ -230,18 +233,14 @@ const makeStage = (): Api => {
 };
 
 /**
- * The checked word times of the voice files (kit/addenda/009, section 4), read from the list of sounds
- * before a night or a take starts, so a caption's parts change on the words' own times in live play and
- * in a take alike. The list is the one the sound has just read; the browser hands it over from its store.
- * Where it cannot be read, captions are shared out by characters.
+ * The checked word times of the voice files (kit/addenda/009, section 4), asked of the sound before a night
+ * or a take starts, so a caption's parts change on the words' own times in live play and in a take alike.
+ * The sound has read the list of sounds once (sound.prepare, or sound.prepareList in a capture); each line's
+ * timing is asked of it by `sound.lineTiming(lineId)`, and the list is not fetched a second time. A line the
+ * sound has no timing for, and every line when the sound read no list, is shared out by characters.
  */
-const loadWordTimes = async (): Promise<void> => {
-  try {
-    const answer = await fetch(MANIFEST_URL);
-    useWordTimes(answer.ok ? await answer.json() : null);
-  } catch {
-    useWordTimes(null);
-  }
+const loadWordTimes = (): void => {
+  useWordTimes(wordTimesList(LINE.keys(), (lineId) => sound.lineTiming(lineId)));
 };
 
 /** The start. Resolves with the frame interface once the first view can be drawn; rejects when no game may run here. */
@@ -259,7 +258,7 @@ const start = async (): Promise<Api> => {
   } else if (mode === "capture") {
     // A capture plays no sound and makes no audio context; it reads the list so a line lasts what it lasts in live play.
     await sound.prepareList();
-    await loadWordTimes();
+    loadWordTimes();
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
     const began = await sound.prepare();
@@ -268,7 +267,7 @@ const start = async (): Promise<Api> => {
       else showFailedStart();
       throw new NoSoundError(began);
     }
-    await loadWordTimes();
+    loadWordTimes();
   }
   let api: Api;
   try {
@@ -300,6 +299,8 @@ const showFace = (load: NonNullable<typeof faceViewer>): void => {
   ready.catch((e) => {
     const text = `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
     document.getElementById("note")?.removeAttribute("hidden");
+    // No picture is drawn here; the note keeps the corner it had, over the viewer's own box.
+    if (noteBox) noteBox.style.cssText = "position:fixed;left:12px;bottom:10px";
     if (noteBox) noteBox.textContent = text;
     console.error(`VR Poker: ${text}`);
   });
