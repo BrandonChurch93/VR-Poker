@@ -12,6 +12,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
 import { makePlan, nextCall } from "./lib/plan.mjs";
+import { DESCRIPTION_CHECK, DESCRIPTION_REMAKE_CAP, descriptionRemakes, descriptionRemakeWords } from "./lib/described.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -42,6 +43,7 @@ const git = (...a) => sh("git", a);
 const remakeWords = (row, failed) => {
   if (/separate pieces/.test(failed)) return `${row.prompt} Each one is separate: after each, complete silence for a full second before the next.`;
   if (/one sound, no hole/.test(failed)) return `${row.prompt} One single continuous sound from start to finish, with no pause in it.`;
+  if (failed.includes(DESCRIPTION_CHECK)) return descriptionRemakeWords(row);
   return null;
 };
 
@@ -71,6 +73,8 @@ for (;;) {
     if (next.remake) {
       const mine = ledger.filter((r) => r.row_id === u.id && r.kind === "sound" && new RegExp(`\\b${u.piece ? "piece" : "take"} ${u.take} of\\b`).test(r.note) && num(r.credits_charged) > 0);
       const failed = ((mine.pop()?.note ?? "").match(/check not passed: ([^;]*)/) || [])[1] ?? "a machine check";
+      // M19: no more than ten remakes on a description alone before the manager has seen the list of them.
+      if (failed.includes(DESCRIPTION_CHECK) && descriptionRemakes(ledger).length >= DESCRIPTION_REMAKE_CAP) stop(`${DESCRIPTION_REMAKE_CAP} remakes were bought on a description alone: no more that way until the manager has seen the list (M19); ${u.id} waits`, 17);
       a.push("--remake", `failed check, ${failed}`);
       // A piece bought one event a call is remade with the same words (kit/addenda/007, section 3.6).
       const words = u.piece ? null : remakeWords(row, failed);

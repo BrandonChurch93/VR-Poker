@@ -43,4 +43,6 @@ export const proofLine = (piece, lines) =>
  * passed on the file that ships). Until a piece is here, no other row of it is bought (Decision B23: "Only when
  * its checks pass on the shipped file do the other 22 go").
  */
-export const LINE_PROOF = {};
+export const LINE_PROOF = {
+  hand: "A6.34 made alone Dec 2, 2026, 2:29:35 AM MT: one input accepted (HTTP 200), eleven_v4 named by the service's history item, 18 characters charged 8 (0.444 credits a character), 9 of 9 machine checks passed, and the two shipped files read back (audio/records/talk.A6.34.md; commit c0f024f)",
+};
