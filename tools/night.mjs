@@ -50,6 +50,8 @@ const hookOf = async (seed) => {
   // A function with a tell() on it, or a plain object, is a hook already; a bare function makes one.
   return typeof made === "function" && made.length <= 2 && !made.tell ? made(seed, numbers) : made;
 };
+// The lines of cards made for the reader of the paper night are no happenings at the table: not counted as such.
+const happeningsOf = (night) => night.events.filter((e) => e.kind !== "reader_cards").length;
 const talkNote =
   typeof hookFile === "string"
     ? `The talk is joined through the hook in ${relative(root, resolve(hookFile))}.`
@@ -65,7 +67,7 @@ const play = async (seed, title) => {
   return { night, text, ms: performance.now() - started };
 };
 const summary = (seed, night, text, ms) =>
-  `Seed ${seed}: ${night.handsPlayed} hands, ${night.events.length} happenings, ${(night.seconds / 60).toFixed(1)} minutes of table time (${night.ticks} ticks); ` +
+  `Seed ${seed}: ${night.handsPlayed} hands, ${happeningsOf(night)} happenings, ${(night.seconds / 60).toFixed(1)} minutes of table time (${night.ticks} ticks); ` +
   `ended because ${END[night.endReason] ?? night.endReason}; the player has $${night.playerDollars}. ` +
   `Referee: ${night.refereeProblems.length === 0 ? "nothing against the rules" : `${night.refereeProblems.length} PROBLEMS`}. Made in ${ms.toFixed(0)} ms. sha256 ${sha(text).slice(0, 16)}`;
 
@@ -91,7 +93,7 @@ if (flag("gate", false)) {
     console.log(`  ${summary(seed, night, text, ms)}`);
     console.log(`  Played a second time: ${same ? "the same text, byte for byte" : "A DIFFERENT TEXT"}.`);
     if (!same || night.refereeProblems.length) code = 1;
-    record.nights.push({ file: `${name}.txt`, seed, hands: night.handsPlayed, happenings: night.events.length, ticks: night.ticks, ended: night.endReason, playerDollars: night.playerDollars, refereeProblems: night.refereeProblems.length, sameTwice: same, sha256: sha(text) });
+    record.nights.push({ file: `${name}.txt`, seed, hands: night.handsPlayed, happenings: happeningsOf(night), ticks: night.ticks, ended: night.endReason, playerDollars: night.playerDollars, refereeProblems: night.refereeProblems.length, sameTwice: same, sha256: sha(text) });
   }
   writeFileSync(join(dir, "nights.json"), JSON.stringify(record, null, 2) + "\n");
   console.log(`${relative(root, join(dir, "nights.json"))}: the seeds and what each night came to.`);

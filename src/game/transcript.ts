@@ -94,10 +94,11 @@ export const happeningInWords = (e: GameEvent, n: GameNumbers): string => {
         e.foldedWhenCheckWasFree ? "he folded when a check was free" : "",
         e.stacksSlidBack ? `${stacksWord(e.stacksSlidBack)} beyond what the round allows are slid back to him` : "",
       ].filter(Boolean);
-      return `${who(e.seat)} ${verb}${amount}${extras.length ? ` (${extras.join("; ")})` : ""}.${e.why ? ` Why: ${e.why.words}.` : ""}`;
+      const why = e.why ?? e.readerWhy;
+      return `${who(e.seat)} ${verb}${amount}${extras.length ? ` (${extras.join("; ")})` : ""}.${why ? ` Why: ${why.words}.` : ""}`;
     }
     case "move_refused":
-      return `Not counted: the player tried ${e.tried}; ${e.words}.`;
+      return `Not counted: the player tried ${e.tried}; ${e.words}.${e.readerWhy ? ` Why: ${e.readerWhy.words}.` : ""}`;
     case "player_all_in":
       return `The player is all in (${e.by}) for ${stacksWord(e.amountStacks)}${e.firstTonight ? ", his first time tonight" : ""}. No more bets in this hand.`;
     case "stacks_returned":
@@ -107,7 +108,12 @@ export const happeningInWords = (e: GameEvent, n: GameNumbers): string => {
     case "draw_turn_started":
       return `${who(e.seat)}'s draw.`;
     case "cards_swapped":
-      return `${who(e.seat)} ${e.count === 0 ? "keeps all five" : `swaps ${e.count} ${e.count === 1 ? "card" : "cards"}`}.${e.why ? ` Why: ${e.why.words}.` : ""}`;
+    {
+      const why = e.why ?? e.readerWhy;
+      return `${who(e.seat)} ${e.count === 0 ? "keeps all five" : `swaps ${e.count} ${e.count === 1 ? "card" : "cards"}`}.${why ? ` Why: ${why.words}.` : ""}`;
+    }
+    case "reader_cards":
+      return `For the reader, the cards${e.when === "after_draw" ? " after the draw" : ""}: ${e.hands.map((h) => `${h.seat === "You" ? "the player" : h.seat} ${cardsText(h.cards)} (${h.name})`).join("; ")}.`;
     case "showdown_started":
       return `The showdown between ${list(e.seats)}.`;
     case "hand_shown":
@@ -172,7 +178,7 @@ export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, optio
   out.push("=".repeat((options.title ?? "A night on paper").length));
   out.push(`Seed ${start && start.kind === "night_started" ? start.seed : "unknown"}. Five-card draw, four seats in the order ${n.order.join(", ")}; ${n.dealer} deals every hand.`);
   out.push(`Each line: the time from the start of the night [minutes:seconds tick], then what happened. ${n.tickHz} ticks are one second.`);
-  out.push(`The player is a made-up one whose moves come from the seed. A "Why" after a man's move is the rule of his play that decided it.`);
+  out.push(`The player is a made-up one whose moves come from the seed. A "Why" after a man's move is the rule of his play that decided it; after the player's, what he holds and the rule or chance of the made-up player that decided it. Lines that start "For the reader" show the cards; no one at the table is told them.`);
   if (options.talkNote) out.push(options.talkNote);
   let hand = -1;
   let hands = 0;
@@ -195,7 +201,12 @@ export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, optio
     out.push(`${stamp(e.tick, n.tickHz)} ${happeningInWords(e, n)}`);
   }
   out.push("");
-  out.push(`In all: ${events.length} happenings, ${hands} hands, ${moves} moves, ${refused} tries not counted, ${lines} lines said.`);
+  // The lines of cards for the reader are no happenings at the table, so they are counted apart.
+  const forReader = events.filter((e) => e.kind === "reader_cards").length;
+  out.push(
+    `In all: ${events.length - forReader} happenings, ${hands} hands, ${moves} moves, ${refused} tries not counted, ${lines} lines said` +
+      (forReader > 0 ? `; and ${forReader} lines of cards for the reader, which are no happenings.` : "."),
+  );
   if (options.refereeProblems) {
     out.push(
       options.refereeProblems.length === 0

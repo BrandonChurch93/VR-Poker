@@ -2,11 +2,14 @@
 // for byte; different seeds give different nights; every happening carries its tick, in order; and
 // the talk joins through a plain hook without the night knowing anything about it.
 // No test here waits on wall time: the night steps its own tick clock.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { GameEvent, HookLine, NightHookObject, SeatName } from "../src/game/events";
-import { paceSeconds } from "../src/game/gaps";
+import { kindOf, nameOf } from "../src/game/cards";
+import { Game } from "../src/game/game";
+import { madeUpPlayer, paceSeconds } from "../src/game/gaps";
 import { runNight } from "../src/game/night";
 import { gameNumbers, ticksOf } from "../src/game/numbers";
 import { refereeNight } from "../src/game/referee";
@@ -17,6 +20,16 @@ const words = (seed: number) => {
   const night = runNight({ seed });
   return { night, text: nightInWords(night.events, n, { title: "A night", refereeProblems: night.refereeProblems }) };
 };
+
+/** A night's list as it was before the reader's additions: the reader's lines and the reader's reasons taken out. */
+const withoutTheReaders = (events: readonly GameEvent[]): GameEvent[] =>
+  events
+    .filter((e) => e.kind !== "reader_cards")
+    .map((e) => {
+      const copy = { ...e } as GameEvent & { readerWhy?: unknown };
+      delete copy.readerWhy;
+      return copy;
+    });
 
 describe("the night as a program", () => {
   it("rule: the same seed gives the same night, byte for byte", () => {
@@ -76,16 +89,194 @@ describe("the night as a program", () => {
     }
   });
 
-  it("the three kept nights in out/night/ are what their seeds give today", () => {
-    const record = JSON.parse(readFileSync("out/night/nights.json", "utf8")) as { nights: { file: string; seed: number }[] };
+  it("the three kept nights in out/night/ are whole: each file is the one its record names, of its seed, with its ending and a clean referee", () => {
+    // The kept nights are made by the lead at a merge, with the talk joined (src/talk/, which is not this
+    // test's to play), so this test does not make them again: it checks each file against the record beside it.
+    // That a seed gives the same night twice is checked above, and by `npm run night -- --gate` when they are made.
+    const record = JSON.parse(readFileSync("out/night/nights.json", "utf8")) as {
+      nights: { file: string; seed: number; hands: number; happenings: number; playerDollars: number; refereeProblems: number; sameTwice: boolean; sha256: string }[];
+    };
     expect(record.nights.length).toBe(3);
     expect(new Set(record.nights.map((x) => x.seed)).size).toBe(3);
     for (const [i, kept] of record.nights.entries()) {
       const name = config.export.files.nightTranscript.replace("<NN>", String(i + 1).padStart(2, "0"));
       expect(kept.file).toBe(`${name}.txt`);
-      const night = runNight({ seed: kept.seed });
-      const text = nightInWords(night.events, n, { title: name, refereeProblems: night.refereeProblems, talkNote: readFileSync(`out/night/${kept.file}`, "utf8").split("\n")[5] });
-      expect(text).toBe(readFileSync(`out/night/${kept.file}`, "utf8"));
+      const text = readFileSync(`out/night/${kept.file}`, "utf8");
+      expect(createHash("sha256").update(text).digest("hex")).toBe(kept.sha256);
+      const lines = text.split("\n");
+      expect(lines[0]).toBe(name);
+      expect(lines[2].startsWith(`Seed ${kept.seed}. `)).toBe(true);
+      expect(text).toContain(` hands were started. The player has $${kept.playerDollars}.`);
+      expect(text).toContain(`In all: ${kept.happenings} happenings, ${kept.hands} hands, `);
+      expect(text).toContain("found nothing against the rules");
+      expect({ refereeProblems: kept.refereeProblems, sameTwice: kept.sameTwice }).toEqual({ refereeProblems: 0, sameTwice: true });
+      expect(text).not.toMatch(/undefined|NaN|\[object/);
+    }
+  });
+});
+
+// The night on paper is Brandon's proof of Phase 1, so its reader is shown the cards and the made-up
+// player's reasons. These are for the reader only: nothing else about a night may change for them.
+describe("for the reader of the night on paper: the cards, and why the made-up player moved", () => {
+  const nights = new Map<number, ReturnType<typeof runNight>>();
+  const nightOf = (seed: number) => {
+    if (!nights.has(seed)) nights.set(seed, runNight({ seed }));
+    return nights.get(seed)!;
+  };
+  const SEEDS = [1987, 2, 3];
+
+  it("rule: nothing else about a night changes: with the reader's lines and reasons taken out, seeds 1987, 2 and 3 are the nights of origin/main at 5139c1b", () => {
+    // The reference was made from a clean checkout of 5139c1b itself, before any of this was written:
+    // runNight({ seed }) with no hook, JSON.stringify of the list of happenings, its count, length and sha256.
+    const at5139c1b: Record<number, { happenings: number; chars: number; sha256: string }> = {
+      1987: { happenings: 1074, chars: 182114, sha256: "d8ca45265a541951468bf7b9d42c7da33bdf35bf1f69dd822f9aa744f70f93ae" },
+      2: { happenings: 611, chars: 104127, sha256: "bc08559271c7e418c19e0ee3c5e76935dd0a59900806f30d066ea7ef1e848b92" },
+      3: { happenings: 860, chars: 142276, sha256: "901263130b4bcddc5037481a097223b436ae76bc02c01b20fbdc26f4ed93ce36" },
+    };
+    for (const seed of SEEDS) {
+      const stripped = withoutTheReaders(nightOf(seed).events);
+      const text = JSON.stringify(stripped);
+      expect({ happenings: stripped.length, chars: text.length, sha256: createHash("sha256").update(text).digest("hex") }, `seed ${seed}`).toEqual(at5139c1b[seed]);
+      // And something was taken out: the additions are there.
+      expect(nightOf(seed).events.length).toBeGreaterThan(stripped.length);
+    }
+  });
+
+  it("once the deal is done, one line for the reader holds all four hands in seat order, the player's included, each with its name", () => {
+    for (const seed of SEEDS) {
+      const { events } = nightOf(seed);
+      let deals = 0;
+      for (const [i, e] of events.entries()) {
+        if (e.kind !== "deal_done") continue;
+        deals++;
+        const reader = events[i + 1];
+        if (reader.kind !== "reader_cards") throw new Error(`seed ${seed}: no line for the reader after the deal of hand ${e.hand}`);
+        expect(reader).toMatchObject({ when: "after_deal", tick: e.tick, hand: e.hand });
+        expect(reader.hands.map((h) => h.seat)).toEqual(n.order.filter((s) => e.seatsDealt.includes(s)));
+        expect(reader.hands.map((h) => h.seat)).toContain("You");
+        const all = reader.hands.flatMap((h) => h.cards.map((c) => `${c.rank}${c.suit}`));
+        expect(new Set(all).size).toBe(5 * reader.hands.length);
+        for (const h of reader.hands) expect({ name: h.name, handKind: h.handKind }).toEqual({ name: nameOf(h.cards), handKind: kindOf(h.cards) });
+      }
+      expect(deals).toBeGreaterThan(5);
+      expect(events.filter((e) => e.kind === "reader_cards" && e.when === "after_deal")).toHaveLength(deals);
+    }
+  });
+
+  it("once the draw is over, one line for the reader holds what each seat still in holds now, and it is what is shown at the showdown", () => {
+    let checkedAgainstShowdown = 0;
+    for (const seed of SEEDS) {
+      const { events } = nightOf(seed);
+      const hands = new Set(events.filter((e) => e.kind === "draw_started").map((e) => e.hand));
+      const lines = events.filter((e): e is Extract<GameEvent, { kind: "reader_cards" }> => e.kind === "reader_cards" && e.when === "after_draw");
+      // One line in every hand that had a draw, and in no other.
+      expect(lines.map((e) => e.hand)).toEqual([...hands]);
+      for (const line of lines) {
+        const i = events.indexOf(line);
+        // It comes after the last swap of the hand and right before the betting after the draw is opened or skipped.
+        const next = events[i + 1];
+        expect(["betting_round_started", "betting_round_skipped"]).toContain(next.kind);
+        expect(next).toMatchObject({ round: "after_draw", hand: line.hand });
+        const swaps = events.filter((e) => e.kind === "cards_swapped" && e.hand === line.hand);
+        expect(Math.max(...swaps.map((e) => events.indexOf(e)))).toBeLessThan(i);
+        // The seats in it are the seats that swapped: everyone still in at the draw.
+        expect(line.hands.map((h) => h.seat)).toEqual(n.order.filter((s) => swaps.some((e) => e.kind === "cards_swapped" && e.seat === s)));
+        for (const h of line.hands) expect({ name: h.name, handKind: h.handKind }).toEqual({ name: nameOf(h.cards), handKind: kindOf(h.cards) });
+        // Nobody's cards change after the draw: what a seat shows at the showdown is what the line said.
+        for (const shown of events.filter((e): e is Extract<GameEvent, { kind: "hand_shown" }> => e.kind === "hand_shown" && e.hand === line.hand)) {
+          const said = line.hands.find((h) => h.seat === shown.seat)!;
+          const key = (cards: readonly { rank: number; suit: string }[]) => cards.map((c) => `${c.rank}${c.suit}`).sort().join(" ");
+          expect(key(said.cards)).toBe(key(shown.cards));
+          expect(said.name).toBe(shown.name);
+          checkedAgainstShowdown++;
+        }
+      }
+    }
+    expect(checkedAgainstShowdown).toBeGreaterThan(20);
+  });
+
+  it("every move and every swap of the made-up player carries a reason for the reader: what he holds, and the rule or the chance of madeUpPlayer that decided it", () => {
+    const decidedBy = new Set<string>();
+    let reasons = 0;
+    for (const seed of [...SEEDS, 4, 5, 6, 7, 8]) {
+      const { events } = nightOf(seed);
+      let holds = "";
+      for (const e of events) {
+        if (e.kind === "reader_cards") holds = e.hands.find((h) => h.seat === "You")?.name ?? "";
+        const his = (e.kind === "move" || e.kind === "cards_swapped") && e.seat === "You";
+        if (his || e.kind === "move_refused") {
+          const why = (e as { readerWhy?: { code: string; words: string } }).readerWhy;
+          // A try out of turn is not a move of a turn of his: it has no reason. Everything else of his has one.
+          if (!his && !why) continue;
+          if (!why) throw new Error(`seed ${seed}, tick ${e.tick}: the player's ${e.kind} has no reason for the reader`);
+          reasons++;
+          decidedBy.add(why.code);
+          // He holds what the reader's line says he holds.
+          expect(why.words.startsWith("he holds ")).toBe(true);
+          expect(why.words).toContain(holds);
+          // The rule or the chance is named, and a chance is one of src/game/gaps.ts with its number.
+          if (why.code === "rule") expect(why.words).toContain("a fixed rule of the made-up player's play");
+          else {
+            expect(Object.keys(madeUpPlayer)).toContain(why.code);
+            expect(why.words).toContain(`the chance madeUpPlayer.${why.code} (${String(madeUpPlayer[why.code as keyof typeof madeUpPlayer])})`);
+          }
+          // The player's own "why" stays empty: the talk and the game see a player's move as before.
+          if (e.kind !== "move_refused") expect(e.why).toBeNull();
+        } else {
+          // No happening of a man's, and nothing else, carries a reader's reason.
+          expect("readerWhy" in e).toBe(false);
+        }
+      }
+    }
+    expect(reasons).toBeGreaterThan(300);
+    for (const code of ["rule", "bluffChance", "callWeakChance", "betsPairChance", "fumbleChance"]) expect([...decidedBy]).toContain(code);
+  });
+
+  it("the reader's lines are for the reader only: the hook is never told one and never sees a reader's reason, and the referee is not shown them", () => {
+    const told: GameEvent[] = [];
+    const night = runNight({ seed: 3, hook: (e) => void told.push(e) });
+    expect(night.events.some((e) => e.kind === "reader_cards")).toBe(true);
+    expect(night.events.some((e) => "readerWhy" in e)).toBe(true);
+    expect(told.some((e) => e.kind === "reader_cards")).toBe(false);
+    expect(told.some((e) => "readerWhy" in e)).toBe(false);
+    // What the hook was told is the night with the reader's additions taken out.
+    expect(JSON.stringify(told)).toBe(JSON.stringify(withoutTheReaders(night.events)));
+    expect(JSON.stringify(told)).toBe(JSON.stringify(withoutTheReaders(nightOf(3).events)));
+    // A referee shown the whole list, the reader's lines included, still finds nothing: they are no happening at the table.
+    expect(refereeNight(night.events, n).problems).toEqual([]);
+  });
+
+  it("the game alone never gives a reader's line: only the night on paper makes them", () => {
+    const seen: GameEvent[] = [];
+    const game: Game = new Game({ seed: 3, numbers: n, onEvent: (e) => void seen.push(e) });
+    game.startNight();
+    for (let guard = 0; guard < 3000 && !game.over && game.view().handNumber <= 6; guard++) {
+      const step = game.pending();
+      if (!step) break;
+      game.tick++;
+      if (step.actor !== "You") game.advance();
+      else if (step.what === "ante") game.player({ do: "push_stacks", stacks: n.anteStacks });
+      else if (step.what === "turn") game.player(game.view().toCallStacks > 0 ? { do: "push_stacks", stacks: game.view().toCallStacks } : { do: "knock" });
+      else if (step.what === "draw") game.player({ do: "knock" });
+      else if (step.what === "show") game.player({ do: "show" });
+      else game.player({ do: "stake_keys" });
+    }
+    expect(seen.filter((e) => e.kind === "deal_done").length).toBeGreaterThan(3);
+    expect(seen.some((e) => e.kind === "reader_cards" || "readerWhy" in e)).toBe(false);
+  });
+
+  it("the night in words prints them: one line of cards after each deal, one after each draw, and a Why after each move and swap of the player", () => {
+    for (const seed of SEEDS) {
+      const { events } = nightOf(seed);
+      const lines = nightInWords(events, n, { title: "A night", refereeProblems: [] }).split("\n");
+      const dealt = lines.filter((l) => l.includes("] For the reader, the cards: "));
+      const drawn = lines.filter((l) => l.includes("] For the reader, the cards after the draw: "));
+      expect(dealt).toHaveLength(events.filter((e) => e.kind === "deal_done").length);
+      expect(drawn).toHaveLength(events.filter((e) => e.kind === "draw_started").length);
+      for (const l of dealt) expect(l).toMatch(/: Donnie .+ \(.+\); the player .+ \(.+\); Vince .+ \(.+\); Sal .+ \(.+\)\.$/);
+      const his = lines.filter((l) => /\] The player (bets|calls|raises|checks|folds|swaps|keeps all five)/.test(l));
+      expect(his.length).toBeGreaterThan(20);
+      for (const l of his) expect(l).toMatch(/ Why: he holds .+\.$/);
     }
   });
 });
@@ -158,7 +349,8 @@ describe("the hook: how the talk joins the night", () => {
         expect(view.handNumber).toBe(happening.hand);
       },
     });
-    expect(told).toEqual(night.events);
+    // Every happening of the game, that is: the lines made for the reader of the paper night are not told.
+    expect(told).toEqual(withoutTheReaders(night.events));
     expect(told.length).toBeGreaterThan(100);
   });
 

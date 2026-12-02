@@ -227,6 +227,13 @@ export interface MoveMade extends Base {
   readonly stacksSlidBack: number;
   /** Why a man did it. Null for the player. Codes are listed in src/game/men.ts. */
   readonly why: Why | null;
+  /**
+   * FOR THE READER OF THE NIGHT ON PAPER ONLY. Why the made-up player did it: what he held and which
+   * rule or chance of madeUpPlayer (src/game/gaps.ts) decided it. The night adds it to its own list
+   * after the hook has been told, so the hook never sees it; nothing in the game or the talk may
+   * react to it. Never set for a man, and never set outside a night on paper.
+   */
+  readonly readerWhy?: Why;
 }
 
 /** Something the player tried that does not count. His things go back, or stay as the reason says. */
@@ -243,6 +250,8 @@ export interface MoveRefused extends Base {
    */
   readonly reason: "out_of_turn" | "too_few" | "knock_facing_a_bet" | "too_many_cards" | "not_now" | "not_out_of_money" | "bad_cards";
   readonly words: string;
+  /** FOR THE READER OF THE NIGHT ON PAPER ONLY, as on a move: why the made-up player tried it. The hook never sees it. */
+  readonly readerWhy?: Why;
 }
 
 /** The player is all in. amountStacks is what he has in for this betting round (the ante round is 0). */
@@ -276,6 +285,8 @@ export interface CardsSwapped extends Base {
   /** 0 means he keeps all five. */
   readonly count: number;
   readonly why: Why | null;
+  /** FOR THE READER OF THE NIGHT ON PAPER ONLY, as on a move: why the made-up player gave up these cards. The hook never sees it. */
+  readonly readerWhy?: Why;
 }
 
 // ---- the showdown and the pot ----
@@ -419,6 +430,32 @@ export interface LineSaid extends Base {
   readonly line: HookLine;
 }
 
+// ---- for the reader of the night on paper only ----
+
+/** One seat's five cards, with their kind and their name in words, as the reader of the paper night is shown them. */
+export interface ReaderHand {
+  readonly seat: SeatName;
+  readonly cards: readonly Card[];
+  readonly handKind: HandKind;
+  /** The hand in words, such as "pair of kings". */
+  readonly name: string;
+}
+
+/**
+ * FOR THE READER OF THE NIGHT ON PAPER ONLY: the cards the seats hold, so that a reader can check a
+ * man's "Why" and what is said about the cards. after_deal: all the seats dealt in, in seat order,
+ * once the deal is done. after_draw: the seats still in, once the draw is over.
+ * It is not a happening at the table. The game never gives it out; the night (src/game/night.ts)
+ * puts it in its own list. The hook is never told it, the referee never sees it, no seeded stream is
+ * drawn from to make it, and nothing in the game or the talk may react to it. A night's list with
+ * these taken out is the night as it was before they were added.
+ */
+export interface ReaderCards extends Base {
+  readonly kind: "reader_cards";
+  readonly when: "after_deal" | "after_draw";
+  readonly hands: readonly ReaderHand[];
+}
+
 export type GameEvent =
   | NightStarted
   | NightEnded
@@ -463,7 +500,8 @@ export type GameEvent =
   | DrinkPouredFor
   | ThingDone
   | MoneySpent
-  | LineSaid;
+  | LineSaid
+  | ReaderCards;
 
 export type GameEventKind = GameEvent["kind"];
 

@@ -19,6 +19,11 @@ export interface PlayerPlan {
   readonly input: PlayerInput | "keep_keys";
   /** Why, in plain words, for the transcript. */
   readonly why: string;
+  /**
+   * Which rule or chance decided it, for the reader of the night on paper: "rule" for a fixed rule of
+   * his play, or the name of the chance in madeUpPlayer (src/game/gaps.ts) that was drawn.
+   */
+  readonly decidedBy?: string;
 }
 
 /** The player of a night. The night asks; it never looks inside. */
@@ -87,31 +92,76 @@ export const madeUpNightPlayer = (random: Random, n: GameNumbers): NightPlayer =
   };
   const moveWait = () => (r.chance(m.slowMoveChance) ? range(r, m.slowMove) : range(r, m.move)) + n.commitSeconds;
 
-  const turn = (view: TableView): { input: PlayerInput; why: string } => {
+  // ---- the reasons, for the reader of the night on paper. None of them draws from a stream. ----
+  const RULE = "rule";
+  /** What he holds, in words, for the start of a reason. */
+  const holding = (view: TableView): string => {
+    const name = view.seats.You.handName;
+    if (!name) return "he holds no cards";
+    return `he holds ${/^(pair|full house|flush|straight|royal)/.test(name) ? "a " : ""}${name}`;
+  };
+  const byRule = "a fixed rule of the made-up player's play";
+  const byChance = (key: keyof typeof madeUpPlayer, cameUp: boolean): string =>
+    `the chance madeUpPlayer.${key} (${String(m[key])}) ${cameUp ? "came up" : "did not come up"}`;
+
+  type Choice = { input: PlayerInput; why: string; decidedBy: string };
+  const push = (stacks: number): PlayerInput => ({ do: "push_stacks", stacks });
+  const KNOCK: PlayerInput = { do: "knock" };
+  const FOLD: PlayerInput = { do: "cards_past_line", cards: [] };
+
+  const turn = (view: TableView): Choice => {
     const you = view.seats.You;
     const toCall = view.toCallStacks;
     const bet = view.betStacks;
     const strength = you.strength ?? "weak";
     const afterDraw = view.round === "after_draw";
+    const has = holding(view);
     if (toCall === 0) {
-      if (strength === "strong") return { input: { do: "push_stacks", stacks: bet }, why: "he holds two pair or better and bets it" };
+      if (strength === "strong") return { input: push(bet), why: `${has}, two pair or better, and bets it: ${byRule}`, decidedBy: RULE };
       if (strength === "pair") {
-        return r.chance(m.betsPairChance) ? { input: { do: "push_stacks", stacks: bet }, why: "he holds a pair and bets it" } : { input: { do: "knock" }, why: "he holds a pair and checks it" };
+        const bets = r.chance(m.betsPairChance);
+        return bets
+          ? { input: push(bet), why: `${has} and bets it: ${byChance("betsPairChance", true)}`, decidedBy: "betsPairChance" }
+          : { input: KNOCK, why: `${has} and checks it: ${byChance("betsPairChance", false)}`, decidedBy: "betsPairChance" };
       }
-      return r.chance(m.bluffChance) ? { input: { do: "push_stacks", stacks: bet }, why: "he holds less than a pair and bets anyway: a bluff" } : { input: { do: "knock" }, why: "he holds less than a pair and checks" };
+      const bluffs = r.chance(m.bluffChance);
+      return bluffs
+        ? { input: push(bet), why: `${has}, less than a pair, and bets anyway, a bluff: ${byChance("bluffChance", true)}`, decidedBy: "bluffChance" }
+        : { input: KNOCK, why: `${has}, less than a pair, and checks: ${byChance("bluffChance", false)}`, decidedBy: "bluffChance" };
     }
     if (strength === "strong") {
       return view.raisesLeftThisRound > 0
-        ? { input: { do: "push_stacks", stacks: toCall + bet }, why: "he holds two pair or better and raises" }
-        : { input: { do: "push_stacks", stacks: toCall }, why: "he holds two pair or better and calls: no raise is left" };
+        ? { input: push(toCall + bet), why: `${has}, two pair or better, and raises: ${byRule}`, decidedBy: RULE }
+        : { input: push(toCall), why: `${has}, two pair or better, and calls because no raise is left in the round: ${byRule}`, decidedBy: RULE };
     }
-    if (strength === "pair") return { input: { do: "push_stacks", stacks: toCall }, why: "he holds a pair and calls" };
+    if (strength === "pair") return { input: push(toCall), why: `${has} and calls with it: ${byRule}`, decidedBy: RULE };
     if (afterDraw) {
-      return view.raisesLeftThisRound > 0 && r.chance(m.bluffChance)
-        ? { input: { do: "push_stacks", stacks: toCall + bet }, why: "he holds less than a pair and raises anyway: a bluff" }
-        : { input: { do: "cards_past_line", cards: [] }, why: "he holds less than a pair after the draw and folds" };
+      if (view.raisesLeftThisRound <= 0) return { input: FOLD, why: `${has}, less than a pair after the draw, and folds; no raise is left for a bluff: ${byRule}`, decidedBy: RULE };
+      const bluffs = r.chance(m.bluffChance);
+      return bluffs
+        ? { input: push(toCall + bet), why: `${has}, less than a pair, and raises anyway, a bluff: ${byChance("bluffChance", true)}`, decidedBy: "bluffChance" }
+        : { input: FOLD, why: `${has}, less than a pair after the draw, and folds: ${byChance("bluffChance", false)}`, decidedBy: "bluffChance" };
     }
-    return r.chance(m.callWeakChance) ? { input: { do: "push_stacks", stacks: toCall }, why: "he holds less than a pair and calls to see the draw" } : { input: { do: "cards_past_line", cards: [] }, why: "he holds less than a pair and folds" };
+    const calls = r.chance(m.callWeakChance);
+    return calls
+      ? { input: push(toCall), why: `${has}, less than a pair, and calls to see the draw: ${byChance("callWeakChance", true)}`, decidedBy: "callWeakChance" }
+      : { input: FOLD, why: `${has}, less than a pair, and folds before the draw: ${byChance("callWeakChance", false)}`, decidedBy: "callWeakChance" };
+  };
+
+  /** Why he gives up the cards playerDraw chose: the same three rules, in words. */
+  const drawReason = (view: TableView, give: readonly number[]): string => {
+    const cards = view.seats.You.cards;
+    const has = holding(view);
+    const count = new Map<number, number>();
+    for (const c of cards) count.set(c.rank, (count.get(c.rank) ?? 0) + 1);
+    const cardWord = (k: number) => `${k} ${k === 1 ? "card" : "cards"}`;
+    if (cards.some((c) => count.get(c.rank)! > 1)) {
+      return give.length === 0
+        ? `${has}; every card is part of it, so he keeps all five: ${byRule}`
+        : `${has}; he keeps the cards that are part of it and gives up ${cardWord(give.length)} that ${give.length === 1 ? "is" : "are"} not: ${byRule}`;
+    }
+    if (oddCardOfFourFlush(cards) >= 0) return `${has}, with four cards of one suit; he gives up the odd one for the flush: ${byRule}`;
+    return `${has}, less than a pair; he keeps his highest cards and gives up the ${cardWord(give.length)} the draw allows, his lowest: ${byRule}`;
   };
 
   return {
@@ -130,25 +180,26 @@ export const madeUpNightPlayer = (random: Random, n: GameNumbers): NightPlayer =
       // A wrong try first, now and then. After a refusal he gets it right.
       const fumbles = refusedTries === 0 && r.chance(m.fumbleChance);
       const wait = refusedTries === 0 ? moveWait() : range(r, m.afterFumble) + n.commitSeconds;
+      const fumbled = `${holding(view)}; this is a wrong try, ${byChance("fumbleChance", true)}`;
       if (step.what === "draw") {
-        if (fumbles) return { waitSeconds: wait, input: { do: "cards_past_line", cards: [0, 1, 2, 3].slice(0, n.maxSwap + 1) }, why: "a wrong try: more cards than the draw allows" };
-        if (you.handKind && MADE.has(you.handKind)) return { waitSeconds: wait, input: { do: "knock" }, why: "his five cards are a made hand: he keeps them all" };
+        if (fumbles) return { waitSeconds: wait, input: { do: "cards_past_line", cards: [0, 1, 2, 3].slice(0, n.maxSwap + 1) }, why: `${fumbled}: he slides over more cards than the draw allows`, decidedBy: "fumbleChance" };
+        if (you.handKind && MADE.has(you.handKind)) return { waitSeconds: wait, input: { do: "knock" }, why: `${holding(view)}, a made hand, and keeps all five: ${byRule}`, decidedBy: RULE };
         const give = playerDraw(you.cards, n.maxSwap);
-        if (give.length === 0) return { waitSeconds: wait, input: { do: "knock" }, why: "he keeps all five" };
-        return { waitSeconds: wait, input: { do: "cards_past_line", cards: give }, why: `he gives up ${give.length} and keeps the rest` };
+        if (give.length === 0) return { waitSeconds: wait, input: { do: "knock" }, why: drawReason(view, give), decidedBy: RULE };
+        return { waitSeconds: wait, input: { do: "cards_past_line", cards: give }, why: drawReason(view, give), decidedBy: RULE };
       }
       // A turn in a betting round.
       if (fumbles && view.toCallStacks > 0) {
-        return view.toCallStacks >= 2 && r.chance(0.5)
-          ? { waitSeconds: wait, input: { do: "push_stacks", stacks: 1 }, why: "a wrong try: too few stacks" }
-          : { waitSeconds: wait, input: { do: "knock" }, why: "a wrong try: a knock facing a bet" };
+        return view.toCallStacks >= 2 && r.chance(m.fumbleTooFewShare)
+          ? { waitSeconds: wait, input: { do: "push_stacks", stacks: 1 }, why: `${fumbled}: too few stacks for the bet in front of him`, decidedBy: "fumbleChance" }
+          : { waitSeconds: wait, input: { do: "knock" }, why: `${fumbled}: a knock with a bet in front of him`, decidedBy: "fumbleChance" };
       }
       const t = turn(view);
       // A push after too few stacks adds to what already lies past the line.
       if (t.input.do === "push_stacks" && view.player.stacksPastTheLine > 0) {
-        return { waitSeconds: wait, input: { do: "push_stacks", stacks: Math.max(1, t.input.stacks - view.player.stacksPastTheLine) }, why: t.why };
+        return { waitSeconds: wait, input: { do: "push_stacks", stacks: Math.max(1, t.input.stacks - view.player.stacksPastTheLine) }, why: t.why, decidedBy: t.decidedBy };
       }
-      return { waitSeconds: wait, input: t.input, why: t.why };
+      return { waitSeconds: wait, input: t.input, why: t.why, decidedBy: t.decidedBy };
     },
     meanwhile(step, view) {
       newHand(view.handNumber);
@@ -167,7 +218,7 @@ export const madeUpNightPlayer = (random: Random, n: GameNumbers): NightPlayer =
         poursThisHand = false;
         return { do: "pour_for", man: r.pick<ManName>(n.menInOrder) };
       }
-      if (step.what === "turn" && r.chance(m.outOfTurnChance)) return r.chance(0.5) ? { do: "push_stacks", stacks: view.betStacks } : { do: "knock" };
+      if (step.what === "turn" && r.chance(m.outOfTurnChance)) return r.chance(m.outOfTurnPushShare) ? { do: "push_stacks", stacks: view.betStacks } : { do: "knock" };
       return null;
     },
     leavesNow(view) {

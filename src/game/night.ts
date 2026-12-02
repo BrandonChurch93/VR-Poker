@@ -11,7 +11,7 @@
 import { clockNumbers, config as showcase } from "../core/config";
 import { createRandom } from "../core/random";
 import { TickClock } from "../core/tick";
-import type { GameEvent, HookLine, NightHook, NightHookObject, NudgeDue, SeatName, TableView } from "./events";
+import type { GameEvent, HookLine, NightHook, NightHookObject, NudgeDue, ReaderCards, ReaderHand, SeatName, TableView, Why } from "./events";
 import { Game, type PlayerInput, type Step, type StepKind } from "./game";
 import { paceSeconds } from "./gaps";
 import { gameNumbers, ticksOf, type GameNumbers } from "./numbers";
@@ -95,9 +95,41 @@ export const runNight = (options: NightOptions = {}): NightResult => {
       else say(line);
     }
   };
+  /**
+   * For the reader of the night on paper only: the cards the seats hold, put on the night's list.
+   * It is read off the table as it is; no seeded stream is drawn from. The hook is not told and the
+   * referee does not see it, so nothing can react to it.
+   */
+  const readerCards = (when: ReaderCards["when"], at: GameEvent): void => {
+    const view = game.view();
+    const hands: ReaderHand[] = [];
+    for (const seat of n.order) {
+      const s = view.seats[seat];
+      if (!s.inHand || s.cards.length !== 5 || s.handKind === null || s.handName === null) continue;
+      hands.push({ seat, cards: [...s.cards], handKind: s.handKind, name: s.handName });
+    }
+    if (hands.length) events.push({ kind: "reader_cards", tick: at.tick, hand: at.hand, when, hands });
+  };
+  /**
+   * For the reader only: the made-up player's reason, put on the move, the swap or the refused try
+   * that his input just became. The happening on the list is swapped for a copy that carries the
+   * reason; the hook was told the happening before, without it.
+   */
+  const readerWhy = (from: number, why: Why): void => {
+    for (let i = from; i < events.length; i++) {
+      const e = events[i];
+      if (((e.kind === "move" || e.kind === "cards_swapped") && e.seat === "You") || e.kind === "move_refused") {
+        events[i] = { ...e, readerWhy: why };
+        return;
+      }
+    }
+  };
   /** Puts a happening on the list and tells the hook. A happening raised while the hook is being told waits its turn. */
   function record(e: GameEvent): void {
+    // The draw is over when the betting after it is opened or skipped: the reader's line comes first.
+    if ((e.kind === "betting_round_started" || e.kind === "betting_round_skipped") && e.round === "after_draw") readerCards("after_draw", e);
     events.push(e);
+    if (e.kind === "deal_done") readerCards("after_deal", e);
     referee.see(e);
     if (!hook) return;
     toTell.push(e);
@@ -155,6 +187,8 @@ export const runNight = (options: NightOptions = {}): NightResult => {
   let meanwhileAsked = false;
   // The player's plan for a step of his own.
   let planInput: PlayerInput | "keep_keys" | null = null;
+  // His reason for it, for the reader of the night on paper. Null when the plan gave none.
+  let planWhy: Why | null = null;
   let refusedTries = 0;
   let nudgesSaid = 0;
   const thingsLeft = [...(options.things ?? [])];
@@ -171,6 +205,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
   const planPlayer = () => {
     const plan = player.plan(step!, game.view(), refusedTries);
     planInput = plan.input;
+    planWhy = plan.decidedBy !== undefined ? { code: plan.decidedBy, words: plan.why } : null;
     dueTick = clock.tick + ticksOf(n, plan.waitSeconds);
   };
   /** Looks at what is pending; when it is a new step, sets its clock. */
@@ -183,6 +218,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
     refusedTries = 0;
     nudgesSaid = 0;
     planInput = null;
+    planWhy = null;
     if (!step) return;
     if (step.actor === "You") planPlayer();
     else dueTick = clock.tick + ticksOf(n, waitBefore(step));
@@ -227,7 +263,10 @@ export const runNight = (options: NightOptions = {}): NightResult => {
             look();
           } else if (planInput) {
             const input: PlayerInput = planInput;
+            const why = planWhy;
+            const from = events.length;
             const counted = tryInput(input);
+            if (why) readerWhy(from, why);
             if (!counted && stillAt(current)) {
               // A wrong try: the turn is still his, and he tries again.
               refusedTries++;

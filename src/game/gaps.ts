@@ -79,4 +79,8 @@ export const madeUpPlayer = {
   betsPairChance: 0.5,
   /** Seconds he takes to put the keys past the line. */
   keys: [3, 9] as const,
+  /** A wrong try facing a bet of two stacks or more: how often it is too few stacks; otherwise it is a knock. */
+  fumbleTooFewShare: 0.5,
+  /** Something tried out of turn: how often it is a push of stacks; otherwise it is a knock. */
+  outOfTurnPushShare: 0.5,
 } as const;
