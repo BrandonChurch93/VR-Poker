@@ -84,12 +84,32 @@
 - The buyer's reading of the texts side by side: FAILED, two of three: descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time). The take's one remake is due (kit/addenda/006; M19)
 - Listening: UNKNOWN (nobody in the build can hear).
 
+
+
+## Take 1, the remake (Dec 2, 2026, 2:36:28 AM MT)
+
+- Why this call: remake of take 1 of 2: failed check, the blind description (two of three fail, descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time))
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A crown cap pried off a cold glass beer bottle with a steel opener, short hiss, the cap tinking onto wood. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices. One short metallic pop of the cap before a brief hiss." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Settings: duration_seconds 2, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 23, charged 22 by the API's character-cost header; running total 7641 of 25000. The account read 92696 before and 92696 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 09:36:25 GMT; character-cost: 22; content-type: audio/pcm; content-length: 384000
+- File kept: `audio/sfx/source/beer.cap.take1.remake.wav` (384044 bytes, sha256 dac5cb933e11df5e); raw 16-bit PCM at 48000 Hz, read as 2 channels (2.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.66 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 2.000 s, 48000 Hz, 2 channels; loudest sample -1.0 dB; true peak 0.7 dB; loudness -17.5 LUFS; over mix.truePeakMaxDb (-1 dB), so it is turned down at no cost before it ships (not a failed take)
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 2.000 s against the row's 2 s (off by 0.000 s; allowed 0.200 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -1.5 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.710 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:18:09 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:36:29 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `beer.cap.1`: take 1, the whole take (2.000 s; its sound runs 0.17 to 1.61 s); turned down 0.8 dB (true peak -0.2 dB, over -1 dB); `public/audio/opus/sfx/beer.cap.1.ogg` (28535 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.cap.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `beer.cap.1`: take 1, the whole take (2.000 s; its sound runs 0.03 to 1.51 s); turned down 1.7 dB (true peak 0.7 dB, over -1 dB); `public/audio/opus/sfx/beer.cap.1.ogg` (28657 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.cap.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Take 2: NOTHING SHIPS: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
