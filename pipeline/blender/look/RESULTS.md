@@ -1,6 +1,88 @@
 # Sal, which starting head: what was measured
 
-The newest part is on top: round 2's third pass (the chosen head and the hand-over), then round 2 as reviewed (`ac9e80f`), then round 1, both unchanged.
+The newest part is on top: the session of head_builder_four (2 December 2026, 6:28 to 8:13 AM Mountain Time), then round 2's third pass (the chosen head and the hand-over), then round 2 as reviewed (`ac9e80f`), then round 1, all three unchanged. Rounds 4 to 7 (head_builder_three) have no part here: their numbers are in `git show 39da6afc:pipeline/blender/look/HANDOVER.md`.
+
+## Session of head_builder_four (2 December 2026): the lower face from forms, the jaw, F and V, fault 18, the eyes, the cigar's ride
+
+Every number is MEASURED (a command of this folder, the face player's test or the faces' check printed it) unless it is marked STATED or UNKNOWN. Nothing here says a face is good or finished. No mouth shape is proven by a talking clip. The base is the head of ad65ac4 (the middle row of the sheets); "now" is the full build of b4f8755 (2 min 30 s).
+
+### The numbers, base to now
+
+| What | Base (ad65ac4) | Now (b4f8755) |
+|---|---|---|
+| Film head: points, names, bytes | 17,777; 68; 7,403,016 | 17,777; 68; 7,402,392 |
+| Rough head: points, names, bytes | 7,898; 53; 2,563,512 | 7,902; 53; 2,560,684 |
+| Gate (`tests/faces.head.test.ts`, `tests/look.winding.test.ts`) | 8 of 8; the winding test did not exist | 8 of 8; 4 of 4 |
+| Stretch p99, `jawOpen` | 3.159 | 3.08 |
+| Stretch, `jawOpen` with `mouthClose` | 2.026 | 2.015 |
+| Stretch, `mouthClose` alone | 10.505 | 8.76 |
+| Stretch, `mouthRollUpper` / `mouthRight` / `mouthLeft` | 3.469 / 3.251 / 3.067 | 3.287 / 3.182 / 3.041 |
+| Stretch, median of 65 shapes | 1.661 | 1.695 |
+| Upper teeth through the skin at rest | 6 of 280, 1.15 mm | 6 of 280, 1.15 mm (kit/14 section 9 NOT met) |
+| Lower teeth, tongue through at rest | 0, 0 | 0, 0 |
+| `viseme_FF`: upper / lower teeth through | 9 / 4 (0.67 mm) | 0 / 20 (2.8 mm): the lower row is WORSE |
+| `viseme_PP`: upper teeth through | 31, 1.96 mm | 2, 0.21 mm |
+| `viseme_aa`: upper teeth through | 21, 1.82 mm | 24, 2.15 mm |
+| Shapes that add points through; sum of points | 40; 792 | 40; 762 |
+| `cigar_lip_line_mm` | (not read on the base) | -, -, -3.65, -3.38, -4.65, -4.87, -2.70, -0.69, 0.69, 1.29, 1.29, 0.97 |
+| Faces' check, the jaw follows the loudness | 29 of 30 (lowest 0.47, median 0.702): FAIL | 30 of 30 (lowest 0.66, median 0.782): PASS |
+| Chin's travel at `jawOpen` 1 (point 966) | 36.97 mm | 57.82 mm, of it 33.38 mm down (2aa71f1: 58.6 mm) |
+| Lips' opening at the widest speech shape (the faces' code) | 22.96 mm | 26.81 mm (2aa71f1: 26.68) |
+| Lower lip to upper teeth at the 25 F and V sounds, point to point | 4.11 to 8.33 mm, median 4.74 | 0.24 to 5.33 mm, median 0.84 (2aa71f1: 1.23 to 5.44, median 1.66) |
+| Closures reached; lip-to-teeth by height | (STATED by the faces' owner: passed) | 31 of 31; 25 of 25 |
+| Record: lips' gap at `viseme_aa` / `jawOpen` (clench at 1) | 24.31 / 34.34 mm | 27.01 / 33.33 mm |
+| Record: lower lip to upper teeth, rest / `viseme_FF` (clench at 1) | 5.46 / 2.53 mm | 2.98 / 0.81 mm |
+| The cigar at `jawOpen` 1, from the skin beside it (the face player's test) | film 2.3 mm on 2490b8d; 10.4 mm on 1db259f | film 0.0 mm; rough 1.6 mm (near 0 by the way the ride is made, see below) |
+| The cigar's node from the head's origin | 20.7 mm left, 66.1 under, 46.3 in front | 24.0, 63.8, 44.2 |
+| Blink: front points of an eyeball showing at 1 | 0 of 816 | 0 of 816, shut at 1.0, both heads |
+
+The fits now (film): P: press 0.15, roll 0.05, close 0, gap -0.5 mm. F: upper lip up 0.35, `mouthRollLower` 0.3, `jawOpen` 0.1, `mouthShrugLower` 0.1.
+
+### The outline against F1 (`measure_face.py`, the rest still; widths as shares of the height from the top to the chin)
+
+| Row of the height | F1 | Base | Now |
+|---|---|---|---|
+| 0.60 | 0.725 | 0.703 | 0.706 |
+| 0.65 | 0.675 | 0.703 | 0.712 |
+| 0.70 | 0.669 | 0.697 | 0.712 |
+| 0.75 | 0.656 | 0.685 | 0.712 |
+| 0.80 | 0.688 | 0.679 | 0.693 |
+| 0.85 | 0.706 | 0.673 | 0.626 |
+| 0.90 | 0.713 | 0.685 | 0.558 |
+| 0.95 | 0.713 | 0.697 | 0.423 |
+
+- Gap to F1 over all rows (the tool's own line): base mean 0.018, largest 0.033; now mean 0.044, largest 0.29.
+- Gap to F1 over rows 0.05 to 0.85 (worked by hand from the tool's table): base mean 0.018, largest 0.033; now mean 0.023, largest 0.080 (row 0.85).
+- The lead's ruling (7:33 AM): the gap is read on rows 0.05 to 0.85. Rows 0.90 and 0.95 are his collar on F1 (STATED by eye) and are the body's to cover; the neck stays as it is.
+- Feature lines (F1 / base / now): mouth line 0.659 / 0.667 / 0.672; nose underside 0.562 / 0.581 / 0.583; mouth width 0.355 / 0.203 / 0.219 (the tool reads the built mouth short: STATED).
+
+### The head's width over its height: P1, F1, the build (asked by the lead for the body's builder; nothing was changed for it)
+
+- The body builder's rule (`pipeline/blender/sal/shares.py` at d420c77 on agent/blender-sal), run by this builder on the copy `out/work/look/ref/P1.png`: 1.148, the same number as the body's builder. But the rows it picks are not the head. "The head's widest row" is looked for in the top 0.18 of the standing height (rows 0 to 269 of 1501) and the row found is row 269, the LAST row of that window, 310 px wide, where the collar and shoulders begin; the "neck row" is the same row. So 1.148 = 310 px (the collar line) over 270 px (0.18 of the height). Row widths on P1: the head's widest 293 px at rows 130 to 140 (the ears' level, ears in); the narrowest under it 222 px at row 240 (the jowl meets the collar); 245 px at row 250, 313 px at row 270.
+- Widest row (ears IN on all three; no cigar in that row) over the height from the top to the face's lowest row: P1 1.19 to 1.22 (293 px over 241 to 246 px: the lowest row is where the jowl meets the collar; the chin's end is under the collar; a laughing face); F1 0.775 (`measure_face.py`, chin row set by hand at 0.83 of the picture; the collar hides the chin's end there too); the build 0.791 (the true chin point; base 0.789). These three do NOT read the same height: on P1 the mouth sits just above the collar (SEEN), on F1 a chin is in view under the mouth.
+- A share that needs no chin, widest row (ears in) over top to the mouth line: F1 1.176, the build 1.177 (both `measure_face.py`); P1 about 1.34 (293 px over 218 px; the mouth row on P1 read by eye on the crop, a laugh with the upper lip raised: STATED, not a tool's number). `measure_face.py` did not find P1's eye or mouth line.
+- UNKNOWN: whether P1's head is seen from above or tilted. The lead's ruling (7:33 AM): the head stays built to F1.
+
+### What each step found and changed
+
+1. The lower face (70a52f5, 09054da). The two ramps that widened the under-jaw and the neck to F1's collar rows are gone; `sculpt.forms` builds the hanging cheek, the chin's ball and dimple, the second chin with its crease and the neck's ramp as named volumes. The cheek's outward move was then cut (0.03 and 0.045 of the width to 0.01 and 0.015): `jawOpen` 3.132 to 3.08, the widths at 0.75 and 0.80 from 0.755 and 0.755 to 0.712 and 0.693. The downward hang, not the outward move, is what keeps `jawOpen`'s stretch under the base's.
+2. The jaw (4369213). Cause, by measure: round 7's `carriedAsTheJaw` (2c2ff49) made the jaw's shapes the template's move times the teeth's scale, fading out under the chin: the chin travelled 36.97 mm, 58.6 on 2aa71f1. Second cause: the other shapes were carried through the sculpt's chin stretch (`mouthShrugLower` lifted point 966 by 22.55 mm; the template's own is 8.2). Mend: `sculpt.jawSwing`. A stiff fit on the lower teeth gives the swing (jawOpen 20.67 degrees, worst fit 2.56 mm); below the lips the jaw's shapes follow it and the other shapes move as the template's times the teeth's scale. Tried and not kept: `jawOpen` carried through the whole sculpt (stretch 4.95, pair 3.561).
+3. F and V and the lips' opening (4991aca). Cause: `sal_cigarClench` (at 1 in those frames) pushed the middle of the lower lip down 9 to 11 mm. The mouth's corner had moved 2.7 mm inward with the rest shape, the cigar with it (21.4 mm from the middle, 24.07 on 2aa71f1), and the cigar's axis lay 3.5 mm under the lip line. Mend: `cigar.acrossFromMiddleM` 0.0241 and `cigar.axisOnTheLipLine`. The opening: `jawOpen` opens the lips 33.23 mm (38.74 on 2aa71f1), so `speechJawShare` 1.19 multiplies jawOpen's share in the speech recipe (this builder's own choice; the lead let it stand as a means).
+4. Fault 18, the dark tick beside the nose under the eye (22f27c0, 7a9eba8, b102d6e). First trace: 8 sliver triangles at the lower lid's edge from the thumb marks (rows 0.099 mm apart where 0.561 is usual); mended, the tick was still SEEN. The cause: the groove under each bag (`lateOps`) began at its full 4.5 mm depth at its inner end, on the nose's side wall. Shown by turning the nose-to-mouth fold off (tick still SEEN) and by fading the groove's ends (tick NOT SEEN at 5 times the size; a faint groove still SEEN). With the larger pouch of the eyes' step the tick came back at a 9 mm fade and was NOT SEEN at 16 mm.
+5. The eyes (b102d6e). Upper lid's roll 7 to 9 mm out; pouch 10.5 to 14 mm out and 8 to 9 mm tall. `eyeBlinkLeft` stretch 2.676 to 2.635; `eyeLookDownLeft` 2.989 to 2.83. A deeper groove (6 mm, 4 mm wide) brought fault 18 back: not kept. No count changed; no highlight mesh.
+6. The cigar's ride (b4f8755). After step 3 the ring of lip points the cigar rode on held both lips: the ride was half the lower lip's move and at `jawOpen` 1 the film cigar ended 10.4 mm from the skin beside it. Now `cigar.rideFromNearestSkinPoints` 24: the ride is the mean move of the 24 skin points nearest the cigar's surface, on each head by itself. Film ride at `jawOpen` 1: (0.0, -20.8, -13.3) mm (Y up, +Z front); rough (0.0, -12.2, -7.3). The face player's test reads the same 24 points: its number no longer checks the ride from outside. Tried and not kept: the ring cut to the lower lip alone (film 4.1 mm, rough 15.1 mm, the gate failed on the rough head).
+7. What stands in the mouth's opening (rays from the front on the film head's points, the cigar left out, 4 mm apart; the place a ray first meets is given as its y: 0 is the head's middle, the front is negative, and the lips' skin beside the opening stands at y -15 to -41 mm). At `jawOpen` 1 with the clench at 1, on b4f8755 (70 rays, 6 to 30 mm left of the middle, 64 to 100 mm under the eye line): 65 meet the GUMS mesh first (the lower gum's front at y +4 to +21 mm at 92 to 100 mm down; above it the gum mesh's far wall at y +59 to +84), 5 meet the skin of the lips' edge, none the tongue or the mouth's dark inside. So the pale pink piece that reviewers named in the hole under the cigar is most likely the gums (the gum's clay colour is pink: STATED; that it is what the reviewers saw is not MEASURED). First mend (7b7dcd4): the lower gum goes with its row of teeth (`look.json` `mouthPartsShiftM.gums_lower`, 8 mm down and 3 mm back, as the row). Before, at rest, the lower gum's front stood up to 6.0 mm above the lower teeth's top edge at the middle; now its top is 3.7 mm under that edge and 4.2 mm behind the teeth's front. At the shapes of the reviewers' frame 131 (`viseme_aa` 0.702, `jawOpen` 0.05, `viseme_I` 0.05, frowns 0.318, clench 1; 6 to 38 mm left of the middle): before, the gum was met first across the opening, its front at y -8 to +26 mm in the lower three rows, and the lower teeth on 3 rays; now the lower teeth are met first on 9 rays (y -12 to +15), the gum's front at y +6 to +11 on 4 rays above them, and above that the gum mesh at y +15 to +84. Still open: over most of the opening a ray meets the gum mesh's far wall (y +48 to +84), not the mouth's dark inside. SEEN on the laugh's still after the mend: the pink slab inside the mouth sits lower; a small pale piece under the cigar's lower edge, between the cigar and the lower lip, that was not SEEN before. Whether reviewers still see a hole is UNKNOWN.
+7b. The cigar's ride read from outside (7:54 AM; the manager's word: the test that reads the ride's own 24 points does not prove the ride). The 260 points of the cigar's mesh, moved by the file's `rideM`, against the nearest place on the skin, clench at 1; film now / film before the ride was changed (b102d6e) / rough now / rough before, mm: `jawOpen` 0: 0.29 / 0.29 / 0.22 / 0.22; 0.25: 0.42 / 1.04 / 0.82 / 1.24; 0.5: 1.60 / 3.44 / 3.28 / 3.81; 0.75: 2.73 / 7.33 / 6.91 / 6.03; 1: 4.70 / 10.06 / 9.66 / 8.28; `viseme_aa` 1: 3.85 / 7.47 / 7.29 / 6.32; `viseme_O` 1: 4.41 / 1.27 / 4.95 / 3.85; `viseme_U` 1: 2.39 / 1.93 / 2.17 / 1.37. Cigar points in the flesh on the film head now: 11 at `jawOpen` 0 (deepest 11.51 mm in; the same before), 4 at `viseme_O` 1 (8.73; none before), 6 at `viseme_U` 1 (12.44; 6.20 before). So the film cigar is nearer the skin than before at every `jawOpen` and at `viseme_aa`, and is NOT at 0: 4.70 mm at `jawOpen` 1. The rough head's cigar is farther than before at `jawOpen` 0.75 and 1, `viseme_aa` and `viseme_O`: the lead's bar for the rough head is not met by this measure. The table, its rule and its limits are in HANDOVER.md, step 0.
+8. The teeth through the lips: not mended. At `viseme_FF` the 20 points are the front faces of the lower front teeth (72.7 to 80.5 mm down, within 7.5 mm of the middle). At rest the 6 points are the top row (the roots' edge, 55.1 mm down) of the upper front teeth, in the upper lip's inner wall. One try, not kept: rolls 0.0 and 0.15 allowed in the F's fit gave lower teeth 0 and upper 4 (0.27 mm) at `viseme_FF`, but the F and V distance went to 3.99 to 5.45 mm, median 4.86.
+
+### What reviewers named on stills of this head (STATED by the lead, 7:33 and 7:40 AM; not this builder's finding)
+
+On D1.79, builds of 2490b8d and 1db259f: a dark hole under the cigar at the widest frames (49, 131, 174, 178) with a pale piece in it; at frame 68 a folded, rolled-out lower lip with a lobe beside the cigar; a square dent under the lower lip at frames 52, 63, 87, 167, 170, 174. The ride (step 6) was changed after those stills; whether the hole is still there on stills of the tip is UNKNOWN.
+
+### Seconds
+
+The one command 149 to 162 s; a quick build with exports and the teeth table 45 s; the gate 1 to 2 s; the faces' check 5 s; the measure 2 s; a sheet 3 s.
+
 
 ## Round 2, third pass: the chosen head alone, and the hand-over
 
