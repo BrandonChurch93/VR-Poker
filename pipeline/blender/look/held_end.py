@@ -23,6 +23,10 @@ Tables:
      lips hold it), their mean move in each pose (that would be the ride), beside the file's own ride; the teeth's
      points inside the cigar with that ride, as long as it is now and stopped where table 2 says for rest; and how
      far the upper lip's ring points (the upper quarter) then stand from the cigar's face.
+  5. where the lips' skin lies round the cigar in each pose: the skin points within 2 mm of its face, counted over
+     it, under it, on the corner side and on the inner side (toward the middle of the face; upper and lower lip).
+     Over and under say whether the lips hold it; the inner side says whether a piece of lip is still held there
+     beside an open mouth (the peak and the hook the reviewers named on the collar heads).
 """
 import json
 import os
@@ -139,6 +143,13 @@ def main():
         row['lower_lip_from_the_cigar_mm'] = [round(float((ld - np.interp(lt, prof_t, prof_r)).min()) * 1000, 2), round(float(np.median(ld - np.interp(lt, prof_t, prof_r))) * 1000, 2)]
         ut, ud, _, _ = frame(X[upper], mv)
         row['upper_lip_from_the_cigar_now_mm'] = [round(float((ud - np.interp(ut, prof_t, prof_r)).min()) * 1000, 2), round(float(np.median(ud - np.interp(ut, prof_t, prof_r))) * 1000, 2)]
+        # table 5: where the lips' skin lies round the cigar in this pose (within 2 mm of its face, along -6 to +4)
+        st5, sd5, sh5, su5 = frame(X[skin], mv)
+        at = (st5 > -0.006) & (st5 < 0.004) & (sd5 < np.interp(st5, prof_t, prof_r) + 0.002)
+        a5 = (np.degrees(np.arctan2(su5, sh5)) + 360) % 360
+        row['skin_round_the_cigar'] = dict(over=int((at & (a5 >= 60) & (a5 < 120)).sum()), inner_upper=int((at & (a5 >= 120) & (a5 < 180)).sum()),
+                                           inner_lower=int((at & (a5 >= 180) & (a5 < 240)).sum()), under=int((at & (a5 >= 240) & (a5 < 300)).sum()),
+                                           corner=int((at & ((a5 >= 300) | (a5 < 60))).sum()))
         rows.append(row)
     rest_stop = rows[0]['stop_at_along_mm'] / 1000
     for row, (label, w) in zip(rows, poses):
@@ -169,6 +180,11 @@ def main():
     for r in rows:
         print('| %s | %s | %d, %.2f | %d, %.2f | %.1f | %d, %d | %s (%s) | %s |' % (r['pose'], r['lower_lip_ride_mm'], r['lip_ride_upper']['points_in'], r['lip_ride_upper']['deepest_mm'], r['lip_ride_lower']['points_in'], r['lip_ride_lower']['deepest_mm'],
                                                                  r['lip_ride_stop_at_along_mm'], r['lip_ride_stopped_as_for_rest']['upper'], r['lip_ride_stopped_as_for_rest']['lower'], r['upper_lip_from_the_cigar_mm'], r['upper_lip_from_the_cigar_now_mm'], r['lower_lip_from_the_cigar_mm']))
+
+    print('\n5. Where the lips\' skin lies round the cigar (skin points within 2 mm of its face, along -6 to +4; the file\'s own ride). Round the cigar: over = 60 to 120 degrees, inner side upper = 120 to 180 (toward the middle of the face, upper lip), inner side lower = 180 to 240 (lower lip), under = 240 to 300, corner side = the rest.\n| Pose | over | inner side, upper lip | inner side, lower lip | under | corner side |\n|---|---|---|---|---|---|')
+    for r in rows:
+        q = r['skin_round_the_cigar']
+        print('| %s | %d | %d | %d | %d | %d |' % (r['pose'], q['over'], q['inner_upper'], q['inner_lower'], q['under'], q['corner']))
 
 
 if __name__ == '__main__':

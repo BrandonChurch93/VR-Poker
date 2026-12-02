@@ -4,6 +4,224 @@ The newest part is on top: the session of head_builder_four (2 December 2026, 6:
 
 ## Session of head_builder_five (2 December 2026): the lips keep hold of the cigar
 
+### After 9:00 AM: the held end and the teeth, and two trials by file edit (no head was built or pushed)
+
+The lead's ruling B136, corrected at 9:09 AM after two fresh reviewers saw 1a5d7a5e beside 5700592e: the target
+is the collar's hold (the lips touch the cigar above and below at every shape), the row of upper teeth ends at
+the cigar and the held end is through no teeth, the lower lip passes smoothly under it (no peak, blade, notch
+or crease, no lip through the cigar), the upper lip has no hook. The road is in HANDOVER.md.
+
+`held_end.py` on the film file of 5700592e (MEASURED; "along" is mm along the cigar's own middle line from the
+place the lips hold it, minus is into the mouth):
+
+```
+File: out/work/h5/base/ict_facekit/sal-head.film.glb
+The cigar: rings at along [-24.0, -18.0, 42.0, 52.0, 88.0, 98.0, 100.0] mm, radius there [6.7, 14.88, 15.62, 15.62, 14.88, 13.39, 7.44] mm. Lower lip points under it at rest: 42; upper lip points over it: 117.
+
+1. As built (the file's own ride).
+| Pose | ride x, y, z mm | upper teeth: points in the cigar, deepest mm, along mm | lower teeth: the same |
+|---|---|---|---|
+| rest | [0.0, 0.0, 0.0] | 58, 13.84, [-21.4, -10.4] | 12, 5.63, [-22.6, -18.3] |
+| jawOpen 1 | [-0.0, -20.8, -13.3] | 0, 0.00, [] | 0, 0.00, [] |
+| viseme_aa 1 | [0.0, -15.7, -9.8] | 0, 0.00, [] | 0, 0.00, [] |
+| f49 | [0.2, -9.6, -7.3] | 27, 5.57, [-16.4, -6.2] | 0, 0.00, [] |
+| f131 | [0.3, -11.3, -8.3] | 17, 3.71, [-15.9, -5.7] | 0, 0.00, [] |
+| f178 | [0.2, -11.5, -8.5] | 16, 3.48, [-15.7, -5.6] | 0, 0.00, [] |
+| U | [-0.6, -4.8, 9.7] | 9, 4.84, [-23.7, -19.1] | 0, 0.00, [] |
+| f68 | [-0.4, -4.0, 9.1] | 9, 6.26, [-23.3, -18.7] | 0, 0.00, [] |
+
+2. Shorten (the file's own ride): the held end stops here and 0 teeth points are inside it.
+| Pose | stop at along mm | that is shorter by mm | skin within 1 mm of the cigar: along from, to mm (points) | of those points, left on the cigar if it stopped there |
+|---|---|---|---|---|
+| rest | -10.4 | 13.6 | [-18.7, 7.3] (330) | 251 |
+| jawOpen 1 | -24.0 | 0.0 | [-2.2, 6.5] (16) | 16 |
+| viseme_aa 1 | -24.0 | 0.0 | [-2.3, 6.4] (20) | 20 |
+| f49 | -6.2 | 17.8 | [0.7, 1.8] (2) | 2 |
+| f131 | -5.7 | 18.3 | [] (0) | 0 |
+| f178 | -5.5 | 18.5 | [] (0) | 0 |
+| U | -19.1 | 4.9 | [-13.9, 3.1] (302) | 302 |
+| f68 | -18.7 | 5.3 | [-14.3, 3.9] (266) | 266 |
+
+3. Move the whole cigar (as long as it is), one way at a time, until 0 teeth points are inside: mm ("none" = not within 40 mm).
+| Pose | out along its own line | straight down | to the front | to his left (the corner) | down, square to its line | shortest of 600 ways: mm, as x, y, z |
+|---|---|---|---|---|---|---|
+| rest | 12.25 | 25.75 | 12.25 | none | 29.50 | 12.25, [0.8, -3.0, 11.9] |
+| jawOpen 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.0, [0.0, 0.0, -0.0] |
+| viseme_aa 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.0, [0.0, 0.0, -0.0] |
+| f49 | 14.00 | 5.75 | 16.50 | none | 5.75 | 5.75, [0.6, -5.7, -0.2] |
+| f131 | 13.25 | 4.00 | 16.25 | none | 3.75 | 3.75, [0.3, -3.7, -0.5] |
+| f178 | 13.25 | 3.75 | 16.50 | none | 3.75 | 3.5, [0.2, -3.5, -0.5] |
+| U | 2.00 | 4.50 | 2.25 | none | 5.25 | 1.75, [0.4, -0.0, 1.7] |
+| f68 | 3.00 | 6.00 | 2.75 | none | 7.00 | 2.5, [0.2, -0.6, 2.4] |
+
+4. A ride with the lower lip (the mean move of the 42 lower lip points).
+| Pose | that ride x, y, z mm | upper teeth in the cigar: points, deepest mm | lower teeth: the same | stop at along mm for 0 | teeth points in if stopped as for rest (upper, lower) | upper lip from the cigar: least, middle mm (with the file's ride) | lower lip from the cigar: least, middle mm |
+|---|---|---|---|---|---|---|---|
+| rest | [0.0, 0.0, 0.0] | 58, 13.84 | 12, 5.63 | -10.4 | 0, 0 | [-4.43, -2.51] ([-4.43, -2.51]) | [-4.62, -3.86] |
+| jawOpen 1 | [-0.4, -29.9, -21.8] | 0, 0.00 | 0, 0.00 | -24.0 | 0, 0 | [18.43, 26.69] ([8.97, 15.73]) | [-7.23, -4.17] |
+| viseme_aa 1 | [0.2, -23.0, -15.6] | 0, 0.00 | 2, 0.52 | -21.1 | 0, 0 | [14.01, 20.62] ([6.79, 12.16]) | [-6.69, -4.33] |
+| f49 | [2.4, -14.7, -11.2] | 1, 0.23 | 2, 0.87 | -8.9 | 1, 0 | [7.82, 12.67] ([3.69, 6.6]) | [-5.62, -4.13] |
+| f131 | [2.7, -17.1, -13.1] | 0, 0.00 | 1, 0.35 | -21.5 | 0, 0 | [9.24, 14.77] ([4.55, 7.82]) | [-5.81, -4.16] |
+| f178 | [2.4, -17.2, -13.2] | 0, 0.00 | 1, 0.36 | -21.3 | 0, 0 | [9.32, 14.84] ([4.57, 8.01]) | [-5.85, -4.12] |
+| U | [-7.1, -5.7, 12.3] | 2, 2.39 | 0, 0.00 | -20.2 | 0, 0 | [1.3, 3.54] ([-0.58, 4.17]) | [-8.96, -4.93] |
+| f68 | [-4.9, -4.9, 11.6] | 5, 3.50 | 0, 0.00 | -18.0 | 0, 0 | [1.05, 2.95] ([-0.86, 3.3]) | [-8.57, -4.83] |
+
+5. Where the lips' skin lies round the cigar (skin points within 2 mm of its face, along -6 to +4; the file's own ride). Round the cigar: over = 60 to 120 degrees, inner side upper = 120 to 180 (toward the middle of the face, upper lip), inner side lower = 180 to 240 (lower lip), under = 240 to 300, corner side = the rest.
+| Pose | over | inner side, upper lip | inner side, lower lip | under | corner side |
+|---|---|---|---|---|---|
+| rest | 59 | 29 | 13 | 14 | 65 |
+| jawOpen 1 | 1 | 0 | 0 | 0 | 24 |
+| viseme_aa 1 | 0 | 0 | 0 | 0 | 28 |
+| f49 | 0 | 0 | 1 | 12 | 15 |
+| f131 | 0 | 0 | 0 | 3 | 4 |
+| f178 | 0 | 0 | 0 | 3 | 11 |
+| U | 15 | 0 | 7 | 19 | 99 |
+| f68 | 19 | 0 | 6 | 25 | 95 |
+```
+
+The same on the rough file of 5700592e (MEASURED):
+
+```
+File: out/work/h5/base/ict_facekit/sal-head.rough.glb
+The cigar: rings at along [-24.0, -18.0, 42.0, 52.0, 88.0, 98.0, 100.0] mm, radius there [6.7, 14.88, 15.62, 15.62, 14.88, 13.39, 7.44] mm. Lower lip points under it at rest: 15; upper lip points over it: 35.
+
+1. As built (the file's own ride).
+| Pose | ride x, y, z mm | upper teeth: points in the cigar, deepest mm, along mm | lower teeth: the same |
+|---|---|---|---|
+| rest | [0.0, 0.0, 0.0] | 58, 13.84, [-21.4, -10.4] | 12, 5.63, [-22.6, -18.3] |
+| jawOpen 1 | [0.0, -12.2, -7.3] | 15, 3.03, [-16.5, -6.5] | 0, 0.00, [] |
+| viseme_aa 1 | [0.1, -8.8, -5.5] | 31, 6.51, [-18.2, -7.4] | 0, 0.00, [] |
+| f49 | [0.3, -5.2, -4.6] | 52, 10.19, [-18.8, -7.8] | 0, 0.00, [] |
+| f131 | [0.3, -6.2, -5.1] | 48, 9.12, [-18.4, -7.5] | 0, 0.00, [] |
+| f178 | [0.3, -6.4, -5.2] | 48, 8.97, [-18.4, -7.5] | 0, 0.00, [] |
+
+2. Shorten (the file's own ride): the held end stops here and 0 teeth points are inside it.
+| Pose | stop at along mm | that is shorter by mm | skin within 1 mm of the cigar: along from, to mm (points) | of those points, left on the cigar if it stopped there |
+|---|---|---|---|---|
+| rest | -10.4 | 13.6 | [-18.7, 7.3] (97) | 76 |
+| jawOpen 1 | -6.4 | 17.6 | [-5.8, 4.6] (7) | 7 |
+| viseme_aa 1 | -7.3 | 16.7 | [-5.0, 5.3] (9) | 9 |
+| f49 | -7.7 | 16.3 | [-6.2, 3.9] (10) | 10 |
+| f131 | -7.5 | 16.5 | [-4.8, 4.0] (6) | 6 |
+| f178 | -7.4 | 16.6 | [-5.0, 3.8] (8) | 8 |
+
+3. Move the whole cigar (as long as it is), one way at a time, until 0 teeth points are inside: mm ("none" = not within 40 mm).
+| Pose | out along its own line | straight down | to the front | to his left (the corner) | down, square to its line | shortest of 600 ways: mm, as x, y, z |
+|---|---|---|---|---|---|---|
+| rest | 12.25 | 25.75 | 12.25 | none | 29.50 | 12.25, [0.8, -3.0, 11.9] |
+| jawOpen 1 | 12.00 | 3.25 | 14.75 | none | 3.25 | 3.25, [0.4, -3.2, -0.1] |
+| viseme_aa 1 | 13.75 | 6.75 | 15.25 | none | 6.75 | 6.75, [0.8, -6.7, -0.2] |
+| f49 | 15.00 | 10.50 | 15.75 | none | 10.25 | 10.25, [-0.4, -10.2, -0.0] |
+| f131 | 15.25 | 9.25 | 16.00 | none | 9.25 | 9.25, [-1.6, -9.1, -0.1] |
+| f178 | 15.25 | 9.25 | 16.00 | none | 9.00 | 9.0, [-1.6, -8.9, -0.1] |
+
+4. A ride with the lower lip (the mean move of the 15 lower lip points).
+| Pose | that ride x, y, z mm | upper teeth in the cigar: points, deepest mm | lower teeth: the same | stop at along mm for 0 | teeth points in if stopped as for rest (upper, lower) | upper lip from the cigar: least, middle mm (with the file's ride) | lower lip from the cigar: least, middle mm |
+|---|---|---|---|---|---|---|---|
+| rest | [0.0, 0.0, 0.0] | 58, 13.84 | 12, 5.63 | -10.4 | 0, 0 | [-4.35, -2.31] ([-4.35, -2.31]) | [-4.35, -3.35] |
+| jawOpen 1 | [-0.1, -30.8, -22.4] | 0, 0.00 | 0, 0.00 | -24.0 | 0, 0 | [20.69, 27.83] ([1.25, 5.89]) | [-8.22, -2.63] |
+| viseme_aa 1 | [0.5, -24.0, -16.2] | 0, 0.00 | 2, 1.86 | -20.9 | 0, 0 | [15.98, 21.75] ([0.74, 4.66]) | [-7.8, -2.97] |
+| f49 | [2.4, -15.3, -11.7] | 0, 0.00 | 2, 1.93 | -20.9 | 0, 0 | [8.85, 13.26] ([0.09, 2.01]) | [-6.4, -3.07] |
+| f131 | [2.7, -17.7, -13.6] | 0, 0.00 | 2, 1.53 | -21.2 | 0, 0 | [10.46, 15.26] ([0.42, 2.46]) | [-6.63, -2.99] |
+| f178 | [2.3, -17.8, -13.7] | 0, 0.00 | 2, 1.50 | -21.0 | 0, 0 | [10.56, 15.34] ([0.35, 2.51]) | [-6.65, -2.98] |
+```
+
+Trial A (the road closed at 9:09 AM: it opens a gap over the cigar). Gate on it: 10 of 12; the ride test fails
+(film 23.4 mm apart of 6.8 allowed, rough 31.9 of 3.1).
+
+Trial by file edit (film file of 5700592e; held end stopped at along -10.4 mm with a 2 mm bevel; ride = mean move of the 42 lower lip points under the cigar). Read by cigar_hold.py. MEASURED. Each cell: 5700592e / trial / second collar head (c2997c4f).
+
+| Pose | ring UNDER the cigar mm (minus = bedded) | ring OVER it mm | ring at the corner side mm | front, under the cigar: tallest mm, mm2 | front, over it: tallest mm, mm2 | upper teeth points in the cigar | lower teeth points in the cigar |
+|---|---|---|---|---|---|---|---|
+| jawOpen 0 | -4.92 / -4.92 / -4.92 | -4.57 / -4.57 / -4.57 | -3.22 / -3.22 / -3.22 | 0.0, 0 / 0.0, 0 / 0.0, 0 | 0.0, 0 / 2.5, 1 / 0.0, 0 | 58 / 0 / 58 | 12 / 0 / 12 |
+| jawOpen 0.25 | -2.53 / -5.23 / -4.92 | -1.06 / 0.97 / -4.58 | -1.98 / -3.22 / -3.21 | 0.0, 0 / 0.0, 0 / 0.5, 0 | 4.0, 3 / 9.0, 54 / 2.0, 1 | 50 / 7 / 53 | 0 / 0 / 0 |
+| jawOpen 0.5 | 0.33 / -5.27 / -4.93 | 2.44 / 6.33 / -4.57 | -0.53 / -2.89 / -3.21 | 3.0, 7 / 0.0, 0 / 6.0, 10 | 8.5, 92 / 16.0, 198 / 5.0, 6 | 26 / 0 / 45 | 0 / 0 / 0 |
+| jawOpen 0.75 | 3.11 / -5.37 / -4.9 | 5.77 / 10.53 / -4.56 | 0.91 / -4.48 / -3.21 | 7.0, 48 / 1.0, 0 / 12.0, 32 | 13.0, 180 / 22.5, 351 / 7.5, 13 | 0 / 0 / 25 | 0 / 0 / 0 |
+| jawOpen 1 | 6.03 / -5.51 / -4.78 | 8.88 / 13.64 / -4.58 | 1.94 / -6.17 / -3.2 | 10.5, 116 / 2.0, 2 / 17.5, 58 | 17.5, 302 / 29.5, 513 / 10.5, 24 | 0 / 0 / 6 | 0 / 0 / 0 |
+| viseme_sil 1 | -4.92 / -4.92 / -4.92 | -4.57 / -4.57 / -4.57 | -3.22 / -3.22 / -3.22 | 0.0, 0 / 0.0, 0 / 0.0, 0 | 0.0, 0 / 2.5, 1 / 0.0, 0 | 58 / 0 / 58 | 12 / 0 / 12 |
+| viseme_PP 1 | -5.16 / -4.76 / -4.92 | -4.62 / -4.81 / -4.59 | -3.45 / -3.38 / -3.25 | 0.0, 0 / 0.0, 0 / 0.0, 0 | 0.0, 0 / 1.5, 1 / 0.0, 0 | 60 / 0 / 59 | 14 / 0 / 13 |
+| viseme_FF 1 | -3.91 / -5.13 / -4.93 | -2.24 / -1.17 / -4.61 | -3.55 / -4.05 / -3.2 | 0.0, 0 / 0.0, 0 / 0.0, 0 | 4.0, 7 / 6.0, 8 / 1.0, 0 | 61 / 15 / 60 | 12 / 0 / 2 |
+| viseme_TH 1 | -2.11 / -5.35 / -4.92 | 0.3 / 2.95 / -4.54 | -2.09 / -2.47 / -3.24 | 0.0, 0 / 0.0, 0 / 2.0, 2 | 6.0, 12 / 11.0, 92 / 3.0, 2 | 52 / 4 / 58 | 2 / 0 / 0 |
+| viseme_DD 1 | -2.44 / -5.37 / -4.91 | 0.03 / 2.5 / -4.56 | -2.09 / -2.29 / -3.22 | 0.0, 0 / 0.0, 0 / 1.5, 1 | 4.5, 8 / 10.5, 78 / 3.0, 2 | 53 / 3 / 58 | 3 / 0 / 0 |
+| viseme_kk 1 | -1.06 / -5.33 / -4.93 | 0.5 / 3.39 / -4.61 | -0.25 / -2.19 / -3.21 | 0.5, 0 / 0.0, 0 / 2.5, 2 | 5.5, 19 / 13.0, 120 / 4.0, 4 | 46 / 4 / 54 | 0 / 0 / 0 |
+| viseme_CH 1 | -7.34 / -7.04 / -4.93 | -5.59 / 0.13 / -4.58 | -7.16 / -5.07 / -3.22 | 3.0, 3 / 1.0, 0 / 5.0, 7 | 7.0, 16 / 11.5, 80 / 4.0, 3 | 23 / 0 / 37 | 0 / 0 / 0 |
+| viseme_SS 1 | -2.66 / -5.1 / -4.88 | -2.12 / 0.12 / -4.61 | 2.8 / -0.53 / -3.19 | 0.0, 0 / 0.5, 0 / 0.0, 0 | 3.0, 2 / 10.0, 39 / 4.0, 3 | 59 / 0 / 55 | 12 / 0 / 4 |
+| viseme_nn 1 | -3.25 / -5.09 / -4.93 | -1.73 / -0.15 / -4.56 | -2.47 / -2.81 / -3.26 | 0.0, 0 / 0.0, 0 / 0.0, 0 | 2.5, 1 / 7.5, 22 / 1.5, 1 | 55 / 1 / 58 | 5 / 0 / 2 |
+| viseme_RR 1 | -6.57 / -6.42 / -4.93 | -1.5 / 1.73 / -4.56 | -7.19 / -4.19 / -3.2 | 1.5, 1 / 0.0, 0 / 3.0, 2 | 5.0, 5 / 8.5, 47 / 2.5, 1 | 26 / 0 / 37 | 0 / 0 / 0 |
+| viseme_aa 1 | 3.79 / -5.56 / -4.93 | 7.12 / 12.39 / -4.55 | 0.91 / -5.08 / -3.25 | 7.5, 68 / 1.5, 1 / 13.0, 38 | 14.0, 216 / 24.5, 391 / 8.5, 19 | 0 / 0 / 25 | 0 / 0 / 0 |
+| viseme_E 1 | 0.26 / -5.39 / -4.89 | 2.67 / 6.25 / -4.53 | 3.99 / -0.15 / -3.19 | 2.0, 7 / 1.5, 1 / 4.0, 4 | 8.0, 78 / 17.5, 204 / 6.0, 15 | 43 / 2 / 50 | 0 / 0 / 0 |
+| viseme_I 1 | -2.16 / -4.96 / -4.92 | -1.2 / 1.4 / -4.54 | 4.11 / -0.28 / -3.17 | 0.0, 0 / 0.5, 0 / 0.0, 0 | 4.0, 7 / 12.0, 75 / 4.5, 8 | 60 / 2 / 55 | 2 / 0 / 0 |
+| viseme_O 1 | -5.64 / -9.46 / -4.93 | -5.36 / 1.89 / -4.59 | -7.42 / -7.78 / -3.2 | 7.5, 38 / 2.5, 2 / 11.5, 49 | 12.0, 94 / 18.0, 212 / 7.0, 9 | 10 / 0 / 32 | 0 / 0 / 0 |
+| viseme_U 1 | -12.45 / -8.53 / -4.9 | -10.59 / -4.06 / -4.7 | -12.91 / -7.13 / -3.79 | 2.0, 2 / 0.0, 0 / 3.0, 3 | 4.5, 4 / 6.0, 14 / 1.0, 0 | 9 / 0 / 15 | 0 / 0 / 0 |
+| f49 | 0.91 / -5.38 / -4.93 | 4.19 / 8.11 / -4.56 | 1.12 / -0.95 / -3.2 | 3.5, 13 / 1.5, 1 / 7.5, 11 | 9.5, 131 / 18.0, 244 / 6.0, 16 | 27 / 0 / 49 | 0 / 0 / 0 |
+| f131 | 1.69 / -5.41 / -4.93 | 5.16 / 9.41 / -4.53 | 1.66 / -2.6 / -3.2 | 4.5, 24 / 2.0, 2 / 9.0, 15 | 10.5, 163 / 20.0, 288 / 7.0, 16 | 17 / 0 / 37 | 0 / 0 / 0 |
+| f178 | 1.73 / -5.42 / -4.92 | 5.19 / 9.46 / -4.55 | 1.3 / -2.76 / -3.2 | 4.5, 23 / 1.5, 1 / 9.0, 16 | 10.5, 165 / 20.0, 286 / 6.5, 15 | 16 / 0 / 37 | 0 / 0 / 0 |
+
+Trial B. With the end stopped at along -10.4 instead: rest 0 teeth points, open poses 4, 9, 7, 7, 8 upper teeth
+points inside (deepest 6.50 mm), gate 11 of 12 (rough 7.3 mm apart of 5.65 allowed). With the end at -5.1 the
+gate is 12 of 12 (film 0.6 mm apart, rough 0.4). WORSE on it: 58 mm2 of the inside of the mouth seen from the
+front at rest (1 as built).
+
+Trial by file edit of the second collar head (film file of c2997c4f; held end stopped at along -5.1 mm, 2 mm bevel; the collar's own ride kept). Read by cigar_hold.py. MEASURED. Each cell: c2997c4f as built / the trial.
+
+| Pose | upper teeth points in the cigar | lower teeth points in the cigar | cigar points inside a tooth (upper, lower) | front, under the cigar: tallest mm, mm2 | front, over it: tallest mm, mm2 | inside of the mouth seen from the front mm2 |
+|---|---|---|---|---|---|---|
+| jawOpen 0 | 58 / 0 | 12 / 0 | 0, 0 / 0, 0 | 0.0, 0 / 0.0, 0 | 0.0, 0 / 5.5, 6 | 1 / 58 |
+| jawOpen 0.25 | 53 / 0 | 0 / 0 | 1, 0 / 0, 0 | 0.5, 0 / 1.0, 0 | 2.0, 1 / 5.5, 6 | 44 / 158 |
+| jawOpen 0.5 | 45 / 0 | 0 / 0 | 2, 0 / 0, 0 | 6.0, 10 / 1.5, 1 | 5.0, 6 / 6.0, 7 | 101 / 258 |
+| jawOpen 0.75 | 25 / 0 | 0 / 0 | 0, 0 / 0, 0 | 12.0, 32 / 2.0, 2 | 7.5, 13 / 7.0, 8 | 170 / 356 |
+| jawOpen 1 | 6 / 0 | 0 / 0 | 0, 0 / 0, 0 | 17.5, 58 / 3.0, 3 | 10.5, 24 / 8.5, 12 | 251 / 453 |
+| viseme_sil 1 | 58 / 0 | 12 / 0 | 0, 0 / 0, 0 | 0.0, 0 / 0.0, 0 | 0.0, 0 / 5.5, 6 | 1 / 58 |
+| viseme_PP 1 | 59 / 0 | 13 / 0 | 0, 2 / 0, 0 | 0.0, 0 / 0.0, 0 | 0.0, 0 / 5.5, 7 | 0 / 52 |
+| viseme_FF 1 | 60 / 0 | 2 / 0 | 0, 0 / 0, 0 | 0.0, 0 / 2.0, 2 | 1.0, 0 / 5.5, 6 | 23 / 115 |
+| viseme_TH 1 | 58 / 0 | 0 / 0 | 1, 0 / 0, 0 | 2.0, 2 / 1.0, 0 | 3.0, 2 / 5.5, 7 | 56 / 185 |
+| viseme_DD 1 | 58 / 0 | 0 / 0 | 0, 0 / 0, 0 | 1.5, 1 / 0.5, 0 | 3.0, 2 / 5.5, 7 | 50 / 174 |
+| viseme_kk 1 | 54 / 0 | 0 / 0 | 2, 0 / 0, 0 | 2.5, 2 / 1.0, 0 | 4.0, 4 / 6.0, 7 | 65 / 200 |
+| viseme_CH 1 | 37 / 0 | 0 / 0 | 7, 0 / 0, 0 | 5.0, 7 / 1.5, 1 | 4.0, 3 / 5.5, 7 | 86 / 250 |
+| viseme_SS 1 | 55 / 0 | 4 / 0 | 3, 0 / 0, 0 | 0.0, 0 / 0.5, 0 | 4.0, 3 / 6.5, 9 | 42 / 156 |
+| viseme_nn 1 | 58 / 0 | 2 / 0 | 0, 0 / 0, 0 | 0.0, 0 / 0.5, 0 | 1.5, 1 / 5.5, 6 | 34 / 134 |
+| viseme_RR 1 | 37 / 0 | 0 / 0 | 7, 0 / 0, 0 | 3.0, 2 / 1.0, 0 | 2.5, 1 / 5.5, 6 | 61 / 197 |
+| viseme_aa 1 | 25 / 0 | 0 / 0 | 0, 0 / 0, 0 | 13.0, 38 / 2.0, 1 | 8.5, 19 / 7.5, 9 | 194 / 382 |
+| viseme_E 1 | 50 / 0 | 0 / 0 | 1, 0 / 0, 0 | 4.0, 4 / 1.5, 1 | 6.0, 15 / 6.0, 8 | 102 / 246 |
+| viseme_I 1 | 55 / 0 | 0 / 0 | 2, 0 / 0, 0 | 0.0, 0 / 1.5, 1 | 4.5, 8 / 6.0, 8 | 57 / 178 |
+| viseme_O 1 | 32 / 0 | 0 / 0 | 4, 0 / 0, 0 | 11.5, 49 / 2.0, 1 | 7.0, 9 / 6.5, 8 | 176 / 370 |
+| viseme_U 1 | 15 / 0 | 0 / 0 | 7, 0 / 0, 0 | 3.0, 3 / 1.5, 1 | 1.0, 0 / 4.0, 4 | 49 / 178 |
+| f49 | 49 / 0 | 0 / 0 | 2, 0 / 0, 0 | 7.5, 11 / 1.5, 1 | 6.0, 16 / 6.0, 7 | 123 / 278 |
+| f131 | 37 / 0 | 0 / 0 | 1, 0 / 0, 0 | 9.0, 15 / 1.5, 1 | 7.0, 16 / 6.5, 8 | 138 / 302 |
+| f178 | 37 / 0 | 0 / 0 | 1, 0 / 0, 0 | 9.0, 16 / 2.0, 1 | 6.5, 15 / 6.5, 8 | 138 / 303 |
+
+`held_end.py` table 5 on the film file of c2997c4f (MEASURED; 1a5d7a5e reads the same within 5 points):
+
+| Pose | over | inner side, upper lip | inner side, lower lip | under | corner side |
+|---|---|---|---|---|---|
+| rest | 59 | 29 | 13 | 14 | 65 |
+| jawOpen 1 | 46 | 25 | 6 | 14 | 50 |
+| viseme_aa 1 | 58 | 36 | 10 | 17 | 53 |
+| f49 | 58 | 35 | 11 | 19 | 60 |
+| f131 | 57 | 36 | 11 | 19 | 59 |
+| f178 | 57 | 36 | 11 | 18 | 59 |
+| U | 48 | 56 | 19 | 19 | 107 |
+| f68 | 48 | 46 | 19 | 20 | 53 |
+
+Which lip points the collar holds (MEASURED on the film files, the 206 skin points within 4 mm of the cigar
+where the lips hold it, jawOpen 1; the angle runs round the cigar, 0 toward the corner, 90 up, 180 toward the
+middle of the face, 270 down; the number is how far down the points go, mm):
+
+| Round the cigar | 5700592e (ride 20.8 down) | c2997c4f (ride 13.9 down) |
+|---|---|---|
+| 0 to 30 | 7.5 | 13.9 |
+| 60 to 90 | 5.0 | 14.3 |
+| 90 to 120 | 3.8 | 14.5 |
+| 120 to 150 | 3.2 | 14.3 |
+| 150 to 180 | 2.9 | 12.6 |
+| 180 to 210 | 35.1 | 16.8 |
+| 210 to 240 | 33.5 | 13.3 |
+| 240 to 270 | 31.2 | 13.2 |
+| 270 to 300 | 28.7 | 13.2 |
+| 300 to 330 | 26.2 | 13.2 |
+| 330 to 360 | 18.0 | 13.5 |
+
+
 What changed: `cigar.lipsHold` in `sal.json` and the collar block in `build_head.py` (after the cigar's place is set). In a collar round the cigar every other shape moves the lips, across the cigar's middle line only, as one piece with the cigar, and the cigar's ride is that piece's move. Why: MEASURED with the new `cigar_hold.py` on the head of 5700592e, the lips parted wider than the cigar at 13 of 20 rows, and a ride could only share that opening between over and under. Two reviewers named an opening over the cigar with teeth seen through at frames 49, 131 and 178 of D1.79 on that head (STATED by the lead, B125). The lead chose the collar at 8:31 AM MT. No reviewer has seen the collar head yet: nothing here says how it looks.
 
 Two collar heads are pushed. The first (1a5d7a5e) is the one the faces' owner drew for the reviewers. The second (this commit) changes one thing: the collar fades toward the middle of the face from 2 to 14 mm (it was 6 to 12). The numbers below are the second head's; the part "Against the first collar head" says what that one change did.

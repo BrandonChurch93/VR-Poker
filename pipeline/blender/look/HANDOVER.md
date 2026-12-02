@@ -1,4 +1,307 @@
-# Hand-over: Sal's head (pipeline/blender/look), head_builder_four
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_five
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 8:06 AM to
+about 9:45 AM. head_builder_four's hand-over is kept whole below this one (second half of the file).
+Every number is marked MEASURED (a command printed it), STATED (set by hand, read by eye or taken from a
+message) or UNKNOWN. Nothing here says a face is good or finished: the lead gives the frames to fresh
+reviewers. No mouth shape is proven by a talking clip (addendum 009, section 4).
+
+## Where it stands, in six lines
+
+1. The game stays on the head of 5700592e. No head is called passed. Neither collar head goes to the game.
+2. Two collar heads are pushed (1a5d7a5e, then c2997c4f, the tip's head). The lips keep hold of the cigar at
+   every shape on both (MEASURED). Two fresh reviewers saw 1a5d7a5e beside 5700592e in the game's own ten
+   frames: fewer broken things on 5700592e (6 of 10 and 10 of 10), nearer the pictures at the cigar on the
+   collar head (7 of 10 and 6 of 10) (STATED by the lead, 9:09 AM).
+3. What they named on the collar head: a pointed peak or blade of lower lip over the cigar's lower edge
+   (tall at frames 49, 68, 131, 178), a straight upright crease, a hooked point of upper lip at 49, 131, 178,
+   "lip through cigar: YES in all ten". No gap over or under the cigar.
+4. THE TARGET (the lead's ruling B136 as corrected at 9:09 AM): at every shape the lips touch the cigar above
+   and below where it sits in the corner of the mouth (no dark gap over or under it); the row of upper teeth
+   ends at the cigar and the held end is not through any teeth; the lower lip passes smoothly under it (no
+   peak, blade, notch or crease; no lip through the cigar); the upper lip has no hook.
+5. The held end runs through the teeth at rest on every head so far: 58 upper and 12 lower teeth points are
+   inside it (MEASURED). Nothing pushed mends that yet.
+6. The road for the next builder is the section "The road" below. Read "What failed" before trying anything.
+
+## What is pushed
+
+| Commit | What |
+|---|---|
+| 1c5a01e1, merge 1a5d7a5e | The FIRST collar head: `cigar.lipsHold` in `sal.json`, the collar in `build_head.py`, `cigar_hold.py` and `pose_stills.py`. This is the head the reviewers saw |
+| 6ae912fe, merge c2997c4f | The SECOND collar head: the collar fades toward the middle of the face from 2 to 14 mm (was 6 to 12). `middleFreeM`, `middleFullM` only. Not seen by any reviewer |
+| fde2ae8c, merge 4bee8ffa | `held_end.py` (a read; the head files are those of c2997c4f) and its README line |
+| (the tip) | this file and the new top part of RESULTS.md |
+
+FAULT, on the record: the merge commit c2997c4f has NO trailer (a bare `git merge`). It was pushed and is
+not rewritten (merge only, never force); the lead said at 9:04 AM that it stands. Every other commit and
+merge of this session ends with the trailer. Use `git merge origin/main -m "<line>" -m "Co-authored-by: ..."`.
+
+The head files are not committed (ruling B91). Nothing is under `public/`. The approved folder was clean
+before every commit (`git status --short references/approved` printed nothing, MEASURED).
+
+## What is NOT pushed and not done
+
+- No head after c2997c4f. The trials below are edits of built files in `out/work/h5/` (git-ignored).
+- The held end still runs through the teeth (row 5 above).
+- The peak, the crease and the hook on the collar are not mended.
+- Brief step 3 (the fold at frame 68), step 4 (the dent under the lower lip) and step 5 (the teeth:
+  rest upper 6 of 280 at 1.15 mm, viseme_FF lower 20 at 2.8 mm): reads only, see "Reads" below.
+- The second collar head has not been drawn the game's way and no reviewer has seen it.
+
+## The numbers of the three heads (film file; all MEASURED; the full tables are in RESULTS.md, top part)
+
+| | 5700592e | 1a5d7a5e (first collar) | c2997c4f (second collar) |
+|---|---|---|---|
+| Points, film / rough | 17,777 / 7,902 | the same | the same |
+| Shape names, film / rough | 68 / 53 | the same | the same |
+| Gate (`tests/faces.head.test.ts`, `tests/look.winding.test.ts`) | 12 of 12 | 12 of 12 | 12 of 12 |
+| Gate's cigar line at jawOpen 1: film, rough mm apart (allowed) | 0.0 (12.4), 1.6 (about 7) | 7.4 (12.4), 5.3 (6.3) | 7.5 (12.4), 5.3 (6.3) |
+| `npm run faces -- check` | no FAIL: closures 31 of 31, F and V 25 of 25, jaw 30 of 30 | the same numbers | the same numbers |
+| Ring round the cigar, under it, jawOpen 1 (rest -4.92; minus = bedded) | +6.03 mm clear | -4.79 | -4.78 |
+| The same, viseme_U 1 | -12.45 | -4.91 | -4.90 |
+| Front, opening OVER the cigar at jawOpen 1: tallest mm, mm2 | 17.5, 302 | 10.5, 27 | 10.5, 24 |
+| Front, over it at frames 49 / 131 / 178: tallest mm | 9.5 / 10.5 / 10.5 | 6.0 / 7.0 / 6.5 | 6.0 / 7.0 / 6.5 |
+| WORSE: front, UNDER it at jawOpen 1: tallest mm | 10.5 | 17.5 | 17.5 |
+| WORSE: front, under it at frames 49 / 131 / 178 | 3.5 / 4.5 / 4.5 | 7.5 / 9.0 / 9.0 | 7.5 / 9.0 / 9.0 |
+| WORSE: stretch at jawOpen (median of all shapes) | 3.08 (1.695) | 3.645 | 3.463 (1.709) |
+| WORSE: upper teeth points in the cigar at jawOpen 1, aa, f49, f131, f178 | 0, 0, 27, 17, 16 | 6, 25, 49, 37, 37 | 6, 25, 49, 37, 37 |
+| Teeth points in the cigar at rest, upper / lower | 58 / 12 | 58 / 12 | 58 / 12 |
+
+The faces' owner MEASURED on the game's ten frames, 5700592e to 1a5d7a5e: the inside of the mouth seen OVER
+the cigar is smaller on 10 of 10 frames (frame 131: 10,837 to 1,350 pixels), UNDER it larger on 9 of 10
+(frame 68: 117 to 338), the groove under the lower lip steeper on 7 of 10.
+
+Note on "front, under": on the collar heads that read counts the cigar's own narrow held end standing in the
+open mouth (SEEN as a bottle-neck in my stills). With the end stopped short it falls to 3.0 mm at jawOpen 1
+(trial B below).
+
+## The road for the next builder (the target of row 4)
+
+Start from **c2997c4f** (the tip's `sal.json`). Why: the hold is the same as on 1a5d7a5e (ring bedded as at
+rest in all 23 rows), the stretch is less (jawOpen 3.463, was 3.645), the gate is the same, and in my stills
+the upright edge of 1a5d7a5e is a slope (SEEN; Blender stills, not the game). What is against it: no reviewer
+has seen it. To go back to 1a5d7a5e set `cigar.lipsHold.middleFreeM` 0.006 and `middleFullM` 0.012.
+
+Step 1. The held end, so that 0 teeth points are inside it.
+- MEASURED by a file edit of c2997c4f (trial B): stopped at along -10.4 mm it clears the teeth at rest only
+  (open poses still 4 to 9 upper teeth points inside, deepest 6.50 mm; gate 11 of 12, rough 7.3 mm apart of
+  5.65 allowed). Stopped at along **-5.1 mm** (18.9 mm shorter, full radius from -3.1): 0 teeth points inside
+  in all 23 rows on film and at six poses on rough, 0 cigar points inside a tooth, gate 12 of 12 (0.6 and
+  0.4 mm apart).
+- "Along" is mm along the cigar's own middle line from the place the lips hold it; minus is into the mouth.
+  Now the end is at -24 (`cigar.insideM` 0.024; rings at -24 and -18).
+- WORSE on that trial: at rest 58 mm2 of the inside of the mouth shows from the front past the cut end (1 mm2
+  as built), 5.5 mm tall over the cigar. Why (STATED, `build_head.py` line 705): the clench shape parts the
+  lips for a cigar 24 mm deep; its window along the cigar hangs on `insideM`.
+- So: make the stop with `cigar.insideM` itself (about 0.005), not with a new key that only cuts the mesh.
+  The clench shape is then made anew (the lips close behind the end). The lead confirmed this at 9:24 AM.
+  After it read again, about 5 minutes in all: the one command (2 min 36 s); the gate (1 s; 12 of 12);
+  `npm run faces -- check` (5 s; closures 31 of 31, F and V 25 of 25, jaw 30 of 30, no FAIL); the record's
+  `mouth_checks`, stretch and pass-through tables (written by the one command); `cigar_hold.py` on both files
+  (40 s each; row "jawOpen 0": ring under -4.92, over -4.57, corner -3.22; front view at rest 0 mm2 over and
+  under); `held_end.py` (9 s; table 1 must read 0 and 0 in every row, table 5 as below).
+- The narrow first ring (radius 0.45 of the full) is 6 mm long (`cigar_mesh`, the first two stations). With
+  an end 5 mm deep that taper would lie inside the lips' hold; make it 2 mm (the trial used 2 mm).
+
+Step 2. The peak and the crease (lower lip), the hook (upper lip). My reading, with what was measured:
+- The collar holds the lips ALL the way round the cigar. MEASURED on c2997c4f (film, 206 skin points within
+  4 mm of the cigar where the lips hold it, jawOpen 1): the points on the side of the cigar that faces the
+  middle of the face (150 to 240 degrees round it) go down 12.6 to 16.8 mm with the cigar (its ride is 13.9
+  down). On 5700592e the lower lip's points at that same place go down 35.1 mm and the upper lip's 2.9 mm.
+- So next to the cigar the lower lip must drop about 21 mm (35.1 less 13.9) and the upper lip rise about
+  11 mm. The cigar's inner side is 9.2 mm from the middle of the face (it crosses the lips at 24.1 mm, radius
+  14.9), and the collar fades over 8 mm along the lips (`fadeAcrossM`), cut again by the middle fade (2 to
+  14 mm). A 21 mm drop in under 10 mm is the crease; the held piece of lower lip that wraps up the cigar's
+  inner side is the peak; the same on the upper lip is the hook (STATED: my reading; the 21, 11 and 9.2 are
+  MEASURED).
+- "Lip through cigar": the clench shape beds the lips into the cigar on purpose: `cigar.clearance` 0.7 puts
+  the lips' face at 0.7 of the radius (ring at rest -4.92 under, -4.57 over, MEASURED). At rest it reads as
+  lips shut round it; at an open mouth the held piece stands in front of the cigar.
+- How to see it in numbers: `held_end.py` table 5 counts the skin points within 2 mm of the cigar's face
+  (along -6 to +4) over it, under it, on the corner side and on the inner side (toward the middle of the
+  face; upper lip 120 to 180 degrees round the cigar, lower lip 180 to 240). MEASURED, film:
+
+  | Pose | 5700592e: over, inner upper, inner lower, under | c2997c4f: the same four |
+  |---|---|---|
+  | rest | 59, 29, 13, 14 | 59, 29, 13, 14 |
+  | jawOpen 1 | 1, 0, 0, 0 | 46, 25, 6, 14 |
+  | viseme_aa 1 | 0, 0, 0, 0 | 58, 36, 10, 17 |
+  | f49 | 0, 0, 1, 12 | 58, 35, 11, 19 |
+  | f131 | 0, 0, 0, 3 | 57, 36, 11, 19 |
+  | f178 | 0, 0, 0, 3 | 57, 36, 11, 18 |
+  | viseme_U 1 | 15, 0, 7, 19 | 48, 56, 19, 19 |
+  | f68 | 19, 0, 6, 25 | 48, 46, 19, 20 |
+
+  Over and under near the rest's 59 and 14 = the lips hold it (no gap over or under). The two inner counts
+  are the pieces of lip still held on the cigar's inner side beside an open mouth: by my reading the hook
+  (upper) and the peak (lower). The aim in numbers: at the open rows (jawOpen 1, viseme_aa 1, f49, f131,
+  f178) inner upper 0 and inner lower 0, with over and under as they are now; at viseme_U and f68 the inner
+  counts no higher than at rest (29, 13; now 56 and 19). And the stretch rows back to 5700592e's: jawOpen
+  3.08 (now 3.463), mouthStretchLeft 1.796 (2.626), mouthFrownLeft 1.645 (2.35), viseme_aa 2.537 (2.896).
+  That these counts at 0 mean no peak is SEEN is STATED, not proven: the reviewers decide on the frames.
+- Try first (one change at a time, the reads after each):
+  a. Let the cigar's inner side go: multiply the collar's weight `wc` by a factor round the cigar that is 1
+     over, under and on the corner side and falls to 0 toward the middle of the face (from about 120 to 150
+     degrees on the upper lip and 240 to 210 on the lower). The lips then leave the cigar at its top and
+     bottom lines and the opening starts beside it. Reads: ring under and over stay bedded; `cigar_hold.py`
+     front over and under; stills of jawOpen 1, viseme_U, frames 49, 68, 131, 178 from the player's eye.
+  b. If a crease is still seen: the drop is too steep for the room there. Share it out wider: raise
+     `fadeAcrossM` on the lower lip only, toward the middle. Do NOT widen the whole window (c3 failed, below).
+  c. `clearance` nearer 1 (bedded 1 to 2 mm, not 4.7) for "lip through cigar". This changes the clench shape:
+     read the closures, F and V and the ring again. Keep it for last.
+- `lowerLipShare` 0.4 is the highest that keeps the gate on the rough file (0.5 failed: 8.2 mm of 6.3).
+
+Step 3. What must stay after every change (all MEASURED now on c2997c4f):
+- Gate 12 of 12; `npm run faces -- check` no FAIL: closures 31 of 31, F and V 25 of 25 (0.24 to 5.33 mm,
+  median 0.84), the jaw's 30 lines (lowest 0.66, median 0.782).
+- `mouth_checks` of the record: open gap aa 27.01 mm, jawOpen 33.33; viseme_PP -0.5; viseme_FF 0.81 mm.
+- Points 17,777 / 7,902 (limits 30,000 / 8,000: 98 points of room on the rough head). The 68 names. The one
+  command and its three files. The node extras and `_PART`.
+- The stretch table and the pass-through table of the record: say every row that got worse first.
+
+Step 4. The measure from outside the ride's own points (the manager's M41 word):
+- `cigar_hold.py`: the ring of rays round the cigar where it crosses the lips (36 ways, along -8 to +6), the
+  nearest-point read, the front view (opening over and under the cigar, what shows in it), the teeth.
+  It reads the built file; it does not read the ride's 24 points. It holds no bar: the lead sets bars.
+- `held_end.py` table 1: teeth points inside the cigar, per row.
+- The ring read does NOT see a cut cigar (its rays start from the middle line); use the front view and
+  `held_end.py` for the end.
+- What decides is what is seen from the player's eye in the game's own frames (the lead, 8:55 AM): ask the
+  faces' owner for the ten frames of D1.79 (49, 52, 63, 68, 87, 131, 167, 170, 174, 178) beside 5700592e.
+
+Step 5. The gate's cigar test (`tests/faces.head.test.ts`, "the own thing rides with the lip under it"; not
+this folder's file). It takes the 24 skin points nearest the cigar, of BOTH lips, and allows the ride to
+stand half their move away at jawOpen 1. As written: both collar heads PASS; a collar head with the end at
+-5.1 PASSES (0.6, 0.4 mm); a ride with the lower lip alone FAILS (film 23.4 mm of 6.8, rough 31.9 of 3.1).
+It is not to be weakened. It still reads the same kind of points the ride is made from, so it does not
+prove the hold: the reads of step 4 do.
+
+## What failed (do not try again as it was)
+
+| Try | What | Result (MEASURED) |
+|---|---|---|
+| A ride alone, any points | the stiff cigar follows some skin points, lips untouched | the lips part wider than the cigar at most speech shapes; a ride only shares the opening out between over and under (5700592e: +6.03 under, +8.88 over at jawOpen 1) |
+| c1 | the collar holds the whole move of the lips | the opening at the middle of the mouth fell; the upper lip pushed back onto the teeth |
+| c2 | across-only, window 12 / 6 mm, middle 6 to 12, `lowerLipShare` 0.5 | rough gate FAILED: 8.2 mm apart of 6.3 |
+| c3 | c2 with a window of 32 / 22 mm | rough gate still failed (8.1); pass-through and stretch much worse |
+| c4 = 1a5d7a5e | c2 with `lowerLipShare` 0.4 | gate 12 of 12; reviewers: peak, crease, hook, lip through cigar |
+| c5 = c2997c4f | c4 with the middle fade 2 to 14 mm | gate 12 of 12; stretch a little less; the peak is still SEEN in my stills |
+| Trial A | 5700592e, end at -10.4, ride with the lower lip alone | a gap OVER the cigar: ring 13.64 mm clear at jawOpen 1, 8.11 to 9.46 at the frames; front 29.5 mm tall, 513 mm2; gate 10 of 12. Closed by the lead at 9:09 AM |
+| Trial B, end at -10.4 | c2997c4f, only the end stopped | teeth still inside at open poses; rough gate fails |
+| Trial B, end at -5.1 | the same, shorter | 0 teeth points, gate 12 of 12, but 58 mm2 of the inside seen at rest (see step 1) |
+
+## The pictures (copies only; never a file inside references/approved)
+
+On the copies `out/work/look/ref/F1.png` and `P1.png` (crops sent as ref_mouths.jpg): at rest on F1 the lips
+are shut round the cigar and no teeth are seen at the cigar. At an open mouth (F1 faces 2 and 4, P1 front and
+side) upper teeth are seen and their row runs to the cigar. At 8:58 AM I read the open mouths as "the upper
+lip lifted off the cigar, the lower lip under it". The two reviewers and the lead read the same crops as
+"the upper lip lies on the cigar's top with no gap, the tooth row ends at the cigar, the lower lip passes
+smoothly under it". Their reading stands (B136 as corrected); mine is on the record as STATED and overruled.
+On every built head so far the held end runs through the teeth at rest (58 and 12 points); the pictures show
+no teeth at the cigar at rest and the tooth row ENDING at the cigar at an open mouth.
+
+## Reads (no change made)
+
+- The hole under the cigar (brief step 2): it is not a hole in a mesh. On 5700592e it is the opening between
+  the cigar and the lower lip; what shows in it is the lower teeth and the gums (`cigar_hold.py`, front view,
+  MEASURED: jawOpen 1 10.5 mm tall, 116 mm2; frames 49 / 131 / 178: 3.5 / 4.5 / 4.5 mm).
+- The "white tooth chip" (reviewer r1 on b102d6e/5700592e): at frames 131 and 178 17 and 16 upper teeth
+  points are inside the cigar (3.7, 3.5 mm) (MEASURED); that these are the chip is my reading (STATED). The
+  "dark smear on the lip": the cigar stands 1.69 and 1.73 mm clear of the lower lip there (MEASURED); that
+  this is the smear is UNKNOWN.
+- The mixes of the frames of D1.79 (read from `public/faces/D1.79.json`, MEASURED; all carry mouthSmileLeft
+  0.19, mouthSmileRight 0.14, mouthFrownLeft and Right 0.32, mouthShrugLower 0.07, mouthUpperUpLeft 0.04,
+  clench 1): 49: jawOpen 0.29, TH 0.8, aa 0.03. 52: jawOpen 0.06, aa 0.28. 63: jawOpen 0.09, kk 0.73.
+  68: viseme_U 1.0. 87: jawOpen 0.03, aa 0.42. 131: jawOpen 0.05, aa 0.7, I 0.05. 167: O 0.31.
+  170: jawOpen 0.04, RR 0.51. 174: jawOpen 0.11, kk 0.82. 178: jawOpen 0.06, PP 0.2, aa 0.71.
+- The dent under the lower lip (frames 52, 63, 87, 167, 170, 174; brief step 4). `sculpt.jawSwing` blends two
+  rules between 0.72 and 0.80 of the height: that is from 74.8 to 94.8 mm under the crown's zero (crown at
+  +105 mm, height 249.7 mm). MEASURED on 5700592e, one column of skin at the middle of the face (within 4 mm):
+  at frame 52 the lip (height -66) goes down 10.93 mm, the skin at -82 goes 7.86 down and 6.89 back, at -94
+  7.29 down and 9.24 back, at -102 7.83 down and 10.02 back. So across the band the skin under the lip goes
+  2.4 mm further back than the skin above it, and the down move has its least (7.29) at the band's lower end
+  and grows again below it. Frame 174: 9.94 back at -82, 12.58 at -94, 13.68 at -102; least down move 10.13
+  at -94. One column only: where the dent's sides are is UNKNOWN. SEEN in my stills of frames 52 and 174 from
+  the player's eye, both heads alike: a groove under the lower lip with a flat band under it. First thing to
+  try: read the same column with the band moved or widened (`jawSwing` 0.72 / 0.80) in a quick build.
+- The fold at frame 68 (viseme_U 1.0, brief step 3). SEEN in my still of 5700592e: beside the cigar's inner
+  side the lower lip is rolled out with a small lump and a dark notch at the cigar. On c2997c4f: a thin
+  upright blade of lip against the cigar's inner side. MEASURED: ring under the cigar at viseme_U 1 is -12.45
+  on 5700592e (the lip pushed 7.5 mm deeper into the cigar than at rest) and -4.90 on c2997c4f.
+- The three skin things reviewer r2 named on both heads (SEEN in a 1200 pixel still of 5700592e at frame 131
+  from the player's eye; crops sent as skin_1.jpg to skin_3.jpg; what each is stays my reading, STATED):
+  1. "a straight-edged chin patch": a faint straight upright line on the chin at the viewer's right, running
+     down from near the cigar, and a lighter band across the chin. Not measured.
+  2. "a faceted right end of the lower lip": where the lower lip meets the cigar its edge runs in two straight
+     pieces with a corner between them. Not measured.
+  3. "a slit at the far left corner of the mouth": a short dark notch at the mouth's corner at the viewer's
+     left, where the upper lip's edge ends on the lower lip. Not measured.
+  Ask the faces' owner for a frame drawn the game's way to see them as the reviewers did.
+- The teeth of brief step 5: not read again this session (UNKNOWN on these heads beyond the record's table).
+- The lead's question on taking the cigar out: all 294 of Sal's performance files hold the clench at 1 in
+  every frame (MEASURED). kit/14 section 3 STATES he takes it out for his biggest laughs and longest
+  speeches; no input for "the thing is out" exists yet (`src/faces/CONTRACT.md`, request 11). Nothing built.
+
+## Every command, with its minutes (MEASURED on this machine, 4 cores)
+
+| Command | Time |
+|---|---|
+| `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (the one command) | 2 min 36 s |
+| A quick build (see head_builder_four's table below for the full line) | 30 to 45 s |
+| `python3 pipeline/blender/look/cigar_hold.py <film.glb> [<rough.glb>] [--json=] [--mix=name:shape=v,...]` | 40 s a file |
+| `python3 pipeline/blender/look/held_end.py <glb> [--json=] [--mix=...]` | 9 s a file |
+| `.tools/blender/blender --background --factory-startup --python pipeline/blender/look/pose_stills.py -- <glb> <out folder> <tag>:<shape>=<v>,... [--size=560] [--views=front,three,left,player]` | 15 s a still at 560 pixels |
+| `FACES_HEAD_DIR=<folder> npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts` (the gate) | 1 s |
+| `npm run faces -- check` (always reads `out/work/look/ict_facekit/`) | 5 s |
+| `npx tsc --noEmit` | 20 s |
+| `python3 pipeline/blender/look/before_after_sheet.py out/work/look/ref/F1.png <middle stills> <bottom stills> <out>` | 3 s |
+| `python3 pipeline/blender/look/measure_face.py F1=<copy of F1's first panel>,chin=0.83 base=<still> now=<still> --out= --json=` | 2 s |
+| The faces' owner's frames (on agent/faces): `python3 pipeline/faces/mouth_sheet.py render --frames 49,52,63,68,87,131,167,170,174,178 --px 8 --width 760 --height 520 --drop 14 --ride on --head <label>=<film.glb> --out <dir>`, then `measure --out <dir>` | 1 min 5 s a head (STATED by the faces' owner) |
+| `npx vitest run` (whole, alone on the machine) | 6 min 42 s. MEASURED at 9:20 AM on 4bee8ffa with this file and RESULTS.md changed, nothing beside it: 126 files passed of 126; 1,404 tests passed of 1,404; none failed, none skipped. A first run at 9:13 AM was NOT alone (a 1 s gate run and a few short Python reads ran beside it): 125 of 126 files, 1,403 of 1,404 tests; `tests/sound.ship.test.ts` "a row of several pieces" timed out at 5,000 ms (it took 5,141 ms). It passed in the run alone |
+
+The frame mixes as `--mix=` lines are in "Reads" above; a pose is written `f131:jawOpen=0.05,viseme_aa=0.7,...`.
+`cigar_hold.py` and `held_end.py` add the clench at 1 themselves; `pose_stills.py` does not (add
+`sal_cigarClench=1`).
+
+## Exact next steps for a fresh owner
+
+1. Read this section, "The road" and "What failed". Fetch, merge origin/main with both `-m` lines.
+2. Build the base once and keep it: `git worktree add ../wt_old 5700592e`, the one command there (2.5 min),
+   copy its `out/work/look/ict_facekit/` away, `git worktree remove ../wt_old`.
+3. Run the one command on the tip; run `cigar_hold.py` and `held_end.py` on both builds with the three
+   frame mixes. The numbers must match the table above before anything is changed.
+4. Step 1 of the road (`insideM`), one change, the reads, the gate, `npm run faces -- check`.
+5. Step 2a (let the cigar's inner side go), one change, the same reads, stills from the player's eye.
+6. When a head passes the gate and the faces' check and the peak is not seen in your own stills: push, send
+   the commit's name to the faces' owner in one line and ask for the ten frames beside 5700592e. The lead
+   gives them to two fresh reviewers. Do not judge the head yourself.
+7. Then the dent (the `jawSwing` band), the fold at frame 68, the teeth, in the lead's order.
+8. A measure asked by the lead at 9:24 AM for the head with hair and ears on (from the body's builder): on
+   the build the head's widest row is 110 px against shoulders 301 px; P1's share gives 154 px (1.40 times as
+   wide); width over height 1.2343 on P1 against 0.9244 on the build (all STATED by the lead). B104 stands
+   (the head is built to F1). The open question: is P1's width hair and ears? What I can say (MEASURED with
+   `measure_face.py`, whose rule is: the outline of skin and hair colour joined to the middle line, the
+   viewer's left half doubled, crown to chin): on a copy of F1's rest panel the widest row is 0.775 of the
+   height (at 0.45 of the height; 248 px of 320, chin set by hand at 0.83 of the panel); on the build
+   (5700592e and the tip alike) 0.791 (at 0.45 of the height). That is not the body's builder's 0.9244 on the
+   build, so the two rules differ (the chin's row, or what counts as outline): UNKNOWN which. Next builder:
+   get the body's builder's exact rule and run it on a copy of F1's rest panel and of P1, and say the three
+   numbers side by side.
+
+## Work files (git-ignored, on this builder's machine only; a fresh clone does not have them)
+
+`out/work/h5/`: `base/ict_facekit/` (the build of 5700592e), `c1` to `c5` (quick builds of the collar tries),
+`t1` (trial A), `t2`, `t3` (trial B at -10.4 and -5.1), `trial_glb.py` (the file edit: it slides the cigar's
+two inner rings and can write a ride), `s0` to `s5` (stills), `send/` (every sheet, table and still sent to the
+lead), `frames_d179.json` (the frame mixes), `mix.txt`.
+
+---
+
+# The earlier hand-over, kept whole: head_builder_four (6:28 to 8:13 AM)
+
+Read it for what must stay, where each thing is set in `sal.json` and `build_head.py`, the measure's limits and the older open points. Where it and the part above differ, the part above is newer.
 
 Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 6:28 AM to
 8:13 AM. It replaces head_builder_three's note (in git history: `git show 39da6afc:pipeline/blender/look/HANDOVER.md`).
