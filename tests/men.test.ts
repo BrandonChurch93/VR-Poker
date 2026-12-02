@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
-import type { ManState } from "../src/core/world";
+import type { ManState, World } from "../src/core/world";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
 import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
@@ -289,6 +289,8 @@ const emptyMan = (): ManState => ({
   nextBusinessAt: 0,
   inbox: [],
   queue: [],
+  playerAt: [],
+  playerMovedAt: null,
 });
 
 describe("the men: every happening of the game has its action, inside the game's own time", () => {
@@ -572,6 +574,30 @@ describe("the men: what they do", () => {
     expect(begun.length).toBeGreaterThanOrEqual(6);
     // He does it unless the game has him at something on that very step.
     expect(begun.filter((x) => x.done).length).toBeGreaterThanOrEqual(begun.length - 2);
+  });
+
+  it("the men look at the player more when his hand moves than when he sits still", () => {
+    const watch = (moving: boolean): number => {
+      let looks = 0;
+      playMenNight({
+        seed: config.seed,
+        maxTicks: 40 * clock.tickHz,
+        each: (world) => {
+          // The hand the men will see on the next tick: a slow circle over the player's side of the felt.
+          if (moving) {
+            const a = (world.tick / clock.tickHz) * 2;
+            (world as World).hands.right.wrist.p = [0.2 + 0.15 * Math.cos(a), config.seat.tableHeightM + 0.15, 0.4 + 0.1 * Math.sin(a)];
+          }
+          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") looks++;
+        },
+      });
+      return looks;
+    };
+    const still = watch(false);
+    const moving = watch(true);
+    expect(moving).toBeGreaterThan(still * 1.3);
+    // And the same moving hand gives the same count again.
+    expect(watch(true)).toBe(moving);
   });
 
   it("a man's mouth opens while he says a line and is shut when he has none", () => {

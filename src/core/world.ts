@@ -205,6 +205,9 @@ export interface ManState {
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */
   nextBusinessAt: number;
+  /** The player's head and two wrists as he saw them on his last puppet step (nine numbers, room space), and the tick he last saw one of them move, or null. */
+  playerAt: number[];
+  playerMovedAt: number | null;
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
@@ -503,6 +506,8 @@ const stillMan = (): ManState => ({
   lookVariant: 0,
   lastVariant: {},
   nextBusinessAt: 0,
+  playerAt: [],
+  playerMovedAt: null,
   inbox: [],
   queue: [],
 });

@@ -15,6 +15,10 @@ import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, seatedHead, sizes
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
+/** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
+const PLAYER_MOVES_M = 0.02;
+const PLAYER_HOLDS_EYES_SECONDS = 1.5;
+
 const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
 
@@ -168,6 +172,16 @@ export const makeManSystem = (ch: Character): System => {
     }
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
 
+    // ---- the player moves: his head or a hand is somewhere else than a step ago ----
+    const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
+    if (s.playerAt.length === body.length) {
+      for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+    }
+    s.playerAt = body;
+    // Eyes that are on the player follow him.
+    if (s.playerMovedAt === T && s.lookAt === "You") look(s, "You", T, 0, world, ctx, k);
+    const playerMoved = s.playerMovedAt !== null && T - s.playerMovedAt <= ticksOf(PLAYER_HOLDS_EYES_SECONDS, ctx);
+
     // ---- where he looks ----
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
@@ -182,11 +196,13 @@ export const makeManSystem = (ch: Character): System => {
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
       const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
-      const playerBusy = world.hands.reading.length > 0 || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
+      const playerBusy = playerMoved || world.hands.reading.length > 0 || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
+      // A man who speaks to the player: the others look at him, or at the player to see how he takes it.
+      const toPlayer = speaker ? (LINE.get(speaker.lineId) as unknown as { to?: string } | undefined)?.to === "you" : false;
       const roll = lookStream.next();
       let target: string;
       if (view?.turn === me) target = roll < 0.7 ? "cards" : "pot";
-      else if (speaker && roll < 0.75) target = speaker.speaker;
+      else if (speaker && roll < 0.75) target = toPlayer && roll < 0.3 ? "You" : speaker.speaker;
       else if (playerBusy && roll < ch.watchesPlayer) target = "You";
       else {
         const others = MEN.filter((m) => m !== me);
