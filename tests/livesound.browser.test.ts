@@ -73,7 +73,8 @@ afterAll(async () => {
 /** A steady tone as a piece of the radio's music with no place: out of the radio's bus and nothing else (the room shut). */
 const tone = (channels: number[]): RowJob => ({
   row: { id: "radio.test", kind: "music", key: "radio", source: "radio" },
-  listed: { lufs: -20, peakDb: -6 },
+  // A 1 kHz tone lies in the middle of the radio's band: its loudness after the band is set to the same number.
+  listed: { lufs: -20, lufsAfterBand: -20, peakDb: -6 },
   shape: { what: "tone", hz: 1000, db: -20, seconds: 2, channels },
   seconds: 2,
   room: false,

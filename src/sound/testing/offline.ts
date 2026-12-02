@@ -69,7 +69,7 @@ export interface Shape {
 export interface RowJob {
   row: Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind">;
   /** What the list says of the piece. */
-  listed: { lufs?: number; peakDb?: number };
+  listed: { lufs?: number; peakDb?: number; lufsAfterBand?: number };
   shape: Shape;
   /** How long to render. */
   seconds: number;

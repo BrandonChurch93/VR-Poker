@@ -116,6 +116,14 @@ export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
 const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
 
 /**
+ * THE BAND A ROW PLAYS THROUGH, in Hz, or null: what goes out of the one small speaker (the radio's
+ * bus) runs through the radio's band, and the tape through its own, wider one. One answer for the
+ * graph and for the level (addendum 011: a piece is levelled by its loudness after this band).
+ */
+export const bandOf = (row: Pick<SoundEvent, "id" | "kind" | "source">): readonly [number, number] | null =>
+  busOf(row) === "radio" ? (isTape(row) ? TUNING.tapeBandHz : TUNING.radioBandHz) : null;
+
+/**
  * THE LEVEL THE LIVE PLAYER GIVES A ROW'S PIECE, in decibels, before the row's own gain: the one
  * rule of src/sound/levels.ts, and for music played from a thing (Donnie's tape in the boombox,
  * kit/12-SOUND.md, section 7: "wider and louder") TUNING.tapeAboveRadioDb over the radio's level.
@@ -123,7 +131,8 @@ const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("ta
  * speaker, until the boombox is built and its level under the tape is set (Phase 6).
  */
 export const liveLevelOf = (row: Pick<SoundEvent, "id" | "kind" | "source">, piece: LevelPiece | null | undefined, mix: MixLevels): LevelAnswer => {
-  const answer = gainDbOf(levelClassOf(row), piece, mix);
+  // Levelled as heard (addendum 011, M39): a row that plays through a band is set by the list's lufsAfterBand.
+  const answer = gainDbOf(levelClassOf(row), piece, mix, { band: bandOf(row), id: row.id });
   return answer.class === "radio" && isTape(row) ? { ...answer, gainDb: answer.gainDb + TUNING.tapeAboveRadioDb, targetLufs: (answer.targetLufs as number) + TUNING.tapeAboveRadioDb } : answer;
 };
 
@@ -393,7 +402,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     let out: NodeLike = gain;
     if (bus === "radio") {
       // One small speaker: one channel and a narrow band. The tape's band is wider.
-      const [low, high] = isTape(row) ? TUNING.tapeBandHz : TUNING.radioBandHz;
+      const [low, high] = bandOf(row) as readonly [number, number];
       gain.channelCount = 1;
       gain.channelCountMode = "explicit";
       gain.channelInterpretation = "speakers";

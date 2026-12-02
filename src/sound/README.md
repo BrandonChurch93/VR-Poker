@@ -183,3 +183,21 @@ real one, rendered offline (OfflineAudioContext) in the build's headless browser
   out/work/sound/.
 
 The numbers measured so far are in HAND-OVER.md.
+
+## Levelled as heard (M39, addendum 011)
+
+A piece that plays through a band is levelled by its loudness after that band. The list
+(`public/audio/manifest.json`) carries that number as `lufsAfterBand`, next to `lufs`.
+
+- `bandOf(row)` (`player.ts`) says which band a row plays through, or null. The four songs and
+  `bed.radio_static` play through `TUNING.radioBandHz` (300 to 3400 Hz). `tape.donnie` plays through
+  `TUNING.tapeBandHz` (90 to 9000 Hz). The graph and the level read this one answer.
+- `gainDbOf(cls, piece, mix, through)` (`levels.ts`) reads `lufsAfterBand` when `through` names a band.
+  A piece with `lufs` and no `lufsAfterBand` is an error that names the row. The live player throws it
+  when the row is started. A piece with no loudness at all is the row with no level, as before (M31).
+- A plain sound is set by no loudness. A band changes nothing for it (`tape.hiss`).
+- MEASURED from the list on 2 December 2026 (`tests/livesound.levels.test.ts`): the four songs after
+  the band and the gain all stand at -37.00 LUFS, 0.00 dB apart. By the rule before M39 they stood
+  6.76 dB apart. The mixer's `mixerGainOf` gives the same gain to each song, the tape and the static,
+  within 0.01 dB, once the tape's one meant difference (`TUNING.tapeAboveRadioDb`) is taken off.
+- These are numbers of the list and of arithmetic. Nobody in the build can hear.

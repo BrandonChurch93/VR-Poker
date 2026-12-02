@@ -34,7 +34,7 @@ export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
 export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime } from "./manifest";
 export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
-export { createPlayer, busOf, levelClassOf, liveLevelOf, type Player } from "./player";
+export { createPlayer, bandOf, busOf, levelClassOf, liveLevelOf, type Player } from "./player";
 export { gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
 export { SOUND, BED_IDS, plannedBook } from "./book";

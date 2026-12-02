@@ -202,7 +202,7 @@ describe("levels by mix", () => {
     expect(levelClassOf({ id: "tape.hiss", kind: "sound" })).toBe("sound");
   });
   it("brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is", async () => {
-    const listed = { "bed.street": [{ lufs: -31.5, peakDb: -12 }], "bed.radio_static": [{ lufs: -50, peakDb: -30 }], "bed.room_tone": [{ lufs: -43 }] };
+    const listed = { "bed.street": [{ lufs: -31.5, peakDb: -12 }], "bed.radio_static": [{ lufs: -50, lufsAfterBand: -47.5, peakDb: -30 }], "bed.room_tone": [{ lufs: -43 }] };
     const { audio, sound, night } = await page({ listed });
     const world = night(30);
     const gainOf = (id: string) => {
@@ -214,7 +214,8 @@ describe("levels by mix", () => {
     };
     const target = config.mix.voiceLufs - config.mix.bedsBelowVoiceDb;
     expect(gainOf("bed.street").gain.gain.value).toBeCloseTo(db(target - -31.5), 12);
-    expect(gainOf("bed.radio_static").gain.gain.value).toBeCloseTo(db(target - -50), 12);
+    // The static plays through the radio's band: it is brought there by its loudness after the band (M39).
+    expect(gainOf("bed.radio_static").gain.gain.value).toBeCloseTo(db(target - -47.5), 12);
     expect(gainOf("bed.room_tone").gain.gain.value).toBeCloseTo(1, 12);
     // A bed keeps its place and its level: the panner does not turn it down with distance.
     expect(gainOf("bed.street").panner?.rolloffFactor).toBe(0);
