@@ -131,6 +131,25 @@ export const mixLevel = (file) => {
  * mixer's own, inside `lufsAfterBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
  */
 export const bandOf = (row) => speakerBand({ id: row.id, kind: row.kind });
+
+/**
+ * The lead's Decision B152 (Dec 2, 2026): what `sound.mjs check` says of the list's levels. A row that plays through
+ * a band, with a piece that has `lufs` and no `lufsAfterBand`, is a fault, the row named: the game would level that
+ * piece by its loudness before the band, or stop (src/sound/levels.ts makes it an error). Pure: it is given the
+ * list's `items` and the band rule, and reads no file. One line a piece; an empty list when nothing is wrong.
+ */
+export const bandLevelFaults = (items, band = bandOf) => {
+  const number = (x) => typeof x === "number" && Number.isFinite(x);
+  const faults = [];
+  for (const [id, item] of Object.entries(items ?? {})) {
+    const hz = band({ id, kind: item.kind });
+    if (!hz) continue;
+    for (const p of item.pieces ?? []) {
+      if (number(p.lufs) && !number(p.lufsAfterBand)) faults.push(`the row ${id} plays through a band (${hz[0]} to ${hz[1]} Hz) and its piece ${p.file} has lufs ${p.lufs} and no lufsAfterBand (the manager's call M39): ship the row again (\`sound.mjs ship --id ${id}\`; a song: \`sound.mjs ship --music\`)`);
+    }
+  }
+  return faults;
+};
 const r2 = (x) => Math.round(x * 100) / 100;
 /**
  * M39: the loudness of a whole shipped file after its band, by B64's measure, on the file as the mix decodes it

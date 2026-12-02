@@ -52,7 +52,7 @@ import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, che
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
-import { shipSound, shipVoice, shipDecodeTest, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -250,7 +250,12 @@ const cmdCheck = () => {
   console.log(`Ledger: ${rows.length} rows, ${total} of ${E.cap} credits, ${kept.length} kept files.`);
   for (const x of faults) console.log(`  FAULT: ${x}`);
   console.log(faults.length ? "The ledger does not add up." : "The ledger adds up.");
-  process.exit(faults.length ? 2 : 0);
+  // The list's levels (Decision B152): a band row with `lufs` and no `lufsAfterBand` fails the check, the row named.
+  const listFile = MANIFEST();
+  const listFaults = fs.existsSync(listFile) ? bandLevelFaults(JSON.parse(fs.readFileSync(listFile, "utf8")).items) : [];
+  for (const x of listFaults) console.log(`  FAULT: ${x}`);
+  if (listFaults.length) console.log(`The list's levels do not hold: ${listFaults.length} ${listFaults.length === 1 ? "piece" : "pieces"} through a band with no lufsAfterBand.`);
+  process.exit(faults.length || listFaults.length ? 2 : 0);
 };
 
 /** Closes a row that was planned and never closed (a call that was cut off), by the failed-call rule. */

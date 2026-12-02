@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 // @ts-expect-error a plain module of the pipeline
-import { bandOf, levelAfterBand, listLevels, afterBandLines } from "../pipeline/sound/lib/ship.mjs";
+import { bandOf, bandLevelFaults, levelAfterBand, listLevels, afterBandLines } from "../pipeline/sound/lib/ship.mjs";
 // @ts-expect-error a plain module of the pipeline
 import { wavHeader } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module of the tools
@@ -97,6 +97,29 @@ describe("a piece that plays through a band carries its loudness after that band
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("B152: the check names a band row whose piece has lufs and no lufsAfterBand, and nothing else (no file read)", () => {
+    const items = {
+      "radio.apero_hour": { kind: "music", pieces: [{ file: "music/radio.apero_hour", lufs: -22, lufsAfterBand: -27.59 }] },
+      "radio.niles_blues": { kind: "music", pieces: [{ file: "music/radio.niles_blues", lufs: -21.3 }] },
+      "bed.radio_static": { kind: "loop", pieces: [{ file: "sfx/bed.radio_static", lufs: -43.2, lufsAfterBand: Number.NaN }] },
+      "tape.donnie": { kind: "music", pieces: [{ file: "music/tape.donnie", lufsAfterBand: -22.85 }] },
+      "bed.room_tone": { kind: "loop", pieces: [{ file: "sfx/bed.room_tone", lufs: -37.2 }] },
+      "chips.bet": { kind: "sound", pieces: [{ file: "sfx/chips.bet.1" }, { file: "sfx/chips.bet.2" }] },
+    };
+    const faults = bandLevelFaults(items) as string[];
+    expect(faults.length).toBe(2);
+    expect(faults[0]).toContain("the row radio.niles_blues plays through a band (300 to 3400 Hz) and its piece music/radio.niles_blues has lufs -21.3 and no lufsAfterBand");
+    expect(faults[1]).toContain("the row bed.radio_static plays through a band");
+    // A list with nothing wrong, an empty list and no list at all: no fault.
+    expect(bandLevelFaults({ "radio.apero_hour": items["radio.apero_hour"], "bed.room_tone": items["bed.room_tone"] })).toEqual([]);
+    expect(bandLevelFaults({})).toEqual([]);
+    expect(bandLevelFaults(undefined)).toEqual([]);
+    // The band rule can be handed in: with the game's numbers for one row only, only that row is asked.
+    expect(bandLevelFaults(items, (r: { id: string }) => (r.id === "bed.room_tone" ? [1, 2] : null))).toEqual([expect.stringContaining("the row bed.room_tone plays through a band (1 to 2 Hz)")]);
+    // The live list has no such piece.
+    expect(bandLevelFaults(list.items)).toEqual([]);
   });
 
   it("the list: every piece that plays through a band has lufsAfterBand, and no other piece has it", () => {
