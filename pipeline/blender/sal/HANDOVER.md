@@ -138,7 +138,9 @@ an older build, today's number is here and in `RESULTS.md`. Nothing here says a 
    / use.tonic.grow / strip 49; use.ball.head / use.clippers.sides (their hands now stand at different places: 14 mm
    on the crown's side and 12.8 mm at the side; no reviewer has seen them); the call, raise and pushed-bet rows
    (strips 83 to 88 and 102); fold (strips 90, 91; the first held picture of 89 to 91 is step 0).
-2. A7, shuffle 1: the right wrist bent near a right angle at steps 15 to 46; the left cuff a wide ring. Not measured.
+2. A7, shuffle 1: the right wrist bent near a right angle at steps 15 to 46: MEASURED, in A.5 point 7 (the wrist
+   31 to 35 degrees; the right angle is the knuckles and the fingers' curl added). The left cuff a wide ring: not
+   measured.
 3. A8: laugh 1 and act D2.10 share pictures and the hands and shoulders do not shake in laugh 1; act C6.02 is the
    first and last picture of call-the-ante 2 (both end on `toward_player_palm`). Not worked on.
 4. A9: push-a-bet 1, the hand held in the air and the thumb at step 17 (elbow 121.1 degrees there). call-the-ante 2
@@ -233,15 +235,26 @@ frost; the head file's cigar stays in his mouth in every picture (the scene move
    count, then the strip. The call itself (a word, a look) is the scene's and the face's.
 7. IN EVERY STRIP.
    - "the right wrist bent down about a right angle in 132 (steps 36, 40)": shuffle 2, poses `deck_hold` and
-     `deck_square`. The record's `wristBendDeg` for the row is 38.4 right and 43.5 left, the most over all steps. So
-     the right angle r16 sees is not the wrist joint alone by the record: UNKNOWN whether it is the knuckles' curl
-     added to it. BODY: measure the angle between the forearm and the fingers' first bones at steps 36 and 40.
+     `deck_square`. MEASURED on the built bones (1:50 PM MT), the angle from the forearm's line, right hand: to the
+     hand's bone 36.0 degrees at step 36 and 19.8 at step 40 (35.2 with the hand flat on the table at step 0); to the
+     first bones of the index and middle fingers 53.2 and 58.2 (step 36), 58.0 and 57.8 (step 40); to their last
+     bones 93.7 and 101.7 (step 36), 127.6 and 127.7 (step 40). So the right angle r16 sees is the wrist, the
+     knuckles and the fingers' curl added up, not the wrist joint alone (the record's `wristBendDeg` for the row is
+     38.4 right, 43.5 left). BODY, if the lead wants the hand flatter over the deck: the grip of those two poses.
+     Shuffle 1 (the reviewers' A7), the same measure, right hand: step 20: 34.8, 69.7 and 68.8, 140.4 and 140.9;
+     step 40: 31.2, 53.7 and 57.5, 101.9 and 108.0.
    - "the black gap between shirt collar and jacket in the forward leans" (126 steps 21 and 26, 130 step 7, 144 step
      6, 146 step 5): BODY: A.3 point 9, the open ring between the two collars; the eye looks deeper into it when he
      leans. To mend, on the lead's word: a facing that closes the ring, in the shirt's or the jacket's material.
-   - "the pocket square cut by the lower edge of the left sleeve" (127 steps 16 and 21 and the like): NOT MEASURED
-     whether the sleeve stands before the square or passes through it. BODY: measure the left lower sleeve's points
-     against the pocket square's faces at those steps (`touch` in `actions.py` measures cards against it today).
+   - "the pocket square cut by the lower edge of the left sleeve" (127 steps 16 and 21 and the like): BODY.
+     MEASURED on the built file (1:50 PM MT; the faces of `sal_jacket` whose points go most with a bone of the left
+     arm, against the faces of `sal_pocket_square`). Sip 1: at step 0, 11 pairs of faces cross (the square sits in
+     cloth that goes with `upper_arm_L` already at rest) and those faces hide 6 of the square's 132 points from the
+     player's eye; at step 16 (`glass_up`), 19 pairs cross and 51 of 132 are hidden; at step 21, 11 pairs and 6; at
+     step 33, 0 pairs. Sip 3 step 17: 0 pairs. The shirt's cuff and the hand cross it at none of these steps. So
+     at step 16 the upper sleeve's cloth passes through the square as the arm lifts; it is not only a sleeve seen
+     before it. No count of the Counts line watches the square against the sleeve. To mend: weigh the square's
+     pocket and the cloth round it to the trunk and not to the upper arm, then read the pairs again (0 asked).
    - "the hair above his ear is a flat brown band with a straight top edge": OTHER (the head file).
 8. LAUGH 2 (130), THE FIRE (138), THE EXTINGUISHER (139): by r16's words the body's part is there (the trunk rocks
    and the hand comes down; one held pose leaning back with the palm up; turned away with the palm before the
