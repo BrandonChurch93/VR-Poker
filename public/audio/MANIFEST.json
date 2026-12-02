@@ -573,6 +573,41 @@
      "peakDb": -28
     }
    }
+  },
+  {
+   "id": "cards.riffle.1",
+   "row": "cards.riffle",
+   "kind": "one",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.riffle.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0.09,
+    "end": 3.66
+   },
+   "seconds": 4,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.riffle.1.ogg",
+     "bytes": 73935,
+     "sha256": "955e4ea5038f98fe",
+     "seconds": 4,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -13.7
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.riffle.1.mp3",
+     "bytes": 97364,
+     "sha256": "0ada5e629fffbfa0",
+     "seconds": 4,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -13.2
+    }
+   }
   }
  ],
  "voice": [
