@@ -9,6 +9,7 @@
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { LINE } from "../../../talk/data";
+import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -26,6 +27,24 @@ const PLACES_SETTLE_SECONDS = PLAIN_MOVE * 3;
  * his hands are exact, his head sways with his weight, his mouth goes round with his head as he turns it to look.
  */
 export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as const;
+
+/**
+ * STAND-IN number: the longest a man waits for his dealt cards to land before he looks at them anyway,
+ * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
+ */
+const CARDS_WAIT_AT_MOST_SECONDS = 8;
+
+/**
+ * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
+ * B159). A night with no table at all (the men's own night, no card is a thing) says yes at once, as before.
+ */
+export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
+  const cards = cardsOf(world.things);
+  if (cards.length === 0) return true;
+  const wanted = world.game.view?.seats[me].cards.length ?? 5;
+  const mine = handOf(world.things, me);
+  return wanted > 0 && mine.length >= wanted && mine.every((t) => !t.data.path);
+};
 
 const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
@@ -169,6 +188,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     let lookTo: string | null | undefined;
     let cards: string | null = null;
     for (const r of inbox) {
+      // An action that waits for his cards (ruling B159) is kept, with what it does to his cards, until they have landed.
+      if (r.action && r.when === "cards") {
+        s.awaits = [...s.awaits, { action: r.action, args: r.args ?? [], ...(r.cards ? { cards: r.cards } : {}), since: T }];
+        continue;
+      }
+      // His cards are gone (a new hand, the hand's end, his fold): nothing waits for them any more.
+      if (r.cards === "none" && s.awaits.length > 0) s.awaits = [];
       if (r.tellOn && !s.tells.includes(r.tellOn)) {
         s.tells = [...s.tells, r.tellOn];
         ch.flags.tell();
@@ -179,6 +205,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         if (r.must) musts.push(r);
         else if (!may) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
+    }
+    // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
+    // them is his to do now, as an action of the game.
+    const midGame = musts.length > 0 || s.queue.length > 0 || (T < s.actionUntil && actionOf(s.action).kind === "game");
+    if (s.awaits.length > 0 && !midGame && (hasHisCards(world, me) || T - s.awaits[0].since >= ticksOf(CARDS_WAIT_AT_MOST_SECONDS, ctx))) {
+      for (const a of s.awaits) {
+        musts.push({ action: a.action, args: a.args, must: true });
+        if (a.cards) cards = a.cards;
+      }
+      s.awaits = [];
     }
     // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
@@ -208,6 +244,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.cards = cards;
     }
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+    // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
+    if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
 
     // ---- the player moves: his head or a hand is somewhere else than a step ago ----
     const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));

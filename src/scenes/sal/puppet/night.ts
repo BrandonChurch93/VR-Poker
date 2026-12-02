@@ -78,7 +78,14 @@ export const playMenNight = (options: MenNightOptions): MenNight => {
       stepTo(Math.max(tick, next), v);
       return lines;
     },
-    mayMove: (seat, tick, v) => talk.mayMove(seat, tick, v),
+    // As in the engine (src/game/system.ts): a man's step, and a step of the dealer's, waits while he is in
+    // the middle of an action of the game. The dealer's deal starts at `deal_done` (ruling B112), so the
+    // opening of the round waits on it.
+    mayMove: (seat, tick, v) => {
+      const man = seat === "You" ? null : world.men[seat];
+      if (man && man.busyUntil !== null && tick < man.busyUntil) return false;
+      return talk.mayMove(seat, tick, v);
+    },
   };
   const night = runNight({ seed, hook });
   if (told.length > 0) stepTo(next, night.view);
