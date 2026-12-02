@@ -84,7 +84,7 @@ const ff = ["-v", "error", "-y", "-framerate", String(fps), "-i", path.join(outD
 if (sound) ff.push("-i", sound);
 ff.push("-filter_complex", `[0:v]${side(`stepped: ${all.config.faces.stepHz} faces a second`)}[a];[1:v]${side("smooth")}[b];[a][b]hstack=inputs=2${words.length ? "," + words.join(",") : ""}[v]`, "-map", "[v]");
 if (sound) ff.push("-map", "2:a", "-c:a", "aac", "-b:a", "128k");
-ff.push("-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", String(fps), "-t", String(file.seconds), out);
+ff.push("-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", String(fps), "-frames:v", String(count), out); // every picture taken is kept: a cut at the line's length lost the last one of D1.14
 execFileSync("ffmpeg", ff, { stdio: "inherit" });
 const record = { note: "MEASURED by pipeline/faces/player_clip.mjs. The head alone on the bench page: no body, no table, no room. Nobody watched it and nobody heard it.", row: row.id, text: row.spoken, seconds: file.seconds, fps, pictures: count, head: headUrl, headNote: args.note || "", timing: file.timing.from, timingChecked: file.timing.checked,
   sound: sound ? path.relative(ROOT, sound) : null, faceChanges: { stepped: changes(seen.stepped), smooth: changes(seen.smooth) }, closedPictures: { stepped: seen.stepped.filter((x) => x[1]).length, smooth: seen.smooth.filter((x) => x[1]).length },
