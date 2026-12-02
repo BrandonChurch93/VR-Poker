@@ -41,7 +41,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
-- Status 7, Dec 1, 2026, 11:43 PM MT, the last message of the turn (M5, M6). No new picture: nothing drawn has changed since Status 5. Two sounds were bought (the price test and its remake); nobody has heard them, and they go to Brandon with the samplers of Review stop 2.
+- Status 7, Dec 1, 2026, 11:43 PM MT, the last message of the turn (M5, M6). Attached, a copy under `deliver/`: `VR Poker - A Night On Paper 01.txt` (seed 1987, 23 hands, 665 lines said, each with its reason; the made-up player left with $840; made 11:39 PM MT with the talk joined, before the Phase 1 gate). No new picture: nothing drawn has changed since Status 5. Two sounds were bought (the price test and its remake); nobody has heard them, and they go to Brandon with the samplers of Review stop 2.
 - Status 6, Dec 1, 2026, 11:23 PM MT, written inside the turn (M5). No new picture: nothing drawn has changed since Status 5, whose two stills are still the newest. No preview video yet.
 - Status 5, Dec 1, 2026, 10:57 PM MT. Attached to the delivered message, both copies under `deliver/` made by `npm run status`: `VR Poker - Phase 0 Test Scene 05 - Stand-Ins Joined Up - 1280x720.png` (the heavy test scene from the seat at the preview tier after the four faults were put right: necks into the bodies, arms joined at shoulder, elbow and wrist, a framed glass for the neon stand-in above the bottles) and `VR Poker - Phase 0 Test Scene 06 - Vince's Seat Stand-In - 1280x720.png` (the left man's stand-in from the seat at the rough tier). The live address was attached to the same message by the deploy. Stand-in shapes and test heads, not the game.
 - Status 4, Dec 1, 2026, 10:29 PM MT. Attached to the delivered message, both copies under `deliver/` made by `npm run status`: `VR Poker - Phase 0 Test Scene 03 - Rough Tier From The Seat - 1280x720.png` (the heavy test scene from the seat at the rough tier, 1 sample and rough assets, frame 33 of the take `phase0.throw`; 3.92 s a frame on the lead) and `VR Poker - Phase 0 Test Scene 04 - Rough And Preview Tiers - 1280x436.png` (the same frame at the rough and the preview tier side by side, made with `npm run sheet`). Stand-in shapes and test heads, not the game.
@@ -68,7 +68,7 @@ Phases 3, 4 and 5 run at the same time. Phase 6 starts as soon as Phase 2 is don
 | Phase | Plain summary (one line) | Brandon receives | Status |
 | --- | --- | --- | --- |
 | 0 | Ground truth: measure the workspace, the faces route and the sound prices; set up the repo's tools | The first status with the contact sheet of his fourteen approved pictures, the test-scene still, and what was measured | in progress |
-| 1 | The game on paper: the poker rules, how each man plays, and the talk, proven with no picture | One night on paper: every hand, who bet what, every line said and why | in progress (both halves merged to `main` Dec 1, 11:39 PM MT; left: the three kept nights made again with the talk, the gate, the night on paper for Brandon, the trigger list for the manager) |
+| 1 | The game on paper: the poker rules, how each man plays, and the talk, proven with no picture | One night on paper: every hand, who bet what, every line said and why | in progress (both halves merged to `main` Dec 1, 11:39 PM MT; the three kept nights were made again with the talk joined at 11:39 PM MT, each played twice to the same text, referee clean; night 01 went to Brandon with Status 7; left: the Phase 1 gate and the trigger list for the manager) |
 | 2 | Engine and blockout: the whole game playable end to end on plain stand-in shapes | The live address with stand-ins, screenshots, and a short preview of one hand with captions | pending |
 | 3 | The look sample: Sal finished at the table under the lamp, with a moving face and his real voice | Review stop 1: Sal beside his sheet, the room from the seat, a clip of Sal talking (stepped and smooth), his four faces beside F1, the face viewer's address | pending |
 | 4 | The remaining units: the room, the table, the player's hands, then Vince and Donnie | Each unit's screenshots beside its approved picture as it lands, and the live address | pending |
@@ -396,7 +396,8 @@ none
 - Dec 1, 2026, 11:36 PM MT: `10e63c8` to `main` (the remake of `fan.tick`, its ledger row, kept take and record). Pushed at the first try.
 - Dec 1, 2026, 11:38 PM MT: `8e7db74` to `main` (the price test and the recount logged, Status 7). Pushed at the first try.
 - Dec 1, 2026, 11:39 PM MT: the merges `83576c4` (the helper's `agent/game` at `2f372fc`) and `cf4b871` (the helper's `agent/talk` at `3dbe82e`) to `main`. Pushed at the first try.
-- Dec 1, 2026, 11:41 PM MT: to `main`, the commit after this line (the merges logged). Pushed at the first try unless a line below says otherwise.
+- Dec 1, 2026, 11:39 PM MT: `f950b84` to `main` (the merges logged). Pushed at the first try.
+- Dec 1, 2026, 11:40 PM MT: to `main`, the commit after this line (the three kept nights made again with the talk joined). Pushed at the first try unless a line below says otherwise.
 
 ## Session log
 
