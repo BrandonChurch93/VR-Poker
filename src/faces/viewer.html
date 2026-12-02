@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- A bench page of src/faces: the face viewer alone, before the engine's ?mode=face mounts it.
+     Open it through the dev server: /src/faces/viewer.html?man=Sal&line=D1.79&stepped=1
+     &head=<path of the head file without .film.glb>, for a head that is not shipped yet. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Face viewer</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #202326; }
+      #faces { position: fixed; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="faces"></div>
+    <script type="module" src="./viewer.page.ts"></script>
+  </body>
+</html>

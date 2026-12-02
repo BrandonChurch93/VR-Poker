@@ -249,7 +249,8 @@ describe("kept inside what the face can do", () => {
 });
 
 describe("the files of the bake, when they are there", () => {
-  const dir = "public/faces";
+  // FACES_DIR names another folder of files, for a bake that is not merged yet. Nothing else changes.
+  const dir = process.env.FACES_DIR ?? "public/faces";
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json") : [];
   it.skipIf(files.length === 0)("every file is read, its digits equal the player's own rule, and every closure has its step", () => {
     const faults: string[] = [];
