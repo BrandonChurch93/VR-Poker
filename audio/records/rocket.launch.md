@@ -108,6 +108,29 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `rocket.launch.take1.remake.wav`: the roads at no cost, tried with no call (Dec 2, 2026, 10:38:15 AM MT)
+
+- The rule: `kit/addenda/008-no-cost-roads-before-a-remake.md`, section 3.2; the manager's calls M16, M44 and M47 (the row: M47); the lead's Decisions B22 and B141
+- The row: its words name sounds that come apart in time (the manager's call M47). Sounds like (the spec, not edited): a bottle rocket: fuse, a thin rising whistle, a sharp pop. Must not: a missile, a big firework boom
+- MEASURED: 3 sounding parts; one silence over 0.75 s, of 2.07 s; the last sound stands at 2.49 s for 0.070 s. The config's oneSilenceMaxSeconds is 0.75 s; a row's own number may be 1.5 s at the most
+  - FAIL: one sound, no hole, as the take came back: 3 sounding parts; the longest silence between two is 2.070 s (allowed 0.75 s)
+- The first road (the row's own number): closed by the measure. The take is not cut inside
+- Why no road passes: the remake's one hole is 2.07 s, longer than 1.5 s, the most a row's own number may be: the first road is closed by the measure, and the take is not cut inside. This was the take's one remake, there is no third buy
+- Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. This is the row's one remake: there is no second remake (kit/12-SOUND.md, section 4). No call was made and no credits were spent
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## `rocket.launch.take2.remake.wav`: the roads at no cost, tried with no call (Dec 2, 2026, 10:38:15 AM MT)
+
+- The rule: `kit/addenda/008-no-cost-roads-before-a-remake.md`, section 3.2; the manager's calls M16, M44 and M47 (the row: M47); the lead's Decisions B22 and B141
+- The row: its words name sounds that come apart in time (the manager's call M47). Sounds like (the spec, not edited): a bottle rocket: fuse, a thin rising whistle, a sharp pop. Must not: a missile, a big firework boom
+- MEASURED: 3 sounding parts; one silence over 0.75 s, of 1.48 s; the last sound stands at 1.84 s for 0.190 s. The config's oneSilenceMaxSeconds is 0.75 s; a row's own number may be 1.5 s at the most
+  - FAIL: one sound, no hole, as the take came back: 3 sounding parts; the longest silence between two is 1.480 s (allowed 0.75 s)
+- The first road (the row's own number): open by the measure; closed by the blind description. The take is not cut inside
+- The blind descriptions, word for word (STATED by a tool, not a hearing): A clapperboard clapping.
+- Why no road passes: the blind descriptions name none of the three sounds the row names (fuse, a thin rising whistle, a sharp pop). One ask, then two more, Dec 2, 2026, 10:38 AM MT, all three answers: 'A clapperboard clapping.', 'A clapperboard clapping.', 'Baseball bat hitting a ball.' None names a thing in must_not. This was the take's one remake, there is no third buy
+- Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. This is the row's one remake: there is no second remake (kit/12-SOUND.md, section 4). No call was made and no credits were spent
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
