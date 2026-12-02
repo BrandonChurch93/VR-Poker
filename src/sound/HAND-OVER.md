@@ -75,8 +75,14 @@ matter goes to the manager as a measured line and no more:
   The review hand whole: -20.94; -20.96; -21.24 LUFS.
 - Between the voice's own peaks the limiter's gain comes up and goes down again, by up to 0.37 dB
   in A6.34. Whether that can be heard is UNKNOWN.
-- Behind the curve 1 to 6 samples a take are over -1.0 dB by 0.000003 dB at the most (the curve's
-  own 4x filters). They are 0.9 dB under the page's own -0.1 dB and never meet it.
+- A few samples (1 to 7 per take) are over -1.0 dB behind the curve, by 0.0000015 dB at the most,
+  0.9 dB under the page's -0.1 dB. That count is printed and recorded only, is held by no test, and
+  moves from run to run, because two renders of one take differ by up to 0.00000012 in most frames
+  (cause UNKNOWN). Two readings of the same nights, seeds 2, 3 and 1987: this owner's on 7f21f1f8:
+  6, 4, 4, and 1 for the review hand; the lead's on 1a4ac866: 3, 4, 7, the review hand not counted
+  by the lead yet.
+  Before join 28 the most was 0.000003 dB (the curve's own 4x filters). They never meet the page's
+  -0.1 dB.
 
 WHAT THE LEAD NEEDS FOR THE LIMITER'S JOIN (the lead's mail of 8:55 AM MT, B131):
 
@@ -181,7 +187,8 @@ ON THE TREE WITH JOIN 28 IN IT, MEASURED 9:10 to 9:35 AM MT. The three proofs pa
   seed 3 1118 / 0; seed 1987 1418 / 0. Deepest -3.666, -3.342, -3.488 dB. 23, 27 and 25 stretches,
   0 with no voice. 0 frames differ where it does not work. The count (M37): seed 2: 27 holds, 1044
   samples, 722 ms, -3.466 dB; seed 3: 29, 1070, 881 ms, -3.142 dB; seed 1987: 29, 1396, 971 ms,
-  -3.288 dB. Behind the curve 6, 4 and 4 samples over -1.0 dB, by 0.0000015 dB at the most.
+  -3.288 dB. Behind the curve: a few samples, see the line
+  above on that count (this run read 6, 4 and 4; the lead's run read 3, 4 and 7).
 - The review hand's loudness there: no guard -20.81 LUFS, true peak +1.88 dB; the fixed curve
   alone -20.82 LUFS, true peak -0.62 dB; the limiter and the curve -21.08 LUFS, true peak -0.87 dB.
 - These are a little off the numbers before the merge (774 over, +1.866 dB, -20.96 LUFS with the

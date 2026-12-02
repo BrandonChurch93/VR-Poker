@@ -236,7 +236,12 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   | review.hand seed 27 | 778 / 0 | +1.857 | 14, 0 | -2.857 | 312.2 | 0.0139 | 0 | 19, 748, 509 ms, -2.657 dB |
   | hand.whole seed 1987 | 0 / 0 | -3.462 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
 
-  Behind the curve there: 6, 4, 4 and 1 samples over -1.0 dB, by 0.0000015 dB at the most. The
+  A few samples (1 to 7 per take) are over -1.0 dB behind the curve, by 0.0000015 dB at the most,
+  0.9 dB under the page's -0.1 dB. That count is printed and recorded only, is held by no test, and
+  moves from run to run, because two renders of one take differ by up to 0.00000012 in most frames
+  (cause UNKNOWN). Two readings of the same nights, seeds 2, 3 and 1987: this owner's on 7f21f1f8:
+  6, 4, 4, and 1 for the review hand; the lead's on 1a4ac866: 3, 4, 7, the review hand not counted
+  by the lead yet. The
   review hand's loudness there: no guard -20.81 LUFS; the fixed curve alone -20.82 LUFS, true peak
   -0.62 dB; the limiter and the curve -21.08 LUFS, true peak -0.87 dB. The small moves against the
   table above came with join 28. STATED, not measured apart: its list plays `bed.room_tone` 3.2 dB
