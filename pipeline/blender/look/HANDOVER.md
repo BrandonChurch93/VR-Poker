@@ -1,7 +1,7 @@
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_six
 
 Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 9:47 AM to
-about 11:30 AM. The hand-overs of head_builder_five and head_builder_four are kept whole below this one.
+about 11:10 AM. The hand-overs of head_builder_five and head_builder_four are kept whole below this one.
 Every number is marked MEASURED (a command printed it), STATED (set by hand, read by eye or taken from a
 message) or UNKNOWN. Nothing here says a face is good or finished: the lead gives the frames to fresh
 reviewers. No mouth shape is proven by a talking clip. The stills named here are Blender stills made by
@@ -38,7 +38,9 @@ reviewers. No mouth shape is proven by a talking clip. The stills named here are
 | aef1f748 | merge of origin/main 73b5d400 |
 | 547a5ce3 | Step 7, teeth: `sal.json` `teethClearOfLipAtRest` and the step `teeth_clear_of_the_lip` in `build_head.py`; `through` rows gain `with_rest_points` |
 | aa1544c9 | merge of origin/main c5438246 |
-| d1994167 and the tip | `through_notes` in the record (ruling B171), this file, two README lines |
+| d1994167 | `through_notes` in the record (ruling B171) |
+| 9c594417, merge c2a34a3d | this file (the hand-over as sent at 10:57 AM), two README lines |
+| (the tip) | `cigar_inside.py` (a read only), its README line, its table in this file |
 
 Every commit and merge ends with the trailer once. The head files are not committed (B91). Nothing is under
 `public/`. `git status --short references/approved` printed nothing before every commit (MEASURED). No test,
@@ -152,6 +154,27 @@ line in the lower lip. Under the lower lip on both heads a groove with a lighter
   inner upper counts 20 to 18, 14 to 10, 15 to 10, viseme_U 34 to 32, frame 68: 28 to 25; worse: rough
   front over the cigar at frames 131 and 178 6.5 to 7.0 mm, film frame 131 over 7.2 to 7.5 mm2. SEEN close
   at 68: the point became a small diamond of cigar through the upper lip.
+- A read made after the hand-over message, `cigar_inside.py` (new, a read only): points of the skin and of
+  the mouth's inner wall inside the cigar, by angle round it (0 = toward the mouth's corner, 90 = up, 180 =
+  toward the middle of the face, 270 = down), eight parts of 45 degrees from 0, points (deepest mm).
+  MEASURED on the film head now:
+
+  | pose | inside | deepest mm | 0 | 45 | 90 | 135 | 180 | 225 | 270 | 315 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | rest | 109 | 4.89 | 21 (3.4) | 20 (4.9) | 28 (4.5) | 0 | 3 (1.7) | 11 (4.8) | 14 (4.5) | 12 (2.5) |
+  | jawOpen 1 | 108 | 8.55 | 33 (3.9) | 38 (8.5) | 25 (7.8) | 0 | 0 | 2 (1.7) | 8 (3.6) | 2 (1.8) |
+  | viseme_U 1 | 140 | 7.48 | 16 (3.4) | 22 (5.8) | 44 (6.3) | 13 (3.5) | 2 (5.9) | 15 (7.5) | 17 (5.7) | 11 (2.5) |
+  | frame 68 | 139 | 8.23 | 17 (3.4) | 23 (5.8) | 43 (6.3) | 7 (3.3) | 2 (5.8) | 16 (8.2) | 18 (7.0) | 13 (2.5) |
+
+  What it says: at `viseme_U` the points inside grow on the side that faces up and the middle of the face
+  (90 to 180 degrees: 28 at rest, 57 at `viseme_U`, 50 at frame 68; none at 135 to 180 at rest, 13 and 7
+  there at `viseme_U` and frame 68) and get deeper on the lower side toward the middle (225 to 270: 4.8 mm
+  at rest, 7.5 and 8.2 mm). The point SEEN at the cigar's upper inner rim is in that first part. All the
+  inside points lie from 5 mm inside the mouth to 8 mm outside it along the cigar. The rough head now: 37 at
+  rest, 35 at jawOpen 1, 44 at `viseme_U`, 45 at frame 68. 5700592e (its cigar goes 24 mm in): 356 at rest,
+  10 at jawOpen 1, 310 at `viseme_U` (deepest 12.87 mm), 249 at frame 68. The read counts a point that the
+  cigar covers; it does not say what is seen. The line for frame 68:
+  `--mix=f68:eyeWideLeft=0.345,eyeWideRight=0.345,mouthSmileLeft=0.188,mouthSmileRight=0.137,mouthFrownLeft=0.318,mouthFrownRight=0.318,mouthShrugLower=0.071,mouthUpperUpLeft=0.043,mouthUpperUpRight=0.02,browInnerUp=0.612,browOuterUpLeft=0.529,browOuterUpRight=0.529,cheekSquintLeft=0.169,cheekSquintRight=0.169,viseme_U=0.996`
 - Untried: for each shape, the collar's lip points pushed out of the cigar's surface plus a margin; a
   wider `innerSideFreeDeg`; the lower lip's fade toward the middle (`fadeAcrossM`); `clearance` nearer 1.
 
@@ -234,13 +257,14 @@ narrower than F1 at 0.95 of the height. P1's chin was not found by the rule: UNK
 | `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (the one command; writes `out/work/look/ict_facekit/sal-head.film.glb`, `sal-head.rough.glb`, `record.json`) | 2 min 35 s alone (155 s, on the tip's tree); 2 min 47 s with short jobs beside it; 4 min 42 s with one Blender beside it. Exit 0 and its own checks PASS each time |
 | A quick build: `.tools/blender/blender --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit <out folder> --stills=presets --through --export` (the same bytes as the one command, MEASURED on the heads of aef1f748 and 547a5ce3) | 34 to 50 s |
 | `python3 pipeline/blender/look/cigar_hold.py <film.glb> [<rough.glb>] [--json=] [--mix=name:shape=v,...]` and `held_end.py <glb> [--json=] [--mix=...]`, both files, three frame mixes | 51 to 95 s together |
+| `python3 pipeline/blender/look/cigar_inside.py <glb> [<glb> ...] [--mix=...]` | under 5 s for three files |
 | `FACES_HEAD_DIR=<folder> npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts` (the gate) | 15 s |
 | `npm run faces -- check` (reads `out/work/look/ict_facekit/`) | 3 to 5 s |
 | `npx tsc --noEmit` | 2 to 20 s |
 | `pose_stills.py`, ten frames, one view, 560 pixels | 85 to 133 s |
 | `pose_stills.py`, three close views of two poses (`--views=player,three,front --height=0.075 --size=640`) | 70 s |
 | `python3 pipeline/blender/look/before_after_sheet.py out/work/look/ref/F1.png <middle stills> <bottom stills> <out>` | 3 s |
-| `npx vitest run` (whole, alone on the machine) | 7 min 10 s (430 s). MEASURED at 10:47 to 10:54 AM on the tree of d1994167 with this file and two README lines changed, nothing else running: exit 0; test files 128 passed, 1 skipped (129); tests 1,429 passed, 8 skipped (1,437); none failed. The skipped file is `tests/faces.body.sal.test.ts` (its 8 tests), not this builder's |
+| `npx vitest run` (whole, alone on the machine) | 7 min 10 s (430 s). MEASURED at 10:47 to 10:54 AM on the tree of d1994167 with this file and two README lines changed, nothing else running: exit 0; test files 128 passed, 1 skipped (129); tests 1,429 passed, 8 skipped (1,437); none failed. The skipped file is `tests/faces.body.sal.test.ts` (its 8 tests), not this builder's. Run a second time at 10:58 to 11:05 AM on the tree of c2a34a3d with `cigar_inside.py` added and this file and README.md changed, alone: 418 s, exit 0, the same count (128 passed, 1 skipped of 129 files; 1,429 passed, 8 skipped of 1,437 tests; none failed) |
 
 The ten frames' mixes are in head_builder_five's "Reads" below. Their common part is
 `mouthSmileLeft=0.19,mouthSmileRight=0.14,mouthFrownLeft=0.32,mouthFrownRight=0.32,mouthShrugLower=0.07,mouthUpperUpLeft=0.04`.
