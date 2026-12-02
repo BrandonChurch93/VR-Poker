@@ -13,11 +13,8 @@
 //      in src/scenes/table/index.ts, `const grip = tableGripOf(world, side) ?? gripPoseOf(hand.wrist)`.
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { FAN as TABLE_FAN, cardsOf, faceOf, spotOf } from "../scenes/table/cards";
-import { LINE, ROOM, TABLE, eyesOf } from "../scenes/table/layout";
-import { isMoney, isPastTheLine, moneyOf, stacksWorth } from "../scenes/table/money";
-import { FAN_ID, HAND as TABLE_HAND, gripPointOf, gripPoseOf } from "../scenes/table/queries";
-import { halfOf, isFlat, isFree, radiusOf } from "../scenes/table/things";
+// Only what src/scenes/table/index.ts exports is read here.
+import { FAN as TABLE_FAN, FAN_ID, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastTheLine, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -62,6 +59,10 @@ export const tableGripOf = (world: Readonly<World>, hand: HandSide): Pose | null
  * (or lets go this tick) the wrist the table reads is set, for the length of the table's own step, to the
  * wrist whose stand-in grip point is the hands' grip; then it is put back. On the tick a hand lets go the
  * table throws the thing with the speed the real hand had (world.hands.more[side].v).
+ *
+ * NOT NEEDED from the table of agent/scenes-table 7474a82 on: its own step reads
+ * world.hands.more[side].thing, .v and .w. Kept one round for a caller that still wraps; the bench and the
+ * tests step the table's system as it is.
  */
 export const tableFollowingHands = (table: System): System => ({
   ...table,
