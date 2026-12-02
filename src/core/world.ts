@@ -247,6 +247,9 @@ export interface RoomSlice {
   radio: {
     pieceId: string | null;
     since: number;
+  };
+  /** What the radio plays next (the room's own; kept apart from `radio` so that `radio` stays as the contract first had it). */
+  radioQueue: {
     /** The seeded order the pieces play in this time round, and which of them is playing or was last. */
     order: string[];
     index: number;
@@ -481,7 +484,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       fan: { on: true, angle: 0, speed: 0, phase: 0, turns: 0 },
       beads: { swing: 0, swingSpeed: 0, touched: false, nextStirAt: 0 },
       neon: { on: true, flickerFrom: 0, flickerUntil: 0, level: 1, nextFlickerAt: 0 },
-      radio: { pieceId: null, since: 0, order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
+      radio: { pieceId: null, since: 0 },
+      radioQueue: { order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
       marks: [],
       handsWas: { left: [...stillHand("left", y).wrist.p], right: [...stillHand("right", y).wrist.p] },
     },

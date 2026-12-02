@@ -27,9 +27,10 @@ export type RoomPart =
   | "room.floor"
   | "room.door"
   | "room.beads"
-  | "room.neon"
+  | "room.neon-sign"
   | "room.fan"
   | "room.lamp"
+  | "room.lamp-chain"
   | "room.shelf"
   | "room.crates"
   | "room.kegs"
@@ -37,7 +38,8 @@ export type RoomPart =
   | "room.phone"
   | "room.calendar"
   | "room.dartboard"
-  | "room.smoke";
+  | "room.smoke-in-the-room"
+  | "room.light-bake";
 /**
  * What a solid is to a thing or a hand:
  *   floor, wall, ceiling  the shell of the room: nothing passes

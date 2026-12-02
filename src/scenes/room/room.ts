@@ -149,7 +149,7 @@ export const soundPlace = (id: string, room?: Pick<RoomSlice, "lamp">): Vec3 | n
 export const bedGain = (id: string, room: Pick<RoomSlice, "lamp">): number => (id === SOUND.neonBed ? 0.6 + 0.4 * (1 - room.lamp.level) : 1);
 
 /** How far the radio is into its piece's file at a tick, in ticks; null in the gap of static. */
-export const radioPlaceInPiece = (room: Pick<RoomSlice, "radio">, tick: number): number | null => (room.radio.pieceId === null ? null : room.radio.offsetTicks + (tick - room.radio.since));
+export const radioPlaceInPiece = (room: Pick<RoomSlice, "radio" | "radioQueue">, tick: number): number | null => (room.radio.pieceId === null ? null : room.radioQueue.offsetTicks + (tick - room.radio.since));
 
 // ---- the night begins ----
 const shuffled = (ids: readonly string[], pick: (n: number) => number, notFirst: string | null): string[] => {
@@ -179,7 +179,8 @@ export const initRoom = (world: World, ctx: Ctx): void => {
     beads: { swing: 0, swingSpeed: 0, touched: false, nextStirAt: ticksOf(span(ctx, "room.beads", timing.beads.stirEverySeconds) / 2, hz) },
     neon: { on: true, flickerFrom: 0, flickerUntil: 0, level: 1, nextFlickerAt: ticksOf(span(ctx, "room.neon", timing.neon.flickerEverySeconds) / 4, hz) },
     // The radio is already playing when the player sits down: the first piece starts part way through.
-    radio: { pieceId: null, since: 0, order, index: -1, offsetTicks: Math.floor(pieceTicks(ctx, order[0]) * span(ctx, "room.radio", timing.radio.startShare)), endsAt: 0, nextAt: 0 },
+    radio: { pieceId: null, since: 0 },
+    radioQueue: { order, index: -1, offsetTicks: Math.floor(pieceTicks(ctx, order[0]) * span(ctx, "room.radio", timing.radio.startShare)), endsAt: 0, nextAt: 0 },
     marks: [],
     handsWas: { left: [...world.hands.left.wrist.p] as Vec3, right: [...world.hands.right.wrist.p] as Vec3 },
   };
@@ -391,26 +392,27 @@ const stepNeon = (world: World, tick: number, ctx: Ctx) => {
 
 const stepRadio = (world: World, tick: number, ctx: Ctx) => {
   const r = world.room.radio;
+  const q = world.room.radioQueue;
   const hz = ctx.clock.tickHz;
   const ids = ctx.config.music.radio.map((p) => p.id);
   if (ids.length === 0) return;
-  if (r.pieceId !== null && tick >= r.endsAt) {
+  if (r.pieceId !== null && tick >= q.endsAt) {
     // The piece is over: a short gap of static (bed.radio_static plays on under it), then the next.
     addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
-    r.nextAt = tick + ticksOf(span(ctx, "room.radio", timing.radio.gapSeconds), hz);
+    q.nextAt = tick + ticksOf(span(ctx, "room.radio", timing.radio.gapSeconds), hz);
     r.pieceId = null;
   }
-  if (r.pieceId === null && tick >= r.nextAt) {
-    r.index += 1;
-    if (r.index > 0) r.offsetTicks = 0;
-    if (r.index >= r.order.length) {
-      r.order = shuffled(ids, (n) => ctx.random.stream("room.radio").int(n), r.order[r.order.length - 1] ?? null);
-      r.index = 0;
+  if (r.pieceId === null && tick >= q.nextAt) {
+    q.index += 1;
+    if (q.index > 0) q.offsetTicks = 0;
+    if (q.index >= q.order.length) {
+      q.order = shuffled(ids, (n) => ctx.random.stream("room.radio").int(n), q.order[q.order.length - 1] ?? null);
+      q.index = 0;
     }
-    r.pieceId = r.order[r.index];
+    r.pieceId = q.order[q.index];
     r.since = tick;
-    r.endsAt = tick + Math.max(1, pieceTicks(ctx, r.pieceId) - r.offsetTicks);
-    addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, gain: 1, offsetTicks: r.offsetTicks });
+    q.endsAt = tick + Math.max(1, pieceTicks(ctx, r.pieceId) - q.offsetTicks);
+    addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, gain: 1, offsetTicks: q.offsetTicks });
   }
 };
 

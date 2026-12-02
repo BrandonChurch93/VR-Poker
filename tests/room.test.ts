@@ -73,7 +73,7 @@ describe("the room: what it is given", () => {
     for (const id of Object.values(SOUND)) expect(ids.has(id), id).toBe(true);
     expect(config.hands.coreGrips).toContain(CHAIN_THING.replace(".", " "));
     const n = night();
-    expect([...n.world.room.radio.order].sort()).toEqual(config.music.radio.map((p) => p.id).sort());
+    expect([...n.world.room.radioQueue.order].sort()).toEqual(config.music.radio.map((p) => p.id).sort());
   });
   it("says where each bed sounds from: the fan above, the neon behind the beads, the street at the outside wall, the radio", () => {
     expect(soundPlace(SOUND.fanBed)).toEqual(fanAt);
@@ -356,7 +356,7 @@ describe("the radio", () => {
 
   it("plays the pieces of music.radio in a seeded order, one after another, with a short gap of static between", () => {
     const n = night();
-    const first = [...n.world.room.radio.order];
+    const first = [...n.world.room.radioQueue.order];
     const total = pieces.reduce((sum, p) => sum + lengthOf(p.id), 0);
     n.step(total * 2 + 40 * hz);
     const rows = n.world.sound.events.filter((e) => e.key === RADIO_KEY);
@@ -394,20 +394,21 @@ describe("the radio", () => {
     const n = night();
     n.step(1);
     const r = n.world.room.radio;
-    expect(r.pieceId).toBe(r.order[0]);
+    const q = n.world.room.radioQueue;
+    expect(r.pieceId).toBe(q.order[0]);
     n.step(500);
-    expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBe(r.offsetTicks + n.world.tick - r.since);
-    n.step(r.endsAt - n.world.tick + 1);
+    expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBe(q.offsetTicks + n.world.tick - r.since);
+    n.step(q.endsAt - n.world.tick + 1);
     expect(n.world.room.radio.pieceId).toBeNull();
     expect(radioPlaceInPiece(n.world.room, n.world.tick)).toBeNull();
   });
 
   it("gives the same order for the same seed, and different orders for different seeds", () => {
-    const orderOf = (seed: number) => night(seed).world.room.radio.order.join(" > ");
+    const orderOf = (seed: number) => night(seed).world.room.radioQueue.order.join(" > ");
     for (const seed of [config.seed, 1, 2, 77]) expect(orderOf(seed)).toBe(orderOf(seed));
     const orders = new Set(Array.from({ length: 24 }, (_, i) => orderOf(config.seed + i)));
     expect(orders.size).toBeGreaterThanOrEqual(8);
-    const starts = new Set(Array.from({ length: 24 }, (_, i) => night(config.seed + i).world.room.radio.offsetTicks));
+    const starts = new Set(Array.from({ length: 24 }, (_, i) => night(config.seed + i).world.room.radioQueue.offsetTicks));
     expect(starts.size).toBeGreaterThanOrEqual(20);
   });
 });
