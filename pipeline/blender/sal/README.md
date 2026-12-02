@@ -47,7 +47,10 @@ It writes `out/work/sal/` (git-ignored):
 
 ## Names (for the helper who puts the look's materials on by name)
 
-One material slot per mesh. The colours in the file are plain preview colours only.
+One material slot per mesh. `body.json` holds each colour as screen values (0 to 1). `build_body.py` (`to_linear`) turns
+them to linear light before they are written, because glTF reads `baseColorFactor` as linear light (the lead, B209).
+`tests/blender.sal.test.ts` holds the 8 colours of the built file against `body.json` to 0.002. The stand-ins of the
+stills (table, seat, card, marks) are in no built file and keep their numbers. The pinstripe itself is the look's.
 
 | Mesh | Material slot | What it is |
 | --- | --- | --- |

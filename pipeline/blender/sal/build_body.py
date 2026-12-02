@@ -868,7 +868,15 @@ def build_neck():
 
 
 # ---------------------------------------------------------------- Blender objects
+def to_linear(colour):
+    """A colour as screen values (0 to 1, what body.json holds) -> the same colour as linear light, which is what the
+    field 'Base Color' and glTF's baseColorFactor hold (the sRGB standard's rule; the lead, B209)."""
+    return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in colour)
+
+
 def make_material(slot, colour):
+    """colour: three numbers of LINEAR light. The body's own 8 materials come here through to_linear (make_objects);
+    the stand-ins and the marks of the stills are in no built file and keep the numbers they always had."""
     m = bpy.data.materials.get(slot)
     if m:
         return m
@@ -894,7 +902,7 @@ def make_objects():
                 uvl.data[li].uv = uvs[c]
         for poly in me.polygons:
             poly.use_smooth = True
-        me.materials.append(make_material(slot, colour))
+        me.materials.append(make_material(slot, to_linear(colour)))      # body.json holds screen values
         me.update()
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
