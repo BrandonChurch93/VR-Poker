@@ -28,7 +28,17 @@ export interface Head {
   numbers: HeadNumbers;
   numbersFrom: "file" | "stated";
   /** The man's own thing (Sal's cigar): its node, where it rests, and how it rides the lip when the file says (`extras.rideM`). */
-  own: { node: THREE.Object3D; rest: [number, number, number]; rideM: Record<string, number[]> | null } | null;
+  own: {
+    node: THREE.Object3D;
+    rest: [number, number, number];
+    rideM: Record<string, number[]> | null;
+    /** Where the head file had it: its parent, its turn and its size there. */
+    home: THREE.Object3D;
+    restTurn: THREE.Quaternion;
+    restSize: THREE.Vector3;
+    /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
+    heldBy: "L" | "R" | null;
+  } | null;
 }
 
 /** The rough tier loads the rough head; preview and film load the film head. */
@@ -65,7 +75,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest: { left: left ? left.quaternion.clone() : new THREE.Quaternion(), right: right ? right.quaternion.clone() : new THREE.Quaternion() },
     numbers: own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
-    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData) } : null,
+    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
   };
 };
 
@@ -88,7 +98,7 @@ export const applyFace = (head: Head, face: Face): void => {
     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
   }
   // The own thing rides the lip by the head's own numbers. With none in the file it keeps its place.
-  if (head.own?.rideM) {
+  if (head.own?.rideM && head.own.heldBy === null) {
     const at = rideOf(head.own.rest, head.own.rideM, face.shapes);
     head.own.node.position.set(at[0], at[1], at[2]);
   }

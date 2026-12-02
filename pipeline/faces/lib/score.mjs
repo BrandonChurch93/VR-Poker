@@ -23,7 +23,15 @@ export function prepareHead(file) {
   const d = (w) => { const v = lipToTeethDistance(head, mouth, w); return v === null ? null : Math.round(v * 1e5) / 100; };
   // point to point, lower lip to upper teeth, at rest and with the F shape alone (mm), for knowing
   const lipToTeethMm = { rest: d({}), visemeFF: head.shapes.has("viseme_FF") ? d({ viseme_FF: 1 }) : null };
-  return { file, head, mouth, openGap, chin, lipToTeethMm, names: new Set(head.names) };
+  // for knowing, never a check: where that point lies and what else moves it. On a head whose jawOpen
+  // moves the fold under the lower lip more than the chin's tip, the point lands in the fold, and the
+  // lips' own shapes push it up and down: the jaw's number then reads lower on the same files.
+  const r2 = (m) => Math.round(m * 1e5) / 100;
+  let lipLow = Infinity; for (const i of mouth.lower) lipLow = Math.min(lipLow, head.positions[i * 3 + UP]);
+  let other = null;
+  if (chin >= 0) for (const [n, s] of head.shapes) { const up = s[chin * 3 + UP]; if (n !== "jawOpen" && up > 0 && (!other || up > other.upMm / 1000)) other = { shape: n, upMm: r2(up) }; }
+  const chinAt = chin < 0 ? null : { point: chin, underTheLowerLipMm: r2(lipLow - head.positions[chin * 3 + UP]), jawOpenMovesItMm: r2(most), jawOpenDropsItMm: r2(-jaw[chin * 3 + UP]), theShapeThatLiftsItMost: other };
+  return { file, head, mouth, openGap, chin, chinAt, lipToTeethMm, names: new Set(head.names) };
 }
 
 const pearson = (a, b) => {
