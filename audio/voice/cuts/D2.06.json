@@ -1,0 +1,349 @@
+{
+ "id": "D2.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, patient, as to a child] Kid, she pointed at the coast because that's where the rain was.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 19.441,
+  "end": 24.395
+ },
+ "seconds": 4.954,
+ "words": {
+  "start": 0,
+  "end": 4.885
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.005,
+   "end": 0
+  },
+  {
+   "c": "K",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "c": "i",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "c": "d",
+   "start": 0.213,
+   "end": 0.32
+  },
+  {
+   "c": ",",
+   "start": 0.32,
+   "end": 0.52
+  },
+  {
+   "c": " ",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "c": "s",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "h",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "p",
+   "start": 1.04,
+   "end": 1.088
+  },
+  {
+   "c": "o",
+   "start": 1.088,
+   "end": 1.136
+  },
+  {
+   "c": "i",
+   "start": 1.136,
+   "end": 1.184
+  },
+  {
+   "c": "n",
+   "start": 1.184,
+   "end": 1.232
+  },
+  {
+   "c": "t",
+   "start": 1.232,
+   "end": 1.28
+  },
+  {
+   "c": "e",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "c": "d",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "a",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "c": "t",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "c": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "c": "t",
+   "start": 1.6,
+   "end": 1.653
+  },
+  {
+   "c": "h",
+   "start": 1.653,
+   "end": 1.707
+  },
+  {
+   "c": "e",
+   "start": 1.707,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": "c",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "c": "o",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "c": "a",
+   "start": 2,
+   "end": 2.107
+  },
+  {
+   "c": "s",
+   "start": 2.107,
+   "end": 2.213
+  },
+  {
+   "c": "t",
+   "start": 2.213,
+   "end": 2.32
+  },
+  {
+   "c": " ",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "c": "b",
+   "start": 2.48,
+   "end": 2.537
+  },
+  {
+   "c": "e",
+   "start": 2.537,
+   "end": 2.594
+  },
+  {
+   "c": "c",
+   "start": 2.594,
+   "end": 2.651
+  },
+  {
+   "c": "a",
+   "start": 2.651,
+   "end": 2.709
+  },
+  {
+   "c": "u",
+   "start": 2.709,
+   "end": 2.766
+  },
+  {
+   "c": "s",
+   "start": 2.766,
+   "end": 2.823
+  },
+  {
+   "c": "e",
+   "start": 2.823,
+   "end": 2.88
+  },
+  {
+   "c": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "c": "t",
+   "start": 2.96,
+   "end": 3.02
+  },
+  {
+   "c": "h",
+   "start": 3.02,
+   "end": 3.08
+  },
+  {
+   "c": "a",
+   "start": 3.08,
+   "end": 3.14
+  },
+  {
+   "c": "t",
+   "start": 3.14,
+   "end": 3.2
+  },
+  {
+   "c": "'",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "c": "s",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "c": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "c": "w",
+   "start": 3.36,
+   "end": 3.392
+  },
+  {
+   "c": "h",
+   "start": 3.392,
+   "end": 3.424
+  },
+  {
+   "c": "e",
+   "start": 3.424,
+   "end": 3.456
+  },
+  {
+   "c": "r",
+   "start": 3.456,
+   "end": 3.488
+  },
+  {
+   "c": "e",
+   "start": 3.488,
+   "end": 3.52
+  },
+  {
+   "c": " ",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "c": "t",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "c": "h",
+   "start": 3.68,
+   "end": 3.72
+  },
+  {
+   "c": "e",
+   "start": 3.72,
+   "end": 3.76
+  },
+  {
+   "c": " ",
+   "start": 3.76,
+   "end": 3.96
+  },
+  {
+   "c": "r",
+   "start": 3.96,
+   "end": 4.01
+  },
+  {
+   "c": "a",
+   "start": 4.01,
+   "end": 4.06
+  },
+  {
+   "c": "i",
+   "start": 4.06,
+   "end": 4.11
+  },
+  {
+   "c": "n",
+   "start": 4.11,
+   "end": 4.16
+  },
+  {
+   "c": " ",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "c": "w",
+   "start": 4.24,
+   "end": 4.453
+  },
+  {
+   "c": "a",
+   "start": 4.453,
+   "end": 4.667
+  },
+  {
+   "c": "s",
+   "start": 4.667,
+   "end": 4.88
+  },
+  {
+   "c": ".",
+   "start": 4.88,
+   "end": 4.885
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

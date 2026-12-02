@@ -1,0 +1,474 @@
+{
+ "id": "D2.03",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[fast, hushed on \"a signal\"] True story, six weeks. And when she pointed at the map on TV? That was a signal — for me.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 8.71,
+  "end": 14.445
+ },
+ "seconds": 5.735,
+ "words": {
+  "start": 0,
+  "end": 5.696
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.01,
+   "end": 0
+  },
+  {
+   "c": "T",
+   "start": 0,
+   "end": 0.002
+  },
+  {
+   "c": "r",
+   "start": 0.002,
+   "end": 0.005
+  },
+  {
+   "c": "u",
+   "start": 0.005,
+   "end": 0.007
+  },
+  {
+   "c": "e",
+   "start": 0.007,
+   "end": 0.01
+  },
+  {
+   "c": " ",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": "s",
+   "start": 0.09,
+   "end": 0.154
+  },
+  {
+   "c": "t",
+   "start": 0.154,
+   "end": 0.218
+  },
+  {
+   "c": "o",
+   "start": 0.218,
+   "end": 0.282
+  },
+  {
+   "c": "r",
+   "start": 0.282,
+   "end": 0.346
+  },
+  {
+   "c": "y",
+   "start": 0.346,
+   "end": 0.41
+  },
+  {
+   "c": ",",
+   "start": 0.41,
+   "end": 0.57
+  },
+  {
+   "c": " ",
+   "start": 0.57,
+   "end": 0.73
+  },
+  {
+   "c": "s",
+   "start": 0.73,
+   "end": 0.783
+  },
+  {
+   "c": "i",
+   "start": 0.783,
+   "end": 0.837
+  },
+  {
+   "c": "x",
+   "start": 0.837,
+   "end": 0.89
+  },
+  {
+   "c": " ",
+   "start": 0.89,
+   "end": 0.97
+  },
+  {
+   "c": "w",
+   "start": 0.97,
+   "end": 1.05
+  },
+  {
+   "c": "e",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "c": "e",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "c": "k",
+   "start": 1.21,
+   "end": 1.29
+  },
+  {
+   "c": "s",
+   "start": 1.29,
+   "end": 1.37
+  },
+  {
+   "c": ".",
+   "start": 1.37,
+   "end": 1.53
+  },
+  {
+   "c": " ",
+   "start": 1.53,
+   "end": 1.69
+  },
+  {
+   "c": "A",
+   "start": 1.69,
+   "end": 1.717
+  },
+  {
+   "c": "n",
+   "start": 1.717,
+   "end": 1.743
+  },
+  {
+   "c": "d",
+   "start": 1.743,
+   "end": 1.77
+  },
+  {
+   "c": " ",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "w",
+   "start": 1.81,
+   "end": 1.82
+  },
+  {
+   "c": "h",
+   "start": 1.82,
+   "end": 1.83
+  },
+  {
+   "c": "e",
+   "start": 1.83,
+   "end": 1.84
+  },
+  {
+   "c": "n",
+   "start": 1.84,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 1.93
+  },
+  {
+   "c": "s",
+   "start": 1.93,
+   "end": 1.983
+  },
+  {
+   "c": "h",
+   "start": 1.983,
+   "end": 2.037
+  },
+  {
+   "c": "e",
+   "start": 2.037,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "p",
+   "start": 2.17,
+   "end": 2.186
+  },
+  {
+   "c": "o",
+   "start": 2.186,
+   "end": 2.202
+  },
+  {
+   "c": "i",
+   "start": 2.202,
+   "end": 2.218
+  },
+  {
+   "c": "n",
+   "start": 2.218,
+   "end": 2.234
+  },
+  {
+   "c": "t",
+   "start": 2.234,
+   "end": 2.25
+  },
+  {
+   "c": "e",
+   "start": 2.25,
+   "end": 2.29
+  },
+  {
+   "c": "d",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": " ",
+   "start": 2.33,
+   "end": 2.41
+  },
+  {
+   "c": "a",
+   "start": 2.41,
+   "end": 2.45
+  },
+  {
+   "c": "t",
+   "start": 2.45,
+   "end": 2.49
+  },
+  {
+   "c": " ",
+   "start": 2.49,
+   "end": 2.53
+  },
+  {
+   "c": "t",
+   "start": 2.53,
+   "end": 2.543
+  },
+  {
+   "c": "h",
+   "start": 2.543,
+   "end": 2.557
+  },
+  {
+   "c": "e",
+   "start": 2.557,
+   "end": 2.57
+  },
+  {
+   "c": " ",
+   "start": 2.57,
+   "end": 2.69
+  },
+  {
+   "c": "m",
+   "start": 2.69,
+   "end": 2.73
+  },
+  {
+   "c": "a",
+   "start": 2.73,
+   "end": 2.77
+  },
+  {
+   "c": "p",
+   "start": 2.77,
+   "end": 2.81
+  },
+  {
+   "c": " ",
+   "start": 2.81,
+   "end": 2.89
+  },
+  {
+   "c": "o",
+   "start": 2.89,
+   "end": 2.93
+  },
+  {
+   "c": "n",
+   "start": 2.93,
+   "end": 2.97
+  },
+  {
+   "c": " ",
+   "start": 2.97,
+   "end": 3.05
+  },
+  {
+   "c": "T",
+   "start": 3.05,
+   "end": 3.13
+  },
+  {
+   "c": "V",
+   "start": 3.13,
+   "end": 3.37
+  },
+  {
+   "c": "?",
+   "start": 3.37,
+   "end": 3.57
+  },
+  {
+   "c": " ",
+   "start": 3.57,
+   "end": 3.77
+  },
+  {
+   "c": "T",
+   "start": 3.77,
+   "end": 3.79
+  },
+  {
+   "c": "h",
+   "start": 3.79,
+   "end": 3.81
+  },
+  {
+   "c": "a",
+   "start": 3.81,
+   "end": 3.83
+  },
+  {
+   "c": "t",
+   "start": 3.83,
+   "end": 3.85
+  },
+  {
+   "c": " ",
+   "start": 3.85,
+   "end": 3.93
+  },
+  {
+   "c": "w",
+   "start": 3.93,
+   "end": 3.957
+  },
+  {
+   "c": "a",
+   "start": 3.957,
+   "end": 3.983
+  },
+  {
+   "c": "s",
+   "start": 3.983,
+   "end": 4.01
+  },
+  {
+   "c": " ",
+   "start": 4.01,
+   "end": 4.09
+  },
+  {
+   "c": "a",
+   "start": 4.09,
+   "end": 4.17
+  },
+  {
+   "c": " ",
+   "start": 4.17,
+   "end": 4.25
+  },
+  {
+   "c": "s",
+   "start": 4.25,
+   "end": 4.303
+  },
+  {
+   "c": "i",
+   "start": 4.303,
+   "end": 4.357
+  },
+  {
+   "c": "g",
+   "start": 4.357,
+   "end": 4.41
+  },
+  {
+   "c": "n",
+   "start": 4.41,
+   "end": 4.463
+  },
+  {
+   "c": "a",
+   "start": 4.463,
+   "end": 4.517
+  },
+  {
+   "c": "l",
+   "start": 4.517,
+   "end": 4.57
+  },
+  {
+   "c": " ",
+   "start": 4.57,
+   "end": 4.89
+  },
+  {
+   "c": "—",
+   "start": 4.89,
+   "end": 4.943
+  },
+  {
+   "c": " ",
+   "start": 4.943,
+   "end": 4.997
+  },
+  {
+   "c": "f",
+   "start": 4.997,
+   "end": 5.014
+  },
+  {
+   "c": "o",
+   "start": 5.014,
+   "end": 5.032
+  },
+  {
+   "c": "r",
+   "start": 5.032,
+   "end": 5.05
+  },
+  {
+   "c": " ",
+   "start": 5.05,
+   "end": 5.13
+  },
+  {
+   "c": "m",
+   "start": 5.13,
+   "end": 5.41
+  },
+  {
+   "c": "e",
+   "start": 5.41,
+   "end": 5.69
+  },
+  {
+   "c": ".",
+   "start": 5.69,
+   "end": 5.696
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

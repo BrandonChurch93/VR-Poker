@@ -1,0 +1,109 @@
+{
+ "id": "D2.73",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, he knows the answer] And in the race?",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 11.44,
+  "end": 12.881
+ },
+ "seconds": 1.441,
+ "words": {
+  "start": 0.16,
+  "end": 1.366
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.154,
+   "end": 0.16
+  },
+  {
+   "c": "A",
+   "start": 0.16,
+   "end": 0.293
+  },
+  {
+   "c": "n",
+   "start": 0.293,
+   "end": 0.427
+  },
+  {
+   "c": "d",
+   "start": 0.427,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "i",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "c": "n",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "c": "t",
+   "start": 0.76,
+   "end": 0.773
+  },
+  {
+   "c": "h",
+   "start": 0.773,
+   "end": 0.787
+  },
+  {
+   "c": "e",
+   "start": 0.787,
+   "end": 0.8
+  },
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "r",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "c": "a",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "c": "c",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "c": "e",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "c": "?",
+   "start": 1.36,
+   "end": 1.366
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

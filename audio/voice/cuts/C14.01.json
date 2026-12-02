@@ -1,0 +1,204 @@
+{
+ "id": "C14.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "head",
+ "take": "head.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[very quiet, very slow] Kid — your friend touched the head.",
+ "scene": {
+  "file": "audio/voice/source/head.take1.wav",
+  "start": 0.15,
+  "end": 3.865
+ },
+ "seconds": 3.715,
+ "words": {
+  "start": 0.09,
+  "end": 3.09
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.074,
+   "end": 0.09
+  },
+  {
+   "c": "K",
+   "start": 0.09,
+   "end": 0.223
+  },
+  {
+   "c": "i",
+   "start": 0.223,
+   "end": 0.357
+  },
+  {
+   "c": "d",
+   "start": 0.357,
+   "end": 0.49
+  },
+  {
+   "c": " ",
+   "start": 0.49,
+   "end": 1.13
+  },
+  {
+   "c": "—",
+   "start": 1.13,
+   "end": 1.17
+  },
+  {
+   "c": " ",
+   "start": 1.17,
+   "end": 1.21
+  },
+  {
+   "c": "y",
+   "start": 1.21,
+   "end": 1.27
+  },
+  {
+   "c": "o",
+   "start": 1.27,
+   "end": 1.33
+  },
+  {
+   "c": "u",
+   "start": 1.33,
+   "end": 1.39
+  },
+  {
+   "c": "r",
+   "start": 1.39,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.65
+  },
+  {
+   "c": "f",
+   "start": 1.65,
+   "end": 1.683
+  },
+  {
+   "c": "r",
+   "start": 1.683,
+   "end": 1.717
+  },
+  {
+   "c": "i",
+   "start": 1.717,
+   "end": 1.75
+  },
+  {
+   "c": "e",
+   "start": 1.75,
+   "end": 1.783
+  },
+  {
+   "c": "n",
+   "start": 1.783,
+   "end": 1.817
+  },
+  {
+   "c": "d",
+   "start": 1.817,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 1.93
+  },
+  {
+   "c": "t",
+   "start": 1.93,
+   "end": 2.01
+  },
+  {
+   "c": "o",
+   "start": 2.01,
+   "end": 2.05
+  },
+  {
+   "c": "u",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": "c",
+   "start": 2.09,
+   "end": 2.13
+  },
+  {
+   "c": "h",
+   "start": 2.13,
+   "end": 2.17
+  },
+  {
+   "c": "e",
+   "start": 2.17,
+   "end": 2.21
+  },
+  {
+   "c": "d",
+   "start": 2.21,
+   "end": 2.25
+  },
+  {
+   "c": " ",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.357
+  },
+  {
+   "c": "h",
+   "start": 2.357,
+   "end": 2.383
+  },
+  {
+   "c": "e",
+   "start": 2.383,
+   "end": 2.41
+  },
+  {
+   "c": " ",
+   "start": 2.41,
+   "end": 2.49
+  },
+  {
+   "c": "h",
+   "start": 2.49,
+   "end": 2.63
+  },
+  {
+   "c": "e",
+   "start": 2.63,
+   "end": 2.77
+  },
+  {
+   "c": "a",
+   "start": 2.77,
+   "end": 2.91
+  },
+  {
+   "c": "d",
+   "start": 2.91,
+   "end": 3.05
+  },
+  {
+   "c": ".",
+   "start": 3.05,
+   "end": 3.09
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

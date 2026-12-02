@@ -1,0 +1,86 @@
+{
+ "id": "A3.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A3.07",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A3.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, a prompt] Ten to you.",
+ "scene": {
+  "file": "audio/voice/source/A3.07.take1.wav",
+  "start": 0.05,
+  "end": 1.04
+ },
+ "seconds": 0.99,
+ "words": {
+  "start": 0.03,
+  "end": 0.99
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.022,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "c": "e",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": "n",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": " ",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "c": "t",
+   "start": 0.35,
+   "end": 0.39
+  },
+  {
+   "c": "o",
+   "start": 0.39,
+   "end": 0.43
+  },
+  {
+   "c": " ",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "c": "y",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "c": "o",
+   "start": 0.59,
+   "end": 0.67
+  },
+  {
+   "c": "u",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": ".",
+   "start": 0.75,
+   "end": 0.99
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

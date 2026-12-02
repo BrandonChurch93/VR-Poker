@@ -85,6 +85,18 @@ export const soundingParts = (samples, rate, checks, gapMinSeconds = 0) => {
 const line = (name, pass, detail) => ({ name, pass, detail });
 const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
+/**
+ * The manager's call M13 (kit/addenda/007, section 3.1): "`not silent` is failed only by a take whose loudest peak
+ * is under -45 dB. That number replaces `elevenlabs.checks.peakMinDb` for this check." A take at or above it and
+ * under `elevenlabs.checks.peakMinDb` is quiet, not silent: it is kept and turned up at no cost when it is kept.
+ */
+export const NOT_SILENT_MIN_DB = -45;
+/**
+ * The manager's call M14 (kit/addenda/007, section 3.2): "A stretch of sound shorter than 0.05 s is not a piece.
+ * It is not kept and does not count toward `keep`." A starting number.
+ */
+export const PIECE_MIN_SECONDS = 0.05;
+
 /** Checks every take gets: it decodes to something, its length, clipping, not silent. */
 export const checkBasics = (samples, rate, row, checks) => {
   const seconds = samples.length / rate;
@@ -96,7 +108,8 @@ export const checkBasics = (samples, rate, row, checks) => {
   }
   const runs = clipRuns(samples, checks.clipRunSamples);
   out.push(line("no clipping", runs === 0, `${runs} runs of ${checks.clipRunSamples} or more samples at full scale`));
-  out.push(line("not silent", db(top) > checks.peakMinDb, `the loudest peak is ${f(db(top), 1)} dB (must be above ${checks.peakMinDb} dB)`));
+  const quiet = db(top) >= NOT_SILENT_MIN_DB && db(top) < checks.peakMinDb;
+  out.push(line("not silent", db(top) >= NOT_SILENT_MIN_DB, `the loudest peak is ${f(db(top), 1)} dB (silent is under ${NOT_SILENT_MIN_DB} dB: kit/addenda/007, M13)${quiet ? `; QUIET: under ${checks.peakMinDb} dB, so it is turned up at no cost when it is kept, not remade` : ""}`));
   return out;
 };
 
@@ -108,11 +121,62 @@ export const checkOne = (samples, rate, checks) => {
   return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
 };
 
-/** `perf`: cut at every silence of perfGapMinSeconds or longer; at least `keep` pieces. */
-export const cutPerf = (samples, rate, checks) => soundingParts(samples, rate, checks, checks.perfGapMinSeconds);
-export const checkPerf = (samples, rate, row, checks) => {
-  const pieces = cutPerf(samples, rate, checks);
-  return [line("separate pieces", pieces.length >= row.keep, `${pieces.length} pieces found at silences of ${checks.perfGapMinSeconds} s or longer (the row keeps ${row.keep}): ${pieces.map((p) => `${f(p.start)} to ${f(p.end)} s`).join(", ")}`)];
+/** What is kept after the main sound when stray ticks are trimmed away with the tail, in seconds. */
+export const STRAY_TAIL_SECONDS = 0.03;
+/**
+ * kit/addenda/008, section 3.2: "A stray tick after the main sound is trimmed away with the tail. It is not a
+ * second sound." A tick is a stretch shorter than PIECE_MIN_SECONDS (M14's number for a blip). Ticks are stray
+ * only where every stretch after a hole longer than oneSilenceMaxSeconds is a tick; a longer stretch there is a
+ * second sound and nothing is trimmed. Returns null when there is nothing to trim, or
+ * { end, ticks, hole }: the end of the main sound, the ticks cut away, and the hole before the first of them.
+ */
+export const strayTicks = (samples, rate, checks) => {
+  let parts = soundingParts(samples, rate, checks);
+  const cut = [];
+  let hole = 0;
+  for (;;) {
+    let at = -1;
+    for (let i = 1; i < parts.length; i++) if (parts[i].start - parts[i - 1].end > checks.oneSilenceMaxSeconds + 1e-9) at = i;
+    if (at < 0) break;
+    const after = parts.slice(at);
+    if (!after.every((p) => p.end - p.start < PIECE_MIN_SECONDS - 1e-9)) break;
+    hole = parts[at].start - parts[at - 1].end;
+    cut.unshift(...after);
+    parts = parts.slice(0, at);
+  }
+  return cut.length ? { end: parts[parts.length - 1].end, hole, ticks: cut.map((p) => ({ start: p.start, end: p.end, seconds: p.end - p.start })) } : null;
+};
+/**
+ * `one`, as kit/addenda/008 has it: the take as it came back first; where it fails only because of stray ticks
+ * after its main sound, the check is run on the take with the ticks trimmed away, and the line says what was cut.
+ */
+export const checkOneKept = (samples, rate, checks) => {
+  const first = checkOne(samples, rate, checks);
+  if (first[0].pass) return first;
+  const t = strayTicks(samples, rate, checks);
+  if (!t) return first;
+  const again = checkOne(samples.subarray(0, Math.min(samples.length, Math.round((t.end + STRAY_TAIL_SECONDS) * rate))), rate, checks);
+  return [line("one sound, no hole", again[0].pass, `${again[0].detail}, with ${t.ticks.length} stray tick${t.ticks.length === 1 ? "" : "s"} after the main sound trimmed away with the tail (${t.ticks.map((k) => `${f(k.start)} s for ${f(k.seconds, 3)} s`).join(", ")}; the main sound ends at ${f(t.end)} s and ${f(t.hole)} s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: ${first[0].detail}`)];
+};
+
+/**
+ * `perf`: cut at every silence of perfGapMinSeconds or longer; at least `keep` pieces. A stretch shorter than
+ * PIECE_MIN_SECONDS is a blip, not a piece (M14): it is not kept and not counted. `gapSeconds` is the row's own
+ * shorter silence where one was allowed (kit/addenda/007, section 3.3); the kit's number otherwise.
+ */
+export const cutPerfAll = (samples, rate, checks, gapSeconds = checks.perfGapMinSeconds) => soundingParts(samples, rate, checks, gapSeconds).map((p) => ({ ...p, seconds: p.end - p.start, blip: p.end - p.start < PIECE_MIN_SECONDS - 1e-9 }));
+export const cutPerf = (samples, rate, checks, gapSeconds = checks.perfGapMinSeconds) => cutPerfAll(samples, rate, checks, gapSeconds).filter((p) => !p.blip);
+export const checkPerf = (samples, rate, row, checks, gapSeconds = checks.perfGapMinSeconds) => {
+  const all = cutPerfAll(samples, rate, checks, gapSeconds);
+  const pieces = all.filter((p) => !p.blip);
+  const blips = all.filter((p) => p.blip);
+  return [
+    line(
+      "separate pieces",
+      pieces.length >= row.keep,
+      `${pieces.length} pieces found at silences of ${gapSeconds} s or longer (the row keeps ${row.keep}): ${pieces.map((p) => `${f(p.start)} s for ${f(p.seconds)} s`).join(", ")}${blips.length ? `; not counted, shorter than ${PIECE_MIN_SECONDS} s (M14): ${blips.map((p) => `${f(p.start)} s for ${f(p.seconds, 3)} s`).join(", ")}` : ""}`,
+    ),
+  ];
 };
 
 /** `loop`: the join from the last sample to the first, and the loudness of the two ends. */
@@ -132,11 +196,199 @@ export const checkLoop = (samples, rate, checks) => {
   ];
 };
 
+/** The longest crossfade that joins the two ends of a loop cut again at no cost (Decision B20). */
+export const LOOP_FADE_MAX_SECONDS = 0.25;
+/** The grid on which the stretches of a take are tried, in seconds. */
+export const LOOP_CUT_STEP_SECONDS = 0.05;
+/** The two fade laws, in the order they are tried: equal power suits noise, equal gain a steady tone. */
+export const FADE_LAWS = ["equal power", "equal gain"];
+/** The name of the check a crossfaded loop gets on top of the two loop checks (kit/addenda/008, section 3.3, change 2). */
+export const CROSSFADE_CHECK = "the crossfade does not stand out";
+
+/**
+ * The stretch [a, b) of a channel made into a loop: its last `x` samples are faded out over its first `x` samples
+ * fading in, and the loop starts after those. The result is b - a - x samples long; its last sample runs into its
+ * first as the take itself runs on, so the join holds no step of its own.
+ */
+export const crossfadeLoop = (samples, a, b, x, law) => {
+  const L = b - a - x;
+  const out = new Float32Array(L);
+  out.set(samples.subarray(a + x, b - x), 0);
+  for (let j = 0; j < x; j++) {
+    const t = (j + 0.5) / x;
+    const up = law === "equal power" ? Math.sin((t * Math.PI) / 2) : t;
+    const down = law === "equal power" ? Math.cos((t * Math.PI) / 2) : 1 - t;
+    out[L - x + j] = samples[b - x + j] * down + samples[a + j] * up;
+  }
+  return out;
+};
+
+/** The level across the crossfade (the loop's last `x` samples) against stretches of the same length elsewhere in the loop. */
+export const crossfadeLevel = (loop, x) => {
+  const L = loop.length;
+  const at = db(rms(loop, L - x, L));
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let s = 0; s + x <= L - x; s += x) {
+    const v = db(rms(loop, s, s + x));
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return { db: at, lo, hi, pass: at >= lo && at <= hi };
+};
+
+/**
+ * A `loop` take cut again at no cost (kit/addenda/008, section 3.3; the Builder's Decision B20): the longest
+ * stretch of the take, at least half of the row's `seconds`, whose first and last second are within
+ * loopEndsLoudnessMaxDb; its ends joined by a crossfade of at most LOOP_FADE_MAX_SECONDS; both loop checks run
+ * unchanged on the result; and the level across the crossfade inside the range of the levels of stretches of the
+ * same length elsewhere in the loop. Equal power is tried first, then equal gain; if neither passes, the next
+ * stretch. Returns null when no stretch passes.
+ */
+export const loopCut = (samples, rate, row, checks) => {
+  const n = samples.length;
+  const step = Math.max(1, Math.round(LOOP_CUT_STEP_SECONDS * rate));
+  const x = Math.round(LOOP_FADE_MAX_SECONDS * rate);
+  const least = Math.max(Math.ceil((row.seconds / 2) * rate), 2 * rate, 3 * x);
+  const sq = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) sq[i + 1] = sq[i] + samples[i] * samples[i];
+  const level = (from, to) => db(Math.sqrt((sq[to] - sq[from]) / (to - from)));
+  let tried = 0;
+  let level1 = 0;
+  for (let len = n - step; len >= least; len -= step) {
+    for (let a = 0; a + len <= n; a += step) {
+      const b = a + len;
+      tried++;
+      if (Math.abs(level(a, a + rate) - level(b - rate, b)) > checks.loopEndsLoudnessMaxDb) continue;
+      level1++;
+      for (const law of FADE_LAWS) {
+        const loop = crossfadeLoop(samples, a, b, x, law);
+        const lines = checkLoop(loop, rate, checks);
+        if (!lines.every((l) => l.pass)) continue;
+        const c = crossfadeLevel(loop, x);
+        if (!c.pass) continue;
+        return { a, b, x, law, start: a / rate, end: b / rate, fadeSeconds: x / rate, seconds: loop.length / rate, loop, lines, crossfade: c, tried, lawsTried: FADE_LAWS.slice(0, FADE_LAWS.indexOf(law) + 1) };
+      }
+    }
+  }
+  return { loop: null, tried, levelStretches: level1 };
+};
+
+/**
+ * The loop checks of a kept take: on the whole take; and, where the whole take fails only its two ends, on the
+ * stretch that `loopCut` finds (the same cut is what ships). A take with no such stretch fails as before.
+ */
+export const checkLoopKept = (samples, rate, row, checks) => {
+  const whole = checkLoop(samples, rate, checks);
+  const failed = whole.filter((l) => !l.pass).map((l) => l.name);
+  if (failed.length !== 1 || failed[0] !== "the loop's two ends") return whole;
+  const cut = loopCut(samples, rate, row, checks);
+  const ends = whole.find((l) => l.name === "the loop's two ends");
+  if (!cut.loop) return whole.map((l) => (l === ends ? line(l.name, false, `${l.detail}; cut again at no cost (kit/addenda/008, section 3.3): no cut of the take passes, no stretch of ${f(Math.max(row.seconds / 2, 2), 1)} s or longer passes (${cut.tried} stretches on a grid of ${LOOP_CUT_STEP_SECONDS} s; ${cut.levelStretches} of them with their first and last second within ${checks.loopEndsLoudnessMaxDb} dB, none of which passes both loop checks and the crossfade's level with either fade law)`) : l));
+  const how = `on the stretch ${f(cut.start)} to ${f(cut.end)} s of the take, its ends joined by a crossfade of ${f(cut.fadeSeconds)} s (${cut.law}), a loop of ${f(cut.seconds)} s: cut again at no cost (kit/addenda/008, section 3.3; Decision B20)`;
+  return [
+    ...cut.lines.map((l) => line(l.name, l.pass, `${how}: ${l.detail}${l.name === ends.name ? `; the whole take: ${ends.detail}` : ""}`)),
+    line(CROSSFADE_CHECK, cut.crossfade.pass, `the level across the crossfade is ${f(cut.crossfade.db, 1)} dB; stretches of the same length elsewhere in the loop run from ${f(cut.crossfade.lo, 1)} to ${f(cut.crossfade.hi, 1)} dB; fade laws tried: ${cut.lawsTried.join(", then ")}; kept: ${cut.law}`),
+  ];
+};
+
 /** Every check a sound row asks for, by its kind. */
 export const checkSound = (samples, rate, row, checks) => {
   const out = checkBasics(samples, rate, row, checks);
-  if (row.loop || row.kind === "loop") out.push(...checkLoop(samples, rate, checks));
+  if (row.loop || row.kind === "loop") out.push(...checkLoopKept(samples, rate, row, checks));
   else if (row.kind === "perf") out.push(...checkPerf(samples, rate, row, checks));
-  else if (row.kind === "one") out.push(...checkOne(samples, rate, checks));
+  else if (row.kind === "one") out.push(...checkOneKept(samples, rate, checks));
   return out;
+};
+
+/**
+ * The numbers of the read-back of a file that ships (the manager's mail of Dec 2, 2026, 1:08 AM MT: "A check reads
+ * the file that ships"). They are not in elevenlabs.checks: they measure what the encoder did, not what was bought.
+ * - lengthSeconds: an Opus or MP3 file decodes to its source's length to within a frame's padding at most.
+ * - partSeconds, parts: the file is read in up to `parts` equal parts of `partSeconds` or longer.
+ * - levelDb: a part of the shipped file may sit this far under the same part of its source and no further. A lossy
+ *   encoder moves a part's level by a fraction of a dB; the edge fades of a cut piece move an edge part by a few dB.
+ * - peakDb: the same for the loudest sample of the whole file.
+ */
+export const READBACK = { lengthSeconds: 0.03, partSeconds: 0.05, parts: 10, levelDb: 6, peakDb: 3 };
+
+/**
+ * A shipped file read back from disk, against the stretch of its source it was made from.
+ * `source`: the samples the file should hold (the cut of the source, mono), at `sourceRate`, with `gainDb` (0 or
+ * under) the level it was turned down by. `shipped`: the samples the file on disk decodes to, or null if it does
+ * not decode. Three lines: it decodes; its length is its source's; it is not silent where its source is not
+ * (the silence line of kit/12-SOUND.md, section 6: `silenceBelowPeakDb` under the source's own loudest peak).
+ */
+export const checkReadBack = (source, sourceRate, shipped, shippedRate, checks, gainDb = 0) => {
+  const out = [];
+  const decodes = !!shipped && shipped.length > 0 && shippedRate > 0;
+  out.push(line("the shipped file decodes", decodes, decodes ? `${shipped.length} samples at ${shippedRate} Hz` : "the file on disk gave no samples"));
+  if (!decodes) return out;
+  const want = source.length / sourceRate;
+  const got = shipped.length / shippedRate;
+  out.push(line("the shipped file's length", Math.abs(got - want) <= READBACK.lengthSeconds, `${f(got, 3)} s on disk against ${f(want, 3)} s of its source (off by ${f(Math.abs(got - want), 3)} s; allowed ${READBACK.lengthSeconds} s)`));
+  const gain = Math.pow(10, gainDb / 20);
+  const top = peak(source) * gain;
+  const topShipped = peak(shipped);
+  if (top === 0) {
+    out.push(line("the shipped file sounds where its source does", true, "the source's stretch is all zeros: there is nothing to keep"));
+    return out;
+  }
+  const floor = top * Math.pow(10, -checks.silenceBelowPeakDb / 20);
+  const n = Math.max(1, Math.min(READBACK.parts, Math.floor(Math.min(want, got) / READBACK.partSeconds)));
+  const span = Math.min(want, got) / n;
+  const lost = [];
+  let worst = 0;
+  for (let i = 0; i < n; i++) {
+    const a = rms(source, Math.round(i * span * sourceRate), Math.min(source.length, Math.round((i + 1) * span * sourceRate))) * gain;
+    const b = rms(shipped, Math.round(i * span * shippedRate), Math.min(shipped.length, Math.round((i + 1) * span * shippedRate)));
+    if (a <= floor) continue; // the source is silent here: nothing to lose
+    const under = db(a) - db(b);
+    if (under > worst) worst = under;
+    if (under > READBACK.levelDb) lost.push(`${f(i * span)} to ${f((i + 1) * span)} s: ${f(db(b), 1)} dB on disk against ${f(db(a), 1)} dB in the source`);
+  }
+  const peakUnder = db(top) - db(topShipped);
+  const pass = lost.length === 0 && peakUnder <= READBACK.peakDb;
+  out.push(
+    line(
+      "the shipped file sounds where its source does",
+      pass,
+      `the loudest sample on disk is ${f(db(topShipped), 1)} dB against ${f(db(top), 1)} dB in the source (allowed ${READBACK.peakDb} dB under); read in ${n} parts, the part that lost most is ${f(worst, 1)} dB under its source (allowed ${READBACK.levelDb} dB)${lost.length ? `; SILENT OR TOO QUIET where the source is not: ${lost.join("; ")}` : ""}`,
+    ),
+  );
+  return out;
+};
+
+/**
+ * The hits of a stretch, told apart by the dips between them. The level of each slice is taken over
+ * `levelWindowSeconds` and smoothed over three slices; a hit is a top no more than `withinDb` under the stretch's
+ * own loudest peak; two hits are separate when the level between them falls `dipDb` or more under them.
+ */
+export const hitsByDip = (samples, rate, checks, dipDb, withinDb = 20) => {
+  const top = peak(samples);
+  if (top === 0) return 0;
+  const { levels } = sliceLevels(samples, rate, checks.levelWindowSeconds);
+  const L = Array.from(levels, (v) => db(v / top));
+  const S = L.map((_, i) => Math.max(L[i - 1] ?? -Infinity, L[i], L[i + 1] ?? -Infinity));
+  let count = 0;
+  let up = false;
+  let curTop = -Infinity;
+  let curLow = -Infinity; // before the stretch there is silence: a stretch that begins loud begins with a hit
+  for (const v of S) {
+    if (!up) {
+      curLow = Math.min(curLow, v);
+      if (v > -withinDb && v - curLow >= dipDb) {
+        up = true;
+        curTop = v;
+        count++;
+      }
+    } else {
+      curTop = Math.max(curTop, v);
+      if (curTop - v >= dipDb) {
+        up = false;
+        curLow = v;
+      }
+    }
+  }
+  return count;
 };

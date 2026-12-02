@@ -1,0 +1,131 @@
+{
+ "id": "A5.27",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.27",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A5.27.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Two for the new guy.",
+ "scene": {
+  "file": "audio/voice/source/A5.27.take1.wav",
+  "start": 0.11,
+  "end": 1.36
+ },
+ "seconds": 1.25,
+ "words": {
+  "start": 0.05,
+  "end": 1.25
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.042,
+   "end": 0.05
+  },
+  {
+   "c": "T",
+   "start": 0.05,
+   "end": 0.077
+  },
+  {
+   "c": "w",
+   "start": 0.077,
+   "end": 0.103
+  },
+  {
+   "c": "o",
+   "start": 0.103,
+   "end": 0.13
+  },
+  {
+   "c": " ",
+   "start": 0.13,
+   "end": 0.21
+  },
+  {
+   "c": "f",
+   "start": 0.21,
+   "end": 0.237
+  },
+  {
+   "c": "o",
+   "start": 0.237,
+   "end": 0.263
+  },
+  {
+   "c": "r",
+   "start": 0.263,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "t",
+   "start": 0.37,
+   "end": 0.383
+  },
+  {
+   "c": "h",
+   "start": 0.383,
+   "end": 0.397
+  },
+  {
+   "c": "e",
+   "start": 0.397,
+   "end": 0.41
+  },
+  {
+   "c": " ",
+   "start": 0.41,
+   "end": 0.45
+  },
+  {
+   "c": "n",
+   "start": 0.45,
+   "end": 0.503
+  },
+  {
+   "c": "e",
+   "start": 0.503,
+   "end": 0.557
+  },
+  {
+   "c": "w",
+   "start": 0.557,
+   "end": 0.61
+  },
+  {
+   "c": " ",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "c": "g",
+   "start": 0.69,
+   "end": 0.85
+  },
+  {
+   "c": "u",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "y",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "c": ".",
+   "start": 1.01,
+   "end": 1.25
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

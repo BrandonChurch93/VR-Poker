@@ -1,0 +1,209 @@
+{
+ "id": "D2.84",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[wistful, then matter-of-fact] Eventually. Everybody had gone home.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 41.435,
+  "end": 44.69
+ },
+ "seconds": 3.255,
+ "words": {
+  "start": 0.445,
+  "end": 2.408
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.403,
+   "end": 0.445
+  },
+  {
+   "c": "E",
+   "start": 0.445,
+   "end": 0.45
+  },
+  {
+   "c": "v",
+   "start": 0.45,
+   "end": 0.454
+  },
+  {
+   "c": "e",
+   "start": 0.454,
+   "end": 0.458
+  },
+  {
+   "c": "n",
+   "start": 0.458,
+   "end": 0.462
+  },
+  {
+   "c": "t",
+   "start": 0.462,
+   "end": 0.467
+  },
+  {
+   "c": "u",
+   "start": 0.467,
+   "end": 0.471
+  },
+  {
+   "c": "a",
+   "start": 0.471,
+   "end": 0.475
+  },
+  {
+   "c": "l",
+   "start": 0.475,
+   "end": 0.479
+  },
+  {
+   "c": "l",
+   "start": 0.479,
+   "end": 0.484
+  },
+  {
+   "c": "y",
+   "start": 0.484,
+   "end": 0.488
+  },
+  {
+   "c": ".",
+   "start": 0.488,
+   "end": 0.728
+  },
+  {
+   "c": " ",
+   "start": 0.728,
+   "end": 0.968
+  },
+  {
+   "c": "E",
+   "start": 0.968,
+   "end": 1.012
+  },
+  {
+   "c": "v",
+   "start": 1.012,
+   "end": 1.057
+  },
+  {
+   "c": "e",
+   "start": 1.057,
+   "end": 1.101
+  },
+  {
+   "c": "r",
+   "start": 1.101,
+   "end": 1.146
+  },
+  {
+   "c": "y",
+   "start": 1.146,
+   "end": 1.19
+  },
+  {
+   "c": "b",
+   "start": 1.19,
+   "end": 1.235
+  },
+  {
+   "c": "o",
+   "start": 1.235,
+   "end": 1.279
+  },
+  {
+   "c": "d",
+   "start": 1.279,
+   "end": 1.324
+  },
+  {
+   "c": "y",
+   "start": 1.324,
+   "end": 1.368
+  },
+  {
+   "c": " ",
+   "start": 1.368,
+   "end": 1.448
+  },
+  {
+   "c": "h",
+   "start": 1.448,
+   "end": 1.475
+  },
+  {
+   "c": "a",
+   "start": 1.475,
+   "end": 1.501
+  },
+  {
+   "c": "d",
+   "start": 1.501,
+   "end": 1.528
+  },
+  {
+   "c": " ",
+   "start": 1.528,
+   "end": 1.648
+  },
+  {
+   "c": "g",
+   "start": 1.648,
+   "end": 1.678
+  },
+  {
+   "c": "o",
+   "start": 1.678,
+   "end": 1.708
+  },
+  {
+   "c": "n",
+   "start": 1.708,
+   "end": 1.738
+  },
+  {
+   "c": "e",
+   "start": 1.738,
+   "end": 1.768
+  },
+  {
+   "c": " ",
+   "start": 1.768,
+   "end": 1.848
+  },
+  {
+   "c": "h",
+   "start": 1.848,
+   "end": 1.928
+  },
+  {
+   "c": "o",
+   "start": 1.928,
+   "end": 2.008
+  },
+  {
+   "c": "m",
+   "start": 2.008,
+   "end": 2.088
+  },
+  {
+   "c": "e",
+   "start": 2.088,
+   "end": 2.168
+  },
+  {
+   "c": ".",
+   "start": 2.168,
+   "end": 2.408
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -1,0 +1,114 @@
+{
+ "id": "D1.14",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "mustache",
+ "take": "mustache.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[still laughing] [laughing] Take eight more.",
+ "scene": {
+  "file": "audio/voice/source/mustache.take1.wav",
+  "start": 10.57,
+  "end": 13.84
+ },
+ "seconds": 3.27,
+ "words": {
+  "start": 1.83,
+  "end": 3.03
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.71,
+   "end": 0.95
+  },
+  {
+   "c": " ",
+   "start": 1.67,
+   "end": 1.83
+  },
+  {
+   "c": "T",
+   "start": 1.83,
+   "end": 1.87
+  },
+  {
+   "c": "a",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": "k",
+   "start": 1.91,
+   "end": 1.95
+  },
+  {
+   "c": "e",
+   "start": 1.95,
+   "end": 1.99
+  },
+  {
+   "c": " ",
+   "start": 1.99,
+   "end": 2.07
+  },
+  {
+   "c": "e",
+   "start": 2.07,
+   "end": 2.102
+  },
+  {
+   "c": "i",
+   "start": 2.102,
+   "end": 2.134
+  },
+  {
+   "c": "g",
+   "start": 2.134,
+   "end": 2.166
+  },
+  {
+   "c": "h",
+   "start": 2.166,
+   "end": 2.198
+  },
+  {
+   "c": "t",
+   "start": 2.198,
+   "end": 2.23
+  },
+  {
+   "c": " ",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "c": "m",
+   "start": 2.31,
+   "end": 2.41
+  },
+  {
+   "c": "o",
+   "start": 2.41,
+   "end": 2.51
+  },
+  {
+   "c": "r",
+   "start": 2.51,
+   "end": 2.61
+  },
+  {
+   "c": "e",
+   "start": 2.61,
+   "end": 2.71
+  },
+  {
+   "c": ".",
+   "start": 2.71,
+   "end": 3.03
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
