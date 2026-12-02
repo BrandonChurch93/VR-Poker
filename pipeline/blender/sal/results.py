@@ -108,6 +108,28 @@ if os.path.exists(op):
     w("The side gap at twentieth 19 is P1's shoe and its shadow on the floor. The roundness of the back in the light is")
     w('not in this measure: UNKNOWN by number.')
 w('')
+sp = os.path.join(OUT, 'shares.json')
+if os.path.exists(sp):
+    sh = json.load(open(sp))
+    w("### 3b. His proportions as shares, like for like (shares.py): the copy of P1's front figure against the standing front still")
+    w('')
+    w('Nothing of Sal is scaled to V1 (the ruling B79); his proportions are held against P1, his own sheet. The rules that')
+    w('read both pictures are at the top of `shares.py`. The neck row is the narrowest row between 0.10 and 0.30 of the height;')
+    w("the head's width is the widest row above it (mended Dec 2, 7:38 AM MT: the first rule read P1's collar line as the head's")
+    w("width; found by the head's builder; the ruling B104: the head stays built to F1 and nothing is widened to meet P1).")
+    w('')
+    w('| Share | P1 | Build | Build minus P1 | Label |')
+    w('| --- | --- | --- | --- | --- |')
+    for k, g in sh['gaps (built minus P1)'].items():
+        w(f"| {k} | {sh['P1'][k]:.4f} | {sh['built'][k]:.4f} | {g:+.4f} | MEASURED{': MORE THAN 0.05 OFF' if abs(g) > 0.05 else ''} |")
+    w('')
+    w("Which part sets the shares that are more than 0.05 off: every one of them has the head's width or the head's height in")
+    w("it, and the head's size is the head builder's (`sal.json`, built to F1): nothing in `body.json` is changed for them. The")
+    w("shares that are the body's alone, shoulder width and hand over the standing height, are within 0.05. `shoulderUnderNeck`")
+    w("tells that on the build the neck shows under the head, where on P1 the shoulders start at once: the collar and the")
+    w("shoulders' slope are `body.json` `collar` and `trunk.profile` (rows 1.13 and up); NOT MENDED here, and the head's height")
+    w('is in that number too.')
+    w('')
 w('## 4. The seated eyes in the view room.v1')
 w('')
 ep = os.path.join(OUT, 'eyes_v1.json')
@@ -187,17 +209,40 @@ if F and F.get('actions'):
     w('')
     w('| Id | What | Performances built | State here |')
     w('| --- | --- | --- | --- |')
-    nb = 0
+    nb = n_stand = 0
+    STAND_INS = ('sal.act.E5.04', 'sal.act.H2.02', 'sal.act.H2.03')      # the lead, B108: his reach
     for r in rows:
         n = built.get(r['id'], 0)
         asks = need if 'at least' in r['what'] else 1
         state = 'BUILT' if n >= asks else (f'PART BUILT: {n} of {asks}' if n else 'NOT BUILT')
-        nb += n >= asks
+        if r['id'] in STAND_INS:
+            state = 'STAND-IN, not the performance of the act' if n else 'NOT BUILT'
+            n_stand += 1 if n else 0
+        nb += n >= asks and r['id'] not in STAND_INS
         w(f"| `{r['id']}` | {r['what']} | {n} | {state} |")
     w('')
-    w(f"Count, MEASURED: {nb} of {len(rows)} rows built with the performances they ask; {len(rows) - nb} not.")
+    w(f"Count, MEASURED: {nb} of {len(rows)} rows built with the performances they ask; {len(rows) - nb} not, of which {n_stand} is built as a stand-in.")
     for n in A['notBuilt']:
         w(f"- `{n['id']}`: {n['why']}")
+    w('')
+    w('### His hands at the pile (the lead, B108)')
+    w('')
+    w("When Sal wins, `sal.action.pull-in-the-pot` plays, with his hands at the pile's near edge (0.1675 m from the pot's")
+    w("middle, on his side). The record gives the step at which the hands meet the edge (`handsMeetThePile`); from there the")
+    w("pile's own move is the engine's. The same for `sal.action.push-the-pot` and for the stand-in of `sal.act.E5.04`.")
+    w('')
+    w('| Animation in the file | Step | Seconds | Nodes | Pose |')
+    w('| --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        for c in p.get('handsMeetThePile', []):
+            w(f"| `{p['name']}` | {c['step']} | {c['seconds']} | {', '.join('`' + x + '`' for x in c['nodes'])} | `{c['pose']}` |")
+    w('')
+    w('### SEEN on the action sheets, with the frames (no judgement)')
+    w('')
+    w("- `sal.act.C6.20.1`, step 39 (`glass_grab`), and `sal.act.E8.06.1`, steps 5, 10 and 19 (`puff_reach`, `puff_hold`), and so")
+    w("  every step where his right hand is at the cigar (idle 1 and 2, the three sips): from the player's eye the right hand")
+    w('  stands before his mouth, his nose and the lower half of his glasses.')
+    w("- `sal.act.E5.04.1`, step 5 (`pot_reach`): both hands at the pile's near edge, not over the pile.")
     w('')
     w('### The cards that leave his hand (Decision B97)')
     w('')
@@ -234,6 +279,13 @@ if F and F.get('actions'):
     w("pot's middle, on the side away from the man the pot goes to. To the player both hands press from 0.1675 m to 0.16 m")
     w('(0.0075 m of way; at 0.15 m they are 0.006 m short). To a side man one hand stands at the point of that edge 50 degrees')
     w('round towards Sal (at 30 degrees it is 0.031 m short, straight to the side 0.114 m short) and sweeps 0.088 m across.')
+    w("The three limits of these reaches are this folder's own numbers, not the kit's or the config's (STATED: no key for a")
+    w("lean, a twist of the trunk or a shoulder's reach was found in `config/showcase.json` or `kit/`; `faces.live.shoulderMaxDegrees`")
+    w("20 is the face player's turn of the shoulders to a look, another thing): lean 22 degrees is the most at which no point")
+    w("lies 0.002 m in the table stand-in under the rail rule (MEASURED when it was set, commit 4672fbb); twist 12 and shoulder")
+    w('forward 32 degrees are the largest numbers used in a pose, with no check that limits them.')
+    w("How far short he is of the pile's far edge, of its middle from above and of the player's money, and what a move of the")
+    w('hips or more lean would give: `REACH.md`, written by `reach_measure.py` (the lead, B108). No target is moved.')
     w('When Sal himself wins, hands beyond the pile: NOT BUILT. One hand, lean 22, twist 12, shoulder forward 32 degrees: 0.112 m')
     w("short at the pile's side, 0.225 m short half way round, 0.281 m short straight beyond. Both hands: 0.157, 0.238 and 0.282 m.")
     w('The pot does not move for his reach; the lead rules.')

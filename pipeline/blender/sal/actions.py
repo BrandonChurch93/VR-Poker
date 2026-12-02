@@ -114,6 +114,8 @@ def pose_vec(name):
         if 'hold' in h:
             t = h['hold']
             t = S['places'][t].copy() if isinstance(t, str) else np.asarray(t, float)
+            if isinstance(h['hold'], str) and h['hold'] in ON_THE_HEAD:
+                t = _on_head(t, sp['lean'], sp['side'], sp['twist'])
             if isinstance(h['hold'], str) and side == 'R' and S['A']['poses'][name].get('R') == 'mirror':
                 t[0] = -t[0] if h['hold'] in ('@pot', '@betline') else t[0]
             t = t + np.asarray(h.get('off', [0, 0, 0]), float)
@@ -158,14 +160,13 @@ def _with_rot(M0, R):
     return M
 
 
-def solve(v):
-    """The numbers of one step -> the turn of every posed bone (in its own rest frame), and what was clamped."""
+def _spine(lean, side, twist):
+    """The turn and the place of the three joints of the spine for one lean, side lean and twist (radians)."""
     R = S['A']['rules']
     Q, M = {}, {}
     rest, loc = S['rest'], S['loc']
     for n in ('root', 'hips'):
         M[n] = rest[n].copy()
-    lean, side, twist = (math.radians(x) for x in v[0:3])
     prev = 'hips'
     # the rail holds his belly: when he leans forward the two lower joints of the spine turn no further than the rail
     # lets them (rules.railHoldsBellyDeg), and the chest takes the rest. Leaning back is shared out as before.
@@ -182,6 +183,24 @@ def solve(v):
         Q[n] = q
         M[n] = M[prev] @ loc[n] @ q.to_matrix().to_4x4()
         prev = n
+    return Q, M
+
+
+# the places that are on his head: a hand sent to one of them goes to where the head is in that pose, not to where it
+# is at no lean (the neck and the head carry no turn of their own, so they ride the chest)
+ON_THE_HEAD = ('@cigar', '@cigarEnd', '@mouth')
+
+
+def _on_head(place, lean, side, twist):
+    _, M = _spine(math.radians(lean), math.radians(side), math.radians(twist))
+    return np.array(M['chest'] @ S['rest']['chest'].inverted() @ Vector(place))
+
+
+def solve(v):
+    """The numbers of one step -> the turn of every posed bone (in its own rest frame), and what was clamped."""
+    R = S['A']['rules']
+    rest, loc = S['rest'], S['loc']
+    Q, M = _spine(*(math.radians(x) for x in v[0:3]))
     info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0]}
     for k, sd in enumerate(('_L', '_R')):
         sg = 1 if k == 0 else -1
@@ -728,6 +747,12 @@ def run(G):
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
+        # the step at which his hands meet the pile's edge (the lead, B108): from there the pile's own move is the engine's
+        meets = [(i, n) for i, n in zip(rec['held'], rec['heldNames']) if n in ('pot_reach', 'pot_reach_one') or (n.startswith('potpush_') and n.endswith('_set'))]
+        if meets:
+            both = lambda n: n in ('pot_reach', 'potpush_you_set')
+            hand = lambda n: ['sal_hold_L', 'sal_hold_R'] if both(n) else (['sal_hold_L'] if n == 'potpush_right_set' else ['sal_hold_R'])
+            rec['handsMeetThePile'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'nodes': hand(n), 'pose': n} for i, n in meets]
         # Decision B97: the step at which each dealt card leaves his hand, the seat it goes to and the node it leaves from
         # the seats carry the engine's names (src/scenes/table/layout.ts SEATS); the cards count from 0 in the order dealt
         seats = {'left': 'Vince', 'player': 'You', 'right': 'Donnie', 'self': 'Sal'}
@@ -751,20 +776,23 @@ def run(G):
     ash = S['places']['@ashtray']
     ash_gap = float(math.hypot(hold.x - ash[0], hold.y - ash[1]))
     # the cigar in his fingers: where the hold node of the right hand stands when the fingers close on it (pose puff_reach),
-    # against the cigar's middle and its mouth end (the cigar's own node), both read from the head file at build time,
-    # with the head upright as built: the lean of the pose moves the head and the cigar with it, so these two numbers
-    # are from the cigar's place at no lean (STATED limit of this measure)
+    # against the cigar's middle and its mouth end (the cigar's own node), both read from the head file at build time
+    # and carried by the head mount node to where the head is in this pose
     Q, info = solve(pose_vec('puff_reach'))
     apply(G, Q)
     hold = np.array([o for o in bpy.data.objects if o.name == 'sal_hold_R'][0].matrix_world.translation)
-    cig, mouth = S['places']['@cigar'], S['places']['@cigarEnd']
+    hm = [o for o in bpy.data.objects if o.name == G['B']['headMount']['node']][0].matrix_world
+    eye0 = Vector(G['EYE'])
+    cig = np.array(hm @ (Vector(S['places']['@cigar']) - eye0))            # where the head carries them in this pose,
+    mouth = np.array(hm @ (Vector(S['places']['@cigarEnd']) - eye0))       # read from the mount node, not worked out
     cigar_hold = {'from': S['cigarFrom'],
                   'holdNodeAt': [round(float(x), 4) for x in hold],
                   'cigarMiddleAt': [round(float(x), 4) for x in cig],
                   'cigarMouthEndAt': [round(float(x), 4) for x in mouth],
                   'holdFromCigarMiddleM': round(float(np.linalg.norm(hold - cig)), 4),
                   'holdFromMouthEndM': round(float(np.linalg.norm(hold - mouth)), 4),
-                  'holdMinusMouthEnd (x his left, y back, z up)': [round(float(x), 4) for x in hold - mouth]}
+                  'holdMinusMouthEnd (x his left, y back, z up)': [round(float(x), 4) for x in hold - mouth],
+                  'headMovedByTheLeanM (the cigar middle in this pose against its place at no lean)': round(float(np.linalg.norm(cig - S['places']['@cigar'])), 4)}
     _rest_pose(G)
     S['record'] = {
         'cigarAtTheHoldNode (pose puff_reach, the frame the fingers close)': cigar_hold,

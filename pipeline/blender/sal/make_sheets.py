@@ -10,6 +10,7 @@ import glob
 import json
 import os
 import sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = sys.argv[1]
@@ -130,7 +131,7 @@ if WHAT == 'body':
         lines.append(f"READ off the copy of V1: top of head {v['top']:.3f}, eyes {v['eyes']:.3f}, chin {v['chin']:.3f}")
         rows.append(row(items, 420))
     save(stack(rows, "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
-else:
+elif WHAT == 'actions':
     st = os.path.join(OUT, 'stills', 'actions')
     idx = json.load(open(os.path.join(st, 'index.json')))
     rows = []
@@ -145,3 +146,19 @@ else:
         save(stack(rows[n:n + per], f"Sal's actions: the poses of each (sheet {n // per + 1})",
                    ["Each picture is one held pose of the action, from the player's eye. Head and neck carry no key: where he looks is aimed live."]),
              f'sal-actions.{n // per + 1}')
+
+if WHAT == 'seat_p1':
+    # one still of Sal from the seat beside the COPY of P1's front figure, at the same picture height (for the men's card)
+    p1 = Image.open(os.path.join(OUT, 'ref', 'P1.png')).convert('RGB')
+    a = np.asarray(p1).astype(int)
+    ground = np.median(np.vstack([a[:8].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)]), axis=0)
+    cols = (np.abs(a - ground).sum(2) > 80).sum(0) > max(3, p1.height * 0.004)
+    x0 = int(np.argmax(cols))
+    x1 = x0 + int(np.argmin(cols[x0:])) if not cols[x0:].all() else p1.width
+    pad = round(p1.width * 0.01)
+    front = p1.crop((max(0, x0 - pad), 0, min(p1.width, x1 + pad), p1.height))
+    seat = Image.open(os.path.join(OUT, 'stills', f'seated.{LEVEL}.seat.png'))
+    save(stack([row([('COPY of P1, the front figure (approved picture)', front), ("BUILT seated, from the player's eye", seat)], 1100)],
+               "Sal from the seat beside P1's copy, at the same picture height",
+               ['The head is built to F1 (the ruling B104). Plain colours, no look materials. No judgement is made here.']),
+         'sal-seat-beside-P1')

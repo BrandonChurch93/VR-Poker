@@ -10,8 +10,9 @@ Owner of this folder: the body builder. One file here is NOT the body's: `sal.js
 
 ```
 bash pipeline/blender/install.sh            # Blender with no window, once
-bash pipeline/blender/sal/make_body.sh      # everything: both levels, stills, action strips, sheets
-bash pipeline/blender/sal/make_body.sh quick   # the two files and the checks only, no pictures
+bash pipeline/blender/look/fetch_templates.sh   # the head's starting file, once on a fresh clone (step 0 runs it when missing)
+bash pipeline/blender/sal/make_body.sh      # everything: both levels, stills, action strips, sheets (about 5 min 40 s)
+bash pipeline/blender/sal/make_body.sh quick   # the two files and the checks only, no pictures (about 1 min 10 s)
 npm run sal:body                            # the same as the second line
 ```
 
@@ -22,6 +23,7 @@ It writes `out/work/sal/` (git-ignored):
 | `sal-body.film.glb`, `sal-body.rough.glb` | the body at the two levels, with the skeleton and every action |
 | `record.seated.film.json`, `record.seated.rough.json`, `record.standing.film.json` | every MEASURED number of a build |
 | `outline.json`, `eyes_v1.json`, `frame_v1.json` | the outline against P1, the head's place in the view room.v1, sizes in the frame beside V1 |
+| `shares.json`, `shares.txt` | his proportions as shares, the copy of P1 against the standing front still |
 | `stills/`, `sheets/` | pictures for the reviewers |
 | `same.json` | the sha256 of the film file built twice from the same input |
 
@@ -34,6 +36,7 @@ It writes `out/work/sal/` (git-ignored):
 | `actions.json` | every pose and every performance, as text |
 | `actions.py` | poses the puppet from `actions.json`, runs the checks, writes the actions into the glb as step keys |
 | `outline.py` | the silhouette of the build against a copy of P1, at each twentieth of the height |
+| `shares.py` | his proportions as shares, like for like: head, shoulders and hand on the copy of P1 and on the build |
 | `eyes_v1.py` | where his head lands in the view room.v1 for two seat numbers, beside V1 |
 | `frame_v1.py` | how big he and the table stand in V1 and in the build from V1's camera (shares of the frame) |
 | `make_sheets.py` | the sheets (copies of P1 and V1 beside the build; the strips of each action) |
@@ -65,11 +68,20 @@ The pinstripe is not modelled: it belongs to the material `sal_cloth_pinstripe`.
 
 | Node | Hangs from | For |
 | --- | --- | --- |
-| `sal_head_mount` | bone `head` | the head's file hangs here: midway between the eyes, with the head's own axes |
+| `sal_head_mount` | bone `head` | the head's file hangs here: at the head file's own origin (midway between the eyes), with the head file's axes: +x his left, +y up, +z the way he faces. Read back from the glb at every build (`RESULTS.md` section 5) |
 | `sal_hold_L`, `sal_hold_R` | bones `hand_L`, `hand_R` | where a held thing sits: 0.07 m along the fingers, 0.03 m out of the palm from the wrist |
 
 The cards, the chips, the glass and the deck are the table's things: the browser hangs them from a hold node while
-he holds them. The cigar is the head's child; for "takes the cigar out" the browser hangs it from `sal_hold_R`.
+he holds them. The cigar is the head's child; for "takes the cigar out" the browser hangs it from `sal_hold_R`, and
+the cigar keeps the place and the turn it has at that frame (the hold node is the middle of the grip, not the cigar's
+mouth end; the distance is in `RESULTS.md` section 5).
+
+A place on his head (`@cigar`, `@cigarEnd`, `@mouth` in `actions.json`) rides the head: a hand sent there goes to where
+the head is in that pose's lean. The cigar's place is read from the head's file at build time, never from a number.
+
+The dealt cards (Decision B97): the record `record.seated.film.json` gives, for each deal performance, the list
+`actions.performances[].cardLeaves`: card (from 0), step on the grid, seconds, node `sal_hold_R`, the seat by the
+engine's name, and `dealsToSeats`. No place is written there; the place is the node's at that step.
 
 ## Bones (51)
 
@@ -90,6 +102,11 @@ Names in the file: `<id>.<n>`, for example `sal.action.push-a-bet.1`. Every chan
 on a grid of 1 / `clock.puppetStepHz` seconds. A beat is: a quick change, one step a little past the pose, the pose,
 held. `RESULTS.md` has the full list with what is built and what is not.
 
+Rules of the solver (`actions.json` `rules`): the rail holds his belly (the two lower joints of the spine turn at most
+`railHoldsBellyDeg`); a reach uses the shoulder (`fwd`), a turn of the trunk (`twist`) and the lean, and no place of the
+table moves for his arm; the sleeves stay out of the trunk (`sleeveOutOfTrunk`: the elbow swings round the line from
+shoulder to wrist; if that is not enough the wrist moves and the record says by how much).
+
 ## Numbers that are copied, not read from the config
 
 | Number | Where it comes from | Why copied |
@@ -103,3 +120,12 @@ Read at build time from `config/showcase.json`: `seat.heightsRelativeToVince.Sal
 `seat.tableDiameterM`, `seat.eyeHeightM`, `formats.seatFovDegrees`, `formats.seatStill`, `clock.puppetStepHz`,
 `acting.frequentActions`, `acting.actionVariantsMin`, `budgets.rough`. The neck's numbers are measured on the head's
 file at build time (or read from `sal.json` when that file is missing); they are never copied into `body.json`.
+
+## His reach (the lead, B108)
+
+`python3 pipeline/blender/sal/reach_measure.py` writes `REACH.md`: how far both hands stop short of the pile's far edge, of
+its middle from above and of the player's money; how far the hips would have to move; what the lean alone gives. It runs
+the pose check on copies in `out/work/sal_reach/`, builds nothing and moves no target. Under 50 s.
+
+`python3 pipeline/blender/sal/make_sheets.py out/work/sal seat_p1` draws Sal from the seat beside the copy of P1's front
+figure at the same picture height (`sheets/sal-seat-beside-P1`). `make_body.sh` runs it.

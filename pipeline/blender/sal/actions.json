@@ -73,10 +73,10 @@
     "ask_beckon_a": { "base": "cards_low", "R": { "hold": [-0.16, -0.45, 0.92], "dir": [0.1, -1, 0.1], "palm": [0.1, 0, 1], "elbow": [-1, 0.3, -0.6], "grip": "open" } },
     "ask_beckon_b": { "base": "ask_beckon_a", "R": { "dir": [0.1, -0.8, 0.5], "grip": "claw" } },
 
-    "pot_reach": { "base": "table", "lean": 22, "fwd": [32, 32], "L": {"hold": "@pot", "off": [0.13, 0.2, 0.04], "dir": [-0.25, -1, -0.15], "palm": [-0.2, 0.1, -1], "elbow": [1, 0, -0.2], "grip": "claw"}, "R": "mirror" },
+    "pot_reach": { "base": "table", "lean": 22, "fwd": [32, 32], "L": {"hold": "@pot", "off": [0.13, 0.1675, 0.04], "dir": [-0.25, -1, -0.15], "palm": [-0.2, 0.1, -1], "elbow": [1, 0, -0.2], "grip": "claw"}, "R": "mirror" },
     "pot_pull": { "base": "pot_reach", "lean": 14, "fwd": [4, 4], "L": { "hold": [0.12, -0.42, 0.8], "off": [0, 0, 0], "dir": [-0.5, -1, -0.15] }, "R": "mirror" },
     "pot_pat": { "base": "pot_pull", "lean": 12, "L": { "hold": [0.1, -0.4, 0.84], "grip": "flat" }, "R": "mirror" },
-    "pot_reach_one": { "base": "home", "lean": 22, "twist": 10, "fwd": [0, 26], "R": {"hold": "@pot", "off": [-0.05, 0.2, 0.04], "dir": [0.2, -1, -0.15], "palm": [0.2, 0.1, -1], "elbow": [-1, 0, -0.2], "grip": "claw"} },
+    "pot_reach_one": { "base": "home", "lean": 22, "twist": 10, "fwd": [0, 26], "R": {"hold": "@pot", "off": [-0.05, 0.1675, 0.04], "dir": [0.2, -1, -0.15], "palm": [0.2, 0.1, -1], "elbow": [-1, 0, -0.2], "grip": "claw"} },
     "pot_pull_one": { "base": "pot_reach_one", "lean": 15, "twist": 0, "fwd": [0, 4], "R": { "hold": [-0.1, -0.43, 0.8], "off": [0, 0, 0], "dir": [0.5, -1, -0.15] } },
 
     "glass_grab": { "base": "table", "lean": 20, "fwd": [10, 0], "L": { "hold": "@glass", "off": [0.0, 0.0, 0.05], "dir": [-0.5, -0.85, 0.1], "palm": [-0.85, 0.5, 0], "elbow": [1, 0.2, -0.5], "grip": "cup" }, "R": { "hold": "@cigar", "off": [-0.02, -0.03, -0.02], "dir": [0.55, 0.1, 0.8], "palm": [0.35, 0.9, -0.2], "elbow": [-1, -0.1, -0.5], "grip": "pinch" } },
@@ -269,6 +269,7 @@
     { "id": "sal.act.H1.16", "what": "he pulls his head back, the cigar in his teeth: a quick lean back, held; the head and the cigar are the face player's", "beats": [["lean_back", 1, 9], ["home", 2, 8]] }
   ],
   "notBuilt": [
+    { "id": "sal.act.E5.04", "why": "STAND-IN, not the act's performance (the lead, B108): the words are 'he covers the pot with both arms'; built is both hands at the pile's near edge, because his hands do not reach over the pile. One cause with the ashtray, Sal's winning draw, H2.02 and H2.03: his reach" },
     { "id": "sal.act (14 rows)", "why": "A11.07, C2.09, C6.02, C8.02, C11.01, C11.04, C11.05, D1.58, G3.14, G4.08, G4.22 and H1.10 name no move of the body (a look, a blink, the head, the mouth, a state of the room or of his skin): nothing is built for them here. H2.02 and H2.03 (he takes the money himself): not built; the place of the player's money is not in his reach as measured for the pot" },
     { "id": "sal.answer (33 rows)", "why": "not built in this session" },
     { "id": "sal.action.push-the-pot", "why": "to the player, to the left man and to the right man are built; the draw-in when Sal wins, hands beyond the pile, is not: his hand is 0.112 m short at the pile's side and 0.281 m short straight beyond it (MEASURED, lean 22, twist 12, shoulder forward 32), and the pot does not move for his reach" },
