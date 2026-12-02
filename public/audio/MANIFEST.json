@@ -411,6 +411,87 @@
      "peakDb": -29.5
     }
    }
+  },
+  {
+   "id": "bed.street",
+   "row": "bed.street",
+   "kind": "loop",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/bed.street.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0,
+    "end": 30
+   },
+   "seconds": 30,
+   "loop": {
+    "seconds": 30,
+    "source": {
+     "pass": true,
+     "lines": [
+      "PASS: the loop's join: the step from the last sample to the first is 0.00035; the largest step between neighbours within 0.05 s of the join is 0.00244 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -39.3 dB and the last -39.9 dB (0.58 dB apart; allowed 1 dB)"
+     ]
+    },
+    "sets": {
+     "opus": {
+      "wrapped": false,
+      "start": 0,
+      "end": 30,
+      "proven": true,
+      "tried": [
+       {
+        "how": "as it is",
+        "pass": true,
+        "decodedSamples": 1440000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00036; the largest step between neighbours within 0.05 s of the join is 0.00426 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -39.3 dB and the last -39.9 dB (0.62 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     },
+     "mp3": {
+      "wrapped": true,
+      "start": 0.5,
+      "end": 30.5,
+      "proven": true,
+      "tried": [
+       {
+        "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+        "pass": true,
+        "decodedSamples": 1488000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00020; the largest step between neighbours within 0.05 s of the join is 0.00231 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -39.5 dB and the last -40.1 dB (0.58 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/bed.street.ogg",
+     "bytes": 344113,
+     "sha256": "976a1aa43fa68292",
+     "seconds": 30,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -23.8
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/bed.street.mp3",
+     "bytes": 745364,
+     "sha256": "2019c575c7b07815",
+     "seconds": 31,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -24.3
+    }
+   }
   }
  ],
  "voice": [
