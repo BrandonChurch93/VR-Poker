@@ -43,26 +43,18 @@
 - The row now has 3 of 4: 1 short. No call was made and no credits were spent by this count
 - money.drop.take1.wav: the ledger's row now says the checks are not passed
 
-<!-- shipped: written by `npm run sound -- ship`; made again each time -->
-## What ships
+## Whole events counted with no call (Dec 2, 2026, 6:23:31 AM MT)
 
-- When: Dec 2, 2026, 6:21:49 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
-- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- The row's pieces are counted as whole events (Decision B82; `pipeline/sound/whole-events.json`): `money.drop.take1.wav` holds 3 of the 4 the row keeps; the row has no remake on disk
-- `money.drop.take1.wav`, stretch 1: 0.24 to 0.81 s, peak -5.5 dB (4.1 dB under the take's peak): ships
-- `money.drop.take1.wav`, stretch 2: 1.13 to 2.23 s, peak -8.4 dB (7 dB under the take's peak): ships
-- `money.drop.take1.wav`, stretch 3: 2.90 to 3.27 s, peak -25.9 dB (24.5 dB under the take's peak): NOT SHIPPED, not a whole event: MEASURED (the manager, M32; the sound owner, audio/records/money.drop.second-cut.md): peak 24.5 dB under the take's peak where the take's three events peak 0, 4.1 and 7.0 dB under it; its body lies 35 to 49 dB under the peak, the level of the take between its events, with two spikes one slice long; no rise and fall as the events have. Ruled not a piece by the lead (B82)
-- `money.drop.take1.wav`, stretch 4: 3.78 to 4.56 s, peak -1.4 dB (0 dB under the take's peak): ships
-- fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word
-- LISTEN TO FIRST at Review stop 2: `money.drop.1` fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word
-- `money.drop.1`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece1.wav` (117164 bytes, sha256 14125fb244d56d3e); both sets are encoded from it with no filter added
-- `money.drop.1`: take 1, piece 1, its sounding part 0.240 to 0.810 s; cut 0.230 to 0.840 s (0.610 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.1.ogg` (9947 bytes, decodes to 0.61 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.1.mp3` (16148 bytes, decodes to 0.61 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `money.drop.2`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece2.wav` (218924 bytes, sha256 357f26727ce9bc24); both sets are encoded from it with no filter added
-- `money.drop.2`: take 1, piece 2, its sounding part 1.130 to 2.230 s; cut 1.120 to 2.260 s (1.140 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.2.ogg` (17316 bytes, decodes to 1.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.2.mp3` (28820 bytes, decodes to 1.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `money.drop.3`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece3.wav` (157484 bytes, sha256 6b96ef02b4ec3314); both sets are encoded from it with no filter added
-- `money.drop.3`: take 1, piece 4, its sounding part 3.780 to 4.560 s; cut 3.770 to 4.590 s (0.820 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.3.ogg` (12936 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.3.mp3` (21332 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- Listening: UNKNOWN (nobody in the build can hear)
-<!-- end of shipped -->
+- Why: Decision B82. By M32 a piece that is not a whole event is not a piece. The stretch 2.90 to 3.27 s of take 1 leaves the shipped set at no cost; the first cut's four files stay on file under audio/sfx/cuts/first-cut/. Take 1's whole events stay; the row is filled from its one remake.
+- `money.drop.take1.wav`: 3 whole events of the 4 the row keeps: three whole events in take 1, keep asks 4
+- `money.drop.take1.remake.wav` (the one remake): 3 stretches at silences of 0.3 s or longer; 1 taken to fill the row
+  - `money.drop.take1.wav`, stretch 3: not shipped: not a whole event: MEASURED (the manager, M32; the sound owner, audio/records/money.drop.second-cut.md): peak 24.5 dB under the take's peak where the take's three events peak 0, 4.1 and 7.0 dB under it; its body lies 35 to 49 dB under the peak, the level of the take between its events, with two spikes one slice long; no rise and fall as the events have. Ruled not a piece by the lead (B82)
+  - `money.drop.take1.remake.wav`, stretch 2: not shipped: a whole event by the measures, not needed: the row lacked 1 and the loudest one is kept (Decision B19)
+  - `money.drop.take1.remake.wav`, stretch 3: not shipped: a whole event by the measures, not needed: the row lacked 1 and the loudest one is kept (Decision B19)
+- The row now has 4 of 4. No call was made and no credits were spent by this count
+- money.drop.take1.remake.wav: the ledger's row now says the checks are passed
+
+
 
 ## Take 1, the remake (Dec 2, 2026, 6:22:57 AM MT)
 
@@ -82,3 +74,28 @@
 - Pieces (cut at silences of 0.3 s or longer): 1: 0.09 to 1.28 s; 2: 1.61 to 2.56 s; 3: 3.39 to 4.48 s
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 6:30:17 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- The row's pieces are counted as whole events (Decision B82; `pipeline/sound/whole-events.json`): `money.drop.take1.wav` holds 3 of the 4 the row keeps; 1 is taken from its one remake `money.drop.take1.remake.wav`, the loudest whole stretch first (Decision B19); a stretch of the remake counts only where its peak lies no more than 15 dB under that take's loudest stretch (the sound owner's number, logged)
+- `money.drop.take1.wav`, stretch 1: 0.24 to 0.81 s, peak -5.5 dB (4.1 dB under the take's peak): ships
+- `money.drop.take1.wav`, stretch 2: 1.13 to 2.23 s, peak -8.4 dB (7 dB under the take's peak): ships
+- `money.drop.take1.wav`, stretch 3: 2.90 to 3.27 s, peak -25.9 dB (24.5 dB under the take's peak): NOT SHIPPED, not a whole event: MEASURED (the manager, M32; the sound owner, audio/records/money.drop.second-cut.md): peak 24.5 dB under the take's peak where the take's three events peak 0, 4.1 and 7.0 dB under it; its body lies 35 to 49 dB under the peak, the level of the take between its events, with two spikes one slice long; no rise and fall as the events have. Ruled not a piece by the lead (B82)
+- `money.drop.take1.wav`, stretch 4: 3.78 to 4.56 s, peak -1.4 dB (0 dB under the take's peak): ships
+- `money.drop.take1.remake.wav`, stretch 1: 0.09 to 1.28 s, peak -4.4 dB (0 dB under the take's peak): ships
+- `money.drop.take1.remake.wav`, stretch 2: 1.61 to 2.56 s, peak -5.9 dB (1.5 dB under the take's peak): NOT SHIPPED, a whole event by the measures, not needed: the row lacked 1 and the loudest one is kept (Decision B19)
+- `money.drop.take1.remake.wav`, stretch 3: 3.39 to 4.48 s, peak -9.9 dB (5.5 dB under the take's peak): NOT SHIPPED, a whole event by the measures, not needed: the row lacked 1 and the loudest one is kept (Decision B19)
+- `money.drop.1`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece1.wav` (117164 bytes, sha256 14125fb244d56d3e); both sets are encoded from it with no filter added
+- `money.drop.1`: take 1, piece 1, its sounding part 0.240 to 0.810 s; cut 0.230 to 0.840 s (0.610 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.1.ogg` (9947 bytes, decodes to 0.61 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.1.mp3` (16148 bytes, decodes to 0.61 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `money.drop.2`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece2.wav` (218924 bytes, sha256 357f26727ce9bc24); both sets are encoded from it with no filter added
+- `money.drop.2`: take 1, piece 2, its sounding part 1.130 to 2.230 s; cut 1.120 to 2.260 s (1.140 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.2.ogg` (17316 bytes, decodes to 1.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.2.mp3` (28820 bytes, decodes to 1.14 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `money.drop.3`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece3.wav` (157484 bytes, sha256 6b96ef02b4ec3314); both sets are encoded from it with no filter added
+- `money.drop.3`: take 1, piece 4, its sounding part 3.780 to 4.560 s; cut 3.770 to 4.590 s (0.820 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -1 dB); `public/audio/opus/sfx/money.drop.3.ogg` (12936 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.3.mp3` (21332 bytes, decodes to 0.82 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- LISTEN TO FIRST at Review stop 2: `money.drop.4` a piece from the row's remake, beside the first take's (Decision B82): `money.drop.take1.remake.wav`, stretch 1, 0.09 to 1.28 s, peak -4.4 dB; the first take's whole events peak -5.5, -8.4, -1.4 dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event. STATED by a tool on a nameless copy, three asks (a model's text, not a hearing; evidence only: kit/addenda/009, section 6): "A zipper being zipped."; "Typing on a computer keyboard."; "A zipper zipping." MEASURED: after its loudest hit this stretch holds 14 later bumps over 1.07 s where each whole event of the first take holds one. The remake's two other whole stretches are on file, not shipped: audio/records/money.drop.remake.md
+- `money.drop.4`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/money.drop.piece4.wav` (236204 bytes, sha256 2ba2d10ad1010ebf); both sets are encoded from it with no filter added
+- `money.drop.4`: the remake of take 1, piece 1, its sounding part 0.090 to 1.280 s; cut 0.080 to 1.310 s (1.230 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -3.1 dB); `public/audio/opus/sfx/money.drop.4.ogg` (21047 bytes, decodes to 1.23 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/money.drop.4.mp3` (31124 bytes, decodes to 1.23 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->

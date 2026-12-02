@@ -15,7 +15,8 @@ const arg = (name, or) => { const i = process.argv.indexOf(`--${name}`); return 
 const id = arg("id");
 if (!id) { console.error("usage: node pipeline/sound/second-cut.mjs --id <row> [--take 1]"); process.exit(2); }
 const take = Number(arg("take", 1));
-const file = `audio/sfx/source/${id}.take${take}.wav`;
+const remake = process.argv.includes("--remake");
+const file = `audio/sfx/source/${id}.take${take}${remake ? ".remake" : ""}.wav`;
 const checks = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs.checks;
 const d = decode(path.join(root, file));
 const r2 = (x) => Math.round(x * 100) / 100, r1 = (x) => Math.round(x * 10) / 10;
@@ -39,7 +40,7 @@ const record = {
   stretchesBySilence: at,
   firstCut: events,
 };
-const out = `audio/records/${id}.second-cut.json`;
+const out = `audio/records/${id}${remake ? ".remake" : ""}.second-cut.json`;
 fs.writeFileSync(path.join(root, out), JSON.stringify(record, null, 1) + "\n");
 for (const gap of silences) console.log(`silence ${gap} s: ` + at[String(gap)].map((s) => `${s.start}-${s.end}${s.blip ? " (blip)" : ""} peak ${s.peakUnderTakeDb}`).join("; "));
 for (const e of events) console.log(`piece ${e.piece}: loudest at ${e.main?.at} s (${e.main?.underTakeDb} dB); later bumps: ` + (e.later.map((x) => `${x.at} s, ${x.afterMain} s after, ${x.underMainDb} dB under`).join("; ") || "none"));

@@ -596,6 +596,16 @@
      "id": "money.drop.3",
      "take": 1,
      "source": "audio/sfx/cuts/money.drop.piece3.wav"
+    },
+    {
+     "file": "sfx/money.drop.4",
+     "seconds": 1.23,
+     "loop": null,
+     "peakDb": -3.8,
+     "index": 3,
+     "id": "money.drop.4",
+     "take": 1,
+     "source": "audio/sfx/cuts/money.drop.piece4.wav"
     }
    ]
   },
@@ -7173,11 +7183,10 @@
   },
   {
    "row": "money.drop",
-   "id": "money.drop.1",
+   "id": "money.drop.4",
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word",
-    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    "a piece from the row's remake, beside the first take's (Decision B82): `money.drop.take1.remake.wav`, stretch 1, 0.09 to 1.28 s, peak -4.4 dB; the first take's whole events peak -5.5, -8.4, -1.4 dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event. STATED by a tool on a nameless copy, three asks (a model's text, not a hearing; evidence only: kit/addenda/009, section 6): \"A zipper being zipped.\"; \"Typing on a computer keyboard.\"; \"A zipper zipping.\" MEASURED: after its loudest hit this stretch holds 14 later bumps over 1.07 s where each whole event of the first take holds one. The remake's two other whole stretches are on file, not shipped: audio/records/money.drop.remake.md"
    ]
   },
   {
@@ -7566,13 +7575,15 @@
   },
   {
    "row": "money.drop",
-   "id": "money.drop.2",
+   "id": "money.drop.1",
    "ids": [
+    "money.drop.1",
     "money.drop.2",
     "money.drop.3"
    ],
    "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
    "why": [
+    "money.drop.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
     "money.drop.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
     "money.drop.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
    ]
@@ -11449,7 +11460,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece1.wav",
-    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
+    "machineChecks": "passed",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 1,
@@ -11499,7 +11510,6 @@
      }
     },
     "listenFirst": [
-     "fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word",
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
     ]
    },
@@ -11510,7 +11520,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece2.wav",
-    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
+    "machineChecks": "passed",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 2,
@@ -11570,7 +11580,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece3.wav",
-    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
+    "machineChecks": "passed",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 4,
@@ -11621,6 +11631,66 @@
     },
     "listenFirst": [
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    ]
+   },
+   {
+    "id": "money.drop.4",
+    "row": "money.drop",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "source": "audio/sfx/cuts/money.drop.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "money.drop.take1.remake.wav",
+    "piece": 1,
+    "cut": {
+     "start": 0.08,
+     "end": 1.31
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.2
+    },
+    "seconds": 1.23,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.drop.4.ogg",
+      "bytes": 21047,
+      "sha256": "f9bea71d3f8a4c2a",
+      "seconds": 1.23,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.230 s on disk against 1.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.drop.4.mp3",
+      "bytes": 31124,
+      "sha256": "8f020fed8bf78fce",
+      "seconds": 1.23,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.230 s on disk against 1.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    },
+    "listenFirst": [
+     "a piece from the row's remake, beside the first take's (Decision B82): `money.drop.take1.remake.wav`, stretch 1, 0.09 to 1.28 s, peak -4.4 dB; the first take's whole events peak -5.5, -8.4, -1.4 dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event. STATED by a tool on a nameless copy, three asks (a model's text, not a hearing; evidence only: kit/addenda/009, section 6): \"A zipper being zipped.\"; \"Typing on a computer keyboard.\"; \"A zipper zipping.\" MEASURED: after its loudest hit this stretch holds 14 later bumps over 1.07 s where each whole event of the first take holds one. The remake's two other whole stretches are on file, not shipped: audio/records/money.drop.remake.md"
     ]
    },
    {

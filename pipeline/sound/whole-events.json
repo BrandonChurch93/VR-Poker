@@ -13,7 +13,8 @@
     }
    ],
    "noCut": "no cut of the take passes (the second cut at no cost found no fourth whole event at any silence from 0.3 s to 0.05 s: audio/records/money.drop.second-cut.md)",
-   "words": "By M32 a piece that is not a whole event is not a piece. The stretch 2.90 to 3.27 s of take 1 leaves the shipped set at no cost; the first cut's four files stay on file under audio/sfx/cuts/first-cut/. Take 1's whole events stay; the row is filled from its one remake."
+   "words": "By M32 a piece that is not a whole event is not a piece. The stretch 2.90 to 3.27 s of take 1 leaves the shipped set at no cost; the first cut's four files stay on file under audio/sfx/cuts/first-cut/. Take 1's whole events stay; the row is filled from its one remake.",
+   "remakeEvidence": "STATED by a tool on a nameless copy, three asks (a model's text, not a hearing; evidence only: kit/addenda/009, section 6): \"A zipper being zipped.\"; \"Typing on a computer keyboard.\"; \"A zipper zipping.\" MEASURED: after its loudest hit this stretch holds 14 later bumps over 1.07 s where each whole event of the first take holds one. The remake's two other whole stretches are on file, not shipped: audio/records/money.drop.remake.md"
   }
  }
 }

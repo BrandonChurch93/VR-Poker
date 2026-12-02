@@ -67,7 +67,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 6:11:05 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 6:29:56 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `cards.riffle.1`: take 1, the whole take (4.000 s; its sound runs 0.09 to 3.66 s); not turned down or up (true peak -12.6 dB); `public/audio/opus/sfx/cards.riffle.1.ogg` (73935 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.riffle.1.mp3` (97364 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `cards.riffle.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/cards.riffle.piece1.wav` (768044 bytes, sha256 63c14a5964889ae2); both sets are encoded from it with no filter added

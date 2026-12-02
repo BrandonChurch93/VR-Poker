@@ -66,7 +66,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 6:10:57 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 6:29:48 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `street.car_pass.1`: take 1, the whole take (8.000 s; its sound runs 0.05 to 8 s); not turned down or up (true peak -23.4 dB); `public/audio/opus/sfx/street.car_pass.1.ogg` (117073 bytes, decodes to 8 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/street.car_pass.1.mp3` (193556 bytes, decodes to 8 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `street.car_pass.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/street.car_pass.piece1.wav` (1536044 bytes, sha256 617a2764ac8ee3c9); both sets are encoded from it with no filter added

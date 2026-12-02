@@ -48,6 +48,7 @@ import { readWholeEvents, planWholeEvents, countedNote, shortWords } from "./lib
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
+import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { shipSound, shipVoice, shipDecodeTest, listLevels, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
@@ -628,6 +629,9 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.
       text_sent: c.text,
       scene: { file: rel(kept), start: Math.round(c.cut.start * 1000) / 1000, end: Math.round(c.cut.end * 1000) / 1000 },
       seconds: Math.round(len * 1000) / 1000,
+      // Decision B68: the row after a wordless row says so, with the wordless row's name. `ship` reads it beside
+      // the aligner's score for this row's first word (lib/joins.mjs).
+      ...(joinBeforeOf(cuts, cuts.indexOf(c)) ? { joinBefore: joinBeforeOf(cuts, cuts.indexOf(c)) } : {}),
       words: c.words ? { start: rel0(c.words.start), end: rel0(c.words.end) } : null,
       characters: c.sent.filter((x) => x.kind === "w" || x.kind === " ").map((x) => ({ c: x.c, start: rel0(x.s), end: rel0(x.e) })),
       matched: c.matched,
@@ -1432,10 +1436,12 @@ const cmdShip = () => {
   // audio/records/words-heard.json stands now; and the joins of a scene placed without proof by words (section 3).
   {
     const rowsHeard = readHeard().rows ?? {};
+    // Decision B68: a join after a wordless row that only the level placed names both of its rows.
+    const joins = joinFlagsByRow(m.voice);
     m.voice = m.voice.map((e) => {
       const r = rowsHeard[e.id];
       const { listenFirst: _old, ...rest } = e;
-      const timed = [...peakFlags(e, config.mix, ctx.sets[0].name), ...timingFlags(e)];
+      const timed = [...peakFlags(e, config.mix, ctx.sets[0].name), ...timingFlags(e), ...(joins.get(e.id) ?? [])];
       if (!r || !(r.fault || r.remake || r.listenFirst)) return timed.length ? { ...rest, listenFirst: timed } : rest;
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
       return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };

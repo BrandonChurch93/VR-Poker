@@ -4,7 +4,9 @@ The manager's call M32 and its word of 5:50 AM MT asked for a second cut of the 
 
 ## Outcome
 
-The second cut DOES NOT PASS. Piece 3 ships as the first cut has it, named among the things to listen to first. The first cut stays on file (`audio/sfx/cuts/money.drop.piece1.wav` to `piece4.wav`).
+The second cut DOES NOT PASS.
+
+Changed at 6:12 AM MT by the lead's Decision B82: the stretch 2.90 to 3.27 s, which the first cut shipped as piece 3, is not a whole event and left the shipped set at no cost. The first cut's four files stay on file under `audio/sfx/cuts/first-cut/` (`money.drop.piece1.wav` to `piece4.wav`). Take 1 holds three whole events where the row keeps 4; the fourth comes from the row's one remake (`audio/records/money.drop.remake.md`). Where this record says "piece 3" it means that stretch, as the first cut named it.
 
 ## What was measured
 

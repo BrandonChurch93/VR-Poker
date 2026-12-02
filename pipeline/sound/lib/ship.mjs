@@ -10,6 +10,8 @@ import { decode, loudness, sha, wavHeader } from "./files.mjs";
 import { levelLufs } from "../../../tools/lib/mixer.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
+import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
+import { TIMING } from "./retime.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 
@@ -380,7 +382,7 @@ const shipWholeEvents = (row, we, ctx) => {
     const base = { row: row.id, kind: row.kind, group: row.group, take: we.take, source: path.relative(ctx.root, take.src), machineChecks: state === null ? "not read" : state === "bought" ? "passed" : `the row's whole events are counted over the take and its remake (${we.decision}); the ledger says: ${state}`, gainDb: take.g.gainDb };
     const flags = [
       ...(short && pieceNumber === 1 ? [short] : []),
-      ...(k.from === "second" ? [`${EVENT_FROM_REMAKE} (${we.decision}): \`${second.file}\`, stretch ${p.n}, ${p.start.toFixed(2)} to ${p.end.toFixed(2)} s, peak ${r1(p.peakDb)} dB; the first take's whole events peak ${plan.kept.filter((x) => x.from === "first").map((x) => r1(first.all.find((y) => y.n === x.n).peakDb)).join(", ")} dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event`] : []),
+      ...(k.from === "second" ? [`${EVENT_FROM_REMAKE} (${we.decision}): \`${second.file}\`, stretch ${p.n}, ${p.start.toFixed(2)} to ${p.end.toFixed(2)} s, peak ${r1(p.peakDb)} dB; the first take's whole events peak ${plan.kept.filter((x) => x.from === "first").map((x) => r1(first.all.find((y) => y.n === x.n).peakDb)).join(", ")} dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event${we.remakeEvidence ? `. ${we.remakeEvidence}` : ""}`] : []),
     ];
     shipPerfPiece({ row, ctx, src: take.src, d: take.d, g: take.g, gainNote: take.gainNote, take: we.take, base, all: take.all, p, before: lastEnd[k.from], pieceNumber, entries, lines, flags, takeWords: k.from === "first" ? `take ${we.take}` : `the remake of take ${we.take}` });
     lastEnd[k.from] = p.end;
@@ -634,7 +636,9 @@ export const shipVoice = (rowId, ctx) => {
   if (!checked) return null;
   const timing = checked.cut;
   // The letters as they came stay in the cut's own JSON and in the source record. They do not ship.
-  const { charactersAsCame: _came, ...ships } = timing;
+  // Nor does the note of a join after a wordless row (Decision B68): it is the build's record, read just below.
+  const { charactersAsCame: _came, joinBefore: _join, ...ships } = timing;
+  const byLevel = joinByLevel(timing, checked.aligned?.words, TIMING.toolScoreMin);
   const shipText = JSON.stringify(ships, null, 1) + "\n";
   const g = gainFor(wav, ctx.truePeakMaxDb);
   const d = decode(wav);
@@ -665,6 +669,7 @@ export const shipVoice = (rowId, ctx) => {
     id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: r1(g.gainDb + made.extraDb), ...(made.peakHold ? { peakHold: made.peakHold } : {}), seconds: timing.seconds,
     timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.endMovedToTheSound ? { endMovedToTheSound: t.endMovedToTheSound.words } : {}), ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
     files,
+    ...(byLevel ? { joinByLevel: byLevel } : {}),
   };
 };
 
@@ -827,7 +832,7 @@ export const listenFirstOf = (m) => {
   // The voice rows named by the speech-to-text check (kit/addenda/009, section 5): faults by both hearings first,
   // then rows heard with another word, then (Decision B39) rows passed with a breath syllable, at the very tail.
   const voice = (m.voice ?? []).filter((e) => e.listenFirst?.length);
-  const timed = (w) => String(w).startsWith(TIMING_NOT_PASSED) || String(w).startsWith(TIMING_LATE);
+  const timed = (w) => String(w).startsWith(TIMING_NOT_PASSED) || String(w).startsWith(TIMING_LATE) || String(w).startsWith(JOIN_BY_LEVEL);
   const timedOnly = (e) => e.listenFirst.every(timed);
   const tailOf = (e) => !timedOnly(e) && e.listenFirst.every((w) => timed(w) || String(w).startsWith(VOICE_TAIL));
   const faultOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_FAULT));

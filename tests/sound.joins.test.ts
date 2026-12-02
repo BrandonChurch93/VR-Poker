@@ -73,3 +73,22 @@ describe("the join placed by level alone (B68)", () => {
     expect(by.get("X1.r01")).toEqual([j.words]);
   });
 });
+
+describe("where such rows stand on the list to listen to first", () => {
+  it("both rows are listed, with the rows the timing tool names alone", async () => {
+    // @ts-expect-error a plain .mjs module with no types
+    const { listenFirstOf, VOICE_ORDER } = await import("../pipeline/sound/lib/ship.mjs");
+    // @ts-expect-error a plain .mjs module with no types
+    const { joinByLevel, joinFlagsByRow } = await import("../pipeline/sound/lib/joins.mjs");
+    const cut = { id: "Z1.02", joinBefore: { afterWordless: true, row: "Z1.01" } };
+    const j = joinByLevel(cut, [{ w: "Well", start: 0.1, end: 0.3, score: 0.04 }], 0.1);
+    const voice = [{ id: "Z1.01", piece: "z" }, { id: "Z1.02", piece: "z", joinByLevel: j }, { id: "Z1.03", piece: "z" }];
+    const flags = joinFlagsByRow(voice);
+    const list = listenFirstOf({ sfx: [], voice: voice.map((e) => (flags.get(e.id) ? { ...e, listenFirst: flags.get(e.id) } : e)) }) as { row: string; order: string; why: string[] }[];
+    expect(list.map((x) => x.row)).toEqual(["Z1.01", "Z1.02"]);
+    for (const x of list) {
+      expect(x.order).toBe(VOICE_ORDER[3]);
+      expect(x.why.join(" ")).toContain("the join was placed by level alone");
+    }
+  });
+});
