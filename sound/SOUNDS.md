@@ -56,7 +56,7 @@ Any of them can be swapped for a file Brandon supplies.
 | `street.car_pass` | 3 | one | 8 | 2 | 1 | the street beyond the wall | now and then, every few minutes | one car passing outside, muffled, left to right | engine revs, tyre squeal, modern electric whine | 640 |
 | `street.horn_far` | 3 | one | 3 | 1 | 1 | the street beyond the wall | rarely | one far-off car horn, two blocks away, muffled | a close horn, a comic honk | 120 |
 | `street.siren_pass` | 3 | one | 12 | 1 | 1 | the street beyond the wall | once or twice a night; the men go quiet until it has passed | a 1980s police siren approaching, passing and fading, muffled by the wall | a modern European two-tone siren, a close siren | 480 |
-| `bed.radio_static` | 1 | loop | 15 | 1 | 1 | the radio on the shelf | always under the radio music, placed at the radio | the soft hiss and faint crackle of an AM transistor radio between words | white noise blast, tuning squeals, digital artefacts | 600 |
+| `bed.radio_static` | 1 | loop | 15 | 1 | 1 | the radio on the shelf | in the gap between two pieces of music on the radio; never under the music | the soft hiss and faint crackle of an AM transistor radio between words | white noise blast, tuning squeals, digital artefacts | 600 |
 
 ## Cards and money
 
@@ -116,7 +116,7 @@ Any of them can be swapped for a file Brandon supplies.
 | `lighter.flame` | 2 | loop | 6 | 1 | 1 | the flame | while the lighter burns; very quiet | a small naked flame fluttering close to the ear | a blowtorch, a campfire | 240 |
 | `lighter.close` | 2 | perf | 4 | 1 | 3 | the lighter | the lid snaps shut | the lid snapping shut: a short heavy metal clack | a plastic click | 160 |
 | `cigar.draw` | 2 | perf | 5 | 1 | 3 | the tip of Sal's cigar | Sal draws on the cigar (the breath is his voice; this is the tobacco) | tobacco crackling faintly as the ember brightens | a campfire crackle, paper burning | 200 |
-| `cigar.ash` | 3 | perf | 4 | 1 | 3 | the ashtray | ash tapped into the glass ashtray | a cigar tapped twice on the rim of a heavy glass ashtray | a cigarette flick | 160 |
+| `cigar.ash` | 3 | perf | 4 | 1 | 3 | the ashtray | ash tapped into the glass ashtray | cigar ash let fall into a glass ashtray: one short, soft, dry, papery hiss as the ash crumbles and sifts down | a tap, a knock, a thump, a hand on a table, a sizzle in water, a match, a cigarette flick | 160 |
 | `cigar.cut` | 3 | perf | 3 | 1 | 2 | the cutter | the player cuts a cigar (the cigar is built last) | a steel guillotine cutter snipping the cap off a cigar: one crisp crunch | scissors on paper | 120 |
 | `cigar.light` | 3 | one | 3 | 1 | 1 | the cigar tip | the player lights a cigar (built last) | a flame held to a cigar while it is turned: soft roar of the flame and dry tobacco catching | a firework fuse | 120 |
 
@@ -130,14 +130,14 @@ Any of them can be swapped for a file Brandon supplies.
 | `peanut.head` | 2 | perf | 4 | 1 | 3 | the man's head | a peanut hits a bald head | an unshelled peanut bouncing off a bald head: one tiny dull tock | a bonk, a coconut, anything comic | 160 |
 | `peanut.leather` | 3 | perf | 4 | 1 | 3 | the man's jacket | a peanut hits a leather or satin jacket | a peanut tapping off a leather jacket and dropping | a punch | 160 |
 | `peanut.plop` | 2 | perf | 4 | 1 | 2 | Sal's glass | a peanut lands in a glass of whiskey | a peanut dropping into a tumbler of whiskey: a small plop and a tick on the glass | a stone into a pond | 160 |
-| `peanut.ashtray` | 3 | perf | 3 | 1 | 2 | the ashtray | a peanut lands in the ashtray | a peanut tinking into a heavy glass ashtray | a coin | 120 |
+| `peanut.ashtray` | 3 | perf | 3 | 1 | 2 | the ashtray | a peanut lands in the ashtray | one peanut in its shell dropped into a heavy glass ashtray: one light, dry tick on thick glass with a short glassy ring; heard to be glass | a coin, a marble, a pebble, metal, a knock on wood, two hits | 120 |
 | `peanut.land` | 3 | perf | 4 | 1 | 3 | where it lands | a peanut lands on the felt or the floor | a peanut landing on felt, and one skittering across a wood floor | hail | 160 |
 | `dice.roll` | 2 | perf | 6 | 1 | 3 | the dice | two dice rolled on the felt | two small plastic dice tumbling a short way on felt and stopping | a craps table crowd, dice in a cup | 240 |
 | `dice.shake` | 3 | perf | 4 | 1 | 2 | the player's closed hand | dice shaken in the hand | two dice rattling in a closed fist | a maraca | 160 |
 | `dice.floor` | 3 | one | 2.5 | 2 | 1 | the die on the floor | a die leaves the table | one die bouncing on a wood floor and rolling off into a corner | marbles | 200 |
 | `lamp.chain` | 2 | perf | 5 | 1 | 3 | the lamp chain | the lamp chain is pulled | a ball-chain pull switch: the chain rattling, then one firm click | a modern wall switch | 200 |
 | `lamp.swing` | 3 | one | 3 | 1 | 1 | the lamp chain and shade | after a pull, the chain swings | a ball chain ticking against an enamel metal shade as it swings to rest | wind chimes | 120 |
-| `watch.button` | 2 | perf | 3 | 1 | 3 | the watch on the player's wrist | the help button on the wrist is pressed | the pusher of a metal wristwatch pressed: a tiny mechanical click | a beep, a chime, any interface sound | 120 |
+| `watch.button` | 2 | perf | 3 | 1 | 3 | the watch on the player's wrist | the help button on the wrist is pressed | the small side button of a wristwatch pressed with a fingertip: one tiny, light, high tick, barely there | a big button, a keyboard key, a mouse click, a light switch, a camera shutter, a beep, a chime, any interface sound | 120 |
 
 ## The room and the men's clothes
 

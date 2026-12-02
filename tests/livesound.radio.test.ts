@@ -55,13 +55,25 @@ describe("the radio's four pieces in the log of a night", () => {
     expect(radioGapSeconds()).toBeLessThanOrEqual(timing.radio.gapSeconds[1]);
     expect((TUNING as Record<string, unknown>).radioGapSeconds).toBeUndefined();
   });
-  it("keeps the static on under the music and through every gap between two pieces", () => {
+  it("sounds the static only in every gap between two pieces, never under a piece (M57)", () => {
     const world = stepNight(1987, "live", ROUND + 600, { quietTable: true });
     const hiss = world.sound.events.filter((e) => e.id === "bed.radio_static");
-    // One row starts it with the first piece; no row stops it while the radio plays on.
-    expect(hiss.map((e) => e.action)).toEqual(["play"]);
-    expect(hiss[0]).toMatchObject({ kind: "sound", loop: true, source: "radio", at: [...radioPlace] });
-    expect(hiss[0].tick).toBe(radioRows(world.sound.events)[0].tick);
+    const music = radioRows(world.sound.events);
+    const stops = music.filter((e) => e.action === "stop");
+    const plays = music.filter((e) => e.action === "play");
+    const FADE = Math.round(config.mix.radioStaticFadeSeconds * hz);
+    // One start and one stop for each gap: up on the tick the piece stops, its fade out over on the tick the next starts.
+    expect(stops.length).toBe(4);
+    expect(hiss.map((e) => e.action)).toEqual(stops.flatMap(() => ["play", "stop"]));
+    const ups = hiss.filter((e) => e.action === "play");
+    const downs = hiss.filter((e) => e.action === "stop");
+    expect(ups.map((e) => e.tick)).toEqual(stops.map((e) => e.tick));
+    expect(downs.map((e) => e.tick + e.fadeTicks)).toEqual(plays.slice(1).map((e) => e.tick));
+    for (const up of ups) expect(up).toMatchObject({ kind: "sound", loop: true, source: "radio", at: [...radioPlace], fadeTicks: FADE });
+    for (const down of downs) expect(down.fadeTicks).toBe(FADE);
+    // The gap's level: the static's trim of config mix.trimDb, 6 dB under the level it had.
+    for (const up of ups) expect(20 * Math.log10(up.gain)).toBeCloseTo(config.mix.trimDb["bed.radio_static"], 4);
+    expect(config.mix.trimDb["bed.radio_static"]).toBe(-6);
   });
   it("gives the same order for the same seed and another for another seed", () => {
     const order = (seed: number) => radioRows(stepNight(seed, "live", ROUND, { quietTable: true }).sound.events).filter((e) => e.action === "play").map((e) => e.id).join(" ");

@@ -69,6 +69,14 @@ export const installEmulated = () => {
     setHead,
     setHand,
     setController,
+    /**
+     * For a test that takes the WebGL context away (the manager's call M45; tools/emulator/README.md): the
+     * pump's hold on a lost context (no frame is handed on while it is lost, and nothing is thrown), the way
+     * that hands the page's own frame on to the lost context, and the pump's record of both.
+     */
+    expectLoss: (on = true) => emulator.pump.expectLoss(on),
+    handOnLost: (on = true) => emulator.pump.handOnLost(on),
+    held: () => emulator.pump.held(),
     /** Steps that many frames of the browser and of the session. */
     pump: (frames = 1) => {
       let ran = 0;

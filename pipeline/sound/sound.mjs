@@ -42,7 +42,7 @@ import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } fro
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
-import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD } from "./lib/ship.mjs";
+import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD, PIECE as PIECE_CUT } from "./lib/ship.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS, NAMED_APART } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES, ROADS_TRIED, oneRoads, roadsMeasure, mayRuleOut, readOneSilence } from "./lib/shape.mjs";
@@ -52,6 +52,7 @@ import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, che
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
+import { NOTE, NOTE_VOICE, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, unitOf, VOICE_UNIT, isNoteRow } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
@@ -306,8 +307,15 @@ const cmdBuy = () => {
   // words made to ask for one event (pipeline/sound/lib/pieces.mjs). sound/sounds.json is not edited.
   const pieceN = Number(flag("piece", 0)) || 0;
   if (pieceN && !(baseRow.kind === "perf" && baseRow.keep > 1 && pieceN <= baseRow.keep)) fail(`"${id}" has no piece ${pieceN}: --piece is for a row that keeps several pieces. Nothing was bought.`);
-  const row = pieceN ? pieceRow(baseRow, pieceN, soundPrice(rows)) : baseRow;
+  // A new take of a named piece on a note from Brandon (kit/addenda/012, section 3.2, M56): --piece <n> --note.
+  // "Each prompt is sent as written here; each already asks for one event. The model and prompt_influence are the row's."
+  const noteOn = flag("note") === true;
+  const noteAsk = noteOn ? notePiece(id, pieceN) : null;
+  if (noteOn && !noteAsk) fail(`"${id}"${pieceN ? `, piece ${pieceN},` : ""} is not a piece Brandon named in kit/addenda/012, section 3.2. Nothing was bought.`, 7);
+  if (noteAsk && baseRow.prompt.length !== noteAsk.characters) fail(`The prompt of "${id}" in sound/sounds.json is ${baseRow.prompt.length} characters; kit/addenda/012 gives ${noteAsk.characters}. Nothing was bought.`, 7);
+  const row = noteAsk ? { ...pieceRow(baseRow, pieceN, soundPrice(rows)), seconds: noteAsk.seconds, prompt: baseRow.prompt, event: "the row's own prompt, sent as written" } : pieceN ? pieceRow(baseRow, pieceN, soundPrice(rows)) : baseRow;
   const label = pieceN ? "piece" : "take";
+  const noteTag = noteAsk ? ".note" : "";
 
   // Which take this is, and whether it may be bought (kit/12-SOUND.md, sections 4 and 5).
   const mine = rows.filter((r) => r.row_id === id);
@@ -329,7 +337,13 @@ const cmdBuy = () => {
   const retry = flag("retry");
   let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
   let why = `${label} ${take} of ${row.takes}`;
-  if (remake) {
+  if (noteAsk) {
+    // Its own guard, from the ledger's rows of the note alone: one new take, one remake after a failed check or mark, one retry after a failed call.
+    take = pieceN;
+    const g = noteGuard(rows, { id, unit: unitOf(pieceN), remake, retry, paidRetries: E.paidRetries });
+    if (!g.ok) fail(`${g.why} Nothing was bought.`, 7);
+    why = g.note;
+  } else if (remake) {
     take = pieceN || Number(flag("take", 0)) || Math.max(1, good.filter((r) => !/remake/i.test(r.note)).length);
     if (remake === true) fail('A remake needs its reason: --remake "<which check failed>". Nothing was bought.');
     if (mine.some((r) => new RegExp(`remake of ${label} ${take}\\b`).test(r.note) && !/failed call|refused|cut off/i.test(r.note))) fail(`Take ${take} of ${id} has had its one remake. It is marked failed and the manager is told (kit/12-SOUND.md, section 4). Nothing was bought.`);
@@ -344,7 +358,7 @@ const cmdBuy = () => {
   if (managerEntry) {
     // Not a remake after a failed machine check, so the order's guard does not know it: the first take must be there, and (above) no remake of it yet.
     if (!good.some((r) => new RegExp(`^take ${take} of\\b`).test(r.note))) fail(`"${id}" has no first take ${take} in the ledger: the manager's remake is of a take that is there. Nothing was bought.`);
-  } else orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  } else if (!noteAsk) orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -352,6 +366,9 @@ const cmdBuy = () => {
     const planned = id === E.priceTest.sound && measuredPrice(rows, "sound") === null ? E.priceTest.plannedCredits : Math.ceil(row.seconds * price);
     const may = mayBuy(rows, planned, E.cap);
     if (!may.ok) fail(`Not bought: ${may.why}. (kit/12-SOUND.md, section 5: tell the manager what is unmade and what it costs.)`, 4);
+    // The hard stop of the note (kit/addenda/012): charged so far for the addendum plus this call's planned credits.
+    const noteMay = noteAsk ? noteMayBuy(rows, planned) : null;
+    if (noteMay && !noteMay.ok) fail(`Not bought: ${noteMay.why}.`, 4);
     const before = readAccount();
     const last = rows.filter((r) => num(r.account_remaining) !== null).pop();
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
@@ -364,6 +381,7 @@ const cmdBuy = () => {
     rows = planned_.rows;
     writeLedger(P.ledger, rows);
     console.log(`Planned ${planned} credits for ${id} (${why}); running total ${may.total} of ${E.cap}; the account has ${before.left}. Calling.`);
+    if (noteMay) console.log(`  Addendum 012: ${noteMay.charged} credits charged so far + ${planned} planned = ${noteMay.sum} of its ceiling of ${NOTE.ceiling}.`);
 
     const ext = format.startsWith("pcm_") ? "pcm" : format.split("_")[0];
     const raw = path.join(tmpDir, `answer.${ext}`);
@@ -376,7 +394,7 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${remake ? ".remake" : ""}` };
+    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}` };
     // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
     let after = readAccountAfter(before, headerCost === null ? 5 : 1);
     for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
@@ -394,7 +412,7 @@ const cmdBuy = () => {
       console.log(`The call failed: HTTP ${res.status}, ${message}. Charged ${charged}; the account has ${after.left}.`);
       const formatRefused = res.status >= 400 && res.status < 500 && /output.?format|pcm|subscription|tier|upgrade/i.test(message);
       const next = E.soundFormats[E.soundFormats.indexOf(format) + 1];
-      if (attempt === 1 && formatRefused && charged === 0 && next && !retry) {
+      if (attempt === 1 && formatRefused && charged === 0 && next && !retry && !noteAsk) {
         fs.mkdirSync(path.dirname(P.format), { recursive: true });
         fs.writeFileSync(P.format, JSON.stringify({ soundFormat: next, measured: true, when: mtNow(), note: `The account (tier ${after.tier}) refused ${format}: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format}; nothing was charged. Asking once more with ${next} (the one retry).`);
@@ -416,10 +434,10 @@ const cmdBuy = () => {
       const channels = Math.abs(monoSeconds - 2 * row.seconds) < Math.abs(monoSeconds - row.seconds) ? 2 : 1;
       const ratio = channelRatio(bytes);
       shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""} (${f(monoSeconds / channels, 3)} s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): ${ratioSays(ratio)}`;
-      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.wav`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
-      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.${ext}`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.${ext}`);
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
@@ -448,13 +466,25 @@ const cmdBuy = () => {
     const ek = pieceN ? eventKind(baseRow) : null;
     const pieceLines = pieceN
       ? [
-          `- One event a call (Decision B19; \`kit/addenda/007\`, sections 3.3 to 3.6). The row's planned take is ${row.wholeSeconds} s; this call asks for ${row.seconds} s and one event: "${row.event}". The words are the row's own made to ask for one event; \`sound/sounds.json\` is not edited`,
+          `- One event a call (Decision B19; \`kit/addenda/007\`, sections 3.3 to 3.6). The row's planned take is ${row.wholeSeconds} s; this call asks for ${row.seconds} s and one event${noteAsk ? ". The words are the row's own prompt as \`sound/sounds.json\` has it since kit/addenda/012, sent as written" : `: "${row.event}". The words are the row's own made to ask for one event; \`sound/sounds.json\` is not edited`}`,
           `- Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). ${ek.kind === "one sound" ? "Where a call holds more than one stretch, the loudest whole stretch is kept" : "Nothing is cut at a silence inside the call: only its head and tail are trimmed, and it is checked as a `one` take"}`,
           keptPart ? `- The piece: starts ${f(keptPart.start, 3)} s, length ${f(keptPart.end - keptPart.start, 3)} s; the call held ${keptPart.held} whole stretch${keptPart.held === 1 ? "" : "es"}; loudness ${f(loudDb(keptSamples, d.rate), 1)} dB (the RMS of its loudest ${LOUD_WINDOW_SECONDS} s); brightness ${Math.round(brightHz(keptSamples, d.rate))} Hz (spectral centroid)` : "- The piece: the call holds no whole stretch",
         ]
       : [];
-    const passed = lines.every((l) => l.pass);
-    rows = noteChecks(rows, planned_.index, lines);
+    // The pass marks of kit/addenda/012, section 3.2, on the piece as the ship step cuts it. They run beside the kit's own checks.
+    const markLines = noteAsk ? marksOfPiece(id, d.mono, d.rate, keptPart, PIECE_CUT) : [];
+    const noteLines = noteAsk
+      ? [
+          `- On a note from Brandon (\`${NOTE.addendum}\`, section 3.2, ${NOTE.call}): ${NOTE.reason}. The row's words are the addendum's: sounds like "${baseRow.sounds_like}"; must not be "${baseRow.must_not}"`,
+          `- The prompt is the row's own, sent as written: ${promptSent.length} characters, no word cut and none added (the addendum: "Each prompt is sent as written here; each already asks for one event"). model and prompt_influence are the row's`,
+          `- The take's own level before any levelling: loudest sample ${f(db(top), 1)} dB, true peak ${f(loud.truePeak, 1)} dB, ${f(loud.lufs, 1)} LUFS${keptSamples ? `; the piece's loudest sample ${f(db(peak(keptSamples)), 1)} dB, its loudness ${f(loudDb(keptSamples, d.rate), 1)} dB` : ""}. A quiet take is turned up at no cost when it ships; it is not remade for being quiet (kit/addenda/007, section 3.1)`,
+          "- The pass marks (the manager's starting numbers for checks that need no ears; measured on the piece as the ship step cuts it):",
+          ...(markLines.length ? markLines.map((l) => `  - ${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`) : ["  - not measured: the call holds no whole stretch"]),
+        ]
+      : [];
+    const allLines = [...lines, ...markLines];
+    const passed = allLines.every((l) => l.pass);
+    rows = noteChecks(rows, planned_.index, allLines);
     const perSecond = charged / d.seconds;
     const perAsked = charged / row.seconds;
     const overPeak = Number.isFinite(loud.truePeak) && loud.truePeak > config.mix.truePeakMaxDb;
@@ -481,6 +511,7 @@ const cmdBuy = () => {
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       ...(pieces.length ? [`- Pieces (cut at silences of ${E.checks.perfGapMinSeconds} s or longer): ${pieces.map((p, i) => `${i + 1}: ${f(p.start, 2)} to ${f(p.end, 2)} s`).join("; ")}`] : []),
       ...pieceLines,
+      ...noteLines,
       "- Blind description by a tool: not run",
       "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
       "",
@@ -491,6 +522,8 @@ const cmdBuy = () => {
     console.log(`  ${f(perAsked, 2)} credits a second asked for (stated: ${E.statedPrices.soundCreditsPerSecond}).${perAsked !== E.statedPrices.soundCreditsPerSecond ? " DIFFERENT FROM THE STATED PRICE: count the whole list again and tell the manager at once." : " The same as the stated price."}`);
     console.log(`  kept ${rel(kept)}: ${f(d.seconds, 3)} s, ${d.rate} Hz, ${d.channels} ch, peak ${f(db(top), 1)} dB, true peak ${f(loud.truePeak, 1)} dB, ${f(loud.lufs, 1)} LUFS`);
     for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
+    for (const l of markLines) console.log(`  MARK ${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`);
+    if (noteAsk) console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
     console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
     process.exit(passed ? 0 : 3);

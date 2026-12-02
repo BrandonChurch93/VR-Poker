@@ -1,0 +1,86 @@
+// THE BUILT SAL FOR THE GAME, behind one function. src/scenes/sal/index.ts takes him with one line:
+//   export const system = makeManSystem(SAL, { drawer: builtSal() });
+// The puppet's system keeps writing world.men.Sal; this only draws from it. Where a built file is not
+// there (today: all four, see shipped.ts) the stand-in is drawn exactly as before and nothing is thrown.
+// No three.js is imported here: the heavy part is loaded only when there is a file to load.
+import type { Ctx, FrameInfo, Stage, World } from "../../../core/world";
+import { shippedHeadUrl } from "../../../faces/names";
+import type { Character } from "../puppet/character";
+import type { BuiltFiles } from "./load";
+import type { BuiltSal } from "./man";
+import { BUILT_FILES_ON_MAIN } from "./shipped";
+
+export interface Drawer {
+  draw(world: Readonly<World>, frame: FrameInfo): void;
+}
+export interface BuiltSalOptions {
+  /** The site's address, ending in "/". Left out: the page's own (import.meta.env.BASE_URL). */
+  site?: string;
+  /**
+   * Other files than the shipped ones: the addresses of the body and the head without ".film.glb". For the
+   * dev server, the bench and the tests (copies under out/work/). Given, they are asked for whatever shipped.ts says.
+   */
+  files?: BuiltFiles;
+  /** The face in steps (true, and left out) or smooth (false). `setStepped` changes it later. */
+  stepped?: boolean;
+  /** For a test: the stand-in's builder, in place of src/scenes/sal/puppet/draw.ts. */
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => Drawer;
+  /** For a test: the loader, in place of ./load. */
+  load?: (o: { files: BuiltFiles; tier: Stage["tier"]; config: Ctx["config"]; facesUrl: string; stepped: boolean }) => Promise<BuiltSal>;
+}
+/** What the last build drew, and why: for the bench, the tests and anybody who asks. */
+export interface BuiltState {
+  drawn: "not built yet" | "stand-in" | "built";
+  why: string;
+  man: BuiltSal | null;
+}
+const state: BuiltState = { drawn: "not built yet", why: "", man: null };
+export const builtState = (): Readonly<BuiltState> => state;
+
+let stepped = true;
+/** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */
+export const setStepped = (on: boolean): void => {
+  stepped = on;
+};
+
+/** The shipped files' addresses on a site (B91). */
+export const shippedFiles = (site: string): BuiltFiles => ({ body: `${site}assets/men/sal-body`, head: shippedHeadUrl(site, "Sal") });
+
+/**
+ * The drawer of the built Sal, for `makeManSystem(SAL, { drawer: builtSal() })`.
+ * It gives the stand-in's own drawer when the files are not shipped, are not found, or do not join.
+ */
+export const builtSal =
+  (options: BuiltSalOptions = {}) =>
+  async (ch: Character, stage: Stage, ctx: Ctx): Promise<Drawer> => {
+    if (options.stepped !== undefined) stepped = options.stepped;
+    const asBefore = async (why: string): Promise<Drawer> => {
+      state.drawn = "stand-in";
+      state.why = why;
+      state.man = null;
+      const build = options.standIn ?? (await import("../puppet/draw")).buildMan;
+      return build(ch, stage, ctx);
+    };
+    const site = options.site ?? import.meta.env.BASE_URL;
+    const files = options.files ?? (BUILT_FILES_ON_MAIN ? shippedFiles(site) : null);
+    if (!files) return asBefore("the four built files are not on main (src/scenes/sal/built/shipped.ts): none was asked for");
+    let man: BuiltSal;
+    try {
+      const load = options.load ?? (await import("./load")).loadBuiltSal;
+      man = await load({ files, tier: stage.tier, config: ctx.config, facesUrl: `${site}faces`, stepped });
+    } catch (e) {
+      return asBefore(`a built file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    const { seatSal } = await import("./man");
+    seatSal(man, ctx.config);
+    stage.root.add(man.root);
+    state.drawn = "built";
+    state.why = `body ${files.body}, head ${files.head}`;
+    state.man = man;
+    return {
+      draw(world, frame) {
+        man.stepped = stepped;
+        man.drawAt(world, frame.tick);
+      },
+    };
+  };
