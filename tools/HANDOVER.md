@@ -32,7 +32,8 @@ My commits, oldest first:
   - Remade Pieces is read from the tree. The pieces played are those of sound/sounds.json whose `take_file` in the list's record ends `.note.wav` or `.note.remake.wav` (sound_buyer_five's mail of 1:40 PM MT: no other field marks a take bought again on a note). Fewer than the seven of M56 is a film of fewer, not a failed check; the name stays. The opening card names the M56 pieces not played. The check `everyPieceBoughtOnANote` holds every piece played to such a take. With no such take in the list the tool exits 1 with "nothing to play" and makes nothing.
   - The radio sampler's record says, in `static.theMusicsStopFade`, that a piece's stop fade is the game's own 0.05 s here, where Sampler 08 had 0.1 s (the lead's ruling 3).
 - fdf01633: the merge of main 99e57c88.
-- The commit that holds these words.
+- The commit that holds these words (Part 6 as it stood at 2:20 PM MT: 9c66aa04).
+- The cards' list for the other two tools (after the lead's word of 2:23 PM MT, which asks for cards lists with the render). tools/radiosampler.mjs and tools/talkreview.mjs write `NAME.mp4.cards.txt` beside the record, as the groups' sampler does: one line a card in the order played, with the second it comes up, how long it is up, what it is and its foot. `cardsListText` and `writeCardsList` of tools/lib/cardvideo.mjs make it from the cards as drawn and the frames each is shown for. MEASURED on the trial tree of 2:18 PM MT: the three mp4 are the same byte for byte with it (the same sha256 as before); the lists have 9, 47 and 13 cards and end at 96.50, 190.00 and 25.13 s.
 
 tools/lib/audiochecks.mjs: sound_buyer_five's 179 lines (ad30f58e) stand in this folder by the lead's word of 1:50 PM MT. MEASURED by search: no name of that part clashes with a name of the tools; the file parses and the tools' tests pass with it. The tools' owner owns the file from here.
 

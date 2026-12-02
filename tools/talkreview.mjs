@@ -59,7 +59,7 @@ import { decode } from "./lib/loader.mjs";
 import { heldWords, heldVoicesOf } from "./lib/levels.mjs";
 import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 
 export const USAGE = "Usage: node tools/talkreview.mjs --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark \"WORDS\"] [--out DIR under out/work/, a trial]   or   --again --one-gain DB --take FILE.take.json [--piece KEY]: a file made again under its new number (without --piece the hand in the room), at the smaller of the gain given and the hand's own   or   --list [--piece KEY]";
 
@@ -442,6 +442,8 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   // No card is cut (the lead's B145, as on the samplers): a card that could not hold its words fails the check cardsWhole.
   const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: shownAt.stretches[i].frames })), wav, out, width, height, fps });
+  // The cards in the order played, with their seconds, beside the record (as the groups' sampler writes it).
+  writeCardsList(out, { name: `${name}.mp4`, by: "tools/talkreview.mjs", fps, cards: cards.map((c, i) => ({ ...c, frames: shownAt.stretches[i].frames })) });
   const p = video.probe;
   const checks = {
     frames: p.video?.frames === shownAt.frames,
@@ -572,6 +574,8 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   // No card is cut (the lead's B145, as on the samplers): a card that could not hold its words fails the check cardsWhole.
   const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: framesOf[i] })), wav, out, width, height, fps });
+  // The cards in the order played, with their seconds, beside the record (as the groups' sampler writes it).
+  writeCardsList(out, { name: `${name}.mp4`, by: "tools/talkreview.mjs", fps, cards: cards.map((c, i) => ({ ...c, frames: framesOf[i] })) });
   const p = video.probe;
   const back = twoChannels(out);
   const backPeak = truePeakDb(back);

@@ -37,7 +37,7 @@ import { decode } from "./lib/loader.mjs";
 import { SOUND_TUNING, candidates, mixTake, readManifest } from "./mix.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 import { RADIO_M57, samplerNumberOf } from "./lib/samplers.mjs";
 
 export const USAGE = "Usage: node tools/radiosampler.mjs [--list] [--no-deliver] [--replace] [--out DIR] [--mark \"WORDS\"]\n  --out DIR  a trial: the file is made in DIR, a folder under out/work/, and is not copied to deliver/";
@@ -408,6 +408,8 @@ const run = async (argv) => {
   // No card is cut (the lead's B145, as on the groups' samplers): a card that could not hold its words fails the check cardsWhole.
   const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c) => ({ png: c.out, frames: c.frames })), wav, out, width, height, fps });
+  // The cards in the order played, with their seconds, beside the record (as the groups' sampler writes it).
+  writeCardsList(out, { name: `${name}.mp4`, by: "tools/radiosampler.mjs", fps, cards });
   const p = video.probe;
   const read = twoChannels(out);
   const backPeak = truePeakDb(read);
