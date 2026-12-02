@@ -1847,6 +1847,31 @@
     }
    ]
   },
+  "chair.scrape": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/chair.scrape.1",
+     "seconds": 0.74,
+     "loop": null,
+     "peakDb": -14.9,
+     "index": 0,
+     "id": "chair.scrape.1",
+     "take": 1,
+     "source": "audio/sfx/source/chair.scrape.piece1.wav"
+    },
+    {
+     "file": "sfx/chair.scrape.2",
+     "seconds": 0.75,
+     "loop": null,
+     "peakDb": -14.5,
+     "index": 1,
+     "id": "chair.scrape.2",
+     "take": 1,
+     "source": "audio/sfx/source/chair.scrape.piece2.wav"
+    }
+   ]
+  },
   "drop.felt": {
    "kind": "sound",
    "pieces": [
@@ -2242,11 +2267,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "chair.scrape",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -11407,6 +11427,128 @@
     }
    },
    {
+    "id": "chair.scrape.1",
+    "row": "chair.scrape",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/chair.scrape.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.2,
+    "cut": {
+     "start": 0.1,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.71
+    },
+    "seconds": 0.74,
+    "held": 1,
+    "loudDb": -23.5,
+    "brightHz": 1080,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.scrape.1.ogg",
+      "bytes": 11217,
+      "sha256": "bfa7dc598a268b6c",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.0 dB against -14.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.scrape.1.mp3",
+      "bytes": 19028,
+      "sha256": "d26e83e657965c43",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.2 dB against -14.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "chair.scrape.2",
+    "row": "chair.scrape",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/chair.scrape.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 0.85
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.72
+    },
+    "seconds": 0.75,
+    "held": 1,
+    "loudDb": -25.7,
+    "brightHz": 993,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.scrape.2.ogg",
+      "bytes": 11278,
+      "sha256": "7ca59a1427171eca",
+      "seconds": 0.75,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.3 dB against -15.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.scrape.2.mp3",
+      "bytes": 19604,
+      "sha256": "a00f40d1ee9993b1",
+      "seconds": 0.75,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -15.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.5 dB against -15.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "drop.felt.1",
     "row": "drop.felt",
     "kind": "perf",
@@ -12988,11 +13130,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "chair.scrape",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
