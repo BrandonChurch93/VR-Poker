@@ -17,6 +17,13 @@ export const silentMark = /[.,;:!?…—–\-'"’‘“”()]/u;
 /** The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets, then the filler. */
 export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]${wordlessFiller}`);
 
+/**
+ * A row that is sent with no word in it: a cue, a wordless sound, or a line whose text is only a bracket and the
+ * filler (kit/addenda/013, section 3.5, M65: Vince's laugh, C6.21, is sent as "[a real laugh, ...] ..."). Such a
+ * row has no spoken character, no letter time and no word to find in a scene.
+ */
+export const sendsNoWord = (row, text = textSent(row)) => row.kind !== "line" || !/[\p{L}\p{N}]/u.test(String(text ?? "").replace(/\[[^\]]*\]/g, ""));
+
 /** One input a row, in the rows' order, each in its speaker's voice. */
 export const sceneInputs = (rows, voices) =>
   rows.map((r) => {
@@ -35,6 +42,8 @@ export const sceneCharacters = (inputs) => inputs.reduce((n, i) => n + i.text.le
  * `s` a wordless sound in brackets, `w` a spoken character, ` ` a space outside brackets.
  */
 export const characterKinds = (row, text) => {
+  // A line sent with no word (kit/addenda/013, M65) is laid as a cue is: its bracket is the sound, its dots are filler.
+  const wordless = sendsNoWord(row, text);
   const out = [];
   let inside = false;
   let bracket = 0;
@@ -43,8 +52,8 @@ export const characterKinds = (row, text) => {
       inside = true;
       bracket++;
     }
-    if (inside) out.push(row.kind === "line" && bracket === 1 && row.tag ? "d" : "s");
-    else out.push(/\s/.test(ch) ? " " : row.kind === "line" ? "w" : "s"); // a cue or a wordless sound has no spoken character: its filler is part of the sound
+    if (inside) out.push(!wordless && bracket === 1 && row.tag ? "d" : "s");
+    else out.push(/\s/.test(ch) ? " " : !wordless ? "w" : "s"); // a cue or a wordless sound has no spoken character: its filler is part of the sound
     if (ch === "]" && inside) inside = false;
   }
   return out;
@@ -176,7 +185,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
   });
 
   // kit/addenda/009, section 3: where each row's words lie by the words heard, and every measured silence of the scene.
-  const place = heard ? rowsInScene(rows.map((r) => ({ id: r.id, spoken: r.kind === "line" ? r.spoken ?? r.v4 ?? "" : "" })), heard.words, heard.same ?? []) : null;
+  const place = heard ? rowsInScene(rows.map((r, i) => ({ id: r.id, spoken: !sendsNoWord(r, inputs[i].text) ? r.spoken ?? r.v4 ?? "" : "" })), heard.words, heard.same ?? []) : null;
   const runs = [];
   if (heard) {
     const least = Math.max(1, Math.round((pads.minSilence ?? MIN_SILENCE_SECONDS) / slice));
@@ -205,8 +214,11 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       const lo = A ? A.lastStart : 0;
       const hi = B ? B.firstEnd : total;
       const between = runs.filter((r) => middle(r) > lo && middle(r) < hi);
-      const opens = rows[i + 1].kind !== "line" || Boolean(rows[i + 1].sound_lead);
-      const unheard = rows[i + 1].kind === "line" && place[i + 1].first === null; // the next row's words were not heard on the scene
+      // kit/addenda/013, section 3.5 (M65): a row sent with no word has no word to be heard. Its cut is everything
+      // that sounds after the first measured silence after the last word of the row before.
+      const nextNoWord = sendsNoWord(rows[i + 1], inputs[i + 1].text);
+      const opens = nextNoWord || Boolean(rows[i + 1].sound_lead);
+      const unheard = !nextNoWord && place[i + 1].first === null; // the next row's words were not heard on the scene
       const noWordBetween = (opens && place[i].last === null) || unheard;
       const serviceTime = [spans[i].heard?.end, spans[i + 1].heard?.start, spans[i].segment?.end, spans[i + 1].segment?.start].filter(Number.isFinite);
       let run = null;
@@ -222,7 +234,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
           // Before a row that opens with a wordless sound: the first measured silence after the last word of the row before.
           run = between.find((r) => !A || r.to >= A.last - WORD_TIME_SLACK_SECONDS) ?? between[0];
           how = "the first measured silence after the last word of the row before (the next row opens with a wordless sound)";
-        } else if (rows[i].kind !== "line" && between.some((r) => r.to - r.from >= WALL_SILENCE_SECONDS - 1e-9)) {
+        } else if (sendsNoWord(rows[i], inputs[i].text) && between.some((r) => r.to - r.from >= WALL_SILENCE_SECONDS - 1e-9)) {
           // Decision B68 (the lead, Dec 2, 2026, 5:31 AM MT): after a wordless row the wall is not placed by where
           // the next row's first word was heard (MEASURED on the scene mustache: heard 0.54 s early, inside the
           // laugh before it). It is the last measured silence of WALL_SILENCE_SECONDS or more before the end of

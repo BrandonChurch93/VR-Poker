@@ -18,7 +18,8 @@ import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
 import { TIMING } from "./retime.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEVEL, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
-import { wordCutOf, makeWordCut, wordCutWav, kLevelDb } from "./wordcuts.mjs";
+import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop } from "./wordcuts.mjs";
+import { checkLoopEven, loopEvenness } from "../../../tools/lib/audiochecks.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -768,7 +769,30 @@ export const shipSound = (row, ctx) => {
     // stretch that passes, its ends joined by a crossfade. The cut is made again here from the kept take, the
     // same way the check made it; the kept take itself is not changed.
     let loopFlag = [];
-    if (isLoop) {
+    // kit/addenda/013, section 3.4 (M64): a loop named in WORD_LOOPS is cut again from its own take for a fault
+    // inside it, at no cost: the stretch through the take's own join, its two new ends joined by that same crossfade.
+    const wordLoopDef = isLoop ? wordLoopOf(row.id) : null;
+    let wordLoop = null;
+    if (wordLoopDef) {
+      const takeSha = sha(src).slice(0, 16);
+      const wholeEven = loopEvenness(d.mono, d.rate);
+      const m = takeSha === wordLoopDef.sha16 ? makeWordLoop(d, wordLoopDef, ctx.checks) : null;
+      if (m && m.ok) {
+        fs.mkdirSync(ctx.workDir, { recursive: true });
+        const cutWav = path.join(ctx.workDir, `${id}.loopcut.wav`);
+        fs.writeFileSync(cutWav, wordCutWav(m.chans, d.rate, wavHeader));
+        const f2 = (v) => v.toFixed(2);
+        wordLoop = { by: wordLoopDef.by, take: path.relative(ctx.root, src), takeSha16: takeSha, takeSeconds: r3(d.seconds), from: wordLoopDef.from, to: wordLoopDef.to, stretchSeconds: r3(m.stretchSeconds), fadeSeconds: r3(m.x / d.rate), law: m.law, lawsTried: m.lawsTried, seconds: r3(m.seconds), crossfade: { db: r1(m.crossfade.db), lo: r1(m.crossfade.lo), hi: r1(m.crossfade.hi), pass: m.crossfade.pass }, marks: m.even.map((l) => ({ name: l.name, pass: l.pass, detail: l.detail })), wholeTake: { sliceMaxOverDb: r1(wholeEven.sliceMaxOverDb), sliceMedianDb: r1(wholeEven.sliceMedianDb), over: wholeEven.over.map((o) => ({ start: r3(o.start), end: r3(o.end), overDb: r1(o.overDb) })) }, sets: {} };
+        loopFlag = [`cut again at no cost for a fault inside the loop (${wordLoopDef.by}): from the take \`${path.relative(ctx.root, src)}\` (sha256 ${takeSha}, ${d.seconds.toFixed(3)} s), whose 10 ms slices stand up to ${wholeEven.sliceMaxOverDb.toFixed(1)} dB over the median slice (${wholeEven.over.map((o) => `${f2(o.start)} to ${f2(o.end)} s, ${o.overDb.toFixed(1)} dB`).join("; ")}), a sound that would come round every ${d.seconds.toFixed(0)} s; kept is the stretch from ${wordLoopDef.from} s on through the take's own join (${d.seconds.toFixed(3)} s is 0 s) to ${wordLoopDef.to} s, ${m.stretchSeconds.toFixed(2)} s in all; its two new ends are joined by a crossfade of ${f2(m.x / d.rate)} s made inside the stretch (${m.law}; fade laws tried: ${m.lawsTried.join(", then ")}; kit/addenda/008, section 3.3), so the loop is ${m.seconds.toFixed(3)} s long and holds nothing of the take from 2.85 to 5.45 s; the level across the crossfade is ${m.crossfade.db.toFixed(1)} dB, and stretches of the same length elsewhere in the loop run from ${m.crossfade.lo.toFixed(1)} to ${m.crossfade.hi.toFixed(1)} dB`];
+        lines.push(`- \`${id}\`: THE LOOP IS ${loopFlag[0].toUpperCase().slice(0, 9)}${loopFlag[0].slice(9)}`);
+        lines.push(`- \`${id}\`: the pass marks of M64 on the new loop (starting numbers; MEASURED on the mean of the two channels): ${m.even.map((l) => `${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`).join("; ")}`);
+        src = cutWav;
+        d = decode(cutWav);
+        parts = soundingParts(d.mono, d.rate, ctx.checks);
+        sounding = parts.length ? { start: r3(parts[0].start), end: r3(parts[parts.length - 1].end) } : null;
+      } else lines.push(`- \`${id}\`: THE LOOP IS NOT CUT AGAIN (${wordLoopDef.by}), and the row keeps its whole take: ${m ? m.why.join("; ") : `the take has other bytes (sha256 ${takeSha}) than the addendum names (${wordLoopDef.sha16})`}`);
+    }
+    if (isLoop && !wordLoop) {
       const bad = checkLoop(d.mono, d.rate, ctx.checks).filter((l) => !l.pass);
       const cut = bad.length === 1 && bad[0].name === "the loop's two ends" ? loopCut(d.mono, d.rate, row, ctx.checks) : null;
       if (cut && cut.loop) {
@@ -871,8 +895,19 @@ export const shipSound = (row, ctx) => {
         }
         files[set.name] = fileFacts(ctx.root, out, { mono: wantMono, rate: d.rate, gainDb: g.gainDb }, ctx.checks);
         loop.sets[set.name] = { ...shipped, proven: last.pass, tried };
+        // M64: the three marks on the file that ships, on the stretch the game loops.
+        let evenWords = "";
+        if (wordLoop) {
+          const back = decode(out);
+          const scale = back.rate / d.rate;
+          const inner = shipped.wrapped ? back.mono.subarray(Math.round(wrapN * scale), Math.round((wrapN + n) * scale)) : back.mono;
+          const even = checkLoopEven(inner, back.rate);
+          wordLoop.sets[set.name] = { pass: even.every((l) => l.pass), marks: even.map((l) => ({ name: l.name, pass: l.pass, detail: l.detail })) };
+          evenWords = `    - the pass marks of M64 on the decoded shipped file, on the stretch the game loops: ${even.map((l) => `${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`).join("; ")}`;
+        }
         lines.push(`  - Set \`${set.name}\`: \`${files[set.name].file}\` (${files[set.name].bytes} bytes, decodes to ${files[set.name].seconds} s by ffmpeg), shipped ${shipped.wrapped ? `WRAPPED: the game loops the stretch ${shipped.start} to ${shipped.end} s` : "as it is: the game loops the whole file"}. The loop check on the decoded shipped file: ${last.pass ? "PASS" : "FAIL"}; ${readBackWords(files[set.name])}`);
         for (const t of tried) lines.push(`    - ${t.how}: ${t.pass ? "PASS" : "FAIL"}; decoded to ${t.decodedSamples} samples; ${t.lines.join("; ")}`);
+        if (evenWords) lines.push(evenWords);
       }
       fs.rmSync(wrappedWav, { force: true });
     }
@@ -883,7 +918,7 @@ export const shipSound = (row, ctx) => {
     const flags = [...(restored ? [restored] : []), ...(managerFlag ? [managerFlag] : []), ...ownFlag, ...strayFlag, ...loopFlag];
     if (loopFlag.length) fs.rmSync(src, { force: true });
     lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : "the whole take at the level that ships")}`);
-    entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files, ...heldOne });
+    entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(wordLoop ? { wordLoop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files, ...heldOne });
   }
   return { entries, lines, notShipped };
 };

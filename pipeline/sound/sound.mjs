@@ -52,7 +52,7 @@ import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, che
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
-import { NOTE, NOTE_VOICE, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
+import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
@@ -298,6 +298,9 @@ const noteChecks = (rows, index, lines) => {
 };
 
 const cmdBuy = () => {
+  // kit/addenda/013 (M61 to M63): the pieces Brandon named are cut from the takes already bought. No new take of
+  // a sound is bought on the note any more; the road stays only for the tests' dry runs.
+  if (flag("note") === true && !dry) fail("No new take of a sound is bought on Brandon's note any more: kit/addenda/013 (M61 to M63) cuts the pieces from the takes already bought. Nothing was bought.", 7);
   needWrapper();
   const id = flag("id");
   const baseRow = sounds().find((s) => s.id === id);
@@ -826,7 +829,7 @@ const measureNoteScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
     fs.mkdirSync(P.voiceCuts, { recursive: true });
     fs.copyFileSync(from, shipped);
     const timing = JSON.parse(fs.readFileSync(path.join(noteCuts, `${NOTE_VOICE.keep}.json`), "utf8"));
-    fs.writeFileSync(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.json`), JSON.stringify({ ...timing, piece: NOTE_VOICE.piece, onANote: `${NOTE.reason} (kit/addenda/012, ${NOTE.call}): made in one call with ${NOTE_VOICE.rows[0]}, whose cut was not kept` }, null, 1) + "\n");
+    fs.writeFileSync(path.join(P.voiceCuts, `${NOTE_VOICE.keep}.json`), JSON.stringify({ ...timing, piece: NOTE_VOICE.piece, onANote: `${NOTE.reason} (${NOTE_LAUGH.short}, ${NOTE_LAUGH.call}): made in one call with ${NOTE_VOICE.rows[0]}, whose cut was not kept` }, null, 1) + "\n");
     laugh.kept = true;
     laugh.after = sha(shipped).slice(0, 16);
   }
@@ -841,7 +844,7 @@ const laughLines = (laugh) => [
 const laughSays = (laugh, rows) => {
   console.log(`  the new cut of ${NOTE_VOICE.keep} as it came: ${f(laugh.seconds, 3)} s, peak ${f(laugh.peakDb, 1)} dB, ${f(laugh.lufs, 1)} LUFS`);
   console.log(laugh.kept ? `  KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is the new cut (sha256 ${laugh.after}; it was ${laugh.before}). ${NOTE_VOICE.rows[0]} is untouched.` : `  NOT KEPT: audio/voice/cuts/${NOTE_VOICE.keep}.wav is as it was (sha256 ${laugh.before}).`);
-  console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
+  console.log(`  Addenda 012 and 013 together: ${noteCharged(rows)} credits charged so far of the ceiling of ${NOTE.ceiling}.`);
 };
 /**
  * `scene --piece peanut --note --measure`: no call. A take of the note that was bought and kept, and whose checks
@@ -870,7 +873,7 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
   const head = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" : `# talk.${NOTE_VOICE.piece}\n`;
   const section = [
     "",
-    `## On Brandon's note: the ${VOICE_UNIT} in one call${stem.endsWith(".remake") ? ", the remake" : ""} (bought ${row.time_mt}; measured ${mtNow()})`,
+    `## On Brandon's note: ${stem.endsWith(`.${NOTE_LAUGH.take}`) ? `${NOTE_LAUGH.unit}, in one call (${NOTE_LAUGH.short}, ${NOTE_LAUGH.call})` : `the ${VOICE_UNIT} in one call${stem.endsWith(".remake") ? ", the remake" : ""}`} (bought ${row.time_mt}; measured ${mtNow()})`,
     "",
     `- Why this call: ${row.note.split(";")[0]}`,
     ...laughLines(laugh),
@@ -899,12 +902,12 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
   for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
   laughSays(laugh, rows);
   console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}`);
-  console.log(passed ? "Every machine check and every mark passed. Commit and push the ledger and the kept files." : stem.endsWith(".remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A check or a mark was missed: the one remake is bought with --remake "<what missed>". Commit and push first.');
+  console.log(passed ? "Every machine check and every mark passed. Commit and push the ledger and the kept files." : "A check or a mark was missed: the take is not kept, its numbers go to the lead, and nothing more is bought (no remake on the same string). Commit and push.");
   process.exit(passed ? 0 : 3);
 };
 
 const cmdScene = () => {
-  if (!flag("recut") && !(flag("note") && flag("measure"))) needWrapper();
+  if (!flag("recut") && !(flag("note") && (flag("measure") || flag("plan")))) needWrapper();
   let key = flag("piece");
   let piece = pieces().find((p) => p.key === key);
   if (!piece) fail(`No piece "${key}" in ${config.talk.reviewSet}. Nothing was bought.`);
@@ -961,6 +964,22 @@ const cmdScene = () => {
   if (characters !== counted) fail(`The piece ${key} is counted at ${piece.characters} characters in ${config.talk.reviewSet}${wordless ? `, ${counted} with the ${wordlessFiller.length} characters that follow each of its ${wordless} wordless rows` : ""}; the texts to send add up to ${characters}. Nothing was bought.`);
   if (characters > E.dialogueMaxCharacters) fail(`The piece ${key} is ${characters} characters, over elevenlabs.dialogueMaxCharacters (${E.dialogueMaxCharacters}). It is cut into scenes first. Nothing was bought.`);
 
+  // kit/addenda/013, section 3.5: the laugh's one call on paper. No call, no key, nothing written.
+  if (noteAsk && flag("plan")) {
+    const ledger = readLedger(P.ledger);
+    const p = laughPlan(ledger, inputs.map((i) => i.text), voicePrice(ledger), E.paidRetries);
+    console.log(`The laugh's one call on paper (${NOTE_LAUGH.short}, section 3.5, ${NOTE_LAUGH.call}). No call is made by this command.`);
+    console.log(`  POST /v1/text-to-dialogue/with-timestamps, model ${E.voiceModel}, ${p.rows.length} rows in the scene's order:`);
+    sceneRows.forEach((r, i) => console.log(`    ${r.id} (${r.speaker}, ${inputs[i].text.length} characters): "${inputs[i].text}"`));
+    console.log(`  characters sent: ${p.characters}; price ${f(p.price, 4)} credits a character (the ledger's measured price of a voice call); planned ${p.planned} credits (rounded up)`);
+    console.log(`  the ledger's rows with the reason "${NOTE.reason}": ${p.callsMade} calls made, ${p.rowsCharged} of them charged; ${p.charged} credits charged`);
+    console.log(`  ${p.charged} charged + ${p.planned} planned = ${p.sum} of the ceiling of ${p.ceiling}; ${p.left} left before the call, ${p.leftAfter} after it`);
+    console.log(`  the ledger's total: ${runningTotal(ledger)} of ${E.cap}; with this call ${runningTotal(ledger) + p.planned}`);
+    console.log(`  the guard (one call; no remake on the same string; one retry after a failed call): ${p.guard.ok ? `open: "${p.guard.note}"` : `closed: ${p.guard.why}`}`);
+    console.log(`  the ceiling: ${p.may.ok ? "not passed" : p.may.why}`);
+    console.log(`  kept if bought: audio/voice/source/${key}.${NOTE_LAUGH.take}.wav and .json; only the cut of ${NOTE_VOICE.keep} is kept, and only if every check and every mark passes`);
+    process.exit(p.ok ? 0 : 7);
+  }
   // A kept take of the note that was not measured as it came back is measured here, with no call.
   if (noteAsk && flag("measure")) return noteMeasure({ key, sceneRows, inputs });
   // A second cut of a kept take buys nothing: it comes before every rule of buying.
@@ -982,8 +1001,9 @@ const cmdScene = () => {
   const retry = flag("retry");
   let why = "take 1 of 1";
   if (noteAsk) {
-    // The note's own guard: one new take, one remake after a failed check or mark, one retry after a failed call.
-    const g = noteGuard(rows, { id: key, kind: "voice", unit: VOICE_UNIT, remake: remake || null, retry: retry || null, paidRetries: E.paidRetries });
+    // The note's own guard: one new take, one retry after a failed call.
+    // kit/addenda/013, section 3.5 (M65): the unit that is open is the laugh with no word. One call; no remake.
+    const g = noteGuard(rows, { id: key, kind: "voice", unit: NOTE_LAUGH.unit, remake: remake || null, retry: retry || null, paidRetries: E.paidRetries, noRemake: true, by: NOTE_LAUGH });
     if (!g.ok) fail(`${g.why} Nothing was bought.`, 7);
     why = g.note;
   } else if (remake) {
@@ -1032,7 +1052,7 @@ const cmdScene = () => {
     const last = rows.filter((r) => num(r.account_remaining) !== null).pop();
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
-    if (noteSum) console.log(`  Addendum 012: ${noteSum.charged} credits charged so far + ${planned} planned = ${noteSum.sum} of its ceiling of ${NOTE.ceiling}.`);
+    if (noteSum) console.log(`  Addenda 012 and 013 together: ${noteSum.charged} credits charged so far + ${planned} planned = ${noteSum.sum} of the ceiling of ${NOTE.ceiling}.`);
 
     const body = { inputs, model_id: E.voiceModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; ${lineOf ? `${LINE_NOTE}, of the piece ${lineOf}` : `one scene of ${sceneRows.length} rows`} (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
@@ -1089,7 +1109,7 @@ const cmdScene = () => {
       if (attempt === 1 && formatRefused && charged === 0 && next && !retry) {
         fs.writeFileSync(P.format, JSON.stringify({ ...formatNow(), voiceFormat: next, voiceMeasured: true, voiceWhen: mtNow(), voiceNote: `The account (tier ${after.tier}) refused ${format} for a voice scene: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format} for a voice scene; nothing was charged. Asking once more with ${next} (the one retry).`);
-        why = noteAsk ? noteWhy(VOICE_UNIT, { retry: `the account refused the format ${format}` }) : `retry of take 1 of 1: the account refused the format ${format}`;
+        why = noteAsk ? noteWhy(NOTE_LAUGH.unit, { retry: `the account refused the format ${format}`, by: NOTE_LAUGH }) : `retry of take 1 of 1: the account refused the format ${format}`;
         format = next;
         continue;
       }
@@ -1113,7 +1133,7 @@ const cmdScene = () => {
       : `sent as \`model_id\` \`${E.voiceModel}\`; the answer names no model, in its headers or its fields, and ${hist.found ? "its history item names none" : hist.why}: the model is STATED by the request, and the account lists it (MEASURED)`;
 
     // Keep the scene and its timing data, close the row, then measure.
-    const stem = `${key}.take1${remake ? ".remake" : ""}`;
+    const stem = noteAsk ? `${key}.${NOTE_LAUGH.take}` : `${key}.take1${remake ? ".remake" : ""}`;
     fs.mkdirSync(P.voiceSource, { recursive: true });
     const bytes = Buffer.from(answer.audio_base64, "base64");
     const ext = format.startsWith("pcm_") ? "pcm" : format.split("_")[0];
@@ -1160,7 +1180,7 @@ const cmdScene = () => {
       : [`# talk.${key}: ${piece.name}`, "", `- Piece: \`${config.talk.reviewSet}\`, \`${key}\`: ${sceneRows.length} rows (${piece.ids.join(", ")}), ${characters} characters, voiced as one scene (\`kit/11-TALK.md\`, section 7)`, `- Voices: ${[...new Set(sceneRows.map((r) => r.speaker))].map((s) => `${s} \`${E.voices[s].id}\` (${E.voices[s].name})`).join("; ")}`, ""].join("\n");
     const section = [
       "",
-      noteAsk ? `## On Brandon's note: the ${VOICE_UNIT} in one call${remake ? ", the remake" : ""} (${mtNow()})` : `## Take 1${remake ? ", the remake" : ""} (${mtNow()})`,
+      noteAsk ? `## On Brandon's note: ${NOTE_LAUGH.unit}, in one call (${NOTE_LAUGH.short}, ${NOTE_LAUGH.call}) (${mtNow()})` : `## Take 1${remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
       ...(noteAsk ? laughLines(laugh) : []),
@@ -1198,7 +1218,7 @@ const cmdScene = () => {
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
     console.log(`  heard by speech-to-text (STATED by a tool, kit/addenda/009, section 5): ${words.faults.length ? `a fault by both hearings: ${words.faults.join(", ")}` : "no fault by both hearings"}; a line's one remake, alone: ${words.remake.join(", ") || "none"}; to listen to first: ${words.listen.map((x) => x.id).join(", ") || "none"}`);
     if (noteAsk) laughSays(laugh, rows);
-    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept files before the next call." : 'A machine check failed: the scene is remade at once, once: --remake "<the check that failed>" (kit/11-TALK.md, section 7). Commit and push first.');
+    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept files before the next call." : noteAsk ? "A check or a mark was missed: the take is not kept, its numbers go to the lead, and nothing more is bought (no remake on the same string). Commit and push." : 'A machine check failed: the scene is remade at once, once: --remake "<the check that failed>" (kit/11-TALK.md, section 7). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }
 };
