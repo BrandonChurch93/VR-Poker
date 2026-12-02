@@ -127,7 +127,7 @@ Until the sets exist:
 
 - The number a unit carries is the ceiling rule 35 gives it: 4 with a stand-in anywhere in it, 6 with an open severe fault.
 - A unit with neither carries 6 and the word `clear`. Clear means the scale has nothing against it and it is waiting for Brandon's eye. It does not mean the unit is weaker than his finished work; nobody has been able to measure that. Every status that gives a number says this in one line.
-- A unit Brandon has said looks good, in his own words, is final [HOUSE-RULES.md, 3c]. Write "Accepted by Brandon, <date>" beside it, with his words. His eye is given its chance at the three review stops.
+- A unit Brandon has said looks good, in his own words, is final [HOUSE-RULES.md, 3c]. Write `Accepted by Brandon` and the date beside it, with his words. His eye is given its chance at the three review stops.
 - The project's score is the lowest unit's number, as always [quality-bar.md, rule 3].
 - Which unit is worked on first: one with a stand-in; then the most open severe faults; then the most open major faults; then the one furthest from its approved picture by R1.
 - A gain, for rules 16 and 17: fewer open severe faults; with none open, fewer open major faults; with none of those either, the middle of three fresh reviewers picks this round's still over last round's as closer to the approved picture (R1, second question).

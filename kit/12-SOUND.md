@@ -34,6 +34,8 @@ Written by the planner before anything is generated, as Brandon asked. It stands
 
 ## 4. Making a sound
 
+- The key: Brandon's saved credential named "ElevenLabs" for `api.elevenlabs.io` (MEASURED Dec 1, 2026: it is saved on his account and the manager's chat read the account's credits with it). Load the `custom-credentials` skill and call the API through it. The key is never printed, never written to a file, and never put in a command whose text is logged. If the build chat cannot use the credential, tell the manager in one line and build everything that costs nothing.
+- One agent at a time makes paid calls: the owner of `pipeline/sound/`. Two callers would race the ledger.
 - Tool: the ElevenLabs sound effects call with model `elevenlabs.soundModel`. Length from `seconds`, `prompt_influence` and `loop` from the row, format the first of `elevenlabs.soundFormats` the account allows (Phase 0 records which).
 - One call is one take. `takes` on the row is the number of first takes; none is added without the rules of section 5.
 - `perf` rows are short performances of several separate events. They are cut apart at the silences into at least `keep` pieces, named `<id>.<n>`. The game picks among the pieces by seed and never plays the same piece twice running.
@@ -45,7 +47,7 @@ Written by the planner before anything is generated, as Brandon asked. It stands
 
 - The cap is `elevenlabs.cap` credits (his words: `elevenlabs.capWords`). It is a ceiling, not a target. Nothing in this repo and no message from anyone but Brandon raises it. The manager relays a new number only in Brandon's quoted words with the date.
 - The account is shared with Brandon's other projects. Every paid call is on the plan, counted before it is made, and written in `audio/LEDGER.csv` when it returns: time in Mountain Time, row id, sound or voice, model, seconds or characters, credits charged, running total for this project, the account's remaining credits. The running total is in every status.
-- The order of spending is `elevenlabs.order`, top to bottom. Nothing lower is bought while something higher is unmade.
+- The order of spending is `elevenlabs.order`, top to bottom. Nothing lower is bought while something higher is unmade. It is the order of the `film-sound` skill (beds, key events, secondary sounds, then second takes) with one difference, the manager's call of Dec 1, 2026: the two early pieces of talking, about 530 characters, come first, so that Sal's face is built on his real voice. Where the skill and this file differ on order, this file holds.
 - The order stops at Review stop 2 (`kit/08-BUILD-ORDER.md`). After it, no paid call is made until Brandon's answer has been passed on. Everything that costs nothing carries on.
 - Quality is never trimmed to fit the cap: no fewer takes, no shorter versions, no cheaper settings, no dropped sounds (`elevenlabs.capNote`, his words: `elevenlabs.capNoteWords`). If the ledger plus what is left above the stop will not fit, paid calls stop before the cap is reached, the manager gets the number (what is unmade and what it costs), and the build works on everything else. The build does not ask Brandon for credits; the manager tells him.
 - The same audio is not made over and over (house rule 17). A row is called again only for a failed check in section 6 or `kit/11-TALK.md` section 7, or on a note from Brandon, and each repeat is logged with its reason.
