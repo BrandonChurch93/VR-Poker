@@ -231,7 +231,7 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   the page's own limit of -0.1 dB, which they never meet. After the limiter itself: none. True peak (between samples) of review.hand with the
   page's guard: -0.87 dB (`npm run sound:takepeak`); with the fixed curve alone it was -0.63 dB.
 - TWO RENDERS OF ONE TAKE ARE NOT THE SAME SAMPLES in the build's headless browser. MEASURED, with
-  no guard at all: 63% to 68% of the frames differ, by 1.19e-7 at the most (one step of a 32-bit
+  no guard at all: 51% to 72% of the frames differ, over five takes, by 1.19e-7 at the most (one step of a 32-bit
   float; -138.5 dB of full scale). It was so before the limiter. The cause is UNKNOWN. So no measure
   here sets two renders of a take against each other bit for bit: `renderTake(..., { tap: true })`
   keeps the master's own sound on two more channels of the same render. The limiter itself gives
@@ -268,8 +268,13 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   | A5.16, Donnie | the worst turn of 24: 120 degrees right | +2.13 | -3.13 | -2.93 |
 
   The room off: A6.34 at the seat +2.26 / -2.97 dB, square +2.57 / -3.16 dB; A5.16 at the seat
-  -1.14 / +1.72 dB, square -2.03 / +1.65 dB. The owner before measured A6.34 at +1.61 dB with the
-  room off; why this render gives +2.26 dB is UNKNOWN (the list and the player moved between).
+  -1.14 / +1.72 dB, square -2.03 / +1.65 dB. The owner before measured A6.34 at +1.61 / -2.88 dB with
+  the room off; why this render gives +2.26 / -2.97 dB is UNKNOWN. Ruled out: the list's numbers of
+  A6.34 and A5.16 (the same at cd749c6 and now), the voice files' bytes (no file under
+  public/audio/*/voice moved), src/sound/places.ts and the seat's numbers in the config (not
+  moved), the head (both [0, 1.2, 0.9] facing -z), and a turn of the head (no turn of the 24 gives
+  +1.61 / -2.88). Not ruled out: how the older number was measured; its command is not written
+  down.
 - Under about 100 Hz the gain follows the wave itself more and adds more: a steady 55 Hz tone 3.4 dB
   over, harmonics together -54.1 dB; 40 Hz, -45.6 dB (MEASURED in node). That is the price of a
   5 ms look-ahead. Whether it can be heard is UNKNOWN.
@@ -304,11 +309,14 @@ MEASURED, 2 December 2026, the room on, the guard off:
 | hand.whole seed 1987 | 6840 | -3.63 / -3.44 dB | 0 | 0 | 0 | none |
 
 - THE SAME TAKES MEASURED AGAIN at 8:25 to 8:45 AM MT for M41 (the records of out/work/sound/) give
-  numbers a little off this table: seed 2 +2.67 dB, 1045 samples, -3.47 dB; seed 3 +2.38 dB, 1071
-  samples, -3.18 dB; seed 1987 the same as here but 971 ms; review.hand +1.87 dB, 745 samples, -2.67 dB; the holds are the same 27, 29 and
-  19. Why is UNKNOWN: no file outside this folder moved between; two commits to the player came
-  after the table (ee8093d, ab0c113), and the limiter's commit leaves the graph with the guard off
-  as it was (STATED, by reading).
+  numbers a little off this table: seed 2 +2.67 dB, 1045 samples, 736 ms, -3.47 dB; seed 3 +2.38 dB,
+  1071 samples, 881 ms, -3.18 dB; seed 1987 the same as here but 971 ms; review.hand +1.87 dB, 745
+  samples, -2.67 dB. The holds are the same 27, 29, 29 and 19. WHY, MEASURED at 8:58 AM MT: one
+  take (review.hand seed 27) through `sound:nightguard --take` on the tree of cd749c6, where this
+  table was written, gives the table's numbers (+1.941 dB, 732 samples, -2.741 dB); on the tree of
+  0751a6e it gives today's (+1.866 dB, 745 samples, -2.666 dB). So the move is in what
+  `agent/sound-m39` holds and cd749c6 does not: M39's level rule (d96f0a7) and the list with
+  `lufsAfterBand`. It is not the limiter's commits. UNKNOWN: which of the two, and by how much each.
 - THE COUNT IS NOT ZERO IN PLAIN PLAY. It was sent to the lead at 7:34 AM MT (M37). No level was
   moved. The ruling is the lead's and the manager's.
 - A voice sounds in every hold. 58 of the 85 holds of the three nights have no one-shot.
