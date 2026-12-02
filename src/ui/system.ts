@@ -6,6 +6,7 @@ import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
+import { headBox } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
@@ -13,28 +14,16 @@ import { boxOfPlacement, placeCaption, seatView, stillGood, turn, type Box, type
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
-/** While a fingertip rests on a press-and-hold item, the hands system gives one of these each tick. */
-export const PRESS_HOLD_SEAT = "watch.hold:setSeat";
-export const PRESS_HOLD_LEAVE = "watch.hold:leave";
+/** The names the hands' watch gives the two press-and-hold items (src/hands/system.ts), and the ui's names for them. */
+const HELD: Record<string, "setSeat" | "leave"> = { seat: "setSeat", leave: "leave" };
 
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 
 /**
- * The box around a man's face. A man's scene may give his head's place as `head` on his slice of the
- * world; until it does, the face is taken from the seat's numbers, which is a stand-in.
+ * The box no caption may cover: a man's head, his hair and what he has in his mouth, where his pose
+ * puts them at the world's tick (the men's own answer, src/scenes/sal/puppet/api.ts).
  */
-export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => {
-  const t = ui.standInFace;
-  const given = (world.men[man] as unknown as { head?: Vec3 }).head;
-  let mid: Vec3;
-  if (Array.isArray(given) && given.length === 3) mid = given;
-  else {
-    const out = c.seat.tableDiameterM / 2 + t.behindRailM;
-    const y = c.seat.tableHeightM + t.aboveFeltM * c.seat.heightsRelativeToVince[man];
-    mid = man === "Sal" ? [0, y, -out] : man === "Vince" ? [-out, y, 0] : [out, y, 0];
-  }
-  return { min: [mid[0] - t.halfM, mid[1] - t.halfM, mid[2] - t.halfM], max: [mid[0] + t.halfM, mid[1] + t.halfM, mid[2] + t.halfM] };
-};
+export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -86,9 +75,12 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
   }
-  const held = !u.helpOpen ? null : presses.includes(PRESS_HOLD_LEAVE) ? "leave" : presses.includes(PRESS_HOLD_SEAT) ? "setSeat" : null;
-  u.hold = held === null ? null : u.hold && u.hold.item === held ? u.hold : { item: held, fromTick: tick };
-  u.watchUp = watchIsUp(world, inputs.head.p);
+  // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
+  const watch = world.hands.more ? world.hands.more.watch : null;
+  const held = u.helpOpen && watch && watch.touching ? HELD[watch.touching] ?? null : null;
+  u.hold = held && watch ? { item: held, fromTick: watch.touchingSince } : null;
+  // The hands' own reading of the raised wrist is the one the watch answers to; with no hands state, the wrist's turn alone.
+  u.watchUp = watch ? watch.up : watchIsUp(world, inputs.head.p);
 
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
   u.handName = u.helpOpen && view ? view.seats.You.handName : null;

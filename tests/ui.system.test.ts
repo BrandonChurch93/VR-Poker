@@ -9,9 +9,11 @@ import { standInsSeen } from "../src/core/parts";
 import { cardOf, nameOf } from "../src/game/cards";
 import { LINES } from "../src/talk/data";
 import { captionParts } from "../src/talk/captions";
-import { PRESS_HELP, PRESS_HOLD_LEAVE, PRESS_HOLD_SEAT, faceBox, playerCardsBox, system } from "../src/ui/system";
+import { PRESS_HELP, faceBox, playerCardsBox, system } from "../src/ui/system";
 import { boxOfPlacement, overlaps, rectOfBox, seatView, stillGood } from "../src/ui/placer";
 import { captionSize } from "../src/ui/cards";
+import { helpOnWrist } from "../src/ui/help";
+import { handsTuning } from "../src/hands/tuning";
 
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
 const fresh = (): World => {
@@ -86,16 +88,26 @@ describe("the ui system", () => {
     expect(world.ui.helpSince).toBe(40);
   });
 
-  it("keeps the tick a press-and-hold began on while the same item is held, and only while the help is open", () => {
+  it("shows the press-and-hold item the hands say a fingertip rests on, from the tick they say, and only while the help is open", () => {
     const world = fresh();
-    step(world, 1, () => {}, [PRESS_HOLD_LEAVE]);
+    const touch = (touching: string | null, touchingSince: number) => (world.hands.more.watch = { up: true, touching, touchingSince, given: false });
+    touch("leave", 1);
+    step(world, 1);
     expect(world.ui.hold).toBe(null);
+    touch(null, 2);
     step(world, 2, () => {}, [PRESS_HELP]);
-    for (let tick = 3; tick < 20; tick++) step(world, tick, () => {}, [PRESS_HOLD_LEAVE]);
+    touch("leave", 3);
+    for (let tick = 3; tick < 20; tick++) step(world, tick);
     expect(world.ui.hold).toEqual({ item: "leave", fromTick: 3 });
-    step(world, 20, () => {}, [PRESS_HOLD_SEAT]);
+    touch("seat", 20);
+    step(world, 20);
     expect(world.ui.hold).toEqual({ item: "setSeat", fromTick: 20 });
+    // The watch's own button is no press-and-hold item.
+    touch("watch", 21);
     step(world, 21);
+    expect(world.ui.hold).toBe(null);
+    touch(null, 22);
+    step(world, 22);
     expect(world.ui.hold).toBe(null);
   });
 
@@ -130,17 +142,48 @@ describe("the ui system", () => {
     expect(world.ui.captions.length).toBe(1);
   });
 
-  it("sees the watch turned to the eyes", () => {
+  it("takes the raised watch from the hands, and from the wrist's turn alone when there is no hands state", () => {
     const world = fresh();
+    world.hands.more.watch.up = true;
     step(world, 1);
-    // The wrist straight under the eyes: with no turn its back points up at them; turned over, away.
+    expect(world.ui.watchUp).toBe(true);
+    world.hands.more.watch.up = false;
+    step(world, 2);
+    expect(world.ui.watchUp).toBe(false);
+    // An older world with no hands state: the wrist straight under the eyes, its back up at them; then turned over, away.
+    (world.hands as unknown as { more: unknown }).more = undefined;
     const eye = stillInputs(0, config).head.p;
     world.hands.left.wrist = { p: [eye[0], eye[1] - 0.3, eye[2]], q: [0, 0, 0, 1] };
-    step(world, 2);
+    step(world, 3);
     expect(world.ui.watchUp).toBe(true);
     world.hands.left.wrist = { p: [eye[0], eye[1] - 0.3, eye[2]], q: [1, 0, 0, 0] };
-    step(world, 3);
+    step(world, 4);
     expect(world.ui.watchUp).toBe(false);
+  });
+
+  it("puts the two press-and-hold items on the wrist where the card shows them, far enough apart for a fingertip", () => {
+    const on = helpOnWrist(config);
+    const { setSeat, leave } = on.spots;
+    const apart = Math.hypot(setSeat.at[0] - leave.at[0], setSeat.at[1] - leave.at[1], setSeat.at[2] - leave.at[2]);
+    // Twice the reach of a fingertip on the watch (src/hands/tuning.ts), so the two never answer to one touch.
+    expect(apart).toBeGreaterThan(2 * handsTuning.watchTouchM);
+    for (const spot of [setSeat, leave]) {
+      expect(spot.halfRightM).toBeGreaterThan(0.01);
+      expect(spot.halfUpM).toBeGreaterThan(0.005);
+      // On the card: in its plane, between its lower and upper edge and its two sides.
+      const from = [spot.at[0] - on.foot[0], spot.at[1] - on.foot[1], spot.at[2] - on.foot[2]];
+      const along = from[0] * on.right[0] + from[1] * on.right[1] + from[2] * on.right[2];
+      const above = from[0] * on.up[0] + from[1] * on.up[1] + from[2] * on.up[2];
+      const out = from[0] * on.facing[0] + from[1] * on.facing[1] + from[2] * on.facing[2];
+      expect(Math.abs(out)).toBeLessThan(1e-9);
+      expect(Math.abs(along) + spot.halfRightM).toBeLessThanOrEqual(on.widthM / 2);
+      expect(above - spot.halfUpM).toBeGreaterThan(0);
+      expect(above + spot.halfUpM).toBeLessThan(on.heightM);
+    }
+    // "Set my seat again" is on the left as the card is read, "Leave the table" on the right.
+    const side = (at: number[]) => (at[0] - on.foot[0]) * on.right[0] + (at[1] - on.foot[1]) * on.right[1] + (at[2] - on.foot[2]) * on.right[2];
+    expect(side(setSeat.at)).toBeLessThan(0);
+    expect(side(leave.at)).toBeGreaterThan(0);
   });
 
   it("shows each part of a spoken line in its turn, in the script's own words, hung clear of the faces and the cards", () => {

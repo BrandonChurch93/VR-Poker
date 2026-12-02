@@ -194,11 +194,13 @@ describe("the deal", () => {
     for (; tick <= end; tick++) tickOf(things, tick);
     const pileAt = placeOf("discards").at;
     // Each seat's row lies on its own side of its line, and T's discard pile lies across the line of the
-    // player, Vince and Donnie. It lies on Sal's own side: he deals, and T draws the pile by his deck.
+    // player and of Vince. It lies on the own half of Sal (he deals; T draws the pile by his deck) and of Donnie.
     for (const seat of SEAT_NAMES) for (const t of cardsAt(things, "row", seat)) expect(isPastLineOf(seat, [t.p[0], t.p[2]])).toBe(false);
-    expect(SEAT_NAMES.filter((seat) => isPastLineOf(seat, pileAt)).sort()).toEqual(["Donnie", "Vince", "You"]);
+    expect(SEAT_NAMES.filter((seat) => isPastLineOf(seat, pileAt)).sort()).toEqual(["Vince", "You"]);
+    // Nothing at the start of a night has crossed anyone's line but what lies in the middle.
+    for (const seat of SEAT_NAMES) for (const part of placeOf(`money.${seat}`).parts) expect(isPastLineOf(seat, part.at)).toBe(false);
     let count = 0;
-    for (const seat of ["Vince", "You", "Donnie"] as const) {
+    for (const seat of ["Vince", "You"] as const) {
       handOf(things, seat).forEach((t, n) => discard(things, t, tick, clock, n * 3));
       for (let n = 0; n < 200; n++, tick++) tickOf(things, tick);
       count += 5;
@@ -308,6 +310,11 @@ describe("money", () => {
     past = pastTheLine(things, "You");
     expect(past.stacks).toBe(2 + game.rollValue / game.stackValue);
     expect(past.money.length).toBe(3);
+    // A stack set down on the far side of the middle has crossed his line too.
+    carryOver(stacks[3].id, [0.02, TABLE.feltY + 0.04, -0.22]);
+    expect(pastTheLine(things, "You").stacks).toBe(3 + game.rollValue / game.stackValue);
+    carryOver(stacks[3].id, [-0.2, TABLE.feltY + 0.04, 0.2]);
+    expect(pastTheLine(things, "You").stacks).toBe(2 + game.rollValue / game.stackValue);
     // A stack set down short of the line is not counted.
     carryOver(stacks[2].id, [0, TABLE.feltY + 0.04, LINE.radius + 0.03]);
     expect(pastTheLine(things, "You").stacks).toBe(2 + game.rollValue / game.stackValue);

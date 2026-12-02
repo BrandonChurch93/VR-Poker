@@ -14,7 +14,8 @@
 //                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
 import type { GameEvent } from "../game/events";
 import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
-import { musicIds, SOUND } from "./book";
+import { bedGain } from "../scenes/room/index";
+import { SOUND } from "./book";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
@@ -45,7 +46,9 @@ const startBed = (world: World, ctx: Ctx, id: string, source: string, gain = 1) 
   addSound(world, { id, kind: "sound", source, at: placeOf(source, world, ctx.config), loop: true, key: id, gain, fadeTicks: Math.round(TUNING.bedFadeSeconds * ctx.clock.tickHz) });
 };
 
-const neonGain = (world: Readonly<World>) => (world.room.lamp.on ? TUNING.neonGainLampOn : 1);
+// The neon's hum comes up when the lamp is out: the level is the room's own rule (src/scenes/room,
+// bedGain), read for where the lamp is going, never repeated here.
+const neonGain = (world: Readonly<World>) => bedGain("bed.neon", { lamp: { ...world.room.lamp, level: world.room.lamp.on ? 1 : 0 } });
 
 const stepBeds = (world: World, ctx: Ctx) => {
   const open = indexOf(world).open;
@@ -54,6 +57,8 @@ const stepBeds = (world: World, ctx: Ctx) => {
     if (wanted && !open.has(id)) startBed(world, ctx, id, source, id === "bed.neon" ? neonGain(world) : 1);
     else if (!wanted && open.has(id)) quiet(world, ctx, id, TUNING.bedFadeSeconds);
   }
+  // The hum's level follows the lamp, by the room's own rule. Where the room has written the row on a
+  // pull of the chain, the log already holds that level and none is added: it is never set twice.
   const neon = indexOf(world).open.get("bed.neon");
   if (neon && neon.gain !== neonGain(world)) resound(world, ctx, "bed.neon", { gain: neonGain(world), source: "neon", fadeSeconds: TUNING.bedFadeSeconds });
 };
@@ -68,22 +73,34 @@ const stepFan = (world: World, ctx: Ctx) => {
   // is not counted a tick late or missed.
   const step = fan.speed / ctx.clock.tickHz;
   const turnsAt = (angle: number) => Math.floor((angle + step / 2) / turn);
+  // One tick a turn: where another system has written this turn's tick on this tick, none is added.
+  if (indexOf(world).playedAt.get("fan.tick") === world.tick) return;
   if (turnsAt(fan.angle) !== turnsAt(fan.angle - step)) sounding(world, ctx, { id: "fan.tick", source: "fan", force: TUNING.fanTickForce });
 };
 
+/** The radio's music that sounds now, under whatever key its row was written. */
+const radioOpen = (world: Readonly<World>, ctx: Ctx) => {
+  const ids = ctx.config.music.radio.map((p) => p.id);
+  return [...indexOf(world).open].filter(([, o]) => o.kind === "music" && ids.includes(o.id));
+};
+
 const stepRadio = (world: World, ctx: Ctx, tick: number) => {
-  const ix = indexOf(world);
   const wanted = world.room.radio.pieceId;
-  const playing = ix.open.get(RADIO_KEY);
-  if (playing && playing.id !== wanted) quiet(world, ctx, RADIO_KEY);
-  if (wanted && playing?.id !== wanted && musicIds(ctx.config).includes(wanted)) {
-    if (!indexOf(world).open.has(STATIC_KEY)) startBed(world, ctx, STATIC_KEY, RADIO_KEY);
-    addSound(world, { id: wanted, kind: "music", source: RADIO_KEY, at: placeOf(RADIO_KEY, world, ctx.config), key: RADIO_KEY, offsetTicks: Math.max(0, tick - world.room.radio.since) });
+  const mine = indexOf(world).open.get(RADIO_KEY);
+  if (mine && mine.id !== wanted) quiet(world, ctx, RADIO_KEY);
+  // The radio's piece sounds once: where another system has written its row (the room, under a key of
+  // its own), none is added. The piece starts where the radio is in it: the night's first, part way in.
+  const there = radioOpen(world, ctx).some(([, o]) => o.id === wanted);
+  if (wanted && !there && ctx.config.music.radio.some((p) => p.id === wanted)) {
+    const into = (world.room.radioQueue?.offsetTicks ?? 0) + Math.max(0, tick - world.room.radio.since);
+    addSound(world, { id: wanted, kind: "music", source: RADIO_KEY, at: placeOf(RADIO_KEY, world, ctx.config), key: RADIO_KEY, offsetTicks: into });
   }
-  // Static stays through the short gap between two pieces and stops when the radio has been off a while.
+  // Static lies under the radio's music, stays through the short gap between two pieces, and stops
+  // when the radio has been off a while.
   const after = indexOf(world);
-  const stopped = after.stoppedAt.get(RADIO_KEY);
-  if (!after.open.has(RADIO_KEY) && after.open.has(STATIC_KEY) && stopped !== undefined && tick - stopped >= Math.round(TUNING.radioStaticAfterSeconds * ctx.clock.tickHz))
+  const on = radioOpen(world, ctx).length > 0;
+  if (on && !after.open.has(STATIC_KEY)) startBed(world, ctx, STATIC_KEY, RADIO_KEY);
+  if (!on && after.open.has(STATIC_KEY) && after.musicStoppedAt >= 0 && tick - after.musicStoppedAt >= Math.round(TUNING.radioStaticAfterSeconds * ctx.clock.tickHz))
     quiet(world, ctx, STATIC_KEY, TUNING.bedFadeSeconds);
 };
 
