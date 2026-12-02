@@ -9,7 +9,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { kindOf, qLying, qTurn, yawOf } from "./kinds";
-import { SIM, groundAt, halfOf, isFlat, isFree, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
+import { SIM, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
 import { cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastTheLine, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -150,7 +150,9 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
   const pose = isCard(t) ? fanCardPose(grip, 0, 1) : grip;
-  t.p = [pose.p[0], pose.p[1], pose.p[2]];
+  // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+  const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
+  t.p = keepOut(pose.p, half, radiusOf(t));
   t.q = [pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
 };
 
