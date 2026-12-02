@@ -217,10 +217,28 @@ export function perform(inp) {
   // 5. laughs and other wordless sounds, from the pulses of the sound
   const marks = mouth.marks.slice(), accents = [], looks = [], pulseNotes = [];
   const stretches = [];
+  let midNotBaked = false;
   // A line whose timing record carries no word (kit/addenda/013, section 3.5) is the sound its `sound_lead` and its
   // direction name, not its caption ("Heh." names no sound): the laugh is sought and worn over the whole cut.
   if (wordless) stretches.push({ from: 1, to: last - 1, text: inp.noWord && row.spoken ? [row.sound_lead, row.tag || row.how].filter(Boolean).join(" ") : row.text || row.tag || "" });
-  else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+  else if (voice) {
+    if (row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+    // A LAUGH INSIDE A LINE (`sound_mid`: after so many words the voice laughs): where the voice laughs the face
+    // laughs. The stretch is the quiet between that word and the next, as the voice's own timing gives it, and the
+    // pulses are sought in the sound there. Only a sound that wears a sheet face (a laugh) is taken: the other
+    // sounds inside a line (a sigh, a scoff) stay as they were. A silent row has no sound to seek in and its
+    // made-up length leaves no room between two words (its length is the talk's, `talk.silentCharactersPerSecond`),
+    // so it gets none, and the record says so.
+    for (const mid of row.sound_mid || []) {
+      const { kind } = wordlessKind(data.wordless, mid.tag || "");
+      if (!kind.sheet) continue;
+      const k = mid.after_words;
+      if (!(k >= 1 && k < times.length)) { warnings.push(`the sound inside the line ("${mid.tag}") stands after word ${k} of ${times.length}: not between two words, not baked`); continue; }
+      const from = frameOf(times[k - 1].end + 0.03), to = frameOf(times[k].start - 0.03);
+      if (to - from < 4) { warnings.push(`the sound inside the line ("${mid.tag}") has ${Math.max(0, to - from)} frames between word ${k} and the next: no room, not baked`); continue; }
+      stretches.push({ from, to, text: mid.tag });
+    }
+  } else if ((row.sound_mid || []).some((mid) => wordlessKind(data.wordless, mid.tag || "").kind.sheet)) midNotBaked = true;
   for (const st of stretches) {
     const { kind, size } = wordlessKind(data.wordless, st.text);
     let pulses;
@@ -358,5 +376,7 @@ export function perform(inp) {
     closures: marks.filter((m) => m[0] === "closed").length, lipToTeeth: marks.filter((m) => m[0] === "teeth").length,
     pastTop, wordless: pulseNotes, leanedOn: leaned.map((l) => words[l.word].text), mood: file.mood, warnings,
   };
+  // a laugh inside a line that could not be baked because the row has no voice yet (see step 5)
+  if (midNotBaked) record.laughInsideTheLineNotBaked = "the row is silent: no sound to seek the pulses in, and no room between two words of its made-up timing";
   return { file, record, loud };
 }
