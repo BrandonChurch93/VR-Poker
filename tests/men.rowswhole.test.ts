@@ -25,6 +25,8 @@ const STANDING: Record<number, { chain: string; lastTick: number }> = {
   3: { chain: "a62cb5907cf039ee", lastTick: 96524 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
+// The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
+const OFF = { ...config, game: { ...config.game, orderedRowsWhole: false } } as typeof config;
 
 interface Row {
   action: string;
@@ -53,7 +55,7 @@ interface Read {
 }
 
 const play = (seed: number, on: boolean): Read => {
-  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, ...(on ? { config: ON } : {}) });
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, config: on ? ON : OFF });
   const w = night.engine.world as World;
   const unit = CHARACTERS.Sal.unit;
   const out: Read = { lastTick: 0, hands: 0, handSeconds: [], chain: createHash("sha256").update(String(seed)).digest("hex"), rows: [], waited: [], dropped: [], gate: { rows: {}, bySeat: {} }, engineUntilSeen: 0 };
