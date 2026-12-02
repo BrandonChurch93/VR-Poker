@@ -65,6 +65,8 @@ export interface Inputs {
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name
    * ("watch.leave", "watch.help", "shop.buy:<item id>"). Empty on most ticks. A source may only add a name
    * the hands system would also have read from the poses; it is here so a script can press without a finger path.
+   * For tests and scripts only, a press may also be "move:" followed by the JSON of a PlayerInput: the move
+   * reader hands that move to the game on this tick as if the hands had made it and the commit wait were over.
    */
   presses: string[];
 }
@@ -94,6 +96,10 @@ export interface GameSlice {
   happeningsBefore: number;
   /** The tick the present wait began on (for nudges and the keys hold). */
   waitingSince: number;
+  /** Goes up by one each time the thing waited for changes: tells a new wait from the same one. */
+  stepNumber: number;
+  /** True once the night is over and its last line has been said: nothing more will happen. */
+  over: boolean;
 }
 
 export type ThingPlace = "table" | "floor" | "hand" | "man" | "air" | "away";
@@ -156,6 +162,8 @@ export interface HandsSlice {
   moves: PlayerInput[];
   /** Presses read this tick (see Inputs.presses). Emptied each tick. */
   presses: string[];
+  /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
+  autoplay: boolean;
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
@@ -208,6 +216,8 @@ export interface TalkSlice {
   started: SpokenLine[];
   /** Lines being said now, at most one a man. */
   speaking: SpokenLine[];
+  /** Lines the talk has answered with that start on a later tick. */
+  coming: SpokenLine[];
   /** How many lines the night has had. */
   said: number;
   /** What the browser keeps between nights (kit/11, section 5), as it stands now. */
@@ -397,9 +407,9 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     seed,
     mode,
     preset,
-    game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0 },
+    game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
     things: { list: [], made: {} },
-    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [] },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
       lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0 },
@@ -409,7 +419,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       radio: { pieceId: null, since: 0 },
       marks: [],
     },
-    talk: { started: [], speaking: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
+    talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
     ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page" },
     shop: { cardOpen: false, bought: [] },
