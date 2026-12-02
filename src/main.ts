@@ -3,7 +3,21 @@
 // Nothing here reads a wall clock or an unseeded random number on the way to a pixel.
 import * as THREE from "three";
 import config from "../config/showcase.json";
+import lookFile from "../config/look.json";
+import facts from "virtual:vr-poker-facts";
 import { copy } from "./copy";
+import { ConfigError, assertConfig } from "./core/validate";
+
+// Startup validation: a bad config stops the page here, with every problem named.
+try {
+  assertConfig(config, { files: facts.files, look: lookFile });
+} catch (e) {
+  const text = e instanceof ConfigError ? e.message : String(e);
+  const box = document.getElementById("note");
+  if (box) box.textContent = text;
+  (window as unknown as { vrPoker: unknown }).vrPoker = { ready: Promise.reject(new Error(text)), failed: text };
+  throw e;
+}
 
 type Tier = "rough" | "preview" | "film";
 type ViewName = string;

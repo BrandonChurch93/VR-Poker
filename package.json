@@ -11,7 +11,9 @@
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "clock": "node tools/clock.mjs",
     "caps": "node tools/caps.mjs",
-    "look": "node tools/look.mjs"
+    "look": "node tools/look.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@iwsdk/core": "1.1.0",
