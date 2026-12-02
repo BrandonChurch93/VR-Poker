@@ -545,6 +545,27 @@ export const breathAt = (world: Readonly<FaceWorld>, man: ManName, tick: number,
 };
 
 // ---- the tell, the temper and the body ----
+/**
+ * WHAT A SMILE TAKES AWAY FROM THE REST FACE (`faces.live.smileTakesAway`: a share for each shape, 0 to 1).
+ * At `body.smile` 1 the rest face keeps `1 - share` of that shape, and in between it goes straight with the
+ * smile: Sal's rest face holds a frown and a pushed-up lower lip, and a smile laid on top of them is a
+ * smile over a frown. The key is the config's; a config without it takes nothing away (the face of before).
+ */
+export const smileTakesAwayOf = (c: ShowcaseConfig): Readonly<Record<string, number>> | null => {
+  const away = (c.faces.live as unknown as { smileTakesAway?: Record<string, number> }).smileTakesAway;
+  return away ?? null;
+};
+
+/** His rest face under a body smile: each shape the smile takes away, less by its share of the smile. */
+export const restUnderSmile = (rest: Readonly<Record<string, number>>, c: ShowcaseConfig, body: BodyFace | undefined): Readonly<Record<string, number>> => {
+  const away = smileTakesAwayOf(c);
+  const smile = clamp(body?.smile ?? 0, 0, 1);
+  if (!away || smile === 0) return rest;
+  const out: Record<string, number> = { ...rest };
+  for (const name in away) if (out[name] !== undefined) out[name] = out[name]! * (1 - smile * clamp(away[name]!, 0, 1));
+  return out;
+};
+
 const add = (out: Record<string, number>, mix: Readonly<Record<string, number>>, amount: number) => {
   if (amount === 0) return;
   for (const name in mix) out[name] = (out[name] ?? 0) + mix[name]! * amount;
