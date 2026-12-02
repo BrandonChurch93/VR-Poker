@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { parse, whole, safeName, UsageError, REVIEWER_EDGE, safeInput, safeOutput } from "../tools/lib/cli.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { sizeLines, absolutePaths, walk } from "../tools/hostcheck.mjs";
+import { sizeLines, absolutePaths, walk, soundRow } from "../tools/hostcheck.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { cropBoxes } from "../tools/crops.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -99,6 +99,25 @@ describe("hostcheck", () => {
     expect(absolutePaths('<script src="./assets/a.js"></script><link href="assets/b.css"><img src="data:image/png;base64,AA">')).toEqual([]);
     expect(absolutePaths('<script src="/assets/a.js"></script><link href="https://cdn.example/b.css">')).toEqual(["/assets/a.js", "https://cdn.example/b.css"]);
   });
+  it("asks for the sound manifest, two sets and the start's decode file in each; a warning until the sound ships, a failure with --strict", () => {
+    expect(soundRow(null, files([["index.html", 1]]))).toMatchObject({ pass: true, warn: true });
+    expect(soundRow(null, files([["index.html", 1]])).detail).toContain("not shipped yet");
+    expect(soundRow(null, files([["index.html", 1]]), { strict: true })).toMatchObject({ pass: false, warn: false });
+    // The engine's shape: sets first and second, a probe and pieces without their extension.
+    const engine = { version: 1, sets: { first: { dir: "opus", ext: "ogg", mime: "audio/ogg", probe: "decode-test" }, second: { dir: "mp3", ext: "mp3", mime: "audio/mpeg", probe: "decode-test" } }, items: { "fan.tick": { kind: "sound", pieces: [{ file: "sfx/fan.tick.1", seconds: 0.2, loop: null }] } } };
+    const shipped = files([["index.html", 1], ["audio/manifest.json", 1], ["audio/opus/decode-test.ogg", 1], ["audio/mp3/decode-test.mp3", 1], ["audio/opus/sfx/fan.tick.1.ogg", 1], ["audio/mp3/sfx/fan.tick.1.mp3", 1]]);
+    expect(soundRow(engine, shipped)).toMatchObject({ pass: true, warn: false, named: 2, missing: [] });
+    expect(soundRow(engine, shipped, { strict: true }).pass).toBe(true);
+    expect(soundRow(engine, shipped.filter((f) => f.file !== "audio/mp3/decode-test.mp3"))).toMatchObject({ pass: false, warn: false });
+    expect(soundRow(engine, shipped.filter((f) => f.file !== "audio/mp3/decode-test.mp3")).detail).toContain("set second: its decode file audio/mp3/decode-test.mp3 is not in the site");
+    expect(soundRow(engine, shipped.filter((f) => f.file !== "audio/opus/sfx/fan.tick.1.ogg"))).toMatchObject({ pass: false, missing: ["audio/opus/sfx/fan.tick.1.ogg"] });
+    expect(soundRow({ ...engine, sets: { first: engine.sets.first } }, shipped).detail).toContain("two are needed");
+    // The buyer's shape: sets by name with a folder, decodeTest beside them, paths written from the repo.
+    const buyer = { sets: { opus: { choice: "first", folder: "public/audio/opus", extension: "ogg" }, mp3: { choice: "second", folder: "public/audio/mp3", extension: "mp3" } }, decodeTest: { opus: { file: "public/audio/opus/decode-test.ogg" }, mp3: { file: "public/audio/mp3/decode-test.mp3" } }, sfx: [{ id: "fan.tick", source: "audio/sfx/source/fan.tick.take1.wav", files: { opus: "public/audio/opus/sfx/fan.tick.1.ogg", mp3: "public/audio/mp3/sfx/fan.tick.1.mp3" } }] };
+    expect(soundRow(buyer, shipped)).toMatchObject({ pass: true, named: 4, missing: [] });
+    expect(soundRow(buyer, shipped.filter((f) => f.file !== "audio/mp3/sfx/fan.tick.1.mp3"))).toMatchObject({ pass: false, missing: ["audio/mp3/sfx/fan.tick.1.mp3"] });
+    expect(soundRow({ ...buyer, decodeTest: {} }, shipped).detail).toContain("names no decode file");
+  });
   it("checks a small site as it stands: sizes, the first load, no outside call, the headset permission, a record", () => {
     const dist = join(dir, "site");
     mkdirSync(join(dist, "assets"), { recursive: true });
@@ -118,6 +137,11 @@ describe("hostcheck", () => {
     expect(rec.xrCheck.feature).toBe(cfg.host.xrCheck);
     expect(rec.xrCheck.servedAsItsOwnPage).toMatchObject({ feature: "allowed", top: true });
     expect(rec.xrCheck.liveAddress.asked).toBeNull();
+    expect(rec.sound).toMatchObject({ strict: false, shipped: false, warn: true });
+    expect(r.out).toMatch(/WARN {2}the sound that ships/);
+    const strict = tool("hostcheck", "--strict", "--skip-build", "--dist", dist, "--record", join(dir, "hostcheck.strict.json"));
+    expect(strict.code).toBe(1);
+    expect(strict.out).toMatch(/FAIL {2}the sound that ships/);
     expect(typeof rec.commit).toBe("string");
     expect(rec.machine).toBeTruthy();
     // A site that asks another address fails, and so does one that never gets ready.

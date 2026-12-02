@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run hostcheck -- [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]
+// npm run hostcheck -- [--strict] [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]
 // Run it as: node tools/hostcheck.mjs
 // The clean build against budgets.site, and the headset-permission check named in host.xrCheck
 // (kit/05-ARCHITECTURE.md, Hosting and the live address; kit/07-QUALITY-BAR.md, Machine checks).
@@ -8,7 +8,10 @@
 //      repo.hostedFileMaxMb), and the first load: the site is served from this machine as its own page,
 //      opened as a visitor would, and every file asked for until the game is ready is added up.
 //   3. Nothing is asked of another address, and index.html asks only for relative paths.
-//   4. The page that holds the game is asked whether the browser feature host.xrCheck is allowed there.
+//   4. The sound that ships (kit/addenda/005, Decision B14): audio/manifest.json, two sets, and in each the
+//      short file the game decodes at the start; every shipped file the manifest names is in the site.
+//      Until the sound ships this is a warning, "not shipped yet"; with --strict it is a failure.
+//   5. The page that holds the game is asked whether the browser feature host.xrCheck is allowed there.
 //      With --live the same question is put at the live address of kit/PROGRESS.md (or --url); a wall or a
 //      bot check there is recorded as UNKNOWN and is not a failure of this command.
 // The record is out/work/hostcheck/hostcheck.json. Exit 0 when every line passes, 1 when one fails.
@@ -18,7 +21,7 @@ import { spawnSync } from "node:child_process";
 import { extname, join, normalize, relative, resolve, sep } from "node:path";
 import { UsageError, main, parse, lines, mb, recordOf, writeJson, shown, oneLine, root, config, at } from "./lib/cli.mjs";
 
-export const USAGE = "Usage: node tools/hostcheck.mjs [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]";
+export const USAGE = "Usage: node tools/hostcheck.mjs [--strict] [--skip-build] [--dist DIR] [--record FILE] [--live [--url ADDRESS]]";
 
 export const walk = (dir) => {
   const files = [];
@@ -51,6 +54,59 @@ export const sizeLines = (files, cfg, firstLoad = null) => {
 };
 
 /** The paths index.html asks for that are not relative. */
+/**
+ * The sound that ships (kit/addenda/005-sound-that-does-not-decode.md; Decision B14). The built site must
+ * hold the sound manifest, two shipped sets, and in each set the short file the game decodes at the start;
+ * and every shipped file the manifest names must be in the site. Pure: the manifest as read (or null) and
+ * the site's files. Two shapes of the manifest are read, because both exist on the branches today:
+ *   the engine's: sets.first/second { dir, ext, probe }, items.<id>.pieces[].file (no extension)
+ *   the buyer's:  sets.<name> { folder, extension }, decodeTest.<name>.file, and paths under public/audio/
+ * Without a manifest the row is a warning, "not shipped yet"; with `strict` it is a failure.
+ */
+export const soundRow = (manifest, files, { strict = false, where = "audio/manifest.json" } = {}) => {
+  const name = "the sound that ships: the manifest, two sets, the start's decode file in each";
+  if (!manifest) return { name, pass: !strict, warn: !strict, detail: strict ? "the built site has no audio/manifest.json" : "not shipped yet: the built site has no audio/manifest.json (a failure with --strict)", sets: [], named: 0, missing: [] };
+  const have = new Set(files.map((f) => f.file));
+  const inSite = (p) => String(p).replace(/^\.?\/+/, "").replace(/^public\//, "");
+  const withExt = (file, ext) => (ext && !file.toLowerCase().endsWith(`.${ext.toLowerCase()}`) ? `${file}.${ext}` : file);
+  const under = (dir, file) => {
+    const d = inSite(dir);
+    const base = d.startsWith("audio/") || d === "audio" ? d : `audio/${d}`;
+    return `${base.replace(/\/+$/, "")}/${String(file).replace(/^\/+/, "")}`;
+  };
+  const sets = [];
+  const problems = [];
+  for (const [key, set] of Object.entries(manifest.sets && typeof manifest.sets === "object" ? manifest.sets : {})) {
+    if (!set || typeof set !== "object") continue;
+    const dir = set.dir ?? set.folder;
+    const ext = String(set.ext ?? set.extension ?? "").replace(/^\./, "");
+    const named = set.probe !== undefined ? (dir !== undefined ? withExt(under(dir, set.probe), ext) : null) : manifest.decodeTest?.[key]?.file ? inSite(manifest.decodeTest[key].file) : null;
+    sets.push({ set: key, dir: dir === undefined ? null : inSite(dir), ext, probe: named, probeThere: !!named && have.has(named) });
+    if (dir === undefined) problems.push(`set ${key} names no folder`);
+    if (!named) problems.push(`set ${key} names no decode file`);
+    else if (!have.has(named)) problems.push(`set ${key}: its decode file ${named} is not in the site`);
+  }
+  if (sets.length < 2) problems.push(`${sets.length} shipped set${sets.length === 1 ? "" : "s"} named, two are needed (the first choice and the second)`);
+  // Every shipped file the manifest names: the pieces of each item in each set, and any path under public/audio/.
+  const namedFiles = new Set();
+  for (const item of Object.values(manifest.items && typeof manifest.items === "object" ? manifest.items : {})) {
+    for (const piece of Array.isArray(item?.pieces) ? item.pieces : []) {
+      if (typeof piece?.file !== "string") continue;
+      for (const s of sets) if (s.dir !== null) namedFiles.add(withExt(under(s.dir, piece.file), s.ext));
+    }
+  }
+  const visit = (v) => {
+    if (typeof v === "string") {
+      if (/^(\.?\/)?public\/audio\/[^\s]+\.[a-z0-9]+$/i.test(v)) namedFiles.add(inSite(v));
+    } else if (Array.isArray(v)) v.forEach(visit);
+    else if (v && typeof v === "object") Object.values(v).forEach(visit);
+  };
+  visit(manifest);
+  const missing = [...namedFiles].filter((f) => !have.has(f)).sort();
+  if (missing.length) problems.push(`${missing.length} of ${namedFiles.size} files the manifest names are not in the site: ${missing.slice(0, 4).join(", ")}`);
+  return { name, pass: problems.length === 0, warn: false, detail: problems.length ? problems.join("; ") : `${where}; sets ${sets.map((s) => `${s.set} (${s.probe})`).join(" and ")}; ${namedFiles.size} named files, all in the site`, sets, named: namedFiles.size, missing };
+};
+
 export const absolutePaths = (html) => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^(\/|[a-z][a-z0-9+.-]*:)/i.test(u) && !/^(data|blob|#)/i.test(u));
 
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".glb": "model/gltf-binary", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".ktx2": "image/ktx2" };
@@ -145,7 +201,7 @@ const visitLive = async (url, feature) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["dist", "url", "record"], switches: ["skip-build", "live"] });
+  const o = parse(argv, { valued: ["dist", "url", "record"], switches: ["skip-build", "live", "strict"] });
   if (o._.length) throw new UsageError(`Unexpected: ${o._.join(" ")}`);
   const cfg = config();
   const dist = o.dist ? resolve(o.dist) : at("dist");
@@ -184,6 +240,23 @@ const run = async (argv) => {
     l.say(seen.outside.length === 0 && seen.missing.length === 0, "no outside call and no missing file", seen.outside.length || seen.missing.length ? `asked of other addresses: ${seen.outside.slice(0, 5).join(", ") || "none"}; missing from the site: ${seen.missing.slice(0, 5).join(", ") || "none"}` : `${seen.asked.length} files asked for, all from the site itself`);
     l.say(seen.probe.feature === "allowed" && seen.probe.top, `the headset permission ${feature}, where the build is served as its own page`, `${seen.probe.feature}; the game is ${seen.probe.top ? "the top page" : "inside a frame"}; navigator.xr ${seen.probe.xr ? "present" : "absent"}; secure context ${seen.probe.secure}`);
   }
+  // The sound that ships (addendum 005, Decision B14).
+  const manifestFile = files.find((f) => /^audio\/manifest\.json$/i.test(f.file));
+  let manifest = null;
+  let manifestFault = "";
+  if (manifestFile) {
+    try {
+      manifest = JSON.parse(readFileSync(join(dist, manifestFile.file), "utf8"));
+    } catch (e) {
+      manifestFault = oneLine(e);
+    }
+  }
+  const sound = manifestFault ? { name: "the sound that ships: the manifest, two sets, the start's decode file in each", pass: false, warn: false, detail: `${manifestFile.file} cannot be read: ${manifestFault}`, sets: [], named: 0, missing: [] } : soundRow(manifest, files, { strict: !!o.strict, where: manifestFile?.file });
+  if (sound.warn) {
+    console.log(`WARN  ${sound.name}: ${sound.detail}`);
+    l.all.push({ name: sound.name, pass: true, warn: true, detail: sound.detail });
+  } else l.say(sound.pass, sound.name, sound.detail);
+
   // What the deploy itself could take away: a Permissions-Policy header in vercel.json.
   let header = "vercel.json sets no Permissions-Policy header";
   let headerOk = true;
@@ -208,6 +281,7 @@ const run = async (argv) => {
   console.log(`NOTE  the headset permission ${feature} at the live address: ${live.result}${live.asked ? ` (${live.asked}; served: ${live.served})` : ""}`);
 
   const failed = l.failed();
+  const warned = l.all.filter((x) => x.warn).length;
   const out = writeJson(recordFile, await recordOf(import.meta.url, {
     what: "hostcheck",
     pass: failed === 0,
@@ -220,10 +294,11 @@ const run = async (argv) => {
     totalBytes: files.reduce((n, f) => n + f.bytes, 0),
     largest: [...files].sort((x, y) => y.bytes - x.bytes).slice(0, 6),
     firstLoad: seen ? { ...first, list: seen.asked } : null,
+    sound: { strict: !!o.strict, manifest: manifestFile?.file ?? null, shipped: !!manifest, warn: sound.warn, sets: sound.sets, named: sound.named, missing: sound.missing },
     xrCheck: { feature, servedAsItsOwnPage: seen ? seen.probe : null, liveAddress: live },
     lines: l.all,
   }, { browser: true }));
-  console.log(`Hostcheck: ${failed ? `FAIL, ${failed} of ${l.all.length} lines` : `PASS, ${l.all.length} of ${l.all.length} lines`}. Record: ${shown(out)}`);
+  console.log(`Hostcheck: ${failed ? `FAIL, ${failed} of ${l.all.length} lines` : `PASS, ${l.all.length} of ${l.all.length} lines${warned ? `, ${warned} of them a warning` : ""}`}. Record: ${shown(out)}`);
   return failed ? 1 : 0;
 };
 
