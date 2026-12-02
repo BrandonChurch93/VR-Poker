@@ -646,13 +646,14 @@ def builder_shapes(H):
             sets["template"][name] = sh[name]
         d = np.zeros_like(H["verts"])
         for k, w in SPEECH["mixes"][name].items():
-            d += w * (helpers[k] if k in helpers else sh[k])
+            # a man whose jawOpen opens the lips less than the recipe was written for takes more of it in his speech shapes
+            d += w * (MANCFG.get("speechJawShare", 1.0) if k == "jawOpen" else 1.0) * (helpers[k] if k in helpers else sh[k])
         sets["units"][name] = d
     use = SPEECH_SET if len(sets[SPEECH_SET]) == len(FACES["shapes"]["visemes"]) else "units"
     for name in FACES["shapes"]["visemes"]:
         sh[name] = sets[use][name].copy()
         if use == "units":
-            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name])
+            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name]) + (f", jawOpen's share times {MANCFG['speechJawShare']}" if "speechJawShare" in MANCFG else "")
     H["speech_sets"] = {k: v for k, v in sets.items() if len(v) == len(FACES["shapes"]["visemes"])}
     REC["speech_set_in_files"] = use
     REC["speech_sets_built"] = sorted(H["speech_sets"])
@@ -670,6 +671,14 @@ def builder_shapes(H):
         corner = V[H["cigar_corner"]] if "cigar_corner" in H else V[np.argmax(dsm)]
         REC["cigar_corner_point"] = int(H.get("cigar_corner", np.argmax(dsm)))
         a0 = corner + np.array([-side * cg["inFromCornerM"], 0, 0])
+        in_from_corner = cg["inFromCornerM"]
+        if "acrossFromMiddleM" in cg:
+            # the cigar's place across is read from the middle line, not from the mouth's corner: the corner moved
+            # 2.7 mm inward when the rest shape changed, the cigar went with it, and the lips' parting round it reached
+            # the middle of the lower lip, the part an F brings to the teeth
+            a0[0] = side * cg["acrossFromMiddleM"]
+            in_from_corner = abs(float(corner[0] - a0[0]))
+            REC["cigar_in_from_corner_mm"] = round(in_from_corner * 1000, 2)
         near = skin & (np.abs(V[:, 0] - a0[0]) < 0.005) & (np.abs(V[:, 2] - corner[2]) < 0.03) & (V[:, 1] < corner[1] + 0.01)
         # which lip a point belongs to is read from the jaw: what the jaw carries is the lower lip (1), what
         # it leaves is the upper lip (0); at the corner, where the two join, it is neither and is not parted
@@ -692,7 +701,7 @@ def builder_shapes(H):
         win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(cg["lipReachM"] * 0.4, cg["lipReachM"], t))
         # the gap across the lips: the cigar's own roundness, then a straight run (the tangent) that closes
         # at taperRadii radii from its middle, and always before the corner
-        T = min(cg["taperRadii"], 0.9 * cg["inFromCornerM"] / r)
+        T = min(cg["taperRadii"], 0.9 * in_from_corner / r)
         q = rho / r
         prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
         taper = T * r
@@ -713,6 +722,15 @@ def builder_shapes(H):
             if lo.any() and hi.any() and v[hi].min() - v[lo].max() < 0.012:
                 seam[b] = (v[lo].max() + v[hi].min()) / 2
         okb = ~np.isnan(seam)
+        if cg.get("axisOnTheLipLine") and okb.sum() >= 2:
+            # the cigar lies ON the line where his lips meet, at its own place. Its height used to be read from the top
+            # of the lower lip as the jaw marks it; since the jaw's shapes are the template's own (round 7) that mark
+            # sits 3.5 mm under the line, the lower lip alone was parted (9 to 11 mm at the middle of the mouth) and no
+            # F could bring it back to the teeth. MEASURED: lip to teeth at the 25 F and V sounds 4.48 to 8.10 mm.
+            s0 = float(np.interp(0.0, mids[okb], seam[okb]))
+            a0 = a0 + up * s0
+            v, seam = v - s0, seam - s0
+            REC["cigar_axis_raised_to_the_lip_line_mm"] = round(s0 * 1000, 2)
         s_at = np.interp(hs, mids[okb], seam[okb]) if okb.sum() >= 2 else np.zeros(len(V))
         REC["cigar_lip_line_mm"] = [None if np.isnan(x) else round(float(x) * 1000, 2) for x in seam]
         wv = np.abs(v - s_at)
