@@ -36,7 +36,8 @@ Flags: `--route letters|model|hybrid`, `--out <folder>`, `--dir <folder>` (check
 
 ## When the head changes
 
-The bake leans on shape NAMES only. The scores lean on the mesh. When Sal's head moves, run the head's
+The bake leans on shape NAMES only. It never reads the mesh. It does read the man's rest face and mood
+faces by name from `pipeline/blender/<man>/<man>.json` (`presets`), so a change there changes the files. The scores lean on the mesh. When Sal's head moves, run the head's
 one command, then `npm run faces -- check` and `npm run faces -- choice`. The head's file is named once:
 `HEADS` in `faces.mjs`. Vince and Donnie have no head yet: add theirs to `HEADS` and their checks run.
 
@@ -77,7 +78,7 @@ it; kit/14, section 7 has it judged on Sal by reviewers who can watch with sound
 The letters route makes every line. `npm run faces -- choice` on D1.79, main's checked timing, Sal's
 head sha 95e3b668f3d1fcb6 (MEASURED Dec 2, 2026, 5:17 AM MT): letters closures 3 of 3, lip-to-teeth
 2 of 2, jaw 0.68, passes every check; model 1 of 3, 2 of 2, 0.221, fails; hybrid 3 of 3, 2 of 2,
-0.289, fails. The model and the hybrid route stay runnable by the same command (`--route`, `choice`,
+0.289, fails. The same on the head of 8a77c1c (5:39 AM MT): see the state below. The model and the hybrid route stay runnable by the same command (`--route`, `choice`,
 `sheet`): run the choice again on the finished head. The sheets of stills went to the lead for fresh
 reviewers; the motion itself was not watched.
 
@@ -90,9 +91,10 @@ reviewers; the motion itself was not watched.
   upper teeth. This is read on the mesh, by HEIGHT ONLY, at the middle of the mouth. It does not prove
   the lip touches the teeth, and the check's printed line says so. For knowing, the check also prints
   the point-to-point distance from the lower lip to the upper teeth at those sounds (0.77 to 4.59 mm,
-  median 2.01, on Sal's head sha 95e3b668f3d1fcb6; 2.81 mm at rest, 1.06 mm with `viseme_FF` alone).
-  On that head `viseme_FF` at 1 leaves 0.65 mm between the lips, so by height an F cannot be told
-  from a closure. Whether the F shape touches the teeth is the head's own check (the head's builder
+  median 2.01, on Sal's head sha 95e3b668f3d1fcb6; 2.81 mm at rest, 1.06 mm with `viseme_FF` alone;
+  on the head of 8a77c1c, sha 0c8ca1ecb0e05bbf: 0.56 to 4.35 mm, median 1.33; 1.54 mm at rest, 1.23 mm
+  with `viseme_FF` alone). On the older head `viseme_FF` at 1 left 0.65 mm between the lips, so by
+  height an F could not be told from a closure. Whether the F shape touches the teeth is the head's own check (the head's builder
   has the numbers).
 - The jaw number is the correlation, frame by frame, of how far the chin point drops on the mesh with
   the loudness of the sound in 40 ms windows, at lag 0.
@@ -100,24 +102,30 @@ reviewers; the motion itself was not watched.
   word (a small word counts less, a word in capitals more); a silent row uses the word's length.
 - Vince and Donnie have stand-in rest faces in `moods.json`; nobody made theirs yet.
 
-## State at the hand-over (Dec 2, 2026, 5:25 AM MT)
+## State at the hand-over (Dec 2, 2026, 5:42 AM MT)
 
-Pushed on `agent/pipeline-faces` (origin/main 1a000cd merged in):
+Pushed on `agent/pipeline-faces` (origin/main 800070d merged in; Sal's head built from main's
+scripts, the head's commit 8a77c1c, film file sha256 0c8ca1ecb0e05bbf...):
 - FORMAT.md (format 1), the bake, the three routes, the checks, the choice, the sheets' command.
-- `public/faces`: 657 files and `index.json`, 2,772,287 bytes, the largest E2.04 at 19,599 bytes
+- `public/faces`: 657 files and `index.json`, 2,721,832 bytes, the largest E2.04 at 18,566 bytes
   (MEASURED). 69 voiced lines on checked timing; 3 on the service's timing, not final, left out of
-  every score: A5.07, C6.21, D1.13; 4 wordless sounds; 581 silent rows.
+  every score: A5.07, C6.21, D1.13; 4 wordless sounds; 581 silent rows. With the head of 8a77c1c all
+  294 of Sal's files changed and no other: the bake never reads the mesh, but it reads Sal's rest
+  face and mood faces from `pipeline/blender/sal/sal.json`, and that file changed.
 - `npm run faces -- check` (MEASURED): no FAIL. 657 of 657 rows have a file with shapes of their man;
   68 shapes of Sal's files are on Sal's head; closures 31 of 31 (min 0.98); lip-to-teeth by height 25
-  of 25 (min 0.95); jaw 30 of 30 lines at or over 0.5, lowest 0.544 (D2.84), median 0.763; top value 1
+  of 25 (min 0.95); jaw 30 of 30 lines at or over 0.5, lowest 0.573 (D2.84), median 0.775; top value 1
   (max 1); 654 closures keep a step of their own for all 4 starts on the step grid; 657 rows made
   again give the same bytes. The worst twenty lines are printed by the command and kept in
   `records/score.json`.
+- `npm run faces -- choice` on that head (open gap 27.917 mm, tolerance 1.4 mm): letters closures 3
+  of 3, lip-to-teeth 2 of 2, jaw 0.695, passes; model 1 of 3 (widest 5 mm), 2 of 2, 0.21, fails;
+  hybrid 3 of 3, 2 of 2, 0.29, fails.
 - Tests (MEASURED): `npx tsc --noEmit` clean; `tests/pipeline-faces.test.ts` 13 of 13. The whole
-  `npx vitest run`, alone on the machine, at c3c6e66: 1,040 passed, 1 failed, 81 files, 4 min 18 s.
-  The one failure is not this folder's: `tests/faces.head.test.ts`, "lids close fully in a blink", on
-  Sal's rough head as built here from main's scripts (it runs only where the head is built). The run
-  before join 21 (c8c0137): 973 passed in 75 files, 4 min 35 s.
+  `npx vitest run`, alone on the machine, at c3c6e66 (before the head of 8a77c1c): 1,040 passed, 1
+  failed, 81 files, 4 min 18 s. The one failure was not this folder's: `tests/faces.head.test.ts`,
+  "lids close fully in a blink", on Sal's rough head as built from the older scripts (known to the
+  head's builder). The run before join 21 (c8c0137): 973 passed in 75 files, 4 min 35 s.
 
 Not done, and NOT RUN:
 - Vince and Donnie have no head: their 42 voiced lines are baked but not scored on a mesh, and their
