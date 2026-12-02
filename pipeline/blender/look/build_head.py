@@ -1472,6 +1472,20 @@ def main():
     REC["mouth_checks"] = mouth_checks(H)
     if "--through" in FLAGS:
         REC["through"] = through_table(H, NAMES)
+        rows_ = REC["through"][1:]
+        # the table's own notes (ruling B171): both counts, and why the first can grow when the rest gets clean
+        REC["through_notes"] = dict(
+            how="a row's points and deepest_mm are what the shape alone adds: the points that count at rest are taken off every row. "
+                "with_rest_points is the same count with the rest's points left in. When a point is cleared at rest it is no longer taken "
+                "off, so points can read higher in a row where the lip still comes onto it at the shape's full value, while with_rest_points "
+                "does not grow.",
+            rest_points=sum(v["points"] for v in REC["through"][0].values() if isinstance(v, dict)),
+            sum_rest_taken_off=sum(r["points"] for r in rows_), sum_rest_left_in=sum(r["with_rest_points"] for r in rows_),
+            rows_with_points=sum(1 for r in rows_ if r["points"]), rows=len(rows_),
+            five_worst=[dict(shape=r["shape"], points=r["points"], deepest_mm=r["deepest_mm"]) for r in sorted(rows_, key=lambda r: (-r["points"], -r["deepest_mm"]))[:5]],
+            measured_2026_12_02="before teethClearOfLipAtRest (head 366d12b9): rest 6 of 280 upper teeth at 1.15 mm, sum 742 with the rest taken off, 1,086 left in, "
+                                "39 rows with points. After: rest 0, sum 881 both ways, 41 rows with points, no row has more with the rest left in, 38 rows have fewer. "
+                                "kit/14, section 9, is met at rest for the teeth and is still NOT met for every shape alone.")
         lap("through")
     objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
     lap("objects")
