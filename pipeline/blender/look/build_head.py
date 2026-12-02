@@ -765,18 +765,37 @@ def builder_shapes(H):
             wc = (1 - SC.smooth(0.0, 1.0, (radc - r - hold["fullWithinM"]) / flen)) * SC.smooth(-hold["fromInsideM"], -hold["fullFromInsideM"], tc) * softp
             # the middle of the mouth is left as it was: the closures and the F are read there, away from the cigar (kit/14, 5)
             wc = wc * SC.smooth(hold["middleFreeM"], hold["middleFullM"], side * V[:, 0])
-            lo, hi = (wc > 0.5) & skin & (lower > 0.6), (wc > 0.5) & skin & (lower < 0.25)
-            core = np.where((wc > 0.999) & skin)[0]
+            wc_all = wc                                        # the collar all the way round: the cigar's ride is still read on it
+            let_go = None
+            if "innerSideFreeDeg" in hold:
+                # the collar lets go on the side of the cigar that faces the middle of the face: held there, the lips
+                # stayed wrapped round the cigar's inner side while the mouth opened beside it (the peak and the crease
+                # of the lower lip, the hook of the upper; held_end.py table 5). Round the cigar 0 is toward the corner,
+                # 90 up, 180 toward the middle of the face: whole up to the first angle, gone from the second, on both lips.
+                f0, f1 = hold["innerSideFreeDeg"]
+                phi = np.degrees(np.arctan2(np.abs(vc), -side * hc))
+                let_go = SC.smooth(f0, f1, phi) * softp
+                wc = wc * (1 - SC.smooth(f0, f1, phi))
+            lo, hi = (wc_all > 0.5) & skin & (lower > 0.6), (wc_all > 0.5) & skin & (lower < 0.25)
+            core = np.where((wc_all > 0.999) & skin)[0]
             rides, changed, share = {}, 0, hold.get("lowerLipShare", 0.5)
             if lo.any() and hi.any() and len(core):
                 for k in list(sh):
-                    if k == cg["shape"] or float(np.linalg.norm(sh[k][wc > 0], axis=1).max()) < 1e-4:
+                    if k == cg["shape"] or float(np.linalg.norm(sh[k][wc_all > 0], axis=1).max()) < 1e-4:
                         continue
                     m = share * sh[k][lo].mean(0) + (1 - share) * sh[k][hi].mean(0)
                     # only across the cigar: along its own middle line a lip slides on it and opens no gap, so that part
                     # of each point's move is kept (the whole move, held stiff, pushed the upper lip back onto the teeth)
                     across = (m[None] - sh[k]) - ((m[None] - sh[k]) @ ax)[:, None] * ax[None]
                     dk = sh[k] + wc[:, None] * across
+                    if let_go is not None and hold.get("innerSideUnwraps"):
+                        # where the collar has let go, a lip that shape k itself parts from the cigar gives back the clench's
+                        # parting, as far as its own move covers it: left as it was, the freed lip kept the round of the
+                        # cigar's inner side as a dip and a step beside it. It is never nearer the cigar than the clench put it.
+                        dv = d @ up
+                        own = ((sh[k] - m[None]) @ up) * np.sign(dv)
+                        u = np.where(np.abs(dv) > 1e-5, np.clip(own / np.maximum(np.abs(dv), 1e-9), 0.0, 1.0), 0.0)
+                        dk = dk - (let_go * u)[:, None] * d
                     dk[np.linalg.norm(dk, axis=1) < LOOK["deltaFloorM"]] = 0.0
                     sh[k], rides[k] = dk, m
                     changed += 1
