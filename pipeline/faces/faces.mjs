@@ -252,6 +252,12 @@ export function runChecks(all, { heads = HEADS, dir = OUT } = {}) {
     say("nothing past the top of a shape's range", state(t.range.linesPastTop === 0), `top value ${t.range.topValue} (max ${c.maxShapeValue})${also(`top value ${n.range.topValue}`)}`);
     if (score.worst.length) say("the worst twenty lines (for knowing)", "INFO", score.worst.map((w) => `${w.id} closures ${w.closures} teeth ${w.lipToTeeth} jaw ${w.jaw}${w.timing === "checked" ? "" : " (not final)"}`).join("; "));
   } else say("closures, lip to teeth, jaw and range over every voiced line", "NOT RUN", `the dictionary is not at ${DICT.file}; run: npm run faces -- fetch`);
+  // the voiced lines whose word timing did not pass the sound's check (kit/addenda/009): named, never scored as final
+  {
+    const not = [...files.values()].filter((f) => !f.silent && f.timing.from === "service").map((f) => f.id);
+    const yes = [...files.values()].filter((f) => f.timing.checked).length;
+    say("which timing the voiced lines stand on", "INFO", `${yes} on timing that passed the check; ${not.length} on the service's timing as it came${not.length ? ` (not final: ${not.slice(0, 12).join(", ")}${not.length > 12 ? ", ..." : ""})` : ""}`);
+  }
   // 4. after stepping every closure still has its step
   const lost = [];
   let closures = 0;
