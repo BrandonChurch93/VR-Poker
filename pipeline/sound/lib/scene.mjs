@@ -10,6 +10,9 @@ import { sliceLevels } from "../../../tools/lib/audiochecks.mjs";
  */
 export const wordlessFiller = " ...";
 
+/** Punctuation marks that make no sound of their own; in the timing data they hold the silence around a word. */
+export const silentMark = /[.,;:!?…—–\-'"’‘“”()]/u;
+
 /** The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets, then the filler. */
 export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]${wordlessFiller}`);
 
@@ -152,8 +155,9 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
     for (let k = r.from; k < r.to; k++) timed.push({ c: R.characters[k], s: R.starts[k], e: R.ends[k] });
     const laid = layAgainst(row, inputs[i].text, timed);
     const words = span(timedOf(laid.sent, (k) => k === "w"));
-    // The letters and digits only: the timing data hands the silences around the words to the spaces and the punctuation.
-    const letters = span(laid.sent.filter((c) => c.kind === "w" && /[\p{L}\p{N}]/u.test(c.c) && Number.isFinite(c.s) && Number.isFinite(c.e)));
+    // The sounding characters only, punctuation marks left out: the timing data hands the silence after a word to
+    // its punctuation (MEASURED on the scene mustache: the full stop of D1.12 runs 0.40 s, to the start of the laugh).
+    const letters = span(laid.sent.filter((c) => c.kind === "w" && !silentMark.test(c.c) && Number.isFinite(c.s) && Number.isFinite(c.e)));
     const sound = span(timedOf(laid.sent, (k) => k === "s"));
     const direction = span(timedOf(laid.sent, (k) => k === "d"));
     const segment = Number.isFinite(r.start) && Number.isFinite(r.end) ? { start: r.start, end: r.end } : null;
@@ -174,25 +178,16 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
     const reachLo = Math.max(0, Math.min(...marks) - pads.reach);
     const reachHi = Math.min(total, Math.max(...marks) + pads.reach);
     // Addendum 004: a cut never takes in a spoken character of the row beside it. So the boundary lies between
-    // the last spoken character of one row and the first of the next, by the timing data, and in silence there.
-    // Where the spoken characters of the two rows touch or overlap, the letters and digits are tried, because
-    // the timing data hands the silence after a word to its punctuation.
-    let lo = reachLo;
-    let hi = reachHi;
-    let by = "level";
-    for (const [name, e, st] of [
-      ["spoken characters", spans[i].words?.end, spans[i + 1].words?.start],
-      ["letters", spans[i].letters?.end, spans[i + 1].letters?.start],
-    ]) {
-      if (!Number.isFinite(e) && !Number.isFinite(st)) continue;
-      const l = Number.isFinite(e) ? Math.max(reachLo, e) : reachLo;
-      const h = Number.isFinite(st) ? Math.min(reachHi, st) : reachHi;
-      if (h > l) {
-        lo = l;
-        hi = h;
-        by = name;
-        break;
-      }
+    // the end of one row's last word and the start of the next row's first, by the timing data (punctuation marks
+    // not counted: they hold the silence), in the longest measured silence there.
+    const e = spans[i].letters?.end;
+    const st = spans[i + 1].letters?.start;
+    let lo = Number.isFinite(e) ? e : reachLo;
+    let hi = Number.isFinite(st) ? st : reachHi;
+    let by = Number.isFinite(e) || Number.isFinite(st) ? "the words" : "level";
+    if (!(hi > lo)) {
+      lo = reachLo;
+      hi = reachHi;
       by = "touching";
     }
     const inside = (t) => Math.min(hi, Math.max(lo, t));
@@ -281,8 +276,8 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
 
 const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
-/** The rows with a spoken character outside their own cut, by the timing data (addendum 004). */
-export const clippedRows = (cuts, tolerance = 0.02) => cuts.filter((c) => c.words && (c.words.start < c.cut.start - tolerance || c.words.end > c.cut.end + tolerance)).map((c) => c.id);
+/** The rows with a letter or digit of a word outside their own cut, by the timing data (addendum 004). */
+export const clippedRows = (cuts, tolerance = 0.02) => cuts.filter((c) => c.letters && (c.letters.start < c.cut.start - tolerance || c.letters.end > c.cut.end + tolerance)).map((c) => c.id);
 
 /** The checks of a scene's cuts that need no ears (kit/11-TALK.md, section 7; kit/12-SOUND.md, section 6). */
 export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
@@ -304,11 +299,11 @@ export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
   const clipped = clippedRows(cuts, tolerance);
   const loudOutside = ids((c) => Number.isFinite(c.leftOutDb) && c.leftOutDb > -checks.silenceBelowPeakDb);
   const worstOutside = Math.max(...cuts.map((c) => c.leftOutDb));
-  const touching = cuts.filter((c) => c.boundaryAfter && c.boundaryAfter.by !== "spoken characters" && c.boundaryAfter.by !== "level").map((c) => `${c.id} (${c.boundaryAfter.by})`);
+  const touching = cuts.filter((c) => c.boundaryAfter && c.boundaryAfter.by === "touching").map((c) => c.id);
   add(
     "no word is clipped",
     clipped.length === 0 && loudOutside.length === 0 && edges.length === 0,
-    `by the timing data every spoken character of ${cuts.length - clipped.length} of ${cuts.length} rows lies inside the row's own cut, from the start of its first word to the end of its last (a spoken character more than ${tolerance} s outside its cut: ${list(clipped)}); each cut is the wider of the two measures, sound by level and words by the timing data, and stops short of the spoken characters of the rows beside it (rows whose spoken characters touch the next row's, so that the boundary was placed another way: ${list(touching)}); the loudest sound the cuts leave out is ${Number.isFinite(worstOutside) ? `${f(-worstOutside, 1)} dB under the scene's loudest slice` : "nothing at all"} and must be more than ${checks.silenceBelowPeakDb} dB under it (rows with louder left out: ${list(loudOutside)}); and no file starts or ends on sound (${list(edges)})`,
+    `by the timing data every word of ${cuts.length - clipped.length} of ${cuts.length} rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than ${tolerance} s outside its cut: ${list(clipped)}; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: ${list(touching)}); the loudest sound the cuts leave out is ${Number.isFinite(worstOutside) ? `${f(-worstOutside, 1)} dB under the scene's loudest slice` : "nothing at all"} and must be more than ${checks.silenceBelowPeakDb} dB under it (rows with louder left out: ${list(loudOutside)}); and no file starts or ends on sound (${list(edges)})`,
   );
 
   let spoken = 0;

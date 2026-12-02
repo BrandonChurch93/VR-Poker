@@ -38,3 +38,32 @@
 - The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence. The format the game loads is chosen by measurement later, and each file is made again from the same cut then
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Take 1, cut again (Dec 2, 2026, 12:31:52 AM MT)
+
+- Why: The first cut failed two machine checks (each cut is placed in silence; no word is clipped): the boundary after D1.12 was put at 5.925 s, where the timing data ends that row's full stop and the laugh begins, although the scene is silent from 5.58 to 5.85 s. The timing data hands the silence after a word to its punctuation, so punctuation marks are no longer counted as spoken characters when a boundary is placed (addendum 004). No call, no charge.
+- No call was made and no credits were spent. The kept scene and its kept timing data were measured and cut again: `npm run sound -- scene --piece mustache --recut "<why>"`
+- Scene: `audio/voice/source/mustache.take1.wav` (1328684 bytes, sha256 e79d9b245b0f8531), 13.840 s
+- Rows cut again, with their times before and after (seconds in the scene; `kit/addenda/004-voice-cuts.md`): 
+  - D1.11: 0.160 to 3.520 before; 0.160 to 3.365 now (its words run 0.320 to 3.520 by the timing data)
+  - D1.12: 3.530 to 5.925 before; 3.510 to 5.725 now (its words run 3.600 to 5.920 by the timing data)
+  - D1.r03: 5.925 to 8.120 before; 5.840 to 8.120 now
+- Rows whose cut did not move: D1.13, D1.14
+- The cuts as they are now (seconds in the scene): 
+  - D1.11 (Donnie): cut 0.160 to 3.365 (3.205 s); words 0.320 to 3.520; then a silence of 0.350 s, cut at 3.365; file `public/audio/voice/D1.11.wav`
+  - D1.12 (Vince): cut 3.510 to 5.725 (2.215 s); words 3.600 to 5.920; then a silence of 0.290 s, cut at 5.725; file `public/audio/voice/D1.12.wav`
+  - D1.r03 (Sal): cut 5.840 to 8.120 (2.280 s); no words (a wordless sound); then a silence of 0.140 s, cut at 8.290; file `public/audio/voice/D1.r03.wav`
+  - D1.13 (Donnie): cut 8.330 to 10.515 (2.185 s); words 8.400 to 10.347; then a silence of 0.170 s, cut at 10.515; file `public/audio/voice/D1.13.wav`
+  - D1.14 (Sal): cut 10.570 to 13.840 (3.270 s); words 12.400 to 13.600; file `public/audio/voice/D1.14.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -1.4 dB (must be above -30 dB)
+  - PASS: every row has its own file with sound in it: 5 of 5 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - PASS: each cut is placed in silence: 4 of 4 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: none; the shortest silence that was cut in is 0.140 s; a file that starts or ends on sound: none
+  - PASS: no word is clipped: by the timing data every word of 5 of 5 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 58.0 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (none)
+  - PASS: the timing data covers the words that are said: 102 of 102 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a time outside the scene's 13.840 s: none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 5 of 5 rows (another voice named: none)
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): D1.11 0.13 s against 1.27 s; D1.12 0.06 s against 1.47 s; D1.13 0.04 s against 1.67 s; D1.14 0.92 s against 1.07 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): D1.14. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+- Rows that failed a check: none
+- Wrong words by a speech-to-text check: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

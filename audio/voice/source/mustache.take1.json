@@ -49,10 +49,7 @@
   "source": "TTS",
   "charged": 113
  },
- "failedRows": [
-  "D1.12",
-  "D1.r03"
- ],
+ "failedRows": [],
  "answer": {
   "alignment": {
    "characters": [
@@ -1654,5 +1651,49 @@
     "dialogue_input_index": 4
    }
   ]
- }
+ },
+ "recuts": [
+  {
+   "when": "Dec 2, 2026, 12:31:52 AM MT",
+   "reason": "The first cut failed two machine checks (each cut is placed in silence; no word is clipped): the boundary after D1.12 was put at 5.925 s, where the timing data ends that row's full stop and the laugh begins, although the scene is silent from 5.58 to 5.85 s. The timing data hands the silence after a word to its punctuation, so punctuation marks are no longer counted as spoken characters when a boundary is placed (addendum 004). No call, no charge.",
+   "moved": [
+    {
+     "id": "D1.11",
+     "before": {
+      "file": "audio/voice/source/mustache.take1.wav",
+      "start": 0.16,
+      "end": 3.52
+     },
+     "now": {
+      "start": 0.16,
+      "end": 3.365
+     }
+    },
+    {
+     "id": "D1.12",
+     "before": {
+      "file": "audio/voice/source/mustache.take1.wav",
+      "start": 3.53,
+      "end": 5.925
+     },
+     "now": {
+      "start": 3.51,
+      "end": 5.725
+     }
+    },
+    {
+     "id": "D1.r03",
+     "before": {
+      "file": "audio/voice/source/mustache.take1.wav",
+      "start": 5.925,
+      "end": 8.12
+     },
+     "now": {
+      "start": 5.84,
+      "end": 8.12
+     }
+    }
+   ]
+  }
+ ]
 }

@@ -10,9 +10,9 @@
  "scene": {
   "file": "audio/voice/source/mustache.take1.wav",
   "start": 0.16,
-  "end": 3.52
+  "end": 3.365
  },
- "seconds": 3.36,
+ "seconds": 3.205,
  "words": {
   "start": 0.16,
   "end": 3.36
