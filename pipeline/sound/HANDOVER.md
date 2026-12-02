@@ -1,20 +1,20 @@
 # Hand-over of the sound's owner
 
-Written Dec 2, 2026, 8:53 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
+Written Dec 2, 2026, 9:03 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
 Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.
 
-## Where things stand (Dec 2, 2026, 8:53 AM MT)
+## Where things stand (Dec 2, 2026, 9:03 AM MT)
 
 - Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin && git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
 - THIS OWNER MADE NO PAID CALL, used no credential and bought nothing (MEASURED: the ledger has 274 rows and 8,556 credits, as it had at 7:56 AM MT).
 - Folders that are yours: `pipeline/sound/`, `audio/`, `public/audio/`, `tools/lib/audiochecks.mjs`, the tests named `tests/sound*`, and one line in `package.json` for each npm script you add. `sound/sounds.json`, `script/`, `kit/`, `config/showcase.json` are not yours: write the lead the exact request (file, what, why).
 - Credits (MEASURED, `node pipeline/sound/sound.mjs check` and `next`, 8:37 AM MT): 8,556 of 25,000 in 274 rows; 1,895 went to takes not kept; the projection with the shop in it is 10,614.
-- Tests (MEASURED): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/sound`: 260 of 260 in 24 files, 17 s. The whole `npx vitest run`, alone on the machine, on the tree of `5cb34aa`, which has main's join 27 (`c9eda71`) in it (8:47:02 to 8:53:20 AM MT): exit 0; 1,303 passed, 14 skipped, none failed; 115 files passed and 2 skipped of 117; 6 min 17 s. After it only this file changed. Before it, on `5007229` (8:39:53 to 8:45:45 AM MT): 1,293 passed, 10 skipped, 113 files of 114, 5 min 51 s. An earlier whole run on `ceabd86` (8:13:38 to 8:19:55 AM MT): 1,281 passed, 10 skipped, 112 files of 113, 6 min 17 s.
+- Tests (MEASURED): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/sound`: 261 of 261 in 24 files, 17 s. The whole `npx vitest run`, alone on the machine, on the tree of `5cb34aa`, which has main's join 27 (`c9eda71`) in it (8:47:02 to 8:53:20 AM MT): exit 0; 1,303 passed, 14 skipped, none failed; 115 files passed and 2 skipped of 117; 6 min 17 s. After it: this file, and point 8 of the list below (`lib/pieces.mjs`, two test files), checked by tsc and `tests/sound` alone. Before it, on `5007229` (8:39:53 to 8:45:45 AM MT): 1,293 passed, 10 skipped, 113 files of 114, 5 min 51 s. An earlier whole run on `ceabd86` (8:13:38 to 8:19:55 AM MT): 1,281 passed, 10 skipped, 112 files of 113, 6 min 17 s.
 - Disk: 17 GB free (MEASURED, 8:35 AM MT). Keep 3 GB free.
 - This machine has no Python tools (no aligner, no speech-to-text). So the whole `ship` was never run here: only `ship --id <row>`. The buying needs neither tool: the loop ships one sound row at a time.
 
-## What is pushed by this owner (7:56 to 8:53 AM MT), in the order it was done
+## What is pushed by this owner (7:56 to 9:03 AM MT), in the order it was done
 
 1. `69dfb0e`: the manager's call M42 in the list's maker: one number of the list changes and nothing else (`pipeline/sound/lib/noplace.mjs`, `audio/records/NO-PLACE.md`). No level of any sound was moved.
 2. `ceabd86`: the open items of the owner before. The `gate` command has a test (`tests/sound.gate.test.ts`: the record in the repo must equal a fresh run of `gate` but for its first line). The notes on `pipeline/sound/align/requirements.txt` are in the README. The buy menu's plan on paper and a dry run with no call.
@@ -23,6 +23,7 @@ Where this text and the text of the owner before differ, this text wins. The tex
 5. `a2dbe92`: the paper reads only the rows bought before the shop, so it and its test do not change while the shop is bought.
 6. `a2dbe92`: the buyer's loop (`pipeline/sound/buyer.mjs`) now runs `node pipeline/sound/sound.mjs gate` after `ship` and before `git add`. Why: the gate's record counts the ledger, and its test compares the record with a fresh run; without this step the test would fail after the first call. `node --check` passed (MEASURED). THE LOOP ITSELF WAS NOT RUN: it buys. Whether this step holds in a live run is UNKNOWN until the first call.
 7. `3aaaa59`, joined with main as `5007229`, and one commit after it: this file.
+8. After 9:00 AM MT: the manager's call M44 in the buyer's steps (step 5a) and in `lib/pieces.mjs` (`crackers.string` and `tape.load` read as an event of more than one sound; one test more in `tests/sound.pieces.test.ts`). And the lead's word of 9:03 AM MT: the twelve tests of `tests/sound.ship.test.ts` that run ffmpeg have a time limit of 30 s in place of the runner's 5 s; nothing that a test checks changed.
 
 Every commit of this owner ends with the trailer line once, the merges too. One merge of the owner before, `b760e89`, has no trailer; it is not rewritten (never force).
 
@@ -73,7 +74,7 @@ What is bought: the buy menu's sounds, group `shop` of `sound/sounds.json`: 44 r
 2. `git config user.name "Brandon Church"` and `git config user.email "200545962+BrandonChurch93@users.noreply.github.com"`. Export `VRPOKER_AGENT=<your name>`.
 3. `npm ci`
 4. `git fetch origin && git merge origin/main --no-ff -m "Merge origin/main into agent/pipeline-sound" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"` (if the branch is behind main; the trailer once, on merges too).
-5. `npx tsc --noEmit -p .` (about 15 s; must exit 0) and `npx vitest run tests/sound` (about 17 s; 260 of 260 at this hand-over).
+5. `npx tsc --noEmit -p .` (about 15 s; must exit 0) and `npx vitest run tests/sound` (about 17 s; 261 of 261 at this hand-over).
 6. `node pipeline/sound/sound.mjs check` (seconds): must say "The ledger adds up" and 8,556 of 25,000 in 274 rows, unless somebody bought since.
 7. `node pipeline/sound/sound.mjs next` (seconds, no call): before 10:00 AM MT it says the shop is not bought before 10:00 (MEASURED, 8:37 AM MT). After 10:00 it names the first call: `menu.pick` piece 1, 17 credits.
 8. `git status --short` must print nothing: the loop stops on a work tree that is not clean.
@@ -119,6 +120,41 @@ The loop does this by itself; know what it does (kit/12-SOUND.md, sections 4 to 
 - The words of a row are never changed in `sound/sounds.json`. The remake's own words live only in the record.
 
 The history says where to look (MEASURED, `SHOP-RISK.md`): 175 calls of one event each failed no check; 6 of 38 calls of kind `one` failed `one sound, no hole`; 2 of 10 loop calls failed `the loop's two ends`. The reading names 5 rows as likely (`crackers.string`, `coins.scatter`, `tonic.splash`, `clip.cut`, `tape.load`; their remakes add 349 credits at the most) and 9 as may (451 at the most). `crackers.string` asks for "one last straggler", which `one sound, no hole` reads as a second sound; the trim at no cost would cut it off. The manager was told. If it trips, hold it and tell the lead; do not remake it by hand.
+
+### Step 5a. M44: a last sound that the row's own words name (`crackers.string`, `tape.load`)
+
+The manager's call M44 (his mail of Dec 2, 2026, 8:55 AM MT, passed on by the lead at 9:00 AM MT), word for word:
+
+"M44 (crackers.string). Mine: a sound spec. It reads kit/addenda/008-no-cost-roads-before-a-remake.md, section 3.2, and changes no word of the row and no check.
+- crackers.string is a row whose sounds_like names an event of more than one sound: the string, then its last straggler. Its road is the first one of section 3.2: the take is not cut inside; if its one hole is longer than the config's number and no longer than 1.5 s, and the whole take described blind misses nothing in sounds_like and names nothing in must_not, the row gets its own oneSilenceMaxSeconds, logged with the reason.
+- The straggler is not a stray tick. "A stray tick after the main sound is trimmed away with the tail" is not applied to a sound that the row's own words name. The same reading for every such row: tape.load's "the door pressed shut" is its last step, not a tick.
+- A take with no late crack at all can pass "one sound, no hole" and still lack what the words ask. The blind description decides that as it does for every row (addendum 006). No new check.
+- If no take passes: the one remake, then the measure to me, as its owner proposes. The measure names the hole's length and where the last crack stands."
+
+Also STATED by the manager through the lead: the shop's paper is read (44 rows, 87 calls, 2,058 credits as planned); his word for the buy menu's sounds comes at 10:00 AM MT or after, through the lead; nothing of them is bought before it.
+
+What the code does now (MEASURED by reading it; no call made, the loop not run):
+
+- A row's own `oneSilenceMaxSeconds` IS READ ALREADY, with no change to make: `checksFor` in `pipeline/sound/lib/shape.mjs` reads `pipeline/sound/one-silence.json`, and both `recheck` (`sound.mjs`, `cmdRecheck`) and `ship` (`shipSound` in `lib/ship.mjs`) check the take with it. It holds only for the files named in the row's entry. The config's 0.75 s is never changed. At buying the take is checked with the config's number (`cmdBuy`): the row's own number comes after, for a file that is there.
+- One thing had to change and is done in this push: `tests/sound.pieces.test.ts` lets a row into `one-silence.json` only if `eventKind` (`lib/pieces.mjs`) reads it as "several sounds". It read both rows as "one sound". `crackers.string` and `tape.load` are now in its list `BUYERS`, by M44's words. This changes no cost and no call: `eventKind` sets a call's seconds only for a `perf` row, and both rows are `one` (MEASURED: the plan still says 2,058 and 10,614).
+- WHERE THE TRIM WOULD CUT A NAMED LAST SOUND. `strayTicks` and `checkOneKept` in `tools/lib/audiochecks.mjs`. When a `one` take fails `one sound, no hole` at the number in force, and every stretch of sound after the hole is shorter than 0.05 s (`PIECE_MIN_SECONDS`), those stretches are read as stray ticks: the check passes, the ledger says "checks passed", and `shipSound` (`lib/ship.mjs`, at the comment "kit/addenda/008, section 3.2") ships the take cut 0.03 s after the main sound, with a fade out. So a last crack, or a door's click, that sounds for less than 0.05 s more than 0.75 s after the rest WOULD BE CUT OFF and the take would pass. The loop does not stop on it: its line says "checks passed".
+- No check is changed to stop this. The row's own number stops it: with the number in `one-silence.json`, the whole take passes `one sound, no hole`, so `strayTicks` is never asked and nothing is trimmed, in `recheck` and in `ship` alike.
+
+What the buyer does, for each take of `crackers.string` (2 takes of 4 s) and `tape.load` (1 take of 3 s), right after its call:
+
+1. Read the take's line: `rg -n "one sound, no hole|stray tick" audio/records/<row>.md`, and the last note of the row in `audio/LEDGER.csv`.
+2. It passed and the words "stray tick" are not there: nothing was trimmed; the whole take ships. Whether the last sound is in it is for the blind description (addendum 006). No new check, no remake on a description (M25).
+3. It passed and the line says stray ticks were "trimmed away with the tail": the shipped file lacks what came after the hole. The line names the hole ("the main sound ends at X s and Y s of silence follow") and where each tick stands. Go to 5.
+4. It failed `one sound, no hole` and nothing was trimmed: the take is held (M16) and the loop moves on. Read the hole from the same line. Go to 5.
+5. The road of M44 (addendum 008, section 3.2, the first road; Decision B22, road i). All three must hold: the take has one hole over 0.75 s; that hole is no longer than 1.5 s; the whole take, described blind (a nameless copy, the one question, three asks at the most; "Commands" in the text of the owner before, below), misses nothing in `sounds_like` and names nothing in `must_not`. Then write the row's entry in `pipeline/sound/one-silence.json`, under `rows`:
+   `"crackers.string": { "seconds": <the hole rounded up to the next 0.05 s>, "files": { "crackers.string.take1.wav": { "hole": <the hole as measured>, "heard": ["<each blind description, word for word>"] } }, "reason": "<M44, the hole, where the last crack stands>" }`
+   Then, with no call: `node pipeline/sound/sound.mjs recheck "M44: the row's own oneSilenceMaxSeconds for <file>"` (a held take's note then says the checks passed; not run by this owner, its seconds are UNKNOWN), `node pipeline/sound/sound.mjs ship --id <row>` (about 3 s), `node pipeline/sound/sound.mjs gate`, `npx vitest run tests/sound`, commit, push. Check that the row's record no longer says "trimmed away" for the file that ships and that the shipped length is the take's own.
+6. Tell the lead in one message what was done: the row, the file, the hole's length, where the last sound stands, the descriptions, the number given. A held `one` take comes to the lead each time (the lead, 8:55 AM MT). For these two rows M44 is the word for the road; for any other row wait for the lead's word.
+7. One of the three does not hold (the hole is over 1.5 s, or two holes, or the description fails): no own number. Do not cut the take inside. Send the lead the measure: the hole's length and where the last crack stands. By M44 the one remake is next, then the measure to the manager.
+8. A GAP IN THE CODE, for the next owner or the lead: a held `one` take's remake does not come due by itself. The hold ends only when the take's ledger note says "checks passed" or "no cut of the take passes" (`waitsOnNoCostRoads`, `lib/shape.mjs`), and no command writes the second for a `one` take: only a loop's own check says it. So the loop never buys that remake, and `buy --remake` by hand is refused ("is held"). This is a change the next owner must make (a command that writes the roads' result on the take's note, with a test), on the lead's word. It was not built by this owner: no time left to test it, and it opens a paid call.
+9. The same holds where a trimmed take passed (point 3) and the road of point 5 fails: the ledger says "checks passed", so no remake is due by the code. Tell the lead; buy nothing by hand.
+
+Other `one` rows of the shop whose words may name a last sound (the reading in `SHOP-RISK.md`: `coins.scatter`, `tonic.splash`, `clip.cut`): M44 says "the same reading for every such row". After the buying, `rg -l "trimmed away with the tail" audio/records/` and send the lead each shop row it names, with the row's `sounds_like`. Whether such a row is "such a row" is the manager's or the lead's reading, not the buyer's: only `crackers.string` and `tape.load` are named so far.
 
 ### Step 6. When to stop and tell the lead
 

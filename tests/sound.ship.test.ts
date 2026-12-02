@@ -19,6 +19,15 @@ const config = JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8
 const format = JSON.parse(readFileSync(join(root, "audio/FORMAT.json"), "utf8"));
 const checks = config.elevenlabs.checks;
 const rate = 48000;
+/**
+ * The time limit of every test here that runs ffmpeg (it cuts, encodes or decodes files): 30 s, not the runner's
+ * own 5 s. Why (the lead, Dec 2, 2026, 9:03 AM MT): in two helpers' whole runs, each alone on its machine, the test
+ * "a row of several pieces: one cut a piece" took 5,095 ms and 5,214 ms and timed out at 5,000 ms; alone it took
+ * 2,670 ms and 2,854 ms there and 2,754 ms here (MEASURED). The 5 s is the runner's default: it is not a number
+ * of the kit and not what a test checks. How long ffmpeg takes depends on what else the machine runs. Nothing
+ * that a test checks is changed by this.
+ */
+const FFMPEG_MS = 30_000;
 const dir = mkdtempSync(join(tmpdir(), "sound-ship-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 const ctx = { root: dir, sourceDir: join(dir, "audio/sfx/source"), cutsDir: join(dir, "audio/voice/cuts"), shipDir: join(dir, "public/audio"), sets: setsOf(format), checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: join(dir, "out/work") };
@@ -56,7 +65,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(Math.abs(f.seconds - 1.5)).toBeLessThanOrEqual(0.03);
     }
     expect(lines.join("\n")).toContain("read back from disk: PASS");
-  });
+  }, FFMPEG_MS);
   it("a row of several pieces: each piece's file is read back against its own cut of the source", () => {
     const take = new Float32Array(4 * rate);
     for (const at of [0.5, 1.5, 2.5]) take.set(noise(0.3, 0.4, Math.round(at * 10)), Math.round(at * rate));
@@ -64,7 +73,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
     const { entries } = shipSound({ id: "test.perf", kind: "perf", group: "test", takes: 1, keep: 3, seconds: 4 }, ctx) as { entries: Entry[] };
     expect(entries.map((e) => e.id)).toEqual(["test.perf.1", "test.perf.2", "test.perf.3"]);
     for (const e of entries) for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
-  });
+  }, FFMPEG_MS);
   it("a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)", () => {
     writeWav(join(ctx.sourceDir, "test.failed.take1.wav"), noise(1, 0.3, 4), 2);
     writeWav(join(ctx.sourceDir, "test.failed.take2.remake.wav"), noise(1, 0.3, 5), 2);
@@ -74,7 +83,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
     expect(got.notShipped.map((n) => n.take)).toEqual([2]);
     expect(got.notShipped[0].why).toContain("ships nothing");
     for (const set of ctx.sets) expect(readdirSync(join(ctx.shipDir, set.name, "sfx")).filter((f) => f.startsWith("test.failed.")).length).toBe(1);
-  });
+  }, FFMPEG_MS);
   it("a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)", () => {
     const row = { id: "test.events", kind: "perf", group: "test", takes: 1, keep: 3, seconds: 3, prompt: "A tap.", sounds_like: "a tap" };
     const levels = [0.05, 0.4, 0.15];
@@ -99,7 +108,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(e.seconds).toBeLessThan(0.4);
       for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
     }
-  });
+  }, FFMPEG_MS);
   it("a loop: the file that ships, wrapped or not, is read back against what it should hold", () => {
     const n = 3 * rate;
     const loop = new Float32Array(n);
@@ -110,7 +119,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(entries[0].files[set.name].readBack.pass).toBe(true);
       expect(Math.abs(entries[0].files[set.name].seconds - (entries[0].loop!.sets[set.name].wrapped ? 4 : 3))).toBeLessThanOrEqual(0.03);
     }
-  });
+  }, FFMPEG_MS);
   it("a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)", () => {
     const take = noise(8, 0.1, 11);
     for (let i = 6 * rate; i < take.length; i++) take[i] *= Math.pow(10, (3 * (i / rate - 6)) / 2 / 20);
@@ -133,13 +142,13 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(e.loop.sets[set.name].proven).toBe(true);
       expect(e.files[set.name].readBack.pass).toBe(true);
     }
-  });
+  }, FFMPEG_MS);
   it("a voice cut: both sets are read back against the cut", () => {
     writeWav(join(ctx.cutsDir, "T1.01.wav"), noise(0.8, 0.3, 7), 1);
     writeFileSync(join(ctx.cutsDir, "T1.01.json"), JSON.stringify({ id: "T1.01", piece: "test", speaker: "sal", kind: "line", seconds: 0.8 }));
     const e = shipVoice("T1.01", ctx) as Entry;
     for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
-  });
+  }, FFMPEG_MS);
   it("the read-back is of the file on disk: a shipped file put out of step with its source fails it", () => {
     // The file written for test.one, read again from disk against a source that sounds where the file does not.
     const shipped = decode(join(ctx.shipDir, ctx.sets[0].name, "sfx", `test.one.${ctx.sets[0].ext}`));
@@ -148,7 +157,7 @@ describe("every file written under public/audio/ is read back from disk", () => 
     const half = Float32Array.from(shipped.mono);
     half.fill(0, Math.round(half.length / 2));
     expect(checkReadBack(source.mono, source.rate, half, shipped.rate, checks).every((l: { pass: boolean }) => l.pass)).toBe(false);
-  });
+  }, FFMPEG_MS);
 });
 
 describe("each piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 3)", () => {
@@ -170,7 +179,7 @@ describe("each piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 
     const top = (x: Float32Array) => 20 * Math.log10(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
     expect(Math.abs(top(cut.mono) - (top(take.mono) + g))).toBeLessThanOrEqual(0.2);
     for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
-  });
+  }, FFMPEG_MS);
   it("a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length", () => {
     const take = new Float32Array(4 * rate);
     for (const at of [0.5, 1.5, 2.5]) take.set(noise(0.3, 0.4, Math.round(at * 10) + 30), Math.round(at * rate));
@@ -184,7 +193,7 @@ describe("each piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 
       expect(Math.abs(cut[0])).toBeLessThan(0.001); // faded in from nothing
       expect(Math.abs(cut[cut.length - 1])).toBeLessThan(0.001); // and out to nothing
     }
-  });
+  }, FFMPEG_MS);
   it("a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind", () => {
     const row = { id: "test.loop", kind: "loop", loop: true, group: "test", takes: 1, keep: 1, seconds: 3 };
     writeWav(join(dir, "audio/sfx/cuts/test.loop.piece7.wav"), noise(0.2, 0.1, 3), 2);
@@ -192,12 +201,12 @@ describe("each piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 
     expect(entries[0].source).toBe("audio/sfx/cuts/test.loop.piece1.wav");
     expect(Math.abs(lengthOf(entries[0]) - entries[0].loop!.seconds)).toBeLessThanOrEqual(0.03);
     expect(readdirSync(join(dir, "audio/sfx/cuts")).filter((f) => f.startsWith("test.loop.piece"))).toEqual(["test.loop.piece1.wav"]);
-  });
+  }, FFMPEG_MS);
   it("a line: the cut under audio/voice/cuts is the source while it ships at its own level", () => {
     const e = shipVoice("T1.01", ctx) as unknown as { source: string; gainDb: number };
     expect(e.gainDb).toBe(0);
     expect(e.source).toBe("audio/voice/cuts/T1.01.wav");
-  });
+  }, FFMPEG_MS);
 });
 
 describe("the manifest the game reads (the manager's mail of Dec 2, 2026, 1:15 AM MT, check a)", () => {
