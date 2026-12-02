@@ -98,7 +98,7 @@ export const trial116: {
   /** A3 (the lead's ruling of 3:38 PM MT): an order that comes while Sal is inside a built row waits in his queue until the row is whole. */
   queue: boolean;
   /** Each order that waited so: the action, the tick it came, the tick it started (filled at its start). */
-  waited: { action: string; came: number; started: number | null; behind: string }[];
+  waited: { action: string; came: number; started: number | null; behind: string; to: string; cause: string }[];
 } = { sal: false, others: false, starts: [], engineUntil: {}, queue: false, waited: [] };
 
 /** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
@@ -341,7 +341,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inBuiltRow = trial116.queue && me === "Sal" && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds("sal", s.action, s.variant) !== null;
       if (inBuiltRow) {
         s.queue = [...s.queue, ...run];
-        for (const r of run) trial116.waited.push({ action: r.action, came: T, started: null, behind: s.action });
+        for (const r of run) trial116.waited.push({ action: r.action, came: T, started: null, behind: s.action, to: String(r.args[0] ?? ""), cause: [...new Set(world.game.happenings.map((e) => `${e.kind}${"seat" in e ? ":" + (e as { seat: string }).seat : ""}${"move" in e ? ":" + (e as { move: string }).move : ""}`))].join("+") });
         if (cards) s.cards = cards;
       } else {
         s.queue = run.slice(1);

@@ -9,7 +9,8 @@ import { gameNumbers, type GameNumbers } from "./numbers";
 import { trial116 } from "../scenes/sal/puppet/system";
 
 /** A TRIAL, NEVER FOR agent/core (the lead's item 116). */
-export const trialGame: { wholeTable: boolean; waited: Record<string, number> } = { wholeTable: false, waited: {} };
+/** `salHolds` (A4, the lead's word of 3:44 PM MT): a man's step waits until Sal's ordered row is whole, so no order of that step waits in Sal's queue. The player's step is never held. */
+export const trialGame: { wholeTable: boolean; salHolds: boolean; waited: Record<string, number> } = { wholeTable: false, salHolds: false, waited: {} };
 
 export interface GameSetup {
   /** The talk (or anything else) that hears each happening, asked for when the night is made. */
@@ -66,7 +67,7 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
                 // action the game ordered. What is counted: the ticks a step that was due waited only because
                 // of the built row's longer length, by the action that held it.
                 const today = man !== null && man.busyUntil !== null && tick < (trial116.engineUntil[seat] ?? 0);
-                const holders = (["Sal", "Vince", "Donnie"] as const).filter((m) => (trialGame.wholeTable || m === seat) && world.men[m].busyUntil !== null && tick < (world.men[m].busyUntil as number));
+                const holders = (["Sal", "Vince", "Donnie"] as const).filter((m) => (trialGame.wholeTable || m === seat || (trialGame.salHolds && m === "Sal" && seat !== "You")) && world.men[m].busyUntil !== null && tick < (world.men[m].busyUntil as number));
                 if (holders.length > 0) {
                   if (!today) {
                     const m = holders.reduce((a, b) => ((world.men[a].busyUntil as number) >= (world.men[b].busyUntil as number) ? a : b));
