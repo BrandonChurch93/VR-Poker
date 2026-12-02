@@ -205,7 +205,8 @@ if F and F.get('actions'):
     w(f"at build time. {len(fc)} of {len(ps)} performances have such a step" + (': ' + ', '.join(f"`{p['name']}`" for p in fc) + '.' if fc else '.'))
     w("Dec 2, 8:43 AM MT: `sal.act.C6.20.1` and `sal.act.E8.06.1` were mended (the right hand stood 0.1822 m and 0.2016 m over the")
     w("line for 13 and 18 steps; now 0 and 0): their rows in `script/lines.json` ask no hand at his face. The frames before and")
-    w("after are in `job1/sal-job1-before-after.jpg`. The others in the list hold the cigar or the glass at his mouth by their own words.")
+    w("after are in `job1/sal-job1-before-after.jpg`. The others in the list are not mended: their numbers stand in the column, and")
+    w("whether each row's own words ask a hand at his face is not yet read row by row (UNKNOWN).")
     w('')
     built = {}
     for p in a['performances']:

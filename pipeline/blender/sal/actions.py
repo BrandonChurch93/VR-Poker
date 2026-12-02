@@ -862,6 +862,7 @@ def run(G):
         rec['handOverChinLineM'] = {'L': 0.0, 'R': 0.0}          # the highest point of each hand over his chin's line from the player's eye
         rec['handBeforeFaceM'] = {'L': 0.0, 'R': 0.0}            # the same for the points within his head's width
         rec['handBeforeFaceSteps'] = {'L': [], 'R': []}          # the steps at which a point of the hand stands before his face
+        deep_up = 0.0
         for istep, (v, held) in enumerate(steps):
             key = v.tobytes()
             if key not in cache:
@@ -904,6 +905,8 @@ def run(G):
                 if dpt > w[0]:
                     worst_table[k] = [dpt, max(n, w[1]), name]
             for c, (dt, nt, dl, nl) in m['solid'].items():
+                if c == 'upperSleeve' and dt > deep_up:               # the first step at which the upper sleeve stands deepest
+                    deep_up, rec['upperSleeveDeepestStep'] = dt, istep
                 rec['inTrunkM'][c] = max(rec['inTrunkM'][c], round(dt, 4))
                 rec['inTrunkPoints'][c] = max(rec['inTrunkPoints'][c], nt)
                 rec['inThighM'][c] = max(rec['inThighM'][c], round(dl, 4))
@@ -921,6 +924,8 @@ def run(G):
                     rec['handBeforeFaceSteps'][sd].append(istep)
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
+            if max(info['moved']) > 0:                             # which steps, how far, and whether a pose is held there
+                rec.setdefault('wristMovedSteps', []).append([istep, round(max(info['moved']), 4), held or 'between two poses'])
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
         # the step at which his hands meet the pile's edge (the lead, B108): from there the pile's own move is the engine's
@@ -1032,6 +1037,33 @@ def stills(G, shot, folder, size=300, most=6, cards=()):
             shots.append({'step': i, 'pose': steps[i][1], 'file': done[key]})
         idx[rec['name']] = shots
     json.dump(idx, open(os.path.join(st, 'index.json'), 'w'), indent=1)
+    # --stepStills=<performance>:<step, 'deep' or 'moved'>[,...]  larger stills of one step from the player's eye, room.v1's own
+    # camera numbers and a near one ('deep' is the step at which the upper sleeve stands deepest in the trunk; 'moved' is the step
+    # at which the trunk rule moved a wrist the most, with the step before and the step after); for the one who checks a number by eye
+    if G['OPT'].get('stepStills'):
+        pv = math.radians(B['stills']['v1PitchDeg'])
+        fs = C['formats']['seatStill']
+        hfov = math.degrees(2 * math.atan(math.tan(math.radians(C['formats']['seatFovDegrees']) / 2) * fs['width'] / fs['height']))
+        for spec in str(G['OPT']['stepStills']).split(','):
+            pname, step = spec.split(':')
+            for rec, qs, steps in S['perfs']:
+                if rec['name'] != pname:
+                    continue
+                if step == 'deep':
+                    which = [rec.get('upperSleeveDeepestStep', 0)]
+                elif step == 'moved':                              # the step at which the trunk rule moved a wrist the most, the one before, the one after
+                    m = max(rec.get('wristMovedSteps', [[0, 0, '']]), key=lambda t: t[1])[0]
+                    which = [j for j in (m - 1, m, m + 1) if 0 <= j < len(qs)]
+                else:
+                    which = [int(step)]
+                for i in which:
+                    apply(G, qs[i])
+                    for o in cards:
+                        o.hide_render = not bool(np.allclose(np.asarray(steps[i][0])[19:34], home_curl))
+                    if step != 'moved':
+                        shot(os.path.join(st, f'{pname}.step{i:03d}.v1.png'), (0, ey, C['seat']['eyeHeightM']),
+                             (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)), fov=hfov, size=(1360, round(1360 * fs['height'] / fs['width'])))
+                    shot(os.path.join(st, f'{pname}.step{i:03d}.near.png'), (0, ey, C['seat']['eyeHeightM']), (0, -0.2, 1.08), fov=22, size=(1000, 1000) if step != 'moved' else (600, 600))
     pose_home(G)
 
 
