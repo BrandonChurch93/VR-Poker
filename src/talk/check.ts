@@ -4,6 +4,7 @@
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { LINE, MOMENT, MOMENTS } from "./data";
 import type { Happening, Said } from "./facts";
+import { NUDGES_BETWEEN_MEN } from "./triggers";
 
 const ONCE: ReadonlySet<string> = new Set(MOMENTS.flatMap((m) => m.entries.filter((e) => e.repeat === "once").map((e) => e.id)));
 const BLOCK = (momentId: string) => MOMENT.get(momentId)?.block ?? "";
@@ -68,7 +69,8 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
       // Rule 4: a line just said is locked out for talk.lockoutSeconds. The game's own calls of
       // level 1 are the one exception (rule 1: level 1 always plays), and only where no other line is left.
       const before = lastStartOf.get(`${night}|${v.lineId}`);
-      if (before !== undefined && v.tick - before < lockout && v.level > 1) broken.push(`${at(v.tick)}: ${v.lineId} said again ${at(v.tick - before)} after it was last said, inside the lockout`);
+      // The two nudges between the men do not have that exception (the manager's call M8).
+      if (before !== undefined && v.tick - before < lockout && (v.level > 1 || NUDGES_BETWEEN_MEN.has(v.moment))) broken.push(`${at(v.tick)}: ${v.lineId} said again ${at(v.tick - before)} after it was last said, inside the lockout`);
       lastStartOf.set(`${night}|${v.lineId}`, v.tick);
     }
     if (ONCE.has(v.lineId as string)) {
