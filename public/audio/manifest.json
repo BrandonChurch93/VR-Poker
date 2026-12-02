@@ -26,8 +26,10 @@
       "start": 0.5,
       "end": 30.5
      },
-     "lufs": -40.4,
+     "lufs": -37.2,
      "measure": "integrated, gated (BS.1770)",
+     "lufsChannels": 2,
+     "foldLufs": -40.4,
      "peakDb": -26,
      "index": 0,
      "id": "bed.room_tone",
@@ -8758,8 +8760,12 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       },
-      "lufs": -40.4,
-      "measure": "integrated, gated (BS.1770)"
+      "lufs": -37.2,
+      "measure": "integrated, gated (BS.1770)",
+      "lufsBothChannels": -37.23,
+      "lufsChannels": 2,
+      "foldLufs": -40.4,
+      "lufsOver": "both channels (M42: the page plays this row with no place)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.room_tone.mp3",
@@ -8777,8 +8783,12 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.5 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       },
-      "lufs": -40.6,
-      "measure": "integrated, gated (BS.1770)"
+      "lufs": -37.5,
+      "measure": "integrated, gated (BS.1770)",
+      "lufsBothChannels": -37.5,
+      "lufsChannels": 2,
+      "foldLufs": -40.6,
+      "lufsOver": "both channels (M42: the page plays this row with no place)"
      }
     },
     "listenFirst": [
