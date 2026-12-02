@@ -10,7 +10,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (Phase 5, holds every further paid ElevenLabs call): not reached
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
-- Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. It notifies Brandon's phone only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1).
+- Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
+- Held notifications (quiet hours): none
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -97,7 +98,7 @@ none
 - ElevenLabs budget: 25,000 credits, a ceiling and not a target (`elevenlabs.cap`). Brandon, Dec 1, 2026, about 4:58 PM MT: "I may need to up the tokens to 25K to start off with."
 - Voice model: `eleven_v4` only. Brandon, Dec 1, 2026, about 4:49 PM MT: "Make sure they're using V4 on the voice model"
 - Ledger: no calls made by the build, 0 credits spent. The ledger file is `audio/LEDGER.csv` (`kit/12-SOUND.md`, section 5).
-- Account credits left at the first read in Phase 0: not read
+- Account credits left at the first read in Phase 0: 100,315 (MEASURED Dec 1, 2026, 9:20 PM MT, by the helper `sandbox_tester`, read only: tier `creator`, 30,685 used of 131,000). The lead reads it again just before the first paid call.
 - Waiting for credits: none
 
 ## Workspace record
@@ -113,7 +114,24 @@ The lead's machine, MEASURED by the Builder on Dec 1, 2026, between 9:03 and 9:1
 - First look, 9:14 PM MT: the plain test page at 1280x720, rough tier, one draw, 0.9 to 1.0 s for the first frame including shader compile. Frame times per tier on the heavy test scene: step 8 (`npm run budget`).
 - Detached jobs: a job started with `&` is killed when its command returns (MEASURED 9:10 PM MT); a job started in its own session (`set -m` inside a subshell) survives (MEASURED 9:10 PM MT, the package install).
 - Delivery test: `deliver/VR Poker - Delivery Test 01 - Approved Pictures - 1280x720.mp4`, made with `ffmpeg` from the contact sheet, 8 s, 240 frames at 30 fps, H.264 with AAC, 886,978 bytes. Whether it reached Brandon with the opening status: see "Latest pictures".
-- Still to measure in Phase 0: the largest file each hand-off way carries (step 5), sandbox agents (step 7), the largest image a reviewer sees unscaled (step 7), frame time per tier (step 8), the faces (step 11), the sound prices (step 12).
+- Attaching rewrites the file. MEASURED 9:19 PM MT: a file attached to a delivered message is rewritten in place and grows by about 12.8 KB (three files, 12,745 to 12,855 bytes each). Only copies under `deliver/` are attached, and nothing is hashed after attaching (Fault F1, Calls by the manager).
+- A helper on its own machine (step 7). MEASURED by `sandbox_tester`, Dec 1, 9:17 to 9:21 PM MT, and checked by the lead where marked:
+  - Machine: the same image as the lead's (Ubuntu 26.04.1, Node v20.20.2, npm 10.8.2, Python 3.14.8, ffmpeg 8.0.1, the same Chrome for Testing 159.0.8154.6) with 4 cores, 7.8 GB memory and 18 GB of disk free. No Blender.
+  - Clone of the public repo with no credential: 5.9 s. The 15 hashes of the approved pictures matched.
+  - Push to its own branch: worked at the first try (`agent/phase0-helper`, `de6da26`; checked by the lead: the branch is on the remote). A helper's git has a working credential and no `user.name`; it set Brandon's identity for its clone.
+  - Returning a video: worked. A 6 s, 1280x720 H.264 file (302,521 bytes) arrived on the lead's machine attached to the helper's message (checked by the lead with `ffprobe`), with its look PNG.
+  - The ElevenLabs account read at no cost: worked. The saved credential is listed for a helper and one `GET /v1/user/subscription` returned tier `creator`, 30,685 characters used of 131,000 (MEASURED 9:20 PM MT; so 100,315 credits were left in the account, which Brandon's other projects share). No other call was made. So a helper can be the buyer after Phase 2 (`kit/12-SOUND.md`, section 4).
+  - The same picture on two machines: the rough look of the plain test page has the same SHA-256 on the helper's 4-core machine and the lead's 2-core machine (`dc9d1446...16b0`). The preview-tier look's hash on the helper is `a845cb8e...8c02`; the lead's is compared in step 8.
+  - Fault found: plain `npm ci` failed on a clean clone (`vitest` 5.1.2 needs Node 22.12 or later and `@types/node` 22 or later; the machines have Node 20.20.2). Mended by the lead: see Pinned versions.
+  - A brief's angle brackets can arrive as HTML entities; the helper wrote the commit trailer correctly anyway. Briefs now spell the trailer in words as well.
+  - A JPEG source makes `ffmpeg` write full-range colour (`yuvj420p`) unless the range is converted (`scale=...:in_range=pc:out_range=tv`, `-color_range tv`).
+- The largest picture a reviewer sees unshrunk (step 7). MEASURED by `chart_reader`, a fresh agent given eight charts of small digits (1024 to 3840 pixels wide) and nothing else, scored by the lead against the kept answers (`out/work/phase0/reviewer_chart_truth.json`):
+  - Its tool reports no pixel size and never says a picture was shrunk.
+  - Every digit it called readable was right (0 wrong digits in 81 rows). It refused to guess the rest.
+  - Opened as they are: digits 7 pixels tall (9-pixel type) were read at 1024, 1280, 1568, 1920 and 2048 wide and lost at 2560 and 2720; digits 8 pixels tall were lost at 3840; dim digits on a dark band needed one size more from 1568 up. The reader saw every chart from 1568 up at the same size on its screen, so a picture wider than about 1568 pixels is shrunk to about that.
+  - An unscaled 1200-pixel crop of the 2720 and 3840 charts gave back the 7- and 8-pixel digits (all right). Digits 5 pixels tall were never read, even unscaled.
+  - What the build does with it: a reviewer gets a whole frame at 1568 pixels on its longest edge at most, plus unscaled crops no wider than 1568 for detail (`npm run crops`). A judged still of 2720x1530 is never handed over whole as the only view.
+- Still to measure in Phase 0: the largest file each hand-off way carries (step 5), frame time per tier (step 8), the faces (step 11), the sound prices (step 12).
 
 ## Tool record
 
@@ -129,7 +147,7 @@ MEASURED by the Builder on Dec 1, 2026, 9:03 to 9:16 PM MT: what this chat can c
 
 ## Pinned versions
 
-Exact versions in `package.json` and `package-lock.json`, installed Dec 1, 2026, 9:10 to 9:13 PM MT (MEASURED from `node_modules`).
+Exact versions in `package.json` and `package-lock.json`, installed Dec 1, 2026, 9:10 to 9:25 PM MT (MEASURED from `node_modules`).
 
 | Package | Version | Note |
 | --- | --- | --- |
@@ -137,13 +155,13 @@ Exact versions in `package.json` and `package-lock.json`, installed Dec 1, 2026,
 | `three` | `npm:super-three@0.185.0` | the three.js build the SDK ships with, under the name `three` so there is one copy |
 | `vite` | 8.4.1 | |
 | `typescript` | 7.0.2 | |
-| `vitest` | 5.1.2 | |
+| `vitest` | 4.1.12 | the newest that runs on the machines' Node 20.20.2; 5.1.2 needs Node 22.12 or later |
 | `tsx` | 4.23.15 | |
 | `playwright-core` | 1.65.2 | the driver only; it downloads no browser |
 | `@types/node` | 20.19.43 | |
 
 - Browser: Google Chrome for Testing 159.0.8154.6 (Playwright build 1255). Node v20.20.2. `ffmpeg` 8.0.1.
-- The development packages were installed with `--legacy-peer-deps`: npm 10.8.2 failed on the plain install with an error of its own while working out optional peer packages (`Cannot read properties of null (reading 'edgesOut')`). `npm ci` from the lock file is the install every machine uses.
+- Fault found by the helper `sandbox_tester` and mended, Dec 1, 2026, 9:25 PM MT: the first pin, `vitest` 5.1.2, needs Node 22.12 or later and `@types/node` 22 or later, so plain `npm ci` failed on a clean clone (and the lead's first install had needed `--legacy-peer-deps`). `vitest` is now 4.1.12, which accepts Node 20 and Vite 8. MEASURED after the change: plain `npm ci` from the lock file in an empty folder succeeds with no warning. `npm ci` from the lock file is the install every machine uses, and it turns on the commit guard (`tools/hooks/pre-commit`).
 
 ## Render budget
 
@@ -171,7 +189,13 @@ Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the buil
 
 Each call the manager makes in Brandon's place about how the build is done: the date and time in Mountain Time, the call in one line, and where it was applied (`AGENTS.md`, The manager). Calls made at planning are written in the kit where they apply, each marked as the manager's or the planner's.
 
-none
+- M1 (Dec 1, 2026, 9:22 PM MT). Never attach, open for writing, or hand to a tool any file inside `references/approved/`. Copy it to `deliver/` or `out/` first and use the copy. Before every commit, `git status --short references/approved` must print nothing. Applied: `tools/hooks/pre-commit` refuses a commit when that folder has changes or a hash does not match the manifest (turned on by `npm ci` through the `prepare` script); the wake-up's prompt carries the rule; see Fault F1 below.
+- M2 (Dec 1, 2026, 9:22 PM MT). B1 stands with one addition: from 9 PM to 7 AM MT the wake-up sends no phone or web notification, unless Brandon has written in this chat within the last hour. Every status is still delivered in the chat. Whatever was held is notified once, with the first status after 7 AM MT. A `FOR THE MANAGER:` line still goes to the manager at any hour. Applied: the wake-up's prompt, the "Wake-up" and "Held notifications" lines under Status.
+- M3 (Dec 1, 2026, 9:22 PM MT). B2 stands.
+- Announced by the manager for later tonight: `kit/addenda/001-shop-lines.md` (the buy menu's lines).
+
+Fault F1, the lead's, Dec 1, 2026, 9:19 PM MT, found and mended by the manager. Commit `114063c` carried a rewritten `references/approved/VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg` (848,505 bytes became 861,250; the same pixels, the manager measured). Cause, MEASURED by the lead: attaching a file to a delivered message rewrites that file in place and adds about 12.8 KB to it. All three files attached to the opening status grew: the contact sheet by 12,745 bytes, the test video by 12,855 (886,978 to 899,833), the look by 12,745 (336,155 to 348,900), each at 9:19 PM MT, the minute they were attached; the commit that followed took the changed contact sheet with `git add -A`. The manager put the planner's file back in `9cb2d9b`; the lead merged it at 9:23 PM MT and all 15 hashes match (MEASURED). The fourteen approved pictures were never touched. What changes: only copies under `deliver/` are ever attached; a file is never hashed or compared after it has been attached; the commit guard above.
+
 
 ## Notes from Brandon
 
@@ -209,9 +233,9 @@ Each has a limit of `work.agentWaitMinutes` minutes and reports by message to th
 
 | Agent | Machine | Started | Limit | Branch | Task | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| `sandbox_tester` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/phase0-helper` | Step 7: clone, check the pictures, `npm ci`, `caps`, two looks with their hashes, return a video, push a branch, read the ElevenLabs credits at no cost | running |
+| `sandbox_tester` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/phase0-helper` | Step 7: clone, check the pictures, `npm ci`, `caps`, two looks with their hashes, return a video, push a branch, read the ElevenLabs credits at no cost | done 9:21 PM, reported (Workspace record) |
 | `blender_route_builder` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/pipeline-blender` | Steps 6 and 11: install Blender with no window, build a test head with every name in `faces.shapes` at the film and rough point counts, export glTF dense and sparse, sizes and times | running |
-| `chart_reader` | its own | Dec 1, 9:20 PM | 9:50 PM | none (files only) | Step 7: reads eight test charts of small digits, 1024 to 3840 pixels wide, to measure the largest picture a reviewer sees unshrunk. The answers are kept in `out/work/phase0/reviewer_chart_truth.json` on the lead's machine | running |
+| `chart_reader` | its own | Dec 1, 9:20 PM | 9:50 PM | none (files only) | Step 7: reads eight test charts of small digits, 1024 to 3840 pixels wide, to measure the largest picture a reviewer sees unshrunk. The answers are kept in `out/work/phase0/reviewer_chart_truth.json` on the lead's machine | done 9:21 PM, reported (Workspace record) |
 
 Six agents from the picture rounds (`look_a_painter` to `look_f_painter`) are idle and are not used by the build.
 

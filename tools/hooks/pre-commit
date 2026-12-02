@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Guards every commit (AGENTS.md, Git; the manager's call of Dec 1, 2026, 9:22 PM MT).
+# Turned on for a clone by `npm ci` (the prepare script sets core.hooksPath to tools/hooks).
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+# 1. Nothing under references/approved/ may change. The manager alone restores it.
+if [ -n "$(git status --short -- references/approved)" ]; then
+  echo "COMMIT REFUSED: references/approved/ has changes. Never edit, attach or hand to a tool a file in that folder." >&2
+  echo "Restore it with: git checkout origin/main -- references/approved" >&2
+  git status --short -- references/approved >&2
+  exit 1
+fi
+if ! (cd references/approved && sha256sum --quiet -c MANIFEST.sha256 >/dev/null 2>&1); then
+  echo "COMMIT REFUSED: a file in references/approved/ does not match MANIFEST.sha256 (stop condition 1)." >&2
+  exit 1
+fi
+
+# 2. No staged file over repo.maxFileMb.
+max_mb="$(node -e "console.log(require('./config/showcase.json').repo.maxFileMb)" 2>/dev/null || echo 50)"
+limit=$((max_mb * 1024 * 1024))
+too_big=0
+while IFS= read -r -d '' f; do
+  [ -f "$f" ] || continue
+  size=$(stat -c %s "$f")
+  if [ "$size" -gt "$limit" ]; then
+    echo "COMMIT REFUSED: $f is $((size / 1024 / 1024)) MB, over repo.maxFileMb ($max_mb MB)." >&2
+    too_big=1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=AM)
+[ "$too_big" -eq 0 ] || exit 1
+
+# 3. Nothing that looks like a key (this file is left out: it holds the patterns).
+pattern='(xi-api-key["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_-]{20,}|sk_[a-f0-9]{32,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})'
+if git diff --cached -U0 -- . ':(exclude)tools/hooks' ':(exclude)package-lock.json' | grep -E '^\+' | grep -E -i "$pattern" >/dev/null; then
+  echo "COMMIT REFUSED: a staged line looks like a key or token. Keys are never committed." >&2
+  exit 1
+fi
+exit 0

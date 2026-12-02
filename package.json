@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "clock": "node tools/clock.mjs",
     "caps": "node tools/caps.mjs",
     "look": "node tools/look.mjs"
@@ -22,6 +23,6 @@
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "5.1.2"
+    "vitest": "4.1.12"
   }
 }
