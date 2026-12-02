@@ -93,7 +93,7 @@ neck.add(head.root);                                 // the scene places and siz
 const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
 
-Where the shipped head file lives is UNKNOWN to this folder (it is the head builder's and the lead's to say); the path above is the viewer's default and one argument.
+The shipped head file is to live at `public/models/sal/sal-head.film.glb` and `.rough.glb`, written by the head's one command at the Look lock and not before (STATED by the lead, Dec 2, 5:13 AM MT); the path above is the viewer's default and one argument.
 
 In `draw(world, frame)`:
 
@@ -201,7 +201,7 @@ Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_
 | Needed | Today | State |
 | --- | --- | --- |
 | One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece; film 68 names and 17,777 points; rough 53 names and 7,896 points | there |
-| Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0414, -0.0002, -0.0082) and mirrored, metres | there |
+| Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0394, -0.0002, -0.0082) and mirrored, metres; the ball is 21.9 mm in radius | there |
 | A node for the man's own thing (`cigar`; later `toothpick`) | `cigar`, child of `head` | there |
 | Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; told apart by the point attribute `_PART` (0 skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums, 5 mouth_interior; the names in `extras.partNumbers` of `head`), on every point of both heads | there |
 | Lids | part of `head`, moved by `eyeBlink*`, `eyeSquint*`, `eyeWide*`, `eyeLook*` | there |
@@ -221,9 +221,9 @@ const viewer = mountFaceViewer({ container, renderer?, config, man, lineId, step
 
 - `container`: the element the viewer fills. `renderer`: the engine's, if it has one; left out, the viewer makes its own on a canvas inside the container and draws on its own loop. With the engine's renderer the engine calls `viewer.draw()` once a drawn frame and keeps the size of its canvas itself.
 - `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>models/<man>/<man>-head.film.glb`.
-- Three more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1).
+- Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` shows the rough head file; left out, the film one).
 - It gives back `{ ready, setMan, setLine, setStepped, setShape, at, play, stop, face, draw, dispose }`.
-- What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks).
+- What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks; whether the eye numbers come from the head file; how far the man's own thing has ridden from its place).
 - The sound is started by the page: the Play button (a press) starts the row's sound file and the row together, and the row then follows the sound's own clock. A silent row plays on the page's clock. The viewer makes no sound of its own and reads no letter or word time.
 - The viewer turns the head root by `face.head` and `face.shoulders`, so nods and looks show; in the game the man's scene does that.
 
@@ -246,4 +246,4 @@ State on Dec 2, 2026, 5:25 AM MT. Requests go through the lead; he keeps `kit/RE
    - Rule 4 stays: the last step shows the last frame; the bake keeps every `closed` mark a whole step clear of it.
    - Rule 3 stays: a free step shows its middle frame.
    - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
-8. Where the shipped head file lives is UNKNOWN (no head is under `public/` yet). The viewer's default is `<url>models/<man>/<man>-head.{film|rough}.glb`, and `headUrl` overrides it.
+8. Where the shipped head file lives: ANSWERED by the lead (5:13 AM): `public/models/sal/sal-head.film.glb` and `.rough.glb`, written at the Look lock and not before. That is the viewer's default (`<url>models/<man>/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.

@@ -47,6 +47,7 @@ All on this machine, Dec 2, 2026, between 4:50 and 5:30 AM MT.
 - That head on the bench page: the status says "eye numbers file" and "cigar: rides 47 shapes (file)"; with `jawOpen` held at 1 the cigar's node sits (1.4, -15.1, -9.8) mm from its place in the file; with `mouthRight` at 1, (-29.6, 5.0, 6.5) mm. With the older head the status says "eye numbers stated" and "no ride in the head file".
 - `npx vitest run tests/faces` with that head in `out/work/look/ict_facekit/`: 32 tests; 27 pass, 3 skipped (no `public/faces/` on the branch), 2 fail (the two lid tests).
 - The pipeline's newest bake (`origin/agent/pipeline-faces` c3c6e66) in the scratch folder: 657 files read, 0 refused; 654 closures at 4 starts = 2,616, all with a whole step; 0 closures start before frame 4; 2,628 cuts, 0 faults; 84,163 faces, largest 1, none under 0; 3,432 on a closure, 0 opened.
+- The rough head of 8a77c1c on the bench page (`&tier=rough`): 53 shapes by name, "eye numbers file", "cigar: rides 51 shapes (file)"; row `D1.79` played through playing, over, none.
 - `faceAt` for three men costs 0.048 ms a frame stepped and 0.041 ms smooth (Node, this machine). The viewer bundled alone is 698,409 bytes with three.js inside, 184,780 gzipped.
 - Blinks: gaps 2.10 to 5.90 s over 2,246 gaps (the config's range is 2 to 6); the nearest blinks of two men are 10 ticks apart (a blink is 9 ticks); in every blink the lids are fully shut for a whole face step.
 - The same seed and input give byte-equal faces: 3 men, 3,600 ticks, drawn in two orders.
@@ -83,7 +84,7 @@ const faceViewer = mountFaceViewer({ container, config, man, lineId, stepped, ur
 // on leaving the mode: faceViewer.dispose();
 ```
 
-With `renderer` left out, the viewer makes its own canvas inside `container` and draws on its own loop. If the engine passes its `renderer`, the engine calls `faceViewer.draw()` once a drawn frame and draws nothing of its own after it. The default path of a head is `<url>models/<man>/<man>-head.film.glb`; `headUrl(man)` overrides it. Where the shipped head will live is UNKNOWN.
+With `renderer` left out, the viewer makes its own canvas inside `container` and draws on its own loop. If the engine passes its `renderer`, the engine calls `faceViewer.draw()` once a drawn frame and draws nothing of its own after it. The default path of a head is `<url>models/<man>/<man>-head.film.glb`; `headUrl(man)` overrides it; `tier: "rough"` takes the `.rough.glb` beside it. The shipped head is to live at `public/models/sal/sal-head.film.glb` and `.rough.glb`, written by the head's one command at the Look lock and not before (STATED by the lead, 5:13 AM); that is the viewer's default path.
 
 ## 6. The exact next steps for a fresh owner
 
