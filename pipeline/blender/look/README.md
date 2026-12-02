@@ -104,3 +104,14 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 - `make_sheets.py` prints, for every mix of `stretch.mixes`, the number of the mix beside the number of each of its shapes alone, and one line on how `mouthClose` is meant to be used.
 - `sal.json` is now tuned for the chosen head; the other head as last built is commit `aa3915b`.
 - `before_after_sheet.py`: F1's four panels over the four presets of an earlier build and of the build now; no letters on it.
+
+## Rounds 4 to 7 (2 December 2026): read `HANDOVER.md`
+
+`HANDOVER.md` in this folder is the written account of these rounds: what is pushed, every command with
+its minutes, the numbers of the head as pushed, where each thing is set, what is not done and the next
+steps. New files since the text above: `measure_face.py` (the outline's widths and where the features
+sit, a picture of F1 against stills of the build), `check_winding.py` (which way the eyeballs, teeth,
+tongue and cigar face; run by `rebuild_all.sh`), `HANDOVER.md`. The text above this section does not yet
+describe them, nor the record's new keys (`lids`, `speech_fit`, `mouth_checks`, `neck_edge`,
+`landmarks_common_frame_mm`, `cigar_lip_line_mm`), nor `sculpt.carriedAsTheJaw` and
+`sculpt.mouthPartsWidthShare` in `sal.json`.

@@ -17,7 +17,7 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { eyesFovDegrees, type ViewNumbers } from "./views";
+import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
@@ -121,7 +121,12 @@ export const createStage = (o: StageOptions) => {
     night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
     // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
-    mouse = liveByHands ? mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, width / height), aspect: width / height }) : null;
+    // Their eyes start on room.v1, the view straight ahead from the seat, so the seated picture at a desktop
+    // holds the three men's heads as the capture's does (MEASURED Dec 2, 2026: on the line to the middle of
+    // the table, 30.5 degrees down, the tops of all three heads were above the picture's top edge).
+    const v1 = gameViews["room.v1"];
+    const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+    mouse = liveByHands ? mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, width / height), aspect: width / height, ahead }) : null;
     headsetHands = null;
     if (engineMode !== "capture") night.setSource(liveByHands ? liveSource : keysSource);
     preset = night.preset;
