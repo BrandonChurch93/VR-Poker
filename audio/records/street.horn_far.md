@@ -1,0 +1,33 @@
+# street.horn_far
+
+- Row: `sound/sounds.json`, `street.horn_far` (group beds, order 3, kind one, 3 s, takes 1, keep 1)
+- Source: the street beyond the wall. When: rarely
+- Sounds like (the spec, not edited in the build): one far-off car horn, two blocks away, muffled
+- Must not: a close horn, a comic honk
+
+## Take 1 (Dec 2, 2026, 1:34:36 AM MT)
+
+- Why this call: take 1 of 1
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A single distant car horn several blocks away at night, heard muffled from indoors. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 3, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 34, charged 33 by the API's character-cost header; running total 3762 of 25000. The account read 96933 before and 96933 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:34:32 GMT; character-cost: 33; content-type: audio/pcm; content-length: 576000
+- File kept: `audio/sfx/source/street.horn_far.take1.wav` (576044 bytes, sha256 6630f10cd3cf40eb); raw 16-bit PCM at 48000 Hz, read as 2 channels (3.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.99 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 3.000 s, 48000 Hz, 2 channels; loudest sample -20.7 dB; true peak -20.7 dB; loudness -38.7 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -24.8 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 1:34:37 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- `street.horn_far`: take 1, the whole take (3.000 s; its sound runs 0.09 to 2.94 s); not turned down or up (true peak -20.7 dB); `public/audio/opus/sfx/street.horn_far.ogg` (45387 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/street.horn_far.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->
