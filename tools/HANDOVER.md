@@ -175,6 +175,10 @@ THE TRIAL OF THE MEND, MEASURED (a trial tree at 8aabb4d3 with the mended tools/
 - Both records: the gain given -1.78, the hand's own -1.6541, taken off at the gain given 0.1335, the one gain -1.9135, 0.1335 dB under files 01 to 09, the floor -2.28.
 - So with this mend a voice is 0.13 dB lower in Test Talk 10 and 11 than in files 01 to 09 on that tree. On another tree the numbers are worked out again.
 
+The whole `npx vitest run` on 994a3d85 (the mend on main fd119af6), alone on the machine, in the foreground, 2:57:36 to 3:10:08 PM MT, exit 1: 156 files: 151 pass, 2 failed, 3 skipped. 1,698 tests: 1,658 pass, 2 failed, 38 skipped. 751.6 s (12.5 minutes). The two that failed are the two the lead named on main fd119af6, neither the tools': tests/sound.notebuy.test.ts (1 of 22) and tests/pipeline-faces.test.ts (1 of 13), both from the manager's change of C6.21's direction in script/lines.json. No test of the tools failed.
+
+The three differences read again on the render's tree (8aabb4d3), with the scratch scripts: the same as the trial's in 6.2 (rows 309 to 363 and 1 to 2, `cards.deal` 2 to 56, the beds' row gains, the static at 26.87 to 30.35 s of the take; the peanut's 6 rows with 0 changed and C6.21's script row changed). The lead has them. The beds' levels in the mix were not read again on that tree.
+
 Tests with the mend: `npx tsc --noEmit` exit 0; `npx vitest run tests/tools.`: 19 files, 243 pass, 0 failed, 64.6 s (the trial ran beside it). One new test in tests/tools.talkreview.test.ts (24 tests there) holds the case of the render with its numbers.
 
 ---
