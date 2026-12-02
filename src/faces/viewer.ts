@@ -199,6 +199,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
       input.min = "0";
       input.max = String(c.faces.checks.maxShapeValue);
       input.step = "0.01";
+      input.value = "0";
       input.style.cssText = "flex:1;min-width:0";
       const value = el("span", r, "0.00");
       value.style.cssText = "width:34px;flex:none;text-align:right";
@@ -297,8 +298,10 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
     face: () => shown,
     draw() {
       if (disposed) return;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      // The size of the picture: the container's when the canvas is the viewer's own; the canvas's when it is the engine's.
+      const canvas = renderer.domElement;
+      const width = ownRenderer || canvas.clientWidth === 0 ? container.clientWidth : canvas.clientWidth;
+      const height = ownRenderer || canvas.clientHeight === 0 ? container.clientHeight : canvas.clientHeight;
       if (ownRenderer && width > 0 && height > 0) {
         const size = renderer.getSize(new THREE.Vector2());
         if (size.x !== width || size.y !== height) renderer.setSize(width, height, false);
@@ -330,7 +333,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
         if (s.name.style.color !== color) s.name.style.color = color;
       }
       const second = file && face.line.frame >= 0 ? face.line.frame / file.hz : 0;
-      if (heldAt === null && document.activeElement !== scrub) scrub.value = String(second);
+      if (document.activeElement !== scrub && scrub.value !== String(second)) scrub.value = String(second);
       const top = shapesView(face).slice(0, 6).map((r) => `${r.name} ${r.value.toFixed(2)}`).join(", ");
       const statusText = [
         loadNote,

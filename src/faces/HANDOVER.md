@@ -25,7 +25,7 @@ No line was added to `package.json`: this folder has no npm script. Nothing outs
 
 - `?mode=face` is not wired: `src/main.ts` is the engine's owner's. The three lines are in section 5.
 - No man's scene calls `faceAt` yet: `src/scenes/` is not this folder's. How to call it: `CONTRACT.md`, section 4.
-- The viewer was run only with its own canvas. With the engine's renderer passed in: UNKNOWN.
+- The viewer was run with its own canvas and with a renderer made by the bench page (`&renderer=page`). With the engine's own renderer: UNKNOWN.
 - The sound in the viewer: the row's sound file is asked for and answers (MEASURED: 206 for `audio/opus/voice/D1.79.ogg`), and the row plays through to its end. Whether it is heard and how the mouth sits on it: UNKNOWN (the browser here is headless and muted).
 - The head file does not carry its own numbers yet (eye turn, blink shut value, the cigar's ride). The player reads them when they are there (`head.ts`: `extras.eyeTurnDegrees`, `extras.blinkShutAt` on the node `head`; `extras.rideM` on the node `cigar`). Until then: `HEAD_NUMBERS_STATED` in `live.ts`, and the cigar keeps its place.
 - The rough head: its lids do not follow the eye (it lacks six of the eight `eyeLook*` shapes) and one point of the right eyeball shows in a blink. Both are with the head's builder. The test on the rough lid fails on purpose and must stay strict.
@@ -63,7 +63,9 @@ All on this machine, Dec 2, 2026, between 4:50 and 5:10 AM MT.
 | `npx vite --port 5199 --strictPort`, then open `/src/faces/viewer.html?man=Sal&line=D1.79&stepped=1&head=/out/work/look/ict_facekit/sal-head&faces=/out/work/faces-real/public/faces` | The bench page | starts in 1 second |
 | `npx vitest run` | The whole suite, alone on the machine | 4 minutes 15 seconds |
 
-A still of the bench page: `page.screenshot` of the build's browser does not come back on this page (MEASURED: it timed out at 15 s and at 30 s; the cause is UNKNOWN). Use the canvas: call `faceViewer.draw()` and then `canvas.toDataURL("image/png")` in the same `page.evaluate`.
+A still of the bench page: with the browser of `tools/lib/browser.mjs` as it is, `page.screenshot` does not come back on this page (MEASURED: timed out at 15 s and at 30 s). In the same browser started without the capture flags (no `--disable-frame-rate-limit`, no `--disable-gpu-vsync`) it comes back and shows the picture and the panel (MEASURED). With the capture flags, use the canvas: call `faceViewer.draw()` and then `canvas.toDataURL("image/png")` in the same `page.evaluate`.
+
+The bench page with `&renderer=page` makes the renderer itself and calls `faceViewer.draw()` each frame, as the engine would. MEASURED: one canvas, 1280 by 720, the row on the head. The engine's real renderer is still UNKNOWN.
 
 ## 5. The three lines for the engine's owner
 
