@@ -35,14 +35,32 @@
 - Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. Its one remake is due now. No call was made and no credits were spent
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 1, the remake (Dec 2, 2026, 10:31:18 AM MT)
+
+- Why this call: remake of take 1 of 1: failed check, one sound, no hole
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "The cassette door of a 1980s portable tape player opened, a cassette dropped in, and the door pressed shut. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices. Every sound named here is heard, each closely after the one before, with no long silence between them." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Length of the prompt sent: 295 characters
+- Settings: duration_seconds 3, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 34, charged 33 by the API's character-cost header; running total 9842 of 25000. The account read 90715 before and 90715 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 17:31:14 GMT; character-cost: 33; content-type: audio/pcm; content-length: 576000
+- File kept: `audio/sfx/source/tape.load.take1.remake.wav` (576044 bytes, sha256 b0fca33d3282099f); raw 16-bit PCM at 48000 Hz, read as 2 channels (3.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.98 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 3.000 s, 48000 Hz, 2 channels; loudest sample -4.9 dB; true peak -3.6 dB; loudness -27.7 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -7.3 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - FAIL: one sound, no hole: 6 sounding parts; the longest silence between two is 1.750 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:28:16 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 10:31:18 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `tape.load`: held to the peak on the file that ships (Decision B59), at no cost: the shipped files' loudest decoded samples were opus -1.3 dB, mp3 -0.7 dB against the limit -1 dB; the lossless cut was turned down 0.4 dB in 1 step (each step: the overshoot then measured and 0.1 dB) and both sets encoded again; now opus -1.4 dB, mp3 -1.9 dB.
-- `tape.load`: take 1, the whole take (3.000 s; its sound runs 0.03 to 2.21 s); turned down 0.1 dB (true peak -0.9 dB, over -1 dB); `public/audio/opus/sfx/tape.load.ogg` (47157 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/tape.load.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `tape.load`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/tape.load.piece1.wav` (576044 bytes, sha256 bc48149cad1763d4); both sets are encoded from it with no filter added
-- `tape.load`: its loudness after its band (M39; the mixer's own `lufsAfterBand` of tools/lib/mixer.mjs on the whole shipped file, one channel; the band is 90 to 9000 Hz, by `speakerBand` of tools/mix.mjs): opus -26.29 LUFS after, -26.66 before (the band changes it by 0.37 dB); mp3 -26.53 LUFS after, -26.91 before (the band changes it by 0.38 dB). MEASURED; the list carries `lufsAfterBand`. No file was changed.
+- Take 1: NOTHING SHIPS: take 1 (`tape.load.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
