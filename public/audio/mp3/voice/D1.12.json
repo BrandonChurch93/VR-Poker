@@ -200,5 +200,57 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It",
+   "start": 0.09,
+   "end": 0.25
+  },
+  {
+   "w": "looks",
+   "start": 0.33,
+   "end": 0.57
+  },
+  {
+   "w": "like",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "w": "it's",
+   "start": 0.81,
+   "end": 0.97
+  },
+  {
+   "w": "trying",
+   "start": 1.05,
+   "end": 1.29
+  },
+  {
+   "w": "to",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "w": "leave.",
+   "start": 1.53,
+   "end": 2.01
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5f869affb63664ff",
+  "sound": {
+   "from": 0.03,
+   "to": 2.08
+  },
+  "firstWordAfterSound": 0.06
+ }
 }

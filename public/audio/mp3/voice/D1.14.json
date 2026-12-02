@@ -20,95 +20,142 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.71,
-   "end": 0.95
+   "start": 2.026,
+   "end": 2.026
   },
   {
    "c": " ",
-   "start": 1.67,
-   "end": 1.83
+   "start": 2.026,
+   "end": 2.026
   },
   {
    "c": "T",
-   "start": 1.83,
-   "end": 1.87
+   "start": 2.026,
+   "end": 2.167
   },
   {
    "c": "a",
-   "start": 1.87,
-   "end": 1.91
+   "start": 2.167,
+   "end": 2.227
   },
   {
    "c": "k",
-   "start": 1.91,
-   "end": 1.95
+   "start": 2.227,
+   "end": 2.267
   },
   {
    "c": "e",
-   "start": 1.95,
-   "end": 1.99
+   "start": 2.267,
+   "end": 2.287
   },
   {
    "c": " ",
-   "start": 1.99,
-   "end": 2.07
+   "start": 2.287,
+   "end": 2.427
   },
   {
    "c": "e",
-   "start": 2.07,
-   "end": 2.102
+   "start": 2.427,
+   "end": 2.447
   },
   {
    "c": "i",
-   "start": 2.102,
-   "end": 2.134
+   "start": 2.447,
+   "end": 2.468
   },
   {
    "c": "g",
-   "start": 2.134,
-   "end": 2.166
+   "start": 2.468,
+   "end": 2.508
   },
   {
    "c": "h",
-   "start": 2.166,
-   "end": 2.198
+   "start": 2.508,
+   "end": 2.528
   },
   {
    "c": "t",
-   "start": 2.198,
-   "end": 2.23
+   "start": 2.528,
+   "end": 2.568
   },
   {
    "c": " ",
-   "start": 2.23,
-   "end": 2.31
+   "start": 2.568,
+   "end": 2.648
   },
   {
    "c": "m",
-   "start": 2.31,
-   "end": 2.41
+   "start": 2.648,
+   "end": 2.829
   },
   {
    "c": "o",
-   "start": 2.41,
-   "end": 2.51
+   "start": 2.829,
+   "end": 2.869
   },
   {
    "c": "r",
-   "start": 2.51,
-   "end": 2.61
+   "start": 2.869,
+   "end": 2.949
   },
   {
    "c": "e",
-   "start": 2.61,
-   "end": 2.71
+   "start": 2.949,
+   "end": 3.029
   },
   {
    "c": ".",
-   "start": 2.71,
-   "end": 3.03
+   "start": 3.029,
+   "end": 3.029
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Take",
+   "start": 2.026,
+   "end": 2.287
+  },
+  {
+   "w": "eight",
+   "start": 2.427,
+   "end": 2.568
+  },
+  {
+   "w": "more.",
+   "start": 2.648,
+   "end": 3.029
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d160fa1e88334b1c",
+  "sound": {
+   "from": 0.03,
+   "to": 3.27
+  },
+  "firstWordAfterSound": 1.996,
+  "movedBy": {
+   "start": {
+    "w": "eight",
+    "by": 0.357,
+    "timing": 2.07,
+    "tool": 2.427
+   },
+   "end": {
+    "w": "eight",
+    "by": 0.338,
+    "timing": 2.23,
+    "tool": 2.568
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
 }

@@ -20,90 +20,141 @@
  "characters": [
   {
    "c": " ",
-   "start": -0.354,
-   "end": -0.347
+   "start": 0.082,
+   "end": 0.082
   },
   {
    "c": "Y",
-   "start": -0.347,
-   "end": -0.32
+   "start": 0.082,
+   "end": 0.122
   },
   {
    "c": "o",
-   "start": -0.32,
-   "end": -0.294
+   "start": 0.122,
+   "end": 0.163
   },
   {
    "c": "u",
-   "start": -0.294,
-   "end": -0.267
+   "start": 0.163,
+   "end": 0.224
   },
   {
    "c": "'",
-   "start": -0.267,
-   "end": -0.24
+   "start": 0.224,
+   "end": 0.245
   },
   {
    "c": "r",
-   "start": -0.24,
-   "end": -0.214
+   "start": 0.245,
+   "end": 0.286
   },
   {
    "c": "e",
-   "start": -0.214,
-   "end": -0.187
+   "start": 0.286,
+   "end": 0.326
   },
   {
    "c": " ",
-   "start": -0.187,
-   "end": -0.107
+   "start": 0.326,
+   "end": 0.388
   },
   {
    "c": "a",
-   "start": -0.107,
-   "end": -0.067
+   "start": 0.388,
+   "end": 0.408
   },
   {
    "c": "n",
-   "start": -0.067,
-   "end": -0.027
+   "start": 0.408,
+   "end": 0.428
   },
   {
    "c": " ",
-   "start": -0.027,
-   "end": 0.053
+   "start": 0.428,
+   "end": 0.53
   },
   {
    "c": "i",
-   "start": 0.053,
-   "end": 0.133
+   "start": 0.53,
+   "end": 0.612
   },
   {
    "c": "d",
-   "start": 0.133,
-   "end": 0.213
+   "start": 0.612,
+   "end": 0.694
   },
   {
    "c": "i",
-   "start": 0.213,
-   "end": 0.346
+   "start": 0.694,
+   "end": 0.775
   },
   {
    "c": "o",
-   "start": 0.346,
-   "end": 0.48
+   "start": 0.775,
+   "end": 0.836
   },
   {
    "c": "t",
-   "start": 0.48,
-   "end": 0.613
+   "start": 0.836,
+   "end": 0.857
   },
   {
    "c": ".",
-   "start": 0.613,
-   "end": 0.63
+   "start": 0.857,
+   "end": 0.857
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.082,
+   "end": 0.326
+  },
+  {
+   "w": "an",
+   "start": 0.388,
+   "end": 0.428
+  },
+  {
+   "w": "idiot.",
+   "start": 0.53,
+   "end": 0.857
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bc92307f0e6b8e83",
+  "sound": {
+   "from": 0.03,
+   "to": 0.93
+  },
+  "firstWordAfterSound": 0.052,
+  "movedBy": {
+   "start": {
+    "w": "an",
+    "by": 0.495,
+    "timing": -0.107,
+    "tool": 0.388
+   },
+   "end": {
+    "w": "You're",
+    "by": 0.513,
+    "timing": -0.187,
+    "tool": 0.326
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You're",
+   "an"
+  ]
+ }
 }

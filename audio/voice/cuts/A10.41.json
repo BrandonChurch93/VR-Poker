@@ -22,6 +22,172 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "D",
+   "start": 0.04,
+   "end": 0.321
+  },
+  {
+   "c": "a",
+   "start": 0.321,
+   "end": 0.421
+  },
+  {
+   "c": "m",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "c": "n",
+   "start": 0.441,
+   "end": 0.461
+  },
+  {
+   "c": "!",
+   "start": 0.461,
+   "end": 0.461
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 1.926
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 1.926
+  },
+  {
+   "c": "T",
+   "start": 1.926,
+   "end": 1.946
+  },
+  {
+   "c": "h",
+   "start": 1.946,
+   "end": 2.006
+  },
+  {
+   "c": "a",
+   "start": 2.006,
+   "end": 2.026
+  },
+  {
+   "c": "t",
+   "start": 2.026,
+   "end": 2.046
+  },
+  {
+   "c": " ",
+   "start": 2.046,
+   "end": 2.147
+  },
+  {
+   "c": "w",
+   "start": 2.147,
+   "end": 2.187
+  },
+  {
+   "c": "a",
+   "start": 2.187,
+   "end": 2.227
+  },
+  {
+   "c": "s",
+   "start": 2.227,
+   "end": 2.247
+  },
+  {
+   "c": " ",
+   "start": 2.247,
+   "end": 2.468
+  },
+  {
+   "c": "r",
+   "start": 2.468,
+   "end": 2.588
+  },
+  {
+   "c": "e",
+   "start": 2.588,
+   "end": 2.628
+  },
+  {
+   "c": "n",
+   "start": 2.628,
+   "end": 2.829
+  },
+  {
+   "c": "t",
+   "start": 2.829,
+   "end": 2.889
+  },
+  {
+   "c": ".",
+   "start": 2.889,
+   "end": 2.889
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Damn!",
+   "start": 0.04,
+   "end": 0.461
+  },
+  {
+   "w": "That",
+   "start": 1.926,
+   "end": 2.046
+  },
+  {
+   "w": "was",
+   "start": 2.147,
+   "end": 2.247
+  },
+  {
+   "w": "rent.",
+   "start": 2.468,
+   "end": 2.889
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fc77492771c0c143",
+  "sound": {
+   "from": 0.03,
+   "to": 3.21
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "was",
+    "by": 0.063,
+    "timing": 2.21,
+    "tool": 2.147
+   },
+   "end": {
+    "w": "Damn!",
+    "by": 0.189,
+    "timing": 0.65,
+    "tool": 0.461
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.001,
    "end": 0.01
   },
@@ -130,7 +296,5 @@
    "start": 2.89,
    "end": 3.21
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

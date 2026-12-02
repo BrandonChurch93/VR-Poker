@@ -22,6 +22,142 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "C",
+   "start": 0.041,
+   "end": 0.243
+  },
+  {
+   "c": "a",
+   "start": 0.243,
+   "end": 0.264
+  },
+  {
+   "c": "r",
+   "start": 0.264,
+   "end": 0.345
+  },
+  {
+   "c": "d",
+   "start": 0.345,
+   "end": 0.405
+  },
+  {
+   "c": "s",
+   "start": 0.405,
+   "end": 0.426
+  },
+  {
+   "c": ",",
+   "start": 0.426,
+   "end": 0.426
+  },
+  {
+   "c": " ",
+   "start": 0.426,
+   "end": 0.75
+  },
+  {
+   "c": "h",
+   "start": 0.75,
+   "end": 0.811
+  },
+  {
+   "c": "o",
+   "start": 0.811,
+   "end": 0.831
+  },
+  {
+   "c": "w",
+   "start": 0.831,
+   "end": 0.852
+  },
+  {
+   "c": " ",
+   "start": 0.852,
+   "end": 0.912
+  },
+  {
+   "c": "m",
+   "start": 0.912,
+   "end": 0.973
+  },
+  {
+   "c": "a",
+   "start": 0.973,
+   "end": 1.014
+  },
+  {
+   "c": "n",
+   "start": 1.014,
+   "end": 1.095
+  },
+  {
+   "c": "y",
+   "start": 1.095,
+   "end": 1.176
+  },
+  {
+   "c": "?",
+   "start": 1.176,
+   "end": 1.176
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Cards,",
+   "start": 0.041,
+   "end": 0.426
+  },
+  {
+   "w": "how",
+   "start": 0.75,
+   "end": 0.852
+  },
+  {
+   "w": "many?",
+   "start": 0.912,
+   "end": 1.176
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "11b82767c733ac03",
+  "sound": {
+   "from": 0.03,
+   "to": 1.22
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "Cards,",
+    "by": 0.439,
+    "timing": 0.48,
+    "tool": 0.041
+   },
+   "end": {
+    "w": "Cards,",
+    "by": 0.094,
+    "timing": 0.52,
+    "tool": 0.426
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.44,
    "end": 0.48
   },
@@ -105,7 +241,5 @@
    "start": 1.16,
    "end": 1.48
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

@@ -299,11 +299,47 @@ The three largest differences seen on each pass-3 sheet (the look has no materia
   of red on that wall for each unit of gain, and at 8 the path tracer's grain in the neon's group shows as blotches
   on the wall (seen). With the lamp off the same patch is 38, 24, 13. V2's picture has its pink falling from high in
   the corner, where V1 shows no light: the two pictures disagree about where the pink comes from, and no gain
-  closes it. Not done: a second pink light, which no picture shows. The gain stays at 3 (the doorway reads pink-red,
-  the wall smooth).
+  closes it. Not done: a second pink light, which no picture shows. The gain went back to 1.5 after pass 4: with the
+  lamp a cone the upper walls are darker and the neon group's blotches showed on them at 3 (seen on V2 and V3).
 - The look's numbers. `kit/03` and `config/showcase.json` (`look.note`) say the strength of each group lives in
   `config/look.json` (lamp 9.0, neon 1.2, fill 0.5), which is the quality team's. `LIGHT_MAP` in `shapes.ts` holds
-  the room owner's own gains (lamp 1.0, neon 3.0, fill 0.6) because the bake's units are Blender's: STATED, from the
+  the room owner's own gains (lamp 1.0, neon 1.5, fill 0.6) because the bake's units are Blender's: STATED, from the
   two programs' rules for a plain surface, a gain of 1 on a 100 W bake of grey 0.5 is a three.js lamp of
   100 / (4 pi) x 0.5 = 3.98 candela, so the look's 9.0 would be a gain of 2.26. UNKNOWN whether 9.0 was meant for
   this room's distances; the gains go to `config/look.json` when the quality team takes the light over.
+
+## Pass 4: the lamp as the look's cone (second owner, 4:36 AM MT)
+
+The first bake lit the room with a bare point light where the bulb hangs. `config/look.json` describes the lamp as a
+cone (`lightGroups.lamp.angleDegrees` 72, `softness` 0.55); the bake now reads those two and aims the cone straight
+down. Both sets were baked again; the shapes files did not change (sha256 equal).
+
+MEASURED, the same six patches, red, green, blue of 255 (film set, film tier, preview size):
+
+| View | Patch | The picture | Pass 3 (point light) | Pass 4 (cone) |
+| --- | --- | --- | --- | --- |
+| V1 | back wall above the phone | 130, 99, 76 | 128, 105, 86 | 119, 98, 82 |
+| V1 | back wall left of the lamp | 104, 69, 55 | 109, 99, 85 | 104, 95, 82 |
+| V2 | right wall, upper | 186, 138, 107 | 105, 77, 44 | 69, 47, 26 |
+| V2 | floor by the corner | 96, 59, 48 | 147, 116, 74 | 125, 96, 60 |
+| V3 | wall under the shelf | 113, 80, 59 | 195, 164, 113 | 121, 88, 51 |
+| V3 | floor | 105, 68, 48 | 178, 147, 102 | 175, 144, 100 |
+
+Nearer the picture: V3's wall, V1's two wall patches in red, V2's floor. Further from it: V2's upper right wall,
+which the picture shows bright and pink (see The neon's reach). Unchanged: V3's floor, pale where the picture's is
+dark wood (no material).
+
+The three largest differences seen on each pass-4 sheet:
+
+- V1: (1) kegs and crates at the left are pale blocks, the picture's dark wood and grey steel; (2) the walls have
+  no grey-green lower part, patches or stains, and the upper back wall is greyer than the picture's ochre (table);
+  (3) the right corner at 0.85 of the width where the picture has none; shelf, calendar and dartboard behind the
+  men's stand-ins.
+- V2: (1) the right wall is dark brown, the picture's bright and pink; (2) doorway, beads and neon at the left edge
+  where the picture has wall and crates; (3) the corner at 0.36 of the width against 0.55.
+- V3: (1) the wall is bare: the picture's shelf, bottles and calendar are in its frame (1.47 m by V1, 0.96 m read
+  from V3; V1 followed by B25 and by the lead's word of 4:11 AM MT; for Review stop 1); (2) the floor is pale wide
+  strips, the picture's dark worn boards; (3) the lit lower wall ends in a soft arc where the lamp's cone ends, the
+  picture's wall is evenly lit under the shelf.
+
+MEASURED, lamp-off again on pass 4: lamp on false, level 0 after a chain pull; the walls near black, pink at the door.

@@ -20,160 +20,220 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.42,
-   "end": 0.66
+   "start": 1.504,
+   "end": 1.504
   },
   {
    "c": " ",
-   "start": 1.46,
-   "end": 1.7
+   "start": 1.504,
+   "end": 1.504
   },
   {
    "c": "N",
-   "start": 1.7,
-   "end": 1.74
+   "start": 1.504,
+   "end": 1.605
   },
   {
    "c": "o",
-   "start": 1.74,
-   "end": 1.78
+   "start": 1.605,
+   "end": 1.705
   },
   {
    "c": "b",
-   "start": 1.78,
-   "end": 1.82
+   "start": 1.705,
+   "end": 1.785
   },
   {
    "c": "o",
-   "start": 1.82,
-   "end": 1.86
+   "start": 1.785,
+   "end": 1.825
   },
   {
    "c": "d",
-   "start": 1.86,
-   "end": 1.9
+   "start": 1.825,
+   "end": 1.905
   },
   {
    "c": "y",
-   "start": 1.9,
-   "end": 1.94
+   "start": 1.905,
+   "end": 1.926
   },
   {
    "c": " ",
-   "start": 1.94,
-   "end": 2.02
+   "start": 1.926,
+   "end": 2.026
   },
   {
    "c": "t",
-   "start": 2.02,
-   "end": 2.066
+   "start": 2.026,
+   "end": 2.106
   },
   {
    "c": "o",
-   "start": 2.066,
-   "end": 2.111
+   "start": 2.106,
+   "end": 2.126
   },
   {
    "c": "u",
-   "start": 2.111,
-   "end": 2.157
+   "start": 2.126,
+   "end": 2.186
   },
   {
    "c": "c",
-   "start": 2.157,
-   "end": 2.203
+   "start": 2.186,
+   "end": 2.206
   },
   {
    "c": "h",
-   "start": 2.203,
-   "end": 2.249
+   "start": 2.206,
+   "end": 2.287
   },
   {
    "c": "e",
-   "start": 2.249,
-   "end": 2.294
+   "start": 2.287,
+   "end": 2.307
   },
   {
    "c": "s",
-   "start": 2.294,
-   "end": 2.34
+   "start": 2.307,
+   "end": 2.347
   },
   {
    "c": " ",
-   "start": 2.34,
-   "end": 2.42
+   "start": 2.347,
+   "end": 2.427
   },
   {
    "c": "t",
-   "start": 2.42,
+   "start": 2.427,
    "end": 2.447
   },
   {
    "c": "h",
    "start": 2.447,
-   "end": 2.473
+   "end": 2.487
   },
   {
    "c": "e",
-   "start": 2.473,
-   "end": 2.5
+   "start": 2.487,
+   "end": 2.507
   },
   {
    "c": " ",
-   "start": 2.5,
-   "end": 2.58
+   "start": 2.507,
+   "end": 2.587
   },
   {
    "c": "h",
-   "start": 2.58,
-   "end": 2.64
+   "start": 2.587,
+   "end": 2.688
   },
   {
    "c": "e",
-   "start": 2.64,
-   "end": 2.7
+   "start": 2.688,
+   "end": 2.708
   },
   {
    "c": "a",
-   "start": 2.7,
-   "end": 2.76
+   "start": 2.708,
+   "end": 2.768
   },
   {
    "c": "d",
-   "start": 2.76,
-   "end": 2.82
+   "start": 2.768,
+   "end": 2.788
   },
   {
    "c": ",",
-   "start": 2.82,
-   "end": 2.86
+   "start": 2.788,
+   "end": 2.788
   },
   {
    "c": " ",
-   "start": 2.86,
-   "end": 2.9
+   "start": 2.788,
+   "end": 2.928
   },
   {
    "c": "p",
-   "start": 2.9,
-   "end": 3.167
+   "start": 2.928,
+   "end": 3.129
   },
   {
    "c": "a",
-   "start": 3.167,
-   "end": 3.433
+   "start": 3.129,
+   "end": 3.289
   },
   {
    "c": "l",
-   "start": 3.433,
-   "end": 3.7
+   "start": 3.289,
+   "end": 3.35
   },
   {
    "c": "!",
-   "start": 3.7,
-   "end": 3.74
+   "start": 3.35,
+   "end": 3.35
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nobody",
+   "start": 1.504,
+   "end": 1.926
+  },
+  {
+   "w": "touches",
+   "start": 2.026,
+   "end": 2.347
+  },
+  {
+   "w": "the",
+   "start": 2.427,
+   "end": 2.507
+  },
+  {
+   "w": "head,",
+   "start": 2.587,
+   "end": 2.788
+  },
+  {
+   "w": "pal!",
+   "start": 2.928,
+   "end": 3.35
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1243a3adf48e10e3",
+  "sound": {
+   "from": 0.03,
+   "to": 3.35
+  },
+  "firstWordAfterSound": 1.474,
+  "movedBy": {
+   "start": {
+    "w": "Nobody",
+    "by": 0.196,
+    "timing": 1.7,
+    "tool": 1.504
+   },
+   "end": {
+    "w": "pal!",
+    "by": 0.35,
+    "timing": 3.7,
+    "tool": 3.35
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "pal!"
+  ]
+ }
 }
