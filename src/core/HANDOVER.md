@@ -62,7 +62,7 @@ Job 5 changed no code. Its numbers are below.
   whenever a field is added to the world (it moved with job 4).
 - `?mode=face` with no head file (`?mode=face&man=Sal&line=D1.79&stepped=1`, on c06bab6): the controls are
   drawn, the canvas is one flat colour (691,200 of 921,600 pixels are RGB 32,35,38), and the page says "no head
-  file for Sal at /models/sal/sal-head.film.glb". No page error. That is the no-head-file state, not a fault.
+  file for Sal at /assets/men/sal-head.film.glb" (the kit's place, ruling B91). No page error. That is the no-head-file state, not a fault.
 - `startledAt` is the tick of a table `hit` on the man's own name. "A loud noise near him" is not built
   (Decision B77: the shop's things set it themselves in Phase 6).
 

@@ -21,7 +21,8 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 
 /**
  * The box no caption may cover: a man's head, his hair and what he has in his mouth, where his pose
- * puts them at the world's tick (the men's own answer, src/scenes/sal/puppet/api.ts).
+ * puts them at the world's tick (the men's own answer, src/scenes/sal/puppet/api.ts). The ui's step
+ * asks it of the tick that is drawn, one on from the tick being stepped.
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
@@ -92,7 +93,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     standIn("table.words.captions");
     // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
     const eyes = eyesView(inputs.head, c);
-    const faces = MEN.map((man) => faceBox(world, man, c));
+    // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
+    // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
+    const drawn = { ...world, tick: tick + 1 };
+    const faces = MEN.map((man) => faceBox(drawn, man, c));
     const cards = playerCardsBox(world);
     // Two men may speak at once: a caption that already hangs keeps its place first, then each new
     // one is hung clear of the faces, the cards and every caption hung before it.
