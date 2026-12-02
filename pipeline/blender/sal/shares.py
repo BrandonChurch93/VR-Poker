@@ -5,9 +5,14 @@
 Every number is a share, so the two pictures need no common scale. The same rules read both pictures:
   the figure      every pixel that differs from the plain ground (as outline.py)
   standing height top row of the figure to its lowest row
-  neck row        the narrowest row between the head's widest row and 0.30 of the height
-  head height     top row to the neck row;   head width: the widest row above the neck row
-  shoulder width  the figure's width 0.06 of the standing height under the neck row (the height of the shoulder joints)
+  neck row        the narrowest row between 0.10 and 0.30 of the height: under the ears, above the shoulders
+  head height     top row to the neck row;   head width: the widest row above the neck row (the head's own widest row,
+                  at the ears). Until Dec 2, 7:38 AM MT the rule took the widest row of the top 0.18 of the height, which
+                  on P1 is the last row of that window, where the collar and the shoulders begin (found by the head's
+                  builder): that read the collar line as the head's width. Mended here; the lead's ruling B104.
+  shoulder width  the figure's width at 0.24 of the standing height (the height of the shoulder joints; the row the first
+                  rule read on both pictures). A second number, the width 0.06 of the height under the neck row, is kept
+                  as shoulderUnderNeck: it tells how soon under the head the figure reaches its shoulders' width
   hand            the skin-coloured pixels (red over blue by more than 35, red over 120) between 0.35 and 0.80 of the
                   height and outside the middle third of the figure's width: its height as it hangs, top to lowest tip.
                   This is the hand as it hangs in the picture, fingers curled as they are, not a hand laid flat.
@@ -54,11 +59,13 @@ def measure(m, a):
         return (int(xs.min()), int(xs.max())) if len(xs) else (0, 0)
     wid = np.array([span(r)[1] - span(r)[0] + 1 for r in range(top, bot + 1)], float)
     lim = int(h * 0.30)
-    k_head = int(np.argmax(wid[:int(h * 0.18)]))                 # the head's widest row
-    k_neck = k_head + int(np.argmin(wid[k_head:lim]))
-    head_h, head_w = k_neck + 1, float(wid[:k_neck + 1].max())
-    k_sh = k_neck + int(round(h * 0.06))
+    lo = int(h * 0.10)
+    k_neck = lo + int(np.argmin(wid[lo:lim]))                    # the narrowest row under the ears
+    k_head = int(np.argmax(wid[:k_neck + 1]))                    # the head's own widest row, above it
+    head_h, head_w = k_neck + 1, float(wid[k_head])
+    k_sh = int(round(h * 0.24))
     sh_w = float(wid[k_sh])
+    under = float(wid[k_neck + int(round(h * 0.06))])
     # the hands
     x0, x1 = span(top + int(h * 0.5))
     cols = np.where(m.any(0))[0]
@@ -76,7 +83,9 @@ def measure(m, a):
             hands.append(int(rr.max() - rr.min() + 1))
     hand = float(np.mean(hands)) if hands else 0.0
     return {'heightPx': h, 'headHeightPx': head_h, 'headWidthPx': head_w, 'shoulderWidthPx': sh_w, 'handPx': hand, 'handsPx': hands,
-            'neckRowShare': round(k_neck / h, 4),
+            'neckRowShare': round(k_neck / h, 4), 'neckWidthPx': float(wid[k_neck]), 'headWidestRowShare': round(k_head / h, 4),
+            'headWidth/headHeight': round(head_w / head_h, 4),
+            'shoulderUnderNeck/standingHeight': round(under / h, 4),
             'headHeight/standingHeight': round(head_h / h, 4),
             'headWidth/shoulderWidth': round(head_w / sh_w, 4),
             'hand/headHeight': round(hand / head_h, 4),
@@ -94,7 +103,8 @@ im = Image.open(os.path.join(OUT, 'stills', f'standing.{LEVEL}.front.png'))
 mm, aa = mask_of(im, BUILT_DIFF)
 res['built'] = measure(mm, aa)
 keys = ['headHeight/standingHeight', 'headWidth/shoulderWidth', 'hand/headHeight', 'hand/standingHeight',
-        'shoulderWidth/standingHeight', 'headWidth/standingHeight']
+        'shoulderWidth/standingHeight', 'headWidth/standingHeight', 'headWidth/headHeight',
+        'shoulderUnderNeck/standingHeight', 'neckRowShare', 'headWidestRowShare']
 res['gaps (built minus P1)'] = {k: round(res['built'][k] - res['P1'][k], 4) for k in keys}
 res['over 0.05 off P1'] = [k for k in keys if abs(res['gaps (built minus P1)'][k]) > 0.05]
 json.dump(res, open(os.path.join(OUT, 'shares.json'), 'w'), indent=1)

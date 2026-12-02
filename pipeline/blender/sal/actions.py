@@ -51,10 +51,12 @@ def _places(G):
         co = np.array([o.matrix_world @ v.co - root for v in o.data.vertices])
         out['@cigar'] = eye + (co.min(0) + co.max(0)) / 2
         out['@mouth'] = eye + np.array([0.0, co[:, 1].max(), (co[:, 2].min() + co[:, 2].max()) / 2])
+        out['@cigarEnd'] = eye + np.array(o.matrix_world.translation - root)      # the cigar's own node: its mouth end
         S['cigarFrom'] = 'MEASURED on the head file at build time'
     else:
         out['@cigar'] = eye + np.array([0.03, -0.12, -0.085])
         out['@mouth'] = eye + np.array([0.0, -0.09, -0.085])
+        out['@cigarEnd'] = out['@mouth']
         S['cigarFrom'] = 'STATED guess (the head file has no cigar)'
     return out, top
 
@@ -749,11 +751,13 @@ def run(G):
     ash = S['places']['@ashtray']
     ash_gap = float(math.hypot(hold.x - ash[0], hold.y - ash[1]))
     # the cigar in his fingers: where the hold node of the right hand stands when the fingers close on it (pose puff_reach),
-    # against the cigar's middle and its mouth end, both read from the head file at build time
+    # against the cigar's middle and its mouth end (the cigar's own node), both read from the head file at build time,
+    # with the head upright as built: the lean of the pose moves the head and the cigar with it, so these two numbers
+    # are from the cigar's place at no lean (STATED limit of this measure)
     Q, info = solve(pose_vec('puff_reach'))
     apply(G, Q)
     hold = np.array([o for o in bpy.data.objects if o.name == 'sal_hold_R'][0].matrix_world.translation)
-    cig, mouth = S['places']['@cigar'], S['places']['@mouth']
+    cig, mouth = S['places']['@cigar'], S['places']['@cigarEnd']
     cigar_hold = {'from': S['cigarFrom'],
                   'holdNodeAt': [round(float(x), 4) for x in hold],
                   'cigarMiddleAt': [round(float(x), 4) for x in cig],
