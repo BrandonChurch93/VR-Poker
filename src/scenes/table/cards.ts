@@ -10,7 +10,7 @@ import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, unit, yawOf } from "./kinds";
-import { groundAt, halfOf, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -27,6 +27,7 @@ export type CardSpot = "deck" | "discards" | "row" | "fan" | "loose" | "flying";
 export const spotOf = (t: Thing): CardSpot => t.data.spot as CardSpot;
 
 const THICK = kindOf("card").size[1];
+const CARD_LONG = kindOf("card").size[2];
 const deckAt = placeOf("deck").at;
 const discardsAt = placeOf("discards");
 
@@ -320,7 +321,8 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
   cards.forEach((t, i) => {
     const pose = fanCardPose(hold, i, cards.length);
-    t.p = pose.p;
+    // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid.
+    t.p = keepOut(pose.p, CARD_LONG / 2, CARD_LONG / 2);
     t.q = pose.q;
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];

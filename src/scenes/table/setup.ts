@@ -6,7 +6,7 @@ import type { SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { PLACES, ROWS, SEAT_NAMES, placeOf, rowPlace } from "./layout";
 import { qLying } from "./kinds";
-import { layAt, makeThing } from "./things";
+import { layAt, makeThing, settlePiles } from "./things";
 import { deckCards, holdPoseOf, makeDeck, pickUpRow } from "./cards";
 import { makeMoney, moneyOf, potPlace } from "./money";
 
@@ -33,6 +33,7 @@ export const setTable = (things: ThingsSlice): void => {
   }
   makeDeck(things);
   for (const seat of SEAT_NAMES) makeMoney(things, seat, game.startStacks, game.startRolls);
+  settlePiles(things);
 };
 
 /**
@@ -72,4 +73,5 @@ export const setPictureT = (things: ThingsSlice): void => {
       layAt(things, t, place.at[0], place.at[1], qLying(place.yaw));
     }
   }
+  settlePiles(things);
 };

@@ -10,7 +10,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, TABLE, moneySpots, type Flat } from "./layout";
 import { kindOf, qLying } from "./kinds";
-import { makeThing } from "./things";
+import { layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 
 const game = config.game;
@@ -57,13 +57,9 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
     const made = things.made[`stack.${seat}`] ?? 0;
     things.made[`stack.${seat}`] = made + 1;
     const spot = pileAt(seat, pile, made);
-    const height = moneyOf(things, seat).filter((t) => t.kind === "stack" && t.data.pile === pile).length;
-    makeThing(things, "stack", [spot.at[0], TABLE.feltY + STACK.size[1] * (height + 0.5), spot.at[1]], {
-      id: `stack.${seat}.${made}`,
-      q: qLying(spot.yaw),
-      owner: seat,
-      data: { spot: "pile", pile },
-    });
+    const t = makeThing(things, "stack", [spot.at[0], TABLE.feltY, spot.at[1]], { id: `stack.${seat}.${made}`, owner: seat, data: { spot: "pile", pile } });
+    // Laid by the rule every flat thing rests by: on the felt and on whatever stacks already lie under its middle.
+    layAt(things, t, spot.at[0], spot.at[1], qLying(spot.yaw));
   }
   const rollSpot = moneySpots(seat).roll;
   for (let n = 0; n < rolls; n++) {
