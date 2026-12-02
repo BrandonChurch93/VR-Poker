@@ -1,0 +1,212 @@
+// What the talk needs to be told (kit/11-TALK.md, section 3): the happenings of a night, and a few
+// facts it may ask for at any tick. This is the talk's own small interface. The game's contract,
+// src/game/events.ts, is turned into it by the thin adapter in src/talk/adapter.ts.
+// Every time is a tick of the game's clock (clock.tickHz in the config). Nothing here reads a wall clock.
+
+export type Man = "Sal" | "Vince" | "Donnie";
+export type Seat = Man | "You";
+export const MEN: readonly Man[] = ["Sal", "Vince", "Donnie"];
+
+export type HandKind =
+  | "nothing"
+  | "pair"
+  | "two_pair"
+  | "three_of_a_kind"
+  | "straight"
+  | "flush"
+  | "full_house"
+  | "four_of_a_kind"
+  | "straight_flush";
+
+/** kit/02-SUBJECT.md, How the men play: strong is two pair or better, weak is less than a pair. */
+export type Strength = "strong" | "pair" | "weak";
+export type MoveKind = "check" | "bet" | "call" | "raise" | "fold";
+
+/** The happenings of the poker and of the room that the talk's own names cover. */
+export const TABLE_KINDS = [
+  "night.start", // nightNumber (1 is the first night on this device), lastNightBust
+  "night.end",
+  "hand.start", // hand (1 is the first of the night). The ante is now due from the player
+  "ante.paid", // the player paid
+  "shuffle.start", // Sal starts to shuffle
+  "deal.done",
+  "round.start", // round: "before_draw" or "after_draw"; playerIn
+  "turn.start", // who; toCall in dollars (0: no bet yet); firstFacingBet for the player
+  "move", // who, move, and the flags below
+  "move.out_of_turn", // the player moved before his turn
+  "draw.start",
+  "draw.turn", // who
+  "draw.swap", // who, count (0 to 3)
+  "draw.too_many", // the player slid over more than game.maxSwap
+  "showdown.start", // Sal calls for the cards
+  "hand.shown", // who, hand
+  "pot.end", // winners, pot, by, putIn, losers, tie, lastBetBy, called, calledBy
+  "pot.pushed", // the pot has been pushed to the winner: the showdown is over
+  "player.shows", // after everybody folded to him the player turns his cards up: hand
+  "top_up", // who: a man pulls out more money
+  "player.broke", // the player cannot pay the ante
+  "keys.offer", // Sal has offered the last hand for the keys; the hold starts
+  "keys.in", // the player put the keys past the line
+  "keys.won",
+  "keys.lost",
+  "player.leaves", // money: dollars he has on the table
+  "cards.seen", // seenBy: the men whose eyes the faces of the player's cards were turned to for more than game.cardsSeenSeconds
+  "lean.cards", // man (Vince or Donnie): the player leans toward that neighbour's cards
+  "money.take.pot", // the player takes money out of the pot
+  "ranking_card.pickup",
+  "watch.help",
+  "sip", // the player sips his whiskey
+  "drink.bottle", // straight from the bottle
+  "pour.own",
+  "pour.overfill",
+  "pour.for", // man
+  "glass.up", // man (toward that man), or no man: held up over the middle of the table
+  "beer.take",
+  "beer.struggle",
+  "beer.pop",
+  "glass.over", // who: whose glass went over
+  "peanut.eat",
+  "peanut.in_glass", // a peanut lands in Sal's glass
+  "dice.roll",
+  "dice.seven",
+  "dice.off_table",
+  "lamp.out",
+  "lamp.on",
+  "lamp.reach", // the player's hand comes near the chain
+  "bottle.pickup", // the player picks up the whiskey bottle
+  "lighter.flick",
+  "cards.floor", // a card of the player's lands on the floor
+  "stare.start", // man: the player starts to stare at him
+  "stare.end", // man
+  "lean.back",
+  "look.pink_light",
+  "cigar.light",
+  "teller.out_of_view", // man: the player has turned so that this man is out of his view
+  "teller.in_view", // man
+  "siren.pass", // the siren outside (sound street.siren_pass) starts to pass
+] as const;
+export type TableKind = (typeof TABLE_KINDS)[number];
+
+/** Every other happening is an event of script/shop_events.json, under the file's own name. */
+export type ShopKind = `${"buy" | "use" | "hands" | "temper"}.${string}`;
+
+export interface Happening {
+  tick: number;
+  kind: TableKind | ShopKind;
+  who?: Seat;
+  man?: Man;
+  nightNumber?: number;
+  lastNightBust?: boolean;
+  hand?: number;
+  round?: "before_draw" | "after_draw";
+  /** round.start after the draw: the player is still in the hand. */
+  playerIn?: boolean;
+  /** Dollars it costs to call. */
+  toCall?: number;
+  /** turn.start of the player: his first turn facing a bet in this betting round. */
+  firstFacingBet?: boolean;
+  move?: MoveKind;
+  /** move: this raise is the last one the round allows (game.maxRaisesPerRound). */
+  lastRaise?: boolean;
+  /** move: it leaves the player all in. */
+  allIn?: boolean;
+  /** move: whose bet or raise this raise raised. */
+  raised?: Seat;
+  /** move: a fold when he could have knocked for free. */
+  freeFold?: boolean;
+  /** move: the player pushed in more than the bet. */
+  overBet?: boolean;
+  /** move of Vince's after he saw the player's cards: why he made it. */
+  saw?: "strong" | "weak";
+  count?: number;
+  handKind?: HandKind;
+  winners?: Seat[];
+  /** pot.end: the pot in dollars. */
+  pot?: number;
+  by?: "showdown" | "fold";
+  /** pot.end: dollars each seat put in. */
+  putIn?: Partial<Record<Seat, number>>;
+  /** pot.end: the seats that were in to the end and lost. */
+  losers?: Seat[];
+  tie?: "high_card" | "exact" | null;
+  /** pot.end: who made the last bet or raise, and whether it was called, and by whom. */
+  lastBetBy?: Seat | null;
+  called?: boolean;
+  calledBy?: Seat[];
+  /** pot.end: the one winner was bluffing when the others folded. Left out, the table's facts are asked. */
+  winnerBluffing?: boolean;
+  /** cards.seen: the men who saw the player's cards. */
+  seenBy?: Man[];
+  /** player.leaves: dollars on the table. */
+  money?: number;
+}
+
+/** The facts the talk reads from the table. All are read-only and may be asked at any tick. */
+export interface TableView {
+  /** Strong, pair or weak, for a man's cards or the player's; null when he holds none. */
+  strength(seat: Seat): Strength | null;
+  /** He bet or raised with less than a pair and has not made a pair since (kit/02, How the men play). */
+  bluffing(seat: Seat): boolean;
+  /** The kind of his five cards right now; null when he holds none. */
+  handKind(seat: Seat): HandKind | null;
+  stillIn(seat: Seat): boolean;
+  /** Sal is bald on top: the tonic has not grown his new hair tonight. */
+  salBald(): boolean;
+  /** Donnie's mustache is whole. */
+  donnieMustacheWhole(): boolean;
+}
+
+/** A table with nothing known: nobody holds cards. The hair facts are true until Phase 6 (addendum 001, section 3). */
+export const blankView: TableView = {
+  strength: () => null,
+  bluffing: () => false,
+  handKind: () => null,
+  stillIn: () => true,
+  salBald: () => true,
+  donnieMustacheWhole: () => true,
+};
+
+/** What is kept between nights on one device (kit/11-TALK.md, section 5). */
+export interface TalkMemory {
+  nightsPlayed: number;
+  lastNightBust: boolean;
+  /** Ids of the stories and exchanges heard on an earlier night. */
+  heard: string[];
+}
+export const firstNightMemory = (): TalkMemory => ({ nightsPlayed: 0, lastNightBust: false, heard: [] });
+
+/** Reads a saved memory. Missing or broken storage is a first night and never stops a visitor. */
+export const readMemory = (saved: string | null | undefined): TalkMemory => {
+  try {
+    const v = JSON.parse(saved ?? "") as Partial<TalkMemory> & { version?: number };
+    if (v.version !== 1 || !Number.isInteger(v.nightsPlayed) || (v.nightsPlayed as number) < 0) return firstNightMemory();
+    if (typeof v.lastNightBust !== "boolean" || !Array.isArray(v.heard) || v.heard.some((id) => typeof id !== "string")) return firstNightMemory();
+    return { nightsPlayed: v.nightsPlayed as number, lastNightBust: v.lastNightBust, heard: [...v.heard] };
+  } catch {
+    return firstNightMemory();
+  }
+};
+export const writeMemory = (m: TalkMemory): string => JSON.stringify({ version: 1, ...m });
+
+/** One thing the talk answers with. A line, a wordless sound or a cue starts at `tick`. */
+export interface Said {
+  /** "act": the man does the act of the line without a word. "stop": a line being said is cut off. */
+  what: "line" | "sound" | "cue" | "act" | "stop";
+  /** The row of script/lines.json. For "act", the row whose act is done, or null for a look alone. */
+  lineId: string | null;
+  speaker: Man;
+  /** The tick it starts on (for "stop": the tick the line and its caption end on). */
+  tick: number;
+  /** The tick it ends on if nothing stops it. */
+  endTick: number;
+  moment: string;
+  level: number;
+  /** Why, in plain words. */
+  reason: string;
+  /** The happening or the engine's own start that caused it. Lines of one cause share the number. */
+  cause: number;
+  /** How it lands: "starts it", "cuts in", "under the line", or a wait. */
+  lands: string;
+  /** What the man does with it (the row's act and Detail), for the picture. */
+  act: string;
+}
