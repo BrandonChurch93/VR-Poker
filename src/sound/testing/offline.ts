@@ -210,6 +210,8 @@ const latest = <T>(rows: [number, T][], t: number): T => {
 /** Rows made up for a measure, as a take with nothing in it but a head and a sound log. */
 export interface MadeUpTake {
   ticks: number;
+  /** Where the player's head is, and how it is turned, all take long. Not given: at the seat, facing Sal. */
+  head?: { p: number[]; q: number[] };
   rows: (Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind" | "tick">)[];
 }
 const madeUp = (m: MadeUpTake): Take => {
@@ -220,7 +222,7 @@ const madeUp = (m: MadeUpTake): Take => {
     const n = sound.filter((r) => r.tick < t || t === 0 && r.tick === 0).length;
     if (!soundCount.length || soundCount[soundCount.length - 1][1] !== n) soundCount.push([t, n]);
   }
-  return { startTick: 0, ticks: m.ticks, seed: config.seed, preset: "made-up", slices: { hands: [[0, { head }]], things: [[0, { list: [] }]] }, sound, soundCount };
+  return { startTick: 0, ticks: m.ticks, seed: config.seed, preset: "made-up", slices: { hands: [[0, { head: m.head ?? head }]], things: [[0, { list: [] }]] }, sound, soundCount };
 };
 
 let last: Float32Array[] = [];
@@ -445,6 +447,16 @@ export const swapTap = (): void => {
 export const forgetBefore = (): void => {
   before = [];
 };
+/** The highest sample of each ear of what is kept (`keepAsBefore`), in dB of full scale. */
+export const beforeTops = (): number[] =>
+  before.map((x) => {
+    let top = 0;
+    for (let i = 0; i < x.length; i++) {
+      const v = Math.abs(x[i]);
+      if (v > top) top = v;
+    }
+    return dbOf(top);
+  });
 /** The last render: its highest sample in dB, and how many samples of it are over `db`. */
 export const overLast = (db: number): { topDb: number; over: number } => {
   const level = Math.pow(10, db / 20);
@@ -737,4 +749,4 @@ export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadTo
 };
 
 // `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, keepAsBefore, forgetBefore, swapTap, overLast, differLast, limiterProof, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, keepAsBefore, forgetBefore, swapTap, beforeTops, overLast, differLast, limiterProof, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });
