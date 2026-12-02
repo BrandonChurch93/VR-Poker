@@ -11,6 +11,12 @@ Plain numpy. The pushes are in `sculpt.ops` of the man's file:
   blob   a soft ball; moves and/or swells what is inside (mirror: both sides)
   crease a groove along a line drawn on the front of the face
 Then the whole head is scaled (`sculpt.scale`).
+
+After the scale come the named forms (`sculpt.forms`): the lower face built as
+forms with a name each (a hanging cheek, the chin ball, the second chin, the
+neck). They are the same three pushes, but placed on the finished head, with
+place and size as shares of the head's height and width (`sculpt.formsFrame`),
+and each says where on the reference it was read. See `form_ops`.
 """
 import numpy as np
 
@@ -32,6 +38,20 @@ def _seg_dist(X, Z, pts):
         t = np.clip(((X - x0) * dx + (Z - z0) * dz) / (dx * dx + dz * dz), 0, 1)
         best = np.minimum(best, np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz)))
     return best
+
+
+def _seg_along(X, Z, pts):
+    """how far along the drawn line (metres from its first point) the nearest place of the line lies, and the line's length."""
+    best, along, run = np.full(len(X), 1e9), np.zeros(len(X)), 0.0
+    for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
+        dx, dz = x1 - x0, z1 - z0
+        ln = float(np.hypot(dx, dz))
+        t = np.clip(((X - x0) * dx + (Z - z0) * dz) / (dx * dx + dz * dz), 0, 1)
+        d = np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz))
+        nearer = d < best
+        best, along = np.where(nearer, d, best), np.where(nearer, run + t * ln, along)
+        run += ln
+    return along, run
 
 
 def displace(ops, P):
@@ -63,9 +83,87 @@ def displace(ops, P):
             for sx in ((1, -1) if op.get("mirror") else (1,)):
                 dist = _seg_dist(P[:, 0] * sx, P[:, 2], op["line"])
                 g = np.exp(-(dist / op["width"]) ** 2) * (1 - smooth(op["frontUntilY"], op["frontUntilY"] + 0.02, P[:, 1]))
+                if op.get("fadeEndsM"):            # the groove runs out to nothing at both ends, and does not start as a pit
+                    s, ln = _seg_along(P[:, 0] * sx, P[:, 2], op["line"])
+                    g = g * smooth(0.0, op["fadeEndsM"], s) * smooth(0.0, op["fadeEndsM"], ln - s)
                 D[:, 1] += op["depth"] * g
         else:
             raise SystemExit(f"sculpt: unknown op {k}")
+    return D
+
+
+def form_ops(spec):
+    """the named forms of the man's file as pushes in metres on the finished head.
+
+    Shares: across and deep are shares of the head's width, down is a share of the
+    head's height, counted from the crown. A place is [across from the middle line,
+    back from the line between the eyes (front is negative), down from the crown].
+    A move is [outward, back, down]."""
+    fr = spec.get("formsFrame")
+    out = []
+    if not fr:
+        return out
+    Wd, Ht, top = fr["widthM"], fr["heightM"], fr["crownZM"]
+    def place(p):
+        return [p[0] * Wd, p[1] * Wd, top - p[2] * Ht]
+    def move(m):
+        return [m[0] * Wd, m[1] * Wd, -m[2] * Ht]
+    for f in spec.get("forms", []):
+        for need in ("name", "readOn", "parts"):
+            if not f.get(need):
+                raise SystemExit(f"sculpt: a form needs '{need}': {f.get('name', f)}")
+        for q in f["parts"]:
+            k = q["op"]
+            o = dict(op=k)
+            if k == "blob":
+                o["mirror"] = q.get("mirror", False)
+                o["at"] = place(q["atShare"])
+                o["radius"] = [q["sizeShare"][0] * Wd, q["sizeShare"][1] * Wd, q["sizeShare"][2] * Ht]
+                if "moveShare" in q:
+                    o["move"] = move(q["moveShare"])
+                if "swell" in q:
+                    o["swell"] = q["swell"]
+            elif k == "ramp":
+                o["masks"] = []
+                for a in q["masks"]:
+                    if a["axis"] == "z":
+                        o["masks"].append(dict(axis="z", **{"from": top - a["fromShare"] * Ht, "to": top - a["toShare"] * Ht}))
+                    else:
+                        o["masks"].append(dict(axis=a["axis"], abs=a.get("abs", False), **{"from": a["fromShare"] * Wd, "to": a["toShare"] * Wd}))
+                if "scale" in q:
+                    o["scale"] = q["scale"]
+                    o["about"] = place(q.get("aboutShare", [0, 0, 0]))
+                if "moveShare" in q:
+                    o["move"] = move(q["moveShare"])
+            elif k == "crease":
+                o["mirror"] = q.get("mirror", False)
+                o["line"] = [[x * Wd, top - z * Ht] for x, z in q["lineShare"]]
+                o["width"] = q["widthShare"] * Ht
+                o["depth"] = q["depthShare"] * Wd
+                o["frontUntilY"] = q["frontUntilShare"] * Wd
+            else:
+                raise SystemExit(f"sculpt: unknown part {k} in form {f['name']}")
+            out.append(o)
+    return out
+
+
+def form_keeps(spec):
+    """places the named forms leave as they are (the mouth's line): soft balls, in metres on the finished head."""
+    fr = spec.get("formsFrame")
+    out = []
+    for k in spec.get("formsKeep", []):
+        Wd, Ht, top = fr["widthM"], fr["heightM"], fr["crownZM"]
+        out.append((np.array([k["atShare"][0] * Wd, k["atShare"][1] * Wd, top - k["atShare"][2] * Ht]),
+                    np.array([k["sizeShare"][0] * Wd, k["sizeShare"][1] * Wd, k["sizeShare"][2] * Ht]), k["fadeBy"]))
+    return out
+
+
+def form_push(ops, keeps, W):
+    """the forms' push at the places W of the finished head: nothing inside a kept place, all of it past its fade."""
+    D = displace(ops, W)
+    for c, r, fade in keeps:
+        q = np.sqrt((((W - c) / r) ** 2).sum(1))
+        D = D * smooth(1.0, fade, q)[:, None]
     return D
 
 
@@ -92,6 +190,8 @@ class Sculpt:
         # opsByTemplate: pushes one template needs and the other does not (its nose ends lower, say); counted in that head's minutes
         self.ops = spec["ops"] + spec.get("opsByTemplate", {}).get(template, [])
         self.late = spec.get("lateOps", [])   # pushes laid over the stiff eye regions: lids, bags, the hood of the brow
+        self.forms = form_ops(spec)           # the named forms of the lower face, placed on the finished head
+        self.keeps = form_keeps(spec)         # what the forms leave alone: the mouth's line
         self.scale = np.array(spec["scale"], dtype=np.float64)
         self.eyes = []          # (centre in the common frame, inner radius, outer radius, scale, set back)
         self.dome = None        # (from z, factor): the skull above the brows brought to one height before the ops
@@ -107,8 +207,8 @@ class Sculpt:
             P[up, 2] = z0 + (P[up, 2] - z0) * f
         return (P + self._disp(P)) * self.scale
 
-    def warp(self, P):
-        """the skin: the warp, made rigid around each eye so lids still fit a ball."""
+    def warp(self, P, forms=True):
+        """the skin: the warp, made rigid around each eye so lids still fit a ball; then the named forms."""
         W = self.raw(P)
         for c, r_in, r_out, s, back in self.eyes:
             m = 1 - smooth(r_in, r_out, np.linalg.norm(P - c, axis=1))
@@ -116,6 +216,8 @@ class Sculpt:
             W = W * (1 - m[:, None]) + rigid * m[:, None]
         if self.late:
             W = W + displace(self.late, P) * self.scale
+        if self.forms and forms:
+            W = W + form_push(self.forms, self.keeps, W)
         return W
 
     def jacobian_diag(self, c, h=0.004):

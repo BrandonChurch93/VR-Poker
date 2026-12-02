@@ -826,6 +826,7 @@
       "shoulderDelaySeconds": 0.25,
       "shoulderSeconds": 0.9,
       "headShare": 0.6,
+      "neckShare": 0.4,
       "eyeComfortDegrees": {
         "yaw": 22,
         "up": 14,

@@ -239,58 +239,6 @@
         "frontUntilY": 0.0
       },
       {
-        "op": "ramp",
-        "why": "the cheeks hang wider than the temples and run down into the collar: below the mouth the head is widest, no jaw line shows and no neck (F1)",
-        "masks": [
-          {
-            "axis": "z",
-            "from": -0.09,
-            "to": -0.112
-          },
-          {
-            "axis": "y",
-            "from": 0.09,
-            "to": 0.06
-          }
-        ],
-        "scale": [
-          1.52,
-          1.0,
-          1.0
-        ],
-        "about": [
-          0,
-          0.07,
-          0
-        ]
-      },
-      {
-        "op": "ramp",
-        "masks": [
-          {
-            "axis": "z",
-            "from": -0.108,
-            "to": -0.128
-          },
-          {
-            "axis": "y",
-            "from": 0.09,
-            "to": 0.06
-          }
-        ],
-        "scale": [
-          1.19,
-          1.0,
-          1.0
-        ],
-        "about": [
-          0,
-          0.07,
-          0
-        ],
-        "why": "by measure_face.py against F1's rest panel: F1 grows wider from 0.75 of the head's height down to the collar (0.656 to 0.713); the build tapered there"
-      },
-      {
         "op": "blob",
         "mirror": true,
         "at": [
@@ -966,9 +914,10 @@
         ],
         "move": [
           0,
-          -0.007,
-          -0.0004
-        ]
+          -0.009,
+          -0.0006
+        ],
+        "head4Note": "2 December 2026, head_builder_four: move out 7 mm to 9 mm (down 0.4 to 0.6 mm). MEASURED after: blink shut at 1.0 on both heads, 0 of 816 front points showing; eyeBlinkLeft stretch 2.676 to 2.635"
       },
       {
         "op": "blob",
@@ -982,13 +931,14 @@
         "radius": [
           0.019,
           0.012,
-          0.008
+          0.009
         ],
         "move": [
           0,
-          -0.0105,
+          -0.014,
           -0.001
-        ]
+        ],
+        "head4Note": "2 December 2026, head_builder_four: radius up-down 8 to 9 mm, move out 10.5 to 14 mm. A deeper groove under it (6 mm deep, 4 mm wide) was tried with it and brought fault 18 back, so the groove keeps its old depth and width"
       },
       {
         "op": "crease",
@@ -1010,7 +960,9 @@
         ],
         "width": 0.0038,
         "depth": 0.0045,
-        "frontUntilY": 0.0
+        "frontUntilY": 0.0,
+        "fadeEndsM": 0.016,
+        "fadeEndsNote": "fault 18, the dark tick beside the nose under the eye: the groove began at its full depth (4.5 mm) at its inner end, on the side wall of the nose, and showed there as a short dark notch. With the nose-to-mouth fold (ops 24) taken out the tick was still SEEN, so it was this groove. It now rises from nothing over its first and last 16 mm (9 mm was enough until the pouch above it grew to 14 mm out; with the larger pouch the tick was SEEN again at 9 mm and NOT SEEN at 16 mm)"
       }
     ],
     "eyeSetBackM": 0.004,
@@ -1025,6 +977,13 @@
       "jawRight"
     ],
     "carriedAsTheJawNote": "these shapes keep the template's own move, scaled as the teeth are scaled, and are not carried through the sculpt: a jaw that swings 25 mm crossed the pushes under the chin and tore (jawOpen p99 4.474 before)",
+    "jawSwing": {
+      "note": "how the flesh under the lips is carried by the jaw's shapes (carriedAsTheJaw). Above fromShare of the head's height the move is the template's, scaled as the teeth are, as before. Below toShare it is the jaw's stiff swing (read off the lower teeth) at the place the point has on this man, times the share of that swing the template gave the point. Why: scaled as the teeth, jawOpen moved the fold under his lip (point 964) 47.4 mm and the chin's underside (point 1733) 37.0 mm; a jaw opens most at the chin. MEASURED on the points before a build: the most moved point of the middle column becomes 966, on the chin's underside, 58.0 mm; jawOpen's stretch 3.125 -> 3.132, jawOpen with mouthClose 1.933 -> 2.006. mouthClose has no move of the teeth and is carried as before",
+      "fromShare": 0.72,
+      "toShare": 0.8,
+      "lipShapesBelowAsTheTeeth": true,
+      "lipShapesNote": "below the same band every other shape moves a point as the template does, scaled as the teeth are, and no longer through the sculpt's stretch of the chin. MEASURED before: mouthShrugLower lifted the chin's underside (point 966) 22.6 mm, the template's 8.2 mm; viseme_FF 13.6 mm. The face player reads the jaw at the middle point jawOpen moves most, by how far it drops; a shape that lifts that point lowers its number"
+    },
     "opsByTemplate": {
       "note": "pushes one template needs and the other does not; counted in that candidate's minutes"
     },
@@ -1050,7 +1009,207 @@
           "shade": 0.38
         }
       ]
-    }
+    },
+    "formsFrame": {
+      "note": "the frame the named forms are placed in, on the finished head: across and deep are shares of the head's width, down is a share of the head's height from the crown. MEASURED on the head of ad65ac4: crown at z 0.105 m, the place under the second chin at z -0.1447 m (height 0.2497 m), ear to ear 0.219 m. On the copy of F1's rest panel the same height is 640 px (crown y 104, where the second chin meets the collar y 745) and ear to ear with the hair is 460 px; both STATED, read by eye off a grid, give or take 5 px",
+      "crownZM": 0.105,
+      "heightM": 0.2497,
+      "widthM": 0.219
+    },
+    "formsKeep": [
+      {
+        "name": "the mouth's line",
+        "why": "the forms may not move the lips: round 6 placed the mouth's line by measure_face.py, the cigar is placed from the lips, and the teeth are placed from the lips. Inside this ball the forms push nothing; past fadeBy times its size they push in full. MEASURED on the points before a build: the mouth's corner moves 0.95 mm with it (3.83 mm without), jawOpen's stretch 3.123 (3.116 without)",
+        "atShare": [
+          0,
+          -0.2,
+          0.69
+        ],
+        "sizeShare": [
+          0.18,
+          0.16,
+          0.04
+        ],
+        "fadeBy": 1.8
+      }
+    ],
+    "forms": [
+      {
+        "name": "hanging cheek (one each side)",
+        "readOn": "F1 rest panel, copy out/work/h4/F1_1.png: the mouth's corner at (503,540) is 0.22 of the width from the middle line and 0.68 of the height down; the outline is widest where the collar's top meets it, at (384,596) and (812,594), 0.47 of the width out and 0.77 down; the ear's lobe ends at y 505 (0.63 down). STATED, by eye",
+        "place": "widest below the mouth's corner, 0.77 to 0.86 of the height down; the weight under the mouth's corner hangs down, the outer side comes out and runs down toward the collar",
+        "size": "0.17 and 0.15 of the width across, 0.08 and 0.12 of the height tall",
+        "notOnF1": "how far each cheek hangs below 0.77 down: the collar hides it (UNKNOWN on F1). P1's side view shows the cheek running into the second chin with no jaw line",
+        "parts": [
+          {
+            "op": "blob",
+            "mirror": true,
+            "atShare": [
+              0.24,
+              -0.12,
+              0.8
+            ],
+            "sizeShare": [
+              0.17,
+              0.22,
+              0.08
+            ],
+            "moveShare": [
+              0.01,
+              -0.01,
+              0.05
+            ],
+            "why": "the weight of the cheek below the mouth's corner hangs: down 0.05 of the height. It also makes the triangles under the corner longer at rest, which is where jawOpen stretched most (MEASURED on the points before a build: jawOpen 3.332 without the forms, 3.123 with them and the kept mouth; jawOpen with mouthClose 2.021 and 1.930)"
+          },
+          {
+            "op": "blob",
+            "mirror": true,
+            "atShare": [
+              0.4,
+              -0.02,
+              0.84
+            ],
+            "sizeShare": [
+              0.15,
+              0.24,
+              0.12
+            ],
+            "moveShare": [
+              0.015,
+              0,
+              0.012
+            ],
+            "why": "the outer side of the cheek comes out: the head is widest here below the ears, wider than the temples. Taken down from 0.045 to 0.015 (and the first part's from 0.03 to 0.01) after sheet 3: measure_face.py read the head 0.05 to 0.10 of the height wider than F1 at 0.65 to 0.80 down (0.755 against 0.656 at 0.75). The hang down is kept: it is what mends jawOpen's stretch"
+          }
+        ]
+      },
+      {
+        "name": "chin ball with its dimple",
+        "readOn": "F1 rest panel: the ball's middle at (603,644), 0.84 of the height down; it spans x 525 to 715 (0.41 of the width) and y 587 to 675 (0.14 of the height); the dimple at (604,653), 9 px wide and 23 px tall. STATED, by eye",
+        "place": "on the middle line under the lower lip, 0.85 of the height down",
+        "size": "0.11 of the width across (half), 0.045 of the height (half); the dimple 0.018 of the width, 0.02 of the height",
+        "parts": [
+          {
+            "op": "blob",
+            "atShare": [
+              0,
+              -0.22,
+              0.852
+            ],
+            "sizeShare": [
+              0.11,
+              0.09,
+              0.045
+            ],
+            "moveShare": [
+              0,
+              -0.022,
+              -0.012
+            ],
+            "why": "a small ball: forward, and up a little, since the build's chin was fullest at 0.88 down and F1's at 0.84"
+          },
+          {
+            "op": "blob",
+            "atShare": [
+              0,
+              -0.27,
+              0.858
+            ],
+            "sizeShare": [
+              0.018,
+              0.04,
+              0.02
+            ],
+            "moveShare": [
+              0,
+              0.012,
+              0
+            ],
+            "why": "the dimple: a short upright dent in the ball's front"
+          }
+        ]
+      },
+      {
+        "name": "second chin",
+        "readOn": "F1 rest panel: the crease under the chin ball runs through (541,648), (603,675), (714,648), 0.89 of the height down in the middle; below it the roll runs to the collar at y 745 to 755. How far forward it stands is UNKNOWN on F1 (a front view); P1's side view (copy out/work/look/ref/P1.png): the chin ball's front at x 1392, the roll's front about x 1385, its underside at y 470, of a head 298 px tall. STATED, by eye",
+        "place": "a roll from under the chin ball into the collar, 0.90 to 1.0 of the height down, nearly as far forward as the chin ball",
+        "size": "0.22 of the width across (half), 0.05 of the height (half)",
+        "parts": [
+          {
+            "op": "blob",
+            "atShare": [
+              0,
+              -0.16,
+              0.955
+            ],
+            "sizeShare": [
+              0.22,
+              0.13,
+              0.05
+            ],
+            "moveShare": [
+              0,
+              -0.05,
+              0.008
+            ],
+            "why": "the roll: forward 0.05 of the width"
+          },
+          {
+            "op": "crease",
+            "lineShare": [
+              [
+                -0.19,
+                0.852
+              ],
+              [
+                -0.1,
+                0.882
+              ],
+              [
+                0,
+                0.895
+              ],
+              [
+                0.1,
+                0.882
+              ],
+              [
+                0.19,
+                0.852
+              ]
+            ],
+            "widthShare": 0.011,
+            "depthShare": 0.018,
+            "frontUntilShare": -0.05,
+            "why": "the crease that parts the chin ball from the roll"
+          }
+        ]
+      },
+      {
+        "name": "neck",
+        "readOn": "UNKNOWN on F1: the collar hides it. P1's back view (copy): the neck at the collar's top is 205 px wide, ear to ear 252 px, so at most 0.81 of ear to ear; some of that width is the cheeks seen from behind. STATED, by eye",
+        "place": "below 0.87 of the height down",
+        "size": "about 0.68 of ear to ear across: narrower than the face above the collar",
+        "parts": [
+          {
+            "op": "ramp",
+            "masks": [
+              {
+                "axis": "z",
+                "fromShare": 0.87,
+                "toShare": 0.99
+              }
+            ],
+            "scale": [
+              1.3,
+              1.0,
+              1.0
+            ],
+            "why": "without it the neck was 0.53 of ear to ear (MEASURED), a stalk; with it about 0.68"
+          }
+        ]
+      }
+    ]
   },
   "shapeGain": {},
   "cigar": {
@@ -1072,7 +1231,13 @@
     "clearance": 0.7,
     "taperRadii": 1.2,
     "poutM": 0.003,
-    "aboveLipLineM": 0.001
+    "aboveLipLineM": 0.001,
+    "axisOnTheLipLine": true,
+    "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
+    "acrossFromMiddleM": 0.0241,
+    "acrossFromMiddleNote": "the cigar's middle line crosses the lips 24.1 mm from the middle of the face, where it lay on 2aa71f1 (MEASURED on a build of it: 24.07 mm). Read from the corner (inFromCornerM) it had come to 21.4 mm, and the clench pushed the middle of the lower lip down 3.7 to 6.4 mm (0.2 to 3.6 mm on 2aa71f1)",
+    "rideFromNearestSkinPoints": 24,
+    "rideFromNearestSkinPointsNote": "the cigar's ride (node cigar, rideM, and its place in the stills) is the mean move of the 24 skin points nearest the cigar's own surface, read on each head by itself. Before, it was the mean of a ring of BOTH lips' points; since the axis was raised to the lip line that was half the lower lip's move, and at jawOpen 1 the film cigar ended 10.4 mm from the skin beside it (MEASURED by the face player's test; 2.3 mm on 2490b8d). The face player's test reads the same 24 points, so its number is now near 0 by the way the ride is made and no longer checks the ride from outside"
   },
   "presets": {
     "neutral": {
@@ -1492,5 +1657,7 @@
     "belowEdgeM": 0.008
   },
   "pupilHalfAngleDeg": 10,
-  "eyeRoughness": 0.03
+  "eyeRoughness": 0.03,
+  "speechJawShare": 1.19,
+  "speechJawShareNote": "jawOpen's share in every speech shape of the recipe is taken 1.19 times on Sal. Since the jaw's shapes are the template's own (round 7) his jawOpen opens the lips 33.23 mm; on 2aa71f1 it opened them 38.74 mm, and the widest speech shape (viseme_aa, 0.6 of jawOpen) fell from 26.68 to 22.96 mm (MEASURED with the faces' own code on builds of both). jawOpen itself is not made larger: its stretch is at the limit of B70. viseme_PP and viseme_FF are fitted on the points and do not use this"
 }
