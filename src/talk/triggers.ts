@@ -207,7 +207,7 @@ const TABLE: TriggerRow[] = [
     if (c.phase !== "late" || !salBluffBet(c)) return false;
     const loud = !c.started("E8.m03");
     const whisper = !c.started("E8.m01");
-    if (loud && (!whisper || c.coin())) return { keepUntilHand: c.hand };
+    if (loud && (!whisper || c.coin())) return { keepUntilHand: c.hand, as: "exchange" };
     if (whisper) c.arm("sal_bluffed", c.hand);
     return false;
   }),
@@ -378,9 +378,9 @@ const TABLE: TriggerRow[] = [
   // The shape of the night (part E).
   row("E5.m01", ["bottle.pickup"], "The player picks up the whiskey bottle after he overfilled a glass or knocked one over earlier tonight", (c) => !!c.n.spilledAt && c.h.tick >= c.n.spilledAt && !c.started("E5.m01")),
   row("E5.m02", ["lamp.reach"], "The player's hand comes near the lamp's chain after he put the lamp out earlier tonight", (c) => c.n.lampOuts >= 1 && !c.started("E5.m02"), MEASURES.chainReach),
-  row("E5.m03", ["talk.calm"], "Vince laughed earlier tonight (line C6.21 was said): at a calm table in a later hand", (c) => !!c.n.vinceLaughedHand && c.hand > c.n.vinceLaughedHand && !c.started("E5.m03")),
-  row("E8.m01", ["talk.calm"], "Late in the night Sal has bet or raised while bluffing: at the next calm table in that hand, in a hand where E8.m03 is not said", (c) => c.phase === "late" && c.inHand && c.armed("sal_bluffed") && !c.started("E8.m01") && { then: (x) => x.disarm("sal_bluffed") }),
-  row("E8.m02", ["talk.calm"], "Late in the night Vince holds a strong hand and is still in: at the next calm table in that hand", (c) => c.phase === "late" && c.inHand && !c.started("E8.m02") && c.view.strength("Vince") === "strong" && c.view.stillIn("Vince")),
+  row("E5.m03", ["talk.calm"], "Vince laughed earlier tonight (line C6.21 was said): at a calm table in a later hand", (c) => !!c.n.vinceLaughedHand && c.hand > c.n.vinceLaughedHand && !c.started("E5.m03") && { as: "exchange" }),
+  row("E8.m01", ["talk.calm"], "Late in the night Sal has bet or raised while bluffing: at the next calm table in that hand, in a hand where E8.m03 is not said", (c) => c.phase === "late" && c.inHand && c.armed("sal_bluffed") && !c.started("E8.m01") && { as: "exchange", then: (x) => x.disarm("sal_bluffed") }),
+  row("E8.m02", ["talk.calm"], "Late in the night Vince holds a strong hand and is still in: at the next calm table in that hand", (c) => c.phase === "late" && c.inHand && !c.started("E8.m02") && c.view.strength("Vince") === "strong" && c.view.stillIn("Vince") && { as: "exchange" }),
 ];
 
 function unsaidBy(c: Ctx, momentId: string, man: Man): boolean {

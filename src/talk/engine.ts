@@ -357,6 +357,8 @@ export const createTalk = (options: TalkOptions): Talk => {
       note(m.id, `not said: its conditions are not true (${m.needs.join(", ")})`);
       return null;
     }
+    // One a hand: at most one exchange or story starts in a hand, and none while one is waiting to start.
+    if ((fire.as === "exchange" || fire.as === "story") && (talkStartedThisHand || queue.some((p) => p.kind === "exchange" || p.kind === "story"))) return null;
     const count = (counts.get(m.id) ?? 0) + 1;
     counts.set(m.id, count);
     const level = m.level;
@@ -673,7 +675,8 @@ export const createTalk = (options: TalkOptions): Talk => {
         const s = story();
         // A story that could not get back in by the end of the next hand is dropped for the night.
         if (s && s.paused && hand > s.pausedHand + 1) drop(s, "the story could not go on in the same hand or the next, and is dropped for the night");
-        talkStartedThisHand = !!story();
+        // A story that goes on from the hand before is this hand's one; so is an exchange still being said.
+        talkStartedThisHand = !!story() || queue.some((p) => p.kind === "exchange" && p.started);
         antePaid = !!h.keysHand; // the hand for the keys has no ante
         // The nudges are counted from the end of the ante call, when it has been said (see start()).
         cancel("ante.");

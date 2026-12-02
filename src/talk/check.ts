@@ -87,10 +87,13 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
     }
     const momentKey = `${night}|${v.moment}`;
     if (cutMoments.has(momentKey)) broken.push(`${at(v.tick)}: ${v.lineId} of ${v.moment}, which was cut earlier this night, is heard again`);
+    // One a hand: an exchange is a moment of block D1, E4 or E8, or E5.m03; a story is one of block D2.
+    // A story or an exchange that goes on from the hand before is that hand's one.
     const block = BLOCK(v.moment);
-    if ((block === "D1" || block === "D2") && !startedMoments.has(momentKey)) {
+    if (block === "D1" || block === "D2" || block === "E4" || block === "E8" || v.moment === "E5.m03") {
       const handKey = `${night}|${handOf(v.tick)}`;
-      if (startedInHand.has(handKey)) broken.push(`${at(v.tick)}: ${v.moment} starts in a hand in which ${startedInHand.get(handKey)} already started`);
+      const other = startedInHand.get(handKey);
+      if (other && other !== v.moment) broken.push(`${at(v.tick)}: ${v.moment} is heard in a hand in which ${other} was heard already`);
       startedInHand.set(handKey, v.moment);
     }
     startedMoments.add(momentKey);

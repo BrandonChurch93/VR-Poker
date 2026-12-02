@@ -29,7 +29,7 @@ const take = (said: Bench["said"]) => {
 
 // 1. Whole nights on paper: most moments come up by themselves.
 let memory: TalkMemory = firstNightMemory();
-for (let seed = 1; seed <= 12; seed++) {
+for (let seed = 1; seed <= 24; seed++) {
   const n = playPaperNight({ seed, hands: 20, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: (["bust", "leaves", "keeps_keys"] as const)[seed % 3] });
   memory = n.memory;
   take(n.said);
@@ -44,6 +44,23 @@ const directed: Record<string, () => Bench[]> = {
     b.tell("turn.start", { who: "You", toCall: 60, firstFacingBet: true });
     return [b];
   },
+  "A3.m04": () => {
+    const b = createBench();
+    b.dealHand(1);
+    b.tell("turn.start", { who: "You", toCall: 40, firstFacingBet: true });
+    return [b];
+  },
+  "E8.m01 and E8.m03": () =>
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((seed) => {
+      const b = createBench({ seed });
+      b.dealHand(13);
+      b.table.kind = { Sal: "nothing" };
+      b.table.bluffing = { Sal: true };
+      b.tell("turn.start", { who: "Sal", toCall: 0 });
+      b.tell("move", { who: "Sal", move: "bet" });
+      b.run(15);
+      return b;
+    }),
   "B4.m01 and B4.m02": () => {
     const b = createBench();
     for (let hand = 1; hand <= 8; hand++) {
@@ -126,7 +143,7 @@ for (const make of Object.values(directed))
 
 describe("every moment can be set off", () => {
   const missing = MOMENTS.filter((m) => !seen.has(m.id)).map((m) => m.id);
-  test(`the engine set off ${seen.size} of the ${MOMENTS.length} moments (${byChance} in twelve paper nights, the rest by a case made for them)`, () => {
+  test(`the engine set off ${seen.size} of the ${MOMENTS.length} moments (${byChance} in twenty-four paper nights, the rest by a case made for them)`, () => {
     expect(missing.sort()).toEqual(Object.keys(CANNOT_YET).sort());
     expect(seen.size + Object.keys(CANNOT_YET).length).toBe(MOMENTS.length);
   });

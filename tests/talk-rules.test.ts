@@ -111,6 +111,14 @@ describe("the checker itself catches a broken rule when one is planted", () => {
     });
     expect(broken.some((b) => b.includes("was said by"))).toBe(true);
   });
+  test("a second exchange in a hand that has had one", () => {
+    const isExchange = (m: string) => /^(D1|E4|E8)\./.test(m) || m === "E5.m03";
+    const one = lines.find((s) => isExchange(s.moment)) as Said;
+    expect(one, "the night holds an exchange").toBeTruthy();
+    const otherMoment = one.moment === "E8.m04" ? "E4.m01" : "E8.m04";
+    const broken = plant((said) => said.push({ ...one, moment: otherMoment, tick: one.tick + 1, endTick: one.endTick + 1 }));
+    expect(broken.some((b) => b.includes("is heard in a hand in which"))).toBe(true);
+  });
   test("a level 3 line that starts during the showdown", () => {
     const show = n.happenings.find((h) => h.kind === "showdown.start");
     const three = lines.find((s) => s.level >= 3 && s.lands === "starts it") as Said;
