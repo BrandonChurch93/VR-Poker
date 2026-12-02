@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 7:05 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 7:07 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -84,7 +84,7 @@ Kept takes that ship: 215 source files of 88 rows; shipped files read: 590 (two 
 | The file that ships is read back from disk (decodes, length, sounds where its source does) | 590 of 590 | none |
 | Loops: the join passes on the take | 7 of 7 | none |
 | Loops: the join is proven on the file that ships, in both sets | 7 of 7 | none |
-| Blind description by a tool on the record (`sounds-heard.json`) | 213 of 215 | fan.tick.take1.remake.wav, money.drop.take1.remake.wav |
+| Blind description by a tool on the record (`sounds-heard.json`) | 214 of 215 | fan.tick.take1.remake.wav |
 | Voice: the speech-to-text check on the record (`words-heard.json`) | 76 of 76 | none |
 | Voice: the timing check on the record | 76 of 76 recorded; 73 passed | not passed, shipped as they came (Decision B48): A5.07, C6.21, D1.13 |
 
