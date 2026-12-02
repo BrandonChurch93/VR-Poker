@@ -15,8 +15,8 @@ export interface PaperOptions {
   config?: ShowcaseConfig;
   /** How many things the player does in the room for each minute of the night. 0: he only plays. */
   foolingPerMinute?: number;
-  /** How the night ends: he leaves, or goes bust and loses the keys hand. */
-  ending?: "leaves" | "bust";
+  /** How the night ends: he leaves; he goes broke and plays the hand for the keys; or he goes broke and keeps his keys. */
+  ending?: "leaves" | "bust" | "keeps_keys";
   /** The player always moves this many seconds into his turn. Left out, the generator draws it. */
   playerThinks?: number;
 }
@@ -251,9 +251,15 @@ export const playPaperNight = (options: PaperOptions): PaperNight => {
     waitFor("Sal", false);
     tell({ kind: "player.broke" });
     tell({ kind: "keys.offer" });
-    wait(G.keysHoldSeconds + 3);
+    wait(G.keysHoldSeconds / 2);
     tell({ kind: "keys.in" });
     playHand(true);
+  } else if (options.ending === "keeps_keys") {
+    waitFor("Sal", false);
+    tell({ kind: "player.broke" });
+    tell({ kind: "keys.offer" });
+    wait(G.keysHoldSeconds + 3);
+    tell({ kind: "keys.kept" });
   } else {
     tell({ kind: "player.leaves", money: rng.chance(0.5) ? G.startMoney + 60 : 40 });
   }

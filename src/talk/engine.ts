@@ -423,7 +423,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       cause: play.cause,
       setOffTick: play.raised,
       lands: item.entry.lands,
-      act: [item.entry.act, item.entry.detail].filter((s) => s).join(": "),
+      act: [item.entry.act, item.entry.detail].filter((s, i, both) => s && both.indexOf(s) === i).join(": "),
     });
 
   const afterSaid = (play: Play, item: Planned) => {
@@ -765,7 +765,11 @@ export const createTalk = (options: TalkOptions): Talk => {
         break;
       case "keys.lost":
       case "player.broke":
-        bust = h.kind === "keys.lost" || bust;
+        // The night ends with the player out of money, unless he wins the hand for the keys.
+        bust = true;
+        break;
+      case "keys.won":
+        bust = false;
         break;
       case "cards.seen":
         if ((h.seenBy ?? []).includes("Vince") && (h.seenBy ?? []).length === 1) vinceSaw = true;

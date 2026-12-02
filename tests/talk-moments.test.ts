@@ -30,7 +30,7 @@ const take = (said: Bench["said"]) => {
 // 1. Whole nights on paper: most moments come up by themselves.
 let memory: TalkMemory = firstNightMemory();
 for (let seed = 1; seed <= 12; seed++) {
-  const n = playPaperNight({ seed, hands: 20, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: seed % 2 ? "bust" : "leaves" });
+  const n = playPaperNight({ seed, hands: 20, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: (["bust", "leaves", "keeps_keys"] as const)[seed % 3] });
   memory = n.memory;
   take(n.said);
 }
@@ -93,6 +93,22 @@ const directed: Record<string, () => Bench[]> = {
       b.run(10);
       return b;
     }),
+  "A11.m01": () =>
+    [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => {
+      const b = createBench({ seed });
+      b.dealHand(1);
+      b.table.bluffing = { Donnie: true };
+      b.table.stillIn = ["Donnie"];
+      b.endHand({ winners: ["Donnie"], by: "fold", winnerBluffing: true });
+      return b;
+    }),
+  "B12.m05": () => {
+    const b = createBench();
+    b.tell("player.broke");
+    b.tell("keys.offer");
+    b.run(30);
+    return [b];
+  },
   "every event of shop_events.json, one at a time": () =>
     SHOP_EVENTS.map((e) => {
       const b = createBench();

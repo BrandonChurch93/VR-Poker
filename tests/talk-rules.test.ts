@@ -15,7 +15,7 @@ const HANDS = 20;
 const playAll = (): PaperNight[] => {
   let memory: TalkMemory = firstNightMemory();
   return SEEDS.map((seed) => {
-    const night = playPaperNight({ seed, hands: HANDS, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: seed % 2 ? "bust" : "leaves" });
+    const night = playPaperNight({ seed, hands: HANDS, memory, foolingPerMinute: seed % 3 === 0 ? 0.5 : 4, ending: (["bust", "leaves", "keeps_keys"] as const)[seed % 3] });
     memory = night.memory;
     return night;
   });
