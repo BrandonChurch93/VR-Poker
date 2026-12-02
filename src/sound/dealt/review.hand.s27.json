@@ -1,24 +1,24 @@
 {
  "preset": "review.hand",
  "seed": 27,
- "tree": "02c76266 (a merge of 7dcc3ef2 and ada20a52)",
- "made": "Dec 2, 2026, 12:30 PM MT",
+ "tree": "e31e4ed0",
+ "made": "Dec 2, 2026, 3:44 PM MT",
  "counts": {
   "cards": 27,
   "sounds": 27,
   "cardsWithOneSound": 27,
   "soundsOfNoCard": 0,
   "sameAsBeforeByRest": 0,
-  "sameAsBeforeInLog": 0,
+  "sameAsBeforeInLog": 4,
   "startBeforeLeaving": 0,
-  "worstOffMs": 6,
-  "longerThanFlight": 22,
+  "worstOffMs": 4.4,
+  "longerThanFlight": 12,
   "tailIntoNext": 3
  },
  "plan": {
   "cards": 27,
   "sounds": 27,
-  "shutOut": 15,
+  "shutOut": 0,
   "noneLeft": 0,
   "waiting": 0
  },
@@ -55,10 +55,10 @@
    "restTick": 9731,
    "flight": 38,
    "sounds": 1,
-   "piece": 1,
-   "startTick": 9699,
+   "piece": 2,
+   "startTick": 9707,
    "startAtOrAfterLeaving": true,
-   "offMs": 6,
+   "offMs": -3.4,
    "at": [
     -0.148,
     0.74015,
@@ -66,7 +66,7 @@
    ],
    "source": "seat:You",
    "gain": 0.32245,
-   "pieceTicks": 37.2,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": false
   },
   {
@@ -78,19 +78,19 @@
    "restTick": 9736,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9712,
+   "piece": 4,
+   "startTick": 9725,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     -0.26,
     0.74015,
     -0.066
    ],
    "source": "seat:Vince",
-   "gain": 0.353529,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "gain": 0.333037,
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.42",
@@ -111,7 +111,7 @@
     -0.255
    ],
    "source": "seat:Sal",
-   "gain": 0.333037,
+   "gain": 0.353529,
    "pieceTicks": 41.4,
    "longerThanFlight": true
   },
@@ -124,10 +124,10 @@
    "restTick": 9761,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9737,
+   "piece": 4,
+   "startTick": 9750,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     0.255,
     0.74015,
@@ -135,8 +135,8 @@
    ],
    "source": "seat:Donnie",
    "gain": 0.416613,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.49",
@@ -147,10 +147,10 @@
    "restTick": 9782,
    "flight": 38,
    "sounds": 1,
-   "piece": 1,
-   "startTick": 9750,
+   "piece": 3,
+   "startTick": 9756,
    "startAtOrAfterLeaving": true,
-   "offMs": 6,
+   "offMs": 3.8,
    "at": [
     -0.074,
     0.74015,
@@ -158,8 +158,8 @@
    ],
    "source": "seat:You",
    "gain": 0.378257,
-   "pieceTicks": 37.2,
-   "longerThanFlight": false
+   "pieceTicks": 41.4,
+   "longerThanFlight": true
   },
   {
    "card": "card.39",
@@ -170,10 +170,10 @@
    "restTick": 9786,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 9760,
+   "piece": 2,
+   "startTick": 9762,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": -3.4,
    "at": [
     -0.26,
     0.74015,
@@ -181,7 +181,7 @@
    ],
    "source": "seat:Vince",
    "gain": 0.396078,
-   "pieceTicks": 41.4,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": true
   },
   {
@@ -193,19 +193,19 @@
    "restTick": 9799,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9775,
+   "piece": 4,
+   "startTick": 9788,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     -0.008,
     0.74015,
     -0.255
    ],
    "source": "seat:Sal",
-   "gain": 0.324239,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "gain": 0.317544,
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.17",
@@ -226,7 +226,7 @@
     -0.095
    ],
    "source": "seat:Donnie",
-   "gain": 0.317544,
+   "gain": 0.324239,
    "pieceTicks": 41.4,
    "longerThanFlight": true
   },
@@ -239,10 +239,10 @@
    "restTick": 9833,
    "flight": 39,
    "sounds": 1,
-   "piece": 1,
-   "startTick": 9801,
+   "piece": 2,
+   "startTick": 9809,
    "startAtOrAfterLeaving": true,
-   "offMs": 6,
+   "offMs": -3.4,
    "at": [
     0,
     0.74015,
@@ -250,7 +250,7 @@
    ],
    "source": "seat:You",
    "gain": 0.347018,
-   "pieceTicks": 37.2,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": false
   },
   {
@@ -262,10 +262,10 @@
    "restTick": 9837,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9813,
+   "piece": 4,
+   "startTick": 9826,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     -0.26,
     0.74015,
@@ -273,8 +273,8 @@
    ],
    "source": "seat:Vince",
    "gain": 0.36501,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.23",
@@ -285,10 +285,10 @@
    "restTick": 9850,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 9824,
+   "piece": 2,
+   "startTick": 9826,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": -3.4,
    "at": [
     -0.03,
     0.74015,
@@ -296,7 +296,7 @@
    ],
    "source": "seat:Sal",
    "gain": 0.304833,
-   "pieceTicks": 41.4,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": true
   },
   {
@@ -308,10 +308,10 @@
    "restTick": 9862,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9838,
+   "piece": 4,
+   "startTick": 9851,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     0.255,
     0.74015,
@@ -319,8 +319,8 @@
    ],
    "source": "seat:Donnie",
    "gain": 0.374644,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.22",
@@ -331,10 +331,10 @@
    "restTick": 9883,
    "flight": 38,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 9857,
+   "piece": 2,
+   "startTick": 9859,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": -3.4,
    "at": [
     0.074,
     0.74015,
@@ -342,8 +342,8 @@
    ],
    "source": "seat:You",
    "gain": 0.342711,
-   "pieceTicks": 41.4,
-   "longerThanFlight": true
+   "pieceTicks": 31.200000000000003,
+   "longerThanFlight": false
   },
   {
    "card": "card.25",
@@ -354,10 +354,10 @@
    "restTick": 9888,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9864,
+   "piece": 3,
+   "startTick": 9862,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 3.8,
    "at": [
     -0.26,
     0.74015,
@@ -365,7 +365,7 @@
    ],
    "source": "seat:Vince",
    "gain": 0.303344,
-   "pieceTicks": 31.200000000000003,
+   "pieceTicks": 41.4,
    "longerThanFlight": true
   },
   {
@@ -377,19 +377,19 @@
    "restTick": 9900,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 9874,
+   "piece": 4,
+   "startTick": 9889,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": 4.4,
    "at": [
     -0.052,
     0.74015,
     -0.255
    ],
    "source": "seat:Sal",
-   "gain": 0.321304,
-   "pieceTicks": 41.4,
-   "longerThanFlight": true
+   "gain": 0.303856,
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.2",
@@ -400,18 +400,18 @@
    "restTick": 9913,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9889,
+   "piece": 3,
+   "startTick": 9887,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 3.8,
    "at": [
     0.255,
     0.74015,
     -0.051000000000000004
    ],
    "source": "seat:Donnie",
-   "gain": 0.303856,
-   "pieceTicks": 31.200000000000003,
+   "gain": 0.321304,
+   "pieceTicks": 41.4,
    "longerThanFlight": true
   },
   {
@@ -423,18 +423,18 @@
    "restTick": 9934,
    "flight": 38,
    "sounds": 1,
-   "piece": 1,
-   "startTick": 9902,
+   "piece": 4,
+   "startTick": 9923,
    "startAtOrAfterLeaving": true,
-   "offMs": 6,
+   "offMs": 4.4,
    "at": [
     0.148,
     0.74015,
     0.418
    ],
    "source": "seat:You",
-   "gain": 0.388118,
-   "pieceTicks": 37.2,
+   "gain": 0.31414,
+   "pieceTicks": 17.4,
    "longerThanFlight": false
   },
   {
@@ -446,18 +446,18 @@
    "restTick": 9938,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 9914,
+   "piece": 3,
+   "startTick": 9912,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 3.8,
    "at": [
     -0.26,
     0.74015,
     -0.154
    ],
    "source": "seat:Vince",
-   "gain": 0.31414,
-   "pieceTicks": 31.200000000000003,
+   "gain": 0.388118,
+   "pieceTicks": 41.4,
    "longerThanFlight": true
   },
   {
@@ -469,10 +469,10 @@
    "restTick": 9951,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 9925,
+   "piece": 4,
+   "startTick": 9940,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": 4.4,
    "at": [
     -0.074,
     0.74015,
@@ -480,8 +480,8 @@
    ],
    "source": "seat:Sal",
    "gain": 0.392433,
-   "pieceTicks": 41.4,
-   "longerThanFlight": true
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.4",
@@ -492,10 +492,10 @@
    "restTick": 12340,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 12316,
+   "piece": 3,
+   "startTick": 12314,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 3.8,
    "at": [
     0.255,
     0.74015,
@@ -503,7 +503,7 @@
    ],
    "source": "seat:Donnie",
    "gain": 0.331353,
-   "pieceTicks": 31.200000000000003,
+   "pieceTicks": 41.4,
    "longerThanFlight": true
   },
   {
@@ -515,19 +515,19 @@
    "restTick": 12346,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 12320,
+   "piece": 4,
+   "startTick": 12335,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": 4.4,
    "at": [
     0.255,
     0.74015,
     -0.07300000000000001
    ],
    "source": "seat:Donnie",
-   "gain": 0.310608,
-   "pieceTicks": 41.4,
-   "longerThanFlight": true
+   "gain": 0.313033,
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.37",
@@ -548,7 +548,7 @@
     -0.051000000000000004
    ],
    "source": "seat:Donnie",
-   "gain": 0.313033,
+   "gain": 0.310608,
    "pieceTicks": 31.200000000000003,
    "longerThanFlight": true
   },
@@ -561,19 +561,19 @@
    "restTick": 14378,
    "flight": 41,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 14352,
+   "piece": 4,
+   "startTick": 14367,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": 4.4,
    "at": [
     0.074,
     0.74015,
     0.418
    ],
    "source": "seat:You",
-   "gain": 0.337428,
-   "pieceTicks": 41.4,
-   "longerThanFlight": true
+   "gain": 0.33091,
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.10",
@@ -584,18 +584,18 @@
    "restTick": 14384,
    "flight": 41,
    "sounds": 1,
-   "piece": 1,
-   "startTick": 14352,
+   "piece": 2,
+   "startTick": 14360,
    "startAtOrAfterLeaving": true,
-   "offMs": 6,
+   "offMs": -3.4,
    "at": [
     0.148,
     0.74015,
     0.418
    ],
    "source": "seat:You",
-   "gain": 0.33091,
-   "pieceTicks": 37.2,
+   "gain": 0.337428,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": false
   },
   {
@@ -607,10 +607,10 @@
    "restTick": 14541,
    "flight": 30,
    "sounds": 1,
-   "piece": 2,
-   "startTick": 14517,
+   "piece": 4,
+   "startTick": 14530,
    "startAtOrAfterLeaving": true,
-   "offMs": -3.4,
+   "offMs": 4.4,
    "at": [
     -0.26,
     0.74015,
@@ -618,8 +618,8 @@
    ],
    "source": "seat:Vince",
    "gain": 0.402967,
-   "pieceTicks": 31.200000000000003,
-   "longerThanFlight": true
+   "pieceTicks": 17.4,
+   "longerThanFlight": false
   },
   {
    "card": "card.30",
@@ -630,10 +630,10 @@
    "restTick": 14726,
    "flight": 30,
    "sounds": 1,
-   "piece": 3,
-   "startTick": 14700,
+   "piece": 2,
+   "startTick": 14702,
    "startAtOrAfterLeaving": true,
-   "offMs": 3.8,
+   "offMs": -3.4,
    "at": [
     -0.074,
     0.74015,
@@ -641,9 +641,9 @@
    ],
    "source": "seat:Sal",
    "gain": 0.393597,
-   "pieceTicks": 41.4,
+   "pieceTicks": 31.200000000000003,
    "longerThanFlight": true
   }
  ],
- "text": "# The cards dealt and their sounds: preset review.hand, seed 27, 9600 ticks from the night's tick 8252\n\nMEASURED by `npm run sound:dealtable` (src/sound/testing/dealtable.mjs): the game run in node, the table's `dealt` rows read on every tick, the rows of cards.deal read from the game's own sound log. Ticks are the night's ticks, 60 a second. The mark is the piece's loudest sample (B174, point 2). \"Off\" is the mark's time less the rest's time: over 0 the mark falls after the rest. Nobody has heard any of it.\n\n| card | when | seat | slot | leaves | rests | flight | piece | starts | start at or after leaving | off, ms | place it sounds (x, y, z in room metres) | piece longer than flight |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| card.46 | deal | Donnie | 0 | 9680 | 9710 | 30 | cards.deal.4 | 9684 | yes | +3.8 | 0.2550, 0.7401, -0.1390 | yes (41.4 ticks) |\n| card.51 | deal | You | 0 | 9693 | 9731 | 38 | cards.deal.2 | 9699 | yes | +6.0 | -0.1480, 0.7401, 0.4180 | no |\n| card.36 | deal | Vince | 0 | 9706 | 9736 | 30 | cards.deal.3 | 9712 | yes | -3.4 | -0.2600, 0.7401, -0.0660 | yes (31.2 ticks) |\n| card.42 | deal | Sal | 0 | 9718 | 9748 | 30 | cards.deal.4 | 9722 | yes | +3.8 | 0.0140, 0.7401, -0.2550 | yes (41.4 ticks) |\n| card.28 | deal | Donnie | 1 | 9731 | 9761 | 30 | cards.deal.3 | 9737 | yes | -3.4 | 0.2550, 0.7401, -0.1170 | yes (31.2 ticks) |\n| card.49 | deal | You | 1 | 9744 | 9782 | 38 | cards.deal.2 | 9750 | yes | +6.0 | -0.0740, 0.7401, 0.4180 | no |\n| card.39 | deal | Vince | 1 | 9756 | 9786 | 30 | cards.deal.4 | 9760 | yes | +3.8 | -0.2600, 0.7401, -0.0880 | yes (41.4 ticks) |\n| card.32 | deal | Sal | 1 | 9769 | 9799 | 30 | cards.deal.3 | 9775 | yes | -3.4 | -0.0080, 0.7401, -0.2550 | yes (31.2 ticks) |\n| card.17 | deal | Donnie | 2 | 9782 | 9812 | 30 | cards.deal.4 | 9786 | yes | +3.8 | 0.2550, 0.7401, -0.0950 | yes (41.4 ticks) |\n| card.44 | deal | You | 2 | 9794 | 9833 | 39 | cards.deal.2 | 9801 | yes | +6.0 | 0.0000, 0.7401, 0.4180 | no |\n| card.26 | deal | Vince | 2 | 9807 | 9837 | 30 | cards.deal.3 | 9813 | yes | -3.4 | -0.2600, 0.7401, -0.1100 | yes (31.2 ticks) |\n| card.23 | deal | Sal | 2 | 9820 | 9850 | 30 | cards.deal.4 | 9824 | yes | +3.8 | -0.0300, 0.7401, -0.2550 | yes (41.4 ticks) |\n| card.11 | deal | Donnie | 3 | 9832 | 9862 | 30 | cards.deal.3 | 9838 | yes | -3.4 | 0.2550, 0.7401, -0.0730 | yes (31.2 ticks) |\n| card.22 | deal | You | 3 | 9845 | 9883 | 38 | cards.deal.4 | 9857 | yes | +3.8 | 0.0740, 0.7401, 0.4180 | yes (41.4 ticks) |\n| card.25 | deal | Vince | 3 | 9858 | 9888 | 30 | cards.deal.3 | 9864 | yes | -3.4 | -0.2600, 0.7401, -0.1320 | yes (31.2 ticks) |\n| card.13 | deal | Sal | 3 | 9870 | 9900 | 30 | cards.deal.4 | 9874 | yes | +3.8 | -0.0520, 0.7401, -0.2550 | yes (41.4 ticks) |\n| card.2 | deal | Donnie | 4 | 9883 | 9913 | 30 | cards.deal.3 | 9889 | yes | -3.4 | 0.2550, 0.7401, -0.0510 | yes (31.2 ticks) |\n| card.5 | deal | You | 4 | 9896 | 9934 | 38 | cards.deal.2 | 9902 | yes | +6.0 | 0.1480, 0.7401, 0.4180 | no |\n| card.8 | deal | Vince | 4 | 9908 | 9938 | 30 | cards.deal.3 | 9914 | yes | -3.4 | -0.2600, 0.7401, -0.1540 | yes (31.2 ticks) |\n| card.3 | deal | Sal | 4 | 9921 | 9951 | 30 | cards.deal.4 | 9925 | yes | +3.8 | -0.0740, 0.7401, -0.2550 | yes (41.4 ticks) |\n| card.4 | draw | Donnie | 2 | 12310 | 12340 | 30 | cards.deal.3 | 12316 | yes | -3.4 | 0.2550, 0.7401, -0.0950 | yes (31.2 ticks) |\n| card.21 | draw | Donnie | 3 | 12316 | 12346 | 30 | cards.deal.4 | 12320 | yes | +3.8 | 0.2550, 0.7401, -0.0730 | yes (41.4 ticks) |\n| card.37 | draw | Donnie | 4 | 12322 | 12352 | 30 | cards.deal.3 | 12328 | yes | -3.4 | 0.2550, 0.7401, -0.0510 | yes (31.2 ticks) |\n| card.35 | draw | You | 3 | 14337 | 14378 | 41 | cards.deal.4 | 14352 | yes | +3.8 | 0.0740, 0.7401, 0.4180 | yes (41.4 ticks) |\n| card.10 | draw | You | 4 | 14343 | 14384 | 41 | cards.deal.2 | 14352 | yes | +6.0 | 0.1480, 0.7401, 0.4180 | no |\n| card.0 | draw | Vince | 4 | 14511 | 14541 | 30 | cards.deal.3 | 14517 | yes | -3.4 | -0.2600, 0.7401, -0.1540 | yes (31.2 ticks) |\n| card.30 | draw | Sal | 4 | 14696 | 14726 | 30 | cards.deal.4 | 14700 | yes | +3.8 | -0.0740, 0.7401, -0.2550 | yes (41.4 ticks) |\n\nCards: 27. Sounds of cards.deal in the log: 27. EQUAL. Cards with exactly one sound: 27. Sounds that belong to no card: 0.\nA piece the same as the one before, in the order the cards come to rest: 0. In the order of the log (the order the pieces start): 0.\nSounds that start before the card leaves: 0. The mark furthest from its rest: 6.0 ms (half a tick is 8.3 ms).\nCards whose piece is longer than the card's flight: 22. The piece is placed by its mark and not by its length; it starts inside the flight and rings on after the rest.\nCards whose piece still runs when the next card of the same seat starts its own: 3.\nThe plan's own counts: 27 cards read, 27 sounds written, 15 cards with a piece shut out of the draw by rule 3 (it would have started before the leaving), 0 cards with no piece left to draw, 0 still in the air at the take's end.\n\nThe game's own happenings in the take: deal_started 9650; deal_done 9651; cards_swapped 12279 (Donnie); cards_swapped 14312 (You); cards_swapped 14492 (Vince); cards_swapped 14677 (Sal).\nBefore the take's first tick (8252) the game had already run from the night's start: 29 cards read and 29 sounds of cards.deal still in the log there; they are not in the counts above.\n"
+ "text": "# The cards dealt and their sounds: preset review.hand, seed 27, 9600 ticks from the night's tick 8252\n\nMEASURED by `npm run sound:dealtable` (src/sound/testing/dealtable.mjs): the game run in node, the table's `dealt` rows read on every tick, the rows of cards.deal read from the game's own sound log. Ticks are the night's ticks, 60 a second. The mark is the piece's loudest sample (B174, point 2). \"Off\" is the mark's time less the rest's time: over 0 the mark falls after the rest. Nobody has heard any of it.\n\n| card | when | seat | slot | leaves | rests | flight | piece | starts | start at or after leaving | off, ms | place it sounds (x, y, z in room metres) | piece longer than flight |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| card.46 | deal | Donnie | 0 | 9680 | 9710 | 30 | cards.deal.4 | 9684 | yes | +3.8 | 0.2550, 0.7401, -0.1390 | yes (41.4 ticks) |\n| card.51 | deal | You | 0 | 9693 | 9731 | 38 | cards.deal.3 | 9707 | yes | -3.4 | -0.1480, 0.7401, 0.4180 | no |\n| card.36 | deal | Vince | 0 | 9706 | 9736 | 30 | cards.deal.5 | 9725 | yes | +4.4 | -0.2600, 0.7401, -0.0660 | no |\n| card.42 | deal | Sal | 0 | 9718 | 9748 | 30 | cards.deal.4 | 9722 | yes | +3.8 | 0.0140, 0.7401, -0.2550 | yes (41.4 ticks) |\n| card.28 | deal | Donnie | 1 | 9731 | 9761 | 30 | cards.deal.5 | 9750 | yes | +4.4 | 0.2550, 0.7401, -0.1170 | no |\n| card.49 | deal | You | 1 | 9744 | 9782 | 38 | cards.deal.4 | 9756 | yes | +3.8 | -0.0740, 0.7401, 0.4180 | yes (41.4 ticks) |\n| card.39 | deal | Vince | 1 | 9756 | 9786 | 30 | cards.deal.3 | 9762 | yes | -3.4 | -0.2600, 0.7401, -0.0880 | yes (31.2 ticks) |\n| card.32 | deal | Sal | 1 | 9769 | 9799 | 30 | cards.deal.5 | 9788 | yes | +4.4 | -0.0080, 0.7401, -0.2550 | no |\n| card.17 | deal | Donnie | 2 | 9782 | 9812 | 30 | cards.deal.4 | 9786 | yes | +3.8 | 0.2550, 0.7401, -0.0950 | yes (41.4 ticks) |\n| card.44 | deal | You | 2 | 9794 | 9833 | 39 | cards.deal.3 | 9809 | yes | -3.4 | 0.0000, 0.7401, 0.4180 | no |\n| card.26 | deal | Vince | 2 | 9807 | 9837 | 30 | cards.deal.5 | 9826 | yes | +4.4 | -0.2600, 0.7401, -0.1100 | no |\n| card.23 | deal | Sal | 2 | 9820 | 9850 | 30 | cards.deal.3 | 9826 | yes | -3.4 | -0.0300, 0.7401, -0.2550 | yes (31.2 ticks) |\n| card.11 | deal | Donnie | 3 | 9832 | 9862 | 30 | cards.deal.5 | 9851 | yes | +4.4 | 0.2550, 0.7401, -0.0730 | no |\n| card.22 | deal | You | 3 | 9845 | 9883 | 38 | cards.deal.3 | 9859 | yes | -3.4 | 0.0740, 0.7401, 0.4180 | no |\n| card.25 | deal | Vince | 3 | 9858 | 9888 | 30 | cards.deal.4 | 9862 | yes | +3.8 | -0.2600, 0.7401, -0.1320 | yes (41.4 ticks) |\n| card.13 | deal | Sal | 3 | 9870 | 9900 | 30 | cards.deal.5 | 9889 | yes | +4.4 | -0.0520, 0.7401, -0.2550 | no |\n| card.2 | deal | Donnie | 4 | 9883 | 9913 | 30 | cards.deal.4 | 9887 | yes | +3.8 | 0.2550, 0.7401, -0.0510 | yes (41.4 ticks) |\n| card.5 | deal | You | 4 | 9896 | 9934 | 38 | cards.deal.5 | 9923 | yes | +4.4 | 0.1480, 0.7401, 0.4180 | no |\n| card.8 | deal | Vince | 4 | 9908 | 9938 | 30 | cards.deal.4 | 9912 | yes | +3.8 | -0.2600, 0.7401, -0.1540 | yes (41.4 ticks) |\n| card.3 | deal | Sal | 4 | 9921 | 9951 | 30 | cards.deal.5 | 9940 | yes | +4.4 | -0.0740, 0.7401, -0.2550 | no |\n| card.4 | draw | Donnie | 2 | 12310 | 12340 | 30 | cards.deal.4 | 12314 | yes | +3.8 | 0.2550, 0.7401, -0.0950 | yes (41.4 ticks) |\n| card.21 | draw | Donnie | 3 | 12316 | 12346 | 30 | cards.deal.5 | 12335 | yes | +4.4 | 0.2550, 0.7401, -0.0730 | no |\n| card.37 | draw | Donnie | 4 | 12322 | 12352 | 30 | cards.deal.3 | 12328 | yes | -3.4 | 0.2550, 0.7401, -0.0510 | yes (31.2 ticks) |\n| card.35 | draw | You | 3 | 14337 | 14378 | 41 | cards.deal.5 | 14367 | yes | +4.4 | 0.0740, 0.7401, 0.4180 | no |\n| card.10 | draw | You | 4 | 14343 | 14384 | 41 | cards.deal.3 | 14360 | yes | -3.4 | 0.1480, 0.7401, 0.4180 | no |\n| card.0 | draw | Vince | 4 | 14511 | 14541 | 30 | cards.deal.5 | 14530 | yes | +4.4 | -0.2600, 0.7401, -0.1540 | no |\n| card.30 | draw | Sal | 4 | 14696 | 14726 | 30 | cards.deal.3 | 14702 | yes | -3.4 | -0.0740, 0.7401, -0.2550 | yes (31.2 ticks) |\n\nCards: 27. Sounds of cards.deal in the log: 27. EQUAL. Cards with exactly one sound: 27. Sounds that belong to no card: 0.\nA piece the same as the one before, in the order the cards come to rest: 0. In the order of the log (the order the pieces start): 4.\nSounds that start before the card leaves: 0. The mark furthest from its rest: 4.4 ms (half a tick is 8.3 ms).\nCards whose piece is longer than the card's flight: 12. The piece is placed by its mark and not by its length; it starts inside the flight and rings on after the rest.\nCards whose piece still runs when the next card of the same seat starts its own: 3.\nThe plan's own counts: 27 cards read, 27 sounds written, 0 cards with a piece shut out of the draw by rule 3 (it would have started before the leaving), 0 cards with no piece left to draw, 0 still in the air at the take's end.\n\nThe game's own happenings in the take: deal_started 9650; deal_done 9651; cards_swapped 12279 (Donnie); cards_swapped 14312 (You); cards_swapped 14492 (Vince); cards_swapped 14677 (Sal).\nBefore the take's first tick (8252) the game had already run from the night's start: 29 cards read and 29 sounds of cards.deal still in the log there; they are not in the counts above.\n"
 }
