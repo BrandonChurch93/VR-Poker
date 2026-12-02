@@ -27,7 +27,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:33:21 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:00:50 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `ext.blast`: take 1, a loop of 8.000 s; turned down 0.7 dB (true peak -0.3 dB, over -1 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.05305; the largest step between neighbours within 0.05 s of the join is 0.32645 (allowed 1 times that); PASS: the loop's two ends: the first second is -14.6 dB and the last -14.2 dB (0.41 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/ext.blast.ogg` (132663 bytes, decodes to 9 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 8.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)

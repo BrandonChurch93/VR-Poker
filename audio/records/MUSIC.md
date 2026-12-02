@@ -1,6 +1,6 @@
 # The music that ships
 
-Written by `npm run sound -- ship --music` (Dec 2, 2026, 10:02:12 AM MT). No call was made and nothing was bought: no music is made (`kit/12-SOUND.md`, section 7).
+Written by `npm run sound -- ship --music` (Dec 2, 2026, 2:03:13 PM MT). No call was made and nothing was bought: no music is made (`kit/12-SOUND.md`, section 7).
 
 Each file of `audio/music/source/` was checked against its hash in the config, brought to `music.matchLufs` (-18 LUFS) before anything else, and encoded into both sets as the effects are (`audio/FORMAT.json`, `game`). The radio's treatment (one speaker, narrow band) is the game's and is not done here. Every number is MEASURED by ffmpeg on the file that ships; how any of it sounds is UNKNOWN (nobody listened). In the list `public/audio/manifest.json` each is an item of kind `music`, which the game's loader keeps out of its first load.
 

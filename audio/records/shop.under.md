@@ -46,7 +46,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:17:49 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:00:07 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `shop.under.1`: take 1, the whole take (2.480 s; its sound runs 0.09 to 2.37 s); not turned down or up (true peak -14.5 dB); `public/audio/opus/sfx/shop.under.1.ogg` (33177 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/shop.under.1.mp3` (61076 bytes, decodes to 2.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `shop.under.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/shop.under.piece1.wav` (476204 bytes, sha256 2b139a449fb449e6); both sets are encoded from it with no filter added
