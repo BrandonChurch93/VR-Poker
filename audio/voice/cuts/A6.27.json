@@ -2,171 +2,173 @@
  "id": "A6.27",
  "speaker": "Donnie",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.27",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.27.take1",
  "model": "eleven_v4",
  "voice_id": "WnFy9dfFzwMz87nythQR",
  "text_sent": "[excited, sure of it] I'm betting, I got a feeling!",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 3.39,
-  "end": 5.361
+  "file": "audio/voice/source/A6.27.take1.wav",
+  "start": 0,
+  "end": 2.4
  },
- "seconds": 1.971,
+ "seconds": 2.4,
  "words": {
-  "start": 0.131,
-  "end": 1.899
+  "start": 0.08,
+  "end": 2.4
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.119,
-   "end": 0.131
+   "start": 0.074,
+   "end": 0.08
   },
   {
    "c": "I",
-   "start": 0.131,
-   "end": 0.211
+   "start": 0.08,
+   "end": 0.16
   },
   {
    "c": "'",
-   "start": 0.211,
-   "end": 0.251
+   "start": 0.16,
+   "end": 0.24
   },
   {
    "c": "m",
-   "start": 0.251,
-   "end": 0.291
+   "start": 0.24,
+   "end": 0.32
   },
   {
    "c": " ",
-   "start": 0.291,
-   "end": 0.371
+   "start": 0.32,
+   "end": 0.4
   },
   {
    "c": "b",
-   "start": 0.371,
-   "end": 0.424
+   "start": 0.4,
+   "end": 0.453
   },
   {
    "c": "e",
-   "start": 0.424,
-   "end": 0.478
+   "start": 0.453,
+   "end": 0.507
   },
   {
    "c": "t",
-   "start": 0.478,
-   "end": 0.531
+   "start": 0.507,
+   "end": 0.56
   },
   {
    "c": "t",
-   "start": 0.531,
-   "end": 0.571
+   "start": 0.56,
+   "end": 0.6
   },
   {
    "c": "i",
-   "start": 0.571,
-   "end": 0.611
+   "start": 0.6,
+   "end": 0.64
   },
   {
    "c": "n",
-   "start": 0.611,
-   "end": 0.651
+   "start": 0.64,
+   "end": 0.68
   },
   {
    "c": "g",
-   "start": 0.651,
-   "end": 0.691
+   "start": 0.68,
+   "end": 0.72
   },
   {
    "c": ",",
-   "start": 0.691,
-   "end": 0.851
+   "start": 0.72,
+   "end": 0.88
   },
   {
    "c": " ",
-   "start": 0.851,
-   "end": 1.011
+   "start": 0.88,
+   "end": 1.04
   },
   {
    "c": "I",
-   "start": 1.011,
-   "end": 1.091
+   "start": 1.04,
+   "end": 1.12
   },
   {
    "c": " ",
-   "start": 1.091,
-   "end": 1.171
+   "start": 1.12,
+   "end": 1.2
   },
   {
    "c": "g",
-   "start": 1.171,
-   "end": 1.198
+   "start": 1.2,
+   "end": 1.227
   },
   {
    "c": "o",
-   "start": 1.198,
-   "end": 1.224
+   "start": 1.227,
+   "end": 1.253
   },
   {
    "c": "t",
-   "start": 1.224,
-   "end": 1.251
+   "start": 1.253,
+   "end": 1.28
   },
   {
    "c": " ",
-   "start": 1.251,
-   "end": 1.411
+   "start": 1.28,
+   "end": 1.36
   },
   {
    "c": "a",
-   "start": 1.411,
-   "end": 1.451
+   "start": 1.36,
+   "end": 1.52
   },
   {
    "c": " ",
-   "start": 1.451,
-   "end": 1.491
+   "start": 1.52,
+   "end": 1.6
   },
   {
    "c": "f",
-   "start": 1.491,
-   "end": 1.531
+   "start": 1.6,
+   "end": 1.64
   },
   {
    "c": "e",
-   "start": 1.531,
-   "end": 1.571
+   "start": 1.64,
+   "end": 1.68
   },
   {
    "c": "e",
-   "start": 1.571,
-   "end": 1.635
+   "start": 1.68,
+   "end": 1.744
   },
   {
    "c": "l",
-   "start": 1.635,
-   "end": 1.699
+   "start": 1.744,
+   "end": 1.808
   },
   {
    "c": "i",
-   "start": 1.699,
-   "end": 1.763
+   "start": 1.808,
+   "end": 1.872
   },
   {
    "c": "n",
-   "start": 1.763,
-   "end": 1.827
+   "start": 1.872,
+   "end": 1.936
   },
   {
    "c": "g",
-   "start": 1.827,
-   "end": 1.891
+   "start": 1.936,
+   "end": 2
   },
   {
    "c": "!",
-   "start": 1.891,
-   "end": 1.899
+   "start": 2,
+   "end": 2.4
   }
  ],
  "matched": "letter for letter",
