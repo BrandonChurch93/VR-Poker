@@ -25,6 +25,28 @@ No paid call was made. Nothing under `script/` or `references/approved/` was tou
 | `licences/wav2arkit_cpu/` | `NOTICE.md` (licence line quoted, revision, file sizes, sha256) and the standard Apache-2.0 text. |
 | `licences/cmudict/` | The dictionary's own `LICENSE` file, unchanged, and `NOTICE.md` (address, commit, sha256). |
 
+## The cigar in the stills (Dec 2, 2026, 8:20 AM MT)
+
+EVERY REVIEW PAIR BEFORE THIS HOUR WAS DRAWN WITH THE CIGAR AT REST, WHICH THE GAME NEVER DRAWS.
+The stills of `npm run faces -- sheet` (Blender, `sheet_frames.py`) set the head's shapes and nothing
+else. The face player also moves Sal's cigar: the head file names, on the cigar's node, how far each
+shape carries it (`extras.rideM`), and `applyFace` adds those moves up for the face it shows
+(`src/faces/head.ts`). MEASURED on the head of `origin/agent/blender-look` 7e4cad5, row D1.79, frame 49:
+the file's ride is 9.6 mm down and 7.5 mm back. On a still of 760 by 520 pixels at 8 pixels a
+millimetre the mouth's inside shows on 16,606 pixels under the cigar when the cigar is left at rest,
+and on 933 under it and 8,709 over it when the cigar is moved as the game moves it.
+
+So what a reviewer named on those pairs under the cigar ("a dark hole under the cigar") was named on a
+picture the game does not draw. It is in the record; it is not a finding about the game.
+
+From this hour the stills move the cigar when nothing is asked:
+
+- `sheet_frames.py` (and so `npm run faces -- sheet`): the cigar rides. A job with `"ride": false`
+  draws the old way.
+- `mouth_sheet.py render`: `--ride on` is what is done when nothing is asked; `--ride off` draws the
+  old way and `--ride both` both.
+- The player's sheet (`player_sheet.mjs`) always was the game's way: it is the face player itself.
+
 ## Headlines
 
 | | Result | Label |

@@ -200,6 +200,18 @@ describe("a row's own oneSilenceMaxSeconds (Decision B22, road i)", () => {
       for (const f of Object.values(r.files)) expect(f.heard.length, id).toBeGreaterThan(0);
     }
   });
+  it("M44: crackers.string and tape.load name an event of more than one sound, so each may get its own number; no row's words change", () => {
+    for (const id of ["crackers.string", "tape.load"]) {
+      const row = sounds.find((s) => s.id === id)!;
+      expect(row.kind, id).toBe("one");
+      expect(eventKind(row).kind, id).toBe("several sounds");
+      expect(eventKind(row).why, id).toContain("M44");
+    }
+    // A last sound the words name, 1.2 s after the main sound, with the row's own number: the check passes whole and nothing is trimmed.
+    const given = { maxSeconds: 1.5, rows: { "crackers.string": { seconds: 1.2, files: { "crackers.string.take1.wav": { hole: 1.2, heard: ["x"] } }, reason: "M44" } } };
+    expect(checksFor({ id: "crackers.string" }, checks, "crackers.string.take1.wav", given).oneSilenceMaxSeconds).toBe(1.2);
+    expect(checksFor({ id: "crackers.string" }, checks, "crackers.string.take2.wav", given).oneSilenceMaxSeconds).toBe(0.75);
+  });
   it("rounds a hole up and gives a number only for one hole of at most 1.5 s", () => {
     expect(holeNumber(1.16)).toBe(1.2);
     expect(holeNumber(1.3)).toBe(1.3);

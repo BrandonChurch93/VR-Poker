@@ -129,3 +129,44 @@ the pose check on copies in `out/work/sal_reach/`, builds nothing and moves no t
 
 `python3 pipeline/blender/sal/make_sheets.py out/work/sal seat_p1` draws Sal from the seat beside the copy of P1's front
 figure at the same picture height (`sheets/sal-seat-beside-P1`). `make_body.sh` runs it.
+
+## The reach roads (added Dec 2, 2026, 8:40 AM MT, the third builder; the manager's call M43)
+
+```
+python3 pipeline/blender/sal/reach_measure.py            # REACH.md (a) to (c), about 44 s; it drops (d) to (g)
+python3 pipeline/blender/sal/reach_roads.py              # the six roads, the stills, REACH.md (d) to (g): about 4 min
+python3 pipeline/blender/sal/reach_roads.py nostills     # the measure and the text only: about 1 min 45 s
+python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and the copies again from the last run: seconds
+```
+
+- A pose may carry `"hips": [forward m, up m, pelvis tip degrees]`. The hips bone moves and tips, and `actions.py` `_legs`
+  solves the legs again one of three ways: feet on the floor, knees on the seat's top, feet on the seat's top.
+- It is for PICTURES ONLY. `actions.py` stops the build if a performance holds a pose with a hip move (the lead, B108).
+  The film file is the same with it in the code: MEASURED 8:35 AM MT, `make_body.sh quick`, sha256 3ed10d77... both times,
+  the same as before the change.
+- `build_body.py --reachStills=<list.json>` draws named poses from the player's eye of room.v1 at 1568 wide with flat
+  marks on the table, and a side view of each.
+- The stills and their key are copied to `pipeline/blender/sal/reach/` so they can be read at a commit. The lines that
+  begin SEEN in the key are the builder's words about those pictures (`reach_roads.py` SEEN): write them again when a
+  pose changes.
+
+## A hand before his face, one row alone, one step alone (added Dec 2, 2026, 9:06 AM MT, the third builder)
+
+- The measure (`actions.py`, `_face_setup` and `_measure_face`; the lead's job 1 and B134). From the player's eye of
+  room.v1, a point of a hand stands before his face when it is within the head's half width of his middle line, more
+  than 0.002 m over his chin's line and under the line of the top of his head. The chin, the top and the width are read
+  on the head builder's file at build time. Each performance's record carries `handOverChinLineM`, `handBeforeFaceM`
+  and `handBeforeFaceSteps` for the left and the right hand; `RESULTS.md` shows them in the last column of the table.
+- `--only=<part of an id>` builds and measures only the performances whose id holds that text (a quick run of one row;
+  `make_body.sh` never uses it). With `--stills --strips` it draws that row's held poses from the player's eye.
+- `--stepStills=<performance>:<step, deep or moved>[,...]` (with `--stills --strips`) draws one step larger: room.v1's
+  own frame and a near one. `deep` is the step at which the upper sleeve stands deepest in the trunk
+  (`upperSleeveDeepestStep` in the record); `moved` is the step at which the trunk rule moved a wrist the most, with the
+  step before and the step after (`wristMovedSteps` in the record).
+- `--poses` prints one line of checks for every pose held on its own, and now ends with `before his face L R`.
+- The deal's round (`round` in the record of the three `sal.action.deal` performances, beside `cardLeaves`, whose shape
+  is not changed): `firstStep`, `endStep`, `steps`, `seconds`, `times` (5). The steps `firstStep` to `endStep - 1` are
+  one round of four cards; the pose at `endStep` is the pose at `firstStep`, and the build STOPS if it is not.
+- `job1/` and `job2/` hold the stills sent to the lead on Dec 2: the frames of C6.20 and E8.06 before and after, G5.04
+  at the step its upper sleeve is deepest in the trunk, and the steps of G5.07 and G5.13 at which the trunk rule moved a
+  wrist (before those two were given a way up round the outside).
