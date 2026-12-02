@@ -1,10 +1,10 @@
 # Hand-over of the sound's owner
 
-Written Dec 2, 2026, 9:07 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
+Written Dec 2, 2026, 9:11 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
 Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.
 
-## Where things stand (Dec 2, 2026, 9:07 AM MT)
+## Where things stand (Dec 2, 2026, 9:11 AM MT)
 
 - Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin && git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
 - THIS OWNER MADE NO PAID CALL, used no credential and bought nothing (MEASURED: the ledger has 274 rows and 8,556 credits, as it had at 7:56 AM MT).
@@ -14,7 +14,7 @@ Where this text and the text of the owner before differ, this text wins. The tex
 - Disk: 17 GB free (MEASURED, 8:35 AM MT). Keep 3 GB free.
 - This machine has no Python tools (no aligner, no speech-to-text). So the whole `ship` was never run here: only `ship --id <row>`. The buying needs neither tool: the loop ships one sound row at a time.
 
-## What is pushed by this owner (7:56 to 9:07 AM MT), in the order it was done
+## What is pushed by this owner (7:56 to 9:11 AM MT), in the order it was done
 
 1. `69dfb0e`: the manager's call M42 in the list's maker: one number of the list changes and nothing else (`pipeline/sound/lib/noplace.mjs`, `audio/records/NO-PLACE.md`). No level of any sound was moved.
 2. `ceabd86`: the open items of the owner before. The `gate` command has a test (`tests/sound.gate.test.ts`: the record in the repo must equal a fresh run of `gate` but for its first line). The notes on `pipeline/sound/align/requirements.txt` are in the README. The buy menu's plan on paper and a dry run with no call.
@@ -35,7 +35,8 @@ Every commit of this owner ends with the trailer line once, the merges too. One 
 
 ## Open, and not the buying
 
-- `lufsAfterBand` is not exported by `tools/lib/mixer.mjs` on main (MEASURED, 8:36 AM MT at main `ca36923`: the word is not in the file). Once it is there, `levelAfterBand` in `pipeline/sound/lib/ship.mjs` may call it in place of its own two steps. About 15 minutes with its test. Nothing fails without it.
+- What the mixer must read (M39), for the tools' owner and the next sound owner, in one line: for a piece that plays through a band, the list's `lufsAfterBand` and not its `lufs`: file `public/audio/manifest.json`, key `items["<row id>"].pieces[<n>].lufsAfterBand` (LUFS to a hundredth, read on the first set's shipped file; the record of both sets, before and after the band, is `audio/records/AFTER-BAND.md`); the numbers now (MEASURED from the list, 9:10 AM MT; `lufs` then `lufsAfterBand`): `radio.last_kiss_goodnight` -22.1, -24.71; `radio.in_your_arms` -21.6, -20.43; `radio.apero_hour` -22, -27.59; `radio.niles_blues` -21.3, -26.52; `tape.donnie` -23.4, -22.85; `bed.radio_static` -43.2, -41.87.
+- On main `3b25ed4` (join 28) the mixer reads it already (MEASURED by reading the files): `tools/mix.mjs` takes `piece.lufsAfterBand` from the list, and `tools/lib/mixer.mjs`, line 115, exports `lufsAfterBand(samples, band, rate)`. The lead's word of 9:10 AM MT: no `lufsAfterBand` item for this owner. So this stays open for the next sound owner, on the lead's word only: `levelAfterBand` in `pipeline/sound/lib/ship.mjs` does the same two steps by itself (`narrowBand`, then `levelLufs`) and may call the mixer's export in their place. The export passes the band's output through `Float32Array.from`; `levelAfterBand` does not. So after the change ship the six rows again and see that the six numbers above and `tests/sound.band.test.ts` are as before. About 15 minutes. Nothing fails without it.
 - `beer.cap` ships 1 of its 2 takes. No call is owed.
 - The lead's join 28 (the sound join) was gathered at 8:46:34 AM MT with `5007229`. The commits after it come with the join after that one.
 
