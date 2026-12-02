@@ -245,6 +245,22 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## The five takes on Brandon's note described blind by a tool (written 2:25 PM MT, Dec 2, 2026; asked between 1:37 and 1:39 PM MT)
+
+- No call to ElevenLabs was made and no credits were spent. STATED by a tool (`evaluate_audio`): a model's text, not a hearing. Nobody in the build can hear.
+- Each take was given to the tool as a copy under `out/work/described/` whose name says nothing, one ask a take. The five copies were made at 1:37:03 PM MT and each is the take's file byte for byte (MEASURED now, by sha256, the first 16 characters below).
+- The texts are word for word as the buyer sent them to the lead at about 1:39 PM MT. They were not kept in a file when they were asked: the pairing of a text with its take is by the order of that mail, which is the order of the copies and the order the takes were bought.
+- The question as asked was not kept on disk: UNKNOWN word for word. The build's one question for a blind description is "In a few words, what is heard in this recording? Say only what is heard."
+- `cigar.ash.piece1.note.wav` (sha256 b549c3942031707f; the copy `out/work/described/n1.wav`, made 1:37:03 PM MT; asked between 1:37 and 1:39 PM MT; tool `evaluate_audio`): "A person shushing" (STATED by `evaluate_audio`)
+- `cigar.ash.piece1.note.remake.wav` (sha256 5a64ef6a9bde3ef1; the copy `out/work/described/n2.wav`, made 1:37:03 PM MT; asked between 1:37 and 1:39 PM MT; tool `evaluate_audio`): "A computer mouse clicking." (STATED by `evaluate_audio`)
+- `cigar.ash.piece2.note.wav` (sha256 1bf53c72b681310e; the copy `out/work/described/n3.wav`, made 1:37:03 PM MT; asked between 1:37 and 1:39 PM MT; tool `evaluate_audio`): "Paper crumpling." (STATED by `evaluate_audio`)
+- `cigar.ash.piece2.note.remake.wav` (sha256 5200eb3d74cc1b47; the copy `out/work/described/n4.wav`, made 1:37:03 PM MT; asked between 1:37 and 1:39 PM MT; tool `evaluate_audio`): "A zipper zipping." (STATED by `evaluate_audio`)
+- `cigar.ash.piece3.note.wav` (sha256 b2f09a6f1ee854b3; the copy `out/work/described/n5.wav`, made 1:37:03 PM MT; asked between 1:37 and 1:39 PM MT; tool `evaluate_audio`): "Wind blowing." (STATED by `evaluate_audio`)
+- The row asks for (`sounds_like` of `sound/sounds.json` as it stands after addendum 012): "cigar ash let fall into a glass ashtray: one short, soft, dry, papery hiss as the ash crumbles and sifts down". It must not be: "a tap, a knock, a thump, a hand on a table, a sizzle in water, a match, a cigarette flick". The buyer wrote no reading of pass or fail for any of the five texts.
+- What this decides: nothing. A blind description fails no take and buys no remake (`kit/addenda/009`, section 6). No mark was made on these texts; each take's verdict above is by the kit's checks and the manager's marks, which are MEASURED.
+- These five were not written through `node pipeline/sound/described.mjs`, so they are not in `audio/records/sounds-heard.json`, `SOUNDS-HEARD.md` or `DESCRIBED.md`, and their counts did not move. The line "Blind description by a tool: not run" in each take's part above was written at the buy, before these asks.
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard them).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
