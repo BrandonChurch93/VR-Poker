@@ -96,7 +96,16 @@ if WHAT == 'body':
         lines.append(f"MEASURED seated ({LEVEL}): bones {b.get('bones', {}).get('count')}, eyes {z['eyeZ']} m, head top {z['headTopZ']} m, lowest point {z['bodyLowestZ']} m. "
                      f"The table disc and the seat box are plain stand-ins for the stills; they are not exported.")
     lines.append('Same light in every built view. Plain colours, no look materials (those are put on by name in the browser).')
-    save(stack([r1, r2], "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
+    rows = [r1, r2]
+    oc = os.path.join(SH, 'outline.png')
+    if os.path.exists(oc):
+        rows.append(row([('OUTLINE: width of the silhouette as a share of the height, at each twentieth of the height (outline.py)', Image.open(oc))], 620))
+        g = json.load(open(os.path.join(OUT, 'outline.json')))
+        for v in ('front', 'side'):
+            lines.append(f"MEASURED outline, {v}: P1 " + ' '.join(f'{x:.2f}' for x in g['P1.' + v]))
+            lines.append(f"MEASURED outline, {v}: build " + ' '.join(f'{x:.2f}' for x in g['built.' + v]) +
+                         f"  body's largest gap {g['gap.' + v]['bodyLargest']:+.3f} at twentieth {g['gap.' + v]['bodyAtTwentieth']}")
+    save(stack(rows, "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
 else:
     st = os.path.join(OUT, 'stills', 'actions')
     idx = json.load(open(os.path.join(st, 'index.json')))
