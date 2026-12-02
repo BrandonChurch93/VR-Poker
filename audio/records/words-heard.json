@@ -4054,6 +4054,4644 @@
    "model": "medium.en",
    "when": "Dec 2, 2026, 3:52 AM MT",
    "file": "audio/voice/cuts/D2.r04.wav"
+  },
+  "396602632a7c1e07528fbc4e34c7e3ffbd85fa16793b2c83ad8c4e612f6ea816:small.en": {
+   "text": "Vince, about that 40 I owe you. 60. 60, right. I'm working on it. I know. I'm watching you lose it.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.933
+    },
+    {
+     "w": "about",
+     "start": 0.96,
+     "end": 1.32,
+     "p": 0.966
+    },
+    {
+     "w": "that",
+     "start": 1.32,
+     "end": 1.58,
+     "p": 0.993
+    },
+    {
+     "w": "40",
+     "start": 1.58,
+     "end": 2.04,
+     "p": 0.691
+    },
+    {
+     "w": "I",
+     "start": 2.04,
+     "end": 2.38,
+     "p": 0.957
+    },
+    {
+     "w": "owe",
+     "start": 2.38,
+     "end": 2.54,
+     "p": 0.999
+    },
+    {
+     "w": "you.",
+     "start": 2.54,
+     "end": 2.92,
+     "p": 0.998
+    },
+    {
+     "w": "60.",
+     "start": 3.4,
+     "end": 3.56,
+     "p": 0.53
+    },
+    {
+     "w": "60,",
+     "start": 4.2,
+     "end": 4.44,
+     "p": 0.806
+    },
+    {
+     "w": "right.",
+     "start": 4.7,
+     "end": 4.94,
+     "p": 0.99
+    },
+    {
+     "w": "I'm",
+     "start": 5.34,
+     "end": 5.5,
+     "p": 0.99
+    },
+    {
+     "w": "working",
+     "start": 5.5,
+     "end": 5.66,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 5.66,
+     "end": 5.92,
+     "p": 0.998
+    },
+    {
+     "w": "it.",
+     "start": 5.92,
+     "end": 6.08,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 6.34,
+     "end": 6.52,
+     "p": 0.995
+    },
+    {
+     "w": "know.",
+     "start": 6.52,
+     "end": 6.8,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 7.26,
+     "end": 7.54,
+     "p": 0.995
+    },
+    {
+     "w": "watching",
+     "start": 7.54,
+     "end": 7.76,
+     "p": 0.929
+    },
+    {
+     "w": "you",
+     "start": 7.76,
+     "end": 8.08,
+     "p": 0.933
+    },
+    {
+     "w": "lose",
+     "start": 8.08,
+     "end": 8.32,
+     "p": 0.985
+    },
+    {
+     "w": "it.",
+     "start": 8.32,
+     "end": 8.82,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/source/debt.take1.wav"
+  },
+  "dbaf02e40f0b76590346ab1a14b9687222d548709cd1a467837c4a2e485b80ca:small.en": {
+   "text": "Vince, about that 40 I owe you.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.922
+    },
+    {
+     "w": "about",
+     "start": 0.96,
+     "end": 1.28,
+     "p": 0.961
+    },
+    {
+     "w": "that",
+     "start": 1.28,
+     "end": 1.56,
+     "p": 0.994
+    },
+    {
+     "w": "40",
+     "start": 1.56,
+     "end": 2.02,
+     "p": 0.666
+    },
+    {
+     "w": "I",
+     "start": 2.02,
+     "end": 2.34,
+     "p": 0.974
+    },
+    {
+     "w": "owe",
+     "start": 2.34,
+     "end": 2.52,
+     "p": 0.999
+    },
+    {
+     "w": "you.",
+     "start": 2.52,
+     "end": 2.8,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/cuts/D1.01.wav"
+  },
+  "0469680df120a24d8b3fa619f2279010601493663049a7b0a5b327587f6e8929:small.en": {
+   "text": "60.",
+   "words": [
+    {
+     "w": "60.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.791
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/cuts/D1.02.wav"
+  },
+  "848dc576b8b9519f9618da8d97343d1d82e563829288b462fd979e783d4cc9e1:small.en": {
+   "text": "60 right I'm working on it",
+   "words": [
+    {
+     "w": "60",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.536
+    },
+    {
+     "w": "right",
+     "start": 0.44,
+     "end": 0.94,
+     "p": 0.502
+    },
+    {
+     "w": "I'm",
+     "start": 0.94,
+     "end": 1.46,
+     "p": 0.743
+    },
+    {
+     "w": "working",
+     "start": 1.46,
+     "end": 1.66,
+     "p": 0.998
+    },
+    {
+     "w": "on",
+     "start": 1.66,
+     "end": 1.88,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 1.88,
+     "end": 2.02,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/cuts/D1.03.wav"
+  },
+  "d6798c24c22832cd23c56dc733e2bfdb9cebbba3227deb19a501808da0740036:small.en": {
+   "text": "I know. I'm watching you lose it.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.925
+    },
+    {
+     "w": "know.",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.987
+    },
+    {
+     "w": "I'm",
+     "start": 1.02,
+     "end": 1.26,
+     "p": 0.98
+    },
+    {
+     "w": "watching",
+     "start": 1.26,
+     "end": 1.5,
+     "p": 0.91
+    },
+    {
+     "w": "you",
+     "start": 1.5,
+     "end": 1.82,
+     "p": 0.94
+    },
+    {
+     "w": "lose",
+     "start": 1.82,
+     "end": 2.04,
+     "p": 0.975
+    },
+    {
+     "w": "it.",
+     "start": 2.04,
+     "end": 2.3,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/cuts/D1.04.wav"
+  },
+  "d9b4c9aad350b2ac2e6d01ef0d69d6d63743bb21a9e32faf9f5d19ab4aae298a:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.76,
+     "p": 0.498
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/cuts/D1.r01.wav"
+  },
+  "87e900616618661145a7c14348a4fbff615fe042b81ba9c40f723465ef11a025:small.en": {
+   "text": "I ever tell you about my horse, Sal's pride. I owned a quarter of him. You named him after yourself? Fastest horse you ever saw, in the morning, in practice. And in the race? First race, he's out in front, ten lengths. Then he sees a lady in the stands, big hat, flowers on it. No. He stops, walks over, eats the hat. The whole hat? The whole hat. I had to buy her a new one. Cost more than that horse made in his life. I had fifty on that horse. You never told me that. I was being polite. Did he finish the race? Eventually. Everybody had gone home.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.896
+    },
+    {
+     "w": "ever",
+     "start": 0.2,
+     "end": 0.42,
+     "p": 0.962
+    },
+    {
+     "w": "tell",
+     "start": 0.42,
+     "end": 0.62,
+     "p": 0.997
+    },
+    {
+     "w": "you",
+     "start": 0.62,
+     "end": 0.76,
+     "p": 0.956
+    },
+    {
+     "w": "about",
+     "start": 0.76,
+     "end": 1,
+     "p": 0.989
+    },
+    {
+     "w": "my",
+     "start": 1,
+     "end": 1.24,
+     "p": 0.997
+    },
+    {
+     "w": "horse,",
+     "start": 1.24,
+     "end": 1.68,
+     "p": 0.996
+    },
+    {
+     "w": "Sal's",
+     "start": 2.36,
+     "end": 2.72,
+     "p": 0.978
+    },
+    {
+     "w": "pride.",
+     "start": 2.72,
+     "end": 3.08,
+     "p": 0.626
+    },
+    {
+     "w": "I",
+     "start": 3.56,
+     "end": 3.78,
+     "p": 0.995
+    },
+    {
+     "w": "owned",
+     "start": 3.78,
+     "end": 3.94,
+     "p": 0.826
+    },
+    {
+     "w": "a",
+     "start": 3.94,
+     "end": 4.12,
+     "p": 0.993
+    },
+    {
+     "w": "quarter",
+     "start": 4.12,
+     "end": 4.38,
+     "p": 0.997
+    },
+    {
+     "w": "of",
+     "start": 4.38,
+     "end": 4.68,
+     "p": 0.997
+    },
+    {
+     "w": "him.",
+     "start": 4.68,
+     "end": 4.96,
+     "p": 0.586
+    },
+    {
+     "w": "You",
+     "start": 5.42,
+     "end": 5.9,
+     "p": 0.733
+    },
+    {
+     "w": "named",
+     "start": 5.9,
+     "end": 6.2,
+     "p": 0.983
+    },
+    {
+     "w": "him",
+     "start": 6.2,
+     "end": 6.42,
+     "p": 0.986
+    },
+    {
+     "w": "after",
+     "start": 6.42,
+     "end": 6.68,
+     "p": 0.997
+    },
+    {
+     "w": "yourself?",
+     "start": 6.68,
+     "end": 7.2,
+     "p": 0.994
+    },
+    {
+     "w": "Fastest",
+     "start": 7.76,
+     "end": 8.16,
+     "p": 0.956
+    },
+    {
+     "w": "horse",
+     "start": 8.16,
+     "end": 8.38,
+     "p": 0.99
+    },
+    {
+     "w": "you",
+     "start": 8.38,
+     "end": 8.58,
+     "p": 0.985
+    },
+    {
+     "w": "ever",
+     "start": 8.58,
+     "end": 8.74,
+     "p": 0.99
+    },
+    {
+     "w": "saw,",
+     "start": 8.74,
+     "end": 9.12,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 9.48,
+     "end": 9.68,
+     "p": 0.977
+    },
+    {
+     "w": "the",
+     "start": 9.68,
+     "end": 9.8,
+     "p": 0.999
+    },
+    {
+     "w": "morning,",
+     "start": 9.8,
+     "end": 10.08,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 10.34,
+     "end": 10.54,
+     "p": 0.993
+    },
+    {
+     "w": "practice.",
+     "start": 10.54,
+     "end": 10.88,
+     "p": 0.99
+    },
+    {
+     "w": "And",
+     "start": 11.52,
+     "end": 11.92,
+     "p": 0.955
+    },
+    {
+     "w": "in",
+     "start": 11.92,
+     "end": 12.16,
+     "p": 0.925
+    },
+    {
+     "w": "the",
+     "start": 12.16,
+     "end": 12.32,
+     "p": 0.997
+    },
+    {
+     "w": "race?",
+     "start": 12.32,
+     "end": 12.58,
+     "p": 0.999
+    },
+    {
+     "w": "First",
+     "start": 13.04,
+     "end": 13.36,
+     "p": 0.986
+    },
+    {
+     "w": "race,",
+     "start": 13.36,
+     "end": 13.74,
+     "p": 0.998
+    },
+    {
+     "w": "he's",
+     "start": 13.98,
+     "end": 14.22,
+     "p": 0.991
+    },
+    {
+     "w": "out",
+     "start": 14.22,
+     "end": 14.38,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 14.38,
+     "end": 14.58,
+     "p": 0.98
+    },
+    {
+     "w": "front,",
+     "start": 14.58,
+     "end": 14.82,
+     "p": 0.996
+    },
+    {
+     "w": "ten",
+     "start": 15.12,
+     "end": 15.3,
+     "p": 0.618
+    },
+    {
+     "w": "lengths.",
+     "start": 15.3,
+     "end": 15.66,
+     "p": 0.998
+    },
+    {
+     "w": "Then",
+     "start": 16.26,
+     "end": 16.48,
+     "p": 0.993
+    },
+    {
+     "w": "he",
+     "start": 16.48,
+     "end": 16.62,
+     "p": 0.977
+    },
+    {
+     "w": "sees",
+     "start": 16.62,
+     "end": 16.84,
+     "p": 0.991
+    },
+    {
+     "w": "a",
+     "start": 16.84,
+     "end": 17.04,
+     "p": 0.995
+    },
+    {
+     "w": "lady",
+     "start": 17.04,
+     "end": 17.3,
+     "p": 0.997
+    },
+    {
+     "w": "in",
+     "start": 17.3,
+     "end": 17.56,
+     "p": 0.989
+    },
+    {
+     "w": "the",
+     "start": 17.56,
+     "end": 17.7,
+     "p": 0.983
+    },
+    {
+     "w": "stands,",
+     "start": 17.7,
+     "end": 18.16,
+     "p": 0.994
+    },
+    {
+     "w": "big",
+     "start": 18.68,
+     "end": 18.92,
+     "p": 0.947
+    },
+    {
+     "w": "hat,",
+     "start": 18.92,
+     "end": 19.3,
+     "p": 0.997
+    },
+    {
+     "w": "flowers",
+     "start": 19.74,
+     "end": 19.96,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 19.96,
+     "end": 20.36,
+     "p": 0.999
+    },
+    {
+     "w": "it.",
+     "start": 20.36,
+     "end": 20.58,
+     "p": 0.997
+    },
+    {
+     "w": "No.",
+     "start": 20.76,
+     "end": 21.28,
+     "p": 0.94
+    },
+    {
+     "w": "He",
+     "start": 21.7,
+     "end": 21.96,
+     "p": 0.995
+    },
+    {
+     "w": "stops,",
+     "start": 21.96,
+     "end": 22.34,
+     "p": 0.997
+    },
+    {
+     "w": "walks",
+     "start": 22.92,
+     "end": 23.3,
+     "p": 0.997
+    },
+    {
+     "w": "over,",
+     "start": 23.3,
+     "end": 23.76,
+     "p": 0.999
+    },
+    {
+     "w": "eats",
+     "start": 24.22,
+     "end": 24.54,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 24.54,
+     "end": 24.86,
+     "p": 0.986
+    },
+    {
+     "w": "hat.",
+     "start": 24.86,
+     "end": 25.08,
+     "p": 0.996
+    },
+    {
+     "w": "The",
+     "start": 25.84,
+     "end": 26.24,
+     "p": 0.795
+    },
+    {
+     "w": "whole",
+     "start": 26.24,
+     "end": 26.6,
+     "p": 0.968
+    },
+    {
+     "w": "hat?",
+     "start": 26.6,
+     "end": 26.98,
+     "p": 0.998
+    },
+    {
+     "w": "The",
+     "start": 28.12,
+     "end": 28.64,
+     "p": 0.33
+    },
+    {
+     "w": "whole",
+     "start": 28.64,
+     "end": 29.14,
+     "p": 0.947
+    },
+    {
+     "w": "hat.",
+     "start": 29.14,
+     "end": 29.68,
+     "p": 0.894
+    },
+    {
+     "w": "I",
+     "start": 30.32,
+     "end": 30.32,
+     "p": 0.988
+    },
+    {
+     "w": "had",
+     "start": 30.32,
+     "end": 30.44,
+     "p": 0.995
+    },
+    {
+     "w": "to",
+     "start": 30.44,
+     "end": 30.58,
+     "p": 0.997
+    },
+    {
+     "w": "buy",
+     "start": 30.58,
+     "end": 30.82,
+     "p": 0.988
+    },
+    {
+     "w": "her",
+     "start": 30.82,
+     "end": 30.96,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 30.96,
+     "end": 31.08,
+     "p": 0.992
+    },
+    {
+     "w": "new",
+     "start": 31.08,
+     "end": 31.28,
+     "p": 0.999
+    },
+    {
+     "w": "one.",
+     "start": 31.28,
+     "end": 31.54,
+     "p": 0.996
+    },
+    {
+     "w": "Cost",
+     "start": 32,
+     "end": 32.04,
+     "p": 0.607
+    },
+    {
+     "w": "more",
+     "start": 32.04,
+     "end": 32.34,
+     "p": 0.934
+    },
+    {
+     "w": "than",
+     "start": 32.34,
+     "end": 32.5,
+     "p": 0.968
+    },
+    {
+     "w": "that",
+     "start": 32.5,
+     "end": 32.66,
+     "p": 0.983
+    },
+    {
+     "w": "horse",
+     "start": 32.66,
+     "end": 32.86,
+     "p": 0.994
+    },
+    {
+     "w": "made",
+     "start": 32.86,
+     "end": 33.16,
+     "p": 0.958
+    },
+    {
+     "w": "in",
+     "start": 33.16,
+     "end": 33.32,
+     "p": 0.996
+    },
+    {
+     "w": "his",
+     "start": 33.32,
+     "end": 33.48,
+     "p": 0.987
+    },
+    {
+     "w": "life.",
+     "start": 33.48,
+     "end": 33.76,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 34.26,
+     "end": 34.42,
+     "p": 0.977
+    },
+    {
+     "w": "had",
+     "start": 34.42,
+     "end": 34.6,
+     "p": 0.997
+    },
+    {
+     "w": "fifty",
+     "start": 34.6,
+     "end": 34.94,
+     "p": 0.395
+    },
+    {
+     "w": "on",
+     "start": 34.94,
+     "end": 35.32,
+     "p": 0.995
+    },
+    {
+     "w": "that",
+     "start": 35.32,
+     "end": 35.52,
+     "p": 0.994
+    },
+    {
+     "w": "horse.",
+     "start": 35.52,
+     "end": 35.86,
+     "p": 0.999
+    },
+    {
+     "w": "You",
+     "start": 36.38,
+     "end": 36.54,
+     "p": 0.991
+    },
+    {
+     "w": "never",
+     "start": 36.54,
+     "end": 36.72,
+     "p": 0.994
+    },
+    {
+     "w": "told",
+     "start": 36.72,
+     "end": 36.98,
+     "p": 0.996
+    },
+    {
+     "w": "me",
+     "start": 36.98,
+     "end": 37.18,
+     "p": 0.998
+    },
+    {
+     "w": "that.",
+     "start": 37.18,
+     "end": 37.42,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 37.78,
+     "end": 37.94,
+     "p": 0.994
+    },
+    {
+     "w": "was",
+     "start": 37.94,
+     "end": 38.12,
+     "p": 0.999
+    },
+    {
+     "w": "being",
+     "start": 38.12,
+     "end": 38.42,
+     "p": 0.998
+    },
+    {
+     "w": "polite.",
+     "start": 38.42,
+     "end": 38.96,
+     "p": 0.998
+    },
+    {
+     "w": "Did",
+     "start": 40.04,
+     "end": 40.56,
+     "p": 0.835
+    },
+    {
+     "w": "he",
+     "start": 40.56,
+     "end": 41.08,
+     "p": 0.995
+    },
+    {
+     "w": "finish",
+     "start": 41.08,
+     "end": 41.34,
+     "p": 0.975
+    },
+    {
+     "w": "the",
+     "start": 41.34,
+     "end": 41.56,
+     "p": 0.997
+    },
+    {
+     "w": "race?",
+     "start": 41.56,
+     "end": 41.8,
+     "p": 1
+    },
+    {
+     "w": "Eventually.",
+     "start": 42.38,
+     "end": 42.68,
+     "p": 0.997
+    },
+    {
+     "w": "Everybody",
+     "start": 43.38,
+     "end": 43.58,
+     "p": 0.959
+    },
+    {
+     "w": "had",
+     "start": 43.58,
+     "end": 43.9,
+     "p": 0.991
+    },
+    {
+     "w": "gone",
+     "start": 43.9,
+     "end": 44.1,
+     "p": 0.999
+    },
+    {
+     "w": "home.",
+     "start": 44.1,
+     "end": 44.42,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:55 AM MT",
+   "file": "audio/voice/source/pride.take1.wav"
+  },
+  "ef309f7c51679601e13b8dced06a7e1327e69e635bdb7fe705f828d397362bfb:small.en": {
+   "text": "You named him after yourself?",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.512
+    },
+    {
+     "w": "named",
+     "start": 0.86,
+     "end": 1.18,
+     "p": 0.923
+    },
+    {
+     "w": "him",
+     "start": 1.18,
+     "end": 1.4,
+     "p": 0.794
+    },
+    {
+     "w": "after",
+     "start": 1.4,
+     "end": 1.66,
+     "p": 0.998
+    },
+    {
+     "w": "yourself?",
+     "start": 1.66,
+     "end": 2.1,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.71.wav"
+  },
+  "55f05b6662f959ca34c3a35c35950b4d583f1b620ca7d862b05361aadecbebbe:small.en": {
+   "text": "Fastest horse you ever saw in the morning in practice.",
+   "words": [
+    {
+     "w": "Fastest",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.741
+    },
+    {
+     "w": "horse",
+     "start": 0.6,
+     "end": 0.84,
+     "p": 0.923
+    },
+    {
+     "w": "you",
+     "start": 0.84,
+     "end": 1.04,
+     "p": 0.901
+    },
+    {
+     "w": "ever",
+     "start": 1.04,
+     "end": 1.18,
+     "p": 0.995
+    },
+    {
+     "w": "saw",
+     "start": 1.18,
+     "end": 1.58,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 1.58,
+     "end": 2.12,
+     "p": 0.705
+    },
+    {
+     "w": "the",
+     "start": 2.12,
+     "end": 2.24,
+     "p": 0.999
+    },
+    {
+     "w": "morning",
+     "start": 2.24,
+     "end": 2.58,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 2.58,
+     "end": 2.96,
+     "p": 0.868
+    },
+    {
+     "w": "practice.",
+     "start": 2.96,
+     "end": 3.36,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.72.wav"
+  },
+  "70499f502898df6e0fbe3cd12af0798cc398ddcc77bf026254e644d3eef59483:small.en": {
+   "text": "And in the race?",
+   "words": [
+    {
+     "w": "And",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.555
+    },
+    {
+     "w": "in",
+     "start": 0.56,
+     "end": 0.74,
+     "p": 0.858
+    },
+    {
+     "w": "the",
+     "start": 0.74,
+     "end": 0.88,
+     "p": 0.984
+    },
+    {
+     "w": "race?",
+     "start": 0.88,
+     "end": 1.14,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.73.wav"
+  },
+  "a5abda5196e5fddf74e90c9f7bdf9e45862089e786c333c2e2707eb548bc3721:small.en": {
+   "text": "First race, he's out in front. Ten lengths!",
+   "words": [
+    {
+     "w": "First",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.878
+    },
+    {
+     "w": "race,",
+     "start": 0.34,
+     "end": 0.7,
+     "p": 0.981
+    },
+    {
+     "w": "he's",
+     "start": 1.08,
+     "end": 1.2,
+     "p": 0.989
+    },
+    {
+     "w": "out",
+     "start": 1.2,
+     "end": 1.36,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 1.36,
+     "end": 1.52,
+     "p": 0.976
+    },
+    {
+     "w": "front.",
+     "start": 1.52,
+     "end": 1.78,
+     "p": 0.998
+    },
+    {
+     "w": "Ten",
+     "start": 2.22,
+     "end": 2.26,
+     "p": 0.706
+    },
+    {
+     "w": "lengths!",
+     "start": 2.26,
+     "end": 2.58,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.74.wav"
+  },
+  "428a77547e96860864eaf8743e9d65b33864be7627ef3b0570199a1666f9dc19:small.en": {
+   "text": "Then he sees a lady in the stands, big hat, flowers on it.",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.845
+    },
+    {
+     "w": "he",
+     "start": 0.14,
+     "end": 0.28,
+     "p": 0.972
+    },
+    {
+     "w": "sees",
+     "start": 0.28,
+     "end": 0.48,
+     "p": 0.98
+    },
+    {
+     "w": "a",
+     "start": 0.48,
+     "end": 0.7,
+     "p": 0.989
+    },
+    {
+     "w": "lady",
+     "start": 0.7,
+     "end": 0.98,
+     "p": 0.984
+    },
+    {
+     "w": "in",
+     "start": 0.98,
+     "end": 1.22,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 1.22,
+     "end": 1.32,
+     "p": 0.976
+    },
+    {
+     "w": "stands,",
+     "start": 1.32,
+     "end": 1.88,
+     "p": 0.988
+    },
+    {
+     "w": "big",
+     "start": 2.48,
+     "end": 2.58,
+     "p": 0.884
+    },
+    {
+     "w": "hat,",
+     "start": 2.58,
+     "end": 2.96,
+     "p": 0.985
+    },
+    {
+     "w": "flowers",
+     "start": 3.3,
+     "end": 3.66,
+     "p": 0.994
+    },
+    {
+     "w": "on",
+     "start": 3.66,
+     "end": 4.02,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 4.02,
+     "end": 4.16,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.75.wav"
+  },
+  "90b74520cb4219680728b5fdb765100218b620cee1f8c1a3e84f4568b514aa47:small.en": {
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.774
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.76.wav"
+  },
+  "c20e2c70a520d17b75e6c977ae5c44a8ffedaf2f2982700c8966cb4bd4913a94:small.en": {
+   "text": "He stops, walks over, eats the hat.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.903
+    },
+    {
+     "w": "stops,",
+     "start": 0.16,
+     "end": 0.56,
+     "p": 0.99
+    },
+    {
+     "w": "walks",
+     "start": 1.2,
+     "end": 1.48,
+     "p": 0.994
+    },
+    {
+     "w": "over,",
+     "start": 1.48,
+     "end": 1.96,
+     "p": 0.996
+    },
+    {
+     "w": "eats",
+     "start": 2.44,
+     "end": 2.76,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 2.76,
+     "end": 3.06,
+     "p": 0.959
+    },
+    {
+     "w": "hat.",
+     "start": 3.06,
+     "end": 3.24,
+     "p": 0.954
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.77.wav"
+  },
+  "a6fbcbe3bce0a0f04d822d8e4f8d94e78679a2f5f7a61fc01e36c5a1757439e8:small.en": {
+   "text": "The whole hat?",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.453
+    },
+    {
+     "w": "whole",
+     "start": 0.86,
+     "end": 1.22,
+     "p": 0.95
+    },
+    {
+     "w": "hat?",
+     "start": 1.22,
+     "end": 1.64,
+     "p": 0.933
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.78.wav"
+  },
+  "73d3860ecabb17f9fa38db6dccdc53a5f24937d908384b81b95777f2c265d6a0:small.en": {
+   "text": "The whole hat. I had to buy her a new one. Cost more than that horse made in his life.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.784
+    },
+    {
+     "w": "whole",
+     "start": 0.28,
+     "end": 0.72,
+     "p": 0.956
+    },
+    {
+     "w": "hat.",
+     "start": 0.72,
+     "end": 1.22,
+     "p": 0.961
+    },
+    {
+     "w": "I",
+     "start": 1.82,
+     "end": 1.84,
+     "p": 0.993
+    },
+    {
+     "w": "had",
+     "start": 1.84,
+     "end": 1.96,
+     "p": 0.995
+    },
+    {
+     "w": "to",
+     "start": 1.96,
+     "end": 2.1,
+     "p": 0.997
+    },
+    {
+     "w": "buy",
+     "start": 2.1,
+     "end": 2.34,
+     "p": 0.958
+    },
+    {
+     "w": "her",
+     "start": 2.34,
+     "end": 2.48,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 2.48,
+     "end": 2.6,
+     "p": 0.996
+    },
+    {
+     "w": "new",
+     "start": 2.6,
+     "end": 2.8,
+     "p": 0.999
+    },
+    {
+     "w": "one.",
+     "start": 2.8,
+     "end": 3.1,
+     "p": 0.998
+    },
+    {
+     "w": "Cost",
+     "start": 3.52,
+     "end": 3.56,
+     "p": 0.647
+    },
+    {
+     "w": "more",
+     "start": 3.56,
+     "end": 3.86,
+     "p": 0.967
+    },
+    {
+     "w": "than",
+     "start": 3.86,
+     "end": 4.02,
+     "p": 0.979
+    },
+    {
+     "w": "that",
+     "start": 4.02,
+     "end": 4.16,
+     "p": 0.992
+    },
+    {
+     "w": "horse",
+     "start": 4.16,
+     "end": 4.38,
+     "p": 0.994
+    },
+    {
+     "w": "made",
+     "start": 4.38,
+     "end": 4.68,
+     "p": 0.92
+    },
+    {
+     "w": "in",
+     "start": 4.68,
+     "end": 4.82,
+     "p": 0.997
+    },
+    {
+     "w": "his",
+     "start": 4.82,
+     "end": 4.96,
+     "p": 0.991
+    },
+    {
+     "w": "life.",
+     "start": 4.96,
+     "end": 5.28,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.79.wav"
+  },
+  "ba0a657ce970d5858030aaf92b4f1a896a1e9d2e471e382e23b376770169e4db:small.en": {
+   "text": "I had 50 on that horse.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.942
+    },
+    {
+     "w": "had",
+     "start": 0.2,
+     "end": 0.38,
+     "p": 0.989
+    },
+    {
+     "w": "50",
+     "start": 0.38,
+     "end": 0.7,
+     "p": 0.58
+    },
+    {
+     "w": "on",
+     "start": 0.7,
+     "end": 1.1,
+     "p": 0.987
+    },
+    {
+     "w": "that",
+     "start": 1.1,
+     "end": 1.3,
+     "p": 0.991
+    },
+    {
+     "w": "horse.",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.80.wav"
+  },
+  "b259dfe1d3961213fb00f2b9dd2d28cef4e137a9427cbd9f783b31f9e915937f:small.en": {
+   "text": "You never told me that.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.832
+    },
+    {
+     "w": "never",
+     "start": 0.14,
+     "end": 0.32,
+     "p": 0.986
+    },
+    {
+     "w": "told",
+     "start": 0.32,
+     "end": 0.58,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 0.58,
+     "end": 0.76,
+     "p": 0.999
+    },
+    {
+     "w": "that.",
+     "start": 0.76,
+     "end": 1,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.81.wav"
+  },
+  "bf77b7eb6461519d65ea615ab4240b98ebbc30f6f1876aae6d0940d0a1941991:small.en": {
+   "text": "I was being polite.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.938
+    },
+    {
+     "w": "was",
+     "start": 0.18,
+     "end": 0.36,
+     "p": 0.995
+    },
+    {
+     "w": "being",
+     "start": 0.36,
+     "end": 0.66,
+     "p": 0.995
+    },
+    {
+     "w": "polite.",
+     "start": 0.66,
+     "end": 1.14,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.82.wav"
+  },
+  "236bd16adaef4101c3daf8a5f4bf8495c28def06cbe8290c40decd192733d2f7:small.en": {
+   "text": "Did he finish the race?",
+   "words": [
+    {
+     "w": "Did",
+     "start": 1.08,
+     "end": 1.56,
+     "p": 0.458
+    },
+    {
+     "w": "he",
+     "start": 1.56,
+     "end": 1.7,
+     "p": 0.993
+    },
+    {
+     "w": "finish",
+     "start": 1.7,
+     "end": 1.94,
+     "p": 0.91
+    },
+    {
+     "w": "the",
+     "start": 1.94,
+     "end": 2.18,
+     "p": 0.998
+    },
+    {
+     "w": "race?",
+     "start": 2.18,
+     "end": 2.42,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.83.wav"
+  },
+  "8345df0b86d6b65a6cd1d06c0160dfb938630b49b3f148282435c7a308e42859:small.en": {
+   "text": "Eventually, everybody had gone home.",
+   "words": [
+    {
+     "w": "Eventually,",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.924
+    },
+    {
+     "w": "everybody",
+     "start": 1.18,
+     "end": 1.46,
+     "p": 0.972
+    },
+    {
+     "w": "had",
+     "start": 1.46,
+     "end": 1.72,
+     "p": 0.995
+    },
+    {
+     "w": "gone",
+     "start": 1.72,
+     "end": 1.92,
+     "p": 0.998
+    },
+    {
+     "w": "home.",
+     "start": 1.92,
+     "end": 2.24,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.84.wav"
+  },
+  "3f61af79382f5427e99485d7ca5eff0100b11582d6f28852da5f0975b70df6c7:small.en": {
+   "text": "Whew.",
+   "words": [
+    {
+     "w": "Whew.",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.511
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/cuts/D2.r04.wav"
+  },
+  "7622d60b463f0244ebeca1e1ce52745f432c0093edcbacfe7680567245ce8c48:small.en": {
+   "text": "Did I ever tell you guys I dated The Weather Girl? Channel 9! Ugh... Ugh, here we go. Sigh... True story, six weeks, and when she pointed at the map on TV, that was a signal. For me. A signal for what? Like if she pointed at the coast, that meant she was thinking about me. Kid, she pointed at the coast because that's where the rain was. That's what she wanted the public to think. Why'd it end? She got transferred. She cried on the air. They said it was allergies. Ow! Hah! Allergies! You're an idiot. I got it on tape! I'll bring the tape!",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.226
+    },
+    {
+     "w": "I",
+     "start": 0.14,
+     "end": 0.28,
+     "p": 0.959
+    },
+    {
+     "w": "ever",
+     "start": 0.28,
+     "end": 0.48,
+     "p": 0.977
+    },
+    {
+     "w": "tell",
+     "start": 0.48,
+     "end": 0.62,
+     "p": 0.993
+    },
+    {
+     "w": "you",
+     "start": 0.62,
+     "end": 0.8,
+     "p": 0.992
+    },
+    {
+     "w": "guys",
+     "start": 0.8,
+     "end": 0.98,
+     "p": 0.973
+    },
+    {
+     "w": "I",
+     "start": 0.98,
+     "end": 1.16,
+     "p": 0.949
+    },
+    {
+     "w": "dated",
+     "start": 1.16,
+     "end": 1.38,
+     "p": 0.994
+    },
+    {
+     "w": "The",
+     "start": 1.38,
+     "end": 1.6,
+     "p": 0.297
+    },
+    {
+     "w": "Weather",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.941
+    },
+    {
+     "w": "Girl?",
+     "start": 1.82,
+     "end": 2.08,
+     "p": 0.95
+    },
+    {
+     "w": "Channel",
+     "start": 2.62,
+     "end": 2.7,
+     "p": 0.933
+    },
+    {
+     "w": "9!",
+     "start": 2.7,
+     "end": 3.16,
+     "p": 0.864
+    },
+    {
+     "w": "Ugh...",
+     "start": 4.24,
+     "end": 4.72,
+     "p": 0.37
+    },
+    {
+     "w": "Ugh,",
+     "start": 4.72,
+     "end": 5.24,
+     "p": 0.479
+    },
+    {
+     "w": "here",
+     "start": 5.38,
+     "end": 5.66,
+     "p": 0.962
+    },
+    {
+     "w": "we",
+     "start": 5.66,
+     "end": 5.88,
+     "p": 0.999
+    },
+    {
+     "w": "go.",
+     "start": 5.88,
+     "end": 6.58,
+     "p": 0.999
+    },
+    {
+     "w": "Sigh...",
+     "start": 8.34,
+     "end": 8.82,
+     "p": 0.524
+    },
+    {
+     "w": "True",
+     "start": 8.82,
+     "end": 8.98,
+     "p": 0.859
+    },
+    {
+     "w": "story,",
+     "start": 8.98,
+     "end": 9.32,
+     "p": 0.894
+    },
+    {
+     "w": "six",
+     "start": 9.52,
+     "end": 9.8,
+     "p": 0.537
+    },
+    {
+     "w": "weeks,",
+     "start": 9.8,
+     "end": 10.18,
+     "p": 0.999
+    },
+    {
+     "w": "and",
+     "start": 10.54,
+     "end": 10.74,
+     "p": 0.95
+    },
+    {
+     "w": "when",
+     "start": 10.74,
+     "end": 10.86,
+     "p": 0.994
+    },
+    {
+     "w": "she",
+     "start": 10.86,
+     "end": 11,
+     "p": 0.997
+    },
+    {
+     "w": "pointed",
+     "start": 11,
+     "end": 11.22,
+     "p": 0.991
+    },
+    {
+     "w": "at",
+     "start": 11.22,
+     "end": 11.44,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 11.44,
+     "end": 11.54,
+     "p": 0.987
+    },
+    {
+     "w": "map",
+     "start": 11.54,
+     "end": 11.7,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 11.7,
+     "end": 11.92,
+     "p": 0.997
+    },
+    {
+     "w": "TV,",
+     "start": 11.92,
+     "end": 12.18,
+     "p": 0.914
+    },
+    {
+     "w": "that",
+     "start": 12.68,
+     "end": 12.82,
+     "p": 0.956
+    },
+    {
+     "w": "was",
+     "start": 12.82,
+     "end": 12.96,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 12.96,
+     "end": 13.2,
+     "p": 0.987
+    },
+    {
+     "w": "signal.",
+     "start": 13.2,
+     "end": 13.42,
+     "p": 0.997
+    },
+    {
+     "w": "For",
+     "start": 13.96,
+     "end": 13.98,
+     "p": 0.974
+    },
+    {
+     "w": "me.",
+     "start": 13.98,
+     "end": 14.28,
+     "p": 0.997
+    },
+    {
+     "w": "A",
+     "start": 14.68,
+     "end": 14.78,
+     "p": 0.951
+    },
+    {
+     "w": "signal",
+     "start": 14.78,
+     "end": 15.1,
+     "p": 0.993
+    },
+    {
+     "w": "for",
+     "start": 15.1,
+     "end": 15.4,
+     "p": 0.973
+    },
+    {
+     "w": "what?",
+     "start": 15.4,
+     "end": 15.7,
+     "p": 0.997
+    },
+    {
+     "w": "Like",
+     "start": 16.04,
+     "end": 16.22,
+     "p": 0.992
+    },
+    {
+     "w": "if",
+     "start": 16.22,
+     "end": 16.36,
+     "p": 0.857
+    },
+    {
+     "w": "she",
+     "start": 16.36,
+     "end": 16.52,
+     "p": 0.998
+    },
+    {
+     "w": "pointed",
+     "start": 16.52,
+     "end": 16.78,
+     "p": 0.993
+    },
+    {
+     "w": "at",
+     "start": 16.78,
+     "end": 16.98,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 16.98,
+     "end": 17.14,
+     "p": 0.991
+    },
+    {
+     "w": "coast,",
+     "start": 17.14,
+     "end": 17.46,
+     "p": 0.975
+    },
+    {
+     "w": "that",
+     "start": 17.8,
+     "end": 17.96,
+     "p": 0.993
+    },
+    {
+     "w": "meant",
+     "start": 17.96,
+     "end": 18.14,
+     "p": 0.983
+    },
+    {
+     "w": "she",
+     "start": 18.14,
+     "end": 18.34,
+     "p": 0.982
+    },
+    {
+     "w": "was",
+     "start": 18.34,
+     "end": 18.5,
+     "p": 0.997
+    },
+    {
+     "w": "thinking",
+     "start": 18.5,
+     "end": 18.72,
+     "p": 0.999
+    },
+    {
+     "w": "about",
+     "start": 18.72,
+     "end": 19.08,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 19.08,
+     "end": 19.32,
+     "p": 0.999
+    },
+    {
+     "w": "Kid,",
+     "start": 19.7,
+     "end": 19.88,
+     "p": 0.954
+    },
+    {
+     "w": "she",
+     "start": 20.38,
+     "end": 20.54,
+     "p": 0.991
+    },
+    {
+     "w": "pointed",
+     "start": 20.54,
+     "end": 20.9,
+     "p": 0.996
+    },
+    {
+     "w": "at",
+     "start": 20.9,
+     "end": 21.22,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 21.22,
+     "end": 21.48,
+     "p": 0.998
+    },
+    {
+     "w": "coast",
+     "start": 21.48,
+     "end": 21.88,
+     "p": 0.991
+    },
+    {
+     "w": "because",
+     "start": 21.88,
+     "end": 22.4,
+     "p": 0.851
+    },
+    {
+     "w": "that's",
+     "start": 22.4,
+     "end": 22.98,
+     "p": 0.963
+    },
+    {
+     "w": "where",
+     "start": 22.98,
+     "end": 23.16,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 23.16,
+     "end": 23.4,
+     "p": 0.998
+    },
+    {
+     "w": "rain",
+     "start": 23.4,
+     "end": 23.7,
+     "p": 0.996
+    },
+    {
+     "w": "was.",
+     "start": 23.7,
+     "end": 24.2,
+     "p": 0.999
+    },
+    {
+     "w": "That's",
+     "start": 24.58,
+     "end": 24.9,
+     "p": 0.992
+    },
+    {
+     "w": "what",
+     "start": 24.9,
+     "end": 25,
+     "p": 0.99
+    },
+    {
+     "w": "she",
+     "start": 25,
+     "end": 25.22,
+     "p": 0.998
+    },
+    {
+     "w": "wanted",
+     "start": 25.22,
+     "end": 25.46,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 25.46,
+     "end": 25.76,
+     "p": 0.995
+    },
+    {
+     "w": "public",
+     "start": 25.76,
+     "end": 26.02,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 26.02,
+     "end": 26.38,
+     "p": 0.999
+    },
+    {
+     "w": "think.",
+     "start": 26.38,
+     "end": 26.7,
+     "p": 1
+    },
+    {
+     "w": "Why'd",
+     "start": 27.12,
+     "end": 27.6,
+     "p": 0.924
+    },
+    {
+     "w": "it",
+     "start": 27.6,
+     "end": 27.66,
+     "p": 0.999
+    },
+    {
+     "w": "end?",
+     "start": 27.66,
+     "end": 27.92,
+     "p": 1
+    },
+    {
+     "w": "She",
+     "start": 28.24,
+     "end": 28.48,
+     "p": 0.995
+    },
+    {
+     "w": "got",
+     "start": 28.48,
+     "end": 28.66,
+     "p": 0.999
+    },
+    {
+     "w": "transferred.",
+     "start": 28.66,
+     "end": 29.18,
+     "p": 0.985
+    },
+    {
+     "w": "She",
+     "start": 29.18,
+     "end": 29.86,
+     "p": 0.547
+    },
+    {
+     "w": "cried",
+     "start": 29.86,
+     "end": 30.18,
+     "p": 0.988
+    },
+    {
+     "w": "on",
+     "start": 30.18,
+     "end": 30.4,
+     "p": 0.978
+    },
+    {
+     "w": "the",
+     "start": 30.4,
+     "end": 30.54,
+     "p": 0.992
+    },
+    {
+     "w": "air.",
+     "start": 30.54,
+     "end": 30.82,
+     "p": 0.998
+    },
+    {
+     "w": "They",
+     "start": 31.3,
+     "end": 31.4,
+     "p": 0.984
+    },
+    {
+     "w": "said",
+     "start": 31.4,
+     "end": 31.58,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 31.58,
+     "end": 31.66,
+     "p": 0.991
+    },
+    {
+     "w": "was",
+     "start": 31.66,
+     "end": 31.78,
+     "p": 0.998
+    },
+    {
+     "w": "allergies.",
+     "start": 31.78,
+     "end": 32.22,
+     "p": 0.981
+    },
+    {
+     "w": "Ow!",
+     "start": 32.72,
+     "end": 32.94,
+     "p": 0.186
+    },
+    {
+     "w": "Hah!",
+     "start": 34.3,
+     "end": 34.42,
+     "p": 0.494
+    },
+    {
+     "w": "Allergies!",
+     "start": 35.3,
+     "end": 35.86,
+     "p": 0.922
+    },
+    {
+     "w": "You're",
+     "start": 36.24,
+     "end": 36.52,
+     "p": 0.982
+    },
+    {
+     "w": "an",
+     "start": 36.52,
+     "end": 36.68,
+     "p": 0.995
+    },
+    {
+     "w": "idiot.",
+     "start": 36.68,
+     "end": 36.98,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 37.34,
+     "end": 37.52,
+     "p": 0.983
+    },
+    {
+     "w": "got",
+     "start": 37.52,
+     "end": 37.8,
+     "p": 0.974
+    },
+    {
+     "w": "it",
+     "start": 37.8,
+     "end": 37.92,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 37.92,
+     "end": 38.1,
+     "p": 0.997
+    },
+    {
+     "w": "tape!",
+     "start": 38.1,
+     "end": 38.46,
+     "p": 0.993
+    },
+    {
+     "w": "I'll",
+     "start": 38.76,
+     "end": 38.94,
+     "p": 0.995
+    },
+    {
+     "w": "bring",
+     "start": 38.94,
+     "end": 39.06,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 39.06,
+     "end": 39.24,
+     "p": 0.997
+    },
+    {
+     "w": "tape!",
+     "start": 39.24,
+     "end": 39.54,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/source/weather.take1.wav"
+  },
+  "7622d60b463f0244ebeca1e1ce52745f432c0093edcbacfe7680567245ce8c48:medium.en": {
+   "text": "Did I ever tell you guys I dated the weather girl? Channel 9. Oh, here we go. True story. Six weeks. And when she pointed at the map on TV, that was a signal. For me. A signal for what? Like if she pointed at the coast, that meant she was thinking about me. Kid, she pointed at the coast because that's where the rain was. That's what she wanted the public to think. Why'd it end? She got transferred. She cried on the air. They said it was allergies. Oooooooh, ha, ha, allergies! You're an idiot. I got it on tape! I'll bring the tape!",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.399
+    },
+    {
+     "w": "I",
+     "start": 0.16,
+     "end": 0.3,
+     "p": 0.967
+    },
+    {
+     "w": "ever",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.989
+    },
+    {
+     "w": "tell",
+     "start": 0.48,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "you",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.996
+    },
+    {
+     "w": "guys",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.991
+    },
+    {
+     "w": "I",
+     "start": 1.02,
+     "end": 1.2,
+     "p": 0.967
+    },
+    {
+     "w": "dated",
+     "start": 1.2,
+     "end": 1.42,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.93
+    },
+    {
+     "w": "weather",
+     "start": 1.66,
+     "end": 1.84,
+     "p": 0.782
+    },
+    {
+     "w": "girl?",
+     "start": 1.84,
+     "end": 2.14,
+     "p": 0.926
+    },
+    {
+     "w": "Channel",
+     "start": 2.56,
+     "end": 2.76,
+     "p": 0.964
+    },
+    {
+     "w": "9.",
+     "start": 2.76,
+     "end": 3.2,
+     "p": 0.738
+    },
+    {
+     "w": "Oh,",
+     "start": 3.64,
+     "end": 4.16,
+     "p": 0.251
+    },
+    {
+     "w": "here",
+     "start": 5.36,
+     "end": 5.64,
+     "p": 0.989
+    },
+    {
+     "w": "we",
+     "start": 5.64,
+     "end": 5.9,
+     "p": 0.999
+    },
+    {
+     "w": "go.",
+     "start": 5.9,
+     "end": 6.44,
+     "p": 0.999
+    },
+    {
+     "w": "True",
+     "start": 8.54,
+     "end": 8.98,
+     "p": 0.788
+    },
+    {
+     "w": "story.",
+     "start": 8.98,
+     "end": 9.38,
+     "p": 0.991
+    },
+    {
+     "w": "Six",
+     "start": 9.7,
+     "end": 9.88,
+     "p": 0.786
+    },
+    {
+     "w": "weeks.",
+     "start": 9.88,
+     "end": 10.2,
+     "p": 0.993
+    },
+    {
+     "w": "And",
+     "start": 10.68,
+     "end": 10.76,
+     "p": 0.97
+    },
+    {
+     "w": "when",
+     "start": 10.76,
+     "end": 10.88,
+     "p": 0.991
+    },
+    {
+     "w": "she",
+     "start": 10.88,
+     "end": 11.02,
+     "p": 0.998
+    },
+    {
+     "w": "pointed",
+     "start": 11.02,
+     "end": 11.28,
+     "p": 0.992
+    },
+    {
+     "w": "at",
+     "start": 11.28,
+     "end": 11.46,
+     "p": 0.985
+    },
+    {
+     "w": "the",
+     "start": 11.46,
+     "end": 11.58,
+     "p": 0.99
+    },
+    {
+     "w": "map",
+     "start": 11.58,
+     "end": 11.74,
+     "p": 0.998
+    },
+    {
+     "w": "on",
+     "start": 11.74,
+     "end": 11.96,
+     "p": 0.996
+    },
+    {
+     "w": "TV,",
+     "start": 11.96,
+     "end": 12.26,
+     "p": 0.968
+    },
+    {
+     "w": "that",
+     "start": 12.7,
+     "end": 12.84,
+     "p": 0.965
+    },
+    {
+     "w": "was",
+     "start": 12.84,
+     "end": 12.98,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 12.98,
+     "end": 13.22,
+     "p": 0.986
+    },
+    {
+     "w": "signal.",
+     "start": 13.22,
+     "end": 13.52,
+     "p": 0.997
+    },
+    {
+     "w": "For",
+     "start": 13.9,
+     "end": 14.04,
+     "p": 0.977
+    },
+    {
+     "w": "me.",
+     "start": 14.04,
+     "end": 14.26,
+     "p": 0.998
+    },
+    {
+     "w": "A",
+     "start": 14.68,
+     "end": 14.84,
+     "p": 0.917
+    },
+    {
+     "w": "signal",
+     "start": 14.84,
+     "end": 15.18,
+     "p": 0.997
+    },
+    {
+     "w": "for",
+     "start": 15.18,
+     "end": 15.42,
+     "p": 0.987
+    },
+    {
+     "w": "what?",
+     "start": 15.42,
+     "end": 15.72,
+     "p": 0.994
+    },
+    {
+     "w": "Like",
+     "start": 16.02,
+     "end": 16.24,
+     "p": 0.975
+    },
+    {
+     "w": "if",
+     "start": 16.24,
+     "end": 16.36,
+     "p": 0.875
+    },
+    {
+     "w": "she",
+     "start": 16.36,
+     "end": 16.54,
+     "p": 0.998
+    },
+    {
+     "w": "pointed",
+     "start": 16.54,
+     "end": 16.84,
+     "p": 0.992
+    },
+    {
+     "w": "at",
+     "start": 16.84,
+     "end": 17.02,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 17.02,
+     "end": 17.22,
+     "p": 0.998
+    },
+    {
+     "w": "coast,",
+     "start": 17.22,
+     "end": 17.54,
+     "p": 0.976
+    },
+    {
+     "w": "that",
+     "start": 17.84,
+     "end": 17.98,
+     "p": 0.99
+    },
+    {
+     "w": "meant",
+     "start": 17.98,
+     "end": 18.16,
+     "p": 0.979
+    },
+    {
+     "w": "she",
+     "start": 18.16,
+     "end": 18.36,
+     "p": 0.985
+    },
+    {
+     "w": "was",
+     "start": 18.36,
+     "end": 18.54,
+     "p": 0.999
+    },
+    {
+     "w": "thinking",
+     "start": 18.54,
+     "end": 18.78,
+     "p": 0.999
+    },
+    {
+     "w": "about",
+     "start": 18.78,
+     "end": 19.08,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 19.08,
+     "end": 19.36,
+     "p": 0.999
+    },
+    {
+     "w": "Kid,",
+     "start": 19.72,
+     "end": 19.98,
+     "p": 0.961
+    },
+    {
+     "w": "she",
+     "start": 20.3,
+     "end": 20.56,
+     "p": 0.993
+    },
+    {
+     "w": "pointed",
+     "start": 20.56,
+     "end": 21.02,
+     "p": 0.994
+    },
+    {
+     "w": "at",
+     "start": 21.02,
+     "end": 21.26,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 21.26,
+     "end": 21.58,
+     "p": 0.998
+    },
+    {
+     "w": "coast",
+     "start": 21.58,
+     "end": 21.96,
+     "p": 0.995
+    },
+    {
+     "w": "because",
+     "start": 21.96,
+     "end": 22.42,
+     "p": 0.912
+    },
+    {
+     "w": "that's",
+     "start": 22.42,
+     "end": 23.04,
+     "p": 0.985
+    },
+    {
+     "w": "where",
+     "start": 23.04,
+     "end": 23.22,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 23.22,
+     "end": 23.44,
+     "p": 0.999
+    },
+    {
+     "w": "rain",
+     "start": 23.44,
+     "end": 23.74,
+     "p": 0.998
+    },
+    {
+     "w": "was.",
+     "start": 23.74,
+     "end": 24.28,
+     "p": 0.999
+    },
+    {
+     "w": "That's",
+     "start": 24.54,
+     "end": 24.92,
+     "p": 0.991
+    },
+    {
+     "w": "what",
+     "start": 24.92,
+     "end": 25.04,
+     "p": 0.992
+    },
+    {
+     "w": "she",
+     "start": 25.04,
+     "end": 25.24,
+     "p": 0.999
+    },
+    {
+     "w": "wanted",
+     "start": 25.24,
+     "end": 25.52,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 25.52,
+     "end": 25.86,
+     "p": 0.993
+    },
+    {
+     "w": "public",
+     "start": 25.86,
+     "end": 26.12,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 26.12,
+     "end": 26.44,
+     "p": 0.999
+    },
+    {
+     "w": "think.",
+     "start": 26.44,
+     "end": 26.8,
+     "p": 0.999
+    },
+    {
+     "w": "Why'd",
+     "start": 27.1,
+     "end": 27.62,
+     "p": 0.888
+    },
+    {
+     "w": "it",
+     "start": 27.62,
+     "end": 27.72,
+     "p": 0.999
+    },
+    {
+     "w": "end?",
+     "start": 27.72,
+     "end": 27.96,
+     "p": 1
+    },
+    {
+     "w": "She",
+     "start": 27.96,
+     "end": 28.48,
+     "p": 0.894
+    },
+    {
+     "w": "got",
+     "start": 28.48,
+     "end": 28.66,
+     "p": 0.997
+    },
+    {
+     "w": "transferred.",
+     "start": 28.66,
+     "end": 29.22,
+     "p": 0.991
+    },
+    {
+     "w": "She",
+     "start": 29.78,
+     "end": 29.88,
+     "p": 0.994
+    },
+    {
+     "w": "cried",
+     "start": 29.88,
+     "end": 30.22,
+     "p": 0.999
+    },
+    {
+     "w": "on",
+     "start": 30.22,
+     "end": 30.44,
+     "p": 0.987
+    },
+    {
+     "w": "the",
+     "start": 30.44,
+     "end": 30.62,
+     "p": 0.998
+    },
+    {
+     "w": "air.",
+     "start": 30.62,
+     "end": 30.86,
+     "p": 0.999
+    },
+    {
+     "w": "They",
+     "start": 31.3,
+     "end": 31.42,
+     "p": 0.991
+    },
+    {
+     "w": "said",
+     "start": 31.42,
+     "end": 31.58,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 31.58,
+     "end": 31.68,
+     "p": 0.997
+    },
+    {
+     "w": "was",
+     "start": 31.68,
+     "end": 31.82,
+     "p": 0.999
+    },
+    {
+     "w": "allergies.",
+     "start": 31.82,
+     "end": 32.38,
+     "p": 0.985
+    },
+    {
+     "w": "Oooooooh,",
+     "start": 33.84,
+     "end": 34.28,
+     "p": 0.314
+    },
+    {
+     "w": "ha,",
+     "start": 34.3,
+     "end": 34.4,
+     "p": 0.438
+    },
+    {
+     "w": "ha,",
+     "start": 34.86,
+     "end": 35.04,
+     "p": 0.268
+    },
+    {
+     "w": "allergies!",
+     "start": 35.72,
+     "end": 35.72,
+     "p": 0.714
+    },
+    {
+     "w": "You're",
+     "start": 36.26,
+     "end": 36.54,
+     "p": 0.971
+    },
+    {
+     "w": "an",
+     "start": 36.54,
+     "end": 36.68,
+     "p": 0.996
+    },
+    {
+     "w": "idiot.",
+     "start": 36.68,
+     "end": 37,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 37.46,
+     "end": 37.58,
+     "p": 0.836
+    },
+    {
+     "w": "got",
+     "start": 37.58,
+     "end": 37.8,
+     "p": 0.956
+    },
+    {
+     "w": "it",
+     "start": 37.8,
+     "end": 37.96,
+     "p": 0.995
+    },
+    {
+     "w": "on",
+     "start": 37.96,
+     "end": 38.12,
+     "p": 0.994
+    },
+    {
+     "w": "tape!",
+     "start": 38.12,
+     "end": 38.52,
+     "p": 0.994
+    },
+    {
+     "w": "I'll",
+     "start": 38.8,
+     "end": 38.96,
+     "p": 0.992
+    },
+    {
+     "w": "bring",
+     "start": 38.96,
+     "end": 39.08,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 39.08,
+     "end": 39.26,
+     "p": 0.996
+    },
+    {
+     "w": "tape!",
+     "start": 39.26,
+     "end": 39.58,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:56 AM MT",
+   "file": "audio/voice/source/weather.take1.wav"
+  },
+  "c6efd28af53b0415a36fccd44479decef2ece7f2bb410e2cdbb457afed485562:small.en": {
+   "text": "Did I ever tell you guys I dated the Weather Girl? Channel 9!",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.12,
+     "p": 0.923
+    },
+    {
+     "w": "I",
+     "start": 0.12,
+     "end": 0.24,
+     "p": 0.985
+    },
+    {
+     "w": "ever",
+     "start": 0.24,
+     "end": 0.44,
+     "p": 0.965
+    },
+    {
+     "w": "tell",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.997
+    },
+    {
+     "w": "you",
+     "start": 0.58,
+     "end": 0.76,
+     "p": 0.997
+    },
+    {
+     "w": "guys",
+     "start": 0.76,
+     "end": 0.94,
+     "p": 0.974
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 1.12,
+     "p": 0.965
+    },
+    {
+     "w": "dated",
+     "start": 1.12,
+     "end": 1.34,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.34,
+     "end": 1.52,
+     "p": 0.721
+    },
+    {
+     "w": "Weather",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.436
+    },
+    {
+     "w": "Girl?",
+     "start": 1.76,
+     "end": 2.04,
+     "p": 0.783
+    },
+    {
+     "w": "Channel",
+     "start": 2.6,
+     "end": 2.64,
+     "p": 0.922
+    },
+    {
+     "w": "9!",
+     "start": 2.64,
+     "end": 3.04,
+     "p": 0.816
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.01.wav"
+  },
+  "f7301939b31aa58c01d6142074b547d1c5b849a59af458789ff832dcb41e06e5:small.en": {
+   "text": "Ah, here we go.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.238
+    },
+    {
+     "w": "here",
+     "start": 1.28,
+     "end": 2.24,
+     "p": 0.947
+    },
+    {
+     "w": "we",
+     "start": 2.24,
+     "end": 2.48,
+     "p": 0.999
+    },
+    {
+     "w": "go.",
+     "start": 2.48,
+     "end": 2.84,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.02.wav"
+  },
+  "a3f0b82c191d9a9604865e7ff81c0e7b3af98e48d94f523b67cdda3e22f54de7:small.en": {
+   "text": "True story six weeks and when she pointed at the map on TV, that was a signal for me",
+   "words": [
+    {
+     "w": "True",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.88
+    },
+    {
+     "w": "story",
+     "start": 0.22,
+     "end": 0.6,
+     "p": 0.733
+    },
+    {
+     "w": "six",
+     "start": 0.6,
+     "end": 1.04,
+     "p": 0.056
+    },
+    {
+     "w": "weeks",
+     "start": 1.04,
+     "end": 1.44,
+     "p": 0.998
+    },
+    {
+     "w": "and",
+     "start": 1.44,
+     "end": 1.98,
+     "p": 0.522
+    },
+    {
+     "w": "when",
+     "start": 1.98,
+     "end": 2.1,
+     "p": 0.978
+    },
+    {
+     "w": "she",
+     "start": 2.1,
+     "end": 2.22,
+     "p": 0.996
+    },
+    {
+     "w": "pointed",
+     "start": 2.22,
+     "end": 2.48,
+     "p": 0.995
+    },
+    {
+     "w": "at",
+     "start": 2.48,
+     "end": 2.68,
+     "p": 0.985
+    },
+    {
+     "w": "the",
+     "start": 2.68,
+     "end": 2.78,
+     "p": 0.994
+    },
+    {
+     "w": "map",
+     "start": 2.78,
+     "end": 2.96,
+     "p": 0.99
+    },
+    {
+     "w": "on",
+     "start": 2.96,
+     "end": 3.16,
+     "p": 0.998
+    },
+    {
+     "w": "TV,",
+     "start": 3.16,
+     "end": 3.46,
+     "p": 0.928
+    },
+    {
+     "w": "that",
+     "start": 3.58,
+     "end": 4.06,
+     "p": 0.985
+    },
+    {
+     "w": "was",
+     "start": 4.06,
+     "end": 4.2,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 4.2,
+     "end": 4.38,
+     "p": 0.994
+    },
+    {
+     "w": "signal",
+     "start": 4.38,
+     "end": 4.72,
+     "p": 0.996
+    },
+    {
+     "w": "for",
+     "start": 4.72,
+     "end": 5.24,
+     "p": 0.909
+    },
+    {
+     "w": "me",
+     "start": 5.24,
+     "end": 5.52,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.03.wav"
+  },
+  "896b7a71692d576638e1a34294af663c1b1a53d289ed289d4f34be7bcff30b65:small.en": {
+   "text": "The signal for what?",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.541
+    },
+    {
+     "w": "signal",
+     "start": 0.16,
+     "end": 0.46,
+     "p": 0.844
+    },
+    {
+     "w": "for",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.99
+    },
+    {
+     "w": "what?",
+     "start": 0.76,
+     "end": 1.06,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.04.wav"
+  },
+  "0ed153953b39e1d62eff2e52b1c1a03576cf981dffe1d05c179e18f554a09a77:small.en": {
+   "text": "Like if she pointed at the coast, that meant she was thinking about me.",
+   "words": [
+    {
+     "w": "Like",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.859
+    },
+    {
+     "w": "if",
+     "start": 0.2,
+     "end": 0.34,
+     "p": 0.915
+    },
+    {
+     "w": "she",
+     "start": 0.34,
+     "end": 0.5,
+     "p": 0.997
+    },
+    {
+     "w": "pointed",
+     "start": 0.5,
+     "end": 0.76,
+     "p": 0.984
+    },
+    {
+     "w": "at",
+     "start": 0.76,
+     "end": 0.98,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 0.98,
+     "end": 1.1,
+     "p": 0.996
+    },
+    {
+     "w": "coast,",
+     "start": 1.1,
+     "end": 1.46,
+     "p": 0.954
+    },
+    {
+     "w": "that",
+     "start": 1.76,
+     "end": 1.94,
+     "p": 0.99
+    },
+    {
+     "w": "meant",
+     "start": 1.94,
+     "end": 2.12,
+     "p": 0.984
+    },
+    {
+     "w": "she",
+     "start": 2.12,
+     "end": 2.32,
+     "p": 0.983
+    },
+    {
+     "w": "was",
+     "start": 2.32,
+     "end": 2.48,
+     "p": 0.995
+    },
+    {
+     "w": "thinking",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.998
+    },
+    {
+     "w": "about",
+     "start": 2.7,
+     "end": 3.04,
+     "p": 0.998
+    },
+    {
+     "w": "me.",
+     "start": 3.04,
+     "end": 3.28,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.05.wav"
+  },
+  "df92c90debe9ba9dd52dd1b3da40d6eb6c03e823a3ad97c94dacd88354be40e4:small.en": {
+   "text": "Kid, she pointed at the coast because that's where the rain was.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.517
+    },
+    {
+     "w": "she",
+     "start": 0.76,
+     "end": 1.04,
+     "p": 0.986
+    },
+    {
+     "w": "pointed",
+     "start": 1.04,
+     "end": 1.38,
+     "p": 0.991
+    },
+    {
+     "w": "at",
+     "start": 1.38,
+     "end": 1.7,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 1.7,
+     "end": 1.88,
+     "p": 0.997
+    },
+    {
+     "w": "coast",
+     "start": 1.88,
+     "end": 2.34,
+     "p": 0.98
+    },
+    {
+     "w": "because",
+     "start": 2.34,
+     "end": 2.9,
+     "p": 0.91
+    },
+    {
+     "w": "that's",
+     "start": 2.9,
+     "end": 3.44,
+     "p": 0.976
+    },
+    {
+     "w": "where",
+     "start": 3.44,
+     "end": 3.62,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 3.62,
+     "end": 3.8,
+     "p": 0.998
+    },
+    {
+     "w": "rain",
+     "start": 3.8,
+     "end": 4.16,
+     "p": 0.999
+    },
+    {
+     "w": "was.",
+     "start": 4.16,
+     "end": 4.66,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.06.wav"
+  },
+  "58dea124ac5ff03a8ede6d4729edc64d65fc2dd57fd88b476ba61241ebabe819:small.en": {
+   "text": "That's what she wanted the public to think.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.913
+    },
+    {
+     "w": "what",
+     "start": 0.34,
+     "end": 0.44,
+     "p": 0.996
+    },
+    {
+     "w": "she",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "wanted",
+     "start": 0.64,
+     "end": 0.9,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 0.9,
+     "end": 1.16,
+     "p": 0.991
+    },
+    {
+     "w": "public",
+     "start": 1.16,
+     "end": 1.46,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 1.46,
+     "end": 1.8,
+     "p": 0.998
+    },
+    {
+     "w": "think.",
+     "start": 1.8,
+     "end": 2.14,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.07.wav"
+  },
+  "0a4eaacd1f6d86d0f1a0790f063836d70427382f7b7578221fa6f3bc9abd8d85:small.en": {
+   "text": "Why did it end?",
+   "words": [
+    {
+     "w": "Why",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.904
+    },
+    {
+     "w": "did",
+     "start": 0.4,
+     "end": 0.54,
+     "p": 0.727
+    },
+    {
+     "w": "it",
+     "start": 0.54,
+     "end": 0.66,
+     "p": 0.965
+    },
+    {
+     "w": "end?",
+     "start": 0.66,
+     "end": 0.86,
+     "p": 0.956
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.08.wav"
+  },
+  "e7ad00162e865a608ebc23fa69fa24ba89cb47bfd15f728a686d2091002fdda7:small.en": {
+   "text": "She got transferred. She cried on the air. They said it was allergies.",
+   "words": [
+    {
+     "w": "She",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.91
+    },
+    {
+     "w": "got",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.998
+    },
+    {
+     "w": "transferred.",
+     "start": 0.4,
+     "end": 0.94,
+     "p": 0.988
+    },
+    {
+     "w": "She",
+     "start": 1.52,
+     "end": 1.62,
+     "p": 0.995
+    },
+    {
+     "w": "cried",
+     "start": 1.62,
+     "end": 1.94,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 1.94,
+     "end": 2.14,
+     "p": 0.99
+    },
+    {
+     "w": "the",
+     "start": 2.14,
+     "end": 2.28,
+     "p": 0.995
+    },
+    {
+     "w": "air.",
+     "start": 2.28,
+     "end": 2.56,
+     "p": 0.998
+    },
+    {
+     "w": "They",
+     "start": 3.04,
+     "end": 3.12,
+     "p": 0.994
+    },
+    {
+     "w": "said",
+     "start": 3.12,
+     "end": 3.3,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 3.3,
+     "end": 3.4,
+     "p": 0.995
+    },
+    {
+     "w": "was",
+     "start": 3.4,
+     "end": 3.52,
+     "p": 0.999
+    },
+    {
+     "w": "allergies.",
+     "start": 3.52,
+     "end": 3.9,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.09.wav"
+  },
+  "102e7d2063498ecf4684ee48d69d0199ff796c85b26b838d2b3243aa6a4ed677:small.en": {
+   "text": "Oooooooh, heh, allergies!",
+   "words": [
+    {
+     "w": "Oooooooh,",
+     "start": 0,
+     "end": 1.64,
+     "p": 0.413
+    },
+    {
+     "w": "heh,",
+     "start": 1.7,
+     "end": 2.02,
+     "p": 0.407
+    },
+    {
+     "w": "allergies!",
+     "start": 2.74,
+     "end": 2.9,
+     "p": 0.534
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.10.wav"
+  },
+  "bc92307f0e6b8e83bb1f01fa92bc94a3c35bc66c8e864b8913cf73e10238c4a2:small.en": {
+   "text": "You're an idiot.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.915
+    },
+    {
+     "w": "an",
+     "start": 0.32,
+     "end": 0.46,
+     "p": 0.992
+    },
+    {
+     "w": "idiot.",
+     "start": 0.46,
+     "end": 0.7,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.11.wav"
+  },
+  "e076e3fc7556f012f397a89c8f77dcfab8aa4b02159cc9ca79dc673f0522a116:small.en": {
+   "text": "I got it on tape! I'll bring the tape!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.67
+    },
+    {
+     "w": "got",
+     "start": 0.3,
+     "end": 0.52,
+     "p": 0.955
+    },
+    {
+     "w": "it",
+     "start": 0.52,
+     "end": 0.66,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 0.66,
+     "end": 0.84,
+     "p": 0.995
+    },
+    {
+     "w": "tape!",
+     "start": 0.84,
+     "end": 1.2,
+     "p": 0.989
+    },
+    {
+     "w": "I'll",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.992
+    },
+    {
+     "w": "bring",
+     "start": 1.68,
+     "end": 1.8,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 1.8,
+     "end": 1.96,
+     "p": 0.998
+    },
+    {
+     "w": "tape!",
+     "start": 1.96,
+     "end": 2.3,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.12.wav"
+  },
+  "f7301939b31aa58c01d6142074b547d1c5b849a59af458789ff832dcb41e06e5:medium.en": {
+   "text": "Ah, here we go.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.223
+    },
+    {
+     "w": "here",
+     "start": 2.02,
+     "end": 2.26,
+     "p": 0.959
+    },
+    {
+     "w": "we",
+     "start": 2.26,
+     "end": 2.5,
+     "p": 0.999
+    },
+    {
+     "w": "go.",
+     "start": 2.5,
+     "end": 2.84,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.02.wav"
+  },
+  "896b7a71692d576638e1a34294af663c1b1a53d289ed289d4f34be7bcff30b65:medium.en": {
+   "text": "The signal for what?",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.517
+    },
+    {
+     "w": "signal",
+     "start": 0.18,
+     "end": 0.54,
+     "p": 0.989
+    },
+    {
+     "w": "for",
+     "start": 0.54,
+     "end": 0.8,
+     "p": 0.996
+    },
+    {
+     "w": "what?",
+     "start": 0.8,
+     "end": 1.06,
+     "p": 0.996
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.04.wav"
+  },
+  "0a4eaacd1f6d86d0f1a0790f063836d70427382f7b7578221fa6f3bc9abd8d85:medium.en": {
+   "text": "Why'd it end?",
+   "words": [
+    {
+     "w": "Why'd",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.819
+    },
+    {
+     "w": "it",
+     "start": 0.56,
+     "end": 0.62,
+     "p": 0.998
+    },
+    {
+     "w": "end?",
+     "start": 0.62,
+     "end": 0.86,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.08.wav"
+  },
+  "102e7d2063498ecf4684ee48d69d0199ff796c85b26b838d2b3243aa6a4ed677:medium.en": {
+   "text": "Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "words": [
+    {
+     "w": "Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "start": 2.12,
+     "end": 3.52,
+     "p": 0.685
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/D2.10.wav"
+  },
+  "8d30b242763bcd437c6bd167391285b36a74b9a56c06f8f0567e3e39ebc3de52:small.en": {
+   "text": "In the glass! He got it in the glass! That is now a three dollar whiskey with a free peanut. Heh, heh, heh, heh. Did Vince just laugh? Vince laughed! Somebody write it down! No, I didn't.",
+   "words": [
+    {
+     "w": "In",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.749
+    },
+    {
+     "w": "the",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.984
+    },
+    {
+     "w": "glass!",
+     "start": 0.4,
+     "end": 0.76,
+     "p": 0.993
+    },
+    {
+     "w": "He",
+     "start": 1.18,
+     "end": 1.3,
+     "p": 0.927
+    },
+    {
+     "w": "got",
+     "start": 1.3,
+     "end": 1.54,
+     "p": 0.993
+    },
+    {
+     "w": "it",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.994
+    },
+    {
+     "w": "in",
+     "start": 1.68,
+     "end": 1.8,
+     "p": 0.939
+    },
+    {
+     "w": "the",
+     "start": 1.8,
+     "end": 1.94,
+     "p": 0.996
+    },
+    {
+     "w": "glass!",
+     "start": 1.94,
+     "end": 2.38,
+     "p": 0.994
+    },
+    {
+     "w": "That",
+     "start": 3,
+     "end": 3.3,
+     "p": 0.959
+    },
+    {
+     "w": "is",
+     "start": 3.3,
+     "end": 3.6,
+     "p": 0.982
+    },
+    {
+     "w": "now",
+     "start": 3.6,
+     "end": 3.96,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 3.96,
+     "end": 4.16,
+     "p": 0.992
+    },
+    {
+     "w": "three",
+     "start": 4.16,
+     "end": 4.54,
+     "p": 0.529
+    },
+    {
+     "w": "dollar",
+     "start": 4.54,
+     "end": 4.86,
+     "p": 0.808
+    },
+    {
+     "w": "whiskey",
+     "start": 4.86,
+     "end": 5.42,
+     "p": 0.884
+    },
+    {
+     "w": "with",
+     "start": 5.42,
+     "end": 5.94,
+     "p": 0.788
+    },
+    {
+     "w": "a",
+     "start": 5.94,
+     "end": 6.12,
+     "p": 0.998
+    },
+    {
+     "w": "free",
+     "start": 6.12,
+     "end": 6.46,
+     "p": 0.99
+    },
+    {
+     "w": "peanut.",
+     "start": 6.46,
+     "end": 6.98,
+     "p": 0.902
+    },
+    {
+     "w": "Heh,",
+     "start": 7.64,
+     "end": 7.9,
+     "p": 0.423
+    },
+    {
+     "w": "heh,",
+     "start": 8.08,
+     "end": 8.54,
+     "p": 0.978
+    },
+    {
+     "w": "heh,",
+     "start": 8.66,
+     "end": 9.4,
+     "p": 0.988
+    },
+    {
+     "w": "heh.",
+     "start": 9.4,
+     "end": 9.84,
+     "p": 0.981
+    },
+    {
+     "w": "Did",
+     "start": 10.16,
+     "end": 10.32,
+     "p": 0.984
+    },
+    {
+     "w": "Vince",
+     "start": 10.32,
+     "end": 10.58,
+     "p": 0.992
+    },
+    {
+     "w": "just",
+     "start": 10.58,
+     "end": 10.94,
+     "p": 0.995
+    },
+    {
+     "w": "laugh?",
+     "start": 10.94,
+     "end": 11.42,
+     "p": 0.996
+    },
+    {
+     "w": "Vince",
+     "start": 11.94,
+     "end": 12.16,
+     "p": 0.992
+    },
+    {
+     "w": "laughed!",
+     "start": 12.16,
+     "end": 12.68,
+     "p": 0.981
+    },
+    {
+     "w": "Somebody",
+     "start": 13.14,
+     "end": 13.38,
+     "p": 0.984
+    },
+    {
+     "w": "write",
+     "start": 13.38,
+     "end": 13.68,
+     "p": 0.995
+    },
+    {
+     "w": "it",
+     "start": 13.68,
+     "end": 13.84,
+     "p": 0.997
+    },
+    {
+     "w": "down!",
+     "start": 13.84,
+     "end": 14.18,
+     "p": 1
+    },
+    {
+     "w": "No,",
+     "start": 14.5,
+     "end": 14.74,
+     "p": 0.986
+    },
+    {
+     "w": "I",
+     "start": 14.86,
+     "end": 14.9,
+     "p": 0.994
+    },
+    {
+     "w": "didn't.",
+     "start": 14.9,
+     "end": 15.28,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/source/peanut.take1.wav"
+  },
+  "753d259a2d5008c2b982b066b2597bba2d24e8e40ef284fd42535f6961b7afe2:small.en": {
+   "text": "In the glass! He got it in the glass!",
+   "words": [
+    {
+     "w": "In",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.594
+    },
+    {
+     "w": "the",
+     "start": 0.2,
+     "end": 0.38,
+     "p": 0.984
+    },
+    {
+     "w": "glass!",
+     "start": 0.38,
+     "end": 0.76,
+     "p": 0.985
+    },
+    {
+     "w": "He",
+     "start": 1.2,
+     "end": 1.3,
+     "p": 0.924
+    },
+    {
+     "w": "got",
+     "start": 1.3,
+     "end": 1.54,
+     "p": 0.995
+    },
+    {
+     "w": "it",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.995
+    },
+    {
+     "w": "in",
+     "start": 1.68,
+     "end": 1.8,
+     "p": 0.909
+    },
+    {
+     "w": "the",
+     "start": 1.8,
+     "end": 1.94,
+     "p": 0.998
+    },
+    {
+     "w": "glass!",
+     "start": 1.94,
+     "end": 2.36,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.19.wav"
+  },
+  "41f9694397cc80156870bc91c87fc4fa0082d3cb9de2e38804c2efa21e3d34e8:small.en": {
+   "text": "That is now a $3 whiskey with a free peanut.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.873
+    },
+    {
+     "w": "is",
+     "start": 0.36,
+     "end": 0.66,
+     "p": 0.981
+    },
+    {
+     "w": "now",
+     "start": 0.66,
+     "end": 1.02,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 1.02,
+     "end": 1.22,
+     "p": 0.98
+    },
+    {
+     "w": "$3",
+     "start": 1.22,
+     "end": 1.82,
+     "p": 0.874
+    },
+    {
+     "w": "whiskey",
+     "start": 1.82,
+     "end": 2.46,
+     "p": 0.428
+    },
+    {
+     "w": "with",
+     "start": 2.46,
+     "end": 3,
+     "p": 0.944
+    },
+    {
+     "w": "a",
+     "start": 3,
+     "end": 3.14,
+     "p": 0.998
+    },
+    {
+     "w": "free",
+     "start": 3.14,
+     "end": 3.5,
+     "p": 0.965
+    },
+    {
+     "w": "peanut.",
+     "start": 3.5,
+     "end": 3.9,
+     "p": 0.881
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.20.wav"
+  },
+  "6de8c71f5ba6007c9dc444f6ed04c673e49be1760604f475da8519afcde198b7:small.en": {
+   "text": "Heh, heh, heh, heh.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.472
+    },
+    {
+     "w": "heh,",
+     "start": 0.72,
+     "end": 1.3,
+     "p": 0.964
+    },
+    {
+     "w": "heh,",
+     "start": 1.3,
+     "end": 1.98,
+     "p": 0.984
+    },
+    {
+     "w": "heh.",
+     "start": 1.98,
+     "end": 2.38,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.21.wav"
+  },
+  "af9f584bec1bc894b8fe0f1fe5420ab6894c987403128effe913386e757d4fc2:small.en": {
+   "text": "Did Vince just laugh?",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.892
+    },
+    {
+     "w": "Vince",
+     "start": 0.2,
+     "end": 0.5,
+     "p": 0.989
+    },
+    {
+     "w": "just",
+     "start": 0.5,
+     "end": 0.82,
+     "p": 0.983
+    },
+    {
+     "w": "laugh?",
+     "start": 0.82,
+     "end": 1.3,
+     "p": 0.98
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.22.wav"
+  },
+  "6fc1dced3865774ae56ee3c7a8e90c81b4192753d0f51bd8515dda286fa14f5e:small.en": {
+   "text": "Vince laughed! Somebody write it down!",
+   "words": [
+    {
+     "w": "Vince",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.818
+    },
+    {
+     "w": "laughed!",
+     "start": 0.32,
+     "end": 0.88,
+     "p": 0.838
+    },
+    {
+     "w": "Somebody",
+     "start": 1.34,
+     "end": 1.58,
+     "p": 0.95
+    },
+    {
+     "w": "write",
+     "start": 1.58,
+     "end": 1.86,
+     "p": 0.992
+    },
+    {
+     "w": "it",
+     "start": 1.86,
+     "end": 2.02,
+     "p": 0.997
+    },
+    {
+     "w": "down!",
+     "start": 2.02,
+     "end": 2.34,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.23.wav"
+  },
+  "fe55031571dae0591ea29ad8e4c601281dc3b7c526a57383f0c8a8774ae987c3:small.en": {
+   "text": "No, I didn't.",
+   "words": [
+    {
+     "w": "No,",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.855
+    },
+    {
+     "w": "I",
+     "start": 0.36,
+     "end": 0.4,
+     "p": 0.979
+    },
+    {
+     "w": "didn't.",
+     "start": 0.4,
+     "end": 0.82,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.24.wav"
+  },
+  "41f9694397cc80156870bc91c87fc4fa0082d3cb9de2e38804c2efa21e3d34e8:medium.en": {
+   "text": "That is now a $3 whiskey with a free peanut.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.924
+    },
+    {
+     "w": "is",
+     "start": 0.4,
+     "end": 0.7,
+     "p": 0.991
+    },
+    {
+     "w": "now",
+     "start": 0.7,
+     "end": 1.04,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 1.04,
+     "end": 1.38,
+     "p": 0.988
+    },
+    {
+     "w": "$3",
+     "start": 1.38,
+     "end": 1.88,
+     "p": 0.821
+    },
+    {
+     "w": "whiskey",
+     "start": 1.88,
+     "end": 2.48,
+     "p": 0.784
+    },
+    {
+     "w": "with",
+     "start": 2.48,
+     "end": 3.02,
+     "p": 0.938
+    },
+    {
+     "w": "a",
+     "start": 3.02,
+     "end": 3.28,
+     "p": 0.997
+    },
+    {
+     "w": "free",
+     "start": 3.28,
+     "end": 3.52,
+     "p": 0.989
+    },
+    {
+     "w": "peanut.",
+     "start": 3.52,
+     "end": 3.98,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.20.wav"
+  },
+  "6de8c71f5ba6007c9dc444f6ed04c673e49be1760604f475da8519afcde198b7:medium.en": {
+   "text": "Heh, heh, heh, heh.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.516
+    },
+    {
+     "w": "heh,",
+     "start": 0.92,
+     "end": 1.5,
+     "p": 0.955
+    },
+    {
+     "w": "heh,",
+     "start": 1.52,
+     "end": 2.1,
+     "p": 0.991
+    },
+    {
+     "w": "heh.",
+     "start": 2.1,
+     "end": 2.52,
+     "p": 0.981
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/cuts/C6.21.wav"
+  },
+  "148b5d2c40aa7c3d985a302ddd943a13dbd425e16c0f829e24deb799a3e225e3:small.en": {
+   "text": "Kid, your friend touched the head. Nobody touches the head, pal! Lou touched the head. Florida.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.73
+    },
+    {
+     "w": "your",
+     "start": 1.22,
+     "end": 1.46,
+     "p": 0.973
+    },
+    {
+     "w": "friend",
+     "start": 1.46,
+     "end": 1.86,
+     "p": 0.993
+    },
+    {
+     "w": "touched",
+     "start": 1.86,
+     "end": 2.26,
+     "p": 0.96
+    },
+    {
+     "w": "the",
+     "start": 2.26,
+     "end": 2.6,
+     "p": 0.995
+    },
+    {
+     "w": "head.",
+     "start": 2.6,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "Nobody",
+     "start": 4.16,
+     "end": 4.94,
+     "p": 0.813
+    },
+    {
+     "w": "touches",
+     "start": 4.94,
+     "end": 5.48,
+     "p": 0.933
+    },
+    {
+     "w": "the",
+     "start": 5.48,
+     "end": 5.78,
+     "p": 0.998
+    },
+    {
+     "w": "head,",
+     "start": 5.78,
+     "end": 6.04,
+     "p": 0.998
+    },
+    {
+     "w": "pal!",
+     "start": 6.42,
+     "end": 6.44,
+     "p": 0.91
+    },
+    {
+     "w": "Lou",
+     "start": 7.2,
+     "end": 7.28,
+     "p": 0.691
+    },
+    {
+     "w": "touched",
+     "start": 7.28,
+     "end": 7.64,
+     "p": 0.982
+    },
+    {
+     "w": "the",
+     "start": 7.64,
+     "end": 7.96,
+     "p": 0.996
+    },
+    {
+     "w": "head.",
+     "start": 7.96,
+     "end": 8.26,
+     "p": 0.998
+    },
+    {
+     "w": "Florida.",
+     "start": 8.9,
+     "end": 9.38,
+     "p": 0.954
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:57 AM MT",
+   "file": "audio/voice/source/head.take1.wav"
+  },
+  "022fb671243bcbc3b5710f95a67f0483f133b9bdb181f5f6c0515b90f1ff931b:small.en": {
+   "text": "Kid, your friend touched the head.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.713
+    },
+    {
+     "w": "your",
+     "start": 1.06,
+     "end": 1.32,
+     "p": 0.951
+    },
+    {
+     "w": "friend",
+     "start": 1.32,
+     "end": 1.7,
+     "p": 0.991
+    },
+    {
+     "w": "touched",
+     "start": 1.7,
+     "end": 2.1,
+     "p": 0.961
+    },
+    {
+     "w": "the",
+     "start": 2.1,
+     "end": 2.44,
+     "p": 0.997
+    },
+    {
+     "w": "head.",
+     "start": 2.44,
+     "end": 2.72,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:58 AM MT",
+   "file": "audio/voice/cuts/C14.01.wav"
+  },
+  "1243a3adf48e10e32d3b02cff364ef003589b2cd4b0ceef58f0efb4b7cc49065:small.en": {
+   "text": "Nobody touches the head, pal!",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0.98,
+     "end": 1.66,
+     "p": 0.443
+    },
+    {
+     "w": "touches",
+     "start": 1.66,
+     "end": 2.22,
+     "p": 0.943
+    },
+    {
+     "w": "the",
+     "start": 2.22,
+     "end": 2.52,
+     "p": 0.989
+    },
+    {
+     "w": "head,",
+     "start": 2.52,
+     "end": 2.76,
+     "p": 0.988
+    },
+    {
+     "w": "pal!",
+     "start": 3.1,
+     "end": 3.1,
+     "p": 0.775
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:58 AM MT",
+   "file": "audio/voice/cuts/C14.02.wav"
+  },
+  "1c02a9113f98ae99c50ac6e9dff94d821c66eab987ba65967975358cc1bc2646:small.en": {
+   "text": "Lou touched the head.",
+   "words": [
+    {
+     "w": "Lou",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.462
+    },
+    {
+     "w": "touched",
+     "start": 0.36,
+     "end": 0.74,
+     "p": 0.981
+    },
+    {
+     "w": "the",
+     "start": 0.74,
+     "end": 1,
+     "p": 0.964
+    },
+    {
+     "w": "head.",
+     "start": 1,
+     "end": 1.24,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:58 AM MT",
+   "file": "audio/voice/cuts/C14.03.wav"
+  },
+  "79d41989e351c2cfc382289675dc6ce3fe1f8e85666660e30b41833f8d174fbc:small.en": {
+   "text": "Florida.",
+   "words": [
+    {
+     "w": "Florida.",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.918
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 3:58 AM MT",
+   "file": "audio/voice/cuts/C14.04.wav"
   }
  },
  "rows": {
@@ -4598,11 +9236,10 @@
      "are"
     ],
     "twice": [],
-    "neighbour": [
-     "a"
-    ],
+    "neighbour": [],
     "other": [
-     "thats"
+     "thats",
+     "a"
     ],
     "syllablesLeftOut": []
    },
@@ -4627,21 +9264,20 @@
      "are"
     ],
     "twice": [],
-    "neighbour": [
-     "a"
-    ],
+    "neighbour": [],
     "other": [
-     "thats"
+     "thats",
+     "a"
     ],
     "syllablesLeftOut": []
    },
-   "verdict": "a fault of the take: both hearings hear words of the direction or of another row",
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
    "pass": false,
-   "fault": true,
+   "fault": false,
    "remake": true,
-   "listenFirst": false,
+   "listenFirst": true,
    "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:59 AM MT"
   },
   "A6.11": {
    "id": "A6.11",
@@ -5027,23 +9663,22 @@
    "first": {
     "model": "small.en",
     "heard": "Ah, damn, fold.",
-    "pass": false,
+    "pass": true,
     "want": [
      "damn",
      "fold"
     ],
     "got": [
-     "ah",
      "damn",
      "fold"
     ],
     "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
+    "other": [],
+    "syllablesLeftOut": [
      "ah"
-    ],
-    "syllablesLeftOut": []
+    ]
    },
    "second": {
     "model": "medium.en",
@@ -5063,13 +9698,14 @@
     "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "passed",
+   "verdict": "passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
    "pass": true,
    "fault": false,
    "remake": false,
-   "listenFirst": false,
-   "by": "the second hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "listenFirst": true,
+   "by": "the first hearing",
+   "tail": true,
+   "when": "Dec 2, 2026, 3:59 AM MT"
   },
   "A6.79": {
    "id": "A6.79",
@@ -5196,52 +9832,51 @@
    "first": {
     "model": "small.en",
     "heard": "Ah, Vince, again.",
-    "pass": false,
+    "pass": true,
     "want": [
      "vince",
      "again"
     ],
     "got": [
-     "ah",
      "vince",
      "again"
     ],
     "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
+    "other": [],
+    "syllablesLeftOut": [
      "ah"
-    ],
-    "syllablesLeftOut": []
+    ]
    },
    "second": {
     "model": "medium.en",
     "heard": "Ah, Vince again.",
-    "pass": false,
+    "pass": true,
     "want": [
      "vince",
      "again"
     ],
     "got": [
-     "ah",
      "vince",
      "again"
     ],
     "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
+    "other": [],
+    "syllablesLeftOut": [
      "ah"
-    ],
-    "syllablesLeftOut": []
+    ]
    },
-   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-   "pass": false,
+   "verdict": "passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+   "pass": true,
    "fault": false,
-   "remake": true,
+   "remake": false,
    "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "tail": true,
+   "when": "Dec 2, 2026, 3:59 AM MT"
   },
   "A9.16": {
    "id": "A9.16",
@@ -5299,9 +9934,9 @@
    "cut": {
     "file": "audio/voice/source/head.take1.wav",
     "start": 0.15,
-    "end": 3.865
+    "end": 3.175
    },
-   "sha256": "8081c208d8c2ce35",
+   "sha256": "022fb671243bcbc3",
    "first": {
     "model": "small.en",
     "heard": "Kid, your friend touched the head.",
@@ -5335,7 +9970,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:58 AM MT"
   },
   "C14.02": {
    "id": "C14.02",
@@ -5346,10 +9981,10 @@
    "spoken": "Nobody touches the head, pal!",
    "cut": {
     "file": "audio/voice/source/head.take1.wav",
-    "start": 3.89,
-    "end": 6.97
+    "start": 3.26,
+    "end": 6.73
    },
-   "sha256": "9d00fd1896ce9ae2",
+   "sha256": "1243a3adf48e10e3",
    "first": {
     "model": "small.en",
     "heard": "Nobody touches the head, pal!",
@@ -5381,7 +10016,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:58 AM MT"
   },
   "C14.03": {
    "id": "C14.03",
@@ -5392,10 +10027,10 @@
    "spoken": "Lou touched the head.",
    "cut": {
     "file": "audio/voice/source/head.take1.wav",
-    "start": 6.97,
-    "end": 8.615
+    "start": 6.95,
+    "end": 8.51
    },
-   "sha256": "58156eb030b0443a",
+   "sha256": "1c02a9113f98ae99",
    "first": {
     "model": "small.en",
     "heard": "Lou touched the head.",
@@ -5425,7 +10060,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:58 AM MT"
   },
   "C14.04": {
    "id": "C14.04",
@@ -5437,9 +10072,9 @@
    "cut": {
     "file": "audio/voice/source/head.take1.wav",
     "start": 8.81,
-    "end": 10
+    "end": 9.92
    },
-   "sha256": "6efe1c89629b230a",
+   "sha256": "79d41989e351c2cf",
    "first": {
     "model": "small.en",
     "heard": "Florida.",
@@ -5463,7 +10098,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:58 AM MT"
   },
   "C6.19": {
    "id": "C6.19",
@@ -5475,9 +10110,9 @@
    "cut": {
     "file": "audio/voice/source/peanut.take1.wav",
     "start": 0,
-    "end": 2.969
+    "end": 2.82
    },
-   "sha256": "9df506f75e774fb3",
+   "sha256": "753d259a2d5008c2",
    "first": {
     "model": "small.en",
     "heard": "In the glass! He got it in the glass!",
@@ -5517,7 +10152,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "C6.20": {
    "id": "C6.20",
@@ -5528,50 +10163,13 @@
    "spoken": "That is now a three-dollar whiskey with a free peanut.",
    "cut": {
     "file": "audio/voice/source/peanut.take1.wav",
-    "start": 2.97,
-    "end": 9.1
+    "start": 2.95,
+    "end": 7.2
    },
-   "sha256": "8314fbee260bec01",
+   "sha256": "41f9694397cc8015",
    "first": {
     "model": "small.en",
     "heard": "That is now a $3 whiskey with a free peanut.",
-    "pass": false,
-    "want": [
-     "that",
-     "is",
-     "now",
-     "a",
-     "three",
-     "dollar",
-     "whiskey",
-     "with",
-     "a",
-     "free",
-     "peanut"
-    ],
-    "got": [
-     "that",
-     "is",
-     "now",
-     "a",
-     "three",
-     "whiskey",
-     "with",
-     "a",
-     "free",
-     "peanut"
-    ],
-    "missing": [
-     "dollar"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "That is now a three dollar whiskey with a free peanut.",
     "pass": true,
     "want": [
      "that",
@@ -5598,43 +10196,6 @@
      "a",
      "free",
      "peanut"
-    ],
-    "missing": [],
-    "twice": [],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "verdict": "passed",
-   "pass": true,
-   "fault": false,
-   "remake": false,
-   "listenFirst": false,
-   "by": "the second hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
-  },
-  "C6.21": {
-   "id": "C6.21",
-   "piece": "peanut",
-   "take": "peanut.take1",
-   "kind": "line",
-   "alone": false,
-   "spoken": "Heh.",
-   "cut": {
-    "file": "audio/voice/source/peanut.take1.wav",
-    "start": 9.41,
-    "end": 10.088
-   },
-   "sha256": "4960224751a43ccf",
-   "first": {
-    "model": "small.en",
-    "heard": "Heh.",
-    "pass": true,
-    "want": [
-     "heh"
-    ],
-    "got": [
-     "heh"
     ],
     "missing": [],
     "twice": [],
@@ -5649,7 +10210,49 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:59 AM MT"
+  },
+  "C6.21": {
+   "id": "C6.21",
+   "piece": "peanut",
+   "take": "peanut.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Heh.",
+   "cut": {
+    "file": "audio/voice/source/peanut.take1.wav",
+    "start": 7.35,
+    "end": 9.89
+   },
+   "sha256": "6de8c71f5ba6007c",
+   "first": {
+    "model": "small.en",
+    "heard": "Heh, heh, heh, heh.",
+    "pass": true,
+    "want": [
+     "heh"
+    ],
+    "got": [
+     "heh",
+     "heh",
+     "heh",
+     "heh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [],
+    "laugh": 4
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:59 AM MT"
   },
   "C6.22": {
    "id": "C6.22",
@@ -5661,9 +10264,9 @@
    "cut": {
     "file": "audio/voice/source/peanut.take1.wav",
     "start": 10.12,
-    "end": 11.845
+    "end": 11.76
    },
-   "sha256": "4077641941a6b62e",
+   "sha256": "af9f584bec1bc894",
    "first": {
     "model": "small.en",
     "heard": "Did Vince just laugh?",
@@ -5693,7 +10296,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "C6.23": {
    "id": "C6.23",
@@ -5704,10 +10307,10 @@
    "spoken": "Vince laughed! Somebody write it down!",
    "cut": {
     "file": "audio/voice/source/peanut.take1.wav",
-    "start": 11.845,
-    "end": 14.565
+    "start": 11.82,
+    "end": 14.465
    },
-   "sha256": "fccb57797ccc49b9",
+   "sha256": "6fc1dced3865774a",
    "first": {
     "model": "small.en",
     "heard": "Vince laughed! Somebody write it down!",
@@ -5741,7 +10344,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "C6.24": {
    "id": "C6.24",
@@ -5752,10 +10355,10 @@
    "spoken": "No I didn't.",
    "cut": {
     "file": "audio/voice/source/peanut.take1.wav",
-    "start": 14.565,
+    "start": 14.5,
     "end": 15.44
    },
-   "sha256": "f69ba5abb2f95afa",
+   "sha256": "fe55031571dae059",
    "first": {
     "model": "small.en",
     "heard": "No, I didn't.",
@@ -5783,7 +10386,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D1.01": {
    "id": "D1.01",
@@ -5795,13 +10398,13 @@
    "cut": {
     "file": "audio/voice/source/debt.take1.wav",
     "start": 0.03,
-    "end": 3.505
+    "end": 3.075
    },
-   "sha256": "6e07c79e695a901c",
+   "sha256": "dbaf02e40f0b7659",
    "first": {
     "model": "small.en",
-    "heard": "Vince, about that 40 I owe you. Sick.",
-    "pass": false,
+    "heard": "Vince, about that 40 I owe you.",
+    "pass": true,
     "want": [
      "vince",
      "about",
@@ -5818,55 +10421,22 @@
      "forty",
      "i",
      "owe",
-     "you",
-     "sick"
-    ],
-    "missing": [],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "sick"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "Vince, about that 40 I owe you. Sick.",
-    "pass": false,
-    "want": [
-     "vince",
-     "about",
-     "that",
-     "forty",
-     "i",
-     "owe",
      "you"
     ],
-    "got": [
-     "vince",
-     "about",
-     "that",
-     "forty",
-     "i",
-     "owe",
-     "you",
-     "sick"
-    ],
     "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "sick"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
-   "pass": null,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
    "remake": false,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:55 AM MT"
   },
   "D1.02": {
    "id": "D1.02",
@@ -5877,63 +10447,34 @@
    "spoken": "Sixty.",
    "cut": {
     "file": "audio/voice/source/debt.take1.wav",
-    "start": 3.505,
-    "end": 4.315
+    "start": 3.16,
+    "end": 4
    },
-   "sha256": "1f8fb7232de2dc37",
+   "sha256": "0469680df120a24d",
    "first": {
     "model": "small.en",
-    "heard": "6",
-    "pass": false,
+    "heard": "60.",
+    "pass": true,
     "want": [
      "sixty"
     ],
     "got": [
-     "six"
-    ],
-    "missing": [
      "sixty"
     ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "six"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "See ya next time.",
-    "pass": false,
-    "want": [
-     "sixty"
-    ],
-    "got": [
-     "see",
-     "ya",
-     "next",
-     "time"
-    ],
-    "missing": [
-     "sixty"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "see",
-     "ya",
-     "next",
-     "time"
-    ],
-    "syllablesLeftOut": []
-   },
-   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
-   "pass": null,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
    "remake": false,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:55 AM MT"
   },
   "D1.03": {
    "id": "D1.03",
@@ -5944,14 +10485,14 @@
    "spoken": "Sixty, right, I'm working on it.",
    "cut": {
     "file": "audio/voice/source/debt.take1.wav",
-    "start": 4.315,
-    "end": 6.27
+    "start": 4.05,
+    "end": 6.225
    },
-   "sha256": "95ce08e088129941",
+   "sha256": "848dc576b8b9519f",
    "first": {
     "model": "small.en",
-    "heard": "Right, I'm working on it.",
-    "pass": false,
+    "heard": "60 right I'm working on it",
+    "pass": true,
     "want": [
      "sixty",
      "right",
@@ -5961,25 +10502,6 @@
      "it"
     ],
     "got": [
-     "right",
-     "im",
-     "working",
-     "on",
-     "it"
-    ],
-    "missing": [
-     "sixty"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "Right, I'm working on it.",
-    "pass": false,
-    "want": [
      "sixty",
      "right",
      "im",
@@ -5987,28 +10509,20 @@
      "on",
      "it"
     ],
-    "got": [
-     "right",
-     "im",
-     "working",
-     "on",
-     "it"
-    ],
-    "missing": [
-     "sixty"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "a fault of the take: both hearings hear a word missing",
-   "pass": false,
-   "fault": true,
-   "remake": true,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
    "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:55 AM MT"
   },
   "D1.04": {
    "id": "D1.04",
@@ -6020,9 +10534,9 @@
    "cut": {
     "file": "audio/voice/source/debt.take1.wav",
     "start": 6.27,
-    "end": 8.82
+    "end": 8.74
    },
-   "sha256": "747d1c3a272f2b13",
+   "sha256": "d6798c24c22832cd",
    "first": {
     "model": "small.en",
     "heard": "I know. I'm watching you lose it.",
@@ -6058,7 +10572,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:55 AM MT"
   },
   "D1.11": {
    "id": "D1.11",
@@ -6523,13 +11037,13 @@
    "spoken": "(no words: a cue or a wordless sound)",
    "cut": {
     "file": "audio/voice/source/debt.take1.wav",
-    "start": 8.82,
+    "start": 8.81,
     "end": 10.07
    },
-   "sha256": "7f35a4e7d9f5b5fe",
+   "sha256": "d9b4c9aad350b2ac",
    "first": {
     "model": "small.en",
-    "heard": "Hahaha.",
+    "heard": "Hahaha",
     "pass": true,
     "want": [],
     "got": [],
@@ -6548,7 +11062,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:55 AM MT"
   },
   "D1.r03": {
    "id": "D1.r03",
@@ -6596,12 +11110,12 @@
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
     "start": 0.04,
-    "end": 4.49
+    "end": 3.34
    },
-   "sha256": "972af966b8d29d1a",
+   "sha256": "c6efd28af53b0415",
    "first": {
     "model": "small.en",
-    "heard": "Did I ever tell you guys I dated the Weather Girl? Channel 9.",
+    "heard": "Did I ever tell you guys I dated the Weather Girl? Channel 9!",
     "pass": true,
     "want": [
      "did",
@@ -6646,7 +11160,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.02": {
    "id": "D2.02",
@@ -6657,10 +11171,10 @@
    "spoken": "Oh, here we go.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 4.64,
+    "start": 3.39,
     "end": 6.48
    },
-   "sha256": "057d67892835669c",
+   "sha256": "f7301939b31aa58c",
    "first": {
     "model": "small.en",
     "heard": "Ah, here we go.",
@@ -6719,7 +11233,7 @@
    "remake": false,
    "listenFirst": true,
    "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 4:00 AM MT"
   },
   "D2.03": {
    "id": "D2.03",
@@ -6730,13 +11244,13 @@
    "spoken": "True story, six weeks. And when she pointed at the map on TV? That was a signal — for me.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 8.71,
-    "end": 14.445
+    "start": 8.76,
+    "end": 14.48
    },
-   "sha256": "27c1943353346698",
+   "sha256": "a3f0b82c191d9a96",
    "first": {
     "model": "small.en",
-    "heard": "True story, six weeks, and when she pointed at the map on TV, that was a signal for me.",
+    "heard": "True story six weeks and when she pointed at the map on TV, that was a signal for me",
     "pass": true,
     "want": [
      "true",
@@ -6793,7 +11307,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.04": {
    "id": "D2.04",
@@ -6804,10 +11318,10 @@
    "spoken": "A signal for what?",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 14.48,
-    "end": 15.92
+    "start": 14.64,
+    "end": 15.935
    },
-   "sha256": "7b9762a7f6cccbb7",
+   "sha256": "896b7a71692d5766",
    "first": {
     "model": "small.en",
     "heard": "The signal for what?",
@@ -6828,10 +11342,10 @@
      "a"
     ],
     "twice": [],
-    "neighbour": [
+    "neighbour": [],
+    "other": [
      "the"
     ],
-    "other": [],
     "syllablesLeftOut": []
    },
    "second": {
@@ -6854,19 +11368,19 @@
      "a"
     ],
     "twice": [],
-    "neighbour": [
+    "neighbour": [],
+    "other": [
      "the"
     ],
-    "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "a fault of the take: both hearings hear words of the direction or of another row",
-   "pass": false,
-   "fault": true,
-   "remake": true,
-   "listenFirst": false,
+   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
    "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:59 AM MT"
   },
   "D2.05": {
    "id": "D2.05",
@@ -6877,10 +11391,10 @@
    "spoken": "Like if she pointed at the coast, that meant she was thinking about me.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 15.99,
-    "end": 19.405
+    "start": 16.02,
+    "end": 19.455
    },
-   "sha256": "95030f2b19420896",
+   "sha256": "0ed153953b39e1d6",
    "first": {
     "model": "small.en",
     "heard": "Like if she pointed at the coast, that meant she was thinking about me.",
@@ -6930,7 +11444,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.06": {
    "id": "D2.06",
@@ -6941,10 +11455,10 @@
    "spoken": "Kid, she pointed at the coast because that's where the rain was.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 19.441,
-    "end": 24.395
+    "start": 19.53,
+    "end": 24.52
    },
-   "sha256": "eb210abb67d24fe8",
+   "sha256": "df92c90debe9ba9d",
    "first": {
     "model": "small.en",
     "heard": "Kid, she pointed at the coast because that's where the rain was.",
@@ -6990,7 +11504,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.07": {
    "id": "D2.07",
@@ -7001,10 +11515,10 @@
    "spoken": "That's what she wanted the public to think.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 24.395,
-    "end": 26.965
+    "start": 24.57,
+    "end": 26.985
    },
-   "sha256": "adfe236e035489c4",
+   "sha256": "58dea124ac5ff03a",
    "first": {
     "model": "small.en",
     "heard": "That's what she wanted the public to think.",
@@ -7042,7 +11556,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.08": {
    "id": "D2.08",
@@ -7053,10 +11567,10 @@
    "spoken": "Why'd it end?",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 27.042,
-    "end": 28.125
+    "start": 27.07,
+    "end": 28.15
    },
-   "sha256": "0996577a1c4ece63",
+   "sha256": "0a4eaacd1f6d86d0",
    "first": {
     "model": "small.en",
     "heard": "Why did it end?",
@@ -7109,7 +11623,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the second hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.09": {
    "id": "D2.09",
@@ -7120,10 +11634,10 @@
    "spoken": "She got transferred. She cried on the air. They said it was allergies.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 28.163,
+    "start": 28.26,
     "end": 32.535
    },
-   "sha256": "edccfb6c6a735197",
+   "sha256": "e7ad00162e865a60",
    "first": {
     "model": "small.en",
     "heard": "She got transferred. She cried on the air. They said it was allergies.",
@@ -7171,7 +11685,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.10": {
    "id": "D2.10",
@@ -7183,30 +11697,25 @@
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
     "start": 32.59,
-    "end": 35.825
+    "end": 36.13
    },
-   "sha256": "28e7afba3420dad3",
+   "sha256": "102e7d2063498ecf",
    "first": {
     "model": "small.en",
-    "heard": "Oooooooh! Heh! Halle Geez!",
+    "heard": "Oooooooh, heh, allergies!",
     "pass": false,
     "want": [
      "allergies"
     ],
     "got": [
      "oooooooh",
-     "halle",
-     "geez"
-    ],
-    "missing": [
      "allergies"
     ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
     "other": [
-     "oooooooh",
-     "halle",
-     "geez"
+     "oooooooh"
     ],
     "syllablesLeftOut": [
      "heh"
@@ -7214,13 +11723,13 @@
    },
    "second": {
     "model": "medium.en",
-    "heard": "Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "heard": "Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
     "pass": false,
     "want": [
      "allergies"
     ],
     "got": [
-     "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+     "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
     ],
     "missing": [
      "allergies"
@@ -7228,7 +11737,7 @@
     "twice": [],
     "neighbour": [],
     "other": [
-     "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+     "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
     ],
     "syllablesLeftOut": []
    },
@@ -7238,7 +11747,7 @@
    "remake": false,
    "listenFirst": true,
    "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.11": {
    "id": "D2.11",
@@ -7249,10 +11758,10 @@
    "spoken": "You're an idiot.",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 35.825,
-    "end": 37.043
+    "start": 36.19,
+    "end": 37.21
    },
-   "sha256": "d9920916d97adfb5",
+   "sha256": "bc92307f0e6b8e83",
    "first": {
     "model": "small.en",
     "heard": "You're an idiot.",
@@ -7280,7 +11789,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.12": {
    "id": "D2.12",
@@ -7291,10 +11800,10 @@
    "spoken": "I got it on tape! I'll bring the tape!",
    "cut": {
     "file": "audio/voice/source/weather.take1.wav",
-    "start": 37.043,
+    "start": 37.27,
     "end": 39.81
    },
-   "sha256": "9b785d6785d74350",
+   "sha256": "e076e3fc7556f012",
    "first": {
     "model": "small.en",
     "heard": "I got it on tape! I'll bring the tape!",
@@ -7334,7 +11843,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:57 AM MT"
   },
   "D2.70": {
    "id": "D2.70",
@@ -7412,9 +11921,9 @@
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
     "start": 5.04,
-    "end": 7.625
+    "end": 7.51
    },
-   "sha256": "c2891f07154ae609",
+   "sha256": "ef309f7c51679601",
    "first": {
     "model": "small.en",
     "heard": "You named him after yourself?",
@@ -7446,7 +11955,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.72": {
    "id": "D2.72",
@@ -7457,10 +11966,10 @@
    "spoken": "Fastest horse you ever saw — in the morning, in practice.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 7.625,
-    "end": 11.32
+    "start": 7.55,
+    "end": 11.29
    },
-   "sha256": "65973cc5a22d2196",
+   "sha256": "55f05b6662f959ca",
    "first": {
     "model": "small.en",
     "heard": "Fastest horse you ever saw in the morning in practice.",
@@ -7502,7 +12011,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.73": {
    "id": "D2.73",
@@ -7514,9 +12023,9 @@
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
     "start": 11.44,
-    "end": 12.881
+    "end": 12.975
    },
-   "sha256": "d873dfcf6f9958a2",
+   "sha256": "70499f502898df6e",
    "first": {
     "model": "small.en",
     "heard": "And in the race?",
@@ -7546,7 +12055,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.74": {
    "id": "D2.74",
@@ -7557,13 +12066,13 @@
    "spoken": "First race, he's out in front, ten lengths.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 12.881,
+    "start": 13.04,
     "end": 15.97
    },
-   "sha256": "29bfeb71e7b2d4fe",
+   "sha256": "a5abda5196e5fddf",
    "first": {
     "model": "small.en",
-    "heard": "First race, he's out in front. Ten lengths.",
+    "heard": "First race, he's out in front. Ten lengths!",
     "pass": true,
     "want": [
      "first",
@@ -7598,7 +12107,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.75": {
    "id": "D2.75",
@@ -7609,10 +12118,10 @@
    "spoken": "Then he sees a lady in the stands. Big hat, flowers on it.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 16.081,
-    "end": 20.481
+    "start": 16.34,
+    "end": 20.61
    },
-   "sha256": "15dac3fae8959f18",
+   "sha256": "428a77547e968608",
    "first": {
     "model": "small.en",
     "heard": "Then he sees a lady in the stands, big hat, flowers on it.",
@@ -7660,7 +12169,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.76": {
    "id": "D2.76",
@@ -7671,10 +12180,10 @@
    "spoken": "No.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 20.481,
-    "end": 21.385
+    "start": 20.75,
+    "end": 21.72
    },
-   "sha256": "4d0896936abc9b4d",
+   "sha256": "90b74520cb421968",
    "first": {
     "model": "small.en",
     "heard": "No.",
@@ -7698,7 +12207,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.77": {
    "id": "D2.77",
@@ -7709,44 +12218,12 @@
    "spoken": "He stops. Walks over. Eats the hat.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 21.385,
+    "start": 21.8,
     "end": 25.27
    },
-   "sha256": "6c42ab85238076f2",
+   "sha256": "c20e2c70a520d17b",
    "first": {
     "model": "small.en",
-    "heard": "He stops walks over eats that",
-    "pass": false,
-    "want": [
-     "he",
-     "stops",
-     "walks",
-     "over",
-     "eats",
-     "the",
-     "hat"
-    ],
-    "got": [
-     "he",
-     "stops",
-     "walks",
-     "over",
-     "eats",
-     "that"
-    ],
-    "missing": [
-     "the",
-     "hat"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "that"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
     "heard": "He stops, walks over, eats the hat.",
     "pass": true,
     "want": [
@@ -7773,13 +12250,14 @@
     "other": [],
     "syllablesLeftOut": []
    },
+   "second": null,
    "verdict": "passed",
    "pass": true,
    "fault": false,
    "remake": false,
    "listenFirst": false,
-   "by": "the second hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.78": {
    "id": "D2.78",
@@ -7791,9 +12269,9 @@
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
     "start": 25.37,
-    "end": 27.013
+    "end": 27.32
    },
-   "sha256": "44aba5d565f331df",
+   "sha256": "a6fbcbe3bce0a0f0",
    "first": {
     "model": "small.en",
     "heard": "The whole hat?",
@@ -7821,7 +12299,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.79": {
    "id": "D2.79",
@@ -7832,10 +12310,10 @@
    "spoken": "The whole hat. I had to buy her a new one. Cost more than that horse made in his life.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 27.985,
-    "end": 33.805
+    "start": 28.48,
+    "end": 34.09
    },
-   "sha256": "ad478f23525bfeca",
+   "sha256": "73d3860ecabb17f9",
    "first": {
     "model": "small.en",
     "heard": "The whole hat. I had to buy her a new one. Cost more than that horse made in his life.",
@@ -7897,7 +12375,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.80": {
    "id": "D2.80",
@@ -7908,14 +12386,14 @@
    "spoken": "I had fifty on that horse.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 33.805,
-    "end": 35.515
+    "start": 34.22,
+    "end": 36.16
    },
-   "sha256": "7d38e5f5e29ebb70",
+   "sha256": "ba0a657ce970d585",
    "first": {
     "model": "small.en",
-    "heard": "I had 50 on that.",
-    "pass": false,
+    "heard": "I had 50 on that horse.",
+    "pass": true,
     "want": [
      "i",
      "had",
@@ -7929,50 +12407,23 @@
      "had",
      "fifty",
      "on",
-     "that"
-    ],
-    "missing": [
-     "horse"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "I had fifty on that.",
-    "pass": false,
-    "want": [
-     "i",
-     "had",
-     "fifty",
-     "on",
      "that",
      "horse"
     ],
-    "got": [
-     "i",
-     "had",
-     "fifty",
-     "on",
-     "that"
-    ],
-    "missing": [
-     "horse"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "a fault of the take: both hearings hear a word missing",
-   "pass": false,
-   "fault": true,
-   "remake": true,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
    "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.81": {
    "id": "D2.81",
@@ -7983,14 +12434,14 @@
    "spoken": "You never told me that.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 35.515,
-    "end": 36.815
+    "start": 36.4,
+    "end": 37.64
    },
-   "sha256": "60ddabdb3824d86c",
+   "sha256": "b259dfe1d3961213",
    "first": {
     "model": "small.en",
-    "heard": "You never...",
-    "pass": false,
+    "heard": "You never told me that.",
+    "pass": true,
     "want": [
      "you",
      "never",
@@ -8000,53 +12451,25 @@
     ],
     "got": [
      "you",
-     "never"
-    ],
-    "missing": [
+     "never",
      "told",
      "me",
      "that"
     ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "You're never",
-    "pass": false,
-    "want": [
-     "you",
-     "never",
-     "told",
-     "me",
-     "that"
-    ],
-    "got": [
-     "youre",
-     "never"
-    ],
-    "missing": [
-     "you",
-     "told",
-     "me",
-     "that"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "youre"
-    ],
-    "syllablesLeftOut": []
-   },
-   "verdict": "a fault of the take: both hearings hear a word missing",
-   "pass": false,
-   "fault": true,
-   "remake": true,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
    "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.82": {
    "id": "D2.82",
@@ -8057,14 +12480,14 @@
    "spoken": "I was being polite.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 36.815,
+    "start": 37.77,
     "end": 39.24
    },
-   "sha256": "f1ebe2cd9273f394",
+   "sha256": "bf77b7eb6461519d",
    "first": {
     "model": "small.en",
-    "heard": "told me that? I was being polite.",
-    "pass": false,
+    "heard": "I was being polite.",
+    "pass": true,
     "want": [
      "i",
      "was",
@@ -8072,9 +12495,6 @@
      "polite"
     ],
     "got": [
-     "told",
-     "me",
-     "that",
      "i",
      "was",
      "being",
@@ -8082,52 +12502,18 @@
     ],
     "missing": [],
     "twice": [],
-    "neighbour": [
-     "told",
-     "me",
-     "that"
-    ],
+    "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "You told me that? I was being polite.",
-    "pass": false,
-    "want": [
-     "i",
-     "was",
-     "being",
-     "polite"
-    ],
-    "got": [
-     "you",
-     "told",
-     "me",
-     "that",
-     "i",
-     "was",
-     "being",
-     "polite"
-    ],
-    "missing": [],
-    "twice": [],
-    "neighbour": [
-     "you",
-     "told",
-     "me",
-     "that"
-    ],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "verdict": "a fault of the take: both hearings hear words of the direction or of another row",
-   "pass": false,
-   "fault": true,
-   "remake": true,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
    "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.83": {
    "id": "D2.83",
@@ -8139,13 +12525,13 @@
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
     "start": 39.38,
-    "end": 41.435
+    "end": 42.12
    },
-   "sha256": "e8fd34e5f487b1eb",
+   "sha256": "236bd16adaef4101",
    "first": {
     "model": "small.en",
-    "heard": "Did he finish?",
-    "pass": false,
+    "heard": "Did he finish the race?",
+    "pass": true,
     "want": [
      "did",
      "he",
@@ -8156,49 +12542,24 @@
     "got": [
      "did",
      "he",
-     "finish"
-    ],
-    "missing": [
-     "the",
-     "race"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "Did he finish?",
-    "pass": false,
-    "want": [
-     "did",
-     "he",
      "finish",
      "the",
      "race"
     ],
-    "got": [
-     "did",
-     "he",
-     "finish"
-    ],
-    "missing": [
-     "the",
-     "race"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "a fault of the take: both hearings hear a word missing",
-   "pass": false,
-   "fault": true,
-   "remake": true,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
    "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.84": {
    "id": "D2.84",
@@ -8209,10 +12570,10 @@
    "spoken": "Eventually. Everybody had gone home.",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 41.435,
+    "start": 42.18,
     "end": 44.69
    },
-   "sha256": "2b467c6195232f9c",
+   "sha256": "8345df0b86d6b65a",
    "first": {
     "model": "small.en",
     "heard": "Eventually, everybody had gone home.",
@@ -8244,7 +12605,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "when": "Dec 2, 2026, 3:56 AM MT"
   },
   "D2.r01": {
    "id": "D2.r01",
@@ -8291,51 +12652,32 @@
    "spoken": "(no words: a cue or a wordless sound)",
    "cut": {
     "file": "audio/voice/source/pride.take1.wav",
-    "start": 27.013,
-    "end": 27.985
+    "start": 27.42,
+    "end": 28.16
    },
-   "sha256": "2c7432ff8cb2bfad",
+   "sha256": "3f61af79382f5427",
    "first": {
     "model": "small.en",
-    "heard": "What?",
-    "pass": false,
+    "heard": "Whew.",
+    "pass": true,
     "want": [],
-    "got": [
-     "what"
-    ],
+    "got": [],
     "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "what"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "it. Phew.",
-    "pass": false,
-    "want": [],
-    "got": [
-     "it"
-    ],
-    "missing": [],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "it"
-    ],
+    "other": [],
     "syllablesLeftOut": [
-     "phew"
+     "whew"
     ]
    },
-   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
-   "pass": null,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
    "remake": false,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 3:56 AM MT"
   }
  }
 }

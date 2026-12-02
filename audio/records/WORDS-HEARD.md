@@ -7,48 +7,49 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 76 cut files heard; 60 pass (9 of them by the second hearing only); 8 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 7 not failed and named to listen to first.
+Counts: 76 cut files heard; 67 pass (6 of them by the second hearing only); 1 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 5 not failed and named to listen to first.
 
-## A fault by both hearings (8)
+## A fault by both hearings (1)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
-| `D1.03` | debt | Sixty, right, I'm working on it. | Right, I'm working on it. | Right, I'm working on it. | a fault of the take: both hearings hear a word missing |
 | `A5.07` | hand | One. | One. One. | One. One. | a fault of the take: both hearings hear a word said twice |
-| `A5.33` | hand | Bets are twenty now. | That's a 20 now. | That's a 20 now! | a fault of the take: both hearings hear words of the direction or of another row |
-| `D2.80` | pride | I had fifty on that horse. | I had 50 on that. | I had fifty on that. | a fault of the take: both hearings hear a word missing |
-| `D2.81` | pride | You never told me that. | You never... | You're never | a fault of the take: both hearings hear a word missing |
-| `D2.82` | pride | I was being polite. | told me that? I was being polite. | You told me that? I was being polite. | a fault of the take: both hearings hear words of the direction or of another row |
-| `D2.83` | pride | Did he finish the race? | Did he finish? | Did he finish? | a fault of the take: both hearings hear a word missing |
-| `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | a fault of the take: both hearings hear words of the direction or of another row |
 
 ## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (1)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
-| `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
+| `A5.33` | hand | Bets are twenty now. | That's a 20 now. | That's a 20 now! | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (7)
+## Not failed, to listen to first, with what was heard (5)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `D1.82` | bottle | New guy didn't hear that. | Nuke, I didn't hear that. | No guy didn't hear that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
-| `D1.01` | debt | Vince, about that forty I owe you. | Vince, about that 40 I owe you. Sick. | Vince, about that 40 I owe you. Sick. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
-| `D1.02` | debt | Sixty. | 6 | See ya next time. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.02` | hand | Ante up, gentlemen. | Handy up, gentlemen! | Annie up, gentlemen! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
-| `D2.r04` | pride | (no words: a cue or a wordless sound) | What? | it. Phew. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
-| `D2.10` | weather | Allergies! | Oooooooh! Heh! Halle Geez! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `D2.10` | weather | Allergies! | Oooooooh, heh, allergies! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 
-## Passed (60)
+## Passed, and named at the tail of those to listen to first (Decision B39) (2)
+
+| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
+| --- | --- | --- | --- | --- | --- |
+| `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
+| `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
+
+## Passed (67)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `D1.79` | bottle | This is the good bottle. I save it for company. | This is the good bottle. I save it for company. | not needed | passed |
 | `D1.80` | bottle | It's the cheap stuff. You pour it into the good bottle. | It's the cheap stuff. You pour it into the good bottle. | not needed | passed |
 | `D1.81` | bottle | And company never knows. | And company never knows. | not needed | passed |
+| `D1.01` | debt | Vince, about that forty I owe you. | Vince, about that 40 I owe you. | not needed | passed |
+| `D1.02` | debt | Sixty. | 60. | not needed | passed |
+| `D1.03` | debt | Sixty, right, I'm working on it. | 60 right I'm working on it | not needed | passed |
 | `D1.04` | debt | I know. I'm watching you lose it. | I know. I'm watching you lose it. | not needed | passed |
-| `D1.r01` | debt | (no words: a cue or a wordless sound) | Hahaha. | not needed | passed |
+| `D1.r01` | debt | (no words: a cue or a wordless sound) | Hahaha | not needed | passed |
 | `A2.01` | hand | Five-card draw, nothing wild. | Five-card draw, nothing wild. | not needed | passed |
 | `A3.07` | hand | Ten to you. | 10 to you. | not needed | passed |
 | `A5.01` | hand | Cards, how many? | Guards, how many? | Cards! How many? | passed |
@@ -62,7 +63,6 @@ Counts: 76 cut files heard; 60 pass (9 of them by the second hearing only); 8 a 
 | `A6.38` | hand | I'll pay to look. | I'll pay to look. | not needed | passed |
 | `A6.43` | hand | Call, I can't help it. | Cole, I can't help it! | Call! I can't help it! | passed |
 | `A6.48` | hand | Raise, it's my table. | Raze, it's my table! | Raise! It's my table! | passed |
-| `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed |
 | `A6.79` | hand | Aw, come on — out. | Aww, come on, out! | Aw, come on! Out! | passed |
 | `A7.01` | hand | Show 'em. | Show'em! | not needed | passed |
 | `A9.16` | hand | Two pair. Is that good? | Two pair. Is that good? | not needed | passed |
@@ -78,8 +78,8 @@ Counts: 76 cut files heard; 60 pass (9 of them by the second hearing only); 8 a 
 | `D1.14` | mustache | Take eight more. | Ha ha ha ha! Take 8 more! | not needed | passed |
 | `D1.r03` | mustache | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
 | `C6.19` | peanut | In the glass! He got it in the glass! | In the glass! He got it in the glass! | not needed | passed |
-| `C6.20` | peanut | That is now a three-dollar whiskey with a free peanut. | That is now a $3 whiskey with a free peanut. | That is now a three dollar whiskey with a free peanut. | passed |
-| `C6.21` | peanut | Heh. | Heh. | not needed | passed |
+| `C6.20` | peanut | That is now a three-dollar whiskey with a free peanut. | That is now a $3 whiskey with a free peanut. | not needed | passed |
+| `C6.21` | peanut | Heh. | Heh, heh, heh, heh. | not needed | passed |
 | `C6.22` | peanut | Did Vince just laugh? | Did Vince just laugh? | not needed | passed |
 | `C6.23` | peanut | Vince laughed! Somebody write it down! | Vince laughed! Somebody write it down! | not needed | passed |
 | `C6.24` | peanut | No I didn't. | No, I didn't. | not needed | passed |
@@ -87,15 +87,20 @@ Counts: 76 cut files heard; 60 pass (9 of them by the second hearing only); 8 a 
 | `D2.71` | pride | You named him after yourself? | You named him after yourself? | not needed | passed |
 | `D2.72` | pride | Fastest horse you ever saw — in the morning, in practice. | Fastest horse you ever saw in the morning in practice. | not needed | passed |
 | `D2.73` | pride | And in the race? | And in the race? | not needed | passed |
-| `D2.74` | pride | First race, he's out in front, ten lengths. | First race, he's out in front. Ten lengths. | not needed | passed |
+| `D2.74` | pride | First race, he's out in front, ten lengths. | First race, he's out in front. Ten lengths! | not needed | passed |
 | `D2.75` | pride | Then he sees a lady in the stands. Big hat, flowers on it. | Then he sees a lady in the stands, big hat, flowers on it. | not needed | passed |
 | `D2.76` | pride | No. | No. | not needed | passed |
-| `D2.77` | pride | He stops. Walks over. Eats the hat. | He stops walks over eats that | He stops, walks over, eats the hat. | passed |
+| `D2.77` | pride | He stops. Walks over. Eats the hat. | He stops, walks over, eats the hat. | not needed | passed |
 | `D2.78` | pride | The whole hat? | The whole hat? | not needed | passed |
 | `D2.79` | pride | The whole hat. I had to buy her a new one. Cost more than that horse made in his life. | The whole hat. I had to buy her a new one. Cost more than that horse made in his life. | not needed | passed |
+| `D2.80` | pride | I had fifty on that horse. | I had 50 on that horse. | not needed | passed |
+| `D2.81` | pride | You never told me that. | You never told me that. | not needed | passed |
+| `D2.82` | pride | I was being polite. | I was being polite. | not needed | passed |
+| `D2.83` | pride | Did he finish the race? | Did he finish the race? | not needed | passed |
 | `D2.84` | pride | Eventually. Everybody had gone home. | Eventually, everybody had gone home. | not needed | passed |
-| `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9. | not needed | passed |
-| `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story, six weeks, and when she pointed at the map on TV, that was a signal for me. | not needed | passed |
+| `D2.r04` | pride | (no words: a cue or a wordless sound) | Whew. | not needed | passed |
+| `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
+| `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |
 | `D2.05` | weather | Like if she pointed at the coast, that meant she was thinking about me. | Like if she pointed at the coast, that meant she was thinking about me. | not needed | passed |
 | `D2.06` | weather | Kid, she pointed at the coast because that's where the rain was. | Kid, she pointed at the coast because that's where the rain was. | not needed | passed |
 | `D2.07` | weather | That's what she wanted the public to think. | That's what she wanted the public to think. | not needed | passed |

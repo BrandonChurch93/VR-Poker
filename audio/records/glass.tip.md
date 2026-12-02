@@ -74,3 +74,22 @@
 - `glass.tip.2`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/glass.tip.piece2.wav` (768044 bytes, sha256 809cdb5c17e8ad2b); both sets are encoded from it with no filter added
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Take 1, the remake (Dec 2, 2026, 4:00:58 AM MT)
+
+- Why this call: remake of take 1 of 2: the manager's written answer M28 (kit/addenda/009, section 6; Decision B38): the row's own words with his added, 353 characters
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A whiskey tumbler knocked over on a felt table, the drink spilling, the glass rolling a short arc and stopping. It opens at once with the dull clunk of the thick glass landing on its side on the felt, then the spill, then the short roll to rest. The glass stays whole. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Length of the prompt sent: 353 characters
+- Settings: duration_seconds 4, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 45, charged 44 by the API's character-cost header; running total 8437 of 25000. The account read 91922 before and 91922 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 11:00:55 GMT; character-cost: 44; content-type: audio/pcm; content-length: 768000
+- File kept: `audio/sfx/source/glass.tip.take1.remake.wav` (768044 bytes, sha256 67f1a0d07fb4b432); raw 16-bit PCM at 48000 Hz, read as 2 channels (4.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.76 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 4.000 s, 48000 Hz, 2 channels; loudest sample -0.9 dB; true peak -0.9 dB; loudness -29.8 LUFS; over mix.truePeakMaxDb (-1 dB), so it is turned down at no cost before it ships (not a failed take)
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 4.000 s against the row's 4 s (off by 0.000 s; allowed 0.400 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -1.1 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 10 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

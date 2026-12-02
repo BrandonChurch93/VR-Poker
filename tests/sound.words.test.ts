@@ -69,3 +69,36 @@ describe("the words heard against the row's words (kit/addenda/009, section 5)",
     ]);
   });
 });
+
+describe("what the five scenes taught the rule (Dec 2, 2026; Decision B39)", () => {
+  it("another word in a word's place at the edge of a cut is not a neighbour's word; a sum of money is its number and word; a laugh row is a laugh", async () => {
+    // @ts-expect-error a plain module with no types
+    const { hearing, twoHearings, wordsOf } = await import("../pipeline/sound/lib/words.mjs");
+    const h = hearing({ spoken: "A signal for what?", heard: "The signal for what?", before: "It's the knee. The knee is a signal." });
+    expect(h.neighbour).toEqual([]);
+    expect(h.other).toEqual(["the"]);
+    expect(twoHearings(h, h)).toMatchObject({ fault: false, remake: false, listenFirst: true });
+    // A neighbour's words added at the edge still fail.
+    const held = hearing({ spoken: "I was being polite.", heard: "told me that? I was being polite.", before: "You never told me that." });
+    expect(held.neighbour).toEqual(["told", "me", "that"]);
+    expect(twoHearings(held, held)).toMatchObject({ fault: true });
+    expect(wordsOf("That is now a $3 whiskey")).toEqual(wordsOf("That is now a three-dollar whiskey"));
+    const laugh = hearing({ spoken: "Heh.", heard: "Heh, heh, heh, heh." });
+    expect(laugh).toMatchObject({ pass: true, laugh: 4 });
+    expect(hearing({ spoken: "Heh.", heard: "Heh, right." }).pass).toBe(false);
+    // B39: "Ah" where the row's sound_lead asks for a sigh is not a word.
+    expect(hearing({ spoken: "Vince, again.", heard: "Ah, Vince, again.", wordless: true, syllables: ["ah"] })).toMatchObject({ pass: true, syllablesLeftOut: ["ah"] });
+    expect(hearing({ spoken: "Vince, again.", heard: "Ah, Vince, again.", wordless: false, syllables: ["ah"] }).pass).toBe(false);
+  });
+});
+
+describe("a breath syllable in the place of a word of the row is another word, not a breath left out", () => {
+  it("'Ah, here we go.' for 'Oh, here we go.' is the same other word on both hearings: not a fault, to listen to first", async () => {
+    // @ts-expect-error a plain module with no types
+    const { hearing, twoHearings } = await import("../pipeline/sound/lib/words.mjs");
+    const h = hearing({ spoken: "Oh, here we go.", heard: "Ah, here we go.", wordless: true, syllables: ["ah"] });
+    expect(h).toMatchObject({ pass: false, missing: ["oh"], other: ["ah"], syllablesLeftOut: [] });
+    expect(twoHearings(h, h)).toMatchObject({ fault: false, remake: false, listenFirst: true });
+    expect(hearing({ spoken: "Oh, here we go.", heard: "Heh, oh, here we go. Ha ha.", wordless: true }).pass).toBe(true);
+  });
+});

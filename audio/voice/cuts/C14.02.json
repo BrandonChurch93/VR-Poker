@@ -9,169 +9,169 @@
  "text_sent": "[horrified whisper] [inhales sharply] Nobody touches the head, pal!",
  "scene": {
   "file": "audio/voice/source/head.take1.wav",
-  "start": 3.89,
-  "end": 6.97
+  "start": 3.26,
+  "end": 6.73
  },
- "seconds": 3.08,
+ "seconds": 3.47,
  "words": {
-  "start": 1.07,
-  "end": 3.11
+  "start": 1.7,
+  "end": 3.74
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.21,
-   "end": 0.03
+   "start": 0.42,
+   "end": 0.66
   },
   {
    "c": " ",
-   "start": 0.83,
-   "end": 1.07
+   "start": 1.46,
+   "end": 1.7
   },
   {
    "c": "N",
-   "start": 1.07,
-   "end": 1.11
+   "start": 1.7,
+   "end": 1.74
   },
   {
    "c": "o",
-   "start": 1.11,
-   "end": 1.15
+   "start": 1.74,
+   "end": 1.78
   },
   {
    "c": "b",
-   "start": 1.15,
-   "end": 1.19
+   "start": 1.78,
+   "end": 1.82
   },
   {
    "c": "o",
-   "start": 1.19,
-   "end": 1.23
+   "start": 1.82,
+   "end": 1.86
   },
   {
    "c": "d",
-   "start": 1.23,
-   "end": 1.27
+   "start": 1.86,
+   "end": 1.9
   },
   {
    "c": "y",
-   "start": 1.27,
-   "end": 1.31
+   "start": 1.9,
+   "end": 1.94
   },
   {
    "c": " ",
-   "start": 1.31,
-   "end": 1.39
+   "start": 1.94,
+   "end": 2.02
   },
   {
    "c": "t",
-   "start": 1.39,
-   "end": 1.436
+   "start": 2.02,
+   "end": 2.066
   },
   {
    "c": "o",
-   "start": 1.436,
-   "end": 1.481
+   "start": 2.066,
+   "end": 2.111
   },
   {
    "c": "u",
-   "start": 1.481,
-   "end": 1.527
+   "start": 2.111,
+   "end": 2.157
   },
   {
    "c": "c",
-   "start": 1.527,
-   "end": 1.573
+   "start": 2.157,
+   "end": 2.203
   },
   {
    "c": "h",
-   "start": 1.573,
-   "end": 1.619
+   "start": 2.203,
+   "end": 2.249
   },
   {
    "c": "e",
-   "start": 1.619,
-   "end": 1.664
+   "start": 2.249,
+   "end": 2.294
   },
   {
    "c": "s",
-   "start": 1.664,
-   "end": 1.71
+   "start": 2.294,
+   "end": 2.34
   },
   {
    "c": " ",
-   "start": 1.71,
-   "end": 1.79
+   "start": 2.34,
+   "end": 2.42
   },
   {
    "c": "t",
-   "start": 1.79,
-   "end": 1.817
+   "start": 2.42,
+   "end": 2.447
   },
   {
    "c": "h",
-   "start": 1.817,
-   "end": 1.843
+   "start": 2.447,
+   "end": 2.473
   },
   {
    "c": "e",
-   "start": 1.843,
-   "end": 1.87
+   "start": 2.473,
+   "end": 2.5
   },
   {
    "c": " ",
-   "start": 1.87,
-   "end": 1.95
+   "start": 2.5,
+   "end": 2.58
   },
   {
    "c": "h",
-   "start": 1.95,
-   "end": 2.01
+   "start": 2.58,
+   "end": 2.64
   },
   {
    "c": "e",
-   "start": 2.01,
-   "end": 2.07
+   "start": 2.64,
+   "end": 2.7
   },
   {
    "c": "a",
-   "start": 2.07,
-   "end": 2.13
+   "start": 2.7,
+   "end": 2.76
   },
   {
    "c": "d",
-   "start": 2.13,
-   "end": 2.19
+   "start": 2.76,
+   "end": 2.82
   },
   {
    "c": ",",
-   "start": 2.19,
-   "end": 2.23
+   "start": 2.82,
+   "end": 2.86
   },
   {
    "c": " ",
-   "start": 2.23,
-   "end": 2.27
+   "start": 2.86,
+   "end": 2.9
   },
   {
    "c": "p",
-   "start": 2.27,
-   "end": 2.537
+   "start": 2.9,
+   "end": 3.167
   },
   {
    "c": "a",
-   "start": 2.537,
-   "end": 2.803
+   "start": 3.167,
+   "end": 3.433
   },
   {
    "c": "l",
-   "start": 2.803,
-   "end": 3.07
+   "start": 3.433,
+   "end": 3.7
   },
   {
    "c": "!",
-   "start": 3.07,
-   "end": 3.11
+   "start": 3.7,
+   "end": 3.74
   }
  ],
  "matched": "letter for letter",

@@ -6,6 +6,8 @@
  ],
  "wordless": {
   "note": "Laugh and breath syllables: heard where the row's tag, sound_lead or sound_mid asks for a wordless sound, they are not words.",
-  "syllables": ["ha", "hah", "haha", "hahaha", "heh", "hehe", "hehehe", "huh", "hm", "hmm", "mm", "mhm", "uh", "ugh", "pfft", "tsk", "whew", "phew", "ahh", "ahem"]
+  "syllables": ["ha", "hah", "haha", "hahaha", "heh", "hehe", "hehehe", "huh", "hm", "hmm", "mm", "mhm", "uh", "ugh", "pfft", "tsk", "whew", "phew", "ahh", "ahem", "ah"],
+  "breath": ["ah"],
+  "breathNote": "Decision B39 (the lead, Dec 2, 2026, 3:57 AM MT, for A7.09): a breath syllable heard where the row's sound_lead asks for a wordless sound is not a word; the row passes, both hearings stay on the record and the row is named at the tail of those to listen to first."
  }
 }

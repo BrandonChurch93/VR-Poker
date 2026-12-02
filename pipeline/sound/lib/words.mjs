@@ -15,7 +15,8 @@ export const numberWords = (n) => {
 
 /** The words of a text as they are compared: bracketed parts left out, letters and digits only, case aside, numbers as words. */
 export const wordsOf = (text, same = []) => {
-  let t = String(text ?? "").replace(/\[[^\]]*\]/g, " ").toLowerCase().replace(/[’‘]/g, "'");
+  // A sum of money written with its sign is the number and the word said: "$3" is "three dollar" (and "three-dollar" the same).
+  let t = String(text ?? "").replace(/\[[^\]]*\]/g, " ").toLowerCase().replace(/[’‘]/g, "'").replace(/\$(\d+)/g, "$1 dollar ");
   for (const s of same) t = t.split(String(s.said).toLowerCase()).join(` ${String(s.heard).toLowerCase()} `);
   const out = [];
   for (const raw of t.split(/[^a-z0-9']+/)) {
@@ -59,7 +60,26 @@ export const hearing = ({ spoken, heard, wordless = false, before = "", after = 
   let got = wordsOf(heard, same);
   const isSyllable = (w) => syllables.includes(w) || /^(ha|he|ho|hu)+h?$/.test(w) || /^h?m+$/.test(w);
   const left = [];
-  if (wordless) got = got.filter((w) => (isSyllable(w) && !want.includes(w) ? (left.push(w), false) : true));
+  if (wordless) {
+    // A laugh or breath syllable is left out where it is heard beside the row's words, not where it stands in the
+    // place of a word of the row that is not heard ("Ah, here we go." for "Oh, here we go." is another word in a
+    // word's place). So, between two matched words (and at each edge), only the syllables beyond the row's own
+    // unheard words there are left out.
+    const p0 = layWords(want, got);
+    const edges = [[-1, -1], ...p0, [want.length, got.length]];
+    const drop = new Set();
+    for (let k = 0; k + 1 < edges.length; k++) {
+      const missingHere = edges[k + 1][0] - edges[k][0] - 1;
+      const extras = [];
+      for (let j = edges[k][1] + 1; j < edges[k + 1][1]; j++) extras.push(j);
+      let surplus = extras.length - missingHere;
+      for (const j of extras) if (surplus > 0 && isSyllable(got[j]) && !want.includes(got[j])) (drop.add(j), surplus--);
+    }
+    got = got.filter((w, j) => (drop.has(j) ? (left.push(w), false) : true));
+  }
+  // A row whose own words are only a laugh or a breath ("Heh."): the same kind of syllables heard is the row's sound;
+  // how many of them is a measure of length, not a word said twice.
+  if (want.length > 0 && want.every(isSyllable) && got.length > 0 && got.every(isSyllable)) return { pass: true, want, got, missing: [], twice: [], neighbour: [], other: [], syllablesLeftOut: left, laugh: got.length };
   const pairs = layWords(want, got);
   const wi = new Set(pairs.map((p) => p[0]));
   const gi = new Set(pairs.map((p) => p[1]));
@@ -68,7 +88,16 @@ export const hearing = ({ spoken, heard, wordless = false, before = "", after = 
   const count = (list, w) => list.filter((x) => x === w).length;
   const twice = [...new Set(extra.filter((w) => want.includes(w) && count(got, w) > count(want, w)))];
   const beside = new Set([...wordsOf(before, same), ...wordsOf(after, same), ...wordsOf(String(direction).replace(/[\[\]]/g, " "), same)].filter((w) => !want.includes(w)));
-  const neighbour = [...new Set(extra.filter((w) => !twice.includes(w) && beside.has(w)))];
+  // A word of a row beside it is held by the cut when it is heard at an edge of the file, added to the row's words.
+  // A word heard at an edge in the place of a word of the row that is not heard there ("The signal" for "A signal")
+  // is another word in a word's place, whatever the rows beside it say.
+  const firstPair = pairs.length ? pairs[0] : [want.length, got.length];
+  const lastPair = pairs.length ? pairs[pairs.length - 1] : [-1, -1];
+  const lead = got.slice(0, firstPair[1]).slice(0, Math.max(0, firstPair[1] - firstPair[0]));
+  const tailExtra = got.slice(lastPair[1] + 1);
+  const tail = pairs.length ? tailExtra.slice(Math.min(tailExtra.length, want.length - 1 - lastPair[0])) : [];
+  const edge = [...lead, ...tail];
+  const neighbour = [...new Set(edge.filter((w) => !twice.includes(w) && beside.has(w)))];
   const other = extra.filter((w) => !twice.includes(w) && !neighbour.includes(w));
   return { pass: missing.length === 0 && extra.length === 0, want, got, missing, twice, neighbour, other, syllablesLeftOut: left };
 };

@@ -184,12 +184,18 @@ export const describedFlags = (data) => {
 };
 
 /** The entries of the manifest's record with the flags of the descriptions as they stand now (older ones taken away). */
-export const withDescribedFlags = (entries, data) => {
+export const withDescribedFlags = (entries, data, answers = []) => {
   const flags = describedFlags(data);
   return entries.map((e) => {
-    const rest = (e.listenFirst ?? []).filter((w) => !String(w).startsWith(DESCRIBED_FLAG));
+    const rest = (e.listenFirst ?? []).filter((w) => !String(w).startsWith(DESCRIBED_FLAG) && !String(w).startsWith(MANAGER_ANSWER));
     const flag = flags.get(e.take_file);
-    if (!flag && rest.length === (e.listenFirst ?? []).length) return e;
-    return { ...e, listenFirst: flag ? [...rest, flag] : rest };
+    const answer = answers.filter((a) => a.file === e.take_file).map((a) => `${a.head ? MANAGER_HEAD : MANAGER_ANSWER} (${a.call}): ${a.words}`);
+    if (!flag && !answer.length && rest.length === (e.listenFirst ?? []).length) return e;
+    return { ...e, listenFirst: [...rest, ...(flag ? [flag] : []), ...answer] };
   });
 };
+
+/** How a reason to listen first starts when it is the manager's written answer on a take (kit/addenda/009, section 6; M28). */
+export const MANAGER_ANSWER = "the manager's answer";
+/** The same, where his answer puts the take at the head of the list. */
+export const MANAGER_HEAD = "the manager's answer, to the head of the list";

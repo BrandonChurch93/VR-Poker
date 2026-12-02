@@ -9,16 +9,16 @@
  "text_sent": "[one breath out through the nose] ...",
  "scene": {
   "file": "audio/voice/source/pride.take1.wav",
-  "start": 27.013,
-  "end": 27.985
+  "start": 27.42,
+  "end": 28.16
  },
- "seconds": 0.972,
+ "seconds": 0.74,
  "words": null,
  "characters": [
   {
    "c": " ",
-   "start": 0.912,
-   "end": 0.917
+   "start": 0.505,
+   "end": 0.51
   }
  ],
  "matched": "letter for letter",

@@ -84,14 +84,17 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
   };
   const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
   const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));
-  const again = cuts.filter((c) => !firstOf.get(c.id).pass);
+  // Decision B39: a breath syllable left out where the row asks for a wordless sound passes; both hearings stay on the record.
+  const breathOf = (h) => (h?.syllablesLeftOut ?? []).filter((w) => (wordless.breath ?? []).includes(w));
+  const again = cuts.filter((c) => !firstOf.get(c.id).pass || breathOf(firstOf.get(c.id)).length);
   const second = hearFiles(again.map(fileOf), MODELS[1], data);
   const rows = new Map();
   for (const c of cuts) {
     const a = firstOf.get(c.id);
     const b = second.has(fileOf(c)) ? one(c, second.get(fileOf(c))) : null;
     const alone = c.made === "one line alone";
-    const v = twoHearings(a, b, { alone });
+    let v = twoHearings(a, b, { alone });
+    if (v.pass && (breathOf(a).length || breathOf(b).length)) v = { ...v, listenFirst: true, tail: true, verdict: `passed: "${[...new Set([...breathOf(a), ...breathOf(b)])].join('", "')}" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first` };
     const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
     // The verdict of a file that has not changed keeps the time it was first given.
     const was = data.rows[c.id];
@@ -128,8 +131,9 @@ if (isMain) {
     const head = ["| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |", "| --- | --- | --- | --- | --- | --- |"];
     const faults = rows.filter((r) => r.fault);
     const remakes = rows.filter((r) => !r.fault && r.remake);
-    const listen = rows.filter((r) => !r.fault && !r.remake && r.listenFirst);
-    const passed = rows.filter((r) => r.pass === true);
+    const listen = rows.filter((r) => !r.fault && !r.remake && r.listenFirst && !r.tail);
+    const tail = rows.filter((r) => r.tail);
+    const passed = rows.filter((r) => r.pass === true && !r.tail);
     const section = (title, list) => [`## ${title} (${list.length})`, "", ...(list.length ? [...head, ...list.map(line)] : ["None."]), ""];
     fs.writeFileSync(
       listFile,
@@ -148,6 +152,7 @@ if (isMain) {
         ...section("A fault by both hearings", faults),
         ...section("A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7)", remakes),
         ...section("Not failed, to listen to first, with what was heard", listen),
+        ...section("Passed, and named at the tail of those to listen to first (Decision B39)", tail),
         ...section("Passed", passed),
       ].join("\n"),
     );
