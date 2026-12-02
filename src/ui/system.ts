@@ -1,0 +1,136 @@
+// The ui system (src/core/CONTRACT.md, sections A and C): the one writer of world.ui. Each tick it
+// reads the talk, the hands and the game and writes which captions show and where they hang, whether
+// the help is open, the name of the player's hand, and which screen the page is on.
+// init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
+import type { ManName } from "../game/events";
+import { standIn } from "../core/parts";
+import type { ShowcaseConfig } from "../core/config";
+import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
+import { captionParts } from "../talk/captions";
+import { LINE } from "../talk/data";
+import { captionSize } from "./cards";
+import { placeCaption, seatView, stillGood, turn, type Box, type PlacerInput } from "./placer";
+import { ui } from "./tuning";
+
+export const PRESS_HELP = "watch.help";
+/** While a fingertip rests on a press-and-hold item, the hands system gives one of these each tick. */
+export const PRESS_HOLD_SEAT = "watch.hold:setSeat";
+export const PRESS_HOLD_LEAVE = "watch.hold:leave";
+
+const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
+
+/**
+ * The box around a man's face. A man's scene may give his head's place as `head` on his slice of the
+ * world; until it does, the face is taken from the seat's numbers, which is a stand-in.
+ */
+export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => {
+  const t = ui.standInFace;
+  const given = (world.men[man] as unknown as { head?: Vec3 }).head;
+  let mid: Vec3;
+  if (Array.isArray(given) && given.length === 3) mid = given;
+  else {
+    const out = c.seat.tableDiameterM / 2 + t.behindRailM;
+    const y = c.seat.tableHeightM + t.aboveFeltM * c.seat.heightsRelativeToVince[man];
+    mid = man === "Sal" ? [0, y, -out] : man === "Vince" ? [-out, y, 0] : [out, y, 0];
+  }
+  return { min: [mid[0] - t.halfM, mid[1] - t.halfM, mid[2] - t.halfM], max: [mid[0] + t.halfM, mid[1] + t.halfM, mid[2] + t.halfM] };
+};
+
+/** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
+export const playerCardsBox = (world: Readonly<World>): Box | null => {
+  let box: Box | null = null;
+  for (const thing of world.things.list) {
+    if (thing.kind !== "card" || thing.owner !== "You" || thing.where === "away") continue;
+    if (!box) box = { min: [...thing.p], max: [...thing.p] };
+    for (let i = 0; i < 3; i++) {
+      box.min[i] = Math.min(box.min[i], thing.p[i]);
+      box.max[i] = Math.max(box.max[i], thing.p[i]);
+    }
+  }
+  if (box) for (let i = 0; i < 3; i++) {
+    box.min[i] -= ui.cardPadM;
+    box.max[i] += ui.cardPadM;
+  }
+  return box;
+};
+
+/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
+const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
+  const wrist = world.hands.left.wrist;
+  const out = turn([0, 1, 0], wrist.q);
+  const to: Vec3 = [eye[0] - wrist.p[0], eye[1] - wrist.p[1], eye[2] - wrist.p[2]];
+  const l = Math.hypot(to[0], to[1], to[2]);
+  if (l <= 0) return false;
+  const cos = (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l;
+  return cos >= Math.cos((ui.watch.upWithinDegrees * Math.PI) / 180);
+};
+
+/** The rows of a caption, parted from its text. */
+export const captionRows = (caption: Pick<Caption, "text">): string[] => caption.text.split("\n");
+
+const init = (world: World, ctx: Ctx): void => {
+  // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
+  const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
+  world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+};
+
+const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
+  const c = ctx.config;
+  const u = world.ui;
+  const view = world.game.view;
+  u.screen = !world.game.started ? "page" : view && view.nightOver ? "over" : "seated";
+
+  // The watch: one press opens the help, the next closes it.
+  const presses = world.hands.presses;
+  if (presses.includes(PRESS_HELP)) {
+    u.helpOpen = !u.helpOpen;
+    u.helpSince = tick;
+  }
+  const held = !u.helpOpen ? null : presses.includes(PRESS_HOLD_LEAVE) ? "leave" : presses.includes(PRESS_HOLD_SEAT) ? "setSeat" : null;
+  u.hold = held === null ? null : u.hold && u.hold.item === held ? u.hold : { item: held, fromTick: tick };
+  u.watchUp = watchIsUp(world, inputs.head.p);
+
+  // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
+  u.handName = u.helpOpen && view ? view.seats.You.handName : null;
+
+  // Captions: every spoken line being said shows the part of its words that is due now.
+  const before = u.captions;
+  const now: Caption[] = [];
+  if (u.captionsOn && world.talk.speaking.length) {
+    standIn("table.words.captions");
+    const eyes = seatView(inputs.head.p, inputs.head.q, c);
+    const faces = MEN.map((man) => faceBox(world, man, c));
+    const cards = playerCardsBox(world);
+    for (const line of world.talk.speaking) {
+      if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
+      const row = LINE.get(line.lineId);
+      if (!row) continue;
+      const part = captionParts(line.lineId, line.startTick, line.endTick, c).find((p) => tick >= p.startTick && tick < p.endTick);
+      if (!part) continue;
+      const text = part.rows.map(([from, to]) => row.spoken.slice(from, to)).join("\n");
+      const input: PlacerInput = { view: eyes, speaker: faces[MEN.indexOf(line.speaker)], faces, cards, ...captionSize(text.split("\n"), c) };
+      // A caption stays where it hangs in the room. It is hung again only when it would leave the
+      // view or come to lie over a face or the cards, or when its words change.
+      const old = before.find((b) => b.lineId === line.lineId && b.fromTick === part.startTick);
+      let place = old && old.place && stillGood(input, old.place) ? old.place : null;
+      if (!place) {
+        const found = placeCaption(input, c);
+        place = found ? { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick } : null;
+      }
+      now.push({ lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place });
+    }
+  }
+  u.captions = now;
+};
+
+// The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
+let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+  const { buildWords } = await import("./words3d");
+  words = buildWords(stage, ctx);
+};
+const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+  if (words) words.draw(world, frame);
+};
+
+export const system: System = { name: "ui", slot: "ui", init, step, build, draw };

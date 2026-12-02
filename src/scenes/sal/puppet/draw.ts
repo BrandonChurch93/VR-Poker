@@ -1,0 +1,126 @@
+// THE STAND-IN SHAPES of a man: plain unlit shapes that say what they are (hips, chest, head, two arms
+// with hands, eyes as a direction, a mouth that opens, lids that blink). Loaded only in a browser
+// (system.ts imports it inside build). The shapes are posed from the world alone: pose.ts gives the
+// pose of the world's tick, which changes only on a puppet step, so the men do not blur.
+import * as THREE from "three";
+import type { Ctx, FrameInfo, Stage, World } from "../../../core/world";
+import type { Character } from "./character";
+import { poseOf } from "./pose";
+import type { V3 } from "./vec";
+
+const UP = new THREE.Vector3(0, 1, 0);
+
+export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: Readonly<World>, frame: FrameInfo): void } => {
+  const flat = (colour: number) => new THREE.MeshBasicMaterial({ color: colour });
+  const group = new THREE.Group();
+  group.name = `${ch.unit}.body`;
+  const rod = (colour: number, radius: number): THREE.Mesh => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 8), flat(colour));
+    group.add(m);
+    return m;
+  };
+  const ball = (colour: number, radius: number): THREE.Mesh => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), flat(colour));
+    group.add(m);
+    return m;
+  };
+  const block = (colour: number, x: number, y: number, z: number, parent: THREE.Object3D = group): THREE.Mesh => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x, y, z), flat(colour));
+    parent.add(m);
+    return m;
+  };
+  const b = ch.build;
+  const h = ctx.config.seat.heightsRelativeToVince[ch.name];
+  const limb = 0.05 * h;
+  const col = ch.colours;
+
+  const hips = block(col.arms, b.shoulderHalf * 3.4 * h, 0.16 * h, b.chestDepth * 4 * h);
+  const chest = block(col.trunk, 1, 1, 1);
+  const neck = rod(col.head, limb * 0.8);
+  const head = new THREE.Group();
+  group.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), flat(col.head));
+  head.add(skull);
+  // The face, in the head's own space: it looks down its own -z... set below by lookAt, which points +z at the target.
+  const eyeL = block(col.mark, 0.2, 0.2, 0.06, head);
+  const eyeR = block(col.mark, 0.2, 0.2, 0.06, head);
+  const lidL = block(col.head, 0.26, 0.26, 0.08, head);
+  const lidR = block(col.head, 0.26, 0.26, 0.08, head);
+  const nose = block(col.head, 0.16, 0.2, 0.3, head);
+  nose.position.set(0, -0.05, 1.0);
+  const mouth = block(col.mark, 0.5, 0.06, 0.06, head);
+  mouth.position.set(0, -0.45, 0.88);
+  const browL = block(col.mark, 0.3, 0.05, 0.05, head);
+  const browR = block(col.mark, 0.3, 0.05, 0.05, head);
+  const thing = block(ch.name === "Sal" ? 0x5a3a22 : 0xd8c9a0, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.7 : 0.5, head);
+  thing.visible = ch.name !== "Donnie";
+
+  const upperL = rod(col.arms, limb);
+  const upperR = rod(col.arms, limb);
+  const foreL = rod(col.arms, limb * 0.85);
+  const foreR = rod(col.arms, limb * 0.85);
+  const handL = ball(col.head, limb * 1.2);
+  const handR = ball(col.head, limb * 1.2);
+  const heldL = block(0xe9e2cf, 0.09, 0.012, 0.064);
+  const heldR = block(0xe9e2cf, 0.064, 0.03, 0.064);
+
+  stage.root.add(group);
+  stage.standIn(`${ch.unit}.body`, group);
+
+  const v = (p: V3) => new THREE.Vector3(p[0], p[1], p[2]);
+  const between = (m: THREE.Mesh, a: V3, c: V3): void => {
+    const from = v(a);
+    const to = v(c);
+    const way = to.clone().sub(from);
+    const length = Math.max(1e-4, way.length());
+    m.position.copy(from).addScaledVector(way, 0.5);
+    m.quaternion.setFromUnitVectors(UP, way.divideScalar(length));
+    m.scale.set(1, length, 1);
+  };
+
+  const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+    const p = poseOf(world.men[ch.name], frame.tick, frame.seed, ch, ctx.config);
+    const up = v(p.trunkUp);
+    const across = v(p.across);
+    const fwd = new THREE.Vector3().crossVectors(up, across).normalize();
+    const basis = new THREE.Matrix4().makeBasis(across, up, fwd.clone().negate());
+    hips.position.copy(v(p.hips));
+    hips.quaternion.setFromRotationMatrix(basis);
+    const trunk = v(p.neck).sub(v(p.hips));
+    chest.position.copy(v(p.hips)).addScaledVector(trunk, 0.55);
+    chest.quaternion.setFromRotationMatrix(basis);
+    chest.scale.set(b.shoulderHalf * 2.3 * h * 1.8, trunk.length() * 0.95, b.chestDepth * 2 * h * 1.8);
+    between(neck, p.neck, p.head);
+    head.position.copy(v(p.head));
+    head.scale.setScalar(p.headRadius);
+    head.lookAt(v(p.head).add(v(p.facing)));
+    // The eyes as a direction: two marks that slide over the face the way he looks.
+    const local = head.worldToLocal(v(p.head).add(v(p.eyes).multiplyScalar(p.headRadius))).normalize();
+    for (const [eye, lid, brow, side] of [
+      [eyeL, lidL, browL, -1],
+      [eyeR, lidR, browR, 1],
+    ] as const) {
+      eye.position.set(side * 0.36 + local.x * 0.25, 0.15 + local.y * 0.25, 0.9);
+      lid.position.set(side * 0.36, 0.15, 0.93);
+      lid.visible = p.blink > 0;
+      brow.position.set(side * 0.36, 0.38 + 0.12 * p.brow, 0.9);
+    }
+    mouth.scale.set(1 + 0.35 * p.smile, 1 + 5 * p.mouthOpen, 1);
+    thing.visible = p.mouthThing !== null;
+    if (p.mouthThing !== null) {
+      thing.position.set(0.25 + 0.1 * Math.sin(p.mouthThing), -0.45, 1.15);
+      thing.rotation.set(0, p.mouthThing, 0);
+    }
+    between(upperL, p.shoulderL, p.elbowL);
+    between(foreL, p.elbowL, p.handL);
+    between(upperR, p.shoulderR, p.elbowR);
+    between(foreR, p.elbowR, p.handR);
+    handL.position.copy(v(p.handL));
+    handR.position.copy(v(p.handR));
+    heldL.visible = p.holdsL !== null;
+    heldR.visible = p.holdsR !== null;
+    heldL.position.copy(v(p.handL)).add(new THREE.Vector3(0, 0.03, 0));
+    heldR.position.copy(v(p.handR)).add(new THREE.Vector3(0, 0.03, 0));
+  };
+  return { draw };
+};

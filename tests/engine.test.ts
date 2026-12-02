@@ -177,6 +177,60 @@ describe("takes", () => {
   });
 });
 
+describe("the modes and the review menu's line", () => {
+  it("autopilot plays by itself; live play waits for the player and takes his moves by name", () => {
+    const auto = startNight({ preset: "night.first", seed: 7, mode: "autopilot" });
+    expect(auto.autoplay).toBe(true);
+    expect(auto.engine.world.mode).toBe("autopilot");
+    const live = startNight({ preset: "night.first", seed: 7, mode: "live" });
+    expect(live.autoplay).toBe(false);
+    // With nobody at the keys the night comes to the player's ante and stays there, nudges and all.
+    live.engine.step(20000);
+    const waiting = live.engine.world.game;
+    expect(waiting.pending?.actor).toBe("You");
+    expect(waiting.view?.handNumber).toBe(1);
+    expect(waiting.view?.stage).toBe("ante");
+    // A move named outright is taken on the tick it is given.
+    const at = live.engine.world.tick;
+    live.engine.setSource({ name: "scripted", at: (tick) => ({ ...live.engine.lastInputs!, tick, presses: tick === at ? ['move:{"do":"push_stacks","stacks":1}'] : [] }) });
+    live.engine.step(1);
+    expect(live.engine.world.game.happenings.some((e) => e.kind === "ante_paid" && e.seat === "You")).toBe(true);
+  });
+
+  it("the keys hand is played to its end from its preset", () => {
+    const started = startNight({ preset: "keys.hand" });
+    expect(started.seed).toBe(3);
+    const seen: string[] = [];
+    let ticks = 0;
+    while (!started.engine.world.game.over && ticks++ < 60000) {
+      started.engine.step(1);
+      for (const e of started.engine.world.game.happenings) seen.push(e.kind);
+    }
+    expect(started.engine.world.game.over).toBe(true);
+    expect(seen.some((k) => k === "keys_won" || k === "keys_lost")).toBe(true);
+    expect(seen).toContain("night_ended");
+    // A seed whose night never comes to the keys is repaired to the preset's own, with a note.
+    const other = startNight({ preset: "keys.offer", seed: 1987 });
+    expect(other.notes.length + (other.seed === 1987 ? 1 : 0)).toBeGreaterThan(0);
+    expect(gamePresets["keys.offer"].reached!(other.engine.world)).toBe(true);
+  });
+
+  it("says a chosen line at the preset's start, with its sound row and its caption", () => {
+    const started = startNight({ preset: "hand.deal", seed: 11, line: "E2.02" });
+    expect(started.notes).toEqual([]);
+    started.engine.step(1);
+    const world = started.engine.world;
+    expect(world.talk.started.some((l) => l.lineId === "E2.02" && l.speaker === "Sal" && l.startTick === started.startTick)).toBe(true);
+    expect(world.sound.events.some((e) => e.kind === "line" && e.id === "E2.02" && e.tick === started.startTick)).toBe(true);
+    expect(world.ui.captions.some((cap) => cap.lineId === "E2.02" && cap.text.length > 0)).toBe(true);
+    expect(startNight({ preset: "hand.deal", seed: 11, line: "Z9.99" }).notes.length).toBe(1);
+    // With the captions switched off, none is shown.
+    const quiet = startNight({ preset: "hand.deal", seed: 11, line: "E2.02", captions: false });
+    quiet.engine.step(1);
+    expect(quiet.engine.world.ui.captions).toEqual([]);
+  });
+});
+
 describe("what is remembered across nights", () => {
   const store = (start: Record<string, string> = {}): Store & { kept: Record<string, string> } => {
     const kept = { ...start };
