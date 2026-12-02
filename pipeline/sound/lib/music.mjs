@@ -11,6 +11,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { decode, loudness, sha } from "./files.mjs";
+import { mixLevel } from "./ship.mjs";
+
+/** The lead, Dec 2, 2026, 5:07 AM MT: a music item keeps ffmpeg's number while the mix's own measure agrees within this. */
+export const MIX_AGREE_LU = 0.5;
 
 const r1 = (x) => Math.round(x * 10) / 10;
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -56,6 +60,10 @@ export const shipMusic = (piece, ctx) => {
     const d = decode(out);
     const l = loudness(out);
     const bytes = fs.statSync(out).size;
+    // M31: the mix's own measure on the same shipped file. The list's `lufs` stays ffmpeg's while the two agree
+    // within MIX_AGREE_LU; where they do not, the list carries the mix's number, since the mix sets the level by it.
+    const mix = mixLevel(out);
+    const agrees = typeof mix.lufs === "number" && Math.abs(mix.lufs - r1(l.lufs)) <= MIX_AGREE_LU;
     const lines = [
       { pass: true, name: "the file decodes", detail: `${d.channels} channel(s) at ${d.rate} Hz` },
       { pass: Math.abs(d.seconds - piece.seconds) <= 1, name: "its length is the config's", detail: `${r3(d.seconds)} s against ${piece.seconds} s in the config` },
@@ -63,7 +71,7 @@ export const shipMusic = (piece, ctx) => {
       { pass: l.truePeak <= config.mix.truePeakMaxDb + 1e-9, name: "its true peak is at or under mix.truePeakMaxDb", detail: `${r1(l.truePeak)} dB against ${config.mix.truePeakMaxDb}` },
       { pass: bytes <= maxBytes, name: "it is not over budgets.site.largestFileMb", detail: `${(bytes / 1e6).toFixed(3)} MB against ${config.budgets.site.largestFileMb} MB` },
     ];
-    files[set.name] = { file: path.relative(ctx.root, out), bytes, sha256: sha(out).slice(0, 16), seconds: r3(d.seconds), channels: d.channels, rate: d.rate, lufs: r1(l.lufs), peakDb: r1(l.truePeak), readBack: { pass: lines.every((x) => x.pass), lines: lines.map((x) => `${x.pass ? "PASS" : "FAIL"}: ${x.name}: ${x.detail}`) } };
+    files[set.name] = { file: path.relative(ctx.root, out), bytes, sha256: sha(out).slice(0, 16), seconds: r3(d.seconds), channels: d.channels, rate: d.rate, lufs: agrees || typeof mix.lufs !== "number" ? r1(l.lufs) : mix.lufs, measure: mix.measure, ebur128Lufs: r1(l.lufs), mixLufs: mix.lufs ?? null, mixAgrees: agrees, peakDb: r1(l.truePeak), readBack: { pass: lines.every((x) => x.pass), lines: lines.map((x) => `${x.pass ? "PASS" : "FAIL"}: ${x.name}: ${x.detail}`) } };
   }
   return {
     id: piece.id, use: piece.use, title: piece.title, credit: creditLine(config, piece.title),

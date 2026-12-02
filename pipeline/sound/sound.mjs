@@ -47,7 +47,7 @@ import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
-import { shipSound, shipVoice, shipDecodeTest, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, listLevels, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -1276,6 +1276,9 @@ const cmdShip = () => {
   for (const row of rowsToShip) {
     for (const old of m.sfx.filter((e) => e.row === row.id)) for (const set of ctx.sets) fs.rmSync(path.join(root, old.files?.[set.name]?.file ?? "none"), { force: true });
     const { entries, lines, notShipped } = shipSound(row, ctx);
+    // M31: a bed's pieces carry their loudness by the mix's own measure, read on the files that ship.
+    listLevels(row, entries, ctx);
+    if (isBed(row)) for (const e of entries) lines.push(`- \`${e.id}\`: its loudness as the mix measures it (M31; \`levelLufs\` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufs ?? "none"} LUFS (${e.files[x.name]?.measure ?? "not measured"})`).join(", ")}. The row is a bed by the mix's rule (order 1, a loop, or the group beds).`);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
     m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
@@ -1370,6 +1373,29 @@ const cmdShip = () => {
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
       return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };
     });
+  }
+  // Decision B59: every shipped file held to the peak on the file that ships, with its numbers before and after.
+  {
+    const held = [...m.sfx, ...(m.voice ?? [])].filter((e) => e.peakHold);
+    const over = [...m.sfx, ...(m.voice ?? [])].flatMap((e) => Object.entries(e.files ?? {}).filter(([, x]) => typeof x.peakDb === "number" && x.peakDb > config.mix.truePeakMaxDb).map(([set, x]) => `\`${e.id}\` (${set} ${x.peakDb} dB)`));
+    fs.writeFileSync(
+      path.join(P.records, "PEAK-HOLD.md"),
+      [
+        "# Shipped files held to the peak (Decision B59)",
+        "",
+        `Written by \`node pipeline/sound/sound.mjs ship\`, ${mtNow()}. No call, no credits. Every number is MEASURED on the files under \`public/audio/\`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.`,
+        "",
+        `- The rule (the lead, Dec 2, 2026, 5:11 AM MT): a shipped sound or line is held to \`mix.truePeakMaxDb\` (${config.mix.truePeakMaxDb} dB) on the file that ships. Where a set's file reads back over it, the lossless cut is turned down by the overshoot and ${PEAK_MARGIN_DB} dB and both sets are encoded again; that is done again, up to three times, while a file is still over. The list's \`peakDb\` and \`lufs\` are read on the new files.`,
+        `- Never edited (the manager's call M30): ${PEAK_HOLD_NOT.map((x) => `\`${x}\``).join(", ")}.`,
+        `- The music is checked on its own shipped files by its true peak (\`audio/records/MUSIC.md\`). A loop is not held by this rule yet: none reads back over the limit.`,
+        `- Held: ${held.filter((e) => !e.peakHold.left).length} files a set. Left over the limit: ${over.length ? over.join(", ") : "none"}.`,
+        "",
+        "| File | Before (dB) | Turned down (dB) | Steps | After (dB) | The cut's whole gain now (dB) |",
+        "|---|---|---|---|---|---|",
+        ...held.map((e) => `| \`${e.id}\` | ${Object.entries(e.peakHold.before).map(([k, v]) => `${k} ${v}`).join(", ")} | ${e.peakHold.left ? "0: left as it is (M30)" : e.peakHold.turnedDownDb} | ${e.peakHold.steps ?? 0} | ${e.peakHold.after ? Object.entries(e.peakHold.after).map(([k, v]) => `${k} ${v}`).join(", ") : "as before"} | ${e.gainDb} |`),
+        "",
+      ].join("\n"),
+    );
   }
   writeManifest(MANIFEST(), m);
 

@@ -1191,7 +1191,7 @@
      "file": "sfx/beer.crate.2",
      "seconds": 3,
      "loop": null,
-     "peakDb": -0.9,
+     "peakDb": -1,
      "index": 1,
      "id": "beer.crate.2",
      "take": 2,
@@ -1241,7 +1241,7 @@
      "file": "sfx/bottle.smash.1",
      "seconds": 3,
      "loop": null,
-     "peakDb": -0.9,
+     "peakDb": -1.1,
      "index": 0,
      "id": "bottle.smash.1",
      "take": 1,
@@ -1266,7 +1266,7 @@
      "file": "sfx/glass.smash.1",
      "seconds": 2.48,
      "loop": null,
-     "peakDb": -0.7,
+     "peakDb": -1.5,
      "index": 0,
      "id": "glass.smash.1",
      "take": 1,
@@ -1291,7 +1291,7 @@
      "file": "sfx/beer.smash",
      "seconds": 3,
      "loop": null,
-     "peakDb": -0.9,
+     "peakDb": -1.7,
      "index": 0,
      "id": "beer.smash",
      "take": 1,
@@ -1779,7 +1779,7 @@
      "file": "sfx/peanut.leather.1",
      "seconds": 0.77,
      "loop": null,
-     "peakDb": -0.6,
+     "peakDb": -1.1,
      "index": 0,
      "id": "peanut.leather.1",
      "take": 1,
@@ -1849,7 +1849,7 @@
      "file": "sfx/peanut.ashtray.2",
      "seconds": 0.27,
      "loop": null,
-     "peakDb": -0.8,
+     "peakDb": -1.1,
      "index": 1,
      "id": "peanut.ashtray.2",
      "take": 1,
@@ -2717,12 +2717,12 @@
      "file": "voice/A2.01",
      "seconds": 2.36,
      "loop": null,
-     "lufs": -18.6,
-     "peakDb": -0.9,
+     "lufs": -18.9,
+     "peakDb": -1.1,
      "index": 0,
      "id": "A2.01",
      "take": 1,
-     "source": "audio/voice/cuts/A2.01.wav"
+     "source": "audio/voice/cuts/levelled/A2.01.wav"
     }
    ],
    "timing": {
@@ -3925,7 +3925,7 @@
      {
       "w": "Heh.",
       "start": 2.17,
-      "end": 2.73
+      "end": 2.42
      }
     ]
    }
@@ -3985,12 +3985,12 @@
      "file": "voice/C6.23",
      "seconds": 2.645,
      "loop": null,
-     "lufs": -15.5,
-     "peakDb": -0.8,
+     "lufs": -15.8,
+     "peakDb": -1.1,
      "index": 0,
      "id": "C6.23",
      "take": 1,
-     "source": "audio/voice/cuts/C6.23.wav"
+     "source": "audio/voice/cuts/levelled/C6.23.wav"
     }
    ],
    "timing": {
@@ -4043,12 +4043,12 @@
      "file": "voice/C6.24",
      "seconds": 0.94,
      "loop": null,
-     "lufs": -16.1,
-     "peakDb": -1,
+     "lufs": -16.4,
+     "peakDb": -1.3,
      "index": 0,
      "id": "C6.24",
      "take": 1,
-     "source": "audio/voice/cuts/C6.24.wav"
+     "source": "audio/voice/cuts/levelled/C6.24.wav"
     }
    ],
    "timing": {
@@ -4374,8 +4374,8 @@
      "file": "voice/D1.03",
      "seconds": 2.175,
      "loop": null,
-     "lufs": -18.8,
-     "peakDb": -1,
+     "lufs": -19.1,
+     "peakDb": -1.2,
      "index": 0,
      "id": "D1.03",
      "take": 1,
@@ -6040,12 +6040,12 @@
      "file": "voice/D2.72",
      "seconds": 3.74,
      "loop": null,
-     "lufs": -19.2,
-     "peakDb": -0.9,
+     "lufs": -19.4,
+     "peakDb": -1.1,
      "index": 0,
      "id": "D2.72",
      "take": 1,
-     "source": "audio/voice/cuts/D2.72.wav"
+     "source": "audio/voice/cuts/levelled/D2.72.wav"
     }
    ],
    "timing": {
@@ -7265,7 +7265,7 @@
    "id": "peanut.leather.1",
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks",
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.8 dB on disk against -42.4 dB in the source); the take itself passed the kit's machine checks",
     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A single click.\"; 2: \"A cigarette lighter being struck.\" (fails, b); 3: \"Pages turning.\" (fails, b)"
    ]
   },
@@ -14447,6 +14447,14 @@
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1.3
+     },
+     "left": "not edited in any way (the manager's call M30); its shipped file stays over the limit"
     }
    },
    {
@@ -14816,7 +14824,7 @@
     "take": 2,
     "source": "audio/sfx/cuts/beer.crate.piece2.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": -0.2,
     "take_file": "beer.crate.take2.wav",
     "sounding": {
      "start": 0.17,
@@ -14826,38 +14834,52 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/beer.crate.2.ogg",
-      "bytes": 53918,
-      "sha256": "3398b31553386606",
+      "bytes": 54029,
+      "sha256": "e9431998a02cf9b1",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/beer.crate.2.mp3",
       "bytes": 73172,
-      "sha256": "99c9d88fccd22e9c",
+      "sha256": "51745edf1d03bd51",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -1.3,
+      "peakDb": -1.5,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1.3
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1,
+      "mp3": -1.5
+     },
+     "steps": 1,
+     "held": true
     },
     "listenFirst": [
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning and settling.\" (fails, b); 2: \"A cup being set down on a table.\" (fails, b); 3: \"A coin dropping and settling.\" (fails, b)"
@@ -15063,7 +15085,7 @@
     "take": 1,
     "source": "audio/sfx/cuts/bottle.smash.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": -0.4,
+    "gainDb": -0.6,
     "take_file": "bottle.smash.take1.wav",
     "sounding": {
      "start": 0.03,
@@ -15073,38 +15095,52 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/bottle.smash.1.ogg",
-      "bytes": 44784,
-      "sha256": "2691fb40dbb2684d",
+      "bytes": 44791,
+      "sha256": "eb469334879624d3",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bottle.smash.1.mp3",
       "bytes": 73172,
-      "sha256": "3661aedf627876ed",
+      "sha256": "9905e0a4f40c0fb0",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -1,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.1
+     },
+     "steps": 1,
+     "held": true
     }
    },
    {
@@ -15167,7 +15203,7 @@
     "take": 1,
     "source": "audio/sfx/cuts/glass.smash.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": -0.1,
+    "gainDb": -0.9,
     "take_file": "glass.smash.take1.wav",
     "sounding": {
      "start": 0,
@@ -15177,38 +15213,52 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/glass.smash.1.ogg",
-      "bytes": 42175,
-      "sha256": "86b087d8f22d115f",
+      "bytes": 42217,
+      "sha256": "36c95c3db4f9f88d",
       "seconds": 2.48,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.7,
+      "peakDb": -1.5,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/glass.smash.1.mp3",
       "bytes": 61076,
-      "sha256": "71acfa46007374f0",
+      "sha256": "cc2c82604ebec4f6",
       "seconds": 2.48,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -1.1,
+      "peakDb": -1.8,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.7,
+      "mp3": -1.1
+     },
+     "turnedDownDb": 0.8,
+     "after": {
+      "opus": -1.5,
+      "mp3": -1.8
+     },
+     "steps": 2,
+     "held": true
     }
    },
    {
@@ -15271,7 +15321,7 @@
     "take": 1,
     "source": "audio/sfx/cuts/beer.smash.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": -0.4,
+    "gainDb": -1.1,
     "take_file": "beer.smash.take1.wav",
     "sounding": {
      "start": 0.11,
@@ -15281,38 +15331,52 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/beer.smash.ogg",
-      "bytes": 48187,
-      "sha256": "9f189882473800ef",
+      "bytes": 48220,
+      "sha256": "f69ec266f5d1474b",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.7,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/beer.smash.mp3",
       "bytes": 73172,
-      "sha256": "8f16c1c2930edf34",
+      "sha256": "645f0d45bcab890a",
       "seconds": 3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.7,
+      "peakDb": -1.6,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -0.7
+     },
+     "turnedDownDb": 0.7,
+     "after": {
+      "opus": -1.7,
+      "mp3": -1.6
+     },
+     "steps": 2,
+     "held": true
     }
    },
    {
@@ -17838,7 +17902,7 @@
     "source": "audio/sfx/cuts/peanut.leather.piece1.wav",
     "take_file": "peanut.leather.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": -0.5,
     "cut": {
      "start": 0,
      "end": 0.77
@@ -17852,44 +17916,58 @@
     "loudDb": -21.5,
     "brightHz": 3055,
     "listenFirst": [
-     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks",
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.8 dB on disk against -42.4 dB in the source); the take itself passed the kit's machine checks",
      "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A single click.\"; 2: \"A cigarette lighter being struck.\" (fails, b); 3: \"Pages turning.\" (fails, b)"
     ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/peanut.leather.1.ogg",
-      "bytes": 11983,
-      "sha256": "8fc91300c66f58db",
+      "bytes": 11973,
+      "sha256": "6f17d0ba2731ed78",
       "seconds": 0.77,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.6,
+      "peakDb": -1.1,
       "readBack": {
        "pass": false,
        "lines": [
         "PASS: the shipped file decodes: 36960 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.770 s on disk against 0.770 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source"
+        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.8 dB on disk against -42.4 dB in the source"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/peanut.leather.1.mp3",
       "bytes": 20180,
-      "sha256": "742c480b6c52b94c",
+      "sha256": "dc1a113a52232069",
       "seconds": 0.77,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -1,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 36960 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.770 s on disk against 0.770 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.6,
+      "mp3": -1
+     },
+     "turnedDownDb": 0.5,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.1
+     },
+     "steps": 1,
+     "held": true
     }
    },
    {
@@ -18230,7 +18308,7 @@
     "source": "audio/sfx/cuts/peanut.ashtray.piece2.wav",
     "take_file": "peanut.ashtray.piece2.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": -0.3,
     "cut": {
      "start": 0.12,
      "end": 0.39
@@ -18246,38 +18324,52 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/peanut.ashtray.2.ogg",
-      "bytes": 6638,
-      "sha256": "a5ae6032066728b8",
+      "bytes": 6619,
+      "sha256": "5ccf64477314504c",
       "seconds": 0.27,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.8,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.7 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.0 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/peanut.ashtray.2.mp3",
       "bytes": 8084,
-      "sha256": "7d6f3260c98298b0",
+      "sha256": "86787775be6ac3f7",
       "seconds": 0.27,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.7 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.0 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.8,
+      "mp3": -0.9
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.1
+     },
+     "steps": 1,
+     "held": true
     },
     "listenFirst": [
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A small bell dinging.\" (fails, b); 2: \"A bell ringing.\" (fails, b); 3: \"A stapler being used.\" (fails, b)"
@@ -22827,8 +22919,22 @@
     "piece": "A2.01",
     "speaker": "Sal",
     "kind": "line",
-    "source": "audio/voice/cuts/A2.01.wav",
-    "gainDb": 0,
+    "source": "audio/voice/cuts/levelled/A2.01.wav",
+    "gainDb": -0.2,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1.3
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.4
+     },
+     "steps": 1,
+     "held": true
+    },
     "seconds": 2.36,
     "timing": {
      "passed": true,
@@ -22881,40 +22987,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A2.01.ogg",
-      "bytes": 22221,
-      "sha256": "403770be0b22d9a0",
+      "bytes": 22200,
+      "sha256": "14066d24fc3da514",
       "seconds": 2.36,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.9 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18.6,
+      "lufs": -18.9,
       "timing": "public/audio/opus/voice/A2.01.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/A2.01.mp3",
       "bytes": 19412,
-      "sha256": "6cd8db062e220a03",
+      "sha256": "b01dcaebe02d868a",
       "seconds": 2.36,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.3,
+      "peakDb": -1.4,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -19.1,
+      "lufs": -19.3,
       "timing": "public/audio/mp3/voice/A2.01.json"
      }
     }
@@ -25133,11 +25239,18 @@
       "to": 2.42
      },
      "firstWordAfterSound": 2.14,
+     "endMovedToTheSound": [
+      {
+       "w": "Heh.",
+       "from": 2.73,
+       "to": 2.42
+      }
+     ],
      "words": [
       {
        "w": "Heh.",
        "start": 2.17,
-       "end": 2.73
+       "end": 2.42
       }
      ]
     },
@@ -25289,8 +25402,22 @@
     "piece": "peanut",
     "speaker": "Donnie",
     "kind": "line",
-    "source": "audio/voice/cuts/C6.23.wav",
-    "gainDb": 0,
+    "source": "audio/voice/cuts/levelled/C6.23.wav",
+    "gainDb": -0.3,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.8,
+      "mp3": -1.4
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -1.1,
+      "mp3": -2.1
+     },
+     "steps": 1,
+     "held": true
+    },
     "seconds": 2.645,
     "timing": {
      "passed": true,
@@ -25353,40 +25480,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.23.ogg",
-      "bytes": 24468,
-      "sha256": "70c2ef6fad15f9e5",
+      "bytes": 24427,
+      "sha256": "dfebed2784f12e07",
       "seconds": 2.645,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -0.8,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 126960 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.645 s on disk against 2.645 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.8 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -15.5,
+      "lufs": -15.8,
       "timing": "public/audio/opus/voice/C6.23.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/C6.23.mp3",
       "bytes": 21716,
-      "sha256": "1bd933624760fcd6",
+      "sha256": "624e6ee1da8fc95d",
       "seconds": 2.645,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.4,
+      "peakDb": -2.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 126960 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.645 s on disk against 2.645 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -15.9,
+      "lufs": -16.2,
       "timing": "public/audio/mp3/voice/C6.23.json"
      }
     }
@@ -25396,8 +25523,22 @@
     "piece": "peanut",
     "speaker": "Vince",
     "kind": "line",
-    "source": "audio/voice/cuts/C6.24.wav",
-    "gainDb": 0,
+    "source": "audio/voice/cuts/levelled/C6.24.wav",
+    "gainDb": -0.3,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -1,
+      "mp3": -0.8
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -1.3,
+      "mp3": -1.8
+     },
+     "steps": 1,
+     "held": true
+    },
     "seconds": 0.94,
     "timing": {
      "passed": true,
@@ -25431,40 +25572,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.24.ogg",
-      "bytes": 10505,
-      "sha256": "d30f194a3adf6f3e",
+      "bytes": 10491,
+      "sha256": "b8aa64c82c76cbe2",
       "seconds": 0.94,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1,
+      "peakDb": -1.3,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -16.1,
+      "lufs": -16.4,
       "timing": "public/audio/opus/voice/C6.24.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/C6.24.mp3",
       "bytes": 8084,
-      "sha256": "0fde9dee35aea858",
+      "sha256": "21aaa874b4612f34",
       "seconds": 0.94,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -0.8,
+      "peakDb": -1.8,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.8 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -16.6,
+      "lufs": -16.9,
       "timing": "public/audio/mp3/voice/C6.24.json"
      }
     },
@@ -26061,7 +26202,21 @@
     "speaker": "Donnie",
     "kind": "line",
     "source": "audio/voice/cuts/levelled/D1.03.wav",
-    "gainDb": -0.1,
+    "gainDb": -0.3,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -1,
+      "mp3": -0.9
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1.2,
+      "mp3": -1.7
+     },
+     "steps": 1,
+     "held": true
+    },
     "seconds": 2.175,
     "timing": {
      "passed": true,
@@ -26124,40 +26279,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.03.ogg",
-      "bytes": 20963,
-      "sha256": "bc556ec2a64117fc",
+      "bytes": 20954,
+      "sha256": "c041ae6e25c2ba86",
       "seconds": 2.175,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1,
+      "peakDb": -1.2,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 104400 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.175 s on disk against 2.175 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18.8,
+      "lufs": -19.1,
       "timing": "public/audio/opus/voice/D1.03.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/D1.03.mp3",
       "bytes": 17876,
-      "sha256": "6af4b89ae6ab61c6",
+      "sha256": "abfb3aa415ef6073",
       "seconds": 2.175,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.7,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 104400 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.175 s on disk against 2.175 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.9 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -19,
+      "lufs": -19.2,
       "timing": "public/audio/mp3/voice/D1.03.json"
      }
     },
@@ -28982,8 +29137,22 @@
     "piece": "pride",
     "speaker": "Sal",
     "kind": "line",
-    "source": "audio/voice/cuts/D2.72.wav",
-    "gainDb": 0,
+    "source": "audio/voice/cuts/levelled/D2.72.wav",
+    "gainDb": -0.2,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1.5
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.4
+     },
+     "steps": 1,
+     "held": true
+    },
     "seconds": 3.74,
     "timing": {
      "passed": true,
@@ -29066,40 +29235,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.72.ogg",
-      "bytes": 32999,
-      "sha256": "735e2ebd74e55bfe",
+      "bytes": 32989,
+      "sha256": "83be11b28a28fe2b",
       "seconds": 3.74,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -0.9,
+      "peakDb": -1.1,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.9 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -19.2,
+      "lufs": -19.4,
       "timing": "public/audio/opus/voice/D2.72.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/D2.72.mp3",
       "bytes": 30356,
-      "sha256": "5f70a087e3aa52f2",
+      "sha256": "88b220ae2b9ec324",
       "seconds": 3.74,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.5,
+      "peakDb": -1.4,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -19.7,
+      "lufs": -19.9,
       "timing": "public/audio/mp3/voice/D2.72.json"
      }
     }

@@ -36,7 +36,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 4:04:02 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 5:15:21 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `liquid.poured`: take 1, the whole take (3.000 s; its sound runs 0.11 to 2.88 s); not turned down or up (true peak -19.4 dB); `public/audio/opus/sfx/liquid.poured.ogg` (45020 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/liquid.poured.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `liquid.poured`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/liquid.poured.piece1.wav` (576044 bytes, sha256 79338bfb87432a1c); both sets are encoded from it with no filter added
