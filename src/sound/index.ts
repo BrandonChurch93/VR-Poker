@@ -148,7 +148,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     if (world.mode === "capture" || frame.frame >= 0 || !player || !loader) return;
     // The radio's piece is fetched a little before the radio comes to it.
     const now = world.room.radio.pieceId;
-    const soon = radioAt(world.seed, world.tick + Math.round(TUNING.musicAheadSeconds * clock.tickHz), clock, c).pieceId;
+    // The room's own order says which comes next; where the room keeps none, the seeded round of radio.ts.
+    const ahead = Math.round(TUNING.musicAheadSeconds * clock.tickHz);
+    const queue = world.room.radioQueue;
+    const soon = queue?.order.length ? (queue.endsAt - world.tick <= ahead ? (queue.order[queue.index + 1] ?? null) : null) : radioAt(world.seed, world.tick + ahead, clock, c).pieceId;
     const wanted = [now, soon].filter((id): id is string => id !== null && loader?.fileState(id) === "waiting");
     // A line the talk has answered with and that starts on a later tick is decoded before it starts.
     for (const line of world.talk.coming ?? []) if (loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);

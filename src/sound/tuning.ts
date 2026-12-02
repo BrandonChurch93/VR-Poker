@@ -30,8 +30,6 @@ export const TUNING = {
   moneyStacksAtFullForce: 8,
   /** The force of the fan's tick: it is the same small tick on every turn; the seeded spread moves it. */
   fanTickForce: 0.35,
-  /** bed.neon: "louder when the lamp is off" (sound/sounds.json). Its gain with the lamp on; off is 1. */
-  neonGainLampOn: 0.5,
   /** Ticks are counted from seconds with the clock; these are the fades, in seconds. */
   stopFadeSeconds: 0.05,
   lineCutFadeSeconds: 0.06,
@@ -73,18 +71,10 @@ export const TUNING = {
   firstNightBlocks: ["D1", "D5", "E1", "E2", "E9"] as readonly string[],
 } as const;
 
-/** Where the things of the room that never move sound from, in room space (src/core/world.ts: metres,
- *  the origin on the floor under the middle of the table, the player at +z, Sal at -z). STAND-IN
- *  NUMBERS: the room and the men are not built yet. When src/scenes/room and the men's folders know
- *  the real places they hand them in with `setPlaces` (src/sound/places.ts). */
-export const STAND_IN_PLACES: Record<string, Vec3> = {
-  fan: [0, 2.5, 0],
-  neon: [-2.2, 1.6, -1.6],
-  street: [0, 1.4, -3.2],
-  radio: [2.1, 1.5, -1.9],
-};
-/** A man's mouth, while his head is not built: this far out from the middle of the table beyond its
- *  edge, and this far under his eyes. */
+/** STAND-IN NUMBERS, in room space (src/core/world.ts), while the men are not built. The room's own
+ *  places are read from src/scenes/room (src/sound/places.ts). */
 /** A seat's spot on the felt ("seat:Sal"): this far in from the table's edge. */
 export const STAND_IN_SEAT_IN_FROM_RIM_M = 0.2;
+/** A man's mouth, while his head is not built: this far out from the middle of the table beyond its
+ *  edge, and this far under his eyes. */
 export const STAND_IN_MOUTH = { beyondTableEdgeM: 0.3, underEyesM: 0.07 } as const;

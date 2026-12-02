@@ -2,18 +2,21 @@
 // keeps). The men are stepped on every tick as the engine steps them (src/scenes/sal/puppet/night.ts).
 // No test here waits on wall time: the night steps its own tick clock.
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
-import type { ManState } from "../src/core/world";
+import type { ManState, World } from "../src/core/world";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
 import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
-import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint } from "../src/scenes/sal/puppet/api";
+import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint, mouthsAtRest } from "../src/scenes/sal/puppet/api";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
-import { fromPictureT, HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T, TABLE_STAND_IN, THING_PX } from "../src/scenes/sal/puppet/picture";
-import { frameOf, poseOf, sizesOf, type ManPose } from "../src/scenes/sal/puppet/pose";
+import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
+import { LINE, placeOf, ROWS, SEATS } from "../src/scenes/table/layout";
+import { FAN, holdPointOf } from "../src/scenes/table/cards";
+import { isPastTheLine } from "../src/scenes/table/money";
+import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "../src/scenes/sal/puppet/pose";
 import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respond";
 import { system as donnie } from "../src/scenes/donnie";
 import { DONNIE_FLAGGED } from "../src/scenes/donnie/parts";
@@ -73,6 +76,8 @@ interface Read {
   hips: Record<ManName, [number, number]>;
   spoke: Record<ManName, { lines: number; opened: number; openAfter: number }>;
   apiProblems: string[];
+  /** The farthest the hand that holds a fan was from the table helper's hold point outside an action of the game, metres. */
+  fanFarthest: number;
   marks: { man: ManName; action: string; mark: string; tick: number; since: number; until: number }[];
   /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
   releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
@@ -102,6 +107,7 @@ const readNight = (seed: number): Read => {
     hips: { Sal: [0, 0], Vince: [0, 0], Donnie: [0, 0] },
     spoke: { Sal: { lines: 0, opened: 0, openAfter: 0 }, Vince: { lines: 0, opened: 0, openAfter: 0 }, Donnie: { lines: 0, opened: 0, openAfter: 0 } },
     apiProblems: [],
+    fanFarthest: 0,
     marks: [],
     releases: [],
     acts: [],
@@ -182,6 +188,12 @@ const readNight = (seed: number): Read => {
             line[man] = undefined;
             if (pose.mouthOpen > 0 && !isActing(world, man)) r.spoke[man].openAfter++;
           }
+          // The hand that holds his fan is under the table helper's hold point unless an action of the game moves his cards.
+          if (pose.holdsL === "cards" && actionOf(s.action).kind !== "game") {
+            const hold = holdPointOf(man);
+            const d = Math.hypot(pose.handL[0] - hold[0], pose.handL[1] - hold[1], pose.handL[2] - hold[2]);
+            if (d > r.fanFarthest) r.fanFarthest = d;
+          }
           // What the other folders read, on every 50th step.
           if ((tick / K) % 50 === 0) {
             const box = headBox(world, man);
@@ -198,6 +210,9 @@ const readNight = (seed: number): Read => {
               const d = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1], hand[2] - shoulder[2]);
               if (d > reach + 0.001) r.apiProblems.push(`${man} at ${tick}: a hand is ${d.toFixed(3)} m from its shoulder, the arm is ${reach.toFixed(3)} m`);
             }
+            // The same places as plain data on his slice, for the folders that read only the world.
+            const same = (p: readonly number[] | undefined, q: readonly number[]) => p !== undefined && p.every((v, i) => Math.abs(v - q[i]) < 1e-6);
+            if (!same(s.head, pose.head) || !same(s.mouth, mouth) || !same(s.handL, hands.left) || !same(s.handR, hands.right)) r.apiProblems.push(`${man} at ${tick}: the places on his slice are not the places of his pose`);
             const solids = manSolids(world, man);
             if (solids.length < 8 || solids.some((x) => !(x.radius > 0))) r.apiProblems.push(`${man} at ${tick}: his solid is not whole`);
             if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
@@ -289,6 +304,8 @@ const emptyMan = (): ManState => ({
   nextBusinessAt: 0,
   inbox: [],
   queue: [],
+  playerAt: [],
+  playerMovedAt: null,
 });
 
 describe("the men: every happening of the game has its action, inside the game's own time", () => {
@@ -400,7 +417,7 @@ describe("the men: the table they act on, and the parts they stand in for", () =
     for (const night of all()) {
       expect(night.releases.length).toBeGreaterThan(20);
       for (const man of MEN) expect(night.releases.some((x) => x.man === man)).toBe(true);
-      for (const x of night.releases) expect(x.fromCentreM, `${x.man} ${x.action} at tick ${x.tick} of seed ${night.seed}`).toBeLessThan(TABLE_STAND_IN.lineRadiusM);
+      for (const x of night.releases) expect(x.fromCentreM, `${x.man} ${x.action} at tick ${x.tick} of seed ${night.seed}`).toBeLessThan(LINE.radius);
     }
     // A raise is two pushes.
     const raises = all().flatMap((n) => n.started.filter((s) => s.action === "raise").map((s) => n.releases.filter((x) => x.action === "raise" && x.tick >= s.since && x.tick <= s.until).length));
@@ -408,39 +425,27 @@ describe("the men: the table they act on, and the parts they stand in for", () =
     for (const n of raises) expect(n).toBe(2);
   });
 
-  it("the places the men's hands go to are the table helper's own, as soon as its layout is in the repo", async () => {
-    const file = join(__dirname, "..", "src", "scenes", "table", "layout.ts");
-    // Until src/scenes/table is merged there is nothing to hold the men's stand-in numbers against.
-    if (!existsSync(file)) return;
-    const path = "../src/scenes/table/layout";
-    const table = (await import(/* @vite-ignore */ path)) as {
-      LINE: { radius: number };
-      ROWS: Record<SeatName, { at: [number, number] }>;
-      SEATS: Record<SeatName, { at: [number, number] }>;
-      placeOf(id: string): { at: [number, number] };
-    };
+  it("the places the men's hands go to are the table helper's own, and the seats the men read off picture T are its seats", () => {
     const tol = config.seat.layoutToleranceM;
-    expect(TABLE_STAND_IN.lineRadiusM).toBe(table.LINE.radius);
     for (const seat of config.game.order as SeatName[]) {
-      expect(Math.hypot(TABLE_STAND_IN.rows[seat][0] - table.ROWS[seat].at[0], TABLE_STAND_IN.rows[seat][1] - table.ROWS[seat].at[1])).toBeLessThanOrEqual(tol);
       const mine = frameOf(seat).seat;
-      expect(Math.hypot(mine[0] - table.SEATS[seat].at[0], mine[2] - table.SEATS[seat].at[1])).toBeLessThanOrEqual(tol);
+      expect(Math.hypot(mine[0] - SEATS[seat].at[0], mine[2] - SEATS[seat].at[1]), seat).toBeLessThanOrEqual(tol);
     }
-    const near = (px: readonly number[], id: string): void => {
-      let at: [number, number];
-      try {
-        at = table.placeOf(id).at;
-      } catch {
-        return;
-      }
-      const m = fromPictureT(px);
-      expect(Math.hypot(m[0] - at[0], m[1] - at[1]), id).toBeLessThanOrEqual(tol);
-    };
-    near(THING_PX.deck, "deck");
-    near(THING_PX.discards, "discards");
-    for (const seat of config.game.order as SeatName[]) {
-      near(THING_PX.glass[seat], `glass.${seat}`);
-      near(THING_PX.money[seat], `money.${seat}`);
+    for (const man of MEN) {
+      const ch = CHARACTERS[man];
+      const at = (name: string) => pointOf(name, ch, frameOf(man), sizesOf(ch), trunkAtRest(ch));
+      const flat = (p: readonly number[], q: readonly number[]) => Math.hypot(p[0] - q[0], p[2] - q[1]);
+      expect(flat(at("deck"), placeOf("deck").at)).toBeLessThan(1e-9);
+      expect(flat(at("discards"), placeOf("discards").at)).toBeLessThan(1e-9);
+      expect(flat(at("glass"), placeOf(`glass.${man}`).at)).toBeLessThan(1e-9);
+      expect(flat(at("money"), placeOf(`money.${man}`).at)).toBeLessThan(1e-9);
+      expect(flat(at("cards"), ROWS[man].at)).toBeLessThan(1e-9);
+      for (const seat of config.game.order as SeatName[]) expect(flat(at(`seat:${seat}`), ROWS[seat].at)).toBeLessThan(1e-9);
+      // Where he lets go of stacks is past the line as the table helper counts it; where he knocks is not.
+      const line = at("line");
+      const knock = at("knock");
+      expect(isPastTheLine([line[0], line[2]])).toBe(true);
+      expect(isPastTheLine([knock[0], knock[2]])).toBe(false);
     }
   });
 
@@ -574,6 +579,30 @@ describe("the men: what they do", () => {
     expect(begun.filter((x) => x.done).length).toBeGreaterThanOrEqual(begun.length - 2);
   });
 
+  it("the men look at the player more when his hand moves than when he sits still", () => {
+    const watch = (moving: boolean): number => {
+      let looks = 0;
+      playMenNight({
+        seed: config.seed,
+        maxTicks: 40 * clock.tickHz,
+        each: (world) => {
+          // The hand the men will see on the next tick: a slow circle over the player's side of the felt.
+          if (moving) {
+            const a = (world.tick / clock.tickHz) * 2;
+            (world as World).hands.right.wrist.p = [0.2 + 0.15 * Math.cos(a), config.seat.tableHeightM + 0.15, 0.4 + 0.1 * Math.sin(a)];
+          }
+          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") looks++;
+        },
+      });
+      return looks;
+    };
+    const still = watch(false);
+    const moving = watch(true);
+    expect(moving).toBeGreaterThan(still * 1.3);
+    // And the same moving hand gives the same count again.
+    expect(watch(true)).toBe(moving);
+  });
+
   it("a man's mouth opens while he says a line and is shut when he has none", () => {
     for (const night of all()) {
       for (const man of MEN) {
@@ -588,5 +617,24 @@ describe("the men: what they do", () => {
 
   it("what the other folders read of the men holds on every sampled step", () => {
     for (const night of all()) expect(night.apiProblems.slice(0, 5)).toEqual([]);
+  });
+
+  it("the hand that holds a man's fan stays under the table helper's hold point through his business and his reactions", () => {
+    for (const night of all()) {
+      expect(night.fanFarthest).toBeGreaterThan(0);
+      expect(night.fanFarthest).toBeLessThan(FAN.pivotM + 0.05);
+    }
+  });
+
+  it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {
+    const mouths = mouthsAtRest();
+    expect(Object.keys(mouths).sort()).toEqual(MEN.map((m) => `${m}.mouth`).sort());
+    for (const man of MEN) {
+      const p = mouths[`${man}.mouth`];
+      const seat = frameOf(man).seat;
+      expect(Math.hypot(p[0] - seat[0], p[2] - seat[2])).toBeLessThan(0.35);
+      expect(p[1]).toBeGreaterThan(config.seat.tableHeightM + 0.25);
+      expect(p[1]).toBeLessThan(config.seat.eyeHeightM + 0.3);
+    }
   });
 });
