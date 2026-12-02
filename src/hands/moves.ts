@@ -167,7 +167,14 @@ export const movesSystem = (port: TablePort): System => ({
     // ---- the car keys past the line ----
     {
       const busy = port.playerThingsBusy(world, "keys");
-      if (!past.keys) r.toldKeys = false;
+      // A stake that was told is forgotten when the keys are back on his side or in a hand, not when they
+      // are only nudged awake where they lie (MEASURED Dec 2, 2026, seed 5: the keys won at tick 50722 lay in
+      // the middle, a man's ante woke them at 51170 and the stake was told again at 51247 and refused).
+      if (!(port.keysOverLine ? port.keysOverLine(world) : past.keys)) r.toldKeys = false;
+      // The keys are already staked in the game (a script named the stake, and the table laid them past the
+      // line for it): what lies there is that stake, not a new move, and it is not told a second time
+      // (MEASURED Dec 2, 2026, seed 3: named at tick 93060, told again at 93175 and refused by the game).
+      else if (world.game.view?.keysHand === true && stage !== "keys_offer") r.toldKeys = true;
       if (past.keys !== r.seenKeys || busy || r.keysSince < 0) r.keysSince = tick;
       r.seenKeys = past.keys;
       if (past.keys && !r.toldKeys) {
