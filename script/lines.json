@@ -6269,15 +6269,15 @@
   "trailer": true,
   "optional": false,
   "to": "the table",
-  "how": "laughing, caught off guard, quick",
+  "how": "a real laugh, caught off guard, three beats",
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[laughing, caught off guard, quick]",
+  "tag": "[a real laugh, caught off guard, three beats]",
   "added": false,
   "sound_lead": "laughs",
   "sound_mid": [],
-  "v4": "[laughing, caught off guard, quick] [laughs] Heh."
+  "v4": "[a real laugh, caught off guard, three beats] ..."
  },
  {
   "id": "C6.22",
