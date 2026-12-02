@@ -126,3 +126,31 @@
 - `watch.button.3`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/watch.button.piece3.wav` (48044 bytes, sha256 794296827a7211bf); both sets are encoded from it with no filter added
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Piece 1 (Dec 2, 2026, 1:33:07 PM MT)
+
+- Why this call: on a note, new take for piece 1: Brandon's note, Dec 2, 2026, about 12:30 PM MT (kit/addenda/012, M56)
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "The tiny side button of a small wristwatch pressed gently with a fingertip, one very faint, light, high tick, delicate and barely audible. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 0.5, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 6, charged 6 by the API's character-cost header; running total 10749 of 25000. The account read 89572 before and 89572 after (a drop of 0). That is 12.00 credits a second asked for, 12.50 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 20:33:03 GMT; character-cost: 6; content-type: audio/pcm; content-length: 92160
+- File kept: `audio/sfx/source/watch.button.piece1.note.wav` (92204 bytes, sha256 c51d899bb72708f4); raw 16-bit PCM at 48000 Hz, read as 2 channels (0.480 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.39 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 0.480 s, 48000 Hz, 2 channels; loudest sample -6.7 dB; true peak -6.7 dB; loudness -30.0 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -7.5 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one event: the call holds 1 whole stretch at silences of 0.3 s or longer: 0.110 s for 0.310 s
+- One event a call (Decision B19; `kit/addenda/007`, sections 3.3 to 3.6). The row's planned take is 3 s; this call asks for 0.5 s and one event. The words are the row's own prompt as `sound/sounds.json` has it since kit/addenda/012, sent as written
+- Kind of event: one sound (one event is one sound; the buyer's reading, the manager's too). Where a call holds more than one stretch, the loudest whole stretch is kept
+- The piece: starts 0.110 s, length 0.310 s; the call held 1 whole stretch; loudness -27.9 dB (the RMS of its loudest 0.05 s); brightness 8111 Hz (spectral centroid)
+- On a note from Brandon (`kit/addenda/012-his-answer-at-review-stop-2.md`, section 3.2, M56): Brandon's note, Dec 2, 2026, about 12:30 PM MT. The row's words are the addendum's: sounds like "the small side button of a wristwatch pressed with a fingertip: one tiny, light, high tick, barely there"; must not be "a big button, a keyboard key, a mouse click, a light switch, a camera shutter, a beep, a chime, any interface sound"
+- The prompt is the row's own, sent as written: 223 characters, no word cut and none added (the addendum: "Each prompt is sent as written here; each already asks for one event"). model and prompt_influence are the row's
+- The take's own level before any levelling: loudest sample -6.7 dB, true peak -6.7 dB, -30.0 LUFS; the piece's loudest sample -7.5 dB, its loudness -27.9 dB. A quiet take is turned up at no cost when it ships; it is not remade for being quiet (kit/addenda/007, section 3.1)
+- The pass marks (the manager's starting numbers for checks that need no ears; measured on the piece as the ship step cuts it):
+  - PASS: watch: a tick, not a click: 13 ms of the cut lie within 20 dB of its peak, in slices of 1 ms by each slice's loudest sample (no more than 25 ms asked)
+  - MISS: watch: length: the cut is 0.350 s long (no longer than 0.2 s asked)
+  - PASS: watch: energy under 500 Hz: 1% of the cut's energy lies under 500 Hz (under 10% asked)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 1:32 PM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 1:33 PM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -20,8 +20,8 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 ## 2. Rows that wait, with their planned cost
 
 - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 10743 + 0 = 10743 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 10743 + 0 = 10743 of 25000.
+- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 10749 + 0 = 10749 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 10749 + 0 = 10749 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
@@ -65,9 +65,9 @@ Kept takes that ship: 299 source files of 130 rows; shipped files read: 758 (two
 
 ## 4. The ledger
 
-- Rows (calls): 370. Credits charged, summed row by row: 10743. The last row's running total: 10743. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 368. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 2181 of the 10743 spent, in 40 ledger rows.
+- Rows (calls): 371. Credits charged, summed row by row: 10749. The last row's running total: 10749. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 369. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 2187 of the 10749 spent, in 41 ledger rows.
 
 ## 5. The music lines
 
