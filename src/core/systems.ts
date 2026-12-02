@@ -8,11 +8,11 @@ import { system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
-import { system as sound } from "../sound";
+import { sound as pageSound, system as sound } from "../sound";
 import { system as ui } from "../ui/system";
 import { handsStandIn } from "./standins/hands";
 import { movesStandIn } from "./standins/moves";
-import { talkJoin, type TalkJoin } from "./standins/talk";
+import { talkJoin, type TalkJoin } from "../talk";
 import type { System } from "./world";
 
 
@@ -26,7 +26,9 @@ export interface SystemSet {
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
 export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean } = {}): SystemSet => {
-  const talk = talkJoin();
+  // The talk times a line by its voice file where the sound has one, and in live play waits for a line's
+  // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
+  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady });
   const { playerByHands, ...rest } = setup;
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
@@ -44,7 +46,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
     room, //                                src/scenes/room (real)
-    talk.system, //                         src/talk (the real engine; this join is kept in src/core/standins/talk.ts)
+    talk.system, //                         src/talk (real)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
