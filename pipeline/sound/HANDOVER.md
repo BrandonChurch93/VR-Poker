@@ -1,5 +1,36 @@
 # Hand-over of the sound's owner
 
+## The fourth owner's first job, built (Dec 2, 2026, 9:50 AM MT): the roads of a `one` take, by one command
+
+This text is newer than everything below it. Where they differ, this text wins. It was made with no call, no credential and no purchase. Labels: MEASURED, STATED, UNKNOWN.
+
+What is built (the lead's Decision B141; the manager's calls M44 and M47; `kit/addenda/008`, section 3.2). No check and no number of the config changed. `sound/sounds.json` is read, never edited. No sound file's bytes changed.
+
+- M47: `coins.scatter`, `camera.shot`, `flare.strike`, `tonic.splash`, `tonic.grow` and `rocket.launch` are in the list `BUYERS` of `lib/pieces.mjs`, beside `crackers.string` and `tape.load`. The eight are also the list `NAMED_APART`: the rows whose own words name a sound that comes late. `dice.floor` and `beer.cap` are not in it: no row already bought is opened again. `coins.break`, `rocket.skitter`, `ext.start`, `clip.on`, `clip.off` and `clip.cut` are read as before.
+- Points 8 and 9 of step 5a below are no longer gaps. The new command `node pipeline/sound/sound.mjs roads` reads a `one` take's roads with no call. With `--none "<why>"` it writes the result on the take's ledger note (`check not passed: one sound, no hole; no cut of the take passes; the roads at no cost tried with no call: ...`) and in the row's record. The plan then says "remake due" for that take, the loop buys it first, and `buy --remake` by hand is no longer refused. No money column of the ledger moves.
+- `buyer.mjs` reads the roads after each `one` take it ships (no call, nothing written) and names the state on its line when the take did not pass whole: `ROADS TRIMMED, NAMED`, `ROADS HELD`, `ROADS TRIMMED`, `ROADS OWN NUMBER`.
+
+What the buyer types, for a `one` take whose line says `ROADS ...`:
+
+1. Read it (writes nothing): `node pipeline/sound/sound.mjs roads --id <row> --take <n>` (add `--remake` to read the remake's file). It prints the state, the measure (how many sounding parts, each hole, where the last sound stands) and the lines to type next.
+2. `ROADS WHOLE` or `ROADS OWN NUMBER`: nothing to do. `ROADS TRIMMED` on a row that is not one of the eight: the trim stands (addendum 008), nothing to do.
+3. `THE FIRST ROAD IS OPEN BY THE MEASURE` (one hole, no longer than 1.5 s, on a row of more than one sound): describe the whole take blind. If the description holds, write the entry the command printed into `pipeline/sound/one-silence.json`, then `node pipeline/sound/sound.mjs recheck "the row's own oneSilenceMaxSeconds for <file>"`, `node pipeline/sound/sound.mjs ship --id <row>`, `node pipeline/sound/sound.mjs gate`, the tests, commit, push. If the description fails: `node pipeline/sound/sound.mjs roads --id <row> --take <n> --none "<why>" --described "<each description, word for word>"`.
+4. `THE FIRST ROAD IS CLOSED BY THE MEASURE` (the hole is over 1.5 s, or more than one hole), on a held take (case b) or on a trimmed take of one of the eight rows (case c): `node pipeline/sound/sound.mjs roads --id <row> --take <n> --none "<why>"`. Then `node pipeline/sound/sound.mjs gate`, commit, push. The remake is then due first: the loop buys it (`SOUND_CREDENTIAL='<handle>' node pipeline/sound/buyer.mjs --calls 1 --kind sound`).
+5. After the remake: read its roads the same way (`--remake`). A remake that passed only with a named late sound trimmed away is marked with `roads --id <row> --take <n> --remake --none "<why>"`: the take is then failed, no second remake is due, and the measure goes to the lead for the manager (M44).
+6. The command refuses, and writes nothing: a take that passes whole or by its row's own number; a trimmed take of a row that is not one of the eight; a loop or a `perf` row; `--none` with no reason; `--none` without `--described` where the first road is open by the measure.
+
+Three things the lead must know, not changed by this owner:
+
+1. A hole that reads a hair over a round number (2.8 - 1.6 = 1.2000000000000002 s) rounds to 1.2 by Decision B22 and then fails `checkOne` by the hair, because `checkOne` compares with no margin where `strayTicks` beside it allows 1e-9 s. `roads` then says the first road is closed and to tell the lead before the remake. MEASURED on the 238 kept sound takes: with a margin of 1e-9 s at 0.75 s no take's result would change. The check was not changed: no check changes in this job.
+2. `ship` trims stray ticks by the measure, whatever the ledger says, and the loop ships right after each call. So a trimmed take of one of the eight rows sits on the branch, trimmed, until the buyer settles it by step 3 or 4. After `--none` the first take still ships trimmed until its remake is bought. Each of the eight rows must be settled before the join to main.
+3. The loop's remake of `one sound, no hole` adds this sentence to the row's words (`remakeWords`, `buyer.mjs`): "One single continuous sound from start to finish, with no pause in it." For the eight rows it goes against words that name sounds apart in time. UNKNOWN whether the manager wants it there.
+
+Tests (MEASURED): `tests/sound.roads.test.ts`, 18 tests, no call, about 7 s; one test more in `tests/sound.pieces.test.ts` for M47. On the code of `525dd6d6` 15 of these fail (MEASURED in a second work tree, removed after).
+
+---
+
+# The text of the owner before (the third), kept whole
+
 Written Dec 2, 2026, 9:11 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
 Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.

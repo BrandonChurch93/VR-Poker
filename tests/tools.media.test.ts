@@ -12,7 +12,7 @@ import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, p
 // @ts-expect-error plain JavaScript helper
 import { gainDbOf, heldVoicesOf, heldWords } from "../tools/lib/levels.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, fallsWithDistance, referenceDistanceM, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, LIVE_ROOM, pieceOf, readManifest, roadOf, soundLogOf, songsAfterBandOf, SONGS_WITHIN_DB, speakerBand, whyNot } from "../tools/mix.mjs";
+import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, fallsWithDistance, referenceDistanceM, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, roomArgsOf, LIVE_ROOM, pieceOf, readManifest, roadOf, soundLogOf, songsAfterBandOf, SONGS_WITHIN_DB, speakerBand, whyNot } from "../tools/mix.mjs";
 import { TUNING as PLAYER_TUNING } from "../src/sound/tuning";
 
 /** Where a placed sound is as loud as its file: the game's own number, never one of tools/. */
@@ -103,7 +103,7 @@ describe("the mixer", () => {
       { tick: 90, id: "not.made.yet", at: [0.3, 0.75, 0] },
       { tick: 100, id: "radio.9", kind: "music" },
     ];
-    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]), roomSendDb: PLAYER_TUNING.roomSendDb, referenceDistanceM: REF });
+    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]), ...roomArgsOf(cfg.mix), referenceDistanceM: REF });
     const a = once();
     expect(a.left).toHaveLength(240 * (RATE / 60));
     expect(a.stats.played).toBe(3);
@@ -226,7 +226,7 @@ describe("the mixer", () => {
     // The room: with the reverb on, the radio is still heard after it stopped (it feeds the room); a bed that is
     // not out of the speaker does not.
     const tail = (events: object[], bedIds: Set<string>) => {
-      const m = renderMix({ ...base, bedIds, events, reverb: true, roomSendDb: PLAYER_TUNING.roomSendDb, speakerBand });
+      const m = renderMix({ ...base, bedIds, events, reverb: true, ...roomArgsOf(cfg.mix), speakerBand });
       return rms(m.left, Math.round(RATE * 1.1), Math.round(RATE * 1.3)) * Math.pow(10, -m.stats.programGainDb / 20);
     };
     const stop = { tick: 60, action: "stop", id: "radio.mid", key: "radio" };
@@ -350,7 +350,7 @@ describe("the mixer", () => {
     const bank = { tap: sine(1000, 0.1, -20) };
     const base = { events: [{ tick: 0, id: "tap" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: load(bank) };
     expect(() => renderMix(base)).toThrow("roomSendDb");
-    expect(() => renderMix({ ...base, roomSendDb: PLAYER_TUNING.roomSendDb })).not.toThrow();
+    expect(() => renderMix({ ...base, ...roomArgsOf(cfg.mix) })).not.toThrow();
     const files = ["mix.mjs", "clip.mjs", "sampler.mjs", "talkreview.mjs", "lib/mixer.mjs", "lib/levels.mjs", "lib/loader.mjs", "lib/cardvideo.mjs"];
     for (const f of files) expect(readFileSync(join(repo, "tools", f), "utf8"), f).not.toMatch(/send\w*\s*[:=]\s*-\s*(20|14)\b/i);
     const room = roomOf(cfg.mix);
@@ -362,9 +362,9 @@ describe("the mixer", () => {
       expect(room.askedDb).toBe(-cfg.mix.roomTailBelowDryDb);
       expect(room.holds).toBe(true);
     } else {
-      expect(room.sendDb).toBe(PLAYER_TUNING.roomSendDb);
+      expect(room.sendDb).toBe(SOUND_TUNING.roomSendDb);
       expect(room.click).toEqual(CLICK);
-      expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, PLAYER_TUNING.roomSendDb), 1);
+      expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, SOUND_TUNING.roomSendDb), 1);
     }
     // 6 dB more send is 6 dB more tail; no room, no tail.
     expect(roomTailOverDryDb(0.5, -8) - roomTailOverDryDb(0.5, -14)).toBeCloseTo(6, 3);
@@ -449,7 +449,7 @@ describe("the mixer", () => {
     expect(rms(m.left, 100, RATE - 2000)).toBeGreaterThan(rms(m.left, RATE + 2000, 2 * RATE - 2000) * 1.3);
   });
   it("gives silence of the take's length when no sound has a file", () => {
-    const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null, roomSendDb: PLAYER_TUNING.roomSendDb });
+    const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null, ...roomArgsOf(cfg.mix) });
     expect(m.stats).toMatchObject({ silent: true, played: 0, skipped: 2, samples: 2 * RATE });
     expect(rms(m.left)).toBe(0);
     const bytes = wavBytes(m.left, m.right);
