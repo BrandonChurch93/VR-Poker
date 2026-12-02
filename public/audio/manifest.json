@@ -3671,6 +3671,31 @@
     }
    ]
   },
+  "tonic.open": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/tonic.open.1",
+     "seconds": 1.2,
+     "loop": null,
+     "peakDb": -9.4,
+     "index": 0,
+     "id": "tonic.open.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/tonic.open.piece1.wav"
+    },
+    {
+     "file": "sfx/tonic.open.2",
+     "seconds": 1.18,
+     "loop": null,
+     "peakDb": -9.6,
+     "index": 1,
+     "id": "tonic.open.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/tonic.open.piece2.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -8041,11 +8066,6 @@
    "row": "rocket.launch",
    "take": 2,
    "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "tonic.open",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -28929,6 +28949,130 @@
       }
      }
     }
+   },
+   {
+    "id": "tonic.open.1",
+    "row": "tonic.open",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/tonic.open.piece1.wav",
+    "take_file": "tonic.open.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1,
+    "cut": {
+     "start": 0.1,
+     "end": 1.3
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.17
+    },
+    "seconds": 1.2,
+    "held": 1,
+    "loudDb": -27.7,
+    "brightHz": 3263,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/tonic.open.1.ogg",
+      "bytes": 23825,
+      "sha256": "225de62d6d51c907",
+      "seconds": 1.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -9.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.200 s on disk against 1.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/tonic.open.1.mp3",
+      "bytes": 29972,
+      "sha256": "8be22d158430a1ba",
+      "seconds": 1.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -9.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.200 s on disk against 1.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.1 dB against -10.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "tonic.open.2",
+    "row": "tonic.open",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/tonic.open.piece2.wav",
+    "take_file": "tonic.open.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 1.28
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.15
+    },
+    "seconds": 1.18,
+    "held": 1,
+    "loudDb": -28.7,
+    "brightHz": 3478,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/tonic.open.2.ogg",
+      "bytes": 22597,
+      "sha256": "c42def53bc1a23c1",
+      "seconds": 1.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -9.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.180 s on disk against 1.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.4 dB against -14.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/tonic.open.2.mp3",
+      "bytes": 29972,
+      "sha256": "57085720b3a29006",
+      "seconds": 1.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -9.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.180 s on disk against 1.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.7 dB against -14.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -37277,11 +37421,6 @@
     "row": "rocket.launch",
     "take": 2,
     "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "tonic.open",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
