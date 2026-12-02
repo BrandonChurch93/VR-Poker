@@ -75,33 +75,66 @@ describe("every answer on the record, the mark held (the lead's Decision B34, De
     // A fourth description is never counted: two of the first three decide.
     expect(takeVerdict([ask("b"), ask("p"), ask("p"), ask("b")])).toMatchObject({ verdict: "not failed: one fail of three" });
   });
-  it("a held take leaves its ledger row as it is; the letter, applied, marks exactly the held takes and nothing else", async () => {
+  it("a take that fails two of three starts no remake; a mark made on a description alone is lifted (kit/addenda/009, section 6)", async () => {
     // @ts-expect-error a plain module with no types
-    const { applyHeld, failedByDescription, HELD_BY, DESCRIBED_MARK } = await import("../pipeline/sound/lib/described.mjs");
+    const { liftDescriptionMarks, firstTakeShips, DESCRIPTION_LIFTED } = await import("../pipeline/sound/lib/described.mjs");
+    const remade = { ...row(`remake of take 1 of 2: failed check, ${DESCRIPTION_CHECK} (two of three fail, they name a can); kept beer.cap.take1.remake.wav; checks passed; described blind with no call (Dec 2, 2026, 2:42 AM MT): check not passed: ${DESCRIPTION_CHECK} (two of three fail)`), credits_charged: "22" };
+    const measured = row("take 2 of 2; kept beer.cap.take2.wav; check not passed: one sound, no hole");
     const ledger = [
       { ...row("take 1 of 1; kept keys.drop.piece1.wav; checks passed"), row_id: "keys.drop" },
-      { ...row("take 1 of 1; kept keys.drop.piece2.wav; checks passed"), row_id: "keys.drop" },
-      row(described),
+      { ...row(described), credits_charged: "22" },
+      measured,
+      remade,
     ];
-    const data = [
-      { file: "keys.drop.piece1.wav", row: "keys.drop", verdict: "failed: two of three", held: HELD_BY, why: "descriptions 1 and 2 name another thing; and more", when: "Dec 2, 2026, 3:40 AM MT" },
-      { file: "keys.drop.piece2.wav", row: "keys.drop", verdict: "not failed", why: "", when: "Dec 2, 2026, 3:40 AM MT" },
-      { file: "beer.cap.take1.wav", row: "beer.cap", verdict: "failed: two of three", why: "they name a can", when: "Dec 2, 2026, 2:28 AM MT" },
-    ];
-    // Held: the plan still reads the piece as bought, so the row ships and no remake is due.
-    expect(unitState(ledger, "keys.drop", "sound", 1).state).toBe("bought");
-    const r = applyHeld(data, ledger);
-    expect(r.marked).toEqual(["keys.drop.piece1.wav"]);
-    expect(failedByDescription(r.rows[0].note)).toBe(true);
-    expect(r.rows[0].note.split(DESCRIBED_MARK)).toHaveLength(2);
-    expect(r.rows[0].note).not.toContain("thing; and");
-    expect(r.rows[1]).toEqual(ledger[1]);
-    expect(r.rows[2]).toEqual(ledger[2]);
-    expect(r.data[0].held).toBeUndefined();
-    expect(r.data[0].wasHeldBy).toBe(HELD_BY);
-    // The input is not written into, and a second run marks nothing more.
-    expect(ledger[0].note).toBe("take 1 of 1; kept keys.drop.piece1.wav; checks passed");
-    expect(applyHeld(r.data, r.rows).marked).toEqual([]);
+    // Before: the take failed and its remake failed, so the unit is failed and ships nothing.
+    expect(unitState(ledger, "beer.cap", "sound", 1).state).toBe("failed");
+    expect(firstTakeShips(ledger, "beer.cap", 1)).toBe(false);
+    const r = liftDescriptionMarks(ledger, "Dec 2, 2026, 3:50 AM MT");
+    expect(r.lifted).toEqual(["beer.cap.take1.wav", "beer.cap.take1.remake.wav"]);
+    expect(r.rows[1].note.endsWith(`Dec 2, 2026, 3:50 AM MT: ${DESCRIPTION_LIFTED}`)).toBe(true);
+    // A take that failed a measured check is not touched, nor a take with no mark; the input is not written into.
+    expect(r.rows[2]).toBe(measured);
+    expect(r.rows[0]).toBe(ledger[0]);
+    expect(ledger[1].note).toBe(described);
+    // After: bought, no remake due; the first take ships and the remake bought on the description is not the one kept (M26).
+    expect(unitState(r.rows, "beer.cap", "sound", 1).state).toBe("bought");
+    expect(firstTakeShips(r.rows, "beer.cap", 1)).toBe(true);
+    expect(firstTakeShips(r.rows, "beer.cap", 2)).toBe(false);
+    expect(unitState(r.rows, "beer.cap", "sound", 2).state).toBe("remake due");
+    // A second run lifts nothing more.
+    expect(liftDescriptionMarks(r.rows, "later").lifted).toEqual([]);
+    // No command marks a take failed on a description (Decision B37).
+    const fs = await import("node:fs");
+    expect(fs.readFileSync("pipeline/sound/described.mjs", "utf8")).not.toMatch(/args\.includes\("--apply-held"\)|check not passed: \$\{DESCRIPTION_CHECK\}/);
+  });
+  it("the list to listen to first is in the order of kit/addenda/009, section 6; all three naming the same must_not is told", async () => {
+    // @ts-expect-error a plain module with no types
+    const { sameMustNotThrice, namesMustNot, TWO_NAME_MUST_NOT, DESCRIBED_FLAG } = await import("../pipeline/sound/lib/described.mjs");
+    // @ts-expect-error a plain module with no types
+    const { listenFirstOf, LISTEN_ORDER, FIRST_TAKE_SHIPS } = await import("../pipeline/sound/lib/ship.mjs");
+    const a = (heard: string) => ({ heard, fails: true, half: "a" });
+    const door = { must_not: "a door knock, hollow box", heard: [a("Someone knocking on a door."), a("Knocking on a door."), a("Knocking on a door.")] };
+    expect(sameMustNotThrice(door)).toBe("door knock");
+    expect(namesMustNot(door)).toBe(3);
+    expect(sameMustNotThrice({ must_not: "a door knock, hollow box", heard: [a("Knocking on a door."), a("A hollow box."), a("Knocking on a door.")] })).toBe(null);
+    expect(sameMustNotThrice({ must_not: "a door knock", heard: [a("Knocking on a door."), { heard: "Knocking on a door.", fails: true, half: "b" }, a("Knocking on a door.")] })).toBe(null);
+    const d = (w: string) => `${DESCRIBED_FLAG} (STATED by a tool, not a hearing): ${w}`;
+    const m = {
+      notShipped: [{ row: "pour.end", take: 2, why: "x" }],
+      sfx: [
+        { row: "money.push", id: "money.push.1", listenFirst: [d("two of three fail, they only miss the thing in sounds_like")] },
+        { row: "table.knock", id: "table.knock.2", listenFirst: [d(TWO_NAME_MUST_NOT)] },
+        { row: "money.push", id: "money.push.2", listenFirst: [d("two of three fail, they only miss the thing in sounds_like")] },
+        { row: "bed.neon", id: "bed.neon", listenFirst: ["cut again at no cost (kit/addenda/008, section 3.3)"] },
+        { row: "pour.end", id: "pour.end.1", listenFirst: [d(TWO_NAME_MUST_NOT)] },
+        { row: "beer.cap", id: "beer.cap.1", listenFirst: [`${FIRST_TAKE_SHIPS}: x`, d("two of three fail, one of them names something in must_not")] },
+        { row: "quiet", id: "quiet" },
+      ],
+    };
+    const list = listenFirstOf(m);
+    expect(list.map((x: { id: string }) => x.id)).toEqual(["beer.cap.1", "pour.end.1", "bed.neon", "table.knock.2", "money.push.1"]);
+    expect(list.map((x: { order: string }) => LISTEN_ORDER.indexOf(x.order))).toEqual([0, 1, 2, 3, 4]);
+    expect(list[4].ids).toEqual(["money.push.1", "money.push.2"]); // one line a row
   });
   it("a held take is named to listen to first with the tool's words; a flag of an earlier run is taken away", async () => {
     // @ts-expect-error a plain module with no types
@@ -116,7 +149,7 @@ describe("every answer on the record, the mark held (the lead's Decision B34, De
     expect(out[0].listenFirst).toHaveLength(2);
     expect(out[0].listenFirst[0]).toBe("far from the others");
     expect(out[0].listenFirst[1]).toContain("STATED by a tool, not a hearing");
-    expect(out[0].listenFirst[1]).toContain("failed two of three, the mark held by Decision B34");
+    expect(out[0].listenFirst[1]).toContain("two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6)");
     expect(out[0].listenFirst[1]).toContain('1: "A lighter being struck." (fails, b); 2: no description came back (not run); 3: "Keys."; 4: "A zipper." (fails, b)');
     // A take with nothing to say is left exactly as it was.
     expect(out[1]).toBe(plain);

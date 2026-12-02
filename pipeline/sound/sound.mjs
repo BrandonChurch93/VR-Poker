@@ -36,7 +36,7 @@ import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, close
 import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
-import { failedByDescription, withDescribedFlags } from "./lib/described.mjs";
+import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
@@ -890,7 +890,7 @@ const shipContext = () => {
   const ledger = readLedger(P.ledger);
   // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
   const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
-  return { byDescription, state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { byDescription, firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */

@@ -9,8 +9,7 @@
 //   node pipeline/sound/described.mjs --batch <file.json>    many takes at once: [{ file, question, asks: [{ heard, c, when }] }],
 //        c the buyer's reading of that one answer: "p" passes, "a" names something in must_not, "b" only misses the
 //        thing in sounds_like, "n" no description at all (the tool's fault: asked again, then `not run`)
-//   node pipeline/sound/described.mjs --apply-held [--dry] [--no-ship]    the letter of the rule for every take whose
-//        mark is held (Decision B34): each is marked failed in its ledger row, then `npm run sound -- ship` runs
+//   (There is no command that marks a take failed on a description: kit/addenda/009, section 6, and Decision B37.)
 //
 // Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT), until the manager answers: every answer goes on the record; a
 // take that fails two of three is written so in its record and in audio/records/DESCRIBED.md (the same rows in
@@ -24,7 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { readLedger, writeLedger, num } from "./lib/ledger.mjs";
 import { spawnSync } from "node:child_process";
-import { DESCRIPTION_CHECK, DESCRIBED_MARK, HELD_BY, takeVerdict, applyHeld, describedNote } from "./lib/described.mjs";
+import { HELD_BY, takeVerdict, liftDescriptionMarks, sameMustNotThrice, namesMustNot } from "./lib/described.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -70,7 +69,7 @@ const writeRecord = (entry) => {
   const head = `## \`${entry.file}\` described blind by a tool`;
   const failed = entry.verdict.startsWith("failed");
   const reading = failed
-    ? `FAILED, two of three: ${entry.why}. ${entry.held ? `The mark is HELD by ${entry.held}: the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen \`audio/records/DESCRIBED.md\`. The letter of the rule is one command away: \`node pipeline/sound/described.mjs --apply-held\`` : "The take's one remake is due (kit/addenda/006; M19)"}`
+    ? `FAILED, two of three: ${entry.why}. ${entry.held ? `The mark is HELD by ${entry.held}: the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, and it is in \`audio/records/DESCRIBED.md\`. kit/addenda/009, section 6 (M25): a blind description fails no take and buys no remake by itself` : "Marked in the ledger before kit/addenda/009; by its section 6 (M25) a description fails no take, and the mark is lifted"}`
     : `${entry.verdict}${entry.why ? `: ${entry.why}` : ""}`;
   const lines = [`${head} (${entry.when})`, "", `- No call was made and no credits were spent. STATED by a tool (\`evaluate_audio\`), on a copy under \`out/work/\` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "${entry.question}"`, ...entry.heard.map((h, i) => `  - ${askLine(h, i)}${h.when ? `; asked ${h.when}` : ""}`), `- The row asks for: ${row.sounds_like}. It must not be: ${row.must_not ?? "(nothing named)"}.`, `- The buyer's reading of the texts side by side: ${reading}`, `- Listening: UNKNOWN (nobody in the build can hear).`];
   const old = fs.existsSync(rec) ? fs.readFileSync(rec, "utf8") : "";
@@ -118,26 +117,6 @@ if (batchFile) {
   console.log(`${n} takes written from ${batchFile}.`);
 }
 
-if (args.includes("--apply-held")) {
-  const r = applyHeld(data, readLedger(ledgerFile));
-  const held = data.filter((d) => d.held && String(d.verdict).startsWith("failed"));
-  console.log(`${held.length} takes failed two of three with the mark held; ${r.marked.length} ledger rows would be marked:`);
-  for (const f of r.marked) console.log(`  ${f}`);
-  if (args.includes("--dry")) {
-    console.log("--dry: nothing was written, and nothing was shipped again.");
-    process.exit(0);
-  }
-  writeLedger(ledgerFile, r.rows);
-  data = r.data;
-  fs.writeFileSync(dataFile, JSON.stringify(data, null, 1) + "\n");
-  for (const f of r.marked) {
-    const d = data.find((x) => x.file === f);
-    const rec = path.join(root, "audio/records", `${d.row}.md`);
-    fs.writeFileSync(rec, `${fs.readFileSync(rec, "utf8").trimEnd()}\n\n- \`${f}\`, ${mtNow()}: the held mark was applied (\`node pipeline/sound/described.mjs --apply-held\`): its ledger row says failed two of three blind descriptions, and its one remake is due (kit/addenda/006; M19).\n`);
-  }
-  console.log(`${r.marked.length} ledger rows marked.`);
-}
-
 const file = one("file");
 if (file) {
   const row = rowOf(file);
@@ -160,40 +139,23 @@ if (file) {
   // The row's record.
   const rec = path.join(root, "audio/records", `${row.id}.md`);
   const head = `## \`${file}\` described blind by a tool`;
-  const lines = [`${head} (${entry.when})`, "", `- No call was made and no credits were spent. STATED by a tool (\`evaluate_audio\`), on a copy under \`out/work/\` whose name says nothing. It is a model's text, not a hearing. Asked: "${entry.question}"`, ...entry.heard.map((h, i) => `  - ${i + 1}: "${h.heard}"${heard.length > 1 || fails.length ? (h.fails ? " (FAILS)" : " (does not fail)") : ""}`), `- The row asks for: ${row.sounds_like}. It must not be: ${row.must_not ?? "(nothing named)"}.`, `- The buyer's reading of the texts side by side: ${failed ? `FAILED, two of three: ${entry.why}. ${/\.remake\.wav$/.test(entry.file ?? "") ? "This file was the one remake: the row ships nothing of this take and is with the manager; no further call is made for it (kit/12-SOUND.md, section 6; kit/addenda/008)" : "The take's one remake is due (kit/addenda/006; M19)"}` : `not failed${entry.why ? `: ${entry.why}` : ""}`}`, `- Listening: UNKNOWN (nobody in the build can hear).`];
+  const lines = [`${head} (${entry.when})`, "", `- No call was made and no credits were spent. STATED by a tool (\`evaluate_audio\`), on a copy under \`out/work/\` whose name says nothing. It is a model's text, not a hearing. Asked: "${entry.question}"`, ...entry.heard.map((h, i) => `  - ${i + 1}: "${h.heard}"${heard.length > 1 || fails.length ? (h.fails ? " (FAILS)" : " (does not fail)") : ""}`), `- The row asks for: ${row.sounds_like}. It must not be: ${row.must_not ?? "(nothing named)"}.`, `- The buyer's reading of the texts side by side: ${failed ? `FAILED, two of three: ${entry.why}. ${/\.remake\.wav$/.test(entry.file ?? "") ? "This file was the one remake: the row ships nothing of this take and is with the manager; no further call is made for it (kit/12-SOUND.md, section 6; kit/addenda/008)" : "Marked in the ledger before kit/addenda/009; by its section 6 (M25) a description fails no take, and the mark is lifted"}` : `not failed${entry.why ? `: ${entry.why}` : ""}`}`, `- Listening: UNKNOWN (nobody in the build can hear).`];
   const old = fs.existsSync(rec) ? fs.readFileSync(rec, "utf8") : "";
   if (!old.includes(head)) {
     const mark = old.indexOf("<!-- shipped:");
     fs.writeFileSync(rec, mark >= 0 ? `${old.slice(0, mark)}${lines.join("\n")}\n\n${old.slice(mark)}` : `${old.trimEnd()}\n\n${lines.join("\n")}\n`);
   }
-  // The ledger: a failed description is the last word on the take's checks.
-  if (failed) {
-    const rows = readLedger(ledgerFile);
-    const i = rows.findIndex((r) => r.kind === "sound" && r.note.includes(`kept ${file}`));
-    if (i >= 0 && !rows[i].note.includes(DESCRIBED_MARK)) {
-      rows[i].note = `${rows[i].note}; ${DESCRIBED_MARK} (${entry.when}): check not passed: ${DESCRIPTION_CHECK} (two of three fail, ${entry.why.replace(/;/g, ",")})`;
-      writeLedger(ledgerFile, rows);
-    }
-  }
   console.log(`${file}: ${entry.verdict}.`);
 }
 
-// Every take that failed two of three has that written in its own ledger row. MEASURED Dec 2, 2026: the remake of
-// beer.cap take 1 failed two of three and its row was not marked, because the row's note already held the words
-// "blind description" as the reason it was bought, and the test above looked for those words. A remake's row
-// is marked like any other (the lead's ruling B, Dec 2, 2026, 2:50 AM MT).
+// kit/addenda/009, section 6 (M25): a blind description fails no take and buys no remake by itself. No ledger row is
+// marked on a description, and a mark made on one before that call is lifted (the last word on the checks wins).
 {
-  const rows = readLedger(ledgerFile);
-  let wrote = 0;
-  for (const d of data) {
-    if (!d.verdict.startsWith("failed") || d.held) continue;
-    const i = rows.findIndex((r) => r.kind === "sound" && r.note.includes(`kept ${d.file}`));
-    if (i < 0 || rows[i].note.includes(DESCRIBED_MARK)) continue;
-    rows[i].note = `${rows[i].note}; ${DESCRIBED_MARK} (${d.when}): check not passed: ${DESCRIPTION_CHECK} (two of three fail, ${String(d.why).replace(/;/g, ",")})`;
-    wrote++;
-    console.log(`${d.file}: its ledger row is marked now: failed two of three blind descriptions.`);
+  const r = liftDescriptionMarks(readLedger(ledgerFile), mtNow());
+  if (r.lifted.length) {
+    writeLedger(ledgerFile, r.rows);
+    for (const f of r.lifted) console.log(`${f}: the mark made on its description alone is lifted (kit/addenda/009, section 6).`);
   }
-  if (wrote) writeLedger(ledgerFile, rows);
 }
 
 const isFailed = (d) => d.verdict.startsWith("failed");
@@ -221,12 +183,12 @@ fs.writeFileSync(
     "- The tool gets a copy under `out/work/` with a name that says nothing and a question that names nothing, one ask a call. One description; a failing one is asked twice more; a take fails only if two of three fail (`kit/addenda/006`).",
     "- The buyer's reading of one answer: it passes if it names the row's thing, or its kind of sound in general words, and nothing the row must not be. It fails (a) if it names something in the row's `must_not`, and (b) if it names another thing and so misses the thing in `sounds_like`.",
     "- An ask that comes back with no description at all (\"No audio file was provided\", \"Nothing\", \"Silence\") for a file that measures as not silent is the tool's fault and not a description (B34, point 2): it is asked again, and written `not run` where it stays empty. It is neither a pass nor a fail.",
-    `- Decision B34: a take that fails two of three is written so here, in its row's record and in \`audio/records/DESCRIBED.md\`; its mark is HELD until the manager has seen that table: no ledger row is marked, no remake is bought on a description alone, the take stays in the shipped sets and is named to listen to first. The letter of the rule is one command away: \`node pipeline/sound/described.mjs --apply-held\`.`,
+    `- Decision B34: a take that fails two of three is written so here, in its row's record and in \`audio/records/DESCRIBED.md\`; its mark is HELD until the manager has seen that table: no ledger row is marked, no remake is bought on a description alone, the take stays in the shipped sets and is named to listen to first. kit/addenda/009, section 6 (M25), now says the same for good: a blind description fails no take and buys no remake by itself, and a mark made on one before is lifted.`,,
     "- Written by `node pipeline/sound/described.mjs`.",
     "",
     `Counts: ${data.length} takes described; ${firstAsk.length} not failed at the first ask; ${oneOfThree.length} not failed with one fail of three; ${held.length} failed two of three with the mark held (${held.filter((d) => d.half === "a").length} name something in \`must_not\`, ${held.filter((d) => d.half === "b").length} only miss the thing in \`sounds_like\`); ${marked.length} failed two of three and marked; ${notRun.length} not run; ${notDecided.length} not decided; ${waiting.length} not described yet. Asks that came back with no description: ${emptyAsks}.`,
     "",
-    ...section("Failed two of three, marked in the ledger", marked),
+    ...section("Failed two of three, marked in the ledger before kit/addenda/009 (the marks are lifted: a description fails no take)", marked),
     ...section("Failed two of three, the mark held (Decision B34)", held),
     ...section("Not failed: described three times and failed once (to listen to first)", oneOfThree),
     ...section("Not run: every ask came back with no description", notRun),
@@ -241,9 +203,9 @@ fs.writeFileSync(
 
 // The table for the manager (B34, point 3): the takes that fail two of three with the mark held, and the same rows as JSON.
 {
-  const rows = held.map((d) => ({ file: d.file, row: d.row, piece: d.piece ?? pieceOf(d.file), sounds_like: d.sounds_like, must_not: d.must_not, asks: d.heard.map((h) => ({ heard: h.heard, reading: h.notRun ? "not run" : h.fails ? `fails (${h.half})` : "does not fail", when: h.when ?? null })), half: d.half, why: d.why, described: d.when, held: d.held }));
+  const rows = held.map((d) => ({ file: d.file, row: d.row, piece: d.piece ?? pieceOf(d.file), sounds_like: d.sounds_like, must_not: d.must_not, asks: d.heard.map((h) => ({ heard: h.heard, reading: h.notRun ? "not run" : h.fails ? `fails (${h.half})` : "does not fail", when: h.when ?? null })), half: d.half, namesMustNot: namesMustNot(d), allThreeNameTheSameMustNot: sameMustNotThrice(d), why: d.why, described: d.when, held: d.held }));
   const counts = { takesDescribed: data.length, notFailedAtTheFirstAsk: firstAsk.length, notFailedOneFailOfThree: oneOfThree.length, failedTwoOfThreeHeld: held.length, failedNamesAMustNot_a: held.filter((d) => d.half === "a").length, failedOnlyMissesSoundsLike_b: held.filter((d) => d.half === "b").length, failedTwoOfThreeMarked: marked.length, notRun: notRun.length, notDecided: notDecided.length, notDescribedYet: waiting.length, asksWithNoDescription: emptyAsks };
-  fs.writeFileSync(tableData, JSON.stringify({ note: "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs; the marks are applied by `node pipeline/sound/described.mjs --apply-held`.", counts, rows }, null, 1) + "\n");
+  fs.writeFileSync(tableData, JSON.stringify({ note: "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs. kit/addenda/009, section 6: a blind description fails no take; nothing is marked.", counts, rows }, null, 1) + "\n");
   const byRow = new Map();
   for (const r of rows) byRow.set(r.row, [...(byRow.get(r.row) ?? []), r]);
   const keeps = (id) => sounds.find((x) => x.id === id)?.keep ?? 1;
@@ -258,31 +220,27 @@ fs.writeFileSync(
       "- The rule (`kit/12-SOUND.md`, section 6; `kit/addenda/006`): a description that names something in `must_not`, or misses the thing in `sounds_like`, fails; a take fails only if two of three fail; it is then remade once. M19: no more than ten remakes on a description alone before the manager has seen the list; 1 is used (`beer.cap`).",
       "- Which half of the rule: (a) a failing description names something in the row's `must_not`; (b) the failing descriptions only miss the thing in `sounds_like` (they name another thing).",
       "- What is held until the manager answers: no ledger row of these takes is marked, no remake is bought on a description alone, every take stays in the shipped sets and is named to listen to first with the tool's words.",
-      "- To apply the letter (every take of this table marked failed in its ledger row, its one remake due, and the sets shipped again, where a row with a marked piece ships nothing until it is remade): `node pipeline/sound/described.mjs --apply-held`. To see what it would mark and write nothing: `node pipeline/sound/described.mjs --apply-held --dry`.",
+      "- `kit/addenda/009`, section 6 (the manager's call M25, Dec 2, 2026): a blind description fails no take and buys no remake by itself. No command marks these takes (Decision B37). Where all three answers name the same `must_not` thing the row is marked so below, and a remake of it is bought only on the manager's written answer, row by row.",
       "",
       "## Counts",
       "",
-      `- Takes described: ${counts.takesDescribed} (of them ${marked.length} failed and marked before this decision: \`beer.cap\`, the lead's ruling B).`,
+      `- Takes described: ${counts.takesDescribed} (of them ${marked.length} failed and marked before this decision, the marks lifted by kit/addenda/009: \`beer.cap\`).`,
       `- Not failed at the first ask: ${counts.notFailedAtTheFirstAsk}.`,
       `- Not failed, with one fail of three (to listen to first): ${counts.notFailedOneFailOfThree}.`,
       `- Failed two of three, in this table: ${counts.failedTwoOfThreeHeld}. (a) names something in \`must_not\`: ${counts.failedNamesAMustNot_a}. (b) only misses the thing in \`sounds_like\`: ${counts.failedOnlyMissesSoundsLike_b}.`,
       `- Not run (every ask came back with no description): ${counts.notRun}. Not decided (fewer than three descriptions came back and fewer than two fail): ${counts.notDecided}.`,
       `- Single asks that came back with no description for a file that measures as not silent: ${counts.asksWithNoDescription}.`,
-      `- Rows of \`sound/sounds.json\` with at least one take in this table: ${byRow.size}. If the letter were applied, the rows that would ship nothing until remade (a row bought one event a call with a marked piece, or a row whose every kept take is marked) are named by \`--apply-held --dry\` and then by \`npm run sound -- ship\`.`,
+      `- Rows of \`sound/sounds.json\` with at least one take in this table: ${byRow.size}.`,
+      `- Takes where two of the three answers name something in \`must_not\`: ${rows.filter((r) => r.namesMustNot >= 2).length}. Takes where ALL THREE name the same \`must_not\` thing: ${rows.filter((r) => r.allThreeNameTheSameMustNot).length} (${[...new Set(rows.filter((r) => r.allThreeNameTheSameMustNot).map((r) => `\`${r.row}\``))].join(", ") || "none"}).`,
       "",
       `## The table (${rows.length})`,
       "",
       "| Row | Piece | Kept take | The row asks for (`sounds_like`) | Must not be (`must_not`) | The three answers (STATED by the tool) | Half |",
       "| --- | --- | --- | --- | --- | --- | --- |",
-      ...rows.map((r) => `| \`${r.row}\` (keeps ${keeps(r.row)}) | ${r.piece} | \`${r.file}\` | ${r.sounds_like} | ${r.must_not || "(nothing named)"} | ${asksCell(data.find((d) => d.file === r.file))} | (${r.half}) |`),
+      ...rows.map((r) => `| \`${r.row}\` (keeps ${keeps(r.row)}) | ${r.piece} | \`${r.file}\` | ${r.sounds_like} | ${r.must_not || "(nothing named)"} | ${asksCell(data.find((d) => d.file === r.file))} | (${r.half})${r.allThreeNameTheSameMustNot ? `. ALL THREE name the same \`must_not\` thing (${r.allThreeNameTheSameMustNot}): with the manager, row by row` : ""} |`),
       "",
     ].join("\n"),
   );
 }
 console.log(`SOUNDS-HEARD.md: ${data.length} described; ${firstAsk.length} not failed at the first ask, ${oneOfThree.length} one fail of three, ${held.length} failed two of three and held, ${marked.length} failed and marked, ${notRun.length} not run, ${notDecided.length} not decided, ${waiting.length} not described yet.`);
 
-// The letter, after the marks: the sets are shipped again (a row with a marked piece ships nothing until it is remade).
-if (args.includes("--apply-held") && !args.includes("--no-ship")) {
-  const r = spawnSync("node", [path.join(root, "pipeline/sound/sound.mjs"), "ship"], { cwd: root, stdio: "inherit" });
-  process.exit(r.status ?? 1);
-}

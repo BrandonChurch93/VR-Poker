@@ -220,6 +220,17 @@ export const shipSound = (row, ctx) => {
   for (let take = 1; take <= row.takes; take++) {
     let src = keptTake(ctx.sourceDir, row.id, take);
     if (!src) continue;
+    // kit/addenda/009, section 7 (M26): a remake bought on a description alone is a take not kept; the first take,
+    // which passed its measured checks, is the one that ships, first among those to listen to first.
+    let restored = null;
+    {
+      const firstFile = path.join(ctx.sourceDir, `${row.id}.take${take}.wav`);
+      if (src !== firstFile && ctx.firstTakeShips && ctx.firstTakeShips(row.id, take) && fs.existsSync(firstFile)) {
+        restored = `${FIRST_TAKE_SHIPS}: \`${path.basename(firstFile)}\` passed its measured checks and ships; its remake \`${path.basename(src)}\`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)`;
+        lines.push(`- Take ${take}: ${restored}`);
+        src = firstFile;
+      }
+    }
     // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
     // and so did its one remake. The source stays under audio/ for Brandon to hear at Review stop 2.
     if (ctx.state && ctx.state(row.id, take) === "failed") {
@@ -382,7 +393,7 @@ export const shipSound = (row, ctx) => {
     const own = ownChecks;
     const ownFlag = own.oneSilenceMaxSeconds !== ctx.checks.oneSilenceMaxSeconds ? [`passed "one sound, no hole" by the row's own number, ${own.oneSilenceMaxSeconds} s against the kit's ${ctx.checks.oneSilenceMaxSeconds} s (Decision B22; pipeline/sound/one-silence.json)`] : [];
     if (ownFlag.length) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${ownFlag[0]}; the take is not cut inside`);
-    const flags = [...ownFlag, ...strayFlag, ...loopFlag];
+    const flags = [...(restored ? [restored] : []), ...ownFlag, ...strayFlag, ...loopFlag];
     if (loopFlag.length) fs.rmSync(src, { force: true });
     lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : "the whole take at the level that ships")}`);
     entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files });
@@ -464,12 +475,48 @@ export const gameManifest = (m) => {
   }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };
+/** The first words of the flag of a take that ships again by kit/addenda/009, section 7 (M26). */
+export const FIRST_TAKE_SHIPS = "the first take ships";
+
+/** The classes of the list to listen to first, in its order (kit/addenda/009, section 6; M26 puts `beer.cap` first). */
+export const LISTEN_ORDER = [
+  "a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26)",
+  "a row with a failed take",
+  "a row passed by a no-cost road, or a piece flagged by a measure",
+  "two of three blind descriptions name something in must_not",
+  "the blind descriptions only miss the thing in sounds_like (one line a row)",
+];
+
+/**
+ * The list to listen to first at Review stop 2, ordered so that its head stays short (kit/addenda/009, section 6):
+ * rows with a failed take; rows passed by a no-cost road; takes where two of three answers name a `must_not`; then
+ * the takes that only miss `sounds_like`, one line a row.
+ */
+export const listenFirstOf = (m) => {
+  const failedRows = new Set((m.notShipped ?? []).map((x) => x.row));
+  const described = (w) => String(w).startsWith("blind description");
+  const classOf = (e) => {
+    if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 0;
+    if (failedRows.has(e.row)) return 1;
+    if (e.listenFirst.some((w) => !described(w))) return 2;
+    if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 3;
+    return 4;
+  };
+  const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ e, c: classOf(e) }));
+  const out = [];
+  for (let c = 0; c < 4; c++) for (const { e } of flagged.filter((x) => x.c === c)) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
+  const byRow = new Map();
+  for (const { e } of flagged.filter((x) => x.c === 4)) byRow.set(e.row, [...(byRow.get(e.row) ?? []), e]);
+  for (const [row, list] of byRow) out.push({ row, id: list[0].id, ids: list.map((e) => e.id), order: LISTEN_ORDER[4], why: list.map((e) => `${e.id}: ${e.listenFirst.join(" | ")}`) });
+  return out;
+};
+
 export const writeManifest = (file, m) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const { note, ...record } = m;
   // The rows to listen to first at Review stop 2: every shipped file that carries a flag (a piece far from the
   // others of its row, a row passed by its own number, a cut again at no cost).
-  const listenFirst = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ row: e.row, id: e.id, why: e.listenFirst }));
+  const listenFirst = listenFirstOf(m);
   fs.writeFileSync(file, JSON.stringify({ note, ...gameManifest(m), notShipped: m.notShipped ?? [], listenFirst, record }, null, 1) + "\n");
 };
 

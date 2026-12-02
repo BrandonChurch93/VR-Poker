@@ -1,5 +1,5 @@
 {
- "note": "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs; the marks are applied by `node pipeline/sound/described.mjs --apply-held`.",
+ "note": "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs. kit/addenda/009, section 6: a blind description fails no take; nothing is marked.",
  "counts": {
   "takesDescribed": 217,
   "notFailedAtTheFirstAsk": 52,
@@ -38,6 +38,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -66,6 +68,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 2,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -94,6 +98,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -122,6 +128,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -150,6 +158,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -178,6 +188,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -206,6 +218,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -234,6 +248,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 3,
+   "allThreeNameTheSameMustNot": "break glass",
    "why": "descriptions 1, 2 and 3 name something the row must not be",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -262,6 +278,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 2,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -290,6 +308,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -318,6 +338,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -346,6 +368,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -374,6 +398,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -402,6 +428,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -430,6 +458,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -458,6 +488,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -486,6 +518,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -514,6 +548,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 3,
+   "allThreeNameTheSameMustNot": "door knock",
    "why": "descriptions 1, 2 and 3 name something the row must not be",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -547,6 +583,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -575,6 +613,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -603,6 +643,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -631,6 +673,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -659,6 +703,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -687,6 +733,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -720,6 +768,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -753,6 +803,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -781,6 +833,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; description 1 names something the row must not be; description 3 names another thing and misses what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -819,6 +873,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 5 name another thing and miss what the row asks for; asks 2, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -867,6 +923,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 4, 5 and 7 name another thing and miss what the row asks for; asks 1, 2, 3, 6 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -900,6 +958,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -938,6 +998,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 5 name another thing and miss what the row asks for; asks 3, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -966,6 +1028,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -994,6 +1058,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1022,6 +1088,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1055,6 +1123,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1083,6 +1153,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1111,6 +1183,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1139,6 +1213,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1167,6 +1243,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1200,6 +1278,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1228,6 +1308,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1256,6 +1338,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1284,6 +1368,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1312,6 +1398,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1340,6 +1428,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1383,6 +1473,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1 and 6 name another thing and miss what the row asks for; asks 2, 3, 4, 5 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1411,6 +1503,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1439,6 +1533,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1472,6 +1568,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1500,6 +1598,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1533,6 +1633,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1591,6 +1693,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 6 and 9 name another thing and miss what the row asks for; asks 1, 2, 3, 4, 5, 7, 8 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1619,6 +1723,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1647,6 +1753,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names something the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1675,6 +1783,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1703,6 +1813,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1731,6 +1843,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1764,6 +1878,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1797,6 +1913,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1825,6 +1943,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1868,6 +1988,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1 and 6 name another thing and miss what the row asks for; asks 2, 3, 4, 5 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1911,6 +2033,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 5 and 6 name another thing and miss what the row asks for; asks 2, 3, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1939,6 +2063,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1967,6 +2093,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -1995,6 +2123,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2028,6 +2158,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2061,6 +2193,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2089,6 +2223,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2117,6 +2253,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2145,6 +2283,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names something the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2173,6 +2313,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2201,6 +2343,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2229,6 +2373,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2282,6 +2428,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 4, 5 and 8 name another thing and miss what the row asks for; asks 1, 2, 3, 6, 7 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2310,6 +2458,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 2,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name something the row must not be",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2338,6 +2488,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; description 3 names something the row must not be; description 1 names another thing and misses what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2376,6 +2528,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 5 name another thing and miss what the row asks for; asks 1, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2434,6 +2588,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 5 and 9 name another thing and miss what the row asks for; asks 2, 3, 4, 6, 7, 8 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2477,6 +2633,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 5 and 6 name another thing and miss what the row asks for; asks 1, 3, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2505,6 +2663,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2533,6 +2693,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2561,6 +2723,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2589,6 +2753,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2617,6 +2783,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2645,6 +2813,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2678,6 +2848,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2711,6 +2883,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2739,6 +2913,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2767,6 +2943,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2795,6 +2973,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2823,6 +3003,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2851,6 +3033,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2879,6 +3063,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; description 1 names something the row must not be; description 2 names another thing and misses what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2912,6 +3098,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2940,6 +3128,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2968,6 +3158,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -2996,6 +3188,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3024,6 +3218,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3052,6 +3248,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3080,6 +3278,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3108,6 +3308,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3136,6 +3338,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3164,6 +3368,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3192,6 +3398,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3220,6 +3428,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3248,6 +3458,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3276,6 +3488,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3309,6 +3523,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3337,6 +3553,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3365,6 +3583,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 1,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3403,6 +3623,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 5 name another thing and miss what the row asks for; asks 2, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3431,6 +3653,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3459,6 +3683,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3487,6 +3713,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3515,6 +3743,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3543,6 +3773,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3571,6 +3803,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3599,6 +3833,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3647,6 +3883,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 5 and 7 name another thing and miss what the row asks for; asks 1, 3, 4, 6 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3680,6 +3918,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3723,6 +3963,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 6 name another thing and miss what the row asks for; asks 2, 4, 5 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3776,6 +4018,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1 and 8 name another thing and miss what the row asks for; asks 2, 3, 4, 5, 6, 7 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3809,6 +4053,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3852,6 +4098,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 3, 4 and 6 name another thing and miss what the row asks for; asks 1, 2, 5 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3890,6 +4138,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3923,6 +4173,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3951,6 +4203,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -3979,6 +4233,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4007,6 +4263,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4035,6 +4293,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4063,6 +4323,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4101,6 +4363,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 4 and 5 name another thing and miss what the row asks for; asks 1, 3 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4129,6 +4393,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4157,6 +4423,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4185,6 +4453,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4223,6 +4493,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4261,6 +4533,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 4 and 5 name another thing and miss what the row asks for; asks 2, 3 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4294,6 +4568,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 2 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4322,6 +4598,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4350,6 +4628,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4378,6 +4658,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4426,6 +4708,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 3, 4 and 7 name another thing and miss what the row asks for; asks 1, 2, 5, 6 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4454,6 +4738,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4482,6 +4768,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4510,6 +4798,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4538,6 +4828,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 3,
+   "allThreeNameTheSameMustNot": "shuff",
    "why": "descriptions 1, 2 and 3 name something the row must not be",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4566,6 +4858,8 @@
     }
    ],
    "half": "a",
+   "namesMustNot": 3,
+   "allThreeNameTheSameMustNot": "shuff",
    "why": "descriptions 1, 2 and 3 name something the row must not be",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4604,6 +4898,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 5 name another thing and miss what the row asks for; asks 1, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4632,6 +4928,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4665,6 +4963,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4693,6 +4993,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4721,6 +5023,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4749,6 +5053,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4782,6 +5088,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4810,6 +5118,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4843,6 +5153,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4881,6 +5193,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4919,6 +5233,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 1, 2 and 5 name another thing and miss what the row asks for; asks 3, 4 came back with no description and are written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
@@ -4952,6 +5268,8 @@
     }
    ],
    "half": "b",
+   "namesMustNot": 0,
+   "allThreeNameTheSameMustNot": null,
    "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
    "described": "Dec 2, 2026, 3:37 AM MT",
    "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"

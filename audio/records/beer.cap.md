@@ -126,9 +126,11 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:14:46 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:46:59 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- Take 1: NOTHING SHIPS: take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it
+- Take 1: the first take ships: `beer.cap.take1.wav` passed its measured checks and ships; its remake `beer.cap.take1.remake.wav`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)
+- `beer.cap.1`: take 1, the whole take (2.000 s; its sound runs 0.17 to 1.61 s); turned down 0.8 dB (true peak -0.2 dB, over -1 dB); `public/audio/opus/sfx/beer.cap.1.ogg` (28066 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.cap.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `beer.cap.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/beer.cap.piece1.wav` (384044 bytes, sha256 cd5a9b99578dcbf7); both sets are encoded from it with no filter added
 - Take 2: NOTHING SHIPS: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

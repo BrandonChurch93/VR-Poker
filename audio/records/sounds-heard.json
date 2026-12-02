@@ -12,17 +12,20 @@
    },
    {
     "heard": "Opening a soda can.",
-    "fails": true
+    "fails": true,
+    "half": "a"
    },
    {
     "heard": "Opening a beverage can.",
-    "fails": true
+    "fails": true,
+    "half": "a"
    }
   ],
   "why": "descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time)",
   "verdict": "failed: two of three",
   "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
-  "when": "Dec 2, 2026, 2:31 AM MT"
+  "when": "Dec 2, 2026, 2:31 AM MT",
+  "half": "a"
  },
  {
   "file": "beer.cap.take1.remake.wav",
@@ -33,11 +36,13 @@
   "heard": [
    {
     "heard": "Opening a soda can.",
-    "fails": true
+    "fails": true,
+    "half": "a"
    },
    {
     "heard": "A fart followed by a click.",
-    "fails": true
+    "fails": true,
+    "half": "b"
    },
    {
     "heard": "Opening a bottle.",
@@ -47,7 +52,8 @@
   "why": "description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again)",
   "verdict": "failed: two of three",
   "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
-  "when": "Dec 2, 2026, 2:42 AM MT"
+  "when": "Dec 2, 2026, 2:42 AM MT",
+  "half": "a"
  },
  {
   "file": "pour.stream.take1.remake.wav",

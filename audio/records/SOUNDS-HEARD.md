@@ -6,17 +6,18 @@ The blind description of `kit/12-SOUND.md`, section 6 (the manager's calls M18 a
 - The tool gets a copy under `out/work/` with a name that says nothing and a question that names nothing, one ask a call. One description; a failing one is asked twice more; a take fails only if two of three fail (`kit/addenda/006`).
 - The buyer's reading of one answer: it passes if it names the row's thing, or its kind of sound in general words, and nothing the row must not be. It fails (a) if it names something in the row's `must_not`, and (b) if it names another thing and so misses the thing in `sounds_like`.
 - An ask that comes back with no description at all ("No audio file was provided", "Nothing", "Silence") for a file that measures as not silent is the tool's fault and not a description (B34, point 2): it is asked again, and written `not run` where it stays empty. It is neither a pass nor a fail.
-- Decision B34: a take that fails two of three is written so here, in its row's record and in `audio/records/DESCRIBED.md`; its mark is HELD until the manager has seen that table: no ledger row is marked, no remake is bought on a description alone, the take stays in the shipped sets and is named to listen to first. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`.
+- Decision B34: a take that fails two of three is written so here, in its row's record and in `audio/records/DESCRIBED.md`; its mark is HELD until the manager has seen that table: no ledger row is marked, no remake is bought on a description alone, the take stays in the shipped sets and is named to listen to first. kit/addenda/009, section 6 (M25), now says the same for good: a blind description fails no take and buys no remake by itself, and a mark made on one before is lifted.
+
 - Written by `node pipeline/sound/described.mjs`.
 
 Counts: 217 takes described; 52 not failed at the first ask; 4 not failed with one fail of three; 159 failed two of three with the mark held (16 name something in `must_not`, 143 only miss the thing in `sounds_like`); 2 failed two of three and marked; 0 not run; 0 not decided; 0 not described yet. Asks that came back with no description: 108.
 
-## Failed two of three, marked in the ledger (2)
+## Failed two of three, marked in the ledger before kit/addenda/009 (the marks are lifted: a description fails no take) (2)
 
 | Kept take | The row asks for | Must not be | What the tool says it hears (STATED) | The buyer's reading | Described |
 | --- | --- | --- | --- | --- | --- |
-| `beer.cap.take1.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a bottle.<br>2: Opening a soda can. (FAILS)<br>3: Opening a beverage can. (FAILS) | descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time) | Dec 2, 2026, 2:31 AM MT |
-| `beer.cap.take1.remake.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a soda can. (FAILS)<br>2: A fart followed by a click. (FAILS)<br>3: Opening a bottle. | description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again) | Dec 2, 2026, 2:42 AM MT |
+| `beer.cap.take1.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a bottle.<br>2: Opening a soda can. (FAILS a)<br>3: Opening a beverage can. (FAILS a) | descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time) | Dec 2, 2026, 2:31 AM MT |
+| `beer.cap.take1.remake.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a soda can. (FAILS a)<br>2: A fart followed by a click. (FAILS b)<br>3: Opening a bottle. | description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again) | Dec 2, 2026, 2:42 AM MT |
 
 ## Failed two of three, the mark held (Decision B34) (159)
 

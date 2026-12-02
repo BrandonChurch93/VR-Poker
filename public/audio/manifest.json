@@ -1159,6 +1159,21 @@
     }
    ]
   },
+  "beer.cap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/beer.cap.1",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "beer.cap.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/beer.cap.piece1.wav"
+    }
+   ]
+  },
   "beer.crate": {
    "kind": "sound",
    "pieces": [
@@ -3156,16 +3171,6 @@
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
-   "row": "beer.cap",
-   "take": 1,
-   "why": "take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it"
-  },
-  {
-   "row": "beer.cap",
-   "take": 2,
-   "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
    "row": "A5.07",
    "take": 1,
    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
@@ -3194,12 +3199,27 @@
    "row": "pride",
    "take": 1,
    "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "beer.cap",
+   "take": 2,
+   "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
   {
+   "row": "beer.cap",
+   "id": "beer.cap.1",
+   "order": "a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26)",
+   "why": [
+    "the first take ships: `beer.cap.take1.wav` passed its measured checks and ships; its remake `beer.cap.take1.remake.wav`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)",
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a bottle.\"; 2: \"Opening a soda can.\" (fails, a); 3: \"Opening a beverage can.\" (fails, a)"
+   ]
+  },
+  {
    "row": "cards.deal",
    "id": "cards.deal.5",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its length 0.25 s against the row's middle 0.58 s"
    ]
@@ -3207,27 +3227,34 @@
   {
    "row": "cards.slide",
    "id": "cards.slide.4",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its brightness 671 Hz against the row's middle 1795 Hz"
+    "its brightness 671 Hz against the row's middle 1795 Hz",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A bell dinging in a subway.\" (fails, b); 2: no description came back (not run); 3: \"Tearing paper.\" (fails, b); 4: \"A beep.\" (fails, b)"
    ]
   },
   {
    "row": "money.roll",
    "id": "money.roll.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its brightness 572 Hz against the row's middle 1203 Hz"
+    "its brightness 572 Hz against the row's middle 1203 Hz",
+    "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors cutting.\" (fails, b); 2: \"A coin dropping on a hard surface.\" (fails, a); 3: \"A ratchet clicking.\" (fails, b)"
    ]
   },
   {
    "row": "money.roll",
    "id": "money.roll.3",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its brightness 3569 Hz against the row's middle 1203 Hz"
+    "its brightness 3569 Hz against the row's middle 1203 Hz",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A page turning\" (fails, b); 2: \"A printer printing.\" (fails, b); 3: \"Someone using a stapler.\" (fails, b)"
    ]
   },
   {
    "row": "table.knock",
    "id": "table.knock.3",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its brightness 256 Hz against the row's middle 580 Hz"
    ]
@@ -3235,6 +3262,7 @@
   {
    "row": "pour.stream",
    "id": "pour.stream",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "cut again at no cost (kit/addenda/008, section 3.3; Decision B20): the whole take (`pour.stream.take1.remake.wav`, 8.000 s) failed only its two ends (the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)); kept is its stretch 0.50 to 8.00 s, the first 0.50 s and the last 0.00 s cut away, the ends joined by a crossfade of 0.25 s (equal power; fade laws tried: equal power), a loop of 7.250 s; the level across the crossfade is -47.9 dB, and stretches of the same length elsewhere in the loop run from -51.1 to -37.6 dB"
    ]
@@ -3242,13 +3270,16 @@
   {
    "row": "pour.glug",
    "id": "pour.glug.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its brightness 2633 Hz against the row's middle 519 Hz"
+    "its brightness 2633 Hz against the row's middle 519 Hz",
+    "blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"A ticking clock.\" (fails, b); 2: \"Liquid pouring\"; 3: \"Liquid pouring.\""
    ]
   },
   {
    "row": "beer.down",
    "id": "beer.down.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file"
    ]
@@ -3256,13 +3287,16 @@
   {
    "row": "lighter.strike",
    "id": "lighter.strike.1",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its length 0.78 s against the row's middle 0.13 s"
+    "its length 0.78 s against the row's middle 0.13 s",
+    "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A match being struck.\" (fails, a); 2: \"A lighter striking.\"; 3: \"Opening a soda can.\" (fails, b)"
    ]
   },
   {
    "row": "lighter.miss",
    "id": "lighter.miss.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its length 0.44 s against the row's middle 0.13 s"
    ]
@@ -3270,43 +3304,54 @@
   {
    "row": "cigar.draw",
    "id": "cigar.draw.1",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click"
+    "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mosquito buzzing.\" (fails, b); 2: no description came back (not run); 3: \"A golf club hitting a ball followed by rapid camera shutter clicks.\" (fails, b); 4: \"Typing on a typewriter.\" (fails, b)"
    ]
   },
   {
    "row": "cigar.ash",
    "id": "cigar.ash.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its length 0.17 s against the row's middle 0.40 s",
-    "its brightness 557 Hz against the row's middle 2402 Hz"
+    "its brightness 557 Hz against the row's middle 2402 Hz",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pulling adhesive tape.\" (fails, b); 2: \"A single bell ring.\" (fails, b); 3: no description came back (not run); 4: \"A computer mouse clicking.\" (fails, b)"
    ]
   },
   {
    "row": "peanut.bowl",
    "id": "peanut.bowl.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file",
-    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks"
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Shaking a pill bottle.\" (fails, b); 2: \"Dice rolling.\" (fails, b); 3: \"Coins jingling\" (fails, b)"
    ]
   },
   {
    "row": "peanut.leather",
    "id": "peanut.leather.1",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks"
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks",
+    "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A single click.\"; 2: \"A cigarette lighter being struck.\" (fails, b); 3: \"Pages turning.\" (fails, b)"
    ]
   },
   {
    "row": "peanut.ashtray",
    "id": "peanut.ashtray.1",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its length 0.64 s against the row's middle 0.23 s"
+    "its length 0.64 s against the row's middle 0.23 s",
+    "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A person typing on a keyboard.\" (fails, b); 2: \"A zipper being zipped.\" (fails, b); 3: \"A coin dropping.\" (fails, a)"
    ]
   },
   {
    "row": "dice.floor",
    "id": "dice.floor.1",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "cut again at no cost (kit/addenda/008, section 3.2): 4 stray ticks after the main sound trimmed away with the tail (1.72 s for 0.010 s, 2.00 s for 0.020 s, 2.08 s for 0.020 s, 2.16 s for 0.020 s); the main sound ends at 0.56 s, 1.16 s of silence follow, and the file ships as 0 to 0.59 s of the take's 2.48 s"
    ]
@@ -3314,6 +3359,7 @@
   {
    "row": "dice.floor",
    "id": "dice.floor.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "cut again at no cost (kit/addenda/008, section 3.2): 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s); the main sound ends at 0.76 s, 1.30 s of silence follow, and the file ships as 0 to 0.79 s of the take's 2.48 s"
    ]
@@ -3321,8 +3367,1017 @@
   {
    "row": "felt.brush",
    "id": "felt.brush.3",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks"
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper zipping\" (fails, b); 2: \"Zipping a zipper\" (fails, b); 3: \"Rapid ratcheting clicks.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.pickup",
+   "id": "cards.pickup.2",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)"
+   ]
+  },
+  {
+   "row": "cards.pickup",
+   "id": "cards.pickup.3",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "money.jacket",
+   "id": "money.jacket.1",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a jacket\" (fails, a); 2: \"Rustling.\"; 3: \"A zipper and clothing rustling.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "table.knock",
+   "id": "table.knock.2",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "glass.tip",
+   "id": "glass.tip.1",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "glass.tip",
+   "id": "glass.tip.2",
+   "order": "two of three blind descriptions name something in must_not",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "bed.room_tone",
+   "id": "bed.room_tone",
+   "ids": [
+    "bed.room_tone"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "bed.room_tone: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Airplane cabin humming.\" (fails, b); 2: \"An engine running.\" (fails, b); 3: \"A continuous engine hum.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "bed.fan_motor",
+   "id": "bed.fan_motor",
+   "ids": [
+    "bed.fan_motor"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "bed.fan_motor: blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Airplane cabin noise.\" (fails, b); 2: \"An electric motor running.\"; 3: \"A high-pitched motor winding up.\""
+   ]
+  },
+  {
+   "row": "neon.flicker",
+   "id": "neon.flicker.1",
+   "ids": [
+    "neon.flicker.1",
+    "neon.flicker.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "neon.flicker.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipper.\" (fails, b); 2: \"A train on the railroad tracks.\" (fails, b); 3: \"An electric spark.\" (fails, b)",
+    "neon.flicker.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tape rewinding\" (fails, b); 2: \"Static crackling\" (fails, b); 3: \"A train moving on tracks.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "bed.street",
+   "id": "bed.street",
+   "ids": [
+    "bed.street"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "bed.street: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Water flowing and splashing.\" (fails, b); 2: \"A street sweeper truck operating.\" (fails, b); 3: \"Rain\" (fails, a)"
+   ]
+  },
+  {
+   "row": "bed.radio_static",
+   "id": "bed.radio_static",
+   "ids": [
+    "bed.radio_static"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "bed.radio_static: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Static.\"; 2: \"Geiger counter clicking.\" (fails, b); 3: \"White noise.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "cards.riffle",
+   "id": "cards.riffle.2",
+   "ids": [
+    "cards.riffle.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.riffle.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Flipping pages of a book\" (fails, b); 2: \"Flipping through a book.\" (fails, b); 3: \"Flipping pages.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.deal",
+   "id": "cards.deal.1",
+   "ids": [
+    "cards.deal.1",
+    "cards.deal.2",
+    "cards.deal.3",
+    "cards.deal.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.deal.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Shuffling a deck of cards.\"; 3: \"Spraying an aerosol can.\" (fails, b)",
+    "cards.deal.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A zipper being zipped.\" (fails, b); 3: \"A lighter clicking.\" (fails, b); 4: no description came back (not run); 5: \"Striking a match.\" (fails, b)",
+    "cards.deal.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A zipper zipping.\" (fails, b); 4: \"Paper tearing.\" (fails, b); 5: no description came back (not run); 6: no description came back (not run); 7: \"Paper tearing.\" (fails, b)",
+    "cards.deal.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"A moving train blowing its whistle.\" (fails, b); 3: \"A lighter striking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.toss",
+   "id": "cards.toss.2",
+   "ids": [
+    "cards.toss.2",
+    "cards.toss.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.toss.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A page turning\" (fails, b); 2: \"Paper turning and a hole punch\" (fails, b); 3: \"Pages turning and stamping.\" (fails, b)",
+    "cards.toss.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pages turning.\" (fails, b); 2: \"Flipping pages of a book.\" (fails, b); 3: \"Turning pages of a book.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.flip",
+   "id": "cards.flip.1",
+   "ids": [
+    "cards.flip.1",
+    "cards.flip.2",
+    "cards.flip.3",
+    "cards.flip.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.flip.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A single chime.\" (fails, b); 3: \"A page turning.\" (fails, b); 4: \"Pages turning.\" (fails, b)",
+    "cards.flip.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A coin dropping\" (fails, b); 4: \"A bell ringing.\" (fails, b); 5: \"Typing on a keyboard.\" (fails, b)",
+    "cards.flip.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Crumpling paper.\" (fails, b); 2: \"A lighter being struck.\" (fails, b); 3: \"Crumpling paper.\" (fails, b)",
+    "cards.flip.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pages flipping.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Flipping pages of a book.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.pickup",
+   "id": "cards.pickup.1",
+   "ids": [
+    "cards.pickup.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.pickup.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Flipping pages.\" (fails, b); 2: \"Dealing cards\"; 3: \"Hands clapping.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.slide",
+   "id": "cards.slide.1",
+   "ids": [
+    "cards.slide.1",
+    "cards.slide.2",
+    "cards.slide.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.slide.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: no description came back (not run); 3: \"A tearing sound.\" (fails, b); 4: \"A stapler.\" (fails, b)",
+    "cards.slide.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A stapler clicking.\" (fails, b); 2: \"Paper tearing.\" (fails, b); 3: \"A ripping sound.\" (fails, b)",
+    "cards.slide.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tearing paper.\" (fails, b); 2: \"A single ding.\" (fails, b); 3: \"Paper being torn.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cards.floor",
+   "id": "cards.floor",
+   "ids": [
+    "cards.floor"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cards.floor: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mechanical ratcheting sound.\" (fails, b); 2: \"Crumpling and tearing paper\" (fails, b); 3: \"Tearing paper\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.push",
+   "id": "money.push.1",
+   "ids": [
+    "money.push.1",
+    "money.push.2",
+    "money.push.3",
+    "money.push.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.push.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A woodpecker pecking on wood.\" (fails, b); 2: \"A mechanical switch clicking.\" (fails, b); 3: \"A rapid ticking sound.\" (fails, b)",
+    "money.push.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Cards being shuffled.\" (fails, b); 2: \"A train or railroad car.\" (fails, b); 3: no description came back (not run); 4: \"Scissors snipping.\" (fails, b)",
+    "money.push.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Finger snapping\" (fails, b); 3: \"A zipper zipping.\" (fails, b)",
+    "money.push.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Hands rubbing together\" (fails, b); 2: \"A stapler\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Crumpling paper\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.drop",
+   "id": "money.drop.1",
+   "ids": [
+    "money.drop.1",
+    "money.drop.2",
+    "money.drop.3",
+    "money.drop.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.drop.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
+    "money.drop.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
+    "money.drop.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
+    "money.drop.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.rake",
+   "id": "money.rake.1",
+   "ids": [
+    "money.rake.1",
+    "money.rake.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.rake.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Sweeping a floor.\" (fails, b); 2: \"A broom sweeping.\" (fails, b); 3: \"Sweeping with a broom\" (fails, b)",
+    "money.rake.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping.\" (fails, b); 2: \"Scissors cutting paper.\" (fails, b); 3: \"Sniffing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.roll",
+   "id": "money.roll.1",
+   "ids": [
+    "money.roll.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.roll.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: \"A zipper zipping.\" (fails, b); 5: \"Typing on a manual typewriter.\" (fails, b); 6: no description came back (not run); 7: no description came back (not run); 8: \"Scissors cutting\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.handle",
+   "id": "money.handle.1",
+   "ids": [
+    "money.handle.1",
+    "money.handle.2",
+    "money.handle.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.handle.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing\" (fails, b); 2: \"A page turning.\" (fails, b); 3: \"A stapler stapling paper.\" (fails, b)",
+    "money.handle.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Paper tearing.\" (fails, b); 3: \"Crumpling paper\" (fails, b)",
+    "money.handle.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A squeaking sound.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Scissors snipping.\" (fails, b); 6: \"A camera shutter clicking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "money.jacket",
+   "id": "money.jacket.2",
+   "ids": [
+    "money.jacket.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "money.jacket.2: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A book closing.\" (fails, b); 2: \"Paper rustling.\"; 3: \"A zipper being zipped.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "table.knock",
+   "id": "table.knock.1",
+   "ids": [
+    "table.knock.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "table.knock.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A water drop.\" (fails, b); 3: \"A coin dropping\" (fails, b); 4: \"A tongue click.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "keys.drop",
+   "id": "keys.drop.1",
+   "ids": [
+    "keys.drop.1",
+    "keys.drop.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "keys.drop.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A sharp click.\" (fails, b); 2: no description came back (not run); 3: \"A pen clicking.\" (fails, b); 4: \"A coin being flipped.\" (fails, b)",
+    "keys.drop.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck.\" (fails, b); 2: \"Striking a lighter\" (fails, b); 3: \"Striking a lighter\" (fails, b)"
+   ]
+  },
+  {
+   "row": "keys.handle",
+   "id": "keys.handle.1",
+   "ids": [
+    "keys.handle.1",
+    "keys.handle.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "keys.handle.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A gunshot.\" (fails, b); 3: \"A person speaking.\" (fails, b); 4: no description came back (not run); 5: \"Engine humming.\" (fails, b)",
+    "keys.handle.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A squeaky wheel turning.\" (fails, b); 3: \"Coins clinking.\" (fails, b); 4: \"Emergency vehicle siren.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "table.slap",
+   "id": "table.slap.1",
+   "ids": [
+    "table.slap.1",
+    "table.slap.2",
+    "table.slap.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "table.slap.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Tapping on a microphone.\" (fails, b); 3: \"A clock ticking.\" (fails, b); 4: \"Knocking.\" (fails, b)",
+    "table.slap.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clock ticking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: \"A clicking sound.\" (fails, b); 6: no description came back (not run); 7: no description came back (not run); 8: no description came back (not run); 9: \"A person speaking.\" (fails, b)",
+    "table.slap.3: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Tapping sounds.\"; 2: \"Clock ticking.\" (fails, b); 3: \"A woodblock striking.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "card.ranking",
+   "id": "card.ranking.1",
+   "ids": [
+    "card.ranking.1",
+    "card.ranking.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "card.ranking.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tearing paper\" (fails, b); 2: \"Velcro tearing.\" (fails, b); 3: \"A ripping sound.\" (fails, b)",
+    "card.ranking.2: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Striking a match.\" (fails, b); 3: \"A page turning.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "glass.down_felt",
+   "id": "glass.down_felt.1",
+   "ids": [
+    "glass.down_felt.1",
+    "glass.down_felt.2",
+    "glass.down_felt.3",
+    "glass.down_felt.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "glass.down_felt.1: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)",
+    "glass.down_felt.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)",
+    "glass.down_felt.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)",
+    "glass.down_felt.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door\" (fails, b); 3: \"Knocking on a door\" (fails, b)"
+   ]
+  },
+  {
+   "row": "glass.down_wood",
+   "id": "glass.down_wood.1",
+   "ids": [
+    "glass.down_wood.1",
+    "glass.down_wood.2",
+    "glass.down_wood.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "glass.down_wood.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)",
+    "glass.down_wood.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)",
+    "glass.down_wood.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping.\" (fails, b); 2: \"A glass clink.\"; 3: \"A gavel striking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "glass.clink",
+   "id": "glass.clink.1",
+   "ids": [
+    "glass.clink.1",
+    "glass.clink.2",
+    "glass.clink.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "glass.clink.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A ratchet turning.\" (fails, b); 3: \"A lighter clicking.\" (fails, b); 4: \"A camera clicking.\" (fails, b)",
+    "glass.clink.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can.\" (fails, b); 2: \"A dog barking.\" (fails, b); 3: \"Opening a beverage can.\" (fails, b)",
+    "glass.clink.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A camera shutter clicking.\" (fails, b); 2: \"A short electronic beep.\" (fails, b); 3: \"A camera shutter clicking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "pour.short",
+   "id": "pour.short.2",
+   "ids": [
+    "pour.short.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "pour.short.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Liquid pouring\"; 2: \"Rapid clicking and water splashing.\" (fails, b); 3: \"A dog drinking water.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "pour.glug",
+   "id": "pour.glug.1",
+   "ids": [
+    "pour.glug.1",
+    "pour.glug.3",
+    "pour.glug.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "pour.glug.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A drop of water.\" (fails, b); 2: \"A single water drop.\" (fails, b); 3: \"Brushing teeth.\" (fails, b)",
+    "pour.glug.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: \"Scissors snipping\" (fails, b); 5: \"A glass clink.\" (fails, b); 6: no description came back (not run); 7: \"Zipping a zipper.\" (fails, b)",
+    "pour.glug.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person speaking.\" (fails, b); 2: \"A wooden block dropping.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Scissors snipping.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "pour.end",
+   "id": "pour.end.1",
+   "ids": [
+    "pour.end.1",
+    "pour.end.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "pour.end.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: \"A click.\" (fails, b); 3: \"Typing on a keyboard.\" (fails, b)",
+    "pour.end.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Coins clinking.\" (fails, b); 2: \"Pouring liquid.\"; 3: \"Ice clinking in a glass\" (fails, b)"
+   ]
+  },
+  {
+   "row": "pour.overflow",
+   "id": "pour.overflow",
+   "ids": [
+    "pour.overflow"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "pour.overflow: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock.\" (fails, b); 2: \"Winding a watch\" (fails, b); 3: \"A ratcheting mechanism turning.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "bottle.down",
+   "id": "bottle.down.2",
+   "ids": [
+    "bottle.down.2",
+    "bottle.down.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "bottle.down.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A cup clinking.\" (fails, b); 2: \"A glass bottle being placed down.\"; 3: \"A hard object being set down.\" (fails, b)",
+    "bottle.down.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck.\" (fails, b); 2: \"A ratchet clicking.\" (fails, b); 3: \"A thump followed by a vocalization.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "beer.crate",
+   "id": "beer.crate.1",
+   "ids": [
+    "beer.crate.1",
+    "beer.crate.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "beer.crate.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning and settling.\" (fails, b); 2: \"A pot lid rattling.\" (fails, b); 3: \"Small hard objects clinking and rattling.\" (fails, b)",
+    "beer.crate.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning and settling.\" (fails, b); 2: \"A cup being set down on a table.\" (fails, b); 3: \"A coin dropping and settling.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "beer.down",
+   "id": "beer.down.1",
+   "ids": [
+    "beer.down.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "beer.down.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A water drop.\" (fails, b); 2: \"A short squeak.\" (fails, b); 3: \"A glass being set down.\""
+   ]
+  },
+  {
+   "row": "glass.bounce",
+   "id": "glass.bounce.1",
+   "ids": [
+    "glass.bounce.1",
+    "glass.bounce.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "glass.bounce.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"A die rolling\" (fails, b); 3: \"Rolling dice.\" (fails, b)",
+    "glass.bounce.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A die rolling on a wooden table.\" (fails, b); 2: \"A die rolling.\" (fails, b); 3: \"A coin spinning.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "liquid.thrown",
+   "id": "liquid.thrown.1",
+   "ids": [
+    "liquid.thrown.1",
+    "liquid.thrown.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "liquid.thrown.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)",
+    "liquid.thrown.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A match being struck and dropping into water.\" (fails, b); 2: \"Lighting a match.\" (fails, b); 3: \"A click followed by fizzing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "lighter.open",
+   "id": "lighter.open.2",
+   "ids": [
+    "lighter.open.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lighter.open.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A lighter being struck and ignited.\"; 2: \"Striking a match.\" (fails, b); 3: \"Striking a match.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "lighter.strike",
+   "id": "lighter.strike.2",
+   "ids": [
+    "lighter.strike.2",
+    "lighter.strike.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lighter.strike.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: no description came back (not run); 2: \"A lighter igniting.\"; 3: \"A zipper.\" (fails, b); 4: \"Scissors snipping.\" (fails, b)",
+    "lighter.strike.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Finger snapping.\" (fails, b); 2: no description came back (not run); 3: \"A man speaking.\" (fails, b); 4: no description came back (not run); 5: \"Rhythmic squeaking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "lighter.miss",
+   "id": "lighter.miss.1",
+   "ids": [
+    "lighter.miss.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lighter.miss.1: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter clicking\" (fails, a); 2: \"Opening a soda can\" (fails, b); 3: \"A lighter igniting.\""
+   ]
+  },
+  {
+   "row": "lighter.flame",
+   "id": "lighter.flame",
+   "ids": [
+    "lighter.flame"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lighter.flame: blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Sizzling, bubbling, and a lighter clicking.\" (fails, b); 2: \"Fire crackling and a lighter clicking.\"; 3: \"Fire crackling and striking a match.\""
+   ]
+  },
+  {
+   "row": "cigar.draw",
+   "id": "cigar.draw.2",
+   "ids": [
+    "cigar.draw.2",
+    "cigar.draw.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cigar.draw.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping\" (fails, b); 2: \"A zipper.\" (fails, b); 3: \"A lighter clicking.\" (fails, b)",
+    "cigar.draw.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"Velcro ripping.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cigar.ash",
+   "id": "cigar.ash.1",
+   "ids": [
+    "cigar.ash.1",
+    "cigar.ash.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cigar.ash.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball bouncing.\" (fails, b); 2: \"Water dripping.\" (fails, b); 3: \"Tongue clicking.\" (fails, b)",
+    "cigar.ash.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking metronome.\" (fails, b); 2: \"Two high-pitched metallic dings.\"; 3: \"A ticking metronome.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cigar.cut",
+   "id": "cigar.cut.1",
+   "ids": [
+    "cigar.cut.1",
+    "cigar.cut.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cigar.cut.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a lighter.\" (fails, b); 2: \"Pen clicking\" (fails, b); 3: \"A stapler clicking.\" (fails, b)",
+    "cigar.cut.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A metallic click.\" (fails, b); 2: \"A lighter igniting.\" (fails, b); 3: \"A lighter being struck.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.crack",
+   "id": "peanut.crack.1",
+   "ids": [
+    "peanut.crack.1",
+    "peanut.crack.2",
+    "peanut.crack.3",
+    "peanut.crack.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.crack.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can\" (fails, b); 2: \"Opening a can.\" (fails, b); 3: \"A soda can opening.\" (fails, b)",
+    "peanut.crack.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a can and pouring liquid.\" (fails, b); 2: \"Opening a soda can.\" (fails, b); 3: \"A lighter clicking.\" (fails, b)",
+    "peanut.crack.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a can and pouring liquid.\" (fails, b); 2: \"Opening a soda can.\" (fails, b); 3: \"A can opening.\" (fails, b)",
+    "peanut.crack.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can.\" (fails, b); 2: \"Opening a beverage can.\" (fails, b); 3: \"Opening a beverage can.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.bowl",
+   "id": "peanut.bowl.1",
+   "ids": [
+    "peanut.bowl.1",
+    "peanut.bowl.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.bowl.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping and rolling.\" (fails, b); 2: \"A ratchet clicking.\" (fails, b); 3: \"A sword being unsheathed.\" (fails, b)",
+    "peanut.bowl.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck\" (fails, b); 2: \"Coins jingling\" (fails, b); 3: \"Crumpling paper.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.crunch",
+   "id": "peanut.crunch.1",
+   "ids": [
+    "peanut.crunch.1"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.crunch.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can\" (fails, b); 2: \"Water pouring.\" (fails, b); 3: \"Liquid pouring.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.head",
+   "id": "peanut.head.1",
+   "ids": [
+    "peanut.head.1",
+    "peanut.head.2",
+    "peanut.head.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.head.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A metallic clicking sound.\" (fails, b); 2: \"A clicking sound.\"; 3: \"Nail clippers.\" (fails, b)",
+    "peanut.head.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Clock ticking.\" (fails, b); 2: \"A clock ticking.\" (fails, b); 3: no description came back (not run); 4: \"Clock ticking.\" (fails, b)",
+    "peanut.head.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Sniffing and kissing.\" (fails, b); 2: no description came back (not run); 3: \"A lighter clicking.\" (fails, b); 4: \"A computer mouse clicking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.leather",
+   "id": "peanut.leather.2",
+   "ids": [
+    "peanut.leather.2",
+    "peanut.leather.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.leather.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A stapler.\" (fails, b); 2: \"Scissors snipping.\" (fails, b); 3: \"A mechanical click.\" (fails, b)",
+    "peanut.leather.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click followed by gas hissing.\" (fails, b); 2: \"A zipper zipping.\" (fails, b); 3: \"A person speaking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.plop",
+   "id": "peanut.plop.1",
+   "ids": [
+    "peanut.plop.1",
+    "peanut.plop.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.plop.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click.\" (fails, b); 2: \"A computer mouse clicking.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)",
+    "peanut.plop.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Someone using a stapler.\" (fails, b); 2: \"A sharp, metallic click.\" (fails, b); 3: \"A person speaking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.ashtray",
+   "id": "peanut.ashtray.2",
+   "ids": [
+    "peanut.ashtray.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.ashtray.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A small bell dinging.\" (fails, b); 2: \"A bell ringing.\" (fails, b); 3: \"A stapler being used.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "peanut.land",
+   "id": "peanut.land.1",
+   "ids": [
+    "peanut.land.1",
+    "peanut.land.2",
+    "peanut.land.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "peanut.land.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A coin spinning.\" (fails, b); 3: \"A coin dropping.\" (fails, b); 4: \"A coin flipping.\" (fails, b)",
+    "peanut.land.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A die rolling\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"A coin dropping.\" (fails, b)",
+    "peanut.land.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping.\" (fails, b); 2: \"A zipper zipping.\" (fails, b); 3: \"A maraca being shaken.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "dice.roll",
+   "id": "dice.roll.2",
+   "ids": [
+    "dice.roll.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "dice.roll.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping.\" (fails, b); 2: \"A coin spinning.\" (fails, b); 3: \"Dice rolling.\""
+   ]
+  },
+  {
+   "row": "dice.shake",
+   "id": "dice.shake.1",
+   "ids": [
+    "dice.shake.1",
+    "dice.shake.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "dice.shake.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Shaking a spray paint can\" (fails, b); 2: \"Winding a clock.\" (fails, b); 3: \"Shaking a spray paint can.\" (fails, b)",
+    "dice.shake.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Typing on a computer keyboard.\" (fails, b); 2: \"Typing on a keyboard\" (fails, b); 3: \"Mouse clicks.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "lamp.chain",
+   "id": "lamp.chain.1",
+   "ids": [
+    "lamp.chain.1",
+    "lamp.chain.2",
+    "lamp.chain.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lamp.chain.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A door unlocking and opening.\" (fails, b); 2: \"A door unlocking and opening.\" (fails, b); 3: \"A seatbelt being buckled.\" (fails, b)",
+    "lamp.chain.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A door opening.\" (fails, b); 2: \"A door opening.\" (fails, b); 3: \"A door unlocking.\" (fails, b)",
+    "lamp.chain.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A knife chopping.\" (fails, b); 2: \"Chopping food\" (fails, b); 3: \"A knife slicing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "lamp.swing",
+   "id": "lamp.swing",
+   "ids": [
+    "lamp.swing"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "lamp.swing: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Clock winding\" (fails, b); 2: \"Silverware clinking.\" (fails, b); 3: \"Winding a clock.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "watch.button",
+   "id": "watch.button.1",
+   "ids": [
+    "watch.button.1",
+    "watch.button.2",
+    "watch.button.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "watch.button.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Coins jingling\" (fails, b); 7: no description came back (not run); 8: no description came back (not run); 9: \"Bacon frying.\" (fails, b)",
+    "watch.button.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: no description came back (not run); 3: \"A click.\"; 4: \"Turning pages of a book.\" (fails, b)",
+    "watch.button.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"A person speaking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "chair.creak",
+   "id": "chair.creak.1",
+   "ids": [
+    "chair.creak.1",
+    "chair.creak.2",
+    "chair.creak.3",
+    "chair.creak.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "chair.creak.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock and ticking.\" (fails, b); 2: \"Marker squeaking on a whiteboard.\" (fails, b); 3: \"A ratchet turning.\" (fails, b)",
+    "chair.creak.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet wrench clicking.\" (fails, b); 2: \"A ratchet turning.\" (fails, b); 3: \"A ratchet clicking.\" (fails, b)",
+    "chair.creak.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock\" (fails, b); 2: \"A ratchet turning.\" (fails, b); 3: \"Turning a combination lock\" (fails, b)",
+    "chair.creak.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A ratchet clicking.\" (fails, b); 3: \"A ratchet wrench\" (fails, b); 4: \"A camera shutter clicking.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "chair.scrape",
+   "id": "chair.scrape.1",
+   "ids": [
+    "chair.scrape.1",
+    "chair.scrape.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "chair.scrape.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match\" (fails, b); 2: \"Velcro tearing.\" (fails, b); 3: \"Blowing air.\" (fails, b)",
+    "chair.scrape.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"A coin dropping and spinning.\" (fails, b); 3: \"A zipper opening and closing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cloth.leather",
+   "id": "cloth.leather.1",
+   "ids": [
+    "cloth.leather.1",
+    "cloth.leather.2",
+    "cloth.leather.3",
+    "cloth.leather.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cloth.leather.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Finger snapping.\" (fails, b); 2: no description came back (not run); 3: \"A person speaking.\" (fails, b); 4: no description came back (not run); 5: \"A train engine humming and clanking.\" (fails, b)",
+    "cloth.leather.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click or tap.\" (fails, b); 2: \"A pig squealing and grunting\" (fails, b); 3: \"Liquid spraying.\" (fails, b)",
+    "cloth.leather.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"A clicking sound.\" (fails, b); 3: \"A bell ringing.\" (fails, b)",
+    "cloth.leather.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A guiro being played.\" (fails, b); 2: \"A squeaking swing\" (fails, b); 3: \"Wind blowing.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cloth.wool",
+   "id": "cloth.wool.1",
+   "ids": [
+    "cloth.wool.1",
+    "cloth.wool.2",
+    "cloth.wool.3",
+    "cloth.wool.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cloth.wool.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Typing on a computer keyboard.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Keyboard typing.\" (fails, b); 6: no description came back (not run); 7: \"A person speaking.\" (fails, b)",
+    "cloth.wool.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A person swallowing.\" (fails, b); 4: \"A person speaking.\" (fails, b); 5: \"A person clearing their throat.\" (fails, b)",
+    "cloth.wool.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A zipper being zipped.\" (fails, b); 4: \"A person clearing their throat.\" (fails, b); 5: \"A single bell chime.\" (fails, b)",
+    "cloth.wool.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A short beep.\" (fails, b); 3: \"A zipper.\" (fails, b); 4: \"A zipper zipping\" (fails, b)"
+   ]
+  },
+  {
+   "row": "cloth.satin",
+   "id": "cloth.satin.1",
+   "ids": [
+    "cloth.satin.1",
+    "cloth.satin.2",
+    "cloth.satin.3",
+    "cloth.satin.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "cloth.satin.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking clock.\" (fails, b); 2: \"A coin flipping.\" (fails, b); 3: no description came back (not run); 4: \"Typing on a computer keyboard.\" (fails, b)",
+    "cloth.satin.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Water pouring.\" (fails, b); 2: no description came back (not run); 3: \"Electric hair clippers buzzing\" (fails, b); 4: no description came back (not run); 5: no description came back (not run); 6: \"A metallic clink.\" (fails, b)",
+    "cloth.satin.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Water running from a faucet.\" (fails, b); 3: no description came back (not run); 4: \"Typing on a typewriter\" (fails, b); 5: \"A person breathing.\" (fails, b)",
+    "cloth.satin.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball being hit.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: no description came back (not run); 7: no description came back (not run); 8: \"A single bell chime.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "beads.click",
+   "id": "beads.click.1",
+   "ids": [
+    "beads.click.1",
+    "beads.click.2",
+    "beads.click.3",
+    "beads.click.4"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "beads.click.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper.\" (fails, b); 2: no description came back (not run); 3: \"Striking a match\" (fails, b); 4: \"Typing on a typewriter.\" (fails, b)",
+    "beads.click.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"Spraying liquid.\" (fails, b); 4: \"Aerosol spray.\" (fails, b); 5: no description came back (not run); 6: \"A dog barking.\" (fails, b)",
+    "beads.click.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet wrench clicking.\" (fails, b); 2: \"A metallic ratchet clicking.\" (fails, b); 3: \"A socket wrench ratcheting.\" (fails, b)",
+    "beads.click.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet clicking.\" (fails, b); 2: \"A mechanical winding sound.\" (fails, b); 3: \"A zipper zipping.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "felt.brush",
+   "id": "felt.brush.1",
+   "ids": [
+    "felt.brush.1",
+    "felt.brush.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "felt.brush.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A sneeze.\" (fails, b); 2: \"A grandfather clock ticking.\" (fails, b); 3: \"A lighter sparking.\" (fails, b)",
+    "felt.brush.2: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Scratching.\"; 2: \"A zipper being zipped.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "drop.felt",
+   "id": "drop.felt.1",
+   "ids": [
+    "drop.felt.1",
+    "drop.felt.2",
+    "drop.felt.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "drop.felt.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A heart beating.\" (fails, b); 2: \"Wood being chopped.\" (fails, b); 3: no description came back (not run); 4: \"A knocking sound.\" (fails, b)",
+    "drop.felt.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person sighing.\" (fails, b); 2: \"R2-D2 beeping and Darth Vader breathing.\" (fails, b); 3: no description came back (not run); 4: \"An engine running.\" (fails, b)",
+    "drop.felt.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person speaking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Horse hooves trotting.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "drop.metal_floor",
+   "id": "drop.metal_floor.1",
+   "ids": [
+    "drop.metal_floor.1",
+    "drop.metal_floor.2",
+    "drop.metal_floor.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "drop.metal_floor.1: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"A coin dropping and spinning\" (fails, a); 3: \"Dice rolling\" (fails, b)",
+    "drop.metal_floor.2: blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice\" (fails, b); 2: \"Rolling dice.\" (fails, b); 3: \"A coin dropping and spinning to a stop.\" (fails, a)",
+    "drop.metal_floor.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking.\"; 3: \"Knocking on a door.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "drop.plastic_floor",
+   "id": "drop.plastic_floor.1",
+   "ids": [
+    "drop.plastic_floor.1",
+    "drop.plastic_floor.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "drop.plastic_floor.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A dog barking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: \"A dart hitting a dartboard.\" (fails, b); 5: \"A mousetrap snapping\" (fails, b)",
+    "drop.plastic_floor.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A mechanical click.\" (fails, b); 3: \"A book dropping.\"; 4: \"A door sliding open.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "drop.wall",
+   "id": "drop.wall.1",
+   "ids": [
+    "drop.wall.1",
+    "drop.wall.2",
+    "drop.wall.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "drop.wall.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"A coin dropping.\"; 3: \"Dice rolling.\" (fails, b)",
+    "drop.wall.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"Dice rolling.\" (fails, b); 3: \"Rolling dice\" (fails, b)",
+    "drop.wall.3: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"An object dropping on a hard surface.\"; 2: \"Dice rolling.\" (fails, b); 3: \"Dice rolling\" (fails, b)"
+   ]
+  },
+  {
+   "row": "hit.slap",
+   "id": "hit.slap.1",
+   "ids": [
+    "hit.slap.1",
+    "hit.slap.2",
+    "hit.slap.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "hit.slap.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Keyboard typing.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: \"A person speaking.\" (fails, b); 6: \"A camera shutter clicking.\" (fails, b)",
+    "hit.slap.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mechanical click.\" (fails, b); 2: \"A light switch clicking.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)",
+    "hit.slap.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping.\" (fails, b); 2: \"A clapperboard.\" (fails, b); 3: \"A clapper board shutting.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "hit.pat",
+   "id": "hit.pat.1",
+   "ids": [
+    "hit.pat.1",
+    "hit.pat.2",
+    "hit.pat.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "hit.pat.1: blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A slapping sound.\"; 2: \"Knocking on a door\" (fails, b); 3: no description came back (not run); 4: \"Knocking on a door.\" (fails, b)",
+    "hit.pat.2: blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Wood striking wood.\" (fails, b); 2: \"Hands clapping\"; 3: \"Hands clapping.\"",
+    "hit.pat.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tapping on a microphone.\" (fails, b); 2: \"Tapping.\"; 3: \"Tapping on a microphone.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "hit.head_pat",
+   "id": "hit.head_pat.1",
+   "ids": [
+    "hit.head_pat.1",
+    "hit.head_pat.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "hit.head_pat.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clock ticking.\" (fails, b); 2: \"A clock ticking.\" (fails, b); 3: \"A clock ticking.\" (fails, b)",
+    "hit.head_pat.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A heartbeat.\" (fails, b); 2: \"A heartbeat.\" (fails, b); 3: \"A heartbeat.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "hit.body",
+   "id": "hit.body.1",
+   "ids": [
+    "hit.body.1",
+    "hit.body.2",
+    "hit.body.3"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "hit.body.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Water dripping\" (fails, b); 2: \"A seatbelt clicking.\" (fails, b); 3: no description came back (not run); 4: \"A person hitting a snare drum.\" (fails, b)",
+    "hit.body.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper being zipped.\" (fails, b); 2: \"A rapid mechanical ticking.\" (fails, b); 3: \"A zipper.\" (fails, b)",
+    "hit.body.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper zipping.\" (fails, b); 2: no description came back (not run); 3: \"A mouse clicking.\" (fails, b); 4: \"A book dropping on a table.\" (fails, b)"
+   ]
+  },
+  {
+   "row": "hair.ruffle",
+   "id": "hair.ruffle.1",
+   "ids": [
+    "hair.ruffle.1",
+    "hair.ruffle.2"
+   ],
+   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "why": [
+    "hair.ruffle.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Someone snoring.\" (fails, b); 2: \"Snoring.\" (fails, b); 3: \"A person snoring.\" (fails, b)",
+    "hair.ruffle.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A short burst of aerosol spray.\" (fails, b); 2: \"Striking a match\" (fails, b); 3: \"Scraping and scratching\""
    ]
   }
  ],
@@ -3490,7 +4545,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Airplane cabin humming.\" (fails, b); 2: \"An engine running.\" (fails, b); 3: \"A continuous engine hum.\" (fails, b)"
+    ]
    },
    {
     "id": "bed.fan_motor",
@@ -3588,7 +4646,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Airplane cabin noise.\" (fails, b); 2: \"An electric motor running.\"; 3: \"A high-pitched motor winding up.\""
+    ]
    },
    {
     "id": "fan.tick.1",
@@ -3919,7 +4980,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipper.\" (fails, b); 2: \"A train on the railroad tracks.\" (fails, b); 3: \"An electric spark.\" (fails, b)"
+    ]
    },
    {
     "id": "neon.flicker.2",
@@ -3981,7 +5045,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tape rewinding\" (fails, b); 2: \"Static crackling\" (fails, b); 3: \"A train moving on tracks.\" (fails, b)"
+    ]
    },
    {
     "id": "bed.street",
@@ -4079,7 +5146,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Water flowing and splashing.\" (fails, b); 2: \"A street sweeper truck operating.\" (fails, b); 3: \"Rain\" (fails, a)"
+    ]
    },
    {
     "id": "street.car_pass.1",
@@ -4385,7 +5455,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Static.\"; 2: \"Geiger counter clicking.\" (fails, b); 3: \"White noise.\" (fails, a)"
+    ]
    },
    {
     "id": "cards.riffle.1",
@@ -4489,7 +5562,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Flipping pages of a book\" (fails, b); 2: \"Flipping through a book.\" (fails, b); 3: \"Flipping pages.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.overhand",
@@ -4603,7 +5679,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Shuffling a deck of cards.\"; 3: \"Spraying an aerosol can.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.deal.2",
@@ -4665,7 +5744,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A zipper being zipped.\" (fails, b); 3: \"A lighter clicking.\" (fails, b); 4: no description came back (not run); 5: \"Striking a match.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.deal.3",
@@ -4727,7 +5809,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A zipper zipping.\" (fails, b); 4: \"Paper tearing.\" (fails, b); 5: no description came back (not run); 6: no description came back (not run); 7: \"Paper tearing.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.deal.4",
@@ -4789,7 +5874,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"A moving train blowing its whistle.\" (fails, b); 3: \"A lighter striking.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.deal.5",
@@ -4978,7 +6066,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A page turning\" (fails, b); 2: \"Paper turning and a hole punch\" (fails, b); 3: \"Pages turning and stamping.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.toss.3",
@@ -5040,7 +6131,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pages turning.\" (fails, b); 2: \"Flipping pages of a book.\" (fails, b); 3: \"Turning pages of a book.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.flip.1",
@@ -5102,7 +6196,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A single chime.\" (fails, b); 3: \"A page turning.\" (fails, b); 4: \"Pages turning.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.flip.2",
@@ -5164,7 +6261,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A coin dropping\" (fails, b); 4: \"A bell ringing.\" (fails, b); 5: \"Typing on a keyboard.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.flip.3",
@@ -5226,7 +6326,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Crumpling paper.\" (fails, b); 2: \"A lighter being struck.\" (fails, b); 3: \"Crumpling paper.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.flip.4",
@@ -5288,7 +6391,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pages flipping.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Flipping pages of a book.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.pickup.1",
@@ -5350,7 +6456,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Flipping pages.\" (fails, b); 2: \"Dealing cards\"; 3: \"Hands clapping.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.pickup.2",
@@ -5412,7 +6521,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)"
+    ]
    },
    {
     "id": "cards.pickup.3",
@@ -5474,7 +6586,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)"
+    ]
    },
    {
     "id": "cards.slide.1",
@@ -5536,7 +6651,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: no description came back (not run); 3: \"A tearing sound.\" (fails, b); 4: \"A stapler.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.slide.2",
@@ -5598,7 +6716,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A stapler clicking.\" (fails, b); 2: \"Paper tearing.\" (fails, b); 3: \"A ripping sound.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.slide.3",
@@ -5660,7 +6781,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tearing paper.\" (fails, b); 2: \"A single ding.\" (fails, b); 3: \"Paper being torn.\" (fails, b)"
+    ]
    },
    {
     "id": "cards.slide.4",
@@ -5688,7 +6812,8 @@
     "loudDb": -26.5,
     "brightHz": 671,
     "listenFirst": [
-     "its brightness 671 Hz against the row's middle 1795 Hz"
+     "its brightness 671 Hz against the row's middle 1795 Hz",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A bell dinging in a subway.\" (fails, b); 2: no description came back (not run); 3: \"Tearing paper.\" (fails, b); 4: \"A beep.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -5777,7 +6902,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mechanical ratcheting sound.\" (fails, b); 2: \"Crumpling and tearing paper\" (fails, b); 3: \"Tearing paper\" (fails, b)"
+    ]
    },
    {
     "id": "money.push.1",
@@ -5839,7 +6967,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A woodpecker pecking on wood.\" (fails, b); 2: \"A mechanical switch clicking.\" (fails, b); 3: \"A rapid ticking sound.\" (fails, b)"
+    ]
    },
    {
     "id": "money.push.2",
@@ -5901,7 +7032,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Cards being shuffled.\" (fails, b); 2: \"A train or railroad car.\" (fails, b); 3: no description came back (not run); 4: \"Scissors snipping.\" (fails, b)"
+    ]
    },
    {
     "id": "money.push.3",
@@ -5963,7 +7097,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Finger snapping\" (fails, b); 3: \"A zipper zipping.\" (fails, b)"
+    ]
    },
    {
     "id": "money.push.4",
@@ -6025,7 +7162,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Hands rubbing together\" (fails, b); 2: \"A stapler\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Crumpling paper\" (fails, b)"
+    ]
    },
    {
     "id": "money.drop.1",
@@ -6082,7 +7222,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    ]
    },
    {
     "id": "money.drop.2",
@@ -6139,7 +7282,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    ]
    },
    {
     "id": "money.drop.3",
@@ -6196,7 +7342,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    ]
    },
    {
     "id": "money.drop.4",
@@ -6253,7 +7402,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    ]
    },
    {
     "id": "money.rake.1",
@@ -6305,7 +7457,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Sweeping a floor.\" (fails, b); 2: \"A broom sweeping.\" (fails, b); 3: \"Sweeping with a broom\" (fails, b)"
+    ]
    },
    {
     "id": "money.rake.2",
@@ -6357,7 +7512,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping.\" (fails, b); 2: \"Scissors cutting paper.\" (fails, b); 3: \"Sniffing.\" (fails, b)"
+    ]
    },
    {
     "id": "money.roll.1",
@@ -6419,7 +7577,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: \"A zipper zipping.\" (fails, b); 5: \"Typing on a manual typewriter.\" (fails, b); 6: no description came back (not run); 7: no description came back (not run); 8: \"Scissors cutting\" (fails, b)"
+    ]
    },
    {
     "id": "money.roll.2",
@@ -6447,7 +7608,8 @@
     "loudDb": -25.1,
     "brightHz": 572,
     "listenFirst": [
-     "its brightness 572 Hz against the row's middle 1203 Hz"
+     "its brightness 572 Hz against the row's middle 1203 Hz",
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors cutting.\" (fails, b); 2: \"A coin dropping on a hard surface.\" (fails, a); 3: \"A ratchet clicking.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -6512,7 +7674,8 @@
     "loudDb": -28.2,
     "brightHz": 3569,
     "listenFirst": [
-     "its brightness 3569 Hz against the row's middle 1203 Hz"
+     "its brightness 3569 Hz against the row's middle 1203 Hz",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A page turning\" (fails, b); 2: \"A printer printing.\" (fails, b); 3: \"Someone using a stapler.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -6611,7 +7774,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing\" (fails, b); 2: \"A page turning.\" (fails, b); 3: \"A stapler stapling paper.\" (fails, b)"
+    ]
    },
    {
     "id": "money.handle.2",
@@ -6673,7 +7839,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Paper tearing.\" (fails, b); 3: \"Crumpling paper\" (fails, b)"
+    ]
    },
    {
     "id": "money.handle.3",
@@ -6735,7 +7904,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A squeaking sound.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Scissors snipping.\" (fails, b); 6: \"A camera shutter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "money.jacket.1",
@@ -6797,7 +7969,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a jacket\" (fails, a); 2: \"Rustling.\"; 3: \"A zipper and clothing rustling.\" (fails, a)"
+    ]
    },
    {
     "id": "money.jacket.2",
@@ -6859,7 +8034,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A book closing.\" (fails, b); 2: \"Paper rustling.\"; 3: \"A zipper being zipped.\" (fails, a)"
+    ]
    },
    {
     "id": "table.knock.1",
@@ -6921,7 +8099,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A water drop.\" (fails, b); 3: \"A coin dropping\" (fails, b); 4: \"A tongue click.\" (fails, b)"
+    ]
    },
    {
     "id": "table.knock.2",
@@ -6983,7 +8164,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)"
+    ]
    },
    {
     "id": "table.knock.3",
@@ -7172,7 +8356,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A sharp click.\" (fails, b); 2: no description came back (not run); 3: \"A pen clicking.\" (fails, b); 4: \"A coin being flipped.\" (fails, b)"
+    ]
    },
    {
     "id": "keys.drop.2",
@@ -7234,7 +8421,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck.\" (fails, b); 2: \"Striking a lighter\" (fails, b); 3: \"Striking a lighter\" (fails, b)"
+    ]
    },
    {
     "id": "keys.handle.1",
@@ -7296,7 +8486,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A gunshot.\" (fails, b); 3: \"A person speaking.\" (fails, b); 4: no description came back (not run); 5: \"Engine humming.\" (fails, b)"
+    ]
    },
    {
     "id": "keys.handle.2",
@@ -7358,7 +8551,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A squeaky wheel turning.\" (fails, b); 3: \"Coins clinking.\" (fails, b); 4: \"Emergency vehicle siren.\" (fails, b)"
+    ]
    },
    {
     "id": "table.slap.1",
@@ -7420,7 +8616,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Tapping on a microphone.\" (fails, b); 3: \"A clock ticking.\" (fails, b); 4: \"Knocking.\" (fails, b)"
+    ]
    },
    {
     "id": "table.slap.2",
@@ -7482,7 +8681,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clock ticking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: \"A clicking sound.\" (fails, b); 6: no description came back (not run); 7: no description came back (not run); 8: no description came back (not run); 9: \"A person speaking.\" (fails, b)"
+    ]
    },
    {
     "id": "table.slap.3",
@@ -7544,7 +8746,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Tapping sounds.\"; 2: \"Clock ticking.\" (fails, b); 3: \"A woodblock striking.\" (fails, a)"
+    ]
    },
    {
     "id": "card.ranking.1",
@@ -7606,7 +8811,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tearing paper\" (fails, b); 2: \"Velcro tearing.\" (fails, b); 3: \"A ripping sound.\" (fails, b)"
+    ]
    },
    {
     "id": "card.ranking.2",
@@ -7668,7 +8876,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match.\" (fails, b); 2: \"Striking a match.\" (fails, b); 3: \"A page turning.\" (fails, a)"
+    ]
    },
    {
     "id": "glass.down_felt.1",
@@ -7730,7 +8941,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_felt.2",
@@ -7792,7 +9006,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_felt.3",
@@ -7854,7 +9071,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_felt.4",
@@ -7916,7 +9136,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door\" (fails, b); 3: \"Knocking on a door\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_wood.1",
@@ -7978,7 +9201,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_wood.2",
@@ -8040,7 +9266,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A knocking sound.\"; 2: \"Knocking on a door.\" (fails, b); 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.down_wood.3",
@@ -8102,7 +9331,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping.\" (fails, b); 2: \"A glass clink.\"; 3: \"A gavel striking.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.clink.1",
@@ -8164,7 +9396,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A ratchet turning.\" (fails, b); 3: \"A lighter clicking.\" (fails, b); 4: \"A camera clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.clink.2",
@@ -8226,7 +9461,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can.\" (fails, b); 2: \"A dog barking.\" (fails, b); 3: \"Opening a beverage can.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.clink.3",
@@ -8288,7 +9526,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A camera shutter clicking.\" (fails, b); 2: \"A short electronic beep.\" (fails, b); 3: \"A camera shutter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.short.1",
@@ -8392,7 +9633,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Liquid pouring\"; 2: \"Rapid clicking and water splashing.\" (fails, b); 3: \"A dog drinking water.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.stream",
@@ -8555,7 +9799,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A drop of water.\" (fails, b); 2: \"A single water drop.\" (fails, b); 3: \"Brushing teeth.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.glug.2",
@@ -8583,7 +9830,8 @@
     "loudDb": -34,
     "brightHz": 2633,
     "listenFirst": [
-     "its brightness 2633 Hz against the row's middle 519 Hz"
+     "its brightness 2633 Hz against the row's middle 519 Hz",
+     "blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"A ticking clock.\" (fails, b); 2: \"Liquid pouring\"; 3: \"Liquid pouring.\""
     ],
     "files": {
      "opus": {
@@ -8682,7 +9930,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: \"Scissors snipping\" (fails, b); 5: \"A glass clink.\" (fails, b); 6: no description came back (not run); 7: \"Zipping a zipper.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.glug.4",
@@ -8744,7 +9995,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person speaking.\" (fails, b); 2: \"A wooden block dropping.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Scissors snipping.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.end.1",
@@ -8806,7 +10060,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: \"A click.\" (fails, b); 3: \"Typing on a keyboard.\" (fails, b)"
+    ]
    },
    {
     "id": "pour.end.2",
@@ -8868,7 +10125,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Coins clinking.\" (fails, b); 2: \"Pouring liquid.\"; 3: \"Ice clinking in a glass\" (fails, b)"
+    ]
    },
    {
     "id": "pour.overflow",
@@ -8920,7 +10180,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock.\" (fails, b); 2: \"Winding a watch\" (fails, b); 3: \"A ratcheting mechanism turning.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.tip.1",
@@ -8972,7 +10235,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
+    ]
    },
    {
     "id": "glass.tip.2",
@@ -9024,7 +10290,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
+    ]
    },
    {
     "id": "bottle.down.1",
@@ -9148,7 +10417,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A cup clinking.\" (fails, b); 2: \"A glass bottle being placed down.\"; 3: \"A hard object being set down.\" (fails, b)"
+    ]
    },
    {
     "id": "bottle.down.3",
@@ -9210,6 +10482,65 @@
        ]
       }
      }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck.\" (fails, b); 2: \"A ratchet clicking.\" (fails, b); 3: \"A thump followed by a vocalization.\" (fails, b)"
+    ]
+   },
+   {
+    "id": "beer.cap.1",
+    "row": "beer.cap",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/cuts/beer.cap.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.8,
+    "take_file": "beer.cap.take1.wav",
+    "sounding": {
+     "start": 0.17,
+     "end": 1.61
+    },
+    "seconds": 2,
+    "listenFirst": [
+     "the first take ships: `beer.cap.take1.wav` passed its measured checks and ships; its remake `beer.cap.take1.remake.wav`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)",
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a bottle.\"; 2: \"Opening a soda can.\" (fails, a); 3: \"Opening a beverage can.\" (fails, a)"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/beer.cap.1.ogg",
+      "bytes": 28066,
+      "sha256": "bcad4685527a318f",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/beer.cap.1.mp3",
+      "bytes": 49556,
+      "sha256": "6c95cf78eb7f6b5e",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
     }
    },
    {
@@ -9262,7 +10593,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning and settling.\" (fails, b); 2: \"A pot lid rattling.\" (fails, b); 3: \"Small hard objects clinking and rattling.\" (fails, b)"
+    ]
    },
    {
     "id": "beer.crate.2",
@@ -9314,7 +10648,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning and settling.\" (fails, b); 2: \"A cup being set down on a table.\" (fails, b); 3: \"A coin dropping and settling.\" (fails, b)"
+    ]
    },
    {
     "id": "beer.down.1",
@@ -9376,7 +10713,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A water drop.\" (fails, b); 2: \"A short squeak.\" (fails, b); 3: \"A glass being set down.\""
+    ]
    },
    {
     "id": "beer.down.2",
@@ -9825,7 +11165,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"A die rolling\" (fails, b); 3: \"Rolling dice.\" (fails, b)"
+    ]
    },
    {
     "id": "glass.bounce.2",
@@ -9887,7 +11230,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A die rolling on a wooden table.\" (fails, b); 2: \"A die rolling.\" (fails, b); 3: \"A coin spinning.\" (fails, b)"
+    ]
    },
    {
     "id": "liquid.thrown.1",
@@ -9939,7 +11285,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)"
+    ]
    },
    {
     "id": "liquid.thrown.2",
@@ -9991,7 +11340,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A match being struck and dropping into water.\" (fails, b); 2: \"Lighting a match.\" (fails, b); 3: \"A click followed by fizzing.\" (fails, b)"
+    ]
    },
    {
     "id": "liquid.poured",
@@ -10167,7 +11519,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A lighter being struck and ignited.\"; 2: \"Striking a match.\" (fails, b); 3: \"Striking a match.\" (fails, b)"
+    ]
    },
    {
     "id": "lighter.open.3",
@@ -10257,7 +11612,8 @@
     "loudDb": -22.6,
     "brightHz": 6179,
     "listenFirst": [
-     "its length 0.78 s against the row's middle 0.13 s"
+     "its length 0.78 s against the row's middle 0.13 s",
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A match being struck.\" (fails, a); 2: \"A lighter striking.\"; 3: \"Opening a soda can.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -10356,7 +11712,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: no description came back (not run); 2: \"A lighter igniting.\"; 3: \"A zipper.\" (fails, b); 4: \"Scissors snipping.\" (fails, b)"
+    ]
    },
    {
     "id": "lighter.strike.3",
@@ -10418,7 +11777,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Finger snapping.\" (fails, b); 2: no description came back (not run); 3: \"A man speaking.\" (fails, b); 4: no description came back (not run); 5: \"Rhythmic squeaking.\" (fails, b)"
+    ]
    },
    {
     "id": "lighter.miss.1",
@@ -10480,7 +11842,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter clicking\" (fails, a); 2: \"Opening a soda can\" (fails, b); 3: \"A lighter igniting.\""
+    ]
    },
    {
     "id": "lighter.miss.2",
@@ -10643,7 +12008,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Sizzling, bubbling, and a lighter clicking.\" (fails, b); 2: \"Fire crackling and a lighter clicking.\"; 3: \"Fire crackling and striking a match.\""
+    ]
    },
    {
     "id": "lighter.close.1",
@@ -10857,7 +12225,8 @@
     "loudDb": -43.2,
     "brightHz": 4302,
     "listenFirst": [
-     "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click"
+     "its loudest sample is in its last 0.02 s, inside the fade out (0.0006 s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mosquito buzzing.\" (fails, b); 2: no description came back (not run); 3: \"A golf club hitting a ball followed by rapid camera shutter clicks.\" (fails, b); 4: \"Typing on a typewriter.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -10956,7 +12325,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping\" (fails, b); 2: \"A zipper.\" (fails, b); 3: \"A lighter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.draw.3",
@@ -11018,7 +12390,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"Velcro ripping.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.ash.1",
@@ -11080,7 +12455,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball bouncing.\" (fails, b); 2: \"Water dripping.\" (fails, b); 3: \"Tongue clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.ash.2",
@@ -11109,7 +12487,8 @@
     "brightHz": 557,
     "listenFirst": [
      "its length 0.17 s against the row's middle 0.40 s",
-     "its brightness 557 Hz against the row's middle 2402 Hz"
+     "its brightness 557 Hz against the row's middle 2402 Hz",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pulling adhesive tape.\" (fails, b); 2: \"A single bell ring.\" (fails, b); 3: no description came back (not run); 4: \"A computer mouse clicking.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -11208,7 +12587,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking metronome.\" (fails, b); 2: \"Two high-pitched metallic dings.\"; 3: \"A ticking metronome.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.cut.1",
@@ -11270,7 +12652,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a lighter.\" (fails, b); 2: \"Pen clicking\" (fails, b); 3: \"A stapler clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.cut.2",
@@ -11332,7 +12717,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A metallic click.\" (fails, b); 2: \"A lighter igniting.\" (fails, b); 3: \"A lighter being struck.\" (fails, b)"
+    ]
    },
    {
     "id": "cigar.light",
@@ -11446,7 +12834,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can\" (fails, b); 2: \"Opening a can.\" (fails, b); 3: \"A soda can opening.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.crack.2",
@@ -11508,7 +12899,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a can and pouring liquid.\" (fails, b); 2: \"Opening a soda can.\" (fails, b); 3: \"A lighter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.crack.3",
@@ -11570,7 +12964,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a can and pouring liquid.\" (fails, b); 2: \"Opening a soda can.\" (fails, b); 3: \"A can opening.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.crack.4",
@@ -11632,7 +13029,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can.\" (fails, b); 2: \"Opening a beverage can.\" (fails, b); 3: \"Opening a beverage can.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.bowl.1",
@@ -11694,7 +13094,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping and rolling.\" (fails, b); 2: \"A ratchet clicking.\" (fails, b); 3: \"A sword being unsheathed.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.bowl.2",
@@ -11723,7 +13126,8 @@
     "brightHz": 5430,
     "listenFirst": [
      "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file",
-     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks"
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Shaking a pill bottle.\" (fails, b); 2: \"Dice rolling.\" (fails, b); 3: \"Coins jingling\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -11822,7 +13226,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A lighter being struck\" (fails, b); 2: \"Coins jingling\" (fails, b); 3: \"Crumpling paper.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.crunch.1",
@@ -11884,7 +13291,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a soda can\" (fails, b); 2: \"Water pouring.\" (fails, b); 3: \"Liquid pouring.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.crunch.2",
@@ -12070,7 +13480,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A metallic clicking sound.\" (fails, b); 2: \"A clicking sound.\"; 3: \"Nail clippers.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.head.2",
@@ -12132,7 +13545,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Clock ticking.\" (fails, b); 2: \"A clock ticking.\" (fails, b); 3: no description came back (not run); 4: \"Clock ticking.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.head.3",
@@ -12194,7 +13610,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Sniffing and kissing.\" (fails, b); 2: no description came back (not run); 3: \"A lighter clicking.\" (fails, b); 4: \"A computer mouse clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.leather.1",
@@ -12222,7 +13641,8 @@
     "loudDb": -21.5,
     "brightHz": 3055,
     "listenFirst": [
-     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks"
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks",
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A single click.\"; 2: \"A cigarette lighter being struck.\" (fails, b); 3: \"Pages turning.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -12321,7 +13741,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A stapler.\" (fails, b); 2: \"Scissors snipping.\" (fails, b); 3: \"A mechanical click.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.leather.3",
@@ -12383,7 +13806,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click followed by gas hissing.\" (fails, b); 2: \"A zipper zipping.\" (fails, b); 3: \"A person speaking.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.plop.1",
@@ -12445,7 +13871,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click.\" (fails, b); 2: \"A computer mouse clicking.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.plop.2",
@@ -12507,7 +13936,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Someone using a stapler.\" (fails, b); 2: \"A sharp, metallic click.\" (fails, b); 3: \"A person speaking.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.ashtray.1",
@@ -12535,7 +13967,8 @@
     "loudDb": -16.9,
     "brightHz": 1993,
     "listenFirst": [
-     "its length 0.64 s against the row's middle 0.23 s"
+     "its length 0.64 s against the row's middle 0.23 s",
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A person typing on a keyboard.\" (fails, b); 2: \"A zipper being zipped.\" (fails, b); 3: \"A coin dropping.\" (fails, a)"
     ],
     "files": {
      "opus": {
@@ -12634,7 +14067,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A small bell dinging.\" (fails, b); 2: \"A bell ringing.\" (fails, b); 3: \"A stapler being used.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.land.1",
@@ -12696,7 +14132,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A coin spinning.\" (fails, b); 3: \"A coin dropping.\" (fails, b); 4: \"A coin flipping.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.land.2",
@@ -12758,7 +14197,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A die rolling\" (fails, b); 2: \"Knocking on a door.\" (fails, b); 3: \"A coin dropping.\" (fails, b)"
+    ]
    },
    {
     "id": "peanut.land.3",
@@ -12820,7 +14262,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Scissors snipping.\" (fails, b); 2: \"A zipper zipping.\" (fails, b); 3: \"A maraca being shaken.\" (fails, b)"
+    ]
    },
    {
     "id": "dice.roll.1",
@@ -12944,7 +14389,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A coin dropping.\" (fails, b); 2: \"A coin spinning.\" (fails, b); 3: \"Dice rolling.\""
+    ]
    },
    {
     "id": "dice.roll.3",
@@ -13068,7 +14516,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Shaking a spray paint can\" (fails, b); 2: \"Winding a clock.\" (fails, b); 3: \"Shaking a spray paint can.\" (fails, b)"
+    ]
    },
    {
     "id": "dice.shake.2",
@@ -13130,7 +14581,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Typing on a computer keyboard.\" (fails, b); 2: \"Typing on a keyboard\" (fails, b); 3: \"Mouse clicks.\" (fails, b)"
+    ]
    },
    {
     "id": "dice.floor.1",
@@ -13302,7 +14756,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A door unlocking and opening.\" (fails, b); 2: \"A door unlocking and opening.\" (fails, b); 3: \"A seatbelt being buckled.\" (fails, b)"
+    ]
    },
    {
     "id": "lamp.chain.2",
@@ -13364,7 +14821,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A door opening.\" (fails, b); 2: \"A door opening.\" (fails, b); 3: \"A door unlocking.\" (fails, b)"
+    ]
    },
    {
     "id": "lamp.chain.3",
@@ -13426,7 +14886,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A knife chopping.\" (fails, b); 2: \"Chopping food\" (fails, b); 3: \"A knife slicing.\" (fails, b)"
+    ]
    },
    {
     "id": "lamp.swing",
@@ -13478,7 +14941,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Clock winding\" (fails, b); 2: \"Silverware clinking.\" (fails, b); 3: \"Winding a clock.\" (fails, b)"
+    ]
    },
    {
     "id": "watch.button.1",
@@ -13540,7 +15006,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Coins jingling\" (fails, b); 7: no description came back (not run); 8: no description came back (not run); 9: \"Bacon frying.\" (fails, b)"
+    ]
    },
    {
     "id": "watch.button.2",
@@ -13602,7 +15071,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: no description came back (not run); 3: \"A click.\"; 4: \"Turning pages of a book.\" (fails, b)"
+    ]
    },
    {
     "id": "watch.button.3",
@@ -13664,7 +15136,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"A person speaking.\" (fails, b)"
+    ]
    },
    {
     "id": "chair.creak.1",
@@ -13726,7 +15201,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock and ticking.\" (fails, b); 2: \"Marker squeaking on a whiteboard.\" (fails, b); 3: \"A ratchet turning.\" (fails, b)"
+    ]
    },
    {
     "id": "chair.creak.2",
@@ -13788,7 +15266,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet wrench clicking.\" (fails, b); 2: \"A ratchet turning.\" (fails, b); 3: \"A ratchet clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "chair.creak.3",
@@ -13850,7 +15331,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Winding a clock\" (fails, b); 2: \"A ratchet turning.\" (fails, b); 3: \"Turning a combination lock\" (fails, b)"
+    ]
    },
    {
     "id": "chair.creak.4",
@@ -13912,7 +15396,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A ratchet clicking.\" (fails, b); 3: \"A ratchet wrench\" (fails, b); 4: \"A camera shutter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "chair.scrape.1",
@@ -13974,7 +15461,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Striking a match\" (fails, b); 2: \"Velcro tearing.\" (fails, b); 3: \"Blowing air.\" (fails, b)"
+    ]
    },
    {
     "id": "chair.scrape.2",
@@ -14036,7 +15526,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"A coin dropping and spinning.\" (fails, b); 3: \"A zipper opening and closing.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.leather.1",
@@ -14098,7 +15591,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Finger snapping.\" (fails, b); 2: no description came back (not run); 3: \"A person speaking.\" (fails, b); 4: no description came back (not run); 5: \"A train engine humming and clanking.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.leather.2",
@@ -14160,7 +15656,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A click or tap.\" (fails, b); 2: \"A pig squealing and grunting\" (fails, b); 3: \"Liquid spraying.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.leather.3",
@@ -14222,7 +15721,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clicking sound.\" (fails, b); 2: \"A clicking sound.\" (fails, b); 3: \"A bell ringing.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.leather.4",
@@ -14284,7 +15786,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A guiro being played.\" (fails, b); 2: \"A squeaking swing\" (fails, b); 3: \"Wind blowing.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.wool.1",
@@ -14346,7 +15851,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Typing on a computer keyboard.\" (fails, b); 3: no description came back (not run); 4: no description came back (not run); 5: \"Keyboard typing.\" (fails, b); 6: no description came back (not run); 7: \"A person speaking.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.wool.2",
@@ -14408,7 +15916,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A person swallowing.\" (fails, b); 4: \"A person speaking.\" (fails, b); 5: \"A person clearing their throat.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.wool.3",
@@ -14470,7 +15981,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"A zipper being zipped.\" (fails, b); 4: \"A person clearing their throat.\" (fails, b); 5: \"A single bell chime.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.wool.4",
@@ -14532,7 +16046,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A short beep.\" (fails, b); 3: \"A zipper.\" (fails, b); 4: \"A zipper zipping\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.satin.1",
@@ -14594,7 +16111,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking clock.\" (fails, b); 2: \"A coin flipping.\" (fails, b); 3: no description came back (not run); 4: \"Typing on a computer keyboard.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.satin.2",
@@ -14656,7 +16176,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Water pouring.\" (fails, b); 2: no description came back (not run); 3: \"Electric hair clippers buzzing\" (fails, b); 4: no description came back (not run); 5: no description came back (not run); 6: \"A metallic clink.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.satin.3",
@@ -14718,7 +16241,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"Water running from a faucet.\" (fails, b); 3: no description came back (not run); 4: \"Typing on a typewriter\" (fails, b); 5: \"A person breathing.\" (fails, b)"
+    ]
    },
    {
     "id": "cloth.satin.4",
@@ -14780,7 +16306,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball being hit.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: no description came back (not run); 7: no description came back (not run); 8: \"A single bell chime.\" (fails, b)"
+    ]
    },
    {
     "id": "beads.click.1",
@@ -14842,7 +16371,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper.\" (fails, b); 2: no description came back (not run); 3: \"Striking a match\" (fails, b); 4: \"Typing on a typewriter.\" (fails, b)"
+    ]
    },
    {
     "id": "beads.click.2",
@@ -14904,7 +16436,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: \"Spraying liquid.\" (fails, b); 4: \"Aerosol spray.\" (fails, b); 5: no description came back (not run); 6: \"A dog barking.\" (fails, b)"
+    ]
    },
    {
     "id": "beads.click.3",
@@ -14966,7 +16501,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet wrench clicking.\" (fails, b); 2: \"A metallic ratchet clicking.\" (fails, b); 3: \"A socket wrench ratcheting.\" (fails, b)"
+    ]
    },
    {
     "id": "beads.click.4",
@@ -15028,7 +16566,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ratchet clicking.\" (fails, b); 2: \"A mechanical winding sound.\" (fails, b); 3: \"A zipper zipping.\" (fails, b)"
+    ]
    },
    {
     "id": "felt.brush.1",
@@ -15090,7 +16631,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A sneeze.\" (fails, b); 2: \"A grandfather clock ticking.\" (fails, b); 3: \"A lighter sparking.\" (fails, b)"
+    ]
    },
    {
     "id": "felt.brush.2",
@@ -15152,7 +16696,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Scratching.\"; 2: \"A zipper being zipped.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+    ]
    },
    {
     "id": "felt.brush.3",
@@ -15180,7 +16727,8 @@
     "loudDb": -37.2,
     "brightHz": 2229,
     "listenFirst": [
-     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks"
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks",
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper zipping\" (fails, b); 2: \"Zipping a zipper\" (fails, b); 3: \"Rapid ratcheting clicks.\" (fails, b)"
     ],
     "files": {
      "opus": {
@@ -15279,7 +16827,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A heart beating.\" (fails, b); 2: \"Wood being chopped.\" (fails, b); 3: no description came back (not run); 4: \"A knocking sound.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.felt.2",
@@ -15341,7 +16892,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person sighing.\" (fails, b); 2: \"R2-D2 beeping and Darth Vader breathing.\" (fails, b); 3: no description came back (not run); 4: \"An engine running.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.felt.3",
@@ -15403,7 +16957,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A person speaking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Horse hooves trotting.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.metal_floor.1",
@@ -15465,7 +17022,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"A coin dropping and spinning\" (fails, a); 3: \"Dice rolling\" (fails, b)"
+    ]
    },
    {
     "id": "drop.metal_floor.2",
@@ -15527,7 +17087,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice\" (fails, b); 2: \"Rolling dice.\" (fails, b); 3: \"A coin dropping and spinning to a stop.\" (fails, a)"
+    ]
    },
    {
     "id": "drop.metal_floor.3",
@@ -15589,7 +17152,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Knocking on a door.\" (fails, b); 2: \"Knocking.\"; 3: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.plastic_floor.1",
@@ -15651,7 +17217,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A dog barking.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: \"A dart hitting a dartboard.\" (fails, b); 5: \"A mousetrap snapping\" (fails, b)"
+    ]
    },
    {
     "id": "drop.plastic_floor.2",
@@ -15713,7 +17282,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: \"A mechanical click.\" (fails, b); 3: \"A book dropping.\"; 4: \"A door sliding open.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.wall.1",
@@ -15775,7 +17347,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"A coin dropping.\"; 3: \"Dice rolling.\" (fails, b)"
+    ]
    },
    {
     "id": "drop.wall.2",
@@ -15837,7 +17412,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Dice rolling.\" (fails, b); 2: \"Dice rolling.\" (fails, b); 3: \"Rolling dice\" (fails, b)"
+    ]
    },
    {
     "id": "drop.wall.3",
@@ -15899,7 +17477,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"An object dropping on a hard surface.\"; 2: \"Dice rolling.\" (fails, b); 3: \"Dice rolling\" (fails, b)"
+    ]
    },
    {
     "id": "hit.slap.1",
@@ -15961,7 +17542,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Keyboard typing.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: \"A person speaking.\" (fails, b); 6: \"A camera shutter clicking.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.slap.2",
@@ -16023,7 +17607,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A mechanical click.\" (fails, b); 2: \"A light switch clicking.\" (fails, b); 3: \"A zipper being zipped.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.slap.3",
@@ -16085,7 +17672,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping.\" (fails, b); 2: \"A clapperboard.\" (fails, b); 3: \"A clapper board shutting.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.pat.1",
@@ -16147,7 +17737,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"A slapping sound.\"; 2: \"Knocking on a door\" (fails, b); 3: no description came back (not run); 4: \"Knocking on a door.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.pat.2",
@@ -16209,7 +17802,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): not failed: one fail of three: 1: \"Wood striking wood.\" (fails, b); 2: \"Hands clapping\"; 3: \"Hands clapping.\""
+    ]
    },
    {
     "id": "hit.pat.3",
@@ -16271,7 +17867,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Tapping on a microphone.\" (fails, b); 2: \"Tapping.\"; 3: \"Tapping on a microphone.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.head_pat.1",
@@ -16333,7 +17932,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clock ticking.\" (fails, b); 2: \"A clock ticking.\" (fails, b); 3: \"A clock ticking.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.head_pat.2",
@@ -16395,7 +17997,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A heartbeat.\" (fails, b); 2: \"A heartbeat.\" (fails, b); 3: \"A heartbeat.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.head_pat.3",
@@ -16519,7 +18124,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Water dripping\" (fails, b); 2: \"A seatbelt clicking.\" (fails, b); 3: no description came back (not run); 4: \"A person hitting a snare drum.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.body.2",
@@ -16581,7 +18189,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper being zipped.\" (fails, b); 2: \"A rapid mechanical ticking.\" (fails, b); 3: \"A zipper.\" (fails, b)"
+    ]
    },
    {
     "id": "hit.body.3",
@@ -16643,7 +18254,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A zipper zipping.\" (fails, b); 2: no description came back (not run); 3: \"A mouse clicking.\" (fails, b); 4: \"A book dropping on a table.\" (fails, b)"
+    ]
    },
    {
     "id": "hair.ruffle.1",
@@ -16705,7 +18319,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Someone snoring.\" (fails, b); 2: \"Snoring.\" (fails, b); 3: \"A person snoring.\" (fails, b)"
+    ]
    },
    {
     "id": "hair.ruffle.2",
@@ -16767,7 +18384,10 @@
        ]
       }
      }
-    }
+    },
+    "listenFirst": [
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A short burst of aerosol spray.\" (fails, b); 2: \"Striking a match\" (fails, b); 3: \"Scraping and scratching\""
+    ]
    },
    {
     "id": "catch.palm.1",
@@ -18422,16 +20042,6 @@
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
-    "row": "beer.cap",
-    "take": 1,
-    "why": "take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it"
-   },
-   {
-    "row": "beer.cap",
-    "take": 2,
-    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
     "row": "A5.07",
     "take": 1,
     "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
@@ -18460,6 +20070,11 @@
     "row": "pride",
     "take": 1,
     "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "beer.cap",
+    "take": 2,
+    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
    }
   ]
  }
