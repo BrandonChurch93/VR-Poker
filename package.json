@@ -9,6 +9,9 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
+    "build": "node tools/build.mjs",
+    "gate": "node tools/gate.mjs",
+    "status": "node tools/status.mjs",
     "clock": "node tools/clock.mjs",
     "caps": "node tools/caps.mjs",
     "look": "node tools/look.mjs",
