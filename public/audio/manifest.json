@@ -431,6 +431,51 @@
     }
    ]
   },
+  "cards.slide": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cards.slide.1",
+     "seconds": 0.41,
+     "loop": null,
+     "peakDb": -13.4,
+     "index": 0,
+     "id": "cards.slide.1",
+     "take": 1,
+     "source": "audio/sfx/source/cards.slide.piece1.wav"
+    },
+    {
+     "file": "sfx/cards.slide.2",
+     "seconds": 0.75,
+     "loop": null,
+     "peakDb": -12.6,
+     "index": 1,
+     "id": "cards.slide.2",
+     "take": 1,
+     "source": "audio/sfx/source/cards.slide.piece2.wav"
+    },
+    {
+     "file": "sfx/cards.slide.3",
+     "seconds": 0.69,
+     "loop": null,
+     "peakDb": -8.4,
+     "index": 2,
+     "id": "cards.slide.3",
+     "take": 1,
+     "source": "audio/sfx/source/cards.slide.piece3.wav"
+    },
+    {
+     "file": "sfx/cards.slide.4",
+     "seconds": 0.69,
+     "loop": null,
+     "peakDb": -13,
+     "index": 3,
+     "id": "cards.slide.4",
+     "take": 1,
+     "source": "audio/sfx/source/cards.slide.piece4.wav"
+    }
+   ]
+  },
   "cards.floor": {
    "kind": "sound",
    "pieces": [
@@ -2778,11 +2823,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "cards.slide",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -2791,6 +2831,13 @@
    "id": "cards.deal.5",
    "why": [
     "its length 0.25 s against the row's middle 0.58 s"
+   ]
+  },
+  {
+   "row": "cards.slide",
+   "id": "cards.slide.4",
+   "why": [
+    "its brightness 671 Hz against the row's middle 1795 Hz"
    ]
   },
   {
@@ -5006,6 +5053,253 @@
         "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.9 dB against -17.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.slide.1",
+    "row": "cards.slide",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.slide.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "cut": {
+     "start": 0.08,
+     "end": 0.49
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.38
+    },
+    "seconds": 0.41,
+    "held": 1,
+    "loudDb": -29.3,
+    "brightHz": 2236,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.slide.1.ogg",
+      "bytes": 6777,
+      "sha256": "7a04190f96f5b8ae",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -13.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.8 dB against -13.8 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.slide.1.mp3",
+      "bytes": 11540,
+      "sha256": "dc683ea5c94e81ac",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -13.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.9 dB against -13.8 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.slide.2",
+    "row": "cards.slide",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.slide.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 5.5,
+    "cut": {
+     "start": 0.12,
+     "end": 0.87
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.72
+    },
+    "seconds": 0.75,
+    "held": 1,
+    "loudDb": -35,
+    "brightHz": 2033,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.slide.2.ogg",
+      "bytes": 10369,
+      "sha256": "5a531ceeb1cd9421",
+      "seconds": 0.75,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.6 dB against -12.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.slide.2.mp3",
+      "bytes": 19604,
+      "sha256": "8cb90ff3bf97dabd",
+      "seconds": 0.75,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.8 dB against -12.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.slide.3",
+    "row": "cards.slide",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.slide.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 0.79
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.66
+    },
+    "seconds": 0.69,
+    "held": 1,
+    "loudDb": -29.5,
+    "brightHz": 1795,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.slide.3.ogg",
+      "bytes": 11407,
+      "sha256": "f7fa8930e46ba2ee",
+      "seconds": 0.69,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.690 s on disk against 0.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.4 dB against -15.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.slide.3.mp3",
+      "bytes": 17876,
+      "sha256": "1464e63c825b48d5",
+      "seconds": 0.69,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.690 s on disk against 0.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -16.2 dB against -15.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.slide.4",
+    "row": "cards.slide",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.slide.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -3,
+    "cut": {
+     "start": 0.1,
+     "end": 0.79
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.66
+    },
+    "seconds": 0.69,
+    "held": 1,
+    "loudDb": -26.5,
+    "brightHz": 671,
+    "listenFirst": [
+     "its brightness 671 Hz against the row's middle 1795 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.slide.4.ogg",
+      "bytes": 11209,
+      "sha256": "2262af2e263906eb",
+      "seconds": 0.69,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -13,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.690 s on disk against 0.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.4 dB against -17.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.slide.4.mp3",
+      "bytes": 17876,
+      "sha256": "f9c83065b5406dbc",
+      "seconds": 0.69,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.690 s on disk against 0.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.9 dB against -17.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -16328,11 +16622,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "cards.slide",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
