@@ -298,6 +298,35 @@
     }
    ]
   },
+  "money.roll": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/money.roll.1",
+     "seconds": 0.37,
+     "loop": null,
+     "peakDb": -10,
+     "id": "money.roll.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/money.roll.2",
+     "seconds": 0.57,
+     "loop": null,
+     "peakDb": -13,
+     "id": "money.roll.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/money.roll.3",
+     "seconds": 0.76,
+     "loop": null,
+     "peakDb": -6.5,
+     "id": "money.roll.3",
+     "take": 1
+    }
+   ]
+  },
   "table.knock": {
    "kind": "sound",
    "pieces": [
@@ -1346,14 +1375,23 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "money.roll",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
+  {
+   "row": "money.roll",
+   "id": "money.roll.2",
+   "why": [
+    "its brightness 572 Hz against the row's middle 1203 Hz"
+   ]
+  },
+  {
+   "row": "money.roll",
+   "id": "money.roll.3",
+   "why": [
+    "its brightness 3569 Hz against the row's middle 1203 Hz"
+   ]
+  },
   {
    "row": "table.knock",
    "id": "table.knock.3",
@@ -2962,6 +3000,195 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.roll.1",
+    "row": "money.roll",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/money.roll.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 0.47
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.34
+    },
+    "seconds": 0.37,
+    "held": 1,
+    "loudDb": -26.2,
+    "brightHz": 1203,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.roll.1.ogg",
+      "bytes": 5896,
+      "sha256": "06c9cd0ef0992c92",
+      "seconds": 0.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.0 dB against -10.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.roll.1.mp3",
+      "bytes": 10388,
+      "sha256": "f3828c7c2af2db64",
+      "seconds": 0.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.2 dB against -10.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.roll.2",
+    "row": "money.roll",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/money.roll.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.1,
+    "cut": {
+     "start": 0.12,
+     "end": 0.69
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.54
+    },
+    "seconds": 0.57,
+    "held": 1,
+    "loudDb": -25.1,
+    "brightHz": 572,
+    "listenFirst": [
+     "its brightness 572 Hz against the row's middle 1203 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.roll.2.ogg",
+      "bytes": 7620,
+      "sha256": "f6dc5221b6dc2669",
+      "seconds": 0.57,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -13,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 27360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.570 s on disk against 0.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.1 dB against -13.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.roll.2.mp3",
+      "bytes": 14996,
+      "sha256": "916d1b21bcfd6c7b",
+      "seconds": 0.57,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -13.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 27360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.570 s on disk against 0.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.6 dB against -13.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.roll.3",
+    "row": "money.roll",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/money.roll.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 2.1,
+    "cut": {
+     "start": 0.08,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.73
+    },
+    "seconds": 0.76,
+    "held": 1,
+    "loudDb": -28.2,
+    "brightHz": 3569,
+    "listenFirst": [
+     "its brightness 3569 Hz against the row's middle 1203 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.roll.3.ogg",
+      "bytes": 10560,
+      "sha256": "0eca3299c67f0c37",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.roll.3.mp3",
+      "bytes": 19604,
+      "sha256": "0bf85933aa5ab05a",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -8779,11 +9006,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "money.roll",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
