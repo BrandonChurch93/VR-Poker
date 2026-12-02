@@ -15,6 +15,8 @@ export interface ThingShape {
   radius: number;
   /** Half its height when it stands or lies at rest. */
   halfHeight: number;
+  /** A flat thing longer than wide: half its length along its own z (a port that does not say: the radius). */
+  halfLength?: number;
   /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
   flat: boolean;
   /** Where it is now, as world.things says. */
@@ -67,6 +69,12 @@ export interface TablePort {
   playerMoney(world: Readonly<World>): { id: string; units: number; pastLine: boolean; p: Vec3 }[];
   /** All of the player's cards, wherever they are. */
   playerCards(world: Readonly<World>): PlayerCard[];
+  /**
+   * The car keys lie over the line in nobody's hand, at rest or not (a port that does not say falls back on
+   * pastTheLine().keys). The reader forgets a stake it has told only when this is false: keys that still lie
+   * in the middle and are nudged awake by a stack are the old stake, not a new move.
+   */
+  keysOverLine?(world: Readonly<World>): boolean;
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   solids(world: Readonly<World>): Solid[];

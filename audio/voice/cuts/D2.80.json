@@ -9,149 +9,149 @@
  "text_sent": "[flat, quiet] I had fifty on that horse.",
  "scene": {
   "file": "audio/voice/source/pride.take1.wav",
-  "start": 33.805,
-  "end": 35.515
+  "start": 34.22,
+  "end": 36.16
  },
- "seconds": 1.71,
+ "seconds": 1.94,
  "words": {
-  "start": 0.038,
-  "end": 1.645
+  "start": -0.377,
+  "end": 1.23
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.018,
-   "end": 0.038
+   "start": -0.397,
+   "end": -0.377
   },
   {
    "c": "I",
-   "start": 0.038,
-   "end": 0.078
+   "start": -0.377,
+   "end": -0.337
   },
   {
    "c": " ",
-   "start": 0.078,
-   "end": 0.118
+   "start": -0.337,
+   "end": -0.297
   },
   {
    "c": "h",
-   "start": 0.118,
-   "end": 0.198
+   "start": -0.297,
+   "end": -0.217
   },
   {
    "c": "a",
-   "start": 0.198,
-   "end": 0.278
+   "start": -0.217,
+   "end": -0.137
   },
   {
    "c": "d",
-   "start": 0.278,
-   "end": 0.358
+   "start": -0.137,
+   "end": -0.057
   },
   {
    "c": " ",
-   "start": 0.358,
-   "end": 0.438
+   "start": -0.057,
+   "end": 0.023
   },
   {
    "c": "f",
-   "start": 0.438,
-   "end": 0.598
+   "start": 0.023,
+   "end": 0.183
   },
   {
    "c": "i",
-   "start": 0.598,
-   "end": 0.638
+   "start": 0.183,
+   "end": 0.223
   },
   {
    "c": "f",
-   "start": 0.638,
-   "end": 0.678
+   "start": 0.223,
+   "end": 0.263
   },
   {
    "c": "t",
-   "start": 0.678,
-   "end": 0.718
+   "start": 0.263,
+   "end": 0.303
   },
   {
    "c": "y",
-   "start": 0.718,
-   "end": 0.758
+   "start": 0.303,
+   "end": 0.343
   },
   {
    "c": " ",
-   "start": 0.758,
-   "end": 0.838
+   "start": 0.343,
+   "end": 0.423
   },
   {
    "c": "o",
-   "start": 0.838,
-   "end": 0.918
+   "start": 0.423,
+   "end": 0.503
   },
   {
    "c": "n",
-   "start": 0.918,
-   "end": 0.998
+   "start": 0.503,
+   "end": 0.583
   },
   {
    "c": " ",
-   "start": 0.998,
-   "end": 1.078
+   "start": 0.583,
+   "end": 0.663
   },
   {
    "c": "t",
-   "start": 1.078,
-   "end": 1.098
+   "start": 0.663,
+   "end": 0.683
   },
   {
    "c": "h",
-   "start": 1.098,
-   "end": 1.118
+   "start": 0.683,
+   "end": 0.703
   },
   {
    "c": "a",
-   "start": 1.118,
-   "end": 1.138
+   "start": 0.703,
+   "end": 0.723
   },
   {
    "c": "t",
-   "start": 1.138,
-   "end": 1.158
+   "start": 0.723,
+   "end": 0.743
   },
   {
    "c": " ",
-   "start": 1.158,
-   "end": 1.238
+   "start": 0.743,
+   "end": 0.823
   },
   {
    "c": "h",
-   "start": 1.238,
-   "end": 1.318
+   "start": 0.823,
+   "end": 0.903
   },
   {
    "c": "o",
-   "start": 1.318,
-   "end": 1.398
+   "start": 0.903,
+   "end": 0.983
   },
   {
    "c": "r",
-   "start": 1.398,
-   "end": 1.478
+   "start": 0.983,
+   "end": 1.063
   },
   {
    "c": "s",
-   "start": 1.478,
-   "end": 1.558
+   "start": 1.063,
+   "end": 1.143
   },
   {
    "c": "e",
-   "start": 1.558,
-   "end": 1.638
+   "start": 1.143,
+   "end": 1.223
   },
   {
    "c": ".",
-   "start": 1.638,
-   "end": 1.645
+   "start": 1.223,
+   "end": 1.23
   }
  ],
  "matched": "letter for letter",

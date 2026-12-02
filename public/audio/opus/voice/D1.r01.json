@@ -1,0 +1,26 @@
+{
+ "id": "D1.r01",
+ "speaker": "Sal",
+ "kind": "cue",
+ "piece": "debt",
+ "take": "debt.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a short laugh through the nose] ...",
+ "scene": {
+  "file": "audio/voice/source/debt.take1.wav",
+  "start": 8.81,
+  "end": 10.07
+ },
+ "seconds": 1.26,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.95,
+   "end": 1.03
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

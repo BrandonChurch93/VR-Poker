@@ -1,0 +1,89 @@
+{
+ "id": "C6.24",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, too fast] No I didn't.",
+ "scene": {
+  "file": "audio/voice/source/peanut.take1.wav",
+  "start": 14.5,
+  "end": 15.44
+ },
+ "seconds": 0.94,
+ "words": {
+  "start": 0.14,
+  "end": 1.02
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.132,
+   "end": 0.14
+  },
+  {
+   "c": "N",
+   "start": 0.14,
+   "end": 0.18
+  },
+  {
+   "c": "o",
+   "start": 0.18,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "I",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "d",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": "i",
+   "start": 0.5,
+   "end": 0.54
+  },
+  {
+   "c": "d",
+   "start": 0.54,
+   "end": 0.58
+  },
+  {
+   "c": "n",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "'",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": "t",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": ".",
+   "start": 0.78,
+   "end": 1.02
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

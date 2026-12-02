@@ -1,0 +1,428 @@
+// The room's shapes as made by pipeline/blender/room/build_room.py (public/models/room/room.<set>.glb), drawn in the
+// one plain stand-in material. Every part here is still a stand-in and flags itself as one (src/core/CONTRACT.md, F):
+// the shapes are the unit's first real shapes, but no part is built until its own checks of kit/03-METHOD.md pass,
+// and the clay, the light and the smoke are the Look lock's (Phase 3). Nothing here is a look.
+//
+// The file holds no material and no place of its own: the shapes sit in room space (layout.ts wrote the places the
+// script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { config, look } from "../../core/config";
+import { STAND_IN_COLOUR, standIn } from "../../core/parts";
+import { valueAt } from "../../core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
+import type { RoomDrawing } from "./build";
+import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
+import { lampPlaces } from "./room";
+
+export type ShapeSet = "rough" | "film";
+/** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
+export const shapeSetOf = (tier: Stage["tier"]): ShapeSet => (tier === "rough" ? "rough" : "film");
+/** Under the page's base and under public/. */
+export const shapeFile = (set: ShapeSet): string => `models/room/room.${set}.glb`;
+
+/** Which part of parts/PARTS.json each object of the file stands in for. */
+export const SHAPE_PARTS: Record<string, RoomPart> = {
+  "room.walls": "room.walls",
+  "room.floor": "room.floor",
+  "room.door": "room.door",
+  "room.kegs": "room.kegs",
+  "room.crates": "room.crates",
+  "room.shelf": "room.shelf",
+  "room.lamp": "room.lamp",
+  "room.lamp.bulb": "room.lamp",
+  "room.lamp-chain": "room.lamp-chain",
+  "room.fan": "room.fan",
+  "room.fan.rotor": "room.fan",
+  "room.beads.strand": "room.beads",
+  "room.neon-sign": "room.neon-sign",
+  "room.neon-sign.tube": "room.neon-sign",
+  "room.dartboard": "room.dartboard",
+  "room.radio": "room.radio",
+  "room.phone": "room.phone",
+  "room.calendar": "room.calendar",
+};
+export const SHAPE_NAMES: readonly string[] = Object.keys(SHAPE_PARTS);
+
+/** The room's light map beside a set's shapes (pipeline/blender/room/bake_light.py): one picture, three groups. */
+export const lightFile = (set: ShapeSet): string => `models/room/room.${set}.light.png`;
+export const lightRecordFile = (set: ShapeSet): string => `models/room/room.${set}.light.json`;
+/** The objects that stand still and carry the map; what moves keeps the plain stand-in rule. */
+export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
+/** The record bake_light.py writes beside the picture. */
+export interface LightRecord {
+  set: string;
+  size: number;
+  samples: number;
+  bytes: number;
+  objects: string[];
+  groups: Record<"lamp" | "neon" | "fill", { top: number; mean: number; seconds: number }>;
+}
+export interface RoomLight {
+  record: LightRecord;
+  map: THREE.Texture;
+}
+/** Reads the light map in a page. Null (with a warning) if it is not there: the plain stand-in light is drawn then. */
+export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight | null> => {
+  try {
+    const answer = await fetch(`${base}${lightRecordFile(set)}`);
+    if (!answer.ok) throw new Error(`${lightRecordFile(set)}: ${answer.status}`);
+    const record = (await answer.json()) as LightRecord;
+    const map = await new THREE.TextureLoader().loadAsync(`${base}${lightFile(set)}`);
+    // Numbers, not a picture: no colour space; the file's UVs are glTF's (v down); no smaller copies, so that a
+    // piece's edge never takes its neighbour's light from a far copy.
+    map.colorSpace = THREE.NoColorSpace;
+    map.flipY = false;
+    map.generateMipmaps = false;
+    map.minFilter = THREE.LinearFilter;
+    map.magFilter = THREE.LinearFilter;
+    map.needsUpdate = true;
+    return { record, map };
+  } catch (problem) {
+    console.warn("room: the light map could not be read; the plain stand-in light is drawn instead.", problem);
+    return null;
+  }
+};
+
+/**
+ * How the three groups of the light map are added (kit/03-METHOD.md: the app adds the groups, so the lamp can dim and
+ * go out). Each group is white light of strength 1 in the map; its colour is config/look.json's, its level the
+ * world's, and `gain` brings the bake's units to the screen. Starting numbers of the room's owner so that the three
+ * groups can be seen and compared; not a look: the look's numbers are the quality team's at the Look lock.
+ */
+export const LIGHT_MAP = { lamp: 1.0, neon: 1.5, fill: 0.6, colour: 0xb8b0a0 } as const;
+/** What a point of the map is worth on the screen, by group: the sum the baked material draws, before the tone curve. */
+export const addGroups = (value: { lamp: number; neon: number; fill: number }, levels: { lamp: number; neon: number }): { lamp: number; neon: number; fill: number } => ({
+  lamp: levels.lamp * LIGHT_MAP.lamp * value.lamp,
+  neon: levels.neon * LIGHT_MAP.neon * value.neon,
+  fill: LIGHT_MAP.fill * value.fill,
+});
+
+/**
+ * What the room may weigh in the rough set, of budgets.rough (200,000 triangles, 100 draw calls for the whole game).
+ * PROPOSED by the room builder to the lead (plan of 1:38 AM MT, Dec 2, 2026); not yet a number of config/showcase.json.
+ * When the lead writes it there, this constant goes and the config's is read.
+ */
+export const PROPOSED_SHARE = { triangles: 40000, drawCalls: 20 } as const;
+
+export interface RoomShapes {
+  set: ShapeSet;
+  /** The file's objects by name, each a mesh with its place. */
+  meshes: Map<string, THREE.Mesh>;
+  triangles: Record<string, number>;
+  total: number;
+}
+
+/** Reads a room file: its bytes (a test, with no page) or its address (a page). Throws if an object is missing. */
+export const loadShapes = async (source: ArrayBuffer | string, set: ShapeSet): Promise<RoomShapes> => {
+  const loader = new GLTFLoader();
+  const gltf = typeof source === "string" ? await loader.loadAsync(source) : await loader.parseAsync(source, "");
+  const meshes = new Map<string, THREE.Mesh>();
+  const triangles: Record<string, number> = {};
+  let total = 0;
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    // The exporter may write a dot of a name another way; the name the script gave is kept in the node's extras.
+    const name = (mesh.userData.name as string | undefined) ?? mesh.name;
+    meshes.set(name, mesh);
+    const g = mesh.geometry;
+    const n = (g.index ? g.index.count : g.getAttribute("position").count) / 3;
+    triangles[name] = n;
+    total += n;
+  });
+  for (const name of SHAPE_NAMES) if (!meshes.has(name)) throw new Error(`room: ${shapeFile(set)} holds no object named ${name}`);
+  return { set, meshes, triangles, total };
+};
+
+/**
+ * The plain stand-in light (part room.light-bake) and the one plain stand-in material, together: no scene lights
+ * (so nobody else's material is touched), one flat colour for every part, made brighter or darker by where the bulb
+ * hangs now and how bright it is, by what the lit table throws back up, by the neon, and by a little fill. Nothing is
+ * shadowed; the bulb only lights what the shade's rim lets it see. It is here so that a shape can be read as a shape
+ * and the lamp going out can be seen. Starting numbers of the room builder; not a look, and not the clay.
+ */
+const LIGHT = {
+  colour: 0x9a968c,
+  fill: 0.2,
+  /** How much more of the fill falls on what faces up than on what faces down. */
+  fillFromAbove: 0.35,
+  lamp: 2.6,
+  lampFall: 1.0,
+  /** What the lamp gives above the rim's line: the glow through and off the shade. */
+  lampSpill: 0.05,
+  /** What the lit table and floor throw back into the room, from the table's middle, wrapped round every shape. */
+  bounce: 1.1,
+  bounceFall: 0.35,
+  neon: 0.5,
+  neonFall: 1.4,
+} as const;
+
+const VERTEX = /* glsl */ `
+varying vec3 vAt;
+varying vec3 vNormal;
+void main() {
+  #include <beginnormal_vertex>
+  #include <defaultnormal_vertex>
+  #include <begin_vertex>
+  #include <project_vertex>
+  vAt = mvPosition.xyz;
+  vNormal = transformedNormal;
+}`;
+const FRAGMENT = /* glsl */ `
+uniform vec3 colour;
+uniform vec3 lampAt;
+uniform vec3 lampDown;
+uniform float lampCos;
+uniform float lampLevel;
+uniform vec3 neonAt;
+uniform vec3 neonColour;
+uniform float neonLevel;
+uniform vec4 light; // fill, fill from above, lamp, lamp spill
+uniform vec3 fall; // lamp, neon, bounce
+uniform vec3 bounceAt;
+uniform float bounce;
+uniform float flagged;
+varying vec3 vAt;
+varying vec3 vNormal;
+float lambert(vec3 n, vec3 to) { return max(dot(n, normalize(to)), 0.0); }
+void main() {
+  vec3 n = normalize(vNormal);
+  if (!gl_FrontFacing) n = -n;
+  vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+  vec3 toLamp = (viewMatrix * vec4(lampAt, 1.0)).xyz - vAt;
+  vec3 down = normalize((viewMatrix * vec4(lampDown, 0.0)).xyz);
+  float inCone = smoothstep(lampCos - 0.12, lampCos + 0.06, dot(-normalize(toLamp), down));
+  float fromLamp = lampLevel * light.z * mix(light.w, 1.0, inCone) * lambert(n, toLamp) / (1.0 + fall.x * dot(toLamp, toLamp));
+  vec3 toNeon = (viewMatrix * vec4(neonAt, 1.0)).xyz - vAt;
+  float fromNeon = neonLevel * lambert(n, toNeon) / (1.0 + fall.y * dot(toNeon, toNeon));
+  vec3 toBounce = (viewMatrix * vec4(bounceAt, 1.0)).xyz - vAt;
+  float wrapped = 0.5 + 0.5 * dot(n, normalize(toBounce));
+  float fromBounce = lampLevel * bounce * wrapped * wrapped / (1.0 + fall.z * dot(toBounce, toBounce));
+  float fill = light.x * (1.0 + light.y * dot(n, up));
+  vec3 lit = colour * (fill + fromLamp + fromBounce) + colour * neonColour * fromNeon;
+  gl_FragColor = vec4(mix(lit, colour, flagged), 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+const BAKED_VERTEX = /* glsl */ `
+varying vec2 vLight;
+void main() {
+  #include <begin_vertex>
+  #include <project_vertex>
+  vLight = uv;
+}`;
+const BAKED_FRAGMENT = /* glsl */ `
+uniform sampler2D map;
+uniform vec3 tops; // what a full channel is worth: lamp, neon, fill
+uniform vec3 gain; // lamp, neon, fill
+uniform vec3 colour;
+uniform vec3 lampColour;
+uniform vec3 neonColour;
+uniform vec3 fillColour;
+uniform float lampLevel;
+uniform float neonLevel;
+uniform float flagged;
+varying vec2 vLight;
+void main() {
+  vec3 kept = texture2D(map, vLight).rgb;
+  vec3 value = kept * kept * tops;
+  vec3 light = lampColour * (lampLevel * gain.x * value.r) + neonColour * (neonLevel * gain.y * value.g) + fillColour * (gain.z * value.b);
+  gl_FragColor = vec4(mix(colour * light, colour, flagged), 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, light: RoomLight | null = null): RoomDrawing => {
+  const hz = ctx.clock.tickHz;
+  const plainColour = new THREE.Color(LIGHT.colour);
+  const flagColour = new THREE.Color(STAND_IN_COLOUR);
+  const uniforms = {
+    colour: { value: plainColour.clone() },
+    lampAt: { value: new THREE.Vector3() },
+    lampDown: { value: new THREE.Vector3(0, -1, 0) },
+    // The bulb sees out under the rim: the half angle from the bulb to the rim's edge.
+    lampCos: { value: Math.cos(Math.atan2(lamp.shadeAcross / 2, lamp.bulbAboveRim)) },
+    lampLevel: { value: 1 },
+    neonAt: { value: new THREE.Vector3(neon.at[0], neon.at[1], neon.at[2]) },
+    neonColour: { value: new THREE.Color(neon.colour) },
+    neonLevel: { value: 1 },
+    light: { value: new THREE.Vector4(LIGHT.fill, LIGHT.fillFromAbove, LIGHT.lamp, LIGHT.lampSpill) },
+    fall: { value: new THREE.Vector3(LIGHT.lampFall, LIGHT.neonFall, LIGHT.bounceFall) },
+    bounceAt: { value: new THREE.Vector3(lamp.pivot[0], config.seat.tableHeightM, lamp.pivot[2]) },
+    bounce: { value: LIGHT.bounce },
+    flagged: { value: 0 },
+  };
+  /** The one plain stand-in material: every shape of the room wears it. */
+  const plain = new THREE.ShaderMaterial({ name: "room.stand-in.plain", uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide });
+  /** The light map's material: the three groups added, each with its colour and its level. Still no material of a thing: one flat colour. */
+  const bakedUniforms = {
+    map: { value: light?.map ?? null },
+    tops: { value: light ? new THREE.Vector3(light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top) : new THREE.Vector3(1, 1, 1) },
+    gain: { value: new THREE.Vector3(LIGHT_MAP.lamp, LIGHT_MAP.neon, LIGHT_MAP.fill) },
+    colour: { value: new THREE.Color(LIGHT_MAP.colour) },
+    lampColour: { value: new THREE.Color(look.lightGroups.lamp.colour) },
+    neonColour: { value: new THREE.Color(look.lightGroups.neon.colour) },
+    fillColour: { value: new THREE.Color(look.lightGroups.fill.sky) },
+    lampLevel: { value: 1 },
+    neonLevel: { value: 1 },
+    flagged: { value: 0 },
+  };
+  const baked = light ? new THREE.ShaderMaterial({ name: "room.stand-in.baked", uniforms: bakedUniforms, vertexShader: BAKED_VERTEX, fragmentShader: BAKED_FRAGMENT, side: THREE.DoubleSide }) : null;
+  const bakedColour = new THREE.Color(LIGHT_MAP.colour);
+  /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
+  const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
+  const bulbGlow = glow(0xffe9b0);
+  const tubeGlow = glow(neon.colour);
+  const smokeGlow = new THREE.MeshBasicMaterial({ color: 0xcfc8b8, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide });
+
+  const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
+    const g = new THREE.Group();
+    g.name = name;
+    parent.add(g);
+    return g;
+  };
+  const parts = {} as Record<RoomPart, THREE.Group>;
+  for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
+
+  /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
+  const take = (name: string, material?: THREE.Material): THREE.Mesh => {
+    const from = shapes.meshes.get(name) as THREE.Mesh;
+    // What stands still wears the light map when there is one and the file gave the object the map's UVs.
+    const mapped = baked !== null && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
+    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? (baked as THREE.Material) : plain));
+    mesh.name = name;
+    from.getWorldPosition(mesh.position);
+    return mesh;
+  };
+  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) parts[SHAPE_PARTS[name]].add(take(name));
+  parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
+
+  // The fan's blades turn about the hub, where the file put them.
+  const rotor = take("room.fan.rotor");
+  parts["room.fan"].add(rotor);
+
+  // The lamp: what swings was made about the pivot, hanging down; the pull chain about its handle's middle.
+  const swinging = group("room.lamp.swinging", parts["room.lamp"]);
+  swinging.position.set(lamp.pivot[0], lamp.pivot[1], lamp.pivot[2]);
+  swinging.rotation.order = "XYZ";
+  for (const mesh of [take("room.lamp"), take("room.lamp.bulb", bulbGlow.material)]) {
+    mesh.position.set(0, 0, 0);
+    swinging.add(mesh);
+  }
+  const pull = take("room.lamp-chain");
+  parts["room.lamp-chain"].add(pull);
+
+  // The beads: one strand, drawn as many times as the curtain has strands, each hung from the door's head.
+  const strand = shapes.meshes.get("room.beads.strand") as THREE.Mesh;
+  const curtain = new THREE.InstancedMesh(strand.geometry, plain, beads.strands);
+  curtain.name = "room.beads.strands";
+  curtain.frustumCulled = false;
+  parts["room.beads"].add(curtain);
+  const beadsRow = places.find((p) => p.id === "beads") as Place;
+  // Not from the seed: the strands are the same strands every night. A fixed spread by the strand's number.
+  const strands = Array.from({ length: beads.strands }, (_, i) => ({
+    x: door.x - door.width / 2 + ((i + 0.5) / beads.strands) * door.width + (valueAt(0, 0x62656167, i) - 0.5) * 0.008,
+    share: 0.7 + 0.6 * valueAt(0, 0x62656164, i),
+    skew: (valueAt(0, 0x62656165, i) - 0.5) * 0.5,
+    long: 0.95 + 0.05 * valueAt(0, 0x62656166, i),
+    turn: valueAt(0, 0x62656168, i) * Math.PI * 2,
+  }));
+  const hung = new THREE.Object3D();
+  hung.rotation.order = "XZY";
+
+  // The smoke's stand-in: flat sheets under the lamp that drift; they only mark where the smoke is.
+  const sheets: { mesh: THREE.Mesh; y: number; i: number }[] = [];
+  for (let i = 0; i < smoke.sheets; i++) {
+    const y = mix(smoke.fromY, smoke.toY, smoke.sheets > 1 ? i / (smoke.sheets - 1) : 0.5);
+    const geometry = new THREE.CircleGeometry((smoke.across * (0.7 + 0.3 * (i / Math.max(1, smoke.sheets - 1)))) / 2, 28);
+    geometry.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(geometry, smokeGlow);
+    mesh.renderOrder = 5;
+    parts["room.smoke-in-the-room"].add(mesh);
+    sheets.push({ mesh, y, i });
+  }
+
+  // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
+  stage.standIn("room.walls", parts["room.walls"]);
+  stage.standIn("room.floor", parts["room.floor"]);
+  stage.standIn("room.door", parts["room.door"]);
+  stage.standIn("room.beads", parts["room.beads"]);
+  stage.standIn("room.neon-sign", parts["room.neon-sign"]);
+  stage.standIn("room.fan", parts["room.fan"]);
+  stage.standIn("room.lamp", parts["room.lamp"]);
+  stage.standIn("room.lamp-chain", parts["room.lamp-chain"]);
+  stage.standIn("room.shelf", parts["room.shelf"]);
+  stage.standIn("room.crates", parts["room.crates"]);
+  stage.standIn("room.kegs", parts["room.kegs"]);
+  stage.standIn("room.radio", parts["room.radio"]);
+  stage.standIn("room.phone", parts["room.phone"]);
+  stage.standIn("room.calendar", parts["room.calendar"]);
+  stage.standIn("room.dartboard", parts["room.dartboard"]);
+  stage.standIn("room.smoke-in-the-room", parts["room.smoke-in-the-room"]);
+  // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
+  standIn("room.light-bake");
+
+  const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+    const room = world.room;
+    const next = frame.next?.room ?? null;
+    const s = next ? frame.shutter : 0;
+    const at = (now: number, then: number | undefined) => (then === undefined ? now : mix(now, then, s));
+
+    // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
+    rotor.rotation.y = room.fan.angle + (room.fan.speed * s) / hz;
+
+    // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
+    const swing = at(room.lamp.swing, next?.lamp.swing);
+    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ);
+    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull);
+    swinging.rotation.set(-swingZ, 0, swing);
+    const lampNow = lampPlaces({ lamp: { ...room.lamp, swing, swingZ, chainPull } });
+    pull.position.set(lampNow.handle[0], lampNow.handle[1], lampNow.handle[2]);
+
+    // The beads.
+    const sway = at(room.beads.swing, next?.beads.swing);
+    strands.forEach((one, i) => {
+      hung.position.set(one.x, door.height, beadsRow.at[2]);
+      hung.rotation.set(sway * one.share, one.turn, sway * one.skew);
+      hung.scale.set(1, one.long, 1);
+      hung.updateMatrix();
+      curtain.setMatrixAt(i, hung.matrix);
+    });
+    curtain.instanceMatrix.needsUpdate = true;
+
+    // The smoke's sheets drift in slow rings: a function of the tick and the seed, no state.
+    const seconds = (frame.tick + s) / hz;
+    for (const sheet of sheets) {
+      const turn = valueAt(frame.seed, 0x736d6f6b, sheet.i) * Math.PI * 2 + seconds * (0.05 + 0.03 * sheet.i);
+      sheet.mesh.position.set(Math.cos(turn) * 0.12, sheet.y + Math.sin(turn * 0.7) * 0.02, Math.sin(turn) * 0.1);
+      sheet.mesh.rotation.y = turn * 0.5;
+    }
+
+    // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
+    const lampLevel = at(room.lamp.level, next?.lamp.level);
+    const neonLevel = at(room.neon.level, next?.neon.level);
+    const flagged = frame.diagnostic === "standins";
+    uniforms.lampAt.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
+    uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]).normalize();
+    uniforms.lampLevel.value = lampLevel;
+    uniforms.neonLevel.value = neonLevel;
+    // Everything here is a stand-in: in the `standins` view it is all the stand-in colour, whoever paints first.
+    uniforms.flagged.value = flagged ? 1 : 0;
+    uniforms.colour.value.copy(flagged ? flagColour : plainColour);
+    bakedUniforms.lampLevel.value = lampLevel;
+    bakedUniforms.neonLevel.value = neonLevel;
+    bakedUniforms.flagged.value = flagged ? 1 : 0;
+    bakedUniforms.colour.value.copy(flagged ? flagColour : bakedColour);
+    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : 0.12 + 0.88 * lampLevel);
+    tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : 0.1 + 0.9 * neonLevel);
+    smokeGlow.color.setHex(flagged ? STAND_IN_COLOUR : 0xcfc8b8);
+    smokeGlow.opacity = flagged ? 0.6 : 0.07;
+  };
+
+  return { draw, parts };
+};

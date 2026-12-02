@@ -7868,5 +7868,75 @@
   "listenFirst": true,
   "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
   "when": "Dec 2, 2026, 3:37 AM MT"
+ },
+ {
+  "file": "glass.tip.take1.remake.wav",
+  "row": "glass.tip",
+  "piece": "1",
+  "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+  "must_not": "breaking glass",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Shaking a pill bottle.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   },
+   {
+    "heard": "Ice cubes rattling in a glass, then the glass is set down.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   },
+   {
+    "heard": "Ice clinking in a glass.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   }
+  ],
+  "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+  "verdict": "failed: two of three",
+  "half": "b",
+  "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)",
+  "listenFirst": true,
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 4:02 AM MT"
+ },
+ {
+  "file": "glass.tip.take2.remake.wav",
+  "row": "glass.tip",
+  "piece": "2",
+  "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+  "must_not": "breaking glass",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "A coin spinning and stopping.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   },
+   {
+    "heard": "A coin spinning.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   },
+   {
+    "heard": "A spinning top.",
+    "fails": true,
+    "half": "b",
+    "when": "Dec 2, 2026, 4:02 AM MT"
+   }
+  ],
+  "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+  "verdict": "failed: two of three",
+  "half": "b",
+  "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)",
+  "listenFirst": true,
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 4:02 AM MT"
  }
 ]

@@ -10,9 +10,9 @@
  "scene": {
   "file": "audio/voice/source/pride.take1.wav",
   "start": 11.44,
-  "end": 12.881
+  "end": 12.975
  },
- "seconds": 1.441,
+ "seconds": 1.535,
  "words": {
   "start": 0.16,
   "end": 1.366

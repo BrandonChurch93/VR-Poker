@@ -9,124 +9,124 @@
  "text_sent": "[flat, quiet] Lou touched the head.",
  "scene": {
   "file": "audio/voice/source/head.take1.wav",
-  "start": 6.97,
-  "end": 8.615
+  "start": 6.95,
+  "end": 8.51
  },
- "seconds": 1.645,
+ "seconds": 1.56,
  "words": {
-  "start": 0.15,
-  "end": 1.83
+  "start": 0.17,
+  "end": 1.85
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.137,
-   "end": 0.15
+   "start": 0.157,
+   "end": 0.17
   },
   {
    "c": "L",
-   "start": 0.15,
-   "end": 0.23
+   "start": 0.17,
+   "end": 0.25
   },
   {
    "c": "o",
-   "start": 0.23,
-   "end": 0.31
+   "start": 0.25,
+   "end": 0.33
   },
   {
    "c": "u",
-   "start": 0.31,
-   "end": 0.39
+   "start": 0.33,
+   "end": 0.41
   },
   {
    "c": " ",
-   "start": 0.39,
-   "end": 0.47
+   "start": 0.41,
+   "end": 0.49
   },
   {
    "c": "t",
-   "start": 0.47,
-   "end": 0.55
+   "start": 0.49,
+   "end": 0.57
   },
   {
    "c": "o",
-   "start": 0.55,
-   "end": 0.59
+   "start": 0.57,
+   "end": 0.61
   },
   {
    "c": "u",
-   "start": 0.59,
-   "end": 0.63
+   "start": 0.61,
+   "end": 0.65
   },
   {
    "c": "c",
-   "start": 0.63,
-   "end": 0.67
+   "start": 0.65,
+   "end": 0.69
   },
   {
    "c": "h",
-   "start": 0.67,
-   "end": 0.71
+   "start": 0.69,
+   "end": 0.73
   },
   {
    "c": "e",
-   "start": 0.71,
-   "end": 0.75
+   "start": 0.73,
+   "end": 0.77
   },
   {
    "c": "d",
-   "start": 0.75,
-   "end": 0.79
+   "start": 0.77,
+   "end": 0.81
   },
   {
    "c": " ",
-   "start": 0.79,
-   "end": 0.87
+   "start": 0.81,
+   "end": 0.89
   },
   {
    "c": "t",
-   "start": 0.87,
-   "end": 0.897
+   "start": 0.89,
+   "end": 0.917
   },
   {
    "c": "h",
-   "start": 0.897,
-   "end": 0.923
+   "start": 0.917,
+   "end": 0.943
   },
   {
    "c": "e",
-   "start": 0.923,
-   "end": 0.95
+   "start": 0.943,
+   "end": 0.97
   },
   {
    "c": " ",
-   "start": 0.95,
-   "end": 1.03
+   "start": 0.97,
+   "end": 1.05
   },
   {
    "c": "h",
-   "start": 1.03,
-   "end": 1.09
+   "start": 1.05,
+   "end": 1.11
   },
   {
    "c": "e",
-   "start": 1.09,
-   "end": 1.15
+   "start": 1.11,
+   "end": 1.17
   },
   {
    "c": "a",
-   "start": 1.15,
-   "end": 1.21
+   "start": 1.17,
+   "end": 1.23
   },
   {
    "c": "d",
-   "start": 1.21,
-   "end": 1.27
+   "start": 1.23,
+   "end": 1.29
   },
   {
    "c": ".",
-   "start": 1.27,
-   "end": 1.83
+   "start": 1.29,
+   "end": 1.85
   }
  ],
  "matched": "letter for letter",
