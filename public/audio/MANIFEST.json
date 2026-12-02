@@ -763,6 +763,46 @@
      "peakDb": -17.3
     }
    }
+  },
+  {
+   "id": "cards.pickup.1",
+   "row": "cards.pickup",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.pickup.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0.06,
+    "end": 4.84
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 4.75
+   },
+   "seconds": 4.78,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.pickup.1.ogg",
+     "bytes": 77148,
+     "sha256": "22d1af5da8ba5391",
+     "seconds": 4.78,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.7
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.pickup.1.mp3",
+     "bytes": 116372,
+     "sha256": "d20aed6b06c8589e",
+     "seconds": 4.78,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.9
+    }
+   }
   }
  ],
  "voice": [
