@@ -204,6 +204,153 @@
     }
    ]
   },
+  "pour.short": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/pour.short.1",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -16.7,
+     "id": "pour.short.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/pour.short.2",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -12.7,
+     "id": "pour.short.2",
+     "take": 2
+    }
+   ]
+  },
+  "pour.stream": {
+   "kind": "loop",
+   "pieces": [
+    {
+     "file": "sfx/pour.stream",
+     "seconds": 9,
+     "loop": {
+      "start": 0.5,
+      "end": 8.5
+     },
+     "peakDb": -18.3,
+     "id": "pour.stream",
+     "take": 1
+    }
+   ]
+  },
+  "pour.overflow": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/pour.overflow",
+     "seconds": 4,
+     "loop": null,
+     "peakDb": -19.4,
+     "id": "pour.overflow",
+     "take": 1
+    }
+   ]
+  },
+  "glass.tip": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/glass.tip.1",
+     "seconds": 4,
+     "loop": null,
+     "peakDb": -1.1,
+     "id": "glass.tip.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/glass.tip.2",
+     "seconds": 4,
+     "loop": null,
+     "peakDb": -1.2,
+     "id": "glass.tip.2",
+     "take": 2
+    }
+   ]
+  },
+  "beer.cap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/beer.cap.1",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -1.2,
+     "id": "beer.cap.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/beer.cap.2",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -1,
+     "id": "beer.cap.2",
+     "take": 2
+    }
+   ]
+  },
+  "beer.crate": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/beer.crate.1",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -10.9,
+     "id": "beer.crate.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/beer.crate.2",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -0.9,
+     "id": "beer.crate.2",
+     "take": 2
+    }
+   ]
+  },
+  "bottle.smash": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/bottle.smash.1",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -0.9,
+     "id": "bottle.smash.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/bottle.smash.2",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -1.2,
+     "id": "bottle.smash.2",
+     "take": 2
+    }
+   ]
+  },
+  "glass.smash": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/glass.smash.1",
+     "seconds": 2.48,
+     "loop": null,
+     "peakDb": -0.7,
+     "id": "glass.smash.1",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -1480,6 +1627,715 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.short.1",
+    "row": "pour.short",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/pour.short.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.07,
+     "end": 1.82
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.short.1.ogg",
+      "bytes": 40107,
+      "sha256": "d4cd8ad30be24028",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -16.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.0 dB against -16.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.short.1.mp3",
+      "bytes": 49556,
+      "sha256": "af8a48c078e0ff2a",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -16.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.2 dB against -16.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.short.2",
+    "row": "pour.short",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/pour.short.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.01,
+     "end": 1.73
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.short.2.ogg",
+      "bytes": 33792,
+      "sha256": "01a55e75dad02aa9",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.7 dB against -12.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.short.2.mp3",
+      "bytes": 49556,
+      "sha256": "b67e69354daf6a81",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.1 dB against -12.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.stream",
+    "row": "pour.stream",
+    "kind": "loop",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/pour.stream.take1.remake.wav",
+    "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0,
+     "end": 8
+    },
+    "seconds": 8,
+    "loop": {
+     "seconds": 8,
+     "source": {
+      "pass": false,
+      "lines": [
+       "PASS: the loop's join: the step from the last sample to the first is 0.00087; the largest step between neighbours within 0.05 s of the join is 0.03487 (allowed 1 times that)",
+       "FAIL: the loop's two ends: the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)"
+      ]
+     },
+     "sets": {
+      "opus": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 8.5,
+       "proven": false,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": false,
+         "decodedSamples": 432000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00014; the largest step between neighbours within 0.05 s of the join is 0.03118 (allowed 1 times that)",
+          "FAIL: the loop's two ends: the first second is -47.2 dB and the last -44.2 dB (2.96 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      },
+      "mp3": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 8.5,
+       "proven": false,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": false,
+         "decodedSamples": 432000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00002; the largest step between neighbours within 0.05 s of the join is 0.03095 (allowed 1 times that)",
+          "FAIL: the loop's two ends: the first second is -47.5 dB and the last -44.5 dB (2.96 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.stream.ogg",
+      "bytes": 213771,
+      "sha256": "eb3da99a07603a8d",
+      "seconds": 9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 432000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 9.000 s on disk against 9.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.stream.mp3",
+      "bytes": 217172,
+      "sha256": "11ff786fb47bc0c5",
+      "seconds": 9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 432000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 9.000 s on disk against 9.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.overflow",
+    "row": "pour.overflow",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/pour.overflow.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.04,
+     "end": 3.95
+    },
+    "seconds": 4,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.overflow.ogg",
+      "bytes": 82556,
+      "sha256": "f591a9ce906b4933",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.9 dB against -20.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.overflow.mp3",
+      "bytes": 97364,
+      "sha256": "b2fe9277e4e8405f",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.6 dB against -20.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.tip.1",
+    "row": "glass.tip",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/glass.tip.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.22,
+     "end": 3.1
+    },
+    "seconds": 4,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.tip.1.ogg",
+      "bytes": 60834,
+      "sha256": "318e10e6d7b8c9b8",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.tip.1.mp3",
+      "bytes": 97364,
+      "sha256": "6ed54189e6f252e1",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.tip.2",
+    "row": "glass.tip",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/glass.tip.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "sounding": {
+     "start": 0.35,
+     "end": 3.26
+    },
+    "seconds": 4,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.tip.2.ogg",
+      "bytes": 53414,
+      "sha256": "6e63fa3b69768ffa",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.tip.2.mp3",
+      "bytes": 97364,
+      "sha256": "5a82f55ec4a78e48",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "beer.cap.1",
+    "row": "beer.cap",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/beer.cap.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.8,
+    "sounding": {
+     "start": 0.17,
+     "end": 1.61
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/beer.cap.1.ogg",
+      "bytes": 28535,
+      "sha256": "bf6ef919338c745b",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/beer.cap.1.mp3",
+      "bytes": 49556,
+      "sha256": "9dd1dc9dea761fcf",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "beer.cap.2",
+    "row": "beer.cap",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/beer.cap.take2.remake.wav",
+    "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
+    "gainDb": -1,
+    "sounding": {
+     "start": 0.08,
+     "end": 1.63
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/beer.cap.2.ogg",
+      "bytes": 28495,
+      "sha256": "4cfdf88361a2a0a9",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/beer.cap.2.mp3",
+      "bytes": 49556,
+      "sha256": "cfe23fdc74b84ccc",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "beer.crate.1",
+    "row": "beer.crate",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/beer.crate.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.11,
+     "end": 2.63
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/beer.crate.1.ogg",
+      "bytes": 40621,
+      "sha256": "39c766a402c390b2",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/beer.crate.1.mp3",
+      "bytes": 73172,
+      "sha256": "6b60603cc683d8ec",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -11.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.2 dB against -10.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "beer.crate.2",
+    "row": "beer.crate",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/beer.crate.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.17,
+     "end": 1.84
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/beer.crate.2.ogg",
+      "bytes": 53918,
+      "sha256": "3398b31553386606",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/beer.crate.2.mp3",
+      "bytes": 73172,
+      "sha256": "99c9d88fccd22e9c",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "bottle.smash.1",
+    "row": "bottle.smash",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/bottle.smash.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.4,
+    "sounding": {
+     "start": 0.03,
+     "end": 1.11
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/bottle.smash.1.ogg",
+      "bytes": 44766,
+      "sha256": "7a0525bab7627b91",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/bottle.smash.1.mp3",
+      "bytes": 73172,
+      "sha256": "485a1aa2564513c4",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "bottle.smash.2",
+    "row": "bottle.smash",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/bottle.smash.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.7,
+    "sounding": {
+     "start": 0.08,
+     "end": 1.02
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/bottle.smash.2.ogg",
+      "bytes": 44859,
+      "sha256": "125186124a5c0278",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/bottle.smash.2.mp3",
+      "bytes": 73172,
+      "sha256": "9521edf71987936e",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.smash.1",
+    "row": "glass.smash",
+    "kind": "one",
+    "group": "drinks",
+    "take": 1,
+    "source": "audio/sfx/source/glass.smash.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.1,
+    "sounding": {
+     "start": 0,
+     "end": 1.55
+    },
+    "seconds": 2.48,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.smash.1.ogg",
+      "bytes": 42182,
+      "sha256": "859f112f0a78a819",
+      "seconds": 2.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.smash.1.mp3",
+      "bytes": 61076,
+      "sha256": "f1a17a83e3d580d0",
+      "seconds": 2.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
