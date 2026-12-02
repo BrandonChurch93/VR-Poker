@@ -10,6 +10,8 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `index.ts` | What the rest of the build imports: `sound` (the page's own), `system`, `sounding`, `quiet`, `resound`, `radioAt`, `setPlaces`, `createSound` |
 | `system.ts` | The system of the slot "sound": the rows that follow from the world alone (beds, fan, radio, lines, the game's happenings) |
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
+| `deal.ts` | The cards dealt (M49): reads the table's `dealt` rows on every tick and sounds one piece of `cards.deal` a card, where it rests, timed to its landing |
+| `PLAYED.md` | What plays each of the 88 sounds of the game's own today, file and line. Made by `npm run sound:played`, never by hand |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
 | `limiter.ts` | The limiter in front of the fixed curve (M41): `limiterCore`, one pure function, and `limiterSource`, the same function as the text the sound's thread loads |
@@ -97,6 +99,42 @@ place among the pieces ranked soft to hard (stream `sound.piece.<id>`), and neve
 played last. The rank is the list's order until the shipped list gives every piece a measured
 `peakDb`; then it is by `peakDb` and by nothing else (`bookFromManifest`, `useBook`). A piece's `lufs`
 sets its level and never its rank.
+
+## The cards dealt (the manager's call M49; decisions B170 and B174)
+
+Every card dealt, at the deal and at the draw, sounds once, at the place where it comes to rest
+(`deal.ts`). The table writes one row a card into `world.things.happened` (`what: "dealt"`, with
+`at`, `seat`, `slot`, `leaveTick`, `restTick`, `draw`). The row lives one tick. The sound system
+steps on every tick, after the things (`SYSTEM_ORDER`), and calls `takeDealt` on each step, so the
+row is read on the tick it is written. A row left in the list for a second tick is still one card.
+
+- The piece: drawn by `pieceOfForce` at plain force from the stream `sound.piece.cards.deal`, as any
+  sound of today. The row's `speed` is 0 and is never read as a force. "Never the one before" is
+  the piece of the card that RESTS before this one. The log is in the order the pieces start, and
+  two cards can change places there, because the marks of the pieces differ.
+- The start: the rest tick less the piece's mark in whole ticks. THE MARK is the piece's loudest
+  sample (`TUNING.dealMarkSeconds`, MEASURED on the shipped files; the last sample within 20 dB of
+  the top is beside it and used by nothing). A tick is 16.7 ms, so the mark is within 8.3 ms of the
+  rest. What an ear takes as the card's stop is UNKNOWN.
+- The fit: a piece that would start before the card leaves the hand is not in the draw. Where no
+  piece is shut out, the draw is today's own: the same stream, one read, the same piece.
+- No piece left (every piece of the draw shut out, or the only one that fits played last): the card
+  takes today's draw with nothing shut out and starts on its leaving tick; its mark then falls
+  after the rest. Such cards are counted (`dealCounts(world).noneLeft`).
+- The tail: a piece rings on after the rest. Nothing cuts it.
+- The deal as a whole has no sound of its own: `soundOfHappening` gives none for `deal_started` or
+  `deal_done`. One sound a card.
+- KNOWN LIMIT: a planned card waits for its start tick in a list kept by the log
+  (as the lines' ends are), not in the world. A world that is copied or read back in the middle of
+  a deal loses the cards then in the air: they make no sound. Nothing else breaks.
+- UNKNOWN: whether the player's hand can catch a card before it rests. The row is then written and
+  no `landed` follows; the sound still plays at the planned tick.
+
+The proof is a table by a tool: `npm run sound:dealtable -- --preset hand.whole --seed 2` (about
+40 s). It runs the game in node, reads the `dealt` rows on every tick and the rows of `cards.deal`
+from the log, and writes `out/work/sound/dealtable.<preset>.s<seed>.md`: every card with its seat,
+slot, leaving tick, rest tick, piece, start tick, the mark's distance from the rest in ms and the
+place it sounds, and the counts. It exits 1 when the cards and the sounds are not equal in number.
 
 ## The start (addendum 005)
 

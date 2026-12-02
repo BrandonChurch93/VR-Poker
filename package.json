@@ -44,6 +44,8 @@
     "sound:guardtone": "node src/sound/testing/guardtone.mjs",
     "sound:mouthguard": "node src/sound/testing/mouthguard.mjs",
     "sound:listcheck": "node src/sound/testing/listcheck.mjs",
+    "sound:dealtable": "node src/sound/testing/dealtable.mjs",
+    "sound:played": "node src/sound/testing/played.mjs",
     "clip": "node tools/clip.mjs",
     "sampler": "node tools/sampler.mjs",
     "talkreview": "node tools/talkreview.mjs",
