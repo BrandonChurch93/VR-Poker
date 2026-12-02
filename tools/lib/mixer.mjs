@@ -8,7 +8,6 @@ import { gainDbOf } from "./levels.mjs";
 export const RATE = 48000;
 // Numbers the config does not hold; each is a starting number of this command and is written in every record.
 export const OWN = {
-  referenceDistanceM: 1, // a placed sound is as loud as its file at this distance, and falls as 1/distance beyond it
   edgeFadeSeconds: 0.005, // the least fade at a start, a stop and a loop's cut, so that nothing clicks
   endFadeSeconds: 0.01, // the fade at the end of the take
 };
@@ -188,8 +187,11 @@ export const reverbOf = (x, seconds, rate = RATE) => {
 };
 
 /** Where a placed sound sits between the ears of a listener facing -z, and how far it is. Equal power. */
-export const placeOf = (at, listener, referenceM = OWN.referenceDistanceM) => {
+export const placeOf = (at, listener, referenceM = null) => {
   if (!at) return { left: Math.SQRT1_2, right: Math.SQRT1_2, distanceM: null, fall: 1 };
+  // A placed sound is as loud as its file at the reference distance and falls as 1/distance beyond it. The
+  // distance is the game's own, TUNING.pannerRefDistanceM of src/sound/tuning.ts: never a number of tools/.
+  if (!Number.isFinite(referenceM)) throw new Error("A placed sound needs its reference distance: referenceDistanceM, the game's own TUNING.pannerRefDistanceM of src/sound/tuning.ts. It is never a number of tools/.");
   const dx = at[0] - listener[0];
   const dy = at[1] - listener[1];
   const dz = at[2] - listener[2];
@@ -309,7 +311,7 @@ const gainDb = (dbValue) => 10 ** (dbValue / 20);
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound" }) => {
   if (reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
   const perTick = RATE / tickHz;
   if (!Number.isInteger(perTick)) throw new Error(`${RATE} samples a second do not divide evenly by ${tickHz} ticks.`);
@@ -330,7 +332,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: samples ? "its file is empty" : "its file is not there" });
       continue;
     }
-    const cls = classOf(r, bedIds);
+    const cls = classOfRow(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
     if (!levels.has(levelKey)) {
       levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf));
@@ -349,14 +351,14 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const n0 = Math.max(0, start);
     const alone = band && end > n0 ? { s: new Float64Array(end - n0), left: new Float32Array(end - n0), right: new Float32Array(end - n0) } : null;
     let change = 0;
-    let place = placeOf(v.changes[0].at, listener(v.changes[0].tick));
-    let level = v.changes[0].gain * (cls === "sound" ? place.fall : 1);
+    let place = placeOf(v.changes[0].at, listener(v.changes[0].tick), referenceDistanceM);
+    let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
     if (end <= 0) continue; // it ran out before the stretch began
     for (let n = Math.max(0, start); n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
-        place = placeOf(v.changes[change].at, listener(v.changes[change].tick));
-        level = v.changes[change].gain * (cls === "sound" ? place.fall : 1);
+        place = placeOf(v.changes[change].at, listener(v.changes[change].tick), referenceDistanceM);
+        level = v.changes[change].gain * (fallsWithDistance(cls) ? place.fall : 1);
       }
       let pos = r.offsetTicks * perTick + (n - start) * r.rate;
       if (r.loop) pos %= samples.length;

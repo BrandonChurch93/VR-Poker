@@ -34,8 +34,8 @@ export const TUNING = {
   stopFadeSeconds: 0.05,
   lineCutFadeSeconds: 0.06,
   bedFadeSeconds: 0.5,
-  /** kit/12-SOUND.md, section 7: "one after another with a short gap of static". The gap. */
-  radioGapSeconds: 3,
+  /** How many of the rows skipped for a file not loaded the player keeps by name, for the stats line. */
+  skippedKept: 8,
   /** How long after the radio's last piece stopped the static under it stops too. */
   radioStaticAfterSeconds: 10,
 
