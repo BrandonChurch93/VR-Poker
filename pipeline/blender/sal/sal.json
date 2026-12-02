@@ -761,20 +761,24 @@
         "mirror": true,
         "line": [
           [
-            0.027,
-            0.029
+            0.0195,
+            0.023
           ],
           [
-            0.033,
-            0.0275
+            0.031,
+            0.0228
           ],
           [
             0.046,
-            0.0265
+            0.021
           ],
           [
-            0.072,
-            0.019
+            0.06,
+            0.0135
+          ],
+          [
+            0.07,
+            0.004
           ]
         ],
         "halfWidth": 0.0068,
@@ -1490,14 +1494,14 @@
     "browOuterUp*": [
       {
         "op": "blob",
-        "why": "the whole brow lifts",
+        "why": "the whole brow lifts, its middle most (a narrower patch: with all three raises at 1 the inner end must not be the highest point)",
         "at": [
           0.042,
           -0.02,
           0.036
         ],
         "radius": [
-          0.03,
+          0.024,
           0.03,
           0.02
         ],
@@ -1526,7 +1530,7 @@
         "move": [
           0,
           0,
-          0.0095
+          0.005
         ]
       },
       {
