@@ -1,0 +1,27 @@
+[
+ {
+  "file": "beer.cap.take1.wav",
+  "row": "beer.cap",
+  "sounds_like": "a crown cap pried off with a steel opener: a short hiss and the cap tinking down",
+  "must_not": "a can tab, a champagne cork",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Opening a bottle.",
+    "fails": false
+   },
+   {
+    "heard": "Opening a soda can.",
+    "fails": true
+   },
+   {
+    "heard": "Opening a beverage can.",
+    "fails": true
+   }
+  ],
+  "why": "descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time)",
+  "verdict": "failed: two of three",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 2:31 AM MT"
+ }
+]

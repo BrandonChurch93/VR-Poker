@@ -74,6 +74,16 @@
 - Result: failed twice and no road passes. Nothing of take 2 ships, take 1 ships, and no further call is made for it (kit/addenda/008, section 3.4; confirmed by the lead Dec 2, 2026, 2:06 AM MT, who takes it to the manager). 44 credits went to the two files not kept.
 - Listening: UNKNOWN (nobody in the build can hear).
 
+## `beer.cap.take1.wav` described blind by a tool (Dec 2, 2026, 2:31 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Opening a bottle." (does not fail)
+  - 2: "Opening a soda can." (FAILS)
+  - 3: "Opening a beverage can." (FAILS)
+- The row asks for: a crown cap pried off with a steel opener: a short hiss and the cap tinking down. It must not be: a can tab, a champagne cork.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time). The take's one remake is due (kit/addenda/006; M19)
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

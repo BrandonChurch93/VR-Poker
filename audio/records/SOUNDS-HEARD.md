@@ -1,0 +1,212 @@
+# Kept takes of the sounds, as a tool describes them
+
+The blind description of `kit/12-SOUND.md`, section 6 (the manager's calls M18 and M19, Dec 2, 2026).
+
+- STATED by a tool (`evaluate_audio`, no ElevenLabs credits). It is a model's text, not a hearing. Nobody in the build can hear.
+- The tool gets a copy under `out/work/` with a name that says nothing and a question that names nothing. One description; a failing one is asked twice more; a take fails only if two of three fail (`kit/addenda/006`), and is then remade once.
+- Written by `node pipeline/sound/described.mjs`.
+
+## Failed two of three (1)
+
+| Kept take | The row asks for | Must not be | What the tool says it hears (STATED) | The buyer's reading | Described |
+| --- | --- | --- | --- | --- | --- |
+| `beer.cap.take1.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a bottle.<br>2: Opening a soda can. (FAILS)<br>3: Opening a beverage can. (FAILS) | descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time) | Dec 2, 2026, 2:31 AM MT |
+
+## Not failed (0)
+
+None.
+
+## Kept, not described yet (192)
+
+- `bed.room_tone.take1.wav`
+- `bed.fan_motor.take1.wav`
+- `bed.neon.take1.wav`
+- `bed.neon.take1.remake.wav`
+- `bed.street.take1.wav`
+- `bed.radio_static.take1.wav`
+- `bed.radio_static.take1.remake.wav`
+- `cards.riffle.take1.wav`
+- `cards.riffle.take2.wav`
+- `money.drop.take1.wav`
+- `money.rake.take1.wav`
+- `money.rake.take2.wav`
+- `pour.short.take1.wav`
+- `pour.short.take2.wav`
+- `pour.stream.take1.remake.wav`
+- `pour.overflow.take1.wav`
+- `glass.tip.take1.wav`
+- `glass.tip.take2.wav`
+- `beer.crate.take1.wav`
+- `beer.crate.take2.wav`
+- `bottle.smash.take1.wav`
+- `bottle.smash.take2.wav`
+- `glass.smash.take1.wav`
+- `glass.smash.take2.wav`
+- `liquid.thrown.take1.wav`
+- `liquid.thrown.take2.wav`
+- `liquid.poured.take1.wav`
+- `lighter.flame.take1.wav`
+- `street.car_pass.take1.wav`
+- `street.car_pass.take2.wav`
+- `street.horn_far.take1.wav`
+- `street.siren_pass.take1.wav`
+- `cards.overhand.take1.wav`
+- `cards.floor.take1.wav`
+- `beer.smash.take1.wav`
+- `cigar.light.take1.wav`
+- `dice.floor.take1.wav`
+- `dice.floor.take1.remake.wav`
+- `dice.floor.take2.remake.wav`
+- `lamp.swing.take1.wav`
+- `table.knock.piece1.wav`
+- `table.knock.piece2.wav`
+- `table.knock.piece3.wav`
+- `table.knock.piece4.wav`
+- `keys.drop.piece1.wav`
+- `keys.drop.piece2.wav`
+- `glass.down_felt.piece1.wav`
+- `glass.down_felt.piece2.wav`
+- `glass.down_felt.piece3.wav`
+- `glass.down_felt.piece4.wav`
+- `glass.clink.piece1.wav`
+- `glass.clink.piece2.wav`
+- `glass.clink.piece3.wav`
+- `pour.glug.piece1.wav`
+- `pour.glug.piece2.wav`
+- `pour.glug.piece3.wav`
+- `pour.glug.piece4.wav`
+- `lighter.open.piece1.wav`
+- `lighter.open.piece2.wav`
+- `lighter.open.piece3.wav`
+- `lighter.strike.piece1.wav`
+- `lighter.strike.piece2.wav`
+- `lighter.strike.piece3.wav`
+- `lighter.close.piece1.wav`
+- `lighter.close.piece2.wav`
+- `lighter.close.piece3.wav`
+- `cigar.draw.piece1.wav`
+- `cigar.draw.piece2.wav`
+- `cigar.draw.piece3.wav`
+- `peanut.crack.piece1.wav`
+- `peanut.crack.piece2.wav`
+- `peanut.crack.piece3.wav`
+- `peanut.crack.piece4.wav`
+- `peanut.head.piece1.wav`
+- `peanut.head.piece2.wav`
+- `peanut.head.piece3.wav`
+- `peanut.plop.piece1.wav`
+- `peanut.plop.piece2.wav`
+- `dice.roll.piece1.wav`
+- `dice.roll.piece2.wav`
+- `dice.roll.piece3.wav`
+- `lamp.chain.piece1.wav`
+- `lamp.chain.piece2.wav`
+- `lamp.chain.piece3.wav`
+- `watch.button.piece1.wav`
+- `watch.button.piece2.wav`
+- `watch.button.piece3.wav`
+- `chair.creak.piece1.wav`
+- `chair.creak.piece2.wav`
+- `chair.creak.piece3.wav`
+- `chair.creak.piece4.wav`
+- `drop.felt.piece1.wav`
+- `drop.felt.piece2.wav`
+- `drop.felt.piece3.wav`
+- `drop.metal_floor.piece1.wav`
+- `drop.metal_floor.piece2.wav`
+- `drop.metal_floor.piece3.wav`
+- `hit.slap.piece1.wav`
+- `hit.slap.piece2.wav`
+- `hit.slap.piece3.wav`
+- `hit.pat.piece1.wav`
+- `hit.pat.piece2.wav`
+- `hit.pat.piece3.wav`
+- `hit.head_pat.piece1.wav`
+- `hit.head_pat.piece2.wav`
+- `hit.head_pat.piece3.wav`
+- `hit.body.piece1.wav`
+- `hit.body.piece2.wav`
+- `hit.body.piece3.wav`
+- `neon.flicker.piece1.wav`
+- `neon.flicker.piece2.wav`
+- `money.roll.piece1.wav`
+- `money.roll.piece2.wav`
+- `money.roll.piece3.wav`
+- `money.handle.piece1.wav`
+- `money.handle.piece2.wav`
+- `money.handle.piece3.wav`
+- `money.jacket.piece1.wav`
+- `money.jacket.piece2.wav`
+- `keys.handle.piece1.wav`
+- `keys.handle.piece2.wav`
+- `table.slap.piece1.wav`
+- `table.slap.piece2.wav`
+- `table.slap.piece3.wav`
+- `card.ranking.piece1.wav`
+- `card.ranking.piece2.wav`
+- `glass.down_wood.piece1.wav`
+- `glass.down_wood.piece2.wav`
+- `glass.down_wood.piece3.wav`
+- `pour.end.piece1.wav`
+- `pour.end.piece2.wav`
+- `bottle.down.piece1.wav`
+- `bottle.down.piece2.wav`
+- `bottle.down.piece3.wav`
+- `beer.down.piece1.wav`
+- `beer.down.piece2.wav`
+- `beer.down.piece3.wav`
+- `glass.bounce.piece1.wav`
+- `glass.bounce.piece2.wav`
+- `lighter.miss.piece1.wav`
+- `lighter.miss.piece2.wav`
+- `cigar.ash.piece1.wav`
+- `cigar.ash.piece2.wav`
+- `cigar.ash.piece3.wav`
+- `cigar.cut.piece1.wav`
+- `cigar.cut.piece2.wav`
+- `peanut.bowl.piece1.wav`
+- `peanut.bowl.piece2.wav`
+- `peanut.bowl.piece3.wav`
+- `peanut.crunch.piece1.wav`
+- `peanut.crunch.piece2.wav`
+- `peanut.crunch.piece3.wav`
+- `peanut.leather.piece1.wav`
+- `peanut.leather.piece2.wav`
+- `peanut.leather.piece3.wav`
+- `peanut.ashtray.piece1.wav`
+- `peanut.ashtray.piece2.wav`
+- `peanut.land.piece1.wav`
+- `peanut.land.piece2.wav`
+- `peanut.land.piece3.wav`
+- `dice.shake.piece1.wav`
+- `dice.shake.piece2.wav`
+- `chair.scrape.piece1.wav`
+- `chair.scrape.piece2.wav`
+- `cloth.leather.piece1.wav`
+- `cloth.leather.piece2.wav`
+- `cloth.leather.piece3.wav`
+- `cloth.leather.piece4.wav`
+- `cloth.wool.piece1.wav`
+- `cloth.wool.piece2.wav`
+- `cloth.wool.piece3.wav`
+- `cloth.wool.piece4.wav`
+- `cloth.satin.piece1.wav`
+- `cloth.satin.piece2.wav`
+- `cloth.satin.piece3.wav`
+- `cloth.satin.piece4.wav`
+- `beads.click.piece1.wav`
+- `beads.click.piece2.wav`
+- `beads.click.piece3.wav`
+- `beads.click.piece4.wav`
+- `felt.brush.piece1.wav`
+- `felt.brush.piece2.wav`
+- `felt.brush.piece3.wav`
+- `drop.plastic_floor.piece1.wav`
+- `drop.plastic_floor.piece2.wav`
+- `drop.wall.piece1.wav`
+- `drop.wall.piece2.wav`
+- `drop.wall.piece3.wav`
+- `hair.ruffle.piece1.wav`
+- `hair.ruffle.piece2.wav`
+- `catch.palm.piece1.wav`
+- `catch.palm.piece2.wav`
