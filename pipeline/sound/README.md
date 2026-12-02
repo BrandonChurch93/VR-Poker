@@ -19,6 +19,22 @@ The kit gives no number for these. Each is logged where it lives. Never read one
 - The 6 dB dip of `bumps` (`lib/secondcut.mjs`): a way to look at a stretch, not a pass mark. Nothing passes or fails on it.
 - Where the aligner gives no score for the first word after a wordless row, the join counts as placed by level alone and both rows are named to listen to first (`lib/joins.mjs`; Decision B68; the lead's word of 6:36 AM MT).
 
+## What is imported from `tools/`, and by whose word
+
+Nothing of `tools/` is copied here, so the list and the offline mix cannot part. This folder imports:
+
+- `levelLufs`, `RATE` (`tools/lib/mixer.mjs`) and `bedIdsOf`, `decode` (`tools/lib/loader.mjs`): the list's `lufs` of a bed and of a music piece (the manager's call M31, Decisions B60 and B64).
+- `narrowBand` (`tools/lib/mixer.mjs`), the mixer's own band function: importing that one function into `pipeline/sound` is allowed by the lead's word (Dec 2, 2026, 6:47 AM MT), for the manager's call M39.
+- `speakerBand` (`tools/mix.mjs`): which row takes which band, with the game's own numbers (`TUNING.radioBandHz`, `TUNING.tapeBandHz` of `src/sound/tuning.ts`). Allowed by the lead's word (Dec 2, 2026, 6:59 AM MT): "one rule in one place is the point of M39." An older note of this folder said not to import from `tools/mix.mjs` in a shipping command (the sampler builder's mail, Dec 2, 2026, 5:10 AM MT; its reason is UNKNOWN here). The lead's later word stands over it. MEASURED: the import adds 0.3 s to a command's start, and `ship`, `ship --music` and `ship --id` exit 0 with it. If it is ever to go, it is one line (`bandOf` in `lib/ship.mjs`).
+
+## The loudness after the band (M39)
+
+"A piece that plays through a band is levelled by its loudness after that band" (the manager, Dec 2, 2026, 6:44 AM MT). At ship, every piece that plays through a band gets `lufsAfterBand` in `public/audio/manifest.json`, beside `lufs`: `levelLufs` of the whole shipped file after `narrowBand`, one channel as the mix decodes it, to a hundredth. It is measured once and stored; nothing is measured when the game runs; no sound file is changed. The rows today: the four radio songs and `bed.radio_static` (the radio's band), `tape.donnie` (the tape's band). The numbers before and after: `audio/records/AFTER-BAND.md`, written at every ship. The test: `tests/sound.band.test.ts`.
+
+## A row with no place (M42)
+
+"For a row the page plays with no place and two channels (today `bed.room_tone`) the list's loudness is the two-channel one (BS.1770 over both channels). A placed row keeps the fold's number" (the manager, Dec 2, 2026, 7:53 AM MT). At ship, a bed that the page plays with no place and whose shipped file has two channels gets its `lufs` from `levelLufs` of `tools/lib/mixer.mjs` given both channels (`bothChannelsLevel` in `lib/ship.mjs`), to a tenth as every `lufs`. Every other row keeps the one-channel number. Which rows have no place is read from the game's own sound log: `lib/noplace.mjs` steps `src/sound/system.ts` for 3 ticks on an empty world (through `fromSrc` of `tools/lib/src.mjs`) and takes the rows with no `at`, the field `src/sound/player.ts` reads. Nothing of `src/` is copied or changed; a row the log does not show keeps its number. The record: `audio/records/NO-PLACE.md` (the log's rows; both numbers for each set). The piece says so in the list (the lead's ruling B115, 8:03 AM MT, on the tools' owner's request): `items[id].pieces[n].lufsChannels` is `2` and `foldLufs` is the one-channel number (the mean of the two channels, the number `lufs` had before), for a reader that plays or measures the row folded to the middle. A piece without `lufsChannels` carries the fold's number in `lufs` and has no `foldLufs`; a placed row carries what it did. The live player reads `lufs` and nothing else. The list's record has the same two fields on each set's file, with `lufsBothChannels` (to a hundredth) and `lufsOver` (words). The test: `tests/sound.noplace.test.ts`. MEASURED at ship, Dec 2, 2026, 8:00 AM MT, first set: `bed.room_tone` -40.4 before, -37.2 now (-37.23 over both channels). No sound file was changed and no call was made.
+
 ## Files of rules read by the commands
 
 - `whole-events.json`: rows whose pieces are counted as whole events, with the stretches measured not to be one (Decision B82).

@@ -7,7 +7,11 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
-import { levelLufs } from "../../../tools/lib/mixer.mjs";
+import { levelLufs, narrowBand, RATE } from "../../../tools/lib/mixer.mjs";
+import { speakerBand } from "../../../tools/mix.mjs";
+import { bedIdsOf, decode as mixDecode } from "../../../tools/lib/loader.mjs";
+import { ffmpeg } from "../../../tools/lib/cli.mjs";
+import { hasNoPlace, NO_PLACE, FIRST_ROWS } from "./noplace.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
 import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
@@ -102,32 +106,143 @@ export const readBackWords = (facts) => (facts.readBack.pass ? `read back from d
 export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
 
 /**
- * The manager's call M31. The beds, by the mix's own rule (`bedIdsOf` of the tools: order 1 of sound/sounds.json,
- * every loop, the group `beds`). The tools' own function is in tools/lib/loader.mjs once that file is on main;
- * until then this is the same rule, written here once.
+ * The manager's call M31 and Decision B60 (the lead, Dec 2, 2026, 5:12 AM MT). The beds are the rows of group
+ * `beds` in sound/sounds.json and no others: a loop of something done at the table (`pour.stream`,
+ * `lighter.flame`) is a plain sound at its own level. The rule and the decoding are the tools' own, imported and
+ * not copied (`bedIdsOf` and `decode` of tools/lib/loader.mjs), so the list's `lufs` and the offline mix cannot
+ * part. A row is asked by its id.
  */
-export const isBed = (row) => row.order === 1 || row.kind === "loop" || row.group === "beds";
-export const MIX_RATE = 48000;
-/** A file's samples as the mix decodes a file: ffmpeg to one channel (two are read as their mean), 48 kHz, 32-bit float. */
-export const mixDecode = (file) => {
-  const r = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-map", "0:a:0", "-rematrix_maxval", "1.0", "-ac", "1", "-ar", String(MIX_RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"], { maxBuffer: 1 << 30 });
-  if (r.status !== 0) throw new Error(`The file does not decode: ${file}`);
-  return new Float32Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.byteLength / 4)).slice();
-};
+const BED_IDS = bedIdsOf();
+export const isBed = (row) => BED_IDS.has(row?.id);
 /**
  * The loudness of a file by the mix's own measure, `levelLufs` of tools/lib/mixer.mjs, imported and not copied:
  * integrated and gated by BS.1770 for a file of one 0.4 s block or more, the same K-weighted formula over the whole
  * file for a shorter one (Decision B46). Returns { lufs, measure }; a silent file has no number.
  */
 export const mixLevel = (file) => {
-  const { lufs, measure } = levelLufs([mixDecode(file)], MIX_RATE);
+  const { lufs, measure } = levelLufs([mixDecode(file)], RATE);
   return Number.isFinite(lufs) ? { lufs: r1(lufs), measure } : { measure };
 };
-/** M31: every piece of a bed (a loop is one) carries `lufs` and `measure`, measured on each shipped file. A one-shot carries none. */
-export const listLevels = (row, entries, ctx) => {
-  if (!isBed(row)) return entries;
-  for (const e of entries) for (const set of ctx.sets) if (e.files?.[set.name]?.file) Object.assign(e.files[set.name], mixLevel(path.join(ctx.root, e.files[set.name].file)));
+/**
+ * The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness
+ * after that band." Which row goes through which band is the mixer's own rule, `speakerBand` of tools/mix.mjs: an id
+ * that starts with "tape." takes TUNING.tapeBandHz, a row of kind "music" and `bed.radio_static` take
+ * TUNING.radioBandHz (both numbers are the game's, src/sound/tuning.ts), every other row none. The band is the
+ * mixer's own `narrowBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
+ */
+export const bandOf = (row) => speakerBand({ id: row.id, kind: row.kind });
+const r2 = (x) => Math.round(x * 100) / 100;
+/**
+ * M39: the loudness of a whole shipped file after its band, by B64's measure (`levelLufs` on the file as the mix
+ * decodes it, one channel). Measured once, at ship, and stored: nothing is measured when the game runs.
+ * Returns { lufsAfterBand, bandHz, lufsBeforeBand, bandChangesDb }, to a hundredth; a silent file has no number.
+ */
+export const levelAfterBand = (file, band) => {
+  const samples = mixDecode(file);
+  const before = levelLufs([samples], RATE).lufs;
+  const after = levelLufs([narrowBand(samples, band)], RATE).lufs;
+  return Number.isFinite(after) && Number.isFinite(before) ? { lufsAfterBand: r2(after), bandHz: [...band], lufsBeforeBand: r2(before), bandChangesDb: r2(after - before) } : { bandHz: [...band] };
+};
+/** The two channels of a file at 48 kHz, each as numbers from -1 to 1, as ffmpeg decodes them. Nothing is folded. */
+export const bothChannels = (file) => {
+  const bytes = ffmpeg(["-i", file, "-map", "0:a:0", "-ac", "2", "-ar", String(RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"]);
+  const all = new Float32Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.length / 4));
+  const n = Math.floor(all.length / 2);
+  const left = new Float32Array(n);
+  const right = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) { left[i] = all[2 * i]; right[i] = all[2 * i + 1]; }
+  return [left, right];
+};
+/**
+ * The manager's call M42 (Dec 2, 2026, 7:53 AM MT): the loudness of a file of two channels by BS.1770 over both
+ * channels, the same `levelLufs` of tools/lib/mixer.mjs given the two channels and not their mean. The page plays
+ * a row with no place with each channel at 1, so this is the loudness of what it plays.
+ * Returns { lufs, measure, lufsBothChannels } (a tenth, as every `lufs` of the list; the hundredth beside it).
+ */
+export const bothChannelsLevel = (file) => {
+  const { lufs, measure } = levelLufs(bothChannels(file), RATE);
+  return Number.isFinite(lufs) ? { lufs: r1(lufs), measure, lufsBothChannels: r2(lufs) } : { measure };
+};
+/** M42: which rows the page plays with no place, read from the game's own sound log (lib/noplace.mjs). */
+export const noPlace = (row) => hasNoPlace(row);
+export const NO_PLACE_ROWS = NO_PLACE;
+/**
+ * M31: every piece of a bed (a loop is one) carries `lufs` and `measure`, measured on each shipped file. A one-shot
+ * carries none. M39: a row that plays through a band carries `lufsAfterBand` too, measured on the same files.
+ * M42: where the page plays the bed with no place and the shipped file has two channels, `lufs` is the loudness
+ * over both channels; the piece says so (`lufsChannels: 2`) and keeps the one-channel number beside it
+ * (`foldLufs`; the lead's ruling B115), in the list and in its record; the record also has `lufsOver`. Every other row keeps the one-channel number, as before.
+ */
+export const listLevels = (row, entries, ctx, placeless = noPlace) => {
+  const band = bandOf(row);
+  for (const e of entries) for (const set of ctx.sets) if (e.files?.[set.name]?.file) {
+    const file = path.join(ctx.root, e.files[set.name].file);
+    if (isBed(row)) Object.assign(e.files[set.name], mixLevel(file));
+    if (isBed(row) && placeless(row) && e.files[set.name].channels === 2 && typeof e.files[set.name].lufs === "number") {
+      const one = e.files[set.name].lufs;
+      const both = bothChannelsLevel(file);
+      if (typeof both.lufs === "number") Object.assign(e.files[set.name], both, { lufsChannels: 2, foldLufs: one, lufsOver: "both channels (M42: the page plays this row with no place)" });
+    }
+    if (band) Object.assign(e.files[set.name], levelAfterBand(file, band));
+  }
+  // The offline mix plays a sound row from its source cut, not from a shipped file (STATED by the tools' owner,
+  // Dec 2, 2026, 6:50 AM MT). The same measure on that cut is kept in the record beside the shipped files' numbers,
+  // so the two can be held against each other. The list carries the shipped file's number, as it does for `lufs`.
+  if (band) for (const e of entries) if (e.source && fs.existsSync(path.join(ctx.root, e.source))) e.sourceAfterBand = { file: e.source, ...levelAfterBand(path.join(ctx.root, e.source), band) };
   return entries;
+};
+/** M42: the lines of audio/records/NO-PLACE.md, from the list's record. Every number is MEASURED at ship. */
+export const noPlaceLines = (m, sets, when, firstRows = FIRST_ROWS) => {
+  const rows = (m.sfx ?? []).filter((e) => sets.some((s) => e.files?.[s.name]?.lufsOver));
+  return [
+    "# The rows the page plays with no place (M42)",
+    "",
+    `Written ${when} by \`node pipeline/sound/sound.mjs ship\`. No call was made and no sound file was changed. Nobody in the build can hear: these are numbers, not a claim about how anything sounds.`,
+    "",
+    "- The manager's call M42 (Dec 2, 2026, 7:53 AM MT): \"For a row the page plays with no place and two channels (today `bed.room_tone`) the list's loudness is the two-channel one (BS.1770 over both channels).\" A placed row keeps the one-channel number.",
+    "- Why: the page folds a placed row to one channel before it places it, and the list's `lufs` was read that way for every bed (the mean of the two channels). A row with no place is not folded: each channel plays at 1. So for such a row the one-channel number is not the loudness of what plays.",
+    "- Which rows have no place is read, not written here: the game's own sound system (`src/sound/system.ts`) is stepped for a few ticks on an empty world with the fan, the neon and the radio on, and its sound log is read (`pipeline/sound/lib/noplace.mjs`). The page gives a row a place only where the log's row has `at` (`src/sound/player.ts`). A row the log does not show in those ticks is not taken to have no place and keeps its number.",
+    "- In the list (the lead's ruling B115, Dec 2, 2026, 8:03 AM MT): such a piece carries `lufsChannels: 2` and `foldLufs`, the one-channel number, beside `lufs`. A piece without `lufsChannels` carries the fold's number in `lufs` and has no `foldLufs`. The live player reads `lufs` alone.",
+    "- The measure: `levelLufs` of `tools/lib/mixer.mjs` (integrated, gated, BS.1770) given both channels of the shipped file at 48 kHz, as ffmpeg decodes them. The list's `lufs` is that number to a tenth, as every `lufs` of the list; the hundredth is in the table.",
+    "",
+    "The sound log's rows in the first ticks (MEASURED by stepping the game's code):",
+    "",
+    "| Row | Kind | Source | Place (`at`) |",
+    "| --- | --- | --- | --- |",
+    ...firstRows.map((r) => `| \`${r.id}\` | ${r.kind} | ${r.source ?? "none"} | ${r.at ? r.at.map((v) => Math.round(v * 100) / 100).join(", ") : "none"} |`),
+    "",
+    "The rows that carry the two-channel number (MEASURED on the shipped files):",
+    "",
+    "| Row | Set | File | Channels | Over both channels (LUFS) | Listed `lufs` | As one channel, the number before M42 (LUFS) |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
+    ...rows.flatMap((e) => sets.filter((s) => e.files?.[s.name]?.lufsOver).map((s) => { const f = e.files[s.name]; return `| \`${e.id}\` | ${s.name} | \`${f.file}\` | ${f.channels} | ${f.lufsBothChannels ?? "none"} | ${f.lufs ?? "none"} | ${f.foldLufs ?? "none"} |`; })),
+    "",
+    `Rows with no place in the log: ${firstRows.filter((r) => !r.at).length}. Rows of the list that carry the two-channel number: ${rows.length}. The game reads the first set's number.`,
+    "",
+  ];
+};
+/** M39: the lines of audio/records/AFTER-BAND.md, from the list's record. Every number is MEASURED at ship. */
+export const afterBandLines = (m, sets, when) => {
+  const rows = [...(m.sfx ?? []), ...(m.music ?? [])].filter((e) => sets.some((s) => Array.isArray(e.files?.[s.name]?.bandHz)));
+  return [
+    "# The loudness after the band (M39)",
+    "",
+    `Written by \`npm run sound -- ship\` (${when}). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.`,
+    "",
+    "- The manager's call M39 (Dec 2, 2026, 6:44 AM MT): \"a piece that plays through a band is levelled by its loudness after that band.\" Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.",
+    "- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.",
+    "- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. \"Before\" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.",
+    "- Which file each number was read on: the shipped file named in its row of the table. The list (`public/audio/manifest.json`) carries the number of the first set's file, the same file its `lufs` is read on (the lead's word, Dec 2, 2026, 6:59 AM MT).",
+    "- How any of it sounds: UNKNOWN. Nobody in the build can hear.",
+    "",
+    "| Row | Set | File | Band (Hz) | Before the band (LUFS) | After the band, `lufsAfterBand` (LUFS) | The band changes it by (dB) |",
+    "|---|---|---|---|---|---|---|",
+    ...rows.flatMap((e) => sets.filter((s) => e.files?.[s.name]?.bandHz).map((s) => { const f = e.files[s.name]; return `| \`${e.id}\` | ${s.name} | \`${f.file}\` | ${f.bandHz.join(" to ")} | ${f.lufsBeforeBand ?? "none"} | ${f.lufsAfterBand ?? "none"} | ${f.bandChangesDb ?? "none"} |`; })),
+    "",
+    ...rows.filter((e) => e.sourceAfterBand).flatMap((e) => [`The offline mix plays \`${e.id}\` from its source cut, not from a shipped file (STATED by the tools' owner, Dec 2, 2026, 6:50 AM MT). The same measure read on that cut, \`${e.sourceAfterBand.file}\`: ${e.sourceAfterBand.lufsBeforeBand ?? "none"} LUFS before the band, ${e.sourceAfterBand.lufsAfterBand ?? "none"} after (the band changes it by ${e.sourceAfterBand.bandChangesDb ?? "none"} dB). MEASURED. Against the first set's shipped file that is ${typeof e.sourceAfterBand.lufsAfterBand === "number" && typeof e.files?.[sets[0].name]?.lufsAfterBand === "number" ? r2(e.sourceAfterBand.lufsAfterBand - e.files[sets[0].name].lufsAfterBand) : "UNKNOWN"} dB apart after the band. The list carries the shipped file's number.`, ""]),
+    `Rows through a band: ${rows.length}. With \`lufsAfterBand\` on every set's file: ${rows.filter((e) => sets.every((s) => typeof e.files?.[s.name]?.lufsAfterBand === "number")).length}.`,
+    "",
+  ];
 };
 
 /**
@@ -729,6 +844,13 @@ export const shipDecodeTest = (entry, ctx) => {
  * `version`, `sets` (first, second: dir, ext, mime, probe) and `items` (id: kind, pieces: file, seconds, loop);
  * `file` and `probe` are paths inside a set's folder without the extension. Everything the pipeline itself needs
  * (each file's bytes, hash, read-back, loop proof) is under `record`, which the game does not read.
+ *
+ * The loudness fields of a piece. `lufs`: the number its level is set from, with `measure` saying how it was read.
+ * For every piece but the ones named next it is read on ONE channel, the mean of the file's two (the fold).
+ * `lufsChannels: 2` and `foldLufs` (M42, and the lead's ruling B115): only on a piece the page plays with no place
+ * and whose shipped file has two channels. There `lufs` is BS.1770 over BOTH channels and `foldLufs` is the
+ * one-channel number, for a reader that plays or measures the row folded. A piece without `lufsChannels` carries
+ * the fold's number in `lufs` and has no `foldLufs`. `lufsAfterBand` (M39): the loudness after the piece's band.
  */
 const MIME = { ogg: 'audio/ogg; codecs="opus"', mp3: "audio/mpeg" };
 const emptyRecord = () => ({ note: "", sets: {}, decodeTest: null, sfx: [], voice: [], music: [], notShipped: [] });
@@ -751,7 +873,7 @@ export const gameManifest = (m) => {
     const f = e.files[first];
     const L = e.loop?.sets?.[first];
     const item = (items[e.row] ??= { kind: e.loop ? "loop" : "sound", pieces: [] });
-    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), ...(f.measure ? { measure: f.measure } : {}), peakDb: f.peakDb, index: item.pieces.length, id: e.id, take: e.take, source: e.source });
+    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), ...(f.measure ? { measure: f.measure } : {}), ...(f.lufsChannels === 2 && typeof f.foldLufs === "number" ? { lufsChannels: 2, foldLufs: f.foldLufs } : {}), ...(typeof f.lufsAfterBand === "number" ? { lufsAfterBand: f.lufsAfterBand } : {}), peakDb: f.peakDb, index: item.pieces.length, id: e.id, take: e.take, source: e.source });
   }
   for (const e of m.voice) {
     const f = e.files[first];
@@ -770,7 +892,7 @@ export const gameManifest = (m) => {
   for (const e of m.music ?? []) {
     const f = e.files[first];
     if (!f) continue;
-    items[e.id] = { kind: "music", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, lufs: f.lufs, ...(f.measure ? { measure: f.measure } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }], title: e.title, credit: e.credit, firstLoad: false };
+    items[e.id] = { kind: "music", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, lufs: f.lufs, ...(f.measure ? { measure: f.measure } : {}), ...(typeof f.lufsAfterBand === "number" ? { lufsAfterBand: f.lufsAfterBand } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }], title: e.title, credit: e.credit, firstLoad: false };
   }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };

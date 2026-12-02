@@ -50,7 +50,7 @@ import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, che
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
-import { shipSound, shipVoice, shipDecodeTest, listLevels, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -1342,7 +1342,9 @@ const cmdShip = () => {
     const { entries, lines, notShipped } = shipSound(row, ctx);
     // M31: a bed's pieces carry their loudness by the mix's own measure, read on the files that ship.
     listLevels(row, entries, ctx);
-    if (isBed(row)) for (const e of entries) lines.push(`- \`${e.id}\`: its loudness as the mix measures it (M31; \`levelLufs\` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufs ?? "none"} LUFS (${e.files[x.name]?.measure ?? "not measured"})`).join(", ")}. The row is a bed by the mix's rule (order 1, a loop, or the group beds).`);
+    if (isBed(row)) for (const e of entries) lines.push(`- \`${e.id}\`: its loudness as the mix measures it (M31; \`levelLufs\` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.foldLufs ?? e.files[x.name]?.lufs ?? "none"} LUFS (${e.files[x.name]?.measure ?? "not measured"})`).join(", ")}. The row is a bed by the mix's rule (order 1, a loop, or the group beds).`);
+    for (const e of entries) if (ctx.sets.some((x) => e.files[x.name]?.lufsOver)) lines.push(`- \`${e.id}\`: the page plays this row with no place (its row of the sound log has source "${NO_PLACE_ROWS.get(row.id)}" and no \`at\`), each channel as it is. By the manager's call M42 (Dec 2, 2026, 7:53 AM MT) its listed loudness is BS.1770 over BOTH channels of the shipped file (\`levelLufs\` of tools/lib/mixer.mjs given the two channels), not the one-channel number of the line above: ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufsBothChannels ?? "none"} LUFS over both channels (listed as ${e.files[x.name]?.lufs ?? "none"}), ${e.files[x.name]?.foldLufs ?? "none"} as one channel`).join("; ")}. MEASURED. No file was changed.`);
+    for (const e of entries) if (ctx.sets.some((x) => e.files[x.name]?.bandHz)) lines.push(`- \`${e.id}\`: its loudness after its band (M39; \`narrowBand\` and \`levelLufs\` of tools/lib/mixer.mjs on the whole shipped file, one channel; the band is ${e.files[ctx.sets[0].name].bandHz.join(" to ")} Hz, by \`speakerBand\` of tools/mix.mjs): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufsAfterBand ?? "none"} LUFS after, ${e.files[x.name]?.lufsBeforeBand ?? "none"} before (the band changes it by ${e.files[x.name]?.bandChangesDb ?? "none"} dB)`).join("; ")}. MEASURED; the list carries \`lufsAfterBand\`. No file was changed.`);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
     m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
@@ -1471,6 +1473,10 @@ const cmdShip = () => {
       ].join("\n"),
     );
   }
+  // M39: the loudness after the band of every piece that plays through one, from the record of what ships.
+  fs.writeFileSync(path.join(P.records, "AFTER-BAND.md"), afterBandLines(m, ctx.sets, mtNow()).join("\n"));
+  // M42: the rows the page plays with no place, and the loudness over both channels of each, from the same record.
+  fs.writeFileSync(path.join(P.records, "NO-PLACE.md"), noPlaceLines(m, ctx.sets, mtNow()).join("\n"));
   writeManifest(MANIFEST(), m);
 
   // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).
