@@ -46,6 +46,23 @@ export const ui = {
     /** The search steps this far at a time, in degrees. */
     stepDegrees: 1,
   },
+  /** Until the men's scenes give their heads' places, a face is taken to be here: a stand-in. */
+  standInFace: {
+    /** How far behind the rail a man's head is, its height above the felt for Vince, and half its size, in metres. */
+    behindRailM: 0.22,
+    aboveFeltM: 0.5,
+    halfM: 0.17,
+  },
+  /** Room kept around the player's cards, in metres. */
+  cardPadM: 0.05,
+  watch: {
+    /** The watch shows when its face is turned to the eyes within this many degrees. */
+    upWithinDegrees: 55,
+    /** The help card folds out over this many seconds, on the game clock. */
+    foldSeconds: 0.25,
+    /** Where the card's middle sits from the wrist, in the wrist's own space, in metres. */
+    cardOffsetM: [0, 0.07, -0.02],
+  },
   help: {
     /** The watch card is read at the wrist: this far from the eyes, in metres. */
     readingDistanceM: 0.38,

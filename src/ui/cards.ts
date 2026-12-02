@@ -36,6 +36,17 @@ const finish = (pixels: Pixels, capPx: number, spots: WordCard["spots"] = {}): W
   spots,
 });
 
+/** The size of a caption card in capital-letter heights, without drawing it. */
+export const captionSize = (rows: string[], c: ShowcaseConfig = config): { widthCaps: number; heightCaps: number } => {
+  const capPx = 100;
+  const shown = rows.slice(0, c.captions.maxLines);
+  const edge = edgePx("soft", capPx);
+  const faceW = c.captions.facePicture ? Math.round(ui.caption.face * capPx) : 0;
+  const gap = c.captions.facePicture ? Math.round(ui.caption.faceGap * capPx) : 0;
+  const textW = Math.ceil(Math.max(0, ...shown.map((r) => measureText(r, capPx))));
+  return { widthCaps: (edge * 2 + faceW + gap + textW) / capPx, heightCaps: (edge * 2 + Math.max(faceW, shown.length * linePitchPx(capPx))) / capPx };
+};
+
 export interface CaptionSpec {
   /** The rows showing now, at most captions.maxLines. */
   rows: string[];
