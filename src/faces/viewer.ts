@@ -5,12 +5,12 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { shapeNames } from "../core/config";
-import type { ShowcaseConfig } from "../core/config";
+import type { ShowcaseConfig, Tier } from "../core/config";
 import { emptyWorld } from "../core/world";
 import type { World } from "../core/world";
 import type { ManName } from "../game/events";
 import { faceAt } from "./face";
-import { applyFace, loadHead } from "./head";
+import { applyFace, headFile, loadHead } from "./head";
 import type { Head } from "./head";
 import { MEN } from "./names";
 import { loadFaceIndex, loadPerformance } from "./store";
@@ -36,6 +36,8 @@ export interface FaceViewerOptions {
   facesUrl?: string;
   /** The night's seed for the live layer. Left out: 1. */
   seed?: number;
+  /** Which head file: the rough one for the tier "rough", the film one for every other. Left out: the film one. */
+  tier?: Tier;
 }
 
 export interface FaceViewer {
@@ -102,6 +104,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   let loadNote = "";
   const held = new Map<string, number>();
   const world: World = emptyWorld(c, options.seed ?? 1, "face");
+  const tier: Tier = options.tier ?? "film";
   // The clock of the viewer: ticks since it was mounted. A row plays from the tick Play was pressed.
   const began = performance.now();
   let playingSince: number | null = null;
@@ -216,13 +219,13 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
     head = null;
     loadNote = `loading the head of ${man}`;
     try {
-      const loaded = await loadHead({ man, tier: "film", url: headUrl(man) });
+      const loaded = await loadHead({ man, tier, url: headUrl(man) });
       if (disposed || loaded.man !== man) return;
       head = loaded;
       holder.add(head.root);
       loadNote = "";
     } catch (error) {
-      loadNote = `no head file for ${man} at ${headUrl(man)}.film.glb (${String((error as Error)?.message ?? error)})`;
+      loadNote = `no head file for ${man} at ${headFile(headUrl(man), tier)} (${String((error as Error)?.message ?? error)})`;
     }
     buildSliders();
     lineList.textContent = "";
@@ -343,6 +346,9 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
         file ? `silent ${file.silent}, timing from ${file.timing.from}, checked ${file.timing.checked}, mood ${face.line.mood ?? "none"}${face.line.closed ? ", LIPS CLOSED" : ""}` : "",
         `mouth: ${face.layers.mouth}, lids: ${face.layers.lids}, blink ${face.blink.toFixed(2)}`,
         head ? `head: ${head.set}, ${head.names.length} shapes by name, eye numbers ${head.numbersFrom}${head.missing.length ? `, lacks ${head.missing.join(", ")}` : ""}` : "",
+        head?.own
+          ? `${head.own.node.name}: ${head.own.rideM ? `rides ${Object.keys(head.own.rideM).length} shapes (file), now ${[0, 1, 2].map((i) => ((head!.own!.node.position.getComponent(i) - head!.own!.rest[i]!) * 1000).toFixed(1)).join(", ")} mm from rest` : "no ride in the head file: it keeps its place"}`
+          : "",
         `largest: ${top}`,
         held.size ? `held by hand: ${[...held.keys()].join(", ")}` : "",
       ].filter((line) => line.length > 0).join("\n");
