@@ -12,7 +12,9 @@ import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
+import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
@@ -33,6 +35,8 @@ export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as co
  * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
  */
 const CARDS_WAIT_AT_MOST_SECONDS = 8;
+/** The actions a man picked himself that a line of his own cuts (a trial, the lead's ruling B231): the sip only. */
+const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip"]);
 
 /**
  * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
@@ -66,6 +70,21 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
 
+/**
+ * For a test only: false plays every cut as it was before the lead's ruling B237 (nothing carried, no eased
+ * first move), so that one test can step the same night both ways and hold that the game does not move.
+ */
+export const cutsForTest = { eased: true };
+
+/** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
+export const IDLE_PICKS = 720720;
+/** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
+export const idlePickAfter = (before: number, drawn: number): number => {
+  let pick = drawn;
+  while ([2, 3, 5, 7, 11, 13].some((p) => (pick - before) % p === 0)) pick = (pick + 1) % IDLE_PICKS;
+  return pick;
+};
+
 export interface ManSystemOptions {
   /**
    * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
@@ -77,6 +96,10 @@ export interface ManSystemOptions {
    * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
    */
   drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
+  filesTimer?: Timer;
+  /** For a test: the stand-in's builder, in place of draw.ts. */
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -105,7 +128,39 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     const def = actionOf(name);
     // Every action starts from where his hands and trunk are now.
-    s.from = fromOf(toldAt(s, T, ch, ctx.config));
+    const before = toldAt(s, T, ch, ctx.config);
+    // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
+    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
+    // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
+    // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
+    const carried: ManState["carried"] = [];
+    const keepsFan = before.holdL === "cards" && s.cards === "held";
+    if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
+      const pose = poseOf(s, T, world.seed, ch, ctx.config);
+      for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
+      // A thing the cut action's keys put into his hand on this very puppet step was never drawn there: it is
+      // not carried and stays where it was (Sal's cigar in his teeth, seed 3 tick 76952: 603 mm else).
+      const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
+      const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
+      const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+    }
+    s.from = fromOf(before);
+    s.carried = carried;
+    // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
+    // was in from this and `actionSince`, and keeps no history of its own (B237).
+    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cut = cut;
+    // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
+    // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
+    // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
+    // puppet step): `before` then stays the one before it.
+    if (s.before === null || s.actionSince !== T) s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+    // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
+    s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = s.lineSince;
     let v = 0;
     if (def.variants > 1) {
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
@@ -113,13 +168,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     if (name !== "idle") s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
-    ch.flags.action(name);
+    ch.flags.action(name, v);
+    // His idle's own draw (B237 (3)): a number from a stream nothing else reads, so no other draw of the night
+    // moves. A drawer that has idle performances of its own (the built man's rows whose `shows` is empty) plays
+    // row `idlePick % rows` from `actionSince`. The number is moved on until its step from the one before is
+    // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
+    // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
+    if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
     s.action = name;
     s.variant = v;
     s.args = args;
     s.actionSince = T;
     // An action ends on a puppet step.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args), ctx)) / k) * k);
+    // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
+    // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
+    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -243,6 +306,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // A TRIAL (the lead's ruling B231): a man does not speak with the glass at his lips. On the puppet step
+    // a line of his own starts while a sip he picked himself still runs, the sip is cut as an action of the
+    // game cuts it (above): what comes in its place, here his rest, starts from where his hands are now. A
+    // puff and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
+    if (s.lineId !== null && s.lineId !== wasSaying && CUT_BY_HIS_OWN_LINE.has(s.action) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
@@ -318,10 +386,28 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (options.drawer) {
-      drawer = await options.drawer(ch, stage, ctx);
-      return;
-    }
-    const { buildMan } = await import("./draw");
+      // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
+      // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
+      // to the stage afterwards is not let in.
+      const limit = limitOf(stage, options.filesTimer);
+      const gate = { open: true };
+      const root = new Proxy(stage.root, {
+        get(to, key) {
+          if (key === "add") return (...things: Parameters<Stage["root"]["add"]>) => (gate.open ? to.add(...things) : to);
+          const value: unknown = Reflect.get(to, key);
+          return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
+        },
+      });
+      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      if (given) {
+        drawer = given.value;
+        noteDrawn(me, { drawn: "given", why: "" });
+        return;
+      }
+      gate.open = false;
+      noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
+    } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
+    const buildMan = options.standIn ?? (await import("./draw")).buildMan;
     drawer = buildMan(ch, stage, ctx);
   };
   const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);

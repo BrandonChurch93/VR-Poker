@@ -1,0 +1,189 @@
+// EVERY CUT EASED (the lead's ruling B237 and his word of 1:53 PM MT, Dec 2, 2026). A cut is an action started
+// over one that had not run out, whoever starts it (the game, a reaction, a line of his own). Held here, over
+// the whole nights of seeds 2, 1987 and 3:
+// 1. At a cut no hand and no held thing moves further in one puppet step than the same man's largest move of
+//    that thing inside an action that runs whole. The bound is measured here, in the same nights (the smallest
+//    of the three seeds), never written down as a number.
+// 2. No held thing leaves a hand without a move of its own: what a hand held at a cut is carried on his slice
+//    (world.men.<man>.carried) and travels to its own place.
+// 3. The game does not move with it: the same night stepped with the cuts as they were before (the test
+//    switch `cutsForTest`) has the same game and the same talk on every tick.
+// "One tick" is one puppet step: the men's pose changes only there (clock.puppetStepHz).
+import { createHash } from "node:crypto";
+import { afterAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
+import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest } from "../src/scenes/sal/puppet/pose";
+import { cutsForTest } from "../src/scenes/sal/puppet/system";
+
+type V = readonly [number, number, number];
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+const NAMES = ["handL", "handR", "glass", "cigar"] as const;
+type Name = (typeof NAMES)[number];
+type Row = Record<Name, number>;
+const zero = (): Row => ({ handL: 0, handR: 0, glass: 0, cigar: 0 });
+const mm = (a: V, b: V): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
+/** How many ticks from a cut count as "at the cut": the sixth owner's window, one second. */
+const CUT_WINDOW_TICKS = 60;
+
+interface Read {
+  seed: number;
+  lastTick: number;
+  /** A hash of the game's and the talk's slices, chained tick by tick. */
+  game: string;
+  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[] }>;
+}
+
+/** Where his hands and his two own things are: a thing is in the hand that holds it, on its way when a cut took it out, and else at its own place. */
+const placesOf = (man: ManName, w: World) => {
+  const ch = CHARACTERS[man];
+  const pose = poseOf(w.men[man], w.tick, w.seed, ch, config);
+  const glassHome = pointOf("glass", ch, frameOf(man, config), sizesOf(ch, config), trunkAtRest(ch, config)) as V;
+  const at = (what: string, home: V): V => {
+    if (pose.holdsR === what) return pose.handR;
+    if (pose.holdsL === what) return pose.handL;
+    return pose.carried.find((c) => c.what === what)?.at ?? home;
+  };
+  return { pose, p: { handL: pose.handL as V, handR: pose.handR as V, glass: at("glass", glassHome), cigar: at("cigar", pose.mouth) } };
+};
+
+const play = (seed: number, eased: boolean): Read => {
+  cutsForTest.eased = eased;
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const men = {} as Read["men"];
+  const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean }>;
+  for (const m of MEN) {
+    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [] };
+    st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false };
+  }
+  let chain = createHash("sha256").update(String(seed)).digest("hex");
+  let last = 0;
+  while (!(night.engine.world as World).game.over && (night.engine.world as World).tick < 200_000) {
+    night.engine.step(1);
+    const w = night.engine.world as World;
+    chain = createHash("sha256").update(chain).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+    last = w.tick;
+    if (w.tick % k !== 0) continue;
+    for (const man of MEN) {
+      const s = w.men[man];
+      const m = st[man];
+      const o = men[man];
+      const now = placesOf(man, w);
+      if (s.actionSince === w.tick && (s.action !== m.action || s.actionSince !== m.since)) {
+        const wasCut = m.action !== "" && m.action !== "idle" && w.tick < m.until;
+        // The action before ran whole (and did not itself begin at a cut): its moves, and those of the way back to rest after it, are the bound's ground.
+        if (m.action !== "" && !wasCut && !m.afterCut) for (const n of NAMES) o.whole[n] = Math.max(o.whole[n], m.cur[n]);
+        // His slice says so: `cut`, and in `cutOf` the action that was cut, its variant and the tick it began.
+        const said = JSON.stringify({ cut: s.cut, of: s.cutOf ? { action: s.cutOf.action, variant: s.cutOf.variant, since: s.cutOf.since } : null });
+        const wanted = JSON.stringify({ cut: wasCut && eased, of: wasCut && eased ? { action: m.action, variant: m.variant, since: m.since } : null });
+        if (said !== wanted) o.saidWrong.push(`${man} at tick ${w.tick}: ${said}, not ${wanted}`);
+        // And at every start, cut or not, an idle's too: `before` names what he was doing before.
+        const saidBefore = JSON.stringify(s.before ? { action: s.before.action, variant: s.before.variant, since: s.before.since } : null);
+        const wantedBefore = JSON.stringify({ action: m.action, variant: m.variant, since: m.since });
+        if (m.action !== "" && saidBefore !== wantedBefore) o.saidWrong.push(`${man} at tick ${w.tick}: before is ${saidBefore}, not ${wantedBefore}`);
+        if (wasCut) {
+          o.cuts++;
+          m.cutAt = w.tick;
+          // What a hand held a step ago (his fan at rest in his left hand stays there and is not counted).
+          const held = [m.held[1], m.fan ? null : m.held[0]].filter((h): h is string => h !== null && h !== undefined);
+          for (const what of held) {
+            o.held++;
+            const goesOn = now.pose.carried.some((c) => c.what === what) || now.pose.holdsR === what || now.pose.holdsL === what;
+            if (!goesOn) o.notCarried.push(`${man}'s ${what} at tick ${w.tick} (${m.action} cut by ${s.action})`);
+          }
+        }
+        if (s.action !== "idle") {
+          m.cur = zero();
+          m.afterCut = wasCut;
+        } else if (wasCut) m.afterCut = true;
+        m.action = s.action;
+        m.since = s.actionSince;
+        m.variant = s.variant;
+        m.until = s.actionUntil;
+      }
+      if (m.prev) {
+        for (const n of NAMES) {
+          const move = mm(now.p[n], m.prev[n]);
+          m.cur[n] = Math.max(m.cur[n], move);
+          if (w.tick - m.cutAt < CUT_WINDOW_TICKS) o.cut[n] = Math.max(o.cut[n], move);
+        }
+      }
+      m.prev = now.p;
+      m.held = [now.pose.holdsL, now.pose.holdsR];
+      m.fan = now.pose.holdsL === "cards" && s.cards === "held";
+    }
+  }
+  cutsForTest.eased = true;
+  return { seed, lastTick: last, game: chain, men };
+};
+
+const SEEDS = [2, 1987, 3] as const;
+const reads = new Map<string, Read>();
+const read = (seed: number, eased: boolean): Read => {
+  const id = `${seed}.${eased}`;
+  if (!reads.has(id)) reads.set(id, play(seed, eased));
+  return reads.get(id) as Read;
+};
+const round = (r: Row): string => NAMES.map((n) => `${n} ${Math.round(r[n])}`).join(", ");
+
+describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
+  afterAll(() => {
+    cutsForTest.eased = true;
+  });
+
+  it("at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action", () => {
+    const lines: string[] = [];
+    for (const man of MEN) {
+      // The bound: the smallest of the three seeds (the lead, 1:53 PM MT).
+      const bound = zero();
+      for (const n of NAMES) bound[n] = Math.min(...SEEDS.map((seed) => read(seed, true).men[man].whole[n]));
+      lines.push(`${man}, the bound (inside whole actions, the smallest of the three seeds), mm: ${round(bound)}`);
+      for (const seed of SEEDS) {
+        const after = read(seed, true).men[man];
+        const before = read(seed, false).men[man];
+        lines.push(`  seed ${seed}: ${after.cuts} cuts. At a cut, before: ${round(before.cut)}; after: ${round(after.cut)}`);
+        expect(after.cuts, `${man} has cuts in the night of seed ${seed}`).toBeGreaterThan(0);
+        for (const n of NAMES) {
+          // The cigar is Sal's; for the others that name is only their mouth point.
+          if (n === "cigar" && man !== "Sal") continue;
+          expect(after.cut[n], `${man}'s ${n} at a cut, seed ${seed}, mm in one puppet step (the bound ${bound[n].toFixed(1)})`).toBeLessThanOrEqual(bound[n]);
+        }
+      }
+    }
+    console.log(`MEASURED, the largest move in one puppet step, mm:\n${lines.join("\n")}`);
+  }, 900_000);
+
+  it("no held thing leaves a hand without a move of its own: what a hand held at a cut is carried", () => {
+    let held = 0;
+    let lost = 0;
+    for (const seed of SEEDS) {
+      for (const man of MEN) {
+        const after = read(seed, true).men[man];
+        held += after.held;
+        expect(after.notCarried, `seed ${seed}`).toEqual([]);
+        lost += read(seed, false).men[man].notCarried.length;
+      }
+    }
+    // The nights have such cuts, and the same count without the mend names them all: the test sees the fault it holds off.
+    expect(held).toBeGreaterThan(0);
+    expect(lost).toBe(held);
+    console.log(`MEASURED over the three nights: ${held} cuts with a thing in a hand; carried after: ${held}, before: ${held - lost}`);
+  }, 900_000);
+
+  it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start", () => {
+    for (const seed of SEEDS) for (const man of MEN) for (const eased of [true, false]) expect(read(seed, eased).men[man].saidWrong, `seed ${seed}, eased ${eased}`).toEqual([]);
+  }, 900_000);
+
+  it("the game and the talk are the same on every tick with the cuts eased and as they were before", () => {
+    for (const seed of SEEDS) {
+      const after = read(seed, true);
+      const before = read(seed, false);
+      expect(after.lastTick, `the last tick of seed ${seed}`).toBe(before.lastTick);
+      expect(after.game, `the chained hash of world.game and world.talk, seed ${seed}`).toBe(before.game);
+      console.log(`MEASURED seed ${seed}: last tick ${after.lastTick}; the chained sha256 of world.game and world.talk over every tick ${after.game.slice(0, 16)}… both ways`);
+    }
+  }, 900_000);
+});

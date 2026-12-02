@@ -39,3 +39,21 @@ export const tableLine = (world: World, stackValue: number, marked: readonly num
   const said = world.ui.captions.map((cap) => `${cap.speaker}: ${cap.text}`).join("  ");
   return [words.hand(view.handNumber, stage.replace(/_/g, " ")), words.pot(money(view.potStacks, stackValue)), words.you(money(you.stacks, stackValue)), cards, waits, said].filter(Boolean).join(" | ");
 };
+
+/**
+ * The first line of the note under the picture: what is drawn, from the page's own state (the manager's call
+ * M53, Dec 2, 2026; B208). It is never written by hand for a join.
+ * - no stand-in is drawn: no note (null);
+ * - nothing built is drawn: the sentence of the page as it was;
+ * - something built is drawn beside stand-ins: the manager's sentence, with the built units by their plain
+ *   names in the kit's order, two joined by "and", more by commas and "and", and "are" for "is".
+ * `built` holds unit names (keys of config.units); a name that is no unit is not named. `standIns` is how many
+ * stand-in parts the scene has flagged (info().standIns).
+ */
+export const buildNote = (built: readonly string[], standIns: number): string | null => {
+  if (standIns <= 0) return null;
+  const names = words.units.filter(([unit]) => built.includes(unit)).map(([, name]) => name);
+  if (!names.length) return words.gameNote;
+  const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} ${words.and} ${names[names.length - 1]}`;
+  return words.builtNote(joined[0].toUpperCase() + joined.slice(1), names.length > 1);
+};

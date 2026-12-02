@@ -7,6 +7,7 @@ import { INSTANCES_ROW, forInstances, normalRows } from "../core/instances";
 import { buildSystems, drawSystems } from "../core/engine";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../core/parts";
 import { HAND_SIDES, type Ctx, type FrameInfo, type Stage, type System, type World } from "../core/world";
+import { useFilesTimer } from "../scenes/sal/puppet/limit";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 
 export interface GameScene {
@@ -54,6 +55,8 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   scene.add(root);
   const camera = new THREE.PerspectiveCamera(eyesFovDegrees(ctx.config, 1), 1, NEAR, FAR);
   const stage: Stage = { root, scene, camera, tier, standIn: (partId, object) => markStandIn(partId, object) };
+  // The page's own timer for the limit on the men's built files (B208, 3a): the men's code reads no wall clock itself.
+  useFilesTimer((ms, fire) => void setTimeout(fire, ms));
   await buildSystems(systems, stage, ctx);
 
   // STAND-IN for the drawn hands of src/hands, until its system is in the list: a ball at each tracked wrist.
