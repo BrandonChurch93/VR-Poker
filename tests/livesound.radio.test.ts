@@ -1,0 +1,235 @@
+// The radio with its four pieces (kit/12-SOUND.md, section 7; kit/02-SUBJECT.md, Progressive loading):
+// the four recordings of config.music.radio in a seeded order, one after another, a short gap of
+// static between, each brought to its level by the one rule (src/sound/levels.ts), out of one small
+// speaker at the radio's place, sent to the room; and never fetched in the first load.
+// The audio is made up (src/sound/testing): nobody here can hear, and none of these says how
+// anything sounds.
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import type { FrameInfo, SoundEvent } from "../src/core/world";
+import { radioAt as radioPlace } from "../src/scenes/room/index";
+import { createSound } from "../src/sound/index";
+import { gainDbOf } from "../src/sound/levels";
+import { createLoader } from "../src/sound/loader";
+import { readManifest } from "../src/sound/manifest";
+import { radioRound } from "../src/sound/radio";
+import { FakeAudio, FakeBuffer, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeSource, settle } from "../src/sound/testing/fake-audio";
+import { madeUpSite, stepNight } from "../src/sound/testing/night";
+import { TUNING } from "../src/sound/tuning";
+
+const hz = config.clock.tickHz;
+const db = (v: number) => Math.pow(10, v / 20);
+const FOUR = config.music.radio.map((p) => p.id);
+const ticksOf = (id: string) => Math.max(1, Math.round((config.music.radio.find((p) => p.id === id)?.seconds ?? 0) * hz));
+const GAP = Math.round(TUNING.radioGapSeconds * hz);
+/** One round of the four with its four gaps, and a little of the next. */
+const ROUND = FOUR.reduce((sum, id) => sum + ticksOf(id) + GAP, 0);
+const radioRows = (events: readonly SoundEvent[]) => events.filter((e) => e.kind === "music");
+
+describe("the radio's four pieces in the log of a night", () => {
+  it("plays the four of config.music.radio once each in the seed's order, one after another", () => {
+    expect(FOUR.length).toBe(4);
+    const world = stepNight(1987, "live", ROUND + 600, { quietTable: true });
+    const plays = radioRows(world.sound.events).filter((e) => e.action === "play");
+    const stops = radioRows(world.sound.events).filter((e) => e.action === "stop");
+    expect(plays.slice(0, 4).map((e) => e.id)).toEqual(radioRound(1987, 0, config));
+    expect([...plays.slice(0, 4).map((e) => e.id)].sort()).toEqual([...FOUR].sort());
+    // The fifth is the next round's first, and it is not the piece that has just ended.
+    expect(plays.length).toBe(5);
+    expect(plays[4].id).toBe(radioRound(1987, 1, config)[0]);
+    expect(plays[4].id).not.toBe(plays[3].id);
+    for (const [n, row] of plays.entries()) {
+      // Each is music from the radio's own place, under the one key of the radio, at the row's full gain.
+      expect(row, row.id).toMatchObject({ kind: "music", source: "radio", key: "radio", gain: 1, loop: false, at: [...radioPlace] });
+      if (n === 0) continue;
+      // One after another: a piece starts one short gap after the one before it stopped, and runs its whole length.
+      expect(stops[n - 1].id).toBe(plays[n - 1].id);
+      expect(row.tick - stops[n - 1].tick, `the gap before ${row.id}`).toBe(GAP);
+      expect(row.offsetTicks).toBe(0);
+      if (n > 1) expect(stops[n - 1].tick - plays[n - 1].tick, `the length of ${plays[n - 1].id}`).toBe(ticksOf(plays[n - 1].id));
+    }
+  });
+  it("keeps the static on under the music and through every gap between two pieces", () => {
+    const world = stepNight(1987, "live", ROUND + 600, { quietTable: true });
+    const hiss = world.sound.events.filter((e) => e.id === "bed.radio_static");
+    // One row starts it with the first piece; no row stops it while the radio plays on.
+    expect(hiss.map((e) => e.action)).toEqual(["play"]);
+    expect(hiss[0]).toMatchObject({ kind: "sound", loop: true, source: "radio", at: [...radioPlace] });
+    expect(hiss[0].tick).toBe(radioRows(world.sound.events)[0].tick);
+  });
+  it("gives the same order for the same seed and another for another seed", () => {
+    const order = (seed: number) => radioRows(stepNight(seed, "live", ROUND, { quietTable: true }).sound.events).filter((e) => e.action === "play").map((e) => e.id).join(" ");
+    expect(order(1987)).toBe(order(1987));
+    const orders = new Set([1, 2, 3, 4, 5, 6, 7, 8].map(order));
+    expect(orders.size).toBeGreaterThan(2);
+    for (const o of orders) expect(o.split(" ").slice(0, 4).sort()).toEqual([...FOUR].sort());
+  });
+});
+
+const live: FrameInfo = { tick: 0, shutter: 0, next: null, frame: -1, seed: 1987, tier: "rough", diagnostic: "none", captions: true };
+/** The made-up list says a loudness of its own for each of the four, as the shipped list does. */
+const LISTED: Record<string, { lufs: number; peakDb: number }[]> = { [FOUR[0]]: [{ lufs: -18, peakDb: -1.8 }], [FOUR[1]]: [{ lufs: -14.5, peakDb: -1.1 }], [FOUR[2]]: [{ lufs: -21.25, peakDb: -4 }], [FOUR[3]]: [{ lufs: -18, peakDb: -6.7 }] };
+const chain = (source: FakeSource): FakeNode[] => {
+  const out: FakeNode[] = [];
+  let at: FakeNode = source;
+  for (;;) {
+    const next = at.outputs.find((o): o is FakeNode => o instanceof FakeNode);
+    if (!next || out.length > 12) return out;
+    out.push(next);
+    at = next;
+  }
+};
+
+describe("the radio in the live player", () => {
+  it("brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room", async () => {
+    const site = madeUpSite({ listed: LISTED });
+    const audio = new FakeAudio();
+    const sound = createSound({ makeAudio: () => audio, fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true });
+    await sound.prepare();
+    const loader = sound.parts().loader;
+    const player = sound.parts().player;
+    await loader?.idle();
+    // The four are fetched before this night so that each starts on its own tick: the made-up site
+    // answers only between two runs of a night, and this night is run in one go.
+    loader?.want(FOUR);
+    await loader?.idle();
+    sound.sitDown();
+    await settle();
+    const seen: { id: string; gain: number; lufs: number; nodes: FakeNode[]; at: readonly number[] | undefined; rolloff: number | undefined }[] = [];
+    const quiet: { tick: number; music: number; hiss: number }[] = [];
+    const playing = (seconds: number) => audio.starts.filter((s) => Math.abs((s.buffer as FakeBuffer).duration - seconds) < 1e-6 && s.outputs.length > 0);
+    let last: SoundEvent | null = null;
+    const world = stepNight(1987, "live", ROUND, {
+      system: sound.system,
+      quietTable: true,
+      afterTick(w, tick) {
+        audio.advance(1 / hz);
+        sound.system.draw?.(w, { ...live, tick });
+        const row = [...w.sound.events].reverse().find((e) => e.kind === "music") ?? null;
+        if (!row) return;
+        last = row;
+        // Read while it still plays: a sound that has ended is taken out of the graph.
+        if (row.action === "play" && tick === row.tick + hz) {
+          const seconds = config.music.radio.find((p) => p.id === row.id)?.seconds ?? 0;
+          const source = playing(seconds)[0];
+          const nodes = source ? chain(source) : [];
+          const panner = nodes.find((n): n is FakePanner => n instanceof FakePanner);
+          seen.push({ id: row.id, gain: (nodes[0] as FakeGain | undefined)?.gain.value ?? Number.NaN, lufs: LISTED[row.id][0].lufs, nodes, at: panner?.at, rolloff: panner?.rolloffFactor });
+        }
+        // In the middle of a gap: no music sounds, and the static does.
+        if (row.action === "stop" && tick === row.tick + Math.round(GAP / 2)) quiet.push({ tick, music: FOUR.reduce((n, id) => n + playing(config.music.radio.find((p) => p.id === id)?.seconds ?? 0).length, 0), hiss: playing(8).filter((s) => chain(s).includes(player?.buses.radio as unknown as FakeNode)).length });
+      },
+    });
+    expect(last).not.toBeNull();
+    expect(seen.map((s) => s.id)).toEqual(radioRound(1987, 0, config));
+    const target = config.mix.voiceLufs - config.mix.radioBelowVoiceDb;
+    for (const s of seen) {
+      // The level: the one rule's answer, and with the piece's own loudness it comes to one number for all four.
+      expect(s.gain, s.id).toBeCloseTo(db(gainDbOf("radio", LISTED[s.id][0], config.mix).gainDb), 12);
+      expect(20 * Math.log10(s.gain) + s.lufs, s.id).toBeCloseTo(target, 9);
+      // One speaker: one channel, the narrow band; from the radio's place; no fall with distance (B61).
+      const [gain, highpass, lowpass, panner, bus] = s.nodes;
+      expect([(gain as FakeGain).channelCount, (gain as FakeGain).channelCountMode]).toEqual([1, "explicit"]);
+      expect([(highpass as FakeFilter).type, (highpass as FakeFilter).frequency.value]).toEqual(["highpass", TUNING.radioBandHz[0]]);
+      expect([(lowpass as FakeFilter).type, (lowpass as FakeFilter).frequency.value]).toEqual(["lowpass", TUNING.radioBandHz[1]]);
+      expect(panner).toBeInstanceOf(FakePanner);
+      expect(s.at).toEqual([...radioPlace]);
+      expect(s.rolloff).toBe(0);
+      expect(bus).toBe(player?.buses.radio);
+      // The send to the room: the radio's bus runs into the one room at TUNING.roomSendDb.
+      const send = (bus as FakeNode).outputs.find((o): o is FakeGain => o instanceof FakeGain && o.outputs.some((x) => x instanceof FakeConvolver));
+      expect(send?.gain.value, "the radio's send to the room").toBeCloseTo(db(TUNING.roomSendDb), 12);
+    }
+    expect(seen.length).toBe(4);
+    // Four gaps in a round, each with the static alone.
+    expect(quiet.length).toBe(4);
+    for (const q of quiet) expect(q, `the gap at tick ${q.tick}`).toMatchObject({ music: 0, hiss: 1 });
+    expect(player?.stats().noLevel).toBeGreaterThanOrEqual(0);
+    expect(world.tick).toBe(ROUND);
+  });
+});
+
+const make = (options = {}) => {
+  const site = madeUpSite(options);
+  const audio = new FakeAudio();
+  const loader = createLoader({ fetchBytes: site.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: () => {} }, { decodedLineBytesPerSecond: audio.sampleRate * 4 });
+  return { site, loader };
+};
+
+describe("music is never in the first load", () => {
+  it("reads firstLoad: false from the list, and nothing else as that", () => {
+    const read = readManifest({ version: 2, sets: { first: { dir: "opus", ext: "ogg", probe: "p" } }, items: {
+      a: { kind: "music", firstLoad: false, pieces: [{ file: "music/a", seconds: 9 }] },
+      b: { kind: "sound", firstLoad: true, pieces: [{ file: "sfx/b", seconds: 1 }] },
+      c: { kind: "sound", firstLoad: "no", pieces: [{ file: "sfx/c", seconds: 1 }] },
+      d: { kind: "sound", pieces: [{ file: "sfx/d", seconds: 1 }] },
+    } }).manifest;
+    expect(read.items.a.firstLoad).toBe(false);
+    expect([read.items.b.firstLoad, read.items.c.firstLoad, read.items.d.firstLoad]).toEqual([undefined, undefined, undefined]);
+  });
+  it("fetches no music while the button's share loads, nor after it, until the radio asks", async () => {
+    const { site, loader } = make();
+    expect(Object.values(site.manifest.items).filter((i) => i.kind === "music").every((i) => i.firstLoad === false)).toBe(true);
+    loader.begin();
+    await loader.buttonReady;
+    expect(site.asked.filter((u) => u.includes("music/"))).toEqual([]);
+    await loader.idle();
+    expect(site.asked.filter((u) => u.includes("music/"))).toEqual([]);
+    expect(loader.stats().onShelf).toBe(4);
+    loader.want([FOUR[2]]);
+    await loader.idle();
+    expect(site.asked.filter((u) => u.includes("music/"))).toEqual([`audio/opus/music/${FOUR[2]}.ogg`]);
+  });
+  it("keeps any item the list marks firstLoad: false until the button's share is in, even when it is asked for", async () => {
+    const sounds = ["bed.room_tone", "cards.deal", "money.push"];
+    const plain = make({ sounds, lines: ["A1.01"], music: [] });
+    plain.loader.begin();
+    await plain.loader.idle();
+    const marked = make({ sounds, lines: ["A1.01"], music: [], afterFirstLoad: ["cards.deal"] });
+    // Asked for before anything is loaded, as a thing just bought would be.
+    await marked.loader.start();
+    marked.loader.want(["cards.deal"]);
+    marked.loader.begin();
+    await marked.loader.idle();
+    const isDeal = (u: string) => u.includes("cards.deal");
+    // Unmarked, the deal is in the button's share and not its last file. Marked, it comes after all of it.
+    expect(plain.site.asked.findIndex(isDeal)).toBeLessThan(plain.site.asked.length - plain.site.asked.filter(isDeal).length);
+    const first = marked.site.asked.findIndex(isDeal);
+    expect(first).toBeGreaterThan(0);
+    expect(marked.site.asked.slice(first).every(isDeal)).toBe(true);
+    for (const id of ["bed.room_tone", "money.push", "A1.01"]) expect(marked.site.asked.slice(0, first).some((u) => u.includes(id)), id).toBe(true);
+    // It is loaded all the same once the button's share is in.
+    expect(marked.loader.fileState("cards.deal")).toBe("loaded");
+    expect(marked.loader.stats().loaded).toBe(plain.loader.stats().loaded);
+  });
+  it("holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it", async () => {
+    // The real list and the real files' sizes, through the real loader; the decoder is made up.
+    const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { items: Record<string, { kind: string; firstLoad?: boolean }> };
+    const asked: string[] = [];
+    const loader = createLoader({
+      fetchBytes: async (url) => {
+        asked.push(url);
+        const file = `public/${url}`;
+        if (!existsSync(file)) return null;
+        const b = readFileSync(file);
+        return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+      },
+      decode: async () => new FakeBuffer(1, 48000, 48000),
+      log: () => {},
+    });
+    loader.begin();
+    await loader.buttonReady;
+    const atButton = { ...loader.stats(), asked: asked.length, music: asked.filter((u) => u.includes("/music/")).length };
+    await loader.idle();
+    const after = loader.stats();
+    const music = Object.entries(list.items).filter(([, i]) => i.kind === "music");
+    console.log(`The first load of the shipped list (${atButton.set} set): ${atButton.buttonMegabytes.toFixed(2)} MB of the button's share, ${atButton.megabytes.toFixed(2)} MB fetched in all when the button's share was in; ${after.megabytes.toFixed(2)} MB when nothing was left to load; ${music.length} music items on the list, ${after.onShelf} not fetched.`);
+    expect(atButton.music).toBe(0);
+    expect(asked.filter((u) => u.includes("/music/"))).toEqual([]);
+    expect(atButton.buttonMegabytes).toBeLessThanOrEqual(config.budgets.site.firstLoadMb);
+    expect(after.onShelf).toBe(music.length);
+    // Every music item the list ships says so itself.
+    expect(music.filter(([, i]) => i.firstLoad !== false).map(([id]) => id)).toEqual([]);
+  });
+});
