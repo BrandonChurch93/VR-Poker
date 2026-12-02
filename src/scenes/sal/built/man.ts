@@ -1,0 +1,279 @@
+// THE BUILT SAL, JOINED: his body's file, his head's file and the face player, posed for one tick.
+// three.js and no drawing: the browser and Node both run it (tests/scene.sal.*.test.ts).
+// Each drawn frame, in the order of src/faces/CONTRACT.md, section 11:
+//   0. the cigar changes hands, when the performance's step says so (cigar.json, made from the body's record)
+//   1. the body's performance writes EVERY bone, `neck` and `head` too, from the file's rest pose: nothing is
+//      left from the frame before
+//   2. faceAt   3. applyFace   4. applyBody
+//   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance
+// The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
+// (the face on its own step), so frames may be drawn in any order and twice.
+import * as THREE from "three";
+import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
+import { faceAt } from "../../../faces/face";
+import { applyFace, type Head } from "../../../faces/head";
+import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import { SAL } from "../character";
+import { frameOf, poseOf } from "../puppet/pose";
+import cigarSteps from "./cigar.json";
+import { performanceAt, type CigarStepsRow, type Now } from "./played";
+
+/**
+ * How far the chest rises at a full breath in, metres. A STARTING NUMBER, not the kit's: the kit and the
+ * config give face.breath as -1 to 1 and no size. It is the stand-in's own (src/scenes/sal/character.ts,
+ * idle.breathM), read from there, so the two men breathe by one number until the kit names one.
+ */
+export const BREATH_M = SAL.idle.breathM;
+/** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
+export const CHEST = "chest";
+
+interface Track {
+  node: THREE.Object3D;
+  to: "quaternion" | "position" | "scale";
+  times: ArrayLike<number>;
+  values: ArrayLike<number>;
+}
+export interface Clip {
+  name: string;
+  /** Puppet steps in it: the last step is the pose it ends in. */
+  steps: number;
+  tracks: Track[];
+}
+/** Where the cigar is, by the body's record (cigar.json): in his mouth, or in a hand from step `out` up to step `back`. */
+export const CIGAR: Readonly<Record<string, CigarStepsRow>> = cigarSteps.performances as Record<string, CigarStepsRow>;
+
+export interface JoinOptions {
+  config: ShowcaseConfig;
+  /** The body file's scene and its performances, as GLTFLoader gives them. */
+  body: THREE.Object3D;
+  animations: readonly THREE.AnimationClip[];
+  head: Head;
+  /** The baked face files of his lines (src/faces/store.ts). Left out: every line plays with a resting mouth. */
+  lines?: { get(id: string | null | undefined): Performance | null };
+  /** Face steps (true, and left out) or smooth (false): what a capture sets (kit/14; src/faces/HANDOVER.md, section 8). */
+  stepped?: boolean;
+}
+export interface DrawOptions {
+  /** For a bench: play this performance at this step, whatever world.men.Sal says. */
+  play?: { name: string; step: number };
+  /** For a bench and the tests: this face in place of faceAt's. */
+  face?: Face;
+}
+export interface Shown {
+  now: Now;
+  face: Face;
+  cigar: "head" | "L" | "R";
+  /** What was done, in the order it was done: the tests read it. */
+  order: string[];
+}
+export interface BuiltSal {
+  /** Everything of his hangs under this; place it in the room with `seatSal`. */
+  root: THREE.Group;
+  body: Body;
+  head: Head;
+  /** Every performance name of the body's file. */
+  names: ReadonlySet<string>;
+  clips: ReadonlyMap<string, Clip>;
+  /** The bones the performance writes: every bone of the body's file. */
+  bones: readonly THREE.Object3D[];
+  /** The face in steps (true) or smooth (false); may be changed between frames. */
+  stepped: boolean;
+  drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
+  /** Step 1 alone: the performance's pose on every bone. */
+  pose(name: string, step: number): void;
+}
+
+const _man = new THREE.Quaternion();
+const _back = new THREE.Quaternion();
+const _about = new THREE.Quaternion();
+const _now = new THREE.Quaternion();
+const _parent = new THREE.Quaternion();
+const _want = new THREE.Quaternion();
+const _v = new THREE.Vector3();
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+
+const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
+  const clips = new Map<string, Clip>();
+  for (const a of animations) {
+    const tracks: Track[] = [];
+    let last = 0;
+    for (const t of a.tracks) {
+      const dot = t.name.lastIndexOf(".");
+      const node = root.getObjectByName(t.name.slice(0, dot));
+      const to = t.name.slice(dot + 1);
+      if (!node) throw new Error(`built Sal: the performance ${a.name} moves ${t.name}, which is not in the body's file`);
+      if (to !== "quaternion" && to !== "position" && to !== "scale") throw new Error(`built Sal: the performance ${a.name} has a channel this player does not read: ${t.name}`);
+      tracks.push({ node, to, times: t.times, values: t.values });
+      if (t.times.length > 0) last = Math.max(last, t.times[t.times.length - 1]!);
+    }
+    clips.set(a.name, { name: a.name, steps: Math.round(last * stepHz) + 1, tracks });
+  }
+  return clips;
+};
+
+/** The key that holds at `time`: the last one at or before it (the file's samplers are STEP). */
+const keyAt = (times: ArrayLike<number>, time: number): number => {
+  let lo = 0;
+  let hi = times.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (times[mid]! <= time) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+};
+
+/** Joins a loaded body and a loaded head. Fails loudly, with the name, when a name of the contract is missing. */
+export const joinSal = (options: JoinOptions): BuiltSal => {
+  const c = options.config;
+  const clock = clockNumbers(c);
+  const k = clock.tickHz / clock.puppetStepHz;
+  const root = new THREE.Group();
+  root.name = "sal.built";
+  root.add(options.body);
+  const body = bodyOf("Sal", root, { config: c });
+  const chest = options.body.getObjectByName(CHEST);
+  if (!chest) throw new Error(`built Sal: the body's file holds no bone named ${CHEST}`);
+  const bones: THREE.Object3D[] = [];
+  options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
+  const rest = bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
+  const names: ReadonlySet<string> = new Set(clips.keys());
+  const head = options.head;
+  mountHead(body, head);
+  const headRest = new THREE.Quaternion();
+  root.updateMatrixWorld(true);
+  // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
+  root.getWorldQuaternion(_man);
+  body.head.getWorldQuaternion(headRest).premultiply(_man.invert());
+
+  const pose = (name: string, step: number): void => {
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = rest[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+    const clip = clips.get(name);
+    if (!clip) return;
+    const time = (Math.min(Math.max(step, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
+    for (const t of clip.tracks) {
+      const at = keyAt(t.times, time);
+      if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
+      else t.node[t.to].fromArray(t.values as number[], at * 3);
+    }
+  };
+
+  /** A turn about the man's own up, laid on where the bone stands now (as applyBody lays the head's). */
+  const yawOnTop = (bone: THREE.Object3D, yaw: number): void => {
+    root.getWorldQuaternion(_man);
+    _back.copy(_man).invert();
+    _about.setFromAxisAngle(UP, yaw);
+    bone.getWorldQuaternion(_now);
+    _want.copy(_man).multiply(_about).multiply(_back).multiply(_now);
+    if (bone.parent) bone.parent.getWorldQuaternion(_parent);
+    else _parent.identity();
+    bone.quaternion.copy(_parent.invert()).multiply(_want);
+  };
+  /** The bone moves along the man's own up by `m` metres. */
+  const riseOnTop = (bone: THREE.Object3D, m: number): void => {
+    root.getWorldQuaternion(_man);
+    _v.copy(UP).applyQuaternion(_man);
+    if (bone.parent) {
+      bone.parent.getWorldQuaternion(_parent);
+      _v.applyQuaternion(_parent.invert());
+      bone.parent.getWorldScale(_a);
+      _v.divide(_a);
+    }
+    bone.position.addScaledVector(_v, m);
+  };
+
+  const cigarWanted = (now: Now): "head" | "L" | "R" => {
+    const steps = CIGAR[now.name];
+    const clip = clips.get(now.name);
+    if (!steps || !clip || clip.steps !== steps.steps || now.as !== "PLAYS") return "head";
+    return now.step >= steps.out && now.step < steps.back ? steps.hand : "head";
+  };
+
+  const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
+    const s = world.men.Sal;
+    const order: string[] = [];
+    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+    // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
+    // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
+    // which frames were drawn before.
+    const own = head.own;
+    const want = own ? cigarWanted(now) : "head";
+    if (own && want !== (own.heldBy ?? "head")) {
+      if (want === "head") moveOwnThing(body, head, "head");
+      else {
+        if (own.heldBy !== null) moveOwnThing(body, head, "head");
+        own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
+        pose(now.name, CIGAR[now.name]!.out);
+        root.updateMatrixWorld(true);
+        moveOwnThing(body, head, want);
+      }
+      order.push(`cigar to ${want}`);
+    }
+    // 1. The action writes every bone.
+    pose(now.name, now.step);
+    root.updateMatrixWorld(true);
+    order.push("action");
+    // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
+    // the bone `head` faces and its up as the action left them.
+    let face = o.face;
+    if (!face) {
+      const eyeL = head.eyes.left;
+      const eyeR = head.eyes.right;
+      if (eyeL && eyeR) _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
+      else head.root.getWorldPosition(_v);
+      body.head.getWorldQuaternion(_now);
+      root.getWorldQuaternion(_man);
+      // the action's own turn of the head, in the room: where the bone stands now over where it stands at rest
+      _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
+      const forward = _a.set(0, 0, 1).applyQuaternion(_want);
+      const up = _b.set(0, 1, 0).applyQuaternion(_want);
+      const told = poseOf(s, tick, world.seed, SAL, c);
+      face = faceAt({
+        man: "Sal",
+        world,
+        tick,
+        config: c,
+        performance: options.lines?.get(s.lineId) ?? null,
+        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
+        body: { puff: told.puff, smile: told.smile, brow: told.brow },
+        stepped: man.stepped,
+        head: head.numbers,
+      });
+    }
+    order.push("faceAt");
+    // 3 and 4.
+    applyFace(head, face);
+    order.push("applyFace");
+    applyBody(body, face);
+    order.push("applyBody");
+    // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
+    yawOnTop(chest, face.shoulders.yaw);
+    order.push("shoulders");
+    riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
+    order.push("breath");
+    root.updateMatrixWorld(true);
+    return { now, face, cigar: want, order };
+  };
+
+  const man: BuiltSal = { root, body, head, names, clips, bones, stepped: options.stepped !== false, drawAt, pose };
+  return man;
+};
+
+/** Puts him on his seat in the room: the body's file has his hips over 0, 0, the floor at y 0, and he faces +z. */
+export const seatSal = (man: Pick<BuiltSal, "root">, c: ShowcaseConfig): void => {
+  const fr = frameOf("Sal", c);
+  man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
+  man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
+  man.root.updateMatrixWorld(true);
+};

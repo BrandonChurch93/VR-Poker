@@ -1,0 +1,89 @@
+// THE TABLE FROM THE GAME TO SAL'S BODY FILE (src/scenes/sal/built/PLAYED.md, made by `npm run sal:played`).
+// Held here: the rule's two copies of parts.ts are equal to parts.ts; every thing the puppet's system can
+// make Sal do is a row of the table, once; and, where the body's file is on this machine, every one of
+// its performances is a row once and the two written files are what the tool gives for that file.
+// With no body file the last part is SKIPPED and says so. A skip is not a pass: build the body first
+// (bash pipeline/blender/sal/make_body.sh), or name its folder with FACES_BODY_DIR.
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
+import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor } from "../src/scenes/sal/built/played";
+import { readInput } from "../src/scenes/sal/built/played.tool";
+import { gameRows, tableText } from "../src/scenes/sal/built/table";
+import { emptyWorld } from "../src/core/world";
+import { config } from "../src/core/config";
+
+const TABLE = "src/scenes/sal/built/PLAYED.md";
+const CIGAR = "src/scenes/sal/built/cigar.json";
+const DIR = process.env.FACES_BODY_DIR ?? "out/work/sal";
+const BODY = `${DIR}/sal-body.film.glb`;
+const RECORD = `${DIR}/record.seated.film.json`;
+const built = existsSync(BODY);
+const table = readFileSync(TABLE, "utf8");
+const sectionA = table.slice(table.indexOf("## A."), table.indexOf("## B."));
+const sectionB = table.slice(table.indexOf("## B."));
+const firstCells = (text: string): string[] =>
+  text
+    .split("\n")
+    .filter((l) => l.startsWith("| ") && !l.startsWith("| ---") && !l.startsWith("| Row of the game") && !l.startsWith("| Performance |"))
+    .map((l) => l.split("|")[1]!.trim());
+const parts = JSON.parse(readFileSync("parts/PARTS.json", "utf8")) as { rows: { id: string }[] };
+
+describe("the table from the game to Sal's body file", () => {
+  it("the copies of parts.ts in played.ts are equal to parts.ts, read from its source", () => {
+    const source = readFileSync("src/scenes/sal/parts.ts", "utf8");
+    const action: Record<string, string> = {};
+    for (const m of source.matchAll(/^\s+"?([a-z][a-z ]*?)"?: \(\) => standIn\("([^"]+)"\),/gm)) action[m[1]!] = m[2]!;
+    expect(Object.keys(action).length).toBeGreaterThan(30);
+    expect(PART_OF).toEqual(action);
+    const acts: Record<string, string> = {};
+    for (const m of source.matchAll(/^\s+"([A-Z]\d+\.\d+)": \{ action: "([^"]+)", flag: \(\) => standIn\("sal\.act\.([A-Z]\d+\.\d+)"\) \}/gm)) {
+      expect(m[3]).toBe(m[1]);
+      acts[m[1]!] = m[2]!;
+    }
+    expect(Object.keys(acts).length).toBeGreaterThan(0);
+    expect(ACT_OF_LINE).toEqual(acts);
+  });
+
+  it("every thing the puppet's system can make Sal do is a row of PLAYED.md, once: each action and variant, each look, the tell, each act and each answer", () => {
+    const want: string[] = [];
+    for (const [name, def] of Object.entries(ACTIONS)) for (let v = 0; v < def.variants; v++) want.push(`action ${name} #${v}`);
+    const rows = firstCells(sectionA);
+    for (const id of want) expect(rows.filter((r) => r === id), id).toHaveLength(1);
+    // The looks: every look action and every variant of it.
+    expect(LOOK_ACTIONS.length * LOOK_VARIANTS).toBeGreaterThan(0);
+    expect(rows.filter((r) => r.startsWith("look ")).length).toBe(LOOK_ACTIONS.length * LOOK_VARIANTS);
+    expect(rows.filter((r) => r.startsWith("tell "))).toHaveLength(1);
+    for (const id of parts.rows.map((r) => r.id).filter((id) => id.startsWith("sal.act."))) expect(rows.filter((r) => r === `act ${id.slice("sal.act.".length)}`), id).toHaveLength(1);
+    for (const id of parts.rows.map((r) => r.id).filter((id) => id.startsWith("sal.answer."))) expect(rows.filter((r) => r === `answer ${id.slice("sal.answer.".length)}`), id).toHaveLength(1);
+    // and no row twice
+    expect(new Set(rows).size).toBe(rows.length);
+    console.log(`MEASURED ${rows.length} rows of the game in ${TABLE}: ${want.length} action rows, ${rows.filter((r) => r.startsWith("look ")).length} looks, 1 tell, ${rows.filter((r) => r.startsWith("act ")).length} acts, ${rows.filter((r) => r.startsWith("answer ")).length} answers`);
+  });
+
+  it("nothing is guessed: a name the file does not hold is never given, and with no file every row holds the home pose", () => {
+    const none = new Set<string>();
+    for (const [name, def] of Object.entries(ACTIONS)) for (let v = 0; v < def.variants; v++) expect(playedFor(name, v, none).kind, name).not.toBe("PLAYS");
+    const world = emptyWorld(config, 1);
+    const s = { ...world.men.Sal, action: "shuffle", variant: 1, actionSince: 40, actionUntil: 400 };
+    expect(performanceAt(s, 60, 4, none)).toEqual({ name: HOME_PERFORMANCE, step: 0, as: "HOLD" });
+    // with the name there: one step of the file each puppet step, from the action's first tick, and the same on the ticks between
+    const names = new Set(["sal.action.shuffle.1", "sal.action.shuffle.2", "sal.action.shuffle.3"]);
+    expect(performanceAt(s, 40, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 0, as: "PLAYS" });
+    for (const tick of [60, 61, 62, 63]) expect(performanceAt(s, tick, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 5, as: "PLAYS" });
+    expect(performanceAt(s, 64, 4, names).step).toBe(6);
+  });
+
+  it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md and cigar.json are what the tool gives for this file`, () => {
+    const { input, cigarText } = readInput(BODY, RECORD);
+    const rows = firstCells(sectionB).map((c) => c.replace(/`/g, ""));
+    expect(input.performances.length).toBeGreaterThan(0);
+    for (const p of input.performances) expect(rows.filter((r) => r === p.name), p.name).toHaveLength(1);
+    expect(rows.length).toBe(input.performances.length);
+    expect(tableText(input) === table, `${TABLE} is not what this body file gives: run npm run sal:played`).toBe(true);
+    expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:played`).toBe(true);
+    const game = gameRows(input);
+    const count = (k: string) => game.filter((r) => r.kind === k).length;
+    console.log(`MEASURED ${input.performances.length} performances in the file; ${game.length} rows of the game: ${count("PLAYS")} PLAYS, ${count("UNKNOWN")} UNKNOWN, ${count("NONE")} NONE; ${Object.keys(input.cigar).length} performance(s) move the cigar`);
+  });
+});

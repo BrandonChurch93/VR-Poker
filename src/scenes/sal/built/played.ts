@@ -1,0 +1,134 @@
+// WHICH PERFORMANCE OF THE BODY'S FILE PLAYS FOR WHAT THE PUPPET SAYS SAL DOES. No three.js here: Node reads it too
+// (tools of this folder, the tests). The rule is the code's own word and nothing more:
+//   1. src/scenes/sal/parts.ts names the part of each puppet action (PART_OF below is a copy; a test holds
+//      that the two agree). The file names its performances "<part id>.<number>", from 1.
+//   2. Where the puppet has as many variants of an action as the file has performances of its part, variant
+//      v plays number v + 1. Where the puppet has one and the file has one, that one plays.
+//   3. An action that began with a line of his whose act is that action (parts.ts, ACTS) plays the act's own
+//      performance, "sal.act.<line>.1".
+//   4. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
+//      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
+import type { ManState } from "../../../core/world";
+import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
+
+/** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
+export const PART_OF: Readonly<Record<string, string>> = {
+  idle: "sal.action.idle-at-the-table",
+  ante: "sal.action.push-a-bet",
+  "push a bet": "sal.action.push-a-bet",
+  "match the keys": "sal.action.push-a-bet",
+  call: "sal.action.call",
+  raise: "sal.action.raise",
+  "top up": "sal.action.top-up-his-money",
+  "look at his cards": "sal.action.look-at-his-cards",
+  knock: "sal.action.check",
+  fold: "sal.action.fold",
+  "ask for cards": "sal.action.ask-for-cards",
+  "show his cards": "sal.action.show-his-cards",
+  "pull in the pot": "sal.action.pull-in-the-pot",
+  laugh: "sal.action.laugh",
+  "lean back": "sal.action.lean-back",
+  sip: "sal.action.sip",
+  "call the ante": "sal.action.call-the-ante",
+  shuffle: "sal.action.shuffle",
+  deal: "sal.action.deal",
+  "deal the draw": "sal.action.deal-the-draw",
+  "dealer draws": "sal.action.deal-the-draw",
+  "push the pot": "sal.action.push-the-pot",
+  "lean in": "sal.action.look-at-the-player",
+  "puff his cigar": "sal.action.idle-at-the-table",
+  "square the deck": "sal.action.idle-at-the-table",
+  "shoot his cuffs": "sal.action.idle-at-the-table",
+  "smooth his jacket": "sal.action.idle-at-the-table",
+  "fix his hair": "sal.action.idle-at-the-table",
+  "play with his chain": "sal.action.idle-at-the-table",
+  "drum the rail": "sal.action.idle-at-the-table",
+  "eat a peanut": "sal.action.idle-at-the-table",
+};
+/** Parts parts.ts flags beside an action's own, or for a look or a tell: no puppet action is theirs alone. */
+export const SIDE_PARTS: Readonly<Record<string, string>> = {
+  "sal.action.swap-cards": "flagged with \"ask for cards\" (parts.ts): the puppet has one action for the ask and the swap",
+  "sal.action.look-at-the-player": "flagged by a look at the player (parts.ts, look) and by \"lean in\"",
+  "sal.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
+  "sal.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
+};
+/** The line of his -> the puppet action that is its act (parts.ts, ACTS; the same test holds it). */
+export const ACT_OF_LINE: Readonly<Record<string, string>> = {
+  "C9.03": "lean in",
+  "D2.10": "laugh",
+  "D2.34": "lean in",
+  "D2.38": "laugh",
+  "E8.06": "puff his cigar",
+  "H1.04": "lean back",
+};
+
+/** He holds its first step when nothing else is named: the home pose (the body's own word: every performance starts there). */
+export const HOME_PERFORMANCE = "sal.action.idle-at-the-table.1";
+
+export type PlayedKind = "PLAYS" | "NONE" | "UNKNOWN";
+export interface Played {
+  kind: PlayedKind;
+  /** The performance's name in the body's file, or null. */
+  name: string | null;
+  why: string;
+}
+
+/** How many performances "<part>.<n>" the file holds, by its list of names. */
+export const countOf = (part: string, names: ReadonlySet<string>): number => {
+  let n = 0;
+  while (names.has(`${part}.${n + 1}`)) n += 1;
+  return n;
+};
+
+/** Rules 1, 2 and 4 for one puppet action and variant. `names`: every performance name of the body's file. */
+export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
+  const part = PART_OF[action];
+  if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
+  const inFile = countOf(part, names);
+  if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
+  const variants = ACTIONS[action]?.variants ?? 1;
+  if (variants !== inFile) return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}: no word says which plays` };
+  return { kind: "PLAYS", name: `${part}.${variant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
+};
+
+/** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line). */
+export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>, k: number, names: ReadonlySet<string>): string | null => {
+  const line = s.lineId ?? s.lastLineId ?? null;
+  if (line === null || ACT_OF_LINE[line] !== s.action) return null;
+  const late = s.actionSince - s.lineSince;
+  if (late < 0 || late >= 2 * k) return null;
+  const name = `sal.act.${line}.1`;
+  return names.has(name) ? name : null;
+};
+
+export interface Now {
+  /** The performance to pose from. */
+  name: string;
+  /** The puppet step within it, from 0. */
+  step: number;
+  /** PLAYS: his action's own performance. HOLD: the home pose, because nothing is named (idle, NONE, UNKNOWN) or the action is over. */
+  as: "PLAYS" | "HOLD";
+}
+/**
+ * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
+ * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
+ * only on a puppet step. An action that is over (tick >= actionUntil) holds the home pose.
+ */
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
+  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
+  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
+  if (name === null) return hold;
+  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+};
+
+/** One row of cigar.json: the hand that takes the cigar, the step it leaves his mouth, the step it is back, the steps of the performance. */
+export interface CigarStepsRow {
+  hand: "L" | "R";
+  out: number;
+  back: number;
+  steps: number;
+}
+
+/** The puppet's look actions and how many ways the puppet turns: for the table (they are not actions of ACTIONS). */
+export const LOOKS = { actions: LOOK_ACTIONS, variants: LOOK_VARIANTS } as const;

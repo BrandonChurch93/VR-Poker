@@ -53,6 +53,11 @@ export interface ManSystemOptions {
    * (the pose). For a night nobody draws and no caption is laid in; everything else of his state is the same.
    */
   places?: boolean;
+  /**
+   * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
+   * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
+   */
+  drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -274,6 +279,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
   let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    if (options.drawer) {
+      drawer = await options.drawer(ch, stage, ctx);
+      return;
+    }
     const { buildMan } = await import("./draw");
     drawer = buildMan(ch, stage, ctx);
   };
