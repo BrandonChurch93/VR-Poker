@@ -372,6 +372,32 @@ if F and F.get('actions'):
         for c in p.get('handsMeetThePile', []):
             w(f"| `{p['name']}` | {c['step']} | {c['seconds']} | {', '.join('`' + x + '`' for x in c['nodes'])} | `{c['pose']}` |")
     w('')
+    w('### The cigar in his hand (the key `cigar` of a performance)')
+    w('')
+    w("A performance in which his right hand takes the cigar from his mouth has the key `cigar`. `actions.py` writes it from")
+    w("the beats: the held poses whose right hand holds at `@cigar`. `close`: the fingers close on the cigar. `away`: the first")
+    w("step the hand is away with it. `back`: the hand is back at the mouth. `leaves`: the hand leaves again, the cigar stays.")
+    w("Between `close` and `back` the browser hangs the cigar on `node`. No other performance has the key.")
+    w('')
+    w('| Animation in the file | Node | close (step, seconds, pose) | away | back | leaves |')
+    w('| --- | --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        c = p.get('cigar')
+        if c:
+            w(f"| `{p['name']}` | `{c['node']}` | " + ' | '.join(f"{c[k]['step']}, {c[k]['seconds']}, `{c[k]['pose']}`" for k in ('close', 'away', 'back', 'leaves')) + ' |')
+    w('')
+    w('### Which asked action a performance shows (the key `shows`)')
+    w('')
+    w("Every performance has the key `shows`: the words of the game's own list (`src/scenes/sal/character.ts`, `business`) that it")
+    w("shows, or `[]`. The scene picks by the word, never by a number. The rows that show one:")
+    w('')
+    w('| Animation in the file | shows | Steps | Seconds | moveSha |')
+    w('| --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        if p.get('shows'):
+            w(f"| `{p['name']}` | {', '.join(p['shows'])} | {p['steps']} | {p['seconds']} | `{p['moveSha']}` |")
+    w(f"MEASURED: {sum(1 for p in a['performances'] if p.get('shows'))} of {len(a['performances'])} rows show an asked action; the others have `[]`.")
+    w('')
     w('### SEEN on the action sheets, with the frames (no judgement)')
     w('')
     w("- Seen on the sheets of the second builder (8:09 AM MT): in `sal.act.C6.20.1` and `sal.act.E8.06.1` the right hand stood")
