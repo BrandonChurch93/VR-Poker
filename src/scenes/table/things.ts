@@ -89,7 +89,11 @@ const footprintHolds = (g: Thing, x: number, z: number): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
-  if (kind.shape === "disc") return dx * dx + dz * dz <= (kind.size[0] / 2) ** 2;
+  const d2 = dx * dx + dz * dz;
+  if (kind.shape === "disc") return d2 <= (kind.size[0] / 2) ** 2;
+  // Inside the circle that fits in the box: held, however the box is turned.
+  const least = Math.min(kind.size[0], kind.size[2]) / 2;
+  if (d2 <= least * least) return true;
   const yaw = yawOf(g.q);
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
