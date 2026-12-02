@@ -12,6 +12,8 @@
 // It reads the WAV sources under audio/, never the files that ship: audio/sfx/source/<id>.take<N>.wav
 // (the .remake.wav of the same take when there is one), audio/voice/source/<line id>.take<N>.wav, and the
 // music of `music` in the config. --sounds DIR is looked in first, for <id>.wav.
+// A take of the game (vr-poker-world-take) keeps the night's sound rows so far: what began before the take and
+// still sounds at its start is heard from where it then is.
 // With no sound file yet, the row is logged and skipped: a missing file is never a failure. A take with no
 // sound at all gives silence of the take's length. The same take and the same files give the same bytes.
 // The mix is out/work/mix/<take>.mix.wav (48 kHz, 16-bit, two channels) with its record. Nobody in the build
@@ -55,12 +57,38 @@ export const bedIdsOf = (base = root) => {
   }
 };
 
-/** Where the player's head is at a tick: the take's head track when it has one, else the seat. */
+/** Where the player's head is at a tick: the take's head when it has one, else the seat. */
 export const listenerOf = (take, cfg) => {
   const head = take.tracks?.head;
   if (head && head.width >= 3) return (tick) => { const i = Math.min(Math.max(tick, 0), take.ticks) * head.width; return [head.rows[i], head.rows[i + 1], head.rows[i + 2]]; };
+  // A take of the game keeps world.hands each tick it changed: [tick, hands], and hands.head.p is the head.
+  const slices = (take.slices?.hands ?? []).filter((s) => Array.isArray(s?.[1]?.head?.p));
+  if (slices.length) {
+    return (tick) => {
+      let lo = 0, hi = slices.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (slices[mid][0] <= tick) lo = mid;
+        else hi = mid - 1;
+      }
+      return slices[lo][1].head.p.slice(0, 3);
+    };
+  }
   const seat = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
   return () => seat;
+};
+
+/**
+ * The sound log of a take, counted from the take's first tick. A phase0 take (`vr-poker-take`) keeps it as
+ * `events`. A take of the game (`vr-poker-world-take`) keeps every sound row of the night so far as `sound`,
+ * by the night's tick, and starts at `startTick`: a row before that gets a tick under 0, and what is left of
+ * its sound when the take begins is heard.
+ */
+export const soundLogOf = (take) => {
+  if (!take || !take.clock || !Number.isInteger(take.ticks)) throw new Error("Not a take this command can read.");
+  if (take.format === "vr-poker-take") return take.events ?? [];
+  if (take.format === "vr-poker-world-take") return (take.sound ?? []).map((r) => ({ ...r, tick: r.tick - (take.startTick ?? 0) }));
+  throw new Error(`Not a take this command can read: its format is ${take.format}.`);
 };
 
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
@@ -82,7 +110,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: take.events ?? [], ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -102,7 +130,7 @@ const run = async (argv) => {
   if (!existsSync(file)) throw new Error(`Take not found: ${o.take}`);
   const text = readFileSync(file, "utf8");
   const take = JSON.parse(text);
-  if (take.format !== "vr-poker-take" || !take.clock || !Number.isInteger(take.ticks)) throw new Error("Not a take this command can read.");
+  soundLogOf(take);
   const cfg = config();
   const fromTick = o["from-tick"] ? whole(o["from-tick"], "from-tick") : 0;
   const ticks = o.ticks ? whole(o.ticks, "ticks", 1) : null;
@@ -121,8 +149,8 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, reverb: !o["no-reverb"], listener: take.tracks?.head ? "the take's head track, facing -z" : "the seat, facing -z",
-    stats: s, checks, used: m.used, played: m.played, skipped: m.skipped, notes: m.notes,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    whole: s.skipped === 0, stats: s, checks, used: m.used, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
   }));
@@ -132,6 +160,7 @@ const run = async (argv) => {
   for (const k of missing.slice(0, 12)) console.log(`  skipped, no file yet: ${k}`);
   if (missing.length > 12) console.log(`  and ${missing.length - 12} more (all in the record)`);
   for (const n of m.notes.slice(0, 6)) console.log(`  note, tick ${n.tick}, ${n.id}: ${n.note}`);
+  if (s.skipped && !s.silent) console.log("The mix is not whole: the levels below are of the sounds that have a file, brought to the program level without the rest.");
   console.log(s.silent ? "The mix is silence: no sound of this take has a file yet." : `Loudness ${s.lufs === null ? "not measurable (under 0.4 s of sound)" : `${s.lufs} LUFS (mix.programLufs ${cfg.mix.programLufs}${s.heldByPeak ? "; held under it by the peak limit" : ""})`}, true peak ${s.truePeakDb} dB (mix.truePeakMaxDb ${cfg.mix.truePeakMaxDb}), program gain ${s.programGainDb} dB${overRest === null ? "" : `; the voices stand ${overRest} dB over the rest (mix.voiceOverRestMinDb ${cfg.mix.voiceOverRestMinDb}: ${checks.voiceOverRest ? "met" : "NOT met"})`}.`);
   return 0;
 };

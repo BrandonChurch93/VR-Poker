@@ -70,6 +70,16 @@ export const shapeFaults = (register, units) => {
 };
 
 /** One row against the three lines. `flags` are the flags left in the source; `base` is the repo root. */
+/**
+ * Whether a flag in the code names a part. A flag's id may be put together in the code
+ * (`${UNIT[man]}.body`): what is put in is unknown here, so it names every part its fixed words fit. Pure.
+ */
+export const flagNames = (flagId, partId) => {
+  if (!flagId.includes("${")) return flagId === partId;
+  const fixed = flagId.split(/\$\{[^}]*\}/).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^${fixed.join(".+")}$`).test(partId);
+};
+
 export const checkPart = (row, flags, base = root) => {
   const why = [];
   if (row.state === "stand-in") why.push("its state is stand-in");
@@ -79,7 +89,7 @@ export const checkPart = (row, flags, base = root) => {
     else if (missing.length) why.push(`${missing.length} of its files are not there: ${missing.slice(0, 3).join(", ")}`);
     else if (filesHash(row.files, base) === row.standInHash) why.push("its files are the ones it had as a stand-in (a relabel)");
   }
-  const left = flags.filter((f) => f.id === row.id);
+  const left = flags.filter((f) => flagNames(f.id, row.id));
   if (left.length) why.push(`flagged as a stand-in in ${left.slice(0, 3).map((f) => `${f.file}:${f.line}`).join(", ")}`);
   return { id: row.id, unit: row.unit, group: row.group, state: row.state, pass: why.length === 0, why };
 };
@@ -111,7 +121,8 @@ const run = async (argv) => {
   const srcDir = o.src ? resolve(o.src) : join(base, "src");
   const flags = sources(srcDir).flatMap((p) => flagsIn(readFileSync(p, "utf8"), relative(base, p)));
   const ids = new Set(register.rows.map((r) => r.id));
-  const strays = flags.filter((f) => !ids.has(f.id));
+  const all = [...ids];
+  const strays = flags.filter((f) => (f.id.includes("${") ? !all.some((id) => flagNames(f.id, id)) : !ids.has(f.id)));
   const rows = register.rows.filter((r) => !o.unit || r.unit === o.unit).map((r) => checkPart(r, flags, base));
   const failed = rows.filter((r) => !r.pass);
   const byUnit = {};
@@ -125,7 +136,7 @@ const run = async (argv) => {
   if (!rows.length) console.log(`FAIL  ${o.unit}: the register has no part of this unit`);
   for (const r of failed.slice(0, show)) console.log(`      ${r.id}: ${r.why.join("; ")}`);
   if (failed.length > show) console.log(`      and ${failed.length - show} more (--show N prints more; all are in the record)`);
-  console.log(`${strays.length ? "FAIL" : "PASS"}  flags in ${shown(srcDir)}: ${flags.length} stand-in calls${strays.length ? `, ${strays.length} with an id the register does not have: ${strays.slice(0, 5).map((f) => `${f.id} (${f.file}:${f.line})`).join(", ")}` : ", every id in the register"}`);
+  console.log(`${strays.length ? "FAIL" : "PASS"}  flags in ${shown(srcDir)}: ${flags.length} stand-in calls${strays.length ? `, ${strays.length} with an id the register does not have: ${strays.slice(0, 5).map((f) => `${f.id} (${f.file}:${f.line})`).join(", ")}` : `, every id in the register${flags.some((f) => f.id.includes("${")) ? ` (${flags.filter((f) => f.id.includes("${")).length} put together in the code, read as every part their fixed words fit)` : ""}`}`);
   let view = null;
   if (o.unit) {
     if (!o.standins) {
