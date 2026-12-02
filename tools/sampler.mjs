@@ -304,7 +304,7 @@ const run = async (argv) => {
     // Those to listen to first, across the groups, in the list's own order: where each is.
     const where = new Map();
     for (const m of made) for (const row of m.record.order) if (row.listenFirst) where.set(row.id, { video: m.record.name, n: row.n, startSeconds: row.startSeconds });
-    const index = (manifest.listenFirst ?? []).map((e, i) => ({ place: i + 1, row: e.row, order: e.order, pieces: (e.ids ?? [e.id]).map((id) => ({ id, ...(where.get(id) ?? { video: null }) })) }));
+    const index = (manifest.listenFirst ?? []).map((e, i) => ({ place: i + 1, row: e.row, order: e.order, pieces: (e.ids ?? [e.id]).map((id) => ({ id, ...(where.get(id) ?? { video: null, note: manifest.items?.[id]?.kind === "line" ? "a voice line: it is in the test talking, not in a sound sampler" : "not in a sampler" }) })) }));
     const file = join(dir, "listen-first.json");
     writeJson(file, await recordOf(import.meta.url, { what: "those to listen to first, in the order of the list of what ships, and where each is in the samplers", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, entries: index, heard: "UNKNOWN: nobody in the build can hear (mix.note)" }));
     console.log(`Those to listen to first: ${index.length} entries of the list, ${where.size} sounds; where each is: ${shown(file)}`);

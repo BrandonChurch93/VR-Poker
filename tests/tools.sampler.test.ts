@@ -122,8 +122,9 @@ describe("the samplers of the sounds that ship today", () => {
       expect(places).toEqual([...places].sort((a: number, b: number) => a - b));
       for (const i of firsts) expect(i.listenFirst.why.length).toBeGreaterThan(0);
     }
-    // Every sound the list names is on a card somewhere.
-    expect(plan.flatMap((g: any) => g.items).filter((i: any) => i.listenFirst).length).toBe(place.size);
+    // Every sound the list names is on a card somewhere (the list names voice lines too: they are not sounds of a group).
+    const lines = new Set(Object.entries(manifest.items).filter(([, it]: any) => it.kind === "line" || it.kind === "music").flatMap(([, it]: any) => it.pieces.map((p: any) => p.id)));
+    expect(plan.flatMap((g: any) => g.items).filter((i: any) => i.listenFirst).length).toBe([...place.keys()].filter((id) => !lines.has(id)).length);
   });
 });
 
