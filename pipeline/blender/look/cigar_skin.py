@@ -1,6 +1,6 @@
 # pipeline/blender/look/cigar_skin.py <head.glb> ... : the cigar against the skin, read from outside the ride (needs numpy and scipy; 5 s a file).
 # For each pose (clench at 1), every point of the cigar's own mesh, moved by the file's rideM, against the skin
-# (_PART 0) of the head: the nearest place on the skin's triangles, signed by that triangle's outward normal.
+# (_PART 0) of the head: the nearest place on the skin's triangles.
 # under the skin: decided by a ray to the front (odd count of skin crossings), not by the nearest triangle's normal.
 # least = the smallest distance of a cigar point that is outside the skin; through = how deep the deepest cigar point lies under the skin (negative).
 import json,struct,sys,numpy as np
