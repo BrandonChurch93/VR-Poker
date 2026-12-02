@@ -68,6 +68,9 @@ has a voice; a laughing face with no sound is not built. kit/14: the row "is re-
 A11.01, E2.05 and the 12 silent lines with a laugh lead (0.3) are not work owed: `npm run faces -- --all` laughs them
 when their voices exist.
 
+WHERE IT ENDS (the lead, 4:00 PM MT): sheet14 is with a fresh reviewer (r25). Nothing of the three blocks (before job 4,
+f33e8dd0, the trial e20e02dd) is joined before its answer. `agent/faces` stays out of the next join. The fourth owner ended here.
+
 THE EYES AT THE PULSES (the lead, 3:55 PM MT, on the fresh reviewer r24's answer on sheet12; written 3:58 PM MT).
 r24, STATED by the lead: most laugh to least in all 12 groups: before job 4, then the voice's jaw (f33e8dd0), then job 4
 as pushed. Against before job 4 the voice's jaw reads "LESS, by a smaller step, on the eyes only": openings equally tall,
@@ -96,6 +99,17 @@ f33e8dd0's mouth with the eyes at the pulses no more open than before job 4.
   before at every pulse); jaw as f33e8dd0. NOT put back: eyeWide and the brows at the first pulse (0.337 against 0.318).
   SHEET 14 (sent to the lead for a fresh reviewer): before job 4, f33e8dd0, e20e02dd. To drop it: `git revert e20e02dd`,
   `npm run faces -- --all`, commit the two row files.
+
+OPEN FOR THE FIFTH OWNER, NOT TRACED BY THIS ONE: `tests/faces.look.night.test.ts` at seed 1987 FAILS ON THE SCENE'S BRANCH
+(it passes on `agent/faces` 8f87be33 and on `agent/core` cc5d6ad8, MEASURED by the lead at 3:50 PM MT). STATED by the
+scene's fourth owner at 3:59 PM MT: the cause is its own `src/scenes/sal/built/seconds.json` (the body's rows have other
+lengths, so the night plays other starts); with `agent/core`'s copy of that one file the test passes. The tick: Sal, tick
+53292, the head: a look that began 20 ticks after the look before it (53272), at the start of "shuffle" variant 2 under
+line A2.03; the head's aim point moved 3.74459 mm in that tick, the test allows 3.73696 mm, over by 0.0076 mm (the
+test's line 121: 0.0000076 against 0.000001). UNKNOWN: whether `lookFromNow` lets the head step a little more than its
+own ease when a new look starts 20 ticks into the one before, or the test's allowance is too tight by its own rounding.
+First step: play that night with the scene's `seconds.json` and print the head's from-point, the ease and the chord
+at ticks 53272 to 53293. No test and no number was changed for it. The lead ruled it the scene's owner's to trace.
 
 A QUESTION FOR THE HEAD'S TENTH OWNER AND THE FIFTH FACES' OWNER (the lead, 3:41 PM MT): the laugh's sheet number
 `sal_cigarClench` 0.7 against clench 1 at the pulse (14 cigar points under the skin against 17, measures above). To be
