@@ -152,6 +152,15 @@ The curve is `guardOut` and `guardCurve` of `player.ts`. It reads samples brough
 "4x" makes the browser run the curve between samples too; its filters delay the whole mix by 173
 frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves it out, for measures.
 
+WHOSE LIMIT IS WHOSE (the manager's call M41, point 3). `mix.truePeakMaxDb` (-1.0 dB) is the rule
+for a take and for a finished video (the mixer's hold), and it is the level over which the guard
+starts to work. The page's own limit is the guard's: true peak at or under -0.1 dB (B74). So a true
+peak of -0.63 dB on the page with the guard on is no fault, and nothing is relaxed.
+
+THE MASTER'S NUMBER (M41, point 2): the master opens to `mix.pageMasterDb`, 0 dB today. It is the
+one number by which everything the page plays can be tried lower at Review stop 2. The guard's count
+reads after it.
+
 The guard counts its own work (M37): `player.stats()` gives `guardHolds`, `guardHeldSeconds`,
 `guardDeepestDb`, `guardUnseenSeconds` and `guardWatched`. The count is read off the graph before the
 guard, in every tick. A test holds it equal to a count made by hand on the samples.
@@ -180,7 +189,10 @@ MEASURED, 2 December 2026, the room on, the guard off:
   gain -1.5 dB) played alone at Vince's mouth, the room off: left +1.61 dB, right -2.88 dB.
   A5.16 alone at Donnie's mouth: right +1.48 dB.
 - WITH THE GUARD ON (`npm run sound:takepeak`, review.hand seed 27): true peak -0.63 dB. That is
-  over `mix.truePeakMaxDb` by 0.37 dB. No number was relaxed for it.
+  over `mix.truePeakMaxDb` by 0.37 dB and under the page's own limit of -0.1 dB (M41, above).
+- M41 (7:49 AM MT): zero is no longer expected in plain play. The count is kept as it is. No voice
+  is turned down for its place (B50 stands). A limiter goes in front of the curve; it is not built
+  yet. See HAND-OVER.md.
 - Lines not on the list are silent in these renders (148, 172 and 212 ids in the three nights).
 
 ## Under a voice (the manager's call M35)
@@ -289,7 +301,8 @@ A piece that plays through a band is levelled by its loudness after that band. T
   `bed.radio_static` play through `TUNING.radioBandHz` (300 to 3400 Hz). `tape.donnie` plays through
   `TUNING.tapeBandHz` (90 to 9000 Hz). The graph and the level read this one answer.
 - `gainDbOf(cls, piece, mix, through)` (`levels.ts`) reads `lufsAfterBand` when `through` names a band.
-  A piece with `lufs` and no `lufsAfterBand` is an error that names the row and the band. A piece with
+  A piece with `lufs` and no `lufsAfterBand` is an error that names the row and the band: a
+  `SoundListError` with `code: "no-lufs-after-band"`, `row` (the id) and `band` ([low, high] in Hz). A piece with
   no loudness at all is the row with no level, as before (M31).
 - The check at load: `checkBands(manifest, mix)` (`player.ts`) runs in `sound.prepare()` once the list
   is read. It throws that error before a night starts; `prepare()` rejects and the error goes to the

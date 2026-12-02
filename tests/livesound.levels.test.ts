@@ -11,7 +11,7 @@ import { FakeAudio } from "../src/sound/testing/fake-audio";
 import { madeUpSite } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 import { readManifest, type Manifest } from "../src/sound/manifest";
-import { bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
+import { SoundListError, bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
 
 const mix = config.mix;
 const rows = (soundsRaw as { sounds: { id: string; group: string; order: number; kind: string }[] }).sounds;
@@ -284,6 +284,15 @@ describe("levelled as heard: a piece that plays through a band (M39)", () => {
   it("stops with an error that names the row where a piece plays through a band and the list gives no lufsAfterBand", () => {
     expect(() => gainDbOf("radio", { lufs: -22, peakDb: -2 }, mix, { band: radio, id: "radio.made_up" })).toThrow(/radio\.made_up.*300 to 3400 Hz.*lufsAfterBand.*M39/s);
     expect(() => gainDbOf("bed", { lufs: -43.2 }, mix, { band: radio, id: "bed.radio_static" })).toThrow(/bed\.radio_static.*lufsAfterBand/s);
+    // The error carries a short code, the row and the band, beside its sentence.
+    let caught: unknown = null;
+    try {
+      liveLevelOf({ id: "tape.donnie", kind: "music", source: "thing:boombox" }, { lufs: -23.4 }, mix);
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(SoundListError);
+    expect(caught).toMatchObject({ code: "no-lufs-after-band", row: "tape.donnie", band: [90, 9000] });
     expect(() => liveLevelOf({ id: "radio.apero_hour", kind: "music", source: "radio" }, { lufs: -22, peakDb: -2 }, mix)).toThrow(/radio\.apero_hour.*lufsAfterBand/s);
     expect(() => liveLevelOf({ id: "tape.donnie", kind: "music", source: "thing:boombox" }, { lufs: -23.4 }, mix)).toThrow(/tape\.donnie.*90 to 9000 Hz.*lufsAfterBand/s);
     expect(() => liveLevelOf({ id: "bed.radio_static", kind: "sound", source: "radio" }, { lufs: -43.2 }, mix)).toThrow(/bed\.radio_static/);
@@ -325,6 +334,11 @@ describe("levelled as heard: a piece that plays through a band (M39)", () => {
     const stopped = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: bad.fetchBytes, log: (t) => said.push(t) }, { shipped: true });
     await expect(stopped.prepare()).rejects.toThrow(new RegExp(`${song.replace(".", "\\.")}.*300 to 3400 Hz.*lufsAfterBand`, "s"));
     expect(said.some((t) => t.includes(song) && t.includes("lufsAfterBand"))).toBe(true);
+    // The reason carries a short code and the row's name (the lead's word, 7:49 AM MT): what the page does with it is src/main.ts's.
+    const reason = await stopped.prepare().catch((e: unknown) => e);
+    expect(reason).toBeInstanceOf(SoundListError);
+    expect(reason).toMatchObject({ name: "SoundListError", code: "no-lufs-after-band", row: song, band: [300, 3400] });
+    expect((reason as Error).message).toContain(song);
     const good = madeUpSite({ listed: { [song]: [{ lufs: -22, lufsAfterBand: -27.59, peakDb: -2 }] } });
     const ready = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: good.fetchBytes, log: () => {} }, { shipped: true });
     expect((await ready.prepare()).state).toBe("ready");

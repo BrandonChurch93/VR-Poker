@@ -29,6 +29,26 @@ export interface Through {
   id: string;
 }
 
+/**
+ * THE LIST CANNOT BE PLAYED AS IT IS. The reason carries a short code and the row's name, for
+ * whoever catches it (the page's start is src/main.ts's; the lead's word, 2 December 2026).
+ *   code "no-lufs-after-band": the row plays through `band` (Hz), has a loudness, and the list
+ *   gives it no lufsAfterBand (M39).
+ * `message` is the same plain sentence as before; it is for the log, not for the page.
+ */
+export class SoundListError extends Error {
+  readonly code: "no-lufs-after-band";
+  readonly row: string;
+  readonly band: readonly [number, number];
+  constructor(code: "no-lufs-after-band", row: string, band: readonly [number, number], message: string) {
+    super(message);
+    this.name = "SoundListError";
+    this.code = code;
+    this.row = row;
+    this.band = [band[0], band[1]];
+  }
+}
+
 /** The four numbers of config `mix` that set a level. The config's `mix` fits as it is. */
 export interface MixLevels {
   voiceLufs: number;
@@ -84,7 +104,10 @@ export const gainDbOf = (cls: LevelClass, piece: LevelPiece | null | undefined, 
   if (targetLufs === null) return { class: cls, gainDb: 0, targetLufs, heldByPeakDb: 0, missing: null };
   const band = through?.band ?? null;
   if (band && has(piece?.lufs) && !has(piece?.lufsAfterBand))
-    throw new Error(
+    throw new SoundListError(
+      "no-lufs-after-band",
+      through?.id ?? "(no id)",
+      band,
       `The row ${through?.id ?? "(no id)"} plays through a band (${band[0]} to ${band[1]} Hz) and the list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after that band (the manager's call M39, kit/addenda/011). The number is written when the files ship; it is never guessed.`,
     );
   const lufs = band ? piece?.lufsAfterBand : piece?.lufs;
