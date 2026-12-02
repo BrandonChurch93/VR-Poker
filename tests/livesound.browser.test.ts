@@ -15,14 +15,17 @@ import { serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error a plain .mjs tool, no types
 import { truePeakDb } from "../tools/lib/mixer.mjs";
 import { config } from "../src/core/config";
-import type { MadeUpTake, RowAnswer, RowJob, TakeAnswer } from "../src/sound/testing/offline";
+import type { MadeUpTake, RoomOfRow, RowAnswer, RowJob, TakeAnswer } from "../src/sound/testing/offline";
+import { guardCounter, type GuardCounts } from "../src/sound/player";
+import { ROOM_CLICK } from "../src/sound/room";
 import { TUNING } from "../src/sound/tuning";
 
 interface Offline {
   renderRow(job: RowJob, keep?: boolean): Promise<RowAnswer>;
   renderTake(take: string | MadeUpTake, manifestUrl: string, options?: { room?: boolean; guard?: boolean; tailSeconds?: number }): Promise<TakeAnswer>;
   chunk(channel: number, from: number, count: number): string;
-  roomOfRow(job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number }>;
+  roomOfRow(job: RowJob): Promise<RoomOfRow>;
+  loadPlaces(waitMs: number): Promise<number>;
 }
 declare const soundOffline: Offline;
 interface Page {
@@ -33,6 +36,9 @@ interface Page {
 let dir = "";
 let page: Page;
 let close = async () => {};
+/** How long the table of head shapes is given to load before the first render, and how long the proof render may take. */
+const PLACES_WAIT_MS = 4_000;
+const PLACES_PROOF_MS = 20_000;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "livesound-browser-"));
@@ -40,14 +46,25 @@ beforeAll(async () => {
   await build({ configFile: false, logLevel: "silent", publicDir: false, build: { outDir: dir, emptyOutDir: false, minify: false, lib: { entry: resolve("src/sound/testing/offline.ts"), formats: ["iife"], name: "soundOfflinePage", fileName: () => "offline.js" } } });
   writeFileSync(join(dir, "index.html"), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script src="offline.js"></script>');
   const served = await serveDirs([dir, resolve("public")]);
-  const opened = await launch({ width: 320, height: 200 });
-  page = opened.page as Page;
-  await page.goto(served.address, { waitUntil: "load" });
-  close = async () => {
-    await opened.browser.close();
-    await served.close();
-  };
-}, 60_000);
+  // The browser's table of head shapes is loaded before any placed render, or a render can hang for good
+  // (the finding written in src/sound/testing/offline.ts). A browser in which the proof does not end is shut and a fresh one started.
+  for (let launches = 1; ; launches++) {
+    const opened = await launch({ width: 320, height: 200 });
+    page = opened.page as Page;
+    await page.goto(served.address, { waitUntil: "load" });
+    close = async () => {
+      await Promise.race([opened.browser.close(), new Promise((done) => setTimeout(done, 5_000))]);
+      await served.close();
+    };
+    const ms = await Promise.race([page.evaluate((wait) => soundOffline.loadPlaces(wait), PLACES_WAIT_MS), new Promise<null>((done) => setTimeout(() => done(null), PLACES_WAIT_MS + PLACES_PROOF_MS))]);
+    if (ms !== null) {
+      console.log(`The browser's table of head shapes, MEASURED: loaded and one placed render proved in ${Math.round(ms)} ms after a wait of ${PLACES_WAIT_MS} ms; browsers started: ${launches}.`);
+      break;
+    }
+    await Promise.race([opened.browser.close(), new Promise((done) => setTimeout(done, 5_000))]);
+    if (launches === 3) throw new Error(`Three browsers in a row did not end one placed render in ${PLACES_PROOF_MS} ms each.`);
+  }
+}, 150_000);
 afterAll(async () => {
   await close();
   if (dir) rmSync(dir, { recursive: true, force: true });
@@ -84,17 +101,98 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     console.log(`The radio's band at 1000 Hz, MEASURED: ${(one.rmsDb[0] - dry).toFixed(2)} dB over the row's own gain.`);
   }, 60_000);
 
-  it("gives the room's tail against the dry sound for one test click, the same for a plain sound and for a voice", async () => {
-    const plain = await page.evaluate((j) => soundOffline.roomOfRow(j), click({ id: "test.click", kind: "sound" }, {}));
-    const voice = await page.evaluate((j) => soundOffline.roomOfRow(j), click({ id: "A1.01", kind: "line", key: "line:test" }, { lufs: -19, peakDb: -6 }));
-    expect(Number.isFinite(plain.tailOverDryDb)).toBe(true);
+  // ---- the room and its feed (the manager's call M36, points 3e and 4; kit/addenda/010) ----
+  // THE TAIL IS MEASURED AGAINST THE CLICK'S OWN SAMPLES BEFORE IT IS PLACED: the click measure of
+  // point e (`tailOverClickDb` of src/sound/testing/offline.ts). `tailOverDryDb` is against the dry
+  // sound as it leaves the player, after the place and the fall with distance.
+  const below = config.mix.roomTailBelowDryDb;
+  const tolerance = config.mix.roomTailToleranceDb;
+  /** A place given from the head of the offline page: x to the right, z in front (negative is ahead). */
+  const from = (dx: number, dz: number): [number, number, number] => [dx, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3 + dz];
+  /** One room render. It never waits long: the table of head shapes was loaded before the first test (see `beforeAll`). */
+  const roomOf = async (job: RowJob): Promise<RoomOfRow> => {
+    const answer = await Promise.race([page.evaluate((j) => soundOffline.roomOfRow(j), job), new Promise<null>((done) => setTimeout(() => done(null), 30_000))]);
+    if (!answer) throw new Error("The browser gave no answer to a room render in 30 s.");
+    return answer;
+  };
+
+  it("M36 e: the tail of one test click stands mix.roomTailBelowDryDb under the click's own samples, the same for a plain sound and for a voice", async () => {
+    expect([ROOM_CLICK.hz, ROOM_CLICK.seconds, ROOM_CLICK.db]).toEqual([1000, 0.005, -6]);
+    const plain = await roomOf(click({ id: "test.click", kind: "sound" }, {}));
+    const voice = await roomOf(click({ id: "A1.01", kind: "line", key: "line:test" }, { lufs: -19, peakDb: -6 }));
     // The click has no listed loudness: it plays at its file's own level.
     expect(plain.dryPeakDb).toBeCloseTo(-6, 1);
-    // One send for the voices and for the table's sounds (TUNING.roomSendDb): one number for both.
+    console.log(`The room in the browser, MEASURED: one test click (1000 Hz, 5 ms, -6 dB) with no place: the tail over the click's own samples ${plain.tailOverClickDb.toFixed(3)} dB (asked: -${below.toFixed(1)}, ${tolerance} either way); over the dry click as it leaves the player ${plain.tailOverDryDb.toFixed(3)} dB (a sound with no place leaves at 1 on each side); as a voice ${voice.tailOverDryDb.toFixed(3)} dB; the tail's left over right ${plain.leftOverRightDb.toFixed(3)} dB; its fall of 60 dB, all bands together, ${plain.fallSeconds.toFixed(3)} s.`);
+    expect(Math.abs(plain.tailOverClickDb + below)).toBeLessThanOrEqual(tolerance);
+    // One feed at 1 for the voices and for the table's sounds: the same tail against the same dry sound.
     expect(voice.tailOverDryDb).toBeCloseTo(plain.tailOverDryDb, 2);
-    // The tail is under the dry sound by more than the send alone.
-    expect(plain.tailOverDryDb).toBeLessThan(TUNING.roomSendDb);
-    console.log(`The room in the browser, MEASURED: one test click (1000 Hz, 5 ms, -6 dB) at a send of ${TUNING.roomSendDb} dB: the tail's energy over the dry click's ${plain.tailOverDryDb.toFixed(2)} dB (as a voice ${voice.tailOverDryDb.toFixed(2)} dB).`);
+    // The answer falls as the room's seconds say, within the spread of the bands (0.65 to 1.4 of it by point d).
+    expect(plain.fallSeconds / config.mix.roomReverbSeconds).toBeGreaterThan(0.65);
+    expect(plain.fallSeconds / config.mix.roomReverbSeconds).toBeLessThan(1.4);
+  }, 60_000);
+
+  it("M36 4: the feed is taken before the place: the tail of a click at the right is the tail of a click ahead, side for side", async () => {
+    const ahead = await roomOf(click({ id: "test.click", kind: "sound", at: from(0, -1) }, {}));
+    const right = await roomOf(click({ id: "test.click", kind: "sound", at: from(1, -1) }, {}));
+    console.log(`The tail has no place, MEASURED in the browser: a click ahead at [0, 0, -1] from the head: dry left over right ${ahead.dryLeftOverRightDb.toFixed(3)} dB, tail left over right ${ahead.leftOverRightDb.toFixed(3)} dB, tail over the click's own samples ${ahead.tailOverClickDb.toFixed(3)} dB. A click at [1, 0, -1]: dry left over right ${right.dryLeftOverRightDb.toFixed(3)} dB, tail left over right ${right.leftOverRightDb.toFixed(3)} dB, tail over the click's own samples ${right.tailOverClickDb.toFixed(3)} dB.`);
+    // The dry click does have a place: at the right, the right side is the louder one.
+    expect(right.dryLeftOverRightDb).toBeLessThan(-1.5);
+    // Its tail does not: left over right is the same as for the click ahead, within the tolerance.
+    expect(Math.abs(right.leftOverRightDb - ahead.leftOverRightDb)).toBeLessThanOrEqual(tolerance);
+    // And the two ears carry the same energy (point c).
+    expect(Math.abs(right.leftOverRightDb)).toBeLessThanOrEqual(tolerance);
+    expect(Math.abs(ahead.leftOverRightDb)).toBeLessThanOrEqual(tolerance);
+    // Point e holds for a placed click too: the measure is against the click before it is placed.
+    for (const one of [ahead, right]) expect(Math.abs(one.tailOverClickDb + below)).toBeLessThanOrEqual(tolerance);
+  }, 60_000);
+
+  it("M36 4: the feed is taken before the fall with distance: a far click has the tail of a near one, and is the roomier", async () => {
+    const near = await roomOf(click({ id: "test.click", kind: "sound", at: from(0, -1) }, {}));
+    const far = await roomOf(click({ id: "test.click", kind: "sound", at: from(0, -4) }, {}));
+    console.log(`Near and far, MEASURED in the browser: a click 1 m ahead: tail over the dry click as it leaves the player ${near.tailOverDryDb.toFixed(3)} dB (dry peak ${near.dryPeakDb.toFixed(2)} dB). The same click 4 m ahead: ${far.tailOverDryDb.toFixed(3)} dB (dry peak ${far.dryPeakDb.toFixed(2)} dB). The far click is the roomier by ${(far.tailOverDryDb - near.tailOverDryDb).toFixed(3)} dB. The two tails' energies are ${(10 * Math.log10(far.tailEnergy / near.tailEnergy)).toFixed(4)} dB apart.`);
+    // The dry click falls with its distance: 4 times as far is 12 dB lower by the panner's own rule.
+    expect(near.dryPeakDb - far.dryPeakDb).toBeGreaterThan(10);
+    // The tail does not fall with it.
+    expect(Math.abs(10 * Math.log10(far.tailEnergy / near.tailEnergy))).toBeLessThanOrEqual(0.01);
+    // So the far click is the roomier, by what the dry click lost.
+    expect(far.tailOverDryDb - near.tailOverDryDb).toBeGreaterThan(10);
+  }, 60_000);
+
+  // ---- B90: what a sound with no place, and a voice at Sal's mouth, read at the two ears ----
+  it("B90: a tone with no place leaves at its own level on each side; a voice and a plain sound at Sal's mouth are measured beside it", async () => {
+    // The tools' owner measured the mixer the same way (6:53 AM MT, 2 December 2026): a 1000 Hz tone of 1 s, the room off,
+    // the level at each ear against the tone's own, with the row's gain at 0 dB. Sal's mouth as the take places a line:
+    // [0, 0.926, -0.9], heard from [0, 1.2, 0.9] (the head of this page), 1.821 m, straight ahead.
+    const mouth: [number, number, number] = [0, 0.926, -0.9];
+    expect(config.seat.eyeHeightM).toBe(1.2);
+    expect(config.seat.tableDiameterM / 2 + 0.3).toBeCloseTo(0.9, 9);
+    const job = (row: RowJob["row"], listed: RowJob["listed"]): RowJob => ({ row, listed, shape: { what: "tone", hz: 1000, db: -20, seconds: 1, channels: [1] }, seconds: 1, room: false, window: [0.25, 0.75] });
+    // A line whose listed loudness is mix.voiceLufs gets a gain of 0 dB; a plain sound plays as its file.
+    const voice = { lufs: config.mix.voiceLufs, peakDb: -20 };
+    const cases: [string, RowJob][] = [
+      ["a plain sound with no place", job({ id: "test.tone", kind: "sound" }, {})],
+      ["a voice with no place", job({ id: "A1.01", kind: "line", key: "line:test" }, voice)],
+      ["a voice at Sal's mouth", job({ id: "A1.01", kind: "line", key: "line:test", at: mouth }, voice)],
+      ["a plain sound at Sal's mouth", job({ id: "test.tone", kind: "sound", at: mouth }, {})],
+    ];
+    // The tone's own level: a sine at -20 dB of full scale stands 3.01 dB under that as a mean.
+    const own = -20 + 20 * Math.log10(Math.SQRT1_2);
+    const read: Record<string, { left: number; right: number; together: number }> = {};
+    for (const [name, j] of cases) {
+      const a = await page.evaluate((x) => soundOffline.renderRow(x), j);
+      expect(a.started, name).toBe(1);
+      const [left, right] = [a.rmsDb[0] - own, a.rmsDb[1] - own];
+      read[name] = { left, right, together: 10 * Math.log10(Math.pow(10, left / 10) + Math.pow(10, right / 10)) };
+    }
+    console.log(`B90, MEASURED in the browser, the level at each ear against the tone's own (left, right, both together), the room off: ${Object.entries(read).map(([name, r]) => `${name} ${r.left.toFixed(2)}, ${r.right.toFixed(2)}, ${r.together.toFixed(2)} dB`).join("; ")}. No place less placed, a voice, both ears together: ${(read["a voice with no place"].together - read["a voice at Sal's mouth"].together).toFixed(2)} dB.`);
+    // What the page plays today, held until the lead rules on B90: a sound with no place is the browser's own
+    // up-mix of one channel, the same samples on each side.
+    for (const name of ["a plain sound with no place", "a voice with no place"]) {
+      expect(read[name].left, name).toBeCloseTo(0, 2);
+      expect(read[name].right, name).toBeCloseTo(0, 2);
+    }
+    // A voice does not fall with its distance; a plain sound does, by the panner's own rule (1 / distance from 1 m).
+    expect(read["a voice at Sal's mouth"].together - read["a plain sound at Sal's mouth"].together).toBeCloseTo(20 * Math.log10(1.821), 1);
   }, 60_000);
 
   // ---- the guard at the master (decision B74) ----
@@ -167,13 +265,30 @@ describe("the live player on the browser's own graph, rendered offline", () => {
         ],
       } as MadeUpTake;
       const peaks: number[] = [];
+      let byHand: GuardCounts | null = null;
+      let kept: TakeAnswer["stats"] | null = null;
       for (const guard of [false, true]) {
         const a = await page.evaluate(([t, g]) => soundOffline.renderTake(t, "audio/manifest.json", { guard: g }), [take, guard] as [MadeUpTake, boolean]);
         expect(a.stats.unknown).toBe(0);
         expect(a.stats.notLoaded).toBe(0);
         expect(a.stats.started).toBe(take.rows.length);
-        peaks.push(truePeakDb(await pull(a)));
+        const samples = (await pull(a)) as Float32Array[];
+        peaks.push(truePeakDb(samples));
+        if (!guard) {
+          // The count in plain numbers, on the samples as they stand before the guard (this render has none).
+          const exact = guardCounter(Math.pow(10, config.mix.truePeakMaxDb / 20), Math.pow(10, TUNING.guardCeilingDb / 20), 48000, TUNING.guardHoldJoinSeconds);
+          exact.take(samples, 0);
+          byHand = exact.counts();
+          expect(a.stats.guardWatched).toBe(false);
+        } else kept = a.stats;
       }
+      // M37: the player's own count, read off its graph at every tick, is the count made by hand.
+      console.log(`The guard's count, MEASURED on the same case (M37): the player's stats say it held ${kept?.guardHolds} times, ${((kept?.guardHeldSeconds ?? 0) * 1000).toFixed(2)} ms in all, deepest ${kept?.guardDeepestDb.toFixed(3)} dB, ${kept?.guardUnseenSeconds.toFixed(3)} s not seen; counted by hand on the samples before the guard: ${byHand?.holds} times, ${((byHand?.heldSeconds ?? 0) * 1000).toFixed(2)} ms, deepest ${byHand?.deepestDb.toFixed(3)} dB.`);
+      expect(kept?.guardWatched).toBe(true);
+      expect(kept?.guardUnseenSeconds).toBe(0);
+      expect(kept?.guardHolds).toBe(byHand?.holds);
+      expect(kept?.guardHeldSeconds).toBeCloseTo(byHand?.heldSeconds ?? -1, 9);
+      expect(kept?.guardDeepestDb).toBeCloseTo(byHand?.deepestDb ?? -1, 4);
       console.log(`The guard's worst case, MEASURED: ${loud.map((s) => `${s.id} piece ${s.n} (${s.peakDb} dB)`).join(", ")} started in tick ${at} over ${line.id}, ${beds.length} beds and ${music}: true peak without the guard ${peaks[0].toFixed(3)} dB, with it ${peaks[1].toFixed(3)} dB.`);
       expect(peaks[1]).toBeLessThanOrEqual(-0.1);
       // Where the sum stays under mix.truePeakMaxDb the guard leaves its peak alone.

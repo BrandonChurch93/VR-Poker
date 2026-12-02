@@ -101,7 +101,7 @@ describe("the radio in the live player", () => {
     await loader?.idle();
     sound.sitDown();
     await settle();
-    const seen: { id: string; gain: number; lufs: number; nodes: FakeNode[]; at: readonly number[] | undefined; rolloff: number | undefined }[] = [];
+    const seen: { id: string; gain: number; lufs: number; nodes: FakeNode[]; at: readonly number[] | undefined; rolloff: number | undefined; fed: (FakeNode | undefined)[] }[] = [];
     const quiet: { tick: number; music: number; hiss: number }[] = [];
     const playing = (seconds: number) => audio.starts.filter((s) => Math.abs((s.buffer as FakeBuffer).duration - seconds) < 1e-6 && s.outputs.length > 0);
     let last: SoundEvent | null = null;
@@ -120,7 +120,7 @@ describe("the radio in the live player", () => {
           const source = playing(seconds)[0];
           const nodes = source ? chain(source) : [];
           const panner = nodes.find((n): n is FakePanner => n instanceof FakePanner);
-          seen.push({ id: row.id, gain: (nodes[0] as FakeGain | undefined)?.gain.value ?? Number.NaN, lufs: LISTED[row.id][0].lufs, nodes, at: panner?.at, rolloff: panner?.rolloffFactor });
+          seen.push({ id: row.id, gain: (nodes[0] as FakeGain | undefined)?.gain.value ?? Number.NaN, lufs: LISTED[row.id][0].lufs, nodes, at: panner?.at, rolloff: panner?.rolloffFactor, fed: [...((nodes[2] as FakeNode | undefined)?.outputs ?? [])] as FakeNode[] });
         }
         // In the middle of a gap: no music sounds, and the static does.
         if (row.action === "stop" && tick === row.tick + Math.round(GAP / 2)) quiet.push({ tick, music: FOUR.reduce((n, id) => n + playing(config.music.radio.find((p) => p.id === id)?.seconds ?? 0).length, 0), hiss: playing(8).filter((s) => chain(s).includes(player?.buses.radio as unknown as FakeNode)).length });
@@ -145,9 +145,13 @@ describe("the radio in the live player", () => {
       expect(s.at).toEqual([...radioPlace]);
       expect(s.rolloff).toBe(0);
       expect(bus).toBe(player?.buses.radio);
-      // The send to the room: the radio's bus runs into the one room at TUNING.roomSendDb.
-      const send = (bus as FakeNode).outputs.find((o): o is FakeGain => o instanceof FakeGain && o.outputs.some((x) => x instanceof FakeConvolver));
-      expect(send?.gain.value, "the radio's send to the room").toBeCloseTo(db(TUNING.roomSendDb), 12);
+      // The feed to the room (M36): taken off the speaker's band, before the place, at 1 (read while the piece played).
+      const feeds = (player?.room as unknown as { feeds: Record<string, FakeGain> }).feeds;
+      expect(s.fed, "what the speaker's band runs into").toEqual([panner, feeds.radio]);
+      expect(feeds.radio.gain.value, "the radio's feed to the room").toBe(1);
+      expect(feeds.radio.outputs.every((x) => x instanceof FakeConvolver)).toBe(true);
+      // The bus itself carries placed sound and does not run into the room.
+      expect((bus as FakeNode).outputs.some((o) => o instanceof FakeGain && o.outputs.some((x) => x instanceof FakeConvolver))).toBe(false);
     }
     expect(seen.length).toBe(4);
     // Four gaps in a round, each with the static alone.
