@@ -788,6 +788,35 @@ def build_calendar():
 for step in (build_walls, build_floor, build_door, build_kegs, build_crates, build_shelf, build_lamp, build_fan, build_beads, build_neon, build_dartboard, build_radio, build_phone, build_calendar):
     step()
 
+def in_one_order(bm):
+    """The same piece with its points and faces in one fixed order. Blender's bevel leaves its faces in an order that
+    differs from run to run (MEASURED: two builds of the film set had the same points and other triangle orders), and
+    the split of a flat four-sided face follows the corner the face begins at; so every face is begun at its least
+    corner and the faces are laid down sorted by where they are. The same layout then writes the same file."""
+    key = {v: (round(v.co.x, 6), round(v.co.y, 6), round(v.co.z, 6)) for v in bm.verts}
+    faces = []
+    for f in bm.faces:
+        vs = list(f.verts)
+        n = len(vs)
+        i = min(range(n), key=lambda k: (key[vs[k]], key[vs[(k + 1) % n]]))
+        vs = vs[i:] + vs[:i]
+        faces.append((tuple(key[v] for v in vs), vs))
+    faces.sort(key=lambda f: f[0])
+    out = bmesh.new()
+    new = {}
+    for _, vs in faces:
+        for v in vs:
+            if v not in new:
+                new[v] = out.verts.new(v.co)
+        try:
+            out.faces.new([new[v] for v in vs])
+        except ValueError:
+            pass  # the same face twice: one is enough
+    out.normal_update()
+    bm.free()
+    return out
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 # Room space (x, y up, z) into Blender's (x, -z, z up): a turn, so nothing is mirrored.
 TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
@@ -796,6 +825,7 @@ for name in sorted(OBJECTS):
     bm = OBJECTS[name]
     origin = ORIGINS[name]
     bmesh.ops.transform(bm, matrix=TO_BLENDER, verts=bm.verts)
+    bm = in_one_order(bm)
     bmesh.ops.triangulate(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
