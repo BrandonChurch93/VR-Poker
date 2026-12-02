@@ -16,6 +16,10 @@
   "file": "out/work/look/ict_facekit/sal-head.film.glb",
   "sha": "95e3b668f3d1fcb6",
   "openGapMm": 30.757,
+  "lipToTeethPointToPointMm": {
+   "rest": 2.81,
+   "visemeFF": 1.06
+  },
   "found": {
    "parts": 9,
    "skin": 13747,
@@ -33,7 +37,7 @@
  },
  "howRead": {
   "closure": "reached when the smallest gap between the lips at the middle of the mouth, inside the sound's own span widened by one step each side, is at or under closedGapShareOfOpen of the open gap (the gap with viseme_aa at 1)",
-  "lipToTeeth": "reached when, in the same kind of span, the top of the lower lip stands at or over the edge of the upper teeth by the same tolerance. The owner's own reading: the kit gives no measure for it. On this head the lower lip is at the teeth's edge at rest too, so this measure mostly proves the jaw and lip were not dropped away on an F or a V",
+  "lipToTeeth": "read on the mesh by HEIGHT ONLY: reached when, in the same kind of span, the top of the lower lip stands at or over the edge of the upper teeth by the same tolerance. It does not prove the lip touches the teeth; the point-to-point distance at each sound is in detail (pointDistanceMm) and the head's own numbers at rest and on viseme_FF are in head.lipToTeethPointToPointMm. Whether the head's F shape touches the teeth is the head's check. The owner's own reading: the kit gives no measure for it. On this head the lower lip is at the teeth's edge at rest too, so this measure mostly proves the jaw and lip were not dropped away on an F or a V",
   "jaw": "the correlation, frame by frame over the whole line, of how far the chin point drops on the mesh with the loudness of the sound (40 ms windows); also the best one within a step either way",
   "range": "the largest value of any curve in the file against maxShapeValue",
   "sounds": "which sounds a line has and when: the pinned dictionary and the row's word timing, the same for all three candidates. The first sound of a word after a quiet starts mouthLead.seconds before the tool's time. For knowing only, each closure is also looked for in a span that starts mouthLead.seconds earlier (closuresIfLookedEarlier): a mouth made from the sound alone may shut the lips before the dictionary's time. That count is not the check",
@@ -169,6 +173,7 @@
      "frame": 150,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 1.42,
      "lipsAlsoShut": false
     },
     {
@@ -177,6 +182,7 @@
      "frame": 158,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 2.95,
      "lipsAlsoShut": false
     }
    ],
@@ -218,6 +224,7 @@
      "frame": 146,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 3.42,
      "lipsAlsoShut": false
     },
     {
@@ -226,6 +233,7 @@
      "frame": 158,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 3.99,
      "lipsAlsoShut": false
     }
    ],
@@ -267,6 +275,7 @@
      "frame": 146,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 3.42,
      "lipsAlsoShut": false
     },
     {
@@ -275,6 +284,7 @@
      "frame": 158,
      "mm": 0,
      "reached": true,
+     "pointDistanceMm": 3.99,
      "lipsAlsoShut": false
     }
    ],
@@ -284,7 +294,7 @@
   }
  },
  "tableAsText": [
-  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.54) | closures if looked for 0.062 s earlier too (for knowing) | lip-to-teeth reached (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
+  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.54) | closures if looked for 0.062 s earlier too (for knowing) | lip-to-teeth reached, by height on the mesh (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   "| letters | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.68 pass | 0.696 (-1) | 0.696 (-1) | 32.71 | 29.99 | 1 pass | pass |",
   "| model | 1 of 3 = 0.333 FAIL | 5.67 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.221 FAIL | 0.297 (-4) | 0.364 (11) | 6.82 | 10.46 | 1 pass | FAIL |",

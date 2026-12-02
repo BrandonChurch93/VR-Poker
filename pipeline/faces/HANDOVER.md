@@ -51,21 +51,87 @@ A voiced file says where its word times came from: `timing.from` is `checked` on
 `public/audio/manifest.json` says `items.<row>.timing.passed` is true. Otherwise it is `service` and
 every score on it is marked not final and left out of the shares (kit/addenda/009, M27).
 
-## The mouth's lead (one named number)
+## The mouth's lead (one named number; the lead's decision B63)
 
-`style.json`, `mouthLead.seconds` = 0.062. The reason and the two ways that were measured and not kept
-are in the note beside it. Nobody has heard it; kit/14, section 7 has it judged by reviewers with sound.
+`style.json`, `mouthLead.seconds` = 0.062. It is this folder's number, not a kit number: change it by
+measuring. The first sound of a line, and of every word after a quiet of 0.15 s or more, starts that
+much before the time the tool gives the word.
+
+What it was measured from (MEASURED Dec 2, 2026, 5:04 AM MT): the lossless cuts
+(`audio/voice/cuts/<row>.wav`) of the 69 voiced lines whose timing passed the check, read in slices of
+0.01 s, a slice counted as sounding when within 40 dB of the file's loudest slice. On 29 words that
+follow a quiet of 0.15 s or more, the tool's start of the word sits a median 0.062 s after the sound
+returns (lowest -0.004 s, highest 0.231 s, 6 over 0.1 s). The word before such a quiet ends a median
+0.151 s before the sound stops (lowest 0.033 s, highest 0.369 s). The manager's own measure on 59
+lines gave 0.065 s and 0.148 s (STATED by the lead).
+
+Two other ways were measured on Sal's 30 voiced lines and not kept: every sound 0.062 s early (29 of
+30 lines at or over the jaw's 0.5, lowest 0.433) and holding a word's last sound to where the sound
+stops (29 of 30, lowest 0.489; the switch `mouthLead.holdToTheSound` is left in, off). As kept: 30 of
+30, lowest 0.544, median 0.763. With no lead at all: 30 of 30, lowest 0.554, median 0.753. So the jaw
+check cannot tell the kept lead from none; its reason is the sound measure alone. Nobody has heard
+it; kit/14, section 7 has it judged on Sal by reviewers who can watch with sound.
+
+## Which mouth (the lead's decision B62)
+
+The letters route makes every line. `npm run faces -- choice` on D1.79, main's checked timing, Sal's
+head sha 95e3b668f3d1fcb6 (MEASURED Dec 2, 2026, 5:17 AM MT): letters closures 3 of 3, lip-to-teeth
+2 of 2, jaw 0.68, passes every check; model 1 of 3, 2 of 2, 0.221, fails; hybrid 3 of 3, 2 of 2,
+0.289, fails. The model and the hybrid route stay runnable by the same command (`--route`, `choice`,
+`sheet`): run the choice again on the finished head. The sheets of stills went to the lead for fresh
+reviewers; the motion itself was not watched.
 
 ## My own readings, where the kit gives no measure
 
 - A closure is reached when the smallest gap between the lips at the middle of the mouth, inside the
   sound's span widened by one step each side, is at or under `closedGapShareOfOpen` of the gap with
   `viseme_aa` at 1.
-- A lip-to-teeth sound is reached when the top of the lower lip stands at or over the edge of the
-  upper teeth. On Sal's head `viseme_FF` at 1 leaves 0.65 mm between the lips, so by this measure an F
-  cannot be told from a closure (sent to the lead for the head's builder).
+- A lip-to-teeth sound is reached when the top of the lower lip stands at or above the edge of the
+  upper teeth. This is read on the mesh, by HEIGHT ONLY, at the middle of the mouth. It does not prove
+  the lip touches the teeth, and the check's printed line says so. For knowing, the check also prints
+  the point-to-point distance from the lower lip to the upper teeth at those sounds (0.77 to 4.59 mm,
+  median 2.01, on Sal's head sha 95e3b668f3d1fcb6; 2.81 mm at rest, 1.06 mm with `viseme_FF` alone).
+  On that head `viseme_FF` at 1 leaves 0.65 mm between the lips, so by height an F cannot be told
+  from a closure. Whether the F shape touches the teeth is the head's own check (the head's builder
+  has the numbers).
 - The jaw number is the correlation, frame by frame, of how far the chin point drops on the mesh with
   the loudness of the sound in 40 ms windows, at lag 0.
 - Pitch is not used for the accents. The words a man leans on are chosen by the loudest moment of each
   word (a small word counts less, a word in capitals more); a silent row uses the word's length.
 - Vince and Donnie have stand-in rest faces in `moods.json`; nobody made theirs yet.
+
+## State at the hand-over (Dec 2, 2026, 5:25 AM MT)
+
+Pushed on `agent/pipeline-faces` (origin/main 1a000cd merged in):
+- FORMAT.md (format 1), the bake, the three routes, the checks, the choice, the sheets' command.
+- `public/faces`: 657 files and `index.json`, 2,772,287 bytes, the largest E2.04 at 19,599 bytes
+  (MEASURED). 69 voiced lines on checked timing; 3 on the service's timing, not final, left out of
+  every score: A5.07, C6.21, D1.13; 4 wordless sounds; 581 silent rows.
+- `npm run faces -- check` (MEASURED): no FAIL. 657 of 657 rows have a file with shapes of their man;
+  68 shapes of Sal's files are on Sal's head; closures 31 of 31 (min 0.98); lip-to-teeth by height 25
+  of 25 (min 0.95); jaw 30 of 30 lines at or over 0.5, lowest 0.544 (D2.84), median 0.763; top value 1
+  (max 1); 654 closures keep a step of their own for all 4 starts on the step grid; 657 rows made
+  again give the same bytes. The worst twenty lines are printed by the command and kept in
+  `records/score.json`.
+- Tests (MEASURED): `npx tsc --noEmit` clean; `tests/pipeline-faces.test.ts` 13 of 13. The whole
+  `npx vitest run`, alone on the machine, at c3c6e66: 1,040 passed, 1 failed, 81 files, 4 min 18 s.
+  The one failure is not this folder's: `tests/faces.head.test.ts`, "lids close fully in a blink", on
+  Sal's rough head as built here from main's scripts (it runs only where the head is built). The run
+  before join 21 (c8c0137): 973 passed in 75 files, 4 min 35 s.
+
+Not done, and NOT RUN:
+- Vince and Donnie have no head: their 42 voiced lines are baked but not scored on a mesh, and their
+  rest faces in `moods.json` are stand-ins. When a head exists: add it to `HEADS` in `faces.mjs`, put
+  the man's true rest face in `moods.json`, run `npm run faces -- --all` and `-- check`.
+- The three lines whose timing did not pass are baked from the service's letters. When the sound's
+  owner passes them, `npm run faces -- --all` picks the checked timing up by itself.
+- Nobody watched the motion or heard a line. The lead of the mouth, each man's size in `style.json`
+  and the moods are starting numbers for reviewers who can.
+
+Next steps for a fresh owner, in order:
+1. `git fetch origin && git merge origin/main`, `npm ci` if needed, `npm run faces -- fetch`.
+2. Build Sal's head: `pipeline/blender/look/rebuild_all.sh --only=ict_facekit`.
+3. `npm run faces -- --all && npm run faces -- check && npm run faces -- choice`; read the lines.
+4. If the head's sha changed, also `npm run faces -- sheet --row D1.79` and send the sheets to the lead.
+5. Before a push: `npx tsc --noEmit`, `npx vitest run tests/pipeline-faces.test.ts tests/faces.test.ts`,
+   and `git status --short references/approved` must print nothing.
