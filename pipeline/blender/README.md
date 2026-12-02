@@ -1,6 +1,6 @@
 # pipeline/blender: the Blender route for the men's heads
 
-Phase 0 proof and measurements for `kit/14-FACES.md`, section 8. Everything marked MEASURED below was measured on Dec 1, 2026 (Mountain Time), between 9:17 PM and 9:45 PM, on one cloud machine: 4 cores (Intel Xeon, 2.90 GHz), 7.8 GiB memory, Ubuntu 26.04.1, glibc 2.43, no graphics card, no display (`DISPLAY` empty).
+Phase 0 proof and measurements for `kit/14-FACES.md`, section 8. Everything marked MEASURED below was measured on Dec 1, 2026 (Mountain Time), between 9:17 PM and 9:40 PM, on one cloud machine: 4 cores (Intel Xeon, 2.90 GHz), 7.8 GiB memory, Ubuntu 26.04.1, glibc 2.43, no graphics card, no display (`DISPLAY` empty).
 
 ## The route in plain words
 
@@ -198,12 +198,12 @@ Once loaded, three.js holds every shape densely whatever the file did: 24.9 MB o
 | Rough head, all four files | `--only rough` | 3.15 s | 0.49 s + 1.98 s | 554 MB |
 | Both heads, all eight files | none | 11.02 s, 11.22 s (two runs) | 10.43 s, 10.60 s | 1,167 MB |
 
-Working out the normals of 69 shapes is what costs: about 3 s and 0.5 GB more for the film head. `trim_normals.py` took under 1 s per file.
+Working out the normals of 69 shapes is what costs: about 3 s and 0.5 GB more for the film head. `trim_normals.py` took 0.32 s for the film file and 0.15 s for the rough one (`/usr/bin/time`).
 
 ## What did not work, and what was tried
 
 1. download.blender.org refused this machine. `curl` got HTTP 403 and a "Just a moment..." page for the folder listing, the archive and the `.sha256` file, with curl's own name and with a browser's. `install.sh` still tries the official site first, then four mirrors that blender.org lists; the download came from `mirrors.ocf.berkeley.edu`. Because the official `.sha256` could not be read from here, the checksum is pinned in `install.sh` on this evidence: the same value in `blender-5.3.0.sha256` on four mirrors (ocf.berkeley.edu, clarkson.edu, nluug.nl, rwth-aachen.de), and the archive size on all four equal to the size in download.blender.org's own listing (406,944,100 bytes, read through a web reader). It is the official build, but its checksum was not read from the official site itself.
-2. `/usr/bin/time` was not on the machine. `sudo apt-get install time` failed ("Unable to locate package") until `sudo apt-get update` had run; then it installed. The script also prints its own peak memory (`ru_maxrss`), which agreed with `/usr/bin/time` to the kilobyte, so the tool is not needed to repeat the measurement.
+2. `/usr/bin/time` was not on the machine. `sudo apt-get install time` failed ("Unable to locate package") until `sudo apt-get update` had run; then it installed. The script also prints its own peak memory (`ru_maxrss`), which agreed with `/usr/bin/time` to within 0.1 MB on every run, so the tool is not needed to repeat the measurement.
 3. Sparse storage does not shrink shape normals as exported. The exporter does try it for normals, but it works the normals out afresh for every shape, and rounding leaves a tiny change on nearly every point: on the film head 99.2 % of all shape-normal entries are not exactly zero, yet only 10.7 % are larger than 0.0001, about the share of points the shapes really move (11.2 %). So only 4 of the 123 normal accessors became sparse. Tried and working: `test/trim_normals.py` treats a normal change under 0.0001 on a point the shape does not move as none and writes the rest sparsely. Film head with shape normals: 29.73 MB to 8.27 MB. Rough: 8.15 MB to 2.47 MB. Not tried: making the exporter itself do this.
 4. Blender cannot draw with EEVEE or Workbench here. Asking for either ends Blender with "Couldn't open libEGL.so.1" (and "Unable to initialize a Vulkan 1.1 instance"); there is no graphics card and no `/dev/dri`. Cycles on the processor works: four 640 x 640 stills at 24 samples took 11.5 s in all. Installing a software GL library was not tried; the head route does not need it.
 5. `npm ci` at the root of the repo fails on a clean clone with `ERESOLVE`: `vitest@5.1.2` asks for `@types/node` `^22.0.0 || >=24.0.0` and the repo pins `20.19.43`. This folder does not own `package.json`, so it was left alone. `check_three.mjs` was run from a scratch folder holding `three` (`npm i three@npm:super-three@0.185.0`) and a copy of the script.
