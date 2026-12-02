@@ -235,6 +235,28 @@ describe("the caption placer", () => {
     }
   });
 
+  it("a hung caption is held: hung captions.heldDegrees inside the edge of view, it keeps its place while the eyes turn less than that", () => {
+    const eye: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const box = (mid: Vec3): Box => ({ min: [mid[0] - 0.11, mid[1] - 0.11, mid[2] - 0.11], max: [mid[0] + 0.11, mid[1] + 0.11, mid[2] + 0.11] });
+    const faces = [box([0, 1.25, -0.9]), box([-0.9, 1.2, 0]), box([0.9, 1.2, 0])];
+    const turned = (yawDegrees: number) => {
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, THREE.MathUtils.degToRad(yawDegrees), 0, "YXZ"));
+      return seatView(eye, [q.x, q.y, q.z, q.w]);
+    };
+    // The player looks hard right; Vince, on the left, is out of view: his caption hangs at the left edge.
+    const input: PlacerInput = { view: turned(-60), speaker: faces[1], faces, cards: null, ...captionSize(["Ante up."]) };
+    const placed = placeCaption(input);
+    expect(placed.atEdge).toBe(true);
+    expect(placed.forced).toBe(false);
+    expect(config.captions.heldDegrees).toBeGreaterThanOrEqual(4);
+    // Turning further right moves the caption toward the left edge and past it. Short of the held angle it stays.
+    for (const more of [1, 2, 3, config.captions.heldDegrees - 1.5]) expect(stillGood({ ...input, view: turned(-60 - more) }, placed), `${more} degrees more`).toBe(true);
+    expect(stillGood({ ...input, view: turned(-60 - config.captions.heldDegrees - 2) }, placed)).toBe(false);
+    // And hung again there, it is held again.
+    const again = placeCaption({ ...input, view: turned(-60 - config.captions.heldDegrees - 2) });
+    expect(stillGood({ ...input, view: turned(-60 - 2 * config.captions.heldDegrees) }, again)).toBe(true);
+  });
+
   it("always gives a place: with no free one, the place that covers least, marked forced and inside the view", () => {
     const eye: Vec3 = [0, 1.2, 0.9];
     // A face as big as a wall: no place is free.

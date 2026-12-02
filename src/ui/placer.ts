@@ -186,11 +186,19 @@ export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | 
   return rect !== null && inside(rect, viewRect(view));
 };
 
-/** `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away. */
-const clearOf = (input: PlacerInput, rect: Rect, room = 0): boolean => {
+/**
+ * `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away.
+ * `held` is more free space kept to the edge of view, in degrees, asked for when a caption is hung (config
+ * captions.heldDegrees): a hung caption keeps its place (stillGood asks for the plain margin only) until the
+ * eyes have turned that far past it, so a turning head does not hang it again on every tick.
+ */
+const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
   const off = Math.tan(rad(ui.caption.marginDegrees + room));
-  if (!inside(rect, viewRect(input.view), margin)) return false;
+  // The held room is taken off the view's own half angles, so it is true degrees of turning at the edge
+  // (a tangent's worth of 6 degrees at the side edge of a view 102 degrees wide is under 3 degrees of turn).
+  const edge: Rect = held > 0 ? viewRect({ ...input.view, fovXDegrees: Math.max(1, input.view.fovXDegrees - 2 * held), fovYDegrees: Math.max(1, input.view.fovYDegrees - 2 * held) }) : viewRect(input.view);
+  if (!inside(rect, edge, margin)) return false;
   for (const face of input.faces) {
     const r = rectOfBox(input.view, face);
     if (r && overlaps(rect, r, off)) return false;
@@ -273,15 +281,22 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
 
   const step = Math.tan(rad(t.stepDegrees));
   let best: { cost: number; x: number; y: number } | null = null;
-  // First with room for the heads to move, then, if the view has no such place, right up to the plain margin.
-  for (const room of [t.headRoomDegrees, 0]) {
+  // First with room for the heads to move and for the eyes to turn (the held place), then, if the view has
+  // no such place, with less: without the heads' room, then without the eyes', then right up to the plain margin.
+  const heldDegrees = c.captions.heldDegrees;
+  for (const [room, held] of [
+    [t.headRoomDegrees, heldDegrees],
+    [0, heldDegrees],
+    [t.headRoomDegrees, 0],
+    [0, 0],
+  ]) {
     const tryAt = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
       // Lower is better than higher; sideways costs a little more than down.
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
       if (best && cost >= best.cost) return;
-      if (clearOf(input, hang(view, x, y, distanceM, widthM, heightM).rect, room)) best = { cost, x, y };
+      if (clearOf(input, hang(view, x, y, distanceM, widthM, heightM).rect, room, held)) best = { cost, x, y };
     };
     tryAt(wantX, wantY - Math.tan(rad(room)));
     if (!best) {
