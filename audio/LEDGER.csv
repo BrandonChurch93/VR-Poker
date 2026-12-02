@@ -1,0 +1,2 @@
+time_mt,row_id,kind,model,seconds_or_characters,planned_credits,credits_charged,running_total,account_remaining,note
+"Dec 1, 2026, 11:33:14 PM MT",fan.tick,sound,eleven_text_to_sound_v3,4,160,44,44,100315,take 1 of 1; format pcm_48000; account before 100315; charged by the API's header; the account dropped 0; kept fan.tick.take1.wav
