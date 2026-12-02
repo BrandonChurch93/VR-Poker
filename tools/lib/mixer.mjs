@@ -64,6 +64,13 @@ export const bandFilter = (kind, hz, rate = RATE, q = 1) => {
 /** One channel through the band [low, high] in hertz. */
 export const narrowBand = (samples, [low, high], rate = RATE) => biquad(biquad(samples, bandFilter("highpass", low, rate)), bandFilter("lowpass", high, rate));
 
+/**
+ * The loudness of a piece after the band it plays through, as the mixer runs that band (the manager's call M39):
+ * { lufs, measure } of `levelLufs` on one channel after `narrowBand`. The list's `lufsAfterBand` is this number,
+ * measured once at ship on the shipped file. Pure.
+ */
+export const lufsAfterBand = (samples, band, rate = RATE) => levelLufs([Float32Array.from(narrowBand(samples, band, rate))], rate);
+
 /** The energy of each 0.4 s block, hopping 0.1 s, summed over the channels (each already K-weighted). */
 export const blockEnergies = (weighted, rate = RATE) => {
   const size = Math.round(0.4 * rate);
@@ -289,7 +296,7 @@ export const roomTailOverDryDb = (seconds, sendDb, rate = RATE) => {
 };
 
 /** Where a number of a row's level came from, for the record. */
-export const FROM = { listed: "listed", measured: "measured, not listed" };
+export const FROM = { listed: "listed", measured: "measured, not listed", listedAfterBand: "listed, after its band (lufsAfterBand)", measuredAfterBand: "measured after its band, not listed" };
 
 /**
  * The level of one piece, without mixing anything: its loudness and (for a voice) its peak from the list of
@@ -298,11 +305,26 @@ export const FROM = { listed: "listed", measured: "measured, not listed" };
  * Returns { class, fileLufs, measure, lufsFrom, filePeakDb, peakFrom, targetLufs, gainDbExact, gain, heldDb }.
  * `heldDb` is how far under its level a voice is kept by its own peak (0 when it is not).
  */
-export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf) => {
+export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf, through = null) => {
+  // `through` is { band, id } for a row that plays through a band (the radio's speaker, the tape's). Such a row
+  // is levelled by its loudness AFTER that band (the manager's call M39): the list's lufsAfterBand. A row of the
+  // list without that number stops the mix. A file that is not of the list is measured after its band here.
+  const band = cls !== "sound" && through?.band ? through.band : null;
   const target = cls === "voice" ? mix.voiceLufs : cls === "bed" ? mix.voiceLufs - mix.bedsBelowVoiceDb : cls === "radio" ? mix.voiceLufs - mix.radioBelowVoiceDb : null;
   let lufs = null, measure = null, lufsFrom = null, peakDb = null, peakFrom = null;
   if (cls !== "sound") {
-    if (Number.isFinite(piece?.lufs)) {
+    if (band && Number.isFinite(piece?.lufsAfterBand)) {
+      lufs = piece.lufsAfterBand;
+      measure = piece.measure ?? null;
+      lufsFrom = FROM.listedAfterBand;
+    } else if (band && piece && (Number.isFinite(piece.lufs) || piece.listed === true)) {
+      throw new Error(`The row ${through.id ?? "(no id)"} plays through a band (${band[0]} to ${band[1]} Hz) and the list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after that band (the manager's call M39); the number is measured once at ship (npm run sound -- ship) and never guessed here.`);
+    } else if (band) {
+      const m = lufsAfterBand(samplesOf(), band);
+      lufs = m.lufs;
+      measure = m.measure;
+      lufsFrom = FROM.measuredAfterBand;
+    } else if (Number.isFinite(piece?.lufs)) {
       lufs = piece.lufs;
       measure = piece.measure ?? null;
       lufsFrom = FROM.listed;
@@ -326,7 +348,7 @@ export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf) => {
   const answer = gainOf(cls, { lufs: Number.isFinite(lufs) ? lufs : undefined, peakDb: Number.isFinite(peakDb) ? peakDb : undefined }, mix);
   const db = typeof answer === "number" ? answer : answer.gainDb;
   const heldDb = cls === "voice" && Number.isFinite(lufs) ? Math.max(0, mix.voiceLufs - lufs - db) : 0;
-  return { class: cls, fileLufs: lufs, measure, lufsFrom, filePeakDb: peakDb, peakFrom, targetLufs: target, gainDbExact: db, gain: gainDb(db), heldDb };
+  return { class: cls, fileLufs: lufs, measure, lufsFrom, filePeakDb: peakDb, peakFrom, targetLufs: target, gainDbExact: db, gain: gainDb(db), heldDb, ...(band ? { band, beforeBandLufs: Number.isFinite(piece?.lufs) ? piece.lufs : null } : {}) };
 };
 
 /** Which level rule a row falls under: a voice, a bed, the radio or tape, or a plain sound. */
@@ -474,11 +496,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     const cls = classOfRow(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
+    const band = speakerBand(r);
     if (!levels.has(levelKey)) {
-      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf));
+      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf, band ? { band, id: r.id } : null));
     }
     const fileGain = levels.get(levelKey).gain;
-    const band = speakerBand(r);
     const start = v.startTick * perTick;
     const natural = r.loop ? Infinity : Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
     const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) : start + natural);
@@ -724,7 +746,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       voiceBlocks: blocks,
       lines: lineLevels,
       duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
-      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
+      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
     skipped,
