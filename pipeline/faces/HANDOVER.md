@@ -105,7 +105,7 @@ reviewers; the motion itself was not watched.
   word (a small word counts less, a word in capitals more); a silent row uses the word's length.
 - Vince and Donnie have stand-in rest faces in `moods.json`; nobody made theirs yet.
 
-## State at the hand-over (Dec 2, 2026, 5:42 AM MT)
+## State at the hand-over (Dec 2, 2026, 5:55 AM MT)
 
 Pushed on `agent/pipeline-faces` (origin/main 800070d merged in; Sal's head built from main's
 scripts, the head's commit 8a77c1c, film file sha256 0c8ca1ecb0e05bbf...):
@@ -125,10 +125,17 @@ scripts, the head's commit 8a77c1c, film file sha256 0c8ca1ecb0e05bbf...):
   of 3, lip-to-teeth 2 of 2, jaw 0.695, passes; model 1 of 3 (widest 5 mm), 2 of 2, 0.21, fails;
   hybrid 3 of 3, 2 of 2, 0.29, fails.
 - Tests (MEASURED): `npx tsc --noEmit` clean; `tests/pipeline-faces.test.ts` 13 of 13. The whole
-  `npx vitest run`, alone on the machine, at c3c6e66 (before the head of 8a77c1c): 1,040 passed, 1
-  failed, 81 files, 4 min 18 s. The one failure was not this folder's: `tests/faces.head.test.ts`,
-  "lids close fully in a blink", on Sal's rough head as built from the older scripts (known to the
-  head's builder). The run before join 21 (c8c0137): 973 passed in 75 files, 4 min 35 s.
+  `npx vitest run`, alone on the machine, at de226da (5:50 AM MT): 1,105 passed, 2 failed, 88 files,
+  4 min 20 s. Both failures are one test that is not this folder's: `tests/faces.head.test.ts`, "lids
+  close fully in a blink", on Sal's film head and rough head as built from main's scripts (8a77c1c).
+  It runs only where the head is built. The head's builder STATES it is mended on its branch.
+- Scored ahead of its join, with `--look-from` (not committed as the record): the head of
+  origin/agent/blender-look at 2aa71f1, film file sha256 fa25a9b647bafd5d... The bake with that
+  branch's `sal.json` gives all 657 files the same bytes. Check: no FAIL; closures 31 of 31;
+  lip-to-teeth by height 25 of 25; jaw 30 of 30, lowest 0.691, median 0.795. Choice: letters 3 of 3,
+  2 of 2, jaw 0.729, passes; model 1 of 3, jaw 0.062, fails; hybrid jaw 0.141, fails. On that head
+  `viseme_FF` at 1 leaves a lip gap of 4.52 mm with the lower lip's top 0.04 mm above the teeth's
+  edge, so an F is told from a closure by height; point to point 1.46 mm at rest, 1.05 mm on the F.
 
 Not done, and NOT RUN:
 - Vince and Donnie have no head: their 42 voiced lines are baked but not scored on a mesh, and their
@@ -144,5 +151,6 @@ Next steps for a fresh owner, in order:
 2. Build Sal's head: `pipeline/blender/look/rebuild_all.sh --only=ict_facekit`.
 3. `npm run faces -- --all && npm run faces -- check && npm run faces -- choice`; read the lines.
 4. If the head's sha changed, also `npm run faces -- sheet --row D1.79` and send the sheets to the lead.
+   When the head of 2aa71f1 lands on main, do steps 2 to 4 once so the committed record stands on it.
 5. Before a push: `npx tsc --noEmit`, `npx vitest run tests/pipeline-faces.test.ts tests/faces.test.ts`,
    and `git status --short references/approved` must print nothing.
