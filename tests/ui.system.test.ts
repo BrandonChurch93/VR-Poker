@@ -99,20 +99,35 @@ describe("the ui system", () => {
     expect(world.ui.hold).toBe(null);
   });
 
-  it("names the player's hand only while the help is open and he holds his five cards", () => {
+  it("names the player's hand, as the game names it, only while the help is open", () => {
     const world = fresh();
     const cards = [cardOf(48), cardOf(49), cardOf(20), cardOf(9), cardOf(2)];
     world.game.started = true;
-    world.game.view = { nightOver: false, seats: { You: { cards } } } as unknown as World["game"]["view"];
+    world.game.view = { nightOver: false, seats: { You: { cards, handName: nameOf(cards) } } } as unknown as World["game"]["view"];
     world.things.list = cards.map((_, n) => card(n));
     step(world, 1);
     expect(world.ui.handName).toBe(null);
     step(world, 2, () => {}, [PRESS_HELP]);
     expect(world.ui.handName).toBe(nameOf(cards));
     expect(nameOf(cards)).toMatch(/pair/);
-    world.things.list = cards.map((_, n) => card(n, { heldBy: null }));
+    world.game.view = { nightOver: false, seats: { You: { cards: [], handName: null } } } as unknown as World["game"]["view"];
     step(world, 3);
     expect(world.ui.handName).toBe(null);
+    step(world, 4, () => {}, [PRESS_HELP]);
+    expect(world.ui.handName).toBe(null);
+  });
+
+  it("shows no caption when the captions are switched off, and keeps the switch it was started with", () => {
+    const world = emptyWorld(config, config.seed);
+    world.ui.captionsOn = false;
+    system.init(world, ctx);
+    expect(world.ui.captionsOn).toBe(false);
+    world.talk.speaking = [says(longLine.id, "Sal", 0, 300)];
+    step(world, 5);
+    expect(world.ui.captions).toEqual([]);
+    world.ui.captionsOn = true;
+    step(world, 6);
+    expect(world.ui.captions.length).toBe(1);
   });
 
   it("sees the watch turned to the eyes", () => {

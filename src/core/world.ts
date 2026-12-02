@@ -279,8 +279,8 @@ export interface Caption {
   text: string;
   fromTick: number;
   toTick: number;
-  /** Where it hangs; null when the view has no free place for it this tick (then it is not drawn). */
-  place: CaptionPlace | null;
+  /** Where it hangs (written by the real ui system); null or absent when the view has no free place for it this tick: then it is not drawn. */
+  place?: CaptionPlace | null;
 }
 /** world.ui, owned by src/ui. */
 export interface UiSlice {

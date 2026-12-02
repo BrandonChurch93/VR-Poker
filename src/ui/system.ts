@@ -2,7 +2,6 @@
 // reads the talk, the hands and the game and writes which captions show and where they hang, whether
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
-import { nameOf } from "../game/cards";
 import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
@@ -55,10 +54,6 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
   return box;
 };
 
-/** Does the player hold his cards in a hand? */
-const holdsCards = (world: Readonly<World>): boolean =>
-  world.things.list.some((thing) => thing.kind === "card" && thing.owner === "You" && thing.heldBy !== null);
-
 /** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
 const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
   const wrist = world.hands.left.wrist;
@@ -74,7 +69,9 @@ const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
 export const captionRows = (caption: Pick<Caption, "text">): string[] => caption.text.split("\n");
 
 const init = (world: World, ctx: Ctx): void => {
-  world.ui = { captionsOn: ctx.config.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+  // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
+  const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
+  world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
 };
 
 const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -93,14 +90,13 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   u.hold = held === null ? null : u.hold && u.hold.item === held ? u.hold : { item: held, fromTick: tick };
   u.watchUp = watchIsUp(world, inputs.head.p);
 
-  // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help).
-  const mine = view ? view.seats.You.cards : [];
-  u.handName = u.helpOpen && mine.length === 5 && holdsCards(world) ? nameOf(mine) : null;
+  // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
+  u.handName = u.helpOpen && view ? view.seats.You.handName : null;
 
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
   const now: Caption[] = [];
-  if (world.talk.speaking.length) {
+  if (u.captionsOn && world.talk.speaking.length) {
     standIn("table.words.captions");
     const eyes = seatView(inputs.head.p, inputs.head.q, c);
     const faces = MEN.map((man) => faceBox(world, man, c));
