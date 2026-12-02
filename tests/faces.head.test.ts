@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config, shapeNames } from "../src/core/config";
-import { HEAD_NUMBERS_STATED, PARTS, blinkFace, restOf } from "../src/faces";
+import { HEAD_NUMBERS_STATED, OWN_THING, PARTS, blinkFace, headNumbersOf, restOf, rideMOf, rideOf } from "../src/faces";
 import { eyeShowing, posed, readGlb } from "../src/faces/glb";
 import { worldWith } from "./faces.helpers";
 
@@ -32,12 +32,49 @@ for (const tier of ["film", "rough"] as const) {
       if (tier === "film") expect(missing).toEqual([]);
     });
 
+    it.skipIf(!there)("says which of its own numbers the file carries, and what it carries is usable", () => {
+      const glb = readGlb(new Uint8Array(readFileSync(file)));
+      const head = glb.parts.get(PARTS.head)!;
+      const thing = glb.parts.get(OWN_THING.Sal!);
+      const numbers = headNumbersOf(head.extras);
+      const ride = rideMOf(thing?.extras);
+      const skin = head.primitives[0]!;
+      const partCounts: Record<number, number> = {};
+      if (skin.partOfPoint) for (const v of skin.partOfPoint) partCounts[v] = (partCounts[v] ?? 0) + 1;
+      console.log(
+        `faces: the ${tier} head's own numbers. eyeTurnDegrees: ${numbers ? JSON.stringify(numbers.eyeTurnDegrees) : "not in the file"}; blinkShutAt: ${head.extras.blinkShutAt ? JSON.stringify(head.extras.blinkShutAt) : "not in the file"}; ` +
+          `partNumbers: ${head.extras.partNumbers ? JSON.stringify(head.extras.partNumbers) : "not in the file"}; cigar ridesOn: ${thing?.extras.ridesOn ?? "not in the file"}; rideM: ${ride ? `${Object.keys(ride).length} shapes` : "not in the file"}; ` +
+          `_PART: ${skin.partOfPoint ? `on ${skin.partOfPoint.length} points, counts ${JSON.stringify(partCounts)}` : "not in the file"}; points of the skin: ${skin.positions.length / 3}`,
+      );
+      if (numbers) {
+        for (const v of Object.values(numbers.eyeTurnDegrees)) expect(v).toBeGreaterThan(0);
+        expect(numbers.blinkShutAt.left).toBeLessThanOrEqual(config.faces.checks.maxShapeValue);
+        expect(numbers.blinkShutAt.right).toBeLessThanOrEqual(config.faces.checks.maxShapeValue);
+      }
+      if (ride) {
+        // Every name of the ride is a shape of this head, and no move is longer than the head is wide.
+        const strangers = Object.keys(ride).filter((n) => !glb.shapeNames.includes(n));
+        expect(strangers).toEqual([]);
+        let longest = 0;
+        let longestName = "";
+        for (const [n, m] of Object.entries(ride)) {
+          const d = Math.hypot(m[0]!, m[1]!, m[2]!);
+          if (d > longest) [longest, longestName] = [d, n];
+        }
+        console.log(`faces: the ${tier} head's cigar: the longest ride is ${(longest * 1000).toFixed(1)} mm, at ${longestName} 1; at jawOpen 1 it moves ${JSON.stringify(rideOf([0, 0, 0], ride, { jawOpen: 1 }).map((v) => +(v * 1000).toFixed(1)))} mm`);
+        expect(longest).toBeLessThan(0.1);
+      }
+      if (skin.partOfPoint) expect(skin.partOfPoint.length).toBe(skin.positions.length / 3);
+    });
+
     it.skipIf(!there)("lids close fully in a blink: with the player's blink on the head, no point of an eyeball shows from the front", () => {
       const glb = readGlb(new Uint8Array(readFileSync(file)));
       const head = glb.parts.get(PARTS.head)!;
       const skin = head.primitives[0]!;
       const open = posed(skin, restOf("Sal", config));
-      const shut = posed(skin, blinkFace({ man: "Sal", world: worldWith(1, "Sal", null), config, head: HEAD_NUMBERS_STATED }));
+      // The head's own numbers when the file carries them; the STATED ones until then.
+      const numbers = headNumbersOf(head.extras) ?? HEAD_NUMBERS_STATED;
+      const shut = posed(skin, blinkFace({ man: "Sal", world: worldWith(1, "Sal", null), config, head: numbers }));
       const counts: Record<string, { open: number; shut: number; front: number }> = {};
       for (const [side, name] of [["left", PARTS.eyeLeft], ["right", PARTS.eyeRight]] as const) {
         const part = glb.parts.get(name)!;
