@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's second owner)
 
-Written Dec 2, 2026, from 6:27 AM Mountain Time; pushed about 6:36. Branch `agent/sound-engine`. Nobody in the build
+Written Dec 2, 2026, from 6:27 AM Mountain Time; last pushed about 6:44. Branch `agent/sound-engine`. Nobody in the build
 can hear: nothing here says how anything sounds. Every number is marked MEASURED (I ran it and read
 it), STATED (someone else said it, or it follows from a rule or from reading code and was not run) or
 UNKNOWN.
@@ -236,7 +236,7 @@ three kept nights": ask the lead; UNKNOWN to me. MEASURED so far on hand.whole, 
 - **One test of mine hangs in some runs: tests/livesound.browser.test.ts, "B81: the tail of a click
   placed off the middle..."** MEASURED: in `npx vitest run tests/livesound` it passed at 6:17, at
   6:19 and in the whole run of 6:21 to 6:26; it timed out at 60 s in two runs in a row at 6:30 and
-  6:32 (127 passed, 1 failed, 1 skipped, 1 todo; 79 s instead of 24); it passed again at 6:34 (128 passed, 20 s); it timed out again in the whole run of 6:35 to 6:40. That is 3 hangs in 7 runs of the full set; run alone
+  6:32 (127 passed, 1 failed, 1 skipped, 1 todo; 79 s instead of 24); it passed again at 6:34 (128 passed, 20 s); it timed out again in the whole run of 6:35 to 6:40. After main 73aabd2 (join 24) was merged it timed out at 6:41 and passed at 6:43 (129 passed, 0 skipped, 1 todo, 19 s: main now has `mixerDuckOf`, so M35's comparison runs). That is 4 hangs in 9 runs of the full set; run alone
   (`npx vitest run tests/livesound.browser`) it passed at 6:31 in 19 s (7 of 7). Between the passing
   and the failing runs only .md files changed (this file, README.md, the kit's addendum 010 from
   main). The machine was idle. The cause is UNKNOWN. It is the only test that renders a PLACED sound
