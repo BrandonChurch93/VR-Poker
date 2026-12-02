@@ -135,7 +135,11 @@ else:
     idx = json.load(open(os.path.join(st, 'index.json')))
     rows = []
     for name, shots in idx.items():
-        rows.append(row([(f"{name}  step {s['step']}" if i == 0 else f"step {s['step']}", Image.open(os.path.join(st, s['file']))) for i, s in enumerate(shots)], 300, gap=6))
+        r = row([(f"step {s['step']}  {s['pose']}"[:30], Image.open(os.path.join(st, s['file']))) for s in shots], 300, gap=6)
+        named = Image.new('RGB', (max(r.width, 760), r.height + 26), BG)      # the action's name on its own line over the row
+        ImageDraw.Draw(named).text((6, 2), name, fill=(255, 220, 120), font=font(20))
+        named.paste(r, (0, 26))
+        rows.append(named)
     per = 12
     for n in range(0, len(rows), per):
         save(stack(rows[n:n + per], f"Sal's actions: the poses of each (sheet {n // per + 1})",

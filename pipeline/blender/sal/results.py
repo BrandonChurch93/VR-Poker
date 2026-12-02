@@ -158,17 +158,18 @@ if F and F.get('actions'):
     w(f"{f['keysOffTheStepGrid']} keys off the grid of 1/{a['stepHz (config clock.puppetStepHz)']} s (config `clock.puppetStepHz`), {f['channelsOnNeckOrHead']} channels on `neck` or `head`,")
     w(f"longest {f['longestSeconds']} s, {f['keysWritten']} keys. Keys are written only where a pose changes.")
     w('')
-    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) |')
-    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) |')
+    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
     for p in a['performances']:
         it, ip = p.get('inTrunkM', {}), p.get('inTrunkPoints', {})
         arms = ' | '.join(f"{ip.get(c, 0)}, {it.get(c, 0):.4f}" for c in ('hand', 'lowerSleeve', 'upperSleeve'))
-        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} | {arms} |")
+        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} | {p.get('wristMovedByTrunkRuleM', 0):.4f} | {arms} |")
     w('')
     ps = a['performances']
     w(f"Counts, MEASURED, of {len(ps)} performances: {sum(1 for p in ps if p['layersWorstM'] < -0.001 or p.get('throughPoints', 0))} with a layer fault; "
       f"{sum(1 for p in ps if p['tableWorstM'] >= 0.002)} with a point 0.002 m or deeper in the table stand-in; "
       f"{sum(1 for p in ps if p['reachShortM'] > 0)} with a reach that stops short; "
+      f"{sum(1 for p in ps if p.get('wristMovedByTrunkRuleM', 0) > 0)} where the rule that keeps the sleeves out of the trunk moved a wrist off the place the pose asks (most {max(p.get('wristMovedByTrunkRuleM', 0) for p in ps):.4f} m); "
       f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('hand', 0))} with a hand point deeper than 0.002 m in the trunk; "
       f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('lowerSleeve', 0))} with a lower-sleeve point deeper than 0.002 m in the trunk; "
       f"{sum(1 for p in ps if p.get('inThighPoints', {}).get('hand', 0) or p.get('inThighPoints', {}).get('lowerSleeve', 0))} with a hand or sleeve point in a thigh.")

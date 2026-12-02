@@ -1159,9 +1159,15 @@ if OPT.get('stills'):
         shot(f'{st}/{tag}.v1cam.png', (0, ey, C['seat']['eyeHeightM']), (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)),
              fov=hfov, size=(1360, round(1360 * fs['height'] / fs['width'])))
         if OPT.get('actions') and OPT.get('strips'):
+            # the stand-in cards ride his left hand through the strips, and are drawn only where that hand holds cards
+            bpy.context.view_layer.update()
+            hold = [o for o in bpy.data.objects if o.name == 'sal_hold_L'][0]
             for o in cards:
-                o.hide_render = True
-            actions.stills(globals(), shot, st)
+                mw = o.matrix_world.copy()
+                o.parent = hold
+                o.matrix_parent_inverse = hold.matrix_world.inverted()
+                o.matrix_world = mw
+            actions.stills(globals(), shot, st, cards=cards)
 
 REC['seconds'] = round(time.time() - T0, 1)
 json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)

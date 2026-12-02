@@ -180,7 +180,7 @@ def solve(v):
         Q[n] = q
         M[n] = M[prev] @ loc[n] @ q.to_matrix().to_4x4()
         prev = n
-    info = {'short': [0.0, 0.0], 'wrist': [None, None]}
+    info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0]}
     for k, sd in enumerate(('_L', '_R')):
         sg = 1 if k == 0 else -1
         o = 7 + 27 * k
@@ -240,6 +240,51 @@ def solve(v):
             if need <= 1e-5:
                 break
             W = W + np.array([0.0, 0.0, need])
+        # the sleeves stay out of the trunk: the elbow swings round the line from shoulder to wrist to where the
+        # sleeve lies least deep in the trunk, and if that is not enough the wrist moves out of the trunk by what is left
+        if S.get('solid') and R.get('sleeveOutOfTrunk', {}).get('on'):
+            ru = R['sleeveOutOfTrunk']
+            smats = {n: np.array(M[n] @ rest[n].inverted()) for n, _ in S['solid']['cuts']}
+            W_asked = W.copy()
+            for _try in range(ru['tries']):
+                to = W - Sp
+                dist = np.linalg.norm(to)
+                if dist > far:
+                    info['short'][k] = max(info['short'][k], float(dist - far))
+                    W = Sp + to / dist * far
+                    dist = far
+                a = (W - Sp) / dist
+                x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
+                hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
+                h0 = np.array(v[o + 9:o + 12])
+                h0 = _unit(h0 - np.dot(h0, a) * a)
+                hb = np.cross(a, h0)
+                best = None
+                for step in range(0, ru['swingStepsEachWay'] * 2 + 1):
+                    n_ = (step + 1) // 2 * (1 if step % 2 else -1)
+                    ang = math.radians(n_ * ru['swingStepDeg'])
+                    hh = h0 * math.cos(ang) + hb * math.sin(ang)
+                    Et = Sp + a * x + hh * hgt
+                    pts, allow, isfore = _arm_rings(Sp, Et, W)
+                    dep = _solid_depth(None, pts, smats)[0] - allow
+                    wf, wu = max(float(dep[isfore].max()), 0.0), max(float(dep[~isfore].max()), 0.0)
+                    score = wf * 10 + wu                 # the lower sleeve first (it is seen), then the upper
+                    if best is None or score < best[0] - 1e-6:
+                        best = (score, Et, pts, np.where(isfore, dep, -1.0), wf)
+                    if score <= 0:
+                        break
+                score, E, pts, dep, worst = best
+                if worst <= 0:
+                    break
+                # still in: the wrist moves away from the trunk's middle line by what is left (and a little more)
+                i = int(np.argmax(dep))
+                mid = np.array(M['chest'].translation)
+                out = pts[i] - mid
+                out[2] = 0.0
+                W = W + _unit(out) * (worst + 0.003)
+            if info['short'][k] < 1e-6:
+                info['short'][k] = 0.0
+            info['moved'][k] = float(np.linalg.norm(W - W_asked))
         Ru = _swing(U0, E - Sp)
         Mu = _with_rot(U0, Ru)
         Q['upper_arm' + sd] = (U0.to_3x3().normalized().inverted() @ Ru).to_quaternion()
@@ -259,6 +304,25 @@ def solve(v):
             for j in range(3):
                 Q[f'{f}_{j + 1}{sd}'] = Quaternion((1, 0, 0), math.radians(cur[fi * 3 + j]))
     return Q, info
+
+
+def _arm_rings(Sp, E, W):
+    """Rings of points round the sleeve from the middle of the upper arm to the hem, with how deep each may lie in
+    the trunk (the upper sleeve is set into the trunk at rest: its rings may lie as deep as they do at rest)."""
+    pts, allow, fore = [], [], []
+    for (p0, p1, rings) in ((Sp, E, S['armRings']['upper']), (E, W, S['armRings']['fore'])):
+        f = _unit(p1 - p0)
+        u1 = _unit(np.cross(f, [0.0, 0.0, 1.0]) if abs(f[2]) < 0.99 else [1.0, 0.0, 0.0])
+        u2 = np.cross(f, u1)
+        L = np.linalg.norm(p1 - p0)
+        for t, rad, al in rings:
+            c = p0 + f * (L * t)
+            for ia in range(12):
+                ang = 2 * math.pi * ia / 12
+                pts.append(c + (u1 * math.cos(ang) + u2 * math.sin(ang)) * rad)
+                allow.append(al)
+                fore.append(rings is S['armRings']['fore'])
+    return np.array(pts), np.array(allow), np.array(fore)
 
 
 def _surface(p):
@@ -476,11 +540,37 @@ def _solid_setup(G):
     S['solid']['rest'] = {name: {c: _solid_depth(G, ev[name][0][i])[0] for c, i in cl.items()} for name, cl in pick.items()}
 
 
-def _solid_depth(G, pts):
+def _arm_rings_setup(G):
+    """The rings solve() keeps out of the trunk. Upper sleeve: at 0.5, 0.75 and 1 of the way from shoulder to elbow;
+    each may lie as deep in the trunk as it does in the build pose, and no deeper. Lower sleeve: four rings from
+    the elbow to the hem; none of them may lie in the trunk at all (each ring is taken rules.sleeveOutOfTrunk.clearM wider than the sleeve)."""
+    A, ru = G['B']['arm'], S['A']['rules'].get('sleeveOutOfTrunk', {})
+    clear = ru.get('clearM', 0.0)
+    r0, r1, r2 = A['sleeveR']
+    hemT = 1 - A['sleeveEndsBeforeWristM'] / A['foreM']
+    S['armRings'] = {'upper': [[t, r0 + (r1 - r0) * t + 0.004, 0.0] for t in (0.5, 0.75, 1.0)],
+                     'fore': [[t * hemT, r1 + (r2 - r1) * t * hemT + 0.004 + clear, 0.0] for t in (0.0, 0.34, 0.67, 1.0)]}
+    rest = S['rest']
+    Sp = np.array(rest['upper_arm_L'].translation)
+    E = np.array(rest['forearm_L'].translation)
+    W = np.array(rest['hand_L'].translation)
+    mats = {n: np.eye(4) for n, _ in S['solid']['cuts']}
+    pts, allow, fore = _arm_rings(Sp, E, W)
+    dep = _solid_depth(None, pts, mats)[0]
+    for i, ring in enumerate(S['armRings']['upper']):
+        ring[2] = float(dep[i * 12:(i + 1) * 12].max())
+    S['armRingsAtRest'] = {'upper': [round(float(dep[i * 12:(i + 1) * 12].max()), 4) for i in range(3)],
+                           'fore': [round(float(dep[36 + i * 12:36 + (i + 1) * 12].max()), 4) for i in range(4)]}
+    print('ARM RINGS at rest, deepest in the trunk', S['armRingsAtRest'])
+
+
+def _solid_depth(G, pts, mats=None):
     """How deep each point lies inside the trunk solid and inside a thigh (0 when outside), in metres."""
     so = S['solid']
-    pb = G['ARMO'].pose.bones
-    mats = {n: np.array(pb[n].matrix @ S['rest'][n].inverted()) for n, _ in so['cuts']}
+    if mats is None:
+        pb = G['ARMO'].pose.bones
+        mats = {n: np.array(pb[n].matrix @ S['rest'][n].inverted()) for n, _ in so['cuts']}
+    pts = np.asarray(pts, float)
     p = np.c_[pts, np.ones(len(pts))]
     q = pts.copy()
     b = so['blend']
@@ -549,6 +639,7 @@ def run(G):
     _rest_pose(G)
     _cover_setup(G)
     _solid_setup(G)
+    _arm_rings_setup(G)
     arm = G['ARMO']
     if G['OPT'].get('poses'):
         # a tool for the one who writes poses:  --poses  prints the checks of every pose on its own, held
@@ -559,7 +650,7 @@ def run(G):
             ev = _eval(G)
             m = _measure(G, ev)
             so = _measure_solid(G, ev)
-            print('POSE', name.ljust(24), 'short L %.3f R %.3f' % tuple(info['short']),
+            print('POSE', name.ljust(24), 'short L %.3f R %.3f' % tuple(info['short']), 'moved L %.3f R %.3f' % tuple(info['moved']),
                   '| layers %.4f' % min([g for g, n in m['layers'].values()] or [0]), 'through', sum(n for d, n, at in m['through'].values()),
                   '| table %.4f' % max(d for d, n in m['table'].values()),
                   '| hand in trunk %.4f, lower sleeve %.4f, upper %.4f' % (so['hand'][0], so['lowerSleeve'][0], so['upperSleeve'][0]),
@@ -575,7 +666,7 @@ def run(G):
         name = f"{perf['id']}.{count[perf['id']]}"
         steps = timeline(perf)
         qs, rec = [], {'name': name, 'id': perf['id'], 'what': perf['what'], 'steps': len(steps), 'seconds': round(len(steps) / S['hz'], 3),
-                       'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0}
+                       'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0, 'wristMovedByTrunkRuleM': 0.0}
         for k in ('inTrunkM', 'inTrunkPoints', 'inThighM', 'inThighPoints'):
             rec[k] = {c: 0 for c in ARM_CLASSES}
         for v, held in steps:
@@ -630,9 +721,10 @@ def run(G):
                     elif nn > w[part][1]:
                         w[part][1] = nn
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
+            rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
-        for k in ('layersWorstM', 'tableWorstM', 'reachShortM'):
+        for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
             rec[k] = round(rec[k], 4)
         perfs.append((rec, qs, steps))
     _rest_pose(G)
@@ -679,7 +771,7 @@ def pose_home(G, name='home'):
     apply(G, Q)
 
 
-def stills(G, shot, folder, size=300, most=6):
+def stills(G, shot, folder, size=300, most=6, cards=()):
     B, C = G['B'], G['C']
     st = os.path.join(folder, 'actions')
     os.makedirs(st, exist_ok=True)
@@ -687,6 +779,7 @@ def stills(G, shot, folder, size=300, most=6):
     idx = {}
     done = {}
     only = G['OPT'].get('only')
+    home_curl = np.asarray(pose_vec('home'))[19:34]
     for rec, qs, steps in S['perfs']:
         if only and only not in rec['name']:
             continue
@@ -698,6 +791,9 @@ def stills(G, shot, folder, size=300, most=6):
             key = steps[i][0].tobytes()
             if key not in done:
                 apply(G, qs[i])
+                holds = bool(np.allclose(np.asarray(steps[i][0])[19:34], home_curl))   # his left hand in the cards grip
+                for o in cards:
+                    o.hide_render = not holds
                 f = f"pose.{len(done):03d}.png"
                 shot(os.path.join(st, f), (0, ey, C['seat']['eyeHeightM']), (0, -0.25, 1.0), fov=40, size=(size, size))
                 done[key] = f
