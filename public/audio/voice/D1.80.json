@@ -1,0 +1,304 @@
+{
+ "id": "D1.80",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "bottle",
+ "take": "bottle.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, not bothering to lower it] It's the cheap stuff. You pour it into the good bottle.",
+ "scene": {
+  "file": "audio/voice/source/bottle.take1.wav",
+  "start": 3.79,
+  "end": 7.48
+ },
+ "seconds": 3.69,
+ "words": {
+  "start": -0.03,
+  "end": 3.816
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.035,
+   "end": -0.03
+  },
+  {
+   "c": "I",
+   "start": -0.03,
+   "end": 0.05
+  },
+  {
+   "c": "t",
+   "start": 0.05,
+   "end": 0.13
+  },
+  {
+   "c": "'",
+   "start": 0.13,
+   "end": 0.17
+  },
+  {
+   "c": "s",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": " ",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": "t",
+   "start": 0.29,
+   "end": 0.317
+  },
+  {
+   "c": "h",
+   "start": 0.317,
+   "end": 0.343
+  },
+  {
+   "c": "e",
+   "start": 0.343,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "c",
+   "start": 0.45,
+   "end": 0.498
+  },
+  {
+   "c": "h",
+   "start": 0.498,
+   "end": 0.546
+  },
+  {
+   "c": "e",
+   "start": 0.546,
+   "end": 0.594
+  },
+  {
+   "c": "a",
+   "start": 0.594,
+   "end": 0.642
+  },
+  {
+   "c": "p",
+   "start": 0.642,
+   "end": 0.69
+  },
+  {
+   "c": " ",
+   "start": 0.69,
+   "end": 0.85
+  },
+  {
+   "c": "s",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "t",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "c": "u",
+   "start": 1.01,
+   "end": 1.09
+  },
+  {
+   "c": "f",
+   "start": 1.09,
+   "end": 1.17
+  },
+  {
+   "c": "f",
+   "start": 1.17,
+   "end": 1.25
+  },
+  {
+   "c": ".",
+   "start": 1.25,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.65
+  },
+  {
+   "c": "Y",
+   "start": 1.65,
+   "end": 1.703
+  },
+  {
+   "c": "o",
+   "start": 1.703,
+   "end": 1.757
+  },
+  {
+   "c": "u",
+   "start": 1.757,
+   "end": 1.81
+  },
+  {
+   "c": " ",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": "p",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": "o",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "c": "u",
+   "start": 2.05,
+   "end": 2.13
+  },
+  {
+   "c": "r",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": "i",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": " ",
+   "start": 2.37,
+   "end": 2.45
+  },
+  {
+   "c": "i",
+   "start": 2.45,
+   "end": 2.49
+  },
+  {
+   "c": "n",
+   "start": 2.49,
+   "end": 2.53
+  },
+  {
+   "c": "t",
+   "start": 2.53,
+   "end": 2.57
+  },
+  {
+   "c": "o",
+   "start": 2.57,
+   "end": 2.61
+  },
+  {
+   "c": " ",
+   "start": 2.61,
+   "end": 2.69
+  },
+  {
+   "c": "t",
+   "start": 2.69,
+   "end": 2.717
+  },
+  {
+   "c": "h",
+   "start": 2.717,
+   "end": 2.743
+  },
+  {
+   "c": "e",
+   "start": 2.743,
+   "end": 2.77
+  },
+  {
+   "c": " ",
+   "start": 2.77,
+   "end": 2.85
+  },
+  {
+   "c": "g",
+   "start": 2.85,
+   "end": 2.89
+  },
+  {
+   "c": "o",
+   "start": 2.89,
+   "end": 2.93
+  },
+  {
+   "c": "o",
+   "start": 2.93,
+   "end": 2.97
+  },
+  {
+   "c": "d",
+   "start": 2.97,
+   "end": 3.01
+  },
+  {
+   "c": " ",
+   "start": 3.01,
+   "end": 3.09
+  },
+  {
+   "c": "b",
+   "start": 3.09,
+   "end": 3.17
+  },
+  {
+   "c": "o",
+   "start": 3.17,
+   "end": 3.298
+  },
+  {
+   "c": "t",
+   "start": 3.298,
+   "end": 3.426
+  },
+  {
+   "c": "t",
+   "start": 3.426,
+   "end": 3.554
+  },
+  {
+   "c": "l",
+   "start": 3.554,
+   "end": 3.682
+  },
+  {
+   "c": "e",
+   "start": 3.682,
+   "end": 3.81
+  },
+  {
+   "c": ".",
+   "start": 3.81,
+   "end": 3.816
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

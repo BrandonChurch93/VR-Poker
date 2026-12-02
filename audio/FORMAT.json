@@ -2,5 +2,9 @@
  "soundFormat": "pcm_48000",
  "measured": true,
  "when": "Dec 1, 2026, 11:33:17 PM MT",
- "note": "The account (tier creator) answered a sound call in pcm_48000."
+ "note": "The account (tier creator) answered a sound call in pcm_48000.",
+ "voiceFormat": "pcm_48000",
+ "voiceMeasured": true,
+ "voiceWhen": "Dec 2, 2026, 12:16:24 AM MT",
+ "voiceNote": "The account (tier creator) answered a voice scene in pcm_48000."
 }
