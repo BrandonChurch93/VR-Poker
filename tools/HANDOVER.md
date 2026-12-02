@@ -1,12 +1,145 @@
 # Hand-over of tools/ (branch agent/tools)
 
-This file has three hand-overs. The newest is first.
+This file has four hand-overs. The newest is first.
 
+- Part 4: from /root/tools_owner_four to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 10:22 AM MT.
 - Part 3: from /root/tools_owner_three to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 8:47 AM MT.
 - Part A: from /root/tools_owner_two to its successor. Written Wed Dec 2, 2026, 7:18 AM MT, brought up to the lead's mail of 7:20 at 7:24 AM MT.
 - Part B: the earlier hand-over, from sampler_builder to tools_owner_two, left as it was written (its parts 1 to 3).
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. Nobody in this build has heard a sound, and I could not hear either.
+
+---
+
+## Part 4. From tools_owner_four (9:01 AM to about 10:35 AM MT, Dec 2, 2026)
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples or off a file. I looked at pictures of cards and of one bench page; I say what stood on them, not how they look.
+
+### 4.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). Nothing of mine is on main unless a join took it. Nothing was forced or rebased. Every merge of main was made with the two `-m` lines. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought.
+
+My commits, oldest first (merges of main stand between them):
+
+- ed350cbf: the cards' mend (the lead's B145). A long note is never cut on a sampler's card: it runs on to a next card. `drawCardsWhole` in tools/lib/cardvideo.mjs, tools/lib/cards.py, tools/sampler.mjs, tests/tools.sampler.test.ts. The sound of a card plays once; a second card of the same sound is silent (the lead's call 1 of B156). The record's `cardsShortened` is empty and `checks.cardsWhole` is true.
+- 1f4e2c30: the emulator's pump holds instead of throwing when a test says a lost WebGL context is expected (M45). `pump.expectLoss(on = true)` or `installEmulator({ expectContextLoss: true })`. Off by default; the default throw (`LOST_CONTEXT`) and its test stand word for word.
+- 67d0b980: the pump's third way. `pump.handOnLost(on = true)` or `installEmulator({ handOnLostContext: true })`. The frames go on to the page while the context is lost; the session's frame clear (iwer's `device.frameClearEnabled`) is off for that time and set back after. Off by default. Where both are on, the hand-on goes before the hold.
+- `pump.held()` gives both counts apart: `{ expected, frames, seconds, losses, restores, holding, sinceFrame, faults, lastFault, handOn, handedOnLost, handedOnSeconds, handingOn, handedOnFaults, lastHandedOnFault }`. tools/emulator/README.md point 16; tests/tools.emulator.test.ts (7 tests).
+- 6e008b6a: A6 step 5, the tools' side. No test reads `TUNING.roomSendDb` of src/sound/tuning.ts any more. Four calls in tests/tools.media.test.ts and one in tests/tools.duck.test.ts hand `...roomArgsOf(mix)`. No expected number was changed.
+- The commit that holds these words.
+
+One error of mine, told to the lead at once: the first push of ed350cbf (9:43 AM MT) went up without main's newest commit in it. The merge d98faa80 mended it in the next minute.
+
+### 4.2 MEASURED
+
+THE RENDER (RENDER 1), on a clean worktree of main 3b25ed4c (join 28), `/tmp/render28`, 9:12 to 9:22 AM MT. 17 mp4 and 17 records in `/tmp/render28/deliver/`. Every command exit 0; every record's checks all true. The mark on all 17: "The sound of this video is the mixer's: one gain, held by the peak limit. The page's guard is not in it".
+
+| File | Seconds | LUFS | True peak dB | One gain dB | Held by the peak |
+|---|---|---|---|---|---|
+| Test Talk 01 | 86.57 | -21.12 | -5.72 | -1.78 | no |
+| Test Talk 02 | 18.80 | -21.68 | -5.81 | -1.78 | no |
+| Test Talk 03 | 22.17 | -21.40 | -5.75 | -1.78 | no |
+| Test Talk 04 | 19.97 | -21.73 | -5.76 | -1.78 | no |
+| Test Talk 05 | 56.00 | -21.36 | -5.80 | -1.78 | no |
+| Test Talk 06 | 49.63 | -21.32 | -4.95 | -1.78 | no |
+| Test Talk 07 | 25.13 | -21.47 | -5.73 | -1.78 | no |
+| Test Talk 08 | 18.90 | -21.12 | -6.47 | -1.78 | no |
+| Test Talk 09 | 190.00 | -22.59 | -1.34 | -1.78 | yes |
+| Sampler 01 Beds | 174.40 | -19.79 | -1.18 | +23.27 | yes |
+| Sampler 02 Cards | 246.80 | -30.28 | -1.12 | +3.20 | yes |
+| Sampler 03 Drinks | 188.10 | -23.32 | -1.45 | +2.70 | yes |
+| Sampler 04 Fire | 93.53 | -25.09 | -1.14 | +3.75 | yes |
+| Sampler 05 Small | 164.50 | -27.10 | -1.01 | +3.98 | yes |
+| Sampler 06 Room | 166.00 | -25.23 | -1.01 | +3.83 | yes |
+| Sampler 07 Hands | 71.50 | -28.99 | -1.06 | +3.66 | yes |
+| Sampler 08 The Radio | 96.50 | -20.14 | -1.15 | +15.65 | yes |
+
+The nine of test talking share one gain, -1.78 dB, the smallest of them (file 09's). In RENDER 1 three samplers had shortened cards (Beds 1, Cards 1, Drinks 2). That is what ed350cbf mends. The table with bytes and sha256 is `/tmp/render.table.json` on my machine; the lead has every file and record.
+
+RENDER 2, on a clean worktree of d98faa80, `/tmp/render2`, 9:50:05 to 9:52:46 AM MT. Beds, Cards and Drinks only, the same mark. All exit 0, all checks true, `cardsShortened` empty. 0 dirty lines before and after.
+
+| File | Bytes | Seconds | LUFS | True peak dB | One gain dB | sha256 |
+|---|---|---|---|---|---|---|
+| Sampler 01 Beds | 9,904,085 | 174.40 | -19.79 | -1.18 | +23.27 | 6f7ecbb174f7607fff84aa416111a2ddfa3cd38b332e95bc1709a66d272689df |
+| Sampler 02 Cards | 13,935,789 | 251.30 | -30.38 | -1.23 | +3.10 | af28858aa3da0cd5273913af3b44b95dee1eccf466e3076dc86a98cbee0e7172 |
+| Sampler 03 Drinks | 10,532,243 | 195.57 | -23.26 | -1.47 | +2.69 | 68553f179d18ad7c9fdcb520236ba759919a455f795dc8bc47b12053d817ad45 |
+
+Sounds that took two cards: bed.room_tone (15.63 s each), money.drop.4, glass.tip.1 and glass.tip.2 (4.5 s each). The lead wrote "COPIED" for RENDER 2 at 10:14 AM MT, with its own read: -19.8, -30.4, -23.3 LUFS and true peak -1.2, -1.2, -1.5 dB (STATED by the lead; it agrees with the table).
+
+The 14 files of RENDER 1 that stand (Test Talk 01 to 09, Samplers 04 to 08), checked at 10:15 to 10:20 AM MT for the lead:
+
+- Each mp4 in `/tmp/render28/deliver/` has the bytes and the sha256 its record says. `cardsShortened` is empty in all 14 records.
+- The mended code's `drawCardsWhole` with `dry: true`, over copies of the cards' lists RENDER 1 drew (`out/work/samplers/work/<group>/cards.json` of that worktree): Fire 22 cards, Small 38, Room 37, Hands 17, The Radio 9: 0 shortened in each, 0 ran on. The same run over Beds, Cards and Drinks finds the 1, 1 and 2 shortened cards the records name, so it can fail. The scratch script was `/tmp/cw/check.mjs` (not pushed; 3.3 s).
+- NOT MEASURED: the 14 made again with the mended code, so whether it gives the very same bytes is UNKNOWN.
+- The page's guard is in none of the 17. Read at 3b25ed4c: tools/lib/mixer.mjs lines 759 to 775 (the one gain, held under `mix.truePeakMaxDb`) and tools/lib/cardvideo.mjs lines 50 to 59 (`holdPeak`). The words guard, limiter and compressor stand nowhere in tools/lib/mixer.mjs or tools/mix.mjs there.
+- Test Talk 09 is made from one take of the game, made at 3b25ed4c (preset review.hand, seed 27, 9,600 ticks, sha256 70b31622...). Test Talk 01 is dry and names no take. The picture of both is cards; no frame of the game is in them (I looked at one frame of 09).
+
+The whole `npx vitest run`, alone:
+
+- On main 3b25ed4c (join 28), before 9:39 AM MT: 126 files: 124 pass, 2 skipped. 1,404 tests: 1,390 pass, 14 skipped, 0 failed. 407.9 s. tests/livesound.levels.test.ts: 24 pass.
+- On 4b2acb7b (this branch's tip before the commit of these words, which is text only; it holds main 73b5d400, join 29), 10:12:36 to 10:19:53 AM MT, exit 0: 129 files: 126 pass, 3 skipped, 0 failed. 1,447 tests: 1,425 pass, 22 skipped, 0 failed. 435.9 s. tests/livesound.levels.test.ts: 24 of 24 pass. tests/tools.emulator.test.ts: 7 of 7 pass. Beside it ran only file reads and two one-frame pulls with ffmpeg. The whole suite was not run again after the commit of these words.
+
+tsc: exit 0 at every push. `npx vitest run tests/tools.`: 18 files, 201 pass, at the last push.
+
+A6 step 5, on main 73b5d400 (join 29): `roomSendDb: -14,` still stands at src/sound/tuning.ts line 96, its comment on lines 90 to 95. Nothing under src/ reads it and no tests/livesound* file reads it. After 6e008b6a no test reads it. On a scratch tree with lines 90 to 96 taken out: tsc exit 0; `npx vitest run tests/tools.` 18 files, 201 pass. NOT MEASURED: the whole suite on that scratch tree.
+
+The pump, by tests/tools.emulator.test.ts in a real browser:
+
+- iwer catches a fault thrown in a session's frame callback and writes it with `console.error`. It never reaches `step()`. So the pump counts `console.error` during handed-on lost frames (`handedOnFaults`).
+- A context comes back only if the page calls `preventDefault()` on `webglcontextlost`, and only if one task lies between `loseContext()` and `restoreContext()`.
+- While the pump holds, no frame reaches the page. A game that waits 5 s for the context must count that time with a timer of its own, not with frames.
+- The hand-on does not cover a loss before the session's first frame.
+
+The bench page (A6 step 9's open end): `src/faces/viewer.html?man=Sal&line=A1.01&stepped=1&renderer=page`, no `?still=1`, vite dev server, window 1520 x 1000, 4 cores, no graphics card. One run each, so the spread is UNKNOWN.
+
+| Run | `frameLimit` | Opened ms | Frames in 0.5 s | `page.screenshot` ms | `canvas.toDataURL` ms |
+|---|---|---|---|---|---|
+| A, the repo's test head (`&head=/models/test/test-head`, "head: film, 69 shapes by name") | true | 1,262 | 2 | 666, 585, 842, 732, 926 | 436 |
+| A | off | 1,254 | 72 | two tries, both over the 15,000 limit | no answer in 15,000 |
+| B, no head (the page: "no head file for Sal") | true | 977 | 15 | 115, 97, 118, 104, 108 | 104 |
+| B | off | not noted | 825 | 356 and 7,004 | 4,971 |
+
+### 4.3 What is not done
+
+1. The line `roomSendDb` is still in src/sound/tuning.ts. It is not mine to take out. The exact request went to the lead at 10:12 AM MT: file src/sound/tuning.ts, delete lines 90 to 96 (six comment lines and `roomSendDb: -14,`), by the sound engine's owner, in a join that holds agent/tools-m36 at 6e008b6a or later.
+2. The mixer's older room road is still in tools/lib/mixer.mjs (about lines 523 to 543 and 687) and tools/mix.mjs (lines 334, 349 to 350). It is walked only on a tree with no `roomEars`; main has `roomEars`. I left it so the mixer's files stay as they were for RENDER 1 and RENDER 2.
+3. The bench page with Sal's real head: UNKNOWN. My clone has no `sal-head.film.glb` and nothing under `out/work/look/ict_facekit/`. Run A used the repo's test head; I did not count its points. One resource gave a 404 in run A; I did not find which. No line was playing while I timed (row A1.01 read "none ... silent true").
+4. The cards of talkreview.mjs and radiosampler.mjs still go through `drawCards`. Only the samplers use `drawCardsWhole`, and only they have the check `cardsWhole`. No card of theirs was shortened in RENDER 1 (MEASURED: `cardsShortened` empty on those ten files), but nothing fails if one is.
+5. File 09: holdPeak's second try read -1.106 dB and the finished file reads -1.342 dB. Why the 0.24 dB: UNKNOWN.
+6. What three.js or the game does on a handed-on lost frame: NOT MEASURED. A real Quest 3 on a lost context: UNKNOWN.
+7. A6 step 8 (holdPeak once on a real clip through tools/clip.mjs): not done; no time for it.
+8. Items 5 and 6 of 3.3 stand as they were (the felt's +0.97 dB; a one-channel row with no place in a take).
+
+### 4.4 Next steps for a fresh owner, in order
+
+1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then Part 3.6 and A7 (still true).
+2. `/tmp/render28/deliver` (34 files) on my machine is kept until the lead writes "copied" for it. RENDER 2 is copied (the lead's word of 10:14 AM MT). A fresh owner on another machine has neither; ask the lead before any new render.
+3. A new render only on the lead's word with a commit: a clean worktree (`git worktree add --detach /tmp/NAME COMMIT`, `npm ci` there), then the commands of 4.5 with the mark. Read each record: checks all true, `cardsShortened` empty. If any check is false, send the record and mend nothing in the render.
+4. When the join has taken `roomSendDb` out of src/sound/tuning.ts: merge main, tsc, `npx vitest run tests/tools.` (expect 18 files, 201 pass). Then take the older room road out of tools/lib/mixer.mjs and tools/mix.mjs, with the tests still passing, in a join after Review stop 2's files are settled.
+5. If the engine's owner asks more of the pump: the two ways and `held()` are in tools/emulator/xr-emulator.ts; the default throw and its test stay word for word.
+6. The bench page with Sal's head, when the head file is in the tree: the scratch script was `out/work/bench-frameLimit/bench.mjs` (git-ignored, not pushed). It opens the page with `launch({ frameLimit })` of tools/lib/browser.mjs, counts frames for 0.5 s, times five `page.screenshot` with a 15 s bound, then `canvas.toDataURL`, and closes the browser by its handle.
+
+### 4.5 Commands and their minutes (MEASURED today)
+
+- `npm ci` on a fresh worktree: 0.1 (6 s, warm cache).
+- `npx tsc --noEmit`: under 0.1. `npx vitest run tests/tools.`: 0.9 (18 files, 201 tests). The whole `npx vitest run`, alone: 6.8 to 7.
+- `npm run take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`: about 1.
+- `node tools/talkreview.mjs --take out/work/takes/review.hand.s27.take.json --all --replace --mark "WORDS"`: 3.2 for the nine.
+- `npm run sampler -- --mark "WORDS"`: 4.8 for the seven. One group: `node tools/sampler.mjs --group beds --mark "WORDS"`: Beds 0.6, Cards 1.2, Drinks 0.9.
+- `npm run radiosampler -- --mark "WORDS"`: 0.5.
+- RENDER 1 whole, with `npm ci`: about 10. RENDER 2 whole: 2.7.
+- The cards' mend: 13 to the first push. The pump's hold: about 10. The third way: 6. A6 step 5: 5. The bench page: 3.
+
+### 4.6 Things that are easy to get wrong
+
+- main moves every few minutes. Before every push: `git fetch origin`, then `git merge-base --is-ancestor origin/main HEAD`. If it says no: merge with the two `-m` lines, run tsc and the tools tests again, then push. Put the push inside an `if`, so nothing goes up without main in it. I pushed once without it.
+- Read `TZ=America/Boise date` right before you write a time. One mail of mine was headed a minute off without a read and I corrected it.
+- Run the whole vitest truly alone. My first run had 2 timeouts from my own side load; alone it had none.
+- `--replace` is on talkreview, sampler and radiosampler. Without it the keep rule refuses a file of the same name with other bytes in deliver/. That is the rule, not a fault.
+- B130: close only a browser you started, by its handle or its process number. Stop a dev server by its own process group number.
+- Never render for Review in the clone. Trial files stay under `out/work/` and never go to `deliver/` or into a mail.
+- A second card of a long sound is silent by the lead's call. Do not make it play again.
+- The pump: a test that wants the context back must call `preventDefault()` on `webglcontextlost` and leave one task before `restoreContext()`.
 
 ---
 
