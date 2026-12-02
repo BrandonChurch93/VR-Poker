@@ -275,6 +275,45 @@ link `node_modules` into it. A job left running behind a command must be started
      (read to a screen reader as "Sit down at the table and start the night"), "How to play" and
      "Credits". Nothing says why the picture went. That is for the manager to weigh; a sentence for it
      would be Brandon's.
+   - WHAT "SIT DOWN" DOES WITH THE NIGHT AFTER SUCH AN END, AS IT IS TODAY (the manager's question, 9:42
+     AM MT; read on agent/core 49a3c685; nothing changed). The short answer: THE NIGHT GOES ON. It does
+     not start again.
+     1. What `Page.onSessionEnd` does to the game's state. STATED: the page's listener (`sessionEnded`,
+        src/ui/page/page.ts line 294) calls `page.standUp()` (line 302), which is src/main.ts line 360:
+        `sound.standUp()` (361), `api.stand()` (364), `api.headset.end()` (366). `stand` is one line
+        (src/capture/api.ts line 591): it sets `seated` to false. STATED: with `seated` false the live
+        loop steps no tick (`night.engine.follow` is called only when seated, line 315) and keeps
+        `before = ms` (line 329), so the time away is never played. STATED: nothing in that road makes a
+        new night, writes to the world, or saves anything. The one night of the page is made once at
+        load (`let night`, line 89; `startGame`, line 140) and again only by `reset()` (line 490), a
+        tool's call that the page never makes. MEASURED (tests/engine.headset.test.ts, in the emulator,
+        passed 5 of 5 in today's whole runs): after the end the ticks have stopped (line 329:
+        `ended.stopped`), `seated()` is false, the page's state is "first", "Sit down" is shown, not
+        disabled and has the focus.
+     2. What the press of "Sit down" does next. STATED: the click (page.ts line 206; `go`, line 201)
+        calls `page.sitDown` (line 204), which is src/main.ts line 337: `sound.sitDown()` in the press
+        itself (339), a new headset session where there is a headset (345 to 351), then `api.sit()`
+        (353). `sit` (api.ts line 586) sets `seated` to true and returns the night's tick; it makes
+        nothing. MEASURED (the same test, lines 334 to 350): a second session starts, the room is placed
+        again under the head, the page's state is "seated", and the night's tick goes on from where it
+        stood (`more.from >= tickBetween`) with no tick lost (`more.lostTicks` 0).
+     3. The seed, the hand number and the stacks. STATED, not run: all three are kept, because it is the
+        same world of the same night (steps 1 and 2; no line between them writes to it). The men stand
+        mid-move where they were and go on from there. MEASURED of this only: the tick goes on. No test
+        reads the seed, the hand number or the stacks before and after; M45's test can add those three
+        reads.
+     4. The sound. STATED from src/sound/index.ts (not the engine's folder): `standUp()` (line 207) makes
+        the player silent, `sitDown()` (line 200) resumes it. What is heard at the end and after the
+        second press (a line that was half said, the beds): UNKNOWN; nobody heard it.
+     5. After a night that is OVER. STATED, not run: the world's screen stays "over" (src/ui/system.ts
+        line 71), so a press of "Sit down" is followed at the next frame by the page standing up again
+        with "Good night. The chair is still warm if you want another go." (page.ts lines 270 to 283; in
+        a headset the loop ends the new session at once, api.ts line 337). A new night comes only with a
+        new load of the page; the count of nights played was saved once at the end (api.ts line 319).
+     6. For M45. STATED: if its end takes this road, the next "Sit down" takes the same night on from the
+        tick where it was held: the same seed, hand and stacks. Whether a picture is drawn then, after a
+        context that never came back: UNKNOWN (point iii above). On a headset: UNKNOWN; the emulator is
+        not a headset.
    - Where the 5 s lives: `config/showcase.json` is not the engine's. Ask the lead for the row, word for
      word, or keep it as a named number in src/core with his word.
    - The test: tests/engine.headset.test.ts is the pattern (iwer; 75 s alone). The loss is forced with
