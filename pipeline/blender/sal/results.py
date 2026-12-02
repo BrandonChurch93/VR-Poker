@@ -142,8 +142,12 @@ if os.path.exists(fp):
         note = f" ({x['note']})" if x.get('note') else ''
         w(f"| {x['key']} | {x['what']}{note} | {x['V1']} | {x['build'] if x['build'] is not None else 'not measured'} | {ratio} | {x['how']} |")
     w('')
+    rr = {x['key']: x['V1 over build'] for x in fv['rows']}
+    man = [rr[k] for k in ('a', 'b', 'c') if rr.get(k)]
+    glass = [rr[k] for k in ('f_h', 'f_w') if rr.get(k)]
     w('What the table says, as numbers only: every thing that is in both stands larger in V1 than in the build, the table')
-    w('included. The man by 1.24 to 1.37, the table by 1.37 or more, his glass by 1.6 to 1.8, a card by 2.05.')
+    w(f"included. The man by {min(man)} to {max(man)}, the table by {rr['d_wide']} or more, his glass by {min(glass)} to {max(glass)}, a card by {rr['e_card']}.")
+    w('The hand row is not like for like (see its notes).')
 w('')
 w('## 5. The actions')
 w('')
