@@ -1,0 +1,247 @@
+{
+ "id": "G4.04",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.067,
+ "frames": 125,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.248
+  },
+  {
+   "word": "bald",
+   "sounds": "B AO1 L D",
+   "from": "dictionary",
+   "start": 0.304,
+   "end": 0.528
+  },
+  {
+   "word": "What's",
+   "sounds": "W AH1 T S",
+   "from": "dictionary",
+   "start": 0.64,
+   "end": 0.976
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 1.032,
+   "end": 1.144
+  },
+  {
+   "word": "gonna",
+   "sounds": "G AA1 N AH0",
+   "from": "dictionary",
+   "start": 1.2,
+   "end": 1.481
+  },
+  {
+   "word": "hold",
+   "sounds": "HH OW1 L D",
+   "from": "dictionary",
+   "start": 1.537,
+   "end": 1.761
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.198
+  },
+  {
+   "word": 0,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.198,
+   "end": 0.248
+  },
+  {
+   "word": 1,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.304,
+   "end": 0.348
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.348,
+   "end": 0.441
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.441,
+   "end": 0.485
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.485,
+   "end": 0.528
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.693,
+   "end": 0.826
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.826,
+   "end": 0.888
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.888,
+   "end": 0.976
+  },
+  {
+   "word": 3,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.032,
+   "end": 1.109
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.109,
+   "end": 1.144
+  },
+  {
+   "word": 4,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.2,
+   "end": 1.249
+  },
+  {
+   "word": 4,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.249,
+   "end": 1.353
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.353,
+   "end": 1.408
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.408,
+   "end": 1.481
+  },
+  {
+   "word": 5,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.537,
+   "end": 1.561
+  },
+  {
+   "word": 5,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.561,
+   "end": 1.676
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.676,
+   "end": 1.718
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.718,
+   "end": 1.761
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 24,
+ "wordless": [],
+ "leanedOn": [
+  "bald",
+  "What's",
+  "gonna"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "24 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

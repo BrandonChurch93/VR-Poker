@@ -1,0 +1,476 @@
+{
+ "id": "B5.09",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 4.467,
+ "frames": 269,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "You're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.45
+  },
+  {
+   "word": "raising",
+   "sounds": "R EY1 Z IH0 NG",
+   "from": "dictionary",
+   "start": 0.512,
+   "end": 0.944
+  },
+  {
+   "word": "me",
+   "sounds": "M IY1",
+   "from": "dictionary",
+   "start": 1.006,
+   "end": 1.13
+  },
+  {
+   "word": "In",
+   "sounds": "IH0 N",
+   "from": "dictionary",
+   "start": 1.253,
+   "end": 1.377
+  },
+  {
+   "word": "my",
+   "sounds": "M AY1",
+   "from": "dictionary",
+   "start": 1.438,
+   "end": 1.562
+  },
+  {
+   "word": "bar",
+   "sounds": "B AA1 R",
+   "from": "dictionary",
+   "start": 1.624,
+   "end": 1.809
+  },
+  {
+   "word": "Good",
+   "sounds": "G UH1 D",
+   "from": "dictionary",
+   "start": 1.932,
+   "end": 2.179
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 2.303,
+   "end": 2.364
+  },
+  {
+   "word": "respect",
+   "sounds": "R IH0 S P EH1 K T",
+   "from": "dictionary",
+   "start": 2.426,
+   "end": 2.858
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 2.92,
+   "end": 3.044
+  },
+  {
+   "word": "I'll",
+   "sounds": "AY1 L",
+   "from": "dictionary",
+   "start": 3.167,
+   "end": 3.414
+  },
+  {
+   "word": "remember",
+   "sounds": "R IH0 M EH1 M B ER0",
+   "from": "dictionary",
+   "start": 3.476,
+   "end": 3.97
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 4.031,
+   "end": 4.155
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.159
+  },
+  {
+   "word": 0,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.159,
+   "end": 0.358
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.358,
+   "end": 0.45
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.512,
+   "end": 0.568
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.568,
+   "end": 0.718
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.718,
+   "end": 0.798
+  },
+  {
+   "word": 1,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.798,
+   "end": 0.881
+  },
+  {
+   "word": 1,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.881,
+   "end": 0.944
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.006,
+   "end": 1.049
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.049,
+   "end": 1.13
+  },
+  {
+   "word": 3,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.253,
+   "end": 1.323
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.323,
+   "end": 1.377
+  },
+  {
+   "word": 4,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.438,
+   "end": 1.475
+  },
+  {
+   "word": 4,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.475,
+   "end": 1.562
+  },
+  {
+   "word": 5,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.624,
+   "end": 1.668
+  },
+  {
+   "word": 5,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.668,
+   "end": 1.764
+  },
+  {
+   "word": 5,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.764,
+   "end": 1.809
+  },
+  {
+   "word": 6,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.932,
+   "end": 1.992
+  },
+  {
+   "word": 6,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.992,
+   "end": 2.12
+  },
+  {
+   "word": 6,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.12,
+   "end": 2.179
+  },
+  {
+   "word": 7,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.303,
+   "end": 2.364
+  },
+  {
+   "word": 8,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.426,
+   "end": 2.474
+  },
+  {
+   "word": 8,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.474,
+   "end": 2.545
+  },
+  {
+   "word": 8,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.545,
+   "end": 2.613
+  },
+  {
+   "word": 8,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 2.613,
+   "end": 2.661
+  },
+  {
+   "word": 8,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.661,
+   "end": 2.763
+  },
+  {
+   "word": 8,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.763,
+   "end": 2.811
+  },
+  {
+   "word": 8,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.811,
+   "end": 2.858
+  },
+  {
+   "word": 9,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.92,
+   "end": 3.004
+  },
+  {
+   "word": 9,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.004,
+   "end": 3.044
+  },
+  {
+   "word": 10,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.167,
+   "end": 3.348
+  },
+  {
+   "word": 10,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 3.348,
+   "end": 3.414
+  },
+  {
+   "word": 11,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 3.476,
+   "end": 3.528
+  },
+  {
+   "word": 11,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.528,
+   "end": 3.607
+  },
+  {
+   "word": 11,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 3.607,
+   "end": 3.667
+  },
+  {
+   "word": 11,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.667,
+   "end": 3.779
+  },
+  {
+   "word": 11,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 3.779,
+   "end": 3.839
+  },
+  {
+   "word": 11,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 3.839,
+   "end": 3.891
+  },
+  {
+   "word": 11,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.891,
+   "end": 3.97
+  },
+  {
+   "word": 12,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 4.031,
+   "end": 4.116
+  },
+  {
+   "word": 12,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 4.116,
+   "end": 4.155
+  }
+ ],
+ "closures": 6,
+ "lipToTeeth": 0,
+ "pastTop": 12,
+ "wordless": [],
+ "leanedOn": [
+  "raising",
+  "bar",
+  "Good",
+  "respect",
+  "remember"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ],
+  [
+   86,
+   "grudging",
+   0.6
+  ],
+  [
+   175,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [
+  "12 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

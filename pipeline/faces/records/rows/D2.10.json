@@ -1,0 +1,105 @@
+{
+ "id": "D2.10",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.54,
+ "frames": 213,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.10.timing.passed",
+  "file": "public/audio/opus/voice/D2.10.json",
+  "sha": "baf9c582807f4d09"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Allergies",
+   "sounds": "AE1 L ER0 JH IY0 Z",
+   "from": "dictionary",
+   "start": 2.494,
+   "end": 3.238
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.432,
+   "end": 2.671
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.671,
+   "end": 2.754
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.754,
+   "end": 2.878
+  },
+  {
+   "word": 0,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.878,
+   "end": 2.996
+  },
+  {
+   "word": 0,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.996,
+   "end": 3.12
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 3.12,
+   "end": 3.238
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 147,
+   "pulses": 5
+  }
+ ],
+ "leanedOn": [
+  "Allergies"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.10.wav"
+}

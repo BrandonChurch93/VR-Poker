@@ -1,0 +1,103 @@
+{
+ "id": "D1.106",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Which",
+   "sounds": "W IH1 CH",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.413
+  },
+  {
+   "word": "piece",
+   "sounds": "P IY1 S",
+   "from": "dictionary",
+   "start": 0.48,
+   "end": 0.813
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.145
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.145,
+   "end": 0.306
+  },
+  {
+   "word": 0,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.306,
+   "end": 0.413
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.553
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.553,
+   "end": 0.709
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.709,
+   "end": 0.813
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Which"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

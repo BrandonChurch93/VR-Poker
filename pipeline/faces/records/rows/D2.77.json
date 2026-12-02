@@ -1,0 +1,269 @@
+{
+ "id": "D2.77",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.47,
+ "frames": 209,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.77.timing.passed",
+  "file": "public/audio/opus/voice/D2.77.json",
+  "sha": "f8b3f3caefb73576"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "He",
+   "sounds": "HH IY1",
+   "from": "dictionary",
+   "start": 0.06,
+   "end": 0.16
+  },
+  {
+   "word": "stops",
+   "sounds": "S T AA1 P S",
+   "from": "dictionary",
+   "start": 0.261,
+   "end": 0.682
+  },
+  {
+   "word": "Walks",
+   "sounds": "W AO1 K S",
+   "from": "dictionary",
+   "start": 1.304,
+   "end": 1.565
+  },
+  {
+   "word": "over",
+   "sounds": "OW1 V ER0",
+   "from": "dictionary",
+   "start": 1.725,
+   "end": 1.905
+  },
+  {
+   "word": "Eats",
+   "sounds": "IY1 T S",
+   "from": "dictionary",
+   "start": 2.628,
+   "end": 2.808
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 2.888,
+   "end": 2.989
+  },
+  {
+   "word": "hat",
+   "sounds": "HH AE1 T",
+   "from": "dictionary",
+   "start": 3.049,
+   "end": 3.269
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0,
+   "end": 0.081
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.081,
+   "end": 0.16
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.261,
+   "end": 0.347
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.407
+  },
+  {
+   "word": 1,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.407,
+   "end": 0.536
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.536,
+   "end": 0.596
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.596,
+   "end": 0.682
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.242,
+   "end": 1.345
+  },
+  {
+   "word": 2,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.345,
+   "end": 1.448
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.448,
+   "end": 1.496
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.496,
+   "end": 1.565
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.663,
+   "end": 1.812
+  },
+  {
+   "word": 3,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.812,
+   "end": 1.857
+  },
+  {
+   "word": 3,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.857,
+   "end": 1.905
+  },
+  {
+   "word": 4,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.566,
+   "end": 2.712
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.712,
+   "end": 2.752
+  },
+  {
+   "word": 4,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.752,
+   "end": 2.808
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.888,
+   "end": 2.937
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.937,
+   "end": 2.989
+  },
+  {
+   "word": 6,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 3.049,
+   "end": 3.083
+  },
+  {
+   "word": 6,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.083,
+   "end": 3.21
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.21,
+   "end": 3.269
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "stops",
+  "Walks",
+  "Eats"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.77.wav"
+}

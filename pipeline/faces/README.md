@@ -1,5 +1,10 @@
 # pipeline/faces — what Phase 0 measured for the mouth
 
+**Dec 2, 2026: the bake is built.** For the commands, their times and what to run when the head, the
+sound or the script changes, read `HANDOVER.md`. For the file the player reads, read `FORMAT.md`. The
+measured choice of the mouth route is `records/choice.json`. What follows below is the Phase 0 record,
+kept as it was.
+
 Made Dec 1, 2026, between 9:29 PM and about 9:45 PM MT (America/Boise), by the faces helper, on branch `agent/pipeline-faces`. It covers the last two items of `kit/14-FACES.md`, section 8: the speed of the model candidate on this workspace's processor with its licence saved, and the pronouncing dictionary for the letters route with its licence.
 
 **Updated Dec 1, 2026, about 10:53 PM MT**, after the manager's addendum 001 (`kit/addenda/001-shop-lines.md`, section 3, point 2; main at `6ab76ac`). `script/lines.json` grew from 555 rows to 657. The dictionary coverage below was measured again on the 657 rows, and a rule for stutters was added for row G4.24. The earlier coverage numbers, made at 9:37 PM MT from 555 rows, are kept beside the new ones and inside the record under `previous_record`. Job 1, the model, was not run again: nothing in it depends on the script.

@@ -1,0 +1,414 @@
+{
+ "id": "G3.16",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 3.8,
+ "frames": 229,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Did",
+   "sounds": "D IH1 D",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.263
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.324,
+   "end": 0.384
+  },
+  {
+   "word": "blink",
+   "sounds": "B L IH1 NG K",
+   "from": "dictionary",
+   "start": 0.445,
+   "end": 0.75
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.871,
+   "end": 0.932
+  },
+  {
+   "word": "blinked",
+   "sounds": "B L IH1 NG K T",
+   "from": "dictionary",
+   "start": 0.993,
+   "end": 1.419
+  },
+  {
+   "word": "Do",
+   "sounds": "D UW1",
+   "from": "dictionary",
+   "start": 1.541,
+   "end": 1.663
+  },
+  {
+   "word": "another",
+   "sounds": "AH0 N AH1 DH ER0",
+   "from": "dictionary",
+   "start": 1.724,
+   "end": 2.15
+  },
+  {
+   "word": "one",
+   "sounds": "W AH1 N",
+   "from": "dictionary",
+   "start": 2.211,
+   "end": 2.393
+  },
+  {
+   "word": "I'll",
+   "sounds": "AY1 L",
+   "from": "dictionary",
+   "start": 2.515,
+   "end": 2.759
+  },
+  {
+   "word": "do",
+   "sounds": "D UW1",
+   "from": "dictionary",
+   "start": 2.819,
+   "end": 2.941
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 3.002,
+   "end": 3.185
+  },
+  {
+   "word": "face",
+   "sounds": "F EY1 S",
+   "from": "dictionary",
+   "start": 3.246,
+   "end": 3.489
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.124
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.124,
+   "end": 0.219
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.219,
+   "end": 0.263
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.324,
+   "end": 0.384
+  },
+  {
+   "word": 2,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.445,
+   "end": 0.494
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.494,
+   "end": 0.542
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.542,
+   "end": 0.646
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.646,
+   "end": 0.701
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.701,
+   "end": 0.75
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.871,
+   "end": 0.932
+  },
+  {
+   "word": 4,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.993,
+   "end": 1.052
+  },
+  {
+   "word": 4,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.052,
+   "end": 1.11
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.11,
+   "end": 1.235
+  },
+  {
+   "word": 4,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.235,
+   "end": 1.302
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.302,
+   "end": 1.361
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.361,
+   "end": 1.419
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.541,
+   "end": 1.58
+  },
+  {
+   "word": 5,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.58,
+   "end": 1.663
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.724,
+   "end": 1.807
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.807,
+   "end": 1.87
+  },
+  {
+   "word": 6,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.87,
+   "end": 1.988
+  },
+  {
+   "word": 6,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.988,
+   "end": 2.067
+  },
+  {
+   "word": 6,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.067,
+   "end": 2.15
+  },
+  {
+   "word": 7,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 2.211,
+   "end": 2.248
+  },
+  {
+   "word": 7,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.248,
+   "end": 2.343
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.343,
+   "end": 2.393
+  },
+  {
+   "word": 8,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.515,
+   "end": 2.693
+  },
+  {
+   "word": 8,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.693,
+   "end": 2.759
+  },
+  {
+   "word": 9,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.819,
+   "end": 2.858
+  },
+  {
+   "word": 9,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.858,
+   "end": 2.941
+  },
+  {
+   "word": 10,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 3.002,
+   "end": 3.091
+  },
+  {
+   "word": 10,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.091,
+   "end": 3.185
+  },
+  {
+   "word": 11,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 3.246,
+   "end": 3.308
+  },
+  {
+   "word": 11,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.308,
+   "end": 3.427
+  },
+  {
+   "word": 11,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 3.427,
+   "end": 3.489
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "blink",
+  "blinked",
+  "another",
+  "I'll",
+  "face"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.6
+  ],
+  [
+   103,
+   "eager",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}
