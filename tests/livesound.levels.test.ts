@@ -226,3 +226,6 @@ describe("the mixer and the live player set one level (M31)", () => {
     expect(apart).toEqual([]);
   });
 });
+
+// The room of both players (M36) is held in tests/livesound.room.test.ts (its kind, points a to e)
+// and in tests/livesound.roomfeed.test.ts (the feed, in the live player and beside the mixer).

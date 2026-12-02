@@ -3,11 +3,12 @@
 // them says how anything sounds.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { addSound, type FrameInfo, type World } from "../src/core/world";
+import { addSound, type FrameInfo, type SoundEvent, type World } from "../src/core/world";
 import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
-import { guardCurve, guardOut } from "../src/sound/player";
-import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
+import { roomEars, roomTailOverDryDb } from "../src/sound/room";
+import { guardCounter, guardCurve, guardOut } from "../src/sound/player";
+import { FakeAnalyser, FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 
@@ -398,22 +399,66 @@ describe("the radio and the one short room", () => {
     expect(bus).toBe(sound.parts().player?.buses.radio);
     expect((gain as FakeGain).gain.value).toBeCloseTo(db(TUNING.tapeAboveRadioDb - config.mix.radioBelowVoiceDb), 12);
   });
-  it("sends the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry", async () => {
+  it("feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36)", async () => {
     const { audio, sound } = await page();
     const rooms = audio.made.filter((n): n is FakeConvolver => n instanceof FakeConvolver);
     expect(rooms.length).toBe(1);
-    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds, 6);
+    // The room is the one of both players: the answer of `roomEars`, one channel an ear, not scaled by the browser.
+    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds * 2, 6);
+    expect(rooms[0].buffer?.numberOfChannels).toBe(2);
+    expect(rooms[0].normalize).toBe(false);
+    // It is fed one channel: fed two, the browser would play each side through one ear's answer only.
+    expect([rooms[0].channelCount, rooms[0].channelCountMode, rooms[0].channelInterpretation]).toEqual([1, "explicit", "speakers"]);
     expect(rooms[0].reaches(audio.destination)).toBe(true);
+    // The buses carry placed sound: none of them runs into the room. The feeds do, each at 1, and the return is at 1.
     const buses = sound.parts().player?.buses as unknown as Record<string, FakeGain>;
-    for (const name of ["voice", "effects", "radio"]) expect(buses[name].reaches(rooms[0]), name).toBe(true);
-    expect(buses.beds.reaches(rooms[0])).toBe(false);
-    for (const name of ["voice", "effects", "radio", "beds"]) expect(buses[name].reaches(audio.destination), name).toBe(true);
-    // The room's tail is made from the config's seed: the same on every visit, and it dies away.
+    for (const name of ["voice", "effects", "radio", "beds"]) {
+      expect(buses[name].reaches(rooms[0]), name).toBe(false);
+      expect(buses[name].reaches(audio.destination), name).toBe(true);
+    }
+    const room = sound.parts().player?.room as unknown as { feeds: Record<string, FakeGain>; node: FakeConvolver; back: FakeGain };
+    expect(room.node).toBe(rooms[0]);
+    expect(Object.keys(room.feeds).sort()).toEqual(["effects", "radio", "voice"]);
+    for (const name of ["voice", "effects", "radio"]) {
+      expect(room.feeds[name].gain.value, name).toBe(1);
+      expect(room.feeds[name].outputs, name).toEqual([rooms[0]]);
+    }
+    expect(room.back.gain.value).toBe(1);
+    expect(rooms[0].outputs).toEqual([room.back]);
+    // The answer is made from the config's numbers alone: the same on every visit, the very samples of room.ts.
     const again = (await page()).audio.made.find((n): n is FakeConvolver => n instanceof FakeConvolver);
-    const a = rooms[0].buffer?.getChannelData(0) as Float32Array;
-    expect(Array.from(again?.buffer?.getChannelData(0) ?? []).slice(0, 64)).toEqual(Array.from(a).slice(0, 64));
-    const loud = (from: number, to: number) => Math.max(...Array.from(a.slice(from, to)).map(Math.abs));
-    expect(loud(a.length - 500, a.length)).toBeLessThan(loud(0, 500) / 100);
+    const ears = roomEars(config.mix.roomReverbSeconds, audio.sampleRate, config.mix.roomTailBelowDryDb);
+    for (const [ch, ear] of [ears.left, ears.right].entries()) {
+      const a = rooms[0].buffer?.getChannelData(ch) as Float32Array;
+      expect(Array.from(again?.buffer?.getChannelData(ch) ?? [])).toEqual(Array.from(a));
+      expect(Array.from(a)).toEqual(Array.from(ear));
+    }
+    // THE SEND'S LEVEL: with every gain on the way at 1, the level is the buffer's own. By the click measure it is mix.roomTailBelowDryDb.
+    const held = { left: rooms[0].buffer?.getChannelData(0) as Float32Array, right: rooms[0].buffer?.getChannelData(1) as Float32Array };
+    expect(Math.abs(roomTailOverDryDb(held, config.mix.roomReverbSeconds, audio.sampleRate) + config.mix.roomTailBelowDryDb)).toBeLessThanOrEqual(config.mix.roomTailToleranceDb);
+  });
+  it("takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4)", async () => {
+    const { audio, sound } = await page();
+    const player = sound.parts().player;
+    const room = player?.room as unknown as { feeds: Record<string, FakeGain>; node: FakeConvolver };
+    const at: [number, number, number] = [0.4, 0.9, -0.2];
+    const row = (r: Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind">): SoundEvent => ({ tick: 1, action: "play", at, source: null, gain: 1, take: 0, rate: 1, loop: false, key: null, offsetTicks: 0, fadeTicks: 0, ...r }) as SoundEvent;
+    const world = { tick: 2, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [row({ id: "cards.deal", kind: "sound" }), row({ id: "bed.room_tone", kind: "sound", loop: true, key: "bed:room_tone" })] } } as unknown as World;
+    const before = audio.made.length;
+    player?.sync(world);
+    const made = audio.made.slice(before);
+    const panners = made.filter((n): n is FakePanner => n instanceof FakePanner);
+    expect(player?.stats().started).toBeGreaterThanOrEqual(1);
+    expect(panners.length).toBeGreaterThanOrEqual(1);
+    // No panner reaches the room: what the room is fed has no place and has not fallen with distance.
+    for (const p of panners) expect(p.reaches(room.node)).toBe(false);
+    // The plain sound's own gain runs into the effects feed and into its panner, side by side.
+    const gains = made.filter((n): n is FakeGain => n instanceof FakeGain);
+    const fed = gains.filter((g) => g.outputs.includes(room.feeds.effects));
+    expect(fed.length).toBe(1);
+    expect(fed[0].outputs.some((o) => o instanceof FakePanner)).toBe(true);
+    // A bed feeds nothing to the room.
+    expect(gains.filter((g) => g.outputs.some((o) => Object.values(room.feeds).includes(o as FakeGain))).length).toBe(1);
   });
 });
 
@@ -448,9 +493,13 @@ describe("the guard at the master (decision B74)", () => {
     const master = sound.parts().player?.master as FakeGain;
     expect(master.reaches(shapers[0])).toBe(true);
     expect(shapers[0].reaches(audio.destination)).toBe(true);
-    // Nothing of the master goes round the guard.
-    expect(master.outputs.length).toBe(1);
+    // Nothing of the master goes round the guard: its one way to the output is the guard's. Its other
+    // output is the guard's count (M37), which only reads and runs into nothing that plays.
+    expect(master.outputs.length).toBe(2);
     expect(master.outputs[0]).not.toBe(audio.destination);
+    expect((master.outputs[0] as FakeNode).reaches(shapers[0])).toBe(true);
+    expect((master.outputs[1] as FakeNode).kind).toBe("splitter");
+    expect((master.outputs[1] as FakeNode).reaches(audio.destination)).toBe(false);
     expect(shapers[0].oversample).toBe(TUNING.guardOversample);
     const curve = shapers[0].curve as Float32Array;
     expect(curve.length).toBe(TUNING.guardPoints);
@@ -466,5 +515,104 @@ describe("the guard at the master (decision B74)", () => {
     // The table holds 32-bit numbers: the ceiling as such a number.
     expect(curve[curve.length - 1]).toBeLessThanOrEqual(Math.fround(db(TUNING.guardCeilingDb)));
     expect(curve[curve.length - 1]).toBeGreaterThan(db(config.mix.truePeakMaxDb));
+  });
+});
+
+describe("the guard keeps count (the manager's call M37)", () => {
+  const threshold = db(config.mix.truePeakMaxDb);
+  const ceiling = db(TUNING.guardCeilingDb);
+  const rate = 48000;
+  const counter = () => guardCounter(threshold, ceiling, rate, TUNING.guardHoldJoinSeconds);
+  it("counts nothing under the threshold, and nothing at it", () => {
+    const c = counter();
+    c.take([Float32Array.from([0, 0.5, -0.5, threshold, -threshold]), Float32Array.from([0.1, 0.2, 0.3, 0.4, 0.5])], 0);
+    expect(c.counts()).toEqual({ holds: 0, heldSeconds: 0, deepestDb: 0, unseenSeconds: 0 });
+  });
+  it("counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken", () => {
+    const c = counter();
+    const left = new Float32Array(4800);
+    const right = new Float32Array(4800);
+    // Three samples over the threshold within 1 ms, on either side: one hold, from frame 100 to frame 140.
+    left[100] = 0.95;
+    right[120] = -1.2;
+    left[140] = 0.9;
+    c.take([left, right], 0);
+    const got = c.counts();
+    expect(got.holds).toBe(1);
+    expect(got.heldSeconds).toBeCloseTo(41 / rate, 12);
+    expect(got.deepestDb).toBeCloseTo(20 * Math.log10(guardOut(1.2, threshold, ceiling) / 1.2), 5);
+    expect(got.deepestDb).toBeLessThan(-2);
+  });
+  it("counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches", () => {
+    const c = counter();
+    const join = Math.round(TUNING.guardHoldJoinSeconds * rate);
+    const a = new Float32Array(1000);
+    a[10] = 0.95;
+    const b = new Float32Array(3 * join);
+    b[join - 991] = 0.95; // frame 1000 + join - 991 = join + 9: one frame short of a join after frame 10, the same hold
+    b[2 * join - 991] = 0.95; // frame 2 join + 9: a whole join after the last, a new hold
+    c.take([a], 0);
+    c.take([b], 1000);
+    expect(c.counts().holds).toBe(2);
+    // The first hold lasts from frame 10 to frame join + 9; the second is one frame.
+    expect(c.counts().heldSeconds).toBeCloseTo((join + 1) / rate, 12);
+  });
+  it("counts a stretch handed over twice once, and says how much it never saw", () => {
+    const once = counter();
+    const twice = counter();
+    const x = new Float32Array(3000);
+    for (const i of [5, 700, 2999]) x[i] = 1.1;
+    once.take([x], 0);
+    twice.take([x.subarray(0, 2000)], 0);
+    twice.take([x.subarray(1000, 3000)], 1000);
+    expect(twice.counts()).toEqual(once.counts());
+    const gap = counter();
+    gap.take([x.subarray(0, 1000)], 0);
+    gap.take([x.subarray(2000, 3000)], 2000);
+    expect(gap.counts().unseenSeconds).toBeCloseTo(1000 / rate, 12);
+  });
+  it("reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line", async () => {
+    const { audio, sound } = await page();
+    const player = sound.parts().player;
+    const watchers = audio.made.filter((n): n is FakeAnalyser => n instanceof FakeAnalyser);
+    expect(watchers.length).toBe(2);
+    for (const w of watchers) expect(w.fftSize).toBe(TUNING.guardWatchFrames);
+    const master = player?.master as FakeGain;
+    const split = master.outputs[1] as FakeNode;
+    expect(split.outputs).toEqual(watchers);
+    expect(split.outputOf).toEqual([0, 1]);
+    for (const w of watchers) expect(w.outputs.length).toBe(0);
+    expect(player?.stats()).toMatchObject({ guardWatched: true, guardHolds: 0, guardHeldSeconds: 0, guardDeepestDb: 0, guardUnseenSeconds: 0 });
+    expect(sound.statsLine()).toContain("guard held 0 times, 0.0 ms in all, deepest 0.00 dB");
+    // One drawn frame with nothing over the threshold, then one in which the left side went over it for 3 samples.
+    const world = { tick: 1, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [] } } as unknown as World;
+    audio.advance(0.05);
+    player?.sync(world);
+    expect(player?.stats().guardHolds).toBe(0);
+    audio.advance(1 / hz);
+    const heard = new Float32Array(TUNING.guardWatchFrames);
+    heard.set([0.93, 1.0, 0.93], heard.length - 300);
+    watchers[0].heard = heard;
+    player?.sync(world);
+    // The same samples are still in the look-back a frame later: they are not counted again.
+    audio.advance(1 / hz);
+    const later = new Float32Array(TUNING.guardWatchFrames);
+    later.set(heard.subarray(Math.round(audio.sampleRate / hz)), 0);
+    watchers[0].heard = later;
+    player?.sync(world);
+    const stats = player?.stats();
+    expect(stats?.guardHolds).toBe(1);
+    expect(stats?.guardHeldSeconds).toBeCloseTo(3 / audio.sampleRate, 12);
+    expect(stats?.guardDeepestDb).toBeCloseTo(20 * Math.log10(guardOut(1, threshold, ceiling)), 9);
+    expect(stats?.guardUnseenSeconds).toBe(0);
+    expect(sound.statsLine()).toContain(`guard held 1 times, ${((3 / audio.sampleRate) * 1000).toFixed(1)} ms in all, deepest ${(20 * Math.log10(guardOut(1, threshold, ceiling))).toFixed(2)} dB`);
+  });
+  it("keeps no count on a player made without the guard, and says so", async () => {
+    const { createPlayer } = await import("../src/sound/player");
+    const audio = new FakeAudio();
+    const loader = { pieces: () => [], buffer: () => undefined, want: () => {}, release: () => {}, fileState: () => "absent" } as never;
+    const player = createPlayer({ audio, loader, config, clock: { tickHz: hz } as never, guard: false });
+    expect(player.stats().guardWatched).toBe(false);
+    expect(audio.made.some((n) => n instanceof FakeAnalyser)).toBe(false);
   });
 });
