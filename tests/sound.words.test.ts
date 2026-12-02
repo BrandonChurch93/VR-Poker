@@ -5,7 +5,7 @@ import fs from "node:fs";
 // @ts-expect-error a plain module with no types
 import { wordsOf, hearing, twoHearings, rowsInScene, numberWords } from "../pipeline/sound/lib/words.mjs";
 
-const same = JSON.parse(fs.readFileSync("pipeline/sound/stt/same-words.json", "utf8"));
+const same = JSON.parse(fs.readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords;
 const hear = (spoken: string, heard: string, more: object = {}) => hearing({ spoken, heard, same: same.same, syllables: same.wordless.syllables, ...more });
 
 describe("the words heard against the row's words (kit/addenda/009, section 5)", () => {

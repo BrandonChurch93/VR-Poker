@@ -2,7 +2,7 @@
 
 The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24). STATED by a tool: faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; models small.en then medium.en. No ElevenLabs call and no credits. It is a tool's word, not a hearing: nobody in the build can hear.
 
-- Each cut file is heard by itself. Compared: the row's `spoken` words with the words heard, letters and digits only, case aside, a number as digits or as words, and the spellings of `pipeline/sound/stt/same-words.json`. Laugh and breath syllables are not words where the row asks for a wordless sound.
+- Each cut file is heard by itself. Compared: the row's `spoken` words with the words heard, letters and digits only, case aside, a number as digits or as words, and the spellings of `config/showcase.json, key elevenlabs.checks.sameWords`. Laugh and breath syllables are not words where the row asks for a wordless sound.
 - Two hearings: a row the first model does not hear as its own words is heard by the second. If either hears the row's words, the row passes. A take is never failed on one hearing alone.
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.

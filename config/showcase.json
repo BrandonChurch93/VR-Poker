@@ -360,6 +360,51 @@
       "loopJoinWindowSeconds": 0.05,
       "loopJoinStepMaxRatio": 1.0,
       "clipRunSamples": 3,
+      "sameWords": {
+        "note": "kit/addenda/009, section 5 (M24); Decision B39 (the lead, Dec 2, 2026, 3:57 AM MT): spellings that are the same word said, and the wordless syllables, for the speech-to-text check of the voice files. Read by pipeline/sound/lib/words.mjs. A short list; each pair is logged here when it is added, with who added it, when, and the row that asked for it. Compared after lower-casing and with letters and digits only. Two rules of the comparison live in the code beside it and are logged here too: a dollar sign before a number is the word \"dollar\" after it (\"$3\" = \"three dollar\"; the buyer, Dec 2, 2026, for C6.20), and a row that is only a laugh passes on a laugh (the buyer, Dec 2, 2026, for C6.21).",
+        "same": [
+          {
+            "said": "'em",
+            "heard": "them",
+            "added": "the manager, kit/addenda/009, Dec 2, 2026"
+          },
+          {
+            "said": "gimme",
+            "heard": "give me",
+            "added": "the manager, kit/addenda/009, Dec 2, 2026"
+          }
+        ],
+        "wordless": {
+          "note": "Laugh and breath syllables: heard where the row's tag, sound_lead or sound_mid asks for a wordless sound, they are not words.",
+          "syllables": [
+            "ha",
+            "hah",
+            "haha",
+            "hahaha",
+            "heh",
+            "hehe",
+            "hehehe",
+            "huh",
+            "hm",
+            "hmm",
+            "mm",
+            "mhm",
+            "uh",
+            "ugh",
+            "pfft",
+            "tsk",
+            "whew",
+            "phew",
+            "ahh",
+            "ahem",
+            "ah"
+          ],
+          "breath": [
+            "ah"
+          ],
+          "breathNote": "Decision B39 (the lead, Dec 2, 2026, 3:57 AM MT, for A7.09): a breath syllable heard where the row's sound_lead asks for a wordless sound is not a word; the row passes, both hearings stay on the record and the row is named at the tail of those to listen to first."
+        }
+      },
       "note": "The planner's starting numbers (Dec 1, 2026) for the machine checks of kit/12-SOUND.md, section 6. Nobody in the build can hear. The builder may tune them, each change logged with the reason."
     },
     "musicGenerated": false,

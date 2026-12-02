@@ -144,3 +144,13 @@ export const rowsInScene = (rows, words, same = []) => {
     return { id: r.id, first: mine.length ? mine[0].start : null, firstEnd: mine.length ? mine[0].end : null, lastStart: mine.length ? mine[mine.length - 1].start : null, last: mine.length ? mine[mine.length - 1].end : null, heard: mine.length, of };
   });
 };
+
+/**
+ * The same-words list and the wordless syllables (kit/addenda/009, section 5; Decision B39): they live in
+ * config/showcase.json under elevenlabs.checks.sameWords. Returns { same, wordless }.
+ */
+export const readSameWords = (config) => {
+  const k = config?.elevenlabs?.checks?.sameWords;
+  if (!k || !Array.isArray(k.same) || !k.wordless || !Array.isArray(k.wordless.syllables)) throw new Error("config/showcase.json has no elevenlabs.checks.sameWords with `same` and `wordless.syllables` (Decision B39).");
+  return { same: k.same, wordless: k.wordless };
+};
