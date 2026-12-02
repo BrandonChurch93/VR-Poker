@@ -233,7 +233,7 @@ MEASURED Dec 2, 2026, about 4:57 AM MT, on the bench page in the build's own sof
 
 ## 10. Requests to other owners
 
-State on Dec 2, 2026, 5:28 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
+State on Dec 2, 2026, 5:25 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
 
 1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. BUILT at blender-look 8a77c1c and read here (MEASURED: found on both heads). `HEAD_NUMBERS_STATED` in `live.ts` is now only the fall-back for a head file with no such numbers.
 2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. BUILT at 8a77c1c: the file says left 1, right 1, and the player reads it. OPEN: MEASURED on that build, at 1 both heads show 0 of 240 front points of the left eyeball and 1 of 240 of the right (the same point, number 46 of `eyeball_R`). The right eye shows 0 at 1.05 on the film head and at 1.02 on the rough head. `tests/faces.head.test.ts` fails on it on both heads and stays strict; the mend is the head's (the right blink a little further, or `blinkShutAt.right` at the value that shuts).

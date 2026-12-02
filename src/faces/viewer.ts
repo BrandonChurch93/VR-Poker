@@ -343,6 +343,9 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
         file ? `silent ${file.silent}, timing from ${file.timing.from}, checked ${file.timing.checked}, mood ${face.line.mood ?? "none"}${face.line.closed ? ", LIPS CLOSED" : ""}` : "",
         `mouth: ${face.layers.mouth}, lids: ${face.layers.lids}, blink ${face.blink.toFixed(2)}`,
         head ? `head: ${head.set}, ${head.names.length} shapes by name, eye numbers ${head.numbersFrom}${head.missing.length ? `, lacks ${head.missing.join(", ")}` : ""}` : "",
+        head?.own
+          ? `${head.own.node.name}: ${head.own.rideM ? `rides ${Object.keys(head.own.rideM).length} shapes (file), now ${[0, 1, 2].map((i) => ((head!.own!.node.position.getComponent(i) - head!.own!.rest[i]!) * 1000).toFixed(1)).join(", ")} mm from rest` : "no ride in the head file: it keeps its place"}`
+          : "",
         `largest: ${top}`,
         held.size ? `held by hand: ${[...held.keys()].join(", ")}` : "",
       ].filter((line) => line.length > 0).join("\n");
