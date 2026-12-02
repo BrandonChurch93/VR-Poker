@@ -238,11 +238,19 @@ export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: V
   const ground = groundAt(now[0], now[2]);
   const speed = (was[1] - now[1]) * tickHz;
   if (!(was[1] - ground.y > KNOCK.nearM && now[1] - ground.y <= KNOCK.nearM && speed >= KNOCK.minSpeed)) return null;
-  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [now[0], ground.y, now[2]], speed, on: ground.name };
+  return knockAt(things, side, now, speed);
+};
+/**
+ * A knock that has been read (here, or by the hands unit from the real knuckles: world.hands.more.knocks):
+ * it is written into world.things.happened and the light things near it hop.
+ */
+export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: number): ThingHappening => {
+  const ground = groundAt(at[0], at[2]);
+  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [at[0], ground.y, at[2]], speed, on: ground.name };
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
-    const far = Math.hypot(t.p[0] - now[0], t.p[2] - now[2]);
+    const far = Math.hypot(t.p[0] - at[0], t.p[2] - at[2]);
     if (far > KNOCK.hopRadiusM) continue;
     wake(t);
     t.v[1] = Math.min(KNOCK.hopMost, speed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);

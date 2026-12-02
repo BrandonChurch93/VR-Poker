@@ -143,7 +143,7 @@ export interface ThingsSlice {
   /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
   happened: ThingHappening[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
-  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean }>;
+  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number }>;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
