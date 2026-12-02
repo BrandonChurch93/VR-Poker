@@ -117,6 +117,17 @@ for (;;) {
   if (p.status !== 0) stop(`the push failed: ${(p.stderr || "").slice(0, 300)}`, 15);
   const verdict = /checks passed$/.test(last.note) ? "checks passed" : /check not passed: ([^;]*)$/.test(last.note) ? `CHECK NOT PASSED: ${RegExp.$1}` : `NO KEPT TAKE: ${last.note.slice(-160)}`;
   const shipNote = ship.status === 0 ? "" : ` | ship: ${(ship.stdout || "").trim().split("\n").pop().slice(0, 200)}`;
-  console.log(`${mt()} | ${what} | charged ${last.credits_charged} | total ${total} | ${verdict}${shipNote} | ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  // A `one` take that did not pass whole has roads at no cost (kit/addenda/008, section 3.2; M44, M47). They are
+  // read here (no call, nothing written) and named on the line, so the buyer sees which take to settle. It never stops the loop.
+  let roadsNote = "";
+  const oneRow = u.kind === "sound" && !u.piece ? sounds.find((s) => s.id === u.id) : null;
+  if (oneRow && oneRow.kind === "one" && !oneRow.loop && /kept /.test(last.note)) {
+    const rd = sh("node", ["pipeline/sound/sound.mjs", "roads", "--id", u.id, "--take", String(u.take), ...(next.remake ? ["--remake"] : [])]);
+    const first = (rd.stdout || "").split("\n")[0];
+    log(`---- roads (exit ${rd.status})\n${rd.stdout || ""}${rd.stderr || ""}`);
+    const state = (/^ROADS ([A-Z, ]+):/.exec(first) || [])[1];
+    if (state && state !== "WHOLE") roadsNote = ` | ROADS ${state}: settle it with \`node pipeline/sound/sound.mjs roads --id ${u.id} --take ${u.take}${next.remake ? " --remake" : ""}\``;
+  }
+  console.log(`${mt()} | ${what} | charged ${last.credits_charged} | total ${total} | ${verdict}${shipNote}${roadsNote} | ${((Date.now() - started) / 1000).toFixed(0)} s`);
   if (r.status === 4 || r.status === 6 || r.status === 7 || r.status === 1) stop(`sound.mjs stopped with exit ${r.status}: ${out.trim().split("\n").pop().slice(0, 400)}`, 16);
 }
