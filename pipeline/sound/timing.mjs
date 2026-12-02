@@ -105,7 +105,7 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     if (write) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
       delete next.charactersAsCame;
-      if (r.verdict.state === STATE.again) next.charactersAsCame = r.came;
+      if (r.verdict.state === STATE.again || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
       const text = JSON.stringify(next, null, 1) + "\n";
       if (text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
       r.cut = next;
@@ -136,6 +136,7 @@ export const timingOf = (v, sound, cutSha = null) => ({
   ...(v.moved ? { movedBy: { start: v.moved.start, end: v.moved.end, note: "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end" } } : {}),
   ...(v.came && !v.came.inside ? { outsideTheSoundAsItCame: v.came.outside } : {}),
   ...(v.trimmed?.length ? { trimmedToTheSound: v.trimmed } : {}),
+  ...(v.endMoved?.length ? { endMovedToTheSound: { words: v.endMoved, note: "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed." } } : {}),
 });
 
 /** Each word as its compared tokens (a number as its words), every token carrying its word's times. Pure. */
@@ -286,6 +287,8 @@ if (isMain) {
     "",
     ...(named.length ? ["| Row | Piece | State | Why | The file sounds (s) | The words as they came, which ship (s) | Inside the sound as they came | The tool's words (s, score) |", "|---|---|---|---|---|---|---|---|", ...named.map((r) => `| \`${r.id}\` | ${r.cut.of ?? r.cut.piece} | ${r.verdict.state} | ${r.verdict.why} | ${f3(r.sound.from)} to ${f3(r.sound.to)} | ${r.verdict.wordTimes.map((w) => `${w.w} ${f3(w.start)} to ${f3(w.end)}`).join("; ")} | ${r.verdict.came?.inside ? "yes" : `no: ${(r.verdict.came?.outside ?? []).join(" ")}`} | ${(r.aligned?.words ?? []).map((w) => `${w.w} ${f3(w.start)} to ${f3(w.end)} (${w.score})`).join("; ") || "none"} |`)] : ["None."]),
     "",
+    ...named.filter((r) => r.verdict.endMoved?.length).map((r) => `- \`${r.id}\`, the manager's call M33: ${r.verdict.endMoved.map((m) => `"${m.w}" ended at ${f3(m.from)} s as it came and the file stops sounding at ${f3(m.to)} s (MEASURED: slices of ${TIMING.sliceSeconds} s, within ${TIMING.silenceDbUnderPeak} dB of the file's peak); its end ships as ${f3(m.to)} s`).join("; ")}. Nothing else of the row's timing is changed; the row stays not passed. The letters as they came stay in the cut's own JSON under \`charactersAsCame\`.`),
+    ...(named.some((r) => r.verdict.endMoved?.length) ? [""] : []),
     "## Proof (a): the tool against the service's letters on the takes voiced one line at a time",
     "",
     `The rows of \`hand\` were voiced alone (M17). The tool was run on each take file itself (\`audio/voice/source/\`), where the service's letter times are as they came. Differences are the tool's time minus the service's. Neither side is a hearing: this table gives how far the two lie apart, and proof (d) says which side the sound supports.`,

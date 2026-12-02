@@ -40,7 +40,7 @@
   - PASS: not silent: the loudest peak is -6.2 dB (must be above -30 dB)
   - PASS: separate pieces: 4 pieces found at silences of 0.3 s or longer (the row keeps 3): 0.00 to 0.13 s, 0.98 to 1.13 s, 1.98 to 2.12 s, 2.98 to 3.57 s
 - Pieces (cut at silences of 0.3 s or longer): 1: 0.00 to 0.13 s; 2: 0.98 to 1.13 s; 3: 1.98 to 2.12 s; 4: 2.98 to 3.57 s
-- Blind description by a tool: not run
+- Blind description by a tool: not run. The reason (written Dec 2, 2026, 5:32 AM MT): this remake was bought before the blind descriptions of `kit/addenda/006` were made; the list of takes to describe (`node pipeline/sound/described.mjs --list`) names a take only where its ledger row says its checks passed, and this row's ledger line ends with the file kept and no such words, so the take was never on the list; and no describing tool can be called in the job that wrote this line. What the take's three shipped pieces sound like: UNKNOWN. Its checks that need no ears are above (MEASURED)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
 ## `fan.tick.take1.wav` checked again with no call (Dec 2, 2026, 1:21:00 AM MT)
@@ -55,7 +55,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 4:02:53 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 5:33:47 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Take 1, piece 1 (0.00 to 0.13 s): not kept, it begins with the file, so its start may be cut off
 - `fan.tick.1`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/fan.tick.piece1.wav` (36524 bytes, sha256 0c555fe595d3bf89); both sets are encoded from it with no filter added
@@ -64,5 +64,8 @@
 - `fan.tick.2`: take 1, piece 3, its sounding part 1.980 to 2.120 s; cut 1.970 to 2.150 s (0.180 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -6.1 dB); `public/audio/opus/sfx/fan.tick.2.ogg` (4393 bytes, decodes to 0.18 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/fan.tick.2.mp3` (5780 bytes, decodes to 0.18 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `fan.tick.3`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/fan.tick.piece3.wav` (121004 bytes, sha256 e00838af0ac500b9); both sets are encoded from it with no filter added
 - `fan.tick.3`: take 1, piece 4, its sounding part 2.980 to 3.570 s; cut 2.970 to 3.600 s (0.630 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down or up (true peak -6.1 dB); `public/audio/opus/sfx/fan.tick.3.ogg` (9631 bytes, decodes to 0.63 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/fan.tick.3.mp3` (16724 bytes, decodes to 0.63 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `fan.tick.1`: its loudness as the mix measures it (M31; `levelLufs` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): opus -26.9 LUFS (whole file, under one block), mp3 -27.3 LUFS (whole file, under one block). The row is a bed by the mix's rule (order 1, a loop, or the group beds).
+- `fan.tick.2`: its loudness as the mix measures it (M31; `levelLufs` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): opus -25.9 LUFS (whole file, under one block), mp3 -26.3 LUFS (whole file, under one block). The row is a bed by the mix's rule (order 1, a loop, or the group beds).
+- `fan.tick.3`: its loudness as the mix measures it (M31; `levelLufs` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): opus -27.7 LUFS (integrated, gated (BS.1770)), mp3 -28 LUFS (integrated, gated (BS.1770)). The row is a bed by the mix's rule (order 1, a loop, or the group beds).
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
