@@ -422,6 +422,43 @@
     }
    ]
   },
+  "pour.glug": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/pour.glug.1",
+     "seconds": 0.87,
+     "loop": null,
+     "peakDb": -24.5,
+     "id": "pour.glug.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/pour.glug.2",
+     "seconds": 0.8,
+     "loop": null,
+     "peakDb": -14.6,
+     "id": "pour.glug.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/pour.glug.3",
+     "seconds": 0.95,
+     "loop": null,
+     "peakDb": -24,
+     "id": "pour.glug.3",
+     "take": 1
+    },
+    {
+     "file": "sfx/pour.glug.4",
+     "seconds": 0.81,
+     "loop": null,
+     "peakDb": -24.9,
+     "id": "pour.glug.4",
+     "take": 1
+    }
+   ]
+  },
   "pour.overflow": {
    "kind": "sound",
    "pieces": [
@@ -787,11 +824,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "pour.glug",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -800,6 +832,13 @@
    "id": "table.knock.3",
    "why": [
     "its brightness 256 Hz against the row's middle 580 Hz"
+   ]
+  },
+  {
+   "row": "pour.glug",
+   "id": "pour.glug.2",
+   "why": [
+    "its brightness 2633 Hz against the row's middle 519 Hz"
    ]
   },
   {
@@ -3171,6 +3210,253 @@
     }
    },
    {
+    "id": "pour.glug.1",
+    "row": "pour.glug",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/pour.glug.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -4.3,
+    "cut": {
+     "start": 0.04,
+     "end": 0.91
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.84
+    },
+    "seconds": 0.87,
+    "held": 1,
+    "loudDb": -28.6,
+    "brightHz": 378,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.glug.1.ogg",
+      "bytes": 13171,
+      "sha256": "c0a24d2cd9d47b8a",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.6 dB against -24.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.glug.1.mp3",
+      "bytes": 22484,
+      "sha256": "c46b8963f5d409b8",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.8 dB against -24.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.glug.2",
+    "row": "pour.glug",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/pour.glug.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 1.1,
+    "cut": {
+     "start": 0,
+     "end": 0.8
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.77
+    },
+    "seconds": 0.8,
+    "held": 1,
+    "loudDb": -34,
+    "brightHz": 2633,
+    "listenFirst": [
+     "its brightness 2633 Hz against the row's middle 519 Hz"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.glug.2.ogg",
+      "bytes": 13848,
+      "sha256": "a9449e986f154f95",
+      "seconds": 0.8,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.8 dB against -14.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.glug.2.mp3",
+      "bytes": 20756,
+      "sha256": "0032d2296884dd4f",
+      "seconds": 0.8,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.0 dB against -14.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.glug.3",
+    "row": "pour.glug",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/pour.glug.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.5,
+    "cut": {
+     "start": 0.05,
+     "end": 1
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.95
+    },
+    "seconds": 0.95,
+    "held": 1,
+    "loudDb": -31.4,
+    "brightHz": 519,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.glug.3.ogg",
+      "bytes": 14588,
+      "sha256": "ad1ce9252f8a20b2",
+      "seconds": 0.95,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.950 s on disk against 0.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.2 dB against -24.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.glug.3.mp3",
+      "bytes": 24212,
+      "sha256": "ba2ecb001a5fd68d",
+      "seconds": 0.95,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.950 s on disk against 0.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.5 dB against -24.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.glug.4",
+    "row": "pour.glug",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/pour.glug.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.12,
+     "end": 0.93
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.78
+    },
+    "seconds": 0.81,
+    "held": 1,
+    "loudDb": -32.9,
+    "brightHz": 595,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.glug.4.ogg",
+      "bytes": 13607,
+      "sha256": "5062ea33dbd951d1",
+      "seconds": 0.81,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.810 s on disk against 0.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.1 dB against -25.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.glug.4.mp3",
+      "bytes": 20756,
+      "sha256": "cadadd2f670c3f6e",
+      "seconds": 0.81,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -25.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.810 s on disk against 0.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.5 dB against -25.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "pour.overflow",
     "row": "pour.overflow",
     "kind": "one",
@@ -4662,11 +4948,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "pour.glug",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
