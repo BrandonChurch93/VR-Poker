@@ -1,0 +1,179 @@
+{
+ "id": "D2.71",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[amused, teasing] [snorts] You named him after yourself?",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 5.04,
+  "end": 7.625
+ },
+ "seconds": 2.585,
+ "words": {
+  "start": 0.8,
+  "end": 2.564
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "c": "Y",
+   "start": 0.8,
+   "end": 0.853
+  },
+  {
+   "c": "o",
+   "start": 0.853,
+   "end": 0.907
+  },
+  {
+   "c": "u",
+   "start": 0.907,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "n",
+   "start": 1.04,
+   "end": 1.088
+  },
+  {
+   "c": "a",
+   "start": 1.088,
+   "end": 1.136
+  },
+  {
+   "c": "m",
+   "start": 1.136,
+   "end": 1.184
+  },
+  {
+   "c": "e",
+   "start": 1.184,
+   "end": 1.232
+  },
+  {
+   "c": "d",
+   "start": 1.232,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "c": "h",
+   "start": 1.32,
+   "end": 1.333
+  },
+  {
+   "c": "i",
+   "start": 1.333,
+   "end": 1.347
+  },
+  {
+   "c": "m",
+   "start": 1.347,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "a",
+   "start": 1.44,
+   "end": 1.488
+  },
+  {
+   "c": "f",
+   "start": 1.488,
+   "end": 1.536
+  },
+  {
+   "c": "t",
+   "start": 1.536,
+   "end": 1.584
+  },
+  {
+   "c": "e",
+   "start": 1.584,
+   "end": 1.632
+  },
+  {
+   "c": "r",
+   "start": 1.632,
+   "end": 1.68
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.8
+  },
+  {
+   "c": "y",
+   "start": 1.8,
+   "end": 1.83
+  },
+  {
+   "c": "o",
+   "start": 1.83,
+   "end": 1.86
+  },
+  {
+   "c": "u",
+   "start": 1.86,
+   "end": 1.89
+  },
+  {
+   "c": "r",
+   "start": 1.89,
+   "end": 1.92
+  },
+  {
+   "c": "s",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "c": "e",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "c": "l",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "c": "f",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "c": "?",
+   "start": 2.56,
+   "end": 2.564
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

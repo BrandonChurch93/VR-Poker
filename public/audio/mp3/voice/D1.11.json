@@ -1,0 +1,259 @@
+{
+ "id": "D1.11",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "mustache",
+ "take": "mustache.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[fishing for a yes] Be honest, the mustache — it's working, right?",
+ "scene": {
+  "file": "audio/voice/source/mustache.take1.wav",
+  "start": 0.16,
+  "end": 3.365
+ },
+ "seconds": 3.205,
+ "words": {
+  "start": 0.16,
+  "end": 3.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "c": "B",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "e",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "h",
+   "start": 0.4,
+   "end": 0.6
+  },
+  {
+   "c": "o",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "c": "n",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "c": "e",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "c": "s",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "c": "t",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "c": ",",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "c": "t",
+   "start": 1.08,
+   "end": 1.093
+  },
+  {
+   "c": "h",
+   "start": 1.093,
+   "end": 1.107
+  },
+  {
+   "c": "e",
+   "start": 1.107,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "m",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "c": "u",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "c": "s",
+   "start": 1.32,
+   "end": 1.38
+  },
+  {
+   "c": "t",
+   "start": 1.38,
+   "end": 1.44
+  },
+  {
+   "c": "a",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": "c",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "c": "h",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "c": "e",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "c": "—",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "c": " ",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "c": "i",
+   "start": 2.133,
+   "end": 2.147
+  },
+  {
+   "c": "t",
+   "start": 2.147,
+   "end": 2.16
+  },
+  {
+   "c": "'",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "c": "s",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "c": " ",
+   "start": 2.24,
+   "end": 2.44
+  },
+  {
+   "c": "w",
+   "start": 2.44,
+   "end": 2.469
+  },
+  {
+   "c": "o",
+   "start": 2.469,
+   "end": 2.497
+  },
+  {
+   "c": "r",
+   "start": 2.497,
+   "end": 2.526
+  },
+  {
+   "c": "k",
+   "start": 2.526,
+   "end": 2.554
+  },
+  {
+   "c": "i",
+   "start": 2.554,
+   "end": 2.583
+  },
+  {
+   "c": "n",
+   "start": 2.583,
+   "end": 2.611
+  },
+  {
+   "c": "g",
+   "start": 2.611,
+   "end": 2.64
+  },
+  {
+   "c": ",",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "c": " ",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "c": "r",
+   "start": 2.72,
+   "end": 2.768
+  },
+  {
+   "c": "i",
+   "start": 2.768,
+   "end": 2.816
+  },
+  {
+   "c": "g",
+   "start": 2.816,
+   "end": 2.864
+  },
+  {
+   "c": "h",
+   "start": 2.864,
+   "end": 2.912
+  },
+  {
+   "c": "t",
+   "start": 2.912,
+   "end": 2.96
+  },
+  {
+   "c": "?",
+   "start": 2.96,
+   "end": 3.36
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -1,0 +1,116 @@
+{
+ "id": "A5.20",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.20",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A5.20.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Dealer takes one.",
+ "scene": {
+  "file": "audio/voice/source/A5.20.take1.wav",
+  "start": 0.02,
+  "end": 1.52
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": 0.358,
+  "end": 1.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.336,
+   "end": 0.358
+  },
+  {
+   "c": "D",
+   "start": 0.358,
+   "end": 0.362
+  },
+  {
+   "c": "e",
+   "start": 0.362,
+   "end": 0.365
+  },
+  {
+   "c": "a",
+   "start": 0.365,
+   "end": 0.369
+  },
+  {
+   "c": "l",
+   "start": 0.369,
+   "end": 0.373
+  },
+  {
+   "c": "e",
+   "start": 0.373,
+   "end": 0.376
+  },
+  {
+   "c": "r",
+   "start": 0.376,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.54
+  },
+  {
+   "c": "t",
+   "start": 0.54,
+   "end": 0.588
+  },
+  {
+   "c": "a",
+   "start": 0.588,
+   "end": 0.636
+  },
+  {
+   "c": "k",
+   "start": 0.636,
+   "end": 0.684
+  },
+  {
+   "c": "e",
+   "start": 0.684,
+   "end": 0.732
+  },
+  {
+   "c": "s",
+   "start": 0.732,
+   "end": 0.78
+  },
+  {
+   "c": " ",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "o",
+   "start": 0.86,
+   "end": 0.967
+  },
+  {
+   "c": "n",
+   "start": 0.967,
+   "end": 1.073
+  },
+  {
+   "c": "e",
+   "start": 1.073,
+   "end": 1.18
+  },
+  {
+   "c": ".",
+   "start": 1.18,
+   "end": 1.5
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

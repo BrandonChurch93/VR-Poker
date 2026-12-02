@@ -1,0 +1,179 @@
+{
+ "id": "C14.02",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "head",
+ "take": "head.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[horrified whisper] [inhales sharply] Nobody touches the head, pal!",
+ "scene": {
+  "file": "audio/voice/source/head.take1.wav",
+  "start": 3.89,
+  "end": 6.97
+ },
+ "seconds": 3.08,
+ "words": {
+  "start": 1.07,
+  "end": 3.11
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.21,
+   "end": 0.03
+  },
+  {
+   "c": " ",
+   "start": 0.83,
+   "end": 1.07
+  },
+  {
+   "c": "N",
+   "start": 1.07,
+   "end": 1.11
+  },
+  {
+   "c": "o",
+   "start": 1.11,
+   "end": 1.15
+  },
+  {
+   "c": "b",
+   "start": 1.15,
+   "end": 1.19
+  },
+  {
+   "c": "o",
+   "start": 1.19,
+   "end": 1.23
+  },
+  {
+   "c": "d",
+   "start": 1.23,
+   "end": 1.27
+  },
+  {
+   "c": "y",
+   "start": 1.27,
+   "end": 1.31
+  },
+  {
+   "c": " ",
+   "start": 1.31,
+   "end": 1.39
+  },
+  {
+   "c": "t",
+   "start": 1.39,
+   "end": 1.436
+  },
+  {
+   "c": "o",
+   "start": 1.436,
+   "end": 1.481
+  },
+  {
+   "c": "u",
+   "start": 1.481,
+   "end": 1.527
+  },
+  {
+   "c": "c",
+   "start": 1.527,
+   "end": 1.573
+  },
+  {
+   "c": "h",
+   "start": 1.573,
+   "end": 1.619
+  },
+  {
+   "c": "e",
+   "start": 1.619,
+   "end": 1.664
+  },
+  {
+   "c": "s",
+   "start": 1.664,
+   "end": 1.71
+  },
+  {
+   "c": " ",
+   "start": 1.71,
+   "end": 1.79
+  },
+  {
+   "c": "t",
+   "start": 1.79,
+   "end": 1.817
+  },
+  {
+   "c": "h",
+   "start": 1.817,
+   "end": 1.843
+  },
+  {
+   "c": "e",
+   "start": 1.843,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 1.95
+  },
+  {
+   "c": "h",
+   "start": 1.95,
+   "end": 2.01
+  },
+  {
+   "c": "e",
+   "start": 2.01,
+   "end": 2.07
+  },
+  {
+   "c": "a",
+   "start": 2.07,
+   "end": 2.13
+  },
+  {
+   "c": "d",
+   "start": 2.13,
+   "end": 2.19
+  },
+  {
+   "c": ",",
+   "start": 2.19,
+   "end": 2.23
+  },
+  {
+   "c": " ",
+   "start": 2.23,
+   "end": 2.27
+  },
+  {
+   "c": "p",
+   "start": 2.27,
+   "end": 2.537
+  },
+  {
+   "c": "a",
+   "start": 2.537,
+   "end": 2.803
+  },
+  {
+   "c": "l",
+   "start": 2.803,
+   "end": 3.07
+  },
+  {
+   "c": "!",
+   "start": 3.07,
+   "end": 3.11
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -10,7 +10,7 @@ import type { Vec3 } from "../core/world";
  * main, a site without it is a fault of the build and the page takes the failed start (the lead,
  * Dec 2, 2026, 1:07 AM MT). tests/livesound.start.test.ts fails when this and the folder disagree.
  */
-export const SOUND_IS_SHIPPED = false;
+export const SOUND_IS_SHIPPED = true;
 
 export const TUNING = {
   /** kit/12-SOUND.md, section 8: "Speed and force choose the piece and its level; nothing plays at one

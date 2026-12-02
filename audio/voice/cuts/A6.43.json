@@ -1,0 +1,141 @@
+{
+ "id": "A6.43",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.43",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.43.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[helpless, cheerful] Call, I can't help it.",
+ "scene": {
+  "file": "audio/voice/source/A6.43.take1.wav",
+  "start": 0,
+  "end": 2.24
+ },
+ "seconds": 2.24,
+ "words": {
+  "start": 0.08,
+  "end": 2.24
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.073,
+   "end": 0.08
+  },
+  {
+   "c": "C",
+   "start": 0.08,
+   "end": 0.2
+  },
+  {
+   "c": "a",
+   "start": 0.2,
+   "end": 0.32
+  },
+  {
+   "c": "l",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "c": "l",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "c": ",",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "c": "I",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "c",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "c": "a",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "c": "n",
+   "start": 1.253,
+   "end": 1.28
+  },
+  {
+   "c": "'",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "c": "t",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": "h",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "c": "e",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "c": "l",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "c": "p",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "c": "i",
+   "start": 1.76,
+   "end": 1.88
+  },
+  {
+   "c": "t",
+   "start": 1.88,
+   "end": 2
+  },
+  {
+   "c": ".",
+   "start": 2,
+   "end": 2.24
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -1,0 +1,154 @@
+{
+ "id": "D1.82",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "bottle",
+ "take": "bottle.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[quick, hushed, covering his tracks] New guy didn't hear that.",
+ "scene": {
+  "file": "audio/voice/source/bottle.take1.wav",
+  "start": 10.22,
+  "end": 11.44
+ },
+ "seconds": 1.22,
+ "words": {
+  "start": 0.02,
+  "end": 1.22
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.002,
+   "end": 0.02
+  },
+  {
+   "c": "N",
+   "start": 0.02,
+   "end": 0.047
+  },
+  {
+   "c": "e",
+   "start": 0.047,
+   "end": 0.073
+  },
+  {
+   "c": "w",
+   "start": 0.073,
+   "end": 0.1
+  },
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "c": "g",
+   "start": 0.18,
+   "end": 0.22
+  },
+  {
+   "c": "u",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "c": "y",
+   "start": 0.24,
+   "end": 0.26
+  },
+  {
+   "c": " ",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "d",
+   "start": 0.34,
+   "end": 0.36
+  },
+  {
+   "c": "i",
+   "start": 0.36,
+   "end": 0.38
+  },
+  {
+   "c": "d",
+   "start": 0.38,
+   "end": 0.4
+  },
+  {
+   "c": "n",
+   "start": 0.4,
+   "end": 0.42
+  },
+  {
+   "c": "'",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": "t",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": " ",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "c": "h",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "e",
+   "start": 0.62,
+   "end": 0.66
+  },
+  {
+   "c": "a",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "c": "r",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": " ",
+   "start": 0.74,
+   "end": 0.86
+  },
+  {
+   "c": "t",
+   "start": 0.86,
+   "end": 0.89
+  },
+  {
+   "c": "h",
+   "start": 0.89,
+   "end": 0.92
+  },
+  {
+   "c": "a",
+   "start": 0.92,
+   "end": 0.95
+  },
+  {
+   "c": "t",
+   "start": 0.95,
+   "end": 0.98
+  },
+  {
+   "c": ".",
+   "start": 0.98,
+   "end": 1.22
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

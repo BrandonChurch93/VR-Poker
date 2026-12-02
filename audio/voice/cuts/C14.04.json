@@ -1,0 +1,69 @@
+{
+ "id": "C14.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "head",
+ "take": "head.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, final] Florida.",
+ "scene": {
+  "file": "audio/voice/source/head.take1.wav",
+  "start": 8.81,
+  "end": 10
+ },
+ "seconds": 1.19,
+ "words": {
+  "start": 0.71,
+  "end": 1.27
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.55,
+   "end": 0.71
+  },
+  {
+   "c": "F",
+   "start": 0.71,
+   "end": 0.733
+  },
+  {
+   "c": "l",
+   "start": 0.733,
+   "end": 0.756
+  },
+  {
+   "c": "o",
+   "start": 0.756,
+   "end": 0.779
+  },
+  {
+   "c": "r",
+   "start": 0.779,
+   "end": 0.801
+  },
+  {
+   "c": "i",
+   "start": 0.801,
+   "end": 0.824
+  },
+  {
+   "c": "d",
+   "start": 0.824,
+   "end": 0.847
+  },
+  {
+   "c": "a",
+   "start": 0.847,
+   "end": 0.87
+  },
+  {
+   "c": ".",
+   "start": 0.87,
+   "end": 1.27
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

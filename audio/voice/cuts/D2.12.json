@@ -1,0 +1,219 @@
+{
+ "id": "D2.12",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[shouting over Sal's laugh] I got it on tape! I'll bring the tape!",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 37.043,
+  "end": 39.81
+ },
+ "seconds": 2.767,
+ "words": {
+  "start": 0,
+  "end": 2.4
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.017,
+   "end": 0
+  },
+  {
+   "c": "I",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "g",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "c": "o",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "c": "t",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "c": "i",
+   "start": 0.36,
+   "end": 0.38
+  },
+  {
+   "c": "t",
+   "start": 0.38,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "o",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "n",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.84
+  },
+  {
+   "c": "t",
+   "start": 0.84,
+   "end": 0.89
+  },
+  {
+   "c": "a",
+   "start": 0.89,
+   "end": 0.94
+  },
+  {
+   "c": "p",
+   "start": 0.94,
+   "end": 0.99
+  },
+  {
+   "c": "e",
+   "start": 0.99,
+   "end": 1.04
+  },
+  {
+   "c": "!",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "c": " ",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "c": "I",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "c": "'",
+   "start": 1.32,
+   "end": 1.333
+  },
+  {
+   "c": "l",
+   "start": 1.333,
+   "end": 1.347
+  },
+  {
+   "c": "l",
+   "start": 1.347,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "b",
+   "start": 1.44,
+   "end": 1.472
+  },
+  {
+   "c": "r",
+   "start": 1.472,
+   "end": 1.504
+  },
+  {
+   "c": "i",
+   "start": 1.504,
+   "end": 1.536
+  },
+  {
+   "c": "n",
+   "start": 1.536,
+   "end": 1.568
+  },
+  {
+   "c": "g",
+   "start": 1.568,
+   "end": 1.6
+  },
+  {
+   "c": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "c": "t",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "c": "h",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "c": "e",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 1.96
+  },
+  {
+   "c": "t",
+   "start": 1.96,
+   "end": 2.01
+  },
+  {
+   "c": "a",
+   "start": 2.01,
+   "end": 2.06
+  },
+  {
+   "c": "p",
+   "start": 2.06,
+   "end": 2.11
+  },
+  {
+   "c": "e",
+   "start": 2.11,
+   "end": 2.16
+  },
+  {
+   "c": "!",
+   "start": 2.16,
+   "end": 2.4
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

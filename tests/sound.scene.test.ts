@@ -1,0 +1,170 @@
+// A conversation cut into one file a row (kit/11-TALK.md, section 7; kit/addenda/004, sections 2 and 4).
+// Signals and timing data are made here by arithmetic: nothing is bought and nothing is decoded.
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error a plain module with no types
+import { wordlessFiller, silentMark, textSent, sceneInputs, sceneCharacters, characterKinds, planCuts, checkCuts, clippedRows } from "../pipeline/sound/lib/scene.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const checks = JSON.parse(readFileSync(join(root, "config", "showcase.json"), "utf8")).elevenlabs.checks;
+const rate = 48000;
+const voices = { Sal: { id: "voice-sal" }, Vince: { id: "voice-vince" } };
+type Row = { id: string; speaker: string; kind: string; v4?: string; text?: string; tag?: string | null };
+type Timed = { c: string; s: number; e: number };
+type Line = { name: string; pass: boolean; detail: string };
+
+/** A scene's sound: a steady tone wherever `bursts` say, nothing at all elsewhere. */
+const signal = (seconds: number, bursts: [number, number][]) => {
+  const out = new Float32Array(Math.round(seconds * rate));
+  for (const [a, b] of bursts) for (let i = Math.round(a * rate); i < Math.round(b * rate) && i < out.length; i++) out[i] = 0.5 * Math.sin((2 * Math.PI * 440 * i) / rate);
+  return out;
+};
+/** A text's characters spread evenly from `s` to `e`. */
+const spread = (text: string, s: number, e: number): Timed[] => [...text].map((c, i, all) => ({ c, s: s + ((e - s) * i) / all.length, e: s + ((e - s) * (i + 1)) / all.length }));
+/** The service's answer for rows whose characters are timed as given. */
+const answerOf = (rows: Row[], timed: Timed[][]) => {
+  const all = timed.flat();
+  let at = 0;
+  const voice_segments = timed.map((t, i) => {
+    const seg = { dialogue_input_index: i, character_start_index: at, character_end_index: at + t.length, start_time_seconds: t[0].s, end_time_seconds: t[t.length - 1].e, voice_id: voices[rows[i].speaker as "Sal" | "Vince"].id };
+    at += t.length;
+    return seg;
+  });
+  return { alignment: { characters: all.map((x) => x.c), character_start_times_seconds: all.map((x) => x.s), character_end_times_seconds: all.map((x) => x.e) }, voice_segments };
+};
+const plan = (rows: Row[], timed: Timed[][], mono: Float32Array) => planCuts(rows, sceneInputs(rows, voices), answerOf(rows, timed), mono, rate, checks);
+const line = (id: string, speaker: string, v4: string): Row => ({ id, speaker, kind: "line", v4, tag: null });
+const passed = (lines: Line[], name: string) => lines.find((l) => l.name === name)?.pass;
+
+describe("what is sent for a row (the Builder's B10; addendum 004, section 4)", () => {
+  const cue: Row = { id: "D1.r03", speaker: "Sal", kind: "cue", text: "a real laugh, three or four beats" };
+  it("sends a line as its v4 exactly, and a cue or wordless sound as its bracketed text, a space and an ellipsis", () => {
+    expect(wordlessFiller).toBe(" ...");
+    expect(textSent(line("D1.11", "Sal", "[dry] Deal."))).toBe("[dry] Deal.");
+    expect(textSent(cue)).toBe("[a real laugh, three or four beats] ...");
+    expect(textSent({ ...cue, kind: "sound" })).toBe("[a real laugh, three or four beats] ...");
+  });
+  it("counts the filler's four characters in what the scene sends", () => {
+    const inputs = sceneInputs([line("a", "Vince", "Hello."), cue], voices);
+    expect(inputs.map((i: { voice_id: string }) => i.voice_id)).toEqual(["voice-vince", "voice-sal"]);
+    expect(sceneCharacters(inputs)).toBe("Hello.".length + "[a real laugh, three or four beats]".length + 4);
+  });
+  it("gives a cue or wordless sound no spoken character: its filler is part of its sound", () => {
+    const kinds: string[] = characterKinds(cue, textSent(cue));
+    expect(kinds).not.toContain("w");
+    expect(kinds.slice(-4)).toEqual([" ", "s", "s", "s"]);
+  });
+  it("counts a letter or a digit as spoken and a punctuation mark as not", () => {
+    for (const c of ["a", "Z", "7", "0", "é"]) expect(silentMark.test(c)).toBe(false);
+    for (const c of [".", ",", "!", "?", "…", "—", "'", ";", ":"]) expect(silentMark.test(c)).toBe(true);
+  });
+});
+
+describe("where the cuts go (addendum 004)", () => {
+  it("takes the wider of the two measures: sound by level and words by the timing data", () => {
+    // Row a: its sound (0.40 to 1.10) is wider than its timing (0.50 to 1.00). Row b: its timing (1.80 to 2.60) is wider than its sound (2.00 to 2.40).
+    const rows = [line("a", "Sal", "Hello"), line("b", "Vince", "Yes")];
+    const cuts = plan(rows, [spread("Hello", 0.5, 1.0), spread("Yes", 1.8, 2.6)], signal(3, [[0.4, 1.1], [2.0, 2.4]]));
+    expect(cuts[0].cut.start).toBeLessThanOrEqual(0.4);
+    expect(cuts[0].cut.end).toBeGreaterThanOrEqual(1.1);
+    expect(cuts[1].cut.start).toBeLessThanOrEqual(1.8 + 1e-9);
+    expect(cuts[1].cut.end).toBeGreaterThanOrEqual(2.6 - 1e-9);
+    // The level measure alone would have started b near 1.97 and ended it near 2.52.
+    expect(cuts[1].soundCut.start).toBeGreaterThan(1.9);
+    expect(cuts[1].soundCut.end).toBeLessThan(2.6);
+    expect(cuts[0].boundaryAfter.silent).toBe(true);
+    expect(checkCuts(cuts, 3, checks).every((l: Line) => l.pass)).toBe(true);
+  });
+
+  it("does not count a punctuation mark: the boundary lies in the silence after the last letter", () => {
+    // The timing data gives the full stop of row a the stretch 1.00 to 1.60, which holds the silence and the first 0.10 s of row b's sound.
+    const a = [...spread("Go", 0.5, 1.0), { c: ".", s: 1.0, e: 1.6 }];
+    const rows = [line("a", "Vince", "Go."), line("b", "Sal", "Ha")];
+    const cuts = plan(rows, [a, spread("Ha", 1.6, 2.0)], signal(2.6, [[0.5, 1.0], [1.5, 2.0]]));
+    const t = cuts[0].boundaryAfter.t;
+    expect(cuts[0].boundaryAfter.silent).toBe(true);
+    expect(t).toBeGreaterThan(1.0);
+    expect(t).toBeLessThan(1.5); // in the silence, not at 1.60 where the full stop ends, on row b's sound
+    expect(cuts[0].letters.end).toBeCloseTo(1.0, 6); // the last letter, not the full stop
+    expect(cuts[0].words.end).toBeCloseTo(1.6, 6);
+    expect(cuts[1].cut.start).toBeLessThanOrEqual(1.5); // row b keeps the start of its own sound
+    expect(clippedRows(cuts)).toEqual([]);
+    expect(passed(checkCuts(cuts, 2.6, checks), "no word is clipped")).toBe(true);
+    expect(passed(checkCuts(cuts, 2.6, checks), "each cut is placed in silence")).toBe(true);
+  });
+
+  it("counts a digit as a spoken character", () => {
+    const rows = [line("a", "Vince", "Bet 7"), line("b", "Sal", "No")];
+    const cuts = plan(rows, [spread("Bet 7", 0.5, 1.0), spread("No", 1.5, 2.0)], signal(2.5, [[0.5, 1.0], [1.5, 2.0]]));
+    expect(cuts[0].letters.end).toBeCloseTo(1.0, 6); // the 7
+  });
+
+  it("never takes in a letter of the row beside it", () => {
+    // Row a's sound ends 0.05 s before row b's first letter: the 0.12 s kept after a row's sound would reach into b.
+    const rows = [line("a", "Sal", "One"), { id: "c", speaker: "Sal", kind: "cue", text: "a laugh" }, line("b", "Vince", "Two")];
+    const cue = spread("[a laugh] ...", 1.05, 1.6);
+    const cuts = plan(rows, [spread("One", 0.5, 1.0), cue, spread("Two", 1.75, 2.3)], signal(3, [[0.5, 1.0], [1.05, 1.6], [1.75, 2.3]]));
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      expect(cuts[i].cut.end).toBeLessThanOrEqual(cuts[i + 1].cut.start + 1e-9);
+      if (cuts[i + 1].letters) expect(cuts[i].cut.end).toBeLessThanOrEqual(cuts[i + 1].letters.start + 1e-9);
+      if (cuts[i].letters) expect(cuts[i + 1].cut.start).toBeGreaterThanOrEqual(cuts[i].letters.end - 1e-9);
+    }
+    expect(cuts[0].cut.end).toBeLessThanOrEqual(1.05); // stopped in the 0.05 s of silence
+    expect(cuts[1].words).toBeNull(); // the cue has no spoken character
+    expect(cuts[1].letters).toBeNull();
+    expect(cuts[1].sounding).toBe(true); // and is cut by its sound
+    expect(cuts[1].cut.start).toBeLessThanOrEqual(1.05 + 1e-9);
+    expect(cuts[1].cut.end).toBeGreaterThanOrEqual(1.6 - 1e-9);
+    expect(checkCuts(cuts, 3, checks).every((l: Line) => l.pass)).toBe(true);
+  });
+
+  it("names the rows with a letter outside their cut, and no others", () => {
+    const cut = (id: string, letters: { start: number; end: number } | null, start: number, end: number) => ({ id, letters, cut: { start, end } });
+    const cuts = [cut("in", { start: 1.0, end: 2.0 }, 0.9, 2.1), cut("late", { start: 1.0, end: 2.0 }, 1.05, 2.1), cut("early", { start: 1.0, end: 2.0 }, 0.9, 1.9), cut("close", { start: 1.0, end: 2.0 }, 1.015, 1.99), cut("cue", null, 3, 4)];
+    expect(clippedRows(cuts)).toEqual(["late", "early"]); // 0.02 s is allowed; a row with no letters cannot be clipped
+    expect(clippedRows(cuts, 0)).toEqual(["late", "early", "close"]);
+  });
+
+  it("fails a scene with no silence between two rows", () => {
+    const rows = [line("a", "Sal", "Run"), line("b", "Vince", "On")];
+    const cuts = plan(rows, [spread("Run", 0.5, 1.2), spread("On", 1.2, 2.0)], signal(2.5, [[0.5, 2.0]]));
+    expect(cuts[0].boundaryAfter.silent).toBe(false);
+    const lines: Line[] = checkCuts(cuts, 2.5, checks);
+    expect(passed(lines, "each cut is placed in silence")).toBe(false);
+    expect(lines.find((l) => l.name === "each cut is placed in silence")?.detail).toContain("after a");
+    expect(lines.every((l) => l.pass)).toBe(false);
+  });
+});
+
+describe("the timing data covers the words that are said: letters and digits only (Decision B30; addendum 004, section 4)", () => {
+  const name = "the timing data covers the words that are said";
+  // One line voiced alone: 3.6 s of audio, sound from 0.3 to 3.3 s, silence at both ends.
+  const total = 3.6;
+  const mono = signal(total, [[0.3, 3.3]]);
+  const rows = [line("A5.16", "Sal", "I call.")];
+  it("passes a made-up take whose last full stop ends 0.08 s past the end of the audio", () => {
+    // The letters end at 3.3 s; the timing data hands the silence after them to the full stop, which ends at 3.68 s.
+    const timed = [...spread("I call", 0.3, 3.3), { c: ".", s: 3.3, e: total + 0.08 }];
+    const lines: Line[] = checkCuts(plan(rows, [timed], mono), total, checks);
+    expect(passed(lines, name)).toBe(true);
+    expect(lines.find((l) => l.name === name)?.detail).toContain("only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): A5.16");
+    expect(lines.every((l) => l.pass)).toBe(true);
+  });
+  it("fails a made-up take whose last letter ends past the end of the audio", () => {
+    // The same take, but the last letter itself runs to 3.68 s: a word that the audio does not hold whole.
+    const timed = [...spread("I cal", 0.3, 3.0), { c: "l", s: 3.0, e: total + 0.08 }, { c: ".", s: total + 0.08, e: total + 0.1 }];
+    const lines: Line[] = checkCuts(plan(rows, [timed], mono), total, checks);
+    expect(passed(lines, name)).toBe(false);
+    expect(lines.find((l) => l.name === name)?.detail).toContain(`rows with a letter or digit timed outside the scene's ${total.toFixed(3)} s: A5.16`);
+  });
+  it("still fails a digit past the end, and still passes a mark that ends inside the tolerance", () => {
+    const digit = [...spread("Bet ", 0.3, 2.0), { c: "5", s: 2.0, e: total + 0.08 }];
+    expect(passed(checkCuts(plan([line("A6.22", "Sal", "Bet 5")], [digit], mono), total, checks), name)).toBe(false);
+    const inside = [...spread("I call", 0.3, 3.3), { c: ".", s: 3.3, e: total + 0.01 }];
+    const lines: Line[] = checkCuts(plan(rows, [inside], mono), total, checks);
+    expect(passed(lines, name)).toBe(true);
+    expect(lines.find((l) => l.name === name)?.detail).toContain("(Decision B30; kit/addenda/004, section 4): none");
+  });
+});

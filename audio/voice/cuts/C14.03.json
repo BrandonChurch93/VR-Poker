@@ -1,0 +1,134 @@
+{
+ "id": "C14.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "head",
+ "take": "head.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] Lou touched the head.",
+ "scene": {
+  "file": "audio/voice/source/head.take1.wav",
+  "start": 6.97,
+  "end": 8.615
+ },
+ "seconds": 1.645,
+ "words": {
+  "start": 0.15,
+  "end": 1.83
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.137,
+   "end": 0.15
+  },
+  {
+   "c": "L",
+   "start": 0.15,
+   "end": 0.23
+  },
+  {
+   "c": "o",
+   "start": 0.23,
+   "end": 0.31
+  },
+  {
+   "c": "u",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": " ",
+   "start": 0.39,
+   "end": 0.47
+  },
+  {
+   "c": "t",
+   "start": 0.47,
+   "end": 0.55
+  },
+  {
+   "c": "o",
+   "start": 0.55,
+   "end": 0.59
+  },
+  {
+   "c": "u",
+   "start": 0.59,
+   "end": 0.63
+  },
+  {
+   "c": "c",
+   "start": 0.63,
+   "end": 0.67
+  },
+  {
+   "c": "h",
+   "start": 0.67,
+   "end": 0.71
+  },
+  {
+   "c": "e",
+   "start": 0.71,
+   "end": 0.75
+  },
+  {
+   "c": "d",
+   "start": 0.75,
+   "end": 0.79
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "t",
+   "start": 0.87,
+   "end": 0.897
+  },
+  {
+   "c": "h",
+   "start": 0.897,
+   "end": 0.923
+  },
+  {
+   "c": "e",
+   "start": 0.923,
+   "end": 0.95
+  },
+  {
+   "c": " ",
+   "start": 0.95,
+   "end": 1.03
+  },
+  {
+   "c": "h",
+   "start": 1.03,
+   "end": 1.09
+  },
+  {
+   "c": "e",
+   "start": 1.09,
+   "end": 1.15
+  },
+  {
+   "c": "a",
+   "start": 1.15,
+   "end": 1.21
+  },
+  {
+   "c": "d",
+   "start": 1.21,
+   "end": 1.27
+  },
+  {
+   "c": ".",
+   "start": 1.27,
+   "end": 1.83
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
