@@ -1,5 +1,110 @@
 # Hand-over of the sound's owner
 
+## The fourth owner's hand-over (Dec 2, 2026, 10:59 AM MT): the buy menu's sounds are bought; no paid call is allowed now
+
+Written by the sound's owner that started at 9:36 AM MT (the fourth; its limit ends 11:36 AM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds. Listening is UNKNOWN for every file.
+
+### The one rule to read first
+
+NO PAID CALL, of any kind, until the lead writes that Brandon's answer to Review stop 2 has been passed on (the lead, 10:38 AM MT; the manager's call M48: after the shop's last call no paid call is made). No third buy of anything. Do not run `buyer.mjs` and do not run `sound.mjs buy`. Everything else in this text costs nothing.
+
+### Where things stand
+
+- Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin` and then `git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
+- The ledger `audio/LEDGER.csv` (MEASURED): 365 rows, 10,688 credits of the cap 25,000. The cap is a ceiling, not a sum to spend.
+- The buy menu's sounds are the group `shop` of `sound/sounds.json`, 44 rows. The next five lines are MEASURED.
+- The shop's calls: 91 paid calls, 87 first calls and 4 remakes. By the ledger's own times: first call 10:13:36 AM MT, last call 10:37:16 AM MT.
+- The shop's credits: 2,132; the first calls 2,000 (2,058 were planned for them), the remakes 132.
+- What ships of the shop: 42 of 44 rows, 84 files. Each of the 42 ships as many files as its row asks.
+- 2 rows of the shop ship nothing and are held: `tape.load` and `rocket.launch` (below).
+- 231 of the shop's credits went to seven takes of 33 credits that no shipped file is cut from: `camera.shot` take 1; `tape.load` take 1 and its remake; `rocket.launch` takes 1 and 2 and their two remakes.
+- The list `public/audio/manifest.json` (MEASURED): 303 sound files, 76 voice files, 5 music files; 379 files in each set (`opus/` 27.609 MB, `mp3/` 37.637 MB). Not shipped: `hand` piece 1, `beer.cap` piece 2 (both from before this owner), `tape.load` 1, `rocket.launch` 1 and 2.
+- `node pipeline/sound/sound.mjs plan` ends with: "Next call: none: every row above the stop row is bought, failed, held or waiting on the manager: the stop row is reached."
+- The whole test run, alone on the machine, on the tree of `bc6ecf53`, started 10:50:49 AM MT: 1,445 tests passed and 22 skipped of 1,467; 128 files passed and 3 skipped of 131; exit 0; 399 s (6 min 39 s). MEASURED. The commit after it (`fa302e76`) changed the gate's words and its test alone; on it this owner's tests read 329 of 329 and tsc exit 0, and the whole run was not run again.
+
+### The eight rows whose words name a late sound (M44, M47), each settled
+
+- Passed whole on the first take, nothing to do (5): `coins.scatter`, `flare.strike`, `crackers.string`, `tonic.splash`, `tonic.grow`.
+- `camera.shot`: take 1 failed "one sound, no hole" (a hole of 1.06 s; the first road was open by the measure; three blind descriptions, word for word: "Camera shutter clicking."; "Camera shutter clicking."; "A camera taking a picture and beeping."; none held the row's words). Its remake passed whole and ships.
+- `tape.load`: HELD. Take 1: a hole of 1.19 s; blind descriptions "A car turn signal clicking."; "A cassette tape player fast forwarding."; "A zipper being zipped.". Its remake: a hole of 1.75 s, the first road closed by the measure. Both buys failed, no call is owed, cost 66 credits. No file of the row ships.
+- `rocket.launch`: HELD. Take 1: a hole of 1.82 s; its remake 2.07 s. Take 2: a hole of 1.27 s; blind descriptions "A firecracker being lit and popping."; "Striking a match followed by a clapperboard."; "A match being struck and igniting."; its remake: a hole of 1.48 s; "A clapperboard clapping."; "A clapperboard clapping."; "Baseball bat hitting a ball.". Both buys of both takes failed, no call is owed, cost 132 credits. No file of the row ships.
+- No row passed by a road at no cost. No trim was kept on any of the eight.
+- The measures of the two held rows went to the lead for the manager (M44) at 10:32, 10:36 and 10:39 AM MT, and the one line for the manager at 10:45 AM MT (the lead STATED it passed it on). What the manager does with the two rows is UNKNOWN. It is not this owner's to decide, and it needs no call now.
+
+### What this owner built, commit by commit (all pushed)
+
+- `dec742e2`: the command `roads` (the text of 9:50 AM MT below).
+- `39a80762`, `9a409a26` (Decision B160): a hole a hair over a round number no longer fails by the hair. The margin is 1e-9 s, the same as `strayTicks` beside it; no number of the config moved.
+- `5be2783f`, `cf57339d`: the second job. `levelAfterBand` calls the mixer's own `lufsAfterBand`; the six band rows were shipped again, every number as it was.
+- `b7cbabe8`, `472be066` (M48): the manager's sentence for the remake of the eight rows is one named constant in `pipeline/sound/lib/remakewords.mjs`, with a test.
+- `b7c91b27` to `c254922e`: the shop's calls, one commit a call, and the roads' records of `camera.shot`, `tape.load` and `rocket.launch`.
+- `f3128644` (B164): the gate's test counts a half-bought row as waiting.
+- `b281cdcd` (B168): `tests/sound.buypath.test.ts` runs on a ledger of its own, `tests/sound.buypath.ledger.csv` (the live ledger as it was at `472be066`, 274 rows), so it holds at every state of the live ledger. 11 tests.
+- `0dc99749` (B152): `sound.mjs check` prints a `FAULT:` line and exits 2 for a row that plays through a band and whose piece has `lufs` and no `lufsAfterBand`. The rule is `bandLevelFaults` in `pipeline/sound/lib/ship.mjs`. MEASURED: with `lufsAfterBand` taken off `tape.donnie` by hand it exits 2 and names the row; the list was put back; on the live list it exits 0.
+- `9b824bf2` (B173): the mixer follows the game. The lead gave this owner the one function `speakerBand` in `tools/mix.mjs` for this one commit; it is the tools' owner's again. It gives a band only where the game's `bandOf` (`src/sound/player.ts`) gives one: music, `bed.radio_static` and `tape.hiss`. `tests/sound.band.test.ts` holds the two rules together for every row of `sound/sounds.json` and every item of the list; it imports the game's function, it does not copy its list. `tape.buttons` was shipped again at no cost: its four pieces carry no `lufsAfterBand` now. The list's sha256 went from `60e48f19…db01c8b8` to `baaaa3ef…da2b4d85`; the sha256 of all 1,529 audio files under `public/audio` and `audio` did not change.
+- `bc6ecf53`, `fa302e76`: the gate's record `audio/records/PHASE5-GATE.md` says 0 shop rows of 44 are owed a call, and names the two held rows by the manager's word (M48), as held and waiting for the manager's word: 2 rows (3 takes), 198 credits; `tape.load` cost 66, `rocket.launch` cost 132; "no call owed until then"; "No file of the row ships." The gate's test counts the held takes and their cost from the ledger by its own reader.
+
+### Every command, with its time (MEASURED on this machine)
+
+All are run from the repo's root.
+
+| Command | What it does | Time |
+| --- | --- | --- |
+| `npx tsc --noEmit -p .` | types | about 2 s |
+| `npx vitest run tests/sound tests/livesound.levels.test.ts tests/tools.sampler.test.ts` | this owner's tests: 329 of 329 in 28 files | about 25 s |
+| `npx vitest run tests/sound tests/tools. tests/livesound.levels.test.ts` | with the tools' tests: 506 of 506 in 45 files | about 65 s |
+| `npx vitest run` | the whole run; run it alone | about 7 min |
+| `node pipeline/sound/sound.mjs plan` | what is bought, what is next, what ships; writes nothing | seconds |
+| `node pipeline/sound/sound.mjs check` | the list against the files and the rules; exits 2 on a fault | under 1 s |
+| `node pipeline/sound/sound.mjs gate` | writes `audio/records/PHASE5-GATE.md` | seconds |
+| `node pipeline/sound/sound.mjs ship --id <row>` | cuts, levels and lists one row again from the takes on disk; no cost | seconds |
+| `node pipeline/sound/sound.mjs roads --id <row> --take <n> [--remake]` | reads a `one` take's roads; writes nothing without `--none` | seconds |
+| one blind description (below) | one ask of the listening tool | about 10 s |
+| `git status --short references/approved` | must print nothing before every commit | under 1 s |
+
+Paid, NOT to be run now, kept here for the day the lead allows it: `SOUND_CREDENTIAL='<the handle>' node pipeline/sound/buyer.mjs --calls 15 --minutes 10 --kind sound`. One call took about 10 s, a run of 15 about 2 min 20 s. The handle is in the lead's brief, never the key; the key is never printed or written.
+
+A blind description, as this owner did it: copy the take to a file with no name of the row under `out/work/described/`; ask the listening tool (`evaluate_audio`) the one question "In a few words, what is heard in this recording? Say only what is heard."; one ask, and two more if the first does not hold the row's words; write each answer down word for word; delete the `*_evaluation.txt` the tool leaves in `/home/user/workspace`. `roads --described` kept only the first answer in its own line, so this owner put all three in the `--none` reason.
+
+Before every push, each its own command, never chained with another:
+
+1. `git fetch origin`
+2. `git merge --no-ff origin/main -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"`
+3. `git log -1 --format=%B` (read that the trailer is there, once)
+4. `npx tsc --noEmit -p .` and the tests
+5. `git push origin agent/pipeline-sound`
+
+A push chained with other commands was stopped by the machine's safety check at about 10:46 AM MT. Never `gh auth status`. Merge, never rebase, never force.
+
+### What the next paid call needs
+
+All three, and the first before anything else:
+
+1. Brandon's answer to Review stop 2, passed on by the lead in writing. Until that mail is in hand, no paid call of any kind (kit/12-SOUND.md, section 5: "The order stops at Review stop 2. After it, no paid call is made until Brandon's answer has been passed on."; the lead, 10:38 AM MT; M48).
+2. The order below the stop, as the kit has it and as `plan` prints it: first "extra takes of the game's sounds, where Brandon asks for them" (only the ones he asks for at Review stop 2, kit/12-SOUND.md, section 4), then "the rest of the script". Nothing below the stop is bought until Brandon says what is next. The cap of 25,000 is a ceiling; 10,688 are spent and `plan` gives the projection before each call.
+3. The two held rows, `tape.load` and `rocket.launch`. Each take of them has had its two buys (the take and its one remake); the kit gives no third buy. A third buy of any call comes to the manager before it is bought (M48): the manager's word first, through the lead, in writing. If that word comes with new words for a row, the change to `sound/sounds.json` is the lead's to make or to give, not the sound owner's. Then, and only then: `node pipeline/sound/sound.mjs plan` to read the next call, and the loop as in the table above. What a third buy would cost at the price paid so far: 33 credits a take (3 s), so 33 for `tape.load` and 66 for the two takes of `rocket.launch` (a projection from the ledger's rows of these takes, not a price promised). The plan knows a third buy only for the six rows of kit/addenda/007, section 3.4 (`THIRD_BUY_ROWS` in `pipeline/sound/lib/pieces.mjs`: `cards.deal`, `cards.toss`, `cards.flip`, `cards.pickup`, `money.push`, `cards.slide`). `tape.load` and `rocket.launch` are not among them, so the plan gives no call for them today. A third buy of them would need the manager's word and then a change of the pipeline's code, which that word must cover; whether `sound.mjs buy` by hand would refuse it is UNKNOWN, this owner did not try it and must not.
+
+### The exact next steps for a fresh owner
+
+1. Read the kit and its addenda, then this text. Make no paid call (the rule at the top).
+2. `git fetch origin`, merge `origin/main` as above, then `npx tsc --noEmit -p .` and this owner's tests. They must read exit 0 and 329 of 329, or more if tests were added.
+3. `node pipeline/sound/sound.mjs check` must exit 0, and `node pipeline/sound/sound.mjs plan` must end with "Next call: none".
+4. Wait for the lead's word on the two held rows, `tape.load` and `rocket.launch`. Until the manager rules, no file of them ships and the game has no sound for them. If the manager rules new words for a row, that is an edit of `sound/sounds.json`, which is not this owner's file: ask the lead for it, with the file, the change and the reason.
+5. If the lead ever puts a row into the buying order before the scene `debt`, write `tests/sound.buypath.ledger.csv` again from the live ledger and say so; do not weaken the test.
+6. The shop's sampler (the eighth) is the tools' owner's work. The list it reads is pushed. If the tools' owner asks which rows ship: 42 of 44, `tape.load` and `rocket.launch` do not.
+7. Fixed, do not touch: `sound/sounds.json`; the two `glass.tip` remakes (no third buy, no trim, no edit, M30); `money.drop` piece 4 (no third call); the rows A5.07, D1.13 and C6.21; the voice model `eleven_v4`; every level. A voice take is never marked failed, and never left silent in the game, on one hearing alone (addendum 009).
+
+### What is not known, and what differs
+
+- UNKNOWN: how any file sounds. Every claim above is a measure or a tool's words.
+- UNKNOWN from this owner's side: whether a sampler that was delivered holds a `tape.` row. The lead STATED none does; this owner did not look.
+- The kit differs from the manager's call in one place, told to the lead earlier: addendum 009, section 6, against M44 on the remake of one of the eight rows. This owner followed M44 and said so to the lead.
+- `roads --described` writes only the first description in its own line (above). Not mended; the three are in the reason.
+
+---
+
+# The text of the fourth owner at 9:50 AM MT, kept whole
+
 ## The fourth owner's first job, built (Dec 2, 2026, 9:50 AM MT): the roads of a `one` take, by one command
 
 This text is newer than everything below it. Where they differ, this text wins. It was made with no call, no credential and no purchase. Labels: MEASURED, STATED, UNKNOWN.
