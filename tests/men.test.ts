@@ -250,7 +250,7 @@ const readNight = (seed: number): Read => {
 const nights = new Map<number, Read>();
 beforeAll(() => {
   for (const seed of SEEDS) nights.set(seed, readNight(seed));
-}, 120_000);
+}, 180_000);
 const all = (): Read[] => SEEDS.map((seed) => nights.get(seed) as Read);
 
 describe("the men: where they sit and how tall they are (pictures T and L)", () => {

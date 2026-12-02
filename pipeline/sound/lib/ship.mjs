@@ -135,6 +135,26 @@ export const keptPieceFile = (sourceDir, id, n) => [`${id}.piece${n}.remake.wav`
  * is trimmed to its sound; the pieces are brought to one loudness at no cost; each piece's record gives its
  * start, its length and how bright it is. No row ships with fewer pieces than it keeps.
  */
+/** A gap this long under the silence line parts two events of a piece (M29); a run shorter than PIECE_MIN_SECONDS is no event. */
+export const EVENT_GAP_SECONDS = 0.03;
+/**
+ * The manager's call M29: of a piece that holds more events than the row asks for, which stretch is kept. `parts`
+ * are the sounding parts of the piece at EVENT_GAP_SECONDS. The first `want` events, unless the first begins with
+ * the call's file (no silence of PIECE.lead and its fade before it): then the last `want`. The cut stops in the
+ * silence before the next sound. Null where the piece does not hold more events than asked. Pure.
+ */
+export const eventsToKeep = (parts, want, fileSeconds) => {
+  const events = parts.filter((p) => p.end - p.start >= PIECE_MIN_SECONDS);
+  if (events.length <= want) return null;
+  const firstBeginsWithFile = events[0].start < PIECE.lead + PIECE.fadeIn;
+  const kept = firstBeginsWithFile ? events.slice(-want) : events.slice(0, want);
+  const before = parts.filter((p) => p.end <= kept[0].start).pop();
+  const after = parts.find((p) => p.start >= kept[kept.length - 1].end);
+  const start = Math.max(0, before ? before.end : 0, kept[0].start - PIECE.lead);
+  const end = Math.min(fileSeconds, after ? after.start : fileSeconds, kept[kept.length - 1].end + PIECE.tail);
+  return { events, kept, which: firstBeginsWithFile ? "last" : "first", firstBeginsWithFile, start, end, silenceAfter: after ? { from: kept[kept.length - 1].end, to: after.start } : null, silenceBefore: before ? { from: before.end, to: kept[0].start } : null };
+};
+
 const shipPieces = (row, ctx) => {
   const entries = [];
   const lines = [];
@@ -146,8 +166,12 @@ const shipPieces = (row, ctx) => {
     const state = ctx.pieceState ? ctx.pieceState(row.id, n) : src ? "bought" : "waiting";
     if (!src || state !== "bought") continue;
     const d = decode(src);
-    const k = keptOf(d.mono, d.rate, ctx.checks, ek.kind);
+    let k = keptOf(d.mono, d.rate, ctx.checks, ek.kind);
     if (!k) continue;
+    // M29: a piece named in pipeline/sound/piece-cuts.json that holds more events than the row asks for is cut at a silence, at no cost.
+    const ask = ctx.pieceCuts?.[row.id];
+    const two = ask && ask.pieces.includes(n) ? eventsToKeep(soundingParts(d.mono, d.rate, ctx.checks, EVENT_GAP_SECONDS), ask.events, d.seconds) : null;
+    if (two) k = { ...k, start: two.kept[0].start, end: two.kept[two.kept.length - 1].end, two: { ...two, decision: ask.decision, asked: ask.events } };
     const part = d.mono.subarray(Math.round(k.start * d.rate), Math.round(k.end * d.rate));
     found.push({ n, src, d, k, seconds: k.end - k.start, loudDb: loudDb(part, d.rate), peakDb: db(peak(part)), brightHz: brightHz(part, d.rate) });
   }
@@ -163,10 +187,14 @@ const shipPieces = (row, ctx) => {
   lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB), so they are within ${LEVEL_WITHIN_DB} dB of each other`);
   found.forEach((p, i) => {
     const gainDb = level.gains[i];
-    const start = Math.max(0, p.k.start - PIECE.lead);
-    const end = Math.min(p.d.seconds, p.k.end + PIECE.tail);
+    const start = p.k.two ? p.k.two.start : Math.max(0, p.k.start - PIECE.lead);
+    const end = p.k.two ? p.k.two.end : Math.min(p.d.seconds, p.k.end + PIECE.tail);
     const seconds = end - start;
     const id = `${row.id}.${p.n}`;
+    const t3 = (x) => x.toFixed(3);
+    const twoFlag = p.k.two
+      ? [`the piece held ${p.k.two.events.length} events where the row asks for ${p.k.two.asked} (starts ${p.k.two.events.map((e) => t3(e.start)).join(", ")} s, MEASURED): it was cut at a measured silence to the ${p.k.two.which} ${p.k.two.asked} at no cost (${p.k.two.decision}); the whole piece is kept in audio/sfx/source/`]
+      : [];
     const filters = [...(gainDb ? [`volume=${gainDb}dB`] : []), `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
     const files = {};
     // What the shipped file should hold: the cut with the same two fades the encoder is given. The read-back is
@@ -191,9 +219,10 @@ const shipPieces = (row, ctx) => {
     // A shipped file whose read-back from disk did not pass is named to listen to first; no number is changed for it
     // (the lead, Dec 2, 2026, 2:39 AM MT: MEASURED on peanut.bowl.2.ogg and peanut.leather.1.ogg, a quiet tail the Opus set holds 7 to 8 dB lower).
     const readBackFlag = ctx.sets.filter((set) => files[set.name] && files[set.name].readBack && !files[set.name].readBack.pass).map((set) => `the read-back of its ${set.name} file from disk did not pass (${files[set.name].readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ").slice(0, 400)}); the take itself passed the kit's machine checks`);
-    const listenFirst = [...(far[i] ?? []), ...edgeFlag, ...readBackFlag];
+    const listenFirst = [...twoFlag, ...(far[i] ?? []), ...edgeFlag, ...readBackFlag];
     entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, own), take_file: path.basename(p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
     lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (a number of the piece stands out; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
+    if (p.k.two) lines.push(`- \`${id}\`: ${p.k.two.decision}, cut at a silence at no cost: the call holds ${p.k.two.events.length} events (${p.k.two.events.map((e) => `${t3(e.start)} to ${t3(e.end)}`).join(", ")} s; silence is ${ctx.checks.silenceBelowPeakDb} dB under the piece's own peak, a gap of ${EVENT_GAP_SECONDS} s or longer parts two events), the row asks for ${p.k.two.asked}. Kept: the ${p.k.two.which} ${p.k.two.asked}${p.k.two.firstBeginsWithFile ? ` (the first event begins ${t3(p.k.two.events[0].start)} s into the call's file, with no silence before it)` : ""}; cut ${t3(start)} to ${t3(end)} s${p.k.two.silenceAfter ? `, ending in the silence ${t3(p.k.two.silenceAfter.from)} to ${t3(p.k.two.silenceAfter.to)} s` : ""}${p.k.two.silenceBefore ? `, starting in the silence ${t3(p.k.two.silenceBefore.from)} to ${t3(p.k.two.silenceBefore.to)} s` : ""}. The whole piece is kept for Brandon: \`${path.relative(ctx.root, p.src)}\``);
     lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
   });
   return { entries, lines, notShipped };
@@ -240,7 +269,10 @@ export const shipSound = (row, ctx) => {
         lines.push(`- Take ${take}: the first take ships (${mr.state}; the manager's answer ${mr.call}). ${said}`);
       } else {
         src = path.join(ctx.sourceDir, v.file);
-        managerFlag = `${REMAKE_SHIPS} (${mr.call}): \`${v.file}\` passed his measures and ships; the first take is a take not kept and its file stays for Brandon. ${said}`;
+        const w = (x) => `first sound at ${x.where.first} s, loudest at ${x.where.loudest} s; the tool's words (STATED by a tool, not a hearing): ${x.answers.map((a) => `"${a}"`).join(", ") || "none"}`;
+        managerFlag = mr.later
+          ? `${REMAKE_BY_CALL} (${mr.later.call}, in place of the last two sentences of ${mr.call} on this row): the remake \`${v.file}\` ships in place of the first take until ${mr.later.until}; no trim and no edit beyond what every shipped file gets; no third buy. The remake: ${w(v)}. The first take \`${v.first?.file}\`, kept and offered to Brandon beside it, is a take not kept: ${v.first ? w(v.first) : "not on disk"}. By the measures of ${mr.call} the remake: ${v.lines.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? ` (${l.detail})` : ""}`).join("; ")}`
+          : `${REMAKE_SHIPS} (${mr.call}): \`${v.file}\` passed his measures and ships; the first take is a take not kept and its file stays for Brandon. ${said}`;
         lines.push(`- Take ${take}: ${managerFlag}`);
       }
     }
@@ -511,13 +543,16 @@ export const VOICE_ORDER = [
 ];
 export const REMAKE_SHIPS = "a remake the manager answered for ships";
 export const REMAKE_NONE = "no remake the manager answered for passed";
+export const REMAKE_BY_CALL = "the remakes ship by the manager's call";
 const MANAGER_ANSWER = "the manager's answer";
 const MANAGER_HEAD = "the manager's answer, to the head of the list";
 
 /** The classes of the list to listen to first, in its order (kit/addenda/009, section 6; M26 puts `beer.cap` first). */
 export const LISTEN_ORDER = [
+  // Decision B43 (the lead, Dec 2, 2026, 4:23 AM MT, on the manager's words in M28 and M30): the row the manager's
+  // remakes were bought for heads the list, then a take his answer sends to the head, then the M26 first take.
+  "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43)",
   "a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26)",
-  "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
   "a row with a failed take",
   "a row passed by a no-cost road, or a piece flagged by a measure",
   "two of three blind descriptions name something in must_not",
@@ -532,9 +567,10 @@ export const LISTEN_ORDER = [
 export const listenFirstOf = (m) => {
   const failedRows = new Set((m.notShipped ?? []).map((x) => x.row));
   const described = (w) => String(w).startsWith("blind description") || String(w).startsWith(MANAGER_ANSWER);
+  const remadeRow = (w) => String(w).startsWith(REMAKE_NONE) || String(w).startsWith(REMAKE_BY_CALL);
   const classOf = (e) => {
-    if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 0;
-    if (e.listenFirst.some((w) => String(w).startsWith(MANAGER_HEAD) || String(w).startsWith(REMAKE_NONE))) return 1;
+    if (e.listenFirst.some((w) => String(w).startsWith(MANAGER_HEAD) || remadeRow(w))) return 0;
+    if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 1;
     if (failedRows.has(e.row)) return 2;
     if (e.listenFirst.some((w) => !described(w))) return 3;
     if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 4;
@@ -542,7 +578,9 @@ export const listenFirstOf = (m) => {
   };
   const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ e, c: classOf(e) }));
   const out = [];
-  for (let c = 0; c < 5; c++) for (const { e } of flagged.filter((x) => x.c === c)) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
+  // Within the head, the row of the manager's remakes stands before a take his answer only sends there (Decision B43).
+  const headFirst = (list) => [...list.filter(({ e }) => e.listenFirst.some(remadeRow)), ...list.filter(({ e }) => !e.listenFirst.some(remadeRow))];
+  for (let c = 0; c < 5; c++) for (const { e } of headFirst(flagged.filter((x) => x.c === c))) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
   const byRow = new Map();
   for (const { e } of flagged.filter((x) => x.c === 5)) byRow.set(e.row, [...(byRow.get(e.row) ?? []), e]);
   for (const [row, list] of byRow) out.push({ row, id: list[0].id, ids: list.map((e) => e.id), order: LISTEN_ORDER[5], why: list.map((e) => `${e.id}: ${e.listenFirst.join(" | ")}`) });
