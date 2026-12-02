@@ -1,0 +1,109 @@
+{
+ "id": "D2.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[groaning, fond] [groans] Oh, here we go.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 4.64,
+  "end": 6.48
+ },
+ "seconds": 1.84,
+ "words": {
+  "start": 0,
+  "end": 1.84
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.446,
+   "end": -0.423
+  },
+  {
+   "c": " ",
+   "start": -0.08,
+   "end": 0
+  },
+  {
+   "c": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "c": "h",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "c": ",",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "c": "h",
+   "start": 0.56,
+   "end": 0.62
+  },
+  {
+   "c": "e",
+   "start": 0.62,
+   "end": 0.68
+  },
+  {
+   "c": "r",
+   "start": 0.68,
+   "end": 0.74
+  },
+  {
+   "c": "e",
+   "start": 0.74,
+   "end": 0.8
+  },
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "w",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "e",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "c": "g",
+   "start": 1.12,
+   "end": 1.44
+  },
+  {
+   "c": "o",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "c": ".",
+   "start": 1.76,
+   "end": 1.84
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

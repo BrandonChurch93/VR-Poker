@@ -1,0 +1,244 @@
+{
+ "id": "D2.07",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[sly, lowered voice, certain] That's what she wanted the public to think.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 24.395,
+  "end": 26.965
+ },
+ "seconds": 2.57,
+ "words": {
+  "start": 0.007,
+  "end": 2.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.002,
+   "end": 0.007
+  },
+  {
+   "c": "T",
+   "start": 0.007,
+   "end": 0.047
+  },
+  {
+   "c": "h",
+   "start": 0.047,
+   "end": 0.087
+  },
+  {
+   "c": "a",
+   "start": 0.087,
+   "end": 0.127
+  },
+  {
+   "c": "t",
+   "start": 0.127,
+   "end": 0.167
+  },
+  {
+   "c": "'",
+   "start": 0.167,
+   "end": 0.207
+  },
+  {
+   "c": "s",
+   "start": 0.207,
+   "end": 0.247
+  },
+  {
+   "c": " ",
+   "start": 0.247,
+   "end": 0.327
+  },
+  {
+   "c": "w",
+   "start": 0.327,
+   "end": 0.347
+  },
+  {
+   "c": "h",
+   "start": 0.347,
+   "end": 0.367
+  },
+  {
+   "c": "a",
+   "start": 0.367,
+   "end": 0.387
+  },
+  {
+   "c": "t",
+   "start": 0.387,
+   "end": 0.407
+  },
+  {
+   "c": " ",
+   "start": 0.407,
+   "end": 0.527
+  },
+  {
+   "c": "s",
+   "start": 0.527,
+   "end": 0.567
+  },
+  {
+   "c": "h",
+   "start": 0.567,
+   "end": 0.607
+  },
+  {
+   "c": "e",
+   "start": 0.607,
+   "end": 0.647
+  },
+  {
+   "c": " ",
+   "start": 0.647,
+   "end": 0.727
+  },
+  {
+   "c": "w",
+   "start": 0.727,
+   "end": 0.767
+  },
+  {
+   "c": "a",
+   "start": 0.767,
+   "end": 0.807
+  },
+  {
+   "c": "n",
+   "start": 0.807,
+   "end": 0.847
+  },
+  {
+   "c": "t",
+   "start": 0.847,
+   "end": 0.887
+  },
+  {
+   "c": "e",
+   "start": 0.887,
+   "end": 0.927
+  },
+  {
+   "c": "d",
+   "start": 0.927,
+   "end": 0.967
+  },
+  {
+   "c": " ",
+   "start": 0.967,
+   "end": 1.047
+  },
+  {
+   "c": "t",
+   "start": 1.047,
+   "end": 1.074
+  },
+  {
+   "c": "h",
+   "start": 1.074,
+   "end": 1.1
+  },
+  {
+   "c": "e",
+   "start": 1.1,
+   "end": 1.127
+  },
+  {
+   "c": " ",
+   "start": 1.127,
+   "end": 1.207
+  },
+  {
+   "c": "p",
+   "start": 1.207,
+   "end": 1.274
+  },
+  {
+   "c": "u",
+   "start": 1.274,
+   "end": 1.34
+  },
+  {
+   "c": "b",
+   "start": 1.34,
+   "end": 1.407
+  },
+  {
+   "c": "l",
+   "start": 1.407,
+   "end": 1.474
+  },
+  {
+   "c": "i",
+   "start": 1.474,
+   "end": 1.54
+  },
+  {
+   "c": "c",
+   "start": 1.54,
+   "end": 1.607
+  },
+  {
+   "c": " ",
+   "start": 1.607,
+   "end": 1.687
+  },
+  {
+   "c": "t",
+   "start": 1.687,
+   "end": 1.727
+  },
+  {
+   "c": "o",
+   "start": 1.727,
+   "end": 1.767
+  },
+  {
+   "c": " ",
+   "start": 1.767,
+   "end": 1.847
+  },
+  {
+   "c": "t",
+   "start": 1.847,
+   "end": 1.975
+  },
+  {
+   "c": "h",
+   "start": 1.975,
+   "end": 2.103
+  },
+  {
+   "c": "i",
+   "start": 2.103,
+   "end": 2.231
+  },
+  {
+   "c": "n",
+   "start": 2.231,
+   "end": 2.359
+  },
+  {
+   "c": "k",
+   "start": 2.359,
+   "end": 2.487
+  },
+  {
+   "c": ".",
+   "start": 2.487,
+   "end": 2.5
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

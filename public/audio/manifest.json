@@ -2618,6 +2618,11 @@
    "row": "pride",
    "take": 1,
    "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "weather",
+   "take": 1,
+   "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -15248,6 +15253,11 @@
     "row": "pride",
     "take": 1,
     "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "weather",
+    "take": 1,
+    "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }

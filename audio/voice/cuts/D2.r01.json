@@ -1,0 +1,26 @@
+{
+ "id": "D2.r01",
+ "speaker": "Vince",
+ "kind": "cue",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[a long slow breath out] ...",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 6.66,
+  "end": 8.36
+ },
+ "seconds": 1.7,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.847,
+   "end": 1.9
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
