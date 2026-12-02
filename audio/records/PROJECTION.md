@@ -14,7 +14,7 @@ Written again Dec 2, 2026, 4:12 AM MT by the buyer, without the hold (the lead's
 
 - `beer.cap` take 1 ships (M26): it left the takes not kept (22). Its remake and both takes of take 2 stay not kept.
 - The five scenes pass on a second cut at no cost (M22): their first takes (1,153 credits) are kept takes now. The 1,156 held are gone from the projection.
-- `glass.tip`: one remake of each of its two takes (M28, Decision B38), 44 credits each. Neither passed (the loudest slice lies at 2.85 s and 2.57 s, not in the first second), so the first takes ship as before, the row heads the list of those to listen to first and is back with the manager; the 88 credits are takes not kept. No third buy. Record: `audio/records/glass.tip.md`.
+- `glass.tip`: one remake of each of its two takes (M28, Decision B38), 44 credits each. Neither passed the measures of M28 (the loudest slice lies at 2.85 s and 2.57 s, not in the first second). By the manager's call M30 (Dec 2, 2026, 4:21 AM MT) the two remakes ship as `glass.tip.1` and `glass.tip.2` in place of the first takes until Brandon has heard the row at Review stop 2; the row heads the list of those to listen to first; all four files are kept. The first takes' 88 credits are the takes not kept, in place of the remakes' 88: the total does not change. No third buy. Record: `audio/records/glass.tip.md`.
 - A5.33: its one remake, alone (Decision B39), 20 credits. The first hearing heard the remake as the row's words ("Bets are 20 now.", STATED by a tool), so the remake ships and the first take (20) is a take not kept. No second remake.
 - A5.07: no third call (M27). Its remake was cut at the measured silence between its two sayings of the word (1.000 to 1.520 s) and the stretch with the service's letters is kept; it ships, named among those to listen to first. Its remake (9) is a kept take now; its first take (9) is not. Record: `audio/records/talk.A5.07.md`.
 - A5.16: unchanged (its first take ships by Decision B30; its remake, 23, is not kept).
@@ -104,5 +104,5 @@ Credits that went to takes not kept: 1895 of the 8501 spent, in 28 ledger rows (
 - 23: A5.16 (A5.16.take1.remake.wav): the build's own check misread the last full stop's time (Decision B30): the first take passes too and is the one kept, so this remake is not kept
 - 9: A5.07 (A5.07.take1.wav): a later take of the scene replaced it
 - 20: A5.33 (A5.33.take1.wav): a later take of the scene replaced it
-- 44: glass.tip (glass.tip.take1.remake.wav): no file cut from it ships
-- 44: glass.tip (glass.tip.take2.remake.wav): no file cut from it ships
+- 44: glass.tip (glass.tip.take1.wav): no file cut from it ships (the remake ships in its place by the manager's call M30)
+- 44: glass.tip (glass.tip.take2.wav): no file cut from it ships (the remake ships in its place by the manager's call M30)

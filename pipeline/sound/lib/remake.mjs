@@ -57,7 +57,9 @@ export const judgeRemake = ({ machinePassed, where, naming, described }, rule) =
  * What the row ships (M28): the remakes that pass, and only them; if none passes, the first takes, as before.
  * `verdicts`: { [take]: { judged, pass } } for the takes named. Returns { [take]: "remake" | "first" | "nothing" } and why.
  */
-export const whatShips = (takes, verdicts) => {
+export const whatShips = (takes, verdicts, later = null) => {
+  // The manager's later call (M30): the remakes ship in place of the first takes, passed or not, once every one is bought.
+  if (later && later.what === "remakes" && takes.every((t) => verdicts[t])) return { ships: Object.fromEntries(takes.map((t) => [t, "remake"])), state: `the remakes ship by the manager's call ${later.call}`, later };
   const all = takes.every((t) => verdicts[t]?.judged);
   const any = all && takes.some((t) => verdicts[t].pass);
   const out = {};
