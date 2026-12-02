@@ -32,7 +32,7 @@
    "sounds": "F R EH1 N D",
    "from": "dictionary",
    "start": 1.65,
-   "end": 1.85
+   "end": 1.9
   },
   {
    "word": "touched",
@@ -46,7 +46,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 2.33,
-   "end": 2.41
+   "end": 2.43
   },
   {
    "word": "head",
@@ -111,39 +111,39 @@
    "closed": false,
    "teeth": true,
    "start": 1.65,
-   "end": 1.693
+   "end": 1.703
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.693,
-   "end": 1.722
+   "start": 1.703,
+   "end": 1.74
   },
   {
    "word": 2,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 1.722,
-   "end": 1.786
+   "start": 1.74,
+   "end": 1.82
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.786,
-   "end": 1.82
+   "start": 1.82,
+   "end": 1.863
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.82,
-   "end": 1.85
+   "start": 1.863,
+   "end": 1.9
   },
   {
    "word": 3,
@@ -183,15 +183,15 @@
    "closed": false,
    "teeth": false,
    "start": 2.33,
-   "end": 2.369
+   "end": 2.379
   },
   {
    "word": 4,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 2.369,
-   "end": 2.41
+   "start": 2.379,
+   "end": 2.43
   },
   {
    "word": 5,

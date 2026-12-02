@@ -18,14 +18,14 @@
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
    "start": 0.48,
-   "end": 0.52
+   "end": 0.68
   },
   {
    "word": "how",
    "sounds": "HH AW1",
    "from": "dictionary",
    "start": 0.68,
-   "end": 0.76
+   "end": 0.78
   },
   {
    "word": "many",
@@ -42,39 +42,39 @@
    "closed": false,
    "teeth": false,
    "start": 0.48,
-   "end": 0.486
+   "end": 0.51
   },
   {
    "word": 0,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.486,
-   "end": 0.499
+   "start": 0.51,
+   "end": 0.576
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.499,
-   "end": 0.505
+   "start": 0.576,
+   "end": 0.606
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.505,
-   "end": 0.511
+   "start": 0.606,
+   "end": 0.637
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.511,
-   "end": 0.52
+   "start": 0.637,
+   "end": 0.68
   },
   {
    "word": 1,
@@ -82,15 +82,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.68,
-   "end": 0.694
+   "end": 0.697
   },
   {
    "word": 1,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.694,
-   "end": 0.76
+   "start": 0.697,
+   "end": 0.78
   },
   {
    "word": 2,

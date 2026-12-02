@@ -39,7 +39,7 @@
    "sounds": "G AA1 T",
    "from": "dictionary",
    "start": 1.2,
-   "end": 1.28
+   "end": 1.35
   },
   {
    "word": "a",
@@ -127,23 +127,23 @@
    "closed": false,
    "teeth": false,
    "start": 1.2,
-   "end": 1.219
+   "end": 1.236
   },
   {
    "word": 3,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.219,
-   "end": 1.261
+   "start": 1.236,
+   "end": 1.314
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.261,
-   "end": 1.28
+   "start": 1.314,
+   "end": 1.35
   },
   {
    "word": 4,

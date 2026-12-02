@@ -25,7 +25,7 @@
    "sounds": "F AY1 N D",
    "from": "dictionary",
    "start": 0.61,
-   "end": 0.77
+   "end": 0.81
   },
   {
    "word": "out",
@@ -74,31 +74,31 @@
    "closed": false,
    "teeth": true,
    "start": 0.61,
-   "end": 0.646
+   "end": 0.655
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.646,
-   "end": 0.715
+   "start": 0.655,
+   "end": 0.742
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.715,
-   "end": 0.745
+   "start": 0.742,
+   "end": 0.778
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.745,
-   "end": 0.77
+   "start": 0.778,
+   "end": 0.81
   },
   {
    "word": 2,

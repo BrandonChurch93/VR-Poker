@@ -25,7 +25,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.32,
-   "end": 0.4
+   "end": 0.42
   },
   {
    "word": "cheap",
@@ -60,21 +60,21 @@
    "sounds": "IH1 T",
    "from": "dictionary",
    "start": 2.32,
-   "end": 2.4
+   "end": 2.42
   },
   {
    "word": "into",
    "sounds": "IH1 N T UW0",
    "from": "dictionary",
    "start": 2.48,
-   "end": 2.64
+   "end": 2.68
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 2.72,
-   "end": 2.8
+   "end": 2.82
   },
   {
    "word": "good",
@@ -122,15 +122,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.32,
-   "end": 0.359
+   "end": 0.369
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.359,
-   "end": 0.4
+   "start": 0.369,
+   "end": 0.42
   },
   {
    "word": 2,
@@ -234,15 +234,15 @@
    "closed": false,
    "teeth": false,
    "start": 2.32,
-   "end": 2.375
+   "end": 2.388
   },
   {
    "word": 6,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.375,
-   "end": 2.4
+   "start": 2.388,
+   "end": 2.42
   },
   {
    "word": 7,
@@ -250,31 +250,31 @@
    "closed": false,
    "teeth": false,
    "start": 2.48,
-   "end": 2.539
+   "end": 2.554
   },
   {
    "word": 7,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 2.539,
-   "end": 2.571
+   "start": 2.554,
+   "end": 2.594
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.571,
-   "end": 2.599
+   "start": 2.594,
+   "end": 2.628
   },
   {
    "word": 7,
    "sound": "UW0",
    "closed": false,
    "teeth": false,
-   "start": 2.599,
-   "end": 2.64
+   "start": 2.628,
+   "end": 2.68
   },
   {
    "word": 8,
@@ -282,15 +282,15 @@
    "closed": false,
    "teeth": false,
    "start": 2.72,
-   "end": 2.759
+   "end": 2.769
   },
   {
    "word": 8,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 2.759,
-   "end": 2.8
+   "start": 2.769,
+   "end": 2.82
   },
   {
    "word": 9,

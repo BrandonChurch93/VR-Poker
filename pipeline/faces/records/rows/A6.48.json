@@ -18,7 +18,7 @@
    "sounds": "R EY1 Z",
    "from": "dictionary",
    "start": 0.434,
-   "end": 0.53
+   "end": 0.584
   },
   {
    "word": "it's",
@@ -49,23 +49,23 @@
    "closed": false,
    "teeth": false,
    "start": 0.434,
-   "end": 0.453
+   "end": 0.463
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.453,
-   "end": 0.503
+   "start": 0.463,
+   "end": 0.542
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.503,
-   "end": 0.53
+   "start": 0.542,
+   "end": 0.584
   },
   {
    "word": 1,

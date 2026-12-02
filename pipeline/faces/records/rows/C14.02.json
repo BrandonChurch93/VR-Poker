@@ -18,7 +18,7 @@
    "sounds": "N OW1 B AA2 D IY2",
    "from": "dictionary",
    "start": 1.7,
-   "end": 1.94
+   "end": 2
   },
   {
    "word": "touches",
@@ -32,7 +32,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 2.42,
-   "end": 2.5
+   "end": 2.52
   },
   {
    "word": "head",
@@ -56,47 +56,47 @@
    "closed": false,
    "teeth": false,
    "start": 1.7,
-   "end": 1.727
+   "end": 1.734
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 1.727,
-   "end": 1.791
+   "start": 1.734,
+   "end": 1.814
   },
   {
    "word": 0,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 1.791,
-   "end": 1.815
+   "start": 1.814,
+   "end": 1.844
   },
   {
    "word": 0,
    "sound": "AA2",
    "closed": false,
    "teeth": false,
-   "start": 1.815,
-   "end": 1.866
+   "start": 1.844,
+   "end": 1.907
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.866,
-   "end": 1.889
+   "start": 1.907,
+   "end": 1.937
   },
   {
    "word": 0,
    "sound": "IY2",
    "closed": false,
    "teeth": false,
-   "start": 1.889,
-   "end": 1.94
+   "start": 1.937,
+   "end": 2
   },
   {
    "word": 1,
@@ -144,15 +144,15 @@
    "closed": false,
    "teeth": false,
    "start": 2.42,
-   "end": 2.459
+   "end": 2.469
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 2.459,
-   "end": 2.5
+   "start": 2.469,
+   "end": 2.52
   },
   {
    "word": 3,

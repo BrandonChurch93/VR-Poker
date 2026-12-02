@@ -25,14 +25,14 @@
    "sounds": "P EY1",
    "from": "dictionary",
    "start": 0.41,
-   "end": 0.49
+   "end": 0.51
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
    "start": 0.57,
-   "end": 0.65
+   "end": 0.67
   },
   {
    "word": "look",
@@ -65,15 +65,15 @@
    "closed": true,
    "teeth": false,
    "start": 0.41,
-   "end": 0.432
+   "end": 0.437
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.432,
-   "end": 0.49
+   "start": 0.437,
+   "end": 0.51
   },
   {
    "word": 2,
@@ -81,15 +81,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.57,
-   "end": 0.595
+   "end": 0.602
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.595,
-   "end": 0.65
+   "start": 0.602,
+   "end": 0.67
   },
   {
    "word": 3,

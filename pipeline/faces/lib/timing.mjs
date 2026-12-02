@@ -49,6 +49,15 @@ export function fromCheckedWords(words, checked, seconds) {
   return { words: clampToFile(checked.map((c) => ({ start: c.start, end: c.end })), seconds, warnings), warnings };
 }
 
+/** Give a word at least `each` seconds a sound, taken from the quiet after it and never from the next word. */
+export function roomForSounds(times, words, seconds, each = 0.05) {
+  return times.map((t, i) => {
+    const need = each * (words[i].sounds.length + (words[i].repeats || 0));
+    const limit = i + 1 < times.length ? times[i + 1].start : seconds - 0.08;
+    return t.end - t.start >= need ? t : { start: t.start, end: Math.max(t.end, Math.min(limit, t.start + need)) };
+  });
+}
+
 // A word timed outside the file is pulled inside it and the record says by how much. The mouth
 // must be at rest on the last frame, so the last word ends a little before the file does.
 function clampToFile(words, seconds, warnings) {

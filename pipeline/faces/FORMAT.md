@@ -106,7 +106,7 @@ The rule the bake used (so the player's builder can test against it; every file 
 1. Every `closed` mark, in order of time, takes the first step that holds one of its frames and is not yet taken by another `closed` mark. The step shows the mark's frame nearest to `best` inside the step.
 2. Then every `teeth` mark, in order, the same way, among the steps still free. Then `open`, then `rest`.
 3. A step that no mark took shows its middle frame: digit `floor(per / 2)`, cut to the file. (The kit is silent on a free step; this is the bake's own rule and the player follows it.)
-4. The last step always shows the last frame (the resting mouth). Rule 4 wins over rule 1, and the two never meet: the bake keeps every `closed` mark a whole step clear of the last frame (`last frame of the mark <= frames - 1 - per`), and the last step starts at frame `frames - per` or later for every phase, so the last step never holds a frame of a closure. A row where that cannot be done stops the bake.
+4. The last step always shows the last frame (the resting mouth). Rule 4 wins over rule 1, and the two never meet: the bake keeps every `closed` mark a whole step clear of the last frame (`last frame of the mark <= frames - 1 - per`), and the last step starts at frame `frames - per` or later for every phase, so the last step never holds a frame of a closure. The same at the start: every `closed` mark begins at frame `per` or later (`first >= per`), because a line that starts part way through a step never shows its part-step 0 (asked for by the player's builder, Dec 2, 2026, 4:52 AM MT). A row where that cannot be done stops the bake.
 
 What the bake checks before it writes a file, for every phase: every `closed` mark has a step of its own whose shown frame lies inside the mark (section 9 of kit/14: "After stepping, every closure still has its step"). A file that fails is not written; the bake stops with the row's id. The same check is a test (`tests/pipeline-faces.test.ts`) and part of `npm run faces -- check`.
 
@@ -146,7 +146,7 @@ A file with no accent has `"accents": []`.
 
 ## 9. Size
 
-- MEASURED on the bake of Dec 2, 2026, 4:50 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,769,292 bytes in all (2.77 MB), 4,215 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,568 bytes. 76 rows voiced, 581 silent. Before the host's compression.
+- MEASURED on the bake of Dec 2, 2026, 4:58 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,769,695 bytes in all (2.77 MB), 4,216 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,568 bytes. 76 rows voiced, 581 silent. Before the host's compression.
 - Against `budgets.site` (400 MB in all, 10 MB the largest file, 25 MB the first load): the files are 0.7% of the site's total; the largest is 0.2% of the largest-file cap. The rows are fetched one at a time and are not part of the first load; only `index.json` is.
 
 ## 10. What the player's builder can test against

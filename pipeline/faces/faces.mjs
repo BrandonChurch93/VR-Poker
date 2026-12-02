@@ -23,10 +23,14 @@ export const HEADS = { Sal: "out/work/look/ict_facekit/sal-head.film.glb" };
 export const OUT = "public/faces", RECORDS = "pipeline/faces/records";
 
 /** Everything the bake reads, loaded once. `dict` may be handed in (a test's small word list). */
-export function loadAll({ dict = null, needDict = true } = {}) {
+export function loadAll({ dict = null, needDict = true, soundFrom = null } = {}) {
+  // `soundFrom`: another checkout to read the sound, its manifest and its timing from (the sound
+  // owner's branch before it is joined). The script, the config and the faces data stay this checkout's.
+  const soundRoot = soundFrom ? path.resolve(ROOT, soundFrom) : ROOT;
   const config = readJson("config/showcase.json");
   const rows = readJson("script/lines.json");
-  const manifest = fs.existsSync(at("public/audio/manifest.json")) ? readJson("public/audio/manifest.json") : { items: {}, sets: {} };
+  const manifestFile = path.join(soundRoot, "public/audio/manifest.json");
+  const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : { items: {}, sets: {} };
   const data = { table: readJson("pipeline/faces/phoneme_to_viseme.json"), moods: readJson("pipeline/faces/moods.json"), style: readJson("pipeline/faces/style.json"), wordless: readJson("pipeline/faces/wordless.json") };
   const rowMoods = fs.existsSync(at("pipeline/faces/row_moods.json")) ? readJson("pipeline/faces/row_moods.json") : null;
   const own = readJson("pipeline/faces/own_words.json");
@@ -37,7 +41,7 @@ export function loadAll({ dict = null, needDict = true } = {}) {
     else { const p = { ...data.moods.presetsWhenAManHasNone }; delete p.note; presets[man] = { from: "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)", sha: null, presets: p }; }
   }
   if (!dict && needDict) dict = loadDictionary(ROOT);
-  return { config, rows, manifest, data, rowMoods, own, presets, dict };
+  return { config, rows, manifest, data, rowMoods, own, presets, dict, soundRoot, soundFrom };
 }
 
 /** The voice of a row, or null when it has none yet. */
@@ -47,10 +51,13 @@ export function voiceOf(all, row) {
   if (!piece) return null;
   const wavFile = piece.source || `audio/voice/cuts/${row.id}.wav`;
   const timingFile = `public/audio/${all.manifest.sets.first.dir}/voice/${row.id}.json`;
-  if (!fs.existsSync(at(wavFile)) || !fs.existsSync(at(timingFile))) throw new Error(`row ${row.id}: the manifest lists its voice, but ${wavFile} or ${timingFile} is not there`);
-  const wavBytes = fs.readFileSync(at(wavFile)), timingText = fs.readFileSync(at(timingFile));
-  const t = JSON.parse(timingText), wav = readWav(at(wavFile));
-  return { ...wav, wavFile, wavSeconds: wav.seconds, seconds: piece.seconds, characters: t.characters || [], wordTimes: (item.timing && item.timing.words) || t.wordTimes || null, timing: item.timing || t.timing || null, timingFile, timingSha: sha16(timingText), soundSha: sha16(wavBytes) };
+  const inSound = (f) => path.join(all.soundRoot, f);
+  if (!fs.existsSync(inSound(wavFile)) || !fs.existsSync(inSound(timingFile))) throw new Error(`row ${row.id}: the manifest lists its voice, but ${wavFile} or ${timingFile} is not there`);
+  const wavBytes = fs.readFileSync(inSound(wavFile)), timingText = fs.readFileSync(inSound(timingFile));
+  const t = JSON.parse(timingText), wav = readWav(inSound(wavFile));
+  // the checked timing (kit/addenda/009, section 4): the manifest's items.<row>.timing, the same in the timing file
+  const timing = item.timing || t.timing || null;
+  return { ...wav, wavFile, wavPath: inSound(wavFile), wavSeconds: wav.seconds, seconds: piece.seconds, characters: t.characters || [], wordTimes: (timing && timing.words) || t.wordTimes || null, timing, timingFile, timingSha: sha16(timingText), soundSha: sha16(wavBytes) };
 }
 
 /** Make one row's file and record in memory. `voice` false forces the silent way (a test uses it). */
@@ -111,7 +118,7 @@ function modelCurves(all, row, voice) {
     if (!fs.existsSync(python) || !fs.existsSync(at(".tools/models/wav2arkit_cpu/wav2arkit_cpu.onnx"))) throw new Error("the model is not fetched; follow the steps at the top of pipeline/faces/measure_model.py (a venv and the model, both under .tools/)");
     fs.mkdirSync(dir, { recursive: true });
     const wav16 = path.join(dir, `${row.id}.16k.wav`);
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", at(voice.wavFile), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", wav16]);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", voice.wavPath, "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", wav16]);
     execFileSync(python, [at("pipeline/faces/run_model.py"), wav16, cache], { stdio: ["ignore", "inherit", "inherit"] });
   }
   return JSON.parse(fs.readFileSync(cache, "utf8"));
@@ -135,7 +142,7 @@ function bake(all, args) {
     const made = makeRow(all, row, { route, model, voice });
     writeIfChanged(path.join(outDir, `${row.id}.json`), made.text);
     writeIfChanged(path.join(recordDir, `${row.id}.json`), JSON.stringify(made.record, null, 1) + "\n");
-    bytes += made.text.length; if (made.text.length > largest.bytes) largest = { id: row.id, bytes: made.text.length };
+    const size = Buffer.byteLength(made.text); bytes += size; if (size > largest.bytes) largest = { id: row.id, bytes: size };
   }
   if (!args.out) writeIndex(all);
   console.log(`faces: ${rows.length} row(s) made by the ${route} route into ${path.relative(ROOT, outDir)}; ${bytes} bytes in all, the largest ${largest.id} at ${largest.bytes} bytes`);
@@ -150,17 +157,17 @@ function writeIndex(all) {
     const file = at(OUT, `${row.id}.json`);
     if (!fs.existsSync(file)) continue;
     const text = fs.readFileSync(file, "utf8"), f = JSON.parse(text);
-    index.rows[row.id] = { man: f.man, silent: f.silent, seconds: f.seconds, bytes: text.length, checked: f.timing.checked };
-    sizes[row.id] = text.length;
-    count.rows++; count.bytes += text.length; if (f.silent) count.silent++; else count.voiced++; if (f.timing.checked) count.checked++;
-    if (text.length > count.largest.bytes) count.largest = { id: row.id, bytes: text.length };
+    index.rows[row.id] = { man: f.man, silent: f.silent, seconds: f.seconds, bytes: Buffer.byteLength(text), checked: f.timing.checked };
+    sizes[row.id] = Buffer.byteLength(text);
+    count.rows++; count.bytes += Buffer.byteLength(text); if (f.silent) count.silent++; else count.voiced++; if (f.timing.checked) count.checked++;
+    if (Buffer.byteLength(text) > count.largest.bytes) count.largest = { id: row.id, bytes: Buffer.byteLength(text) };
     count.byTiming[f.timing.from] = (count.byTiming[f.timing.from] || 0) + 1; count.byRoute[f.made.route] = (count.byRoute[f.made.route] || 0) + 1;
     const rec = at(RECORDS, "rows", `${row.id}.json`);
     if (fs.existsSync(rec) && JSON.parse(fs.readFileSync(rec, "utf8")).warnings.length) count.withWarnings++;
   }
   const indexText = JSON.stringify(index) + "\n";
   writeIfChanged(at(OUT, "index.json"), indexText);
-  writeIfChanged(at(RECORDS, "bake.json"), JSON.stringify({ note: "What `npm run faces -- --all` wrote into public/faces. Counted from the files themselves. No date stands here, so the same input gives the same record. A voiced file made on `service` timing is not final (kit/addenda/009, section 4).", command: "npm run faces -- --all", rules: RULES, rowsInScript: all.rows.length, ...count, indexBytes: indexText.length, meanBytes: count.rows ? Math.round(count.bytes / count.rows) : 0, presets: Object.fromEntries(Object.entries(all.presets).map(([m, p]) => [m, { from: p.from, sha: p.sha }])), bytesOfEachRow: sizes }, null, 1) + "\n");
+  writeIfChanged(at(RECORDS, "bake.json"), JSON.stringify({ note: "What `npm run faces -- --all` wrote into public/faces. Counted from the files themselves. No date stands here, so the same input gives the same record. A voiced file made on `service` timing is not final (kit/addenda/009, section 4).", command: "npm run faces -- --all", rules: RULES, rowsInScript: all.rows.length, ...count, indexBytes: Buffer.byteLength(indexText), meanBytes: count.rows ? Math.round(count.bytes / count.rows) : 0, presets: Object.fromEntries(Object.entries(all.presets).map(([m, p]) => [m, { from: p.from, sha: p.sha }])), bytesOfEachRow: sizes }, null, 1) + "\n");
   return count;
 }
 
@@ -181,33 +188,38 @@ export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letter
     delete s.series;
     out.push({ man: row.speaker, ...s });
   }
-  const sum = (pick) => out.reduce((a, r) => a + pick(r), 0);
-  const cw = sum((r) => r.closures.wanted), cr = sum((r) => r.closures.reached), tw = sum((r) => r.lipToTeeth.wanted), tr = sum((r) => r.lipToTeeth.reached);
-  const jaws = out.filter((r) => r.jaw).map((r) => r.jaw.correlation).sort((a, b) => a - b);
+  // Only a line whose timing passed the check counts (kit/addenda/009, section 4, the manager's call M27).
+  // The others are scored too, for knowing, and named: their numbers are not final.
   const c = all.config.faces.checks;
-  const totals = {
-    lines: out.length, notRun: notRun.length,
-    closures: { wanted: cw, reached: cr, share: cw ? round3(cr / cw) : null, min: c.closuresHitShareMin },
-    lipToTeeth: { wanted: tw, reached: tr, share: tw ? round3(tr / tw) : null, min: c.lipToTeethHitShareMin, lipsAlsoShut: sum((r) => r.lipToTeeth.lipsAlsoShut) },
-    jaw: { lines: jaws.length, lowest: jaws[0] ?? null, median: jaws.length ? jaws[Math.floor(jaws.length / 2)] : null, linesAtOrOverMin: jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length, share: jaws.length ? round3(jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length / jaws.length) : null, min: c.jawLoudnessCorrelationMin },
-    range: { topValue: out.length ? Math.max(...out.map((r) => r.topValue)) : null, linesPastTop: out.filter((r) => r.pastTop).length, max: c.maxShapeValue },
-    timing: out.reduce((a, r) => { a[r.timing] = (a[r.timing] || 0) + 1; return a; }, {}),
+  const totalsOf = (list) => {
+    const sum = (pick) => list.reduce((a, r) => a + pick(r), 0);
+    const cw = sum((r) => r.closures.wanted), cr = sum((r) => r.closures.reached), tw = sum((r) => r.lipToTeeth.wanted), tr = sum((r) => r.lipToTeeth.reached);
+    const jaws = list.filter((r) => r.jaw).map((r) => r.jaw.correlation).sort((a, b) => a - b);
+    return {
+      lines: list.length,
+      closures: { wanted: cw, reached: cr, share: cw ? round3(cr / cw) : null, min: c.closuresHitShareMin },
+      lipToTeeth: { wanted: tw, reached: tr, share: tw ? round3(tr / tw) : null, min: c.lipToTeethHitShareMin, lipsAlsoShut: sum((r) => r.lipToTeeth.lipsAlsoShut) },
+      jaw: { lines: jaws.length, lowest: jaws[0] ?? null, median: jaws.length ? jaws[Math.floor(jaws.length / 2)] : null, linesAtOrOverMin: jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length, share: jaws.length ? round3(jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length / jaws.length) : null, min: c.jawLoudnessCorrelationMin },
+      range: { topValue: list.length ? Math.max(...list.map((r) => r.topValue)) : null, linesPastTop: list.filter((r) => r.pastTop).length, max: c.maxShapeValue },
+    };
   };
+  const final = out.filter((r) => r.timingChecked), notFinal = out.filter((r) => !r.timingChecked);
+  const totals = { ...totalsOf(final), notRun: notRun.length, timing: out.reduce((a, r) => { a[r.timing] = (a[r.timing] || 0) + 1; return a; }, {}), notFinal: { why: "timing that did not pass the check; left out of the shares above", ids: notFinal.map((r) => r.id), ...totalsOf(notFinal) } };
   // the worst twenty lines: most misses first, then the weakest jaw
   const misses = (r) => r.closures.wanted - r.closures.reached + (r.lipToTeeth.wanted - r.lipToTeeth.reached);
-  const worst = out.slice().sort((a, b) => misses(b) - misses(a) || (a.jaw ? a.jaw.correlation : 1) - (b.jaw ? b.jaw.correlation : 1)).slice(0, 20)
+  const worst = (final.length ? final : out).slice().sort((a, b) => misses(b) - misses(a) || (a.jaw ? a.jaw.correlation : 1) - (b.jaw ? b.jaw.correlation : 1)).slice(0, 20)
     .map((r) => ({ id: r.id, man: r.man, timing: r.timing, closures: `${r.closures.reached}/${r.closures.wanted}`, lipToTeeth: `${r.lipToTeeth.reached}/${r.lipToTeeth.wanted}`, jaw: r.jaw ? r.jaw.correlation : null, top: r.topValue }));
   return { rows: out, totals, worst, notRun, heads: Object.fromEntries(Object.entries(prepared).map(([m, p]) => [m, { file: path.relative(ROOT, p.file), sha: sha16(fs.readFileSync(p.file)), openGapMm: round3(p.openGap * 1000), found: p.mouth.counts }])) };
 }
 
 /** The checks of kit/14, section 9, that are the bake's. Returns a list of { name, state: PASS|FAIL|NOT RUN, detail }. */
-export function runChecks(all, { heads = HEADS } = {}) {
+export function runChecks(all, { heads = HEADS, dir = OUT } = {}) {
   const lines = [], c = all.config.faces.checks;
   const say = (name, state, detail, more) => lines.push({ name, state, detail, ...more });
   // 1. every row has a file, well made, and every shape of it is a shape of its man
   const faults = [], files = new Map();
   for (const row of all.rows) {
-    const file = at(OUT, `${row.id}.json`);
+    const file = at(dir, `${row.id}.json`);
     if (!fs.existsSync(file)) { faults.push(`${row.id}: no file`); continue; }
     let f; try { f = JSON.parse(fs.readFileSync(file, "utf8")); } catch { faults.push(`${row.id}: not JSON`); continue; }
     files.set(row.id, f);
@@ -229,13 +241,16 @@ export function runChecks(all, { heads = HEADS } = {}) {
   // 3. closures, lip to teeth, jaw and range over every voiced line
   let score = null;
   if (all.dict) {
-    score = scoreRows(all, all.rows, { heads, prepared });
-    const t = score.totals, on = `${t.lines} voiced line(s) scored, ${t.notRun} not run; timing ${JSON.stringify(t.timing)}`;
+    score = scoreRows(all, all.rows, { heads, prepared, dir });
+    const t = score.totals, n = t.notFinal;
+    const on = `${t.lines} voiced line(s) on checked timing; ${n.lines} on timing that did not pass the check (left out, not final); ${t.notRun} with no head`;
     const state = (ok) => (t.lines === 0 ? "NOT RUN" : ok ? "PASS" : "FAIL");
-    say("closures reached", state(t.closures.share >= c.closuresHitShareMin), `${t.closures.reached} of ${t.closures.wanted} = ${t.closures.share} (min ${c.closuresHitShareMin}); ${on}`);
-    say("lip-to-teeth sounds reached", state(t.lipToTeeth.share >= c.lipToTeethHitShareMin), `${t.lipToTeeth.reached} of ${t.lipToTeeth.wanted} = ${t.lipToTeeth.share} (min ${c.lipToTeethHitShareMin}); on ${t.lipToTeeth.lipsAlsoShut} of them the lips were also shut`);
-    say("the jaw follows the loudness", state(t.jaw.linesAtOrOverMin === t.jaw.lines), `${t.jaw.linesAtOrOverMin} of ${t.jaw.lines} lines at or over ${c.jawLoudnessCorrelationMin} = ${t.jaw.share}; lowest ${t.jaw.lowest}, median ${t.jaw.median}`);
-    say("nothing past the top of a shape's range", state(t.range.linesPastTop === 0), `top value ${t.range.topValue} (max ${c.maxShapeValue})`);
+    const also = (text) => (n.lines ? `; not final, on unchecked timing: ${text}` : "");
+    say("closures reached", state(t.closures.share === null || t.closures.share >= c.closuresHitShareMin), `${t.closures.reached} of ${t.closures.wanted} = ${t.closures.share} (min ${c.closuresHitShareMin}); ${on}${also(`${n.closures.reached} of ${n.closures.wanted}`)}`);
+    say("lip-to-teeth sounds reached", state(t.lipToTeeth.share === null || t.lipToTeeth.share >= c.lipToTeethHitShareMin), `${t.lipToTeeth.reached} of ${t.lipToTeeth.wanted} = ${t.lipToTeeth.share} (min ${c.lipToTeethHitShareMin}); on ${t.lipToTeeth.lipsAlsoShut} of them the lips were also shut${also(`${n.lipToTeeth.reached} of ${n.lipToTeeth.wanted}`)}`);
+    say("the jaw follows the loudness", state(t.jaw.linesAtOrOverMin === t.jaw.lines), `${t.jaw.linesAtOrOverMin} of ${t.jaw.lines} lines at or over ${c.jawLoudnessCorrelationMin} = ${t.jaw.share}; lowest ${t.jaw.lowest}, median ${t.jaw.median}${also(`${n.jaw.linesAtOrOverMin} of ${n.jaw.lines} lines, lowest ${n.jaw.lowest}`)}`);
+    say("nothing past the top of a shape's range", state(t.range.linesPastTop === 0), `top value ${t.range.topValue} (max ${c.maxShapeValue})${also(`top value ${n.range.topValue}`)}`);
+    if (score.worst.length) say("the worst twenty lines (for knowing)", "INFO", score.worst.map((w) => `${w.id} closures ${w.closures} teeth ${w.lipToTeeth} jaw ${w.jaw}${w.timing === "checked" ? "" : " (not final)"}`).join("; "));
   } else say("closures, lip to teeth, jaw and range over every voiced line", "NOT RUN", `the dictionary is not at ${DICT.file}; run: npm run faces -- fetch`);
   // 4. after stepping every closure still has its step
   const lost = [];
@@ -245,7 +260,7 @@ export function runChecks(all, { heads = HEADS } = {}) {
   // 5. the same input gives the same file
   if (all.dict) {
     const differ = [];
-    for (const row of all.rows) { const file = at(OUT, `${row.id}.json`); if (!fs.existsSync(file)) continue; const f = files.get(row.id); try { const route = f && ["model", "hybrid"].includes(f.made.route) ? null : "letters"; if (route && makeRow(all, row, { route }).text !== fs.readFileSync(file, "utf8")) differ.push(row.id); } catch (e) { differ.push(`${row.id} (${e.message})`); } }
+    for (const row of all.rows) { const file = at(dir, `${row.id}.json`); if (!fs.existsSync(file)) continue; const f = files.get(row.id); try { const route = f && ["model", "hybrid"].includes(f.made.route) ? null : "letters"; if (route && makeRow(all, row, { route }).text !== fs.readFileSync(file, "utf8")) differ.push(row.id); } catch (e) { differ.push(`${row.id} (${e.message})`); } }
     say("the same input gives the same file", differ.length ? "FAIL" : files.size ? "PASS" : "NOT RUN", differ.length ? `${differ.length} row(s) made again differ from the file on disk: ${differ.slice(0, 10).join(", ")}` : `${files.size} rows made again in memory, each the same bytes as its file`);
   } else say("the same input gives the same file", "NOT RUN", `the dictionary is not at ${DICT.file}`);
   return { lines, score };
@@ -262,10 +277,11 @@ const HELP = `npm run faces -- <what>
   moods                         make pipeline/faces/row_moods.json from the script (committed data)
   --row <id>[,<id>] | --piece <key> | --all   make the performance files (public/faces) and their records
         [--route letters|model|hybrid] [--out <folder>]   another route, another place (for the measured choice)
+        [--sound-from <checkout>]   read the sound, its manifest and its timing from another checkout (any command)
   score [--row .. | --piece .. | --all] [--dir <folder>]  score voiced lines on the mesh; writes ${RECORDS}/score.json with --all
-  check [--strict]              the checks of kit/14, section 9; exit 1 on a FAIL (--strict: also on a NOT RUN)
+  check [--strict] [--dir <folder>]   the checks of kit/14, section 9; exit 1 on a FAIL (--strict: also on a NOT RUN)
   choice [--row <id>]           the measured choice "Which mouth": three routes on one voiced Sal line, scored
-  sheet --row <id> [--route ..] [--dir ..]    a sheet of stills of the head saying the line, the word under each frame`;
+  sheet --row <id> [--route ..] [--dir ..] [--to <folder>]   a sheet of stills of the head saying the line, the word under each frame`;
 
 async function main() {
   const args = parse(process.argv.slice(2)), what = args._[0];
@@ -277,7 +293,7 @@ async function main() {
     return console.log(`faces: the dictionary is at ${DICT.file} and is the pinned one (sha256 ${DICT.sha256.slice(0, 16)}...)`);
   }
   if (what === "moods") { const all = loadAll({ needDict: false }); const text = makeRowMoods(all); writeIfChanged(at("pipeline/faces/row_moods.json"), text); const n = {}; for (const list of Object.values(JSON.parse(text).rows)) for (const [m] of list) n[m] = (n[m] || 0) + 1; return console.log(`faces: row_moods.json written for ${all.rows.length} rows; spans by mood: ${JSON.stringify(n)}`); }
-  const all = loadAll();
+  const all = loadAll({ soundFrom: args["sound-from"] || null });
   if (what === "score") {
     const rows = rowsWanted(all, args.row || args.piece ? args : { all: true });
     const s = scoreRows(all, rows, { dir: args.dir || OUT });
@@ -286,7 +302,7 @@ async function main() {
     return;
   }
   if (what === "check") {
-    const { lines } = runChecks(all);
+    const { lines } = runChecks(all, { dir: args.dir || OUT });
     for (const l of lines) console.log(`${l.state.padEnd(7)} ${l.name}: ${l.detail}`);
     const fail = lines.some((l) => l.state === "FAIL" || (args.strict && l.state === "NOT RUN"));
     console.log(fail ? "faces check: FAIL" : lines.some((l) => l.state === "NOT RUN") ? "faces check: no FAIL, but not everything could be run (see NOT RUN)" : "faces check: PASS");

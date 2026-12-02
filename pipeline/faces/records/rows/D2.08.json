@@ -25,7 +25,7 @@
    "sounds": "IH1 T",
    "from": "dictionary",
    "start": 0.292,
-   "end": 0.372
+   "end": 0.392
   },
   {
    "word": "end",
@@ -66,15 +66,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.292,
-   "end": 0.347
+   "end": 0.36
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.372
+   "start": 0.36,
+   "end": 0.392
   },
   {
    "word": 2,

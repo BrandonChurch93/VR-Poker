@@ -18,21 +18,21 @@
    "sounds": "T UW1",
    "from": "dictionary",
    "start": 0.05,
-   "end": 0.13
+   "end": 0.15
   },
   {
    "word": "for",
    "sounds": "F AO1 R",
    "from": "dictionary",
    "start": 0.21,
-   "end": 0.29
+   "end": 0.36
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.37,
-   "end": 0.41
+   "end": 0.45
   },
   {
    "word": "new",
@@ -56,15 +56,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.05,
-   "end": 0.075
+   "end": 0.082
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.075,
-   "end": 0.13
+   "start": 0.082,
+   "end": 0.15
   },
   {
    "word": 1,
@@ -72,23 +72,23 @@
    "closed": false,
    "teeth": true,
    "start": 0.21,
-   "end": 0.235
+   "end": 0.257
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.235,
-   "end": 0.272
+   "start": 0.257,
+   "end": 0.327
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.272,
-   "end": 0.29
+   "start": 0.327,
+   "end": 0.36
   },
   {
    "word": 2,
@@ -96,15 +96,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.37,
-   "end": 0.39
+   "end": 0.409
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.39,
-   "end": 0.41
+   "start": 0.409,
+   "end": 0.45
   },
   {
    "word": 3,

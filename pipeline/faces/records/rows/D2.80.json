@@ -46,7 +46,7 @@
    "sounds": "DH AE1 T",
    "from": "dictionary",
    "start": 0.663,
-   "end": 0.743
+   "end": 0.813
   },
   {
    "word": "horse",
@@ -151,23 +151,23 @@
    "closed": false,
    "teeth": false,
    "start": 0.663,
-   "end": 0.688
+   "end": 0.71
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.688,
-   "end": 0.726
+   "start": 0.71,
+   "end": 0.78
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.726,
-   "end": 0.743
+   "start": 0.78,
+   "end": 0.813
   },
   {
    "word": 5,

@@ -18,7 +18,7 @@
    "sounds": "F AY1 V K AA1 R D",
    "from": "dictionary, by its parts",
    "start": 0.267,
-   "end": 0.6
+   "end": 0.617
   },
   {
    "word": "draw",
@@ -49,55 +49,55 @@
    "closed": false,
    "teeth": true,
    "start": 0.267,
-   "end": 0.311
+   "end": 0.314
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.311,
-   "end": 0.396
+   "start": 0.314,
+   "end": 0.402
   },
   {
    "word": 0,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.396,
-   "end": 0.44
+   "start": 0.402,
+   "end": 0.449
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.44,
-   "end": 0.471
+   "start": 0.449,
+   "end": 0.482
   },
   {
    "word": 0,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.471,
-   "end": 0.538
+   "start": 0.482,
+   "end": 0.552
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.538,
-   "end": 0.569
+   "start": 0.552,
+   "end": 0.584
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.569,
-   "end": 0.6
+   "start": 0.584,
+   "end": 0.617
   },
   {
    "word": 1,

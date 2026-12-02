@@ -172,7 +172,7 @@
   }
  ],
  "closures": 1,
- "lipToTeeth": 1,
+ "lipToTeeth": 0,
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
@@ -187,7 +187,8 @@
   ]
  ],
  "warnings": [
-  "a word was timed outside the file or its resting tail and was pulled in by up to 0.877 s"
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.877 s",
+  "1 lip-to-teeth hold(s) had no room beside a closure and were left out"
  ],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,

@@ -18,7 +18,7 @@
    "sounds": "F L AO1 R AH0 D AH0",
    "from": "dictionary",
    "start": 0.71,
-   "end": 0.87
+   "end": 1.03
   }
  ],
  "sounds": [
@@ -28,55 +28,55 @@
    "closed": false,
    "teeth": true,
    "start": 0.71,
-   "end": 0.734
+   "end": 0.758
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.734,
-   "end": 0.751
+   "start": 0.758,
+   "end": 0.791
   },
   {
    "word": 0,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.751,
-   "end": 0.786
+   "start": 0.791,
+   "end": 0.863
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.786,
-   "end": 0.803
+   "start": 0.863,
+   "end": 0.896
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.803,
-   "end": 0.828
+   "start": 0.896,
+   "end": 0.946
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.828,
-   "end": 0.845
+   "start": 0.946,
+   "end": 0.98
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.845,
-   "end": 0.87
+   "start": 0.98,
+   "end": 1.03
   }
  ],
  "closures": 0,

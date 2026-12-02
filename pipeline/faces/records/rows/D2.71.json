@@ -32,7 +32,7 @@
    "sounds": "HH IH1 M",
    "from": "dictionary",
    "start": 1.32,
-   "end": 1.36
+   "end": 1.44
   },
   {
    "word": "after",
@@ -104,23 +104,23 @@
    "closed": false,
    "teeth": false,
    "start": 1.32,
-   "end": 1.326
+   "end": 1.338
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.326,
-   "end": 1.348
+   "start": 1.338,
+   "end": 1.404
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.348,
-   "end": 1.36
+   "start": 1.404,
+   "end": 1.44
   },
   {
    "word": 3,

@@ -25,7 +25,7 @@
    "sounds": "T UW1",
    "from": "dictionary",
    "start": 0.35,
-   "end": 0.43
+   "end": 0.45
   },
   {
    "word": "you",
@@ -66,15 +66,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.35,
-   "end": 0.375
+   "end": 0.382
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.375,
-   "end": 0.43
+   "start": 0.382,
+   "end": 0.45
   },
   {
    "word": 2,

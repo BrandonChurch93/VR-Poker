@@ -25,14 +25,14 @@
    "sounds": "G AA1 T",
    "from": "dictionary",
    "start": 0.02,
-   "end": 0.093
+   "end": 0.133
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
    "start": 0.133,
-   "end": 0.173
+   "end": 0.233
   },
   {
    "word": "on",
@@ -53,21 +53,21 @@
    "sounds": "AY1 L",
    "from": "dictionary",
    "start": 1.053,
-   "end": 1.133
+   "end": 1.153
   },
   {
    "word": "bring",
    "sounds": "B R IH1 NG",
    "from": "dictionary",
    "start": 1.213,
-   "end": 1.373
+   "end": 1.413
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 1.453,
-   "end": 1.533
+   "end": 1.553
   },
   {
    "word": "tape",
@@ -92,23 +92,23 @@
    "closed": false,
    "teeth": false,
    "start": 0.02,
-   "end": 0.038
+   "end": 0.047
   },
   {
    "word": 1,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.038,
-   "end": 0.075
+   "start": 0.047,
+   "end": 0.106
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.075,
-   "end": 0.093
+   "start": 0.106,
+   "end": 0.133
   },
   {
    "word": 2,
@@ -116,15 +116,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.133,
-   "end": 0.16
+   "end": 0.201
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.16,
-   "end": 0.173
+   "start": 0.201,
+   "end": 0.233
   },
   {
    "word": 3,
@@ -172,15 +172,15 @@
    "closed": false,
    "teeth": false,
    "start": 1.053,
-   "end": 1.111
+   "end": 1.126
   },
   {
    "word": 5,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.111,
-   "end": 1.133
+   "start": 1.126,
+   "end": 1.153
   },
   {
    "word": 6,
@@ -188,31 +188,31 @@
    "closed": true,
    "teeth": false,
    "start": 1.213,
-   "end": 1.243
+   "end": 1.251
   },
   {
    "word": 6,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.243,
-   "end": 1.274
+   "start": 1.251,
+   "end": 1.289
   },
   {
    "word": 6,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.274,
-   "end": 1.338
+   "start": 1.289,
+   "end": 1.37
   },
   {
    "word": 6,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 1.338,
-   "end": 1.373
+   "start": 1.37,
+   "end": 1.413
   },
   {
    "word": 7,
@@ -220,15 +220,15 @@
    "closed": false,
    "teeth": false,
    "start": 1.453,
-   "end": 1.492
+   "end": 1.502
   },
   {
    "word": 7,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.492,
-   "end": 1.533
+   "start": 1.502,
+   "end": 1.553
   },
   {
    "word": 8,
@@ -260,7 +260,7 @@
  "pastTop": 52,
  "wordless": [],
  "leanedOn": [
-  "it",
+  "got",
   "tape",
   "I'll",
   "tape"

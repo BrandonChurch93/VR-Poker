@@ -18,7 +18,7 @@
    "sounds": "N OW1",
    "from": "dictionary",
    "start": 0.14,
-   "end": 0.22
+   "end": 0.24
   },
   {
    "word": "I",
@@ -42,15 +42,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.14,
-   "end": 0.164
+   "end": 0.17
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.164,
-   "end": 0.22
+   "start": 0.17,
+   "end": 0.24
   },
   {
    "word": 1,

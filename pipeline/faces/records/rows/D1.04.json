@@ -46,7 +46,7 @@
    "sounds": "Y UW1",
    "from": "dictionary",
    "start": 1.73,
-   "end": 1.81
+   "end": 1.83
   },
   {
    "word": "lose",
@@ -150,15 +150,15 @@
    "closed": false,
    "teeth": false,
    "start": 1.73,
-   "end": 1.753
+   "end": 1.759
   },
   {
    "word": 4,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 1.753,
-   "end": 1.81
+   "start": 1.759,
+   "end": 1.83
   },
   {
    "word": 5,

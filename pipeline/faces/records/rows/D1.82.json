@@ -18,21 +18,21 @@
    "sounds": "N UW1",
    "from": "dictionary",
    "start": 0.02,
-   "end": 0.1
+   "end": 0.12
   },
   {
    "word": "guy",
    "sounds": "G AY1",
    "from": "dictionary",
    "start": 0.18,
-   "end": 0.26
+   "end": 0.28
   },
   {
    "word": "didn't",
    "sounds": "D IH1 D AH0 N T",
    "from": "dictionary",
    "start": 0.34,
-   "end": 0.5
+   "end": 0.58
   },
   {
    "word": "hear",
@@ -46,7 +46,7 @@
    "sounds": "DH AE1 T",
    "from": "dictionary",
    "start": 0.86,
-   "end": 0.98
+   "end": 1.01
   }
  ],
  "sounds": [
@@ -56,15 +56,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.02,
-   "end": 0.048
+   "end": 0.055
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.048,
-   "end": 0.1
+   "start": 0.055,
+   "end": 0.12
   },
   {
    "word": 1,
@@ -72,15 +72,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.18,
-   "end": 0.202
+   "end": 0.207
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.202,
-   "end": 0.26
+   "start": 0.207,
+   "end": 0.28
   },
   {
    "word": 2,
@@ -88,47 +88,47 @@
    "closed": false,
    "teeth": false,
    "start": 0.34,
-   "end": 0.361
+   "end": 0.371
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.361,
-   "end": 0.405
+   "start": 0.371,
+   "end": 0.437
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.405,
-   "end": 0.425
+   "start": 0.437,
+   "end": 0.468
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.425,
-   "end": 0.456
+   "start": 0.468,
+   "end": 0.514
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.456,
-   "end": 0.479
+   "start": 0.514,
+   "end": 0.549
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.479,
-   "end": 0.5
+   "start": 0.549,
+   "end": 0.58
   },
   {
    "word": 3,
@@ -160,23 +160,23 @@
    "closed": false,
    "teeth": false,
    "start": 0.86,
-   "end": 0.898
+   "end": 0.907
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.898,
-   "end": 0.954
+   "start": 0.907,
+   "end": 0.977
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.954,
-   "end": 0.98
+   "start": 0.977,
+   "end": 1.01
   }
  ],
  "closures": 0,

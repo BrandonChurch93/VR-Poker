@@ -25,7 +25,7 @@
    "sounds": "AE1 N",
    "from": "dictionary",
    "start": 0.02,
-   "end": 0.04
+   "end": 0.053
   },
   {
    "word": "idiot",
@@ -66,15 +66,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.02,
-   "end": 0.033
+   "end": 0.042
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.033,
-   "end": 0.04
+   "start": 0.042,
+   "end": 0.053
   },
   {
    "word": 2,

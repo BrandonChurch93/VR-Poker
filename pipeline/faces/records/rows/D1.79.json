@@ -32,7 +32,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.76,
-   "end": 0.84
+   "end": 0.86
   },
   {
    "word": "good",
@@ -67,14 +67,14 @@
    "sounds": "IH1 T",
    "from": "dictionary",
    "start": 2.56,
-   "end": 2.6
+   "end": 2.66
   },
   {
    "word": "for",
    "sounds": "F AO1 R",
    "from": "dictionary",
    "start": 2.68,
-   "end": 2.76
+   "end": 2.83
   },
   {
    "word": "company",
@@ -131,15 +131,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.76,
-   "end": 0.799
+   "end": 0.809
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.799,
-   "end": 0.84
+   "start": 0.809,
+   "end": 0.86
   },
   {
    "word": 3,
@@ -243,15 +243,15 @@
    "closed": false,
    "teeth": false,
    "start": 2.56,
-   "end": 2.587
+   "end": 2.628
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.587,
-   "end": 2.6
+   "start": 2.628,
+   "end": 2.66
   },
   {
    "word": 8,
@@ -259,23 +259,23 @@
    "closed": false,
    "teeth": true,
    "start": 2.68,
-   "end": 2.705
+   "end": 2.727
   },
   {
    "word": 8,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 2.705,
-   "end": 2.742
+   "start": 2.727,
+   "end": 2.797
   },
   {
    "word": 8,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 2.742,
-   "end": 2.76
+   "start": 2.797,
+   "end": 2.83
   },
   {
    "word": 9,

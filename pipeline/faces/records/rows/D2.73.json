@@ -25,14 +25,14 @@
    "sounds": "IH0 N",
    "from": "dictionary",
    "start": 0.64,
-   "end": 0.72
+   "end": 0.74
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.76,
-   "end": 0.8
+   "end": 0.86
   },
   {
    "word": "race",
@@ -73,15 +73,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.64,
-   "end": 0.685
+   "end": 0.697
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.685,
-   "end": 0.72
+   "start": 0.697,
+   "end": 0.74
   },
   {
    "word": 2,
@@ -89,15 +89,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.76,
-   "end": 0.78
+   "end": 0.809
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.78,
-   "end": 0.8
+   "start": 0.809,
+   "end": 0.86
   },
   {
    "word": 3,

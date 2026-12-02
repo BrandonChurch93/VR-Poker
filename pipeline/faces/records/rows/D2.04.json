@@ -32,7 +32,7 @@
    "sounds": "F AO1 R",
    "from": "dictionary",
    "start": 0.4,
-   "end": 0.48
+   "end": 0.55
   },
   {
    "word": "what",
@@ -105,23 +105,23 @@
    "closed": false,
    "teeth": true,
    "start": 0.4,
-   "end": 0.425
+   "end": 0.447
   },
   {
    "word": 2,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.425,
-   "end": 0.462
+   "start": 0.447,
+   "end": 0.517
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.462,
-   "end": 0.48
+   "start": 0.517,
+   "end": 0.55
   },
   {
    "word": 3,

@@ -2,7 +2,7 @@
 // inside the face's range, then written as FORMAT.md says. Nothing here reads a clock or a random
 // number: the same input gives the same file.
 import { soundSpans, mouthFromSounds, easeInPlace } from "./letters.mjs";
-import { fromServiceLetters, fromSilentLetters, fromCheckedWords } from "./timing.mjs";
+import { fromServiceLetters, fromSilentLetters, fromCheckedWords, roomForSounds } from "./timing.mjs";
 import { picksFor, closuresKeptAfterStepping, encodeCurve, FORMAT_VERSION } from "./format.mjs";
 import { loudness, relativeLoudness } from "./wav.mjs";
 
@@ -97,11 +97,16 @@ export function perform(inp) {
     const passed = !!(voice.timing && voice.timing.passed === true);
     if (wordless) timing = { from: "pulses", checked: false, field: null, file: voice.timingFile, sha: voice.timingSha };
     else {
-      let t = fromServiceLetters(words, row.spoken, voice.characters || [], seconds);
-      if (t.warnings.length && t.warnings[0].includes("spread evenly") && voice.wordTimes && voice.wordTimes.length === words.length) {
-        t = fromCheckedWords(words, voice.wordTimes, seconds);
-        t.warnings.push("the timing file's letters are not the row's spoken letters; its word times were used instead");
+      let t;
+      // checked timing: the word times that passed the check, as the manifest gives them
+      if (passed && voice.wordTimes && voice.wordTimes.length === words.length) t = fromCheckedWords(words, voice.wordTimes, seconds);
+      else {
+        if (passed) warnings.push(`the checked timing has ${voice.wordTimes ? voice.wordTimes.length : 0} words, the row has ${words.length}; the timing file's letters were used`);
+        t = fromServiceLetters(words, row.spoken, voice.characters || [], seconds);
       }
+      // the tool that times the words can end a word early (a word of two sounds in 0.02 s): a word
+      // takes the room its sounds need from the quiet after it, never from the next word
+      t.words = roomForSounds(t.words, words, seconds);
       times = t.words; warnings.push(...t.warnings);
       timing = { from: passed ? "checked" : "service", checked: passed, field: passed ? `items.${row.id}.timing.passed` : null, file: voice.timingFile, sha: voice.timingSha };
     }
@@ -117,6 +122,7 @@ export function perform(inp) {
   const spans = wordless ? [] : soundSpans(words, times, data.table);
   const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes });
   const { closed, teeth, talk } = mouth;
+  if (mouth.dropped) warnings.push(`${mouth.dropped} lip-to-teeth hold(s) had no room beside a closure and were left out`);
   // the first and last frames of a file are a resting mouth: everything the line adds fades in and out
   const edge = new Float64Array(frames).fill(1);
   edge[0] = 0; if (frames > 2) edge[1] = 0.5;
@@ -154,7 +160,9 @@ export function perform(inp) {
     }
     // the jaw follows the loudness of the voice (kit/14, section 5)
     const jaw = curve(add, "jawOpen");
-    for (let f = 0; f < frames; f++) jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]);
+    // it fills in where the speech shapes open the mouth little, and adds nothing on top of a full
+    // open vowel, so the mouth never opens past the head's widest speech shape
+    for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f]; jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
   }
 
   // 4. the rest face and the mood
@@ -286,7 +294,7 @@ export function perform(inp) {
   };
   const faults = closuresKeptAfterStepping(file);
   if (faults.length) throw new Error(`row ${row.id}: after stepping, a closure has no step of its own (${JSON.stringify(faults.slice(0, 3))})`);
-  for (const [kind, first, lastFrame] of marks) if (kind === "closed" && (lastFrame - first + 1 < per || lastFrame > last - per)) throw new Error(`row ${row.id}: a closure (${first} to ${lastFrame}) is shorter than a step or sits in the last step`);
+  for (const [kind, first, lastFrame] of marks) if (kind === "closed" && (lastFrame - first + 1 < per || lastFrame > last - per || first < per)) throw new Error(`row ${row.id}: a closure (${first} to ${lastFrame}) is shorter than a step or sits in the first or the last step`);
   const record = {
     id: row.id, man, route: file.made.route, silent, seconds, frames, timing,
     words: words.map((w, i) => ({ word: w.text, sounds: w.sounds.join(" "), from: w.from, start: Math.round(times[i].start * 1000) / 1000, end: Math.round(times[i].end * 1000) / 1000 })),

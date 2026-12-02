@@ -1,0 +1,275 @@
+{
+ "note": "MEASURED by the command below: the three candidates of faces.curveSources.candidates on one voiced Sal line, on Sal's head, scored on the mesh with no camera by faces.checks. No number here was judged by eye or ear. A score on timing that did not pass the check of kit/addenda/009, section 4, is not final.",
+ "command": "npm run faces -- choice --sound-from out/work/pipeline-sound",
+ "row": "D1.79",
+ "spoken": "This is the good bottle. I save it for company.",
+ "piece": "an early piece (faces.earlyPieces)",
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "readFrom": "out/work/pipeline-sound at 28d0bdd",
+  "state": "timed again",
+  "by": "the forced aligner"
+ },
+ "final": true,
+ "head": {
+  "file": "out/work/look/ict_facekit/sal-head.film.glb",
+  "sha": "95e3b668f3d1fcb6",
+  "openGapMm": 30.757,
+  "found": {
+   "parts": 9,
+   "skin": 13747,
+   "upperLip": 76,
+   "lowerLip": 33,
+   "upperTeeth": 18
+  }
+ },
+ "checks": {
+  "closedGapShareOfOpen": 0.05,
+  "closuresHitShareMin": 0.98,
+  "lipToTeethHitShareMin": 0.95,
+  "jawLoudnessCorrelationMin": 0.5,
+  "maxShapeValue": 1
+ },
+ "howRead": {
+  "closure": "reached when the smallest gap between the lips at the middle of the mouth, inside the sound's own span widened by one step each side, is at or under closedGapShareOfOpen of the open gap (the gap with viseme_aa at 1)",
+  "lipToTeeth": "reached when, in the same kind of span, the top of the lower lip stands at or over the edge of the upper teeth by the same tolerance. The owner's own reading: the kit gives no measure for it. On this head the lower lip is at the teeth's edge at rest too, so this measure mostly proves the jaw and lip were not dropped away on an F or a V",
+  "jaw": "the correlation, frame by frame over the whole line, of how far the chin point drops on the mesh with the loudness of the sound (40 ms windows); also the best one within a step either way",
+  "range": "the largest value of any curve in the file against maxShapeValue",
+  "sounds": "which sounds a line has and when: the pinned dictionary and the row's word timing, the same for all three candidates"
+ },
+ "table": [
+  {
+   "route": "letters",
+   "timing": "checked",
+   "timingChecked": true,
+   "closures": "3 of 3",
+   "closuresShare": 1,
+   "widestClosureMm": 0,
+   "lipToTeeth": "2 of 2",
+   "lipToTeethShare": 1,
+   "lipToTeethWithLipsShut": 0,
+   "jawCorrelation": 0.717,
+   "jawBestWithinAStep": 0.722,
+   "jawBestLagFrames": -1,
+   "jawBestWithin20Frames": 0.722,
+   "jawBestWithin20LagFrames": -1,
+   "chinDropMaxMm": 32.71,
+   "lipGapMaxMm": 29.99,
+   "topValue": 1,
+   "pass": {
+    "closures": true,
+    "lipToTeeth": true,
+    "jaw": true,
+    "range": true
+   },
+   "passesAll": true,
+   "bytes": 8613
+  },
+  {
+   "route": "model",
+   "timing": "checked",
+   "timingChecked": true,
+   "closures": "1 of 3",
+   "closuresShare": 0.333,
+   "widestClosureMm": 5.67,
+   "lipToTeeth": "2 of 2",
+   "lipToTeethShare": 1,
+   "lipToTeethWithLipsShut": 0,
+   "jawCorrelation": 0.237,
+   "jawBestWithinAStep": 0.287,
+   "jawBestLagFrames": -4,
+   "jawBestWithin20Frames": 0.395,
+   "jawBestWithin20LagFrames": 11,
+   "chinDropMaxMm": 6.82,
+   "lipGapMaxMm": 10.46,
+   "topValue": 1,
+   "pass": {
+    "closures": false,
+    "lipToTeeth": true,
+    "jaw": false,
+    "range": true
+   },
+   "passesAll": false,
+   "bytes": 11545
+  },
+  {
+   "route": "hybrid",
+   "timing": "checked",
+   "timingChecked": true,
+   "closures": "3 of 3",
+   "closuresShare": 1,
+   "widestClosureMm": 0,
+   "lipToTeeth": "2 of 2",
+   "lipToTeethShare": 1,
+   "lipToTeethWithLipsShut": 0,
+   "jawCorrelation": 0.303,
+   "jawBestWithinAStep": 0.411,
+   "jawBestLagFrames": -4,
+   "jawBestWithin20Frames": 0.445,
+   "jawBestWithin20LagFrames": -6,
+   "chinDropMaxMm": 6.76,
+   "lipGapMaxMm": 10.46,
+   "topValue": 1,
+   "pass": {
+    "closures": true,
+    "lipToTeeth": true,
+    "jaw": false,
+    "range": true
+   },
+   "passesAll": false,
+   "bytes": 12136
+  }
+ ],
+ "ruleOfSection7": "Only letters passes every check.",
+ "passing": [
+  "letters"
+ ],
+ "detail": {
+  "letters": {
+   "closures": [
+    {
+     "sound": "B",
+     "word": 4,
+     "frame": 79,
+     "mm": 0,
+     "reached": true
+    },
+    {
+     "sound": "M",
+     "word": 9,
+     "frame": 180,
+     "mm": 0,
+     "reached": true
+    },
+    {
+     "sound": "P",
+     "word": 9,
+     "frame": 180,
+     "mm": 0,
+     "reached": true
+    }
+   ],
+   "lipToTeeth": [
+    {
+     "sound": "V",
+     "word": 6,
+     "frame": 150,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    },
+    {
+     "sound": "F",
+     "word": 8,
+     "frame": 158,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    }
+   ],
+   "warnings": [
+    "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+   ]
+  },
+  "model": {
+   "closures": [
+    {
+     "sound": "B",
+     "word": 4,
+     "frame": 77,
+     "mm": 5.67,
+     "reached": false
+    },
+    {
+     "sound": "M",
+     "word": 9,
+     "frame": 176,
+     "mm": 0.88,
+     "reached": true
+    },
+    {
+     "sound": "P",
+     "word": 9,
+     "frame": 179,
+     "mm": 2.75,
+     "reached": false
+    }
+   ],
+   "lipToTeeth": [
+    {
+     "sound": "V",
+     "word": 6,
+     "frame": 146,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    },
+    {
+     "sound": "F",
+     "word": 8,
+     "frame": 158,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    }
+   ],
+   "warnings": [
+    "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+   ]
+  },
+  "hybrid": {
+   "closures": [
+    {
+     "sound": "B",
+     "word": 4,
+     "frame": 80,
+     "mm": 0,
+     "reached": true
+    },
+    {
+     "sound": "M",
+     "word": 9,
+     "frame": 178,
+     "mm": 0,
+     "reached": true
+    },
+    {
+     "sound": "P",
+     "word": 9,
+     "frame": 179,
+     "mm": 0,
+     "reached": true
+    }
+   ],
+   "lipToTeeth": [
+    {
+     "sound": "V",
+     "word": 6,
+     "frame": 146,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    },
+    {
+     "sound": "F",
+     "word": 8,
+     "frame": 158,
+     "mm": 0,
+     "reached": true,
+     "lipsAlsoShut": false
+    }
+   ],
+   "warnings": [
+    "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+   ]
+  }
+ },
+ "tableAsText": [
+  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.54) | lip-to-teeth reached (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+  "| letters | 3 of 3 = 1 pass | 0 | 2 of 2 = 1 pass | 0 | 0.717 pass | 0.722 (-1) | 0.722 (-1) | 32.71 | 29.99 | 1 pass | pass |",
+  "| model | 1 of 3 = 0.333 FAIL | 5.67 | 2 of 2 = 1 pass | 0 | 0.237 FAIL | 0.287 (-4) | 0.395 (11) | 6.82 | 10.46 | 1 pass | FAIL |",
+  "| hybrid | 3 of 3 = 1 pass | 0 | 2 of 2 = 1 pass | 0 | 0.303 FAIL | 0.411 (-4) | 0.445 (-6) | 6.76 | 10.46 | 1 pass | FAIL |"
+ ]
+}

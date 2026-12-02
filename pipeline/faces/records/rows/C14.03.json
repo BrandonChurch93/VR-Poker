@@ -32,7 +32,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.89,
-   "end": 0.97
+   "end": 0.99
   },
   {
    "word": "head",
@@ -97,15 +97,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.89,
-   "end": 0.929
+   "end": 0.939
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.929,
-   "end": 0.97
+   "start": 0.939,
+   "end": 0.99
   },
   {
    "word": 3,

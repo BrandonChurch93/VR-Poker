@@ -32,14 +32,14 @@
    "sounds": "F AO1 R",
    "from": "dictionary",
    "start": 0.7,
-   "end": 0.78
+   "end": 0.85
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.86,
-   "end": 0.94
+   "end": 0.96
   },
   {
    "word": "jacket",
@@ -104,23 +104,23 @@
    "closed": false,
    "teeth": true,
    "start": 0.7,
-   "end": 0.725
+   "end": 0.747
   },
   {
    "word": 2,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.725,
-   "end": 0.763
+   "start": 0.747,
+   "end": 0.817
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.763,
-   "end": 0.78
+   "start": 0.817,
+   "end": 0.85
   },
   {
    "word": 3,
@@ -128,15 +128,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.86,
-   "end": 0.899
+   "end": 0.909
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.899,
-   "end": 0.94
+   "start": 0.909,
+   "end": 0.96
   },
   {
    "word": 4,

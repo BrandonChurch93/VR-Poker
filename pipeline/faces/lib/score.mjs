@@ -74,12 +74,17 @@ export function scoreFile(file, sounds, loud, prepared, checks) {
     const at = (lag) => { const a = [], b = []; for (let f = 0; f < frames; f++) { const g = f + lag; if (g >= 0 && g < frames) { a.push(drop[g]); b.push(loud[f]); } } return pearson(a, b); };
     let bestLag = 0, best = -2;
     for (let lag = -per; lag <= per; lag++) { const r = at(lag); if (r > best) { best = r; bestLag = lag; } }
-    jaw = { correlation: Math.round(at(0) * 1000) / 1000, bestWithinAStep: Math.round(best * 1000) / 1000, atLagFrames: bestLag };
+    // for knowing only: the best match anywhere within a third of a second, to tell a late jaw from a jaw that does not follow
+    let wide = -2, wideLag = 0;
+    for (let lag = -20; lag <= 20; lag++) { const r = at(lag); if (r > wide) { wide = r; wideLag = lag; } }
+    let far = 0; for (const v of drop) if (v > far) far = v;
+    jaw = { correlation: Math.round(at(0) * 1000) / 1000, bestWithinAStep: Math.round(best * 1000) / 1000, atLagFrames: bestLag, bestWithin20Frames: Math.round(wide * 1000) / 1000, at20LagFrames: wideLag, chinDropMaxMm: Math.round(far * 1e5) / 100 };
   }
   return {
     id: file.id, route: file.made.route, timing: file.timing.from, timingChecked: file.timing.checked,
     openGapMm: Math.round(openGap * 1e5) / 100, toleranceMm: Math.round(tolerance * 1e5) / 100,
     closures: { wanted: closures.length, reached: closures.filter((c) => c.reached).length, list: closures },
+    lipGapMaxMm: Math.round(Math.max(...gap) * 1e5) / 100,
     lipToTeeth: { wanted: teeth.length, reached: teeth.filter((c) => c.reached).length, lipsAlsoShut: teeth.filter((c) => c.lipsAlsoShut).length, list: teeth },
     jaw, topValue: Math.round(top * 1000) / 1000, pastTop: top > checks.maxShapeValue, shapesNotOnHead: missing,
     series: { gap, under, drop },

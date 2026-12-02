@@ -60,7 +60,7 @@
    "sounds": "W IH1 DH",
    "from": "dictionary",
    "start": 2.89,
-   "end": 2.97
+   "end": 3.04
   },
   {
    "word": "a",
@@ -251,23 +251,23 @@
    "closed": false,
    "teeth": false,
    "start": 2.89,
-   "end": 2.905
+   "end": 2.919
   },
   {
    "word": 6,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 2.905,
-   "end": 2.944
+   "start": 2.919,
+   "end": 2.992
   },
   {
    "word": 6,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 2.944,
-   "end": 2.97
+   "start": 2.992,
+   "end": 3.04
   },
   {
    "word": 7,

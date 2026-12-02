@@ -18,7 +18,7 @@
    "sounds": "DH AH0",
    "from": "dictionary",
    "start": 0.364,
-   "end": 0.404
+   "end": 0.464
   },
   {
    "word": "whole",
@@ -42,15 +42,15 @@
    "closed": false,
    "teeth": false,
    "start": 0.364,
-   "end": 0.384
+   "end": 0.413
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.384,
-   "end": 0.404
+   "start": 0.413,
+   "end": 0.464
   },
   {
    "word": 1,

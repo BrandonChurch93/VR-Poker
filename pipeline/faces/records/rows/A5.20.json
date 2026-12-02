@@ -18,7 +18,7 @@
    "sounds": "D IY1 L ER0",
    "from": "dictionary",
    "start": 0.358,
-   "end": 0.398
+   "end": 0.54
   },
   {
    "word": "takes",
@@ -42,31 +42,31 @@
    "closed": false,
    "teeth": false,
    "start": 0.358,
-   "end": 0.365
+   "end": 0.39
   },
   {
    "word": 0,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.365,
-   "end": 0.38
+   "start": 0.39,
+   "end": 0.459
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.38,
-   "end": 0.387
+   "start": 0.459,
+   "end": 0.492
   },
   {
    "word": 0,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 0.387,
-   "end": 0.398
+   "start": 0.492,
+   "end": 0.54
   },
   {
    "word": 1,

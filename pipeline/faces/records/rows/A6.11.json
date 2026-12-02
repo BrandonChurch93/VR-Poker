@@ -32,7 +32,7 @@
    "sounds": "S EH1 T IH0 NG",
    "from": "dictionary",
    "start": 0.92,
-   "end": 1.04
+   "end": 1.17
   },
   {
    "word": "a",
@@ -46,14 +46,14 @@
    "sounds": "T R AE1 P",
    "from": "dictionary",
    "start": 1.413,
-   "end": 1.52
+   "end": 1.613
   },
   {
    "word": "forget",
    "sounds": "F ER0 G EH1 T",
    "from": "dictionary",
    "start": 2,
-   "end": 2.24
+   "end": 2.25
   },
   {
    "word": "I",
@@ -67,7 +67,7 @@
    "sounds": "S EH1 D",
    "from": "dictionary",
    "start": 2.507,
-   "end": 2.56
+   "end": 2.64
   },
   {
    "word": "that",
@@ -124,39 +124,39 @@
    "closed": false,
    "teeth": false,
    "start": 0.92,
-   "end": 0.944
+   "end": 0.97
   },
   {
    "word": 2,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.944,
-   "end": 0.979
+   "start": 0.97,
+   "end": 1.044
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.979,
-   "end": 0.996
+   "start": 1.044,
+   "end": 1.078
   },
   {
    "word": 2,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.996,
-   "end": 1.021
+   "start": 1.078,
+   "end": 1.13
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 1.021,
-   "end": 1.04
+   "start": 1.13,
+   "end": 1.17
   },
   {
    "word": 3,
@@ -172,31 +172,31 @@
    "closed": false,
    "teeth": false,
    "start": 1.413,
-   "end": 1.434
+   "end": 1.452
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.434,
-   "end": 1.455
+   "start": 1.452,
+   "end": 1.491
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.455,
-   "end": 1.499
+   "start": 1.491,
+   "end": 1.574
   },
   {
    "word": 4,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.499,
-   "end": 1.52
+   "start": 1.574,
+   "end": 1.613
   },
   {
    "word": 5,
@@ -204,39 +204,39 @@
    "closed": false,
    "teeth": true,
    "start": 2,
-   "end": 2.048
+   "end": 2.051
   },
   {
    "word": 5,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 2.048,
-   "end": 2.099
+   "start": 2.051,
+   "end": 2.104
   },
   {
    "word": 5,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 2.099,
-   "end": 2.133
+   "start": 2.104,
+   "end": 2.139
   },
   {
    "word": 5,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 2.133,
-   "end": 2.206
+   "start": 2.139,
+   "end": 2.215
   },
   {
    "word": 5,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.206,
-   "end": 2.24
+   "start": 2.215,
+   "end": 2.25
   },
   {
    "word": 6,
@@ -252,23 +252,23 @@
    "closed": false,
    "teeth": false,
    "start": 2.507,
-   "end": 2.524
+   "end": 2.549
   },
   {
    "word": 7,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 2.524,
-   "end": 2.548
+   "start": 2.549,
+   "end": 2.611
   },
   {
    "word": 7,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 2.548,
-   "end": 2.56
+   "start": 2.611,
+   "end": 2.64
   },
   {
    "word": 8,
@@ -301,7 +301,7 @@
  "wordless": [],
  "leanedOn": [
   "Check",
-  "a",
+  "setting",
   "trap",
   "forget",
   "said"

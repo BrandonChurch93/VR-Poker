@@ -90,14 +90,15 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
     const centre = frameOf(target.t);
     let first = centre - Math.floor((want - 1) / 2), lastFrame = first + want - 1;
     // the first frame of a file is rest, and the last step always shows the resting last frame
-    // (FORMAT.md, section 4), so a hold stays two frames clear of the start and a whole step and a frame clear of the end
+    // (FORMAT.md, section 4), so a hold stays a whole step clear of the start (a line that starts part way through a step never shows its part-step 0) and a whole step and a frame clear of the end
     const latest = last - per - 1;
-    if (first < 2) { lastFrame += 2 - first; first = 2; }
+    if (first < per) { lastFrame += per - first; first = per; }
     if (lastFrame > latest) { first -= lastFrame - latest; lastFrame = latest; }
     holds.push({ kind: s.closed ? "closed" : "teeth", first: Math.max(1, first), last: lastFrame, best: Math.max(first, Math.min(lastFrame, centre)), sounds: [s] });
   }
   // two closures in a row with no open sound between them are one closure ("mp" in "company")
   const merged = [];
+  let dropped = 0;
   for (const h of holds) {
     const p = merged[merged.length - 1];
     if (p && p.kind === h.kind && h.first <= p.last + 2) { p.last = Math.max(p.last, h.last); p.sounds.push(...h.sounds); p.best = Math.round((p.first + p.last) / 2); }
@@ -107,7 +108,9 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
       if (p.kind === "closed" && p.last - p.first + 1 < per) p.first = p.last - per + 1;
       if (h.kind === "closed" && h.last - h.first + 1 < per) h.last = h.first + per - 1;
       p.best = Math.max(p.first, Math.min(p.last, p.best)); h.best = Math.max(h.first, Math.min(h.last, h.best));
-      merged.push(h);
+      // a lip-to-teeth hold squeezed to nothing by the closure beside it is left out (the closure wins)
+      if (p.last < p.first) { merged.pop(); dropped++; }
+      if (h.last < h.first) dropped++; else merged.push(h);
     } else merged.push(h);
   }
   const closed = new Float64Array(frames), teeth = new Float64Array(frames);
@@ -141,7 +144,7 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
   for (const target of targets) if (target.vowel && target.vowel.stress !== 0) { const f = frameOf(target.t); if (closed[f] === 0 && teeth[f] === 0) marks.push(["open", Math.max(0, f - 1), Math.min(last, f + 1), f]); }
   for (const [a, b] of pauses) { const fa = frameOf(a), fb = frameOf(b); if (fb > fa) marks.push(["rest", fa, fb, Math.round((fa + fb) / 2)]); }
   marks.sort((x, y) => x[1] - y[1] || x[3] - y[3]);
-  return { weights, closed, teeth, talk, marks, holds: merged, pauses };
+  return { weights, closed, teeth, talk, marks, holds: merged, pauses, dropped };
 }
 
 /** Smooth a 0-or-1 curve so it rises and falls over `n` frames. */

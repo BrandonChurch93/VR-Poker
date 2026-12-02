@@ -39,7 +39,7 @@
    "sounds": "HH EH1 L P",
    "from": "dictionary",
    "start": 1.52,
-   "end": 1.68
+   "end": 1.72
   },
   {
    "word": "it",
@@ -120,31 +120,31 @@
    "closed": false,
    "teeth": false,
    "start": 1.52,
-   "end": 1.539
+   "end": 1.544
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 1.539,
-   "end": 1.612
+   "start": 1.544,
+   "end": 1.635
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.612,
-   "end": 1.646
+   "start": 1.635,
+   "end": 1.678
   },
   {
    "word": 3,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.646,
-   "end": 1.68
+   "start": 1.678,
+   "end": 1.72
   },
   {
    "word": 4,

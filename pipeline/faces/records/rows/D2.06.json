@@ -39,7 +39,7 @@
    "sounds": "AE1 T",
    "from": "dictionary",
    "start": 1.351,
-   "end": 1.431
+   "end": 1.451
   },
   {
    "word": "the",
@@ -193,15 +193,15 @@
    "closed": false,
    "teeth": false,
    "start": 1.351,
-   "end": 1.406
+   "end": 1.419
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.406,
-   "end": 1.431
+   "start": 1.419,
+   "end": 1.451
   },
   {
    "word": 4,

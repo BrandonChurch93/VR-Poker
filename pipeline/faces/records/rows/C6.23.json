@@ -39,14 +39,14 @@
    "sounds": "R AY1 T",
    "from": "dictionary",
    "start": 1.78,
-   "end": 1.86
+   "end": 1.93
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
    "start": 1.94,
-   "end": 2.02
+   "end": 2.04
   },
   {
    "word": "down",
@@ -183,23 +183,23 @@
    "closed": false,
    "teeth": false,
    "start": 1.78,
-   "end": 1.797
+   "end": 1.812
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.797,
-   "end": 1.843
+   "start": 1.812,
+   "end": 1.898
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.843,
-   "end": 1.86
+   "start": 1.898,
+   "end": 1.93
   },
   {
    "word": 4,
@@ -207,15 +207,15 @@
    "closed": false,
    "teeth": false,
    "start": 1.94,
-   "end": 1.995
+   "end": 2.008
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.995,
-   "end": 2.02
+   "start": 2.008,
+   "end": 2.04
   },
   {
    "word": 5,
