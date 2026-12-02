@@ -760,7 +760,26 @@
     "genericGrips": [
       "pinch",
       "fist"
-    ]
+    ],
+    "words": "Brandon, Nov 30, 2026, 1:37 PM MT, on the hand test before this project: \"The grip looks great! It can grip stuff correctly. It currently looks like an AI machine is doing it and not an actual person but that's OK. As long as we can get the grip right we can fine-tune it in the actual applications we built this is great news.\"",
+    "checks": {
+      "skinDeepMm": 4,
+      "thumbSeatMm": 8,
+      "blendInSeconds": 0.12,
+      "returnToleranceMm": 2,
+      "note": "Starting numbers from what the Metal Cabin test measured (its REPORT.md). A grip passes when, at every tick of its reach, grab, use and put-down, no finger is deeper than skinDeepMm in the thing it holds, no part of the hand is inside the table or another thing, the thumb is within thumbSeatMm of its seat, and a thing put down rests within returnToleranceMm of where the grip says."
+    },
+    "motion": {
+      "reachSecondsPerMetre": [
+        0.9,
+        1.4
+      ],
+      "holdBeforeGrabSeconds": [
+        0.05,
+        0.2
+      ],
+      "note": "For scripted hands only (previews, tests, the trailer later). A reach is an arc, not a straight line; it speeds up, slows before the thing, and settles; the fingers open on the way and close on arrival; the wrist turns early; the head looks first. The times vary by seed inside these ranges so no two reaches match."
+    }
   },
   "shop": {
     "categories": [
@@ -913,6 +932,15 @@
       "samples": 16,
       "what": "the full look; every judged still and clip"
     }
+  },
+  "look": {
+    "file": "config/look.json",
+    "lightGroups": [
+      "lamp",
+      "neon",
+      "fill"
+    ],
+    "note": "config/look.json is the one data file with the look's numbers (strength and colour of each light group, exposure, tone curve, grade, smoke amount). The quality team owns it and tunes it by measuring patches of frames against the same patches of V1 to V3; every change is logged. It is locked at the Look lock (kit/08-BUILD-ORDER.md)."
   },
   "budgets": {
     "rough": {
