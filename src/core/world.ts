@@ -8,6 +8,7 @@ import type { Random } from "./random";
 import type { ClockNumbers } from "./tick";
 import type { GameEvent, ManName, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
+import { emptyHandsMore, type HandsMore } from "../hands/state";
 
 export const WORLD_VERSION = 1;
 
@@ -164,6 +165,8 @@ export interface HandsSlice {
   presses: string[];
   /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
   autoplay: boolean;
+  /** The hands' own working state (src/hands/state.ts): the real hands, their speed, where each held thing is, the watch, the reader's memory. Added by hands_builder, Dec 2, 2026. */
+  more: HandsMore;
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
@@ -494,7 +497,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
     things: { list: [], made: {} },
-    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
       lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
