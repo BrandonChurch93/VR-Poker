@@ -4,12 +4,12 @@
 // The words here are plain reporting words of the program's own. The men's spoken lines are never
 // typed in here: a line is printed only when the hook (the talk) answered with it.
 import { cardsText } from "./cards";
-import type { GameEvent, SeatName } from "./events";
+import type { GameEvent, HandKind, NightEndReason, RoundName, SeatName, TellName } from "./events";
 import type { GameNumbers } from "./numbers";
 
-const KIND_WORDS: Record<string, string> = {
+const KIND_WORDS: Record<HandKind, string> = {
   high_card: "high card",
-  one_pair: "one pair",
+  pair: "one pair",
   two_pair: "two pair",
   three_of_a_kind: "three of a kind",
   straight: "a straight",
@@ -18,18 +18,18 @@ const KIND_WORDS: Record<string, string> = {
   four_of_a_kind: "four of a kind",
   straight_flush: "a straight flush",
 };
-const TELL_WORDS: Record<string, string> = {
+const TELL_WORDS: Record<TellName, string> = {
   sal_puffs_faster: "Sal puffs faster on his cigar",
   vince_toothpick_stops: "Vince's toothpick stops moving",
   donnie_grins: "Donnie grins",
   donnie_goes_quiet: "Donnie goes quiet",
 };
-const END_WORDS: Record<string, string> = {
+const END_WORDS: Record<NightEndReason, string> = {
   lost_keys_hand: "the player lost the hand for his car keys",
   kept_keys: "the player ran out of money and kept his keys",
   left: "the player left the table",
 };
-const ROUND_WORDS: Record<string, string> = { before_draw: "the betting before the draw", after_draw: "the betting after the draw" };
+const ROUND_WORDS: Record<RoundName, string> = { before_draw: "the betting before the draw", after_draw: "the betting after the draw" };
 
 const who = (seat: SeatName) => (seat === "You" ? "The player" : seat);
 const list = (seats: readonly SeatName[]) => seats.map((s) => (s === "You" ? "the player" : s)).join(", ");

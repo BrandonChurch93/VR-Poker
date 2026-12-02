@@ -1073,8 +1073,8 @@ export class Game {
   /** Leaving by the watch. In the middle of a hand his cards are folded and what is in the middle stays there. */
   private playerLeaves(): void {
     const you = this.seats.You;
-    // A pot he has already won is pushed to him first.
-    if (this.stage === "pot" && this.result?.winners.includes("You")) this.pushPot();
+    // A pot he has won and that Sal has not pushed yet is pushed to him first.
+    if (this.stage === "pot" && this.next?.what === "push_pot" && this.result?.winners.includes("You")) this.pushPot();
     const midHand = this.stage !== "none" && this.stage !== "keys_offer" && you.inHand && this.result === null;
     if (midHand) {
       you.inHand = false;
