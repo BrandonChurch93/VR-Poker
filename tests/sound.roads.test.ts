@@ -19,7 +19,7 @@ import { oneRoads, mayRuleOut, waitsOnNoCostRoads, NO_CUT_PASSES, ROADS_TRIED } 
 // @ts-expect-error a plain module with no types
 import { NAMED_APART, eventKind } from "../pipeline/sound/lib/pieces.mjs";
 // @ts-expect-error a plain module of the tools
-import { checkSound } from "../tools/lib/audiochecks.mjs";
+import { checkSound, checkOne, soundingParts } from "../tools/lib/audiochecks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -125,13 +125,34 @@ describe("the measure of a `one` take's roads (no call, no check changed)", () =
     expect(near.over).toHaveLength(1);
     expect(near.over[0]).toBeCloseTo(1.16, 2);
     expect(near.ownSeconds).toBe(1.2);
-    // A hole that reads a hair over its own rounded number does not pass with it. Nothing is moved for it: the road is closed, and said so.
+    // A hole that reads a hair over a round number (from 1.6 s to 2.8 s, read as 1.2000000000000002 s) is no hole over that number
+    // (the lead's ruling B160): the first road is open, and the number offered is the round one.
     const hair = oneRoads(tone(4, TICK_HAIR), RATE, named("crackers.string"));
     expect(hair.over[0]).toBeGreaterThan(1.2);
+    expect(hair.over[0] - 1.2).toBeLessThan(1e-12);
     expect(hair.ownSeconds).toBe(1.2);
-    expect(hair.hair).toBe(true);
-    expect(hair.mayOwn).toBe(false);
+    expect(hair.hair).toBe(false);
+    expect(hair.mayOwn).toBe(true);
     expect(near.hair).toBe(false);
+  });
+  it("B160: a hole from 1.6 s to 2.8 s passes at its own number 1.2, and a hole a millionth of a second over the number fails", () => {
+    const take = tone(4, TICK_HAIR);
+    const parts = soundingParts(take, RATE, checks);
+    const hole = parts[1].start - parts[0].end;
+    // The sound stops at 1.6 s and starts again at 2.8 s; the measure reads the hole as 1.2000000000000002 s.
+    expect(hole).toBeGreaterThan(1.2);
+    expect(hole - 1.2).toBeLessThan(1e-12);
+    const at = (seconds: number, t = take) => checkOne(t, RATE, { ...checks, oneSilenceMaxSeconds: seconds })[0];
+    expect(at(1.2).pass).toBe(true);
+    // The margin is a billionth of a second and no more. The hole a millionth over the number fails,
+    expect(at(hole - 1e-6).pass).toBe(false);
+    expect(at(1.2 - 1e-6).pass).toBe(false);
+    // and so does the next hole a file can hold, one slice of 0.01 s longer, at the same number.
+    expect(at(1.2, tone(4, [[0.1, 1.6], [2.81, 2.84]])).pass).toBe(false);
+    // The config's own number is as it was: a hole of 0.75 s passes, the next one a file can hold (0.76 s) fails.
+    expect(checks.oneSilenceMaxSeconds).toBe(0.75);
+    expect(checkOne(tone(3, [[0.1, 1.0], [1.75, 2.2]]), RATE, checks)[0].pass).toBe(true);
+    expect(checkOne(tone(3, [[0.1, 1.0], [1.76, 2.2]]), RATE, checks)[0].pass).toBe(false);
     expect(oneRoads(tone(4, TICK_FAR), RATE, named("crackers.string")).mayOwn).toBe(false);
     expect(oneRoads(tone(4, [[0.1, 0.5], [1.5, 1.7], [2.7, 2.9]]), RATE, named("crackers.string")).mayOwn).toBe(false);
     expect(oneRoads(tone(3, TICK_NEAR), RATE, named("coins.break")).mayOwn).toBe(false);

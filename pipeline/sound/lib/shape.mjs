@@ -84,9 +84,9 @@ export const oneRoads = (samples, rate, { checks, own = checks, named = false, s
   const state = whole.pass ? "whole" : withOwn?.pass ? "own number" : afterTrim?.pass ? (named ? "trimmed, named" : "trimmed") : "held";
   const hole = over.length ? Math.max(...over) : 0;
   const last = parts.length ? parts[parts.length - 1] : null;
-  // The number offered is the hole rounded up to 0.05 s (Decision B22). A hole that reads a hair over a round number
-  // (2.8 - 1.6 = 1.2000000000000002 s) rounds to that number and then fails the check by the hair. No check and no
-  // number is moved for it here: the first road is then closed by the measure, and `hair` says why.
+  // The number offered is the hole rounded up to 0.05 s (Decision B22). `hair` is a guard: it is true only if the take
+  // would not pass with the number offered. Since the lead's ruling B160 (the margin of 1e-9 s in `checkOne`) a hole
+  // that reads a hair over a round number (from 1.6 s to 2.8 s, read as 1.2000000000000002 s) passes at that number, so it is false there.
   const ownSeconds = over.length === 1 ? holeNumber(over[0]) : null;
   const hair = ownSeconds !== null && ownSeconds <= maxSeconds + 1e-9 && !checkOne(samples, rate, { ...checks, oneSilenceMaxSeconds: ownSeconds })[0].pass;
   return {
