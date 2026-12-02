@@ -2628,6 +2628,11 @@
    "row": "peanut",
    "take": 1,
    "why": "the scene `peanut` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "head",
+   "take": 1,
+   "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -15268,6 +15273,11 @@
     "row": "peanut",
     "take": 1,
     "why": "the scene `peanut` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "head",
+    "take": 1,
+    "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }
