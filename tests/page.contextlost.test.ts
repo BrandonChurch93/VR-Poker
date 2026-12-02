@@ -1,0 +1,223 @@
+// A LOST WEBGL CONTEXT (the manager's call M45; ruling B154), at the real page at a desktop with mouse hands,
+// in the workspace's headless browser (a desktop browser drawing in software, NOT a headset): the night holds
+// while the context is lost and goes on at the restore; a loss that lasts the hold's whole time ends the
+// sitting by the road a session's end takes (the page shows "Sit down" again); and "Sit down" after such an
+// end goes on with the same night. The context is taken away with the browser's own WEBGL_lose_context.
+// The timer's end is fired by the test itself (vrPoker.contextHold.fire()): nothing waits five seconds.
+// What a real headset does when it takes the context away stays UNKNOWN.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createServer, type ViteDevServer } from "vite";
+import type { Browser, Page as BrowserPage } from "playwright-core";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { launch } from "../tools/lib/browser.mjs";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { freePort } from "../tools/lib/page.mjs";
+
+interface Read {
+  tick: number;
+  seed: number;
+  hand: number;
+  stacks: Record<string, number>;
+  pot: number;
+  page: string | undefined;
+  seated: boolean;
+  /** The page's own clock, in milliseconds. */
+  now: number;
+  hold: { lost: boolean; waiting: boolean; losses: number; restores: number; ends: number; afterMs: number };
+}
+
+describe("a lost WebGL context at the desktop page with mouse hands (M45)", () => {
+  let server: ViteDevServer;
+  let browser: Browser;
+  let page: BrowserPage;
+  const errors: string[] = [];
+  const consoleErrors: string[] = [];
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const read = (): Promise<Read> =>
+    page.evaluate(() => {
+      const v = (window as any).vrPoker;
+      const w = v.state();
+      const view = w.game.view;
+      const stacks: Record<string, number> = {};
+      for (const seat of Object.keys(view.seats)) stacks[seat] = view.seats[seat].stacks;
+      return { tick: w.tick, seed: w.seed, hand: view.handNumber, stacks, pot: view.potStacks, page: document.body.dataset.page, seated: v.seated(), now: performance.now(), hold: v.contextHold.state() };
+    });
+  /** Lets the page draw that many frames of its own (the browser's frames; live play follows them). */
+  const frames = (n: number) =>
+    page.evaluate(async (k) => {
+      for (let i = 0; i < k; i++) await new Promise<void>((r) => requestAnimationFrame(() => r()));
+    }, n);
+  /** Takes the context away, or gives it back, and returns once the canvas has said so. */
+  const context = (what: "lose" | "restore") =>
+    page.evaluate(async (how) => {
+      const canvas = document.getElementById("view") as HTMLCanvasElement;
+      const gl = canvas.getContext("webgl2") as WebGL2RenderingContext;
+      const ext = ((window as any).__lose ??= gl.getExtension("WEBGL_lose_context")) as WEBGL_lose_context;
+      const said = new Promise<void>((r) => canvas.addEventListener(how === "lose" ? "webglcontextlost" : "webglcontextrestored", () => r(), { once: true }));
+      if (how === "lose") ext.loseContext();
+      else ext.restoreContext();
+      await said;
+      return gl.isContextLost();
+    }, what);
+  /** How many different colours the picture on the canvas has (a blank picture has one). */
+  const colours = () =>
+    page.evaluate(() => {
+      const view = document.getElementById("view") as HTMLCanvasElement;
+      const copy = document.createElement("canvas");
+      copy.width = view.width;
+      copy.height = view.height;
+      const c = copy.getContext("2d", { willReadFrequently: true })!;
+      c.drawImage(view, 0, 0);
+      const data = c.getImageData(0, 0, copy.width, copy.height).data;
+      const seen = new Set<number>();
+      for (let i = 0; i < data.length; i += 4 * 97) seen.add((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+      return seen.size;
+    });
+
+  beforeAll(async () => {
+    const port = await freePort();
+    server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
+    await server.listen();
+    const opened = await launch({ width: 1280, height: 720 });
+    browser = opened.browser;
+    page = opened.page;
+    page.on("pageerror", (e: Error) => errors.push(String(e)));
+    page.on("console", (m: { type(): string; text(): string }) => {
+      if (m.type() === "error") consoleErrors.push(m.text());
+    });
+    await page.goto(`http://127.0.0.1:${port}/?seed=2`, { waitUntil: "load" });
+    await page.waitForFunction(() => (window as any).vrPoker?.ready);
+    await page.evaluate(() => (window as any).vrPoker.ready);
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+  }, 120_000);
+  afterAll(async () => {
+    await browser?.close();
+    await server?.close();
+  });
+
+  it("holds the night while the context is lost, and goes on at the restore", async () => {
+    await frames(20);
+    const a = await read();
+    await frames(20);
+    const b = await read();
+    // Live play at the desktop: the night follows the page's own frames.
+    expect(b.tick).toBeGreaterThan(a.tick);
+    expect(b.page).toBe("seated");
+    const coloursBefore = await colours();
+
+    expect(await context("lose")).toBe(true);
+    const c = await read();
+    expect(c.hold).toEqual({ lost: true, waiting: true, losses: 1, restores: 0, ends: 0, afterMs: 5000 });
+    await frames(30);
+    const d = await read();
+    // The hold: thirty frames of the page, and not one tick.
+    expect(d.tick).toBe(c.tick);
+    expect(d.page).toBe("seated");
+    expect(d.seated).toBe(true);
+    // A press and a move of the mouse are dropped while it is lost: nothing is done unseen.
+    const dropped = await page.evaluate(() => {
+      const v = (window as any).vrPoker;
+      const n = v.press("watch.help");
+      return { same: v.press("watch.help") === n, mouse: v.mouse({ type: "move", x: 0, y: 0 }) };
+    });
+    expect(dropped).toEqual({ same: true, mouse: false });
+
+    // One task between the loss and the restore, as the browser asks.
+    await page.evaluate(() => new Promise<void>((r) => setTimeout(r, 0)));
+    expect(await context("restore")).toBe(false);
+    const e = await read();
+    expect(e.hold).toEqual({ lost: false, waiting: false, losses: 1, restores: 1, ends: 0, afterMs: 5000 });
+    await frames(30);
+    const f = await read();
+    expect(f.tick).toBeGreaterThan(e.tick);
+    // The time the context was away is not caught up: the night goes on by the page's own clock from the
+    // restore (60 ticks a second), never with the time it was away on top. (This browser draws in software,
+    // so a frame is longer than a sixtieth of a second: the count is by the clock, not by the frames.)
+    const byTheClock = Math.ceil(((f.now - e.now) * 60) / 1000);
+    expect(f.tick - e.tick).toBeLessThanOrEqual(byTheClock + 2);
+    // And no faster than live play was before the loss (the same count of ticks a frame, two frames of slack).
+    const aFrameBefore = (b.tick - a.tick) / 20;
+    expect(f.tick - e.tick).toBeLessThanOrEqual(Math.ceil(aFrameBefore * 30) + Math.ceil(aFrameBefore * 2));
+    const away = Math.floor(((e.now - c.now) * 60) / 1000);
+    expect(away).toBeGreaterThan(2);
+    expect(f.page).toBe("seated");
+    expect([f.seed, f.hand]).toEqual([c.seed, c.hand]);
+    const coloursAfter = await colours();
+    expect(coloursAfter).toBeGreaterThan(20);
+    expect(errors).toEqual([]);
+    console.log(
+      `A lost context at the desktop page, MEASURED (headless Chromium in software, seed 2; not a headset): lost at tick ${c.tick}; 30 frames later tick ${d.tick}; restored; 30 frames later tick ${f.tick} (${f.tick - e.tick} ticks in ${Math.round(f.now - e.now)} ms of the page's clock, ${byTheClock} by the clock; it was away for ${Math.round(e.now - c.now)} ms, ${away} ticks' worth, none of them made up; before the loss ${b.tick - a.tick} ticks in 20 frames). In this browser a frame is longer than the ticks the page gives a frame, so this run does NOT show by itself that the time away is dropped: that is held by the loop's code (it forgets its last frame's time while the context is lost) and is UNKNOWN on a fast machine and on a headset. ` +
+        `Colours counted in the picture: ${coloursBefore} before the loss, ${coloursAfter} after the restore. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}${consoleErrors.length ? ` (the first: ${consoleErrors[0].slice(0, 160)})` : ""}.`,
+    );
+  }, 120_000);
+
+  it("a loss that lasts the whole time ends the sitting as a session's end does; 'Sit down' then goes on with the same night", async () => {
+    await frames(10);
+    expect(await context("lose")).toBe(true);
+    const before = await read();
+    expect(before.hold.waiting).toBe(true);
+    // The timer's time is up (fired by the test; on the page it is the window's own timer of 5000 ms).
+    expect(await page.evaluate(() => (window as any).vrPoker.contextHold.fire())).toBe(true);
+    await frames(10);
+    const ended = await read();
+    expect(ended.hold.ends).toBe(before.hold.ends + 1);
+    expect(ended.hold.lost).toBe(true);
+    expect(ended.seated).toBe(false);
+    expect(ended.page).toBe("first");
+    expect(ended.tick).toBe(before.tick);
+    const sit = await page.evaluate(() => {
+      const b = document.getElementById("sit") as HTMLButtonElement;
+      const box = b.getBoundingClientRect();
+      return { shown: box.width > 0 && box.height > 0 && getComputedStyle(b).visibility !== "hidden", disabled: b.disabled };
+    });
+    expect(sit).toEqual({ shown: true, disabled: false });
+
+    // "Sit down" on a context still lost: the player sits, the night still holds, and the count starts again.
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+    await frames(10);
+    const satLost = await read();
+    expect(satLost.hold.waiting).toBe(true);
+    expect(satLost.tick).toBe(before.tick);
+    expect(await page.evaluate(() => (window as any).vrPoker.contextHold.fire())).toBe(true);
+    await frames(10);
+    const endedAgain = await read();
+    expect(endedAgain.page).toBe("first");
+    expect(endedAgain.seated).toBe(false);
+    expect(endedAgain.hold.ends).toBe(before.hold.ends + 2);
+
+    // The context comes back while the player stands: the night does not go on by itself.
+    await page.evaluate(() => new Promise<void>((r) => setTimeout(r, 0)));
+    expect(await context("restore")).toBe(false);
+    await frames(20);
+    const stood = await read();
+    expect(stood.tick).toBe(before.tick);
+    expect(stood.page).toBe("first");
+
+    // "Sit down": the same night goes on. The three reads: seed, hand number, stacks, before and after.
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as any).vrPoker.seated());
+    const sat = await read();
+    expect(sat.page).toBe("seated");
+    expect(sat.seed).toBe(before.seed);
+    expect(sat.hand).toBe(before.hand);
+    await frames(30);
+    const on = await read();
+    expect(on.tick).toBeGreaterThan(before.tick);
+    expect(on.seed).toBe(before.seed);
+    expect(on.hand).toBeGreaterThanOrEqual(before.hand);
+    // Nothing was given back or taken at the end: the stacks on the table and in the pot together are what they were.
+    const sum = (r: Read) => Object.values(r.stacks).reduce((a, b) => a + b, 0) + r.pot;
+    expect(sat.stacks).toEqual(before.stacks);
+    expect(sat.pot).toBe(before.pot);
+    expect(sum(on)).toBe(sum(before));
+    expect(errors).toEqual([]);
+    console.log(
+      `"Sit down" after an end by a lost context, MEASURED at the desktop page (headless Chromium in software; not a headset): the night GOES ON. ` +
+        `Before the end: seed ${before.seed}, hand ${before.hand}, tick ${before.tick}, stacks ${JSON.stringify(before.stacks)}, pot ${before.pot}. ` +
+        `After "Sit down": seed ${sat.seed}, hand ${sat.hand}, tick ${sat.tick}, stacks ${JSON.stringify(sat.stacks)}, pot ${sat.pot}; 30 frames later tick ${on.tick}, hand ${on.hand}, stacks ${JSON.stringify(on.stacks)}, pot ${on.pot}. ` +
+        `Ends by the hold: ${on.hold.ends}. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}.`,
+    );
+  }, 120_000);
+});

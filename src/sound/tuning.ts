@@ -28,6 +28,17 @@ export const TUNING = {
   plainForce: 0.5,
   /** The game's happenings (src/sound/system.ts): money pushed counts as force 1 from this many stacks at once. */
   moneyStacksAtFullForce: 8,
+  /**
+   * THE DEAL (M49, B174; src/sound/deal.ts). THE MARK of each piece of cards.deal, by piece from 0
+   * (piece 0 is the file sfx/cards.deal.1): the time of its loudest sample, in seconds from the
+   * start of the file. A card's piece starts this long before the card comes to rest. MEASURED on
+   * the shipped files of the first set (opus, decoded by ffmpeg to 48000 Hz, one channel);
+   * tests/livesound.deal.test.ts measures both sets again and fails when a file moves.
+   * What an ear takes as the stop of the card is UNKNOWN: nobody in the build has heard one.
+   */
+  dealMarkSeconds: [0.4938, 0.5393, 0.3966, 0.4371, 0.1877] as readonly number[],
+  /** The other number of the record, used by nothing: the last sample within 20 dB of the loudest, in seconds. */
+  dealLastWithin20DbSeconds: [0.528, 0.559, 0.415, 0.455, 0.203] as readonly number[],
   /** The force of the fan's tick: it is the same small tick on every turn; the seeded spread moves it. */
   fanTickForce: 0.35,
   /** Ticks are counted from seconds with the clock; these are the fades, in seconds. */
@@ -59,6 +70,17 @@ export const TUNING = {
   guardCeilingDb: -0.8,
   /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
   guardReachDb: 12,
+  /**
+   * THE LIMITER in front of the fixed curve (the manager's call M41, point 4; src/sound/limiter.ts).
+   * The manager's starting numbers: "look-ahead and attack about 5 ms, release about 100 ms".
+   * `limiterLookSeconds`: how far it looks ahead, which is its attack and its delay (240 frames at
+   * 48000 Hz). `limiterReleaseSeconds`: the time constant of the way back (about two thirds of the
+   * way in that time). `limiterLandOver`: the way back aims this far over 1 and stops at 1, so the
+   * gain gets back to exactly 1 and the samples leave bit for bit again (0.01 is 0.09 dB).
+   */
+  limiterLookSeconds: 0.005,
+  limiterReleaseSeconds: 0.1,
+  limiterLandOver: 0.01,
   /** The points of the curve's table. Odd, so that silence is exactly one of them. */
   guardPoints: 16385,
   /**
@@ -68,8 +90,14 @@ export const TUNING = {
    * MEASURED 173 frames at 48000 Hz, 3.6 ms, under one tick.
    */
   guardOversample: "4x" as "none" | "2x" | "4x",
-  /** How much of every dry sound is sent to the one short room (mix.roomReverbSeconds). */
-  roomSendDb: -14,
+  /**
+   * The guard's count (M37). How many samples before the guard the player can look back over at each
+   * drawn frame: 4096 at 48000 Hz is 85 ms, five frames at 60 a second. A frame longer than that
+   * leaves sound unseen, and the stats say how much (`guardUnseenSeconds`).
+   */
+  guardWatchFrames: 4096,
+  /** Two samples over the threshold less than this far apart, in seconds, are one hold of the guard. */
+  guardHoldJoinSeconds: 0.05,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
   pannerRefDistanceM: 1.0,
   pannerRolloff: 1.0,

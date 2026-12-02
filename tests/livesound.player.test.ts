@@ -2,12 +2,14 @@
 // time. These tests say what was built, connected and started; nobody here can hear, and none of
 // them says how anything sounds.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
-import { addSound, type FrameInfo, type World } from "../src/core/world";
+import { clockNumbers, config } from "../src/core/config";
+import { addSound, type FrameInfo, type SoundEvent, type World } from "../src/core/world";
 import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
-import { guardCurve, guardOut } from "../src/sound/player";
-import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
+import { roomEars, roomTailOverDryDb } from "../src/sound/room";
+import { createPlayer, guardCounter, guardCurve, guardOut } from "../src/sound/player";
+import { LIMITER_NAME } from "../src/sound/limiter";
+import { FakeAnalyser, FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, giveWorklet, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 
@@ -15,9 +17,11 @@ const live: FrameInfo = { tick: 0, shutter: 0, next: null, frame: -1, seed: 1987
 const db = (v: number) => Math.pow(10, v / 20);
 const hz = config.clock.tickHz;
 
-const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: number) => {
+const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: number, worklet?: Parameters<typeof giveWorklet>[1]) => {
   const site = madeUpSite(options);
   const audio = new FakeAudio();
+  // The limiter's program (M41) is loaded only where a test gives the made-up context the way to.
+  const limiter = worklet ? giveWorklet(audio, worklet) : null;
   let contexts = 0;
   const sound = createSound({ makeAudio: () => (contexts++, audio), fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true, decodedLinesMb });
   await sound.prepare();
@@ -38,7 +42,7 @@ const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: numb
         sound.system.draw?.(world, { ...live, tick, frame: mode === "capture" ? Math.floor(tick / 2) : -1 });
       },
     });
-  return { site, audio, sound, night, contexts: () => contexts };
+  return { site, audio, sound, night, limiter, contexts: () => contexts };
 };
 
 /** What a started source runs through on its way out: the kinds of the nodes, in order. */
@@ -76,6 +80,22 @@ describe("silent until Sit down", () => {
     expect(audio.starts.length).toBeGreaterThan(4);
     expect((sound.parts().player?.master as FakeGain).gain.value).toBe(1);
     expect((sound.parts().player?.master as FakeGain).reaches(audio.destination)).toBe(true);
+  });
+  it("opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2)", async () => {
+    expect(config.mix.pageMasterDb).toBe(0);
+    const { sound } = await page({}, false);
+    expect(sound.parts().player?.masterLevel).toBe(1);
+    // The player reads the config's number and nothing else: with another number the master opens to it.
+    const loader = sound.parts().loader as NonNullable<ReturnType<typeof sound.parts>["loader"]>;
+    for (const db of [-3.5, 0, -6]) {
+      const audio = new FakeAudio();
+      const player = createPlayer({ audio, loader, config: { ...config, mix: { ...config.mix, pageMasterDb: db } }, clock: clockNumbers(config) });
+      expect((player.master as FakeGain).gain.value).toBe(0);
+      await player.resume();
+      audio.advance(1);
+      expect(player.masterLevel).toBeCloseTo(Math.pow(10, db / 20), 12);
+      expect((player.master as FakeGain).gain.value).toBeCloseTo(Math.pow(10, db / 20), 9);
+    }
   });
   it("is silent again when the player stands up, and plays again at the next press", async () => {
     const { audio, sound, night } = await page();
@@ -201,7 +221,7 @@ describe("levels by mix", () => {
     expect(levelClassOf({ id: "tape.hiss", kind: "sound" })).toBe("sound");
   });
   it("brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is", async () => {
-    const listed = { "bed.street": [{ lufs: -31.5, peakDb: -12 }], "bed.radio_static": [{ lufs: -50, peakDb: -30 }], "bed.room_tone": [{ lufs: -43 }] };
+    const listed = { "bed.street": [{ lufs: -31.5, peakDb: -12 }], "bed.radio_static": [{ lufs: -50, lufsAfterBand: -47.5, peakDb: -30 }], "bed.room_tone": [{ lufs: -43 }] };
     const { audio, sound, night } = await page({ listed });
     const world = night(30);
     const gainOf = (id: string) => {
@@ -213,7 +233,8 @@ describe("levels by mix", () => {
     };
     const target = config.mix.voiceLufs - config.mix.bedsBelowVoiceDb;
     expect(gainOf("bed.street").gain.gain.value).toBeCloseTo(db(target - -31.5), 12);
-    expect(gainOf("bed.radio_static").gain.gain.value).toBeCloseTo(db(target - -50), 12);
+    // The static plays through the radio's band: it is brought there by its loudness after the band (M39).
+    expect(gainOf("bed.radio_static").gain.gain.value).toBeCloseTo(db(target - -47.5), 12);
     expect(gainOf("bed.room_tone").gain.gain.value).toBeCloseTo(1, 12);
     // A bed keeps its place and its level: the panner does not turn it down with distance.
     expect(gainOf("bed.street").panner?.rolloffFactor).toBe(0);
@@ -398,22 +419,66 @@ describe("the radio and the one short room", () => {
     expect(bus).toBe(sound.parts().player?.buses.radio);
     expect((gain as FakeGain).gain.value).toBeCloseTo(db(TUNING.tapeAboveRadioDb - config.mix.radioBelowVoiceDb), 12);
   });
-  it("sends the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry", async () => {
+  it("feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36)", async () => {
     const { audio, sound } = await page();
     const rooms = audio.made.filter((n): n is FakeConvolver => n instanceof FakeConvolver);
     expect(rooms.length).toBe(1);
-    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds, 6);
+    // The room is the one of both players: the answer of `roomEars`, one channel an ear, not scaled by the browser.
+    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds * 2, 6);
+    expect(rooms[0].buffer?.numberOfChannels).toBe(2);
+    expect(rooms[0].normalize).toBe(false);
+    // It is fed one channel: fed two, the browser would play each side through one ear's answer only.
+    expect([rooms[0].channelCount, rooms[0].channelCountMode, rooms[0].channelInterpretation]).toEqual([1, "explicit", "speakers"]);
     expect(rooms[0].reaches(audio.destination)).toBe(true);
+    // The buses carry placed sound: none of them runs into the room. The feeds do, each at 1, and the return is at 1.
     const buses = sound.parts().player?.buses as unknown as Record<string, FakeGain>;
-    for (const name of ["voice", "effects", "radio"]) expect(buses[name].reaches(rooms[0]), name).toBe(true);
-    expect(buses.beds.reaches(rooms[0])).toBe(false);
-    for (const name of ["voice", "effects", "radio", "beds"]) expect(buses[name].reaches(audio.destination), name).toBe(true);
-    // The room's tail is made from the config's seed: the same on every visit, and it dies away.
+    for (const name of ["voice", "effects", "radio", "beds"]) {
+      expect(buses[name].reaches(rooms[0]), name).toBe(false);
+      expect(buses[name].reaches(audio.destination), name).toBe(true);
+    }
+    const room = sound.parts().player?.room as unknown as { feeds: Record<string, FakeGain>; node: FakeConvolver; back: FakeGain };
+    expect(room.node).toBe(rooms[0]);
+    expect(Object.keys(room.feeds).sort()).toEqual(["effects", "radio", "voice"]);
+    for (const name of ["voice", "effects", "radio"]) {
+      expect(room.feeds[name].gain.value, name).toBe(1);
+      expect(room.feeds[name].outputs, name).toEqual([rooms[0]]);
+    }
+    expect(room.back.gain.value).toBe(1);
+    expect(rooms[0].outputs).toEqual([room.back]);
+    // The answer is made from the config's numbers alone: the same on every visit, the very samples of room.ts.
     const again = (await page()).audio.made.find((n): n is FakeConvolver => n instanceof FakeConvolver);
-    const a = rooms[0].buffer?.getChannelData(0) as Float32Array;
-    expect(Array.from(again?.buffer?.getChannelData(0) ?? []).slice(0, 64)).toEqual(Array.from(a).slice(0, 64));
-    const loud = (from: number, to: number) => Math.max(...Array.from(a.slice(from, to)).map(Math.abs));
-    expect(loud(a.length - 500, a.length)).toBeLessThan(loud(0, 500) / 100);
+    const ears = roomEars(config.mix.roomReverbSeconds, audio.sampleRate, config.mix.roomTailBelowDryDb);
+    for (const [ch, ear] of [ears.left, ears.right].entries()) {
+      const a = rooms[0].buffer?.getChannelData(ch) as Float32Array;
+      expect(Array.from(again?.buffer?.getChannelData(ch) ?? [])).toEqual(Array.from(a));
+      expect(Array.from(a)).toEqual(Array.from(ear));
+    }
+    // THE SEND'S LEVEL: with every gain on the way at 1, the level is the buffer's own. By the click measure it is mix.roomTailBelowDryDb.
+    const held = { left: rooms[0].buffer?.getChannelData(0) as Float32Array, right: rooms[0].buffer?.getChannelData(1) as Float32Array };
+    expect(Math.abs(roomTailOverDryDb(held, config.mix.roomReverbSeconds, audio.sampleRate) + config.mix.roomTailBelowDryDb)).toBeLessThanOrEqual(config.mix.roomTailToleranceDb);
+  });
+  it("takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4)", async () => {
+    const { audio, sound } = await page();
+    const player = sound.parts().player;
+    const room = player?.room as unknown as { feeds: Record<string, FakeGain>; node: FakeConvolver };
+    const at: [number, number, number] = [0.4, 0.9, -0.2];
+    const row = (r: Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind">): SoundEvent => ({ tick: 1, action: "play", at, source: null, gain: 1, take: 0, rate: 1, loop: false, key: null, offsetTicks: 0, fadeTicks: 0, ...r }) as SoundEvent;
+    const world = { tick: 2, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [row({ id: "cards.deal", kind: "sound" }), row({ id: "bed.room_tone", kind: "sound", loop: true, key: "bed:room_tone" })] } } as unknown as World;
+    const before = audio.made.length;
+    player?.sync(world);
+    const made = audio.made.slice(before);
+    const panners = made.filter((n): n is FakePanner => n instanceof FakePanner);
+    expect(player?.stats().started).toBeGreaterThanOrEqual(1);
+    expect(panners.length).toBeGreaterThanOrEqual(1);
+    // No panner reaches the room: what the room is fed has no place and has not fallen with distance.
+    for (const p of panners) expect(p.reaches(room.node)).toBe(false);
+    // The plain sound's own gain runs into the effects feed and into its panner, side by side.
+    const gains = made.filter((n): n is FakeGain => n instanceof FakeGain);
+    const fed = gains.filter((g) => g.outputs.includes(room.feeds.effects));
+    expect(fed.length).toBe(1);
+    expect(fed[0].outputs.some((o) => o instanceof FakePanner)).toBe(true);
+    // A bed feeds nothing to the room.
+    expect(gains.filter((g) => g.outputs.some((o) => Object.values(room.feeds).includes(o as FakeGain))).length).toBe(1);
   });
 });
 
@@ -436,7 +501,16 @@ describe("the guard at the master (decision B74)", () => {
     // No step at the threshold: just over it the answer is just over it.
     expect(guardOut(threshold + 1e-6, threshold, ceiling) - threshold).toBeCloseTo(1e-6, 8);
   });
-  it("never works on a voice that sounds alone: its threshold is mix.truePeakMaxDb, its ceiling over that and under full scale", () => {
+  // The manager's call M41, point 4: B74's sentence "the guard never works on a voice that sounds
+  // alone" is withdrawn (A6.34 alone at Vince's mouth is over mix.truePeakMaxDb, MEASURED in B102). In
+  // its stead: "when the guard works it does not bend the wave". That is the limiter's doing, held on
+  // samples in tests/livesound.limiter.test.ts and tests/livesound.browser.test.ts. What this test
+  // holds is where the fixed curve starts and stops.
+  it("starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale", () => {
+    const threshold = db(config.mix.truePeakMaxDb);
+    const ceiling = db(TUNING.guardCeilingDb);
+    for (const v of [0, 0.001, 0.25, threshold * 0.999, threshold]) expect(guardOut(v, threshold, ceiling)).toBe(v);
+    expect(guardOut(threshold * 1.01, threshold, ceiling)).toBeLessThan(threshold * 1.01);
     expect(TUNING.guardCeilingDb).toBeGreaterThan(config.mix.truePeakMaxDb);
     expect(TUNING.guardCeilingDb).toBeLessThanOrEqual(-0.1);
     expect(TUNING.guardReachDb).toBeGreaterThan(0);
@@ -448,9 +522,13 @@ describe("the guard at the master (decision B74)", () => {
     const master = sound.parts().player?.master as FakeGain;
     expect(master.reaches(shapers[0])).toBe(true);
     expect(shapers[0].reaches(audio.destination)).toBe(true);
-    // Nothing of the master goes round the guard.
-    expect(master.outputs.length).toBe(1);
+    // Nothing of the master goes round the guard: its one way to the output is the guard's. Its other
+    // output is the guard's count (M37), which only reads and runs into nothing that plays.
+    expect(master.outputs.length).toBe(2);
     expect(master.outputs[0]).not.toBe(audio.destination);
+    expect((master.outputs[0] as FakeNode).reaches(shapers[0])).toBe(true);
+    expect((master.outputs[1] as FakeNode).kind).toBe("splitter");
+    expect((master.outputs[1] as FakeNode).reaches(audio.destination)).toBe(false);
     expect(shapers[0].oversample).toBe(TUNING.guardOversample);
     const curve = shapers[0].curve as Float32Array;
     expect(curve.length).toBe(TUNING.guardPoints);
@@ -466,5 +544,207 @@ describe("the guard at the master (decision B74)", () => {
     // The table holds 32-bit numbers: the ceiling as such a number.
     expect(curve[curve.length - 1]).toBeLessThanOrEqual(Math.fround(db(TUNING.guardCeilingDb)));
     expect(curve[curve.length - 1]).toBeGreaterThan(db(config.mix.truePeakMaxDb));
+  });
+});
+
+describe("the limiter in front of the fixed curve (the manager's call M41, point 4)", () => {
+  const partsOf = (audio: FakeAudio, sound: Awaited<ReturnType<typeof page>>["sound"]) => {
+    const shaper = audio.made.find((n): n is FakeShaper => n instanceof FakeShaper) as FakeShaper;
+    const master = sound.parts().player?.master as FakeGain;
+    const into = master.outputs.filter((o): o is FakeNode => o instanceof FakeNode && o.kind !== "splitter");
+    return { shaper, master, into };
+  };
+
+  it("where the browser cannot run it, the graph is master -> curve as before, and the stats line says so", async () => {
+    const { audio, sound } = await page();
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(audio.made.some((n) => n.kind === "worklet")).toBe(false);
+    // The master's one way to the output is the curve's own way in, then the curve, then the output.
+    expect(into.length).toBe(1);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(shaper.outputs.length).toBe(1);
+    expect((shaper.outputs[0] as FakeNode).reaches(audio.destination)).toBe(true);
+    expect(master.reaches(audio.destination)).toBe(true);
+    const stats = sound.stats().player;
+    expect(stats?.limiter).toBe("off");
+    expect(stats?.limiterWhy).toBe("this browser has no program on the sound's thread (audioWorklet)");
+    expect(sound.statsLine()).toContain("limiter NOT on (this browser has no program on the sound's thread (audioWorklet)): the fixed curve alone");
+    expect(sound.statsLine()).not.toContain("limiter on");
+  });
+
+  it("where it loads before \"Sit down\", the graph is master -> limiter -> curve -> output, with nothing round it", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, {});
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(limiter?.loaded.length).toBe(1);
+    expect(limiter?.nodes.length).toBe(1);
+    const made = limiter?.nodes[0];
+    expect(made?.name).toBe(LIMITER_NAME);
+    // Two channels in and two out, whatever comes: one gain for both ears needs both.
+    expect(made?.options.outputChannelCount).toEqual([2]);
+    expect(made?.options.channelCount).toBe(2);
+    expect(made?.options.channelCountMode).toBe("explicit");
+    // Its numbers are the config's and the tuning's, and no other.
+    expect(made?.options.processorOptions).toEqual({ threshold: db(config.mix.truePeakMaxDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver });
+    const node = made?.node as FakeNode;
+    // The master's one way out is the limiter; the limiter's one way out is the curve's way in.
+    expect(into).toEqual([node]);
+    expect(node.outputs.length).toBe(1);
+    expect((node.outputs[0] as FakeNode).outputs).toEqual([shaper]);
+    expect(master.reaches(audio.destination)).toBe(true);
+    // The count (M37) still reads the master itself: before the limiter.
+    expect(master.outputs.some((o) => o instanceof FakeNode && o.kind === "splitter")).toBe(true);
+    expect(sound.stats().player?.limiter).toBe("on");
+    expect(sound.stats().player?.limiterWhy).toBe(null);
+    expect(sound.statsLine()).toContain("limiter on, the fixed curve behind it");
+  });
+
+  it("where its program does not load, the graph is master -> curve as before, and the stats line says why", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, { fails: "no such file" });
+    const { shaper, into } = partsOf(audio, sound);
+    expect(limiter?.loaded.length).toBe(1);
+    expect(limiter?.nodes.length).toBe(0);
+    expect(into.length).toBe(1);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(sound.stats().player?.limiter).toBe("off");
+    expect(sound.statsLine()).toContain("limiter NOT on (it did not load: no such file): the fixed curve alone");
+  });
+
+  it("where its program fails on the sound's thread, it is taken out at once and the curve stands alone", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, {});
+    const node = limiter?.nodes[0].node as FakeNode & { onprocessorerror?: () => void };
+    expect(sound.stats().player?.limiter).toBe("on");
+    node.onprocessorerror?.();
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(into.length).toBe(1);
+    expect(into[0]).not.toBe(node);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(node.outputs.length).toBe(0);
+    expect(master.reaches(audio.destination)).toBe(true);
+    expect(sound.stats().player?.limiter).toBe("off");
+    expect(sound.statsLine()).toContain("limiter NOT on (its program failed on the sound's thread): the fixed curve alone");
+  });
+
+  it("where it loads only after \"Sit down\", it is not put in under a sound: the curve alone until the next \"Sit down\"", async () => {
+    let letGo: () => void = () => {};
+    const hold = new Promise<void>((done) => (letGo = done));
+    const { audio, sound, limiter } = await page({}, true, undefined, { hold });
+    expect(sound.stats().player?.limiter).toBe("loading");
+    expect(sound.statsLine()).toContain("limiter loading, the fixed curve alone until it is in");
+    let parts = partsOf(audio, sound);
+    expect(parts.into.length).toBe(1);
+    expect(parts.into[0].outputs).toEqual([parts.shaper]);
+    letGo();
+    await settle();
+    // Loaded, and the night is on: the graph is not touched.
+    expect(limiter?.nodes.length).toBe(1);
+    expect(sound.stats().player?.limiter).toBe("late");
+    parts = partsOf(audio, sound);
+    expect(parts.into.length).toBe(1);
+    expect(parts.into[0].outputs).toEqual([parts.shaper]);
+    // The player stands up and sits down again: now it is in.
+    sound.parts().player?.standUp();
+    await sound.parts().player?.resume();
+    parts = partsOf(audio, sound);
+    expect(parts.into).toEqual([limiter?.nodes[0].node]);
+    expect(sound.stats().player?.limiter).toBe("on");
+  });
+});
+
+describe("the guard keeps count (the manager's call M37)", () => {
+  const threshold = db(config.mix.truePeakMaxDb);
+  const ceiling = db(TUNING.guardCeilingDb);
+  const rate = 48000;
+  const counter = () => guardCounter(threshold, ceiling, rate, TUNING.guardHoldJoinSeconds);
+  it("counts nothing under the threshold, and nothing at it", () => {
+    const c = counter();
+    c.take([Float32Array.from([0, 0.5, -0.5, threshold, -threshold]), Float32Array.from([0.1, 0.2, 0.3, 0.4, 0.5])], 0);
+    expect(c.counts()).toEqual({ holds: 0, heldSeconds: 0, deepestDb: 0, unseenSeconds: 0 });
+  });
+  it("counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken", () => {
+    const c = counter();
+    const left = new Float32Array(4800);
+    const right = new Float32Array(4800);
+    // Three samples over the threshold within 1 ms, on either side: one hold, from frame 100 to frame 140.
+    left[100] = 0.95;
+    right[120] = -1.2;
+    left[140] = 0.9;
+    c.take([left, right], 0);
+    const got = c.counts();
+    expect(got.holds).toBe(1);
+    expect(got.heldSeconds).toBeCloseTo(41 / rate, 12);
+    expect(got.deepestDb).toBeCloseTo(20 * Math.log10(guardOut(1.2, threshold, ceiling) / 1.2), 5);
+    expect(got.deepestDb).toBeLessThan(-2);
+  });
+  it("counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches", () => {
+    const c = counter();
+    const join = Math.round(TUNING.guardHoldJoinSeconds * rate);
+    const a = new Float32Array(1000);
+    a[10] = 0.95;
+    const b = new Float32Array(3 * join);
+    b[join - 991] = 0.95; // frame 1000 + join - 991 = join + 9: one frame short of a join after frame 10, the same hold
+    b[2 * join - 991] = 0.95; // frame 2 join + 9: a whole join after the last, a new hold
+    c.take([a], 0);
+    c.take([b], 1000);
+    expect(c.counts().holds).toBe(2);
+    // The first hold lasts from frame 10 to frame join + 9; the second is one frame.
+    expect(c.counts().heldSeconds).toBeCloseTo((join + 1) / rate, 12);
+  });
+  it("counts a stretch handed over twice once, and says how much it never saw", () => {
+    const once = counter();
+    const twice = counter();
+    const x = new Float32Array(3000);
+    for (const i of [5, 700, 2999]) x[i] = 1.1;
+    once.take([x], 0);
+    twice.take([x.subarray(0, 2000)], 0);
+    twice.take([x.subarray(1000, 3000)], 1000);
+    expect(twice.counts()).toEqual(once.counts());
+    const gap = counter();
+    gap.take([x.subarray(0, 1000)], 0);
+    gap.take([x.subarray(2000, 3000)], 2000);
+    expect(gap.counts().unseenSeconds).toBeCloseTo(1000 / rate, 12);
+  });
+  it("reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line", async () => {
+    const { audio, sound } = await page();
+    const player = sound.parts().player;
+    const watchers = audio.made.filter((n): n is FakeAnalyser => n instanceof FakeAnalyser);
+    expect(watchers.length).toBe(2);
+    for (const w of watchers) expect(w.fftSize).toBe(TUNING.guardWatchFrames);
+    const master = player?.master as FakeGain;
+    const split = master.outputs[1] as FakeNode;
+    expect(split.outputs).toEqual(watchers);
+    expect(split.outputOf).toEqual([0, 1]);
+    for (const w of watchers) expect(w.outputs.length).toBe(0);
+    expect(player?.stats()).toMatchObject({ guardWatched: true, guardHolds: 0, guardHeldSeconds: 0, guardDeepestDb: 0, guardUnseenSeconds: 0 });
+    expect(sound.statsLine()).toContain("guard held 0 times, 0.0 ms in all, deepest 0.00 dB");
+    // One drawn frame with nothing over the threshold, then one in which the left side went over it for 3 samples.
+    const world = { tick: 1, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [] } } as unknown as World;
+    audio.advance(0.05);
+    player?.sync(world);
+    expect(player?.stats().guardHolds).toBe(0);
+    audio.advance(1 / hz);
+    const heard = new Float32Array(TUNING.guardWatchFrames);
+    heard.set([0.93, 1.0, 0.93], heard.length - 300);
+    watchers[0].heard = heard;
+    player?.sync(world);
+    // The same samples are still in the look-back a frame later: they are not counted again.
+    audio.advance(1 / hz);
+    const later = new Float32Array(TUNING.guardWatchFrames);
+    later.set(heard.subarray(Math.round(audio.sampleRate / hz)), 0);
+    watchers[0].heard = later;
+    player?.sync(world);
+    const stats = player?.stats();
+    expect(stats?.guardHolds).toBe(1);
+    expect(stats?.guardHeldSeconds).toBeCloseTo(3 / audio.sampleRate, 12);
+    expect(stats?.guardDeepestDb).toBeCloseTo(20 * Math.log10(guardOut(1, threshold, ceiling)), 9);
+    expect(stats?.guardUnseenSeconds).toBe(0);
+    expect(sound.statsLine()).toContain(`guard held 1 times, ${((3 / audio.sampleRate) * 1000).toFixed(1)} ms in all, deepest ${(20 * Math.log10(guardOut(1, threshold, ceiling))).toFixed(2)} dB`);
+  });
+  it("keeps no count on a player made without the guard, and says so", async () => {
+    const { createPlayer } = await import("../src/sound/player");
+    const audio = new FakeAudio();
+    const loader = { pieces: () => [], buffer: () => undefined, want: () => {}, release: () => {}, fileState: () => "absent" } as never;
+    const player = createPlayer({ audio, loader, config, clock: { tickHz: hz } as never, guard: false });
+    expect(player.stats().guardWatched).toBe(false);
+    expect(audio.made.some((n) => n instanceof FakeAnalyser)).toBe(false);
   });
 });

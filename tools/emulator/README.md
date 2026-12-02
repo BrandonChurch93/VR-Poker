@@ -289,6 +289,72 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
     floats a head before three.js packs them into one texture array a head (MEASURED: the arrays' byte length;
     the texture's size on the graphics side is not measured). Three heads built in 1.2 s of
     JavaScript here.
+16. **A lost WebGL context stops the session's frame with a TypeError that does not name it.** The session
+    clears the picture at the start of each frame and reads the clear colour first
+    (`context.getParameter(context.COLOR_CLEAR_VALUE)`); on a lost context that read gives null, and the frame
+    stops with `Cannot read properties of null (reading '0')` (STATED: `node_modules/iwer/lib/session/XRSession.js`,
+    `onDeviceFrame`; MEASURED: `tests/tools.emulator.test.ts` loses a context with `WEBGL_lose_context` and reads
+    that TypeError). The pump now looks first: `pump.step()` throws `The WebGL context is lost: frame N of the
+    session, S s after it began (...)`, hands no frame on and does not try again. A context lost before the
+    session's first frame is seen only when that frame throws; the sentence is the same and the TypeError is
+    kept as its `cause`. This names the fault. It does not mend it. Why a context was once lost in a whole run
+    of the tests (Dec 2, 2026, `tests/engine.headset.test.ts`, one run in three) is UNKNOWN.
+
+    **When a test expects the loss (the manager's call M45).** The throw above is the default and stands. A
+    test that forces a loss turns the pump's hold on, either at the start with
+    `installEmulator({ expectContextLoss: true })` or with `pump.expectLoss()` before it forces the loss
+    (`pump.expectLoss(false)` turns it off again). While it is on and the session's context is lost:
+    - `pump.step()` throws nothing and returns 0. It runs no callback at all, neither the session's frame nor
+      a plain `window.requestAnimationFrame` of the page; they wait in the queue.
+    - It looks again at every step. The first step that finds the context whole hands frames on again.
+    - A context that stays lost is held for as long as the pump is stepped. Nothing is thrown.
+    - `pump.held()` is the record: `frames` (steps held back), `seconds` (how long, by the wall's clock,
+      never game time), `losses`, `restores`, `holding`, `sinceFrame`, `faults` and `lastFault` (a frame
+      that threw because the context was lost while it ran; the pump drops the fault and keeps its words).
+    - When the session ends, the hold ends with it; `restores` does not count that.
+
+    MEASURED in `tests/tools.emulator.test.ts` (headless Chromium, `WEBGL_lose_context`): with the hold on,
+    4 steps on a lost context ran 0 callbacks and threw nothing; after `restoreContext()` and the
+    `webglcontextrestored` event 3 steps ran 3 frames of the session and 3 of a plain window loop, and the
+    emulated session's own frame threw nothing, so the hold keeps iwer quiet on this road. 40 steps on a
+    context that stayed lost threw nothing; `session.end()` on the lost context threw nothing and its `end`
+    event came. Three things a test of the game must know:
+    - While the pump holds, no frame reaches the page. A clock that must run on through the loss (the about
+      5 s to the session's end) cannot count frames; it needs a timer of its own.
+    - A restore can only happen if the page called `preventDefault()` on `webglcontextlost`, and that event
+      comes in a task of its own after `loseContext()`. MEASURED: `restoreContext()` called in the same
+      task as `loseContext()` brought no `webglcontextrestored` in 5 s.
+    - A context lost before the session's first frame is seen only when that frame throws; with the hold on
+      that fault is dropped (`faults` 1) and the frames go on after the restore.
+
+    **When a test wants the frames handed on to the lost context (the lead's word, Dec 2, 2026).** A third
+    way, off by default, of its own beside the hold: `installEmulator({ handOnLostContext: true })` or
+    `pump.handOnLost()` (`pump.handOnLost(false)` turns it off). While it is on and the session's context is
+    lost:
+    - the pump turns the emulated session's clear of the picture off (`device.frameClearEnabled = false`;
+      that clear's read of the clear colour is what throws) and runs the queue as on any frame, so the
+      page's own frame is called on the lost context;
+    - it sets the switch back as it was at the first step that finds the context whole, at the session's
+      end, or when the way is turned off;
+    - `pump.held()` counts these frames apart: `handedOnLost`, `handedOnSeconds`, `handingOn`. They are not
+      in `frames`, which counts the steps held back;
+    - a fault of the page's frame is not dropped. The emulated session catches a session's frame callback
+      that throws and writes it with `console.error` (it never reaches `pump.step()`), so the pump listens
+      to `console.error` during such a frame and counts what is written: `handedOnFaults`,
+      `lastHandedOnFault`. A plain `window.requestAnimationFrame` callback that throws is thrown by
+      `pump.step()` as `The WebGL context is lost: frame N ... (handed on to the lost context as asked, and
+      the frame threw): <its words>`, with the fault as its `cause`;
+    - with the hold and this way both on, this way goes first.
+
+    MEASURED in `tests/tools.emulator.test.ts`: 6 steps on a lost context called the session's frame 6
+    times, each with a viewer's pose, nothing thrown, `frameClearEnabled` false for that time and true again
+    after the restore, `handedOnLost` 6 and `frames` 0. A session's frame that read the clear colour's first
+    number on the lost context: `step()` threw nothing and `handedOnFaults` went to 1. NOT MEASURED: what
+    three.js or the game does inside such a frame. A context lost before the session's first frame is not
+    seen by the pump before that frame; this way does not cover it (the default's throw or the hold's drop
+    apply).
+
+    What a real headset does on a lost context stays UNKNOWN.
 
 ## What stays UNKNOWN
 

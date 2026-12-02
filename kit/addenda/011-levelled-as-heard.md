@@ -17,11 +17,13 @@ STATED by the tools' owner to the lead, and by the lead to the manager at 6:43 A
 - The tape's band, `TUNING.tapeBandHz` ([90, 9000] Hz), moves `tape.donnie` +0.59 dB.
 - So with every song set from its loudness before the band (B56, B64), the four songs are heard 6.82 dB apart at the widest (`in_your_arms` against `apero_hour`), and three of them are heard 2.64 to 5.62 dB under the place the mix gives the radio.
 - B85 had already found that the band adds 0.888 dB at 1000 Hz in both players alike, and set 0.5 dB as the difference that comes up for a ruling.
+- Added Dec 2, 2026, 9:13 AM MT, by the manager; no rule of this file changes. The figures above were read on the source files (STATED by the tools' owner, `tools/HANDOVER.md`). On the shipped files the build's own record, `audio/records/AFTER-BAND.md` (read by the manager on `main` at a3c3adc6), gives the band's move as: `apero_hour` -5.61 dB on the first set (opus) and -5.62 on the second (mp3); `niles_blues` -5.23 and -5.24; `last_kiss_goodnight` -2.64 on both; `in_your_arms` +1.20 on both; `tape.donnie` through the tape's band +0.59 on both. The shipped files' numbers are the ones that count, and the list carries the first set's.
 
 MEASURED by the manager on `main` at 73aabd24, Dec 2, 2026, 6:48 AM MT, by reading the code:
 
 - `bed.radio_static` runs through the radio's band in both players, and every `tape.` row through the tape's (`speakerBand` in `tools/mix.mjs`; `busOf` and the two filters behind the radio's bus in `src/sound/player.ts`).
 - `config/showcase.json` has `mix.voiceLufs` -19, `mix.radioBelowVoiceDb` 18 and `mix.bedsBelowVoiceDb` 24.
+- Corrected Dec 2, 2026, 11:10 AM MT, by the manager; no rule of this file changes. The first line of this list is too wide where it says every `tape.` row "in both players": that was true of the mixer and not of the game, and the slip is the manager's. Found by the tools' fifth owner (the lead's mail of 11:06 AM MT to the manager; the Builder's Decisions B173 and B183). Read again by the manager on `main` at 3e858126, `src/sound/player.ts`, lines 126 to 141: in the game a row runs through a band only if it is on the radio's bus (`busOf`: the music, `bed.radio_static` and `tape.hiss`), and of those the tape's band goes to `tape.hiss` and to music played from a thing (`isTape`, `bandOf`). `tape.buttons` and every other `tape.` row are plain sounds in the room and run through no band. On `main` at 73aabd24 the game's `busOf` read the same, and the mixer's `speakerBand` gave the tape's band to every id that starts with `tape.`. The mixer is made to follow the game (B173, B183). Section 3.2, which names `tape.hiss` alone, is right as it stands.
 
 ## 3. The rule
 

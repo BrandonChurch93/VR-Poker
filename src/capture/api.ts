@@ -1,6 +1,7 @@
 // The frame interface (kit/05-ARCHITECTURE.md, The frame interface): one object on window, driven by
 // every helper command and every test. In capture nothing is drawn until it is asked for, and a drawn
 // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
+import { createContextHold, type HoldTimers } from "../core/contexthold";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
@@ -55,6 +56,8 @@ export interface StageOptions {
   onDrawn?: (world: World | null, stampMs: number) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
   onHeadsetEnd?: () => void;
+  /** The timer the hold on a lost WebGL context counts with (M45). Absent: the window's own. */
+  holdTimers?: HoldTimers;
   /** Called once, before the page's scene is built (a capture reads the list of sounds here, so a line lasts what it lasts in live play). */
   beforeBuild?: () => Promise<unknown>;
 }
@@ -298,6 +301,12 @@ export const createStage = (o: StageOptions) => {
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
+        // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
+        // frame is not handed to the session; the time that passes is not caught up at the restore.
+        if (contextHold.lost()) {
+          before = null;
+          return;
+        }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
         if (session) {
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
@@ -343,7 +352,32 @@ export const createStage = (o: StageOptions) => {
     return true;
   });
 
+  // ---- a lost WebGL context (the manager's call M45; src/core/contexthold.ts) ----
+  // The canvas says when the context is lost and when it is back. Lost: the night holds (the loop above).
+  // Still lost after CONTEXT_LOST_ENDS_AFTER_SECONDS: the session ends by the road a session's end takes
+  // today: with a headset session the session is ended (its own end makes the player stand up and tells the
+  // page); at a desktop page with mouse hands the player stands up and the page is told the same way.
+  const contextHold = createContextHold({
+    timers: o.holdTimers ?? { set: (run, ms) => window.setTimeout(run, ms), clear: (handle) => window.clearTimeout(handle as number) },
+    end: () => {
+      const stoodUp = () => {
+        api.stand();
+        o.onHeadsetEnd?.();
+      };
+      if (headset && !headset.ended()) void headset.end().catch(stoodUp);
+      else if (o.mode === "live" && seated) stoodUp();
+    },
+  });
+  o.canvas.addEventListener("webglcontextlost", (e) => {
+    // Without this the browser never gives the context back.
+    e.preventDefault();
+    contextHold.lose();
+  });
+  o.canvas.addEventListener("webglcontextrestored", () => contextHold.restore());
+
   const api = {
+    /** The hold on a lost WebGL context (M45): its state, and for a test the timer's end now. */
+    contextHold: { state: () => contextHold.state(), fire: () => contextHold.fire() },
     /** Resolves when the scene the page needs is built. After reset() to the other kind of preset it is a new promise. */
     get ready() {
       return ready;
@@ -521,12 +555,14 @@ export const createStage = (o: StageOptions) => {
     },
     /** A press by name on the next tick ("watch.help", "watch.leave", or "move:" and the JSON of a move). Live play's keys use it. */
     press: (name: string) => {
+      // M45: nothing is done unseen while the context is lost.
+      if (contextHold.lost()) return pressed.length;
       pressed.push(String(name));
       return pressed.length;
     },
     /** An event of the mouse or of a key for the mouse hands of live play, at the next tick (src/hands, MouseEvent). False where no mouse hands play. */
     mouse: (event: MouseEvent) => {
-      if (!mouse || !night || headset) return false;
+      if (!mouse || !night || headset || contextHold.lost()) return false;
       mouse.push(night.engine.world.tick, event);
       return true;
     },
@@ -585,6 +621,8 @@ export const createStage = (o: StageOptions) => {
     /** "Sit down" was pressed: live play steps from the next drawn frame. Before it the first view stands still at the night's first tick. */
     sit: () => {
       seated = true;
+      // M45: sat down on a context still lost: the count starts again.
+      contextHold.again();
       return night ? night.engine.world.tick : 0;
     },
     /** The night is over or the player left the table: the ticks stop. */
@@ -616,7 +654,20 @@ export const createStage = (o: StageOptions) => {
       return { text, sha256: await sha256Hex(text), ticks: full.ticks, bytes: text.length };
     },
     /** For `npm run budget` only: hides or shows one part of the test scene to learn what it costs. */
-    measure: { part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false },
+    measure: {
+      part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false,
+      /**
+       * For `npm run draws`: the count of draws by part of the game's scene as it was last drawn (one plain
+       * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+       */
+      draws: () => {
+        const g = gameScene;
+        if (!g || !(night || worldTake)) return null;
+        const rows = g.draws(renderer);
+        draw(currentTick(), view === "eyes" ? null : view);
+        return rows;
+      },
+    },
     /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
     stats: () => ({
       ...last,

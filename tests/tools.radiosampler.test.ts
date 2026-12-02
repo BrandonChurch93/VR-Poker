@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf, staticWords } from "../tools/radiosampler.mjs";
+import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf, staticWords, afterBandWords } from "../tools/radiosampler.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { speakerBand } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper
@@ -105,6 +105,8 @@ describe("the radio sampler", () => {
     expect(under).toBe(`The static plays ${music - bed} dB under its music before the speaker's band (the static at ${bed} LUFS as a bed, a piece at ${music} LUFS).`);
     expect(music - bed).toBe(6);
     expect(staticWords(-40, -37)).toContain("3 dB over its music");
+    // M39: with both levelled after the band the 6 dB is as heard, and the card says so.
+    expect(staticWords(music, bed, true)).toBe(`The static plays ${music - bed} dB under its music after the speaker's band, as heard (the static at ${bed} LUFS as a bed, a piece at ${music} LUFS).`);
     expect(staticWords(undefined, bed)).toBe("");
     expect(under).not.toMatch(/sounds? (good|right|clear|natural)/i);
     const fps = cfg.formats.preview.fps;
@@ -120,3 +122,32 @@ describe("the radio sampler", () => {
     for (const id of ["pour.stream", "lighter.flame", "tape.hiss", "spray.stream", "flare.burn", "ext.blast", "clip.buzz", "clip.cut"]) expect(classOf(plainRow({ tick: 0, id, loop: true }), bedIdsOf(repo))).toBe("sound");
   });
 });
+describe("the radio sampler's card after M39 (kit/addenda/011)", () => {
+  const moves = [
+    { title: "Last Kiss Goodnight", lufs: -22.07, lufsAfterBand: -24.71, tape: false },
+    { title: "In Your Arms", lufs: -21.64, lufsAfterBand: -20.43, tape: false },
+    { title: "Apero Hour", lufs: -21.98, lufsAfterBand: -27.59, tape: false },
+    { title: "Nile's Blues", lufs: -21.29, lufsAfterBand: -26.52, tape: false },
+    { title: "Two Finger Johnny", lufs: -23.44, lufsAfterBand: -22.85, tape: true },
+  ];
+  it("gives the rule in one sentence and the five numbers, each the loudness after the band less the loudness before it", () => {
+    const game = cfg.mix.voiceLufs - cfg.mix.radioBelowVoiceDb;
+    const w = afterBandWords(cfg.mix, moves);
+    expect(w).toBe(`In the game a piece is levelled by its loudness after its speaker's band, so every song leaves the radio at ${game} LUFS, ${cfg.mix.radioBelowVoiceDb} dB under a voice. The band moves a piece's loudness, in dB: Last Kiss Goodnight -2.64, In Your Arms +1.21, Apero Hour -5.61, Nile's Blues -5.23; the tape's band, Two Finger Johnny +0.59.`);
+    expect(w).not.toMatch(/sounds? (good|right|clear|natural)|Brandon/i);
+    // Where a row carries the move taken before rounding, the card gives that one (In Your Arms: +1.20, not +1.21).
+    expect(afterBandWords(cfg.mix, moves.map((m, i) => (i === 1 ? { ...m, bandMovesDb: 1.2 } : m)))).toContain("In Your Arms +1.20,");
+    // While the list has no such number for one piece the sentence is not written.
+    expect(afterBandWords(cfg.mix, [...moves.slice(0, 4), { title: "x", lufs: -23, lufsAfterBand: undefined, tape: true }])).toBe("");
+    expect(afterBandWords(cfg.mix, [])).toBe("");
+    // On the card it stands in place of "by its whole file" and of the band's range.
+    const stats = { lufs: -18.07, truePeakDb: -2.18, programGainDb: 19.73, heldByPeak: false };
+    const after = levelWords(stats, cfg.mix, [-5.6, 1.1], w);
+    expect(after.startsWith(w)).toBe(true);
+    expect(after).not.toContain("by its whole file");
+    expect(after).not.toContain("-5.6 to +1.1 dB");
+    expect(after).toContain("-18.07 LUFS");
+    expect(levelWords(stats, cfg.mix, [-5.6, 1.1])).toContain("by its whole file");
+  });
+});
+

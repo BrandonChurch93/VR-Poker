@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { makePlan, guard, nextCall, callCost, M16 } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { THIRD_BUY_ROWS, THIRD_BUY_CAP, eventKind, eventsOf, pieceWords, callSecondsAt, levelGains, loudDb, LEVEL_WITHIN_DB } from "../pipeline/sound/lib/pieces.mjs";
+import { THIRD_BUY_ROWS, THIRD_BUY_CAP, eventKind, eventsOf, pieceWords, callSecondsAt, levelGains, loudDb, LEVEL_WITHIN_DB, NAMED_APART } from "../pipeline/sound/lib/pieces.mjs";
 // @ts-expect-error a plain module with no types
 import { readOneSilence, checksFor, holeNumber, mayGetOwnNumber, waitsOnNoCostRoads, failedChecks, NO_CUT_PASSES } from "../pipeline/sound/lib/shape.mjs";
 // @ts-expect-error a plain module with no types
@@ -17,7 +17,7 @@ import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const config = read("config/showcase.json");
-type Sound = { id: string; kind: string; keep: number; group: string; order: number; takes: number; seconds: number; words: string; sounds_like: string };
+type Sound = { id: string; kind: string; keep: number; group: string; order: number; takes: number; seconds: number; words: string; sounds_like: string; loop?: boolean };
 const sounds = read("sound/sounds.json").sounds as Sound[];
 const pieces = read(config.talk.reviewSet).pieces;
 const lines = read("script/lines.json");
@@ -199,6 +199,60 @@ describe("a row's own oneSilenceMaxSeconds (Decision B22, road i)", () => {
       expect(eventKind(sounds.find((s) => s.id === id)).kind, id).toBe("several sounds");
       for (const f of Object.values(r.files)) expect(f.heard.length, id).toBeGreaterThan(0);
     }
+  });
+  it("M44: crackers.string and tape.load name an event of more than one sound, so each may get its own number; no row's words change", () => {
+    for (const id of ["crackers.string", "tape.load"]) {
+      const row = sounds.find((s) => s.id === id)!;
+      expect(row.kind, id).toBe("one");
+      expect(eventKind(row).kind, id).toBe("several sounds");
+      expect(eventKind(row).why, id).toContain("M44");
+    }
+    // A last sound the words name, 1.2 s after the main sound, with the row's own number: the check passes whole and nothing is trimmed.
+    const given = { maxSeconds: 1.5, rows: { "crackers.string": { seconds: 1.2, files: { "crackers.string.take1.wav": { hole: 1.2, heard: ["x"] } }, reason: "M44" } } };
+    expect(checksFor({ id: "crackers.string" }, checks, "crackers.string.take1.wav", given).oneSilenceMaxSeconds).toBe(1.2);
+    expect(checksFor({ id: "crackers.string" }, checks, "crackers.string.take2.wav", given).oneSilenceMaxSeconds).toBe(0.75);
+  });
+  it("M47: six more `one` rows of the shop name sounds that come apart in time; the rows M47 leaves out are read as before; no call and no cost changes", () => {
+    const six = ["coins.scatter", "camera.shot", "flare.strike", "tonic.splash", "tonic.grow", "rocket.launch"];
+    for (const id of six) {
+      const row = sounds.find((s) => s.id === id)!;
+      expect(row.kind, id).toBe("one");
+      expect(row.group, id).toBe("shop");
+      expect(eventKind(row).kind, id).toBe("several sounds");
+      expect(eventKind(row).why, id).toContain("M47");
+      expect(NAMED_APART[id], id).toBe("M47");
+    }
+    // The list of rows whose words name a late sound is the two of M44 and the six of M47, and no other.
+    expect(Object.keys(NAMED_APART).sort()).toEqual(["crackers.string", "tape.load", ...six].sort());
+    for (const id of Object.keys(NAMED_APART)) expect(eventKind(sounds.find((s) => s.id === id)).kind, id).toBe("several sounds");
+    // "Not in it" (M47): a late single coin or a late pop is not named by their words; two sounds that touch; a loop.
+    for (const id of ["coins.break", "rocket.skitter", "ext.start", "clip.on", "clip.off"]) {
+      expect(NAMED_APART[id], id).toBeUndefined();
+      expect(eventKind(sounds.find((s) => s.id === id)).kind, id).toBe("one sound");
+    }
+    expect(sounds.find((s) => s.id === "clip.cut")!.loop).toBe(true);
+    expect(NAMED_APART["clip.cut"]).toBeUndefined();
+    // Rows bought before these calls are not opened again by them.
+    for (const id of ["dice.floor", "beer.cap"]) expect(NAMED_APART[id], id).toBeUndefined();
+    // No call and no cost: a `one` row is bought as whole takes of its own seconds, whatever its kind of event.
+    // Read on the plan itself, with a ledger made here (one closed row gives the plan a measured price).
+    const plan = makePlan({ config, sounds, pieces, lines, ledger: add([], "fan.tick", "sound", 4, 44, "take 1 of 1; format pcm_48000", "charged by the API's header; kept fan.tick.take1.wav; checks passed") });
+    const shop = plan.rows.find((r: { key: string }) => r.key === "shop") as { calls: number; units: Unit[] };
+    expect(shop.calls).toBe(87);
+    for (const id of Object.keys(NAMED_APART)) {
+      const row = sounds.find((s) => s.id === id)!;
+      const units = shop.units.filter((u) => u.id === id);
+      expect(units, id).toHaveLength(row.takes);
+      for (const u of units) {
+        expect(u.piece, id).toBeUndefined();
+        expect(u.amount, id).toBe(row.seconds);
+        expect(u.cost, id).toBe(callCost(row.seconds, plan.prices.sound));
+      }
+    }
+    // Where the three rows of B141 stand in the shop's 87 calls, counted with no remake between.
+    const at = (id: string) => shop.units.map((u, i) => (u.id === id ? i + 1 : 0)).filter(Boolean);
+    expect(at("tape.load")).toEqual([48]);
+    expect(at("crackers.string")).toEqual([61, 62]);
   });
   it("rounds a hole up and gives a number only for one hole of at most 1.5 s", () => {
     expect(holeNumber(1.16)).toBe(1.2);

@@ -1,18 +1,425 @@
 # Hand-over of tools/ (branch agent/tools)
 
-From sampler_builder to its successor, /root/tools_owner_two. Written into the branch on the lead's word of 5:59 AM MT, Wed Dec 2, 2026.
+This file has four hand-overs. The newest is first.
 
-Parts of this file:
-
-1. The hand-over as it was sent to the lead, word for word.
-2. The Test Talk 09 finding, with the command that made the file.
-3. M35 (the duck under a voice): where it belongs in tools/lib/mixer.mjs.
+- Part 4: from /root/tools_owner_four to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 10:22 AM MT.
+- Part 3: from /root/tools_owner_three to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 8:47 AM MT.
+- Part A: from /root/tools_owner_two to its successor. Written Wed Dec 2, 2026, 7:18 AM MT, brought up to the lead's mail of 7:20 at 7:24 AM MT.
+- Part B: the earlier hand-over, from sampler_builder to tools_owner_two, left as it was written (its parts 1 to 3).
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. Nobody in this build has heard a sound, and I could not hear either.
 
+---
+
+## Part 4. From tools_owner_four (9:01 AM to about 10:35 AM MT, Dec 2, 2026)
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples or off a file. I looked at pictures of cards and of one bench page; I say what stood on them, not how they look.
+
+### 4.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). Nothing of mine is on main unless a join took it. Nothing was forced or rebased. Every merge of main was made with the two `-m` lines. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought.
+
+My commits, oldest first (merges of main stand between them):
+
+- ed350cbf: the cards' mend (the lead's B145). A long note is never cut on a sampler's card: it runs on to a next card. `drawCardsWhole` in tools/lib/cardvideo.mjs, tools/lib/cards.py, tools/sampler.mjs, tests/tools.sampler.test.ts. The sound of a card plays once; a second card of the same sound is silent (the lead's call 1 of B156). The record's `cardsShortened` is empty and `checks.cardsWhole` is true.
+- 1f4e2c30: the emulator's pump holds instead of throwing when a test says a lost WebGL context is expected (M45). `pump.expectLoss(on = true)` or `installEmulator({ expectContextLoss: true })`. Off by default; the default throw (`LOST_CONTEXT`) and its test stand word for word.
+- 67d0b980: the pump's third way. `pump.handOnLost(on = true)` or `installEmulator({ handOnLostContext: true })`. The frames go on to the page while the context is lost; the session's frame clear (iwer's `device.frameClearEnabled`) is off for that time and set back after. Off by default. Where both are on, the hand-on goes before the hold.
+- `pump.held()` gives both counts apart: `{ expected, frames, seconds, losses, restores, holding, sinceFrame, faults, lastFault, handOn, handedOnLost, handedOnSeconds, handingOn, handedOnFaults, lastHandedOnFault }`. tools/emulator/README.md point 16; tests/tools.emulator.test.ts (7 tests).
+- 6e008b6a: A6 step 5, the tools' side. No test reads `TUNING.roomSendDb` of src/sound/tuning.ts any more. Four calls in tests/tools.media.test.ts and one in tests/tools.duck.test.ts hand `...roomArgsOf(mix)`. No expected number was changed.
+- The commit that holds these words.
+
+One error of mine, told to the lead at once: the first push of ed350cbf (9:43 AM MT) went up without main's newest commit in it. The merge d98faa80 mended it in the next minute.
+
+### 4.2 MEASURED
+
+THE RENDER (RENDER 1), on a clean worktree of main 3b25ed4c (join 28), `/tmp/render28`, 9:12 to 9:22 AM MT. 17 mp4 and 17 records in `/tmp/render28/deliver/`. Every command exit 0; every record's checks all true. The mark on all 17: "The sound of this video is the mixer's: one gain, held by the peak limit. The page's guard is not in it".
+
+| File | Seconds | LUFS | True peak dB | One gain dB | Held by the peak |
+|---|---|---|---|---|---|
+| Test Talk 01 | 86.57 | -21.12 | -5.72 | -1.78 | no |
+| Test Talk 02 | 18.80 | -21.68 | -5.81 | -1.78 | no |
+| Test Talk 03 | 22.17 | -21.40 | -5.75 | -1.78 | no |
+| Test Talk 04 | 19.97 | -21.73 | -5.76 | -1.78 | no |
+| Test Talk 05 | 56.00 | -21.36 | -5.80 | -1.78 | no |
+| Test Talk 06 | 49.63 | -21.32 | -4.95 | -1.78 | no |
+| Test Talk 07 | 25.13 | -21.47 | -5.73 | -1.78 | no |
+| Test Talk 08 | 18.90 | -21.12 | -6.47 | -1.78 | no |
+| Test Talk 09 | 190.00 | -22.59 | -1.34 | -1.78 | yes |
+| Sampler 01 Beds | 174.40 | -19.79 | -1.18 | +23.27 | yes |
+| Sampler 02 Cards | 246.80 | -30.28 | -1.12 | +3.20 | yes |
+| Sampler 03 Drinks | 188.10 | -23.32 | -1.45 | +2.70 | yes |
+| Sampler 04 Fire | 93.53 | -25.09 | -1.14 | +3.75 | yes |
+| Sampler 05 Small | 164.50 | -27.10 | -1.01 | +3.98 | yes |
+| Sampler 06 Room | 166.00 | -25.23 | -1.01 | +3.83 | yes |
+| Sampler 07 Hands | 71.50 | -28.99 | -1.06 | +3.66 | yes |
+| Sampler 08 The Radio | 96.50 | -20.14 | -1.15 | +15.65 | yes |
+
+The nine of test talking share one gain, -1.78 dB, the smallest of them (file 09's). In RENDER 1 three samplers had shortened cards (Beds 1, Cards 1, Drinks 2). That is what ed350cbf mends. The table with bytes and sha256 is `/tmp/render.table.json` on my machine; the lead has every file and record.
+
+RENDER 2, on a clean worktree of d98faa80, `/tmp/render2`, 9:50:05 to 9:52:46 AM MT. Beds, Cards and Drinks only, the same mark. All exit 0, all checks true, `cardsShortened` empty. 0 dirty lines before and after.
+
+| File | Bytes | Seconds | LUFS | True peak dB | One gain dB | sha256 |
+|---|---|---|---|---|---|---|
+| Sampler 01 Beds | 9,904,085 | 174.40 | -19.79 | -1.18 | +23.27 | 6f7ecbb174f7607fff84aa416111a2ddfa3cd38b332e95bc1709a66d272689df |
+| Sampler 02 Cards | 13,935,789 | 251.30 | -30.38 | -1.23 | +3.10 | af28858aa3da0cd5273913af3b44b95dee1eccf466e3076dc86a98cbee0e7172 |
+| Sampler 03 Drinks | 10,532,243 | 195.57 | -23.26 | -1.47 | +2.69 | 68553f179d18ad7c9fdcb520236ba759919a455f795dc8bc47b12053d817ad45 |
+
+Sounds that took two cards: bed.room_tone (15.63 s each), money.drop.4, glass.tip.1 and glass.tip.2 (4.5 s each). The lead wrote "COPIED" for RENDER 2 at 10:14 AM MT, with its own read: -19.8, -30.4, -23.3 LUFS and true peak -1.2, -1.2, -1.5 dB (STATED by the lead; it agrees with the table).
+
+The 14 files of RENDER 1 that stand (Test Talk 01 to 09, Samplers 04 to 08), checked at 10:15 to 10:20 AM MT for the lead:
+
+- Each mp4 in `/tmp/render28/deliver/` has the bytes and the sha256 its record says. `cardsShortened` is empty in all 14 records.
+- The mended code's `drawCardsWhole` with `dry: true`, over copies of the cards' lists RENDER 1 drew (`out/work/samplers/work/<group>/cards.json` of that worktree): Fire 22 cards, Small 38, Room 37, Hands 17, The Radio 9: 0 shortened in each, 0 ran on. The same run over Beds, Cards and Drinks finds the 1, 1 and 2 shortened cards the records name, so it can fail. The scratch script was `/tmp/cw/check.mjs` (not pushed; 3.3 s).
+- NOT MEASURED: the 14 made again with the mended code, so whether it gives the very same bytes is UNKNOWN.
+- The page's guard is in none of the 17. Read at 3b25ed4c: tools/lib/mixer.mjs lines 759 to 775 (the one gain, held under `mix.truePeakMaxDb`) and tools/lib/cardvideo.mjs lines 50 to 59 (`holdPeak`). The words guard, limiter and compressor stand nowhere in tools/lib/mixer.mjs or tools/mix.mjs there.
+- Test Talk 09 is made from one take of the game, made at 3b25ed4c (preset review.hand, seed 27, 9,600 ticks, sha256 70b31622...). Test Talk 01 is dry and names no take. The picture of both is cards; no frame of the game is in them (I looked at one frame of 09).
+
+The whole `npx vitest run`, alone:
+
+- On main 3b25ed4c (join 28), before 9:39 AM MT: 126 files: 124 pass, 2 skipped. 1,404 tests: 1,390 pass, 14 skipped, 0 failed. 407.9 s. tests/livesound.levels.test.ts: 24 pass.
+- On 4b2acb7b (this branch's tip before the commit of these words, which is text only; it holds main 73b5d400, join 29), 10:12:36 to 10:19:53 AM MT, exit 0: 129 files: 126 pass, 3 skipped, 0 failed. 1,447 tests: 1,425 pass, 22 skipped, 0 failed. 435.9 s. tests/livesound.levels.test.ts: 24 of 24 pass. tests/tools.emulator.test.ts: 7 of 7 pass. Beside it ran only file reads and two one-frame pulls with ffmpeg. The whole suite was not run again after the commit of these words.
+
+tsc: exit 0 at every push. `npx vitest run tests/tools.`: 18 files, 201 pass, at the last push.
+
+A6 step 5, on main 73b5d400 (join 29): `roomSendDb: -14,` still stands at src/sound/tuning.ts line 96, its comment on lines 90 to 95. Nothing under src/ reads it and no tests/livesound* file reads it. After 6e008b6a no test reads it. On a scratch tree with lines 90 to 96 taken out: tsc exit 0; `npx vitest run tests/tools.` 18 files, 201 pass. NOT MEASURED: the whole suite on that scratch tree.
+
+The pump, by tests/tools.emulator.test.ts in a real browser:
+
+- iwer catches a fault thrown in a session's frame callback and writes it with `console.error`. It never reaches `step()`. So the pump counts `console.error` during handed-on lost frames (`handedOnFaults`).
+- A context comes back only if the page calls `preventDefault()` on `webglcontextlost`, and only if one task lies between `loseContext()` and `restoreContext()`.
+- While the pump holds, no frame reaches the page. A game that waits 5 s for the context must count that time with a timer of its own, not with frames.
+- The hand-on does not cover a loss before the session's first frame.
+
+The bench page (A6 step 9's open end): `src/faces/viewer.html?man=Sal&line=A1.01&stepped=1&renderer=page`, no `?still=1`, vite dev server, window 1520 x 1000, 4 cores, no graphics card. One run each, so the spread is UNKNOWN.
+
+| Run | `frameLimit` | Opened ms | Frames in 0.5 s | `page.screenshot` ms | `canvas.toDataURL` ms |
+|---|---|---|---|---|---|
+| A, the repo's test head (`&head=/models/test/test-head`, "head: film, 69 shapes by name") | true | 1,262 | 2 | 666, 585, 842, 732, 926 | 436 |
+| A | off | 1,254 | 72 | two tries, both over the 15,000 limit | no answer in 15,000 |
+| B, no head (the page: "no head file for Sal") | true | 977 | 15 | 115, 97, 118, 104, 108 | 104 |
+| B | off | not noted | 825 | 356 and 7,004 | 4,971 |
+
+### 4.3 What is not done
+
+1. The line `roomSendDb` is still in src/sound/tuning.ts. It is not mine to take out. The exact request went to the lead at 10:12 AM MT: file src/sound/tuning.ts, delete lines 90 to 96 (six comment lines and `roomSendDb: -14,`), by the sound engine's owner, in a join that holds agent/tools-m36 at 6e008b6a or later.
+2. The mixer's older room road is still in tools/lib/mixer.mjs (about lines 523 to 543 and 687) and tools/mix.mjs (lines 334, 349 to 350). It is walked only on a tree with no `roomEars`; main has `roomEars`. I left it so the mixer's files stay as they were for RENDER 1 and RENDER 2.
+3. The bench page with Sal's real head: UNKNOWN. My clone has no `sal-head.film.glb` and nothing under `out/work/look/ict_facekit/`. Run A used the repo's test head; I did not count its points. One resource gave a 404 in run A; I did not find which. No line was playing while I timed (row A1.01 read "none ... silent true").
+4. The cards of talkreview.mjs and radiosampler.mjs still go through `drawCards`. Only the samplers use `drawCardsWhole`, and only they have the check `cardsWhole`. No card of theirs was shortened in RENDER 1 (MEASURED: `cardsShortened` empty on those ten files), but nothing fails if one is.
+5. File 09: holdPeak's second try read -1.106 dB and the finished file reads -1.342 dB. Why the 0.24 dB: UNKNOWN.
+6. What three.js or the game does on a handed-on lost frame: NOT MEASURED. A real Quest 3 on a lost context: UNKNOWN.
+7. A6 step 8 (holdPeak once on a real clip through tools/clip.mjs): not done; no time for it.
+8. Items 5 and 6 of 3.3 stand as they were (the felt's +0.97 dB; a one-channel row with no place in a take).
+
+### 4.4 Next steps for a fresh owner, in order
+
+1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then Part 3.6 and A7 (still true).
+2. Both renders are copied by the lead (its words of 10:14 and 10:23 AM MT: the 14 standing mp4 of RENDER 1 and their 14 records, the three mp4 of RENDER 2 and their records, each sha256 read on its side). Both deliver folders on my machine were cleared after that. The lead holds the files; ask the lead before any new render.
+3. A new render only on the lead's word with a commit: a clean worktree (`git worktree add --detach /tmp/NAME COMMIT`, `npm ci` there), then the commands of 4.5 with the mark. Read each record: checks all true, `cardsShortened` empty. If any check is false, send the record and mend nothing in the render.
+4. When the join has taken `roomSendDb` out of src/sound/tuning.ts: merge main, tsc, `npx vitest run tests/tools.` (expect 18 files, 201 pass). Then take the older room road out of tools/lib/mixer.mjs and tools/mix.mjs, with the tests still passing, in a join after Review stop 2's files are settled.
+5. If the engine's owner asks more of the pump: the two ways and `held()` are in tools/emulator/xr-emulator.ts; the default throw and its test stay word for word.
+6. The bench page with Sal's head, when the head file is in the tree: the scratch script was `out/work/bench-frameLimit/bench.mjs` (git-ignored, not pushed). It opens the page with `launch({ frameLimit })` of tools/lib/browser.mjs, counts frames for 0.5 s, times five `page.screenshot` with a 15 s bound, then `canvas.toDataURL`, and closes the browser by its handle.
+
+### 4.5 Commands and their minutes (MEASURED today)
+
+- `npm ci` on a fresh worktree: 0.1 (6 s, warm cache).
+- `npx tsc --noEmit`: under 0.1. `npx vitest run tests/tools.`: 0.9 (18 files, 201 tests). The whole `npx vitest run`, alone: 6.8 to 7.
+- `npm run take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`: about 1.
+- `node tools/talkreview.mjs --take out/work/takes/review.hand.s27.take.json --all --replace --mark "WORDS"`: 3.2 for the nine.
+- `npm run sampler -- --mark "WORDS"`: 4.8 for the seven. One group: `node tools/sampler.mjs --group beds --mark "WORDS"`: Beds 0.6, Cards 1.2, Drinks 0.9.
+- `npm run radiosampler -- --mark "WORDS"`: 0.5.
+- RENDER 1 whole, with `npm ci`: about 10. RENDER 2 whole: 2.7.
+- The cards' mend: 13 to the first push. The pump's hold: about 10. The third way: 6. A6 step 5: 5. The bench page: 3.
+
+### 4.6 Things that are easy to get wrong
+
+- main moves every few minutes. Before every push: `git fetch origin`, then `git merge-base --is-ancestor origin/main HEAD`. If it says no: merge with the two `-m` lines, run tsc and the tools tests again, then push. Put the push inside an `if`, so nothing goes up without main in it. I pushed once without it.
+- Read `TZ=America/Boise date` right before you write a time. One mail of mine was headed a minute off without a read and I corrected it.
+- Run the whole vitest truly alone. My first run had 2 timeouts from my own side load; alone it had none.
+- `--replace` is on talkreview, sampler and radiosampler. Without it the keep rule refuses a file of the same name with other bytes in deliver/. That is the rule, not a fault.
+- B130: close only a browser you started, by its handle or its process number. Stop a dev server by its own process group number.
+- Never render for Review in the clone. Trial files stay under `out/work/` and never go to `deliver/` or into a mail.
+- A second card of a long sound is silent by the lead's call. Do not make it play again.
+- The pump: a test that wants the context back must call `preventDefault()` on `webglcontextlost` and leave one task before `restoreContext()`.
+
+### 4.7 Four things in one place (the lead's word of 10:23 AM MT)
+
+1. Nothing holds the cards whole in tools/talkreview.mjs and tools/radiosampler.mjs. They draw through `drawCards`, which shortens a note that does not fit, marks the card, and fails nothing; the record lists such cards in `cardsShortened`. Only tools/sampler.mjs draws through `drawCardsWhole` and has the check `cardsWhole`. MEASURED in RENDER 1: `cardsShortened` empty in the nine Test Talk records and the radio's. The lead looked at one frame of each Test Talk file and four of each sampler and wrote that every card it saw is whole (STATED by the lead). The step, if asked: move both to `drawCardsWhole` and give each the check, with a test.
+2. The `roomSendDb` request, for the sound engine's next owner: in src/sound/tuning.ts delete lines 90 to 96 (six comment lines and `roomSendDb: -14,`, as they stand on main 73b5d400). The join that does it must hold agent/tools-m36 at 6e008b6a or later (f43c481f and after hold it); before that commit five calls in the tools' tests read the number and would break. After it: step 4 of 4.4 (the mixer's older room road).
+3. For a bench page's screenshots: open the page with `launch({ frameLimit: true })` of tools/lib/browser.mjs. MEASURED on the face viewer's bench page with the repo's test head: with it, five `page.screenshot` in 585 to 926 ms; without it, two tries both over the 15 s limit (4.2). With Sal's real head: UNKNOWN.
+4. The eighth sampler, group `shop`, is owed after the shop's sounds are bought, in a status of its own. The command that makes it: `node tools/sampler.mjs --group shop --mark "WORDS"` (add `--replace` only to put a newer file over an older one of the same name). MEASURED today: it answers "--group is one of beds, cards, drinks, fire, small, room, hands (shop has no kept sound), not shop", because no shop sound is on the list of what ships (public/audio/manifest.json). READ in the code, not run: a sampler's number is its group's place among the groups with kept sounds (tools/sampler.mjs line 97), so shop becomes "Sound Sampler 08 - Shop"; and the radio sampler's number is that count plus 1 (tools/radiosampler.mjs line 190), so a radio sampler made after the shop is on the list is named 09. The file that stands today is "Sound Sampler 08 - The Radio". Two files would then carry 08. Tell the lead before making either; which number each keeps is the lead's call.
+
+---
+
+## Part 3. From tools_owner_three (7:34 AM to 9:18 AM MT, Dec 2, 2026)
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples or off a file.
+
+### 3.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought.
+
+My commits, oldest first:
+
+- fcf17c6: M40 (a) and (b), with the lead's B101. A row a TAKE plays with no place and two channels goes out with both channels, each at 1 (`noPlace: "page"` in `mixTake`). Dry files and samplers keep the middle, 0.7071 a side (`noPlace: "middle"`). One gain on every placed row (`OWN.placedDb` 1.55 dB) and a trim at three places (`OWN.placeTrims`: the radio's shelf -1.07, the fan -4.53, the neon -2.78 dB). `tools/places.mjs` (`npm run places`) prints the mixer's column of the nine places. tests/tools.places.test.ts.
+- 793f10a: B107. The tape plays `TUNING.tapeAboveRadioDb` (8 dB) over the radio's level in a take's mix only (`mixTake`'s `tape` option, `isTape`, `aboveDb`, `tapeAboveRadioDbOf`). The radio sampler hands `tape: false` and is unchanged.
+- b6137e2: A6 step 6. The samplers set a row's level by the list's loudness, as the take's mix does (`listed` in tools/sampler.mjs). A guard: where the list's number stands more than `OWN.listApartMaxDb` (1.5 dB) from the mixer's own measure, the mixer's is used and the record says so (`listNotUsed`).
+- 69b7cbe: the merge of agent/pipeline-sound 69dfb0e (M42: the list's `lufs` of bed.room_tone over both channels, -37.2, with the mark `lufsChannels: 2` and `foldLufs: -40.4`; the lead's B115). The lead's word of 8:11 AM MT: the branch carries this merge.
+- 6f7236b: M42 on the tools' side. `listedAsPlayed(piece, { placed, noPlace })` in tools/lib/mixer.mjs: a row played with both channels at 1 takes the list's `lufs`; the same piece played in the middle or at a place takes `foldLufs`. tools/mix.mjs and tools/sampler.mjs hand the mark on. tests/tools.bed.test.ts (M42; its first lines say it needs 69dfb0e) and tests/tools.mix.test.ts (A6 step 7, M31's check).
+- d948656: the emulator's frame pump says plainly when the session's WebGL context is lost, and stops (tools/emulator/xr-emulator.ts; README trap 16; tests/tools.emulator.test.ts). The lead's word of 8:22 AM MT.
+- The commit that holds this file: `launch({ frameLimit: true })` in tools/lib/browser.mjs (A6 step 9; tests/tools.browser.test.ts), and these words.
+
+None of these is on main when this is written. They wait for the sound join, which takes agent/tools-m36, agent/pipeline-sound and agent/sound-m39 together.
+
+### 3.2 MEASURED
+
+The whole `npx vitest run`, alone on the machine, 8:39:47 to 8:46:15 AM MT, on this branch's code as pushed (808c53d with the browser's option and its test; main's join 27 not yet merged in): 122 files: 120 pass, 1 skipped, 1 FAILED. 1,361 tests: 1,350 pass, 10 skipped, 1 FAILED. 387.0 s.
+
+The same once more on 3734577 (the same code with main's join 27, c9eda71, merged in), alone, 8:47:59 to 8:54:49 AM MT: 125 files: 122 pass, 2 skipped, 1 FAILED. 1,375 tests: 1,360 pass, 14 skipped, 1 FAILED. 408.9 s. The same one test.
+
+The one failure is not a tools test and is not mended by me: tests/livesound.levels.test.ts (the sound engine's), "gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's". Three radio songs stand apart: radio.last_kiss_goodnight 2.61 dB, radio.apero_hour 5.59 dB, radio.niles_blues 5.22 dB. Cause, MEASURED by the join: this branch has the mixer's side of M39 (a song levelled after its band) and not the page's, which is on agent/sound-m39. On the second scratch join, with agent/sound-m39 in, the same test passed and the whole run had no failure (next paragraph). So this branch is whole only together with agent/sound-m39 and agent/pipeline-sound: the one sound join. Nothing was relaxed and no test was weakened.
+
+tsc: exit 0 at every push.
+
+The second scratch join (local only, never pushed; b113236 = this branch at 6f7236b + agent/pipeline-sound 69dfb0e + agent/sound-m39 0751a6e + main c31e17d), 8:09 to 8:16 AM MT: 120 files (119 pass, 1 skipped), 1,367 tests: 1,357 pass, 10 skipped, 0 fail, 390.6 s. No conflict.
+
+The whole hand on that join (`review.hand`, seed 27, 9,600 ticks, take sha256 70b31622...):
+
+- 310 events, 179 played, 0 skipped.
+- Before the one gain: -20.70 LUFS, true peak +0.42 dB. One gain -1.43 dB, held by the peak.
+- After: -22.13 LUFS, true peak -1.01 dB.
+- The voices stand 14.54 dB over the rest. 23 of 23 lines stand 10 dB or more over everything else; the lowest is A5.33 at 12.82 dB.
+- The highest sample: 54.445 s, right, -1.12 dB, by a voice.
+- Against the first join (before M42): loudness 0.53 dB higher, voices over the rest 0.48 dB more. MEASURED cause: M42's number and nothing else (the same take with the bed's old number gave the first join's numbers to the hundredth). Why a quieter bed gives a higher loudness number is UNKNOWN as measured; my reading is the gate of BS.1770.
+
+M42, the bed alone (tests/tools.bed.test.ts, on the list of 69dfb0e): the page (the live player in a browser) -43.04 LUFS; the take's mix, its program gain taken out, -43.16; the Beds sampler's way (the middle, by `foldLufs`) -42.96. The kit asks -43 within 0.5 dB. On the list before 69dfb0e the page read -39.84 (3.16 dB over), and the test fails there, as it should.
+
+M31's check (tests/tools.mix.test.ts): 16 pieces of beds and loops, 15 numbers compared, the widest 0.04 dB (bed.room_tone's `foldLufs` -40.4 against the fold's -40.36). Two pieces have no loudness in the list (pour.stream, lighter.flame; not beds).
+
+M40 (b), the nine places, the page less the mixer with the trims in (dB): Sal 0.00, Donnie -0.18, Vince -0.18, the shelf 0.00, the tape +0.01, the fan 0.00, the neon 0.00, the street -0.07, the felt +0.97. The felt (row 9) is not mended: the lead's word. The room's tail under an unplaced click: -18.00 dB.
+
+A6 step 6 on main's list: 14 pieces of the Beds sampler move 0.09 dB or less; the one gain 23.42 to 23.41 dB.
+
+A6 step 8: `node tools/clip.mjs --preset review.hand --from 1620 --seconds 4 --attached --name step8` (54 s to 58 s, the stretch with the hand's highest sample). 120 frames, 1280x720, h264 with aac, 328.8 s to draw. `holdPeak`: one try, trim 0 dB; handed true peak -1.047 dB; read back out of the AAC coder -1.17 dB; read-back loudness -19.21 LUFS. ffmpeg's own meter on the finished mp4: -19.2 LUFS, true peak -1.2 dBFS. The road where `holdPeak` must lower the gain was not taken by this clip; the unit tests hold it.
+
+The emulator's pump (tests/tools.emulator.test.ts): a context lost with `WEBGL_lose_context` gives iwer's `Cannot read properties of null (reading '0')` when nothing looks first; with the pump looking, `pump.step()` throws "The WebGL context is lost: frame N of the session, S s after it began (...)". tests/engine.headset.test.ts with the change: 5 tests pass, 75.8 s alone. Why a context was lost once in a whole run on the lead's machine is UNKNOWN.
+
+A6 step 9, the screenshot fault, on a small page of my own (not the face viewer's bench page): with the capture flags a page drawing two small quads a frame in its own requestAnimationFrame loop ran 2,176 frames in 0.5 s; `page.screenshot` timed out at 15 s and `canvas.toDataURL` gave no answer in 15 s. With the loop stopped just before, the screenshot still timed out. Without `--disable-frame-rate-limit`: 32 frames in 0.5 s, the screenshot back in 77 ms. So the loop asks for frames faster than the software GPU draws them and the screenshot waits behind them.
+
+### 3.3 What is not done
+
+1. THE RENDER for Review stop 2 (my job 4, A6 step 4). It waits for the lead's word "RENDER" with a commit of main, after the sound join is on main. The word did not come in my time. Nothing was rendered for Review; nothing went to deliver/.
+2. A third scratch join. The lead runs the sound join's whole suite on its own machine after join 27; none is needed unless the lead asks.
+3. A6 step 5: `TUNING.roomSendDb` was still in src/sound/tuning.ts on the second join (line 85). When the sound engine takes it out, the tests of tests/tools.duck.test.ts and tests/tools.media.test.ts that hand it to `renderMix` must hand `...roomArgsOf(cfg.mix)` instead.
+4. The face viewer's bench page was not opened with `frameLimit: true`. STATED in src/faces/HANDOVER.md: without the two flags its screenshot comes back.
+5. Row 9 of the places table (the felt, +0.97 dB) and the near-ear peak: left as they are, on the lead's word (M41: change nothing).
+6. A one-channel row with no place in a take: none exists today. The lead's word (B101): tell the lead, change nothing for it.
+
+### 3.4 Next steps for a fresh owner, in order
+
+1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then A4 to A7 of Part A below (still true unless this Part says otherwise).
+2. On the word "RENDER" with a commit of main: A6 step 4 below, word for word. Read each record: checks all true, `cardsShortened` empty. Report for each file: program LUFS, true peak, the gain that held the peak, state. The files go to the lead, never to Brandon. The radio sampler's card gives M39's rule in one sentence and the five numbers (-2.64, +1.20, -5.61, -5.23, tape.donnie +0.59) and its level held by the peak (-20.58 LUFS on trial; no limiter).
+3. No file of Review stop 2 holds a tape row today (MEASURED: the take has radio.last_kiss_goodnight and radio.niles_blues only; the radio sampler four radio songs; the seven samplers none). B107 changes none of those files.
+4. After the sound join is on main: merge main, run tsc and `npx vitest run tests/tools.`, then the whole run once: tests/livesound.levels.test.ts must pass there (it fails on this branch alone, see 3.2). Push.
+5. Step 5 of A6 when the sound engine's owner says `TUNING.roomSendDb` is gone.
+
+### 3.5 Commands and their minutes (MEASURED today)
+
+- tsc: 0.3. `npx vitest run tests/tools.`: 0.8 (18 files; tests/tools.bed.test.ts, tests/tools.emulator.test.ts and tests/tools.browser.test.ts each start a browser, the first about 9 s alone). The whole run: 6.5.
+- The take: 0.45. The mix of the whole hand: 0.5. A 4 s clip at preview: 5.5 (about 33 s a chunk of 15 frames).
+- `npm run places`: under 0.1.
+
+### 3.6 Things that are easy to get wrong
+
+- NEVER close browsers by name (`pkill`, `killall`). I did it once, at about 8:35 AM MT, to end a hung scratch browser of my own. The lead asked every helper about browsers closed on its machine at 8:32 to 8:33; whether mine reached them is UNKNOWN. Close only the browser you started, by its own handle or its own process id.
+- A scratch page that draws hard in a requestAnimationFrame loop, in the capture browser, holds the software GPU and answers nothing. Give every wait a bound, and use `launch({ frameLimit: true })` for such a page.
+- tests/tools.bed.test.ts passes only with the list of agent/pipeline-sound 69dfb0e in the tree. The list's maker imports `fromSrc` (tools/lib/src.mjs) and `ffmpeg` (tools/lib/cli.mjs): do not rename either without telling its owner.
+- The mark `lufsChannels: 2` is on a piece only. Read it through `listedAsPlayed`; do not subtract 3 dB by hand.
+- The mixer's level keys are `kind|id|take`. A placed row in `renderMix` needs `referenceDistanceM`. `parse()` of tools/lib/cli.mjs returns the options themselves.
+- The radio sampler goes through `mixTake` (`noPlace: "page"`); all its rows are placed, so M40 (a) does not touch it.
+- The mixer's `speakerBand` gives a music row whose source is a thing (not an id `tape.*`) the radio's band, where the page gives the tape's. Left as it is; no such row is in a Review file today.
+- A loop in a sampler plays its stretch once; the list's `lufs` is of the whole file. That is why the guard of 1.5 dB exists.
+- The sampler's unit test asks 0.1 dB inside its bound because `fileLufs` is rounded to a hundredth.
+- Read `TZ=America/Boise date` before you write a time. One message of mine was stamped without a read and I corrected it.
+- A take made on this branch and on the scratch join had the same sha256 (70b31622...): the take does not depend on the sound engine's newer commits. Do not make it twice to compare.
+
+---
+
+## Part A. From tools_owner_two (6:00 AM to 7:45 AM MT)
+
+### A1. What is pushed
+
+origin/agent/tools = bcc47c0 plus the commits that hold this file (words only, and merges of main; read `git ls-remote origin agent/tools` for the name). The working tree is clean. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought.
+
+My commits, oldest first:
+
+- 3090d26: M35. Under a line every plain sound is turned down by mix.voiceOverRestMinDb, with the live player's ramp (TUNING.duckSeconds) and instants. On main since join 24.
+- 6512b07: job 2. hostcheck: a build with the music must carry every credit line, and no build says the old sentence (M34).
+- af2f0d7 (pushed as 07adebd): M38. The nine files of test talking share one gain, the smallest of the nine. Also: `--take` is needed for every making run of tools/talkreview.mjs, `--all` makes the nine, `--mark "WORDS"` on talkreview, sampler and radiosampler, a levels card on the ninth file, `stats.highest` in the mixer, the check `everyLineOverRest` in the mix.
+- 60779bf (pushed as 600292e): M39's mixer side (kit/addenda/011). A row through the radio's or the tape's band is levelled by the list's `lufsAfterBand`. A row of the list without it STOPS the mix; the message names the row. bed.radio_static takes the number too. The check of the four songs is in the mix's record (`theSongsAfterTheBand`, check `songsAfterBand`).
+- bcc47c0: the radio sampler measures the card's five numbers itself on each shipped file.
+- a1f173a, a6487c0, 2183104 and one after it: this file, words only, nothing else changed.
+
+MEASURED by `git merge-base --is-ancestor` against origin/main 9a21f03 when this was written: of these only 3090d26 is on main. 6512b07, af2f0d7, 60779bf and bcc47c0 wait for a join.
+
+STATED, for whoever joins: with M39 in, the mix STOPS on a list that has no `lufsAfterBand` for a piece of music. main's list had none when this was written; agent/pipeline-sound (8b95a04, then 7a82af9) has it. So agent/tools past 07adebd must reach main together with that list. The lead knows.
+
+### A2. MEASURED at bcc47c0
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/tools.`: 12 files, 158 of 158 pass, 0.6 min.
+- The whole `npx vitest run`, once, alone on the machine: 99 files: 97 pass, 1 skipped (tests/faces.head.test.ts, 8 tests), 1 FAILS. 1,205 tests: 1,194 pass, 10 skipped, 1 FAILS. 298.4 s.
+- The one failure is tests/livesound.levels.test.ts, "gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's". It is the sound engine's file. It calls `mixerGainOf`, which stops by M39: "The row bed.radio_static plays through a band (300 to 3400 Hz) and the list gives it no lufsAfterBand." main's list has no such number yet.
+- MEASURED in a scratch tree with the real list (agent/pipeline-sound 7a82af9) and my mixer but main's live side: that test file gives 14 pass and 1 fail, "rows over 1.5 dB apart", 3 rows. The live `gainDbOf` does not read `lufsAfterBand` yet.
+- So the three sides of M39 pass only together: the list, the mixer (this branch) and the live `gainDbOf`. agent/tools 07adebd is the last commit of this branch that passes the whole run alone (STATED: I did not run the whole run on 07adebd itself; the earlier whole run was on ede9810). The lead was told at 7:18 AM MT.
+
+### A3. What is not on agent/tools, and what is not done
+
+1. The mixer's side of M36's room (kit/addenda/010) is NOT on agent/tools. It is BUILT AND TESTED and pushed as a branch of its own, on the lead's word of 7:20 AM MT: origin/agent/tools-m36 = 58ccb4c, and after it only merges of agent/tools that bring this file (read `git ls-remote origin agent/tools-m36`). That branch is agent/tools 6b26326, then origin/agent/sound-engine 4c6b17b merged in, then my room side merged in. It reaches main only in the lead's one sound join (the list, M39's and M36's sides, M40 (a), the live side). MEASURED on 58ccb4c: tsc exit 0; `npx vitest run tests/tools. tests/livesound.roomfeed.test.ts`: 14 files, 172 of 172, none skipped; the two tests of the sound engine that waited for `mixerRoomOf` ran and passed (live and mixer: tail -18.00 dB over the click, left -6.15, right -6.29, at every place; under a voice 0.00, -10.00, 0.00 dB in both players, ramp 0.080 s).
+   - tools/lib/mixer.mjs: `foldOne`, `foldOf` (the mixer's own fold); `renderMix({ room: { ears, fold } })` feeds each sound before its place and before its fall with distance, one channel, after its own gain and its band; the plain sounds times M35's turn; beds not fed; the two ears added at 1; no send.
+   - tools/mix.mjs: `LIVE_ROOM`, `ROOM_BY`, `roomArgsOf(mix)`, `roomOf(mix)`, `mixerRoomOf({ mix, at, listener })`. It reads `roomEars`, `roomFold`, `roomClick`, `ROOM_CLICK` and `roomTailOverDryDb` of src/sound/room.ts. Behind a guard: on a tree where room.ts gives no `roomEars` it runs the older room, as today.
+   - tests/tools.room.test.ts (new, 8 tests; 7 skip where room.ts gives no roomEars), tests/tools.media.test.ts (the test of the room's send reads the two ears where they are there).
+   - MEASURED in a scratch tree (bcc47c0 + the diff + src/sound/room.ts of agent/sound-engine d5772f9 + the list of agent/pipeline-sound 7a82af9): tsc exit 0; tools tests 13 files, 166 of 166. With room.ts taken away: the room test gives 1 pass and 7 skipped.
+   - MEASURED there: the mixer's fold against the game's roomFold, under 1e-6; the click's tail -18.00 dB (asked -18, within 0.5); a plain sound near, far and with no place gives the same tail to 1e-6. `mixerRoomOf` with the listener at [0, 1.2, 0.9]: the tail is -6.15 dB left and -6.29 dB right wherever the click is (10 log10 of sums of squares), -18.00 dB over the click's own samples. sound_engine_three has these numbers for its two-players test.
+   - MEASURED there, the whole hand (seed 27, 160 s) in M36's room with M39's levels: -23.32 LUFS, true peak -1.01 dB, one gain +0.11 dB, held by peak. The voices stand 13.21 dB over the rest. 23 of 23 lines stand 10 dB or more over the rest; the lowest is A5.33 at 11.54 dB (13.78 dB in the older room and levels). UNKNOWN: how much of that 2.24 dB is the room and how much is M39.
+   - Still to do there: tests/tools.duck.test.ts and tests/tools.media.test.ts still hand `TUNING.roomSendDb` to `renderMix` in some tests. They pass, because `renderMix` still takes the older room when no `room` is given. When the sound engine takes `roomSendDb` out of src/sound/tuning.ts, those tests must hand `...roomArgsOf(cfg.mix)` instead.
+2. The render of job 3 (the ninth file, the samplers, the radio sampler) is NOT made, and it is no longer mine to make. The manager's call M40 (c), 7:16 AM MT, as the lead sent it: "The files that go to him at Review stop 2 are made after M36's room, M39 and this are all in the mixer; none made before goes to him". A render of main before the sound join goes to nobody. It is step 4 of A6. The trial files I made today are in out/work/ of my clone (git-ignored), were sent to nobody but the lead as numbers, and are not to be delivered.
+3. Job 4 of my brief (one room, B73/B81) was stopped by M36 and B84 before anything of it was pushed. Nothing of it is in the branch.
+
+### A4. Numbers the next owner will be asked for (all MEASURED, by the mixer)
+
+- M38, today's room, seed 27, not delivered: one gain -0.28 dB for the nine (file 09's own). Read back, LUFS / true peak: 01 -19.63 / -4.23; 02 -20.19 / -4.32; 03 -19.91 / -4.31; 04 -20.23 / -4.25; 05 -19.86 / -3.91; 06 -19.82 / -3.40; 07 -19.97 / -4.22; 08 -19.63 / -4.88; 09 -22.24 / -1.02. File 09 is held by a voice: the highest sample is at 54.445 s of the take, right, row A6.43's own top.
+- The band's move on the shipped files, by levelLufs on one channel: last_kiss_goodnight -22.07 to -24.71 (-2.64); in_your_arms -21.64 to -20.43 (+1.20); apero_hour -21.98 to -27.59 (-5.61); niles_blues -21.29 to -26.52 (-5.23); tape.donnie through the tape's band -23.44 to -22.85 (+0.59); bed.radio_static, shipped .ogg, -43.21 to -41.87 (+1.34). The addendum's -5.62 and -5.24 were my first table, on the source files.
+- M39 on the real list (scratch tree, bcc47c0 + agent/pipeline-sound 8b95a04): after the band and the gain the four songs read -37.001, -37.005, -36.997, -37.000 LUFS; highest less lowest 0.008 dB (the rule asks 0.5; it was 6.82 dB under the old rule). tape.donnie -36.995. The static: gain -1.13 dB to -43 LUFS.
+- The radio sampler on that tree (a trial, not delivered): -20.58 LUFS, true peak -1.98 dB read back, one gain +15.98 dB, HELD BY PEAK 2.58 dB under -18 LUFS. Before M39: -18.07 LUFS, +19.73 dB, not held. No card shortened; seven checks true. UNKNOWN: which piece holds the highest sample.
+- The radio sampler's highest sample (the trial's mix made again from its record, before the coder): in radio.niles_blues, at 87.777 s of the sampler and 51.160 s of the piece, -0.890 of full scale (-1.01 dB), left channel. One smooth half-wave, 13 samples under zero; 3 samples within 1 dB of the top; no sample stands alone. Within 50 ms either side 7 samples are within 3 dB of it. The next highest half-second window is -2.47 dB (71.433 s). In the shipped file read as one channel that spot is -9.14 dB before the band and -5.83 dB after it, where it is the banded file's highest sample: the band lifts it by 3.31 dB. Whether it is the music's own peak or a fault is not mine to say; the lead has these numbers for the manager.
+- B90: a tone with no place leaves the mixer at -3.04 dB a side (0.7071), -0.03 dB together. A voice at Sal's mouth: the same. A plain sound there: -5.24 dB (fall 0.5492 at 1.821 m). The only row of the take with no place is bed.room_tone; every row of the eight dry files and of the samplers has no place.
+- The static: the mixer plays its source cut (15.0 s), the list's `lufsAfterBand` is of the shipped .ogg (16 s). sound_files_owner measures them 0.04 dB apart (-41.91 against -41.87). Nothing fails on it.
+- UNKNOWN: why the ninth file's mix before its gain read -20.39 LUFS at 5:39 AM and -21.82 LUFS at 6:40 AM.
+
+### A5. Commands and their minutes (MEASURED today unless said)
+
+- `npm run take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`: 0.45 min. The file is 182 MB.
+- `node tools/mix.mjs --take FILE.take.json --out FILE.wav` (the whole hand): 0.4 to 0.5 min.
+- `node tools/talkreview.mjs --take FILE.take.json` (the ninth file alone; it still works out the one gain over all nine): 1.6 min.
+- `node tools/talkreview.mjs --take FILE.take.json --all --replace [--mark "WORDS"]` (the nine): 2.9 min.
+- `node tools/talkreview.mjs --list`: needs no take; not timed.
+- `npm run radiosampler -- [--mark "WORDS"]`: 0.4 to 0.5 min.
+- `npm run sampler -- [--mark "WORDS"]` (the seven): not timed by me today. UNKNOWN.
+- `npx vitest run tests/tools.`: 0.6 min. `npx tsc --noEmit`: 0.3 min. The whole `npx vitest run`: 5.0 min (298.4 s) today; 4.8 min in Part B.
+- `npm run build`: 0.03 min. `node tools/hostcheck.mjs --strict --skip-build`: 0.2 min.
+
+### A6. Next steps for a fresh owner, in order
+
+Read A8 and A9 first: A8 is the page's column of M40 (b), which came at 7:30 AM MT, after these steps were written; A9 is what M40 (a) does to the whole hand. For M40 (b) the mixer's column is still to measure, row by row, with the same tone and the same head as A8.
+
+The manager's call M40 on B90, word for word as the lead sent it at 7:20 AM MT. Steps 2 and 3 below are this call.
+
+> "your reading stands, the mixer follows the page." "(a) No place: the mixer keeps the file's channels, each at 1, as the page does. If two channels cost more than a few lines there, the fold at 1 a side is allowed: on bed.room_tone it reads 0.15 dB under the page (MEASURED by me, rough), and the record says so." "(b) To the sides it is not only written down. For each fixed place that is heard in a review file (the three mouths, the radio's shelf, the tape's place, the fan, the neon, the street, and the middle of the felt for the table's own sounds) measure on the page with a sound that plays there (a line of that man, the bed itself, a song through its band, a plain sound): both ears together, the page less the mixer, after your straight-ahead figure is in the mixer. Within 1.0 dB: written down, nothing mended. Beyond 1.0 dB: that place gets one trim in the mixer, so that both ears together read the page's within 0.5 dB; the split between the ears stays equal power; the page is not touched. The table of numbers comes to me either way." "Bound: if (b) costs the tools' owner more than an hour, tell me with the numbers measured so far before going on."
+
+The lead's words on it: (a) and the straight-ahead figure go on agent/tools-m36, each with its test. (b) is the next owner's: "the page's column comes from sound_engine_three", "the mixer's column and the trims are the mixer's owner's".
+
+1. `git fetch origin`; on agent/tools: `git merge origin/main -m "Merge origin/main into agent/tools" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"`; `npx tsc --noEmit`; `npx vitest run tests/tools.`. Expect 12 files, 158 tests, unless a join brought more. Then `git checkout agent/tools-m36` (from origin) and the same there with `tests/livesound.roomfeed.test.ts` added: expect 14 files, 172 tests.
+2. M40 (a), on agent/tools-m36, with its test. NOT DONE; tried once at 7:24 AM MT (one run of the tests, about two minutes) and taken back, nothing of it pushed. What I found, MEASURED on agent/tools-m36:
+   - The mixer reads every file as one channel, so "keeps the file's channels" is more than a few lines there. The fold at 1 a side, which the call allows, is one line: in `placeOf` of tools/lib/mixer.mjs, a sound with no place returns `{ left: 1, right: 1 }` in place of 0.7071 a side. The record must say so (the call: "the record says so"); I had it as `stats.noPlace` with the manager's 0.15 dB named as his, not measured here. The lead has that try as a diff (sent with the hand-over).
+   - With that one line, `npx vitest run tests/tools. tests/livesound.roomfeed.test.ts` gives 169 pass and 3 FAIL. Each of the three holds a number that follows from 0.7071 a side. They are not to be loosened: each must be read and set to what M40 (a) asks, with the reason in the test.
+     - tests/tools.media.test.ts, "never gives a voice a gain that puts its own peak over mix.truePeakMaxDb (Decision B50) ...", line 149: read +2.01 dB where the test asks -0.95 or less. READ since: the test takes the 0.7071 out by hand (`back = ... * Math.SQRT2`, with the comment "No place: each ear gets 0.707 of it"). With (a) each ear gets 1 of it, so `back` loses its `Math.SQRT2` and the comment changes. B50 itself holds: the voice's own peak then stands at the limit in each ear.
+     - tests/tools.sampler.test.ts, "one gain for the whole video ...", line 178: read 5.99 where the test asks 2.99. READ since: the line asks that a sound's peak in the video is its file's peak plus the one gain less 3.01, with the comment "No place: the mix gives each channel the sound at equal power, 3.01 dB under the file". With (a) the 3.01 goes and the comment changes.
+     - tests/tools.media.test.ts, "mixes by the numbers of mix ...", line 124: a voice with no place, alone, read -16.34 LUFS over the two channels where the test asks mix.voiceLufs (-19) to the nearest 1. READ since: two channels at 1 a side read 3.01 dB over the file's own loudness, because the measure adds the two channels' energy. This one is NOT a number to move by hand. In the game a voice always has a place (a mouth), so the test should place its voice; and what a placed voice straight ahead reads depends on the straight-ahead figure below. Do (a) and the straight-ahead figure together, then set this test.
+   - Who it touches: every row of the eight dry files of test talking and of the seven samplers has no place, and in a take of the game only bed.room_tone has none (B90). So after (a) the room tone stands 3.01 dB higher against everything placed, and the dry files and the samplers move by 3.01 dB before their one gain. Check the cards' sentences that state a level.
+   - The straight-ahead figure (a placed sound straight ahead reads the page's level) is NOT in the mixer. STATED from memory of the Web Audio rule, not measured: the page's equal-power panner gives a one-channel sound straight ahead 0.7071 a side, and passes a two-channel sound straight ahead at 1 a side; which of the two the page's graph feeds its panner is the sound engine's to say. It needs the page's number from sound_engine_three (its B90 measure). I did not have it when this was written. Today the mixer gives a sound straight ahead 0.7071 a side (-3.04 dB a side for a tone; B90).
+3. M40 (b), after step 2. The mixer's column: for each fixed place of the call, both ears together for a sound that plays there, by the mixer (`placeOf` and `renderMix` of tools/lib/mixer.mjs; B90's script did this for a tone). The page's column comes from sound_engine_three. Within 1.0 dB: write it down. Beyond: one trim for that place in the mixer, both ears together within 0.5 dB of the page, the split equal power. The table goes to the lead either way. The bound is the manager's: more than an hour, tell the lead with the numbers so far before going on.
+4. The render, AFTER the sound join is on main and on the lead's word, from a clean checkout of the commit of main the lead names (`git worktree add /tmp/render COMMIT`, then `ln -s` the clone's node_modules into it, or `npm ci`). About 6 minutes for the four commands, of which the seven samplers' share is UNKNOWN (I did not time them today): the take 0.45, the nine 2.9, the radio sampler 0.5. In this order:
+   - `npm run take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`
+   - `node tools/talkreview.mjs --take out/work/takes/review.hand.s27.take.json --all --replace` (add `--mark "WORDS"` only if the lead gives words).
+   - `npm run sampler`, then `npm run radiosampler`.
+   - Read each record: checks all true, `cardsShortened` empty. Look at frames at 2 s, 10 s and one caption. The radio sampler's card must give M39's rule in one sentence and the five numbers; the record's `program.levelledAfterTheBand.moves` holds them with the list's beside. The files and their readings go to the lead, never to Brandon.
+   - A run stops with "already exists with other bytes" if deliver/ holds an older file of that name: that is the keep rule, not a fault. Use `--replace` where the command has it, or the next `--nn`.
+   - The radio sampler will be held by its peak near -20.6 LUFS (A4). The manager's word of 7:16 AM MT, as the lead sent it: it "stays as it is, with its level on its card (as B75 for the ninth file): no limiter, no other gain."
+5. When the sound engine takes `TUNING.roomSendDb` out of src/sound/tuning.ts: the tests of tests/tools.duck.test.ts and tests/tools.media.test.ts that hand it to `renderMix` must hand `...roomArgsOf(cfg.mix)` instead.
+6. Pass `listed` in tools/sampler.mjs as radiosampler.mjs and talkreview.mjs do, with a test in tests/tools.sampler.test.ts. Not done by me.
+7. M31's check: the largest difference of the list's lufs against levelLufs over beds and loops, under 1.5 dB, in tests/tools.mix.test.ts. Not done by me.
+8. Run holdPeak once on a real clip through tools/clip.mjs and read the finished file back. Not done by me.
+9. The page.screenshot fault on the face viewer's bench page (Part B, item 6). Not looked at by me.
+
+### A7. Things that are easy to get wrong
+
+- Read `TZ=America/Boise date` before you write a time. I stamped three messages 1 to 4 minutes ahead of the clock and had to correct them.
+- One test helper of mine ran in O(n squared) and hung the run for minutes; if a tools test hangs, look for a plain double loop over samples first.
+- The list's `lufs` is to a tenth. Do not subtract it from `lufsAfterBand` for a number on a card: measure.
+- In a scratch tree that takes another owner's files, `git add` only tools/ and tests/tools.*. Never commit there with `-a`.
+- My folder is tools/ and tests/tools.*.test.ts, and one line in package.json for each npm script. Everything else is a request to the lead.
+
+---
+
+### A8. The page's column of M40 (b), as sound_engine_three sent it at 7:30 AM MT (word for word; MEASURED by sound_engine_three, not by me)
+
+THE PAGE'S COLUMN OF M40 (b), MEASURED 7:29 AM MT, 2 December 2026, by sound_engine_three.
+THE DEFINITION, two lines:
+1. The head at rest in the seat: at [0, 1.2, 0.9], facing the table (-z), up +y. DRY: the room's return is shut. The real live player on the browser's own graph (Chromium, the one the tests start), rendered offline at 48 kHz, the guard on.
+2. The sound is a 1000 Hz tone of 1 s at -20 dB of full scale, with the list's numbers set so the level rule gives 0 dB of gain. The dB is each ear's mean level from 0.25 to 0.75 s LESS THE TONE'S OWN mean level (-23.01 dB). "Both" is the sum of the two ears' energies against the tone's own. The same measure as B90.
+
+| place | at | metres from the head | the sound used | left | right | both (dB) |
+|---|---|---|---|---|---|---|
+| 1 Sal's mouth | [0, 0.926, -0.9] | 1.821 | a line of Sal | -1.46 | -1.46 | +1.55 |
+| 2 Donnie's mouth | [0.9, 1.07, 0] | 1.279 | a line of Donnie | -6.04 | +0.50 | +1.37 |
+| 3 Vince's mouth | [-0.9, 1.13, 0] | 1.275 | a line of Vince | +0.50 | -6.04 | +1.37 |
+| 4 the radio's shelf | [-0.99, 0.98, -0.89] | 2.057 | a song through the radio's band [300, 3400] | -0.08 | -4.08 | +1.37 |
+| 5 the tape's place | see below | 2.057 | tape.donnie through the tape's band [90, 9000] | -0.88 | -4.88 | +0.58 |
+| 6 the fan | [-0.8, 2.1, -1.45] | 2.641 | the bed bed.fan_motor | -3.67 | -11.31 | -2.98 |
+| 7 the neon | [1.27, 1.83, -2.77] | 3.934 | the bed bed.neon | -7.11 | -2.53 | -1.23 |
+| 8 the street | [0, 1.2, 2.2] | 1.300 | the bed bed.street | -1.53 | -1.53 | +1.48 |
+| 9 the middle of the felt | [0, 0.74, 0] | 1.011 | a plain sound (money.rake's row) | -0.58 | -0.58 | +2.43 |
+
+Beside the nine:
+- the fan, fan.tick's row (a one-shot of group beds, its loudness listed): -3.67 | -11.31 | -2.98, the same as the bed.
+- the radio's shelf, bed.radio_static through the radio's band: -0.08 | -4.08 | +1.37, the same as the song.
+- the radio's shelf with NO band (a line played there, to tell the band from the place): -0.97 | -4.97 | +0.48. So at 1000 Hz the radio's band adds +0.89 dB and the tape's band +0.10 dB on this page.
+
+WHAT TO KNOW WHEN READING IT AGAINST THE MIXER:
+- Row 5, the tape: the page has NO fixed place for the tape. Its row is placed where the thing "boombox" is, and no boombox is in a world yet. I measured it at the radio's shelf as a stand-in. The live player plays the tape TUNING.tapeAboveRadioDb (8 dB) over the radio's level on purpose (M31's one meant difference); that 8 dB is TAKEN OFF in row 5. With it the page reads +7.12 | +3.12 | +8.58.
+- A voice, a bed and the radio do not fall with distance on the page. A plain sound does, by the panner's rule (1 / distance from 1 m): row 9 holds -0.10 dB of fall at 1.011 m.
+- A bed or a song whose piece has no listed loudness is played at the plain level of its class and DOES fall with distance (player.ts). No row of today's list through a band is such a row; two loops are (pour.stream, lighter.flame).
+- The places are the takes' own (rows of hand.whole seed 1987 and review.hand seed 27, by source).
+- The measure is one tone at 1000 Hz. A real file's level at the ears differs by the head's shape over its whole spectrum; that is UNKNOWN here.
+It is held in a test: tests/livesound.browser.test.ts, "M40 (b)", each number within 0.05 dB. Not pushed yet; it goes with job 4's commit to agent/sound-engine.
+
+What I read in it, for the mixer's owner (mine, 7:31 AM MT):
+- The mixer's column is NOT measured. Not one of the nine rows.
+- The only mixer number beside it is B90's (MEASURED, same tone, same head): a voice at Sal's mouth leaves the mixer at -3.04 dB a side, -0.03 dB both. The page's row 1 reads -1.46 a side, +1.55 both. So straight ahead the page stands 1.58 dB over the mixer, at 1000 Hz. That is the straight-ahead figure as far as one tone tells it. It is not in the mixer.
+- The page's two ears are not equal power: at the two side mouths one ear reads +0.50 dB, over the tone itself. The mixer's split cannot read that, by its rule. M40 (b) asks only that both ears together agree, and that the split stays equal power.
+- For a plain sound the mixer's fall must be read against the page's: B90 gave the mixer's fall at Sal's mouth as 0.5492 at 1.821 m. Read the reference distance the mixer is handed against the page's "1 / distance from 1 m" before any trim.
+
+### A9. M40 (a) on the whole hand, measured in a scratch tree at 7:30 AM MT (MEASURED; not pushed)
+
+The same take (review.hand, seed 27), the tree of agent/tools-m36 with the real list of origin/agent/pipeline-sound (e088cff), mixed twice: as pushed, and with the one line of M40 (a) from the diff. The only row of the take with no place is bed.room_tone.
+
+| | as pushed | with M40 (a) |
+|---|---|---|
+| read back, LUFS | -23.32 | -23.70 |
+| true peak, dB | -1.01 | -1.01 |
+| the one gain, dB | +0.11 | +0.10 |
+| held by its peak | yes | yes |
+| voices over the rest, dB | 13.21 | 12.73 |
+| lines at 10 dB or more over the rest | 23 of 23 | 23 of 23 |
+| the lowest line (A5.33), dB over the rest | 11.54 | 11.18 |
+| blocks of 0.4 s with the voices 10 dB over the rest | 58.4% | 57.2% |
+
+UNKNOWN: why the read-back loudness falls by 0.38 dB when a bed rises. The two mixes took 0.5 min each.
+
+
+## Part B. The earlier hand-over (from sampler_builder), as written
+
+From sampler_builder to its successor, /root/tools_owner_two. Written into the branch on the lead's word of 5:59 AM MT, Wed Dec 2, 2026.
+
+Parts of it:
+
+1. The hand-over as it was sent to the lead, word for word.
+2. The Test Talk 09 finding, with the command that made the file.
+3. M35 (the duck under a voice): where it belongs in tools/lib/mixer.mjs. (Done since: commit 3090d26.)
+
 One time in part 1 is wrong and is left as sent: its first line says 5:47 AM MT; it was sent at 5:45 AM MT (minute 87). The clock read after it: 05:45:37 MST. I told the lead at once.
 
-After part 1 was sent the scratch worktree /tmp/wt on my machine was removed. This file is the only change after ede9810.
+After part 1 was sent the scratch worktree /tmp/wt on that machine was removed.
 
 ---
 

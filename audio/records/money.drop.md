@@ -75,10 +75,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `money.drop.take1.remake.wav` described blind by a tool (Dec 2, 2026, 7:06 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A zipper being zipped." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 6:24 to 6:26 AM MT, on a nameless copy of the stretch 0.09 to 1.28 s of the file, the stretch that ships as money.drop.4
+  - 2: "Typing on a computer keyboard." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 6:24 to 6:26 AM MT, on the same copy
+  - 3: "A zipper zipping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 6:24 to 6:26 AM MT, on the same copy
+- The row asks for: a banded stack of bills landing on other bills: a dull papery pat. It must not be: coins, chips clattering.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 2 and 3 name another thing and miss what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, and it is in `audio/records/DESCRIBED.md`. kit/addenda/009, section 6 (M25): a blind description fails no take and buys no remake by itself
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 6:37:55 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 7:07:02 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - The row's pieces are counted as whole events (Decision B82; `pipeline/sound/whole-events.json`): `money.drop.take1.wav` holds 3 of the 4 the row keeps; 1 is taken from its one remake `money.drop.take1.remake.wav`, the loudest whole stretch first (Decision B19); a stretch of the remake counts only where its peak lies no more than 15 dB under that take's loudest stretch (the build's number, not the kit's: the lead's ruling B88)
 - `money.drop.take1.wav`, stretch 1: 0.24 to 0.81 s, peak -5.5 dB (4.1 dB under the take's peak): ships

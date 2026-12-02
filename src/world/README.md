@@ -9,7 +9,7 @@ starting numbers read from copies of the approved pictures.
 | File | What |
 | --- | --- |
 | `look.ts` | Reads `config/look.json`. `addGroups` adds the three baked light groups, each with its strength (`lightGroups.<group>.baked`). `liveStrengths` gives the matching live lights' strength. `gradeNumbers` gives exposure, tone curve, gain, lift and saturation in one place. No three.js. |
-| `lights.ts` | The live lights that match the groups, for what moves: the lamp (a spot with a shadow), the neon (a point), the fill, and a STAND-IN for the lamp's bounce. |
+| `lights.ts` | The live lights that match the groups, for what moves: the lamp (a spot with a shadow), the lamp's wide light for faces (the men's light, M46: at the bulb, no shadow, out when the lamp is out; `lightGroups.lamp.wide`), the neon (a point), the fill, and a STAND-IN for the lamp's bounce. |
 | `materials.ts` | `worldMaterial(name, tier, options)`: one patched three.js lit material for the clay, the room's plaster, wood, steel and floor, and the cloths. `eyeMaterial()`. `bakedLight()`: the room's baked light for what stands still. |
 | `textures.ts` | `makeLayer(recipe, px)`: a material's surface picture, made in code from a seed. No three.js. |
 | `smoke.ts` | The smoke: a slow layer under the lamp and thin threads, a function of the tick and the seed. |
@@ -86,6 +86,15 @@ The smoke is 2 draws (8 sheets as one, 2 threads as one). Textures on the page: 
 Against `budgets.rough` (200,000 triangles, 100 draw calls, 256 MB of textures; STATED starting numbers): the triangles are
 under; the draws are over as they were before the look (the room's and the stand-ins' shapes, not the materials).
 
+The room's still shapes joined by material (Dec 2 2026, `src/scenes/room/shapes.ts`): the twelve still objects of
+the room's file were 12 draws and are 5 (the wood's: door, crates and shelf as one; the plain's: fan, sign,
+dartboard, radio, phone and calendar as one; walls, floor and kegs as they were). MEASURED with
+`src/world/bench/census.sh` at the rough tier: 645 draws a sample before, 638 after; 55,291 triangles both times.
+MEASURED on film stills of V1, V2 and V3 (2720 by 1530) before and after: 0 of 4,161,600 pixels differ on each.
+The joined mesh hangs under the part of its first object, so the census gives 0 draws to the parts joined into it.
+The draws by part are now read with `npm run draws` (47 s; `src/capture/testing/draws.mjs`, six moments from the
+seat). `src/world/bench/census.sh` and `census.patch` are gone (Dec 2, 2026, 11:02 AM MT, the lead's word).
+
 Layers made in code at load, MEASURED at 1024 px, milliseconds: clay 222, plaster 457, wood 150, steel 342, floor 393, wool 305,
 leather 374, satin 259, knit 267, denim 223, backdrop 160, plain 204, smoke 206 (`enamel` is the same recipe kind as `plain`:
 not measured). None is over a second. The rough tier makes them at 512 px.
@@ -155,7 +164,7 @@ What changed, and where it is written in full: `pipeline/blender/room/README.md`
   luminance to four places (0.4079 with `colourB`), so the bake's grey for the walls did not move.
 - The bulb: `lamp.bulbAboveRim` 0.04 -> 0.08 m (`src/scenes/room/layout.ts`); V1 hides the bulb.
 
-Looks in round 6, the room: 6 of 12. Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
+Looks in round 6, the room: 10 of 12 (looks 7 to 10 are below the table; look 10 was not kept). Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
 hand.before-draw, seed 1987):
 
 | View | before (8cbfbbd) | bake1 | mix2 | mix3 | look 5 (bake4) | look 6 (bake5) |
@@ -178,6 +187,55 @@ lie on things the frame does not have (the big crate and the chair of the pictur
 wall alone cannot bring V3 to its picture. The four crops at look 6: wall beside the door 0.255, back wall top
 strip 0.078, wall upper right 0.123 (0.136 at look 5; the picture 0.097), door's pink 0.130; the pass line 3.28.
 
+Looks 7 and 8 (the third owner, Dec 2 2026): V3 with the lamp off came first. MEASURED, V3's left wall, L* of
+r1c1/r1c2/r1c3: the picture 36.2/38.8/38.0; look 6 56.1/57.1/59.0; lamp off 19.4/22.3/24.4; the fill alone
+16.0/18.6/19.7. So the light that kept that wall up is the lamp's baked group, and in it the wide light. Changed in
+the bake only (nothing painted, B111): `bake.lamp.sides.left` and a new `leftPower`.
+
+| View | look 6 | look 7 (left 0.1, leftPower 1.5) | look 8 (left 0.0, leftPower 1.0) |
+| --- | --- | --- | --- |
+| V1 | 18.777 | 18.293 | 18.012 |
+| V2 | 16.385 | 16.363 | 16.355 |
+| V3 | 24.298 | 21.576 | 20.573 |
+
+V3's wall at look 8: 40.7/39.4/40.5. Worse numbers at look 8 (look 6 -> 8; all move away from the picture): V3 r1c5
+L* 29.6 -> 21.5 (picture 44.8); V1 r2c1 31.6 -> 29.7 (picture 41.5); V1's crop of the wall beside the door 0.254 ->
+0.252 (copy 0.272); the back wall's top strip 0.078 -> 0.075 (copy 0.080). Still far on V3: r2c3 75.7 (picture
+37.2), r2c2 60.3 (40.0), r3c1 40.1 (4.3), r2c1 45.1 (18.0). Wall upper right 0.122 (copy 0.097), door's pink 0.130
+(0.134), the pass line 3.345 (3.382).
+
+From 9:00 AM MT the frames are made on the tree with join 27 in it (the stand-in men wear the world's materials and
+answer the live lights), which moved the means with no change to the room: look 8 reads V1 14.679, V2 15.294, V3
+19.132 there. Looks from 9 on are compared on that tree.
+
+Look 9: the neon's group baked again with the bake's bead strands in the doorway (the mend of 7:22 AM; no number of
+the config changed). MEASURED look 8 -> 9: V1 14.679 -> 14.686 and V2 15.294 -> 15.333 (both a little worse: V1 r2c2
+12.1 -> 12.3, V2 r1c1 33.3 -> 33.6), V3 19.132 -> 18.859. The door's pink 0.130 -> 0.136 (copy 0.134), the pass line
+3.345 -> 3.367 (copy 3.382), wall beside the door 0.252 -> 0.251 (copy 0.272), wall upper right 0.122 -> 0.121.
+Minutes: film 248 s, rough 328 s (stills beside it).
+
+Look 10, NOT KEPT (nothing of it is in the repo): the lamp's mix at wide 0.53, back 0.45 (the second owner's forecast
+for the pass line, made at look 6). MEASURED look 9 -> 10: V1 14.686 -> 14.724, V2 15.333 -> 15.415, V3 18.859 ->
+18.878; the pass line 3.367 -> 3.523 (copy 3.382). Every mean rose, so the mix stays at wide 0.5, back 0.5.
+
+The men's light at head height, on the bench only (B129; nothing of it is in the live groups or in `lights.ts`):
+`node src/world/bench/heads.mjs` puts a grey ball (and with `--balls grey,clay` a skin-like one) at each man's head
+and reads its L* from the player's side and the lamp's side, upper and lower half. `--trial JSON` (`trial.mjs`)
+tries a light on the page: `wide` (a wide light at the bulb that goes out with the lamp), `bounce` and `fill`
+(factors). `still.mjs` takes the same `--trial`. The page hands its lights to the bench as `vrPokerWorld.lights`.
+MEASURED base, grey ball, all lights: Sal 38.2, Vince 34.1, Donnie 39.3 from the player's side, the lower half
+lighter than the upper on every ball; lamp off 1.3, 2.1, 1.2. The trials' tables are in the hand-over.
+
+The men's light, in the game (M46, B157, B167; Dec 2 2026): `config/look.json` has `lightGroups.lamp.wide`
+(strength 3.0, 89 degrees, softness 0.1, no fall with distance) and the bounce from below is 1.0 (was 4.0).
+`lights.ts` builds the wide light `world.light.lamp-wide` at the lamp's place with no shadow; its strength is the
+lamp's level times the key. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
+the game's own room (the bench word `men`: no grey card, the stage stays shown; the stand-in heads are hidden for the
+still), tries lights on the page from a JSON list, draws each head close from the seat or the seat's V1, and writes
+boxes beside each still (forehead, cheek, under the brow, the nose and the chin, the eye, the wall behind).
+`python3 src/world/bench/boxes.py table DIR on|off TRIAL...` reads them as L* a* b*; `sheet.py` lays stills side by
+side for a mail. The tries, the tables and what no try holds are in `pipeline/look/bench/MEN-LIGHT-BUILT.md`.
+
 Why V2 had gone further from its picture between c9c370d (18.139) and 8cbfbbd (20.638), by patch (MEASURED, dE to
 the picture before -> after): r2c4 +18.0 and r2c5 +17.4 (the painted band on the right wall, where V2 shows none);
 r3c5 +19.8 (the floor at L 5.0 where the picture has the side table's top at L 34.8); r2c1 +6.9; r1c3 +3.4 (the
@@ -192,7 +250,7 @@ frames: `out/work/world/named.py` made the sheet; its numbers are in the hand-ov
 - Smoke: NOT DONE: disturbance by hands and thrown things; thickening over the night. The threads start at stand-in places.
 - The men, the table, the hands and the loose things are still unlit stand-ins of other folders: they do not wear these materials yet.
 - The headset path applies no gain, lift or saturation; `gradeNumbers()` is the one place to ask (kit/REQUESTS.md row 5).
-- Sal's head file as this branch builds it has its eyeballs inside out (MEASURED: every triangle and normal faces the middle). The bench tests the file and draws an inside-out eyeball's back. The head's builder turned them out at `agent/blender-look` 54bcf06 (its measure: 696 of 696 triangles facing out); that head is not on `main` yet. When it is the one the bench loads, take `insideOut()` out of `bench.ts`.
+- Sal's head file once had its eyeballs inside out, and the bench drew an inside-out eyeball's back (`insideOut()` in `bench.ts`). The head's builder turned them out at 54bcf06, which is in `main`, and `tests/look.winding.test.ts` holds it. The head the lead gave on Dec 2 (10:00 AM MT) has 696 of 696 triangles and every normal of each eyeball facing out, in both files (MEASURED). So `insideOut()` is gone from `bench.ts` (10:56 AM MT, Dec 2): three close stills before and after, 0 pixels differ. An older head file with inside-out eyeballs now shows dark eyes at the bench; build the head from `main`.
 - The bulb: raised in round 6 (`bulbAboveRim` 0.08 m).
 - The bake, round 6: the pass line and the four crops are in `pipeline/blender/room/README.md`. The side walls are lighter than their pictures (numbers there).
 - The smoke's haze under the lamp is not seen as a haze in the first seat's still at round 5; one thread is seen.

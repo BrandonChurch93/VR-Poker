@@ -144,6 +144,9 @@ def finish(raw, kept, record, out_png):
         top = float(np.quantile(lit, 0.999)) if lit.size else 1.0
         record["groups"][kind].update({"top": round(top, 6), "mean": round(float(lit.mean()) if lit.size else 0.0, 6)})
         packed[:, :, k] = np.sqrt(np.clip(values / top, 0.0, 1.0))
+    # The record names the groups in the channels' order, whichever of them this run baked (a bake of the neon's
+    # group alone wrote the neon first, and tests/room.light.test.ts holds the order).
+    record["groups"] = {kind: record["groups"][kind] for kind in kinds}
     record["heldShare"] = round(float(held.mean()), 4)
     write_picture(packed, out_png)
     record["bytes"] = os.path.getsize(out_png)
@@ -343,7 +346,8 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
         level = math_node("SQRT", math_node("ADD", math_node("MULTIPLY", x, x), math_node("MULTIPLY", y, y)))
         xh = math_node("DIVIDE", x, math_node("MAXIMUM", level, 1e-6))
         right = math_node("POWER", math_node("MAXIMUM", xh, 0.0), float(sides["power"]))
-        left = math_node("POWER", math_node("MAXIMUM", math_node("MULTIPLY", xh, -1.0), 0.0), float(sides["power"]))
+        # `leftPower` (if it is there) is the power for the left wall alone: a low power makes the cut wide.
+        left = math_node("POWER", math_node("MAXIMUM", math_node("MULTIPLY", xh, -1.0), 0.0), float(sides.get("leftPower", sides["power"])))
         weight = math_node("SUBTRACT", math_node("SUBTRACT", 1.0, math_node("MULTIPLY", right, 1.0 - float(sides["right"]))), math_node("MULTIPLY", left, 1.0 - float(sides["left"])))
         strength = math_node("MULTIPLY", strength, weight)
     if mix.get("evenAtM"):

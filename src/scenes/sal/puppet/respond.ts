@@ -13,6 +13,11 @@ export interface Response {
   cards?: string;
   tellOn?: string;
   tellOff?: string;
+  /**
+   * "cards": the action does not start now. It starts on the first puppet step by which his own cards have
+   * landed at his place and no action of the game of his is still going (the dealer's deal).
+   */
+  when?: "cards";
 }
 export interface Told {
   /** The seats dealt into the hand being played, in the order they are dealt (the view's seats that are in the hand). */
@@ -36,8 +41,16 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   ante_paid: (e, me) => (e.seat === me ? [{ action: "ante", must: true }] : e.seat === "You" ? lookAt("You") : none()),
   nudge_due: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "nudge", look: "You" }] : lookAt("You")),
   shuffle_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "shuffle", must: true }] : lookAt("deck")),
-  deal_started: (_e, me, t, c) => (me === dealer(c) ? [{ action: "deal", args: [...t.seatsIn], must: true }] : lookAt("deck")),
-  deal_done: (e, me) => (e.seatsDealt.includes(me) ? [{ action: "look at his cards", must: true, cards: "held" }] : none()),
+  // The deal (rulings B112, B133 and B159). The cards get their names at `deal_done`, so Sal's "deal" plays
+  // there and not at `deal_started`. Between the two nothing of his body plays: every man looks at the deck.
+  deal_started: () => lookAt("deck"),
+  // The dealer deals, alone, the seats dealt in the game's order. A man looks at his cards when he has
+  // them (rulings B159 and B161): when his own fifth card has landed, and the dealer not before his deal
+  // has ended (`when`: the look is no second action of this step, which would be squeezed into the deal).
+  deal_done: (e, me, _t, c) => {
+    const look: Response[] = e.seatsDealt.includes(me) ? [{ action: "look at his cards", must: true, cards: "held", when: "cards" }] : none();
+    return me === dealer(c) ? [{ action: "deal", args: [...e.seatsDealt], must: true }, ...look] : look;
+  },
   roll_broken: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "break a roll", look: "You" }] : none()),
   man_tops_up: (e, me) => (e.man === me ? [{ action: "top up", must: true }] : lookAt(e.man)),
   // ---- tells ----

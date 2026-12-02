@@ -4,7 +4,7 @@
 //
 // Made-up sound files: a few bytes of text, "FAKE <format> <seconds> <channels>". The made-up decoder
 // decodes a format only while that format is in `decodes`; a test takes one out to make the decode fail.
-import type { AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike, ShaperLike } from "../audio-types";
+import type { AnalyserLike, AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike, ShaperLike } from "../audio-types";
 
 export const fakeFile = (format: string, seconds: number, channels = 1): ArrayBuffer => {
   const bytes = new TextEncoder().encode(`FAKE ${format} ${seconds} ${channels}`);
@@ -35,12 +35,25 @@ export class FakeNode implements NodeLike {
   readonly outputs: (NodeLike | ParamLike)[] = [];
   connected = true;
   constructor(readonly kind: string) {}
-  connect(to: NodeLike | ParamLike) {
+  /** Which output each connection left by, in the order of `outputs` (0 unless said). */
+  readonly outputOf: number[] = [];
+  connect(to: NodeLike | ParamLike, output = 0) {
     this.outputs.push(to);
+    this.outputOf.push(output);
   }
-  disconnect() {
+  disconnect(from?: NodeLike) {
+    if (from) {
+      // Only the connections to that one node.
+      for (let i = this.outputs.length - 1; i >= 0; i--) {
+        if (this.outputs[i] !== from) continue;
+        this.outputs.splice(i, 1);
+        this.outputOf.splice(i, 1);
+      }
+      return;
+    }
     this.connected = false;
     this.outputs.length = 0;
+    this.outputOf.length = 0;
   }
   /** True when sound from this node can reach `end` through what is connected. */
   reaches(end: NodeLike, seen = new Set<NodeLike>()): boolean {
@@ -130,9 +143,27 @@ export class FakeShaper extends FakeNode implements ShaperLike {
     super("shaper");
   }
 }
+/** Reads nothing by itself: a test writes into `heard` what ran through it last. */
+export class FakeAnalyser extends FakeNode implements AnalyserLike {
+  fftSize = 2048;
+  heard = new Float32Array(0);
+  constructor() {
+    super("analyser");
+  }
+  /** The newest samples last, as the browser gives them; what was never heard is silence. */
+  getFloatTimeDomainData(into: Float32Array) {
+    into.fill(0);
+    const n = Math.min(into.length, this.heard.length);
+    into.set(this.heard.subarray(this.heard.length - n), into.length - n);
+  }
+}
 export class FakeConvolver extends FakeNode implements ConvolverLike {
   buffer: BufferLike | null = null;
   normalize = true;
+  // The browser's own first values for a convolver.
+  channelCount = 2;
+  channelCountMode = "clamped-max";
+  channelInterpretation = "speakers";
   constructor() {
     super("convolver");
   }
@@ -162,6 +193,9 @@ export class FakeAudio implements AudioLike {
   readonly made: FakeNode[] = [];
   decoded = 0;
   resumes = 0;
+  /** The browser's way to run a program on the sound's thread. A made-up context has none until `giveWorklet` gives it one. */
+  audioWorklet?: { addModule(address: string): Promise<unknown> };
+  createWorkletNode?: (name: string, options: object) => NodeLike;
 
   /** Moves the made-up clock on. Nothing else does. */
   advance(seconds: number) {
@@ -206,7 +240,37 @@ export class FakeAudio implements AudioLike {
   createWaveShaper() {
     return this.keep(new FakeShaper());
   }
+  createAnalyser() {
+    return this.keep(new FakeAnalyser());
+  }
+  createChannelSplitter(_outputs: number) {
+    return this.keep(new FakeNode("splitter"));
+  }
 }
+
+/**
+ * Gives a made-up context the browser's way to run a program on the sound's thread (the limiter's,
+ * src/sound/limiter.ts). `fails`: the program does not load, with these words. `hold`: it loads only
+ * when this settles. Answers what was loaded and every node that was made.
+ */
+export const giveWorklet = (audio: FakeAudio, how: { fails?: string; hold?: Promise<void> } = {}) => {
+  const loaded: string[] = [];
+  const nodes: { name: string; options: Record<string, unknown>; node: FakeNode }[] = [];
+  audio.audioWorklet = {
+    async addModule(address: string) {
+      loaded.push(address);
+      await how.hold;
+      if (how.fails) throw new Error(how.fails);
+    },
+  };
+  audio.createWorkletNode = (name: string, options: object) => {
+    const node = new FakeNode("worklet");
+    audio.made.push(node);
+    nodes.push({ name, options: options as Record<string, unknown>, node });
+    return node;
+  };
+  return { loaded, nodes };
+};
 
 /** A made-up site: the files it holds by address. A file left out is "not on the site". */
 export const fakeSite = (files: Record<string, ArrayBuffer | string>) => {

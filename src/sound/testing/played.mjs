@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+// npm run sound:played [-- --check]
+// WHAT PLAYS EACH SOUND OF THE GAME'S OWN (the manager's call M49, job 3): one table, made by this
+// tool and never by hand, written to src/sound/PLAYED.md. For each row of sound/sounds.json that is
+// not the shop's: the lines of the game's code that write that sound into the log today, or, where
+// no line does, the unit and phase that will. The code names no unit and no phase for a sound that
+// nothing plays, so such a row says UNKNOWN. Nothing is guessed.
+//
+// How a line counts as "plays it": the tool reads every .ts file of src/ (not src/sound/testing/,
+// which is made-up nights for tests) and finds
+//   1. a call of a WRITER (`sounding(`, `addSound(`, `startBed(`) that holds the id as a string, or a
+//      name that stands for it: `const NAME = "id"`, or `OBJ.key` of `const OBJ = { key: "id" }`,
+//      in the file that defines the name or one that imports it;
+//   2. the ROADS below: a stretch of code whose ids reach a writer by a loop or a returned value.
+// A line that only names the id (a talk fact of the same name, a level rule) is listed apart and is
+// not a play. An id built from parts at run time would be missed: the tool says how many writer
+// calls it could not read an id from, and lists them, so that nothing hides.
+// --check: writes nothing; exit 1 when src/sound/PLAYED.md is not what the tool would write now.
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+
+const here = dirname(new URL(import.meta.url).pathname);
+export const ROOT = resolve(here, "../../..");
+export const OUT = "src/sound/PLAYED.md";
+const WRITERS = ["sounding", "addSound", "startBed"];
+
+/** Stretches of code whose ids reach a writer indirectly. A road that is not found is a failure, not a silence. */
+export const ROADS = [
+  { file: "src/sound/system.ts", from: "export const soundOfHappening", to: "\n};", why: "returned by soundOfHappening; stepGame hands it to `sounding`" },
+  { file: "src/sound/system.ts", from: "const BEDS:", to: "\n];", why: "a row of BEDS; stepBeds starts it by `startBed`" },
+];
+
+const walk = (dir, out = []) => {
+  for (const name of readdirSync(dir).sort()) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (name.endsWith(".ts") && !name.endsWith(".d.ts") && !name.endsWith(".test.ts")) out.push(p);
+  }
+  return out;
+};
+
+/** The files the tool reads: [path from the root, text]. */
+export const readTree = (root = ROOT) =>
+  walk(join(root, "src"))
+    .map((p) => [relative(root, p).split("\\").join("/"), readFileSync(p, "utf8")])
+    .filter(([p]) => !p.startsWith("src/sound/testing/"));
+
+const lineAt = (text, index) => text.slice(0, index).split("\n").length;
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Comments blanked out, the length and the line breaks kept, so that a word in a comment is no code. */
+const noComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/[^\n]*/g, (m, a) => a + " ".repeat(m.length - a.length));
+
+/** The text of a call from its opening bracket to the matching one. */
+const callText = (text, open) => {
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === "(") depth++;
+    else if (text[i] === ")" && --depth === 0) return text.slice(open, i + 1);
+  }
+  return text.slice(open);
+};
+
+/**
+ * The table's facts from the list's rows and the files. Pure: the test feeds it a made-up tree.
+ * `rows`: [{ id, group, source, when }]. `files`: [[path, text]].
+ */
+export const playedTable = (rows, files) => {
+  const ids = new Set(rows.map((r) => r.id));
+  const code = files.map(([path, text]) => [path, noComments(text)]);
+  // Names that stand for an id: const NAME = "id", and OBJ.key of const OBJ = { key: "id" }.
+  const names = []; // { file, ref (a regular expression's source), id }
+  for (const [path, text] of code) {
+    for (const m of text.matchAll(/\bconst\s+([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*["'`]([^"'`\n]+)["'`]/g)) if (ids.has(m[2])) names.push({ file: path, name: m[1], ref: `(?<![\\w$.])${escape(m[1])}(?![\\w$])`, id: m[2] });
+    for (const m of text.matchAll(/\bconst\s+([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*\{/g)) {
+      const open = m.index + m[0].length - 1;
+      let depth = 0;
+      let end = open;
+      for (; end < text.length; end++) {
+        if (text[end] === "{") depth++;
+        else if (text[end] === "}" && --depth === 0) break;
+      }
+      for (const k of text.slice(open, end).matchAll(/([A-Za-z_$][\w$]*)\s*:\s*["'`]([^"'`\n]+)["'`]/g)) if (ids.has(k[2])) names.push({ file: path, name: m[1], ref: `(?<![\\w$.])${escape(m[1])}\\.${escape(k[1])}(?![\\w$])`, id: k[2] });
+    }
+  }
+  const sees = (path, text, n) => n.file === path || new RegExp(`import[^;]*[{,\\s]${escape(n.name)}[\\s,}][^;]*from\\s*["'][^"']*${escape(n.file.split("/").pop().replace(/\.ts$/, ""))}["']`).test(text);
+
+  const plays = new Map(rows.map((r) => [r.id, []]));
+  const add = (id, at) => {
+    const list = plays.get(id);
+    if (list && !list.some((p) => p.file === at.file && p.line === at.line)) list.push(at);
+  };
+  const unread = [];
+  for (const [path, text] of code) {
+    const mine = names.filter((n) => sees(path, text, n));
+    for (const m of text.matchAll(new RegExp(`(?<![\\w$.])(${WRITERS.join("|")})\\(`, "g"))) {
+      const open = m.index + m[0].length - 1;
+      const call = callText(text, open);
+      const found = [];
+      for (const s of call.matchAll(/["'`]([^"'`\n]+)["'`]/g)) if (ids.has(s[1])) found.push([s[1], open + s.index]);
+      for (const n of mine) for (const s of call.matchAll(new RegExp(n.ref, "g"))) found.push([n.id, open + s.index]);
+      for (const [id, index] of found) add(id, { file: path, line: lineAt(text, index), how: `\`${m[1]}\`` });
+      // A writer's own definition (`const sounding = (`) is no call; a call with no id the tool can read is told.
+      if (!found.length) unread.push({ file: path, line: lineAt(text, m.index), writer: m[1], text: text.slice(m.index, m.index + 90).split("\n")[0].trim() });
+    }
+  }
+  const missingRoads = [];
+  for (const road of ROADS) {
+    const file = code.find(([p]) => p === road.file);
+    const start = file ? file[1].indexOf(road.from) : -1;
+    const end = start < 0 ? -1 : file[1].indexOf(road.to, start);
+    if (start < 0 || end < 0) {
+      missingRoads.push(road);
+      continue;
+    }
+    for (const s of file[1].slice(start, end).matchAll(/["'`]([^"'`\n]+)["'`]/g)) if (ids.has(s[1])) add(s[1], { file: road.file, line: lineAt(file[1], start + s.index), how: road.why });
+  }
+  // Lines that name the id and play nothing.
+  const named = new Map(rows.map((r) => [r.id, []]));
+  for (const [path, text] of code)
+    for (const s of text.matchAll(/["'`]([^"'`\n]+)["'`]/g))
+      if (ids.has(s[1])) {
+        const line = lineAt(text, s.index);
+        if (!plays.get(s[1]).some((p) => p.file === path && p.line === line)) named.get(s[1]).push({ file: path, line });
+      }
+  const out = rows.map((r) => {
+    const p = plays.get(r.id).sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
+    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN" };
+  });
+  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), unread, missingRoads, files: files.length };
+};
+
+const cell = (s) => String(s).replace(/\|/g, "/").replace(/\n/g, " ");
+export const playedText = (t) => {
+  const o = [];
+  o.push("# What plays each sound of the game's own", "");
+  o.push("MADE BY A TOOL, never by hand: `npm run sound:played` (src/sound/testing/played.mjs) reads `sound/sounds.json` and every `.ts` file of `src/` but `src/sound/testing/`, and writes this file. Do not edit it: run the tool. `tests/livesound.played.test.ts` holds that every row of the list is here once and that the rows marked as played are those the code plays now.", "");
+  o.push("\"The game's own\" is every row of the list that is not in the group `shop`. \"Plays it today\" is READ in the code: a line that writes that sound into the log (`sounding`, `addSound`, `startBed`), or a stretch of code whose ids reach one (named in the cell). It is not MEASURED in a night: a line may stand in code that no night reaches. A line that only names the id and writes no sound is in its own column.", "");
+  o.push("\"The unit and phase that will\": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So each such row says UNKNOWN. The list's own words for the source and the moment are beside it; they are STATED by the list, and they are not an answer to who builds it or when.", "");
+  o.push(`Rows: ${t.rows.length}. Played today by a line of the code: ${t.played.length}. UNKNOWN: ${t.unknown.length}. Files read: ${t.files}.`, "");
+  o.push("| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when |", "|---|---|---|---|---|---|");
+  for (const r of t.rows)
+    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} |`);
+  o.push("", "## The rows that say UNKNOWN", "", t.unknown.length ? t.unknown.join(", ") : "none", "");
+  o.push("## Calls of a writer the tool read no id of the list from", "", "Each is a call whose id is not a string or a name the tool can follow (a variable, a row of another list). They are listed so that a sound played by such a call is not taken as unplayed without a look.", "");
+  for (const u of t.unread) o.push(`- ${u.file}:${u.line} \`${cell(u.text).replace(/`/g, "'")}\``);
+  if (!t.unread.length) o.push("none");
+  return o.join("\n") + "\n";
+};
+
+export const gameRows = (root = ROOT) => JSON.parse(readFileSync(join(root, "sound/sounds.json"), "utf8")).sounds.filter((r) => r.group !== "shop");
+
+const main = () => {
+  const t = playedTable(gameRows(), readTree());
+  if (t.missingRoads.length) {
+    for (const r of t.missingRoads) console.error(`sound:played: the stretch "${r.from}" of ${r.file} is not found; the tool must be taught where it went.`);
+    return 2;
+  }
+  const text = playedText(t);
+  const file = join(ROOT, OUT);
+  if (process.argv.includes("--check")) {
+    const same = existsSync(file) && readFileSync(file, "utf8") === text;
+    console.log(same ? `sound:played: ${OUT} is what the tool writes now (${t.rows.length} rows, ${t.played.length} played today, ${t.unknown.length} UNKNOWN).` : `sound:played: ${OUT} is NOT what the tool writes now. Run npm run sound:played.`);
+    return same ? 0 : 1;
+  }
+  writeFileSync(file, text);
+  console.log(`sound:played: ${OUT} written: ${t.rows.length} rows, ${t.played.length} played today by a line of the code, ${t.unknown.length} UNKNOWN, ${t.unread.length} writer calls with no id read, ${t.files} files read.`);
+  return 0;
+};
+
+if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) process.exit(main());

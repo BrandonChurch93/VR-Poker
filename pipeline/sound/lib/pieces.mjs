@@ -54,7 +54,31 @@ export const BUYERS = {
   // Rows of kind `one` (Decision B22, road i: a row's own hole number is only for an event of more than one sound).
   "dice.floor": "a die bouncing, then rolling off into a corner: the bounces and then the roll's end",
   "beer.cap": "a short hiss and then the cap tinking down: two sounds with air between them",
+  // The manager's call M44 (Dec 2, 2026, 8:55 AM MT): "crackers.string is a row whose sounds_like names an event of
+  // more than one sound: the string, then its last straggler." "The same reading for every such row: tape.load's
+  // 'the door pressed shut' is its last step, not a tick." No word of a row and no check is changed by this.
+  "crackers.string": "the string of cracks, then its last straggler (the manager's call M44)",
+  "tape.load": "the door opened, the cassette dropped in, the door pressed shut: its last step is a sound of its own (the manager's call M44)",
+  // The manager's call M47 (Dec 2, 2026, 9:28 AM MT): "six more one rows of the shop name, in their own sounds_like,
+  // sounds that come apart in time". "For these six, as for the two: the take is not cut inside; a sound the row's
+  // words name is not a stray tick and is not trimmed away with the tail". No word of a row, no check and no number
+  // of the config is changed by this, and no call or cost: these rows are of kind `one`, bought as whole takes.
+  "coins.scatter": "the quarters scattering, then \"a few spinning to rest\" (the manager's call M47)",
+  "camera.shot": "\"shutter clack, flash pop, then the motor pushing the print out\" (the manager's call M47)",
+  "flare.strike": "\"scratched on its cap, then catching with a spitting rush\" (the manager's call M47)",
+  "tonic.splash": "\"in three or four splashes\" (the manager's call M47)",
+  "tonic.grow": "\"a soft fizzing on the scalp, then the dry rustle of thick hair\" (the manager's call M47)",
+  "rocket.launch": "\"fuse, a thin rising whistle, a sharp pop\" (the manager's call M47)",
 };
+/**
+ * The `one` rows whose own `sounds_like` names sounds that come apart in time (the manager's calls M44 and M47),
+ * each with the call that names it. For these, and only these, a sound after a hole may be one the words name: it
+ * is not a stray tick, and no take of them ships with it trimmed away (pipeline/sound/lib/shape.mjs, `oneRoads`).
+ * Not here, by M47: coins.break and rocket.skitter ("a late single coin or a late pop is not named by their
+ * sounds_like, so the trim may take it"), ext.start, clip.on and clip.off (their two sounds touch), clip.cut (a
+ * loop). dice.floor and beer.cap were bought before these calls and are not opened again by them.
+ */
+export const NAMED_APART = { "crackers.string": "M44", "tape.load": "M44", "coins.scatter": "M47", "camera.shot": "M47", "flare.strike": "M47", "tonic.splash": "M47", "tonic.grow": "M47", "rocket.launch": "M47" };
 const TWO = {
   "peanut.land": [
     { event: "a peanut landing on felt", pieces: 2, words: "A single unshelled peanut dropped onto a felt table, one tiny soft tap." },

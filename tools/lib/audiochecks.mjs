@@ -118,7 +118,9 @@ export const checkOne = (samples, rate, checks) => {
   const parts = soundingParts(samples, rate, checks);
   let worst = 0;
   for (let i = 1; i < parts.length; i++) worst = Math.max(worst, parts[i].start - parts[i - 1].end);
-  return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
+  // The margin of 1e-9 s is the one `strayTicks` below allows: a hole from 1.6 s to 2.8 s reads as 1.2000000000000002 s, and that is
+  // no hole over 1.2 s (the lead's ruling B160, Dec 2, 2026, 9:54 AM MT). It is no number of the kit made wider.
+  return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds + 1e-9, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
 };
 
 /** What is kept after the main sound when stray ticks are trimmed away with the tail, in seconds. */
