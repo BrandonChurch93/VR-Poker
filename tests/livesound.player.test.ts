@@ -6,6 +6,7 @@ import { config } from "../src/core/config";
 import { addSound, type FrameInfo, type World } from "../src/core/world";
 import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
+import { roomImpulse } from "../src/sound/room";
 import { guardCurve, guardOut } from "../src/sound/player";
 import { FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
@@ -402,18 +403,26 @@ describe("the radio and the one short room", () => {
     const { audio, sound } = await page();
     const rooms = audio.made.filter((n): n is FakeConvolver => n instanceof FakeConvolver);
     expect(rooms.length).toBe(1);
-    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds, 6);
+    // The room is the one of both players (decision B73): the impulse of src/sound/room.ts, one channel, not scaled by the browser.
+    expect(rooms[0].buffer?.duration).toBeCloseTo(config.mix.roomReverbSeconds * TUNING.roomImpulseOverReverb, 6);
+    expect(rooms[0].buffer?.numberOfChannels).toBe(1);
+    expect(rooms[0].normalize).toBe(false);
     expect(rooms[0].reaches(audio.destination)).toBe(true);
     const buses = sound.parts().player?.buses as unknown as Record<string, FakeGain>;
     for (const name of ["voice", "effects", "radio"]) expect(buses[name].reaches(rooms[0]), name).toBe(true);
     expect(buses.beds.reaches(rooms[0])).toBe(false);
     for (const name of ["voice", "effects", "radio", "beds"]) expect(buses[name].reaches(audio.destination), name).toBe(true);
-    // The room's tail is made from the config's seed: the same on every visit, and it dies away.
+    // The tail is made from the config's length alone: the same on every visit, the very impulse of room.ts, and it dies away.
     const again = (await page()).audio.made.find((n): n is FakeConvolver => n instanceof FakeConvolver);
     const a = rooms[0].buffer?.getChannelData(0) as Float32Array;
-    expect(Array.from(again?.buffer?.getChannelData(0) ?? []).slice(0, 64)).toEqual(Array.from(a).slice(0, 64));
+    expect(Array.from(again?.buffer?.getChannelData(0) ?? [])).toEqual(Array.from(a));
+    expect(Array.from(a)).toEqual(Array.from(roomImpulse(config.mix.roomReverbSeconds, audio.sampleRate, config.mix.roomReverbSeconds * TUNING.roomImpulseOverReverb)));
     const loud = (from: number, to: number) => Math.max(...Array.from(a.slice(from, to)).map(Math.abs));
-    expect(loud(a.length - 500, a.length)).toBeLessThan(loud(0, 500) / 100);
+    expect(loud(a.length - 500, a.length)).toBeLessThan(loud(0, 2000) / 100);
+    // The tail's level is the send's alone: each send at TUNING.roomSendDb, the return at 1.
+    const room = sound.parts().player?.room as unknown as { sends: Record<string, FakeGain>; back: FakeGain };
+    for (const name of ["voice", "effects", "radio"]) expect(room.sends[name].gain.value, name).toBeCloseTo(db(TUNING.roomSendDb), 12);
+    expect(room.back.gain.value).toBe(1);
   });
 });
 

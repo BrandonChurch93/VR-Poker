@@ -70,6 +70,12 @@ export const TUNING = {
   guardOversample: "4x" as "none" | "2x" | "4x",
   /** How much of every dry sound is sent to the one short room (mix.roomReverbSeconds). */
   roomSendDb: -14,
+  /**
+   * The length of the room's impulse, as a multiple of mix.roomReverbSeconds (no unit). The combs fall
+   * 60 dB in mix.roomReverbSeconds, and the tail goes on under that: at 2, what is cut off is 116 dB
+   * under the whole (MEASURED by the mixer's owner at 0.5 s), so the cut takes nothing away.
+   */
+  roomImpulseOverReverb: 2,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
   pannerRefDistanceM: 1.0,
   pannerRolloff: 1.0,

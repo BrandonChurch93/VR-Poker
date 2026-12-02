@@ -12,6 +12,7 @@ import type { AudioLike, BufferLike } from "../audio-types";
 import type { Loader } from "../loader";
 import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest";
 import { createPlayer } from "../player";
+import { fallSeconds } from "../room";
 import { TUNING } from "../tuning";
 
 const RATE = 48000;
@@ -134,12 +135,21 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
 };
 
 /** The room's tail against the dry sound, for one row: two renders, with the room and without; the tail is their difference. */
-export const roomOfRow = async (job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number }> => {
+export const roomOfRow = async (job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number; fallSeconds: number; leftOverRightDb: number; dryLeftOverRightDb: number }> => {
   const whole = await renderRow({ ...job, room: true }, true);
   const dry = await renderRow({ ...job, room: false }, true);
-  let tail = 0;
-  for (let ch = 0; ch < 2; ch++) for (let i = 0; i < dry.samples![ch].length; i++) tail += Math.pow(whole.samples![ch][i] - dry.samples![ch][i], 2);
-  return { tailOverDryDb: 10 * Math.log10(tail / dry.energy), dryEnergy: dry.energy, tailEnergy: tail, dryPeakDb: dry.peakDb };
+  const side = [0, 0];
+  const left = new Float32Array(dry.samples![0].length);
+  for (let ch = 0; ch < 2; ch++)
+    for (let i = 0; i < dry.samples![ch].length; i++) {
+      const v = whole.samples![ch][i] - dry.samples![ch][i];
+      side[ch] += v * v;
+      if (ch === 0) left[i] = v;
+    }
+  const tail = side[0] + side[1];
+  const drySide = [0, 1].map((ch) => dry.samples![ch].reduce((e, v) => e + v * v, 0));
+  // The tail's length: the time it takes to fall 60 dB (fallSeconds of src/sound/room.ts), read off the left channel.
+  return { tailOverDryDb: 10 * Math.log10(tail / dry.energy), dryEnergy: dry.energy, tailEnergy: tail, dryPeakDb: dry.peakDb, fallSeconds: fallSeconds(left, 48000), leftOverRightDb: 10 * Math.log10(side[0] / side[1]), dryLeftOverRightDb: 10 * Math.log10(drySide[0] / drySide[1]) };
 };
 
 // ---- a take through the player ----

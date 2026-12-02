@@ -6,6 +6,7 @@ import soundsRaw from "../sound/sounds.json";
 import { config } from "../src/core/config";
 import { BED_IDS } from "../src/sound/book";
 import { liveLevelOf } from "../src/sound/player";
+import { fallSeconds, ROOM_ALLPASS, ROOM_COMBS, roomDelayAt, roomImpulse, roomOf } from "../src/sound/room";
 import { TUNING } from "../src/sound/tuning";
 import { readManifest, type Manifest } from "../src/sound/manifest";
 import { bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
@@ -226,3 +227,75 @@ describe("the mixer and the live player set one level (M31)", () => {
     expect(apart).toEqual([]);
   });
 });
+
+// ONE ROOM FOR BOTH PLAYERS (decision B73). The mixer's room is the reference (`reverbOf` and
+// `roomTailOverDryDb` of tools/lib/mixer.mjs). The live player plays the impulse of
+// src/sound/room.ts in the browser's convolver, unscaled, behind a send of TUNING.roomSendDb: here
+// the same sum is done in plain numbers (the click folded with the impulse), and set beside the
+// mixer's. The same click through the real browser is measured in tests/livesound.browser.test.ts.
+describe("the mixer and the live player have one room (B73)", () => {
+  const rate = 48000;
+  const seconds = config.mix.roomReverbSeconds;
+  // @ts-expect-error tools/lib/mixer.mjs is plain JavaScript with no types of its own.
+  const mixerLib = async () => (await import("../tools/lib/mixer.mjs")) as { CLICK: { hz: number; seconds: number; db: number }; reverbOf(x: Float32Array, seconds: number, rate?: number): Float32Array; roomTailOverDryDb(seconds: number, sendDb: number): number };
+  const energy = (x: ArrayLike<number>) => {
+    let e = 0;
+    for (let i = 0; i < x.length; i++) e += x[i] * x[i];
+    return e;
+  };
+  it("gives the mixer's test click the same tail: its energy within 1.5 dB, its fall of 60 dB within 20 per cent", async () => {
+    const { CLICK, reverbOf, roomTailOverDryDb } = await mixerLib();
+    const click = new Float32Array(Math.round((seconds * 3 + 1) * rate));
+    const n = Math.round(CLICK.seconds * rate);
+    for (let i = 0; i < n; i++) click[i] = Math.pow(10, CLICK.db / 20) * Math.sin((2 * Math.PI * CLICK.hz * i) / rate);
+    // The live player's room: the click folded with the impulse the player hands the convolver.
+    const impulse = roomImpulse(seconds, rate, seconds * TUNING.roomImpulseOverReverb);
+    const live = new Float32Array(click.length);
+    for (let i = 0; i < n; i++) for (let k = 0; k < impulse.length && i + k < live.length; k++) live[i + k] += click[i] * impulse[k];
+    const liveDb = 10 * Math.log10((energy(live) * Math.pow(10, TUNING.roomSendDb / 10)) / energy(click));
+    const mixerDb = roomTailOverDryDb(seconds, TUNING.roomSendDb);
+    const mixerTail = reverbOf(click, seconds, rate);
+    const fall = { live: fallSeconds(live, rate), mixer: fallSeconds(mixerTail, rate) };
+    console.log(`One room, MEASURED in plain numbers: the click's tail over the dry click, live ${liveDb.toFixed(2)} dB, mixer ${mixerDb.toFixed(2)} dB, apart ${(liveDb - mixerDb).toFixed(3)} dB; the fall of 60 dB, live ${fall.live.toFixed(3)} s, mixer ${fall.mixer.toFixed(3)} s.`);
+    expect(Math.abs(liveDb - mixerDb)).toBeLessThanOrEqual(MAX_APART_DB);
+    expect(fall.mixer).toBeGreaterThan(0);
+    expect(Math.abs(fall.live - fall.mixer) / fall.mixer).toBeLessThanOrEqual(0.2);
+  });
+  // WAITING ON TOOLS (decision B81, 2 December 2026, 6:12 AM MT). The live player's send is after the
+  // place, so a tail keeps its sound's place; that is the reference. The mixer still sums one channel and
+  // puts its tail in the middle; its owner brings it to the live player's way (the room run on left and
+  // right apart, after the place). Until tools/lib/mixer.mjs can say the left over right of the tail of a
+  // placed click, there is no mixer's number to compare. The live player's own number is measured in
+  // tests/livesound.browser.test.ts (B81). When the mixer has it: compare the two within MAX_APART_DB here.
+  it.todo("gives a click placed off the middle the same left over right in its tail in both players, within 1.5 dB (waiting on tools: the mixer's tail is still in the middle, decision B81)");
+  it("is the mixer's own network, sample for sample, at the mixer's rate", async () => {
+    const { reverbOf } = await mixerLib();
+    const x = new Float32Array(rate);
+    x[0] = 1;
+    const mixers = reverbOf(x, seconds, rate);
+    const mine = roomImpulse(seconds, rate, 1);
+    let widest = 0;
+    for (let i = 0; i < mine.length; i++) widest = Math.max(widest, Math.abs(mine[i] - mixers[i]));
+    expect(widest).toBeLessThan(1e-6);
+    // No dry sound in it: silence up to the shortest comb, and it dies away.
+    const shortest = Math.min(...ROOM_COMBS);
+    expect(energy(mine.subarray(0, shortest))).toBe(0);
+    expect(mine[shortest]).not.toBe(0);
+    expect(energy(mine.subarray(mine.length - 4800))).toBeLessThan(energy(mine.subarray(0, 4800)) * 1e-6);
+  });
+  it("is pure: the same numbers give the same impulse, and the delays follow the rate", () => {
+    expect(Array.from(roomImpulse(seconds, rate, 0.25))).toEqual(Array.from(roomImpulse(seconds, rate, 0.25)));
+    expect(roomImpulse(seconds, rate, 1).length).toBe(rate);
+    expect(roomDelayAt(ROOM_COMBS[0], rate)).toBe(ROOM_COMBS[0]);
+    expect(roomDelayAt(ROOM_COMBS[0], 44100)).toBe(Math.round((ROOM_COMBS[0] * 44100) / 48000));
+    expect(ROOM_ALLPASS.length).toBe(2);
+    // At another rate the tail has the same energy within 0.5 dB and the same length within 5 per cent.
+    const a = roomImpulse(seconds, 48000, 1.5);
+    const b = roomImpulse(seconds, 44100, 1.5);
+    expect(Math.abs(10 * Math.log10(energy(a) / energy(b)))).toBeLessThan(0.5);
+    expect(Math.abs(fallSeconds(a, 48000) - fallSeconds(b, 44100)) / fallSeconds(a, 48000)).toBeLessThan(0.05);
+    // A room of no length is silent.
+    expect(energy(roomOf(Float32Array.from([1, 0, 0, 0]), 0, rate))).toBe(0);
+  });
+});
+

@@ -20,7 +20,6 @@
 //     the tape wider and louder (kit/12-SOUND.md, section 7)
 // In capture this file is never made: nothing plays, and `npm run mix` reads the same log.
 import type { ShowcaseConfig } from "../core/config";
-import { createRandom } from "../core/random";
 import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
@@ -28,6 +27,7 @@ import { BED_IDS } from "./book";
 import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import { placeOf } from "./places";
+import { roomImpulse } from "./room";
 import { TUNING } from "./tuning";
 
 const db = gainOfDb;
@@ -184,16 +184,15 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
     radio: gainNode(1),
   };
   for (const b of Object.values(buses)) b.connect(master);
-  // The one short room. Its tail is made from the config's seed, so it is the same room on every visit.
+  // The one short room, the same in both players (decision B73, src/sound/room.ts): the mixer's own
+  // network as one impulse. The browser's scaling of the impulse is off, so the tail's level is the
+  // send's alone. One channel: the browser plays each side of a sound through it, so a tail keeps
+  // the place of its sound.
   const room = audio.createConvolver();
-  const tail = audio.createBuffer(2, Math.max(1, Math.round(mix.roomReverbSeconds * audio.sampleRate)), audio.sampleRate);
-  const noise = createRandom(config.seed).stream("sound.room");
-  for (let ch = 0; ch < tail.numberOfChannels; ch++) {
-    const data = tail.getChannelData(ch);
-    // Down 60 dB at the end of mix.roomReverbSeconds.
-    for (let i = 0; i < data.length; i++) data[i] = (noise.next() * 2 - 1) * Math.pow(10, (-3 * i) / data.length);
-  }
-  room.normalize = true;
+  const impulse = roomImpulse(mix.roomReverbSeconds, audio.sampleRate, mix.roomReverbSeconds * TUNING.roomImpulseOverReverb);
+  const tail = audio.createBuffer(1, impulse.length, audio.sampleRate);
+  tail.getChannelData(0).set(impulse);
+  room.normalize = false;
   room.buffer = tail;
   const roomReturn = gainNode(1);
   room.connect(roomReturn);

@@ -13,16 +13,17 @@ import { launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error a plain .mjs tool, no types
 import { serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error a plain .mjs tool, no types
-import { truePeakDb } from "../tools/lib/mixer.mjs";
+import { CLICK, reverbOf, roomTailOverDryDb, truePeakDb } from "../tools/lib/mixer.mjs";
 import { config } from "../src/core/config";
 import type { MadeUpTake, RowAnswer, RowJob, TakeAnswer } from "../src/sound/testing/offline";
+import { fallSeconds } from "../src/sound/room";
 import { TUNING } from "../src/sound/tuning";
 
 interface Offline {
   renderRow(job: RowJob, keep?: boolean): Promise<RowAnswer>;
   renderTake(take: string | MadeUpTake, manifestUrl: string, options?: { room?: boolean; guard?: boolean; tailSeconds?: number }): Promise<TakeAnswer>;
   chunk(channel: number, from: number, count: number): string;
-  roomOfRow(job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number }>;
+  roomOfRow(job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number; fallSeconds: number; leftOverRightDb: number; dryLeftOverRightDb: number }>;
 }
 declare const soundOffline: Offline;
 interface Page {
@@ -94,7 +95,29 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     expect(voice.tailOverDryDb).toBeCloseTo(plain.tailOverDryDb, 2);
     // The tail is under the dry sound by more than the send alone.
     expect(plain.tailOverDryDb).toBeLessThan(TUNING.roomSendDb);
+    // ONE ROOM FOR BOTH PLAYERS (decision B73): the mixer's room is the reference. The same click and the
+    // same send: the tail's energy within 1.5 dB of the mixer's, and its fall of 60 dB within 20 per cent.
+    const seconds = config.mix.roomReverbSeconds;
+    const mixerDb = roomTailOverDryDb(seconds, TUNING.roomSendDb) as number;
+    const x = new Float32Array(Math.round(2.5 * 48000));
+    for (let i = 0; i < Math.round(CLICK.seconds * 48000); i++) x[i] = Math.pow(10, CLICK.db / 20) * Math.sin((2 * Math.PI * CLICK.hz * i) / 48000);
+    const mixerFall = fallSeconds(reverbOf(x, seconds, 48000) as Float32Array, 48000);
+    console.log(`One room, MEASURED in the browser: the click's tail over the dry click ${plain.tailOverDryDb.toFixed(2)} dB, the mixer's ${mixerDb.toFixed(2)} dB, apart ${(plain.tailOverDryDb - mixerDb).toFixed(2)} dB; the fall of 60 dB ${plain.fallSeconds.toFixed(3)} s, the mixer's ${mixerFall.toFixed(3)} s; the tail's left over right ${plain.leftOverRightDb.toFixed(2)} dB.`);
+    expect(Math.abs(plain.tailOverDryDb - mixerDb)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(voice.tailOverDryDb - mixerDb)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(plain.fallSeconds - mixerFall) / mixerFall).toBeLessThanOrEqual(0.2);
     console.log(`The room in the browser, MEASURED: one test click (1000 Hz, 5 ms, -6 dB) at a send of ${TUNING.roomSendDb} dB: the tail's energy over the dry click's ${plain.tailOverDryDb.toFixed(2)} dB (as a voice ${voice.tailOverDryDb.toFixed(2)} dB).`);
+  }, 60_000);
+
+  it("B81: the tail of a click placed off the middle keeps the click's place: its left over right is the dry click's within 1.5 dB", async () => {
+    // One metre to the right and one in front of a head at the middle that faces -z.
+    const placed = await page.evaluate((j) => soundOffline.roomOfRow(j), click({ id: "test.click", kind: "sound", at: [1, 0, -1] }, {}));
+    console.log(`The tail's place, MEASURED in the browser: a click at [1, 0, -1]: the dry click's left over right ${placed.dryLeftOverRightDb.toFixed(2)} dB, its tail's ${placed.leftOverRightDb.toFixed(2)} dB; the tail over the dry click ${placed.tailOverDryDb.toFixed(2)} dB.`);
+    // Off the middle: the right side is the louder one, in the dry click and in its tail.
+    expect(placed.dryLeftOverRightDb).toBeLessThan(-1.5);
+    expect(Math.abs(placed.leftOverRightDb - placed.dryLeftOverRightDb)).toBeLessThanOrEqual(1.5);
+    // The place does not change how much tail a sound has.
+    expect(Math.abs(placed.tailOverDryDb - (roomTailOverDryDb(config.mix.roomReverbSeconds, TUNING.roomSendDb) as number))).toBeLessThanOrEqual(1.5);
   }, 60_000);
 
   // ---- the guard at the master (decision B74) ----
