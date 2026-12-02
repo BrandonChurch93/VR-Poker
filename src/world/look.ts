@@ -20,6 +20,9 @@ export interface MaterialNumbers {
   bandY?: number;
   bandSoft?: number;
   bandColour?: string;
+  /** Where the band is not painted: past `xFrom` across the room and past `zFrom` along it, the end `softM` metres soft. */
+  bandOff?: { xFrom: number; zFrom: number; softM: number; note?: string };
+  bandOffLeft?: { xTo: number; zFrom: number; softM: number; note?: string };
   layer: LayerRecipe;
 }
 export type MaterialName = "clay" | "plaster" | "wood" | "steel" | "floor" | "wool" | "leather" | "satin" | "knit" | "denim" | "backdrop" | "plain" | "enamel";
