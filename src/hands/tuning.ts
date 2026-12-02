@@ -19,8 +19,8 @@ export const handsTuning = {
   /** The watch shows when the back of the left wrist faces the eyes this squarely (cosine) and within this distance. */
   watchFacing: 0.85,
   watchWithinM: 0.6,
-  /** The watch's button and the help's two items, in the left wrist's frame, and how near a fingertip must be. */
-  watchSpots: { watch: [0, 0.022, 0.035], seat: [0.06, 0.025, 0.01], leave: [0.06, 0.025, 0.06] } as Record<string, [number, number, number]>,
+  /** The watch's own button, in the left wrist's frame, and how near a fingertip must be. (The help's two items: src/hands/watch.ts, from src/ui/help.ts.) */
+  watchButton: [0, 0.022, 0.035] as [number, number, number],
   watchTouchM: 0.022,
   /** A free hand this near a card of the held fan is still choosing cards: the draw is not counted yet. */
   fanReachM: 0.2,

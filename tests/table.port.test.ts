@@ -1,19 +1,20 @@
 // The real hands unit (src/hands: its system, its move reader, its scripted hands) on the REAL table,
-// through src/scenes/table/port.ts, in the engine. No fake table here. Ticks are stepped; nothing waits.
+// through the one port (src/hands/table-port.ts), in the engine as the engine joins them. No fake table
+// here. Ticks are stepped; nothing waits.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
-import { handsSystem, movesSystem, scriptedHands, type ScriptStep } from "../src/hands";
+import { handsSystem, movesSystem, scriptedHands, tableFollowingHands, tablePort, type ScriptStep } from "../src/hands";
 import {
   FAN_ID, SEAT_NAMES, TABLE, cardOfThing, cardsAt, cardsOf, dealHands, deckCards, faceOf, fanShownTo, halfOf, insideASolid, moneyOf,
-  pastTheLine, radiusOf, system, tablePort,
+  pastTheLine, radiusOf, system,
 } from "../src/scenes/table";
 
 const clock = clockNumbers();
-const bench = (seed: number, script: (world: ReturnType<typeof createEngine>["world"]) => ScriptStep[], deal = false) => {
+const bench = (seed: number, script: (world: ReturnType<typeof createEngine>["world"]) => ScriptStep[], deal = false, wrapped = true) => {
   const hands = scriptedHands(config, tablePort, createRandom(seed), []);
-  const engine = createEngine({ seed, config, systems: [handsSystem(tablePort), system, movesSystem(tablePort)], source: hands });
+  const engine = createEngine({ seed, config, systems: [handsSystem(tablePort), wrapped ? tableFollowingHands(system) : system, movesSystem(tablePort)], source: hands });
   engine.step(2);
   if (deal) {
     const things = engine.world.things;
@@ -93,17 +94,21 @@ describe("the hands unit's scripted hands on the real table", () => {
     expect(cardsOf(b.things).length).toBe(52);
   });
 
-  it("gives the same end state from the same seed twice", () => {
-    const run = () => {
+  it("gives the same end state from the same seed twice, and the same with or without the hands' wrapper round the table", () => {
+    const run = (wrapped = true) => {
       const b = bench(config.seed, (world) => [
         { do: "take", hand: "right", thing: FAN_ID }, { do: "look", hand: "right" },
         { do: "take", hand: "left", thing: topStack(world).id }, { do: "toss", hand: "left", toward: [0, 0] }, { do: "rest", hand: "left" },
         { do: "knock", hand: "left" }, { do: "rest", hand: "left" },
-      ], true);
+      ], true, wrapped);
       b.play();
       b.engine.step(120);
-      return JSON.stringify(b.world.things);
+      return JSON.stringify(b.world.things.list);
     };
-    expect(run()).toBe(run());
+    const first = run();
+    expect(run()).toBe(first);
+    // The table reads world.hands.more itself (the pose of what is held, the speed and spin of a release),
+    // so `tableFollowingHands` round it changes nothing the things do.
+    expect(run(false)).toBe(first);
   });
 });
