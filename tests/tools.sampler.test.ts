@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown, remadePlanOf, remadeCardFaultsOf, remadeChecksOf, cardLineFaultsOf, cardLineFaultWords, BLIND_HEAD } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown, remadePlanOf, remadeCardFaultsOf, NO_DESCRIPTION, NO_DESCRIPTION_WORDS, NO_DESCRIPTION_FIELD, describesNoSound, toolsWordsOf, remadeChecksOf, cardLineFaultsOf, cardLineFaultWords, BLIND_HEAD } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper
 import { RADIO, RADIO_M57, REMADE, REMADE_NAME, REMADE_PIECES, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -632,7 +632,7 @@ describe("the sampler of the seven cut pieces, by name (kit/addenda/013, section
     expect(g.items.map((i: any) => i.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     // The list is written once, and piece 2 of peanut.ashtray is not in it.
     // Only the ash's cards show the blind tool's words (kit/addenda/013, section 3.1; the lead, Dec 2, 2026, 3:19 PM MT).
-    expect(REMADE_PIECES).toEqual([{ row: "cigar.ash", pieces: [1, 2, 3], blindWords: true }, { row: "watch.button", pieces: [1, 2, 3] }, { row: "peanut.ashtray", pieces: [1] }]);
+    expect(REMADE_PIECES).toEqual([{ row: "cigar.ash", pieces: [1, 2, 3], blindWords: true }, { row: "watch.button", pieces: [1, 2, 3], blindWords: true }, { row: "peanut.ashtray", pieces: [1], blindWords: true }]);
     expect(g.names).toEqual(REMADE_PIECES.map((w: any) => ({ row: w.row, pieces: w.pieces })));
     // Each is the file that ships, and none is marked "listen first" here.
     for (const i of g.items) {
@@ -799,13 +799,53 @@ describe("the sampler of the seven cut pieces, by name (kit/addenda/013, section
     expect(() => remadePlanOf(sounds, madeUp(false))).toThrow(new RegExp(`^${ids.join(", ").replace(/\./g, "\\.")}: no line for the card`));
     const g = remadePlanOf(sounds, madeUp(true));
     expect(g.items.map((i: any) => i.id)).toEqual(ids);
-    expect(g.items.map((i: any) => typeof i.blindWords)).toEqual(["string", "string", "string", "undefined", "undefined", "undefined", "undefined"]);
+    expect(g.items.map((i: any) => typeof i.blindWords)).toEqual(["string", "string", "string", "string", "string", "string", "string"]);
+    // M76: of the seven, the one id held in the tool's list shows the manager's sentence, not the answer.
+    expect(g.items.filter((i: any) => i.noDescription).map((i: any) => i.id)).toEqual(["watch.button.2"]);
     expect(Math.min(...g.items.map((i: any) => i.cardLine.length))).toBeGreaterThanOrEqual(200);
     inTmp((dir) => {
       expect(remadeCardFaultsOf(g, { width, height, fps, dir })).toEqual([]);
       const tl = timelineOf(g.items, fps);
       const drawn = drawCardsWhole({ width, height, dry: true, cards: cardsOf(g, tl, dir).slice(1) }, join(dir, "cards.json")).cards;
       expect(remadeChecksOf(tl.items, drawn, madeUp(true))).toEqual({ everyPieceOneOfTheSeven: true, everyCardLineWhole: true, everyCardLineTheRecords: true, everyToolsWordsTheRecords: true });
+      expect(drawn.map((c: any) => c.told[1].text)).toEqual(ids.map((id: string) => (id === "watch.button.2" ? NO_DESCRIPTION_WORDS : `${BLIND_HEAD}${words}`)));
+    });
+  });
+
+  it("M76: an answer of the blind tool that describes no sound is not printed; the card says so in the manager's words, and which answers those are is the record's mark or the tool's list, never read off the words", () => {
+    // The manager's sentence, word for word (his call M76, Dec 2, 2026, 3:38 PM MT, through the lead's mail of 3:43 PM MT).
+    expect(NO_DESCRIPTION_WORDS).toBe("The listening tool gave no description of this piece.");
+    // Until the buyer's field is on its branch: one list beside the cards' code. Today watch.button.2 alone.
+    expect(NO_DESCRIPTION).toEqual(["watch.button.2"]);
+    expect(NO_DESCRIPTION_FIELD).toBe("describesNoSound");
+    const described = (words: string, mark?: boolean) => ({ wordCut: { described: { words, ...(mark === undefined ? {} : { describesNoSound: mark }) } } });
+    // The list, where the record has no mark. The words are never read: "Silence." on another id prints as the tool's words.
+    expect(describesNoSound("watch.button.2", described("Silence."))).toBe(true);
+    expect(describesNoSound("watch.button.2", described("A person speaking."))).toBe(true);
+    expect(describesNoSound("watch.button.1", described("Silence."))).toBe(false);
+    expect(describesNoSound("cigar.ash.1", described("No audio was provided."))).toBe(false);
+    // The record's mark wins over the list, both ways.
+    expect(describesNoSound("watch.button.2", described("A small click.", false))).toBe(false);
+    expect(describesNoSound("cigar.ash.1", described("No audio was provided.", true))).toBe(true);
+    // On the card: his sentence alone, no head and no answer; the answer stays on the piece for the record.
+    const held = ["chip.one.2"];
+    const g = remadePlanOf(tinySounds, whole(), three, { noDescription: held });
+    expect(g.items.map((i: any) => [i.id, i.blindWords, i.noDescription])).toEqual([["chip.one.2", "No audio was provided.", true], ["chip.one.1", WORDS, undefined], ["cards.deal.1", undefined, undefined]]);
+    expect(g.items.map((i: any) => (typeof i.blindWords === "string" ? toolsWordsOf(i) : null))).toEqual([NO_DESCRIPTION_WORDS, `${BLIND_HEAD}${WORDS}`, null]);
+    inTmp((dir) => {
+      const tl = timelineOf(g.items, fps);
+      const cards = cardsOf(g, tl, dir);
+      expect(cards[1].blocks.map((b: any) => b.text)).toEqual(["one chip set down", LINE_TWO, NO_DESCRIPTION_WORDS]);
+      expect(JSON.stringify(cards[1])).not.toContain("No audio was provided.");
+      const drawn = drawCardsWhole({ width, height, dry: true, cards: cards.slice(1) }, join(dir, "cards.json")).cards;
+      expect(drawn.map((c: any) => c.told.map((t: any) => t.text))).toEqual([[LINE_TWO, NO_DESCRIPTION_WORDS], [LINE, `${BLIND_HEAD}${WORDS}`], [LINE_DEAL]]);
+      expect(cardLineFaultsOf(tl.items, drawn)).toEqual([]);
+      // The check holds the card to the record and the mark: the answer printed where it describes no sound is false.
+      expect(remadeChecksOf(tl.items, drawn, whole(), three, held).everyToolsWordsTheRecords).toBe(true);
+      expect(remadeChecksOf(tl.items, drawn, whole(), three, []).everyToolsWordsTheRecords).toBe(false);
+      const marked = withRecord(whole().record.sfx.map((x: any) => (x.id === "chip.one.2" ? { ...x, wordCut: { described: { ...x.wordCut.described, describesNoSound: true } } } : x)));
+      expect(remadeChecksOf(tl.items, drawn, marked, three, []).everyToolsWordsTheRecords).toBe(true);
+      expect(remadePlanOf(tinySounds, marked, three, { noDescription: [] }).items[0].noDescription).toBe(true);
     });
   });
 

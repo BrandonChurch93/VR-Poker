@@ -36,13 +36,14 @@ export const SAMPLER_NUMBERS = Object.freeze({
  * them. tools/sampler.mjs --remade plays these BY NAME, each once, under REMADE_NAME, and draws on each card
  * the line the sound's buyer wrote in its record (`cardLine`).
  * `blindWords`: the cards of this row also show the blind tool's words on the cut, read from the record
- * (kit/addenda/013, section 3.1, says it of the ash; the lead's ruling of Dec 2, 2026, 3:19 PM MT: on for
- * cigar.ash, off for the other two rows).
+ * (kit/addenda/013, section 3.1, says it of the ash; the manager's call M76, Dec 2, 2026, 3:38 PM MT, speaks
+ * of all seven answers, so it is on for the three rows). An answer that describes no sound is not printed:
+ * NO_DESCRIPTION of tools/sampler.mjs.
  */
 export const REMADE_PIECES = Object.freeze([
   Object.freeze({ row: "cigar.ash", pieces: Object.freeze([1, 2, 3]), blindWords: true }),
-  Object.freeze({ row: "watch.button", pieces: Object.freeze([1, 2, 3]) }),
-  Object.freeze({ row: "peanut.ashtray", pieces: Object.freeze([1]) }),
+  Object.freeze({ row: "watch.button", pieces: Object.freeze([1, 2, 3]), blindWords: true }),
+  Object.freeze({ row: "peanut.ashtray", pieces: Object.freeze([1]), blindWords: true }),
 ]);
 /** The words of that sampler's name, in <Group>'s place of export.files.soundSampler. */
 export const REMADE_NAME = "Remade Pieces";

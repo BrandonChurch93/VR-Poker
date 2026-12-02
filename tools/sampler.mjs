@@ -128,6 +128,26 @@ export const onANote = (file) => typeof file === "string" && /\.note(\.remake)?\
 export const BLIND_HEAD = "A tool's words on this cut, not a hearing: ";
 
 /**
+ * THE MANAGER'S CALL M76 (Dec 2, 2026, 3:38 PM MT): an answer of the blind tool that describes no sound is not
+ * printed as if it described one, and it is not left off in silence. That card says, in his words,
+ * NO_DESCRIPTION_WORDS; the record keeps the answer word for word. Which answers describe no sound is NOT guessed
+ * from the words by this tool: the sound's buyer marks it in the piece's record (`NO_DESCRIPTION_FIELD` of
+ * wordCut.described, true or false). Until that field is on the buyer's branch the ids are held here, in
+ * NO_DESCRIPTION (the lead's word of Dec 2, 2026, 3:43 PM MT: today watch.button.2 alone, whose answer in
+ * force is "Silence."). Where the record has the field, the record wins and this list is not read.
+ */
+export const NO_DESCRIPTION_WORDS = "The listening tool gave no description of this piece.";
+export const NO_DESCRIPTION = Object.freeze(["watch.button.2"]);
+export const NO_DESCRIPTION_FIELD = "describesNoSound";
+/** Whether a piece's answer describes no sound: the record's own mark where it has one, else NO_DESCRIPTION. Pure. */
+export const describesNoSound = (id, entry, held = NO_DESCRIPTION) => {
+  const mark = entry?.wordCut?.described?.[NO_DESCRIPTION_FIELD];
+  return typeof mark === "boolean" ? mark : held.includes(id);
+};
+/** The words a piece's card shows of the blind tool (M76): his sentence, or the head and the record's words. Pure. */
+export const toolsWordsOf = (item) => (item.noDescription ? NO_DESCRIPTION_WORDS : `${BLIND_HEAD}${item.blindWords}`);
+
+/**
  * THE SAMPLER "REMADE PIECES" (kit/addenda/013, section 3.6): the seven cut pieces of `asked` (REMADE_PIECES)
  * BY NAME, each once, in that order, each with the line of its record: `cardLine` of the piece's entry of
  * record.sfx in the list of what ships, as the sound's buyer wrote it. This tool writes no such line and
@@ -145,7 +165,7 @@ export const remadePlanOf = (sounds, manifest, asked = REMADE_PIECES, opts = {})
   if (noLine.length) throw new Error(`${noLine.join(", ")}: no line for the card (\`cardLine\`) in ${noLine.length === 1 ? "its entry" : "their entries"} of record.sfx in the list of what ships. The sampler "${group.name}" shows the line of each piece's record and writes none of its own: nothing was made.`);
   const noWords = group.items.filter((item) => blind.has(item.row) && !said(entryOf.get(item.id)?.wordCut?.described?.words)).map((item) => item.id);
   if (noWords.length) throw new Error(`${noWords.join(", ")}: no words of the blind tool on the cut (\`wordCut.described.words\`) in ${noWords.length === 1 ? "its entry" : "their entries"} of record.sfx in the list of what ships. The cards of that row show them (kit/addenda/013, section 3.1): nothing was made.`);
-  const items = group.items.map((item) => ({ ...item, cardLine: entryOf.get(item.id).cardLine, ...(blind.has(item.row) ? { blindWords: entryOf.get(item.id).wordCut.described.words } : {}) }));
+  const items = group.items.map((item) => ({ ...item, cardLine: entryOf.get(item.id).cardLine, ...(blind.has(item.row) ? { blindWords: entryOf.get(item.id).wordCut.described.words, ...(describesNoSound(item.id, entryOf.get(item.id), opts.noDescription ?? NO_DESCRIPTION) ? { noDescription: true } : {}) } : {}) }));
   return { ...group, items, remade: true, names: asked.map((w) => ({ row: w.row, pieces: [...w.pieces], ...(w.blindWords ? { blindWords: true } : {}) })) };
 };
 
@@ -171,9 +191,9 @@ export const cardLineFaultsOf = (items, drawn) => {
     const whole = !!card && !card.shortened && card.parts.length === 1;
     if (line !== item.cardLine || !whole) faults.push({ id: item.id, what: "line", characters: item.cardLine.length, fits: line === item.cardLine ? item.cardLine.length : same(line, item.cardLine), ...(card?.cut?.length ? { cut: card.cut } : {}), ...(card && card.parts.length > 1 ? { pictures: card.parts.length } : {}) });
     if (typeof item.blindWords === "string") {
-      const want = `${BLIND_HEAD}${item.blindWords}`;
+      const want = toolsWordsOf(item);
       const words = toldOf(BLIND_BLOCK);
-      if (words !== want) faults.push({ id: item.id, what: "tool's words", characters: item.blindWords.length, fits: Math.max(0, same(words, want) - BLIND_HEAD.length) });
+      if (words !== want) faults.push({ id: item.id, what: "tool's words", characters: item.noDescription ? want.length : item.blindWords.length, fits: item.noDescription ? same(words, want) : Math.max(0, same(words, want) - BLIND_HEAD.length) });
     }
   });
   return faults;
@@ -318,7 +338,7 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
         // then, where the row shows them, the blind tool's words of the record under their head (BLIND_BLOCK).
         // Neither runs on and neither is cut: cards.py tells both back as drawn (`tell`), and the tool holds them against the record.
         ...(typeof item.cardLine === "string" ? [{ style: "small", accent: true, tell: true, text: item.cardLine }] : []),
-        ...(typeof item.blindWords === "string" ? [{ style: "small", tell: true, text: `${BLIND_HEAD}${item.blindWords}` }] : []),
+        ...(typeof item.blindWords === "string" ? [{ style: "small", tell: true, text: toolsWordsOf(item) }] : []),
       ],
       footer: `${item.file}  |  ${item.loop ? `a loop, its stretch of ${seconds(item.seconds)} played once` : seconds(item.seconds)}  |  starts at ${item.startSeconds.toFixed(2)} s${takeShown(item, group) ? `  |  bought take: ${item.takeFile}` : ""}`,
     });
@@ -437,9 +457,10 @@ export const remadeCardFaultsOf = (group, { width, height, fps, dir, own = OWN, 
  * - everyCardLineTheRecords: the line as drawn is the record's `cardLine`, character for character.
  * - everyToolsWordsTheRecords (only where a row of the seven shows the blind tool's words): on each card of
  *   such a row the words as drawn are the head and the record's wordCut.described.words, character for
- *   character, and no other card shows such words.
+ *   character, and no other card shows such words. Where the answer describes no sound (M76: the record's
+ *   mark, or `held` until the record has one) the card shows the manager's sentence and not the answer.
  */
-export const remadeChecksOf = (items, drawn, manifest, seven = REMADE_PIECES) => {
+export const remadeChecksOf = (items, drawn, manifest, seven = REMADE_PIECES, held = NO_DESCRIPTION) => {
   const names = new Set(seven.flatMap((w) => w.pieces.map((n) => `${w.row}|${n}`)));
   const blind = new Set(seven.filter((w) => w.blindWords).map((w) => w.row));
   const entryOf = new Map((Array.isArray(manifest?.record?.sfx) ? manifest.record.sfx : []).filter((x) => x && typeof x.id === "string").map((x) => [x.id, x]));
@@ -454,7 +475,8 @@ export const remadeChecksOf = (items, drawn, manifest, seven = REMADE_PIECES) =>
   if (blind.size) checks.everyToolsWordsTheRecords = items.every((item, i) => {
     if (!blind.has(item.row)) return item.blindWords === undefined && toldOf(i, BLIND_BLOCK) === undefined;
     const words = entryOf.get(item.id)?.wordCut?.described?.words;
-    return typeof words === "string" && words !== "" && toldOf(i, BLIND_BLOCK) === `${BLIND_HEAD}${words}`;
+    const none = describesNoSound(item.id, entryOf.get(item.id), held);
+    return typeof words === "string" && words !== "" && item.blindWords === words && !!item.noDescription === none && toldOf(i, BLIND_BLOCK) === (none ? NO_DESCRIPTION_WORDS : `${BLIND_HEAD}${words}`);
   });
   return checks;
 };
@@ -474,7 +496,7 @@ export const cardsListOf = (record) => {
     `opening | ${t(0)} | ${t(record.order.length ? record.order[0].cardFromSeconds : record.format.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | what this video is, the mark, the levels`,
   ];
   for (const o of record.order) {
-    const notes = [o.loop ? "a loop, its stretch played once" : "", o.takeFile && (takeNamed(o.takeFile) || o.takeShown) ? `bought take: ${o.takeFile}` : "", typeof o.cardLine === "string" ? `the record's line on the card: ${o.cardLine}` : "", o.toolsWords ? `${o.toolsWords.head}${o.toolsWords.words}` : "", o.listenFirst ? `listen first ${o.listenFirst.n} of ${o.listenFirst.of}` : "", o.cards > 1 ? `${o.cards} cards, its words go on` : ""].filter(Boolean).join("; ");
+    const notes = [o.loop ? "a loop, its stretch played once" : "", o.takeFile && (takeNamed(o.takeFile) || o.takeShown) ? `bought take: ${o.takeFile}` : "", typeof o.cardLine === "string" ? `the record's line on the card: ${o.cardLine}` : "", o.toolsWords ? (o.toolsWords.noDescription ? `on the card: ${NO_DESCRIPTION_WORDS} (the tool's answer, kept in the record and not on the card: ${o.toolsWords.words})` : `${o.toolsWords.head}${o.toolsWords.words}`) : "", o.listenFirst ? `listen first ${o.listenFirst.n} of ${o.listenFirst.of}` : "", o.cards > 1 ? `${o.cards} cards, its words go on` : ""].filter(Boolean).join("; ");
     lines.push(`${String(o.n).padStart(3)} of ${record.order.length} | ${t(o.cardFromSeconds)} | ${t(o.cardSeconds)} | ${t(o.startSeconds)} | ${t(o.seconds)} | ${o.id} | ${o.file} | ${notes || "-"}`);
   }
   if (record.held) lines.push(`waiting | ${t(record.held.card.fromSeconds)} | ${t(record.held.card.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | silent; names the rows with no kept file: ${record.held.rows.map((r) => r.id).join(", ")}`);
@@ -556,7 +578,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
         from: "REMADE_PIECES of tools/lib/samplers.mjs: the seven cut pieces of the manager's calls M61 to M63, by name",
         rule: "kit/addenda/013, section 3.6 (M59): the seven cut pieces of M61 to M63 (cigar.ash 1 to 3, watch.button 1 to 3, peanut.ashtray.1), each once, in the order of that list. It is not a group of sound/sounds.json. `order[].file` and its sha256 say which file was played. No piece is marked listen first here.",
         cardLines: "Each card shows `cardLine` of the piece's entry of record.sfx in the list of what ships: the words of the sound's buyer, read by this tool, drawn whole and character for character (`order[].cardLine` as read, `order[].cardLineAsDrawn` as cards.py tells it back from the card). This tool writes no line of its own about a cut or a filter and shortens none. STATED by the sound's buyer; MEASURED by this tool only that the card shows it.",
-        ...(group.items.some((i) => typeof i.blindWords === "string") ? { toolsWords: `The cards of ${group.names.filter((w) => w.blindWords).map((w) => w.row).join(", ")} also show the blind tool's words on the cut (kit/addenda/013, section 3.1), read from wordCut.described.words of the same entry and drawn under the head "${BLIND_HEAD.trim()}" (\`order[].toolsWords\`). STATED by a tool that was given the sound: not a hearing, and nothing here says they are true of the sound.` } : {}),
+        ...(group.items.some((i) => typeof i.blindWords === "string") ? { toolsWords: `The cards of ${group.names.filter((w) => w.blindWords).map((w) => w.row).join(", ")} also show the blind tool's words on the cut (kit/addenda/013, section 3.1), read from wordCut.described.words of the same entry and drawn under the head "${BLIND_HEAD.trim()}" (\`order[].toolsWords\`). STATED by a tool that was given the sound: not a hearing, and nothing here says they are true of the sound. Where the answer describes no sound the card says "${NO_DESCRIPTION_WORDS}" and the answer is kept here word for word, not on the card (the manager's call M76; \`order[].toolsWords.noDescription\`). Which answers those are is not read off the words by this tool: it is the record's mark (wordCut.described.${NO_DESCRIPTION_FIELD}) where the record has one, else the tool's list of ids, today ${NO_DESCRIPTION.join(", ")}.` } : {}),
       } : { from: "a list given", rule: "kit/addenda/012, section 3.5: the pieces named, each once, in the order named. It is not a group of sound/sounds.json. No piece is marked listen first here." }),
       takes: "A take bought on a note is known by its name: `take_file` ends .note.wav or .note.remake.wav (STATED by the sound's buyer, Dec 2, 2026, 1:40 PM MT).", notBoughtOnANote: timeline.items.filter((item) => !onANote(item.takeFile)).map((item) => item.id) } } : {}),
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
@@ -578,7 +600,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
     fonts: drawn.fonts,
     listenFirst: { count: group.items.filter((i) => i.listenFirst).length, note: "They are the first cards of the video, in the order of `listenFirst` in the list of what ships (kit/addenda/009, section 6). The words in `why` are a tool's (STATED by a tool), not a hearing." },
     order: timeline.items.map((item, i) => ({
-      n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, ...(item.takeFile ? { takeFile: item.takeFile } : {}), ...(group.named ? { ...(takeShown(item, group) ? { takeShown: true } : {}), boughtOnANote: onANote(item.takeFile) } : {}), ...(typeof item.cardLine === "string" ? { cardLine: item.cardLine, cardLineAsDrawn: toldOf(i, LINE_BLOCK) } : {}), ...(typeof item.blindWords === "string" ? { toolsWords: { words: item.blindWords, head: BLIND_HEAD, asDrawn: toldOf(i, BLIND_BLOCK), from: "record.sfx[].wordCut.described.words of the list of what ships: a tool's words, not a hearing" } } : {}), kind: item.kind,
+      n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, ...(item.takeFile ? { takeFile: item.takeFile } : {}), ...(group.named ? { ...(takeShown(item, group) ? { takeShown: true } : {}), boughtOnANote: onANote(item.takeFile) } : {}), ...(typeof item.cardLine === "string" ? { cardLine: item.cardLine, cardLineAsDrawn: toldOf(i, LINE_BLOCK) } : {}), ...(typeof item.blindWords === "string" ? { toolsWords: { words: item.blindWords, ...(item.noDescription ? { noDescription: true, by: "the manager's call M76: an answer that describes no sound is not printed; the card says so in his words" } : { head: BLIND_HEAD }), asDrawn: toldOf(i, BLIND_BLOCK), from: "record.sfx[].wordCut.described.words of the list of what ships: a tool's words, not a hearing" } } : {}), kind: item.kind,
       file: item.file, sha256: sha256Of(at(...item.file.split("/"))),
       startSeconds: item.startSeconds, seconds: item.seconds, loop: item.loop, cardFromSeconds: num(item.cardFrame / fps, 4), cardSeconds: num(item.cardFrames / fps, 4), ...(parts[i].length > 1 ? { cards: parts[i].length, eachCardSeconds: shareFrames(item.cardFrames, parts[i].length).map((n) => num(n / fps, 4)) } : {}),
       class: sound.pieces[i].class, classGainDb: sound.pieces[i].classGainDb, classMeasure: sound.pieces[i].classMeasure, classLufsFrom: sound.pieces[i].classLufsFrom,
@@ -622,7 +644,7 @@ const run = async (argv) => {
   if (o.list) {
     for (const g of chosen) {
       console.log(`${nameOf(cfg, g)}.mp4: ${g.items.length} sounds, ${g.items.filter((i) => i.listenFirst).length} to listen to first`);
-      for (const i of g.items) console.log(`  ${String(i.n).padStart(3)}  ${i.id}${i.listenFirst ? `  [listen first, place ${i.listenFirst.place} of the list]` : ""}  ${i.file}${takeShown(i, g) ? `  (bought take: ${i.takeFile})` : ""}${typeof i.cardLine === "string" ? `\n       the record's line: ${i.cardLine}` : ""}${typeof i.blindWords === "string" ? `\n       ${BLIND_HEAD}${i.blindWords}` : ""}`);
+      for (const i of g.items) console.log(`  ${String(i.n).padStart(3)}  ${i.id}${i.listenFirst ? `  [listen first, place ${i.listenFirst.place} of the list]` : ""}  ${i.file}${takeShown(i, g) ? `  (bought take: ${i.takeFile})` : ""}${typeof i.cardLine === "string" ? `\n       the record's line: ${i.cardLine}` : ""}${typeof i.blindWords === "string" ? `\n       ${toolsWordsOf(i)}${i.noDescription ? `  (the tool's answer, kept in the record and not on the card: ${i.blindWords})` : ""}` : ""}`);
       if (g.held.length) console.log(`  not played, no kept file (named on one silent card at the end): ${g.held.map((r) => r.id).join(", ")}`);
     }
     if (without.length && !o.remade) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
