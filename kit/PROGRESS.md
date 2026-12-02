@@ -41,7 +41,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
-- Status 2, Dec 1, 2026, 9:43 PM MT. Attached to the delivered message, all copies under `deliver/`: `VR Poker - Phase 0 Test Head Four Shapes - 1280x1280.png` (the Blender helper's plain test head at rest, jaw open, smile with a blink, and a mix; a test of the face route, not one of the men); `VR Poker - Phase 0 Test Page Look 02 - 1280x720.png` (the plain test page at the preview tier, 4 samples, view `room.v1`, 341,923 bytes before attaching; stand-in shapes only, not the game); `VR Poker - Delivery Test 02 - Large File Probe - 1280x720.mp4` (a 39 s test pattern, 49,616,632 bytes before attaching, the helper's bracketing probe, sent to measure what a delivered message carries; not the game). No live address yet. No preview video of the game yet.
+- Status 2, Dec 1, 2026, 9:41 PM MT. Attached to the delivered message, all copies under `deliver/`: `VR Poker - Phase 0 Test Head Four Shapes - 1280x1280.png` (the Blender helper's plain test head at rest, jaw open, smile with a blink, and a mix; a test of the face route, not one of the men); `VR Poker - Phase 0 Test Page Look 02 - 1280x720.png` (the plain test page at the preview tier, 4 samples, view `room.v1`, 341,923 bytes before attaching; stand-in shapes only, not the game); `VR Poker - Delivery Test 02 - Large File Probe - 1280x720.mp4` (a 39 s test pattern, 49,616,632 bytes before attaching, the helper's bracketing probe, sent to measure what a delivered message carries; not the game). No live address yet. No preview video of the game yet.
 - Status 1, the opening status, Dec 1, 2026, 9:20 PM MT. Attached to the delivered message: `VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg` (from `references/approved/`, 848,505 bytes); `VR Poker - Delivery Test 01 - Approved Pictures - 1280x720.mp4` (8 s, 886,978 bytes, made with `ffmpeg` from the contact sheet); `VR Poker - Phase 0 Test Page Look 01 - 1280x720.png` (the second look of the plain test page, rough tier, view `room.v1`; stand-in shapes only, not the game). No live address yet. No preview video of the game yet.
 
 ## Clock
@@ -135,7 +135,7 @@ The lead's machine, MEASURED by the Builder on Dec 1, 2026, between 9:03 and 9:1
 - The largest file each hand-off way carries (step 5):
   - A helper to the lead, as a message attachment: 50 MiB (52,428,800 bytes) a file. MEASURED by `sandbox_tester`, Dec 1, 9:29 to 9:32 PM MT: files of 25,765,026 and 49,616,632 bytes arrived (checked by the lead: the same bytes and SHA-256 as the helper's kept copies, `6eab4b59...8fc0` and `5bf8f0b8...ced5`); files of 99,249,936 and 296,330,041 bytes were refused in 0.02 s with `Attachment is larger than 50 MiB`, and a refused attachment drops the whole message. Attaching does not rewrite the helper's copy. Not measured: the exact edge, and whether several attachments on one message share the limit (asked of the helper at 9:43 PM MT).
   - What it means: at 1280x720 a helper can hand over about 40 s of video at 10 Mb/s or 80 s at 5 Mb/s in one file. Longer captures come back as frames or segments on the helper's branch (each file under `repo.maxFileMb`), or are stitched by the lead from parts.
-  - The lead to Brandon, attached to a delivered message: a 49,616,632-byte video is attached to Status 2 (9:43 PM MT). Whether it arrived is written here after the status is delivered.
+  - The lead to Brandon, attached to a delivered message: at least 49,616,632 bytes. MEASURED 9:41 PM MT: the 39 s probe video of that size was accepted as an attachment of Status 2 (the tool answered success). A larger file has not been tried; a preview of one whole hand at 1280x720 is planned well under this.
   - A push: GitHub refuses a file over 100 MiB (STATED by GitHub); this repo's own rule is `repo.maxFileMb` 50 MB, kept by the commit guard (MEASURED: the guard refuses a larger file).
   - The hosted site: `budgets.site.largestFileMb` 10 MB a file by the kit's rule; what the host itself carries is measured at the deploy (step 10).
 - The same picture on two machines, preview tier (step 8): MEASURED 9:38 PM MT, the lead's preview look of the plain test page (4 samples, 1280x720, drawn in 1.82 s) has the SHA-256 `a845cb8e8c5e1a6a4ae3a5c0d55ad0508da201fd5eda02ce4d9e3251cf1d8c02`, the same as the helper's. So both tiers measured so far are byte for byte the same on a 2-core and a 4-core machine.
@@ -291,6 +291,7 @@ none
 - Dec 1, 2026, 9:20 PM MT: `114063c` to `main`. Pushed at the first try. It carried the rewritten contact sheet (Fault F1).
 - Dec 1, 2026, 9:22 PM MT: `9cb2d9b` on `main`, the manager's, restoring the contact sheet. Fetched and merged by the lead at 9:23 PM MT.
 - Dec 1, 2026, 9:25 PM MT: `982ccce` to `main`. Pushed at the first try.
+- Dec 1, 2026, 9:40 PM MT: `ec3b648` and the merge `fd88c7f` (the helper's `agent/pipeline-blender` at `3ffe220`) to `main`. Pushed at the first try.
 
 ## Session log
 
