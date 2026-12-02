@@ -96,6 +96,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : forTake?.decks,
       playerByHands: playedByHands,
       picks: forTake?.picks,
+      config,
     });
     const memory = o.memory ?? preset.memory;
     const engine = createEngine({

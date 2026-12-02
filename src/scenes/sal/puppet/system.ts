@@ -12,7 +12,9 @@ import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
+import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
@@ -72,6 +74,15 @@ export interface ManSystemOptions {
    * (the pose). For a night nobody draws and no caption is laid in; everything else of his state is the same.
    */
   places?: boolean;
+  /**
+   * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
+   * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
+   */
+  drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
+  filesTimer?: Timer;
+  /** For a test: the stand-in's builder, in place of draw.ts. */
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -114,7 +125,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.args = args;
     s.actionSince = T;
     // An action ends on a puppet step.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args), ctx)) / k) * k);
+    // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
+    // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
+    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -312,7 +325,29 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
   let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
-    const { buildMan } = await import("./draw");
+    if (options.drawer) {
+      // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
+      // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
+      // to the stage afterwards is not let in.
+      const limit = limitOf(stage, options.filesTimer);
+      const gate = { open: true };
+      const root = new Proxy(stage.root, {
+        get(to, key) {
+          if (key === "add") return (...things: Parameters<Stage["root"]["add"]>) => (gate.open ? to.add(...things) : to);
+          const value: unknown = Reflect.get(to, key);
+          return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
+        },
+      });
+      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      if (given) {
+        drawer = given.value;
+        noteDrawn(me, { drawn: "given", why: "" });
+        return;
+      }
+      gate.open = false;
+      noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
+    } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
+    const buildMan = options.standIn ?? (await import("./draw")).buildMan;
     drawer = buildMan(ch, stage, ctx);
   };
   const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);
