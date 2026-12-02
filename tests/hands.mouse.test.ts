@@ -7,7 +7,7 @@ import type { Vec3, World } from "../src/core/world";
 import type { PlayerInput } from "../src/game/game";
 import { clearances, handsBench, underFelt, type Bench } from "../src/hands/bench";
 import { dist } from "../src/hands/math";
-import { mouseHands, mouseKeys, type MouseDo, type MouseHands } from "../src/hands/sources/mouse";
+import { mouseHands, mouseKeys, mouseTakesKey, type MouseDo, type MouseHands } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 
 const hz = config.clock.tickHz;
@@ -42,6 +42,7 @@ interface Driver {
 const drive = (setup: (b: Bench) => void, seed = 5, each?: (w: World) => void): Driver => {
   const bench = handsBench({ seed });
   setup(bench);
+  bench.world.ui.screen = "seated"; // the page sets this at "Sit down"; the keys are the hands' only then
   const mouse = mouseHands(config, bench.table.port);
   bench.engine.setSource(mouse);
   let x = 0;
@@ -228,6 +229,45 @@ describe("the moves of kit/02, by mouse hands", () => {
     d.to([0.1, feltY, 0.3], 0.4);
     d.key("knock");
     d.run(1);
+    sane(d);
+    expect(only(d)).toEqual([{ do: "knock" }]);
+  });
+
+  it("Tab and Space are the page's while a page control has the focus, and before the player is seated: no switch, no knock", () => {
+    const d = drive(money);
+    d.to([0.1, feltY, 0.3], 0.4);
+    const first = d.mouse.active();
+    const press = (code: string, focused: boolean) => {
+      d.mouse.push(d.world.tick, { type: "key", code, down: true, focused });
+      d.run(0.05);
+      d.mouse.push(d.world.tick, { type: "key", code, down: false, focused });
+      d.run(1);
+    };
+    // a focused button: Tab moves the focus, Space presses the button; the hands take neither
+    press("Tab", true);
+    press("Space", true);
+    expect(d.mouse.active()).toBe(first);
+    expect(d.moves).toEqual([]);
+    expect(moreOf(d.world).knocks).toEqual([]);
+    expect(mouseTakesKey(d.world, "Tab", true)).toBe(false);
+    expect(mouseTakesKey(d.world, "Space", true)).toBe(false);
+    // before "Sit down" and after the night the keys are the page's too
+    for (const screen of ["page", "over"] as const) {
+      d.world.ui.screen = screen;
+      press("Tab", false);
+      press("Space", false);
+      expect(d.mouse.active()).toBe(first);
+      expect(d.moves).toEqual([]);
+      expect(mouseTakesKey(d.world, "Space", false)).toBe(false);
+    }
+    // seated, nothing focused: they are the hands' keys (and only the keys of mouse-keys.json are)
+    d.world.ui.screen = "seated";
+    expect(mouseTakesKey(d.world, "Tab", false)).toBe(true);
+    expect(mouseTakesKey(d.world, "Enter", false)).toBe(false);
+    press("Tab", false);
+    expect(d.mouse.active()).not.toBe(first);
+    press("Space", false);
+    d.run(1.5);
     sane(d);
     expect(only(d)).toEqual([{ do: "knock" }]);
   });

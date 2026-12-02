@@ -3,10 +3,11 @@
 // A phase's pass or fail lines (kit/08-BUILD-ORDER.md gives each phase's gate). The gate decides nothing:
 // it runs the checks that can be run and looks in kit/PROGRESS.md for what must be logged.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { args } from "./lib/page.mjs";
-import { root, at, git } from "./lib/paths.mjs";
+import { root, at, git, config } from "./lib/paths.mjs";
+import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, liveLine, partsLine, judgedLine, statusLine } from "./lib/gate2.mjs";
 
 const a = args();
 const phase = Number(a.flag("phase", "0"));
@@ -136,8 +137,84 @@ const phase1 = () => {
   logged("a status delivered with the night on paper", "Phases", /^\| 1 \|.*night 01 went to Brandon with Status \d+.*$/m, "the Phase 1 row does not say which status carried the night on paper");
 };
 
+// Phase 2, engine and blockout (kit/08-BUILD-ORDER.md): "Gate: build, tests, `determinism` and `hostcheck`
+// green; a scripted hand plays to its end in `capture` and in the emulator; the blockout plays from the
+// deployed address; every part registered; judged list written." One line for each; what each line reads
+// is in tools/lib/gate2.mjs.
+const phase2 = () => {
+  const cfg = config();
+  const head = git("rev-parse", "--short", "HEAD");
+  const work = at("out", "work", "gate");
+  mkdirSync(work, { recursive: true });
+  const quiet = (cmd, cmdArgs) => {
+    const r = spawnSync(cmd, cmdArgs, { cwd: root, encoding: "utf8", maxBuffer: 256 * 2 ** 20 });
+    const tail = ((r.stdout || "") + (r.stderr || "")).trim().split("\n").filter((l) => l.trim()).slice(-1)[0] || "";
+    return { exit: r.status ?? -1, tail: tail.replace(/\u001b\[[0-9;]*m/g, "") };
+  };
+  const line = (what, r) => say(r.ok, what, r.detail);
+  // a. The approved pictures.
+  approved();
+  // b. The build.
+  run("the build", "npm", ["run", "-s", "build"]);
+  // c. Every test of the repo, and the typecheck.
+  const reportFile = `${work}/phase2.vitest.json`;
+  rmSync(reportFile, { force: true });
+  const tests = quiet("npx", ["vitest", "run", "--reporter=json", `--outputFile=${reportFile}`]);
+  let report = null;
+  try {
+    report = JSON.parse(readFileSync(reportFile, "utf8"));
+  } catch {
+    report = null;
+  }
+  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit));
+  // d. The repeatability proof on the whole hand.
+  const determinismFile = at("out", "work", "determinism", "determinism.json");
+  rmSync(determinismFile, { force: true });
+  const determinism = quiet("npm", ["run", "-s", "determinism", "--", "--preset", "hand.whole"]);
+  line("determinism of the whole hand (preset hand.whole): the same hash every time", determinismLine(determinismFile, { preset: "hand.whole", head, exit: determinism.exit }));
+  // e. hostcheck, with --strict once the sound manifest is in the tree.
+  const strict = existsSync(at("public", "audio")) && readdirSync(at("public", "audio")).some((f) => /^manifest\.json$/i.test(f));
+  const hostFile = at("out", "work", "hostcheck", "hostcheck.json");
+  rmSync(hostFile, { force: true });
+  const host = quiet("node", ["tools/hostcheck.mjs", ...(strict ? ["--strict"] : [])]);
+  const changed = (spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).stdout || "").split("\n").filter((l) => l.trim()).map((l) => l.slice(3).replace(/^.* -> /, ""));
+  line("hostcheck: the site's sizes, the headset permission and the sound that ships", hostcheckLine(hostFile, { head, strict, exit: host.exit, changed }));
+  // f. A scripted hand to its end in capture.
+  const takeFile = `${work}/phase2.hand.whole.s${cfg.seed}.take.json`;
+  rmSync(takeFile, { force: true });
+  const take = quiet("node", ["tools/take.mjs", "--preset", "hand.whole", "--seed", String(cfg.seed), "--out", takeFile]);
+  line("a scripted hand plays to its end in capture", captureLine(takeFile, { preset: "hand.whole", seed: cfg.seed, exit: take.exit }));
+  // g. The same in the emulator: its record when it is of this commit, a new run otherwise.
+  const emulatorFile = at("tools", "emulator", "records", "emulator_hands.json");
+  const fresh = emulatorFresh(emulatorFile, head);
+  const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? quiet("node", ["tools/emulator/hands-play.mjs"]) : { exit: -1 };
+  line("a scripted hand plays to its end in the emulator (emulator, not a headset)", emulatorLine(emulatorFile, { head, ran: !fresh, exit: emulator.exit }));
+  // h. The blockout at the deployed address: read from the log, with the commit that was deployed.
+  const siteOf = (c) => {
+    const full = spawnSync("git", ["rev-parse", "--verify", "--quiet", `${c}^{commit}`], { cwd: root, encoding: "utf8" });
+    if (full.status !== 0) return { ok: false, why: "not a commit of this repo" };
+    if (spawnSync("git", ["merge-base", "--is-ancestor", c, "HEAD"], { cwd: root }).status !== 0) return { ok: false, why: "neither HEAD nor an ancestor of HEAD" };
+    const same = spawnSync("git", ["diff", "--quiet", c, "HEAD", "--", "src", "public", "index.html"], { cwd: root }).status === 0;
+    const isHead = full.stdout.trim() === git("rev-parse", "HEAD");
+    return same ? { ok: true, why: isHead ? "it is HEAD" : "an ancestor of HEAD with the same src/, public/ and index.html" } : { ok: false, why: "src/, public/ or index.html changed between it and HEAD" };
+  };
+  line("the blockout plays from the deployed address", liveLine(progress, siteOf));
+  // i. Every part registered.
+  const made = existsSync(at("parts", "make-parts.mjs")) ? quiet("node", ["parts/make-parts.mjs", "--check"]) : { exit: -1, tail: "parts/make-parts.mjs is missing" };
+  const partsFile = `${work}/phase2.parts.json`;
+  rmSync(partsFile, { force: true });
+  quiet("node", ["tools/parts.mjs", "--record", partsFile]);
+  line("every part registered", partsLine({ checkExit: made.exit, checkTail: made.tail, partsRecordFile: partsFile, registerFile: at("parts", "PARTS.json") }));
+  // j. The judged list.
+  const bar = existsSync(at("kit", "07-QUALITY-BAR.md")) ? readFileSync(at("kit", "07-QUALITY-BAR.md"), "utf8") : "";
+  line("the judged list written", judgedLine(progress, bar));
+  // k. The status that carried the blockout.
+  line("a status delivered with the blockout", statusLine(progress));
+};
+
 if (phase === 0) phase0();
 else if (phase === 1) phase1();
+else if (phase === 2) phase2();
 else {
   approved();
   say(false, `phase ${phase}`, "this phase's gate is added to tools/gate.mjs when the phase is reached");

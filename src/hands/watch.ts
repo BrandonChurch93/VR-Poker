@@ -1,0 +1,48 @@
+// Where a fingertip presses on the left wrist: the watch's own button, and the two press-and-hold items
+// of the open help card. The two items are NOT numbers of this folder: they are read from where the
+// page draws them (src/ui/help.ts, helpOnWrist), so what is pressed is what is seen. The left wrist's
+// frame is the same in both folders: +y out of the back of the wrist, -z toward the fingers.
+import type { ShowcaseConfig } from "../core/config";
+import type { Vec3 } from "../core/world";
+import { helpOnWrist } from "../ui/help";
+import { handsTuning as T } from "./tuning";
+
+export type WatchItem = "watch" | "seat" | "leave";
+export interface WatchSpot {
+  /** The middle of the spot, in the left wrist's frame. */
+  at: Vec3;
+  /** Half its size along the wrist's x and z (0: a point). */
+  halfX: number;
+  halfZ: number;
+}
+
+export const watchSpots = (c: ShowcaseConfig): Record<WatchItem, WatchSpot> => {
+  const help = helpOnWrist(c);
+  // the card's own right is the wrist's -z and its up is the wrist's -x (help.right, help.up)
+  const item = (s: { at: Vec3; halfRightM: number; halfUpM: number }): WatchSpot => ({
+    at: [s.at[0], s.at[1], s.at[2]],
+    halfX: Math.abs(help.up[0]) * s.halfUpM + Math.abs(help.right[0]) * s.halfRightM,
+    halfZ: Math.abs(help.up[2]) * s.halfUpM + Math.abs(help.right[2]) * s.halfRightM,
+  });
+  return { watch: { at: [T.watchButton[0], T.watchButton[1], T.watchButton[2]], halfX: 0, halfZ: 0 }, seat: item(help.spots.setSeat), leave: item(help.spots.leave) };
+};
+
+/** How far a fingertip (in the left wrist's frame) is from a spot: 0 anywhere on the drawn item. */
+export const farFromSpot = (tip: Vec3, spot: WatchSpot): number =>
+  Math.hypot(Math.max(0, Math.abs(tip[0] - spot.at[0]) - spot.halfX), tip[1] - spot.at[1], Math.max(0, Math.abs(tip[2] - spot.at[2]) - spot.halfZ));
+
+/** What a fingertip (in the left wrist's frame) presses: the nearest spot within reach; the help's two items only while it is open. */
+export const touchedSpot = (c: ShowcaseConfig, tip: Vec3, helpOpen: boolean): WatchItem | null => {
+  const spots = watchSpots(c);
+  let best: WatchItem | null = null;
+  let least: number = T.watchTouchM;
+  for (const name of ["watch", "seat", "leave"] as const) {
+    if (name !== "watch" && !helpOpen) continue;
+    const far = farFromSpot(tip, spots[name]);
+    if (far <= least && (best === null || far < least)) {
+      best = name;
+      least = far;
+    }
+  }
+  return best;
+};

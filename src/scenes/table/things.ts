@@ -416,13 +416,14 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
 
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
 const pushApart = (things: ThingsSlice) => {
-  const list = things.list;
+  // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
+  // free, so the pairs are the same pairs in the same order as over the whole list.
+  const list = things.list.filter((t) => isFree(t) && !isFlat(t));
   for (let i = 0; i < list.length; i++) {
     const a = list[i];
-    if (!isFree(a) || isFlat(a)) continue;
     for (let j = i + 1; j < list.length; j++) {
       const b = list[j];
-      if (!isFree(b) || isFlat(b) || (a.asleep && b.asleep)) continue;
+      if (a.asleep && b.asleep) continue;
       const ha = halfOf(a);
       const hb = halfOf(b);
       if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;
