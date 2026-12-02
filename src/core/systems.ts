@@ -11,7 +11,7 @@ import { system as vince } from "../scenes/vince";
 import { sound as pageSound, system as sound } from "../sound";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
-import { talkJoin, type TalkJoin } from "../talk";
+import { talkJoin, type TalkJoin, type TalkPicks } from "../talk";
 import type { System } from "./world";
 
 
@@ -24,11 +24,13 @@ export interface SystemSet {
 }
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
-export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean } = {}): SystemSet => {
+export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks } = {}): SystemSet => {
   // The talk times a line by its voice file where the sound has one, and in live play waits for a line's
   // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
-  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady });
-  const { playerByHands, ...rest } = setup;
+  // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
+  // read by the talk in a capture alone (src/talk/system.ts).
+  const { playerByHands, picks, ...rest } = setup;
+  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady, picks });
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap

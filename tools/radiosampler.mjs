@@ -10,7 +10,11 @@
 // - Each piece: a stretch of OWN.stretchSeconds that starts at OWN.startShare of the piece's length, from the
 //   radio's place in the room (radioAt of src/scenes/room/room.ts), on the radio's key and with the room's own
 //   stop fade (src/scenes/room/layout.ts), heard from the seat. Between two pieces the static alone for
-//   TUNING.radioGapSeconds (src/sound/tuning.ts). bed.radio_static plays under all of it, from the first tick.
+//   OWN.gapSeconds, which must lie inside the game's own span (timing.radio.gapSeconds of
+//   src/scenes/room/layout.ts, drawn by the seed: Decision B65); the opening card says both. bed.radio_static
+//   plays under all of it, from the first tick.
+// - The file: what the game plays, the list's shipped file of the piece (public/audio/<set>/music/<id>), and
+//   the source only where no shipped file is there (Decision B64); the record names the file of each piece.
 // - The level: each piece is set by its loudness to mix.voiceLufs - mix.radioBelowVoiceDb, which is the same as
 //   bringing it to music.matchLufs first and then to the radio's level; the record says both steps. Then one
 //   gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb on the read-back of the finished
@@ -36,6 +40,7 @@ export const OWN = {
   stretchSeconds: 20, // how much of each piece is played
   startShare: 0.25, // where in the piece the stretch starts, as a share of its length
   endSeconds: 1.5, // the static alone after the last piece
+  gapSeconds: 3, // the static alone between two pieces; the game draws its own inside timing.radio.gapSeconds by the seed (Decision B65)
 };
 
 export const STATIC_ID = "bed.radio_static";
@@ -45,7 +50,7 @@ export const creditOf = (music, piece) => music.creditPattern.replace("<Title>",
 
 /**
  * The plan of the sampler: for each piece of music.radio, in the config's order, where its stretch lies in the
- * piece and in the video. Pure. `gapSeconds` is the game's (TUNING.radioGapSeconds).
+ * piece and in the video. Pure. `gapSeconds` is OWN.gapSeconds, inside the game's own span.
  * Returns { ticks, seconds, pieces: [{ n, id, title, file, lengthSeconds, fromSeconds, toSeconds, offsetTicks,
  * startTick, stopTick, credit }], gaps: [{ afterN, startTick, ticks }] }.
  */
@@ -96,7 +101,7 @@ export const levelWords = (stats, mix, bandTakesDb = null) => {
 };
 
 /** The cards, for tools/lib/cards.py: the opening, one a piece, one for each gap of static. Pure but for the paths. */
-export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds }) => {
+export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds, gameGapSeconds }) => {
   const header = `VR Poker  |  Sound Sampler ${String(nn).padStart(2, "0")}  |  The Radio`;
   const f = (ticks) => Math.round((ticks / tickHz) * fps);
   const cards = [];
@@ -104,7 +109,7 @@ export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds }) => {
   add(f(plan.pieces[0].startTick), {
     counter: `${plan.pieces.length} pieces`, title: "The Radio",
     blocks: [
-      { style: "body", text: `${plan.pieces.length} pieces, a stretch of each, out of the radio's one small speaker, from the seat, in the room. Static under it all, and ${gapSeconds} s of static alone between two pieces.` },
+      { style: "body", text: `${plan.pieces.length} pieces, a stretch of each, out of the radio's one small speaker, from the seat, in the room. Static under it all, and static alone between two pieces: ${gapSeconds} s here; in the game ${gameGapSeconds[0]} to ${gameGapSeconds[1]} s, drawn by the seed.` },
       { style: "dim", text: "This is an event log written by the tool, not a take of the game. Nobody in the build has heard any of it." },
       { style: "small", accent: true, text: level },
     ],
@@ -123,7 +128,7 @@ export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds }) => {
     const tail = i + 1 === plan.pieces.length ? plan.ticks - p.stopTick : gap.ticks;
     add(f(tail), {
       counter: "", title: "Static alone",
-      blocks: [{ style: "dim", text: i + 1 === plan.pieces.length ? "The static after the last piece, to the end of this video." : `The gap between two pieces: ${gapSeconds} s of the radio's static alone, as the game plays it.` }],
+      blocks: [{ style: "dim", text: i + 1 === plan.pieces.length ? "The static after the last piece, to the end of this video." : `The gap between two pieces: ${gapSeconds} s of the radio's static alone here; in the game ${gameGapSeconds[0]} to ${gameGapSeconds[1]} s, drawn by the seed.` }],
       footer: `${STATIC_ID}  |  from ${(p.stopTick / tickHz).toFixed(1)} s of this video`,
     });
   });
@@ -133,7 +138,7 @@ export const cardsOf = (plan, dir, { nn, fps, tickHz, level, gapSeconds }) => {
 /** What the game's own code says of the radio, read from src/ through tsx: nothing of it is copied here. */
 const game = async () => {
   const [room, layout, system] = await Promise.all([fromSrc("scenes", "room", "room.ts"), fromSrc("scenes", "room", "layout.ts"), fromSrc("sound", "system.ts")]);
-  return { at: [...room.radioAt], key: room.RADIO_KEY, source: room.RADIO_SOURCE, stopFadeSeconds: layout.timing.radio.stopFadeSeconds, roomGapSeconds: layout.timing.radio.gapSeconds, staticKey: system.STATIC_KEY, gapSeconds: SOUND_TUNING.radioGapSeconds, bedFadeSeconds: SOUND_TUNING.bedFadeSeconds };
+  return { at: [...room.radioAt], key: room.RADIO_KEY, source: room.RADIO_SOURCE, stopFadeSeconds: layout.timing.radio.stopFadeSeconds, roomGapSeconds: layout.timing.radio.gapSeconds, staticKey: system.STATIC_KEY, bedFadeSeconds: SOUND_TUNING.bedFadeSeconds };
 };
 
 const run = async (argv) => {
@@ -144,7 +149,9 @@ const run = async (argv) => {
   const tickHz = cfg.clock.tickHz;
   const g = await game();
   if (g.staticKey !== STATIC_ID) throw new Error(`The game's static is ${g.staticKey}, not ${STATIC_ID}: this tool must be mended before it is run.`);
-  const plan = planRadio(cfg.music, tickHz, g.gapSeconds);
+  const [gapLow, gapHigh] = g.roomGapSeconds;
+  if (!(OWN.gapSeconds >= gapLow && OWN.gapSeconds <= gapHigh)) throw new Error(`The sampler's gap is ${OWN.gapSeconds} s; the game's is ${gapLow} to ${gapHigh} s (timing.radio.gapSeconds of src/scenes/room/layout.ts). The sampler's must lie inside it: this tool must be mended before it is run.`);
+  const plan = planRadio(cfg.music, tickHz, OWN.gapSeconds);
   const manifestFile = at("public", "audio", "manifest.json");
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
   // Its number follows the samplers of the groups that have kept sounds.
@@ -194,7 +201,7 @@ const run = async (argv) => {
   const takes = pieces.map((x) => x.level.theSpeakersBandChangesDb);
   const bandTakesDb = [Math.min(...takes), Math.max(...takes)];
   const level = levelWords(stats, cfg.mix, bandTakesDb);
-  const cards = cardsOf(plan, work, { nn, fps, tickHz, level, gapSeconds: g.gapSeconds });
+  const cards = cardsOf(plan, work, { nn, fps, tickHz, level, gapSeconds: OWN.gapSeconds, gameGapSeconds: g.roomGapSeconds });
   const cardFrames = cards.reduce((a, c) => a + c.frames, 0);
   if (cardFrames !== frames) cards[cards.length - 1].frames += frames - cardFrames;
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
@@ -216,7 +223,7 @@ const run = async (argv) => {
     notATake: "This is an event log of the tool's own, not a take of the game: the rows under `rows` were written by tools/radiosampler.mjs (the lead's Decision B52) and mixed by the game's own offline road, mixTake of tools/mix.mjs.",
     config: { sha256: sha256Of(at("config", "showcase.json")) }, list: manifest ? { file: shown(manifestFile), sha256: sha256Of(manifestFile) } : "none",
     format: { width, height, fps, frames, seconds: num(frames / fps, 4) }, own: OWN, mix: cfg.mix, music: { matchLufs: cfg.music.matchLufs, creditPattern: cfg.music.creditPattern, sourceDir: cfg.music.sourceDir },
-    fromTheGame: { radioAt: g.at, from: "radioAt of src/scenes/room/room.ts", key: g.key, stopFadeSeconds: g.stopFadeSeconds, gapSeconds: g.gapSeconds, gapFrom: "TUNING.radioGapSeconds of src/sound/tuning.ts", theRoomsOwnGapSeconds: g.roomGapSeconds, gapNote: "STATED: the room draws its gap between the two numbers of timing.radio.gapSeconds (src/scenes/room/layout.ts); the sound engine's own number is the one used here, and it lies between them.", radioBandHz: SOUND_TUNING.radioBandHz, roomSendDb: SOUND_TUNING.roomSendDb, staticFadeSeconds: g.bedFadeSeconds, listener: "the seat, facing -z (listenerOf of tools/mix.mjs with no head in the log)" },
+    fromTheGame: { radioAt: g.at, from: "radioAt of src/scenes/room/room.ts", key: g.key, stopFadeSeconds: g.stopFadeSeconds, gapSeconds: OWN.gapSeconds, gapFrom: "OWN.gapSeconds of tools/radiosampler.mjs, checked to lie inside the game's span", theGamesGapSeconds: g.roomGapSeconds, gapNote: "STATED: the game draws its gap between the two numbers of timing.radio.gapSeconds (src/scenes/room/layout.ts) by the seed (Decision B65); the sampler keeps one number inside that span.", radioBandHz: SOUND_TUNING.radioBandHz, roomSendDb: SOUND_TUNING.roomSendDb, staticFadeSeconds: g.bedFadeSeconds, listener: "the seat, facing -z (listenerOf of tools/mix.mjs with no head in the log)" },
     levelRule: mixed.rule,
     levels: `Each piece is set by its loudness to mix.voiceLufs - mix.radioBelowVoiceDb (${gameLufs} LUFS): the same as bringing it to music.matchLufs (${cfg.music.matchLufs}) first and then ${num(gameLufs - cfg.music.matchLufs)} dB to the radio's level; both steps are under pieces[].level. The level is set before the speaker's band (Decision B56). The static is a bed: mix.voiceLufs - mix.bedsBelowVoiceDb. Then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb on the read-back of the finished file.`,
     program: { beforeProgram: mixed.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, gameRadioLufs: gameLufs, theSpeakersBandChangesDb: bandTakesDb,

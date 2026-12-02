@@ -24,26 +24,38 @@
     "headGlb": "out/work/look/ict_facekit/sal-head.film.glb",
     "headNote": "the head builder's export; its lowest rings (the neck opening) and its top are MEASURED from this file at build time. If it is missing, look.json neckCutBelowEyesM and sal.json stand.neckRadiusM and sculpt.dome.topM are read instead and the record says so"
   },
-  "density": { "film": 1.0, "rough": 0.5 },
+  "density": {
+    "film": 1.0,
+    "rough": 0.5
+  },
   "hipAboveSeatM": 0.1,
   "eyeForwardOfHipsM": 0.125,
-  "headMount": { "node": "sal_head_mount", "bone": "head", "note": "the head's file hangs here: the node sits midway between the eyes with the head's own axes" },
+  "headMount": {
+    "node": "sal_head_mount",
+    "bone": "head",
+    "note": "the head's file hangs here: the node sits midway between the eyes with the head's own axes"
+  },
   "trunk": {
     "note": "the outside of the jacket: [height, half width, depth to the front, depth to the back, middle front-to-back (y), squareness]",
     "profile": [
-      [0.46, 0.195, 0.11, 0.12, 0.0, 2.3],
-      [0.52, 0.206, 0.15, 0.14, 0.0, 2.3],
-      [0.565, 0.232, 0.215, 0.165, 0.0, 2.3],
-      [0.68, 0.24, 0.24, 0.175, 0.0, 2.3],
-      [0.8, 0.24, 0.25, 0.18, -0.005, 2.3],
-      [0.92, 0.236, 0.235, 0.18, -0.012, 2.35],
-      [1.04, 0.238, 0.2, 0.175, -0.025, 2.5],
-      [1.12, 0.25, 0.165, 0.16, -0.035, 2.7],
-      [1.165, 0.236, 0.135, 0.135, -0.042, 2.5],
-      [1.2, 0.15, 0.105, 0.105, -0.046, 2.2],
-      [1.23, 0.108, 0.09, 0.09, -0.046, 2.0]
+      [0.46, 0.2, 0.11, 0.12, 0.0, 2.3],
+      [0.52, 0.225, 0.155, 0.14, 0.0, 2.3],
+      [0.565, 0.262, 0.225, 0.165, 0.0, 2.4],
+      [0.68, 0.266, 0.248, 0.175, 0.0, 2.4],
+      [0.8, 0.264, 0.252, 0.18, -0.005, 2.4],
+      [0.92, 0.258, 0.238, 0.185, -0.012, 2.4],
+      [1.04, 0.256, 0.19, 0.19, -0.025, 2.5],
+      [1.13, 0.262, 0.135, 0.18, -0.035, 2.8],
+      [1.18, 0.25, 0.105, 0.15, -0.042, 2.6],
+      [1.21, 0.165, 0.105, 0.11, -0.046, 2.2],
+      [1.235, 0.108, 0.09, 0.09, -0.046, 2.0]
     ],
-    "bones": { "hipsBelow": 0.6, "spine_1Below": 0.78, "spine_2Below": 0.96, "blendM": 0.06 },
+    "bones": {
+      "hipsBelow": 0.6,
+      "spine_1Below": 0.78,
+      "spine_2Below": 0.96,
+      "blendM": 0.06
+    },
     "layers": {
       "note": "how far under the outside of the jacket each layer's outside lies, and its thickness",
       "jacket": [0.0, 0.004],
@@ -54,55 +66,161 @@
     }
   },
   "jacket": {
-    "hemZ": 0.565, "topZ": 1.205,
-    "openHalfM": 0.116, "openHalfTopM": 0.085, "openNarrowsFromZ": 0.93,
-    "cutawayFromZ": 0.63, "cutawayM": 0.06,
-    "lapel": { "breakZ": 0.93, "topZ": 1.19, "widthM": 0.095, "notchAt": [0.8, 0.86], "notchWidthM": 0.045, "collarEndWidthM": 0.072, "liftM": 0.005 },
-    "collar": { "fromZ": 1.172, "toZ": 1.222, "liftM": 0.006, "frontX": 0.09 },
-    "flap": { "x": [0.13, 0.222], "z": [0.715, 0.765], "liftM": 0.003, "thickM": 0.004 },
-    "chestPocket": { "x": [0.125, 0.205], "z": [1.035, 1.05] },
-    "square": { "x": [0.135, 0.195], "z": [1.046, 1.062], "peakM": 0.022, "peaks": 2 },
-    "frontButtonsZ": [0.8, 0.735], "frontButtonX": 0.136,
+    "hemZ": 0.565,
+    "topZ": 1.218,
+    "openHalfM": 0.116,
+    "openHalfTopM": 0.085,
+    "openNarrowsFromZ": 0.93,
+    "cutawayFromZ": 0.63,
+    "cutawayM": 0.06,
+    "lapel": {
+      "breakZ": 0.93,
+      "topZ": 1.2,
+      "widthM": 0.095,
+      "notchAt": [0.8, 0.86],
+      "notchWidthM": 0.045,
+      "collarEndWidthM": 0.072,
+      "liftM": 0.005
+    },
+    "collar": {
+      "fromZ": 1.185,
+      "toZ": 1.235,
+      "liftM": 0.006,
+      "frontX": 0.09
+    },
+    "flap": {
+      "x": [0.145, 0.245],
+      "z": [0.715, 0.765],
+      "liftM": 0.003,
+      "thickM": 0.004
+    },
+    "chestPocket": {
+      "x": [0.125, 0.205],
+      "z": [1.035, 1.05]
+    },
+    "square": {
+      "x": [0.135, 0.195],
+      "z": [1.046, 1.062],
+      "peakM": 0.022,
+      "peaks": 2
+    },
+    "frontButtonsZ": [0.8, 0.735],
+    "frontButtonX": 0.136,
     "sleeveButtons": 3,
     "seamM": [0.006, 0.0018]
   },
-  "waistcoat": { "hemZ": 0.655, "pointM": 0.035, "pointAt": 0.12, "topZ": 1.19, "vFromZ": 1.03, "vHalfTopM": 0.086, "sideAngleDeg": 76, "buttonsZ": [0.7, 0.758, 0.816, 0.874, 0.932, 0.99], "overlapM": 0.004 },
-  "shirt": { "fromZ": 0.97, "sideAngleDeg": 62, "collarBelowEyesM": 0.146, "collarBaseZ": 1.192, "collarClearM": 0.012, "leaf": { "innerTopX": 0.022, "outerDeg": 56, "pointX": 0.076, "pointZ": 1.115, "innerX": 0.034, "innerZ": 1.165 }, "cuffRadiusM": 0.047, "cuffShowsM": 0.014 },
-  "tie": { "stations": [[1.216, 0.022, 0.009], [1.192, 0.023, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.0035], [1.1, 0.028, 0.003], [1.0, 0.036, 0.003]] },
-  "trousers": { "topZ": 0.74, "crotchZ": 0.5, "thighR": 0.105, "kneeR": 0.09, "hemR": 0.083, "hemAboveAnkleM": 0.035 },
+  "waistcoat": {
+    "hemZ": 0.655,
+    "pointM": 0.035,
+    "pointAt": 0.12,
+    "topZ": 1.19,
+    "vFromZ": 1.03,
+    "vHalfTopM": 0.086,
+    "sideAngleDeg": 76,
+    "buttonsZ": [0.7, 0.758, 0.816, 0.874, 0.932, 0.99],
+    "overlapM": 0.004
+  },
+  "shirt": {
+    "fromZ": 0.97,
+    "sideAngleDeg": 62,
+    "collarBelowEyesM": 0.146,
+    "collarBaseZ": 1.192,
+    "collarClearM": 0.012,
+    "leaf": {
+      "innerTopX": 0.022,
+      "outerDeg": 56,
+      "pointX": 0.098,
+      "pointZ": 1.122,
+      "innerX": 0.034,
+      "innerZ": 1.165
+    },
+    "cuffRadiusM": 0.056,
+    "cuffShowsM": 0.014
+  },
+  "tie": {
+    "stations": [[1.216, 0.022, 0.009], [1.192, 0.023, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.0035], [1.1, 0.028, 0.003], [1.0, 0.036, 0.003]]
+  },
+  "trousers": {
+    "topZ": 0.74,
+    "crotchZ": 0.5,
+    "thighR": 0.112,
+    "kneeR": 0.1,
+    "hemR": 0.092,
+    "hemAboveAnkleM": 0.018
+  },
   "legs": {
-    "hipHalfM": 0.105, "hipZ": 0.56, "kneeZ": 0.3, "ankleZ": 0.07,
-    "standingKneeX": 0.112, "standingAnkleX": 0.118, "toeOutDeg": 18,
-    "seatedKneeX": 0.15, "seatedThighDropM": 0.0, "seatedShinForwardM": 0.02
+    "hipHalfM": 0.105,
+    "hipZ": 0.56,
+    "kneeZ": 0.3,
+    "ankleZ": 0.07,
+    "standingKneeX": 0.118,
+    "standingAnkleX": 0.122,
+    "toeOutDeg": 18,
+    "seatedKneeX": 0.15,
+    "seatedThighDropM": 0.0,
+    "seatedShinForwardM": 0.02
   },
   "shoe": {
     "note": "[along the foot from the ankle (back is +), half width, height above the sole]",
-    "stations": [[0.085, 0.022, 0.03], [0.066, 0.052, 0.068], [0.02, 0.063, 0.088], [-0.05, 0.071, 0.072], [-0.125, 0.076, 0.056], [-0.19, 0.066, 0.044], [-0.218, 0.034, 0.024]],
-    "soleM": 0.022, "soleWiderM": 0.005, "sockR": 0.05, "sockTopZ": 0.15
+    "stations": [[0.09, 0.024, 0.03], [0.07, 0.056, 0.068], [0.02, 0.068, 0.088], [-0.055, 0.078, 0.074], [-0.14, 0.084, 0.058], [-0.215, 0.074, 0.046], [-0.25, 0.038, 0.026]],
+    "soleM": 0.022,
+    "soleWiderM": 0.005,
+    "sockR": 0.05,
+    "sockTopZ": 0.15
   },
   "arm": {
-    "shoulder": [0.205, -0.035, 1.1],
-    "upperM": 0.225, "foreM": 0.22,
-    "upperDir": [0.225, -0.05, -0.973], "foreDir": [0.18, -0.16, -0.97],
-    "sleeveR": [0.072, 0.066, 0.058], "sleeveEndsBeforeWristM": 0.015,
+    "shoulder": [0.212, -0.035, 1.115],
+    "upperM": 0.225,
+    "foreM": 0.22,
+    "upperDir": [0.33, -0.02, -0.94],
+    "foreDir": [0.2, -0.09, -0.96],
+    "sleeveR": [0.088, 0.08, 0.068],
+    "sleeveEndsBeforeWristM": 0.015,
     "collarBoneFromX": 0.04
   },
   "hand": {
-    "wristR": [0.04, 0.031],
-    "palm": [[0.0, 0.04, 0.03], [0.03, 0.054, 0.03], [0.07, 0.063, 0.029], [0.105, 0.061, 0.025]],
-    "fingerAcross": [0.0455, 0.0152, -0.0152, -0.0455],
+    "wristR": [0.044, 0.0341],
+    "palm": [[0.0, 0.044, 0.033], [0.033, 0.0594, 0.033], [0.077, 0.0693, 0.0319], [0.1155, 0.0671, 0.0275]],
+    "fingerAcross": [0.0501, 0.0167, -0.0167, -0.0501],
     "fingerSplayDeg": [6, 2, -2, -7],
     "fingers": {
-      "index": [[0.038, 0.027, 0.024], 0.0158],
-      "middle": [[0.042, 0.03, 0.025], 0.016],
-      "ring": [[0.039, 0.027, 0.024], 0.0155],
-      "little": [[0.032, 0.023, 0.021], 0.0142]
+      "index": [
+        [0.0418, 0.0297, 0.0264],
+        0.0174
+      ],
+      "middle": [
+        [0.0462, 0.033, 0.0275],
+        0.0176
+      ],
+      "ring": [
+        [0.0429, 0.0297, 0.0264],
+        0.0171
+      ],
+      "little": [
+        [0.0352, 0.0253, 0.0231],
+        0.0156
+      ]
     },
-    "thumb": { "at": [0.035, 0.05, 0.008], "dir": [0.6, 0.75, 0.15], "lengths": [0.042, 0.034, 0.029], "r": 0.019 },
-    "thumbSide": [-0.6, -0.8, 0.0], "thumbSideNote": "which way the thumb's edge of his left hand looks when the arm hangs: forward and a little to the body, so the back of the hand shows from the front as on P1",
-    "ring": { "finger": "ring", "side": "R", "alongShare": 0.45, "wireR": 0.0036 }
+    "thumb": {
+      "at": [0.0385, 0.055, 0.0088],
+      "dir": [0.6, 0.75, 0.15],
+      "lengths": [0.0462, 0.0374, 0.0319],
+      "r": 0.0209
+    },
+    "thumbSide": [-0.6, -0.8, 0.0],
+    "thumbSideNote": "which way the thumb's edge of his left hand looks when the arm hangs: forward and a little to the body, so the back of the hand shows from the front as on P1",
+    "ring": {
+      "finger": "ring",
+      "side": "R",
+      "alongShare": 0.45,
+      "wireR": 0.004
+    }
   },
-  "neck": { "plugShare": 0.96, "plugBelowCutM": 0.045, "plugAboveCutM": 0.012 },
+  "neck": {
+    "plugShare": 0.96,
+    "plugBelowCutM": 0.045,
+    "plugAboveCutM": 0.012
+  },
   "bones": {
     "note": "plain names; _L is his own left",
     "spine": ["hips", "spine_1", "spine_2", "chest", "neck", "head"],
@@ -112,16 +230,77 @@
   },
   "names": {
     "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview (the look's own materials are put on by slot name in the browser)]",
-    "sal_body": ["sal_clay_skin", "clay skin: his hands, wrists and the neck inside the collar", [0.80, 0.52, 0.42]],
-    "sal_shirt": ["sal_cloth_shirt", "cream cotton shirt: front, collar band, two collar leaves, two cuffs", [0.86, 0.80, 0.64]],
-    "sal_tie": ["sal_cloth_tie", "wine-red tie: knot and blade", [0.42, 0.14, 0.2]],
-    "sal_waistcoat": ["sal_cloth_pinstripe", "purple-grey pinstripe wool", [0.34, 0.27, 0.33]],
-    "sal_jacket": ["sal_cloth_pinstripe", "purple-grey pinstripe wool: shell, sleeves, lapels, collar, flaps, pocket welt, seams", [0.34, 0.27, 0.33]],
-    "sal_trousers": ["sal_cloth_pinstripe", "purple-grey pinstripe wool: seat and two legs with hems", [0.34, 0.27, 0.33]],
-    "sal_buttons": ["sal_button", "dark horn buttons: 6 on the waistcoat, 2 on the jacket front, 3 on each sleeve", [0.16, 0.12, 0.14]],
-    "sal_pocket_square": ["sal_cloth_square", "white cotton pocket square", [0.9, 0.88, 0.84]],
-    "sal_shoes": ["sal_leather_shoe", "black leather shoes with their soles and the socks", [0.03, 0.03, 0.035]],
-    "sal_ring": ["sal_metal_ring", "gold ring on his right ring finger", [0.83, 0.62, 0.22]]
+    "sal_body": [
+      "sal_clay_skin",
+      "clay skin: his hands, wrists and the neck inside the collar",
+      [0.8, 0.52, 0.42]
+    ],
+    "sal_shirt": [
+      "sal_cloth_shirt",
+      "cream cotton shirt: front, collar band, two collar leaves, two cuffs",
+      [0.86, 0.8, 0.64]
+    ],
+    "sal_tie": [
+      "sal_cloth_tie",
+      "wine-red tie: knot and blade",
+      [0.42, 0.14, 0.2]
+    ],
+    "sal_waistcoat": [
+      "sal_cloth_pinstripe",
+      "purple-grey pinstripe wool",
+      [0.34, 0.27, 0.33]
+    ],
+    "sal_jacket": [
+      "sal_cloth_pinstripe",
+      "purple-grey pinstripe wool: shell, sleeves, lapels, collar, flaps, pocket welt, seams",
+      [0.34, 0.27, 0.33]
+    ],
+    "sal_trousers": [
+      "sal_cloth_pinstripe",
+      "purple-grey pinstripe wool: seat and two legs with hems",
+      [0.34, 0.27, 0.33]
+    ],
+    "sal_buttons": [
+      "sal_button",
+      "dark horn buttons: 6 on the waistcoat, 2 on the jacket front, 3 on each sleeve",
+      [0.16, 0.12, 0.14]
+    ],
+    "sal_pocket_square": [
+      "sal_cloth_square",
+      "white cotton pocket square",
+      [0.9, 0.88, 0.84]
+    ],
+    "sal_shoes": [
+      "sal_leather_shoe",
+      "black leather shoes with their soles and the socks",
+      [0.03, 0.03, 0.035]
+    ],
+    "sal_ring": [
+      "sal_metal_ring",
+      "gold ring on his right ring finger",
+      [0.83, 0.62, 0.22]
+    ]
   },
-  "stills": { "samples": 40, "sizePx": [640, 860], "orthoM": 1.72, "key": { "at": [-1.6, -3.0, 3.2], "watts": 260, "sizeM": 2.0 }, "world": 0.3, "eyeRoom": "config seat.eyeHeightM at the player's seat (layout SEATS.You.at = [0, 0.898])", "youSeatRoomZ": 0.898 }
+  "stills": {
+    "samples": 40,
+    "sizePx": [640, 860],
+    "orthoM": 1.72,
+    "key": {
+      "at": [-1.6, -3.0, 3.2],
+      "watts": 260,
+      "sizeM": 2.0
+    },
+    "world": 0.3,
+    "eyeRoom": "config seat.eyeHeightM at the player's seat (layout SEATS.You.at = [0, 0.898])",
+    "youSeatRoomZ": 0.898,
+    "v1PitchDeg": -10.1,
+    "v1Note": "the view room.v1: from the player's eyes, straight ahead, this many degrees down (src/scenes/room/fit.ts FITTED.V1.pitch, copied Dec 2, 2026); the upright angle is config formats.seatFovDegrees, the shape config formats.seatStill",
+    "cards": {
+      "note": "stand-in cards for the seated stills only (63 x 88 mm); the real cards are the table's",
+      "sizeM": [0.063, 0.088],
+      "fanDeg": [-44, -22, 0],
+      "pivot": [-0.012, 0.0, 0.03],
+      "colour": [0.42, 0.4, 0.55]
+    }
+  }
 }

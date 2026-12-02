@@ -198,7 +198,7 @@ export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letter
     return {
       lines: list.length,
       closures: { wanted: cw, reached: cr, share: cw ? round3(cr / cw) : null, min: c.closuresHitShareMin },
-      lipToTeeth: { wanted: tw, reached: tr, share: tw ? round3(tr / tw) : null, min: c.lipToTeethHitShareMin, lipsAlsoShut: sum((r) => r.lipToTeeth.lipsAlsoShut) },
+      lipToTeeth: { wanted: tw, reached: tr, share: tw ? round3(tr / tw) : null, min: c.lipToTeethHitShareMin, lipsAlsoShut: sum((r) => r.lipToTeeth.lipsAlsoShut), pointDistanceMm: (() => { const d = list.flatMap((r) => r.lipToTeeth.list.map((x) => x.pointDistanceMm)).filter((v) => v !== null && v !== undefined).sort((a, b) => a - b); return d.length ? { smallest: d[0], median: d[Math.floor(d.length / 2)], largest: d[d.length - 1] } : null; })() },
       jaw: { lines: jaws.length, lowest: jaws[0] ?? null, median: jaws.length ? jaws[Math.floor(jaws.length / 2)] : null, linesAtOrOverMin: jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length, share: jaws.length ? round3(jaws.filter((v) => v >= c.jawLoudnessCorrelationMin).length / jaws.length) : null, min: c.jawLoudnessCorrelationMin },
       range: { topValue: list.length ? Math.max(...list.map((r) => r.topValue)) : null, linesPastTop: list.filter((r) => r.pastTop).length, max: c.maxShapeValue },
     };
@@ -209,7 +209,7 @@ export function scoreRows(all, rows, { dir = OUT, heads = HEADS, route = "letter
   const misses = (r) => r.closures.wanted - r.closures.reached + (r.lipToTeeth.wanted - r.lipToTeeth.reached);
   const worst = (final.length ? final : out).slice().sort((a, b) => misses(b) - misses(a) || (a.jaw ? a.jaw.correlation : 1) - (b.jaw ? b.jaw.correlation : 1)).slice(0, 20)
     .map((r) => ({ id: r.id, man: r.man, timing: r.timing, closures: `${r.closures.reached}/${r.closures.wanted}`, lipToTeeth: `${r.lipToTeeth.reached}/${r.lipToTeeth.wanted}`, jaw: r.jaw ? r.jaw.correlation : null, top: r.topValue }));
-  return { rows: out, totals, worst, notRun, heads: Object.fromEntries(Object.entries(prepared).map(([m, p]) => [m, { file: path.relative(ROOT, p.file), sha: sha16(fs.readFileSync(p.file)), openGapMm: round3(p.openGap * 1000), found: p.mouth.counts }])) };
+  return { rows: out, totals, worst, notRun, heads: Object.fromEntries(Object.entries(prepared).map(([m, p]) => [m, { file: path.relative(ROOT, p.file), sha: sha16(fs.readFileSync(p.file)), openGapMm: round3(p.openGap * 1000), lipToTeethPointToPointMm: p.lipToTeethMm, found: p.mouth.counts }])) };
 }
 
 /** The checks of kit/14, section 9, that are the bake's. Returns a list of { name, state: PASS|FAIL|NOT RUN, detail }. */
@@ -247,7 +247,7 @@ export function runChecks(all, { heads = HEADS, dir = OUT } = {}) {
     const state = (ok) => (t.lines === 0 ? "NOT RUN" : ok ? "PASS" : "FAIL");
     const also = (text) => (n.lines ? `; not final, on unchecked timing: ${text}` : "");
     say("closures reached", state(t.closures.share === null || t.closures.share >= c.closuresHitShareMin), `${t.closures.reached} of ${t.closures.wanted} = ${t.closures.share} (min ${c.closuresHitShareMin}); ${on}${also(`${n.closures.reached} of ${n.closures.wanted}`)}`);
-    say("lip-to-teeth sounds reached", state(t.lipToTeeth.share === null || t.lipToTeeth.share >= c.lipToTeethHitShareMin), `${t.lipToTeeth.reached} of ${t.lipToTeeth.wanted} = ${t.lipToTeeth.share} (min ${c.lipToTeethHitShareMin}); on ${t.lipToTeeth.lipsAlsoShut} of them the lips were also shut${also(`${n.lipToTeeth.reached} of ${n.lipToTeeth.wanted}`)}`);
+    say("lip-to-teeth sounds reached, by height on the mesh", state(t.lipToTeeth.share === null || t.lipToTeeth.share >= c.lipToTeethHitShareMin), `${t.lipToTeeth.reached} of ${t.lipToTeeth.wanted} = ${t.lipToTeeth.share} (min ${c.lipToTeethHitShareMin}); on ${t.lipToTeeth.lipsAlsoShut} of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth${t.lipToTeeth.pointDistanceMm ? `: point to point the lower lip was ${t.lipToTeeth.pointDistanceMm.smallest} to ${t.lipToTeeth.pointDistanceMm.largest} mm from the upper teeth at those sounds (median ${t.lipToTeeth.pointDistanceMm.median})` : ""}. Whether the head's F shape touches the teeth is the head's check${also(`${n.lipToTeeth.reached} of ${n.lipToTeeth.wanted}`)}`);
     say("the jaw follows the loudness", state(t.jaw.linesAtOrOverMin === t.jaw.lines), `${t.jaw.linesAtOrOverMin} of ${t.jaw.lines} lines at or over ${c.jawLoudnessCorrelationMin} = ${t.jaw.share}; lowest ${t.jaw.lowest}, median ${t.jaw.median}${also(`${n.jaw.linesAtOrOverMin} of ${n.jaw.lines} lines, lowest ${n.jaw.lowest}`)}`);
     say("nothing past the top of a shape's range", state(t.range.linesPastTop === 0), `top value ${t.range.topValue} (max ${c.maxShapeValue})${also(`top value ${n.range.topValue}`)}`);
     if (score.worst.length) say("the worst twenty lines (for knowing)", "INFO", score.worst.map((w) => `${w.id} closures ${w.closures} teeth ${w.lipToTeeth} jaw ${w.jaw}${w.timing === "checked" ? "" : " (not final)"}`).join("; "));

@@ -2,7 +2,7 @@
 // the numbers of `faces.checks`). Everything is found on the head by shape NAME, so the same code
 // scores a new head: run it again when the head changes.
 import { decodeCurve } from "./format.mjs";
-import { loadHead, findMouth, measurePose } from "./mouth.mjs";
+import { loadHead, findMouth, measurePose, lipToTeethDistance } from "./mouth.mjs";
 
 const UP = 1;
 
@@ -20,7 +20,10 @@ export function prepareHead(file) {
     const m = Math.hypot(jaw[i * 3], jaw[i * 3 + 1], jaw[i * 3 + 2]);
     if (m > most) { most = m; chin = i; }
   }
-  return { file, head, mouth, openGap, chin, names: new Set(head.names) };
+  const d = (w) => { const v = lipToTeethDistance(head, mouth, w); return v === null ? null : Math.round(v * 1e5) / 100; };
+  // point to point, lower lip to upper teeth, at rest and with the F shape alone (mm), for knowing
+  const lipToTeethMm = { rest: d({}), visemeFF: head.shapes.has("viseme_FF") ? d({ viseme_FF: 1 }) : null };
+  return { file, head, mouth, openGap, chin, lipToTeethMm, names: new Set(head.names) };
 }
 
 const pearson = (a, b) => {
@@ -70,6 +73,7 @@ export function scoreFile(file, sounds, loud, prepared, checks, { alsoEarlierBy 
     const series = s.closed ? gap : under;
     for (let f = a; f <= b; f++) if (series[f] < best) { best = series[f]; at = f; }
     const item = { sound: s.sound, word: s.word, frame: at, mm: Math.round(best * 1e5) / 100, reached: best <= tolerance };
+    if (!s.closed) { const w = {}; for (const [n, c] of curves) if (c[at] !== 0) w[n] = c[at]; const d = lipToTeethDistance(head, mouth, w); item.pointDistanceMm = d === null ? null : Math.round(d * 1e5) / 100; }
     if (s.closed) { let wide = best; for (let f = Math.max(0, frameOf(s.start - alsoEarlierBy) - per); f < a; f++) if (gap[f] < wide) wide = gap[f]; item.reachedIfLookedEarlier = wide <= tolerance; closures.push(item); } else { item.lipsAlsoShut = gap[at] <= tolerance; teeth.push(item); }
   }
   let jaw = null;

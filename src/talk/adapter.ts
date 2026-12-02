@@ -4,7 +4,7 @@
 import type { GameEvent, HookLine, NightHookObject, SeatName, TableView as GameView } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import { LINE, SHOP_EVENT } from "./data";
-import { createTalk, type Talk, type TalkNote } from "./engine";
+import { createTalk, type Talk, type TalkNote, type TalkPicks } from "./engine";
 import { TABLE_KINDS, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
 
 export interface NightTalkOptions {
@@ -16,6 +16,8 @@ export interface NightTalkOptions {
   lineSeconds?: (lineId: string) => number | undefined;
   /** May this line be called now (the sound's `lineReady`)? Never given in a capture. See TalkOptions. */
   lineReady?: (lineId: string) => boolean;
+  /** For the take of a review piece only. See TalkPicks in the engine. */
+  picks?: TalkPicks;
 }
 
 /** The hook a night takes, with the talk behind it for whoever wants more than the printed lines. */
@@ -167,7 +169,7 @@ const factsFrom = (latest: () => GameView | null): TableView => ({
  */
 export const talkForANight = (options: NightTalkOptions): NightTalk => {
   let view: GameView | null = null;
-  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, view: factsFrom(() => view) });
+  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, picks: options.picks, view: factsFrom(() => view) });
   const stackValue = (options.config?.game.stackValue ?? 0) || 10;
   let log: Said[] = [];
   let waiting: Said[] = [];
