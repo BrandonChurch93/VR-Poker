@@ -13,6 +13,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
 | `levels.ts` | The one rule of levels (M31): the gain of a row from its class, the list's `lufs` and `peakDb`, and config `mix`. Pure. The mixer reads it too |
+| `room.ts` | The one room of both players (B73): the comb network as one pure function, `roomImpulse`, `roomOf`, `fallSeconds`. The mixer reads it too |
 | `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read: pieces, `firstLoad`, a line's `timing` |
 | `radio.ts` | The radio's order for this folder's tests and its fetch ahead. The game's order is the room's queue (B65) |
 | `places.ts` | Where a named source is: the room's own places are read from src/scenes/room; `setPlaces` hands in others (a mouth) |
@@ -108,6 +109,41 @@ the room's row, `system.ts` adds none; where the room writes none, `system.ts` w
 tick from the same place (tests/livesound.engine.test.ts, "beside the real room"). The beds and the
 static under the radio are always this folder's.
 
+## The room (decisions B73, B81)
+
+One room for the live player and the mixer: `room.ts`. Four combs side by side (`ROOM_COMBS`, in
+samples at 48000 Hz) and two all-passes after them (`ROOM_ALLPASS`, gain 0.7). Each comb falls 60 dB
+in `mix.roomReverbSeconds`. No dry sound is in it. Nothing is random.
+
+The player hands `roomImpulse(mix.roomReverbSeconds, rate, 2 x mix.roomReverbSeconds)` to the
+browser's convolver as one channel, with the browser's own scaling off (`normalize = false`). The
+level of the tail is the send's alone: `TUNING.roomSendDb`, the return at 1. The send is after the
+place, so a tail keeps its sound's place (B81). The voices, the plain sounds and the radio are
+sent; the beds are dry.
+
+THIS ROOM IS TO CHANGE (the manager's call M36, ruling B84, 6:23 to 6:26 AM MT, Dec 2, 2026). The
+room's kind gets five measured points, its two ears become unlike, and the send is taken before the
+place (B81 is reversed). The room described above is what the branch holds at bf75305; it does not go
+to main. See HAND-OVER.md, "M36: where each change goes".
+
+## The guard at the master (decision B74)
+
+Between the master and the output stands one fixed curve (a WaveShaper). Up to
+`mix.truePeakMaxDb` a sample leaves as it came. Over it, the sample is bent towards
+`TUNING.guardCeilingDb` and never reaches it. So a sum of many sounds cannot clip in the browser.
+The curve is `guardOut` and `guardCurve` of `player.ts`. It reads samples brought down by
+`TUNING.guardReachDb`, so a sum up to that far over full scale is still bent. `guardOversample`
+"4x" makes the browser run the curve between samples too; its filters delay the whole mix by 173
+frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves it out, for measures.
+
+## Under a voice (the manager's call M35)
+
+While a line sounds, the effects bus goes down by `mix.voiceOverRestMinDb` over
+`TUNING.duckSeconds`, and comes back the same way. "A line sounds": from the frame in which its
+row is begun, to the first frame at or after the end of its decoded file, or its `stop` row. Which
+rows are turned is one rule for both players: `turnedDownUnderVoice` of `levels.ts` (a plain sound;
+not a bed, not the radio, not `bed.radio_static`, not `tape.hiss`).
+
 ## What is kept decoded
 
 A decoded sound is many times the size of its file. Music is fetched a piece at a time, a little
@@ -135,10 +171,15 @@ out here and `passed` is handed on as it is.
 Nobody in the build can hear. What the made-up graph of the tests cannot tell is measured on the
 real one, rendered offline (OfflineAudioContext) in the build's headless browser:
 
-- tests/livesound.browser.test.ts: how two channels become one before the radio's band, and the
-  room's tail against the dry sound for one test click.
+- tests/livesound.browser.test.ts: how two channels become one before the radio's band; the room's
+  tail for the mixer's test click against the mixer's own (energy within 1.5 dB, fall of 60 dB within
+  20 per cent); the place of a placed click's tail; the guard (tones under and over the threshold, the
+  made-up worst case from the list, its delay).
+- tests/livesound.levels.test.ts: the two players on one level (M31) and in one room (B73), in plain
+  numbers. tests/livesound.duck.test.ts: the level of a plain sound under a line over time (M35).
 - `npm run take -- --preset hand.whole`, then `npm run -s sound:takepeak`: the true peak of a take
   through the player's own graph against `mix.truePeakMaxDb`. `--base DIR` reads another tree's list
-  and files; `--no-room` shuts the room. The record goes to out/work/sound/.
+  and files; `--no-room` shuts the room; `--no-guard` leaves the guard out. The record goes to
+  out/work/sound/.
 
 The numbers measured so far are in HAND-OVER.md.
