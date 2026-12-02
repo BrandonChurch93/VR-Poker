@@ -1,13 +1,202 @@
 # Sal's body: hand-over
 
-Written by sal_body_three (the third builder of Sal's body), Dec 2, 2026, 9:37 AM MT. Branch `agent/blender-sal`,
-pushed at the commit that holds this file (the one before it: 750a09e5). Labels: MEASURED (I ran it and read the
-number), STATED (a file or a person says so), UNKNOWN, SEEN (on a sheet, with no judgement). Nothing here says a body or
-a pose is good or finished. The numbers are in `RESULTS.md` (written by `results.py` from the records of the last
-build); this file says what is next. The second builder's hand-over is in git at 68845d3 and after; what still holds of
-it is carried here.
+Brought up to date by sal_body_four (the fourth builder of Sal's body), Dec 2, 2026, 12:09 PM MT, on the file
+sal_body_three wrote at 9:37 AM MT. Branch `agent/blender-sal`, pushed at the commit that holds this file (the one
+before it: ed027e27; the third builder's last: 750a09e5). Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN,
+SEEN (on a picture, with no judgement). Nothing here says a body or a pose is good or finished. The numbers are in
+`RESULTS.md` (written by `results.py` from the records of the last build); this file says what is next. Section 0 is
+today's. Sections 1 to 8 are the third builder's, kept where they still hold; where today changed a thing, the line
+says so in capitals (TODAY).
 
-## 1. What is pushed
+## 0. Today, by sal_body_four (10:37 AM MT on). Read this before the older sections
+
+Commits of mine on this branch: 69725caa (the draw tools and the first strips), 91fb20ae (16 answers with a move of
+their own; a hand against the head in depth), d7c51154 (today's mends; pushed with the merge ed027e27), and the
+commit that holds this file (this file only; no built thing changed after ed027e27). Where a line of sections 1 to 8
+gives a number of the 9:22 AM build, the number of today is here and in `RESULTS.md`.
+
+### 0.0 The open table, first (the lead, B209, 11:56 AM MT). All MEASURED on the last build unless marked
+
+| Open | Number | Where |
+| --- | --- | --- |
+| The upper sleeve in the trunk at the six deal rows, deeper than at rest | 0.0723 to 0.0740 m; it was 0.0655 to 0.0723 m at 91fb20ae. It went UP when the hands were moved apart | deal 1 to 3, deal-the-draw 1 to 3. B143: the upper sleeve stays; not a count of the Counts line |
+| The forearm's turn | 172.0 degrees (use.ball.head, right); 170.3 (use.clippers.newhair, right and left); 168.3 (use.tonic.grow and G5.13, right and left) | the rows with the hands over his head. No number is ruled |
+| The wrist's bend | 81.8 degrees (deal.1, right); 81.4 (use.hairspray.spray, right); 79.5 (deal.3 and deal-the-draw.3, right); 74.5 (call-the-ante.3, right); 71.4 (lean-back.3, right) | no number is ruled |
+| The close wrist pictures (five largest turns, five largest bends) | NOT MADE | |
+| Collar band against the head's neck | 93 pairs of faces cross, with no point of either inside the other | the back and sides of the neck, 0.12 to 0.167 m behind the chin's lowest point, 0.021 to 0.026 m under it |
+| Rows with a step where a hand is before his face | 11 of 126, all kept by B134: idle 2, look-at-his-cards 1 and 3, ask-for-cards 1, sips 1 to 3, show-his-cards 1, swap-cards 1, A9.13, G5.04 | `handBeforeFaceSteps` |
+| The colours of the 8 materials | screen values written into the linear field: a FAULT of the file (the lead, B209). Not mended: section 6, step 1 | `build_body.py`, line 878 |
+| The collar with `jawOpen` at 1 | NOT MEASURED | |
+| Idle 2, the take of the cigar | `sal_hold_R` moves 31.68 mm from step 4 to step 5 (the step past the pose, then the pose). The return was mended (0.00 mm from step 48 to 49); the take was not | read on the built glb |
+
+### 0.1 The last full build
+
+MEASURED on the full build of 11:40 to 11:54 AM MT (film level, every step of 1/15 s of every performance):
+
+| What | Number |
+| --- | --- |
+| Performances in the file | 126; longest 4.867 s |
+| The Counts line of `RESULTS.md`, section 5, word for word | Counts, MEASURED, of 126 performances: 0 with a layer fault; 0 with a point 0.002 m or deeper in the table stand-in; 0 with a reach that stops short; 0 where the rule that keeps the sleeves out of the trunk moved a wrist off the place the pose asks (most 0.0000 m); 0 with a hand point deeper than 0.002 m in the trunk; 0 with a lower-sleeve point deeper than 0.002 m in the trunk; 0 with a hand or sleeve point in a thigh. |
+| A hand before his face from the player's eye | 11 of 126 performances have such a step, all kept by B134: idle-at-the-table.2, look-at-his-cards.1, look-at-his-cards.3, ask-for-cards.1, sip.1, sip.2, sip.3, show-his-cards.1, swap-cards.1, A9.13.1, G5.04.1 |
+| A hand inside his head, in depth | 0 performances over 0.002 m; deepest 0.0000 m |
+| A hand inside the other hand, in depth | 0 performances over 0.002 m; deepest 0.0008 m (sal.action.shuffle.1) |
+| The shirt inside the head, in depth | 0 performances with a point over 0.002 m; deepest 0.0000 m; most crossing face pairs at one step 93 |
+| The measures' own trials | `touchTried` 6 of 6 true; `handInHeadTried` 2 of 2 true |
+| Upper sleeve in the trunk (B143: stays) | deepest 0.0752 m (sal.act.G5.04.1, step 4) |
+| Different moves by `moveSha` | 116 among the 126; 33 among the 33 answers |
+| Triangles, points, meshes, materials | film 29700, 15280, 10, 8 |
+| Seated eyes, head top | 1.302 m, 1.407 m |
+| Same input, same file | {"first": "36ddc6814cc4cd3ca0613f43ab53b3a0693ce77eb3ca3eef8de46957dc159c81", "second": "36ddc6814cc4cd3ca0613f43ab53b3a0693ce77eb3ca3eef8de46957dc159c81"} |
+
+
+### 0.2 What was mended today, in the lead's order (each MEASURED before and after on a trial of all 126)
+
+1. THE THUMB (`body.json`, `hand`): its three bones were 0.1155 m long together, longer than the forefinger
+   (0.0979 m). Now 0.0393, 0.0318, 0.0271 m: 0.0982 m. Its root and its direction are as before (a try that moved
+   the root put 2 hand points under the shirt cuff, so it was taken back). Every hand in every performance is drawn
+   with this thumb.
+2. THE OPEN HAND (`actions.json`, `grips`): `open` now bends the thumb [6, 8, 6] degrees. A new grip `open_wide`
+   is used by `act_hands_out` and `act_hands_to_head`. Counts: `open` in 28 poses, 32 performances; `open_wide` in
+   4 poses, 5 performances; one or the other in 37 of the 126 performances.
+3. THE DART CATCH (`act_catch_hold`, used by G3.04 and `sal.answer.use.darts.hit.sal`): a new grip `dart`, the palm
+   turned. The forearm's turn at the catch was 105.3 degrees and is 3 degrees.
+4. ONE PART IN ANOTHER, IN DEPTH (new, `actions.py`, `_measure_touch`; `README.md`, "One part in another"). At every
+   step of every performance: points of one hand inside the other hand, and points of the shirt inside the head.
+   The build first tries the measure on 6 cases with a known answer (`touchTried` in the record) and stops if one
+   fails. Before: 34 performances had a hand in a hand over 0.002 m; the shirt had 22 points in the head, deepest
+   0.0083 m. Now: 0 and 0. How: the keys `apart` (each wrist outward, metres) and `lift` (the right wrist up) on a
+   pose. 29 poses carry one. They are not passed on through `base`.
+5. THE COLLAR (`body.json`, `shirt.collarBelowEyesM` 0.146 to 0.158): 0 shirt points in the head in every step.
+   93 pairs of faces of the shirt and the head still cross with no point of either inside the other: at the back
+   and sides of the neck, 0.12 to 0.167 m behind the chin's lowest point and 0.021 to 0.026 m under it. The head
+   measured is the mesh `head` of `out/work/look/ict_facekit/sal-head.film.glb`, looking straight ahead, mouth
+   shut; the cigar and the eyeballs are not in it. With `jawOpen` at 1: NOT MEASURED (UNKNOWN).
+6. THE HANDS AT HIS MOUTH (idle 2 and the three sips): a hand was 0.0148, 0.0152 and 0.0192 m inside the head. Now
+   0 in all 126. `puff_reach`, `glass_grab`, `glass_up` and `glass_tilt` hold the hand further from the face.
+7. ANSWERS WITH A MOVE OF THEIR OWN: hands.pat (he looks, then waves it off with his right hand), temper.sal.2,
+   hands.cutter, hands.grab.cards. Their step counts changed: pat 22 to 32, cutter 23 to 27, grab.cards 25 to 27,
+   temper.sal.2 28 to 40. No other performance changed its length.
+8. THE DEAL AND THE SHUFFLE (the lead, 11:12 AM MT): the hands stand apart in the poses below. Every `cardLeaves`,
+   `handsMeetThePile` and `round` row is the same as before, step and seconds (36 rows compared: 0 differ). The
+   rows carry no place (card, step, seconds, node, to, pose), so the table is of the poses:
+
+   | Pose | Before | After |
+   | --- | --- | --- |
+   | `deck_pick` (deal 1 to 3, shuffle 1 and 3, deal-the-draw) | right hand on the deck in the left | right hand 0.052 m higher, over the deck, its own hold [-0.19, -0.36, 0.93] |
+   | `deck_pick_low` (shuffle 2 only) | (was `deck_pick`) | wrists 0.044 m apart each |
+   | `deck_hold` | as `deck_pick` | right wrist 0.052 m higher |
+   | `deal_to_left`, `deal_to_self` | | lift 0.016; apart 0.032 |
+   | `deal_lay_left`, `deal_lay_self` | | apart 0.088; apart 0.03 |
+   | `deal_spin_left`, `deal_spin_player`, `deal_spin_self` | | lift 0.04; lift 0.04; apart 0.04 |
+   | `deck_square` | | lift 0.072 |
+   | `shuf_hold`, `shuf_lift`, `shuf_drop` | | lift 0.048, 0.02, 0.052 |
+   | `riffle_set`, `riffle_up`, `riffle_push` | in the push the hands came together | apart 0.044, 0.04, 0.044: in the push the hands do NOT come closer than in the set |
+   | `cut_lift`, `swap_pick` | | apart 0.016, 0.072 |
+
+   The deck stays in the left hand (`sal_hold_L`) in all of them. Three beats carry a fourth number 0 (no step
+   past the pose): `deck_square` in deal.2, `deal_spin_player` in deal.3 and deal-the-draw.3. The step counts are
+   the same. Other older poses with a hand in a hand, moved the same way: `fold_lay` 0.014, `pot_pat` 0.036,
+   `lean_back_belly` 0.06, `potpush_you_over`, `_set`, `_go` 0.052, `act_shield` 0.068, `peek_flat` and
+   `peek_flat_lift` 0.088, and `table` (left hand at x 0.158).
+9. THE CIGAR'S RETURN IN IDLE 2 (from the scene's owner, 11:39 AM MT): the beat that brings the hand back to the
+   mouth carries a fourth number 0. MEASURED on the built glb (the node `sal_hold_R`, by the file's own numbers):
+   the hand is on the pose at step 48 and moves 0.00 mm from step 48 to 49 (before: 21.33 mm, the scene owner's
+   number). The record still names step 49 (`held`).
+10. THE FOURTH NUMBER OF A BEAT (0: no step past the pose). The rows that use it: idle 2 (`puff_reach`, the return);
+   deal.2 (`deck_square`); deal.3 and deal-the-draw.3 (`deal_spin_player`); G5.13, H1.15, use.clippers.newhair,
+   use.tonic.grow and hands.hair (`table`, after `act_hands_out`). deal.2's `round` (steps 12 to 53, 41 steps,
+   2.7333 s) and its length (73 steps) are as at 91fb20ae: MEASURED, compared row by row.
+
+### 0.3 Read from the code, for the scene's owner (STATED unless marked)
+
+- A BEAT is `[pose, steps of change, steps held]` or with a fourth number. `timeline()` in `actions.py` adds one
+  step after the change that stands past the pose by `rules.overshootShare` of the way; the fourth number sets that
+  share for the beat (0: the step stands on the pose).
+- THE HELD THING. This file carries no card, no glass, no cigar and no money. The record says when the left hand
+  has laid its cards down and taken them up: `cardsDown` and `cardsUp`, each row `{step, seconds, node
+  'sal_hold_L', pose}`; 17 performances have a `cardsDown` (MEASURED on the record).
+- THE CIGAR. It is the head file's mesh. This file holds no cigar; my stills draw the head file as it is, so in my
+  pictures the cigar stays at his mouth and the pose `cigar_out` shows an empty hand. No code of mine moves it. The
+  scene hangs the head's cigar on `sal_hold_R` between the take and the return (the lead, B209).
+  THE RECORD HAS NO KEY that names the step the cigar leaves the mouth or the step it is back. What it has is `held`
+  and `heldNames` (the first step of each held pose). Read from them, for the four performances that take it out:
+
+  | Performance | His right hand is at the cigar (the fingers close) | The hand is away with it from | The hand is back at the mouth | The hand leaves again |
+  | --- | --- | --- | --- | --- |
+  | `sal.action.idle-at-the-table.2` | step 5 (`puff_reach`) | step 12 (`cigar_out`) | step 49 in the record (`puff_reach`); on the pose from step 48 | step 58 is `home` |
+  | `sal.action.sip.1` | step 9 (`glass_grab`) | step 16 (`glass_up`) | step 37 (`glass_grab`) | step 44 is `table` |
+  | `sal.action.sip.2` | step 9 (`glass_grab`) | step 14 (`glass_swirl_a`) | step 54 (`glass_grab`) | step 61 is `table` |
+  | `sal.action.sip.3` | step 9 (`glass_grab`) | step 14 (`glass_up`) | step 24 (`glass_grab`) | step 30 is `table` |
+
+  In every other performance no hand takes the cigar (STATED: no other row's beats name `puff_reach`, `cigar_out` or
+  `glass_grab`). `cigarAtTheHoldNode` in the record moved today with `puff_reach`.
+- NEW KEYS in each row of the record: `touch`, `wristBendDeg`, `forearmTurnDeg`, `handInHeadM`, `handInHeadPoints`,
+  `handInHeadSteps`, `cardsDown`, `cardsUp`; at the top: `touchTried`, `handInHeadTried`.
+- THE MATERIAL NAMES (the lead, B202, 11:43 AM MT: kept stable from now; a rename is named to the lead first). From
+  `body.json`, `names`; `build_body.py`, `make_material`, line 878, writes the three numbers as they stand into the
+  Principled `Base Color` with no change from screen values to linear light. So: yes, they are screen fractions in
+  the linear field. The look's own materials are put on by these names in the browser.
+
+  | Material | Meshes | The plain colour in the file |
+  | --- | --- | --- |
+  | `sal_clay_skin` | `sal_body` | 0.80, 0.52, 0.42 |
+  | `sal_cloth_shirt` | `sal_shirt` | 0.86, 0.80, 0.64 |
+  | `sal_cloth_tie` | `sal_tie` | 0.42, 0.14, 0.20 |
+  | `sal_cloth_pinstripe` | `sal_waistcoat`, `sal_jacket`, `sal_trousers` | 0.34, 0.27, 0.33 |
+  | `sal_button` | `sal_buttons` | 0.16, 0.12, 0.14 |
+  | `sal_cloth_square` | `sal_pocket_square` | 0.90, 0.88, 0.84 |
+  | `sal_leather_shoe` | `sal_shoes` | 0.03, 0.03, 0.035 |
+  | `sal_metal_ring` | `sal_ring` | 0.83, 0.62, 0.22 |
+
+  8 materials, 10 meshes, 0 textures.
+- `src/scenes/sal/built/PLAYED.md`, section C, on `origin/agent/scene-sal`: 14 rows whose performance says
+  something else. THE LIST TO BUILD (the lead, B209): none of the 14 has a performance of its own in this file.
+
+  | Row of the game | Plays today | The nearest this file has |
+  | --- | --- | --- |
+  | ante #0, #1, #2 | `push-a-bet` 1, 2, 3 | `sal.action.call-the-ante` 1 to 3, but in them he calls FOR the ante (points at the felt; raps and opens a palm; his finger goes round the table). He pays nothing in them |
+  | match the keys #0 | `push-a-bet.1` | none |
+  | puff his cigar #2 | `idle-at-the-table.3` | the puff is `idle-at-the-table.1` (one performance); `sal.action.his-tell.1` is the faster puff. A second and a third puff: none |
+  | square the deck #0 | `idle-at-the-table.1` | the pose `deck_square` inside deal.2 and shuffle.1 |
+  | shoot his cuffs #0 | `idle-at-the-table.1` | none |
+  | smooth his jacket #0 | `idle-at-the-table.1` | `sal.action.lean-back.3` (his right hand at his lapel) |
+  | fix his hair #0, #1, #2 | `idle-at-the-table` 1, 2, 3 | none |
+  | play with his chain #0 | `idle-at-the-table.1` | none. This file has no chain |
+  | drum the rail #0 | `idle-at-the-table.1` | `idle-at-the-table.3` shifts his weight and drums his fingers |
+  | eat a peanut #0 | `idle-at-the-table.1` | none |
+
+- B148 (fresh reviewers see each different move at least once). On the files of this commit the 33 answers are 33
+  different moves by `moveSha` (they were 21 at the third builder's hand-over). Strips 38 to 70 cover all 33, one
+  move each, in the file's order (strip 38 is use.lighter.flame, strip 70 is temper.sal.3; `KEY.md` beside them
+  names each). Strips 77 to 82 are the deal 1 to 3 and deal-the-draw 1 to 3; strips 83 to 101 are call 1 to 3, raise 1 to 3, fold 1 to 3, sip 1 to 3, look-at-the-player 1 to 3, C2.09, D1.58, G3.04, H1.15; strips 102 to 119 are push-a-bet 1 to 3, ask-for-cards 1 to 3, laugh 1 to 3, shuffle 1 to 3, call-the-ante 1 to 3, C6.02, D2.10, G5.13; strips 120 to 122 are idle 1 to 3. All of these are on the files of this commit. Made by:
+  the trial command of section 3 with `--only=sal.answer --stills --strips --side --stripSize=448 --samples=12`
+  into `out/work/d1`, then `python3 pipeline/blender/sal/answer_strips.py out/work/d1 out/work/d1/strips
+  --first=38`. Strips 1 to 37 and 71 to 76 were drawn on older files (69725caa, 91fb20ae).
+
+### 0.4 Open, with its measure
+
+1. THE WRIST, THE SLEEVE AT THE DEAL, THE COLLAR BAND, THE COLOURS: the table of section 0.0.
+2. THE REVIEWERS' POINTS 5 AND 8 (11:00 AM MT), none measured: the stepped corner at the sleeve's outer elbow; the
+   black patches beside the neck; the ragged front edge of the jacket. All three are the body's. The upper sleeve
+   in the trunk is B143's and stays. The dark patch round the ear is on the head file, which is not this folder's.
+3. THE COLLAR WITH THE MOUTH OPEN (`jawOpen` at 1): not measured.
+4. THE 93 CROSSING FACE PAIRS of the collar band and the neck of the head (0.2, point 5): no point is inside; not
+   mended.
+5. THE ROWS THE REVIEWER FOUND "IN PART": ball.head, quarters.hit, hairspray.spray, hands.head. The kit asks no
+   more than the flinch (`kit/13-SHOP.md`, section 6: "The man flinches at once."), so the moves were left. The
+   `what` of hands.slap now names the cheek the move is built for: his own LEFT.
+6. THE HAND THAT CLOSES ON NOTHING (reviewers' point 10): the money, the glass and the cigar are the scene's.
+7. WHICH ROWS SHARE A MOVE. The 33 answers have 33 different `moveSha` (two rows are one move when every step of
+   the one is every step of the other); the 126 performances have 116. That is a count of step lists, not of
+   pictures: two rows with different lists can still show much the same picture. 10 answers take the act of their
+   line by the kit's words ("An act that both name is done once", `kit/13-SHOP.md`, section 6): lighter.flame
+   (C9.03), darts.hit (G3.04), camera.shot (G3.14), clippers.sides (G5.07), tonic.grow (G5.13), hands.fist (H1.04),
+   hands.drink (H1.10), hands.hair (H1.15), grab.cigar (H1.16), temper.sal.3 (H2.02).
+8. FROM THE SCENE'S OWNER, still to come: a table of the seconds the game gives each paced action against the
+   performance's seconds. No seconds were changed for it.
+9. STRIPS NOT DRAWN AGAIN today after the thumb's mend: 47 of the 126 (79 were drawn again: strips 38 to 70 and 77 to 122). Not drawn: look-at-his-cards 1, 2, 3; pull-in-the-pot 1, 2, 3; lean-back 1, 2, 3; look-at-another-man 1, 2, 3; top-up-his-money 1; show-his-cards 1; swap-cards 1; check 1; his-tell 1; push-the-pot 1, 2, 3; A9.13; A11.07; B5.01; C6.20; C8.02; C8.04; C9.03; C11.01; C11.04; C11.05; D1.20; D2.34; D2.38; E2.01; E5.04; E8.06; G3.14; G4.08; G4.22; G5.04; G5.07; G5.15; H1.04; H1.10; H1.16; H2.02; H2.03. Their numbers are in `RESULTS.md`; their pictures on the action sheets of the full build (`out/work/sal/sheets/`) are of today's files, at sheet size.
+
+## 1. What the third builder pushed (9:37 AM MT). TODAY: the numbers of the last build are in section 0.1
 
 All in `pipeline/blender/sal/`, plus one line in `package.json` (`"sal:body"`, not changed by me). `sal.json` is the
 head builder's and was never written. The files and what each is: `README.md`.
@@ -71,7 +260,10 @@ What I did, in the order of the lead's brief (each MEASURED before and after):
 
 ## 2. What is not built, not mended, or UNKNOWN. Read this first
 
-1. THE 33 `sal.answer.*` ROWS WERE MADE IN ONE PASS, AND NO REVIEWER HAS SEEN THEM. Built 9:21 AM MT, 36 minutes before
+1. TODAY: the 33 answers were drawn move by move and sent to the lead's reviewers three times; 20 rows got a move of
+   their own (16 in 91fb20ae, 4 today); the 33 rows now have 33 different `moveSha`; "THE SAME MOVE UNDER SEVERAL
+   NAMES" below no longer holds (section 0.4, point 7). The rest of this point is the third builder's, as written.
+   THE 33 `sal.answer.*` ROWS WERE MADE IN ONE PASS, AND NO REVIEWER HAS SEEN THEM. Built 9:21 AM MT, 36 minutes before
    my limit. The lead, 9:27 AM MT: they stay in, and they are still the next owner's first job (B143). What each is, with the kit's words it rests on, is its `what` in `actions.json` and in
    `RESULTS.md` section 5.
    - 10 take the move of the act of their moment's line of Sal's (`kit/13-SHOP.md`, section 6: "An act that both name is
@@ -135,7 +327,10 @@ What I did, in the order of the lead's brief (each MEASURED before and after):
    - The shoulder width is the figure's width at 0.24 of the standing height. On P1 no line is drawn between head and
      collar: the head's edge is the figure's own edge on the widest row over the neck row, nothing else.
 6. THE STANDING OUTLINE (`outline.py`): the numbers of the last build are in `RESULTS.md` section 3. Not worked on by me.
-7. A HAND AGAINST THE HEAD in depth: still no check. The new measure is on the picture's plane from the player's eye; it
+7. TODAY: there is a check of a hand against the head in depth (91fb20ae) and of a hand against the other hand and
+   the shirt against the head (today): section 0.2, points 4 to 6. All 0. Still no check of a finger against a finger
+   of the same hand, nor of a hand through what it holds (this file holds no thing). The third builder wrote:
+   A HAND AGAINST THE HEAD in depth: still no check. The new measure is on the picture's plane from the player's eye; it
    does not say whether a hand passes through the head. UNKNOWN for G5.04, G5.07, G5.13, H1.15, the sips and idle 2.
    Nor a finger against a finger, nor a hand through what it holds.
 8. PUSH THE POT TO THE PLAYER has 0.0075 m of way (the second builder's number, not measured again by me: STATED).
@@ -169,8 +364,14 @@ From the repo's root.
 | `python3 pipeline/blender/sal/reach_roads.py` | the four roads of his reach: `REACH-ROADS.md` and the stills in `reach/` | about 4 min; with `nostills` 1 min 45 s |
 | `python3 pipeline/blender/sal/reach_measure.py` | the first measure of his reach: `REACH.md` | not run by me (the second builder: under 50 s) |
 | `python3 pipeline/blender/sal/make_sheets.py out/work/sal seat_p1` | Sal from the seat beside the copy of P1 (it also runs in `make_body.sh`) | not timed alone by me (the second builder: 2 s) |
+| TODAY: `bash pipeline/blender/sal/make_body.sh` | the full build | 6 min 59 s alone (the build of 91fb20ae); 14 min 13 s beside two to three other Blender runs (11:40 to 11:54 AM MT) |
+| TODAY: the trial command (above) on all 126 with the new measures | the record and the POSE lines | 1 min 15 s alone; about 2 min 20 s beside another Blender |
+| TODAY: the same with `--poses --spread` | for each pose with a hand in a hand, the smallest `apart` and `lift` that clear it (`grep "^SPREAD"`) | inside the trial's time |
+| TODAY: the same with `--only=<part of an id> --stills --strips --side --stripSize=448 --samples=12` | the rows drawn from the player's eye and from his right side | 6 performances about 2 min; 33 about 8 min beside other work |
+| TODAY: `python3 pipeline/blender/sal/answer_strips.py <out> <out>/strips [part of an id] --first=<number>` | one strip for each different move, with `KEY.md` and `CHECKS.md` | a few seconds |
+| TODAY: the hand alone, before and after, in each grip (a work script in `out/work/hs/`, not committed) | one sheet | about 4 min |
 | `npx tsc --noEmit` | printed nothing | about 2 s |
-| `npx vitest run` | the whole suite, once, alone on the machine | run twice, each time the whole suite, alone (beside it only text edits and a few seconds of Python; no Blender). Last, on commit 750a09e5 (the 33 answers in): 126 files passed of 126; 1,402 tests passed, 2 skipped, of 1,404; 6 min 30 s (9:29:18 to 9:35:48 AM MT). Before, on 70d99c44: the same counts, 6 min 46 s (9:11:28 to 9:18:13 AM MT). After the last run only this file and `README.md` changed, which no test reads |
+| `npx vitest run` | the whole suite, once, alone on the machine (TODAY, 11:57 AM to 12:04 PM MT, on ed027e27, nothing beside it but text edits) | 6 min 56 s. 128 files passed of 129, 1 FAILED; 1,434 tests passed, 3 skipped (1,437). The failed file: `tests/engine.headset.test.ts` (the engine's, not this folder's): `TimeoutError: page.waitForFunction: Timeout 120000ms exceeded` at line 181, so its 5 tests were not counted. Run alone right after (12:04 to 12:06 PM MT, 1 min 39 s): 1 file passed, 5 tests passed. Cause of the timeout in the whole run: UNKNOWN. The third builder's last whole run (750a09e5): 126 files passed of 126 |
 
 Run Blender in the foreground of the command. A job sent to the background and left is killed when the command ends.
 Two Blender runs side by side (`&` and `wait`) are fine on 4 cores.
@@ -205,6 +406,18 @@ How a row is built and checked (what I did for each row I touched):
 - B91: the body's files go to `public/assets/men/` at the Look lock and not before.
 - `sal.json` and the head's file are read at build time; their numbers are never copied into `body.json`.
 - `cardLeaves` and `handsMeetThePile` keep their shape; tell the lead before any change to it.
+- TODAY (the lead, 11:00 to 11:43 AM MT). Hand in hand, shirt in head, hand over the pocket square: measure at every
+  step of all 126 and mend what is over 0.002 m. The hands may move apart in the deal's and the shuffle's poses if
+  every `cardLeaves` and `handsMeetThePile` row keeps its step and its seconds and the deck stays in the hand that
+  holds it. The thumb is mended once where the shape is made. The collar's front is lowered until no shirt point is in
+  the head. The wrist: no number is ruled; the bend and the turn stay in the record. `cardsDown` and `cardsUp` as
+  built. One flinch as the first beat of an answer: taken. A new measure is first tried on a case with a known answer.
+  Where the kit asks no more than the flinch, the move is left. "Your own count over the 126 performances is the one
+  that stands."
+- B202 (the lead, 11:43 AM MT): the scene puts the look's materials on by this file's material names; the stripe is
+  the world's; no material is changed for it; the names are kept stable and a rename is named to the lead first.
+- From the engine's owner (10:44 AM MT): which side of Sal a thing comes from is not set: UNKNOWN, not built.
+
 
 ## 5. For the face player and the browser
 
@@ -236,6 +449,42 @@ DOES HIS BREATH GO ON UNDER AN ACT?
   breath is for the scene to lay on the chest. Whether it will be laid on this file's bones: UNKNOWN, not built.
 
 ## 6. Exact next steps for a fresh owner, in order
+
+TODAY'S LIST, first:
+
+0. Step 0 of the third builder's list below (merge, the head if `pipeline/blender/look/` changed, the full build),
+   then read the Counts line and section 5's "One part in another, in depth" of `RESULTS.md`: every count 0,
+   `touchTried` 6 of 6.
+1. THE COLOURS (the lead, B209: step 1 of this hand-over). The fault: `build_body.py`, `make_material`, line 878,
+   `bsdf.inputs['Base Color'].default_value = (*colour, 1)` writes `body.json`'s `names` colours, which are screen
+   values, into a field that is read as linear light. So the file's colours draw lighter than `body.json` says.
+   The change: turn each of the three numbers from a screen value to linear light before it is written
+   (c <= 0.04045: c / 12.92; else ((c + 0.055) / 1.055) to the power 2.4), for all 8 materials. `body.json` keeps
+   its screen values. Line 1063 (`standin_card`) uses the same function: check whether that card is in the built
+   file before changing its colour.
+   The test: read the built `sal-body.film.glb`, each material's `pbrMetallicRoughness.baseColorFactor`, and hold it
+   against `body.json`'s colour turned to linear light, to 0.002, for all 8 names of section 0.3. `tests/` is not
+   this folder: ask the lead where the test lives, and it needs the built file (`out/work/sal/` is git-ignored).
+   Then one full build; the file's sha changes, no `moveSha` does. Tell the scene's owner: it still draws six of
+   the eight from this file (shirt, tie, square, buttons, ring, shoes).
+2. The reviewers' word on today's strips (38 to 82 and the ones after) and on the hand sheet. Mend what they name, one
+   row at a time, whole.
+3. The open list of section 0.4, in its order: the wrist's close pictures (five largest turns, five largest bends);
+   the sleeve's elbow, the patches beside the neck and the jacket's front edge, each with a measure first; the collar
+   with `jawOpen` at 1; the 93 crossing face pairs.
+4. Draw again the performances not drawn after the thumb's mend (section 0.4, point 9).
+5. When the scene's owner sends the table of seconds (section 0.4, point 8): answer it; change no seconds without the
+   lead's word.
+6. How a pose with a hand in a hand is cleared: run the trial with `--poses --spread`, read the `SPREAD` line, write
+   `apart` or `lift` on the pose, run the trial again, read `touch` in the record. If the fault is on the way between
+   two poses and not in a pose, give the beat a fourth number 0. Never add a beat to a deal performance: it moves
+   `round` and the `cardLeaves` steps.
+7. Idle 2, the take of the cigar: give the first `puff_reach` beat a fourth number 0 if the scene's owner asks the
+   hand still at step 4 (section 0.0, last row); it needs a full build and a word to the scene's owner.
+8. The 14 rows of the game with no performance of their own (section 0.3, the list to build): on the lead's word
+   only, one row at a time, each through every check.
+
+THE THIRD BUILDER'S LIST (its steps 1 and 5 are done; the others stand):
 
 0. `git fetch origin && git merge origin/main -m "Merge origin/main into agent/blender-sal" -m "Co-authored-by:
    Perplexity <noreply@perplexity.ai>"`. If `pipeline/blender/look/` changed: `rm -rf out/work/look/ict_facekit`. Then
@@ -281,6 +530,16 @@ DOES HIS BREATH GO ON UNDER AN ACT?
    `parts/PARTS.json`.
 
 ## 7. Rules I kept, and the one I broke
+
+TODAY (sal_body_four). No paid service, no credential, nothing bought. No browser started. `references/approved/` was
+not opened for writing; `git status --short references/approved` printed nothing before every commit. Merge only, no
+rebase, no force; every merge with both `-m` lines. No number of the kit or the config was relaxed and no test
+weakened. Only `pipeline/blender/sal/` was written, never `sal.json`. Processes closed: only my own, by their process
+numbers (one full build of mine that held a wrong `actions.json`, and one draw). Broken: heartbeat 3 carried a time
+(11:31) that I wrote without reading the clock; it went out at about 11:28. And for about two minutes `actions.json`
+on disk (never committed) held a beat that changed deal.2's `round`; it was taken out before any commit.
+
+The third builder wrote:
 
 No paid service, no credential, nothing bought. No browser started. `references/approved/` was only read: copies are in
 `out/work/sal/ref/`. `git status --short references/approved` printed nothing before every commit. Merge only, no
