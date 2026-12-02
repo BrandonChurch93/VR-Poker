@@ -1,6 +1,6 @@
 # pipeline/faces — what Phase 0 measured for the mouth
 
-Made Dec 1, 2026, between 9:29 PM and about 9:50 PM MT (America/Boise), by the faces helper, on branch `agent/pipeline-faces`. It covers the last two items of `kit/14-FACES.md`, section 8: the speed of the model candidate on this workspace's processor with its licence saved, and the pronouncing dictionary for the letters route with its licence.
+Made Dec 1, 2026, between 9:29 PM and about 9:45 PM MT (America/Boise), by the faces helper, on branch `agent/pipeline-faces`. It covers the last two items of `kit/14-FACES.md`, section 8: the speed of the model candidate on this workspace's processor with its licence saved, and the pronouncing dictionary for the letters route with its licence.
 
 Every claim is labelled. **MEASURED**: run here. **STATED**: read somewhere, address given. **UNKNOWN**: not found out.
 
@@ -233,6 +233,7 @@ Suggested: the exceptions file plus the `'s` rule. With 7 missing words out of 6
 | Emptying the file cache | Worked here (password-less sudo). Where it is refused the script skips that run and says so | The second cold column needs no sudo |
 | Python 3.14 | Expected to have no onnxruntime wheel; it has one | Noted above. 3.12 was already in use |
 | First split of words | Broke `älskar` at the `ä` and counted `lskar` | Fixed to keep letters of any alphabet; the row is now grouped as foreign |
+| A compiled Python file (`__pycache__`) | Was committed by mistake in one commit on this branch (29 kB) | Removed in the next commit; `pipeline/faces/.gitignore` now keeps them out. History was not rewritten |
 | Jaw against loudness | Low (0.03; 0.23 at best) | Checked a shift of up to 20 frames and a smoothed version (0.09): still low. Recorded as a caution, not a verdict; one clip only |
 
 ## Not done, and UNKNOWN
