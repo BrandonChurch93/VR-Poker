@@ -1,7 +1,7 @@
 {
  "about": "Made by `npm run sal:places` from the body's and the head's film files (src/scenes/sal/built/bounds.ts). Do not edit by hand. Each mesh of the built Sal over every step of every performance, seated: how low and how high any point of it stands above the floor (metres), and, for a skinned mesh with no bone at or under the chest, a ball in the mesh's own space that holds every point in every step with marginM on top. load.ts leaves three.js's culling on for a mesh with a ball when the file it loads has the same count of points (the film's under `meshes`, the rough's under `rough`), performances and steps; every other skinned mesh is never culled, as before. A height here is of the performances alone: the look's turn of the shoulders and the head and the breath come on top for the meshes under the chest.",
  "from": {
-  "body": "78cb00f3786bfad7fe9c6ce774b85a5abbc9b0cf33929b456b042525cfc044bb"
+  "body": "c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60"
  },
  "performances": 133,
  "steps": 5059,
@@ -29,7 +29,7 @@
    "points": 9392,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4772,
+   "yMinM": 0.4763,
    "yMaxM": 1.4391,
    "highestAt": "sal.answer.use.ball.head.sal.1 step 10",
    "ball": null
@@ -39,7 +39,7 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.8791,
-   "yMaxM": 1.0509,
+   "yMaxM": 1.0531,
    "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
@@ -91,22 +91,22 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.2538,
-   "yMaxM": 0.6646,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "yMaxM": 0.6759,
+   "highestAt": "sal.answer.hands.head.sal.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4592,
-     0.099
+     0.4648,
+     0.0951
     ],
-    "radiusM": 0.4301
+    "radiusM": 0.4353
    }
   },
   "sal_waistcoat": {
    "points": 2336,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.5771,
+   "yMinM": 0.5766,
    "yMaxM": 1.1429,
    "highestAt": "sal.act.H1.04.1 step 3",
    "ball": null
@@ -152,7 +152,7 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.1951,
-   "yMaxM": 1.3403,
+   "yMaxM": 1.3405,
    "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
@@ -161,8 +161,8 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.2011,
-   "yMaxM": 1.3298,
-   "highestAt": "sal.action.lean-back.1 step 17",
+   "yMaxM": 1.3302,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "eyeball_L_3": {
@@ -170,8 +170,8 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.2061,
-   "yMaxM": 1.3241,
-   "highestAt": "sal.action.lean-back.1 step 16",
+   "yMaxM": 1.3243,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "eyeball_R_1": {
@@ -225,7 +225,7 @@
    "points": 3235,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4772,
+   "yMinM": 0.4763,
    "yMaxM": 1.439,
    "highestAt": "sal.answer.use.ball.head.sal.1 step 10",
    "ball": null
@@ -235,7 +235,7 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.8791,
-   "yMaxM": 1.0481,
+   "yMaxM": 1.0502,
    "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
@@ -287,22 +287,22 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.254,
-   "yMaxM": 0.6645,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "yMaxM": 0.6759,
+   "highestAt": "sal.answer.hands.head.sal.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4593,
-     0.0978
+     0.4649,
+     0.0939
     ],
-    "radiusM": 0.4291
+    "radiusM": 0.4344
    }
   },
   "sal_waistcoat": {
    "points": 784,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.5772,
+   "yMinM": 0.5767,
    "yMaxM": 1.1429,
    "highestAt": "sal.act.H1.04.1 step 3",
    "ball": null
@@ -348,7 +348,7 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.1951,
-   "yMaxM": 1.3403,
+   "yMaxM": 1.3405,
    "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
@@ -357,8 +357,8 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.2011,
-   "yMaxM": 1.3298,
-   "highestAt": "sal.action.lean-back.1 step 17",
+   "yMaxM": 1.3302,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "eyeball_L_3": {
@@ -366,8 +366,8 @@
    "skinned": false,
    "underChest": true,
    "yMinM": 1.2061,
-   "yMaxM": 1.3241,
-   "highestAt": "sal.action.lean-back.1 step 16",
+   "yMaxM": 1.3243,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "eyeball_R_1": {

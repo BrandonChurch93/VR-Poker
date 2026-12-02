@@ -40,10 +40,25 @@ THE FILES THESE NUMBERS ARE OF (the four sha256, MEASURED here and the same as t
 
 | File | Builder's commit | sha256 |
 |---|---|---|
-| `out/work/sal/sal-body.film.glb` | `d0eed555` (`agent/blender-sal` `8f5a3509`): the head's mount at 1.18 (`ad2bc7af`) and laugh 1 without its fixed shoulder pulses | `78cb00f3786bfad7fe9c6ce774b85a5abbc9b0cf33929b456b042525cfc044bb` |
-| `out/work/sal/sal-body.rough.glb` | the same | `c78cc69ae06e7f0a637428386296d72bbff0a55bc11672e39ccbe25feea775ab` |
+| `out/work/sal/sal-body.film.glb` | `3cb414af` (`agent/blender-sal`): the head's mount at 1.18 (`ad2bc7af`); laugh 1, laugh 2, laugh 3, act D2.10 and act D2.38 without their fixed shoulder pulses | `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60` |
+| `out/work/sal/sal-body.rough.glb` | the same | `cfd8418e37d6866e09a218b6607bd27c6e4d02728e9ba8893269b67d5dd17016` |
 | `out/work/look/ict_facekit/sal-head.film.glb` | `28079a79` (`agent/blender-look` `733d4ec4`; a TRIAL of the brows on top of a trial of the cheek, by the lead's ruling: not joined to main) | `8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0` |
 | `out/work/look/ict_facekit/sal-head.rough.glb` | the same | `f1c72820b8a5675d0acfadc36753a663ce135b90db3fa89d76b6538e817eb92d` |
+
+THE WHOLE RUN ABOVE WAS ON THE BODY BEFORE THIS ONE: `d0eed555` (`agent/blender-sal` `8f5a3509`), film
+`78cb00f3786bfad7fe9c6ce774b85a5abbc9b0cf33929b456b042525cfc044bb`, rough
+`c78cc69ae06e7f0a637428386296d72bbff0a55bc11672e39ccbe25feea775ab`, with the head of this table. The body's
+`3cb414af` came at 3:33 PM MT, during it. After the hand-over's push (`853b6d16`) I built `3cb414af` (285 s;
+both sha256 the builder's), made the tables again and ran this folder's nine files on it at 3:48 PM MT:
+9 files passed of 9, 82 tests passed of 82, 0 failed, 137 s. No place of `places.json` moved (only the body's sha256 in it); `bounds.json` and `PLAYED.md` changed. MEASURED in that run, the cut's test's own lines:
+
+- MEASURED the bound, over 133 performances played alone with a face that moves nothing: cigar's tip 226.94 mm (sal.action.sip.2 step 11 to 12); left wrist 333.11 mm (sal.act.G5.13.1 step 17 to 18); right wrist 341.48 mm (sal.answer.use.ball.head.sal.1 step 8 to 9); head's mount 181.72 mm (sal.act.H1.04.1 step 1 to 2)
+- MEASURED over 3 nights: 77 starts with no cut left a performance with steps to go; with the ease and a face that moves nothing 0 ticks are over the bound
+- MEASURED over 3 nights: 3134 ticks inside an ease, 0 of them over the bound; 0 ticks over the bound at a turn of the look
+- MEASURED over 3 nights: thingOut is 0 at 42784 ticks with the cigar in his mouth, 1 at 272 ticks in his hand, between at 144 ticks within 6 steps of a take or a return; its largest change in one tick outside an ease out of a cut is 0.241 (seed 1987 tick 3528: sal.action.sip.2 step 13 (action "sip"))
+- MEASURED over 3 nights: the cigar changed between his mouth and a hand 8 times; 2 of them at a cut, carried over the ease. At the other 6 its tip moved at most 0.78 mm in the tick of the change with the live face (seed 1987 tick 3516: sal.action.sip.2 step 9 (action "sip") to sal.action.sip.2 step 10 (action "sip")): the place in his hand is the performance's own, the place in his mouth rides the lips
+
+Every number of sections 3.1 and 3.4 below that names "the whole run" is of body `8f5a3509`.
 
 The engine in this branch: `agent/core` `58e3bfe0` (merged by the lead's rulings of 2:14 PM and 2:45 PM MT).
 Main in this branch: `7c7f3f10` (merged after the whole run; it changed `kit/CLOCK.json` and `kit/PROGRESS.md`
@@ -68,8 +83,8 @@ FIVE THINGS A FRESH OWNER MUST NOT MISS:
    failed on it (2.13 mm) until the hand took the cigar from where it rides (the lead's ruling of 3:10 PM MT;
    section 3.4). The engine's pinned mouth and eye point follow `places.json`; `headTop` does not (section 3.4).
 5. THE LAUGH HAS NO SHOULDER PULSE WHERE THE BODY TOOK ITS FIXED ONE OUT, until the scene's shoulder beat is
-   built: laugh 1 in body `8f5a3509`; laugh 2, laugh 3, act D2.10 and act D2.38 as the body's builder pushes
-   them (the lead, 3:25 PM MT). The beat is the fourth owner's FIRST job and `tellSince` its second (section 5).
+   built: laugh 1, laugh 2, laugh 3, act D2.10 and act D2.38 in body `3cb414af`, the body of the tables here
+   (the lead, 3:25 PM MT). The beat is the fourth owner's FIRST job and `tellSince` its second (section 5).
 
 ## 1. What is pushed
 
@@ -92,7 +107,8 @@ first (each ends with the one `Co-authored-by` line):
 | `6e11de5e` | The cigar's kept place in a hand is made again when the mount's scale changes. |
 | `5bf320fb` | The tables on body `8f5a3509` and head `733d4ec4`. |
 | `351350b8` | Merge of main `7c7f3f10`. |
-| the one after it, the tip | This file. |
+| `853b6d16` | This file as handed over at 3:42 PM MT. |
+| the commits after it, to the tip | The tables on body `3cb414af`; this file's lines on it. |
 
 Files of this folder, new or changed by me:
 
@@ -219,13 +235,13 @@ steps) and in no `shows` list. It is drawn by nothing. STATED, not hidden (the l
 
 ### 3.4 The head's mount at 1.18 (job 2), and every place that holds a size or place of his head
 
-JOINED IN THIS BRANCH at 3:13 (body `ad2bc7af`, pushed 3:19 as `6e11de5e`) and 3:25 (body `8f5a3509`) PM MT: the tables are of body `ad2bc7af`, whose node `sal_head_mount` holds
+JOINED IN THIS BRANCH at 3:13 (body `ad2bc7af`, pushed 3:19 as `6e11de5e`) and 3:25 (body `8f5a3509`) PM MT: the tables have been of a 1.18 body since `ad2bc7af`, whose node `sal_head_mount` holds
 the scale 1.1799999475479126, 1.179999828338623, 1.179999828338623 (the body's builder's number; the scene
 adds none; `tests/scene.sal.mount.test.ts` holds that the drawn head takes the node's scale and that the cigar
 has one size in his mouth and in his hand at 1, at the file's scale and at two trial scales).
 
 MEASURED at the home pose, from `places.json` (metres; before is body `6be2518d`, scale 1, with head
-`a87657c4`; after is body `ad2bc7af` with the head of section 0):
+`a87657c4`; after is the 1.18 body and the head the tables were of at the whole run, `8f5a3509` and `733d4ec4`):
 
 | Place | Before (scale 1) | After (1.18) |
 |---|---|---|
@@ -538,22 +554,17 @@ BEFORE EVERY PUSH: `git status --short references/approved` prints nothing; `git
    2's step 6 here. Then the steps under request 1.
 4. `seat.eyes` and `seat.eyeHalfM` from the mounted head's `eyeball_L` and `eyeball_R` (section 3.8, request
    3): the faces' test did not reach me. `src/faces/live.ts` line 401 still falls back to 0.04.
-5. AFTER EVERY PUSH OF THE BODY'S OR THE HEAD'S BUILDER (two wait now: step 9): section 4's one line, the four sha256, the tables,
+5. AFTER EVERY PUSH OF THE BODY'S OR THE HEAD'S BUILDER (none waits: step 9): section 4's one line, the four sha256, the tables,
    the tests, the push. The head's branch holds TRIALS by the lead's ruling (not joined to main): the tables
    here are of the newest trial head. If the lead drops a trial, make the tables again on the head he names.
 6. THE ROUGHNESS NOTE for the lead's colour answer: the body's skin 0.85, the head's 0.80 (section 3.7). The
    game draws neither.
 7. JOB 6 (`casters.mjs` with the idle's rows) when the rows are on.
 8. Count section 3.5's table again on the engine in this branch if the lead still rules from it.
-9. TWO PUSHES I DID NOT TAKE (they came during and after my one whole run; no minutes were left for a build,
-   the tests and a push): the body's `3cb414af` on `agent/blender-sal` (3:33 PM MT; STATED: film sha256
-   `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60`, rough
-   `cfd8418e37d6866e09a218b6607bd27c6e4d02728e9ba8893269b67d5dd17016`; laugh 2, laugh 3, act D2.10, act D2.38
-   without their fixed shoulder pulses, `sal.answer.hands.head.sal` moved, one new key `mountDownForwardMm`
-   in one row of the record) and the head's branch tip `eb597495` (NOT READ: I do not know if a head file
-   changed in it). Run section 4's one line, check the four sha256, the tables, the tests, push. STATED by the
-   lead through the body's builder: the laughing rows are joined only together with the scene's shoulder
-   beat.
+9. THE BODY'S `3cb414af` (3:33 PM MT) IS TAKEN: the tables are of it (section 0). The head's branch tip
+   `eb597495` changed no head file since `733d4ec4` (MEASURED: `git diff --stat` shows only the look's
+   `HANDOVER.md`). STATED by the lead through the body's builder: the laughing rows are joined only together
+   with the scene's shoulder beat (step 1).
 10. Three tests of other folders failed in my whole run (section 0). Send each owner its line if the lead has
     not: the faces' (`tests/faces.look.night.test.ts`, `tests/faces.test.ts`), the engine's
     (`tests/men.sipcut.test.ts`).

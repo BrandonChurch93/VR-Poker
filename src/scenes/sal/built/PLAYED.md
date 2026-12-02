@@ -81,8 +81,8 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action pull in the pot #1 | PLAYS | `sal.action.pull-in-the-pot.2` | 43 | 2.87 | 1.80 | one arm, two pulls | variant v plays sal.action.pull-in-the-pot.<v + 1> (3 and 3) |
 | action pull in the pot #2 | PLAYS | `sal.action.pull-in-the-pot.3` | 44 | 2.93 | 1.80 | both arms, rakes it home and pats the pile | variant v plays sal.action.pull-in-the-pot.<v + 1> (3 and 3) |
 | action laugh #0 | PLAYS | `sal.action.laugh.1` | 43 | 2.87 | 1.60 | throws himself back and rocks, slaps the table (no shoulder pulse of its own: the scene adds one beat for each pulse of the face, body.json laughBeat; the lead's ruling of Dec 2, 3:04 PM MT) | variant v plays sal.action.laugh.<v + 1> (3 and 3) |
-| action laugh #1 | PLAYS | `sal.action.laugh.2` | 49 | 3.27 | 1.60 | doubles over the table, shoulders bounce, two slaps | variant v plays sal.action.laugh.<v + 1> (3 and 3) |
-| action laugh #2 | PLAYS | `sal.action.laugh.3` | 39 | 2.60 | 1.60 | rocks from side to side with his right hand on his belly | variant v plays sal.action.laugh.<v + 1> (3 and 3) |
+| action laugh #1 | PLAYS | `sal.action.laugh.2` | 49 | 3.27 | 1.60 | doubles over the table and rocks, two slaps (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | variant v plays sal.action.laugh.<v + 1> (3 and 3) |
+| action laugh #2 | PLAYS | `sal.action.laugh.3` | 39 | 2.60 | 1.60 | rocks from side to side with his right hand on his belly (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | variant v plays sal.action.laugh.<v + 1> (3 and 3) |
 | action lean back #0 | PLAYS | `sal.action.lean-back.1` | 42 | 2.80 | 1.50 | leans back, hands at the table's edge | by the record's `shows`: 3 of the file's performances show "lean back", variant v draws the v-th of them in the file's order |
 | action lean back #1 | PLAYS | `sal.action.lean-back.2` | 49 | 3.27 | 1.50 | leans back, hands on his belly | by the record's `shows`: 3 of the file's performances show "lean back", variant v draws the v-th of them in the file's order |
 | action lean back #2 | PLAYS | `sal.action.lean-back.3` | 44 | 2.93 | 1.50 | leans back, his right hand at his lapel | by the record's `shows`: 3 of the file's performances show "lean back", variant v draws the v-th of them in the file's order |
@@ -125,9 +125,9 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | act C11.05 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
 | act D1.20 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
 | act D1.58 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act D2.10 | PLAYS | `sal.act.D2.10.1` | 44 | 2.93 |  | a big laugh first: thrown back, shoulders bounce, then over the table and a slap | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
+| act D2.10 | PLAYS | `sal.act.D2.10.1` | 44 | 2.93 |  | a big laugh first: thrown back and rocking, then over the table and a slap (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
 | act D2.34 | PLAYS | `sal.act.D2.34.1` | 33 | 2.20 |  | leaning in: a quick lean over the table, held long | parts.ts, ACTS: the line starts "lean in" when he is free; that action then plays the act's own performance |
-| act D2.38 | PLAYS | `sal.act.D2.38.1` | 40 | 2.67 |  | laughing: over the table, shoulders bounce four times | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
+| act D2.38 | PLAYS | `sal.act.D2.38.1` | 40 | 2.67 |  | laughing: rocks over the table four times (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
 | act E2.01 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
 | act E5.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
 | act E8.06 | PLAYS | `sal.act.E8.06.1` | 32 | 2.13 |  | he puffs: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md; the row asks no hand at his face) | parts.ts, ACTS: the line starts "puff his cigar" when he is free; that action then plays the act's own performance |
@@ -234,8 +234,8 @@ THE IDLE'S OWN ROWS (the lead, B237 (3)): the engine draws a number for each idl
 | `sal.action.lean-back.2` | 49 | action lean back #1 | in his mouth | leans back, hands on his belly |
 | `sal.action.lean-back.3` | 44 | action lean back #2 | in his mouth | leans back, his right hand at his lapel |
 | `sal.action.laugh.1` | 43 | action laugh #0 | in his mouth | throws himself back and rocks, slaps the table (no shoulder pulse of its own: the scene adds one beat for each pulse of the face, body.json laughBeat; the lead's ruling of Dec 2, 3:04 PM MT) |
-| `sal.action.laugh.2` | 49 | action laugh #1 | in his mouth | doubles over the table, shoulders bounce, two slaps |
-| `sal.action.laugh.3` | 39 | action laugh #2 | in his mouth | rocks from side to side with his right hand on his belly |
+| `sal.action.laugh.2` | 49 | action laugh #1 | in his mouth | doubles over the table and rocks, two slaps (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
+| `sal.action.laugh.3` | 39 | action laugh #2 | in his mouth | rocks from side to side with his right hand on his belly (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
 | `sal.action.look-at-the-player.1` | 36 | NUMBER 1, not ruled which: action lean in #0 | in his mouth | leans in across the table (the body's part; the head is aimed live) |
 | `sal.action.look-at-the-player.2` | 34 | BUILT, NEVER STARTED: number 1 plays for action lean in (1 in the puppet); flagged by a look at the player (parts.ts, look) and by "lean in" | in his mouth | sits back, his shoulders down, and lays his right hand flat on the felt, palm down, and holds so |
 | `sal.action.look-at-the-player.3` | 37 | BUILT, NEVER STARTED: number 1 plays for action lean in (1 in the puppet); flagged by a look at the player (parts.ts, look) and by "lean in" | in his mouth | leans in and taps the table |
@@ -280,9 +280,9 @@ THE IDLE'S OWN ROWS (the lead, B237 (3)): the engine draws a number for each idl
 | `sal.act.C11.05.1` | 28 | NEVER: no code starts it today | in his mouth | he blinks first: he drops back in his chair and holds (the blink is the face's) |
 | `sal.act.D1.20.1` | 23 | NEVER: no code starts it today | in his mouth | Sal and Vince trade a look first: his trunk turns to the man on his left, holds, comes back |
 | `sal.act.D1.58.1` | 29 | NEVER: no code starts it today | in his mouth | to the man on his right, mouth full: his chest turns to him and his right hand opens palm up over the table (the chewing is the face's) |
-| `sal.act.D2.10.1` | 44 | act D2.10 | in his mouth | a big laugh first: thrown back, shoulders bounce, then over the table and a slap |
+| `sal.act.D2.10.1` | 44 | act D2.10 | in his mouth | a big laugh first: thrown back and rocking, then over the table and a slap (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
 | `sal.act.D2.34.1` | 33 | act D2.34 | in his mouth | leaning in: a quick lean over the table, held long |
-| `sal.act.D2.38.1` | 40 | act D2.38 | in his mouth | laughing: over the table, shoulders bounce four times |
+| `sal.act.D2.38.1` | 40 | act D2.38 | in his mouth | laughing: rocks over the table four times (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
 | `sal.act.E2.01.1` | 33 | NEVER: no code starts it today | in his mouth | he points at the line: his right forefinger out towards the bet line, two jabs |
 | `sal.act.E5.04.1` | 30 | NEVER: no code starts it today | in his mouth | he covers the pot with both arms: both arms out, the hands at the near side of the pot, held (his hands do not reach past the pile) |
 | `sal.act.E8.06.1` | 32 | act E8.06 | in his mouth | he puffs: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md; the row asks no hand at his face) |
