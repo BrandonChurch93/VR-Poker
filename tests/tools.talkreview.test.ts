@@ -6,7 +6,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE } from "../tools/lib/mixer.mjs";
 import { captionParts } from "../src/talk/captions";
@@ -320,3 +322,250 @@ describe("the sentences of the ninth file's levels card", () => {
   });
 });
 
+
+// kit/addenda/012, section 3.5 (the manager's call M59): two files of the nine are made again under new numbers.
+describe("a file of test talking made again: its new number and the gain given", () => {
+  const pieces = piecesOf(reviewSet, lines, manifest, momentOf);
+
+  it("the numbers are written once: 10 the hand in the room, 11 the peanut; none is one of the nine's", () => {
+    expect(AGAIN).toEqual({ inRoom: 10, dry: { peanut: 11 }, mostUnderDb: 0.5 });
+    expect(againFault(pieces)).toBe("");
+    // The nine keep their numbers: 1 to 8 by the review set's order, 9 the hand in the room.
+    expect(pieces.map((p: any) => p.nn)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(followsOf(pieces)).toEqual({ nn: 10, follows: 9 });
+    expect(followsOf(pieces, "peanut")).toEqual({ nn: 11, follows: 7 });
+    // A number of the nine, a number written twice and a key that is no piece are faults.
+    expect(againFault(pieces, { inRoom: 9, dry: { peanut: 11 } })).toMatch(/number 9 .* no name is used twice/);
+    expect(againFault(pieces, { inRoom: 10, dry: { peanut: 7 } })).toMatch(/number 7 /);
+    expect(againFault(pieces, { inRoom: 10, dry: { peanut: 10 } })).toMatch(/one number/);
+    expect(againFault(pieces, { inRoom: 10, dry: { boat: 11 } })).toMatch(/no piece boat/);
+  });
+
+  it("a film keeps its kind and its words; only the number is new", () => {
+    const peanut = pieces.find((p: any) => p.key === "peanut");
+    expect(nameOf(cfg, peanut)).toBe("VR Poker - Test Talk 07 - The Peanut In Sal's Glass - 1280x720");
+    expect(nameOf(cfg, { ...peanut, nn: AGAIN.dry.peanut })).toBe("VR Poker - Test Talk 11 - The Peanut In Sal's Glass - 1280x720");
+    const res = `${cfg.formats.preview.width}x${cfg.formats.preview.height}`;
+    expect(exportName(cfg, { key: "reviewTalkInRoom", nn: AGAIN.inRoom, resolution: res })).toBe("VR Poker - Test Talk 10 - One Hand At The Table In The Room - 1280x720");
+    expect(exportName(cfg, { key: "reviewTalkInRoom", nn: 9, resolution: res })).toBe("VR Poker - Test Talk 09 - One Hand At The Table In The Room - 1280x720");
+  });
+
+  const own = (ownGainDb: number, trimDb = 0, nn = 10) => ({ nn, name: `f${nn}.mp4`, ownGainDb, trimDb, effectiveDb: Number((ownGainDb - trimDb).toFixed(4)), tries: [] });
+
+  it("the one gain is the smaller of the gain given and the own gain of the hand in the room; both files are made with it", () => {
+    // The trial of Dec 2: the hand's own gain -1.90 dB (the mix's -1.4172 less 0.4847 of peak hold), the peanut's +1.65.
+    const room = own(-1.4172, 0.4847);
+    const peanut = own(1.6474, 0, 11);
+    const ten = givenGainOf(-1.78, room, room, followsOf(pieces));
+    const eleven = givenGainOf(-1.78, room, peanut, followsOf(pieces, "peanut"));
+    expect([ten.db, eleven.db]).toEqual([-1.9019, -1.9019]);
+    expect([ten.underTheNineDb, eleven.underTheNineDb]).toEqual([0.1219, 0.1219]);
+    expect([ten.fits, eleven.fits, ten.tooFarUnder, eleven.tooFarUnder]).toEqual([true, true, false, false]);
+    expect([ten.givenDb, ten.roomOwnDb, ten.floorDb]).toEqual([-1.78, -1.9019, -2.28]);
+    expect(ten.files).toEqual([room]);
+    expect(eleven.files).toEqual([room, peanut]);
+    expect(eleven.thisFile).toBe(peanut);
+    expect(ten.rule).toMatch(/GIVEN/);
+    expect(ten.rule).toMatch(/No limiter/);
+    // That case has no sentence (the lead, Dec 2, 2026, 3:34 PM MT): neither of the manager's two (M73) is true of it,
+    // so the tool stops and names the case; it prints no words of before M73 and none of its own.
+    expect(noSentenceFault(eleven)).toBe("The hand in the room's own gain, -1.90 dB, is smaller than the gain given, -1.78 dB, so the one gain would be the hand's own, -1.90 dB, 0.12 dB under Test Talk 01 to 09, with nothing taken off by the peak limit at the gain given. Neither of the two sentences the manager wrote for the card (his call M73) is true of that case, and the tool writes no other: nothing was made.");
+    expect(noSentenceFault(ten)).toBe(noSentenceFault(eleven));
+    expect(() => oneGainWords(eleven)).toThrow(noSentenceFault(eleven));
+    expect(() => oneGainWords(ten)).toThrow(/Neither of the two sentences the manager wrote/);
+    // Where the hand's own gain is not smaller than the gain given, the given one holds and a voice is as loud as in the nine.
+    const high = givenGainOf(-1.78, own(-1.35, 0.2), peanut, followsOf(pieces, "peanut"));
+    expect([high.db, high.underTheNineDb, high.fits]).toEqual([-1.78, 0, true]);
+    // The manager's call M73: where nothing was taken off, his second sentence, the number from the record.
+    expect(oneGainWords(high)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
+    const stats = { lufs: -21.46, truePeakDb: -5.73, programGainDb: -1.78, heldByPeak: false };
+    expect(levelWords(stats, cfg.mix, 0, high)).toContain(oneGainWords(high));
+    const highTen = givenGainOf(-1.78, own(-1.35, 0.2), own(-1.35, 0.2), followsOf(pieces));
+    expect(oneGainWords(highTen)).toBe("Made again, after Test Talk 09. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
+    expect(inRoomLevelWords(stats, cfg.mix, 0, highTen)).toContain(oneGainWords(highTen));
+    expect([noSentenceFault(high), noSentenceFault(highTen)]).toEqual(["", ""]);
+    for (const w of [oneGainWords(highTen), oneGainWords(high), noSentenceFault(ten), ten.rule, ten.why]) expect(w).not.toMatch(/sounds? (good|right|clear|natural)|finished/i);
+    // The nine's own sentence is as it was.
+    expect(oneGainWords(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toContain("share one gain, -0.28 dB (the smallest of them");
+  });
+
+  it("where the gain given is the smaller, what the peak hold took off the hand at that gain comes off the one gain of both files", () => {
+    // The render of Dec 2 at 8aabb4d3: the hand's own gain -1.6541 dB, yet at -1.78 dB the coder gave the peak back over the limit and 0.1335 dB came off.
+    const tried = { gainDb: -1.78, trimDb: 0.1335, tries: [{ trimDb: 0, handedTruePeakDb: -1.592, readBackTruePeakDb: -0.966 }, { trimDb: 0.1335, handedTruePeakDb: -1.726, readBackTruePeakDb: -1.212 }] };
+    const room = { ...own(-1.1979, 0.4562), atTheGainGiven: tried };
+    const peanut = own(1.6474, 0, 11);
+    const ten = givenGainOf(-1.78, room, room, followsOf(pieces));
+    const eleven = givenGainOf(-1.78, room, peanut, followsOf(pieces, "peanut"));
+    expect([ten.db, eleven.db]).toEqual([-1.9135, -1.9135]);
+    expect([ten.underTheNineDb, eleven.underTheNineDb]).toEqual([0.1335, 0.1335]);
+    expect([ten.takenOffAtTheGainGivenDb, ten.givenDb, ten.roomOwnDb, ten.floorDb]).toEqual([0.1335, -1.78, -1.6541, -2.28]);
+    expect(ten.atTheGainGiven).toBe(tried);
+    expect([ten.fits, eleven.fits, ten.tooFarUnder, eleven.tooFarUnder]).toEqual([true, true, false, false]);
+    // The manager's call M73 (Dec 2, 2026, 3:19 PM MT): his words; the three numbers and the file's number are the record's.
+    expect(oneGainWords(ten)).toBe("Made again, after Test Talk 09. Every file made again shares one gain, -1.91 dB. That is 0.13 dB under Test Talk 01 to 09 (-1.78 dB), because at -1.78 dB the peak limit took 0.13 dB off Test Talk 10.");
+    expect(oneGainWords(eleven)).toBe("Made again, after Test Talk 07. Every file made again shares one gain, -1.91 dB. That is 0.13 dB under Test Talk 01 to 09 (-1.78 dB), because at -1.78 dB the peak limit took 0.13 dB off Test Talk 10.");
+    // Other numbers in the record: other numbers on the card, never these by hand.
+    const other = givenGainOf(-1.5, { ...own(-1.1979, 0.1, 12), atTheGainGiven: { gainDb: -1.5, trimDb: 0.2071, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect(oneGainWords(other)).toBe("Made again, after Test Talk 07. Every file made again shares one gain, -1.71 dB. That is 0.21 dB under Test Talk 01 to 09 (-1.50 dB), because at -1.50 dB the peak limit took 0.21 dB off Test Talk 12.");
+    // Nothing came off at the gain given: the gain given holds, as before.
+    const clean = givenGainOf(-1.78, { ...own(-1.1979, 0.4562), atTheGainGiven: { gainDb: -1.78, trimDb: 0, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect([clean.db, clean.underTheNineDb, clean.takenOffAtTheGainGivenDb]).toEqual([-1.78, 0, 0]);
+    expect(oneGainWords(clean)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
+    expect([noSentenceFault(ten), noSentenceFault(eleven), noSentenceFault(other), noSentenceFault(clean)]).toEqual(["", "", "", ""]);
+    // The nine have their own sentence and no such case.
+    expect(noSentenceFault(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toBe("");
+    // Where the hand's own gain is the smaller, a try at the gain given plays no part.
+    const low = givenGainOf(-1.78, { ...own(-1.4172, 0.4847), atTheGainGiven: tried }, peanut, followsOf(pieces, "peanut"));
+    expect([low.db, low.takenOffAtTheGainGivenDb, low.atTheGainGiven]).toEqual([-1.9019, 0, null]);
+    // The bound is on the gain the files are made with: more than 0.5 dB off at the gain given makes nothing.
+    const far = (trimDb: number) => givenGainOf(-1.78, { ...own(-1.2), atTheGainGiven: { gainDb: -1.78, trimDb, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect([far(0.5).tooFarUnder, far(0.5001).tooFarUnder]).toEqual([false, true]);
+  });
+
+  it("makes nothing where the hand's own gain is more than 0.5 dB under the gain given, or a dry piece's own is under the shared one", () => {
+    const peanut = own(1.6474, 0, 11);
+    // -2.28 is the floor: at it the file is made, under it not.
+    expect(givenGainOf(-1.78, own(-2.28), peanut, followsOf(pieces, "peanut")).tooFarUnder).toBe(false);
+    expect(givenGainOf(-1.78, own(-2.2801), peanut, followsOf(pieces, "peanut")).tooFarUnder).toBe(true);
+    expect(givenGainOf(-1.78, own(-1.5, 0.79), own(-1.5, 0.79), followsOf(pieces)).tooFarUnder).toBe(true);
+    // The hand always fits under the smaller of the two; a dry piece with a smaller gain of its own does not.
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.9), followsOf(pieces)).fits).toBe(true);
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.95, 0, 11), followsOf(pieces, "peanut")).fits).toBe(false);
+    expect(givenGainOf(-1.78, own(-1.9), own(-1.9, 0, 11), followsOf(pieces, "peanut")).fits).toBe(true);
+    expect(() => givenGainOf(Number.NaN, own(1), own(1), followsOf(pieces))).toThrow(/not a number/);
+  });
+
+  it("the command asks for the gain as a number and for the take, for one file, and keeps a trial under out/work/", async () => {
+    await expect(run(["--again", "--take", "x.take.json"])).rejects.toThrow(/--again needs --one-gain/);
+    await expect(run(["--take", "x.take.json", "--one-gain", "-1.78"])).rejects.toThrow(/--one-gain goes with --again only/);
+    await expect(run(["--again", "--one-gain", "loud", "--piece", "peanut"])).rejects.toThrow(/--one-gain is a number of decibels, not loud/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--all", "--take", "x.take.json"])).rejects.toThrow(/--again makes one file again/);
+    await expect(run(["--again", "--one-gain", "-1.78"])).rejects.toThrow(/--again needs --take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "peanut"])).rejects.toThrow(/--again needs --take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "pride", "--take", "x.take.json"])).rejects.toThrow(/--again --piece is one of peanut/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", join(repo, "out", "work", "no-such.take.json")])).rejects.toThrow(/There is no take/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--piece", "peanut", "--take", "x.take.json", "--out", "deliver"])).rejects.toThrow(/--out is a folder under out\/work\//);
+    await expect(run(["--take", "x.take.json", "--out", "../elsewhere"])).rejects.toThrow(/--out is a folder under out\/work\//);
+  });
+});
+
+// The manager's call M75 (Dec 2, 2026): Vince's laugh made again, two cuts for Brandon's ear, neither shipped.
+describe("the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12", () => {
+  const pieces = piecesOf(reviewSet, lines, manifest, momentOf);
+  const peanut = pieces.find((p: any) => p.key === "peanut");
+  const sha = (c: string) => c.repeat(64);
+  // A cut's record as the sound's buyer lays it out (pipeline/sound/trialcuts.mjs): made up here, not its numbers.
+  const rec = (key: "short" | "whole", over: any = {}) => ({
+    row: "C6.21", take: "audio/voice/source/x.wav", takeSha256: sha("a"), start: 1, end: key === "short" ? 1.5 : 6.25, seconds: key === "short" ? 0.5 : 5.25,
+    marks: [
+      { name: "laugh: one unbroken run", pass: true, value: 0.4, detail: "the longest unbroken run is 0.40 s (at least 0.3 s asked); 1 run" },
+      { name: "laugh: no silence inside", pass: key === "short", value: key === "short" ? 0.1 : 0.9, detail: key === "short" ? "the widest silence is 0.10 s (under 0.3 s asked); the silences: 0.10 s" : "the widest silence is 0.90 s (under 0.3 s asked); the silences: 0.90 s" },
+      { name: "laugh: length", pass: key === "short", value: key === "short" ? 0.5 : 5.25, detail: key === "short" ? "the cut is 0.500 s long (no longer than 4 s asked)" : "the cut is 5.250 s long (no longer than 4 s asked)" },
+    ],
+    marksPass: key === "short",
+    files: { opus: { file: `audio/trials/laugh/${key}/opus/voice/C6.21.ogg`, seconds: key === "short" ? 0.5 : 5.25, lufs: -18.5, peakDb: -1.5, sha256: "b".repeat(16), sha256Whole: sha("b") } },
+    ...over,
+  });
+
+  it("the numbers and the folders are written once: short is 11, whole is 12, the row is C6.21 of the peanut", () => {
+    expect(LAUGH).toEqual({ piece: "peanut", id: "C6.21", cardSeconds: 8, cuts: { short: { nn: 11, dir: "audio/trials/laugh/short" }, whole: { nn: 12, dir: "audio/trials/laugh/whole" } } });
+    expect(peanut.rows.some((r: any) => r.id === LAUGH.id)).toBe(true);
+    // Neither folder is under public/audio: a cut for his ear is not shipped.
+    for (const c of Object.values(LAUGH.cuts) as any[]) expect(c.dir.startsWith("public/")).toBe(false);
+    expect(AGAIN.dry[LAUGH.piece]).toBe(LAUGH.cuts.short.nn);
+  });
+
+  it("reads the file, its sha256, its seconds and its listed numbers from the cut's record, never from the list", () => {
+    const swap = laughSwapOf("short", rec("short"));
+    expect(swap).toMatchObject({ key: "short", nn: 11, id: "C6.21", record: "audio/trials/laugh/short/record.json", file: "audio/trials/laugh/short/opus/voice/C6.21.ogg", sha256: sha("b"), seconds: 0.5, lufs: -18.5, peakDb: -1.5, cutSeconds: 0.5, marksPass: true, missed: [] });
+    expect(laughSwapOf("whole", rec("whole")).missed.map((m: any) => m.name)).toEqual(["laugh: no silence inside", "laugh: length"]);
+    const made = withLaughOf(peanut, swap);
+    const shipped = peanut.rows.find((r: any) => r.id === "C6.21");
+    const row = made.rows.find((r: any) => r.id === "C6.21");
+    expect(made.nn).toBe(11);
+    expect(withLaughOf(peanut, laughSwapOf("whole", rec("whole"))).nn).toBe(12);
+    expect(row).toMatchObject({ file: swap.file, seconds: 0.5, listLufs: -18.5, listPeakDb: -1.5, shipped: { file: shipped.file, seconds: shipped.seconds, listLufs: shipped.listLufs, listPeakDb: shipped.listPeakDb } });
+    expect(row.file.startsWith("public/audio/")).toBe(false);
+    // Every other row is the row that ships, untouched; the piece given is not changed.
+    expect(made.rows.filter((r: any) => r.id !== "C6.21")).toEqual(peanut.rows.filter((r: any) => r.id !== "C6.21"));
+    expect(shipped.file.startsWith("public/audio/")).toBe(true);
+    expect(() => withLaughOf(pieces.find((p: any) => p.key !== "peanut" && !p.rows.some((r: any) => r.id === "C6.21")), swap)).toThrow(/has no row C6.21/);
+  });
+
+  it("makes nothing from a record that is not whole, and never from a file under public/audio", () => {
+    const bad = (over: any, key: "short" | "whole" = "short") => () => laughSwapOf(key, rec(key, over));
+    expect(bad({ row: "C6.20" })).toThrow(/its `row` is "C6.20", not C6.21.*Nothing was made/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, file: "public/audio/opus/voice/C6.21.ogg" } } })).toThrow(/is not a file of audio\/trials\/laugh\/short\/; `files.opus.file` is under public\/audio/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, file: "audio/trials/laugh/whole/opus/voice/C6.21.ogg" } } })).toThrow(/is not a file of audio\/trials\/laugh\/short\//);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, sha256Whole: "b".repeat(16) } } })).toThrow(/`files.opus.sha256Whole` is not a sha256/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, lufs: null } } })).toThrow(/`files.opus.lufs` is not a number/);
+    expect(bad({ files: {} })).toThrow(/`files.opus.seconds` is not a number; `files.opus.lufs` is not a number; `files.opus.peakDb` is not a number/);
+    expect(bad({ seconds: "0.5" })).toThrow(/`seconds` is not a number/);
+    expect(bad({ marks: [] })).toThrow(/`marks` is not a list of marks/);
+    expect(bad({ marksPass: false })).toThrow(/`marksPass` is not what `marks` say/);
+    expect(bad({ marksPass: true }, "whole")).toThrow(/`marksPass` is not what `marks` say/);
+    expect(() => laughSwapOf("long", rec("short"))).toThrow(/--laugh is one of short, whole, not long/);
+  });
+
+  it("the card's words are the manager's (M75, point 7); every number in them is the cut's record's", () => {
+    expect(LAUGH_TITLE).toBe("Vince's laugh made again");
+    expect(LAUGH_SAYS).toEqual({ short: "the first burst of the new take", whole: "the new take whole" });
+    expect(laughLines(laughSwapOf("short", rec("short")))).toEqual([
+      "Row C6.21: the first burst of the new take, 0.500 s.",
+      "It passes the manager's three marks.",
+      "Not in the game: here for Brandon's ear.",
+      "How it sounds is UNKNOWN until he has heard it.",
+    ]);
+    // WHOLE names the marks it misses, each by the first clause of the buyer's own detail, which holds the number.
+    expect(laughLines(laughSwapOf("whole", rec("whole")))).toEqual([
+      "Row C6.21: the new take whole, 5.250 s.",
+      "It misses two of the manager's three marks: the widest silence is 0.90 s (under 0.3 s asked); the cut is 5.250 s long (no longer than 4 s asked).",
+      "Not in the game: here for Brandon's ear.",
+      "How it sounds is UNKNOWN until he has heard it.",
+    ]);
+    expect(laughWords(laughSwapOf("short", rec("short")))).toBe("Vince's laugh made again. Row C6.21: the first burst of the new take, 0.500 s. It passes the manager's three marks. Not in the game: here for Brandon's ear. How it sounds is UNKNOWN until he has heard it.");
+    // Nothing in the words says how the laugh sounds.
+    for (const k of ["short", "whole"] as const) expect(laughWords(laughSwapOf(k, rec(k)))).not.toMatch(/\b(good|clear|right|natural|finished|better|worse)\b/i);
+  });
+
+  it("the laugh has a card of its own after the opening card, in silence; the opening card is the one of every dry file", () => {
+    const tickHz = 60;
+    const fps = 30;
+    const talk = { gapSeconds: {}, reviewBetweenCallsSeconds: 1.5 };
+    const made = withLaughOf(peanut, laughSwapOf("whole", rec("whole")));
+    const own = { ...OWN, openSeconds: OWN.openSeconds + LAUGH.cardSeconds };
+    const schedule = scheduleOf(made.rows, talk, TUNING, tickHz, own);
+    const plain = scheduleOf(peanut.rows, talk, TUNING, tickHz);
+    // No row sounds before the two cards are over; the first row keeps its lead after them.
+    expect(schedule.rows[0].startTick - plain.rows[0].startTick).toBe(LAUGH.cardSeconds * tickHz);
+    const all = stretchesOf(schedule, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b), own);
+    const shown = withLaughCard(all, fps);
+    expect(shown.stretches.length).toBe(all.stretches.length + 1);
+    expect(shown.stretches[0]).toMatchObject({ open: true, fromFrame: 0, frames: OWN.openSeconds * fps });
+    expect(shown.stretches[1]).toMatchObject({ laughCard: true, fromFrame: OWN.openSeconds * fps, frames: LAUGH.cardSeconds * fps, line: null, sounds: [] });
+    expect(shown.stretches.reduce((n: number, s: any) => n + s.frames, 0)).toBe(shown.frames);
+    expect(shown.stretches.slice(2)).toEqual(all.stretches.slice(1));
+    const cards = cardsOf({ ...made, schedule, betweenCalls: 1.5 }, shown, "/tmp/x", { spoken: (id: string) => LINE.get(id)!.spoken, tickHz, fps, level: "LEVEL", mark: "MARK" });
+    const before = cardsOf({ ...peanut, schedule: plain, betweenCalls: 1.5 }, stretchesOf(plain, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b)), "/tmp/x", { spoken: (id: string) => LINE.get(id)!.spoken, tickHz, fps, level: "LEVEL", mark: "MARK" });
+    // The opening card: the same blocks as the dry file's without the cut, but for the number in the header.
+    expect(cards[0].blocks).toEqual(before[0].blocks);
+    expect(cards[0].header).toBe(before[0].header.replace("Test Talk 07", "Test Talk 12"));
+    const n = made.rows.find((r: any) => r.id === "C6.21").n;
+    const lines4 = laughLines(made.laugh);
+    expect(cards[1]).toMatchObject({ title: "Vince's laugh made again", counter: `row ${n} of ${made.rows.length}`, blocks: [{ style: "body", text: lines4[0] }, { style: "dim", text: lines4[1] }, { style: "dim", text: `${lines4[2]} ${lines4[3]}` }] });
+    expect(cards[1].footer).toContain("audio/trials/laugh/whole/opus/voice/C6.21.ogg, not shipped");
+    expect(cards[1].footer).toContain(`row ${n}  |  C6.21`);
+    // The row's own card keeps the game's caption for the row: the cut changes the sound, not the script.
+    const rowCard = cards.find((c: any) => c.footer.startsWith(`row ${n}  |  C6.21`) && c.title === undefined);
+    expect(rowCard.blocks.find((b: any) => b.style === "caption").text).toBe(LINE.get("C6.21")!.spoken);
+    expect(() => withLaughCard(stretchesOf(plain, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b)), fps)).toThrow(/not long enough/);
+  });
+
+  it("the command: --laugh goes with --again --piece peanut only, and the peanut is not made again without it", async () => {
+    const take = join(repo, "package.json"); // any file on disk: these stops come before the take is read
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--laugh", "short"])).rejects.toThrow(/--laugh goes with --again --piece peanut only/);
+    await expect(run(["--take", take, "--piece", "peanut", "--laugh", "short"])).rejects.toThrow(/--laugh goes with --again --piece peanut only/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut", "--laugh", "long"])).rejects.toThrow(/--laugh is one of short, whole, not long/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut"])).rejects.toThrow(/Test Talk 11: NOT MADE.*M75.*--laugh short \(Test Talk 11\) or --laugh whole \(Test Talk 12\)/);
+  });
+});

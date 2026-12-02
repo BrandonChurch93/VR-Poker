@@ -1,0 +1,73 @@
+{
+ "note": "kit/addenda/013, section 5: the blind tool's words on each of the seven cuts made by the manager's word (pipeline/sound/lib/wordcuts.mjs). Each was asked once of the listening tool on a copy of the shipped cut, byte for byte, under a name that says nothing. STATED by a tool, not a hearing; a description fails nothing and buys nothing. The ship step writes a text on its record only where `sha16` is the cut it made. Three cuts (cigar.ash.1, cigar.ash.2, watch.button.2) were asked a second time at the lead's word (Dec 2, 2026, 3:27 PM MT) because the first answer said no audio was provided; the first answer is kept under `firstAsk`.",
+ "cuts": {
+  "cigar.ash.1": {
+   "sha16": "dfe73443ad6a6adb",
+   "words": "Bullet ricochet followed by an explosion.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:29 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 2,
+   "firstAsk": {
+    "words": "I cannot hear any audio. Please provide or attach the recording so I can tell you what is heard.",
+    "when": "Dec 2, 2026, 3:00 PM MT"
+   }
+  },
+  "cigar.ash.2": {
+   "sha16": "ee88b4feffe7c2e8",
+   "words": "A ping pong ball bouncing",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:29 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 2,
+   "firstAsk": {
+    "words": "No audio was provided.",
+    "when": "Dec 2, 2026, 3:00 PM MT"
+   }
+  },
+  "cigar.ash.3": {
+   "sha16": "c25116d7984b6475",
+   "words": "Someone shushing.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:00 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 1
+  },
+  "watch.button.1": {
+   "sha16": "7a3349fe99754778",
+   "words": "A person speaking.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:00 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 1
+  },
+  "watch.button.2": {
+   "sha16": "655efea3d8286d58",
+   "words": "Silence.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:29 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 2,
+   "firstAsk": {
+    "words": "No audio was provided.",
+    "when": "Dec 2, 2026, 3:00 PM MT"
+   }
+  },
+  "watch.button.3": {
+   "sha16": "803c63bd0a43ed11",
+   "words": "An engine is idling.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:00 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 1
+  },
+  "peanut.ashtray.1": {
+   "sha16": "7ff19600dea09704",
+   "words": "A person speaking.",
+   "tool": "evaluate_audio",
+   "when": "Dec 2, 2026, 3:00 PM MT",
+   "question": "In a few words, what is heard in this recording? Say only what is heard.",
+   "asks": 1
+  }
+ }
+}
