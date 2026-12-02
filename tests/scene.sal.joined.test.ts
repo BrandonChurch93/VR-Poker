@@ -23,7 +23,7 @@ const built = it.skipIf(!there);
 const K = config.clock.tickHz / config.clock.puppetStepHz;
 const FACE_K = config.clock.tickHz / config.faces.stepHz;
 const TICKS = 60 * 240;
-const ORDER = ["action", "faceAt", "applyFace", "applyBody", "shoulders", "breath"];
+const ORDER = ["action", "faceAt", "applyFace", "applyBody", "shoulders", "breath", "beat"];
 const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (m: number): string => `${(m * 1000).toFixed(2)} mm`;
 

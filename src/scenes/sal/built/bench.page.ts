@@ -65,6 +65,8 @@ interface BenchNumbers {
   eyeLeft: { yaw: number; pitch: number };
   shoulders: number;
   breath: number;
+  /** face.breath.beat of the frame drawn last: 0 to 1, a pulse of a laugh now. */
+  beat: number;
   stepped: boolean;
   size: [number, number];
 }
@@ -344,8 +346,8 @@ const bench = {
    * starts in the middle of an action he picked himself and the action goes on (the lead's point 4, Dec 2, 2026).
    * Returns the line's frames, or 0 when the line or the performance is not there.
    */
-  lineOver(name: string, step: number, id: string, frame: number): number {
-    if (!bench.line(id, frame, false)) return 0;
+  lineOver(name: string, step: number, id: string, frame: number, stepped = false): number {
+    if (!bench.line(id, frame, stepped)) return 0;
     if (!man!.names.has(name)) return 0;
     play = { name, step };
     return lines!.get(id)!.frames;
@@ -388,6 +390,7 @@ const bench = {
       eyeLeft: shown.face.eyes.left,
       shoulders: shown.face.shoulders.yaw,
       breath: shown.face.breath.chest * shown.face.breath.depth,
+      beat: shown.face.breath.beat,
       stepped: man.stepped,
       size: [size.x, size.y],
     };

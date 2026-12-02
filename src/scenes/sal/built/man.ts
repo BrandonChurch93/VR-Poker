@@ -5,7 +5,8 @@
 //   1. the body's performance writes EVERY bone, `neck` and `head` too, from the file's rest pose: nothing is
 //      left from the frame before
 //   2. faceAt   3. applyFace   4. applyBody
-//   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance
+//   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance; then the
+//      laugh's beat on the two shoulder bones by face.breath.beat (beat.json, the body's number)
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import * as THREE from "three";
@@ -18,6 +19,7 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
 import * as puppetPose from "../puppet/pose";
 import { frameOf, poseOf } from "../puppet/pose";
+import beatFile from "./beat.json";
 import cigarSteps from "./cigar.json";
 import { easeAt, IDLE_ROWS_DRAWN, performanceAt, type CigarStepsRow, type Ease, type Now, type Shows } from "./played";
 import showsFile from "./shows.json";
@@ -30,6 +32,17 @@ import showsFile from "./shows.json";
 export const BREATH_M = SAL.idle.breathM;
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
+/**
+ * THE SHOULDER BEAT OF A LAUGH (the lead, Dec 2, 2026, 3:04 PM MT; kit/14-FACES.md line 64: "Each pulse is a small
+ * jaw, cheek and shoulder beat"). The body's number, by its name (beat.json, made by `npm run sal:played` from the
+ * body's key `laughBeat`): at `face.breath.beat` b each bone named there turns about its own X axis by
+ * b x `shoulderTurnDegAtBeat1` x the bone's share, on top of what the action holds. The scene adds no number.
+ */
+export interface Beat {
+  shoulderTurnDegAtBeat1: number;
+  bones: Readonly<Record<string, number>>;
+}
+export const BEAT: Beat = { shoulderTurnDegAtBeat1: beatFile.shoulderTurnDegAtBeat1, bones: beatFile.bones };
 
 interface Track {
   node: THREE.Object3D;
@@ -112,6 +125,8 @@ export interface JoinOptions {
   idleRows?: boolean;
   /** For a test on a tree whose puppet exports no length yet: the ease's seconds. Left out: CUT_EASE_SECONDS. */
   cutSeconds?: number;
+  /** The laugh's shoulder beat, read from the body's own file (the tests do). Null: no beat is laid on (a test states the move without it). Left out: beat.json. */
+  beat?: Beat | null;
 }
 export interface DrawOptions {
   /** For a bench: play this performance at this step, whatever world.men.Sal says. */
@@ -173,6 +188,7 @@ const _s1 = new THREE.Vector3();
 const _q0 = new THREE.Quaternion();
 const _q1 = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
+const X_AXIS = new THREE.Vector3(1, 0, 0);
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
   const clips = new Map<string, Clip>();
@@ -224,6 +240,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
   const shows = options.shows ?? SHOWS;
+  // The laugh's beat: the bones it names, each with its turn at beat 1 (radians). A name the file does not hold is said aloud.
+  const beat = options.beat === undefined ? BEAT : options.beat;
+  const beatBones = Object.entries(beat?.bones ?? {}).map(([name, share]) => {
+    const bone = options.body.getObjectByName(name);
+    if (!bone) throw new Error(`built Sal: the body's file holds no bone named ${name} (the laugh's beat, beat.json)`);
+    return { bone, rad: (beat!.shoulderTurnDegAtBeat1 * share * Math.PI) / 180 };
+  });
   mountHead(body, head);
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
@@ -450,6 +473,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
+    // The laugh's beat: each shoulder bone about its own X axis, on top of the action's turn. No beat: no bone is touched.
+    if (face.breath.beat !== 0) for (const b of beatBones) b.bone.quaternion.multiply(_about.setFromAxisAngle(X_AXIS, face.breath.beat * b.rad));
+    order.push("beat");
     root.updateMatrixWorld(true);
     // 6. The cigar's own move at a cut: from where it sat in the hand (riding the chest as it stands now) to
     // where it is drawn in his mouth on this frame, by the ease's weight. It is in his mouth's care from the

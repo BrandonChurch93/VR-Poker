@@ -105,6 +105,32 @@ try {
     }
     job.seconds.look = (Date.now() - t0) / 1000;
   }
+  // THE SHOULDER BEAT OF A LAUGH (man.ts, step 5): one row of the body under one row of the script, at the ticks
+  // asked, the face on its steps as the game draws it, from the player's eye aimed at where his chest is at rest.
+  // shots.json holds face.breath.beat at each tick and where the two shoulder joints (upper_arm_L, upper_arm_R)
+  // are in the room and in the picture. bench.beat.py lays the strips out. A reading tool: nothing here says how it looks.
+  if (only.includes("beat")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 390, height: 390 });
+    const clock = JSON.parse(fs.readFileSync(path.join(ROOT, "config/showcase.json"), "utf8")).clock;
+    const k = clock.tickHz / clock.puppetStepHz;
+    const row = args.beatRow || "sal.act.D2.10.1";
+    const id = args.beatLine || "D2.10";
+    const degrees = Number(args.beatDegrees || 30);
+    const aim = await page.evaluate(() => { const b = window.bench; b.view("body", 38); b.rest(); b.picture(); return b.boneNow("chest").at; });
+    for (const tick of String(args.beatTicks || "12,16,20,24,44,48,52,56").split(",").map(Number)) {
+      await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, k, aim, degrees, tickHz }) => {
+        const b = window.bench;
+        b.viewFrom(b.eye, aim, degrees);
+        const frames = b.lineOver(row, Math.floor(tick / k), id, tick, true);
+        const picture = frames ? b.picture() : "";
+        const joints = {};
+        if (frames) for (const name of ["upper_arm_L", "upper_arm_R"]) { const at = b.boneNow(name).at; joints[name] = { at, px: b.px(at[0], at[1], at[2]) }; }
+        return { ok: frames > 0, picture, numbers: { ...b.numbers(), joints, second: tick / tickHz } };
+      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: Math.floor(tick / k), from: "the player's eye", at: aim });
+    }
+    job.seconds.beat = (Date.now() - t0) / 1000;
+  }
   // The whole man from the front, level, as the approved picture P1 stands him (he sits here): not the player's eye.
   if (only.includes("front")) {
     const t0 = Date.now();

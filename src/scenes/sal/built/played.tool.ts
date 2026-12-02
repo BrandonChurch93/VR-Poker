@@ -1,6 +1,8 @@
 // `npm run sal:played`: reads the body's built file and its record and writes PLAYED.md, cigar.json, shows.json
 // and seconds.json beside this file. `--body <glb>` and `--record <json>` name other files than the ones under out/work/sal/;
 // `--check` writes nothing and fails when the two files on disk are not what it would write.
+// It writes beat.json too (the laugh's shoulder beat, the body's key `laughBeat`), when the key is on disk: in the
+// record, or else in `body.json` beside the body's file (`--bodyjson <json>` names another). See `beatOf`.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,6 +107,45 @@ export const whereNow = (): Record<string, string> => {
   return out;
 };
 
+/** The laugh's shoulder beat as the body states it (its key `laughBeat`): the turn at beat 1 and each bone's share. */
+export interface LaughBeat {
+  shoulderTurnDegAtBeat1: number;
+  shoulderRiseAtBeat1M: number;
+  bones: Record<string, number>;
+}
+/**
+ * THE LAUGH'S SHOULDER BEAT, read by its name and from the body alone (the lead, Dec 2, 2026, 3:04 PM MT). First the
+ * record beside the body's file, key `laughBeat`. The records built from `agent/blender-sal` d296d74d do NOT hold
+ * the key (MEASURED Dec 2, 2026, 4:03 PM MT: the word is in five rows' `what` and nowhere as a key), so until the
+ * body's builder writes it there the key is read from the builder's own `pipeline/blender/sal/body.json`, a copy of
+ * which lies beside the body's file as `body.json`. Neither on disk: null, and beat.json on disk is left as it is.
+ */
+export const beatOf = (recordFile: string, bodyJsonFile: string): { beat: LaughBeat; from: string } | null => {
+  const read = (file: string): LaughBeat | null => {
+    if (!existsSync(file)) return null;
+    const b = (JSON.parse(readFileSync(file, "utf8")) as { laughBeat?: Partial<LaughBeat> }).laughBeat;
+    if (!b) return null;
+    if (typeof b.shoulderTurnDegAtBeat1 !== "number" || typeof b.shoulderRiseAtBeat1M !== "number" || !b.bones) throw new Error(`${file}: laughBeat does not hold shoulderTurnDegAtBeat1, shoulderRiseAtBeat1M and bones`);
+    return { shoulderTurnDegAtBeat1: b.shoulderTurnDegAtBeat1, shoulderRiseAtBeat1M: b.shoulderRiseAtBeat1M, bones: { ...b.bones } };
+  };
+  const ofRecord = read(recordFile);
+  if (ofRecord) return { beat: ofRecord, from: "the body's record (record.seated.film.json), key laughBeat" };
+  const ofBody = read(bodyJsonFile);
+  if (ofBody) return { beat: ofBody, from: "body.json beside the body's file (a copy of pipeline/blender/sal/body.json of the body's branch), key laughBeat; the record beside the body's file does not hold the key" };
+  return null;
+};
+/** beat.json's text for what `beatOf` gave. */
+export const beatText = (got: { beat: LaughBeat; from: string }): string =>
+  `${JSON.stringify(
+    {
+      about: "Made by `npm run sal:played` from the body's key `laughBeat`. Do not edit by hand. In a laugh each bone named here turns about its own X axis by face.breath.beat x shoulderTurnDegAtBeat1 x the bone's share, on top of the action's pose (src/scenes/sal/built/man.ts, step 5). The numbers are the body's; the scene adds none. shoulderRiseAtBeat1M is the body's word for how far the shoulder's joint rises at beat 1; tests/scene.sal.beat.test.ts measures it.",
+      from: got.from,
+      ...got.beat,
+    },
+    null,
+    2,
+  )}\n`;
+
 export const readInput = (bodyFile: string, recordFile: string): { input: TableInput; cigarText: string; showsText: string; secondsText: string } => {
   const gltf = glbJson(bodyFile);
   const stepHz = config.clock.puppetStepHz;
@@ -174,6 +215,7 @@ const main = (): void => {
   };
   const body = arg("--body", join(repo, "out", "work", "sal", "sal-body.film.glb"));
   const record = arg("--record", join(dirname(body), "record.seated.film.json"));
+  const bodyJson = arg("--bodyjson", join(dirname(body), "body.json"));
   if (!existsSync(body)) {
     console.error(`sal:played: no body file at ${body}. Build it first (bash pipeline/blender/sal/make_body.sh) or name one with --body.`);
     process.exit(2);
@@ -184,15 +226,21 @@ const main = (): void => {
   const cigar = join(here, "cigar.json");
   const seconds = join(here, "seconds.json");
   const shows = join(here, "shows.json");
+  const beat = join(here, "beat.json");
+  const beatGot = beatOf(record, bodyJson);
+  const beatSame = !beatGot || (existsSync(beat) && readFileSync(beat, "utf8") === beatText(beatGot));
   if (args.includes("--check")) {
-    const same = existsSync(table) && readFileSync(table, "utf8") === text && existsSync(cigar) && readFileSync(cigar, "utf8") === cigarText && existsSync(shows) && readFileSync(shows, "utf8") === showsText && existsSync(seconds) && readFileSync(seconds, "utf8") === secondsText;
-    console.log(same ? "sal:played: PLAYED.md, cigar.json, shows.json and seconds.json are what this body file gives" : "sal:played: PLAYED.md, cigar.json, shows.json or seconds.json is NOT what this body file gives; run npm run sal:played");
+    const same = beatSame && existsSync(table) && readFileSync(table, "utf8") === text && existsSync(cigar) && readFileSync(cigar, "utf8") === cigarText && existsSync(shows) && readFileSync(shows, "utf8") === showsText && existsSync(seconds) && readFileSync(seconds, "utf8") === secondsText;
+    console.log(same ? "sal:played: PLAYED.md, cigar.json, shows.json and seconds.json are what this body file gives" : "sal:played: PLAYED.md, cigar.json, shows.json, seconds.json or beat.json is NOT what this body file gives; run npm run sal:played");
+    console.log(beatGot ? `sal:played: beat.json ${beatSame ? "is" : "is NOT"} what ${beatGot.from} gives` : "sal:played: no laughBeat on disk (not in the record, no body.json beside the body's file): beat.json was not checked");
     process.exit(same ? 0 : 1);
   }
   writeFileSync(table, text);
   writeFileSync(cigar, cigarText);
   writeFileSync(shows, showsText);
   writeFileSync(seconds, secondsText);
+  if (beatGot) writeFileSync(beat, beatText(beatGot));
+  console.log(beatGot ? `sal:played: wrote ${beat} from ${beatGot.from}` : `sal:played: no laughBeat on disk (not in the record, no body.json beside the body's file): ${beat} is left as it is`);
   console.log(`sal:played: wrote ${table} (${text.split("\n").length} lines) and ${cigar} (${Object.keys(input.cigar).length} performances move the cigar), ${shows} (${Object.keys(input.shows).length} words) and ${seconds}`);
 };
 

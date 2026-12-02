@@ -1,0 +1,10 @@
+{
+  "about": "Made by `npm run sal:played` from the body's key `laughBeat`. Do not edit by hand. In a laugh each bone named here turns about its own X axis by face.breath.beat x shoulderTurnDegAtBeat1 x the bone's share, on top of the action's pose (src/scenes/sal/built/man.ts, step 5). The numbers are the body's; the scene adds none. shoulderRiseAtBeat1M is the body's word for how far the shoulder's joint rises at beat 1; tests/scene.sal.beat.test.ts measures it.",
+  "from": "body.json beside the body's file (a copy of pipeline/blender/sal/body.json of the body's branch), key laughBeat; the record beside the body's file does not hold the key",
+  "shoulderTurnDegAtBeat1": 9,
+  "shoulderRiseAtBeat1M": 0.0271,
+  "bones": {
+    "shoulder_L": 1,
+    "shoulder_R": 1
+  }
+}
