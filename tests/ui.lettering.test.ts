@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { config } from "../src/core/config";
 import { copy } from "../src/copy";
+import mouseKeys from "../src/hands/mouse-keys.json";
 import { LINES } from "../src/talk/data";
 import { nameOfScore } from "../src/game/cards";
 import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
@@ -166,6 +167,9 @@ describe("the page's words", () => {
     expect(source).toContain("END OF THE MOUSE-HAND KEYS");
     expect(copy.howTo.mouseKeys.length).toBeGreaterThan(0);
     for (const row of copy.howTo.mouseKeys) expect(row.length).toBe(2);
+    // The rows are the keys the mouse hands answer to (src/hands/mouse-keys.json), every one of them, in its order.
+    expect(copy.howTo.mouseKeys.map((row) => row[0])).toEqual([...mouseKeys.mouse.map((row) => row.input), ...mouseKeys.keys.map((row) => row.label)]);
+    expect(copy.howTo.mouseKeys.map((row) => row[1])).toEqual([...mouseKeys.mouse.map((row) => row.says), ...mouseKeys.keys.map((row) => row.says)]);
   });
   it("names the project as the config does, and the main button as the kit does", () => {
     expect(copy.title).toBe(config.name);
