@@ -1,0 +1,138 @@
+// The move reader (slot "moves"): reads the player's poker moves from what the things and the hands
+// really did, by where things end up, and pushes each onto world.hands.moves on the tick it commits.
+// A move counts when the hand has let go and nothing has changed for game.commitSeconds; a knock
+// commits on the strike. The reader never judges turn or legality: the game does (src/game/game.ts).
+// One exception, said in the report: a fan turned to the men is read as "show" only at the showdown
+// or after the pot is won, because in a betting round the same turn of the wrist is only "the men
+// saw his cards".
+import type { PlayerInput } from "../game/game";
+type ManName = "Donnie" | "Vince" | "Sal";
+import type { Ctx, System, World } from "../core/world";
+import { dot, norm, sub } from "./math";
+import type { TablePort } from "./port";
+import { emptyReader } from "./state";
+import { moreOf } from "./system";
+import { handsTuning as T } from "./tuning";
+
+const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
+const MEN: readonly ManName[] = ["Donnie", "Vince", "Sal"];
+
+export const movesSystem = (port: TablePort): System => ({
+  name: "moves",
+  slot: "moves",
+  init(world) {
+    moreOf(world).reader = emptyReader();
+    world.hands.reading = [];
+    world.hands.moves = [];
+  },
+  step(world: World, _inputs, tick, ctx) {
+    const more = moreOf(world);
+    const r = more.reader;
+    const out: PlayerInput[] = [];
+    const reading: World["hands"]["reading"] = [];
+    const commitTicks = ticksOf(ctx.config.game.commitSeconds, ctx);
+    const stage = world.game.view?.stage ?? "none";
+
+    // A knock commits on the strike.
+    if (more.knocks.length > 0) out.push({ do: "knock" });
+
+    const past = port.pastTheLine(world);
+    const cards = port.playerCards(world);
+
+    // ---- stacks past the line, counted at commit ----
+    {
+      const units = past.money.reduce((s, m) => s + m.units, 0);
+      const seen = past.money.map((m) => m.id).sort().join(",");
+      const busy = port.playerThingsBusy(world, "money");
+      if (units < r.toldStacks) r.toldStacks = units; // slid back, taken into the pot or picked up again
+      if (seen !== r.seenStacks || busy || r.stacksSince < 0) r.stacksSince = tick;
+      r.seenStacks = seen;
+      const fresh = units - r.toldStacks;
+      if (fresh > 0) {
+        const input: PlayerInput = { do: "push_stacks", stacks: fresh };
+        if (!busy && tick - r.stacksSince >= commitTicks) {
+          out.push(input);
+          r.toldStacks = units;
+        } else reading.push({ sinceTick: r.stacksSince, commitTick: r.stacksSince + commitTicks, input });
+      }
+    }
+
+    // ---- cards past the line: a fold in a betting round, a swap at the draw; the game tells them apart ----
+    const showing = stage === "showdown" || stage === "pot";
+    {
+      const there = past.cards.filter((c) => !(showing && c.faceUp));
+      const seen = there.map((c) => c.id).sort().join(",");
+      const busy = cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
+      r.toldCards = r.toldCards.filter((id) => there.some((c) => c.id === id));
+      if (seen !== r.seenCards || busy || r.cardsSince < 0) r.cardsSince = tick;
+      r.seenCards = seen;
+      const fresh = there.filter((c) => !r.toldCards.includes(c.id));
+      if (fresh.length > 0) {
+        const input: PlayerInput = { do: "cards_past_line", cards: fresh.map((c) => c.place).sort((a, b) => a - b) };
+        if (!busy && tick - r.cardsSince >= commitTicks) {
+          out.push(input);
+          r.toldCards = there.map((c) => c.id);
+        } else reading.push({ sinceTick: r.cardsSince, commitTick: r.cardsSince + commitTicks, input });
+      }
+    }
+
+    // ---- the faces of his cards: who sees them, and the show ----
+    {
+      const layout = port.layout(world);
+      const held = cards.filter((c) => c.heldBy !== null);
+      const seenNow: ManName[] = [];
+      for (const man of MEN) {
+        const sees = held.length > 0 && held.every((c) => {
+          const at = port.shape(world, c.id)?.p;
+          return at !== undefined && dot(c.faceNormal, norm(sub(layout.menEyes[man], at))) >= T.facesMen;
+        });
+        if (!sees) {
+          r.seenBySince[man] = -1;
+          r.seenByGiven[man] = false;
+        } else {
+          if (r.seenBySince[man] < 0) r.seenBySince[man] = tick;
+          seenNow.push(man);
+        }
+      }
+      const told = seenNow.filter((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] >= ticksOf(ctx.config.game.cardsSeenSeconds, ctx));
+      if (told.length > 0) {
+        out.push({ do: "show_cards_to", men: told });
+        for (const man of told) r.seenByGiven[man] = true;
+      }
+      const laid = cards.length > 0 && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
+      const turned = showing && held.length > 0 && held.length === cards.length && seenNow.length >= 2;
+      if (!laid && !turned) {
+        r.showSince = -1;
+        r.showGiven = false;
+      } else {
+        if (r.showSince < 0) r.showSince = tick;
+        if (!r.showGiven) {
+          if (tick - r.showSince >= commitTicks) {
+            out.push({ do: "show" });
+            r.showGiven = true;
+          } else reading.push({ sinceTick: r.showSince, commitTick: r.showSince + commitTicks, input: { do: "show" } });
+        }
+      }
+    }
+
+    // ---- the car keys past the line ----
+    {
+      const busy = port.playerThingsBusy(world, "keys");
+      if (!past.keys) r.toldKeys = false;
+      if (past.keys !== r.seenKeys || busy || r.keysSince < 0) r.keysSince = tick;
+      r.seenKeys = past.keys;
+      if (past.keys && !r.toldKeys) {
+        if (!busy && tick - r.keysSince >= commitTicks) {
+          out.push({ do: "stake_keys" });
+          r.toldKeys = true;
+        } else reading.push({ sinceTick: r.keysSince, commitTick: r.keysSince + commitTicks, input: { do: "stake_keys" } });
+      }
+    }
+
+    // ---- "Leave the table", pressed and held on the watch ----
+    if (world.hands.presses.includes("watch.leave")) out.push({ do: "leave" });
+
+    world.hands.moves = out;
+    world.hands.reading = reading;
+  },
+});

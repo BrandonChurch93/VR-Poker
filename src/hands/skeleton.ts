@@ -190,4 +190,6 @@ export const boneAngle = (a0: Vec3, a1: Vec3, b0: Vec3, b1: Vec3) => {
   const v = norm(sub(b1, b0));
   return Math.acos(Math.max(-1, Math.min(1, dot(u, v))));
 };
+/** The turn of a hand whose fingers point along `fingers` with the palm facing near `palm`, room space. */
+export const qFacing = (fingers: Vec3, palm: Vec3): Quat => boneTurn(fingers, palm);
 export { qAxis };

@@ -36,7 +36,7 @@ export const fakeLayout = (c: ShowcaseConfig) => ({
   menEyes: { Sal: [0, 1.15, -0.85], Vince: [-0.85, 1.2, 0], Donnie: [0.85, 1.18, 0] } as Record<"Donnie" | "Vince" | "Sal", Vec3>,
   /** Where the player's row of five lies, and where his money stands. */
   rowAt: [0, 0, 0.4] as Vec3,
-  moneyAt: [-0.2, 0, 0.36] as Vec3,
+  moneyAt: [-0.45, 0, 0.22] as Vec3,
   keysAt: [0.28, 0, 0.42] as Vec3,
 });
 
@@ -182,7 +182,7 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
     playerCards: (world): PlayerCard[] =>
       world.things.list
         .filter((t) => t.kind === "card" && t.owner === "You")
-        .map((t) => ({ id: t.id, place: t.data.place as number, faceUp: t.data.faceUp === true, faceNormal: rot(t.q, [0, 1, 0]), heldBy: t.heldBy, onFelt: t.where === "table", pastLine: past(t.p), atRest: t.asleep })),
+        .map((t) => ({ id: t.id, place: t.data.place as number, faceUp: t.data.faceUp === true, faceNormal: rot(t.q, [0, 1, 0]), heldBy: t.heldBy, inFan: t.data.fan === true, onFelt: t.where === "table", pastLine: past(t.p), atRest: t.asleep })),
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => t.owner === "You" && (what === "money" ? isMoney(t) : what === "cards" ? t.kind === "card" || t.kind === "fan" : t.kind === "keys") && (t.heldBy !== null || t.where === "air")),
     solids: (): Solid[] => [

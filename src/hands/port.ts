@@ -40,6 +40,8 @@ export interface PlayerCard {
   /** The way its face points, room space. */
   faceNormal: Vec3;
   heldBy: HandSide | null;
+  /** Still one of the fan (the row of five, or what is left of it), not a single card on its own. */
+  inFan: boolean;
   onFelt: boolean;
   pastLine: boolean;
   atRest: boolean;
