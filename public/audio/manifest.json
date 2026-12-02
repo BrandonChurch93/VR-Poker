@@ -3375,6 +3375,21 @@
     }
    ]
   },
+  "fire.ball": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/fire.ball.1",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -26.2,
+     "index": 0,
+     "id": "fire.ball.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/fire.ball.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -27251,6 +27266,58 @@
         "PASS: the shipped file decodes: 58080 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.210 s on disk against 1.210 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -8.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "fire.ball.1",
+    "row": "fire.ball",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/fire.ball.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "fire.ball.take1.wav",
+    "sounding": {
+     "start": 0.07,
+     "end": 2
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/fire.ball.1.ogg",
+      "bytes": 29616,
+      "sha256": "f9e49b578947f43a",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.7 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/fire.ball.1.mp3",
+      "bytes": 49556,
+      "sha256": "903f9726f72e45a6",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.4 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
