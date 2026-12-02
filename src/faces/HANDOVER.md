@@ -12,7 +12,7 @@ right. No mouth shape is proven by a talking clip (addendum 009, section 4).
 
 ## 1. What is pushed
 
-Tip of `agent/faces`: the commit that holds this file. Under it: 00cc082, the code as tested (item 5), on a50f04b, the merge of origin/main c9eda71 (join 27). After 00cc082 only this file changed.
+Tip of `agent/faces`: the commit that holds this file. Under it: 00cc082, the code as tested (item 5), on a50f04b, the merge of origin/main c9eda71 (join 27). After 00cc082 only this file changed, and `main`'s records (`kit/`) were merged in three times.
 
 | What | Where | State |
 | --- | --- | --- |
@@ -345,7 +345,10 @@ UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page)
   shows a mouth the game never draws (section 4).
 - A still must be drawn large enough before it is counted: at 5.5 pixels a millimetre the narrowest
   mouth of the ten frames was 280 pixels wide.
-- `git merge` makes a commit without the trailer: amend it before the push.
+- `git merge` makes a commit without the trailer: amend it before the push, as a step of its own.
+  MEASURED fault of mine at 9:07 AM MT: the merge commit 5b6a1593 (origin/main e98305e5 into this
+  branch) was pushed without the trailer, because the merge and the push stood in one command line.
+  It cannot be mended without a forced push, which is forbidden. Told to the lead.
 - Close only the browser and the server you started, by the handle or the process id (rule B130).
   `player_sheet.mjs` and `player_clip.mjs` do: `browser.close()` and the dev server's own process group.
 - STATED by the lead, 8:41 AM MT, not on `main` yet: `launch({ frameLimit: true })` in
