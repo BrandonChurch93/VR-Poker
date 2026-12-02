@@ -10,8 +10,9 @@ Branch `agent/scene-sal`, tip `6cf145a4` at the time of writing (main merged up 
 commit that adds this file comes after it; the hand-over mail names the last tip.
 
 MEASURED on that tip: `npx tsc --noEmit` 0 errors; `npx vitest run tests/scene.sal` 4 files, 30 tests
-passed; `npx vitest run tests/men` 2 files, 29 tests passed. The whole `npx vitest run`: see the
-hand-over mail (run once, alone, after this file was written).
+passed; `npx vitest run tests/men` 2 files, 29 tests passed. The whole `npx vitest run`, run once,
+alone on the machine, on commit `f4c82b82` (this file's first commit; 12:11 to 12:18 PM MT): 133 files
+passed of 133; 1,465 tests passed, 2 skipped, of 1,467; 410.94 s (6 min 52 s by the clock).
 
 Files, all under `src/scenes/sal/built/` unless said:
 
@@ -97,7 +98,19 @@ bones `6629e63477e404bfa50bd49bbe4b1b0d25e90fc8f6ae8ebaadfca23de70b9d81`, twice 
   STATED by the lead: the engine's owner puts it in with the looks' and the lines' places, so the takes
   move once. Until then the page plays as before. MEASURED without the line: the take `review.hand`
   (seed 27, 9,600 ticks) sha256 `70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186`.
-  The two new sha256 with the line in: see the hand-over mail; if it gives none they are UNKNOWN.
+  MEASURED with the line in, on this machine only, NOT committed (put in, run, taken out again; commit
+  `f4c82b82`, head aa1544c9, body ed027e27):
+  - take `review.hand`, seed 27, 9,600 ticks, 182,313,653 characters:
+    sha256 `4dec7fb94345fb9bfdf31b40fc4816e1fe3424868224a21b913be8b158c3b86a` (27.8 s).
+  - `npm run -s determinism -- --preset hand.whole`, seed 1987: every check passed in 40 s; its take,
+    made twice, 6,840 ticks, 81,070,538 characters:
+    sha256 `9831b613a00603c0f263424eeeff0eb31c7f204b387236e971e506ce105531a9` both times; state
+    `8c8f3a35cabd`; frame 33 at the rough tier PNG `1b365d03f142`.
+  - The same determinism run without the line, same commit: every check passed in 41 s; 6,840 ticks,
+    80,893,182 characters, sha256 `6426c51e800b40c74ee5a75d39900257b8d960063e72a2e29467653512ac862f`
+    both times; state `d6f9ff8c62c2`; PNG `1654ff145eed`.
+  With the line in, `npx tsc --noEmit` gave 0 errors. `tests/men` and `tests/scene.sal` with the line
+  in: NOT run, so UNKNOWN.
 - Game, react and rest rows keep their seconds. The table of what each is cut or held by is
   `PLAYED.md` section F (game: 35 of 36 differ; react: 7 of 7 cut). The idle row (0.30 s) is as it was:
   the drawer holds step 0 of the home performance for it.
@@ -177,7 +190,9 @@ never started; `PLAYED.md` section C lists 14 things of the game with no perform
 | `npx tsc --noEmit` | about 20 s |
 | `npx vitest run tests/scene.sal` | about 10 s |
 | `npx vitest run tests/men` | 2 min 4 s |
-| `npx vitest run` (whole) | see the mail; about 7 min STATED before |
+| `npx vitest run` (whole, alone) | 6 min 52 s |
+| `npm run -s take -- --preset review.hand --out <file>` | 28 s |
+| `npm run -s determinism -- --preset hand.whole` | 41 s |
 | `npm run sal:played` | about 1 s |
 | `npm run sal:places` | about 10 s |
 | `node src/scenes/sal/built/bench.shots.mjs --to <dir> --only rest,front` | 4 to 5 s |
