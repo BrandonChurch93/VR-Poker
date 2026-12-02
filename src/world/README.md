@@ -92,6 +92,8 @@ dartboard, radio, phone and calendar as one; walls, floor and kegs as they were)
 `src/world/bench/census.sh` at the rough tier: 645 draws a sample before, 638 after; 55,291 triangles both times.
 MEASURED on film stills of V1, V2 and V3 (2720 by 1530) before and after: 0 of 4,161,600 pixels differ on each.
 The joined mesh hangs under the part of its first object, so the census gives 0 draws to the parts joined into it.
+The draws by part are now read with `npm run draws` (47 s; `src/capture/testing/draws.mjs`, six moments from the
+seat). `src/world/bench/census.sh` and `census.patch` are gone (Dec 2, 2026, 11:02 AM MT, the lead's word).
 
 Layers made in code at load, MEASURED at 1024 px, milliseconds: clay 222, plaster 457, wood 150, steel 342, floor 393, wool 305,
 leather 374, satin 259, knit 267, denim 223, backdrop 160, plain 204, smoke 206 (`enamel` is the same recipe kind as `plain`:

@@ -51,6 +51,9 @@ The pictures were copied to `out/work/world/refs/` first; nothing inside `refere
 
 ## The tries, lamp on (L* of each box; 0 pixels at 255 in the skin's boxes in every row)
 
+In every table of this record "at 255" and "0 pixels at 255" count the SKIN boxes only. The eye boxes do hold
+pixels at 255 with the lamp on: see "Added 10:58 AM: WORSE FIRST, the eyes" below.
+
 A try's name: `d0` the wide light does not fall with distance, `d2` it falls as a plain bulb's does (the number is
 then candela); the number after it is the wide light's strength; `b25` and `b50` the bounce at a quarter and a half
 of 4.0 (1.0 and 2.0). `base` is the game before this work. `up05` is the fact below. Stills: `m46/tries.heads.lamp-on.jpg`.

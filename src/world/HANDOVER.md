@@ -1,6 +1,6 @@
 # src/world and the room's light: hand-over from the fourth builder of the look
 
-Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at the end of this part. Branch `agent/world`. My start
+Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:03 AM at the end of this part. Branch `agent/world`. My start
 was 9:59 AM, my limit 11:59 AM. Read first: `pipeline/look/bench/MEN-LIGHT-BUILT.md` (the whole record of this
 part, every table), then `src/world/README.md` ("Lights", the men's light). Nothing here has been judged: every line
 says what was MEASURED (on my machine: 4 cores, software drawing, no headset), what is STATED, and what is UNKNOWN.
@@ -22,8 +22,10 @@ as written; I only put "(third owner)" in front of the third's first heading.
     boxes, the table), `sheet.py` (stills side by side for a mail).
   - Tests: `tests/world.lights.test.ts` (5), `tests/world.bench.test.ts` (4). The baked groups' test is untouched.
   - The record `pipeline/look/bench/MEN-LIGHT-BUILT.md` and its files in `pipeline/look/bench/m46/`.
-- The last push of this part (see "Last words" for its commit): `insideOut()` out of `src/world/bench.ts`, the
-  record's two added parts, `m46/eyes.lamp-on.jpg`, this file.
+- `29a957fb` and the merge `452de949` (main bee133db), pushed 11:01 AM: `insideOut()` out of `src/world/bench.ts`,
+  the record's two added parts, `m46/eyes.lamp-on.jpg`, this file's first form.
+- The last push of this part (see "Last words"): `census.sh` and `census.patch` deleted on the lead's word,
+  `pipeline/blender/room/same_light.py` (new), the proof's commands and my word on the looks in this file.
 
 ## What was measured (a worse number first; the whole tables are in the record)
 
@@ -72,6 +74,12 @@ the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these ro
 - Step 2, the two looks left: NOT DONE. No look was spent (2 of 12 left; look 9 is the kept one). A look needs a
   bake or a mix, and Blender (`.tools/blender/blender`) and the kept parts (`out/work/room-bake/`) are not on this
   machine. It also needs the lead's word on which look (V2's floor makes V3 pay).
+  WHICH I WOULD SPEND FIRST (asked by the lead, 11:02 AM; STATED, my reading of the third owner's numbers, nothing
+  new measured): the kegs' steel colour, `config/look.json` `materials.steel.colourA` and `colourB`, more red.
+  The reason in one line: it is the only one of the three where both copies ask for the same move (a* 4 in the
+  frame against 11 to 16 in V1 and in V2, distances 14.4 and 7.7), while the floor makes V3 pay and V1's dark
+  crate is the light's and not the wood's colour. Before it is kept: V3 with patches (UNKNOWN what V3 pays), and
+  the lamp's bake in both sets, since `room.kegs` is in `bake.lamp.greys` (MEASURED by reading `config/look.json`).
 - Step 3, why a mix does not give the bake's picture back: NOT SOLVED. One fact more, MEASURED from git with PIL:
   between look 8's picture (`ffba554b:public/models/room/room.film.light.png`) and look 9's (`36d4f373`) the lamp's
   and the fill's channels are the same texel for texel; the neon's channel differs on 952,545 texels; the set of
@@ -80,10 +88,8 @@ the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these ro
   texels lie in reach of a changed one, 4,044 of them with the lamp above 0. The third owner counted 7,450 texels
   that differ. STATED, not proven: the lamp's channel was last written with look 8's neon beside it, and a mix
   after look 9 smooths over look 9's set, so it cannot give the same edges back; the rest may come from the
-  0.999 `top` moving a little with the set. THE TEST: with Blender and the kept parts, check out look 8's picture
-  and json, run `mix_light.py` at the same weights, and count the lamp's texels that differ from the file. 0 says
-  this is the whole cause. If so, the honest "before" of any look by a mix is a mix at today's weights, not the
-  file in git.
+  0.999 `top` moving a little with the set. The proof is the list of commands below ("The proof for step 3").
+  If it holds, the honest "before" of any look by a mix is a mix at today's weights, not the file in git.
 - Step 4, V1's wall upper right: NOT DONE (needs bakes).
 - Step 5, the first owner's steps 3 to 9: only its step 4, the eye. The head the lead gave has its eyeballs facing
   out (696 of 696 triangles and every normal, each eye, both files; MEASURED), 54bcf06 is in main, and
@@ -94,14 +100,54 @@ the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these ro
   rough tier; the six moments give 202 to 236; the room's own parts are 16 of them (walls 1, floor 1, door 1,
   kegs 1, lamp 3, chain 1, fan 2, beads 1, neon 1, smoke 4). `src/world/bench/census.sh` still runs (9 s; 234
   draws at room.v1), but it gives nothing by part that `npm run draws` does not, and it puts a patch into
-  `src/capture/gamescene.ts` for its run, which is not this folder's. I asked the lead at 10:58 AM whether
-  `census.sh` and `census.patch` may go, and left them in place.
+  `src/capture/gamescene.ts` for its run, which is not this folder's. The lead's word at 11:02 AM: they go. Both
+  files are deleted and `src/world/README.md` names `npm run draws` in their place.
+
+### The proof for step 3 (for an owner with Blender and the kept parts; NOT RUN by me)
+
+What it asks: does the lamp's channel of a mix differ from the bake's only because the neon beside it changed?
+One bake of the lamp's group (film, 481 s by the third owner's table) and two mixes (5 s each). From the repo's
+root, on a clean tree, nothing else heavy running:
+
+```
+mkdir -p out/work/world/mixwhy
+M=out/work/world/mixwhy; P=public/models/room/room.film.light
+git show ffba554b:$P.png > $M/l8.png;  git show ffba554b:$P.json > $M/l8.json
+cp $P.png $M/l9.png;  cp $P.json $M/l9.json
+python3 pipeline/blender/room/same_light.py $M/l8.png $M/l9.png
+cp $M/l8.png $P.png;  cp $M/l8.json $P.json
+.tools/blender/blender --background --factory-startup --python pipeline/blender/room/build_room.py -- pipeline/blender/room/room.layout.json public/models/room/room.film.glb --set film --light $P.png --light-groups lamp
+cp $P.png $M/bake-on-8.png;  cp $P.json $M/bake-on-8.json
+.tools/blender/blender --background --factory-startup --python pipeline/blender/room/mix_light.py -- $P.png --set film
+cp $P.png $M/mix-on-8.png
+cp $M/l9.png $P.png;  cp $M/l9.json $P.json
+.tools/blender/blender --background --factory-startup --python pipeline/blender/room/mix_light.py -- $P.png --set film
+cp $P.png $M/mix-on-9.png
+python3 pipeline/blender/room/same_light.py $M/bake-on-8.png $M/mix-on-8.png
+python3 pipeline/blender/room/same_light.py $M/bake-on-8.png $M/mix-on-9.png
+git checkout -- public/models/room/;  rm -rf pipeline/blender/room/__pycache__;  git status --short
+```
+
+How to read it. Line 5 (no Blender; I ran it): lamp 0 texels differ, neon 952,545, held in one only 1,214, in
+reach 5,060 (4,044 with the lamp above 0). The first of the last two compares: the bake and a mix with the SAME
+neon beside them. "lamp: 0 texels differ" says a mix does give the bake back when nothing beside it changed.
+The second: the same bake against a mix with look 9's neon beside it. If the lamp's texels that differ are a
+few thousand and the tool's last line puts them within reach of the changed texels, the cause is the one
+STATED above. If the first compare is not 0, the cause is somewhere else (the parts kept on disk, or Blender's
+writer), and this record's guess is wrong. If the second shows many texels far from the changed ones, the
+0.999 `top` moved: compare `groups.lamp.top` in `$M/bake-on-8.json` with the top that the mix prints ("MIX film
+{...}"). MEASURED today by reading the two json files: the lamp's record is the same at look 8 and at look 9
+(`top` 0.687346, `mean` 0.066658, the `mix` keys equal to `config/look.json` `bake.lamp`), so `mix_light.py`
+has no cause to stop with "that needs a new bake"; `heldShare` reads 0.4205 at look 8 and 0.4203 at look 9.
+The last line puts the room's files back: `git status --short` must then print nothing under `public/`.
 
 ## The whole test run (`npx vitest run`, alone on the machine)
 
 MEASURED on `adf7c048` (the pushed tip, a clean tree), started 10:45:27 AM, nothing else running: 0 failed, 1,424
 passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 430 s. After it I changed `src/world/bench.ts`
-(`insideOut()` out), words, and one JPEG; then `tsc` and the look's 65 tests again, no whole run again.
+(`insideOut()` out), deleted `census.sh` and `census.patch`, added `same_light.py` (Python, no test reads it),
+words and one JPEG, and merged main's bee133db (two files of the kit's records); then `tsc` and the look's 65
+tests again, no whole run again.
 
 ## Commands, with their minutes (MEASURED on this machine unless said)
 
@@ -117,7 +163,7 @@ passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 430 s. After it I
 | `python3 pipeline/look/bench/m46/patches.py out/work/world/m46/game` (the patches of two names side by side) | a few seconds |
 | `node src/world/bench/cost.mjs` | about 54 s (read from the clock of `game.sh merged`: 10:43:58 to 10:44:52 AM) |
 | `npm run -s draws` | 47 s |
-| `bash src/world/bench/census.sh` | 9 s |
+| `python3 pipeline/blender/room/same_light.py A.png B.png` (two light pictures, texel for texel; no Blender) | under 1 s |
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/world tests/room` | 2.6 s (65 tests in 9 files) |
 | `npx vitest run` (alone) | 430 s: 1,424 passed, 22 skipped, 0 failed |
@@ -153,18 +199,18 @@ approved file itself: use `--picture` with the copy. The two head files stay in 
 2. When the men are built (bodies, arms, hands): the same boxes and V1 to V3 again with the real men
    (`men.mjs --standins 1` draws the page as it is), and kit/03's shadow check again with a body. If a shadow of
    a man is still not there, the cost of a second live shadow on each tier first, as numbers to the lead (M46).
-3. The third owner's steps 2 to 4, with Blender and the kept parts on the machine: bake all four parts once (film
-   481 s), run the test of step 3 above before any mix is kept, then the looks by the lead's word (2 of 12 left).
+3. The third owner's steps 2 to 4, with Blender on the machine: run "The proof for step 3" above (its one bake
+   also leaves the kept parts on the machine) before any mix is kept; then the looks by the lead's word (2 of 12
+   left; my first would be the kegs' steel colour, the reason is above).
 4. The first owner's steps 3 and 5 to 9 (below, as written).
-5. `census.sh` and `census.patch`: take them out if the lead says so (asked 10:58 AM).
-6. Before every push: `git fetch origin`; then `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity
+5. Before every push: `git fetch origin`; then `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity
    <noreply@perplexity.ai>" origin/main` as a command of its own; `npx tsc --noEmit`; `npx vitest run tests/world
    tests/room`; `git status --short references/approved` prints nothing; read `git log -1`; then the push as a
    command of its own.
 
 ## Last words
 
-Written 11:00 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
+Written 11:03 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
 src/world/HANDOVER.md`. Its mail to the lead says the commit, the whole test count and what is not done. The work
 files of this part (`out/work/world/m46/`, `out/work/world/eye/`, `out/work/world/mixwhy/`, the logs) are local
 and go with this machine; every still that a table rests on has its sheet in `pipeline/look/bench/m46/`, and
