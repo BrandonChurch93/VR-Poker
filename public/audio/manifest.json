@@ -3100,6 +3100,16 @@
      "id": "coins.scatter.1",
      "take": 1,
      "source": "audio/sfx/cuts/coins.scatter.piece1.wav"
+    },
+    {
+     "file": "sfx/coins.scatter.2",
+     "seconds": 4,
+     "loop": null,
+     "peakDb": -1.2,
+     "index": 1,
+     "id": "coins.scatter.2",
+     "take": 2,
+     "source": "audio/sfx/cuts/coins.scatter.piece2.wav"
     }
    ]
   },
@@ -25458,6 +25468,72 @@
      "after": {
       "opus": -1.2,
       "mp3": -1.4
+     },
+     "steps": 1,
+     "held": true
+    }
+   },
+   {
+    "id": "coins.scatter.2",
+    "row": "coins.scatter",
+    "kind": "one",
+    "group": "shop",
+    "take": 2,
+    "source": "audio/sfx/cuts/coins.scatter.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.4,
+    "take_file": "coins.scatter.take2.wav",
+    "sounding": {
+     "start": 0.07,
+     "end": 3.67
+    },
+    "seconds": 4,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/coins.scatter.2.ogg",
+      "bytes": 62605,
+      "sha256": "46ae475f19d2311f",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/coins.scatter.2.mp3",
+      "bytes": 97364,
+      "sha256": "9aa538e8e3cadb68",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.8,
+      "mp3": -1.2
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -1.2,
+      "mp3": -1.5
      },
      "steps": 1,
      "held": true
