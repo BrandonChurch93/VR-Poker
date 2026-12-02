@@ -5,7 +5,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "../../../core/config";
-import type { CigarStepsRow } from "./played";
+import { ACTIONS } from "../puppet/actions";
+import { playedFor, type CigarStepsRow } from "./played";
 import { tableText, type TableInput } from "./table";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -100,11 +101,19 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
     null,
     2,
   )}\n`;
+  const stepsOf = new Map(performances.map((p) => [p.name, p.steps]));
+  const namesOf = new Set(stepsOf.keys());
+  const drawnSeconds = (action: string, v: number): number | null => {
+    const name = playedFor(action, v, namesOf).name;
+    return name === null ? null : Math.round((stepsOf.get(name)! / stepHz) * 1e6) / 1e6;
+  };
   const secondsText = `${JSON.stringify(
     {
       about: "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
       stepHz,
       steps: Object.fromEntries(performances.map((p) => [p.name, p.steps])),
+      aboutDrawn: "The seconds of the performance that is drawn for each of the puppet's actions and each of its variants (played.ts says which performance), by the man's unit; null where no performance is drawn. src/scenes/sal/puppet/actions.ts reads it for the actions he picks on his own (the lead, B191).",
+      drawn: { sal: Object.fromEntries(Object.entries(ACTIONS).map(([action, def]) => [action, Array.from({ length: def.variants }, (_x, v) => drawnSeconds(action, v))])) },
     },
     null,
     1,

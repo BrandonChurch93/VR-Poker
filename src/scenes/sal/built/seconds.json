@@ -97,36 +97,210 @@
   "sal.act.H2.03.1": 40,
   "sal.answer.use.lighter.flame.sal.1": 30,
   "sal.answer.use.darts.hit.sal.1": 27,
-  "sal.answer.use.ball.head.sal.1": 19,
-  "sal.answer.use.ball.hit.sal.1": 18,
-  "sal.answer.use.quarters.hit.sal.1": 18,
+  "sal.answer.use.ball.head.sal.1": 28,
+  "sal.answer.use.ball.hit.sal.1": 27,
+  "sal.answer.use.quarters.hit.sal.1": 31,
   "sal.answer.use.camera.shot.sal.1": 34,
-  "sal.answer.use.hairspray.spray.sal.1": 19,
-  "sal.answer.use.hairspray.fire.sal.1": 19,
-  "sal.answer.use.firecrackers.single.sal.1": 19,
-  "sal.answer.use.extinguisher.blast.sal.1": 19,
+  "sal.answer.use.hairspray.spray.sal.1": 30,
+  "sal.answer.use.hairspray.fire.sal.1": 23,
+  "sal.answer.use.firecrackers.single.sal.1": 26,
+  "sal.answer.use.extinguisher.blast.sal.1": 26,
   "sal.answer.use.clippers.sides.sal.1": 26,
-  "sal.answer.use.clippers.bald.sal.1": 19,
-  "sal.answer.use.clippers.newhair.sal.1": 19,
-  "sal.answer.use.clippers.skin.sal.1": 19,
+  "sal.answer.use.clippers.bald.sal.1": 32,
+  "sal.answer.use.clippers.newhair.sal.1": 36,
+  "sal.answer.use.clippers.skin.sal.1": 28,
   "sal.answer.use.tonic.grow.sal.1": 32,
-  "sal.answer.use.tonic.nothing.sal.1": 19,
-  "sal.answer.hands.slap.sal.1": 19,
+  "sal.answer.use.tonic.nothing.sal.1": 28,
+  "sal.answer.hands.slap.sal.1": 33,
   "sal.answer.hands.fist.sal.1": 27,
-  "sal.answer.hands.pat.sal.1": 22,
+  "sal.answer.hands.pat.sal.1": 32,
   "sal.answer.hands.drink.sal.1": 19,
   "sal.answer.hands.hair.sal.1": 31,
-  "sal.answer.hands.head.sal.1": 19,
-  "sal.answer.hands.peanut.sal.1": 18,
-  "sal.answer.hands.cards.sal.1": 18,
+  "sal.answer.hands.head.sal.1": 30,
+  "sal.answer.hands.peanut.sal.1": 37,
+  "sal.answer.hands.cards.sal.1": 29,
   "sal.answer.hands.cash.sal.1": 26,
-  "sal.answer.hands.throw.sal.1": 18,
-  "sal.answer.hands.cutter.sal.1": 23,
+  "sal.answer.hands.throw.sal.1": 29,
+  "sal.answer.hands.cutter.sal.1": 27,
   "sal.answer.hands.grab.cigar.sal.1": 24,
   "sal.answer.hands.grab.glass.sal.1": 31,
-  "sal.answer.hands.grab.cards.sal.1": 25,
+  "sal.answer.hands.grab.cards.sal.1": 27,
   "sal.answer.hands.grab.money.sal.1": 25,
-  "sal.answer.temper.sal.2.1": 28,
+  "sal.answer.temper.sal.2.1": 40,
   "sal.answer.temper.sal.3.1": 29
+ },
+ "aboutDrawn": "The seconds of the performance that is drawn for each of the puppet's actions and each of its variants (played.ts says which performance), by the man's unit; null where no performance is drawn. src/scenes/sal/puppet/actions.ts reads it for the actions he picks on his own (the lead, B191).",
+ "drawn": {
+  "sal": {
+   "idle": [
+    2.933333
+   ],
+   "call the ante": [
+    1.733333
+   ],
+   "shuffle": [
+    4,
+    3.933333,
+    3.533333
+   ],
+   "deal": [
+    4.2,
+    4.866667,
+    3.8
+   ],
+   "take a fold": [
+    null
+   ],
+   "deal the draw": [
+    4.133333
+   ],
+   "dealer draws": [
+    4.133333
+   ],
+   "call for the cards": [
+    null
+   ],
+   "read a hand": [
+    null
+   ],
+   "push the pot": [
+    2.466667
+   ],
+   "gather the cards": [
+    null
+   ],
+   "slide stacks back": [
+    null
+   ],
+   "break a roll": [
+    null
+   ],
+   "offer the keys hand": [
+    null
+   ],
+   "take the keys": [
+    null
+   ],
+   "take the money": [
+    null
+   ],
+   "nudge": [
+    null
+   ],
+   "wave it back": [
+    null
+   ],
+   "ante": [
+    2.6,
+    2.333333,
+    3.466667
+   ],
+   "push a bet": [
+    2.6,
+    2.333333,
+    3.466667
+   ],
+   "call": [
+    2.4,
+    2.8,
+    2.6
+   ],
+   "raise": [
+    3.066667,
+    3.666667,
+    3.2
+   ],
+   "match the keys": [
+    2.6
+   ],
+   "top up": [
+    2.666667
+   ],
+   "take stacks back": [
+    null
+   ],
+   "look at his cards": [
+    3.533333,
+    2.666667,
+    3.533333
+   ],
+   "knock": [
+    null,
+    null,
+    null
+   ],
+   "fold": [
+    2.2,
+    2.4,
+    2.533333
+   ],
+   "ask for cards": [
+    2.666667,
+    2.666667,
+    2.933333
+   ],
+   "show his cards": [
+    null,
+    null,
+    null
+   ],
+   "pull in the pot": [
+    2.266667,
+    2.866667,
+    2.933333
+   ],
+   "laugh": [
+    2.866667,
+    3.266667,
+    2.6
+   ],
+   "lean back": [
+    2.8,
+    3.266667,
+    2.933333
+   ],
+   "lean in": [
+    2.4
+   ],
+   "nod": [
+    null
+   ],
+   "good night": [
+    null
+   ],
+   "sip": [
+    3.666667,
+    4.8,
+    2.733333
+   ],
+   "puff his cigar": [
+    2.933333,
+    4.533333,
+    3.533333
+   ],
+   "square the deck": [
+    2.933333
+   ],
+   "shoot his cuffs": [
+    2.933333
+   ],
+   "smooth his jacket": [
+    2.933333
+   ],
+   "fix his hair": [
+    2.933333,
+    4.533333,
+    3.533333
+   ],
+   "play with his chain": [
+    2.933333
+   ],
+   "drum the rail": [
+    2.933333
+   ],
+   "eat a peanut": [
+    2.933333
+   ]
+  }
  }
 }
