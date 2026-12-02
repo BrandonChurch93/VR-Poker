@@ -101,6 +101,8 @@ uniform vec3 wColourB;
 uniform vec2 wRough;
 uniform vec4 wStain; // repeats a metre, amount, band height, band softness
 uniform vec3 wBand;
+uniform vec3 wBandOff; // no band where the room's x is past this, and the room's z past this; how soft that end is, in metres
+uniform vec3 wBandOffLeft; // the same for the left wall: no band where the room's x is under this, and the room's z past this; how soft
 varying vec3 wAt;
 varying vec3 wNormal;
 varying vec2 wUv;
@@ -168,6 +170,9 @@ const AT_COLOUR = /* glsl */ `
 #ifdef W_BAND
     // The painted band: the wall's second coat below a line, where the top coat is not gone.
     float below = 1.0 - smoothstep(wStain.z - wStain.w, wStain.z + wStain.w, wRoom.y + (slow) * wStain.w * 2.0);
+    // Where the band ends: each wall follows the approved picture that shows it (the right wall is V2's: no band).
+    below *= 1.0 - step(wBandOff.x, wRoom.x) * smoothstep(wBandOff.y - wBandOff.z, wBandOff.y + wBandOff.z, wRoom.z);
+    below *= 1.0 - step(wRoom.x, wBandOffLeft.x) * smoothstep(wBandOffLeft.y - wBandOffLeft.z, wBandOffLeft.y + wBandOffLeft.z, wRoom.z);
     diffuseColor.rgb = mix(diffuseColor.rgb, wBand, below * (1.0 - clamp(wTone, 0.0, 1.0)));
 #endif
     diffuseColor.rgb *= (1.0 + wStain.y * slow) * (1.0 - wDetail.z * (1.0 - wHeight));
@@ -255,6 +260,8 @@ export const worldMaterial = (name: MaterialName, tier: Tier, options: WorldMate
     wRough: { value: new THREE.Vector2(n.roughness[0], n.roughness[1]) },
     wStain: { value: new THREE.Vector4(1 / n.stainTileM, n.stain, n.bandY ?? 0, n.bandSoft ?? 1) },
     wBand: { value: new THREE.Color(n.bandColour ?? "#000000") },
+    wBandOff: { value: new THREE.Vector3(n.bandOff?.xFrom ?? 1e6, n.bandOff?.zFrom ?? 1e6, n.bandOff?.softM ?? 1) },
+    wBandOffLeft: { value: new THREE.Vector3(n.bandOffLeft?.xTo ?? -1e6, n.bandOffLeft?.zFrom ?? 1e6, n.bandOffLeft?.softM ?? 1) },
     flagged: { value: 0 },
     uFlagColour: { value: new THREE.Color(STAND_IN_COLOUR) },
     ...(options.baked ?? {}),

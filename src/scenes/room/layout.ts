@@ -279,8 +279,12 @@ export const lamp = {
   rimY: 1.53,
   shadeAcross: 0.42,
   shadeHigh: 0.16,
-  /** The bulb is this far above the rim. */
-  bulbAboveRim: 0.04,
+  /**
+   * The bulb's widest part is this far above the rim. It was 0.04: the bulb's foot then stood 0.006 m above the rim and
+   * the whole bulb was seen in the shade's mouth from the first seat. V1 shows only the bulb's lower end, at the top of
+   * the mouth. 0.08 is as high as it goes: the bulb's top (0.07 above this) then meets the shade's inside (0.156 above the rim).
+   */
+  bulbAboveRim: 0.08,
   /** The pull chain hangs from here (relative to the table's centre, at rest) and its handle hangs this far below the rim. */
   pull: { x: -0.14, z: 0.03, below: 0.3, handleHigh: 0.06 },
   /** From the pivot to the middle of what swings, for the pendulum. */

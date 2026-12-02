@@ -1,0 +1,34 @@
+diff --git a/src/capture/gamescene.ts b/src/capture/gamescene.ts
+index 978c85e..60de300 100644
+--- a/src/capture/gamescene.ts
++++ b/src/capture/gamescene.ts
+@@ -58,6 +58,29 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
+     standIns: standInsSeen,
+     draw(world, frame) {
+       drawSystems(systems, world, frame);
++      if (!(globalThis as any).__census) {
++        (globalThis as any).__census = true;
++        const out: Record<string, { meshes: number; draws: number; materials: number; shared: number; names: number }> = {};
++        for (const top of root.children) {
++          const uses = new Map<string, number>(); const names = new Set<string>(); let meshes = 0; let draws = 0;
++          const walk = (o: THREE.Object3D) => {
++            if (!o.visible) return;
++            const m = o as THREE.Mesh;
++            if ((m.isMesh || (o as any).isLine || (o as any).isPoints) && m.material) {
++              const list = Array.isArray(m.material) ? m.material : [m.material];
++              meshes += 1; draws += list.length;
++              for (const mat of list) { uses.set(mat.uuid, (uses.get(mat.uuid) ?? 0) + 1); names.add(mat.name || mat.type); }
++            }
++            for (const c of o.children) walk(c);
++          };
++          walk(top);
++          const key = top.name || top.type;
++          const e = out[key] ?? (out[key] = { meshes: 0, draws: 0, materials: 0, shared: 0, names: 0 });
++          e.meshes += meshes; e.draws += draws; e.materials += uses.size; e.names += names.size;
++          for (const n of uses.values()) if (n > 1) e.shared += n;
++        }
++        console.warn("CENSUS " + JSON.stringify(out));
++      }
+       for (const { side, ball } of balls) {
+         const hand = world.hands[side];
+         ball.visible = handsAreStandIns && hand.tracked;

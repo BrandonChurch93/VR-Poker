@@ -11,7 +11,7 @@
       "angleDegrees": 72,
       "softness": 0.55,
       "shadowMapPx": 2048,
-      "baked": 2.8,
+      "baked": 2.4,
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
@@ -120,7 +120,28 @@
     "note": "How the baked groups are drawn on the room's own shapes. `relight`: how much the fine surface detail turns the baked lamp and neon light (0 none, 1 full), with `relightSoft` keeping the ratio gentle where the light grazes. `shine`: how much of the baked light a shiny surface throws back as a soft reflection, as there is no picture of the room to reflect.",
     "relight": 1.0,
     "relightSoft": 0.3,
-    "shine": 0.35
+    "shine": 0.35,
+    "lamp": {
+      "note": "How the lamp's group of the room's light map is baked and mixed (pipeline/blender/room/bake_light.py, mix_light.py; its README, The lamp's group in parts). The group is four parts: the cone's light straight on a surface, the wide light's straight on a surface, and what comes back off other surfaces from each. lamp = cone x coneDirect + wide x wideDirect + back x (cone x coneBack + wide x wideBack). `cone` is the look's lamp (lightGroups.lamp: angleDegrees, softness). `wide` is a light at the bulb that is full up to `fullToDegrees` above level and gone by `goneByDegrees` above level: fitted to a column of V1's back wall (MEASURED on V1's copy, right of the door: the wall is as light at 1.8 m as at 1.2 m and fades above 1.96 m). `greys`: what share of white light each thing gives back in the lamp's passes: the name of a material of this file (the mean of its two colours' luminance) or a number; `bake.table` is the round slab that stands in for the table (STATED: a deep green felt with pale cards and bills on it), `else` is every other thing. `evenAtM`: the wide light does not fall with distance; everywhere it is as strong as a plain bulb's light is this many metres away (MEASURED on the copies: V3's left wall, 1.3 m from the lamp, reads 0.11 to 0.18 and V1's back wall, 2.5 m from it, 0.25 to 0.27; a plain bulb would light the near wall about 3.6 times more). `doorCover`: the share of the lamp's light that the bead curtain stops on its way into the door's alcove (a sheet across the doorway in the lamp's passes only; V1's alcove is dark and pink behind a close curtain: the door's pink crop reads 0.134 on V1's copy and read 0.331 with no sheet). `sides`: the wide light is weaker towards the left wall (`left`) and the right wall (`right`) than towards the back wall, by the level direction it shines in: 1 - (1 - left) x l^power - (1 - right) x r^power (MEASURED on a test of small planes round the light: left 0.551, right 0.78, back 1.0, the wall beside the door 0.973 of the back's; why: each side wall stood 1.3 to 3 times lighter than its own approved picture, V3 for the left and V2 for the right, the lead's B93). In the wide light's parts the pull chain throws no shadow (a point's shadow of it was a dotted line up the left wall). Changing fullToDegrees, goneByDegrees, evenAtM, doorCover, sides or a grey needs a new bake; the three weights need only a new mix.",
+      "cone": 1.0,
+      "wide": 0.5,
+      "back": 0.5,
+      "fullToDegrees": 4,
+      "goneByDegrees": 24,
+      "evenAtM": 2.5,
+      "doorCover": 0.9,
+      "sides": { "left": 0.55, "right": 0.78, "power": 4 },
+      "greys": {
+        "room.walls": "plaster",
+        "room.floor": "floor",
+        "room.door": "wood",
+        "room.crates": "wood",
+        "room.shelf": "wood",
+        "room.kegs": "steel",
+        "bake.table": 0.1,
+        "else": "plain"
+      }
+    }
   },
   "materials": {
     "note": "The shared materials of src/world (kit/03-METHOD.md, The clay and the cloth). Each has two colours (A, and B where its layer's tone shows), its roughness at A and at B, the size of one repeat of its layer in metres (tileM), how deep the layer's marks are in metres (depthM), how much its hollows darken (cavity), and a slow stain (stainTileM, stain). `layer` is the recipe of its surface picture, made in code from the seed (src/world/textures.ts; src/world/README.md says what each step is for). Sizes inside a layer are parts of one repeat. Starting numbers read from copies of F1, P1 and V1 to V3; none judged. `plain` is what a room shape wears that has no material of its own yet. `pixels`: the side of every layer's picture by tier; `anisotropy`: how many taps keep a layer sharp on a surface seen at a low angle.",
@@ -210,7 +231,7 @@
       "clearcoat": 1.0
     },
     "plaster": {
-      "colourA": "#c6b08d",
+      "colourA": "#cbad9c",
       "colourB": "#aba293",
       "roughness": [
         0.9,
@@ -222,9 +243,21 @@
       "cavity": 0.35,
       "stainTileM": 4.3,
       "stain": 0.25,
-      "bandY": 0.98,
+      "bandY": 1.05,
       "bandSoft": 0.02,
-      "bandColour": "#8c836b",
+      "bandColour": "#938182",
+      "bandOff": {
+        "xFrom": 2.4,
+        "zFrom": -0.5,
+        "softM": 0.15,
+        "note": "Each wall follows the approved picture that shows it most fully (lead, B93): the back wall V1 (a band), the right wall V2 (none). The band goes round the back corner and ends on the right wall at z -0.5, behind the kegs and crates: V1 sees that wall from z -1.73 to -1.11 (a fall at about 1.05 m up in its last columns), V2 sees it clear from z 0.05 on (no fall in three columns). MEASURED on the copies under the fitted views, Dec 2, 2026."
+      },
+      "bandOffLeft": {
+        "xTo": -1.1,
+        "zFrom": -0.2,
+        "softM": 0.15,
+        "note": "The left wall follows V3 where V3 shows it and V1 where it does not (lead, B93, Dec 2, 2026, 7:28 AM MT). V3 shows no sharp band on the left wall (MEASURED on its copy under the fitted view: at z -0.13 the wall falls slowly from 0.172 at 0.94 m up to 0.088 at 0.40 m; sharpest step 0.82); V1 shows that wall from z -0.5 to -0.2 with an edge at 1.09 m up. So the band ends on the left wall at z -0.2, soft over this many metres each way."
+      },
       "layer": {
         "seed": 4401,
         "steps": [
