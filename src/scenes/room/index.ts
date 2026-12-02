@@ -9,7 +9,7 @@
 //   soundPlace(id)      where a bed or a sound of the room sounds from; fanAt, neonAt, radioAt, streetAt, streetPath, beadsAt
 //   bedGain(id, room)   how loud a bed is (the neon's hum comes up when the lamp is out)
 //   eye, seatAt         the player's eyes at rest (seat.eyeHeightM up) and the seat under them
-//   views, seenIn       V1, V2, V3 as named cameras for stills, and where a point falls in one
+//   views, seenIn       V1, V2, V3 as named cameras for stills, and where a point falls in one; stillViews: the same as room.v1, room.v2, room.v3
 //   solids, stopAtSolids, restUnder, solidAt   the floor, walls and big things, for loose things and hands
 //   places, shell, door, lamp, fan, beads, neon, shelf, timing   the data file (layout.ts), with how each place was read
 //   PRESS               presses a script may give: one pull of the chain, a knock of the lamp, a stir of the beads
@@ -19,7 +19,7 @@ import { initRoom, stepRoom } from "./room";
 export * from "./layout";
 export * from "./room";
 export * from "./solids";
-export { seenIn, middleOf, VIEW_NAMES, type Seen } from "./views";
+export { seenIn, middleOf, stillViews, VIEW_NAMES, type Seen } from "./views";
 
 interface Drawing {
   draw(world: Readonly<World>, frame: FrameInfo): void;

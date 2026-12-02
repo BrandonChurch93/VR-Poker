@@ -21,6 +21,7 @@ import {
   seatAt,
   seenIn,
   shell,
+  stillViews,
   solidAt,
   solidById,
   solids,
@@ -93,6 +94,7 @@ describe("the seat and the framing checks of kit/02 that are the room's", () => 
       expect(views[name].fovDegrees).toBe(config.formats.seatFovDegrees);
       expect(views[name].aspect).toBeCloseTo(config.formats.seatStill.width / config.formats.seatStill.height, 9);
       expect(Object.keys(config.keys)).toContain(views[name].key);
+      expect(stillViews[`room.${name.toLowerCase()}` as keyof typeof stillViews]).toBe(views[name]);
     }
   });
   it("hangs the lamp's pull chain where picture T has it, seen from above, and inside the player's reach", () => {
