@@ -175,15 +175,21 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
   return rect !== null && clearOf(input, rect);
 };
 
-const clearOf = (input: PlacerInput, rect: Rect): boolean => {
+/** `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away. */
+const clearOf = (input: PlacerInput, rect: Rect, room = 0): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
+  const off = Math.tan(rad(ui.caption.marginDegrees + room));
   if (!inside(rect, viewRect(input.view), margin)) return false;
-  for (const face of input.taken ? [...input.faces, ...input.taken] : input.faces) {
+  for (const face of input.faces) {
     const r = rectOfBox(input.view, face);
+    if (r && overlaps(rect, r, off)) return false;
+  }
+  for (const other of input.taken ?? []) {
+    const r = rectOfBox(input.view, other);
     if (r && overlaps(rect, r, margin)) return false;
   }
   const sp = rectOfBox(input.view, input.speaker);
-  if (sp && overlaps(rect, sp, margin)) return false;
+  if (sp && overlaps(rect, sp, off)) return false;
   if (input.cards) {
     const r = rectOfBox(input.view, input.cards);
     if (r && overlaps(rect, r, margin)) return false;
@@ -245,20 +251,24 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
 
   const step = Math.tan(rad(t.stepDegrees));
   let best: { cost: number; x: number; y: number } | null = null;
-  const tryAt = (x: number, y: number) => {
-    const dx = Math.abs(x - wantX);
-    const dy = y - wantY;
-    // Lower is better than higher; sideways costs a little more than down.
-    const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
-    if (best && cost >= best.cost) return;
-    if (clearOf(input, hang(view, x, y, distanceM, widthM, heightM).rect)) best = { cost, x, y };
-  };
-  tryAt(wantX, wantY);
-  if (!best) {
-    for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step) for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step) tryAt(x, y);
-    // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
-    for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step / 2) tryAt(wantX, y);
-    for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step / 2) tryAt(x, wantY);
+  // First with room for the heads to move, then, if the view has no such place, right up to the plain margin.
+  for (const room of [t.headRoomDegrees, 0]) {
+    const tryAt = (x: number, y: number) => {
+      const dx = Math.abs(x - wantX);
+      const dy = y - wantY;
+      // Lower is better than higher; sideways costs a little more than down.
+      const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
+      if (best && cost >= best.cost) return;
+      if (clearOf(input, hang(view, x, y, distanceM, widthM, heightM).rect, room)) best = { cost, x, y };
+    };
+    tryAt(wantX, wantY - Math.tan(rad(room)));
+    if (!best) {
+      for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step) for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step) tryAt(x, y);
+      // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
+      for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step / 2) tryAt(wantX, y);
+      for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step / 2) tryAt(x, wantY);
+    }
+    if (best) break;
   }
   if (!best) return null;
   const found = best as { cost: number; x: number; y: number };
