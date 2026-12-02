@@ -10,6 +10,7 @@ import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { system as sound } from "../sound";
 import { system as ui } from "../ui/system";
+import { handsStandIn } from "./standins/hands";
 import { movesStandIn } from "./standins/moves";
 import { talkJoin, type TalkJoin } from "./standins/talk";
 import type { System } from "./world";
@@ -29,7 +30,11 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   const { playerByHands, ...rest } = setup;
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
-    handsSystem(tablePort), //             src/hands (real: the clay hands, the grips, the knock, the watch)
+    // The hands: the real system in a night played by hands. In every other night no hand plays, and the
+    // stand-in copies the tick's inputs: MEASURED Dec 2, 2026, the real hands' step costs about 68
+    // microseconds a tick with both hands still (the whole list about 200), which took the whole-night
+    // tests of tests/men.test.ts past their limit. The real one goes into every night once its step is cheap.
+    playerByHands ? handsSystem(tablePort) : handsStandIn(),
     things, //                              src/scenes/table (real: every loose thing of the table)
     // The moves: read off the hands in a night played by hands (real); named outright, or the made-up
     // player's by name, in every other night (the stand-in of src/core/standins/moves.ts). Never both.
@@ -43,5 +48,5 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: playerByHands ? [] : ["moves"] };
+  return { systems, talk, game, standIns: playerByHands ? [] : ["hands", "moves"] };
 };

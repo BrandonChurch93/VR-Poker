@@ -113,8 +113,8 @@ describe("the engine", () => {
   });
 
   it("plays one whole hand by the made-up player's hands, read by the real move reader", () => {
-    // A night played by hands: the real reader of src/hands is in the slot "moves" and my by-name reader is
-    // not in the list; the made-up player moves the stacks and the cards with scripted hands.
+    // A night played by hands: the real hands and the real reader of src/hands are in the list, the two
+    // stand-ins are not; the made-up player moves the stacks and the cards with scripted hands.
     for (const seed of [2, 4]) {
       const set = makeSystems({ playerByHands: true });
       expect(set.standIns).toEqual([]);

@@ -43,6 +43,7 @@ export const movesStandIn = (): System => {
       gaveOnStep = -1;
       meanwhileAskedStep = -1;
       world.hands.moves = [];
+      world.hands.presses = [];
       world.hands.reading = [];
     },
     step(world, inputs, tick) {
@@ -57,7 +58,8 @@ export const movesStandIn = (): System => {
           // A press that is not a move is no move.
         }
       }
-      // "Leave the table" on the watch: a named press, or a fingertip the hands system saw on it.
+      // The presses that are not moves are the watch's; "Leave the table" on it is a move.
+      hands.presses = inputs.presses.filter((press) => !press.startsWith("move:"));
       if (hands.presses.includes("watch.leave")) hands.moves.push({ do: "leave" });
 
       const game = world.game;
