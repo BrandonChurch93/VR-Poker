@@ -172,6 +172,20 @@ describe("the nudges and the keys, on the tick clock", () => {
     expect((first(b.said, "A1.m03") as Said).tick).toBe(call.endTick + sec(G.anteNudgeSeconds[1]));
     expect(voices(b.said).filter((s) => s.moment.startsWith("A1.")).length).toBe(3);
   });
+  test("the first hand of the first night: the house rules end in the ante call, the help line follows, and the two nudges count from its end, once each", () => {
+    const b = createBench({ memory: firstNightMemory() });
+    b.settle();
+    b.run(40);
+    b.tell("hand.start", { hand: 1 });
+    b.run(90);
+    const v = voices(b.said);
+    const call = v.find((s) => s.lineId === "E1.23") as Said;
+    const help = v.find((s) => s.lineId === "E2.01") as Said;
+    expect(help.tick).toBeGreaterThanOrEqual(call.endTick);
+    expect(v.filter((s) => s.moment === "A1.m01")).toEqual([]);
+    expect(v.filter((s) => s.moment === "A1.m02").map((s) => s.tick)).toEqual([help.endTick + sec(G.anteNudgeSeconds[0])]);
+    expect(v.filter((s) => s.moment === "A1.m03").map((s) => s.tick)).toEqual([help.endTick + sec(G.anteNudgeSeconds[1])]);
+  });
   test("the ante paid in time: no nudge", () => {
     const b = createBench();
     b.tell("hand.start", { hand: 1 });
@@ -372,7 +386,7 @@ describe("the join with the game (src/game/events.ts)", () => {
     for (const l of lines) {
       const row = LINE.get(l.lineId);
       expect(row, l.lineId).toBeTruthy();
-      expect(l.words).toBe(row?.text);
+      expect(l.words).toBe(row?.kind === "line" ? row.text : `(${row?.text})`);
       expect(l.speaker).toBe(row?.speaker);
       expect(l.why.length).toBeGreaterThan(10);
       expect(MOMENT.has(l.momentId as string)).toBe(true);

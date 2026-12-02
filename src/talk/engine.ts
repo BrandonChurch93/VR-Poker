@@ -472,7 +472,9 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (play.kind === "story") nextStoryHand = hand + T.storyEveryHands[0] + rng.int(T.storyEveryHands[1] - T.storyEveryHands[0] + 1);
       }
     }
-    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23")) armAnteNudges(end - now);
+    // The ante nudges count from the end of Sal's ante call. On the first hand of the first night the
+    // call is E1.23 and E2.01 follows it and tells the player how to pay: they count from the end of E2.01.
+    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01")) armAnteNudges(end - now);
     afterSaid(play, item);
     // A line of another play has the floor now: an exchange that had started is cut and dropped for
     // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
@@ -673,7 +675,8 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (s && s.paused && hand > s.pausedHand + 1) drop(s, "the story could not go on in the same hand or the next, and is dropped for the night");
         talkStartedThisHand = !!story();
         antePaid = !!h.keysHand; // the hand for the keys has no ante
-        if (!antePaid) armAnteNudges(0);
+        // The nudges are counted from the end of the ante call, when it has been said (see start()).
+        cancel("ante.");
         break;
       }
       case "ante.paid":

@@ -30,6 +30,13 @@ export interface NightTalk extends Required<NightHookObject> {
 const kindOf = (k: string | null | undefined): HandKind | undefined => (k == null ? undefined : k === "high_card" ? "nothing" : (k as HandKind));
 const KNOWN: ReadonlySet<string> = new Set<string>(TABLE_KINDS);
 
+/** What the night prints for a row: a spoken line's words as the script has them; for a wordless
+ *  sound or a cue, the script's description of it in round brackets, so nobody reads it as said. */
+const wordsOf = (lineId: string): string => {
+  const row = LINE.get(lineId);
+  return !row ? "" : row.kind === "line" ? row.text : `(${row.text})`;
+};
+
 /** One happening of the game in the talk's words. Most have one; some have none; none decide anything. */
 export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackValue: number }, unknown: string[] = []): Omit<Happening, "tick">[] => {
   switch (e.kind) {
@@ -163,7 +170,7 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     log.push(...all);
     return all
       .filter((s) => s.lineId && (s.what === "line" || s.what === "sound" || s.what === "cue"))
-      .map((s) => ({ speaker: s.speaker, lineId: s.lineId as string, words: LINE.get(s.lineId as string)?.text ?? "", why: s.reason, momentId: s.moment, startTick: s.tick }));
+      .map((s) => ({ speaker: s.speaker, lineId: s.lineId as string, words: wordsOf(s.lineId as string), why: s.reason, momentId: s.moment, startTick: s.tick }));
   };
   return {
     talk,
