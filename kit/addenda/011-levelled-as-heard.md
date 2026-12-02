@@ -23,6 +23,7 @@ MEASURED by the manager on `main` at 73aabd24, Dec 2, 2026, 6:48 AM MT, by readi
 
 - `bed.radio_static` runs through the radio's band in both players, and every `tape.` row through the tape's (`speakerBand` in `tools/mix.mjs`; `busOf` and the two filters behind the radio's bus in `src/sound/player.ts`).
 - `config/showcase.json` has `mix.voiceLufs` -19, `mix.radioBelowVoiceDb` 18 and `mix.bedsBelowVoiceDb` 24.
+- Corrected Dec 2, 2026, 11:10 AM MT, by the manager; no rule of this file changes. The first line of this list is too wide where it says every `tape.` row "in both players": that was true of the mixer and not of the game, and the slip is the manager's. Found by the tools' fifth owner (the lead's mail of 11:06 AM MT to the manager; the Builder's Decisions B173 and B183). Read again by the manager on `main` at 3e858126, `src/sound/player.ts`, lines 126 to 141: in the game a row runs through a band only if it is on the radio's bus (`busOf`: the music, `bed.radio_static` and `tape.hiss`), and of those the tape's band goes to `tape.hiss` and to music played from a thing (`isTape`, `bandOf`). `tape.buttons` and every other `tape.` row are plain sounds in the room and run through no band. On `main` at 73aabd24 the game's `busOf` read the same, and the mixer's `speakerBand` gave the tape's band to every id that starts with `tape.`. The mixer is made to follow the game (B173, B183). Section 3.2, which names `tape.hiss` alone, is right as it stands.
 
 ## 3. The rule
 
