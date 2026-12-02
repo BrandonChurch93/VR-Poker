@@ -23,11 +23,32 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 2 (Dec 2, 2026, 1:27:21 AM MT)
+
+- Why this call: take 2 of 2
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A whiskey tumbler knocked over on a felt table, the drink spilling, the glass rolling a short arc and stopping. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 4, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 44, charged 44 by the API's character-cost header; running total 3128 of 25000. The account read 97495 before and 97495 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:27:18 GMT; character-cost: 44; content-type: audio/pcm; content-length: 768000
+- File kept: `audio/sfx/source/glass.tip.take2.wav` (768044 bytes, sha256 284d9c89550c9ce4); raw 16-bit PCM at 48000 Hz, read as 2 channels (4.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.47 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 4.000 s, 48000 Hz, 2 channels; loudest sample -0.9 dB; true peak -0.8 dB; loudness -19.9 LUFS; over mix.truePeakMaxDb (-1 dB), so it is turned down at no cost before it ships (not a failed take)
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 4.000 s against the row's 4 s (off by 0.000 s; allowed 0.400 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -1.1 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 18 sounding parts; the longest silence between two is 0.180 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:27:14 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:27:23 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `glass.tip.1`: take 1, the whole take (4.000 s; its sound runs 0.22 to 3.1 s); not turned down or up (true peak -1 dB); `public/audio/opus/sfx/glass.tip.1.ogg` (60834 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/glass.tip.1.mp3` (97364 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `glass.tip.2`: take 2, the whole take (4.000 s; its sound runs 0.35 to 3.26 s); turned down 0.2 dB (true peak -0.8 dB, over -1 dB); `public/audio/opus/sfx/glass.tip.2.ogg` (53414 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/glass.tip.2.mp3` (97364 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
