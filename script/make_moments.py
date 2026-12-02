@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds script/moments.json from script/lines.json.
+"""Builds script/moments.json and script/shop_events.json from script/lines.json.
 
 A moment is one thing that can happen at the table and set talk off: every
 distinct pair of (block, when) in lines.json. The game fires a moment by its
@@ -11,19 +11,26 @@ which, which conditions must be true, and which lines may repeat. Every such
 reading is written out by hand in the tables below, so nothing is guessed
 from free text at run time.
 
-    python3 script/make_moments.py          # writes script/moments.json
-    python3 script/make_moments.py --check  # fails if the file on disk is stale
+    python3 script/make_moments.py          # writes script/moments.json and script/shop_events.json
+    python3 script/make_moments.py --check  # fails if either file on disk is stale
 
 The program stops with a message when lines.json holds something the tables
 do not cover (a new Detail text, a new moment with more than one speaker, a
 new line in Part A or block B1 that is not marked). An addendum that adds
 lines adds its rows to the tables in the same commit.
+
+shop_events.json (addendum 001) is the list of the events of the buy menu and
+of hands on the men: the name the game raises, what sets it off, the man it is
+done to, the moment that answers it, and how far it moves his temper. It is
+table 7 below, checked against the moments and against config/showcase.json.
 """
 import json, sys, os, re, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = os.path.join(HERE, "lines.json")
 OUT = os.path.join(HERE, "moments.json")
+OUT_EVENTS = os.path.join(HERE, "shop_events.json")
+CONFIG = os.path.join(HERE, "..", "config", "showcase.json")
 
 # --------------------------------------------------------------------------
 # 1. Level of importance by block (kit/11-TALK.md, rule 1). 1 is the game.
@@ -82,6 +89,9 @@ CONDITIONS = {
     "before_story=D2.m04": "the story 'Sal's Pride' (moment D2.m04) has not been told tonight",
     "siren_passing": "the siren outside (sound street.siren_pass) is passing or has just passed",
     "donnie_not_bluffing": "Donnie is not bluffing right now (rule 12: he only tells stories when he is relaxed)",
+    # addendum 001: what the clippers and the tonic change
+    "sal=bald": "Sal is bald on top: the tonic has not grown his new hair tonight",
+    "donnie_mustache=whole": "Donnie's mustache is whole: the clippers have not cut it tonight, or the tonic has grown it back",
 }
 
 # --------------------------------------------------------------------------
@@ -166,6 +176,50 @@ DETAIL = {
     "you hold exactly one pair": {"needs": ["you_hold=one_pair"]},
     "you hold less than a pair": {"needs": ["you_hold=less_than_pair"]},
     "you keep all five": {"needs": ["swap=0"]},
+    # addendum 001, parts G and H. Each is what the man does; the game builds it as the act of that line.
+    "1st time; he does it back to you first": {"nth": 1, "act": True},
+    "1st time; he takes the money himself": {"nth": 1, "act": True},
+    "2nd time; he does it back to you first": {"nth": 2, "act": True},
+    "2nd time; he takes the money himself": {"nth": 2, "act": True},
+    "a hand flat over it": A,
+    "a hand goes to the side of his head": A,
+    "both hands fixing it": A,
+    "both hands go to the back of his head": A,
+    "both hands go up to it": A,
+    "both hands in it": A,
+    "both hands shielding it": A,
+    "dripping, he has not moved": A,
+    "ducking": A,
+    "frosted white, he has not moved": A,
+    "frosted white, his cigar is out": A,
+    "frosted white, shivering": A,
+    "he catches it": A,
+    "he catches it and throws it into the bullseye without looking, then says it": A,
+    "he comes back up from below the table edge": A,
+    "he covers what is left of it": A,
+    "he gathers them up": A,
+    "he has not moved": A,
+    "he holds out his hand for the print": A,
+    "he holds up both hands": A,
+    "he leans back out of reach": A,
+    "he looks at your hand, then at you": A,
+    "he pulls his head back, the cigar in his teeth": A,
+    "he rolls it back across the felt": A,
+    "he smooths it back with one hand": A,
+    "he smooths it back without looking at you": A,
+    "he stops it with his open palm": A,
+    "he strikes a pose": A,
+    "he takes it out of your hand and sets it down out of your reach": A,
+    "he throws it back when he has said it": A,
+    "he tosses his hair back first": A,
+    "he turns his head for it": A,
+    "he turns his head the other way": A,
+    "he turns the other side of his head to you": A,
+    "it bounces off his jacket": A,
+    "patting his head": A,
+    "sooty, he has not moved": A,
+    "sooty, his cigar burning brighter": A,
+    "wiping his eyes": A,
 }
 
 # --------------------------------------------------------------------------
@@ -186,7 +240,8 @@ ENTRY_NTH = {
 }
 MOMENT_NEEDS = {
     "D1.m01": ["phase=early"], "D1.m02": ["phase=early"], "D1.m03": ["phase=early"],
-    "D1.m04": ["phase=early"], "D1.m05": ["phase=early"], "D1.m06": ["phase=early"],
+    "D1.m04": ["phase=early", "donnie_mustache=whole"],   # "The mustache": not after the clippers have had it (addendum 001)
+    "D1.m05": ["phase=early"], "D1.m06": ["phase=early"],
     "D1.m11": ["before_story=D2.m04"],
     "D1.m14": ["phase=middle"],
     "D1.m15": ["phase=middle", "siren_passing"],
@@ -194,6 +249,9 @@ MOMENT_NEEDS = {
     "E4.m01": ["phase=middle"], "E4.m02": ["phase=late"],
     "E8.m01": ["phase=late"], "E8.m02": ["phase=late"],
     "E8.m03": ["phase=late"], "E8.m04": ["phase=late"],
+    # addendum 001: two lines that are only true while Sal is bald
+    "G4.m03": ["sal=bald"],   # "I'm bald! What's it gonna hold?"
+    "G5.m01": ["sal=bald"],   # "...I got nothing left to cut."
 }
 # A moment that only ever fires as the answer to a line in another moment.
 REPLY_MOMENTS = {
@@ -236,6 +294,12 @@ PLAY = {
     "E4.m01": "sequence", "E4.m02": "pick",
     "E5.m01": "sequence", "E5.m03": "sequence",
     "E8.m03": "sequence", "E8.m04": "sequence", "E9.m02": "sequence",
+    # addendum 001: every moment of parts G and H with more than one speaker is said in order
+    "G2.m04": "sequence", "G2.m06": "sequence",
+    "G3.m02": "sequence", "G3.m16": "sequence", "G3.m17": "sequence", "G3.m18": "sequence",
+    "G4.m01": "sequence", "G4.m04": "sequence", "G4.m07": "sequence", "G4.m08": "sequence",
+    "G4.m10": "sequence", "G4.m11": "sequence",
+    "G5.m01": "sequence", "G5.m02": "sequence", "G5.m11": "sequence",
 }
 # One speaker, but the lines are an exchange with himself or a cue, not a choice.
 PLAY_ONE_SPEAKER = {"D3.m06": "sequence"}
@@ -272,6 +336,213 @@ A9.34 A9.35 A9.36 A10.13 A10.18 A10.20 A10.22 A10.22a A10.35 A10.37 A10.41
 A11.01 A11.04 A11.05 A11.07 A11.11 A12.02 A12.04 A12.09 A12.10 A13.08 A13.08a A13.08b
 B1.03 B1.06 B1.15
 """.split())
+
+# --------------------------------------------------------------------------
+# 7. The events of the buy menu and of hands on the men (addendum 001).
+#    Written to script/shop_events.json. One row: the event's name, what sets
+#    it off, the moment that answers it, and how far it moves the man's
+#    temper (0: it does not count; kit/addenda/001-shop-lines.md, The temper).
+#    - "<man>" in a name stands for sal, vince and donnie, and "<Man>" in a
+#      text for Sal, Vince and Donnie: the row is three events. A name that
+#      ends in one man's name is that man's event.
+#    - The moment is written as (block, When), so a row added to lines.json
+#      cannot shift it. None: no line answers, only what the man does. A dict
+#      gives the moment or the temper man by man; a man left out has none.
+# --------------------------------------------------------------------------
+MEN = ("Sal", "Vince", "Donnie")
+BUY_FIRST = "Sal has slid the thing over, the first time tonight the player buys it"
+SHOP_BUYS = [          # item id (config shop.items), the moment of its first buy
+    ("lighter", ("G2", "You buy a lighter")),
+    ("whiskey_bottle", ("G2", "You buy a bottle of whiskey")),
+    ("glass", ("G2", "You buy a glass")),
+    ("beer", ("G2", "You buy a beer")),
+    ("dice", ("G2", "You buy a pair of dice")),
+    ("peanuts", ("G2", "You buy a bowl of peanuts")),
+    ("darts", ("G3", "You buy darts")),
+    ("ball", ("G3", "You buy the pink rubber ball")),
+    ("quarters", ("G3", "You buy a roll of quarters")),
+    ("camera", ("G3", "You buy the instant camera")),
+    ("boombox", ("G3", "You buy the boombox")),
+    ("hairspray", ("G4", "You buy a can of hairspray")),
+    ("flare", None),
+    ("firecrackers", ("G4", "You buy firecrackers or a bottle rocket")),
+    ("bottle_rocket", ("G4", "You buy firecrackers or a bottle rocket")),
+    ("extinguisher", ("G4", "You buy the fire extinguisher")),
+    ("clippers", ("G5", "You buy the electric clippers")),
+    ("tonic", ("G5", "You buy the hair tonic")),
+]
+SHOP_EVENTS = [
+    # ---- buying
+    ("buy.card", "The player picks up the house card, or taps it where it lies, for the first time tonight",
+     ("G1", "You pick up the house card for the first time"), 0),
+    ("buy.short", "The player taps Buy on a thing he has too little money for",
+     ("G1", "You tap Buy without the money"), 0),
+    ("buy.again", "Sal has slid the thing over, and the player had already bought that thing tonight",
+     ("G1", "You buy the same thing again"), 0),
+] + [("buy." + i, BUY_FIRST, m, 0) for i, m in SHOP_BUYS] + [
+    # ---- using a bought thing
+    ("use.lighter.flame.sal", "The player holds the lighter's flame out to Sal's cigar",
+     ("C9", "You hold the flame out to Sal's cigar"), 0),
+    ("use.lighter.flame.vince", "The player holds the lighter's flame toward Vince",
+     ("C9", "You hold it toward Vince"), 0),
+    ("use.lighter.flame.donnie", "The player holds the lighter's flame to Donnie", None, 1),
+    ("use.darts.bull", "A dart the player threw sticks in the bullseye of the dartboard",
+     ("G3", "A dart in the bullseye"), 0),
+    ("use.darts.hit.<man>", "A dart the player threw reaches <Man>", ("G3", "A dart thrown at <Man>"), 1),
+    ("use.ball.catch.donnie", "Donnie catches the ball", ("G3", "Donnie catches the ball"), 0),
+    ("use.ball.catch.vince", "Vince catches the ball", ("G3", "Vince catches the ball"), 0),
+    ("use.ball.head.sal", "The ball bounces off Sal's head", ("G3", "The ball bounces off Sal's head"), 1),
+    ("use.ball.hit.<man>", "The ball bounces off <Man> and he does not catch it (off Sal's head it is use.ball.head.sal)",
+     None, 1),
+    ("use.quarters.hit.<man>", "Quarters the player threw reach <Man>",
+     {"Donnie": ("G3", "Quarters thrown at Donnie")}, {"Sal": 1, "Vince": 1, "Donnie": 0}),
+    ("use.camera.shot.<man>", "The camera flashes with <Man> nearest the middle of the picture",
+     ("G3", "You take <Man>'s picture"), {"Sal": 0, "Vince": 1, "Donnie": 0}),
+    ("use.boombox.play", "The player presses play and the tape starts", ("G3", "You press play"), 0),
+    ("use.boombox.stop", "The player presses stop or eject while the tape is playing", ("G3", "You stop the tape"), 0),
+    ("use.hairspray.spray.<man>", "Hairspray lands on <Man>",
+     {"Sal": ("G4", "You spray Sal"), "Donnie": ("G4", "You spray Donnie")}, {"Sal": 1, "Vince": 1, "Donnie": 0}),
+    ("use.hairspray.fire", "The spray passes through the lighter's flame and makes the ball of fire",
+     ("G4", "You spray it through the lighter's flame"), 0),
+    ("use.hairspray.fire.<man>", "The ball of fire reaches <Man>. Raised after use.hairspray.fire",
+     ("G4", "The fire reaches <Man>"), 1),
+    ("use.flare.strike", "The player strikes the flare and it lights", ("G4", "You strike the flare"), 0),
+    ("use.firecrackers.string", "The lit string of firecrackers goes off", ("G4", "The string goes off"), 0),
+    ("use.firecrackers.single.<man>", "A single firecracker the player threw goes off at <Man>", None, 1),
+    ("use.bottle_rocket.launch", "The lit bottle rocket takes off", ("G4", "The bottle rocket goes off"), 0),
+    ("use.bottle_rocket.spent", "The bottle rocket has popped and come to rest", ("G4", "The bottle rocket is spent"), 0),
+    ("use.extinguisher.blast.<man>", "The extinguisher's blast reaches <Man>",
+     ("G4", "The fire extinguisher hits <Man>"), 1),
+    ("use.clippers.mullet.donnie", "The clippers cut a strip of the hair on Donnie's head, wherever on it",
+     ("G5", "You cut Donnie's mullet"), 1),
+    ("use.clippers.mustache.donnie", "The clippers cut Donnie's mustache", ("G5", "You cut Donnie's mustache"), 1),
+    ("use.clippers.hair.vince", "The clippers cut a strip of Vince's hair", ("G5", "You cut Vince's hair"), 1),
+    ("use.clippers.sides.sal", "The clippers cut the grey at the sides of Sal's head, before the tonic has grown his new hair",
+     ("G5", "You cut the grey at the sides of Sal's head"), 1),
+    ("use.clippers.bald.sal", "The running clippers pass over the bald top of Sal's head, before the tonic has grown his new hair",
+     ("G5", "You run the clippers over Sal's bald head"), 1),
+    ("use.clippers.newhair.sal", "The clippers cut a strip of the hair the tonic grew on Sal",
+     ("G5", "You cut Sal's new hair"), 1),
+    ("use.clippers.skin.<man>", "The running clippers touch <Man> where he has no hair to cut, and slide off "
+     "(the bald top of Sal's head is use.clippers.bald.sal)", None, 1),
+    ("use.tonic.grow.sal", "The tonic lands on Sal's head and hair grows: his full head of hair the first time tonight, "
+     "and after that whatever the clippers have cut from it", ("G5", "The tonic grows hair on Sal's head"), 0),
+    ("use.tonic.grow.donnie", "The tonic lands on Donnie's head while some of his hair or his mustache is cut, and it grows back",
+     ("G5", "The tonic grows Donnie's hair back"), 0),
+    ("use.tonic.grow.vince", "The tonic lands on Vince's head while some of his hair is cut, and it grows back",
+     ("G5", "The tonic grows Vince's hair back"), 0),
+    ("use.tonic.nothing.sal", "The tonic lands on Sal's head while his new hair is whole", None, 1),
+    ("use.tonic.nothing.donnie", "The tonic lands on Donnie's head while none of his hair or his mustache is cut",
+     ("G5", "Tonic on Donnie's hair when none of it is cut"), 1),
+    ("use.tonic.nothing.vince", "The tonic lands on Vince's head while none of his hair is cut",
+     ("G5", "Tonic on Vince's hair when none of it is cut"), 1),
+    ("use.tonic.shuffle", "Sal starts to shuffle, for the first time since the tonic grew his hair",
+     ("G5", "Sal's first shuffle with his new hair"), 0),
+    # ---- hands on the men
+    ("hands.slap.<man>", "The player's open hand slaps <Man>'s cheek", ("H1", "You slap <Man>"), 1),
+    ("hands.fist.<man>", "The player swings a fast closed fist at <Man>. It does not land",
+     ("H1", "You swing a fist at <Man>"), 2),
+    ("hands.pat.<man>", "The player pokes or pats <Man>'s shoulder, chest or arm", ("H1", "You pat <Man>"), 1),
+    ("hands.drink.<man>", "A drink the player poured or threw lands in <Man>'s face", ("H1", "A drink in <Man>'s face"), 1),
+    ("hands.hair.donnie", "The player's hand messes up Donnie's hair", ("H1", "You mess up Donnie's hair"), 1),
+    ("hands.hair.vince", "The player's hand messes up Vince's hair", ("H1", "You mess up Vince's hair"), 1),
+    ("hands.hair.sal", "The player's hand touches the hair the tonic grew on Sal", ("H1", "You touch Sal's new hair"), 1),
+    ("hands.head.sal", "The player's hand pats or rubs Sal's bald head, before the tonic has grown his new hair",
+     ("C14", "You touch Sal's head"), 1),
+    ("hands.jacket.vince", "The player's hand closes on Vince's jacket or rests on it "
+     "(a pat that lands and leaves is hands.pat.vince)", ("C14", "You touch Vince's jacket"), 1),
+    ("hands.peanut.<man>", "A peanut the player threw hits <Man>", ("C6", "You hit <Man>"), 1),
+    ("hands.cards.<man>", "Cards the player threw hit <Man>, and the throw is not a fold",
+     ("C10", "Cards at a man, when it is not a fold"), 1),
+    ("hands.cash.<man>", "Money the player threw reaches <Man>",
+     {"Sal": ("C10", "Cash at Sal"), "Vince": ("C10", "Cash at Vince")}, 0),
+    ("hands.throw.<man>", "Any other thing the player threw reaches <Man>", None, 1),
+    ("hands.cutter.<man>", "The player holds the cigar cutter to <Man>'s finger, cigar or toothpick", None, 1),
+    ("hands.grab.cigar.sal", "The player takes hold of Sal's cigar", ("H1", "You grab Sal's cigar"), 1),
+    ("hands.grab.toothpick.vince", "The player takes hold of Vince's toothpick", None, 1),
+    ("hands.grab.chain.donnie", "The player takes hold of Donnie's chain", ("H1", "You grab Donnie's chain"), 1),
+    ("hands.grab.glass.<man>", "The player takes hold of <Man>'s glass", None, 1),
+    ("hands.grab.cards.<man>", "The player takes hold of <Man>'s cards",
+     {"Vince": ("B8", "You lean toward Vince's cards"), "Donnie": ("B8", "You lean toward Donnie's cards")}, 1),
+    ("hands.grab.money.<man>", "The player takes hold of money in <Man>'s pile",
+     ("B9", "You take money from <Man>'s pile"), 1),
+    # ---- the temper
+    ("temper.<man>.2", "<Man> ends on step 2 of his temper, and the act that took him there got no line of its own",
+     ("H2", "<Man> warns you"), 0),
+    ("temper.sal.3", "Sal, at the last step, has taken his fine from the money in front of the player",
+     ("H2", "Sal fines you"), 0),
+    ("temper.vince.3", "Vince, at the last step, has taken a thing out of the player's hand",
+     ("H2", "Vince takes it off you"), 0),
+    ("temper.donnie.3", "Donnie, at the last step, has done it back to the player",
+     ("H2", "Donnie does it back to you"), 0),
+]
+EVENT_NAME = re.compile(r"^(buy|use|hands|temper)(\.[a-z0-9_]+)+$")
+
+
+def shop_events(moments, problems):
+    """Table 7, one row per event, each moment turned into its id, with every check."""
+    by_key = {(m["block"], m["when"]): m["id"] for m in moments}
+    out, seen = [], set()
+
+    def add(name, when, man, moment, temper):
+        if name in seen:
+            problems.append("event named twice: " + name)
+        seen.add(name)
+        if not EVENT_NAME.match(name):
+            problems.append("event name is not buy., use., hands. or temper. in lower case: " + name)
+        mid = None
+        if moment is not None:
+            mid = by_key.get(tuple(moment))
+            if mid is None:
+                problems.append("event %s names a moment that does not exist: %s: %s" % (name, moment[0], moment[1]))
+        named = [m for m in MEN if m.lower() in name.split(".")]
+        if named != ([man] if man else []):
+            problems.append("event %s: the man in its name and the man of its row differ" % name)
+        if temper not in (0, 1, 2):
+            problems.append("event %s: temper must be 0, 1 or 2" % name)
+        if temper and not man:
+            problems.append("event %s moves a temper but is done to no man" % name)
+        out.append({"event": name, "when": when, "man": man, "moment": mid, "temper": temper})
+
+    for name, when, moment, temper in SHOP_EVENTS:
+        if "<man>" in name:
+            for man in MEN:
+                mo = moment.get(man) if isinstance(moment, dict) else moment
+                if mo is not None:
+                    mo = (mo[0], mo[1].replace("<Man>", man))
+                te = temper.get(man, 0) if isinstance(temper, dict) else temper
+                add(name.replace("<man>", man.lower()), when.replace("<Man>", man), man, mo, te)
+        else:
+            if isinstance(moment, dict) or isinstance(temper, dict) or "<Man>" in when:
+                problems.append("event %s gives a value man by man but has no <man> in its name" % name)
+                continue
+            named = [m for m in MEN if m.lower() in name.split(".")]
+            add(name, when, named[0] if len(named) == 1 else None, moment, temper)
+
+    # every moment of parts G and H is set off by an event
+    answered = {e["moment"] for e in out}
+    for m in moments:
+        if m["block"][0] in ("G", "H") and m["id"] not in answered:
+            problems.append("moment %s (%s) is set off by no event of table 7" % (m["id"], m["when"]))
+    # against the config: the things on the menu, and the steps of a temper
+    cfg = json.load(open(CONFIG, encoding="utf-8"))
+    items = [i["id"] for i in cfg["shop"]["items"]]
+    if [i for i, _ in SHOP_BUYS] != items:
+        problems.append("SHOP_BUYS is not the list of config shop.items, in its order")
+    for e in out:
+        part = e["event"].split(".")
+        if part[0] == "use" and part[1] not in items:
+            problems.append("event %s uses a thing that is not in config shop.items" % e["event"])
+    steps = cfg["shop"]["tempers"]["steps"]
+    if steps != 3:
+        problems.append("config shop.tempers.steps is %r; the lines of block H2 are written for 3 "
+                        "(a warning at step 2, the answer back at step 3)" % steps)
+    for man in MEN:
+        have = sorted(e["event"] for e in out if e["event"].startswith("temper.%s." % man.lower()))
+        want = ["temper.%s.%d" % (man.lower(), n) for n in range(2, steps + 1)]
+        if have != want:
+            problems.append("temper events for %s are %s, not %s" % (man, have, want))
+    return out
 
 
 def build():
@@ -404,6 +675,7 @@ def build():
     for k in list(PLAY) + list(PLAY_ONE_SPEAKER) + list(MOMENT_NEEDS) + list(REPLY_MOMENTS):
         if k not in ids:
             problems.append("table names a moment that does not exist: " + k)
+    events = shop_events(list(moments.values()), problems)
     if problems:
         raise SystemExit("make_moments.py cannot build:\n  - " + "\n  - ".join(problems))
 
@@ -421,19 +693,37 @@ def build():
         "count": len(moments),
         "moments": list(moments.values()),
     }
-    return out
+    out_events = {
+        "note": "Made by script/make_moments.py (its table 7) from script/lines.json. Do not edit by hand. "
+                "kit/addenda/001-shop-lines.md says how each field is used.",
+        "fields": {
+            "event": "the name the game raises",
+            "when": "what sets it off, in plain words",
+            "man": "the man it is done to, or null",
+            "moment": "the id in script/moments.json of the moment that answers it, or null: "
+                      "no line answers, only what the man does",
+            "temper": "how many steps it moves that man's temper: 0 (it does not count), 1 or 2",
+        },
+        "count": len(events),
+        "events": events,
+    }
+    return out, out_events
 
 
 def main():
-    out = build()
+    out, out_events = build()
     text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"
+    text_events = json.dumps(out_events, indent=1, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
-        on_disk = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-        if on_disk != text:
-            raise SystemExit("script/moments.json is stale: run python3 script/make_moments.py")
+        for path, want, name in ((OUT, text, "moments.json"), (OUT_EVENTS, text_events, "shop_events.json")):
+            on_disk = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+            if on_disk != want:
+                raise SystemExit("script/%s is stale: run python3 script/make_moments.py" % name)
         print("moments.json is up to date:", out["count"], "moments")
+        print("shop_events.json is up to date:", out_events["count"], "events")
         return
     open(OUT, "w", encoding="utf-8").write(text)
+    open(OUT_EVENTS, "w", encoding="utf-8").write(text_events)
     ms = out["moments"]
     n_lines = sum(1 for m in ms for e in m["entries"] if e["kind"] == "line")
     n_other = sum(1 for m in ms for e in m["entries"] if e["kind"] != "line")
@@ -446,6 +736,9 @@ def main():
     print("by level:", dict(sorted(by_level.items())), "| by play:", dict(by_play))
     print("lines that may repeat:", plain, "| once a night:", n_lines - plain,
           "| replies:", replies, "| entries or moments with conditions:", conds)
+    ev = out_events["events"]
+    print("shop events:", len(ev), "| answered by a moment:", sum(1 for e in ev if e["moment"]),
+          "| that move a temper:", sum(1 for e in ev if e["temper"]))
 
 
 if __name__ == "__main__":

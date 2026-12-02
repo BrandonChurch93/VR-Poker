@@ -38,9 +38,11 @@
   "teller=Donnie": "the story being told is Donnie's",
   "before_story=D2.m04": "the story 'Sal's Pride' (moment D2.m04) has not been told tonight",
   "siren_passing": "the siren outside (sound street.siren_pass) is passing or has just passed",
-  "donnie_not_bluffing": "Donnie is not bluffing right now (rule 12: he only tells stories when he is relaxed)"
+  "donnie_not_bluffing": "Donnie is not bluffing right now (rule 12: he only tells stories when he is relaxed)",
+  "sal=bald": "Sal is bald on top: the tonic has not grown his new hair tonight",
+  "donnie_mustache=whole": "Donnie's mustache is whole: the clippers have not cut it tonight, or the tonic has grown it back"
  },
- "count": 199,
+ "count": 279,
  "moments": [
   {
    "id": "A1.m01",
@@ -7184,7 +7186,8 @@
    "play": "sequence",
    "optional": false,
    "needs": [
-    "phase=early"
+    "phase=early",
+    "donnie_mustache=whole"
    ],
    "reply_to": null,
    "speakers": [
@@ -10662,6 +10665,2757 @@
      "then": null,
      "act": "",
      "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G1.m01",
+   "block": "G1",
+   "block_title": "The house card",
+   "when": "You pick up the house card for the first time",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G1.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G1.m02",
+   "block": "G1",
+   "block_title": "The house card",
+   "when": "You tap Buy without the money",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G1.02",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G1.m03",
+   "block": "G1",
+   "block_title": "The house card",
+   "when": "You buy the same thing again",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G1.03",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G2.m01",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a lighter",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G2.m02",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a bottle of whiskey",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.02",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G2.m03",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a glass",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.03",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G2.m04",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a beer",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.04",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G2.05",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G2.04"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G2.m05",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a pair of dice",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.06",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G2.m06",
+   "block": "G2",
+   "block_title": "Buy it again",
+   "when": "You buy a bowl of peanuts",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G2.07",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G2.08",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G2.07"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G3.m01",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You buy darts",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G3.m02",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "A dart in the bullseye",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince",
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.02",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G3.03",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G3.02"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G3.m03",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "A dart thrown at Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.04",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he catches it",
+     "detail": "he catches it"
+    }
+   ]
+  },
+  {
+   "id": "G3.m04",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "A dart thrown at Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G3.05",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he catches it and throws it into the bullseye without looking, then says it",
+     "detail": "he catches it and throws it into the bullseye without looking, then says it"
+    }
+   ]
+  },
+  {
+   "id": "G3.m05",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "A dart thrown at Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.06",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "it bounces off his jacket",
+     "detail": "it bounces off his jacket"
+    }
+   ]
+  },
+  {
+   "id": "G3.m06",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You buy the pink rubber ball",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.07",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he holds up both hands",
+     "detail": "he holds up both hands"
+    }
+   ]
+  },
+  {
+   "id": "G3.m07",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "Donnie catches the ball",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.08",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he throws it back when he has said it",
+     "detail": "he throws it back when he has said it"
+    }
+   ]
+  },
+  {
+   "id": "G3.m08",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "The ball bounces off Sal's head",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.09",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G3.m09",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "Vince catches the ball",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G3.10",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he rolls it back across the felt",
+     "detail": "he rolls it back across the felt"
+    }
+   ]
+  },
+  {
+   "id": "G3.m10",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You buy a roll of quarters",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.11",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G3.m11",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "Quarters thrown at Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.12",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he gathers them up",
+     "detail": "he gathers them up"
+    }
+   ]
+  },
+  {
+   "id": "G3.m12",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You buy the instant camera",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.13",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G3.m13",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You take Sal's picture",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.14",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he turns his head the other way",
+     "detail": "he turns his head the other way"
+    }
+   ]
+  },
+  {
+   "id": "G3.m14",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You take Vince's picture",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G3.15",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he holds out his hand for the print",
+     "detail": "he holds out his hand for the print"
+    }
+   ]
+  },
+  {
+   "id": "G3.m15",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You take Donnie's picture",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G3.16",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he strikes a pose",
+     "detail": "he strikes a pose"
+    }
+   ]
+  },
+  {
+   "id": "G3.m16",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You buy the boombox",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G3.17",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G3.18",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G3.17"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G3.m17",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You press play",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G3.19",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G3.20",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G3.21",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G3.m18",
+   "block": "G3",
+   "block_title": "Fun and games",
+   "when": "You stop the tape",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G3.22",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G3.23",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G3.22"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G4.m01",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You buy a can of hairspray",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.01",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G4.02",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G4.01"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G4.m02",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You spray Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G4.03",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he turns his head for it",
+     "detail": "he turns his head for it"
+    }
+   ]
+  },
+  {
+   "id": "G4.m03",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You spray Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [
+    "sal=bald"
+   ],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.04",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m04",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You spray it through the lighter's flame",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.05",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G4.06",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G4.07",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m05",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire reaches Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.08",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "sooty, his cigar burning brighter",
+     "detail": "sooty, his cigar burning brighter"
+    }
+   ]
+  },
+  {
+   "id": "G4.m06",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire reaches Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.09",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "sooty, he has not moved",
+     "detail": "sooty, he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "G4.m07",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire reaches Donnie",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.10",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "patting his head",
+     "detail": "patting his head"
+    },
+    {
+     "id": "G4.11",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G4.10"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G4.m08",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You strike the flare",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal",
+    "Donnie",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.12",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G4.13",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G4.14",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m09",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You buy firecrackers or a bottle rocket",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.15",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m10",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The string goes off",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.16",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he comes back up from below the table edge",
+     "detail": "he comes back up from below the table edge"
+    },
+    {
+     "id": "G4.17",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he has not moved",
+     "detail": "he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "G4.m11",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The bottle rocket goes off",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.18",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "ducking",
+     "detail": "ducking"
+    },
+    {
+     "id": "G4.19",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m12",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The bottle rocket is spent",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.20",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m13",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "You buy the fire extinguisher",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.21",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G4.m14",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire extinguisher hits Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G4.22",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "frosted white, his cigar is out",
+     "detail": "frosted white, his cigar is out"
+    }
+   ]
+  },
+  {
+   "id": "G4.m15",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire extinguisher hits Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G4.23",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "frosted white, he has not moved",
+     "detail": "frosted white, he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "G4.m16",
+   "block": "G4",
+   "block_title": "Bad ideas",
+   "when": "The fire extinguisher hits Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G4.24",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "frosted white, shivering",
+     "detail": "frosted white, shivering"
+    }
+   ]
+  },
+  {
+   "id": "G5.m01",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You buy the electric clippers",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [
+    "sal=bald"
+   ],
+   "reply_to": null,
+   "speakers": [
+    "Sal",
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G5.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    },
+    {
+     "id": "G5.02",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G5.01"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "answers the line above"
+    }
+   ]
+  },
+  {
+   "id": "G5.m02",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You cut Donnie's mullet",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie",
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.03",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "both hands go to the back of his head",
+     "detail": "both hands go to the back of his head"
+    },
+    {
+     "id": "G5.r01",
+     "kind": "cue",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G5.03"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "after the line above"
+    },
+    {
+     "id": "G5.04",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "wiping his eyes",
+     "detail": "wiping his eyes"
+    }
+   ]
+  },
+  {
+   "id": "G5.m03",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You cut Donnie's mustache",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G5.05",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he covers what is left of it",
+     "detail": "he covers what is left of it"
+    }
+   ]
+  },
+  {
+   "id": "G5.m04",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You cut Vince's hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G5.06",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he turns the other side of his head to you",
+     "detail": "he turns the other side of his head to you"
+    }
+   ]
+  },
+  {
+   "id": "G5.m05",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You cut the grey at the sides of Sal's head",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.07",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "a hand goes to the side of his head",
+     "detail": "a hand goes to the side of his head"
+    }
+   ]
+  },
+  {
+   "id": "G5.m06",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You run the clippers over Sal's bald head",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.08",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G5.m07",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You cut Sal's new hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.09",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G5.m08",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "You buy the hair tonic",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.10",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G5.m09",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "The tonic grows Donnie's hair back",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G5.11",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "both hands in it",
+     "detail": "both hands in it"
+    }
+   ]
+  },
+  {
+   "id": "G5.m10",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "The tonic grows Vince's hair back",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G5.12",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he smooths it back with one hand",
+     "detail": "he smooths it back with one hand"
+    }
+   ]
+  },
+  {
+   "id": "G5.m11",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "The tonic grows hair on Sal's head",
+   "level": 2,
+   "play": "sequence",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal",
+    "Vince",
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G5.13",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "both hands go up to it",
+     "detail": "both hands go up to it"
+    },
+    {
+     "id": "G5.r02",
+     "kind": "cue",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [
+      "G5.13"
+     ],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": "after the line above"
+    },
+    {
+     "id": "G5.14",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G5.m12",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "Sal's first shuffle with his new hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "G5.15",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "starts it",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he tosses his hair back first",
+     "detail": "he tosses his hair back first"
+    }
+   ]
+  },
+  {
+   "id": "G5.m13",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "Tonic on Donnie's hair when none of it is cut",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "G5.16",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "G5.m14",
+   "block": "G5",
+   "block_title": "Hair",
+   "when": "Tonic on Vince's hair when none of it is cut",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "G5.17",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m01",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You slap Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m02",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You slap Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H1.02",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he has not moved",
+     "detail": "he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "H1.m03",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You slap Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.03",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m04",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You swing a fist at Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.04",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he leans back out of reach",
+     "detail": "he leans back out of reach"
+    }
+   ]
+  },
+  {
+   "id": "H1.m05",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You swing a fist at Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H1.05",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he stops it with his open palm",
+     "detail": "he stops it with his open palm"
+    }
+   ]
+  },
+  {
+   "id": "H1.m06",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You swing a fist at Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.06",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he comes back up from below the table edge",
+     "detail": "he comes back up from below the table edge"
+    }
+   ]
+  },
+  {
+   "id": "H1.m07",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You pat Sal",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.07",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m08",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You pat Vince",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H1.08",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he looks at your hand, then at you",
+     "detail": "he looks at your hand, then at you"
+    }
+   ]
+  },
+  {
+   "id": "H1.m09",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You pat Donnie",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.09",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m10",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "A drink in Sal's face",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.10",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "dripping, he has not moved",
+     "detail": "dripping, he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "H1.m11",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "A drink in Vince's face",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H1.11",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "dripping, he has not moved",
+     "detail": "dripping, he has not moved"
+    }
+   ]
+  },
+  {
+   "id": "H1.m12",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "A drink in Donnie's face",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.12",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H1.m13",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You mess up Donnie's hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.13",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "both hands fixing it",
+     "detail": "both hands fixing it"
+    }
+   ]
+  },
+  {
+   "id": "H1.m14",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You mess up Vince's hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H1.14",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he smooths it back without looking at you",
+     "detail": "he smooths it back without looking at you"
+    }
+   ]
+  },
+  {
+   "id": "H1.m15",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You touch Sal's new hair",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.15",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "both hands shielding it",
+     "detail": "both hands shielding it"
+    }
+   ]
+  },
+  {
+   "id": "H1.m16",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You grab Sal's cigar",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H1.16",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he pulls his head back, the cigar in his teeth",
+     "detail": "he pulls his head back, the cigar in his teeth"
+    }
+   ]
+  },
+  {
+   "id": "H1.m17",
+   "block": "H1",
+   "block_title": "What you do to them",
+   "when": "You grab Donnie's chain",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H1.17",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "cuts in",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "a hand flat over it",
+     "detail": "a hand flat over it"
+    }
+   ]
+  },
+  {
+   "id": "H2.m01",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Sal warns you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H2.01",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "a beat",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H2.m02",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Sal fines you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Sal"
+   ],
+   "entries": [
+    {
+     "id": "H2.02",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": 1,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "1st time; he takes the money himself",
+     "detail": "1st time; he takes the money himself"
+    },
+    {
+     "id": "H2.03",
+     "kind": "line",
+     "speaker": "Sal",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": 2,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "2nd time; he takes the money himself",
+     "detail": "2nd time; he takes the money himself"
+    }
+   ]
+  },
+  {
+   "id": "H2.m03",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Vince warns you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H2.04",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "long pause",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H2.m04",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Vince takes it off you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Vince"
+   ],
+   "entries": [
+    {
+     "id": "H2.05",
+     "kind": "line",
+     "speaker": "Vince",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "he takes it out of your hand and sets it down out of your reach",
+     "detail": "he takes it out of your hand and sets it down out of your reach"
+    }
+   ]
+  },
+  {
+   "id": "H2.m05",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Donnie warns you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H2.06",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": null,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "H2.m06",
+   "block": "H2",
+   "block_title": "When a man has had enough",
+   "when": "Donnie does it back to you",
+   "level": 2,
+   "play": "pick",
+   "optional": false,
+   "needs": [],
+   "reply_to": null,
+   "speakers": [
+    "Donnie"
+   ],
+   "entries": [
+    {
+     "id": "H2.07",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": 1,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "1st time; he does it back to you first",
+     "detail": "1st time; he does it back to you first"
+    },
+    {
+     "id": "H2.08",
+     "kind": "line",
+     "speaker": "Donnie",
+     "lands": "right away",
+     "repeat": "once",
+     "nth": 2,
+     "needs": [],
+     "after": [],
+     "chance": 1.0,
+     "then": null,
+     "act": "2nd time; he does it back to you first",
+     "detail": "2nd time; he does it back to you first"
     }
    ]
   }

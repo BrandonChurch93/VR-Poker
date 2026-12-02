@@ -1,0 +1,888 @@
+{
+ "note": "Made by script/make_moments.py (its table 7) from script/lines.json. Do not edit by hand. kit/addenda/001-shop-lines.md says how each field is used.",
+ "fields": {
+  "event": "the name the game raises",
+  "when": "what sets it off, in plain words",
+  "man": "the man it is done to, or null",
+  "moment": "the id in script/moments.json of the moment that answers it, or null: no line answers, only what the man does",
+  "temper": "how many steps it moves that man's temper: 0 (it does not count), 1 or 2"
+ },
+ "count": 125,
+ "events": [
+  {
+   "event": "buy.card",
+   "when": "The player picks up the house card, or taps it where it lies, for the first time tonight",
+   "man": null,
+   "moment": "G1.m01",
+   "temper": 0
+  },
+  {
+   "event": "buy.short",
+   "when": "The player taps Buy on a thing he has too little money for",
+   "man": null,
+   "moment": "G1.m02",
+   "temper": 0
+  },
+  {
+   "event": "buy.again",
+   "when": "Sal has slid the thing over, and the player had already bought that thing tonight",
+   "man": null,
+   "moment": "G1.m03",
+   "temper": 0
+  },
+  {
+   "event": "buy.lighter",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m01",
+   "temper": 0
+  },
+  {
+   "event": "buy.whiskey_bottle",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m02",
+   "temper": 0
+  },
+  {
+   "event": "buy.glass",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m03",
+   "temper": 0
+  },
+  {
+   "event": "buy.beer",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m04",
+   "temper": 0
+  },
+  {
+   "event": "buy.dice",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m05",
+   "temper": 0
+  },
+  {
+   "event": "buy.peanuts",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G2.m06",
+   "temper": 0
+  },
+  {
+   "event": "buy.darts",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G3.m01",
+   "temper": 0
+  },
+  {
+   "event": "buy.ball",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G3.m06",
+   "temper": 0
+  },
+  {
+   "event": "buy.quarters",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G3.m10",
+   "temper": 0
+  },
+  {
+   "event": "buy.camera",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G3.m12",
+   "temper": 0
+  },
+  {
+   "event": "buy.boombox",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G3.m16",
+   "temper": 0
+  },
+  {
+   "event": "buy.hairspray",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G4.m01",
+   "temper": 0
+  },
+  {
+   "event": "buy.flare",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": null,
+   "temper": 0
+  },
+  {
+   "event": "buy.firecrackers",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G4.m09",
+   "temper": 0
+  },
+  {
+   "event": "buy.bottle_rocket",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G4.m09",
+   "temper": 0
+  },
+  {
+   "event": "buy.extinguisher",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G4.m13",
+   "temper": 0
+  },
+  {
+   "event": "buy.clippers",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G5.m01",
+   "temper": 0
+  },
+  {
+   "event": "buy.tonic",
+   "when": "Sal has slid the thing over, the first time tonight the player buys it",
+   "man": null,
+   "moment": "G5.m08",
+   "temper": 0
+  },
+  {
+   "event": "use.lighter.flame.sal",
+   "when": "The player holds the lighter's flame out to Sal's cigar",
+   "man": "Sal",
+   "moment": "C9.m02",
+   "temper": 0
+  },
+  {
+   "event": "use.lighter.flame.vince",
+   "when": "The player holds the lighter's flame toward Vince",
+   "man": "Vince",
+   "moment": "C9.m03",
+   "temper": 0
+  },
+  {
+   "event": "use.lighter.flame.donnie",
+   "when": "The player holds the lighter's flame to Donnie",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.darts.bull",
+   "when": "A dart the player threw sticks in the bullseye of the dartboard",
+   "man": null,
+   "moment": "G3.m02",
+   "temper": 0
+  },
+  {
+   "event": "use.darts.hit.sal",
+   "when": "A dart the player threw reaches Sal",
+   "man": "Sal",
+   "moment": "G3.m03",
+   "temper": 1
+  },
+  {
+   "event": "use.darts.hit.vince",
+   "when": "A dart the player threw reaches Vince",
+   "man": "Vince",
+   "moment": "G3.m04",
+   "temper": 1
+  },
+  {
+   "event": "use.darts.hit.donnie",
+   "when": "A dart the player threw reaches Donnie",
+   "man": "Donnie",
+   "moment": "G3.m05",
+   "temper": 1
+  },
+  {
+   "event": "use.ball.catch.donnie",
+   "when": "Donnie catches the ball",
+   "man": "Donnie",
+   "moment": "G3.m07",
+   "temper": 0
+  },
+  {
+   "event": "use.ball.catch.vince",
+   "when": "Vince catches the ball",
+   "man": "Vince",
+   "moment": "G3.m09",
+   "temper": 0
+  },
+  {
+   "event": "use.ball.head.sal",
+   "when": "The ball bounces off Sal's head",
+   "man": "Sal",
+   "moment": "G3.m08",
+   "temper": 1
+  },
+  {
+   "event": "use.ball.hit.sal",
+   "when": "The ball bounces off Sal and he does not catch it (off Sal's head it is use.ball.head.sal)",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.ball.hit.vince",
+   "when": "The ball bounces off Vince and he does not catch it (off Sal's head it is use.ball.head.sal)",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.ball.hit.donnie",
+   "when": "The ball bounces off Donnie and he does not catch it (off Sal's head it is use.ball.head.sal)",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.quarters.hit.sal",
+   "when": "Quarters the player threw reach Sal",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.quarters.hit.vince",
+   "when": "Quarters the player threw reach Vince",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.quarters.hit.donnie",
+   "when": "Quarters the player threw reach Donnie",
+   "man": "Donnie",
+   "moment": "G3.m11",
+   "temper": 0
+  },
+  {
+   "event": "use.camera.shot.sal",
+   "when": "The camera flashes with Sal nearest the middle of the picture",
+   "man": "Sal",
+   "moment": "G3.m13",
+   "temper": 0
+  },
+  {
+   "event": "use.camera.shot.vince",
+   "when": "The camera flashes with Vince nearest the middle of the picture",
+   "man": "Vince",
+   "moment": "G3.m14",
+   "temper": 1
+  },
+  {
+   "event": "use.camera.shot.donnie",
+   "when": "The camera flashes with Donnie nearest the middle of the picture",
+   "man": "Donnie",
+   "moment": "G3.m15",
+   "temper": 0
+  },
+  {
+   "event": "use.boombox.play",
+   "when": "The player presses play and the tape starts",
+   "man": null,
+   "moment": "G3.m17",
+   "temper": 0
+  },
+  {
+   "event": "use.boombox.stop",
+   "when": "The player presses stop or eject while the tape is playing",
+   "man": null,
+   "moment": "G3.m18",
+   "temper": 0
+  },
+  {
+   "event": "use.hairspray.spray.sal",
+   "when": "Hairspray lands on Sal",
+   "man": "Sal",
+   "moment": "G4.m03",
+   "temper": 1
+  },
+  {
+   "event": "use.hairspray.spray.vince",
+   "when": "Hairspray lands on Vince",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.hairspray.spray.donnie",
+   "when": "Hairspray lands on Donnie",
+   "man": "Donnie",
+   "moment": "G4.m02",
+   "temper": 0
+  },
+  {
+   "event": "use.hairspray.fire",
+   "when": "The spray passes through the lighter's flame and makes the ball of fire",
+   "man": null,
+   "moment": "G4.m04",
+   "temper": 0
+  },
+  {
+   "event": "use.hairspray.fire.sal",
+   "when": "The ball of fire reaches Sal. Raised after use.hairspray.fire",
+   "man": "Sal",
+   "moment": "G4.m05",
+   "temper": 1
+  },
+  {
+   "event": "use.hairspray.fire.vince",
+   "when": "The ball of fire reaches Vince. Raised after use.hairspray.fire",
+   "man": "Vince",
+   "moment": "G4.m06",
+   "temper": 1
+  },
+  {
+   "event": "use.hairspray.fire.donnie",
+   "when": "The ball of fire reaches Donnie. Raised after use.hairspray.fire",
+   "man": "Donnie",
+   "moment": "G4.m07",
+   "temper": 1
+  },
+  {
+   "event": "use.flare.strike",
+   "when": "The player strikes the flare and it lights",
+   "man": null,
+   "moment": "G4.m08",
+   "temper": 0
+  },
+  {
+   "event": "use.firecrackers.string",
+   "when": "The lit string of firecrackers goes off",
+   "man": null,
+   "moment": "G4.m10",
+   "temper": 0
+  },
+  {
+   "event": "use.firecrackers.single.sal",
+   "when": "A single firecracker the player threw goes off at Sal",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.firecrackers.single.vince",
+   "when": "A single firecracker the player threw goes off at Vince",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.firecrackers.single.donnie",
+   "when": "A single firecracker the player threw goes off at Donnie",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.bottle_rocket.launch",
+   "when": "The lit bottle rocket takes off",
+   "man": null,
+   "moment": "G4.m11",
+   "temper": 0
+  },
+  {
+   "event": "use.bottle_rocket.spent",
+   "when": "The bottle rocket has popped and come to rest",
+   "man": null,
+   "moment": "G4.m12",
+   "temper": 0
+  },
+  {
+   "event": "use.extinguisher.blast.sal",
+   "when": "The extinguisher's blast reaches Sal",
+   "man": "Sal",
+   "moment": "G4.m14",
+   "temper": 1
+  },
+  {
+   "event": "use.extinguisher.blast.vince",
+   "when": "The extinguisher's blast reaches Vince",
+   "man": "Vince",
+   "moment": "G4.m15",
+   "temper": 1
+  },
+  {
+   "event": "use.extinguisher.blast.donnie",
+   "when": "The extinguisher's blast reaches Donnie",
+   "man": "Donnie",
+   "moment": "G4.m16",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.mullet.donnie",
+   "when": "The clippers cut a strip of the hair on Donnie's head, wherever on it",
+   "man": "Donnie",
+   "moment": "G5.m02",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.mustache.donnie",
+   "when": "The clippers cut Donnie's mustache",
+   "man": "Donnie",
+   "moment": "G5.m03",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.hair.vince",
+   "when": "The clippers cut a strip of Vince's hair",
+   "man": "Vince",
+   "moment": "G5.m04",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.sides.sal",
+   "when": "The clippers cut the grey at the sides of Sal's head, before the tonic has grown his new hair",
+   "man": "Sal",
+   "moment": "G5.m05",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.bald.sal",
+   "when": "The running clippers pass over the bald top of Sal's head, before the tonic has grown his new hair",
+   "man": "Sal",
+   "moment": "G5.m06",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.newhair.sal",
+   "when": "The clippers cut a strip of the hair the tonic grew on Sal",
+   "man": "Sal",
+   "moment": "G5.m07",
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.skin.sal",
+   "when": "The running clippers touch Sal where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.skin.vince",
+   "when": "The running clippers touch Vince where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.clippers.skin.donnie",
+   "when": "The running clippers touch Donnie where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.tonic.grow.sal",
+   "when": "The tonic lands on Sal's head and hair grows: his full head of hair the first time tonight, and after that whatever the clippers have cut from it",
+   "man": "Sal",
+   "moment": "G5.m11",
+   "temper": 0
+  },
+  {
+   "event": "use.tonic.grow.donnie",
+   "when": "The tonic lands on Donnie's head while some of his hair or his mustache is cut, and it grows back",
+   "man": "Donnie",
+   "moment": "G5.m09",
+   "temper": 0
+  },
+  {
+   "event": "use.tonic.grow.vince",
+   "when": "The tonic lands on Vince's head while some of his hair is cut, and it grows back",
+   "man": "Vince",
+   "moment": "G5.m10",
+   "temper": 0
+  },
+  {
+   "event": "use.tonic.nothing.sal",
+   "when": "The tonic lands on Sal's head while his new hair is whole",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "use.tonic.nothing.donnie",
+   "when": "The tonic lands on Donnie's head while none of his hair or his mustache is cut",
+   "man": "Donnie",
+   "moment": "G5.m13",
+   "temper": 1
+  },
+  {
+   "event": "use.tonic.nothing.vince",
+   "when": "The tonic lands on Vince's head while none of his hair is cut",
+   "man": "Vince",
+   "moment": "G5.m14",
+   "temper": 1
+  },
+  {
+   "event": "use.tonic.shuffle",
+   "when": "Sal starts to shuffle, for the first time since the tonic grew his hair",
+   "man": null,
+   "moment": "G5.m12",
+   "temper": 0
+  },
+  {
+   "event": "hands.slap.sal",
+   "when": "The player's open hand slaps Sal's cheek",
+   "man": "Sal",
+   "moment": "H1.m01",
+   "temper": 1
+  },
+  {
+   "event": "hands.slap.vince",
+   "when": "The player's open hand slaps Vince's cheek",
+   "man": "Vince",
+   "moment": "H1.m02",
+   "temper": 1
+  },
+  {
+   "event": "hands.slap.donnie",
+   "when": "The player's open hand slaps Donnie's cheek",
+   "man": "Donnie",
+   "moment": "H1.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.fist.sal",
+   "when": "The player swings a fast closed fist at Sal. It does not land",
+   "man": "Sal",
+   "moment": "H1.m04",
+   "temper": 2
+  },
+  {
+   "event": "hands.fist.vince",
+   "when": "The player swings a fast closed fist at Vince. It does not land",
+   "man": "Vince",
+   "moment": "H1.m05",
+   "temper": 2
+  },
+  {
+   "event": "hands.fist.donnie",
+   "when": "The player swings a fast closed fist at Donnie. It does not land",
+   "man": "Donnie",
+   "moment": "H1.m06",
+   "temper": 2
+  },
+  {
+   "event": "hands.pat.sal",
+   "when": "The player pokes or pats Sal's shoulder, chest or arm",
+   "man": "Sal",
+   "moment": "H1.m07",
+   "temper": 1
+  },
+  {
+   "event": "hands.pat.vince",
+   "when": "The player pokes or pats Vince's shoulder, chest or arm",
+   "man": "Vince",
+   "moment": "H1.m08",
+   "temper": 1
+  },
+  {
+   "event": "hands.pat.donnie",
+   "when": "The player pokes or pats Donnie's shoulder, chest or arm",
+   "man": "Donnie",
+   "moment": "H1.m09",
+   "temper": 1
+  },
+  {
+   "event": "hands.drink.sal",
+   "when": "A drink the player poured or threw lands in Sal's face",
+   "man": "Sal",
+   "moment": "H1.m10",
+   "temper": 1
+  },
+  {
+   "event": "hands.drink.vince",
+   "when": "A drink the player poured or threw lands in Vince's face",
+   "man": "Vince",
+   "moment": "H1.m11",
+   "temper": 1
+  },
+  {
+   "event": "hands.drink.donnie",
+   "when": "A drink the player poured or threw lands in Donnie's face",
+   "man": "Donnie",
+   "moment": "H1.m12",
+   "temper": 1
+  },
+  {
+   "event": "hands.hair.donnie",
+   "when": "The player's hand messes up Donnie's hair",
+   "man": "Donnie",
+   "moment": "H1.m13",
+   "temper": 1
+  },
+  {
+   "event": "hands.hair.vince",
+   "when": "The player's hand messes up Vince's hair",
+   "man": "Vince",
+   "moment": "H1.m14",
+   "temper": 1
+  },
+  {
+   "event": "hands.hair.sal",
+   "when": "The player's hand touches the hair the tonic grew on Sal",
+   "man": "Sal",
+   "moment": "H1.m15",
+   "temper": 1
+  },
+  {
+   "event": "hands.head.sal",
+   "when": "The player's hand pats or rubs Sal's bald head, before the tonic has grown his new hair",
+   "man": "Sal",
+   "moment": "C14.m01",
+   "temper": 1
+  },
+  {
+   "event": "hands.jacket.vince",
+   "when": "The player's hand closes on Vince's jacket or rests on it (a pat that lands and leaves is hands.pat.vince)",
+   "man": "Vince",
+   "moment": "C14.m02",
+   "temper": 1
+  },
+  {
+   "event": "hands.peanut.sal",
+   "when": "A peanut the player threw hits Sal",
+   "man": "Sal",
+   "moment": "C6.m02",
+   "temper": 1
+  },
+  {
+   "event": "hands.peanut.vince",
+   "when": "A peanut the player threw hits Vince",
+   "man": "Vince",
+   "moment": "C6.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.peanut.donnie",
+   "when": "A peanut the player threw hits Donnie",
+   "man": "Donnie",
+   "moment": "C6.m04",
+   "temper": 1
+  },
+  {
+   "event": "hands.cards.sal",
+   "when": "Cards the player threw hit Sal, and the throw is not a fold",
+   "man": "Sal",
+   "moment": "C10.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.cards.vince",
+   "when": "Cards the player threw hit Vince, and the throw is not a fold",
+   "man": "Vince",
+   "moment": "C10.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.cards.donnie",
+   "when": "Cards the player threw hit Donnie, and the throw is not a fold",
+   "man": "Donnie",
+   "moment": "C10.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.cash.sal",
+   "when": "Money the player threw reaches Sal",
+   "man": "Sal",
+   "moment": "C10.m01",
+   "temper": 0
+  },
+  {
+   "event": "hands.cash.vince",
+   "when": "Money the player threw reaches Vince",
+   "man": "Vince",
+   "moment": "C10.m02",
+   "temper": 0
+  },
+  {
+   "event": "hands.cash.donnie",
+   "when": "Money the player threw reaches Donnie",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 0
+  },
+  {
+   "event": "hands.throw.sal",
+   "when": "Any other thing the player threw reaches Sal",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.throw.vince",
+   "when": "Any other thing the player threw reaches Vince",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.throw.donnie",
+   "when": "Any other thing the player threw reaches Donnie",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.cutter.sal",
+   "when": "The player holds the cigar cutter to Sal's finger, cigar or toothpick",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.cutter.vince",
+   "when": "The player holds the cigar cutter to Vince's finger, cigar or toothpick",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.cutter.donnie",
+   "when": "The player holds the cigar cutter to Donnie's finger, cigar or toothpick",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.cigar.sal",
+   "when": "The player takes hold of Sal's cigar",
+   "man": "Sal",
+   "moment": "H1.m16",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.toothpick.vince",
+   "when": "The player takes hold of Vince's toothpick",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.chain.donnie",
+   "when": "The player takes hold of Donnie's chain",
+   "man": "Donnie",
+   "moment": "H1.m17",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.glass.sal",
+   "when": "The player takes hold of Sal's glass",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.glass.vince",
+   "when": "The player takes hold of Vince's glass",
+   "man": "Vince",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.glass.donnie",
+   "when": "The player takes hold of Donnie's glass",
+   "man": "Donnie",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.cards.sal",
+   "when": "The player takes hold of Sal's cards",
+   "man": "Sal",
+   "moment": null,
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.cards.vince",
+   "when": "The player takes hold of Vince's cards",
+   "man": "Vince",
+   "moment": "B8.m01",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.cards.donnie",
+   "when": "The player takes hold of Donnie's cards",
+   "man": "Donnie",
+   "moment": "B8.m02",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.money.sal",
+   "when": "The player takes hold of money in Sal's pile",
+   "man": "Sal",
+   "moment": "B9.m03",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.money.vince",
+   "when": "The player takes hold of money in Vince's pile",
+   "man": "Vince",
+   "moment": "B9.m02",
+   "temper": 1
+  },
+  {
+   "event": "hands.grab.money.donnie",
+   "when": "The player takes hold of money in Donnie's pile",
+   "man": "Donnie",
+   "moment": "B9.m04",
+   "temper": 1
+  },
+  {
+   "event": "temper.sal.2",
+   "when": "Sal ends on step 2 of his temper, and the act that took him there got no line of its own",
+   "man": "Sal",
+   "moment": "H2.m01",
+   "temper": 0
+  },
+  {
+   "event": "temper.vince.2",
+   "when": "Vince ends on step 2 of his temper, and the act that took him there got no line of its own",
+   "man": "Vince",
+   "moment": "H2.m03",
+   "temper": 0
+  },
+  {
+   "event": "temper.donnie.2",
+   "when": "Donnie ends on step 2 of his temper, and the act that took him there got no line of its own",
+   "man": "Donnie",
+   "moment": "H2.m05",
+   "temper": 0
+  },
+  {
+   "event": "temper.sal.3",
+   "when": "Sal, at the last step, has taken his fine from the money in front of the player",
+   "man": "Sal",
+   "moment": "H2.m02",
+   "temper": 0
+  },
+  {
+   "event": "temper.vince.3",
+   "when": "Vince, at the last step, has taken a thing out of the player's hand",
+   "man": "Vince",
+   "moment": "H2.m04",
+   "temper": 0
+  },
+  {
+   "event": "temper.donnie.3",
+   "when": "Donnie, at the last step, has done it back to the player",
+   "man": "Donnie",
+   "moment": "H2.m06",
+   "temper": 0
+  }
+ ]
+}
