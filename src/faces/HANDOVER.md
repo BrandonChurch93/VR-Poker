@@ -68,6 +68,35 @@ has a voice; a laughing face with no sound is not built. kit/14: the row "is re-
 A11.01, E2.05 and the 12 silent lines with a laugh lead (0.3) are not work owed: `npm run faces -- --all` laughs them
 when their voices exist.
 
+THE EYES AT THE PULSES (the lead, 3:55 PM MT, on the fresh reviewer r24's answer on sheet12; written 3:58 PM MT).
+r24, STATED by the lead: most laugh to least in all 12 groups: before job 4, then the voice's jaw (f33e8dd0), then job 4
+as pushed. Against before job 4 the voice's jaw reads "LESS, by a smaller step, on the eyes only": openings equally tall,
+eyes 4 to 7 px more open at every moment. RULED: neither job 4 as pushed nor f33e8dd0 is joined as it stands. Asked:
+f33e8dd0's mouth with the eyes at the pulses no more open than before job 4.
+- WHICH WEIGHTS (MEASURED in the row files of D1.14 at its six pulses, 0.2, 0.417, 0.533, 0.65, 0.9, 1.467 s; left and right
+  the same): `cheekSquintLeft/Right` before job 4 0.941, 0.988, 0.675, 0.894, 0.729, 0.980; after it (60f75c94 and
+  f33e8dd0 alike) 0.761, 0.765, 0.549, 0.698, 0.588, 0.761. `eyeWideLeft/Right` 0.318 before and 0.337 after at the
+  first pulse only; the same at the other five (0.337, 0.271, 0.318, 0.282, 0.337). The brows the same way: 0.792 to
+  0.847 at the first pulse only. eyeBlink and eyeSquint are 0 in all. D2.10's cheekSquint: 0.820, 0.651, 0.655, 0.847,
+  0.808 before; 0.675, 0.463, 0.467, 0.631, 0.596 after; its eyeWide 0.267 to 0.302 at the first pulse only.
+- WHY JOB 4 MOVED THEM: before, a pulse added the laugh kind's own `pulse.cheekSquint` 0.3 (times the laugh's size times
+  the pulse's size) ON TOP of the sheet's share. Job 4 made a pulse shape the sheet names stop at the sheet's number
+  (0.9), so at size 0.75 the cheek stopped at 0.76. The first pulse's eyeWide and brows rose because job 4 lets a pulse
+  that comes before the laugh is fully worn reach its whole share (`Math.max(worn, beat)`).
+- WHAT PUTTING THEM BACK COSTS, AND WHICH NUMBER MEASURES IT: this owner has NO measure of the skin at the cheek or of
+  the lid against the ball. The numbers there are: the top of a shape (`faces.checks.maxShapeValue` 1; the cheek reaches
+  0.988, `pastTop` 0); the cigar's points under the skin (the same as f33e8dd0 at the three big pulses: 14, 3.9 mm; 16
+  against 15 at 0.65 s); and the head builder's STATED gap between the lids at the eye's middle (rest 11.7 mm; 6.1 mm
+  with FACE C's weights on the head of `main`, cheekSquint 0.9; 5.2 mm at cheekSquint 0.9 alone). The gap at
+  cheekSquint 0.988: UNKNOWN, not measured by anybody. r19 named the lower lid cutting the iris on the bake of before
+  job 4, which is this cheek number. A measure of the lid's gap in `strip_stills.py` is the fifth owner's to add.
+- BUILT AS A TRIAL, ONE COMMIT TO DROP OR KEEP ON THE LEAD'S WORD: e20e02dd, on top of 5d53be54. On a row WITH words the
+  cheeks get the pulse's own number on top again (two lines of `perform.mjs`, step 5: `top` and `hold`). Two row files
+  moved, D1.14 and D2.10, no other. D1.14's cheekSquint now 0.988, 0.988, 0.675, 0.894, 0.729, 0.984 (at or over
+  before at every pulse); jaw as f33e8dd0. NOT put back: eyeWide and the brows at the first pulse (0.337 against 0.318).
+  SHEET 14 (sent to the lead for a fresh reviewer): before job 4, f33e8dd0, e20e02dd. To drop it: `git revert e20e02dd`,
+  `npm run faces -- --all`, commit the two row files.
+
 A QUESTION FOR THE HEAD'S TENTH OWNER AND THE FIFTH FACES' OWNER (the lead, 3:41 PM MT): the laugh's sheet number
 `sal_cigarClench` 0.7 against clench 1 at the pulse (14 cigar points under the skin against 17, measures above). To be
 TRIED AND SHOWN TO A FRESH REVIEWER, not decided by the count alone. The count is the tool's; nobody has said the
