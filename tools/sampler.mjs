@@ -30,7 +30,7 @@ import { heldVoicesOf } from "./lib/levels.mjs";
 
 export { twoChannels };
 
-export const USAGE = "Usage: node tools/sampler.mjs [--group KEY] [--list] [--no-deliver] [--replace]";
+export const USAGE = "Usage: node tools/sampler.mjs [--group KEY] [--list] [--no-deliver] [--replace] [--mark \"WORDS\"]";
 
 // Numbers the kit and the config do not hold; each is this command's own and is written in every record.
 export const OWN = {
@@ -142,7 +142,7 @@ export const levelWords = (l) => {
 };
 
 /** The cards of one group, for tools/lib/cards.py. Pure but for the paths it is handed. */
-export const cardsOf = (group, timeline, dir, level = null) => {
+export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
   const header = `VR Poker  |  Sound Sampler ${String(group.nn).padStart(2, "0")}  |  ${group.label}`;
   const firsts = group.items.filter((i) => i.listenFirst).length;
   const cards = [{
@@ -150,7 +150,9 @@ export const cardsOf = (group, timeline, dir, level = null) => {
     blocks: [
       { style: "body", text: `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}` },
       { style: "dim", text: "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
-      ...(level ? [{ style: "small", accent: true, text: levelWords(level) }] : []),
+      // --mark: words on the file as a whole, set by whoever runs the command. They lead the block of the
+      // levels: a block of their own takes room from the others and the card's first words are then cut.
+      ...(level || mark ? [{ style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level ? levelWords(level) : ""].filter(Boolean).join(" ") }] : []),
     ],
     footer: "Levels: as the game's mix sets them (a bed under the voices' level, every other sound as its file), then one gain for the whole video.",
   }];
@@ -204,7 +206,7 @@ export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
 };
 
 /** Makes one group's video and its record. */
-const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace }) => {
+const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, mark = "" }) => {
   const { width, height, fps } = cfg.formats.preview;
   const name = nameOf(cfg, group);
   const out = join(dir, `${name}.mp4`);
@@ -219,7 +221,7 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace })
   const stats = { ...sound.stats, programGainDb: num(sound.stats.programGainDb - held.trimDb), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: sound.stats.heldByPeak || held.trimDb > 0 };
   const less = (v) => (v === null ? null : num(v - held.trimDb));
   const level = levelOf(stats, sound.pieces, cfg.mix);
-  const cards = cardsOf(group, timeline, work, level);
+  const cards = cardsOf(group, timeline, work, level, mark);
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
   const frames = [{ png: cards[0].out, frames: timeline.open }, ...timeline.items.map((item, i) => ({ png: cards[i + 1].out, frames: item.cardFrames }))];
   const video = await encodeCards({ cards: frames, wav, out, width, height, fps });
@@ -236,7 +238,7 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace })
   const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
   checks.truePeak = Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb;
   const record = await recordOf(import.meta.url, {
-    what: "sound sampler", group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
+    what: "sound sampler", ...(mark ? { mark } : {}), group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
     format: { width, height, fps, frames: timeline.frames, seconds: num(timeline.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
     levels: "Each sound through renderMix of tools/lib/mixer.mjs with no place and no room: a bed (class bed) is set to mix.voiceLufs - mix.bedsBelowVoiceDb, every other sound (class sound) plays as its shipped file; then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb.",
@@ -272,7 +274,8 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace })
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["group"], switches: ["list", "no-deliver", "replace"] });
+  const o = parse(argv, { valued: ["group", "mark"], switches: ["list", "no-deliver", "replace"] });
+  const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
   const cfg = config();
   const manifestFile = at("public", "audio", "manifest.json");
@@ -295,7 +298,7 @@ const run = async (argv) => {
   const dir = at("out", "work", "samplers");
   const bedIds = bedIdsOf();
   const made = [];
-  for (const g of chosen) made.push(await make(g, cfg, { dir, manifestFile, bedIds, deliver: !o["no-deliver"], replace: !!o.replace }));
+  for (const g of chosen) made.push(await make(g, cfg, { dir, manifestFile, bedIds, deliver: !o["no-deliver"], replace: !!o.replace, mark }));
   if (without.length) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
   if (!o.group) {
     // Those to listen to first, across the groups, in the list's own order: where each is.

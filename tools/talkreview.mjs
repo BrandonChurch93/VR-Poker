@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// npm run talkreview -- [--piece KEY] [--list] [--no-deliver] [--replace]
+// npm run talkreview -- --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark "WORDS"]
+// npm run talkreview -- --list [--piece KEY]
 // Run it as: node tools/talkreview.mjs
 // The test talking Brandon receives at Review stop 2 (kit/11-TALK.md, section 8; kit/08-BUILD-ORDER.md,
 // Phase 5): the eight pieces of script/review_set.json, each DRY (no room, no beds, no place), on a plain card
@@ -20,15 +21,20 @@
 //     and when each shows are asked of the engine's own captionParts, never worked out here. A sound without
 //     words and a cue have no caption, as in the game; the card names them in small type so a note can find them.
 //   - Levels: through renderMix of tools/lib/mixer.mjs, as the game's offline mix sets a voice (each file to
-//     mix.voiceLufs), no place, no room; then one gain for the whole file to mix.programLufs, held under
-//     mix.truePeakMaxDb. No limiter, no compressor.
+//     mix.voiceLufs), no place, no room. Then ONE GAIN FOR THE NINE (the manager's call M38): each file's own
+//     gain is worked out as before (to mix.programLufs, held under mix.truePeakMaxDb on the finished file's
+//     sound), and every file is then made with the smallest of the nine, so a voice is as loud in every file
+//     as it is against the others in the game. No limiter, no compressor. Each card gives its file's reading.
+//     The nine gains are in out/work/talk-review/one-gain.json. So every run that makes a file needs the
+//     ninth's take: with --take alone the ninth is made, with --piece KEY that dry piece, with --all the nine.
 // The ninth file (export.files.reviewTalkInRoom: "One hand at the table" in the room) is made with --take FILE
 // from a take of the game with its seed recorded (npm run take -- --preset review.hand): the take's own event
 // log is mixed by mixTake of tools/mix.mjs (the places, the room, the beds, the radio), and the captions are
 // the engine's over each voice row of the take, from the tick the take says it at. A take whose voice rows
 // inside its stretch are not the 23 of the piece `hand`, in the piece's order, is refused, and the message
-// names the rows that differ. Rows before the take's first tick are not rows of the piece. Without --take the
-// ninth file is not made and the command says so; it never fakes one.
+// names the rows that differ. Rows before the take's first tick are not rows of the piece. Without --take
+// nothing is made and the command says so; it never fakes a take.
+// --mark "WORDS" puts words on the opening card of every file made and in its record (whoever runs it sets them).
 // Videos and records go to out/work/talk-review/ with copies in deliver/ (both git-ignored). Nobody in the
 // build can hear (mix.note): a record holds what was measured, never how it sounds.
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -42,14 +48,18 @@ import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the 
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 
-export const USAGE = "Usage: node tools/talkreview.mjs [--piece KEY | --take FILE.take.json] [--list] [--no-deliver] [--replace]";
+export const USAGE = "Usage: node tools/talkreview.mjs --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark \"WORDS\"]   or   --list [--piece KEY]";
+
+/** The block that carries --mark on an opening card: words on the file as a whole, set by whoever runs the command. */
+export const markBlock = (mark) => (mark ? [{ style: "small", accent: true, text: `Mark: ${mark}.` }] : []);
 
 /** This command's own numbers: nothing in the kit or the config gives them. Seconds. */
 export const OWN = {
   openSeconds: 6, // the opening card (it holds the measured loudness), in silence
   leadSeconds: 0.5, // silence before the first row
   endSeconds: 1.5, // silence after the last row has ended
-  takeHeadSeconds: 12, // the ninth file's second opening card, with the take's own words on how the hand was dealt
+  takeLevelsSeconds: 12, // the ninth file's second opening card: its loudness, the turn under a voice, what holds it
+  takeHeadSeconds: 12, // the ninth file's third opening card, with the take's own words on how the hand was dealt
   inRoomKey: "hand", // the piece of the review set that the ninth file is
 };
 
@@ -166,14 +176,68 @@ export const stretchesOf = (schedule, tickHz, fps, partsOf, own = OWN) => {
 };
 
 /** The words on the loudness reached, for the opening card and the record. Pure. Every number in them is measured. */
-export const levelWords = (stats, mix, heldRows = 0) => {
+export const levelWords = (stats, mix, heldRows = 0, shared = null) => {
   if (stats.lufs === null) return "The loudness of this file could not be measured.";
   const short = Math.max(0, mix.programLufs - stats.lufs);
+  if (shared) return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. Each voice file is set to ${mix.voiceLufs} LUFS, as the game's mix sets a voice, but never with a gain that puts its own peak over ${mix.truePeakMaxDb} dB${heldRows ? ` (${heldRows} ${heldRows === 1 ? "row is" : "rows are"} held so; its card says by how much)` : " (no row here is held so)"}. ${oneGainWords(shared)} No limiter and no compressor.`;
   return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. Each voice file is set to ${mix.voiceLufs} LUFS, as the game's mix sets a voice, but never with a gain that puts its own peak over ${mix.truePeakMaxDb} dB${heldRows ? ` (${heldRows} ${heldRows === 1 ? "row is" : "rows are"} held so; its card says by how much)` : " (no row here is held so)"}; then one gain for the whole file: ${signed(stats.programGainDb)} dB.${stats.heldByPeak ? ` It was held by the peak of its loudest row, so the file is ${short.toFixed(2)} dB under the ${mix.programLufs} LUFS a finished video is brought to.` : ` It reaches the ${mix.programLufs} LUFS a finished video is brought to.`} No limiter and no compressor.`;
 };
 
+/**
+ * The sentence on the turn under a voice, for the ninth file's opening card (the manager's call M35), so that
+ * a note on it can answer with a number. `duck` is `stats.duck` of the mix: the depth is mix.voiceOverRestMinDb
+ * and the ramp TUNING.duckSeconds of src/sound/tuning.ts, as the mix used them. Pure.
+ */
+export const duckWords = (duck) => {
+  if (!duck) return "";
+  if (!duck.on) return "The table's sounds are not turned down under a line in this file.";
+  return `While a line is said, the table's sounds are turned down by ${duck.depthDb} dB: ${duck.rampSeconds} s on the way down, ${duck.rampSeconds} s on the way back up. The beds, the radio and the voices keep their level.`;
+};
+
+/**
+ * The one sentence on a file that the peak limit holds under mix.programLufs (decision B75): what it reads
+ * and why. `stats` is the mix's, with the loudness read back; `stats.highest` names the mix's highest sample
+ * and the rows that sound there. `openSeconds` is how far into the file the mix begins. Pure.
+ */
+export const heldByPeakWords = (stats, mix, openSeconds = 0) => {
+  if (!stats.heldByPeak || stats.lufs === null) return "";
+  const short = Math.max(0, mix.programLufs - stats.lufs).toFixed(2);
+  const h = stats.highest;
+  const reads = `Held by the peak: this file reads ${stats.lufs.toFixed(2)} LUFS, ${short} dB under the ${mix.programLufs} LUFS a finished video is brought to`;
+  const rule = `no peak is squeezed and no limiter is put on a file under review`;
+  if (!h) return `${reads}, because its highest sample is at the peak limit of ${mix.truePeakMaxDb} dB and ${rule}.`;
+  const at = `at ${(h.seconds + openSeconds).toFixed(2)} s`;
+  const own = h.voices.filter((v) => v.itsOwnHighestIsThisSample).map((v) => v.id);
+  const voices = (own.length ? own : h.voices.map((v) => v.id)).join(", ");
+  const what = h.byAVoice ? `a voice${voices ? ` (row ${voices})` : ""}` : `not a voice (${h.others.map((r) => r.id).join(", ") || "no row is named"})`;
+  return `${reads}, because its highest sample, ${at}, is ${what} already at the peak limit of ${mix.truePeakMaxDb} dB, and ${rule}.`;
+};
+
+/**
+ * The one gain of the nine files of test talking (the manager's call M38). `files` is one row a file:
+ * { nn, name, ownGainDb, trimDb, effectiveDb }, where ownGainDb is the gain the mix worked out for that file
+ * alone (to mix.programLufs, or less where its peak holds it), trimDb what the peak hold took off after the
+ * coder, and effectiveDb the first less the second: the gain that file would be made with alone. The nine
+ * are made with the smallest of them. Pure.
+ */
+export const sharedGainOf = (files) => {
+  if (!files.length) throw new Error("No file to share a gain among.");
+  const smallest = files.reduce((a, b) => (b.effectiveDb < a.effectiveDb ? b : a));
+  return { db: smallest.effectiveDb, smallest: { nn: smallest.nn, name: smallest.name }, files, rule: "The manager's call M38: each file's own gain is worked out as before, and all the files are then made with the smallest of them. No limiter." };
+};
+
+/** The one sentence on the shared gain, for every card of the nine (M38). Pure. */
+export const oneGainWords = (shared) => `The ${shared.files.length === 9 ? "nine" : shared.files.length} files of test talking share one gain, ${signed(shared.db)} dB (the smallest of them, file ${String(shared.smallest.nn).padStart(2, "0")}'s), so a voice is as loud in every file as it is against the others in the game.`;
+
+/** The words on the loudness of the ninth file, for its opening card and the record. Pure. Every number in them is measured or the config's. */
+export const inRoomLevelWords = (stats, mix, heldRows = 0, shared = null) => {
+  if (stats.lufs === null) return "The loudness of this file could not be measured.";
+  if (shared) return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. The game's offline mix of the take: each voice at ${mix.voiceLufs} LUFS but never over its own peak${heldRows ? ` (${heldRows} ${heldRows === 1 ? "row is" : "rows are"} held, each says so at its foot)` : ""}, the beds ${mix.bedsBelowVoiceDb} dB and the radio ${mix.radioBelowVoiceDb} dB under a voice. ${oneGainWords(shared)} No limiter and no compressor.`;
+  return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. The game's offline mix of the take: each voice at ${mix.voiceLufs} LUFS but never over its own peak${heldRows ? ` (${heldRows} ${heldRows === 1 ? "row is" : "rows are"} held, each says so at its foot)` : ""}, the beds ${mix.bedsBelowVoiceDb} dB and the radio ${mix.radioBelowVoiceDb} dB under a voice, then one gain for the whole file: ${signed(stats.programGainDb)} dB${stats.heldByPeak ? `, held by the peak limit of ${mix.truePeakMaxDb} dB` : ""}. No limiter and no compressor.`;
+};
+
 /** The cards of one piece, for tools/lib/cards.py. `spoken(id)` gives a row's words. Pure but for the paths. */
-export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", heldDb = () => 0 }) => {
+export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", heldDb = () => 0, mark = "" }) => {
   const held = (id) => (heldDb(id) > 0 ? `  |  ${heldWords(heldDb(id))}` : "");
   const header = `VR Poker  |  Test Talk ${String(piece.nn).padStart(2, "0")}  |  ${piece.name}`;
   const count = piece.rows.length;
@@ -185,7 +249,8 @@ export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", he
         blocks: [
           { style: "body", text: `${count} rows of the script, dry: the voices alone, no room and no other sound.` },
           { style: "dim", text: `The captions are the game's own. The waits are the game's; where the game would wait for an action there is ${piece.betweenCalls} s of silence. Nobody in the build has heard any of these voices.` },
-          { style: "small", accent: true, text: level },
+          // --mark leads the block of the levels: a block of its own takes room from the others.
+          { style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level].filter(Boolean).join(" ") },
         ],
         footer: "Each card names the row at its foot, so a note like \"row 3\" can be found in the record beside this file.",
       };
@@ -245,7 +310,13 @@ const engine = async () => {
   return { captionParts: captions.captionParts, hasCaption: captions.hasCaption, LINE: data.LINE, MOMENT_OF_ENTRY: data.MOMENT_OF_ENTRY, TUNING: tuning.TUNING };
 };
 
-const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, replace }) => {
+/** A file's row for the one gain of the nine (M38): its own gain, what the peak hold took off, and the two together. */
+const gainRow = (nn, name, ownDb, held) => ({ nn, name: `${name}.mp4`, ownGainDb: num(ownDb, 4), trimDb: held.trimDb, effectiveDb: num(ownDb - held.trimDb, 4), tries: held.tries });
+/** The mixes of this run, so that a file whose gain was worked out first is not mixed again to be made. */
+const mixes = new Map();
+const once = (key, mix) => { if (!mixes.has(key)) mixes.set(key, mix()); return mixes.get(key); };
+
+const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, replace, mark = "", shared = null, gainOnly = false }) => {
   const { width, height, fps } = cfg.formats.preview;
   const tickHz = cfg.clock.tickHz;
   const name = nameOf(cfg, piece);
@@ -253,18 +324,26 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const work = join(dir, "work", safeName(piece.key));
   const schedule = scheduleOf(piece.rows, cfg.talk, eng.TUNING, tickHz);
   const shownAt = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b));
-  const sound = soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))), (row) => manifest.items[row.id]?.pieces?.[0] ?? null);
+  const sound = once(`dry:${piece.key}`, () => soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))), (row) => manifest.items[row.id]?.pieces?.[0] ?? null));
   const heldRows = sound.rows.filter((r) => r.heldByItsPeakDb > 0).map((r) => ({ n: schedule.rows.find((x) => x.id === r.id).n, id: r.id, heldDb: r.heldByItsPeakDb, gainDb: r.classGainDb, reason: heldWords(r.heldByItsPeakDb) }));
   // The sound is as long as the frames: the last frame may reach past the last tick.
   const length = Math.round((shownAt.frames / fps) * RATE);
   const fit = (ch) => (ch.length === length ? ch : (() => { const a = new Float32Array(length); a.set(ch.subarray(0, Math.min(length, ch.length))); return a; })());
   const wav = join(work, "sound.wav");
   // The limit is the finished file's: the sound is tried through the coder and the one gain lowered until the peak read back holds.
-  const held = holdPeak({ left: fit(sound.left), right: fit(sound.right), maxDb: cfg.mix.truePeakMaxDb, wav });
-  const handed = { lufs: num(sound.stats.lufs - held.trimDb), truePeakDb: num(sound.stats.truePeakDb - held.trimDb) };
-  const stats = { ...sound.stats, programGainDb: num(sound.stats.programGainDb - held.trimDb), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: sound.stats.heldByPeak || held.trimDb > 0 };
-  const less = (v) => (v === null ? null : num(v - held.trimDb));
-  const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(stats, cfg.mix, heldRows.length), heldDb: (id) => sound.rows.find((r) => r.id === id)?.heldByItsPeakDb ?? 0 });
+  // The file's own gain, as the mix worked it out, and (M38) how far under it the one gain of the nine lies.
+  const ownDb = 20 * Math.log10(sound.programGain);
+  if (gainOnly) return gainRow(piece.nn, name, ownDb, holdPeak({ left: fit(sound.left), right: fit(sound.right), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "own.wav") }));
+  const lower = shared ? shared.db - ownDb : 0;
+  const lowered = (ch) => (lower ? ch.map((v) => v * 10 ** (lower / 20)) : ch);
+  const held = holdPeak({ left: lowered(fit(sound.left)), right: lowered(fit(sound.right)), maxDb: cfg.mix.truePeakMaxDb, wav });
+  // How far under the mix's own gain the file is made: the peak hold's trim, and the step down to the one gain.
+  const off = held.trimDb - lower;
+  const handed = { lufs: num(sound.stats.lufs - off), truePeakDb: num(sound.stats.truePeakDb - off) };
+  const stats = { ...sound.stats, programGainDb: num(ownDb - off), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: sound.stats.heldByPeak || held.trimDb > 0 };
+  const less = (v) => (v === null ? null : num(v - off));
+  const oneGain = shared ? { sharedDb: shared.db, thisFilesOwnDb: num(ownDb, 4), underItsOwnDb: num(-lower, 4), trimAfterDb: held.trimDb, smallest: shared.smallest, files: shared.files, rule: shared.rule, words: oneGainWords(shared) } : null;
+  const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(stats, cfg.mix, heldRows.length, shared), heldDb: (id) => sound.rows.find((r) => r.id === id)?.heldByItsPeakDb ?? 0, mark });
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: shownAt.stretches[i].frames })), wav, out, width, height, fps });
   const p = video.probe;
@@ -272,7 +351,9 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
     frames: p.video?.frames === shownAt.frames,
     video: p.video?.codec === "h264" && p.video?.pixFmt === "yuv420p" && p.video?.width === width && p.video?.height === height && p.video?.fps === fps,
     audio: p.audio?.codec === "aac" && p.audio?.rate === RATE && p.audio?.channels === 2,
-    program: stats.lufs !== null && (Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
+    // With the one gain of the nine (M38) a file is not brought to mix.programLufs on its own: the check is
+    // that it was made with that gain and that the peak hold took nothing more off it.
+    program: stats.lufs !== null && (shared ? held.trimDb === 0 && Math.abs(ownDb - off - shared.db) < 1e-6 : Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
     everyLineCaptioned: schedule.rows.filter((r) => r.kind === "line").every((r) => shownAt.stretches.some((s) => s.line?.id === r.id)),
   };
   const back = twoChannels(out);
@@ -281,7 +362,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
   const timing = (id) => manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null;
   const record = await recordOf(import.meta.url, {
-    what: "test talking, dry", piece: piece.key, pieceName: piece.name, nn: piece.nn, name: `${name}.mp4`,
+    what: "test talking, dry", ...(mark ? { mark } : {}), piece: piece.key, pieceName: piece.name, nn: piece.nn, name: `${name}.mp4`,
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) }, lines: { file: "script/lines.json", sha256: sha256Of(at("script", "lines.json")) },
     format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
     talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt },
@@ -290,6 +371,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
     levels: "Each row through renderMix of tools/lib/mixer.mjs with no place and no room: a voice file's gain is the smaller of (mix.voiceLufs - its listed lufs) and (mix.truePeakMaxDb - its listed peakDb) (Decision B50), no limiter and no file changed; then one gain for the whole file to mix.programLufs, held under mix.truePeakMaxDb.",
     levelRule: RULE, heldByItsPeak: { count: heldRows.length, rows: heldRows, note: "A row here is played under mix.voiceLufs by this many decibels, so that its own peak stands at mix.truePeakMaxDb. MEASURED from the list's lufs and peakDb; how it sounds is UNKNOWN." },
     program: { beforeProgram: sound.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, shortOfProgramDb: stats.lufs === null ? null : num(Math.max(0, cfg.mix.programLufs - stats.lufs)), measured: "MEASURED on the sound read back after the AAC coder (the finished file's sound); `handed` is the same sound as handed to the coder", handed,
+      oneGain,
       peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries, note: "The limit is checked on the finished file. Each try: the gain taken off the whole sound, its true peak as handed to the coder, its true peak read back after the coder. MEASURED." },
       words: levelWords(stats, cfg.mix) },
     readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
@@ -321,7 +403,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
 };
 
 /** The ninth file: the piece `hand` in the room, from a take of the game. */
-const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, deliver, replace }) => {
+const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, deliver, replace, mark = "", shared = null, gainOnly = false }) => {
   const { width, height, fps } = cfg.formats.preview;
   const tickHz = cfg.clock.tickHz;
   const text = readFileSync(takeFile, "utf8");
@@ -334,10 +416,10 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   const name = exportName(cfg, { key: "reviewTalkInRoom", nn, resolution: `${width}x${height}` });
   const out = join(dir, `${name}.mp4`);
   const work = join(dir, "work", "in-room");
-  const mixed = mixTake(take, cfg);
+  const mixed = once(`take:${takeFile}`, () => mixTake(take, cfg));
   const perTick = RATE / tickHz;
-  // Two opening cards, with silence under them; then the take from its first tick.
-  const own = { ...OWN, openSeconds: OWN.openSeconds + OWN.takeHeadSeconds };
+  // Three opening cards, with silence under them; then the take from its first tick.
+  const own = { ...OWN, openSeconds: OWN.openSeconds + OWN.takeLevelsSeconds + OWN.takeHeadSeconds };
   const openTicks = Math.round(own.openSeconds * tickHz);
   // How long each row is heard: its file's length, or less where the game stopped it before its end.
   const heard = new Map(mixed.played.filter((r) => r.kind === "line" && r.tick >= 0).map((r) => [`${r.tick}|${r.id}`, r.seconds]));
@@ -351,12 +433,21 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   const length = Math.round((shownAt.frames / fps) * RATE);
   const lay = (ch) => { const a = new Float32Array(length); a.set(ch.subarray(0, Math.min(ch.length, length - openTicks * perTick)), openTicks * perTick); return a; };
   const wav = join(work, "sound.wav");
-  const held = holdPeak({ left: lay(mixed.left), right: lay(mixed.right), maxDb: cfg.mix.truePeakMaxDb, wav });
-  const stats = { ...mixed.stats, programGainDb: num(mixed.stats.programGainDb - held.trimDb), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: mixed.stats.heldByPeak || held.trimDb > 0 };
+  // The file's own gain, as the mix worked it out, and (M38) how far under it the one gain of the nine lies.
+  const ownDb = 20 * Math.log10(mixed.programGain);
+  if (gainOnly) return gainRow(nn, name, ownDb, holdPeak({ left: lay(mixed.left), right: lay(mixed.right), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "own.wav") }));
+  const lower = shared ? shared.db - ownDb : 0;
+  const lowered = (ch) => (lower ? ch.map((v) => v * 10 ** (lower / 20)) : ch);
+  const held = holdPeak({ left: lowered(lay(mixed.left)), right: lowered(lay(mixed.right)), maxDb: cfg.mix.truePeakMaxDb, wav });
+  const off = held.trimDb - lower;
+  const stats = { ...mixed.stats, programGainDb: num(ownDb - off), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: mixed.stats.heldByPeak || held.trimDb > 0 };
+  const oneGain = shared ? { sharedDb: shared.db, thisFilesOwnDb: num(ownDb, 4), underItsOwnDb: num(-lower, 4), trimAfterDb: held.trimDb, smallest: shared.smallest, files: shared.files, rule: shared.rule, words: oneGainWords(shared) } : null;
   const levelOfRow = (i) => mixed.stats.levels?.[`line|${rows[i].id}|${said[i].take}`] ?? null;
   const heldDbOf = (id) => levelOfRow(rows.findIndex((r) => r.id === id))?.heldByItsPeakDb ?? 0;
   const heldRows = rows.filter((r) => heldDbOf(r.id) > 0).map((r) => ({ n: r.n, id: r.id, heldDb: heldDbOf(r.id), reason: heldWords(heldDbOf(r.id)) }));
-  const level = stats.lufs === null ? "The loudness of this file could not be measured." : `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. The game's offline mix of the take: each voice at ${cfg.mix.voiceLufs} LUFS but never over its own peak${heldRows.length ? ` (${heldRows.length} ${heldRows.length === 1 ? "row is" : "rows are"} held, each says so at its foot)` : ""}, the beds ${cfg.mix.bedsBelowVoiceDb} dB and the radio ${cfg.mix.radioBelowVoiceDb} dB under a voice, then one gain for the whole file: ${signed(stats.programGainDb)} dB${stats.heldByPeak ? `, held by the peak limit of ${cfg.mix.truePeakMaxDb} dB` : ""}. No limiter and no compressor.`;
+  const level = inRoomLevelWords(stats, cfg.mix, heldRows.length, shared);
+  const under = duckWords(mixed.stats.duck);
+  const heldWhy = heldByPeakWords(stats, cfg.mix, own.openSeconds);
   const head = Array.isArray(take.review?.head) ? take.review.head.filter((x) => typeof x === "string") : [];
   const dry = cardsOf({ ...piece, nn, rows, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level, heldDb: heldDbOf });
   const openFrames = Math.round(OWN.openSeconds * fps);
@@ -364,15 +455,23 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     ...dry[0], title: `${piece.name}, in the room`,
     blocks: [
       { style: "body", text: `${rows.length} rows of the script as a take of the game says them: each voice from its man's place, the room, the beds and the radio. Preset ${take.preset}, seed ${take.seed}.` },
-      { style: "dim", text: `Mixed from the take's own event log; the captions are the game's own, from the tick the take says each row. The first ${own.openSeconds} s are silence, under this card and the next. Nobody in the build has heard any of it.` },
-      { style: "small", accent: true, text: level },
+      { style: "dim", text: `Mixed from the take's own event log; the captions are the game's own, from the tick the take says each row. The first ${own.openSeconds} s are silence, under this card and the next two. Nobody in the build has heard any of it.` },
+      ...markBlock(mark),
     ],
     footer: "Each card names the row at its foot and when it starts in this video.",
   };
+  // The levels have a card of their own: what the file reads, the turn under a voice (M35), what holds it (B75).
+  const levels = {
+    out: join(work, "levels.png"), header: first.header, counter: "the levels", title: "The levels of this file",
+    // With the one gain of the nine the sentence on it (in `level`) takes the place of the one on the peak (M38).
+    blocks: [{ style: "small", accent: true, text: level }, ...[under, shared ? "" : heldWhy].filter(Boolean).map((text) => ({ style: "small", text }))],
+    footer: "Every number here is measured on this file or read from the config. Nobody in the build has heard it.",
+  };
   const second = { out: join(work, "head.png"), header: first.header, counter: "how the hand was dealt", title: "How the hand was dealt", blocks: head.length ? head.map((t) => ({ style: "small", text: t })) : [{ style: "dim", text: "The take gives no words of its own on how the hand was dealt (its key review.head is empty)." }], footer: "From the take's own record (review.head), written by the game's capture code, not by this tool." };
   // Between two rows the room goes on (beds, radio, the table's sounds): such a card does not say "silence".
-  const cards = [first, second, ...dry.slice(1).map((c) => ({ ...c, footer: c.footer.replace(/^silence {2}\|/, "no row is said  |") }))];
-  const framesOf = [openFrames, shownAt.stretches[0].frames - openFrames, ...shownAt.stretches.slice(1).map((x) => x.frames)];
+  const cards = [first, levels, second, ...dry.slice(1).map((c) => ({ ...c, footer: c.footer.replace(/^silence {2}\|/, "no row is said  |") }))];
+  const levelFrames = Math.round(OWN.takeLevelsSeconds * fps);
+  const framesOf = [openFrames, levelFrames, shownAt.stretches[0].frames - openFrames - levelFrames, ...shownAt.stretches.slice(1).map((x) => x.frames)];
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: framesOf[i] })), wav, out, width, height, fps });
   const p = video.probe;
@@ -382,14 +481,14 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     frames: p.video?.frames === shownAt.frames,
     video: p.video?.codec === "h264" && p.video?.pixFmt === "yuv420p" && p.video?.width === width && p.video?.height === height && p.video?.fps === fps,
     audio: p.audio?.codec === "aac" && p.audio?.rate === RATE && p.audio?.channels === 2,
-    program: stats.lufs !== null && (Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
+    program: stats.lufs !== null && (shared ? held.trimDb === 0 && Math.abs(ownDb - off - shared.db) < 1e-6 : Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
     truePeak: Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb,
     theTakesRowsAreThePieces: true,
     everyLineCaptioned: rows.every((r) => shownAt.stretches.some((x) => x.line?.id === r.id)),
     nothingSkipped: mixed.skipped.length === 0,
   };
   const record = await recordOf(import.meta.url, {
-    what: "test talking, in the room, from a take of the game", piece: piece.key, pieceName: piece.name, nn, name: `${name}.mp4`,
+    what: "test talking, in the room, from a take of the game", ...(mark ? { mark } : {}), piece: piece.key, pieceName: piece.name, nn, name: `${name}.mp4`,
     take: { file: shown(takeFile), sha256: sha256Of(takeFile), characters: text.length, format: take.format, preset: take.preset, seed: take.seed, startTick: take.startTick ?? 0, ticks: take.ticks, tickHz, soundRows: log.length, rowsBeforeItsFirstTick: log.filter((r) => r.tick < 0).length, note: "Rows before the take's first tick are of the night before the stretch: they are mixed as the game's mix mixes them (what is left of a sound at tick 0 is in the file) and are not rows of the piece." },
     review: take.review ?? null,
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) },
@@ -397,7 +496,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied) over each row from the tick the take says it for the length of its file, or less where the mix played less of it. Positions in the row's words are recorded, never the words.",
     heldByItsPeak: { count: heldRows.length, rows: heldRows },
     program: { beforeProgram: mixed.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, measured: "MEASURED on the sound read back after the AAC coder",
-      peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries }, words: level },
+      peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries }, words: level, underAVoice: under, heldByThePeak: heldWhy || "not held: the file reaches mix.programLufs", oneGain, highest: mixed.stats.highest ? { ...mixed.stats.highest, secondsInThisFile: num(mixed.stats.highest.seconds + own.openSeconds, 4) } : null },
     readBack: { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" },
     checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     rows: rows.map((r, i) => ({ n: r.n, id: r.id, speaker: r.speaker, takeTick: r.takeTick, nightTick: r.nightTick, startSeconds: num(r.startTick / tickHz, 4), endSeconds: num(r.endTick / tickHz, 4), heardSeconds: r.heardSeconds, fileSeconds: r.seconds, level: levelOfRow(i),
@@ -419,10 +518,13 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   return { name, out, record };
 };
 
-const run = async (argv) => {
-  const o = parse(argv, { valued: ["piece", "take"], switches: ["list", "no-deliver", "replace"] });
+export const run = async (argv) => {
+  const o = parse(argv, { valued: ["piece", "take", "mark"], switches: ["list", "all", "no-deliver", "replace"] });
+  const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
-  if (o.take && o.piece) throw new UsageError("--take makes the ninth file alone; --piece is for the eight dry ones.");
+  if (o.all && o.piece) throw new UsageError("--all makes the nine; --piece makes one of the eight dry ones. Give one of the two.");
+  // The nine files share one gain (the manager's call M38), so no file can be made without the ninth's take.
+  if (!o.list && !o.take) throw new UsageError("The nine files of test talking share one gain, so every run needs the take of the ninth: --take FILE.take.json (npm run take -- --preset review.hand). With it alone the ninth is made, with --piece KEY that dry piece, with --all the nine.");
 
   const cfg = config();
   const manifestFile = at("public", "audio", "manifest.json");
@@ -434,16 +536,6 @@ const run = async (argv) => {
   const pieces = piecesOf(reviewSet, lines, manifest, (id) => eng.MOMENT_OF_ENTRY.get(id) ?? null, (file) => existsSync(at(...file.split("/"))));
   if (o.piece && !pieces.some((p) => p.key === o.piece)) throw new UsageError(`--piece is one of ${pieces.map((p) => p.key).join(", ")}, not ${o.piece}.`);
   const chosen = pieces.filter((p) => !o.piece || p.key === o.piece);
-  if (o.take) {
-    const takeFile = resolve(o.take);
-    if (!existsSync(takeFile)) throw new UsageError(`There is no take at ${o.take}.`);
-    const piece = pieces.find((p) => p.key === OWN.inRoomKey);
-    if (!piece) throw new Error(`The review set has no piece "${OWN.inRoomKey}".`);
-    if (piece.missing.length) throw new Error(`"${piece.name}" cannot be made: ${piece.missing.map((m) => `${m.id} (${m.why})`).join("; ")}.`);
-    needDisk(cfg);
-    await makeInRoom(piece, takeFile, cfg, eng, { dir: at("out", "work", "talk-review"), manifestFile, manifest, nn: pieces.length + 1, deliver: !o["no-deliver"], replace: !!o.replace });
-    return 0;
-  }
   if (o.list) {
     for (const p of chosen) {
       console.log(`${nameOf(cfg, p)}.mp4: ${p.rows.length} rows${p.missing.length ? `, ${p.missing.length} MISSING: no file would be made` : ""}`);
@@ -451,18 +543,30 @@ const run = async (argv) => {
     }
     return 0;
   }
+  const takeFile = resolve(o.take);
+  if (!existsSync(takeFile)) throw new UsageError(`There is no take at ${o.take}.`);
+  const inRoom = pieces.find((p) => p.key === OWN.inRoomKey);
+  if (!inRoom) throw new Error(`The review set has no piece "${OWN.inRoomKey}".`);
+  // A piece with a row that does not ship has no gain of its own, so the nine have none to share.
+  const lacking = pieces.filter((p) => p.missing.length);
+  if (lacking.length) {
+    for (const p of lacking) console.log(`Test Talk ${String(p.nn).padStart(2, "0")} ${p.name}: NOT MADE. ${p.missing.length} of its ${p.rows.length} rows ${p.missing.length === 1 ? "does" : "do"} not ship: ${p.missing.map((m) => `${m.id} (${m.why})`).join("; ")}. A piece is never filled with silence.`);
+    throw new Error(`The nine files share one gain and ${lacking.length} of them cannot be mixed: nothing was made.`);
+  }
   needDisk(cfg);
   const dir = at("out", "work", "talk-review");
-  let notMade = 0;
-  for (const p of chosen) {
-    if (p.missing.length) {
-      notMade++;
-      console.log(`Test Talk ${String(p.nn).padStart(2, "0")} ${p.name}: NOT MADE. ${p.missing.length} of its ${p.rows.length} rows ${p.missing.length === 1 ? "does" : "do"} not ship: ${p.missing.map((m) => `${m.id} (${m.why})`).join("; ")}. A piece is never filled with silence.`);
-      continue;
-    }
-    await make(p, cfg, eng, { dir, manifestFile, manifest, deliver: !o["no-deliver"], replace: !!o.replace });
-  }
-  if (!o.piece) {
+  const ninth = { dir, manifestFile, manifest, nn: pieces.length + 1, deliver: !o["no-deliver"], replace: !!o.replace, mark };
+  // First each file's own gain, as before; then every file asked for is made with the smallest of them (M38).
+  const own = [];
+  for (const p of pieces) own.push(await make(p, cfg, eng, { dir, manifestFile, manifest, gainOnly: true }));
+  own.push(await makeInRoom(inRoom, takeFile, cfg, eng, { ...ninth, gainOnly: true }));
+  const shared = sharedGainOf(own);
+  writeJson(join(dir, "one-gain.json"), await recordOf(import.meta.url, { what: "the one gain of the nine files of test talking (the manager's call M38)", take: { file: shown(takeFile), sha256: sha256Of(takeFile) }, list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sharedDb: shared.db, smallest: shared.smallest, files: shared.files, rule: shared.rule, note: "MEASURED: ownGainDb is the gain the mix worked out for the file alone, trimDb what the peak hold took off it after the AAC coder, effectiveDb the first less the second." }));
+  console.log(`One gain for the nine: ${signed(shared.db)} dB, the smallest of them (file ${String(shared.smallest.nn).padStart(2, "0")}); alone they would have ${own.map((f) => `${String(f.nn).padStart(2, "0")} ${signed(f.effectiveDb)}`).join(", ")} dB.`);
+  const dry = o.all ? pieces : o.piece ? chosen : [];
+  for (const p of dry) await make(p, cfg, eng, { dir, manifestFile, manifest, deliver: !o["no-deliver"], replace: !!o.replace, mark, shared });
+  if (!o.piece) await makeInRoom(inRoom, takeFile, cfg, eng, { ...ninth, shared });
+  if (o.all) {
     // Every voice line of the list that its own peak holds (B50), with where it is in the test talking.
     const where = new Map();
     for (const p of pieces) for (const r of p.rows) if (!where.has(r.id)) where.set(r.id, []);
@@ -472,8 +576,7 @@ const run = async (argv) => {
     writeJson(file, { what: "voice lines held by their own peak (Decision B50)", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, rule: RULE, voiceLufs: cfg.mix.voiceLufs, truePeakMaxDb: cfg.mix.truePeakMaxDb, count: held.length, overOneDb: held.filter((h) => h.heldDb > 1).length, inTheTestTalking: held.filter((h) => h.in.length).length, rows: held, note: "MEASURED from the list's lufs and peakDb of each line. Nobody has heard any of them." });
     console.log(`Held by its peak: ${held.length} voice lines of the list (${held.filter((h) => h.heldDb > 1).length} by more than 1 dB), ${held.filter((h) => h.in.length).length} of them in the test talking; ${shown(file)}`);
   }
-  if (!o.piece) console.log(`The ninth file (${cfg.export.files.reviewTalkInRoom}) is made from a take of the game: node tools/talkreview.mjs --take FILE.take.json (the take: npm run take -- --preset review.hand).`);
-  return notMade ? 1 : 0;
+  return 0;
 };
 
 await main(import.meta.url, "Test talking", USAGE, run);
