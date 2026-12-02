@@ -124,8 +124,24 @@ one-tick mend; 2cc8aa38 M45; 22a69cbc the merge of main bee133db; 99f5ff7e this 
 measure), pushed about 11:14 AM MT. The whole run was made on 22a69cbc; after it came only this file and main's
 kit/CLOCK.json and kit/PROGRESS.md.
 
-NOT built, NOT run:
-1. THE TELL ON `deal_done`'S TICK (the lead, 11:02 AM MT; step 1 for the next owner). A `tell_shows` that
+THE TELL (B180) IS BUILT AND PUSHED after all: commit 6447fb6e, the second way of point 1 below (an option of
+the game, `holdDealTells`, that the night sets; `showDealTells()` on deal_done + 299 ticks; no new step, no new
+word). tests/game.night.test.ts puts back `deal_done` alone and the three kept sha256s hold. MEASURED on it:
+the whole run alone, 11:14 to 11:23 AM MT, 131 files passed, 3 skipped (134); 1433 passed, 22 skipped (the
+same 22), 0 failed (1455); 547.82 s; exit 0. Determinism hand.whole passed in 43 s, 6840 ticks, sha256
+2ded72df6b2173fe166b73c83e2c94a5f39033f1b90515d8b726ebe02d293ebd twice (the same as before the tell: no tell
+of a deal in that hand). The take review.hand, seed 27: 9600 ticks, 188,386,024 characters, sha256
+dc066ff591b462630e306dfa97015100a58c858bb9b5f55520a7d180a6b15963 (769fb36b... is dead). The tells, MEASURED
+(`npx tsx /tmp/meas/tells.ts <preset> <seed> <hands>`, a scratch script): review.hand seed 27: deal_started
+9650, deal_done 9651, Vince `vince_toothpick_stops` shows at 9950 (deal_started + 300; it stood on 9651 in the
+push before), round opened 10040, then Donnie `donnie_goes_quiet` 10239 and Sal `sal_puffs_faster` 11261.
+night.first seed 2, 12 hands: no tell of a deal; the first tell is Sal's at 10425 in hand 2. Also MEASURED
+there and not looked into: hand 11 opens its round 440 ticks after deal_started (55528 to 55968), the other
+eleven 390; why is UNKNOWN (whether it was so at 320a385b was not measured).
+Left for the next owner as a note (the lead): moving a tell to the man's own look at his cards.
+
+NOT built, NOT run (point 1 is DONE, kept here for its words):
+1. THE TELL ON `deal_done`'S TICK (the lead, 11:02 AM MT). A `tell_shows` that
    stood on `deal_done`'s tick must keep the tick it had before B162 (deal_started + 300, the tick `deal_done`
    stood on then), so that a man's face does not answer cards that do not lie yet. Today it shows on
    deal_started + 1. The place: src/game/game.ts `updateTells()` (it emits `tell_shows` when the game is told
