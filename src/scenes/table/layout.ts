@@ -395,3 +395,36 @@ export const eyesOf = (name: SeatName): [number, number, number] => {
   const rel = seat.heightsRelativeToVince[name as "Sal" | "Vince" | "Donnie"];
   return [s.at[0], seat.tableHeightM + seat.eyeAboveTableM * rel, s.at[1]];
 };
+
+/**
+ * THE TWO NUMBERS OF THE LINE, for the status that shows the table to Brandon (the lead, Dec 2, 2026, 1:17 AM MT):
+ * how far the line is from the player's edge along the centre line, and how far his money travels from
+ * where T puts it to cross the line (a stack has crossed when its middle is past the line). Both follow
+ * LINE.radius: his word moves the line in that one place.
+ */
+export const lineNumbers = (): { lineFromPlayersEdgeM: number; moneyToLineM: number; nearestStackToLineM: number; farthestMoneyToLineM: number } => {
+  const money = placeOf("money.You");
+  const toLine = (at: Flat) => Math.max(0, Math.hypot(at[0], at[1]) - LINE.radius);
+  const each = money.parts.map((p) => toLine(p.at));
+  return {
+    lineFromPlayersEdgeM: lineFromPlayersEdgeM,
+    /** From the middle of T's item 4 (the player's money). */
+    moneyToLineM: toLine(money.at),
+    nearestStackToLineM: Math.min(...money.parts.filter((p) => p.kind === "stack").map((p) => toLine(p.at))),
+    farthestMoneyToLineM: Math.max(...each),
+  };
+};
+
+/**
+ * THE VIEW FROM ABOVE, as plain numbers (the views of a still live in the scene the lead owns): the camera
+ * straight over the table's centre looking down, the player's edge at the bottom of the picture as in T.
+ * At this height and field of view the whole of T's square (2.85 m) is in a square picture.
+ */
+export const VIEW_FROM_ABOVE = {
+  name: "table.above",
+  from: [0, seat.tableHeightM + 3.2, 0] as [number, number, number],
+  aim: [0, seat.tableHeightM, 0] as [number, number, number],
+  /** Looking straight down, "up" in the picture is away from the player. */
+  up: [0, 0, -1] as [number, number, number],
+  fieldOfViewDegrees: 48,
+} as const;
