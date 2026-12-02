@@ -4,11 +4,13 @@ import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } fro
 import { gamePresets } from "../src/capture/presets";
 import { readAddress, nearestName, readCards, type Known } from "../src/core/address";
 import { config } from "../src/core/config";
-import { createEngine, inOrder } from "../src/core/engine";
+import { createEngine, inOrder, stillSource } from "../src/core/engine";
 import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/storage";
 import { makeSystems } from "../src/core/systems";
 import { SYSTEM_ORDER } from "../src/core/world";
 import { runNight } from "../src/game/night";
+import { playerHands, tablePort } from "../src/hands";
+import { autoplayHands } from "../src/hands/player-script";
 import { firstNightMemory, writeMemory } from "../src/talk";
 import { nightHook } from "../src/talk/hook";
 
@@ -108,6 +110,27 @@ describe("the engine", () => {
     expect(strip(again.engine.world)).toBe(strip(first.engine.world));
     // The game itself is the same, happening for happening.
     expect(text(again.set.game.night()!.events)).toBe(text(first.set.game.night()!.events));
+  });
+
+  it("plays one whole hand by the made-up player's hands, read by the real move reader", () => {
+    // A night played by hands: the real reader of src/hands is in the slot "moves" and my by-name reader is
+    // not in the list; the made-up player moves the stacks and the cards with scripted hands.
+    for (const seed of [2, 4]) {
+      const set = makeSystems({ playerByHands: true });
+      expect(set.standIns).toEqual([]);
+      expect(set.systems.map((sy) => sy.slot).filter((slot) => slot === "moves").length).toBe(1);
+      const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay: true });
+      const hands = playerHands(config, tablePort, engine.ctx.random);
+      engine.setSource(autoplayHands(hands, stillSource(config)));
+      const seen: string[] = [];
+      while (!seen.includes("hand_ended") && engine.world.tick < 40000) {
+        engine.step(1);
+        for (const e of engine.world.game.happenings) seen.push(e.kind);
+      }
+      expect(seen).toContain("hand_ended");
+      expect(seen).not.toContain("move_refused");
+      expect(hands.notScripted).toEqual([]);
+    }
   });
 
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
