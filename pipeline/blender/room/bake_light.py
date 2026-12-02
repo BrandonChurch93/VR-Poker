@@ -411,10 +411,15 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
                 continue
             lo.hide_render = ob is not lo
             wo.hide_render = ob is not wo
+            # The pull chain hangs 0.14 m from the bulb. The wide light is a point: its shadow of the chain was a sharp
+            # dotted line 2 m long up the left wall (SEEN in look 5; in no approved picture). So in the wide light's
+            # two parts the pull chain throws no shadow. In the cone's parts it does, as before.
+            obs["room.lamp-chain"].visible_shadow = ob is not wo
             for name, passes in (("Direct", ("DIRECT",)), ("Back", ("INDIRECT",))):
                 parts[light + name], seconds[light + name] = one("lamp", passes)
                 seconds[light + name] = round(seconds[light + name], 1)
         obs["room.lamp"].visible_shadow = True
+        obs["room.lamp-chain"].visible_shadow = True
         if screen is not None:
             screen.hide_render = True
         return parts, seconds

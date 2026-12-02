@@ -155,20 +155,28 @@ What changed, and where it is written in full: `pipeline/blender/room/README.md`
   luminance to four places (0.4079 with `colourB`), so the bake's grey for the walls did not move.
 - The bulb: `lamp.bulbAboveRim` 0.04 -> 0.08 m (`src/scenes/room/layout.ts`); V1 hides the bulb.
 
-Looks in round 6, the room: 5 of 12. Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
+Looks in round 6, the room: 6 of 12. Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
 hand.before-draw, seed 1987):
 
-| View | before (8cbfbbd) | bake1 | mix2 | mix3 | look 5 (bake4) |
-| --- | --- | --- | --- | --- | ---|
-| V1 | 18.473 | 22.043 | 20.781 | 19.495 | 18.862 |
-| V2 | 20.638 | 16.958 | 17.126 | 16.694 | 16.785 |
-| V3 | 19.559 | 27.904 | 24.990 | 21.266 | 25.197 |
+| View | before (8cbfbbd) | bake1 | mix2 | mix3 | look 5 (bake4) | look 6 (bake5) |
+| --- | --- | --- | --- | --- | --- | --- |
+| V1 | 18.473 | 22.043 | 20.781 | 19.495 | 18.862 | 18.777 |
+| V2 | 20.638 | 16.958 | 17.126 | 16.694 | 16.785 | 16.385 |
+| V3 | 19.559 | 27.904 | 24.990 | 21.266 | 25.197 | 24.298 |
 
 bake1: the four parts, a plain bulb for the wide light, back 1, baked 2.8. mix2: back 0.6, baked 2.4. mix3: the wide
 light even with distance, back 0.5, the band at 1.05 m and off the right wall. Look 5: the door's sheet, the
 plaster's colour, the band off the left wall from z -0.2. V3 went from 21.266 to 25.197 with look 5: the left wall
 lost its band there and is 2 to 3 times as light as V3's picture (0.30 against 0.106), so the band had been hiding
 a wall that is too light. The cause is the wide light on the side walls.
+
+Look 6 (the lead's road (a), 7:51 AM MT): the wide light weaker towards the side walls in the bake (`bake.lamp.sides`:
+left 0.55, right 0.78), and the pull chain's shadow taken out of the wide light's parts (it drew a dotted line up the
+left wall; SEEN gone in `out/work/world/bandend6.left.png`). All three means came down a little. V3's wall patches
+are still 18 to 21 L* lighter than the picture (r1c1 to r1c3: 56 to 59 against 36 to 39), and five of V3's patches
+lie on things the frame does not have (the big crate and the chair of the picture; the men's stand-ins), so the
+wall alone cannot bring V3 to its picture. The four crops at look 6: wall beside the door 0.255, back wall top
+strip 0.078, wall upper right 0.123 (0.136 at look 5; the picture 0.097), door's pink 0.130; the pass line 3.28.
 
 Why V2 had gone further from its picture between c9c370d (18.139) and 8cbfbbd (20.638), by patch (MEASURED, dE to
 the picture before -> after): r2c4 +18.0 and r2c5 +17.4 (the painted band on the right wall, where V2 shows none);

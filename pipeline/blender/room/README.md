@@ -122,6 +122,19 @@ lamp = cone x coneDirect + wide x wideDirect + back x (cone x coneBack + wide x 
   neon's and the fill's groups were NOT baked again (their channels are kept byte for byte), so they are still as
   they were with no curtain: a new bake of the neon's group (233 s, film set) is a next step.
 
+- `sides` (`left` 0.55, `right` 0.78, `power` 4): the wide light is weaker towards the left wall and the right wall
+  than towards the back wall. Its weight follows the level direction it shines in:
+  1 - (1 - left) x l^power - (1 - right) x r^power, where l and r say how far that direction points left and right
+  (0 to 1). MEASURED on a test of small planes level with such a light (`out/work/room-bake/test_sides.py`, local):
+  left 0.551, right 0.780, back 1.000, the wall beside the door 0.973, the right wall at z 0.65 0.808, the left wall
+  at z 0.56 0.680 of the back's. Why (the lead's B93, road (a) of 7:51 AM MT): each wall follows the approved picture
+  that shows it most fully, and with one even wide light the left wall stood 2 to 3 times lighter than V3's and the
+  right wall 1.3 times lighter than V2's. The two numbers are those pictures' walls over the frame's, rounded
+  towards 1; they are a first try, not fitted twice.
+- The pull chain throws no shadow in the wide light's two parts. It hangs 0.14 m from the bulb and the wide light
+  is a point, so its shadow was a sharp dotted line about 2 m long up the left wall (SEEN in the stills of look 5;
+  no approved picture has it). In the cone's parts it throws its shadow as before.
+
 The four parts are kept as numbers in `out/work/room-bake/<set>.parts.npz` (about 14 MB a set, not in the repo). The
 three weights (`cone`, `wide`, `back`) need no new bake:
 
@@ -130,7 +143,7 @@ three weights (`cone`, `wide`, `back`) need no new bake:
   public/models/room/room.film.light.png --set film          (5.2 s, MEASURED)
 ```
 
-The angles, `evenAtM` and the greys need a new bake of the lamp's group (add `--lamp-lights wide` to bake the wide
+The angles, `evenAtM`, `doorCover`, `sides` and the greys need a new bake of the lamp's group (add `--lamp-lights wide` to bake the wide
 light's two parts only and keep the cone's from the parts file):
 
 ```
@@ -150,7 +163,8 @@ The mix in both sets: `cone` 1.0, `wide` 0.5, `back` 0.5; `lightGroups.lamp.bake
 | the lamp's group, four parts (MEASURED) | 413.2 s (86.7, 114.4, 88.6, 123.5) | 523.8 s (98.6, 155.7, 115.1, 154.4), with stills being drawn beside it |
 | the whole run with `--light-groups lamp` | 7 min 3 s | 8 min 51 s |
 | the lamp's group before (one part, grey 0.5) | 164.1 s | 215.7 s |
-| the light picture, bytes | 2,103,138 -> 1,968,893 | 2,051,421 -> 1,892,991 |
+| the wide light's two parts again with `sides` (look 6) | 3 min 45 s (92.6, 123.6 s) | 4 min 50 s (123.4, 159.7 s), three stills beside it |
+| the light picture, bytes | 2,103,138 -> 1,968,893 -> 1,964,802 (look 6) | 2,051,421 -> 1,892,991 -> 1,887,683 (look 6) |
 | the shapes file, bytes | 6,946,868 -> 6,946,868 | 1,070,256 -> 1,070,256 (the same size; the bulb moved) |
 
 Against `budgets` (config/showcase.json): every file is under `site.largestFileMb` 10; the light picture is 2048 by
@@ -162,20 +176,27 @@ The four crops of V1, linear light (boxes as parts of the width and height: wall
 is the back wall from 2.38 to 2.56 m up; wall upper right 0.80,0.03 to 0.93,0.12; door's pink 0.56,0.30 to
 0.60,0.40). All MEASURED:
 
-| crop | V1's copy | before (8cbfbbd) | now |
-|---|---|---|---|
-| wall beside the door | 0.272 | 0.116 | 0.262 |
-| back wall, top strip | 0.080 | 0.128 | 0.080 |
-| wall upper right | 0.097 | 0.065 | 0.136 |
-| door's pink | 0.134 | 0.174 | 0.130 |
-| wall beside the door over top strip (the pass line) | 3.39 | 0.91 | 3.27 |
+| crop | V1's copy | before (8cbfbbd) | look 5 | look 6 (`sides`) |
+|---|---|---|---|---|
+| wall beside the door | 0.272 | 0.116 | 0.262 | 0.255 |
+| back wall, top strip | 0.080 | 0.128 | 0.080 | 0.078 |
+| wall upper right | 0.097 | 0.065 | 0.136 | 0.123 |
+| door's pink | 0.134 | 0.174 | 0.130 | 0.130 |
+| wall beside the door over top strip (the pass line) | 3.39 | 0.91 | 3.27 | 3.28 |
 
 Not fitted, with numbers (MEASURED on the frames of the mix before the door's sheet, "mix3"): the side walls are
 lighter than their pictures. Left wall on V3: 0.30 and 0.21 against the picture's 0.106 and 0.183. Right wall on V2:
 0.33 to 0.34 against 0.25 to 0.27. Back wall, upper right, on V1: 0.136 against 0.097. The wide light is the same
 all round the bulb; the pictures are not (each picture was made on its own). A weight for the wide light by the
-compass direction it shines in (left 0.55, right 0.78, back 1.0 are the ratios above) would fit each wall to its
-picture; it needs a new bake of the wide light's two parts (3 min 42 s, film set). Not built: next step.
+compass direction it shines in (left 0.55, right 0.78, back 1.0 are the ratios above) was built and baked as look 6
+(`sides`, above). MEASURED after it: the patch means came down a little (V1 18.862 -> 18.777, V2 16.785 -> 16.385,
+V3 25.197 -> 24.298); V3's three wall patches read L 56 to 59 against the picture's 36 to 39 (58 to 65 before). MEASURED
+on the kept parts, the lamp's mixed light before -> after: left wall 1.5 m up at z 0.56 0.2214 -> 0.1585 (0.72), at
+z -0.6 0.1011 -> 0.0703 (0.70); right wall 1.4 m up at z 0.65 0.2203 -> 0.1811 (0.82); the wall beside the door
+0.1836 -> 0.1777 (0.97). So the lamp's baked light on the left wall fell by 28 to 30 percent, but V3's wall patches
+fell by only 8 to 20 percent in linear light: a part of that wall's light in the frame is not the lamp's baked
+group (the fill, the neon, the live lights). Which is UNKNOWN: a still of V3 with the lamp off says it
+(`node src/world/bench/still.mjs --view room.v3 --lamp 0 ...`) and comes before the next number is changed.
 
 Where two approved pictures disagree (written down, nothing built for it):
 
