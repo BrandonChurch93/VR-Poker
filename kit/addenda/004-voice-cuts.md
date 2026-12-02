@@ -23,3 +23,13 @@ Nothing about cuts. This call is the manager's. It takes no quality away: it kee
 ## 3. Why
 
 MEASURED by the build on the first scene, `bottle`, Dec 2, 2026, 12:16 AM MT (`audio/records/talk.bottle.md`): the cuts were placed in silence by level, and by the timing data the words of two rows ran outside them, D1.80 by 0.03 s at its start and 0.13 s at its end, D1.82 by 0.03 s at its end. Nothing was missing from the scene: the silences on both sides were wide enough to hold those words. A second call would have cost the scene's characters again and would not have changed where the build cuts.
+
+## 4. Added: what a spoken character is
+
+Added Dec 2, 2026, after the second scene. This is the Builder's reading B11 (`kit/PROGRESS.md`), which the manager lets stand and puts here so that the kit says what the build does.
+
+- A spoken character is a letter or a digit. A punctuation mark is not one.
+- Why. MEASURED by the build on the scene `mustache` (`audio/records/talk.mustache.md`): the timing data gave the full stop that ends D1.12 the stretch 5.52 to 5.92 s. That stretch holds the silence after the word (5.58 to 5.85 s by level) and the first 0.08 s of Sal's laugh, the cue D1.r03. Counted as a spoken character, the full stop put the boundary on sound.
+- So, wherever section 2 says "spoken character" or "word": the boundary between two rows lies in the longest measured silence between the last letter or digit of one row and the first letter or digit of the next, and the check "no word is clipped" reads letters and digits.
+- The level half of the rule is unchanged: nothing louder than the silence line of `kit/12-SOUND.md`, section 6, is left outside a cut.
+- A cue or a wordless sound has no spoken character. What is sent after its bracketed text (the Builder's B10) is part of its sound.
