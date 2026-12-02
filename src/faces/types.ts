@@ -2,7 +2,7 @@
 // Everything here is plain data. A Face is what one man's face is at one tick: a function of the
 // world, the tick and the committed files, and of nothing else (kit/14-FACES.md; src/core/CONTRACT.md).
 import type { ShowcaseConfig } from "../core/config";
-import type { Vec3, World } from "../core/world";
+import type { ManState, SpokenLine, Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 
 /** A turn in radians. In the head's own space: yaw to his left is positive, pitch down is positive. */
@@ -30,7 +30,7 @@ export interface BodyFace {
   brow?: number;
 }
 
-/** Numbers of the head itself (src/faces/CONTRACT.md, section 8). Until the head file carries them, the STATED ones. */
+/** Numbers of the head itself (CONTRACT, section 8). Until the head file carries them, the STATED ones. */
 export interface HeadNumbers {
   /** How far an eyeball turns when the eyeLook shape of that way is at 1, degrees. */
   eyeTurnDegrees: { in: number; out: number; up: number; down: number };
@@ -38,65 +38,78 @@ export interface HeadNumbers {
   blinkShutAt: { left: number; right: number };
 }
 
-/** One marked instant of a line (pipeline/faces/FORMAT.md). `s` is seconds from the line's start. */
-export interface Moment {
-  s: number;
-  /** "closure": the lips are shut (M, B, P). "teeth": lower lip on the teeth (F, V). "peak": the mouth at its widest. "laugh": a pulse of a laugh. "rest": a pause with a resting mouth. */
-  kind: "closure" | "teeth" | "peak" | "laugh" | "rest";
-  /** 0 to 1: how much it matters among moments of its own kind. */
-  weight: number;
-  /** For a closure or a teeth moment: the stretch over which it holds, seconds from the line's start. */
-  from: number;
-  to: number;
+/** A marked stretch of a line (pipeline/faces/FORMAT.md, section 4). Frames, both ends counted. */
+export interface Mark {
+  kind: "closed" | "teeth" | "open" | "rest";
+  first: number;
+  last: number;
+  best: number;
 }
 
-/** A stretch of the line in which the line itself aims the eyes and lids (kit/14, section 6, last point). */
-export interface LookMark {
-  from: number;
-  to: number;
-}
-
-/** A small move of the head or the brows on a word he leans on. */
+/** A small move on a word he leans on (FORMAT, section 6). `frame` is the peak; rise and fall are frames. */
 export interface Accent {
-  s: number;
-  kind: "nod" | "brow" | "tilt" | "shake";
-  /** 0 to 1. */
-  strength: number;
-  /** How long it takes, seconds. */
-  seconds: number;
+  kind: "nod" | "lift" | "beat" | "brow";
+  frame: number;
+  amount: number;
+  rise: number;
+  fall: number;
 }
 
-/** The performance of one row, as this folder plays it. Made from the pipeline's file by readPerformance. */
+/** The mood from a frame on, until the next (FORMAT, section 7). It is already in the curves. */
+export interface MoodSpan {
+  frame: number;
+  name: string;
+  strength: number;
+}
+
+/** The performance of one row, as readPerformance gives it from public/faces/<row id>.json. */
 export interface Performance {
-  lineId: string;
+  v: 1;
+  id: string;
   man: ManName;
-  /** Samples a second (faces.bakeHz) and how many there are. */
-  hz: number;
-  frames: number;
-  seconds: number;
+  kind: string;
   /** True: made from the letters alone, no voice yet. */
   silent: boolean;
-  /** One list of `frames` values for each shape that moves. A shape that is not here is 0. */
-  curves: Record<string, Float32Array>;
-  moments: Moment[];
-  looks: LookMark[];
+  seconds: number;
+  /** Frames a second (faces.bakeHz) and how many there are. */
+  hz: number;
+  frames: number;
+  timing: { from: string; checked: boolean };
+  /** For each shape the line moves: one byte a frame, or one byte held. A byte b is the value b / 255. */
+  curves: Record<string, Uint8Array | number>;
+  /** [first frame, last frame, word]: for a caption and the viewer. Nothing here moves by it. */
+  words: [number, number, string][];
+  marks: Mark[];
+  steps: { hz: number; per: number; picks: string[] };
   accents: Accent[];
+  mood: MoodSpan[];
+  /** [first frame, last frame]: on these frames the file's own lid, squint and wide curves win over the live lids. */
+  looks: [number, number][];
+}
+
+/** The parts of the world faceAt reads. A whole World fits. */
+export interface FaceWorld {
+  seed: number;
+  men: Record<ManName, ManState>;
+  talk: { speaking: readonly SpokenLine[] };
 }
 
 export interface FaceInput {
   man: ManName;
-  world: Readonly<Pick<World, "seed" | "men" | "talk">>;
+  world: Readonly<FaceWorld>;
   tick: number;
   config: ShowcaseConfig;
   /** The performance of world.men[man].lineId, or null when he says nothing or the row has no file. */
   performance?: Performance | null;
+  /** The performance of the line he said last: for the way out of a line, and deeper breaths after a laugh. */
+  lastPerformance?: Performance | null;
   seat?: Seat;
   body?: BodyFace;
   /** True (and left out): steps of faces.stepHz. False: smooth. */
   stepped?: boolean;
-  /** The line he said last, for the deeper breaths after a laugh. */
-  lastPerformance?: Performance | null;
   head?: HeadNumbers;
+  /** His resting face between lines. Left out: restOf(man). */
+  rest?: Readonly<Record<string, number>>;
 }
 
 export type LineState = "none" | "playing" | "no-file" | "over" | "cut";
@@ -113,12 +126,14 @@ export interface Face {
   head: { yaw: number; pitch: number; roll: number };
   /** Radians: the share of a big look that the shoulders take. */
   shoulders: { yaw: number };
-  /** chest: -1 breathed out to 1 breathed in. depth: 1 is plain, more after a laugh. */
-  breath: { chest: number; depth: number };
+  /** chest: -1 breathed out to 1 breathed in. depth: 1 is plain, more after a laugh. beat: 0 to 1, a pulse of a laugh now. */
+  breath: { chest: number; depth: number; beat: number };
   /** 0 open to 1 shut. */
   blink: number;
   /** Room space: where the eyes aim. held: the look has settled. away: a glance away from a long look. */
   gaze: { point: Vec3; held: boolean; away: boolean };
-  line: { id: string | null; state: LineState; second: number };
-  layers: { mouth: "line" | "live"; lids: "live" | "line-look"; closure: number };
+  /** frame: the frame of the file the face shows, or -1. closed: that frame lies in a marked closure. */
+  line: { id: string | null; state: LineState; frame: number; closed: boolean; silent: boolean; mood: string | null };
+  /** Who has the mouth and the lids at this tick (kit/14, section 6, last point). */
+  layers: { mouth: "line" | "live"; lids: "live" | "line-look"; ease: number };
 }
