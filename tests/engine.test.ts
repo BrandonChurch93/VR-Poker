@@ -1,0 +1,270 @@
+// The engine, the takes, the storage and the address (kit/05-ARCHITECTURE.md). Every test steps ticks itself.
+import { describe, expect, it } from "vitest";
+import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } from "../src/capture/worldtake";
+import { gamePresets } from "../src/capture/presets";
+import { readAddress, nearestName, readCards, type Known } from "../src/core/address";
+import { config } from "../src/core/config";
+import { createEngine, inOrder } from "../src/core/engine";
+import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/storage";
+import { makeSystems } from "../src/core/systems";
+import { SYSTEM_ORDER } from "../src/core/world";
+import { runNight } from "../src/game/night";
+import { firstNightMemory, writeMemory } from "../src/talk";
+import { nightHook } from "../src/talk/hook";
+
+const text = (v: unknown) => JSON.stringify(v);
+const night = (seed: number, autoplay = true) => {
+  const set = makeSystems();
+  return { set, engine: createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay }) };
+};
+
+describe("the engine", () => {
+  it("steps the systems in the fixed order, whatever order they were given in", () => {
+    const { systems } = makeSystems();
+    const sorted = inOrder([...systems].reverse());
+    const slots = sorted.map((s) => SYSTEM_ORDER.indexOf(s.slot));
+    expect(slots).toEqual([...slots].sort((a, b) => a - b));
+    expect(() => inOrder([systems[0], systems[0]])).toThrow(/Two systems/);
+  });
+
+  it("gives the same state at tick N whether the ticks ran one at a time or in groups", () => {
+    const N = 9000;
+    const one = night(1987).engine;
+    for (let i = 0; i < N; i++) one.step(1);
+    const groups = night(1987).engine;
+    let left = N;
+    for (const size of [1, 7, 60, 613, 2000, 5000, 10000]) {
+      const n = Math.min(size, left);
+      groups.step(n);
+      left -= n;
+    }
+    expect(left).toBe(0);
+    expect(groups.world.tick).toBe(N);
+    expect(text(groups.world)).toBe(text(one.world));
+    // And by live play's way: real milliseconds turned into whole ticks, never more than the catch-up limit for a frame.
+    const live = night(1987).engine;
+    let frames = 0;
+    while (live.world.tick < N) {
+      const stepped = live.follow(frames % 3 === 0 ? 1000 : 16.7);
+      expect(stepped).toBeLessThanOrEqual(live.ctx.clock.maxCatchUpTicks);
+      frames++;
+      if (live.world.tick > N) throw new Error("stepped past N");
+      if (N - live.world.tick < live.ctx.clock.maxCatchUpTicks) {
+        live.step(N - live.world.tick);
+      }
+    }
+    expect(text(live.world)).toBe(text(one.world));
+  });
+
+  it("plays one whole hand to its end in capture by scripted inputs, and the state shows it", () => {
+    const { engine } = night(1987);
+    const seen: string[] = [];
+    let ticks = 0;
+    while (!seen.includes("hand_ended") && ticks < 60000) {
+      engine.step(1);
+      ticks++;
+      for (const e of engine.world.game.happenings) seen.push(e.kind);
+    }
+    for (const kind of ["night_started", "hand_started", "ante_called", "deal_done", "turn_started", "move", "hand_ended"]) expect(seen).toContain(kind);
+    const world = engine.world;
+    expect(world.mode).toBe("capture");
+    expect(world.game.view?.handNumber).toBe(1);
+    expect(world.game.happenings.some((e) => e.kind === "hand_ended")).toBe(true);
+    expect(seen.filter((k) => k === "move").length).toBeGreaterThan(0);
+    // The player's own moves came through the move reader's list, not from inside the game.
+    expect(world.sound.events.length).toBeGreaterThan(0);
+    expect(world.talk.said).toBeGreaterThan(0);
+    expect(world.things.list.some((t) => t.id === "pot")).toBe(true);
+  });
+
+  it("plays a hand from moves a script names by tick, with no made-up player", () => {
+    // The script's rows are read off a night the made-up player played: his moves, each on its tick.
+    const first = night(2);
+    const rows: { tick: number; presses: string[] }[] = [];
+    let ended = -1;
+    while (ended < 0 && first.engine.world.tick < 60000) {
+      const tick = first.engine.world.tick;
+      first.engine.step(1);
+      if (first.engine.world.hands.moves.length) rows.push({ tick, presses: first.engine.world.hands.moves.map((m) => `move:${JSON.stringify(m)}`) });
+      if (first.engine.world.game.happenings.some((e) => e.kind === "hand_ended")) ended = first.engine.world.tick;
+    }
+    expect(ended).toBeGreaterThan(0);
+    expect(rows.length).toBeGreaterThan(0);
+    const again = startNight({ preset: "night.first", seed: 2, script: rows, autoplay: false });
+    expect(again.autoplay).toBe(false);
+    again.engine.step(ended);
+    const strip = (w: typeof again.engine.world) => text({ ...w, hands: { ...w.hands, autoplay: false, reading: [] } });
+    expect(strip(again.engine.world)).toBe(strip(first.engine.world));
+  });
+
+  it("plays the night on paper, happening for happening, with the real talk joined", () => {
+    for (const seed of [2, 3]) {
+      const { engine, set } = night(seed);
+      let ticks = 0;
+      while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
+      expect(engine.world.game.over).toBe(true);
+      const paper = runNight({ seed, hook: nightHook(seed) })
+        .events.filter((e) => e.kind !== "reader_cards")
+        .map((e) => {
+          const { readerWhy: _why, ...rest } = e as typeof e & { readerWhy?: unknown };
+          return rest;
+        });
+      expect(text(set.game.night()!.events)).toBe(text(paper));
+      expect(engine.world.talk.said).toBe(paper.filter((e) => e.kind === "line_said").length);
+    }
+  });
+});
+
+describe("takes", () => {
+  it("a take made twice is the same file", () => {
+    const a = worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 }));
+    const b = worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 }));
+    expect(b).toBe(a);
+    expect(worldTakeText(parseWorldTake(a))).toBe(a);
+    expect(worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1988, ticks: 3000 }))).not.toBe(a);
+  });
+
+  it("a frame read alone from the take is the frame of a run", () => {
+    const take = makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 });
+    const run = startNight({ preset: "hand.whole", seed: 1987 });
+    expect(run.startTick).toBe(take.startTick);
+    const wanted = [0, 1, 59, 600, 1234, 2999, 3000];
+    // Out of order first: a frame never needs the one before it.
+    const alone = new Map([...wanted].reverse().map((t) => [t, text(worldAt(take, t))]));
+    let at = 0;
+    for (const t of wanted) {
+      run.engine.step(t - at);
+      at = t;
+      expect(alone.get(t)).toBe(text(run.engine.world));
+    }
+  });
+
+  it("writes down every sound event of the night so far", () => {
+    const take = makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 });
+    const run = startNight({ preset: "hand.whole", seed: 1987 });
+    run.engine.step(3000);
+    expect(text(take.sound)).toBe(text(run.engine.world.sound.events));
+    expect(take.sound.some((e) => e.kind === "line")).toBe(true);
+    expect(take.sound.some((e) => e.id === "bed.room_tone" && e.tick === 0)).toBe(true);
+    for (let i = 1; i < take.sound.length; i++) expect(take.sound[i].tick).toBeGreaterThanOrEqual(take.sound[i - 1].tick);
+  });
+
+  it("every preset of the game starts where it says", () => {
+    const stageAt: Record<string, string> = { "hand.before-draw": "before_draw", "hand.draw": "draw", "hand.after-draw": "after_draw", "hand.showdown": "showdown" };
+    for (const name of Object.keys(gamePresets)) {
+      const started = startNight({ preset: name });
+      expect(started.notes).toEqual([]);
+      const world = started.engine.world;
+      expect(world.preset).toBe(name);
+      if (gamePresets[name].reached) expect(gamePresets[name].reached!(world)).toBe(true);
+      else expect(world.tick).toBe(0);
+      if (stageAt[name]) expect(world.game.view?.stage).toBe(stageAt[name]);
+      if (name.startsWith("keys.")) expect(world.game.view?.keysHand || world.game.view?.stage === "keys_offer" || world.game.happenings.some((e) => e.kind === "keys_offered")).toBeTruthy();
+    }
+    expect(startNight({ preset: "night.later" }).engine.world.talk.memory.nightsPlayed).toBeGreaterThan(0);
+    expect(startNight({ preset: "night.first" }).engine.world.talk.memory.nightsPlayed).toBe(0);
+    // A preset name that is not one is repaired, with a note.
+    const odd = startNight({ preset: "hand.nothing" });
+    expect(odd.preset).toBe("night.first");
+    expect(odd.notes.length).toBe(1);
+  });
+
+  it("deals the player the cards the address names", () => {
+    const cards = readCards("As,Ks,Qs,Js,10s").cards;
+    const started = startNight({ preset: "hand.before-draw", seed: 5, cards });
+    const mine = started.engine.world.game.view!.seats.You.cards.map((c) => `${c.rank}${c.suit}`).sort();
+    expect(mine).toEqual(cards.map((c) => `${c.rank}${c.suit}`).sort());
+  });
+});
+
+describe("what is remembered across nights", () => {
+  const store = (start: Record<string, string> = {}): Store & { kept: Record<string, string> } => {
+    const kept = { ...start };
+    return { kept, getItem: (k) => (k in kept ? kept[k] : null), setItem: (k, v) => void (kept[k] = v) };
+  };
+  it("goes round: what is saved is what is read", () => {
+    const s = store();
+    const memory = { nightsPlayed: 4, lastNightBust: true, heard: ["C1", "D3"] };
+    expect(saveMemory("live", s, memory)).toBe(true);
+    expect(JSON.parse(s.kept[STORAGE_KEY]).version).toBe(1);
+    expect(loadMemory("live", s)).toEqual(memory);
+    expect(loadMemory("autopilot", s)).toEqual(memory);
+  });
+  it("reads broken or missing storage as a first night", () => {
+    const first = firstNightMemory();
+    expect(loadMemory("live", null)).toEqual(first);
+    expect(loadMemory("live", store())).toEqual(first);
+    for (const broken of ["", "{", "null", "[]", '{"version":2,"nightsPlayed":3,"lastNightBust":false,"heard":[]}', '{"version":1,"nightsPlayed":-1,"lastNightBust":false,"heard":[]}', '{"version":1,"nightsPlayed":2,"lastNightBust":"no","heard":[]}', '{"version":1,"nightsPlayed":2,"lastNightBust":false,"heard":[1]}'])
+      expect(loadMemory("live", store({ [STORAGE_KEY]: broken }))).toEqual(first);
+    const throwing: Store = {
+      getItem: () => {
+        throw new Error("storage is turned off");
+      },
+      setItem: () => {
+        throw new Error("storage is full");
+      },
+    };
+    expect(loadMemory("live", throwing)).toEqual(first);
+    expect(saveMemory("live", throwing, first)).toBe(false);
+  });
+  it("is not read and not written in capture", () => {
+    let reads = 0;
+    const watched: Store = { getItem: () => (reads++, writeMemory({ nightsPlayed: 9, lastNightBust: true, heard: [] })), setItem: () => void reads++ };
+    expect(loadMemory("capture", watched)).toEqual(firstNightMemory());
+    expect(loadMemory("capture", watched, { nightsPlayed: 3, lastNightBust: false, heard: [] }).nightsPlayed).toBe(3);
+    expect(saveMemory("capture", watched, firstNightMemory())).toBe(false);
+    expect(reads).toBe(0);
+  });
+  it("a night that ends is remembered as one more night played", () => {
+    const { engine } = night(2);
+    let ticks = 0;
+    while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
+    expect(engine.world.talk.memory.nightsPlayed).toBe(1);
+  });
+});
+
+describe("the address", () => {
+  const known: Known = {
+    modes: ["live", "autopilot", "capture"],
+    stubModes: ["probe", "face"],
+    tiers: ["rough", "preview", "film"],
+    presets: Object.keys(gamePresets),
+    views: ["none", "standins", "normals", "linear"],
+    cameras: ["eyes", "wide"],
+    lines: ["A1.01", "E2.02", "B12.22"],
+    gags: [],
+    defaults: { mode: "live", tier: "rough", preset: "night.first", view: "none", camera: "eyes", seed: 1987, width: 1280, height: 720, captions: true },
+  };
+  it("reads good values as they are, with no note", () => {
+    const a = readAddress("?mode=capture&tier=film&seed=42&preset=hand.draw&cards=As,Kd,10h,9c,2s&line=E2.02&captions=0&stats=1&view=normals", known);
+    expect(a.notes).toEqual([]);
+    expect(a).toMatchObject({ mode: "capture", tier: "film", seed: 42, preset: "hand.draw", line: "E2.02", gag: null, captions: false, stats: true, view: "normals" });
+    expect(a.cards).toEqual([{ rank: 14, suit: "s" }, { rank: 13, suit: "d" }, { rank: 10, suit: "h" }, { rank: 9, suit: "c" }, { rank: 2, suit: "s" }]);
+    const none = readAddress("", known);
+    expect(none.notes).toEqual([]);
+    expect(none).toMatchObject({ mode: "live", tier: "rough", seed: null, preset: "night.first", cards: null, line: null, gag: null, captions: true, stats: false, view: "none" });
+  });
+  it("repairs a bad value to the nearest good one, with a note for each", () => {
+    const a = readAddress("?mode=captur&tier=FILM&seed=-5&preset=hand.drw&cards=As,As,Zz&line=e2.2&gag=cigar&captions=maybe&stats=2&view=normal&w=3&h=abc", known);
+    expect(a).toMatchObject({ mode: "capture", tier: "film", seed: 0, preset: "hand.draw", line: "E2.02", gag: null, captions: true, stats: false, view: "normals", width: 16, height: 720 });
+    expect(a.cards).toEqual([{ rank: 14, suit: "s" }]);
+    for (const name of ["mode", "tier", "seed", "preset", "cards", "line", "gag", "captions", "stats", "view", "w", "h"]) expect(a.notes.some((n) => n.includes(`${name}=`))).toBe(true);
+    expect(readAddress("?seed=1e99", known).seed).toBe(4294967295);
+    expect(readAddress("?seed=12.6", known).seed).toBe(13);
+    expect(readAddress("?seed=", known).seed).toBe(1987);
+    expect(readAddress("?tier=xyzzy", known).tier).toBe("rough");
+    expect(readAddress("?preset=keys", known).preset).toBe("night.first");
+  });
+  it("answers probe and face with a note that they are stubs", () => {
+    for (const mode of ["probe", "face"] as const) {
+      const a = readAddress(`?mode=${mode}`, known);
+      expect(a.mode).toBe(mode);
+      expect(a.notes.join(" ")).toMatch(/stub/);
+    }
+  });
+  it("finds the nearest name", () => {
+    expect(nearestName("Preview", ["rough", "preview", "film"], "rough")).toBe("preview");
+    expect(nearestName("flim", ["rough", "preview", "film"], "rough")).toBe("film");
+    expect(nearestName("", ["rough", "preview", "film"], "rough")).toBe("rough");
+  });
+});
