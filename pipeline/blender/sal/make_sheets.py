@@ -96,7 +96,40 @@ if WHAT == 'body':
         lines.append(f"MEASURED seated ({LEVEL}): bones {b.get('bones', {}).get('count')}, eyes {z['eyeZ']} m, head top {z['headTopZ']} m, lowest point {z['bodyLowestZ']} m. "
                      f"The table disc and the seat box are plain stand-ins for the stills; they are not exported.")
     lines.append('Same light in every built view. Plain colours, no look materials (those are put on by name in the browser).')
-    save(stack([r1, r2], "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
+    rows = [r1, r2]
+    oc = os.path.join(SH, 'outline.png')
+    if os.path.exists(oc):
+        rows.append(row([('OUTLINE: width of the silhouette as a share of the height, at each twentieth of the height (outline.py)', Image.open(oc))], 620))
+        g = json.load(open(os.path.join(OUT, 'outline.json')))
+        for v in ('front', 'side'):
+            lines.append(f"MEASURED outline, {v}: P1 " + ' '.join(f'{x:.2f}' for x in g['P1.' + v]))
+            lines.append(f"MEASURED outline, {v}: build " + ' '.join(f'{x:.2f}' for x in g['built.' + v]) +
+                         f"  body's largest gap {g['gap.' + v]['bodyLargest']:+.3f} at twentieth {g['gap.' + v]['bodyAtTwentieth']}")
+    ev = os.path.join(OUT, 'eyes_v1.json')
+    if os.path.exists(ev):
+        from PIL import ImageDraw
+        E = json.load(open(ev))
+
+        def marked(im, m):
+            im = im.convert('RGB').copy()
+            im.thumbnail((1000, 1000))
+            d = ImageDraw.Draw(im)
+            for kk, col in (('top', (255, 255, 0)), ('eyes', (0, 255, 255)), ('chin', (255, 120, 255))):
+                y = round(m[kk] * im.height)
+                d.line([(0, y), (im.width, y)], fill=col, width=1)
+                d.text((6, y - 12), f'{kk} {m[kk]:.3f}', fill=col, font=font(12))
+            return im
+        items = [('COPY of the whole V1; lines READ off it', marked(v1, E['V1 (read off the copy)']))]
+        for name, r in E['rows'].items():
+            hip = name.split()[-1]
+            f = f"{st}/seated.{LEVEL}.v1cam.png" if abs(float(hip) - json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'body.json')))['hipAboveSeatM']) < 1e-6 else f"{st}/seated.{LEVEL}.hip{hip}.v1cam.png"
+            if os.path.exists(f):
+                items.append((f'BUILT from the camera of room.v1, {name}; lines worked out', marked(Image.open(f), r)))
+            lines.append(f"MEASURED in the view room.v1, {name}: top of head {r['top']:.3f}, eyes {r['eyes']:.3f}, chin {r['chin']:.3f} of the frame's height (seated eyes {r['eyeZ']} m)")
+        v = E['V1 (read off the copy)']
+        lines.append(f"READ off the copy of V1: top of head {v['top']:.3f}, eyes {v['eyes']:.3f}, chin {v['chin']:.3f}")
+        rows.append(row(items, 420))
+    save(stack(rows, "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
 else:
     st = os.path.join(OUT, 'stills', 'actions')
     idx = json.load(open(os.path.join(st, 'index.json')))

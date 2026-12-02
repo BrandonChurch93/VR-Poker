@@ -28,7 +28,7 @@
         "move": [
           0,
           0,
-          -0.008
+          -0.004
         ]
       },
       {
@@ -42,7 +42,7 @@
           }
         ],
         "scale": [
-          1.24,
+          1.13,
           1.06,
           1.0
         ],
@@ -90,7 +90,7 @@
         ],
         "move": [
           0,
-          -0.012,
+          -0.018,
           -0.008
         ]
       },
@@ -126,7 +126,7 @@
           }
         ],
         "scale": [
-          1.15,
+          1.13,
           1.0,
           1.0
         ],
@@ -149,7 +149,7 @@
         "move": [
           0,
           -0.004,
-          -0.021
+          -0.016
         ]
       },
       {
@@ -157,9 +157,9 @@
         "why": "jowls: heavy cheeks that hang beside the mouth and past the jaw",
         "mirror": true,
         "at": [
-          0.058,
-          0.008,
-          -0.1
+          0.055,
+          0.004,
+          -0.094
         ],
         "radius": [
           0.042,
@@ -167,8 +167,8 @@
           0.036
         ],
         "move": [
-          0.024,
-          -0.006,
+          0.014,
+          -0.008,
           -0.012
         ]
       },
@@ -239,22 +239,48 @@
         "frontUntilY": 0.0
       },
       {
+        "op": "ramp",
+        "why": "the cheeks hang wider than the temples and run down into the collar: below the mouth the head is widest, no jaw line shows and no neck (F1)",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.085,
+            "to": -0.108
+          },
+          {
+            "axis": "y",
+            "from": 0.09,
+            "to": 0.06
+          }
+        ],
+        "scale": [
+          1.45,
+          1.0,
+          1.0
+        ],
+        "about": [
+          0,
+          0.07,
+          0
+        ]
+      },
+      {
         "op": "blob",
-        "why": "double chin: a soft roll under the chin, jowl to jowl (a wide, gentle push: nothing folds)",
+        "why": "double chin: the flesh under the chin comes forward as a roll, jowl to jowl (placed on the under-chin: before the sculpt it runs back from y -16 at z -114 to y +25 at z -124)",
         "at": [
           0,
-          -0.005,
-          -0.134
+          0.012,
+          -0.1225
         ],
         "radius": [
-          0.05,
-          0.04,
-          0.02
+          0.058,
+          0.03,
+          0.011
         ],
         "move": [
           0,
-          -0.02,
-          -0.008
+          -0.025,
+          0.0
         ]
       },
       {
@@ -292,13 +318,13 @@
         ],
         "move": [
           0,
-          -0.012,
+          -0.014,
           -0.001
         ],
         "swell": [
-          0.12,
           0.25,
-          0.3
+          0.4,
+          0.45
         ]
       },
       {
@@ -335,7 +361,7 @@
         ],
         "move": [
           0,
-          0.0045,
+          0.003,
           0
         ]
       },
@@ -423,7 +449,7 @@
         ],
         "move": [
           0,
-          -0.007,
+          -0.0105,
           -0.0015
         ]
       },
@@ -553,29 +579,29 @@
         "why": "the fold between the chin and the roll under it",
         "line": [
           [
-            -0.058,
-            -0.106
+            -0.05,
+            -0.104
           ],
           [
-            -0.032,
-            -0.117
+            -0.028,
+            -0.111
           ],
           [
             0,
-            -0.1215
+            -0.1135
           ],
           [
-            0.032,
-            -0.117
+            0.028,
+            -0.111
           ],
           [
-            0.058,
-            -0.106
+            0.05,
+            -0.104
           ]
         ],
-        "width": 0.006,
+        "width": 0.005,
         "depth": 0.008,
-        "frontUntilY": 0.01
+        "frontUntilY": 0.02
       },
       {
         "op": "crease",
@@ -603,7 +629,7 @@
           ]
         ],
         "width": 0.0045,
-        "depth": 0.004,
+        "depth": 0.003,
         "frontUntilY": 0.0
       },
       {
@@ -749,13 +775,13 @@
         "masks": [
           {
             "axis": "y",
-            "from": 0.03,
-            "to": 0.05
+            "from": 0.012,
+            "to": 0.032
           },
           {
             "axis": "z",
-            "from": 0.05,
-            "to": 0.03
+            "from": 0.058,
+            "to": 0.04
           },
           {
             "axis": "z",
@@ -769,7 +795,7 @@
             "to": 0.076
           }
         ],
-        "heightM": 0.005,
+        "heightM": 0.011,
         "clay": "hair"
       },
       {
@@ -868,13 +894,13 @@
           0.0062
         ],
         "radius": [
-          0.017,
+          0.018,
           0.01,
-          0.0038
+          0.0045
         ],
         "move": [
           0,
-          -0.0045,
+          -0.007,
           -0.0004
         ]
       },
@@ -885,17 +911,17 @@
         "at": [
           0.032,
           -0.015,
-          -0.0135
+          -0.015
         ],
         "radius": [
-          0.018,
+          0.019,
           0.012,
-          0.0065
+          0.008
         ],
         "move": [
           0,
-          -0.0075,
-          -0.0008
+          -0.0105,
+          -0.001
         ]
       },
       {
@@ -904,20 +930,20 @@
         "mirror": true,
         "line": [
           [
-            0.02,
-            -0.024
+            0.019,
+            -0.026
           ],
           [
             0.032,
-            -0.029
+            -0.032
           ],
           [
             0.05,
-            -0.023
+            -0.025
           ]
         ],
         "width": 0.0038,
-        "depth": 0.0036,
+        "depth": 0.0045,
         "frontUntilY": 0.0
       }
     ],
@@ -1047,8 +1073,8 @@
   "stand": {
     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
     "neckRadiusM": [
-      0.12,
-      0.11
+      0.14,
+      0.115
     ],
     "neckBackM": 0.07,
     "shouldersM": [
@@ -1058,7 +1084,7 @@
     ],
     "dropM": 0.19,
     "neckHalfHeightM": 0.1,
-    "neckTopAboveChinM": 0.03
+    "neckTopAboveChinM": 0.012
   },
   "presetTuning": {
     "note": "where the same weights give a different mouth on one template, that template's own weights for a preset; counted in that candidate's hours"

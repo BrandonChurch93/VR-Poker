@@ -584,7 +584,9 @@
       "Donnie": 0.95,
       "Sal": 0.83
     },
-    "note": "tableDiameterM and reachM are written on picture T. The rest are starting numbers: the heights were read roughly from picture L by the planner, and the build measures L and V1 itself at Phase 2 and corrects them; the pictures win. In a headset the table is placed eyeAboveTableM below the player's own eyes when they sit down, so every player reaches the same things. In capture the eyes are at eyeHeightM."
+    "vinceStandingM": 1.8,
+    "seatHeightM": 0.45,
+    "note": "tableDiameterM and reachM are written on picture T. The rest are starting numbers: the heights were read roughly from picture L by the planner, and the build measures L and V1 itself at Phase 2 and corrects them; the pictures win. In a headset the table is placed eyeAboveTableM below the player's own eyes when they sit down, so every player reaches the same things. In capture the eyes are at eyeHeightM. vinceStandingM is how tall Vince would stand, in metres; with heightsRelativeToVince it gives each man's height. The pictures give only how the three men compare (L) and that their seated eyes are about level with each other and a little above the player's own (V1); 1.8 is the build's starting number, chosen by the men's builder so that the seated eyes come out between 0.10 and 0.16 m above eyeHeightM. seatHeightM is the height of a seat's top above the floor, in metres: picture T says only 'seat height' for the crate, and 0.45 is the table builder's stand-in for an ordinary chair. Both came from the code on Dec 2, 2026 (kit/REQUESTS.md, row 7; Decision B76)."
   },
   "clock": {
     "tickHz": 60,
@@ -812,7 +814,181 @@
         "Vince": 12,
         "Donnie": 15
       },
-      "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time."
+      "blinkCloseShare": 0.3333333333333333,
+      "blinkShutTicks": 2,
+      "bigLookDegrees": 35,
+      "lookBlinkDelaySeconds": 0.05,
+      "eyeSeconds": 0.13,
+      "headDelaySeconds": 0.1,
+      "headSeconds": 0.5,
+      "shoulderDelaySeconds": 0.25,
+      "shoulderSeconds": 0.9,
+      "headShare": 0.6,
+      "eyeComfortDegrees": {
+        "yaw": 22,
+        "up": 14,
+        "down": 18
+      },
+      "headMaxDegrees": {
+        "yaw": 60,
+        "up": 20,
+        "down": 28
+      },
+      "shoulderFromDegrees": 30,
+      "shoulderShare": 0.35,
+      "shoulderMaxDegrees": 20,
+      "eyeUse": 0.9,
+      "dartDegrees": {
+        "yaw": 4,
+        "pitch": 2.5
+      },
+      "glanceHoldSeconds": [
+        3.5,
+        7
+      ],
+      "glanceAwaySeconds": [
+        0.4,
+        1
+      ],
+      "glanceDegrees": {
+        "yaw": 11,
+        "pitch": 5
+      },
+      "listenDelaySeconds": [
+        0.4,
+        1.5
+      ],
+      "listenRiseSeconds": 0.3,
+      "listenHoldSeconds": 1,
+      "listenFallSeconds": 0.5,
+      "listenShakeDegrees": 4,
+      "laughBreath": 0.6,
+      "laughBreathSeconds": 4,
+      "lineEaseSeconds": 0.2,
+      "accentSettle": 0.15,
+      "listenMixes": [
+        {},
+        {
+          "mouthSmileLeft": 0.25,
+          "cheekSquintLeft": 0.15
+        },
+        {
+          "browOuterUpLeft": 0.3,
+          "browOuterUpRight": 0.2,
+          "browInnerUp": 0.15
+        },
+        {
+          "eyeSquintLeft": 0.3,
+          "eyeSquintRight": 0.3,
+          "mouthPressLeft": 0.15,
+          "mouthPressRight": 0.15
+        },
+        {
+          "mouthFrownLeft": 0.15,
+          "mouthFrownRight": 0.15
+        }
+      ],
+      "temperMix": {
+        "browDownLeft": 0.6,
+        "browDownRight": 0.6,
+        "eyeSquintLeft": 0.3,
+        "eyeSquintRight": 0.3,
+        "noseSneerLeft": 0.25,
+        "noseSneerRight": 0.25,
+        "mouthFrownLeft": 0.3,
+        "mouthFrownRight": 0.3,
+        "mouthPressLeft": 0.25,
+        "mouthPressRight": 0.25
+      },
+      "tellMixes": {
+        "sal_puffs_faster": {
+          "cheekSquintLeft": 0.15,
+          "cheekSquintRight": 0.15,
+          "eyeSquintLeft": 0.12,
+          "eyeSquintRight": 0.12
+        },
+        "vince_toothpick_stops": {
+          "mouthPressLeft": 0.25,
+          "mouthPressRight": 0.25,
+          "eyeSquintLeft": 0.15,
+          "eyeSquintRight": 0.15
+        },
+        "donnie_grins": {
+          "mouthSmileLeft": 0.35,
+          "mouthSmileRight": 0.35,
+          "cheekSquintLeft": 0.25,
+          "cheekSquintRight": 0.25
+        },
+        "donnie_goes_quiet": {
+          "mouthPressLeft": 0.3,
+          "mouthPressRight": 0.3,
+          "browInnerUp": 0.2
+        }
+      },
+      "stillTells": [
+        "vince_toothpick_stops",
+        "donnie_goes_quiet"
+      ],
+      "puffMix": {
+        "mouthPucker": 0.5,
+        "cheekSquintLeft": 0.2,
+        "cheekSquintRight": 0.2
+      },
+      "smileMix": {
+        "mouthSmileLeft": 0.7,
+        "mouthSmileRight": 0.7,
+        "cheekSquintLeft": 0.4,
+        "cheekSquintRight": 0.4
+      },
+      "browUpMix": {
+        "browInnerUp": 0.6,
+        "browOuterUpLeft": 0.6,
+        "browOuterUpRight": 0.6
+      },
+      "browDownMix": {
+        "browDownLeft": 0.7,
+        "browDownRight": 0.7
+      },
+      "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time. The keys from blinkCloseShare to browDownMix came from LIVE in src/faces/live.ts on Dec 2, 2026 (kit/REQUESTS.md, row 4; Decision B76), value for value: STATED starting numbers of the face player's builder, none of them measured against a picture and none judged by a reviewer. Each one's unit and reason is under notes.",
+      "notes": {
+        "blinkCloseShare": "Unit: share of a blink. The lids close faster than they open; the rest of the blink opens.",
+        "blinkShutTicks": "Unit: ticks. The lids stay fully shut this long, so one face step always holds a full closure.",
+        "bigLookDegrees": "Unit: degrees. A look that turns further than this brings a blink with it (kit/14, section 6: \"one more at a big change of look\").",
+        "lookBlinkDelaySeconds": "Unit: seconds. The blink of a big look starts just after the eyes leave.",
+        "eyeSeconds": "Unit: seconds. How long the eyes take to a new look: they lead.",
+        "headDelaySeconds": "Unit: seconds. The head starts after the eyes.",
+        "headSeconds": "Unit: seconds. How long the head takes.",
+        "shoulderDelaySeconds": "Unit: seconds. The shoulders start last.",
+        "shoulderSeconds": "Unit: seconds. How long the shoulders take.",
+        "headShare": "Unit: share. The share of a look the head takes; the eyes keep the rest.",
+        "eyeComfortDegrees": "Unit: degrees. The most the eyes keep of a look once the head has come round.",
+        "headMaxDegrees": "Unit: degrees. The most the head turns from the trunk.",
+        "shoulderFromDegrees": "Unit: degrees. Past this yaw the shoulders join in.",
+        "shoulderShare": "Unit: share. The share of the rest of the turn the shoulders take.",
+        "shoulderMaxDegrees": "Unit: degrees. The most the shoulders turn.",
+        "eyeUse": "Unit: share of an `eyeLook*` shape. The most of an eye shape a look may use, so the iris stays inside the lids.",
+        "dartDegrees": "Unit: degrees. The size of a small dart of the eyes; every second dart comes back.",
+        "glanceHoldSeconds": "Unit: seconds. How long he holds the player's eye before he looks off (kit/14: \"Nobody stares at the player all night\").",
+        "glanceAwaySeconds": "Unit: seconds. How long he looks off.",
+        "glanceDegrees": "Unit: degrees. How far off he looks.",
+        "listenDelaySeconds": "Unit: seconds. When a listener answers a line of another man.",
+        "listenRiseSeconds": "Unit: seconds. The answer comes on.",
+        "listenHoldSeconds": "Unit: seconds. The answer stays.",
+        "listenFallSeconds": "Unit: seconds. The answer goes.",
+        "listenShakeDegrees": "Unit: degrees. The small shake or nod of a listener.",
+        "laughBreath": "Unit: added to depth 1. How much deeper he breathes after a laugh.",
+        "laughBreathSeconds": "Unit: seconds. For how long.",
+        "lineEaseSeconds": "Unit: seconds. The way from the last frame of a line to the face between lines.",
+        "accentSettle": "Unit: share of the nod. The small settle after a nod or lift.",
+        "listenMixes": "Unit: shape values. The small faces of a man who listens, one picked by seed for each line.",
+        "temperMix": "Unit: shape values at the top temper step. The scowl between lines; a lower step shows its share.",
+        "tellMixes": "Unit: shape values. What each tell puts in the face.",
+        "stillTells": "Unit: names. Tells under which the eyes stop darting.",
+        "puffMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
+        "smileMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
+        "browUpMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
+        "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face."
+      }
     },
     "budgets": {
       "film": {

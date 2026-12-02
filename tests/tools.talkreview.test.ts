@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE } from "../tools/lib/mixer.mjs";
 import { captionParts } from "../src/talk/captions";
@@ -192,5 +192,47 @@ describe("the eight pieces of script/review_set.json as they ship today", () => 
       // The words on a caption card are the row's own words, nothing added.
       for (const [i, st] of shown.stretches.entries()) if (st.line) expect(cards[i].blocks[1].text.replace(/\n/g, " ")).toBe(LINE.get(st.line.id)!.spoken.slice(st.line.from, st.line.to));
     }
+  });
+});
+
+describe("talkreview --take: the rows of a take against the rows of the piece", () => {
+  const log = [
+    { tick: -400, id: "A1.02", kind: "line", take: 0 }, // of the night before the stretch
+    { tick: 900, id: "A2.01", kind: "line", take: 1 },
+    { tick: 120, id: "A1.02", kind: "line" },
+    { tick: 120, id: "chip.toss", kind: "one" },
+    { tick: 900, id: "A6.27", kind: "line", action: "play" },
+    { tick: 950, id: "A6.27", kind: "line", action: "stop" },
+    { tick: 2000, id: "A3.07", kind: "line" }, // at the take's own length: outside it
+  ];
+
+  it("keeps the voice rows inside the take's stretch, by tick and then by their place in the log", () => {
+    expect(voiceRowsOf(log, 2000)).toEqual([
+      { tick: 120, id: "A1.02", take: 0 },
+      { tick: 900, id: "A2.01", take: 1 },
+      { tick: 900, id: "A6.27", take: 0 },
+    ]);
+    expect(voiceRowsOf(log, 2001).map((r: any) => r.id)).toEqual(["A1.02", "A2.01", "A6.27", "A3.07"]);
+    expect(voiceRowsOf([], 100)).toEqual([]);
+  });
+
+  it("says nothing when the take's rows are the piece's in order, and names every place that differs", () => {
+    expect(takeFault(["A1.02", "A2.01"], ["A1.02", "A2.01"])).toBeNull();
+    const swapped = takeFault(["A1.02", "A2.01"], ["A2.01", "A1.02"])!;
+    expect(swapped).toContain("2 places differ");
+    expect(swapped).toContain("row 1: the piece has A1.02, the take says A2.01");
+    const short = takeFault(["A1.02", "A2.01"], ["A1.02"])!;
+    expect(short).toContain("1 place differs");
+    expect(short).toContain("row 2: the piece has A2.01, the take says nothing");
+    const long = takeFault(["A1.02"], ["A1.02", "A9.99"])!;
+    expect(long).toContain("row 2: the piece has no row, the take says A9.99");
+    const many = takeFault(Array.from({ length: 12 }, (_, i) => `a${i}`), Array.from({ length: 12 }, (_, i) => `b${i}`))!;
+    expect(many).toContain("12 places differ");
+    expect(many).toContain("and 4 more");
+  });
+
+  it("the piece the take is held against is the review set's hand, 23 rows", () => {
+    expect(OWN.inRoomKey).toBe("hand");
+    expect(reviewSet.pieces.find((p: any) => p.key === OWN.inRoomKey).ids.length).toBe(23);
   });
 });

@@ -93,7 +93,7 @@ neck.add(head.root);                                 // the scene places and siz
 const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
 
-Where the shipped head file lives is UNKNOWN to this folder (it is the head builder's and the lead's to say); the path above is the viewer's default and one argument.
+The shipped head file is to live at `public/models/sal/sal-head.film.glb` and `.rough.glb`, written by the head's one command at the Look lock and not before (STATED by the lead, Dec 2, 5:13 AM MT); the path above is the viewer's default and one argument.
 
 In `draw(world, frame)`:
 
@@ -196,19 +196,19 @@ The own thing (Sal's cigar): when its node carries `extras.rideM` (one [x, y, z]
 
 ## 8. What the head file must carry, and what it carries today
 
-Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` at commit `origin/agent/blender-look` on Dec 2, 2026 (MEASURED with `readGlb`). The player depends on the names below and on nothing else of the file.
+Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` at `origin/agent/blender-look` 2aa71f1 on Dec 2, 2026, 5:39 AM MT (MEASURED with `readGlb` and `tests/faces.head.test.ts`). The player depends on the names below and on nothing else of the file.
 
 | Needed | Today | State |
 | --- | --- | --- |
-| One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece, 68 names (film) and 47 (rough) | there |
-| Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0414, -0.0002, -0.0082) and mirrored, metres | there |
+| One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece; film 68 names and 17,777 points; rough 53 names and 7,900 points | there |
+| Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0394, -0.0002, -0.0082) and mirrored, metres; the ball is 21.9 mm in radius | there |
 | A node for the man's own thing (`cigar`; later `toothpick`) | `cigar`, child of `head` | there |
-| Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; no name of their own | enough for playing; see request 3 |
+| Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; told apart by the point attribute `_PART` (0 skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums, 5 mouth_interior; the names in `extras.partNumbers` of `head`), on every point of both heads | there |
 | Lids | part of `head`, moved by `eyeBlink*`, `eyeSquint*`, `eyeWide*`, `eyeLook*` | there |
-| How far an eyeball turns at `eyeLook*` = 1 | not in the file. In `pipeline/blender/look/look.json`: in 30, out 32, up 22, down 26 degrees | MISSING: request 1 |
-| The value of `eyeBlink*` at which the lids meet | not in the file. The rest face already holds a share of the blink (`restMix`) | MISSING: request 2 |
-| How the own thing rides the lip (the cigar follows the mean move of a ring of lip points in the head's stills) | not in the file | MISSING: request 3 |
-| On the rough head: the eight `eyeLook*` shapes | only `eyeLookInLeft`, `eyeLookOutRight` | MISSING: request 5 |
+| How far an eyeball turns at `eyeLook*` = 1 | `extras.eyeTurnDegrees` of `head`: in 30, out 32, up 22, down 26, on both heads. Read by `headNumbersOf` | there |
+| The value of `eyeBlink*` at which the lids meet | `extras.blinkShutAt` of `head`: left 1, right 1, on both heads. Read by `headNumbersOf`. At that value 0 of 240 front points of either eyeball show, on both heads | there |
+| How the own thing rides the lip (the cigar follows the mean move of a ring of lip points in the head's stills) | `extras.ridesOn` "head" and `extras.rideM` of `cigar`: 47 shapes (film), 34 (rough), metres. Read by `rideMOf`. At `jawOpen` 1 the cigar ends 3.8 mm (film) and 6.2 mm (rough) from the skin that was beside it | there |
+| On the rough head: the eight `eyeLook*` shapes | all eight, and both `eyeBlink*` | there |
 
 A shape named in a `Face` that the loaded head does not carry is left out and listed in `head.missing`; nothing fails at run time. The gate's check "every file's shapes exist on its man's head" is for the film head.
 
@@ -221,9 +221,9 @@ const viewer = mountFaceViewer({ container, renderer?, config, man, lineId, step
 
 - `container`: the element the viewer fills. `renderer`: the engine's, if it has one; left out, the viewer makes its own on a canvas inside the container and draws on its own loop. With the engine's renderer the engine calls `viewer.draw()` once a drawn frame and keeps the size of its canvas itself.
 - `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>models/<man>/<man>-head.film.glb`.
-- Three more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1).
+- Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` shows the rough head file; left out, the film one).
 - It gives back `{ ready, setMan, setLine, setStepped, setShape, at, play, stop, face, draw, dispose }`.
-- What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks).
+- What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks; whether the eye numbers come from the head file; how far the man's own thing has ridden from its place).
 - The sound is started by the page: the Play button (a press) starts the row's sound file and the row together, and the row then follows the sound's own clock. A silent row plays on the page's clock. The viewer makes no sound of its own and reads no letter or word time.
 - The viewer turns the head root by `face.head` and `face.shoulders`, so nods and looks show; in the game the man's scene does that.
 
@@ -233,17 +233,17 @@ MEASURED Dec 2, 2026, about 4:57 AM MT, on the bench page in the build's own sof
 
 ## 10. Requests to other owners
 
-State on Dec 2, 2026, 5:00 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
+State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/REQUESTS.md`.
 
-1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. PASSED ON by the lead (4:51 AM). Until it is built: `HEAD_NUMBERS_STATED` in `live.ts` (in 30, out 32, up 22, down 26), STATED.
-2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. PASSED ON. Until then: 1 and 1, STATED. MEASURED on the head built here: at 1 the film head shows 0 of 160 front points of each eyeball; the rough head shows 1 of 160 of the right eyeball (`tests/faces.head.test.ts`, which fails on it and stays strict).
-3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. PASSED ON; planned by the head's builder (STATED, 5:00 AM): `extras.rideM` on the node `cigar` and a point attribute `_PART` on the head. The player reads `rideM` when it is there (section 7). Until then the cigar keeps its place in the head and does not ride the lip.
+1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. BUILT at blender-look 8a77c1c and read here (MEASURED: found on both heads). `HEAD_NUMBERS_STATED` in `live.ts` is now only the fall-back for a head file with no such numbers.
+2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. BUILT at 8a77c1c: the file says left 1, right 1, and the player reads it. MEASURED at 8a77c1c: one point of the right eyeball (number 46 of `eyeball_R`, the inner lower corner) still showed on both heads. MENDED by the head's builder as a shape; MEASURED at 2aa71f1: 0 of 240 front points of either eyeball show in a blink, on both heads. `tests/faces.head.test.ts` passes on it, as strict as before.
+3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. BUILT at 8a77c1c and read here (MEASURED: `ridesOn`, `rideM` and `_PART` found on both heads). With a head file that has no `rideM` the cigar keeps its place in the head. MEASURED at 8a77c1c: the rough head's ride was a tenth of its lip's move (24.5 mm apart at `jawOpen` 1). MENDED by the head's builder; MEASURED at 2aa71f1: 6.2 mm apart (rough), 3.8 mm (film). The test for it allows half of the lip's move; that half is the test's own starting number, STATED there and logged by the lead.
 4. Lead (config): the numbers of `LIVE` in `live.ts` belong in `faces.live`. ANSWERED: they stay in `LIVE` with their names as `faces.live.*`; the table in section 7 is the list, so the move is a copy.
-5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. PASSED ON. Today the rough head's eyeballs still turn (by code) and its lids stay.
+5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. BUILT at 8a77c1c (MEASURED: the rough head carries all eight).
 6. Men's scenes: two fields in their own slice, both optional here: `startledAt` (the tick of a loud noise near him: a blink follows) and `lastLineId` (the line he said last: the ease out of a cut line, deeper breaths after a laugh). GOES TO the engine's owner. The player plays without them. One more, small: on a cut the scene may set `lineUntil` to the cut tick; today it leaves it, and the player then holds the last frame (a resting mouth) until the old `lineUntil` before it eases.
 7. Pipeline of faces, settled with its owner by message (4:46 AM) and written in both files:
    - A look: the key `looks`, `[[first frame, last frame], ...]`. On those frames the file's `eyeBlink*`, `eyeSquint*`, `eyeWide*` win over the live lids (a blink still goes through, section 6). Not a mark, never in a step's pick.
    - Rule 4 stays: the last step shows the last frame; the bake keeps every `closed` mark a whole step clear of it.
    - Rule 3 stays: a free step shows its middle frame.
    - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
-8. Where the shipped head file lives is UNKNOWN (no head is under `public/` yet). The viewer's default is `<url>models/<man>/<man>-head.{film|rough}.glb`, and `headUrl` overrides it.
+8. Where the shipped head file lives: ANSWERED by the lead (5:13 AM): `public/models/sal/sal-head.film.glb` and `.rough.glb`, written at the Look lock and not before. That is the viewer's default (`<url>models/<man>/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.

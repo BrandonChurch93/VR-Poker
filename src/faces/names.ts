@@ -3,6 +3,7 @@
 import { config as defaultConfig, shapeNames } from "../core/config";
 import type { ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
+import type { HeadNumbers } from "./types";
 
 /** The order in which men are told apart when two blinks would fall together. */
 export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
@@ -34,6 +35,33 @@ export const emptyShapes = (man: string, c: ShowcaseConfig = defaultConfig): Rec
   const out: Record<string, number> = {};
   for (const n of shapeNames(man, c)) out[n] = 0;
   return out;
+};
+
+/**
+ * The numbers a head file carries about itself: the extras of its node `head` (in three.js, the
+ * node's userData). Null when the file does not carry the eye turns; the blink value falls back to
+ * 1 when only that is not there.
+ */
+export const headNumbersOf = (extras: unknown): HeadNumbers | null => {
+  const e = (extras ?? {}) as Record<string, any>;
+  const turn = e.eyeTurnDegrees;
+  if (!turn || !(turn.in > 0 && turn.out > 0 && turn.up > 0 && turn.down > 0)) return null;
+  const shut = e.blinkShutAt;
+  return {
+    eyeTurnDegrees: { in: Number(turn.in), out: Number(turn.out), up: Number(turn.up), down: Number(turn.down) },
+    blinkShutAt: shut && shut.left > 0 && shut.right > 0 ? { left: Number(shut.left), right: Number(shut.right) } : { left: 1, right: 1 },
+  };
+};
+
+/** The ride of an own thing from the extras of its node, or null: only [x, y, z] lists of numbers are kept. */
+export const rideMOf = (extras: unknown): Record<string, number[]> | null => {
+  const ride = ((extras ?? {}) as Record<string, unknown>).rideM;
+  if (!ride || typeof ride !== "object") return null;
+  const out: Record<string, number[]> = {};
+  for (const [name, m] of Object.entries(ride as Record<string, unknown>)) {
+    if (Array.isArray(m) && m.length >= 3 && m.slice(0, 3).every((v) => typeof v === "number" && Number.isFinite(v))) out[name] = [m[0], m[1], m[2]];
+  }
+  return Object.keys(out).length > 0 ? out : null;
 };
 
 /**
