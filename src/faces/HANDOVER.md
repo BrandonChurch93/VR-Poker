@@ -33,7 +33,7 @@ NOT the head builder's newer `agent/blender-look` 1470e734 (brows raise less; no
 | 2e51e1b8 | ADDENDUM 013, the face's part: a line whose timing record has no word gets no words (no mouth shape, no closure mark on a letter time) and wears the laugh its `sound_lead` and direction name over the whole cut. `recordHasNoWord` in `faces.mjs`; `tests/pipeline-faces.noword.test.ts` (6 tests) | made-up cuts of C6.21 of 1.4, 2.54 and 3.9 s. Today's shipped C6.21 has a word in its record: no row file changed |
 | 6a904b32 | THE SMILE: optional `faces.live.smileTakesAway` (shape: share). The rest face's value of a named shape is lowered by body.smile times the share. `smileTakesAwayOf`, `restUnderSmile` in `live.ts`; `tests/faces.smile.test.ts` (6 tests) | key absent on `main`: the face player's output is as before. With `{ mouthFrownLeft: 1, mouthFrownRight: 1, mouthShrugLower: 1 }` (a trial, never committed): frown 0.3, 0.2, 0.1, 0 and shrug 0.45, 0.3, 0.15, 0 at body.smile 0.25, 0.5, 0.75, 1 (0.4 and 0.6 at every step without it) |
 | eaee06af | THE CIGAR IN THE HAND: `BodyFace.thingOut`, optional, 0 to 1, left out 0. The man's own shapes (`sal_cigarClench`) are scaled by 1 minus it, last of all. CONTRACT request 11 answered. `tests/faces.thingout.test.ts` (6 tests) | 0, 0.5, 1 at rest: the whole clench, half, none. At every tick of the baked row D1.r03: the line's own clench times (1 - thingOut), the jaw unmoved. 0 or left out: the face of before |
-| 41c3cdfd | Merge of `main` 1432b70c (addendum 014). The tip that was pushed and tested | tsc clean; `npx vitest run tests/faces tests/pipeline-faces`: 91 passed, 8 skipped, 0 failed, 11 files; check: 0 FAIL |
+| 41c3cdfd, then the merge of `main` 9012fed4 | Merges of `main`. The whole suite ran on e0dbc169 (41c3cdfd plus this file); after the merge of 9012fed4 (only `kit/` moved) the bake moved no byte | tsc clean; `npx vitest run tests/faces tests/pipeline-faces`: 91 passed, 8 skipped, 0 failed, 11 files; check: 0 FAIL |
 
 JOB 4 AND JOB 5 ARE TRIALS (the lead, 3:02 PM MT) until a fresh reviewer has seen sheets 5 to 10 by letter.
 A fresh reviewer (r19) saw sheets 1 to 4, the bake BEFORE job 4, without the key. STATED by the lead, its counts:
@@ -423,7 +423,7 @@ clip stepped and smooth, side by side, with the build's pick named; the four pre
 | `node out/work/faces/rowdiff.mjs <dir before> <dir after>` (git-ignored, this machine) | which rows' curves moved between two bakes | 2 s |
 | `npx vitest run tests/faces.look.night.test.ts` | the look in a real night | about 11 s |
 | `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 13.4 s: 11 files, 99 tests: 91 passed, 8 skipped (one file, the body test: no body is built on this machine), 0 failed, at 41c3cdfd |
-| `npx vitest run` | the whole suite, alone, on the commit that holds this section | @@WHOLE@@ (this cell is filled by the commit after the run; if it still reads as a mark, the count is in the hand-over mail to the lead) |
+| `npx vitest run` | the whole suite, alone, on the commit that holds this section | 11 min 52 s (711.79 s), 3:06 to 3:18 PM MT, alone, on e0dbc169 (`main` 1432b70c merged in; the head built from `main` in `out/work/`, no body built): 160 files: 157 passed, 2 failed, 1 skipped; 1,708 tests: 1,682 passed, 2 FAILED, 24 skipped. Failure 1, ours, a time-out: `tests/faces.test.ts`, "nothing past faces.checks.maxShapeValue, and nothing under 0, in any mix the moods use", 5,188 ms against the 5,000 ms limit; alone right after, that file passes 16 of 16 and the test takes 3,393 ms. The test was not changed; told to the lead. Failure 2, not ours: `tests/sound.notebuy.test.ts`, "the laugh's string is the script's, and the two rows are in the scene's order": it expects C6.21's old string "[laughing, caught off guard, quick] [laughs] Heh." and the script on `main` now says "[a real laugh, caught off guard, three beats] ..." (addendum 013). Told to the lead |
 
 ## 10. The exact next steps for a fresh owner
 
@@ -523,6 +523,9 @@ G. The head's mount at 1.18: if `src/faces/body.ts` changes, a test that holds f
 - The build's capture browser runs its pictures faster than the clock; a measure of real time on a
   page needs a browser started without `--disable-frame-rate-limit`.
 
+- (fourth owner) `tests/faces.test.ts`, "nothing past faces.checks.maxShapeValue ...", takes 3.4 s alone and ran out of its
+  5 s inside the whole suite (5,188 ms). It is the second faces test that does so (see `faces.live` above). Not changed:
+  a longer limit for the test, or fewer mixes in it, is the lead's to allow.
 - (fourth owner) Never chain the push after the tests with `;`. MEASURED fault of mine: the merge
   4b008f02 was pushed with a broken import (`seatedHead` had become `plainSeatedHead` on `main`),
   because the push stood after the tests with `;`. Use `&&`, read the result, then push. Mended in bb73f239.
