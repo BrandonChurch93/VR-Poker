@@ -3,7 +3,7 @@
 FIRST LINE: THREE TRIALS ARE PUSHED TO THIS BRANCH AND NONE IS JOINED (the brows M1 and M2, the cheeks K1).
 RULED AT 3:31 PM: K1 IS NOT JOINED AS IT IS; THE FIRST JOB IS K2 (K1's lid gap with M1's pouch under the lid);
 M2's BROWS STAND AND ARE JOINED WITH K2. THEN THE OPEN LAUGH (the preset is this builder's again; sheet E is
-sent, nothing committed), THE TEETH, THE SMILE'S CORNERS, THE STROKES, THE SPECK. TWO NUMBERS GOT WORSE WITH
+sent, nothing committed), THE TEETH, THE SMILE'S CORNERS (measured at 3:36 PM, not built), THE STROKES, THE SPECK. TWO NUMBERS GOT WORSE WITH
 K1 AND STAND OPEN. No head is called passed. The game stays on main's head.
 
 Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 2:19 PM to about
@@ -304,8 +304,54 @@ What I know (MEASURED unless marked):
   `build_head.py` lines 693 to 696): a change of the smile's most moved point moves the cigar's place unless
   `acrossFromMiddleM` (line 1340) holds it, which it does today (0.0241).
 - mouthSmile is a shape the laugh and the smile use: tell /root/faces_owner_four before any push, with what moves.
-- NOT MEASURED by me: how far the lips' line at the middle rises with the smile against the corner (my read of it
-  printed nothing; it needs the lips' line picked by hand). Do that first.
+- THE LIPS' MIDDLE AGAINST THE CORNER (MEASURED 3:33 to 3:36 PM on the branch's film head, K1 in it; no build).
+  Worse first: in none of the mixes read does the corner come above the upper lip's edge at the middle, and
+  with the jaw at 0.55 and more the opening's ends lie 5.8 to 11.6 mm UNDER it (2.9 and 5.3 mm at 0.25).
+  (1) On the mesh (`python3 out/work/h9/smile_line.py <glb> name:mix ...`, under 1 s; `out/work/h9/smile_line.txt`).
+  Heights are y in mm, up is +. The middle = the lowest edge of the upper lip within 6 mm of the face's middle
+  (the lip = what `mouthRollUpper` moves by over 0.3 of its most). The corner = the smile's most moved skin
+  point. From rest to smile 1 the middle rises 4.2 mm (-61.5 to -57.3) and the corner point 20.1 mm (-79.7 to
+  -59.6): it starts 18.3 mm under the middle and ends 2.4 mm under it; with face C's lip raise and cheeks it
+  ends level (-0.1, 0.1 mm); with the jaw at 0.55 it is 5.5 mm under, at 0.75 7.5 mm under.
+  MIND: that point lies at 55.6 mm from the middle at rest and the opening seen from the front ends at 42.5 to
+  46.5 mm, so it is NOT SHOWN that it is the lips' own corner; it may sit in the fold beside it. The second
+  read does not lean on it.
+
+| mix | upper lip, lowest edge at the middle: y mm | lower lip, highest edge at the middle: y mm | corner his right: x, y mm | corner his left: x, y mm | corner over middle mm: right, left | corners' width mm | upper lip's lowest edge by 10 mm bands from the middle outward, his left side, y less the middle's mm |
+|---|---|---|---|---|---|---|---|
+| rest | -61.5 | -60.7 | -55.6, -79.7 | 55.8, -79.4 | -18.3, -18.0 | 111.4 | -0.1, -1.4, -5.4, -9.8, -11.1 |
+| smile 0.5 | -59.4 | -58.7 | -58.5, -69.7 | 58.7, -69.4 | -10.3, -10.0 | 117.2 | 0.0, -0.9, -2.2, -7.4, -7.6 |
+| smile 1 | -57.3 | -56.6 | -61.4, -59.6 | 61.6, -59.4 | -2.4, -2.1 | 123.0 | 0.0, -1.2, -1.2, -4.0, -6.5 |
+| smile 1, clench 0.7 | -57.3 | -56.6 | -61.4, -59.6 | 61.6, -59.4 | -2.4, -2.1 | 123.0 | 0.0, -0.6, -0.3, 3.0, -5.9 |
+| smile 1, cheeks 0.6 | -57.1 | -56.6 | -61.6, -58.5 | 61.8, -58.2 | -1.3, -1.1 | 123.4 | 0.0, -1.2, -1.2, -3.9, -6.4 |
+| face C, jaw 0 | -52.7 | -56.2 | -60.4, -52.8 | 60.6, -52.6 | -0.1, 0.1 | 121.0 | 0.1, -1.3, -1.5, 1.6, -7.5 |
+| face C, jaw 0.55 | -54.0 | -75.9 | -57.2, -59.6 | 57.4, -59.3 | -5.5, -5.3 | 114.6 | 0.0, -2.3, -3.7, -3.8, -13.7 |
+| face C, jaw 0.75 | -54.6 | -83.1 | -56.1, -62.0 | 56.3, -61.8 | -7.5, -7.2 | 112.3 | 0.0, -2.7, -5.8, -6.1, -15.9 |
+
+  (2) On the opening as the player's eye meets it (`python3 out/work/h9/slot_line.py <names>` on the pictures
+  `opening.py` saves; `out/work/h9/slot_line.txt`). Heights in mm from the lower edge of the upper front teeth.
+  An end = the mean over the outer 3 mm of that side. With smile 1 and the clench alone the lips part only
+  beside the cigar (22.0 to 42.5 mm on his left), so there is no line to read across the middle.
+
+| mix | opening: from, to mm across | top edge at the middle | centre at the middle | his right end: centre, less the middle's centre, less the middle's top | his left end: the same three | top edge by 10 mm bands from the middle outward, less the middle's: his right / his left |
+|---|---|---|---|---|---|---|
+| smile 1, clench 0.7 | 22.0 to 42.5 | the opening does not cross the middle |
+| smile 1, clench 0.7, mouthUpperUp 0.6 | -45.5, 43.0 | 9.5 | 8.0 | 8.5, 0.5, -1.0 | 6.7, -1.3, -2.8 | 0.9, 0.9, 0.3, -0.7, -0.9 / 0.6, 0.2, 0.7, 3.6, -1.0 |
+| face C, jaw 0 | -45.5, 43.0 | 9.9 | 8.2 | 8.7, 0.5, -1.2 | 7.5, -0.7, -2.4 | 0.9, 0.2, 0.3, -0.7, -0.9 / 0.6, 0.0, 0.5, 3.6, -0.1 |
+| face C, jaw 0.25 | -47.0, 43.0 | 9.8 | 3.9 | 6.9, 3.0, -2.9 | 4.5, 0.6, -5.3 | 0.7, -0.3, -0.5, -1.7, -2.2 / 0.4, -0.9, -0.9, 0.6, -3.4 |
+| face C, jaw 0.55 | -46.5, 42.5 | 9.6 | -1.1 | 3.8, 4.9, -5.8 | 1.4, 2.4, -8.3 | 0.3, -1.1, -1.4, -2.9, -4.0 / 0.2, -1.6, -3.3, -3.2, -6.6 |
+| face C, jaw 0.65 | -46.0, 42.5 | 9.5 | -2.8 | 2.4, 5.2, -7.1 | 0.0, 2.8, -9.5 | 0.2, -1.2, -1.5, -3.2, -4.4 / 0.0, -2.0, -4.0, -4.3, -7.8 |
+| face C, jaw 0.75 | -46.0, 42.5 | 9.3 | -4.5 | 1.5, 6.0, -7.9 | -1.2, 3.3, -10.6 | 0.2, -1.4, -1.7, -3.5, -5.0 / 0.1, -2.0, -4.6, -5.4, -8.9 |
+| face C, jaw 0.85 | -45.5, 42.5 | 9.0 | -6.2 | 0.2, 6.4, -8.8 | -2.6, 3.7, -11.6 | 0.2, -1.3, -1.7, -3.6, -5.1 / 0.0, -2.2, -5.2, -6.3, -10.0 |
+
+  So: the upper lip's edge runs level within 1 mm across the mouth with the jaw shut (one rise of 3.6 mm on his
+  left at 30 to 40 mm), and falls toward the ends by 4.0 (his right) and 6.6 mm (his left) at jaw 0.55, by 5.1
+  and 10.0 mm at 0.85. His left end lies 2.4 to 2.8 mm lower than his right in every row with the jaw at 0.25
+  and more. F1's corners "well above the middle" (STATED by r19) are not reached in any of these mixes.
+  MY PROPOSAL, NOT BUILT: a `shapeOps` blob for `mouthSmile*` on the lips' ends themselves (up, and a little
+  back), tried one value at a time, read with these two scripts before and after, the faces' owner told
+  first. What F1's copy measures here (the corners' height over the middle, in mouth widths) was
+  NOT read by me from the picture.
 
 ### 3. THE FINER STROKES AND MORE POINTS UNDER THE BROW (ruled YES by r18, about 2,000 points; NOT BUILT)
 
@@ -421,12 +467,14 @@ What I know (MEASURED unless marked):
 | `python3 out/work/h9/corner_draw.py <glb> <stem> R` | 16 s |
 | `python3 out/work/h9/mouth_seen.py <glb> <mix>` | about 25 s |
 | sheet E: `bash out/work/h9/sheetE_stills.sh` (12 stills) | 103 s |
+| `python3 out/work/h9/opening.py <glb> name:mix ...` | about 40 s a mix |
+| `python3 out/work/h9/smile_line.py <glb> name:mix ...`; `python3 out/work/h9/slot_line.py <names>` | under 1 s each |
 | sheet E's reads: `bash out/work/h9/sheetE_reads.sh`, `bash out/work/h9/sheetE_open.sh`, `python3 out/work/h9/sheetE.py` | about 1.5 min, 1 min, 5 s |
 | the whole `npx vitest run` | 703 s (11 min 43 s) |
 
 The tools of this turn are in `out/work/h9/` (git-ignored; sent to the lead as a tar): `quick.sh`, `trial.sh`,
 `trial2.sh`, `fold.py`, `lid.py`, `brow_ends.py`, `stage.py`, `corner.py`, `seen.py`, `corner_draw.py`,
-`mouth_seen.py`, `opening.py`, `sheetE*.sh`, `sheetE.py`, `speck_mend_toy.py`, `decim_toy.py`, `stretch_where.py`, `why.py`, `reads_table.py`, `blind_sheet.py`, `mixes.sh`. `setop.py` is for
+`mouth_seen.py`, `opening.py`, `smile_line.py`, `slot_line.py`, `sheetE*.sh`, `sheetE.py`, `speck_mend_toy.py`, `decim_toy.py`, `stretch_where.py`, `why.py`, `reads_table.py`, `blind_sheet.py`, `mixes.sh`. `setop.py` is for
 trials only (it breaks the file's layout): make the last edit of `sal.json` by hand.
 
 ## What failed in this turn (do not try again as it was)
