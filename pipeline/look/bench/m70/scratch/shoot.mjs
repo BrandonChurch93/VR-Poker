@@ -50,10 +50,13 @@ try {
       const eyes = b.eyesAt();
       const pxs = { left: b.px(...eyes.left), right: b.px(...eyes.right) };
       const numbers = b.numbers();
+      const ids = b.ids();
       if (undo) { await (new Function("I", "b", `return (${undo})(I, b)`))(I, b); }
-      return { picture, pxs, numbers, note, marked: b.eyesMarked(), info: { calls: I.renderer.info.render.calls, triangles: I.renderer.info.render.triangles, programs: I.renderer.info.programs.length, textures: I.renderer.info.memory.textures } };
+      return { picture, ids, pxs, numbers, note, marked: b.eyesMarked(), info: { calls: I.renderer.info.render.calls, triangles: I.renderer.info.render.triangles, programs: I.renderer.info.programs.length, textures: I.renderer.info.memory.textures } };
     }, { ...job.camera, lamp, trial, fn: trial ? String(trials[trial].on) : "", undo: trial && trials[trial].off ? String(trials[trial].off) : "" });
     fs.writeFileSync(path.join(out, `${name}.png`), Buffer.from(got.picture.split(",")[1], "base64"));
+    fs.writeFileSync(path.join(out, `${name}.ids.png`), Buffer.from(got.ids.picture.split(",")[1], "base64"));
+    job.legend = got.ids.legend;
     const box = (p) => [Math.round(p[0] - 58 * (px / 1280)), Math.round(p[1] - 22.5 * (px / 1280)), Math.round(116 * (px / 1280)), Math.round(45 * (px / 1280))];
     job.shots.push({ name, lamp: Number(lamp), trial, px: got.pxs, boxes: { left: box(got.pxs.left), right: box(got.pxs.right) }, numbers: got.numbers, note: got.note, marked: got.marked, info: got.info, ms: Date.now() - t0 });
     console.log(name, "lamp", lamp, trial, `${Date.now() - t0} ms`, JSON.stringify(got.note ?? ""));

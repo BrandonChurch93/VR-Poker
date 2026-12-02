@@ -237,7 +237,7 @@ asks only whether the ball around a thing meets it, which drew the stand-ins' si
 whole. A mesh that bones move, and a mesh of many copies, keep three.js's answer, since their geometry's box is not
 where they are drawn; the lamp's own picture is walked as three.js walks it. MEASURED: 20 draws a sample with the
 three stand-ins (26 before the box rule, 38 uncut), by `bench/cost.mjs`; `node src/world/bench/casters.mjs` prints
-what is walked into it, thing by thing, with its shape and its height. The room's baked light does not read it. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
+what is walked into it, thing by thing, with its shape and its height. On Dec 2, 2026 at 4:40 PM MT it was 22 draws and 1,340 triangles a sample (Sal's stand-in has a lower arm and a hand ball in the band), and 2 textures: against main the rough tier draws 255 for 233. `node src/world/bench/drawlist.mjs` reads the same from the renderer's own calls, pass by pass (the view, each light's shadow picture). The room's baked light does not read it. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
 the game's own room (the bench word `men`: no grey card, the stage stays shown; the stand-in heads are hidden for the
 still), tries lights on the page from a JSON list, draws each head close from the seat or the seat's V1, and writes
 boxes beside each still (forehead, cheek, under the brow, the nose and the chin, the eye, the wall behind).

@@ -106,8 +106,51 @@ On the bench page with the built Sal the mend adds no thing to the scene: it cha
 shared pieces. Programs 13 and textures 11 after the still, before and after. The page's count of draws is of its
 last pass only (1 draw), so the built Sal's own draws a frame are not in this file: UNKNOWN here.
 
+## Three more stills: the smile, the eyes turned, the head turned (the lead's word of 4:16 PM MT)
+
+The same page, camera and light, world `ca031f94`, one run:
+`node out/work/eyes7/shoot.mjs --to DIR --shots "rest:1:,smile:1:smile,eyes22:1:eyes22,sm1:1:sm1,sm1n:1:sm1n,look:1:lookVince"`
+(`scratch/trials.mjs` says what each sets). `eyes.more.sheet.png` (`sheet.py`); the rows by `inside.py`, which also
+reads a second picture of the same frame with every mesh in a colour of its own, to say what is under the point.
+
+SAID FIRST: with the head turned the point is not in the eye's own box (the box stands about the ball's middle and
+the pupil has turned out of it). The point is still drawn, on the pupil; with the box moved over the pupil it reads
+as the last row. No still has more than 9 pixels at 255.
+
+| still | pixels at 255, his left / right | share of the box's width | the point's middle, px | under the middle | pixels of the eyeball above the middle before the skin, left / right |
+| --- | --- | --- | --- | --- | --- |
+| rest again | 9 / 9 | 0.060 / 0.060 | 852,636 / 427,636 | the pupil's mesh | 7 / 7 |
+| the smile at full (mouthSmileLeft and Right 1, cheekSquintLeft and Right 0.9, set over rest) | 9 / 9 | 0.060 / 0.060 | 852,636 / 427,636 | the pupil's mesh | 14 / 14 (13 / 13 below) |
+| the eyes alone, 22 degrees to the player's left (`eyeComfortDegrees.yaw`) | 8 / 8 | 0.052 / 0.052 | 812,636 / 388,636 | the pupil's mesh | 2 / 5 |
+| the head turned: he looks at Vince's place (-0.859, 1.2, 0); head 26.7 degrees, eyes 19.9 more, shoulders 7.8 | 0 / 0 in the eye's own boxes (446,639 and 109,650), lightest L* 93.2 / 90.7 | 0 / 0 | none in the box | - | - |
+| the same still, the boxes moved over the pupils (336,639 and 51,650) | 8 / 9 | 0.060 / 0.060 | 417,666 / 84,678 | the pupil's mesh | 3 / 3 |
+
+A pixel is 0.224 mm at the eyes on these stills (116 pixels to 26 mm). STATED: Vince's place was taken as the
+furthest he looks to that side in a night; no larger look was found in the config. STATED by the head's builder
+(4:20 PM MT, its measure): from the player's eye the point is hidden by the upper lid in the scowl and seen in
+rest, the smile and face C. The scowl and face C were not shot here.
+
+## Where the point sits, against a COPY of F1
+
+On `out/work/world/refs/F1.png` (a copy; the first panel, rest): the point's middle is at 511.7,340.8 in the eye on
+the picture's left and at 697.9,338.2 in the eye on the picture's right, each 11 pixels (5 by 3) of L* 90 and more,
+lightest L* 99.9 / 98.2. In both it is up and to the picture's right of the pupil's middle, about on the pupil's
+edge: 5 to 8 pixels across and 4 to 7 up against a pupil of 7 to 9 pixels in radius (0.7 to 1.2 radii). The
+pupil's edge is soft in the copy and under the lid's shade: its middle is known to about 2 pixels (read from rows of
+L* through each pupil, by hand). On the built Sal at rest the point is inside the pupil on its centre line: 0
+pixels across and 4 up against a pupil of 20 pixels in radius (0.2 radii). With the head turned it sits up and to
+the camera's side of the pupil. STATED: `cornea` moves the point up only (about 6.7 mm times the share).
+
+## The lid's edge: two numbers side by side
+
+Mine, +2.0 (the last seen) to +2.5 (the first hidden), is in room mm (the file's times 1.18: 1.7 to 2.1 file mm),
+read from the player's eye by rays from the camera in steps of 0.5 mm up the picture's own up, in the column
+through the ball's middle, with the head as the page poses it at rest (pitched 5.7 degrees down). The head
+builder's +1.6 is in file mm at scale 1, read from the front along the eye's own forward, in the column through
+the pupil's middle (STATED by it).
+
 ## What is not known
 
-- The point with the eyes turned, the head turned, or the lids at another face than rest: not measured.
+- The point in the scowl, in face C, in a blink's half way, with the head turned the other way or tipped: not measured.
 - The point from V1's seat on the built Sal in the room: the built Sal is not in the room's page yet.
 - The built Vince and Donnie: not built yet.
