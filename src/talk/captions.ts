@@ -2,6 +2,8 @@
 // A spoken line with no voice file plays silent: its caption shows for the line's length in
 // characters divided by talk.silentCharactersPerSecond, and never less than talk.silentMinimumSeconds.
 // Wordless sounds and cues get no caption. A line that is cut off loses its caption with it.
+// "With a voice file the caption follows the file's own timing data": the checked word times of
+// kit/addenda/009, section 4 (public/audio/manifest.json, items[row].timing), where the row passed the check.
 import { config, type ShowcaseConfig } from "../core/config";
 import { LINE } from "./data";
 import { TUNING } from "./tuning";
@@ -17,6 +19,63 @@ export const silentSeconds = (lineId: string, c: ShowcaseConfig = config): numbe
 /** Has this row a caption at all? Only spoken lines do. */
 export const hasCaption = (lineId: string): boolean => LINE.get(lineId)?.kind === "line";
 
+/** One word of a voice file: its letters as they stand in the row's spoken words, and its seconds into the file. */
+export interface WordTime {
+  w: string;
+  start: number;
+  end: number;
+}
+
+// The checked word times of the page, by row. Empty until the page has read the list of sounds
+// (useWordTimes): a night with no list, and every test that gives none, shares the parts out by characters.
+let wordTimes: ReadonlyMap<string, readonly WordTime[]> = new Map();
+
+/**
+ * Reads the checked word times out of the list of sounds as it came off the wire
+ * (items[row].timing = { passed, words: [{ w, start, end }] }). Only rows with `passed` true are kept:
+ * a row that did not pass, or has no timing, is shared out by characters as before. The older field
+ * `words: { start, end }` of the per-file records is not read anywhere. Null or anything unreadable
+ * empties the store. Returns how many rows carry timing and how many of them are kept.
+ */
+export const useWordTimes = (list: unknown): { rows: number; kept: number } => {
+  const kept = new Map<string, readonly WordTime[]>();
+  let rows = 0;
+  const items = typeof list === "object" && list !== null ? (list as { items?: unknown }).items : null;
+  if (typeof items === "object" && items !== null) {
+    for (const [id, item] of Object.entries(items as Record<string, unknown>)) {
+      const timing = typeof item === "object" && item !== null ? (item as { timing?: unknown }).timing : null;
+      if (typeof timing !== "object" || timing === null) continue;
+      rows++;
+      const t = timing as { passed?: unknown; words?: unknown };
+      if (t.passed !== true || !Array.isArray(t.words) || !t.words.length) continue;
+      const words = t.words as { w?: unknown; start?: unknown; end?: unknown }[];
+      if (!words.every((x) => typeof x === "object" && x !== null && typeof x.w === "string" && typeof x.start === "number" && typeof x.end === "number" && Number.isFinite(x.start) && Number.isFinite(x.end))) continue;
+      kept.set(id, words.map((x) => ({ w: x.w as string, start: x.start as number, end: x.end as number })));
+    }
+  }
+  wordTimes = kept;
+  return { rows, kept: kept.size };
+};
+
+/** The checked word times of a row, or null where it has none that passed. */
+export const wordTimesOf = (lineId: string): readonly WordTime[] | null => wordTimes.get(lineId) ?? null;
+
+/**
+ * Where each timed word stands in the row's spoken words, as character positions, found in order.
+ * Null when a word is not found: the row is then shared out by characters.
+ */
+const placesOfWords = (text: string, words: readonly WordTime[]): number[] | null => {
+  const places: number[] = [];
+  let at = 0;
+  for (const word of words) {
+    const i = text.indexOf(word.w, at);
+    if (i < 0) return null;
+    places.push(i);
+    at = i + word.w.length;
+  }
+  return places;
+};
+
 export interface CaptionPart {
   /** Where the part starts and ends in the line's words, as character positions. */
   from: number;
@@ -30,12 +89,16 @@ export interface CaptionPart {
 /**
  * The parts a line's caption is shown in. A line that fits captions.maxLines rows of
  * captions.charactersPerLine is one part. A longer one is shown in parts, each for its share
- * of the line's time by characters (with a voice file, the file's timing data sets the shares instead:
- * NOT BUILT, by the lead's word of Dec 2, 2026 it waits for the checked timing of kit/addenda/009, section 4,
- * in the shipped manifest; nothing here may read the service's own letter times).
+ * of the line's time by characters.
+ * With checked word times (`times`: the row passed the check of kit/addenda/009, section 4) the parts
+ * follow the voice file: each part starts on the tick its first word starts in the file, the first part
+ * too, so a line that opens with a wordless sound shows no words before the first word is said. A part
+ * ends where the next starts, and the last ends with the line. Where the row has no checked times, or a
+ * timed word is not found in the row's words, the shares are by characters as before.
+ * A take and live play call this with the same times, so a video's captions and the game's agree.
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
-export const captionParts = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig = config): CaptionPart[] => {
+export const captionParts = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig = config, times: readonly WordTime[] | null = wordTimesOf(lineId)): CaptionPart[] => {
   const row = LINE.get(lineId);
   if (!row || row.kind !== "line") return [];
   const text = row.spoken;
@@ -65,6 +128,22 @@ export const captionParts = (lineId: string, startTick: number, endTick: number,
   const parts: CaptionPart[] = groups.map((group) => ({ from: group[0][0], to: group[group.length - 1][1], rows: group, startTick: 0, endTick: 0 }));
   const length = Math.max(1, text.length);
   const span = endTick - startTick;
+  const places = times ? placesOfWords(text, times) : null;
+  if (times && places && endTick > startTick) {
+    // By the words' own times. The first word of a part is the first timed word at or after its start.
+    let floor = startTick;
+    parts.forEach((p) => {
+      const first = places.findIndex((at) => at >= p.from);
+      const tick = first < 0 ? endTick : startTick + Math.round(times[first].start * c.clock.tickHz);
+      // Never before the part before it, never after the line's end.
+      p.startTick = Math.min(endTick, Math.max(floor, tick));
+      floor = p.startTick;
+    });
+    parts.forEach((p, i) => {
+      p.endTick = i === parts.length - 1 ? endTick : parts[i + 1].startTick;
+    });
+    return parts;
+  }
   parts.forEach((p, i) => {
     p.startTick = i === 0 ? startTick : startTick + Math.round((p.from / length) * span);
     p.endTick = i === parts.length - 1 ? endTick : startTick + Math.round((parts[i + 1].from / length) * span);

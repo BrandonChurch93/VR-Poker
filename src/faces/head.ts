@@ -6,7 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { OWN_THING, PARTS, rideOf } from "./names";
+import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 
 export interface Head {
@@ -35,18 +35,6 @@ export interface Head {
 export const headSetOf = (tier: Tier): "film" | "rough" => (tier === "rough" ? "rough" : "film");
 export const headFile = (url: string, tier: Tier): string => `${url}.${headSetOf(tier)}.glb`;
 
-/** The numbers a head file carries about itself, from the extras of its node `head`. */
-const numbersOf = (node: THREE.Object3D | undefined): HeadNumbers | null => {
-  const e = node?.userData as Record<string, any> | undefined;
-  const turn = e?.eyeTurnDegrees;
-  if (!turn || !(turn.in > 0 && turn.out > 0 && turn.up > 0 && turn.down > 0)) return null;
-  const shut = e?.blinkShutAt;
-  return {
-    eyeTurnDegrees: { in: turn.in, out: turn.out, up: turn.up, down: turn.down },
-    blinkShutAt: shut && shut.left > 0 && shut.right > 0 ? { left: shut.left, right: shut.right } : HEAD_NUMBERS_STATED.blinkShutAt,
-  };
-};
-
 /** Makes a Head of a loaded file's scene. Fails loudly when a named part is not there. */
 export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D): Head => {
   const skins: Head["skins"] = [];
@@ -63,11 +51,9 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const left = root.getObjectByName(PARTS.eyeLeft) ?? null;
   const right = root.getObjectByName(PARTS.eyeRight) ?? null;
   if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
-  const own = numbersOf(headNode);
-  // The own thing, by the name of its node. Its ride comes from the file or not at all: STATED by the
-  // head's builder (Dec 2, 5:00 AM MT) as `extras.rideM` on the node, not in the file yet.
+  const own = headNumbersOf(headNode.userData);
+  // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
-  const ride = (thing?.userData as Record<string, unknown> | undefined)?.rideM;
   return {
     man,
     set,
@@ -79,7 +65,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest: { left: left ? left.quaternion.clone() : new THREE.Quaternion(), right: right ? right.quaternion.clone() : new THREE.Quaternion() },
     numbers: own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
-    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: ride && typeof ride === "object" ? (ride as Record<string, number[]>) : null } : null,
+    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData) } : null,
   };
 };
 

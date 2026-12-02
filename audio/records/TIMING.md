@@ -1,19 +1,21 @@
 # The timing data that ships, checked against each file's own sound and timed again (M23)
 
-Written Dec 2, 2026, 4:45 AM MT by `node pipeline/sound/timing.mjs --write`. Rule: `kit/addenda/009`, section 4. No call was made and no credits were spent. Nobody in the build can hear: the word times are those of tools (STATED, not a hearing); where a file sounds is MEASURED.
+Written Dec 2, 2026, 5:11 AM MT by `node pipeline/sound/timing.mjs`. Rule: `kit/addenda/009`, section 4. No call was made and no credits were spent. Nobody in the build can hear: the word times are those of tools (STATED, not a hearing); where a file sounds is MEASURED.
 
 - The tool: a forced aligner, torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz. Its record, licences and how it was picked: `pipeline/sound/align/TOOL.md`. Its answers are kept in `audio/records/aligned.json`. The second tool, compared only: faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz.
 - The check: each cut's timing data is read as words, from a word's first letter to its last. Every word must start and end inside the file's sounding stretch (40 dB under the file's own peak, slices of 0.01 s, 0.02 s of slack at each end), and its start and its end must each lie within 0.1 s of where the tool finds that word.
 - A row that passes ships the service's letter times as they came. A row that does not is timed again by the tool and ships the tool's times; the service's data stays as it came in `audio/voice/source/<take>.json`, and the letters as they came (moved to the cut's start) stay in the cut's own JSON under `charactersAsCame`, which does not ship. A row the tool cannot time is named below with its numbers and ships marked `passed: false`.
-- 76 cut files: 4 no words; 10 within the tolerance as it came; 59 timed again; 3 not timed: the tool could not place the words.
+- 76 cut files: 4 no words; 10 within the tolerance as it came; 59 timed again; 3 not timed: the tool could not place the words. THIS RUN ONLY MEASURED: no timing was written.
 
 ## Rows the tool could not time (named for the manager)
 
 | Row | Piece | State | Why | The file sounds (s) | The words as they came, which ship (s) | Inside the sound as they came | The tool's words (s, score) |
 |---|---|---|---|---|---|---|---|
 | `A5.07` | hand | not timed: the tool could not place the words | the tool is not sure of "One." (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1 | 0.150 to 0.720 | One. 0.230 to 0.630 | yes | One. 0.546 to 0.607 (0.048) |
-| `C6.21` | peanut | not timed: the tool could not place the words | the tool's "Heh." (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence | 0.030 to 2.420 | Heh. 2.170 to 2.730 | no: Heh. | Heh. 0.202 to 1.552 (0.38) |
+| `C6.21` | peanut | not timed: the tool could not place the words | the tool's "Heh." (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence | 0.030 to 2.420 | Heh. 2.170 to 2.420 | no: Heh. | Heh. 0.202 to 1.552 (0.38) |
 | `D1.13` | mustache | not timed: the tool could not place the words | the tool is not sure of "It" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1 | 0.030 to 2.100 | It 0.070 to 0.230; took 0.310 to 0.550; me 0.630 to 0.870; eight 0.950 to 1.190; months! 1.430 to 1.990 | yes | It 0.160 to 0.200 (0.021); took 0.321 to 0.521 (0.993); me 0.641 to 0.722 (0.996); eight 0.982 to 1.143 (0.945); months! 1.403 to 1.924 (0.644) |
+
+- `C6.21`, the manager's call M33: "Heh." ended at 2.730 s as it came and the file stops sounding at 2.420 s (MEASURED: slices of 0.01 s, within 40 dB of the file's peak); its end ships as 2.420 s. Nothing else of the row's timing is changed; the row stays not passed. The letters as they came stay in the cut's own JSON under `charactersAsCame`.
 
 ## Proof (a): the tool against the service's letters on the takes voiced one line at a time
 

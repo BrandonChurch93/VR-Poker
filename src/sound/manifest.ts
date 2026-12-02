@@ -9,6 +9,8 @@
 // `file` and `probe` are paths inside a set's folder, without the extension. `seconds` is the measured
 // length: the game times a line by it and never by the audio clock (kit/12-SOUND.md, section 8).
 // A piece may also carry `lufs` (its measured loudness) and `peakDb`; both are optional.
+// An item may carry `firstLoad: false` (the music does): it is never fetched in the first load, the
+// one the player waits for at the button (src/sound/loader.ts).
 import { plannedBook, type Book } from "./book";
 
 export type SetName = "first" | "second";
@@ -31,6 +33,8 @@ export type ItemKind = "sound" | "loop" | "line" | "music";
 export interface Item {
   kind: ItemKind;
   pieces: Piece[];
+  /** False: never fetched in the first load. Not given: the loader's own order decides. */
+  firstLoad?: false;
 }
 export interface Manifest {
   version: number;
@@ -81,7 +85,7 @@ export const readManifest = (raw: unknown): { manifest: Manifest; problems: stri
       if (typeof p.peakDb === "number") piece.peakDb = p.peakDb;
       pieces.push(piece);
     }
-    if (pieces.length) manifest.items[id] = { kind: item.kind as ItemKind, pieces };
+    if (pieces.length) manifest.items[id] = { kind: item.kind as ItemKind, pieces, ...(item.firstLoad === false ? { firstLoad: false as const } : {}) };
     else problems.push(`${id}: no piece that can be read`);
   }
   return { manifest, problems };

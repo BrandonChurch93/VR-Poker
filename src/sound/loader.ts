@@ -9,6 +9,8 @@
 //    game's own sounds while the player reads the button, up to budgets.site.firstLoadMb; then the
 //    radio, the rest of the lines, the stories and the bought things as the night goes on. Music is
 //    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
+//    An item the list marks `firstLoad: false` (the music is) is never fetched while the button's
+//    share is still loading, whatever asks for it.
 //    Decoded sound is many times the size of its file. The decoded lines are kept inside
 //    TUNING.decodedLinesMb: past that a line is fetched and kept as it came, decoded when the talk
 //    comes to it, and the line used longest ago is let go.
@@ -114,6 +116,9 @@ export const loadRank = (id: string, kind: string): { stage: Stage; rank: number
   if (!row) return { stage: "night", rank: 6 };
   return { stage: "button", rank: row.order <= 1 ? 0 : row.order === 2 ? 2 : 3 };
 };
+
+/** The rank of an item the list keeps out of the first load: after every rank of the button's share. */
+const AFTER_BUTTON_RANK = 4;
 
 export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const c = options.config ?? theConfig;
@@ -275,7 +280,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const jobs: (Job & { n: number })[] = [];
     let n = 0;
     for (const [id, item] of Object.entries(manifest.items)) {
-      const { stage, rank } = loadRank(id, item.kind);
+      const own = loadRank(id, item.kind);
+      // The list's own word wins: an item marked `firstLoad: false` is the night's, after the button's.
+      const { stage, rank } = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
       item.pieces.forEach((piece: Piece, i: number) => {
         state.set(keyOf(id, i), "waiting");
         jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++ });
@@ -307,7 +314,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     if (!result || result.state !== "ready" || !result.set) return;
     const set = result.set;
     while (running < TUNING.loaderParallel && queue.length) {
-      const job = queue.shift() as Job;
+      // An item the list keeps out of the first load waits until the button's share is in.
+      const next = buttonLeft > 0 ? queue.findIndex((j) => manifest.items[j.id]?.firstLoad !== false) : 0;
+      if (next < 0) break;
+      const job = queue.splice(next, 1)[0];
       running++;
       void load(job, set).then(() => {
         running--;

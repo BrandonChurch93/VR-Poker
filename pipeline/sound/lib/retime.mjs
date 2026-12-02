@@ -225,6 +225,23 @@ export const charactersFromAligned = (asCame, toolWords) => {
 };
 
 /**
+ * The manager's call M33. A word that starts inside the file's sound and ends after its last sounding slice has
+ * its end moved to that edge: the letters of the word that lie later are brought back to it, and so is what
+ * follows the word. A word that starts after the sound is left as it came (there is no edge to put it on).
+ * Returns { characters, moved: [{ w, from, to }] }. Pure.
+ */
+export const endAtSound = (characters, sound) => {
+  const edge = sound.to;
+  const late = wordsOfTiming(characters).filter((w) => w.start < edge - EPS && w.end > edge + EPS);
+  if (!late.length) return { characters, moved: [] };
+  const first = Math.min(...late.map((w) => w.start));
+  return {
+    characters: characters.map((c) => (c.end > edge + EPS && c.end >= first - EPS ? { ...c, start: Math.min(c.start, edge), end: edge } : c)),
+    moved: late.map((w) => ({ w: w.w, from: r3(w.end), to: r3(edge) })),
+  };
+};
+
+/**
  * The verdict for one row, and the timing that ships for it.
  *   row:     { kind, characters }: the timing as it came (the service's letters, moved to the cut's start)
  *   aligned: the tool's answer for this file ({ words, fault }), or null when none is kept and the tool is not there
@@ -245,7 +262,10 @@ export const timeRow = (row, aligned, sound, n = TIMING) => {
   const fault = toolFault(tool, cameWords.length, sound, n);
   if (fault) {
     const out = outsideSound(cameWords, sound, n);
-    return { passed: false, state: STATE.untimed, by: BY.service, why: fault, characters: came, wordTimes: words3(cameWords), came: { inside: out.length === 0, outside: out.map((w) => w.w) }, moved: null, toolFault: fault };
+    // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
+    // file has stopped sounding. Such an end is moved to the edge of the sounding stretch; nothing else moves.
+    const held = endAtSound(came, sound);
+    return { passed: false, state: STATE.untimed, by: BY.service, why: fault, characters: held.characters, wordTimes: words3(wordsOfTiming(held.characters)), came: { inside: out.length === 0, outside: out.map((w) => w.w) }, moved: null, toolFault: fault, endMoved: held.moved };
   }
   const before = compareWords(cameWords, tool.words, sound, n);
   if (before.inside && before.within) return { passed: true, state: STATE.asCame, by: BY.service, why: `every word inside the sound; its start and end within ${n.toleranceSeconds} s of the tool's`, characters: came, wordTimes: words3(cameWords), came: before, moved: null, toolFault: null };

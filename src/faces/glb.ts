@@ -9,12 +9,18 @@ export interface GlbPart {
   scale: [number, number, number];
   primitives: GlbPrimitive[];
   children: string[];
+  /** What the head's builder wrote on the node about it (CONTRACT, section 8). Empty when nothing. */
+  extras: Record<string, unknown>;
 }
 export interface GlbPrimitive {
   positions: Float32Array;
   indices: Uint32Array;
   /** Shape name to its offsets: three numbers a point, the same count as positions. */
   shapes: Map<string, Float32Array>;
+  /** The names of what every point carries (POSITION, NORMAL, _PART, ...). */
+  attributes: string[];
+  /** One number a point when the file carries `_PART` (0 skin, 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 inside of the mouth); else null. */
+  partOfPoint: Uint8Array | null;
 }
 export interface Glb {
   parts: Map<string, GlbPart>;
@@ -77,6 +83,7 @@ export const readGlb = (bytes: Uint8Array): Glb => {
       scale: node.scale ?? [1, 1, 1],
       primitives: [],
       children: (node.children ?? []).map((c: number) => String(json.nodes[c].name ?? "")),
+      extras: node.extras && typeof node.extras === "object" ? node.extras : {},
     };
     if (node.mesh !== undefined) {
       const mesh = json.meshes[node.mesh];
@@ -91,7 +98,9 @@ export const readGlb = (bytes: Uint8Array): Glb => {
           shapes.set(name, Float32Array.from(accessor(target.POSITION)));
           if (!shapeNames.includes(name)) shapeNames.push(name);
         });
-        part.primitives.push({ positions, indices, shapes });
+        const attributes = Object.keys(prim.attributes);
+        const partOfPoint = prim.attributes._PART !== undefined ? Uint8Array.from(accessor(prim.attributes._PART)) : null;
+        part.primitives.push({ positions, indices, shapes, attributes, partOfPoint });
       }
     }
     parts.set(part.name, part);

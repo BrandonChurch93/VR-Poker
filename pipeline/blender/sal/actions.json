@@ -1,0 +1,183 @@
+{
+  "about": "Sal's actions: every pose and every performance, as text. actions.py reads this. Frame: X his left, -Y his front, Z up, metres; the floor is z 0; his hips are over x 0, y 0. Angles in degrees.",
+  "rules": {
+    "note": "Pose to pose like a puppet: a quick change, one step past the pose, the pose, then held. One step is 1 / clock.puppetStepHz seconds (read from config/showcase.json). The neck and the head carry no key in any action: where he looks is aimed live.",
+    "overshootShare": 0.08,
+    "leadSteps": 2,
+    "spineShares": { "spine_1": 0.12, "spine_2": 0.33, "chest": 0.55 },
+    "forearmTwistShare": 0.6,
+    "holdPointM": [0.07, 0.03],
+    "holdPointNote": "the hold point of a hand: this far along the fingers and this far out of the palm from the wrist; the same two numbers place the nodes sal_hold_L and sal_hold_R in build_body.py",
+    "wristAboveTableM": 0.05,
+    "fingerAboveTableM": 0.021,
+    "fingerAboveTableNote": "no finger joint goes lower than this above the table under it (a finger is about 0.018 thick); the wrist is lifted by what is missing",
+    "wristAboveTableNote": "over the table a wrist never goes lower than this above the rail's top, so a sleeve does not sink into the table",
+    "placeHeightAboveTableM": 0.0,
+    "mouthFromCigarM": [0.0, 0.0, 0.0]
+  },
+  "grips": {
+    "rest":  { "all": [14, 18, 10], "thumb": [6, 8, 6] },
+    "flat":  { "all": [3, 4, 3], "thumb": [0, 4, 4] },
+    "open":  { "all": [-4, 2, 2], "thumb": [-10, 0, 0] },
+    "fist":  { "all": [75, 90, 60], "thumb": [25, 30, 35] },
+    "claw":  { "all": [35, 45, 30], "thumb": [18, 20, 20] },
+    "cards": {"all": [30, 42, 26], "thumb": [10, 14, 16]},
+    "cup":   { "all": [38, 42, 28], "thumb": [10, 12, 14] },
+    "pinch": { "all": [72, 85, 55], "index": [22, 28, 14], "middle": [26, 30, 16], "thumb": [20, 22, 24] },
+    "pinch_tap": { "all": [72, 85, 55], "index": [44, 40, 20], "middle": [26, 30, 16], "thumb": [20, 22, 24] },
+    "point": { "all": [75, 90, 60], "index": [0, 3, 3], "thumb": [25, 30, 35] },
+    "two":   { "all": [75, 90, 60], "index": [0, 3, 3], "middle": [0, 3, 3], "thumb": [25, 30, 35] },
+    "drum_a": { "all": [14, 18, 10], "index": [-6, 10, 6], "ring": [-6, 10, 6], "thumb": [6, 8, 6] },
+    "drum_b": { "all": [14, 18, 10], "middle": [-6, 10, 6], "little": [-6, 10, 6], "thumb": [6, 8, 6] }
+  },
+  "poses": {
+    "table": { "lean": 10, "side": 0, "twist": 0, "shrug": [0, 0], "fwd": [0, 0],
+      "L": { "at": [0.15, -0.34, 0.8], "dir": [-0.3, -1, 0.06], "palm": [0, 0, -1], "elbow": [1, 0.3, -0.3], "grip": "rest" }, "R": "mirror" },
+    "home": {"base": "table", "L": {"hold": [0.11, -0.32, 0.87], "dir": [-0.92, -0.12, 0.3], "palm": [0.1, 0.97, 0.2], "elbow": [1, 0.3, -0.5], "grip": "cards"}, "R": {"at": [-0.17, -0.325, 0.805], "dir": [0.28, -1, -0.08], "palm": [0, 0, -1], "elbow": [-1, 0.3, -0.3], "grip": "rest"}},
+
+
+    "cards_low": { "base": "home" },
+    "cards_up": { "base": "cards_low", "lean": 6, "L": { "hold": [0.1, -0.28, 1.03], "dir": [-0.45, -0.05, 0.9], "palm": [-0.2, 0.95, 0.3] } },
+    "cards_peek": { "base": "cards_up", "side": 3, "L": { "dir": [-0.3, -0.05, 0.95], "palm": [-0.45, 0.85, 0.3] } },
+    "cards_up_back": { "base": "cards_up", "lean": -4, "L": { "hold": [0.11, -0.25, 1.06] } },
+    "peek_flat": { "base": "table", "lean": 20, "L": { "at": [0.07, -0.37, 0.81], "dir": [-0.5, -1, -0.1], "grip": "cup" }, "R": { "at": [-0.07, -0.37, 0.83], "dir": [0.5, -1, -0.1], "grip": "cup" } },
+    "peek_flat_lift": { "base": "peek_flat", "lean": 24, "R": { "at": [-0.07, -0.37, 0.86], "palm": [0, 0.35, -1] } },
+
+    "chips_grab": { "base": "home", "lean": 22, "fwd": [0, 10], "R": { "hold": "@money", "off": [0, 0.02, 0.035], "dir": [0.1, -1, -0.3], "palm": [0, -0.2, -1], "grip": "claw" } },
+    "bet_push": { "base": "chips_grab", "lean": 30, "fwd": [0, 16], "R": { "hold": "@betline", "off": [-0.1, 0.12, 0.035], "dir": [0.15, -1, -0.15], "palm": [0, 0, -1], "grip": "flat" } },
+    "bet_push_far": { "base": "bet_push", "lean": 34, "R": { "off": [-0.06, 0.08, 0.035] } },
+    "bet_release": { "base": "bet_push", "lean": 24, "R": { "off": [-0.1, 0.2, 0.09], "grip": "open" } },
+    "chips_lift": { "base": "chips_grab", "lean": 14, "R": { "hold": [-0.2, -0.44, 0.95], "off": [0, 0, 0], "dir": [0.2, -1, 0.1], "palm": [0.1, -0.3, -1] } },
+    "chips_toss": { "base": "chips_lift", "lean": 18, "R": { "hold": [-0.15, -0.56, 0.92], "dir": [0.2, -1, 0.3], "palm": [0, -0.6, -0.8], "grip": "open" } },
+    "call_set": { "base": "chips_grab", "lean": 24, "R": { "hold": "@betline", "off": [-0.12, 0.17, 0.035] } },
+    "call_tap": { "base": "call_set", "R": { "off": [-0.12, 0.17, 0.06], "grip": "point" } },
+    "rap_up": { "base": "home", "R": { "at": [-0.15, -0.36, 0.88], "dir": [0.3, -1, -0.3], "grip": "fist" } },
+    "rap_down": { "base": "rap_up", "R": { "at": [-0.15, -0.36, 0.815] } },
+    "point_table": { "base": "bet_release", "R": { "off": [-0.1, 0.22, 0.1], "dir": [0.1, -0.8, -0.6], "grip": "point" } },
+
+    "fold_wind": { "base": "cards_low", "L": { "hold": [0.14, -0.32, 0.95], "dir": [-0.4, -0.6, 0.6], "palm": [-0.6, 0.7, -0.2] } },
+    "fold_toss": { "base": "cards_low", "lean": 16, "L": { "hold": "@discards", "off": [0, 0.12, 0.06], "dir": [-0.2, -1, 0.05], "palm": [-0.3, 0.1, -1], "grip": "open" } },
+    "fold_lay": { "base": "table", "lean": 14, "L": { "at": [0.1, -0.4, 0.81], "grip": "flat" } },
+    "fold_shove": { "base": "fold_lay", "lean": 22, "L": { "at": [0.12, -0.47, 0.81], "dir": [-0.1, -1, -0.1] } },
+    "palms_open": { "base": "table", "lean": 2, "shrug": [10, 10], "L": { "at": [0.2, -0.33, 0.88], "dir": [-0.1, -1, 0.2], "palm": [-0.3, 0, 1], "elbow": [1, 0.4, -0.6], "grip": "open" }, "R": "mirror" },
+
+    "ask_two": { "base": "cards_low", "R": { "hold": [-0.17, -0.36, 1.0], "dir": [0.1, -0.3, 1], "palm": [0.2, -1, 0], "elbow": [-1, 0.2, -0.6], "grip": "two" } },
+    "ask_two_pump": { "base": "ask_two", "R": { "hold": [-0.17, -0.4, 1.03] } },
+    "ask_tap_up": { "base": "cards_low", "lean": 14, "R": { "hold": [-0.05, -0.45, 0.87], "dir": [0.2, -1, -0.5], "palm": [0, -0.3, -1], "grip": "point" } },
+    "ask_tap_down": { "base": "ask_tap_up", "R": { "hold": [-0.05, -0.45, 0.83] } },
+    "ask_beckon_a": { "base": "cards_low", "R": { "hold": [-0.16, -0.45, 0.92], "dir": [0.1, -1, 0.1], "palm": [0.1, 0, 1], "elbow": [-1, 0.3, -0.6], "grip": "open" } },
+    "ask_beckon_b": { "base": "ask_beckon_a", "R": { "dir": [0.1, -0.8, 0.5], "grip": "claw" } },
+
+    "pot_reach": { "base": "table", "lean": 34, "fwd": [18, 18], "L": { "hold": "@pot", "off": [0.13, 0.2, 0.04], "dir": [-0.25, -1, -0.15], "palm": [-0.2, 0.1, -1], "elbow": [1, 0, -0.2], "grip": "claw" }, "R": "mirror" },
+    "pot_pull": { "base": "pot_reach", "lean": 16, "fwd": [4, 4], "L": { "hold": [0.12, -0.42, 0.8], "off": [0, 0, 0], "dir": [-0.5, -1, -0.15] }, "R": "mirror" },
+    "pot_pat": { "base": "pot_pull", "lean": 12, "L": { "hold": [0.1, -0.4, 0.84], "grip": "flat" }, "R": "mirror" },
+    "pot_reach_one": { "base": "home", "lean": 32, "twist": 5, "fwd": [0, 20], "R": { "hold": "@pot", "off": [-0.05, 0.2, 0.04], "dir": [0.2, -1, -0.15], "palm": [0.2, 0.1, -1], "elbow": [-1, 0, -0.2], "grip": "claw" } },
+    "pot_pull_one": { "base": "pot_reach_one", "lean": 18, "twist": 0, "fwd": [0, 4], "R": { "hold": [-0.1, -0.43, 0.8], "off": [0, 0, 0], "dir": [0.5, -1, -0.15] } },
+
+    "glass_grab": { "base": "table", "lean": 20, "fwd": [10, 0], "L": { "hold": "@glass", "off": [0.0, 0.0, 0.05], "dir": [-0.5, -0.85, 0.1], "palm": [-0.85, 0.5, 0], "elbow": [1, 0.2, -0.5], "grip": "cup" } },
+    "glass_swirl_a": { "base": "glass_grab", "lean": 10, "L": { "off": [0.02, 0.03, 0.13] } },
+    "glass_swirl_b": { "base": "glass_grab", "lean": 10, "L": { "off": [-0.02, 0.01, 0.13] } },
+    "glass_up": { "base": "table", "lean": 4, "L": { "hold": "@mouth", "off": [0.03, -0.06, -0.05], "dir": [-0.7, -0.3, 0.55], "palm": [-0.45, 0.85, -0.1], "elbow": [1, 0, -0.3], "grip": "cup" } },
+    "glass_tilt": { "base": "glass_up", "lean": -3, "L": { "off": [0.03, -0.06, -0.035], "dir": [-0.7, -0.1, 0.7], "palm": [-0.35, 0.75, -0.55] } },
+
+    "lean_back": { "base": "home", "lean": -12, "L": { "hold": [0.13, -0.3, 0.92] }, "R": { "at": [-0.18, -0.275, 0.815], "dir": [0.35, -1, 0.05] } },
+    "lean_back_more": { "base": "lean_back", "lean": -15, "shrug": [-2, -2] },
+    "lean_back_belly": { "base": "table", "lean": -14, "L": { "hold": [0.11, -0.315, 0.875], "dir": [-1, -0.2, -0.1], "palm": [0, 1, 0.1], "elbow": [1, -0.2, -0.5], "grip": "rest" }, "R": "mirror" },
+    "lean_back_lapel": { "base": "lean_back", "R": { "hold": [-0.12, -0.27, 1.02], "dir": [0.3, 0.1, 0.95], "palm": [0.2, 1, 0], "elbow": [-1, 0, -0.5], "grip": "claw" } },
+
+    "laugh_back_a": { "base": "lean_back", "shrug": [12, 12] },
+    "laugh_back_b": { "base": "lean_back", "lean": -9, "shrug": [3, 3] },
+    "laugh_fwd_a": { "base": "home", "lean": 22, "shrug": [12, 12] },
+    "laugh_fwd_b": { "base": "home", "lean": 26, "shrug": [3, 3] },
+    "slap_up": { "base": "home", "lean": 6, "shrug": [8, 8], "R": { "at": [-0.17, -0.36, 0.95], "dir": [0.3, -1, 0.2], "grip": "open" } },
+    "slap_down": { "base": "home", "lean": 16, "shrug": [2, 2], "R": { "at": [-0.17, -0.38, 0.81], "dir": [0.3, -1, -0.1], "grip": "flat" } },
+    "laugh_side_l": { "base": "lean_back", "lean": -8, "side": 6, "shrug": [9, 9], "R": { "hold": [-0.11, -0.315, 0.9], "dir": [1, -0.2, -0.1], "palm": [0, 1, 0.1], "elbow": [-1, -0.2, -0.5] } },
+    "laugh_side_r": { "base": "laugh_side_l", "side": -5, "shrug": [3, 3] },
+
+    "toward_player": { "base": "home", "lean": 17 },
+    "toward_player_palm": { "base": "home", "lean": -5, "shrug": [6, 6], "R": { "hold": [-0.2, -0.38, 0.93], "dir": [0.15, -1, 0.25], "palm": [0.3, 0, 1], "elbow": [-1, 0.3, -0.6], "grip": "open" } },
+    "toward_player_tap_up": { "base": "home", "lean": 13, "side": 3, "R": { "hold": [-0.1, -0.47, 0.87], "dir": [0.2, -1, -0.5], "palm": [0, -0.3, -1], "grip": "point" } },
+    "toward_player_tap_down": { "base": "toward_player_tap_up", "R": { "hold": [-0.1, -0.47, 0.83] } },
+    "turn_left": { "base": "home", "lean": 8, "side": -3, "twist": 18, "L": { "hold": [0.14, -0.3, 0.9] } },
+    "turn_right": { "base": "home", "lean": 8, "side": 3, "twist": -18, "R": { "at": [-0.17, -0.3, 0.8] } },
+    "turn_left_planted": { "base": "home", "lean": 14, "twist": -14, "R": { "at": [-0.2, -0.36, 0.8] }, "L": { "hold": [0.1, -0.35, 0.9] } },
+
+    "puff_reach": { "base": "home", "lean": 8, "R": { "hold": "@cigar", "off": [-0.02, -0.03, -0.02], "dir": [0.55, 0.1, 0.8], "palm": [0.35, 0.9, -0.2], "elbow": [-1, -0.1, -0.5], "grip": "pinch" } },
+    "puff_hold": { "base": "puff_reach", "lean": 5, "shrug": [4, 4] },
+    "cigar_out": { "base": "home", "R": { "hold": [-0.14, -0.4, 1.0], "dir": [0.3, -0.5, 0.8], "palm": [0.5, 0.6, -0.4], "elbow": [-1, 0, -0.5], "grip": "pinch" } },
+    "ash_reach": { "base": "home", "lean": 34, "fwd": [0, 18], "R": { "hold": [-0.13, -0.7, 0.9], "dir": [0.05, -1, -0.1], "palm": [0.4, 0, -0.9], "elbow": [-1, 0, -0.2], "grip": "pinch" } },
+    "ash_tap": { "base": "ash_reach", "R": { "hold": [-0.13, -0.7, 0.88], "grip": "pinch_tap" } },
+    "settle_l": { "base": "home", "lean": 8, "side": 3, "shrug": [3, 0] },
+    "settle_r": { "base": "home", "lean": 11, "side": -3 },
+    "drum_a": { "base": "home", "R": { "grip": "drum_a" } },
+    "drum_b": { "base": "home", "R": { "grip": "drum_b" } },
+
+    "deck_pick": { "base": "table", "lean": 20, "L": { "hold": "@deck", "off": [0.03, 0.03, 0.05], "dir": [-0.5, -0.85, -0.1], "palm": [-0.3, 0, -1], "grip": "claw" } },
+    "deck_hold": { "base": "table", "lean": 12, "L": { "hold": [0.08, -0.36, 0.87], "dir": [-0.6, -0.8, 0.1], "palm": [0, 0, 1], "elbow": [1, 0.2, -0.5], "grip": "cup" }, "R": { "hold": [0.03, -0.39, 0.93], "dir": [0.8, -0.5, -0.2], "palm": [0, 0, -1], "grip": "pinch" } },
+    "deal_to_left": { "base": "deck_hold", "R": { "hold": [0.1, -0.54, 0.89], "dir": [0.9, -0.5, 0], "grip": "open" } },
+    "deal_to_player": { "base": "deck_hold", "lean": 18, "R": { "hold": [-0.05, -0.6, 0.89], "dir": [0.1, -1, 0.1], "grip": "open" } },
+    "deal_to_right": { "base": "deck_hold", "R": { "hold": [-0.23, -0.43, 0.89], "dir": [-0.5, -0.85, 0], "grip": "open" } },
+    "deal_to_self": { "base": "deck_hold", "R": { "hold": [-0.07, -0.39, 0.87], "dir": [0.5, -0.8, -0.3], "grip": "open" } }
+  },
+  "performancesNote": "each beat is [pose, change steps, hold steps]. Every performance starts in its 'start' pose (home if not named: forearms on the rail, the fan of cards up in his left hand, as V1) and ends in the pose of its last beat: home, or 'table' (both hands empty on the table) after a fold, a won pot or the deal. id is the action's id in src/scenes/sal/parts.ts; the name in the glTF file is <id>.<number>.",
+  "performances": [
+    { "id": "sal.action.idle-at-the-table", "what": "idle: a puff on the cigar", "beats": [["puff_reach", 2, 4], ["puff_hold", 1, 14], ["puff_reach", 0, 3], ["home", 2, 12]] },
+    { "id": "sal.action.idle-at-the-table", "what": "idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back", "beats": [["puff_reach", 2, 5], ["cigar_out", 1, 6], ["ash_reach", 2, 4], ["ash_tap", 0, 2], ["ash_reach", 0, 3], ["ash_tap", 0, 2], ["ash_reach", 0, 4], ["cigar_out", 2, 4], ["puff_reach", 1, 6], ["home", 2, 10]] },
+    { "id": "sal.action.idle-at-the-table", "what": "idle: shifts his weight and drums his fingers", "beats": [["settle_l", 1, 10], ["drum_a", 1, 2], ["drum_b", 0, 2], ["drum_a", 0, 2], ["drum_b", 0, 2], ["settle_r", 1, 12], ["home", 1, 10]] },
+
+    { "id": "sal.action.look-at-his-cards", "what": "lifts the fan and reads it", "beats": [["cards_low", 1, 4], ["cards_up", 2, 14], ["cards_peek", 1, 9], ["cards_low", 2, 6], ["home", 1, 6]] },
+    { "id": "sal.action.look-at-his-cards", "what": "cards flat on the table: cups them and lifts their edge", "beats": [["peek_flat", 2, 5], ["peek_flat_lift", 1, 14], ["peek_flat", 0, 4], ["table", 2, 6]], "start": "table" },
+    { "id": "sal.action.look-at-his-cards", "what": "leans back with the fan, a second glance", "beats": [["cards_low", 1, 3], ["cards_up_back", 2, 12], ["cards_low", 1, 5], ["cards_peek", 1, 8], ["cards_low", 1, 4], ["home", 1, 6]] },
+
+    { "id": "sal.action.push-a-bet", "what": "takes a stack and pushes it over the line", "beats": [["chips_grab", 2, 5], ["bet_push", 2, 8], ["bet_release", 1, 5], ["home", 2, 8]] },
+    { "id": "sal.action.push-a-bet", "what": "lifts the chips and tosses them in", "beats": [["chips_grab", 2, 4], ["chips_lift", 1, 5], ["chips_toss", 0, 7], ["home", 2, 8]] },
+    { "id": "sal.action.push-a-bet", "what": "pushes two stacks, one after the other", "beats": [["chips_grab", 2, 4], ["bet_push", 2, 4], ["bet_release", 0, 2], ["chips_grab", 2, 3], ["bet_push_far", 2, 7], ["bet_release", 1, 4], ["home", 2, 8]] },
+
+    { "id": "sal.action.call", "what": "sets the chips down short of the line and taps them", "beats": [["chips_grab", 2, 4], ["call_set", 1, 5], ["call_tap", 0, 2], ["call_set", 0, 5], ["home", 2, 8]] },
+    { "id": "sal.action.call", "what": "raps the table twice with his knuckles, then pays", "beats": [["rap_up", 1, 2], ["rap_down", 0, 2], ["rap_up", 0, 2], ["rap_down", 0, 4], ["chips_grab", 2, 3], ["call_set", 1, 6], ["home", 2, 8]] },
+    { "id": "sal.action.call", "what": "tosses the chips in without leaning", "beats": [["chips_grab", 2, 3], ["chips_lift", 1, 3], ["chips_toss", 0, 5], ["lean_back", 2, 8], ["home", 2, 6]] },
+
+    { "id": "sal.action.raise", "what": "pushes a stack far over the line and points at it", "beats": [["chips_grab", 2, 5], ["bet_push_far", 2, 6], ["bet_release", 1, 3], ["point_table", 1, 9], ["home", 2, 8]] },
+    { "id": "sal.action.raise", "what": "calls, holds, then pushes more", "beats": [["chips_grab", 2, 4], ["call_set", 1, 9], ["chips_grab", 2, 4], ["bet_push_far", 2, 8], ["bet_release", 1, 4], ["home", 2, 8]] },
+    { "id": "sal.action.raise", "what": "tosses chips in, then a second handful", "beats": [["chips_grab", 2, 3], ["chips_lift", 1, 3], ["chips_toss", 0, 4], ["chips_grab", 2, 3], ["chips_lift", 1, 3], ["chips_toss", 0, 7], ["home", 2, 8]] },
+
+    { "id": "sal.action.fold", "what": "flicks the fan onto the discards", "beats": [["cards_low", 1, 4], ["fold_wind", 1, 3], ["fold_toss", 0, 8], ["table", 2, 8]] },
+    { "id": "sal.action.fold", "what": "lays the cards down and shoves them away", "beats": [["cards_low", 1, 4], ["fold_lay", 2, 5], ["fold_shove", 1, 7], ["table", 2, 8]] },
+    { "id": "sal.action.fold", "what": "drops the cards and opens both palms", "beats": [["cards_low", 1, 4], ["fold_lay", 2, 3], ["palms_open", 2, 10], ["table", 2, 8]] },
+
+    { "id": "sal.action.ask-for-cards", "what": "holds up two fingers", "beats": [["cards_low", 1, 4], ["ask_two", 2, 4], ["ask_two_pump", 0, 9], ["cards_low", 2, 4], ["home", 1, 6]] },
+    { "id": "sal.action.ask-for-cards", "what": "taps the table by his cards twice", "beats": [["cards_low", 1, 4], ["ask_tap_up", 2, 2], ["ask_tap_down", 0, 2], ["ask_tap_up", 0, 2], ["ask_tap_down", 0, 5], ["cards_low", 2, 4], ["home", 1, 6]] },
+    { "id": "sal.action.ask-for-cards", "what": "beckons with an open palm", "beats": [["cards_low", 1, 4], ["ask_beckon_a", 2, 4], ["ask_beckon_b", 0, 3], ["ask_beckon_a", 0, 3], ["ask_beckon_b", 0, 5], ["cards_low", 2, 4], ["home", 1, 6]] },
+
+    { "id": "sal.action.pull-in-the-pot", "what": "both arms out, rakes it home", "beats": [["pot_reach", 3, 6], ["pot_pull", 2, 8], ["table", 2, 8]], "start": "table" },
+    { "id": "sal.action.pull-in-the-pot", "what": "one arm, two pulls", "beats": [["pot_reach_one", 3, 4], ["pot_pull_one", 2, 3], ["pot_reach_one", 2, 3], ["pot_pull_one", 2, 7], ["home", 2, 8]] },
+    { "id": "sal.action.pull-in-the-pot", "what": "both arms, rakes it home and pats the pile", "beats": [["pot_reach", 3, 5], ["pot_pull", 2, 4], ["pot_pat", 1, 3], ["pot_pull", 0, 2], ["pot_pat", 0, 6], ["table", 2, 8]], "start": "table" },
+
+    { "id": "sal.action.sip", "what": "lays his cards down, takes the glass, a sip, puts it back, takes his cards", "beats": [["table", 1, 2], ["glass_grab", 2, 4], ["glass_up", 2, 3], ["glass_tilt", 1, 9], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
+    { "id": "sal.action.sip", "what": "swirls the glass, then a long sip", "beats": [["table", 1, 2], ["glass_grab", 2, 3], ["glass_swirl_a", 1, 2], ["glass_swirl_b", 0, 2], ["glass_swirl_a", 0, 2], ["glass_swirl_b", 0, 3], ["glass_up", 2, 2], ["glass_tilt", 1, 14], ["glass_up", 0, 3], ["glass_grab", 2, 4], ["table", 2, 3], ["home", 1, 6]] },
+    { "id": "sal.action.sip", "what": "a quick sip", "beats": [["table", 1, 2], ["glass_grab", 2, 2], ["glass_up", 2, 1], ["glass_tilt", 0, 5], ["glass_grab", 2, 3], ["table", 2, 3], ["home", 1, 6]] },
+
+    { "id": "sal.action.lean-back", "what": "leans back, hands at the table's edge", "beats": [["lean_back", 2, 10], ["lean_back_more", 1, 14], ["home", 2, 8]] },
+    { "id": "sal.action.lean-back", "what": "leans back, hands on his belly", "beats": [["table", 1, 2], ["lean_back_belly", 3, 24], ["table", 3, 3], ["home", 1, 6]] },
+    { "id": "sal.action.lean-back", "what": "leans back, his right hand at his lapel", "beats": [["lean_back", 2, 4], ["lean_back_lapel", 2, 20], ["home", 3, 8]] },
+
+    { "id": "sal.action.laugh", "what": "throws himself back, shoulders bounce, slaps the table", "beats": [["laugh_back_a", 1, 2], ["laugh_back_b", 0, 2], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 2], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 2], ["slap_up", 1, 2], ["slap_down", 0, 6], ["home", 2, 8]] },
+    { "id": "sal.action.laugh", "what": "doubles over the table, shoulders bounce, two slaps", "beats": [["laugh_fwd_a", 1, 2], ["laugh_fwd_b", 0, 2], ["laugh_fwd_a", 0, 2], ["laugh_fwd_b", 0, 2], ["slap_up", 1, 2], ["slap_down", 0, 3], ["slap_up", 0, 2], ["slap_down", 0, 3], ["laugh_fwd_a", 0, 2], ["laugh_fwd_b", 0, 4], ["home", 2, 8]] },
+    { "id": "sal.action.laugh", "what": "rocks from side to side with his right hand on his belly", "beats": [["laugh_side_l", 1, 3], ["laugh_side_r", 0, 3], ["laugh_side_l", 0, 3], ["laugh_side_r", 0, 3], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 5], ["home", 2, 8]] },
+
+    { "id": "sal.action.look-at-the-player", "what": "leans in across the table (the body's part; the head is aimed live)", "beats": [["toward_player", 2, 20], ["home", 2, 8]] },
+    { "id": "sal.action.look-at-the-player", "what": "sits back and opens a palm to the player", "beats": [["toward_player_palm", 2, 18], ["home", 2, 8]] },
+    { "id": "sal.action.look-at-the-player", "what": "leans in and taps the table", "beats": [["toward_player_tap_up", 2, 4], ["toward_player_tap_down", 0, 2], ["toward_player_tap_up", 0, 2], ["toward_player_tap_down", 0, 10], ["home", 2, 8]] },
+
+    { "id": "sal.action.look-at-another-man", "what": "turns his chest to the man on his left", "beats": [["turn_left", 2, 20], ["home", 2, 8]] },
+    { "id": "sal.action.look-at-another-man", "what": "turns his chest to the man on his right", "beats": [["turn_right", 2, 20], ["home", 2, 8]] },
+    { "id": "sal.action.look-at-another-man", "what": "leans on his right forearm towards the man on his right", "beats": [["turn_left_planted", 2, 22], ["home", 2, 8]] },
+
+    { "id": "sal.action.deal", "what": "Sal's deal: picks up the deck, one round of four cards (left man, player, right man, himself). The round is played five times for five cards each.", "beats": [["deck_pick", 2, 4], ["deck_hold", 2, 4], ["deal_to_left", 0, 3], ["deck_hold", 0, 2], ["deal_to_player", 0, 3], ["deck_hold", 0, 2], ["deal_to_right", 0, 3], ["deck_hold", 0, 2], ["deal_to_self", 0, 3], ["deck_hold", 0, 4], ["deck_pick", 2, 3], ["table", 2, 8]], "start": "table" }
+  ],
+  "notBuilt": [
+    { "id": "sal.action.shuffle", "why": "not built in this session" },
+    { "id": "sal.action.deal-the-draw", "why": "not built in this session" },
+    { "id": "sal.action.deal", "why": "one round of four cards is built; the five rounds and the cards themselves are the table's" }
+  ]
+}

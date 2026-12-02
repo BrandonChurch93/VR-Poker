@@ -29,6 +29,9 @@ POSE = OPT.get('pose', 'seated')
 LEVEL = OPT.get('level', 'film')
 C = json.load(open(CONFIG))
 B = json.load(open(BODY))
+HIP_TRY = OPT.get('hipAboveSeat')          # a trial seat number for the V1 measure: stills only, under their own name
+if HIP_TRY:
+    B['hipAboveSeatM'] = float(HIP_TRY)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 DENS = B['density'][LEVEL]
 T0 = time.time()
@@ -763,7 +766,7 @@ def build_arms():
         st += [[l1 + l2 + x[0], x[1], x[2]] for x in stations_between(a[0], b[0], a[1:], b[1:], 0.014)][0 if a is palm[0] else 1:]
     last = st[-1]
     st += [[last[0] + 0.008, last[1] * 0.93, last[2] * 0.8], [last[0] + 0.013, last[1] * 0.75, last[2] * 0.45]]
-    tube(body, joints, st, nring(20), bones, ts, fillet=0.0, blend=0.02, e=2.6, mirror=True)
+    tube(body, joints, st, nring(20), bones, ts, fillet=0.0, blend=0.045, e=2.6, mirror=True)   # the same blend as the cuff and the sleeve over it
     # fingers
     names = ['index', 'middle', 'ring', 'little']
     HANDJ['fingers'] = {}
@@ -1016,6 +1019,28 @@ def table_standin():
     return [t, s]
 
 
+def cards_standin():
+    """Three plain cards at the hold point of his left hand, backs to the player, for the seated stills only (the cards
+    are the table's things). Never exported; hidden again before the action strips."""
+    bpy.context.view_layer.update()
+    h = [o for o in bpy.data.objects if o.name == 'sal_hold_L'][0].matrix_world.translation
+    S = B['stills']['cards']
+    print('CARDS at', [round(x, 3) for x in h])
+    out = []
+    m = make_material('standin_card', tuple(S['colour']))
+    for i, deg in enumerate(S['fanDeg']):
+        a = math.radians(deg)
+        piv = Vector((h.x + S['pivot'][0], h.y + S['pivot'][1] - 0.002 * i, h.z + S['pivot'][2]))
+        c = piv + Vector((math.sin(a), 0, math.cos(a))) * (S['sizeM'][1] / 2)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=c, rotation=(0, a, 0))
+        o = bpy.context.object
+        o.name = f'standin_card_{i}'
+        o.scale = (S['sizeM'][0], 0.0012, S['sizeM'][1])
+        o.data.materials.append(m)
+        out.append(o)
+    return out
+
+
 # ---------------------------------------------------------------- run
 build_trunk_clothes()
 build_legs()
@@ -1042,7 +1067,7 @@ REC['sizes'] = {
 REC['totals'] = {'points': int(sum(p['points'] for p in REC['parts'].values())), 'triangles': int(sum(p['triangles'] for p in REC['parts'].values())),
                  'meshes': len(OBJS), 'materialSlots': len(set(p['slot'] for p in REC['parts'].values()))}
 os.makedirs(OUT, exist_ok=True)
-tag = f'{POSE}.{LEVEL}'
+tag = f'{POSE}.{LEVEL}' + (f'.hip{HIP_TRY}' if HIP_TRY else '')
 
 ARMO = None
 if POSE == 'seated':
@@ -1050,20 +1075,17 @@ if POSE == 'seated':
     REC['bones'] = {'count': len(BONES), 'names': BONES}
     REC['headMount'] = {'node': MOUNT.name, 'bone': B['headMount']['bone'], 'at': [round(float(x), 4) for x in EYE]}
     if OPT.get('actions'):
+        sys.path.insert(0, HERE)
         import actions
         actions.run(globals())
 
-if OPT.get('export') and POSE == 'seated':
+if OPT.get('export') and POSE == 'seated' and not HIP_TRY:
     for o in bpy.data.objects:
         o.select_set(o in OBJS.values() or o is ARMO or o.parent is ARMO)
     glb = os.path.join(OUT, f'sal-body.{LEVEL}.glb')
     kw = dict(filepath=glb, export_format='GLB', use_selection=True, export_apply=False, export_yup=True,
               export_skins=True, export_morph=False, export_extras=True)
-    if OPT.get('actions'):
-        kw.update(export_animations=True, export_animation_mode='NLA_TRACKS', export_force_sampling=True, export_frame_step=1,
-                  export_optimize_animation_size=False, export_anim_slide_to_zero=True)
-    else:
-        kw.update(export_animations=False)
+    kw.update(export_animations=False)          # actions.py writes the animations into the file itself, as STEP keys
     bpy.ops.export_scene.gltf(**kw)
     REC['export'] = {'file': glb, 'bytes': os.path.getsize(glb)}
     if OPT.get('actions'):
@@ -1078,6 +1100,10 @@ if OPT.get('stills'):
     if POSE == 'seated':
         place_head(MOUNT)
         extra = table_standin()
+        if OPT.get('actions'):
+            actions.pose_home(globals())       # the seated stills show him in the home pose, forearms on the rail
+            cards = cards_standin()
+            extra += cards
     else:
         place_head()
     S = B['stills']
@@ -1093,6 +1119,16 @@ if OPT.get('stills'):
         shot(f'{st}/{tag}.front.png', (0, -6, 0.95), (0, 0, 0.95), ortho=1.5, size=(860, 860))
         shot(f'{st}/{tag}.side.png', (-6, -0.2, 0.8), (0, -0.2, 0.8), ortho=1.7, size=(860, 860))
         shot(f'{st}/{tag}.threeq.png', (-1.3, -1.9, 1.5), (0, -0.15, 0.95), fov=30, size=(860, 860))
+        # the view room.v1 (the picture V1): the room's own camera numbers
+        pv = math.radians(S['v1PitchDeg'])
+        fs = C['formats']['seatStill']
+        hfov = math.degrees(2 * math.atan(math.tan(math.radians(C['formats']['seatFovDegrees']) / 2) * fs['width'] / fs['height']))
+        shot(f'{st}/{tag}.v1cam.png', (0, ey, C['seat']['eyeHeightM']), (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)),
+             fov=hfov, size=(1360, round(1360 * fs['height'] / fs['width'])))
+        if OPT.get('actions') and OPT.get('strips'):
+            for o in cards:
+                o.hide_render = True
+            actions.stills(globals(), shot, st)
 
 REC['seconds'] = round(time.time() - T0, 1)
 json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)
