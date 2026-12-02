@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
 import { checksFor } from "./shape.mjs";
+import { timeCuts } from "../timing.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
@@ -457,12 +458,28 @@ export const shipSound = (row, ctx) => {
   return { entries, lines, notShipped };
 };
 
-/** Ships the cut of one voice row into both sets, with its timing data beside each file. */
+/** The first words of the two flags the timing check gives a voice row (kit/addenda/009, section 4; Decision B48). */
+export const TIMING_NOT_PASSED = "the timing that ships did not pass the check";
+export const TIMING_LATE = "the first word starts late after the file's first sound";
+
+/**
+ * Ships the cut of one voice row into both sets, with its timing data beside each file.
+ *
+ * The timing check is part of this (kit/addenda/009, section 4): the row is checked here, against the very file
+ * that ships, and timed again where it lies outside the tolerance. What ships says whether it passed
+ * (`timing.passed`), in the JSON beside the file and on the entry the manifest is made from. A row that cannot be
+ * checked on this machine ships marked `passed: false`. `ctx.timing` may carry { run, data } for the check.
+ */
 export const shipVoice = (rowId, ctx) => {
   const wav = path.join(ctx.cutsDir, `${rowId}.wav`);
   const json = path.join(ctx.cutsDir, `${rowId}.json`);
   if (!fs.existsSync(wav) || !fs.existsSync(json)) return null;
-  const timing = JSON.parse(fs.readFileSync(json, "utf8"));
+  const [checked] = timeCuts({ cutsDir: ctx.cutsDir, ids: [rowId], write: true, ...(ctx.timing ?? {}) });
+  if (!checked) return null;
+  const timing = checked.cut;
+  // The letters as they came stay in the cut's own JSON and in the source record. They do not ship.
+  const { charactersAsCame: _came, ...ships } = timing;
+  const shipText = JSON.stringify(ships, null, 1) + "\n";
   const g = gainFor(wav, ctx.truePeakMaxDb);
   const d = decode(wav);
   const files = {};
@@ -474,13 +491,28 @@ export const shipVoice = (rowId, ctx) => {
   for (const set of ctx.sets) {
     const out = path.join(ctx.shipDir, set.name, "voice", `${rowId}.${set.ext}`);
     encode(own, out, set, set.talk);
-    fs.copyFileSync(json, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`));
+    fs.writeFileSync(path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`), shipText);
     // The loudness of the file that ships, measured on it (ffmpeg's ebur128): the game brings a line to
     // mix.voiceLufs by it. A file too short for the measure (under 0.4 s) has none, and the list gives none.
     const l = loudness(out).lufs;
     files[set.name] = { ...fileFacts(ctx.root, out, { mono: d.mono, rate: d.rate, gainDb: g.gainDb }, ctx.checks), ...(Number.isFinite(l) && l > -70 ? { lufs: r1(l) } : {}), timing: path.relative(ctx.root, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`)) };
   }
-  return { id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: g.gainDb, seconds: timing.seconds, files };
+  const t = timing.timing;
+  return {
+    id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: g.gainDb, seconds: timing.seconds,
+    timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
+    files,
+  };
+};
+
+/** The flags the timing check gives a shipped voice row for the list to listen to first, or []. Pure. */
+export const timingFlags = (e) => {
+  const t = e?.timing;
+  if (!t) return [];
+  const out = [];
+  if (t.passed !== true) out.push(`${TIMING_NOT_PASSED} (kit/addenda/009, section 4): ${t.state}; ${t.why}. The file ships with the service's times as they came, marked \`timing.passed: false\`; the take is not failed and not made again (Decision B48)`);
+  if (typeof t.firstWordAfterSound === "number" && t.firstWordAfterSound > t.toleranceSeconds + 1e-9) out.push(`${TIMING_LATE} (Decision B48): "${t.words[0].w}" starts at ${t.words[0].start} s, the file sounds from ${t.sound.from} s, ${t.firstWordAfterSound} s apart, more than ${t.toleranceSeconds} s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again`);
+  return out;
 };
 
 /** One short shipped file a set for the decode test at the start (kit/addenda/005): a copy of a kept piece. */
@@ -528,6 +560,13 @@ export const gameManifest = (m) => {
   for (const e of m.voice) {
     const f = e.files[first];
     items[e.id] = { kind: "line", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }] };
+    // The timing check of kit/addenda/009, section 4, row by row: `passed` is the field to read. `sound` is the
+    // file's first and last sounding slice and `words` the start and end of every word, in seconds from the file's
+    // start (Decision B48). A voice row shipped before the check existed says so: passed false.
+    const t = e.timing;
+    items[e.id].timing = t
+      ? { passed: t.passed === true, state: t.state, by: t.by, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, words: t.words }
+      : { passed: false, state: "not checked: shipped before the check was part of ship", by: null, sound: null, firstWordAfterSound: null, words: [] };
   }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };
@@ -540,6 +579,7 @@ export const VOICE_ORDER = [
   "a voice row with a fault by both hearings of the speech-to-text check (kit/addenda/009, section 5, M24)",
   "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
   "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
+  "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
 ];
 export const REMAKE_SHIPS = "a remake the manager answered for ships";
 export const REMAKE_NONE = "no remake the manager answered for passed";
@@ -587,12 +627,14 @@ export const listenFirstOf = (m) => {
   // The voice rows named by the speech-to-text check (kit/addenda/009, section 5): faults by both hearings first,
   // then rows heard with another word, then (Decision B39) rows passed with a breath syllable, at the very tail.
   const voice = (m.voice ?? []).filter((e) => e.listenFirst?.length);
-  const tailOf = (e) => e.listenFirst.every((w) => String(w).startsWith(VOICE_TAIL));
+  const timed = (w) => String(w).startsWith(TIMING_NOT_PASSED) || String(w).startsWith(TIMING_LATE);
+  const timedOnly = (e) => e.listenFirst.every(timed);
+  const tailOf = (e) => !timedOnly(e) && e.listenFirst.every((w) => timed(w) || String(w).startsWith(VOICE_TAIL));
   const faultOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_FAULT));
   const voiceLine = (e, order) => ({ row: e.id, id: e.id, piece: e.piece, order, why: e.listenFirst });
   const head = out.filter((x) => x.order !== LISTEN_ORDER[5]);
   const rest = out.filter((x) => x.order === LISTEN_ORDER[5]);
-  return [...head, ...voice.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...voice.filter((e) => !faultOf(e) && !tailOf(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...voice.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
+  return [...head, ...voice.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...voice.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...voice.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...voice.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
 };
 
 export const writeManifest = (file, m) => {

@@ -50,5 +50,30 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Heh.",
+   "start": 2.17,
+   "end": 2.73
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6de8c71f5ba6007c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.42
+  },
+  "firstWordAfterSound": 2.14,
+  "outsideTheSoundAsItCame": [
+   "Heh."
+  ]
+ }
 }

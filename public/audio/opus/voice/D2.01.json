@@ -345,5 +345,87 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Did",
+   "start": 0.04,
+   "end": 0.12
+  },
+  {
+   "w": "I",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "w": "ever",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "w": "tell",
+   "start": 0.44,
+   "end": 0.6
+  },
+  {
+   "w": "you",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "w": "guys",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "w": "I",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "w": "dated",
+   "start": 1.16,
+   "end": 1.4
+  },
+  {
+   "w": "the",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "w": "weather",
+   "start": 1.56,
+   "end": 1.8
+  },
+  {
+   "w": "girl?",
+   "start": 1.88,
+   "end": 2.12
+  },
+  {
+   "w": "Channel",
+   "start": 2.44,
+   "end": 2.68
+  },
+  {
+   "w": "nine.",
+   "start": 2.84,
+   "end": 3.16
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c6efd28af53b0415",
+  "sound": {
+   "from": 0.03,
+   "to": 3.22
+  },
+  "firstWordAfterSound": 0.01
+ }
 }

@@ -3,6 +3,12 @@
  "size": 2048,
  "samples": 48,
  "smoothTexels": 2.0,
+ "lamp": {
+  "watts": 100.0,
+  "halfAngleDegrees": 72.0,
+  "blend": 0.7747,
+  "grey": 0.5
+ },
  "unwrapSeconds": 0.5,
  "channels": {
   "lamp": "r",
@@ -27,21 +33,21 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 176.4,
-   "top": 1.465805,
-   "mean": 0.148987
+   "seconds": 164.1,
+   "top": 0.631194,
+   "mean": 0.06441
   },
   "neon": {
-   "seconds": 233.3,
-   "top": 5.457541,
-   "mean": 0.041376
+   "seconds": 233.4,
+   "top": 5.490062,
+   "mean": 0.041864
   },
   "fill": {
-   "seconds": 77.1,
-   "top": 0.999938,
-   "mean": 0.411674
+   "seconds": 79.2,
+   "top": 0.99994,
+   "mean": 0.416531
   }
  },
- "heldShare": 0.4201,
- "bytes": 2117567
+ "heldShare": 0.4153,
+ "bytes": 2103138
 }

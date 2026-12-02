@@ -22,6 +22,127 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.843,
+   "end": 0.843
+  },
+  {
+   "c": " ",
+   "start": 0.843,
+   "end": 0.843
+  },
+  {
+   "c": "V",
+   "start": 0.843,
+   "end": 0.984
+  },
+  {
+   "c": "i",
+   "start": 0.984,
+   "end": 1.024
+  },
+  {
+   "c": "n",
+   "start": 1.024,
+   "end": 1.124
+  },
+  {
+   "c": "c",
+   "start": 1.124,
+   "end": 1.145
+  },
+  {
+   "c": "e",
+   "start": 1.145,
+   "end": 1.165
+  },
+  {
+   "c": ",",
+   "start": 1.165,
+   "end": 1.165
+  },
+  {
+   "c": " ",
+   "start": 1.165,
+   "end": 1.727
+  },
+  {
+   "c": "a",
+   "start": 1.727,
+   "end": 1.887
+  },
+  {
+   "c": "g",
+   "start": 1.887,
+   "end": 2.068
+  },
+  {
+   "c": "a",
+   "start": 2.068,
+   "end": 2.088
+  },
+  {
+   "c": "i",
+   "start": 2.088,
+   "end": 2.148
+  },
+  {
+   "c": "n",
+   "start": 2.148,
+   "end": 2.329
+  },
+  {
+   "c": ".",
+   "start": 2.329,
+   "end": 2.329
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Vince,",
+   "start": 0.843,
+   "end": 1.165
+  },
+  {
+   "w": "again.",
+   "start": 1.727,
+   "end": 2.329
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b46ae1f84e5be8ea",
+  "sound": {
+   "from": 0.03,
+   "to": 2.38
+  },
+  "firstWordAfterSound": 0.813,
+  "movedBy": {
+   "start": {
+    "w": "again.",
+    "by": 0.077,
+    "timing": 1.65,
+    "tool": 1.727
+   },
+   "end": {
+    "w": "Vince,",
+    "by": 0.165,
+    "timing": 1.33,
+    "tool": 1.165
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.29,
    "end": 0.343
   },
@@ -95,7 +216,5 @@
    "start": 2.29,
    "end": 2.61
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

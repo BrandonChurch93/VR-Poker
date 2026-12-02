@@ -22,6 +22,160 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "A",
+   "start": 0.142,
+   "end": 0.162
+  },
+  {
+   "c": "n",
+   "start": 0.162,
+   "end": 0.223
+  },
+  {
+   "c": "t",
+   "start": 0.223,
+   "end": 0.284
+  },
+  {
+   "c": "e",
+   "start": 0.284,
+   "end": 0.304
+  },
+  {
+   "c": " ",
+   "start": 0.304,
+   "end": 0.406
+  },
+  {
+   "c": "u",
+   "start": 0.406,
+   "end": 0.467
+  },
+  {
+   "c": "p",
+   "start": 0.467,
+   "end": 0.487
+  },
+  {
+   "c": ",",
+   "start": 0.487,
+   "end": 0.487
+  },
+  {
+   "c": " ",
+   "start": 0.487,
+   "end": 0.589
+  },
+  {
+   "c": "g",
+   "start": 0.589,
+   "end": 0.67
+  },
+  {
+   "c": "e",
+   "start": 0.67,
+   "end": 0.69
+  },
+  {
+   "c": "n",
+   "start": 0.69,
+   "end": 0.731
+  },
+  {
+   "c": "t",
+   "start": 0.731,
+   "end": 0.771
+  },
+  {
+   "c": "l",
+   "start": 0.771,
+   "end": 0.792
+  },
+  {
+   "c": "e",
+   "start": 0.792,
+   "end": 0.832
+  },
+  {
+   "c": "m",
+   "start": 0.832,
+   "end": 0.893
+  },
+  {
+   "c": "e",
+   "start": 0.893,
+   "end": 0.913
+  },
+  {
+   "c": "n",
+   "start": 0.913,
+   "end": 1.015
+  },
+  {
+   "c": ".",
+   "start": 1.015,
+   "end": 1.015
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ante",
+   "start": 0.142,
+   "end": 0.304
+  },
+  {
+   "w": "up,",
+   "start": 0.406,
+   "end": 0.487
+  },
+  {
+   "w": "gentlemen.",
+   "start": 0.589,
+   "end": 1.015
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e2c0e093ddc48859",
+  "sound": {
+   "from": 0.04,
+   "to": 1.09
+  },
+  "firstWordAfterSound": 0.102,
+  "movedBy": {
+   "start": {
+    "w": "Ante",
+    "by": 0.142,
+    "timing": 0,
+    "tool": 0.142
+   },
+   "end": {
+    "w": "gentlemen.",
+    "by": 0.055,
+    "timing": 0.96,
+    "tool": 1.015
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Ante"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.007,
    "end": 0
   },
@@ -120,7 +274,5 @@
    "start": 0.96,
    "end": 1.36
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

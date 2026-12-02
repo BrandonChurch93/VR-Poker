@@ -46,7 +46,8 @@ import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
-import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
+import { shipSound, shipVoice, shipDecodeTest, timingFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -1272,6 +1273,13 @@ const cmdShip = () => {
     const voiceLedger = readLedger(P.ledger);
     const sceneOf = (id) => JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")).piece;
     const sceneOk = new Map();
+    // The timing check of kit/addenda/009, section 4, is part of ship: one run of the tool for every row that
+    // has no kept answer yet; shipVoice then checks each row against the file that ships.
+    {
+      const checked = timeCuts({ cutsDir: P.voiceCuts, ids: wanted, write: true });
+      const not = checked.filter((r) => !r.verdict.passed);
+      console.log(`Timing check (kit/addenda/009, section 4): ${checked.length} cuts, ${checked.filter((r) => r.verdict.passed).length} pass${not.length ? `; NOT PASSED, shipped saying so: ${not.map((r) => `${r.id} (${r.verdict.state})`).join(", ")}` : ""}.${alignerThere() ? "" : ` The forced aligner is not on this machine: only kept answers were used. Set it up: ${ALIGN_SETUP}`}`);
+    }
     for (const id of wanted) {
       const scene = sceneOf(id);
       if (!sceneOk.has(scene)) {
@@ -1312,9 +1320,10 @@ const cmdShip = () => {
     m.voice = m.voice.map((e) => {
       const r = rowsHeard[e.id];
       const { listenFirst: _old, ...rest } = e;
-      if (!r || !(r.fault || r.remake || r.listenFirst)) return rest;
+      const timed = timingFlags(e);
+      if (!r || !(r.fault || r.remake || r.listenFirst)) return timed.length ? { ...rest, listenFirst: timed } : rest;
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
-      return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`] };
+      return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };
     });
   }
   writeManifest(MANIFEST(), m);

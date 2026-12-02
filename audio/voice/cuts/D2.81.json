@@ -20,6 +20,194 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "Y",
+   "start": 0.041,
+   "end": 0.061
+  },
+  {
+   "c": "o",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "u",
+   "start": 0.081,
+   "end": 0.122
+  },
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.203
+  },
+  {
+   "c": "n",
+   "start": 0.203,
+   "end": 0.244
+  },
+  {
+   "c": "e",
+   "start": 0.244,
+   "end": 0.285
+  },
+  {
+   "c": "v",
+   "start": 0.285,
+   "end": 0.325
+  },
+  {
+   "c": "e",
+   "start": 0.325,
+   "end": 0.346
+  },
+  {
+   "c": "r",
+   "start": 0.346,
+   "end": 0.386
+  },
+  {
+   "c": " ",
+   "start": 0.386,
+   "end": 0.468
+  },
+  {
+   "c": "t",
+   "start": 0.468,
+   "end": 0.549
+  },
+  {
+   "c": "o",
+   "start": 0.549,
+   "end": 0.569
+  },
+  {
+   "c": "l",
+   "start": 0.569,
+   "end": 0.63
+  },
+  {
+   "c": "d",
+   "start": 0.63,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.711
+  },
+  {
+   "c": "m",
+   "start": 0.711,
+   "end": 0.732
+  },
+  {
+   "c": "e",
+   "start": 0.732,
+   "end": 0.772
+  },
+  {
+   "c": " ",
+   "start": 0.772,
+   "end": 0.833
+  },
+  {
+   "c": "t",
+   "start": 0.833,
+   "end": 0.854
+  },
+  {
+   "c": "h",
+   "start": 0.854,
+   "end": 0.976
+  },
+  {
+   "c": "a",
+   "start": 0.976,
+   "end": 1.016
+  },
+  {
+   "c": "t",
+   "start": 1.016,
+   "end": 1.098
+  },
+  {
+   "c": ".",
+   "start": 1.098,
+   "end": 1.098
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.041,
+   "end": 0.122
+  },
+  {
+   "w": "never",
+   "start": 0.203,
+   "end": 0.386
+  },
+  {
+   "w": "told",
+   "start": 0.468,
+   "end": 0.65
+  },
+  {
+   "w": "me",
+   "start": 0.711,
+   "end": 0.772
+  },
+  {
+   "w": "that.",
+   "start": 0.833,
+   "end": 1.098
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 5 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b259dfe1d3961213",
+  "sound": {
+   "from": 0.02,
+   "to": 1.14
+  },
+  "firstWordAfterSound": 0.021,
+  "movedBy": {
+   "start": {
+    "w": "me",
+    "by": 0.948,
+    "timing": -0.237,
+    "tool": 0.711
+   },
+   "end": {
+    "w": "told",
+    "by": 0.967,
+    "timing": -0.317,
+    "tool": 0.65
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You",
+   "never",
+   "told",
+   "me",
+   "that."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.884,
    "end": -0.877
   },
@@ -138,7 +326,5 @@
    "start": 0.403,
    "end": 0.416
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }
