@@ -52,7 +52,6 @@ const preset = address.presetNamed ? address.preset : mode === "capture" ? defau
 // source. That one draw is the only outside randomness. In capture it is the config's seed or the take's.
 const drawnSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const seed = address.seed ?? (mode === "capture" ? config.seed : drawnSeed());
-if (address.line) console.warn(`VR Poker: line=${address.line} is a row of the script, but playing a chosen line needs a way into src/talk that is not built yet; no line is played.`);
 
 // Live play on stand-ins: the keys stand in for the hands until src/hands is joined. Each key names a move outright.
 const marked: number[] = [];
@@ -105,6 +104,7 @@ try {
     seedNamed: address.seed !== null,
     presetNamed: address.presetNamed,
     cards: address.cards,
+    line: address.line,
     preset,
     width: address.width,
     height: address.height,
