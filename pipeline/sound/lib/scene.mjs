@@ -3,8 +3,15 @@
 // go, and the checks that need no ears. The paid call itself is in ../sound.mjs.
 import { sliceLevels } from "../../../tools/lib/audiochecks.mjs";
 
-/** The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets. */
-export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]`);
+/**
+ * What follows a cue or a wordless sound in the text that is sent: no word, only an ellipsis. MEASURED Dec 2, 2026,
+ * 12:25 AM MT: the Text to Dialogue call refuses an input that holds nothing but a bracketed tag (HTTP 400,
+ * input_text_empty: "All inputs must include non-empty text after removing speaker tags and emojis"; charged 0).
+ */
+export const wordlessFiller = " ...";
+
+/** The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets, then the filler. */
+export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]${wordlessFiller}`);
 
 /** One input a row, in the rows' order, each in its speaker's voice. */
 export const sceneInputs = (rows, voices) =>
@@ -33,7 +40,7 @@ export const characterKinds = (row, text) => {
       bracket++;
     }
     if (inside) out.push(row.kind === "line" && bracket === 1 && row.tag ? "d" : "s");
-    else out.push(/\s/.test(ch) ? " " : "w");
+    else out.push(/\s/.test(ch) ? " " : row.kind === "line" ? "w" : "s"); // a cue or a wordless sound has no spoken character: its filler is part of the sound
     if (ch === "]" && inside) inside = false;
   }
   return out;
