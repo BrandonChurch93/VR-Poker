@@ -69,6 +69,22 @@ export const TUNING = {
   /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
   guardReachDb: 12,
   /**
+   * THE PAGE'S OWN LIMIT (the manager's call M41, point 3; decision B74): with the guard on, the true
+   * peak of what the page plays is at or under this, in decibels of full scale. mix.truePeakMaxDb
+   * (-1.0 dB) is the take's and the finished video's number (the mixer's hold) and the level where
+   * the guard starts to work: on the page a true peak between the two is no fault.
+   * `npm run sound:takepeak` faults by this number (takepeakVerdict of src/sound/testing/peaks.mjs).
+   */
+  pageTruePeakMaxDb: -0.1,
+  /**
+   * A HAIR (decision B199): after the page's guard a sample may stand over mix.truePeakMaxDb by
+   * about one step of a float, since the fixed curve's own filters stand behind the limiter. The
+   * largest seen is 1e-6 dB (MEASURED, a night of seed 3 and the review hand). A sample over the
+   * line by no more than this many decibels is counted and named by the tools and is no fault;
+   * one further over is a fault (M41, point 4).
+   */
+  pageSampleHairDb: 0.00001,
+  /**
    * THE LIMITER in front of the fixed curve (the manager's call M41, point 4; src/sound/limiter.ts).
    * The manager's starting numbers: "look-ahead and attack about 5 ms, release about 100 ms".
    * `limiterLookSeconds`: how far it looks ahead, which is its attack and its delay (240 frames at
