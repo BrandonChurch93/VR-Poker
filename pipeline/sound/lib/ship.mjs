@@ -269,7 +269,10 @@ export const shipSound = (row, ctx) => {
         lines.push(`- Take ${take}: the first take ships (${mr.state}; the manager's answer ${mr.call}). ${said}`);
       } else {
         src = path.join(ctx.sourceDir, v.file);
-        managerFlag = `${REMAKE_SHIPS} (${mr.call}): \`${v.file}\` passed his measures and ships; the first take is a take not kept and its file stays for Brandon. ${said}`;
+        const w = (x) => `first sound at ${x.where.first} s, loudest at ${x.where.loudest} s; the tool's words (STATED by a tool, not a hearing): ${x.answers.map((a) => `"${a}"`).join(", ") || "none"}`;
+        managerFlag = mr.later
+          ? `${REMAKE_BY_CALL} (${mr.later.call}, in place of the last two sentences of ${mr.call} on this row): the remake \`${v.file}\` ships in place of the first take until ${mr.later.until}; no trim and no edit beyond what every shipped file gets; no third buy. The remake: ${w(v)}. The first take \`${v.first?.file}\`, kept and offered to Brandon beside it, is a take not kept: ${v.first ? w(v.first) : "not on disk"}. By the measures of ${mr.call} the remake: ${v.lines.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? ` (${l.detail})` : ""}`).join("; ")}`
+          : `${REMAKE_SHIPS} (${mr.call}): \`${v.file}\` passed his measures and ships; the first take is a take not kept and its file stays for Brandon. ${said}`;
         lines.push(`- Take ${take}: ${managerFlag}`);
       }
     }
@@ -540,13 +543,16 @@ export const VOICE_ORDER = [
 ];
 export const REMAKE_SHIPS = "a remake the manager answered for ships";
 export const REMAKE_NONE = "no remake the manager answered for passed";
+export const REMAKE_BY_CALL = "the remakes ship by the manager's call";
 const MANAGER_ANSWER = "the manager's answer";
 const MANAGER_HEAD = "the manager's answer, to the head of the list";
 
 /** The classes of the list to listen to first, in its order (kit/addenda/009, section 6; M26 puts `beer.cap` first). */
 export const LISTEN_ORDER = [
+  // Decision B43 (the lead, Dec 2, 2026, 4:23 AM MT, on the manager's words in M28 and M30): the row the manager's
+  // remakes were bought for heads the list, then a take his answer sends to the head, then the M26 first take.
+  "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43)",
   "a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26)",
-  "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
   "a row with a failed take",
   "a row passed by a no-cost road, or a piece flagged by a measure",
   "two of three blind descriptions name something in must_not",
@@ -561,9 +567,10 @@ export const LISTEN_ORDER = [
 export const listenFirstOf = (m) => {
   const failedRows = new Set((m.notShipped ?? []).map((x) => x.row));
   const described = (w) => String(w).startsWith("blind description") || String(w).startsWith(MANAGER_ANSWER);
+  const remadeRow = (w) => String(w).startsWith(REMAKE_NONE) || String(w).startsWith(REMAKE_BY_CALL);
   const classOf = (e) => {
-    if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 0;
-    if (e.listenFirst.some((w) => String(w).startsWith(MANAGER_HEAD) || String(w).startsWith(REMAKE_NONE))) return 1;
+    if (e.listenFirst.some((w) => String(w).startsWith(MANAGER_HEAD) || remadeRow(w))) return 0;
+    if (e.listenFirst.some((w) => String(w).startsWith(FIRST_TAKE_SHIPS))) return 1;
     if (failedRows.has(e.row)) return 2;
     if (e.listenFirst.some((w) => !described(w))) return 3;
     if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 4;
@@ -571,7 +578,9 @@ export const listenFirstOf = (m) => {
   };
   const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ e, c: classOf(e) }));
   const out = [];
-  for (let c = 0; c < 5; c++) for (const { e } of flagged.filter((x) => x.c === c)) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
+  // Within the head, the row of the manager's remakes stands before a take his answer only sends there (Decision B43).
+  const headFirst = (list) => [...list.filter(({ e }) => e.listenFirst.some(remadeRow)), ...list.filter(({ e }) => !e.listenFirst.some(remadeRow))];
+  for (let c = 0; c < 5; c++) for (const { e } of headFirst(flagged.filter((x) => x.c === c))) out.push({ row: e.row, id: e.id, order: LISTEN_ORDER[c], why: e.listenFirst });
   const byRow = new Map();
   for (const { e } of flagged.filter((x) => x.c === 5)) byRow.set(e.row, [...(byRow.get(e.row) ?? []), e]);
   for (const [row, list] of byRow) out.push({ row, id: list[0].id, ids: list.map((e) => e.id), order: LISTEN_ORDER[5], why: list.map((e) => `${e.id}: ${e.listenFirst.join(" | ")}`) });

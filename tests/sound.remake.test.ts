@@ -58,5 +58,11 @@ describe("a remake the manager answered for in writing (kit/addenda/009, section
     expect(whatShips([1, 2], { 1: yes, 2: no }).ships).toEqual({ 1: "remake", 2: "nothing" });
     expect(whatShips([1, 2], { 1: no, 2: no })).toEqual({ ships: { 1: "first", 2: "first" }, state: "no remake passed" });
     expect(whatShips([1, 2], { 1: yes }).ships).toEqual({ 1: "first", 2: "first" });
+    // The manager's later call M30: the remakes ship in place of the first takes, passed or not, once both are bought.
+    const later = { call: "M30", what: "remakes" };
+    expect(whatShips([1, 2], { 1: no, 2: no }, later).ships).toEqual({ 1: "remake", 2: "remake" });
+    expect(whatShips([1, 2], { 1: no, 2: no }, later).state).toBe("the remakes ship by the manager's call M30");
+    expect(whatShips([1, 2], { 1: no }, later).ships).toEqual({ 1: "first", 2: "first" });
+    expect(data.remakes.find((r: { row: string }) => r.row === "glass.tip").ships.call).toBe("M30");
   });
 });

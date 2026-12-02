@@ -554,9 +554,17 @@ const managerRemake = (id, ledger = readLedger(P.ledger)) => {
     const where = whereSoundsLie(d.mono, d.rate, E.checks);
     const answers = (heard.find((h) => h.file === name)?.heard ?? []).filter((h) => !h.notRun).map((h) => h.heard);
     const naming = answers.filter(names).length;
-    takes[take] = { file: name, charged: num(row.credits_charged), where, answers, naming, ...judgeRemake({ machinePassed: checksSay(row.note) === "passed", where, naming, described: answers.length }, entry.judged) };
+    // The first take of the same number, by the same measures and with the tool's words (M30: the note names all the files).
+    const firstName = `${id}.take${take}.wav`;
+    let first = null;
+    if (fs.existsSync(path.join(P.source, firstName))) {
+      const fd = decode(path.join(P.source, firstName));
+      const fa = (heard.find((h) => h.file === firstName)?.heard ?? []).filter((h) => !h.notRun).map((h) => h.heard);
+      first = { file: firstName, where: whereSoundsLie(fd.mono, fd.rate, E.checks), answers: fa, naming: fa.filter(names).length };
+    }
+    takes[take] = { file: name, first, charged: num(row.credits_charged), where, answers, naming, ...judgeRemake({ machinePassed: checksSay(row.note) === "passed", where, naming, described: answers.length }, entry.judged) };
   }
-  return { call: entry.call, entry, takes, ...whatShips(entry.takes, takes) };
+  return { call: entry.call, entry, takes, ...whatShips(entry.takes, takes, entry.ships ?? null) };
 };
 
 /** The manager's written answers on single takes (kit/addenda/009, section 6): pipeline/sound/manager-answers.json. */
@@ -1343,6 +1351,8 @@ const cmdJudge = () => {
       ...v.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}${l.detail ? `: ${l.detail}` : ""}`),
       `  - The three descriptions (STATED by a tool, not a hearing): ${v.answers.map((a) => `"${a}"`).join("; ") || "none yet"}`,
     ]),
+    ...Object.entries(mr.takes).filter(([, v]) => v.first).map(([take, v]) => `- The first take ${take}, \`${v.first.file}\`, by the same measures: first sound at ${v.first.where.first} s; loudest slice at ${v.first.where.loudest} s. Its descriptions (STATED by a tool, not a hearing): ${v.first.answers.map((a) => `"${a}"`).join("; ") || "none"} (${v.first.naming} of ${v.first.answers.length} name ${mr.entry.judged.naming})`),
+    ...(mr.later ? [`- ${mr.later.words}`] : []),
     `- What ships: ${mr.state}: ${Object.entries(mr.ships).map(([t, w]) => `take ${t}: ${w === "remake" ? "its remake" : w === "first" ? "the first take" : "nothing"}`).join("; ")}. All the files are kept for Brandon.`,
     "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard them)",
     "",
