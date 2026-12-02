@@ -83,7 +83,7 @@ A part finished via fallback is marked `fallback` with what was tried, logged as
 ### The room and its light
 
 - Planned: the room is modelled by Blender scripts from V1 to V3 and laid out by picture T; no downloaded room. The light is path-traced once into light maps and kept as separate groups (`look.lightGroups`): the lamp, the neon, the low fill of the room. The app adds the groups together, so the lamp can swing, dim and go out when its chain is pulled, and the room is then lit by the neon alone. Moving things (the men, the hands, everything loose) are lit by live lights that match each group, with shadows from the lamp, and by bounce light stored per group. Short-lived lights (the lighter, a match, the fireball, the flare, a firecracker) are live lights on top. The look numbers (strength and colour of each group, exposure, tone curve) live in one data file read at start, tuned by measuring patches of frames against the same patches of V1 to V3.
-- Verification test: the three seat stills beside V1, V2 and V3 with the measured distance of at least fifteen patches logged each round; the lamp-off still; a man's shadow falling on the table and the wall.
+- Verification test: the three seat stills beside V1, V2 and V3 with the measured distance of `quality.measures.patchesPerView` fixed patches logged each round; the lamp-off still; a man's shadow falling on the table and the wall.
 - Named fallback: a simpler bake (one combined light map and a darkening factor for lamp-off) with the same live lights.
 
 ### Smoke

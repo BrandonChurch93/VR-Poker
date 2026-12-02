@@ -140,7 +140,7 @@ So a review stop here never stops the build. `review.stops` in the config names 
 - Brandon's answer may come from him in the build chat, or from the manager quoting his words with the date and a link to the manager's chat (`AGENTS.md`, The manager).
 - Stop 1 with no answer when every other piece of Phases 4 to 6 is done: ask the manager. The manager decides whether Vince and Donnie are finished from the Look lock as it stands, and the build goes on.
 - Stop 2 with no answer: no paid call is made. Everything else is built. Lines play with captions and silent faces (`kit/11-TALK.md`, section 6).
-- Stop 3 with no answer: Phase 8 runs up to the last step. `BUILD COMPLETE` waits for his answer or the manager's word.
+- Stop 3 with no answer: Phase 8 runs up to the last step. `BUILD COMPLETE` waits for his answer. It may reach the build through the manager, in his quoted words.
 
 ## A review round
 

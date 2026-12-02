@@ -22,7 +22,13 @@
     "aim": 9,
     "minimum": 7,
     "hours": 36,
-    "pickedOn": "2026-11-30 (recommendation 16, liked by Brandon at 2:32 PM MT) and 2026-12-01 about 4:44 PM MT (his go for the plan)"
+    "pickedOn": "2026-11-30 (recommendation 16, liked by Brandon at 2:32 PM MT) and 2026-12-01 about 4:44 PM MT (his go for the plan)",
+    "clipSeconds": 8,
+    "measures": {
+      "patchesPerView": 15,
+      "note": "patchesPerView: how many fixed patches of each seat still are measured against the same patches of V1, V2 and V3 every round (kit/03-METHOD.md, The room and its light). texelsPerPixelMin: texture points per pixel on everything in a judged view, read in the texels view. clipSeconds: the length of a unit's judged clip. The planner's numbers (Dec 1, 2026).",
+      "texelsPerPixelMin": 1
+    }
   },
   "review": {
     "words": "Recommendation 17, liked by Brandon Nov 30, 2026, 2:32 PM MT (\"I like all your recommendations\"): three stops, with other work continuing while each one waits. Stop 2 was re-set by his words of Dec 1, 2026, about 4:44 PM and about 4:58 PM MT on what the first credits are for.",
@@ -51,7 +57,12 @@
   "manager": {
     "name": "VR Poker manager",
     "chat": "https://www.perplexity.ai/computer/tasks/d2f81d33-51c8-433e-9666-db05d813e308",
-    "words": "Brandon, Dec 1, 2026, about 4:44 PM MT: \"You are the manager of this chat so it's up to you to keep up with anything that comes up troubleshooting making calls in my instead if anything big comes up that changes the application itself and needs my attention. Please ping me, but they should never quit working until the application is finished.\""
+    "words": "Brandon, Dec 1, 2026, about 4:44 PM MT: \"You are the manager of this chat so it's up to you to keep up with anything that comes up troubleshooting making calls in my instead if anything big comes up that changes the application itself and needs my attention. Please ping me, but they should never quit working until the application is finished.\"",
+    "wordsLater": "Brandon, Dec 1, 2026, about 7:09 PM MT: \"It should start work from start to finish with no brakes as mentioned before, if anyone comes up, you are the manager of that chat. Keep an eye on it. Keep me in the loop on updates in progr. Anything big needs a decision that's gonna impact the app. Please let me know.\"",
+    "checkMinutes": 30,
+    "toManager": "FOR THE MANAGER:",
+    "fromManager": "MANAGER:",
+    "note": "The manager reads the build chat at least every checkMinutes minutes. A line for the manager starts with toManager. A message from the manager starts with fromManager. Rules: AGENTS.md, The manager."
   },
   "work": {
     "tries": 3,

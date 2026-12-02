@@ -6,7 +6,7 @@ Every file in this repo that was not written here, and every file a tool made. T
 
 ## Approved pictures
 
-The fourteen pictures in `references/approved/`, pinned in `references/approved/MANIFEST.sha256`, with their ids in `keys` in the config. Made in the look chat on Nov 30, 2026 (Round 4 and Round 5) by image models, from the planner's prompts, and picked by Brandon. Earlier rounds are in `references/drafts/`. Never changed.
+The fourteen pictures in `references/approved/`, pinned in `references/approved/MANIFEST.sha256`, with their ids in `keys` in the config. Made in the look chat on Nov 30, 2026 (Round 4 and Round 5) by image models, from the planner's prompts. The eleven of Round 4 were approved by Brandon (Nov 30, 2026, 2:22 PM MT: "Round four just finished and it looks great!"). The three hand pictures of Round 5 were locked by the planner with four written fixes (`settled`, S6 to S9) on the list of Dec 1, 2026; Brandon gave the go at about 4:44 PM MT without changing it. Earlier rounds are in `references/drafts/`. Never changed.
 
 ## Music
 
