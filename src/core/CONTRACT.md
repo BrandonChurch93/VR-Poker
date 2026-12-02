@@ -104,7 +104,7 @@ Add a row only with `addSound(world, { id, ... })`; left-out fields get the plai
 
 ## F. Parts and stand-ins
 
-`parts/PARTS.json` is `{ note, made, rows }`. A row:
+`parts/PARTS.json` is `{ note, made, counts, rows }`. A row:
 
 ```json
 { "id": "sal.action.push-a-bet", "unit": "sal", "group": "action", "what": "Sal: push a bet",
@@ -112,7 +112,7 @@ Add a row only with `addSound(world, { id, ... })`; left-out fields get the plai
   "files": [], "standInHash": "<sha256>", "history": [{ "state": "stand-in", "at": "Dec 2, 2026, 1:05 AM MT", "by": "rules_builder" }] }
 ```
 
-- `unit` is a key of `config.units`, or `code`, `sound`.
+- `unit` is a key of `config.units`, or `code` or `sound`. Those two are the kit's "none (code)" and "none (sound)" (`kit/03-METHOD.md`, the parts table): rows that belong to no unit. The config validator (`src/core/validate.ts`, `NO_UNIT`) lets those two names through, by name, and fails any other unit that is not in the config. The file's top also holds `counts`; the validator reads `rows`.
 - `state` is `stand-in`, `built` or `fallback`. `files` are the files that make the part as it stands, repo paths. `standInHash` is the sha256 over those files (each as its path, a newline, its bytes; sorted by path) taken while the part was a stand-in; with no file yet it is the hash of nothing.
 - Nothing is ever removed: `node parts/make-parts.mjs` makes the list again from `script/`, `sound/sounds.json`, `config` (`hands`, `shop`, `acting`, `units`), `kit/13-SHOP.md` and `kit/14-FACES.md`, keeps every row already there with its state, files and history, and only adds. `--check` fails if the file is not what the sources give.
 - Changing a row's state: edit `state` and `files`, add a `history` entry (`state`, `at` in MT, `by`, `commit`, `note`); never touch `standInHash` once the state is not `stand-in`. While it is still `stand-in`, `node parts/make-parts.mjs --rehash` brings `standInHash` up to date with `files`.
@@ -132,3 +132,18 @@ Stand-in shapes are plain and unlit (`MeshBasicMaterial`), in any flat colour. T
 - A scene or system folder exports its system from its `index.ts`: `export const system: System` (or `export const systems: System[]` for more than one). It registers nothing itself. The one list is `src/core/systems.ts`, kept by the lead: it imports each folder's `system` and gives the engine the array; the engine sorts by slot. Until a folder is merged, `src/core/standins/` holds a small marked stand-in system for its slot, behind the same interface.
 - `src/ui/index.ts` exports `mountPage(page: Page): void`. `src/main.ts` calls it once with the `Page` of `world.ts`: `mode`, `ready`, `canHeadset()`, `sitDown({ headset })`, `standUp()`, `world()`. "Sit down" on the page calls `page.sitDown(...)` from the press itself; it draws the night's seed (the one outside draw, unless the address names a seed), reads the memory of earlier nights, starts the night at tick 0 and the loop, and resolves with `{ seed, nightNumber }`.
 - The frame interface is `window.vrPoker` (`src/capture/api.ts`): `ready`, `info`, `setFormat`, `setTier`, `setDiagnostic`, `setCaptions`, `loadTake`, `frame`, `still`, `setCamera`, `step`, `state`, `events`, `hands`. `state()` is the `World`. `hands(script)` takes scripted `Inputs` by tick.
+
+## H. Added with the engine (Dec 2, 2026, 1:10 AM MT)
+
+Small additions to the slices, made while the engine was built. Nothing above changed its meaning.
+
+- `world.game.stepNumber` goes up by one each time the thing the game waits for changes; `world.game.waitingSince` is the tick that wait began on. `world.game.over` is true once the night is over and its last line is said.
+- `world.game.happenings` holds this tick's happenings. What happened as the night sat down is shown on tick 0 with that tick's own, so every system after the game sees all of it in a step.
+- `world.hands.autoplay`: true while a made-up player plays the player's moves (autopilot, the way to a preset's start, a take that says so). The move reader then gives his moves; a real move reader must do the same, or leave it to the stand-in in `src/core/standins/moves.ts`.
+- A press named `move:<json of a PlayerInput>` is a move named outright by a script or a test. The move reader passes it on to `world.hands.moves` on that tick. Example: `move:{"do":"knock"}`.
+- `world.talk.coming` holds the lines the talk has decided on whose start tick has not come; `started` and `speaking` are as before.
+- The game's streams of the seeded random are named `deal`, `man.<Name>`, `pace` and `player`. No other system may take those names; take your own (`createRandom(seed).stream("<your folder>.<what>")` through `ctx.random`).
+- The systems are listed once, in `src/core/systems.ts`. Stand-ins live in `src/core/standins/`, one file per folder they stand in for, each marked at its top.
+- Storage: one key, `vr-poker.memory`, version 1 (`src/core/storage.ts`). Not read and not written in capture.
+- The address: `src/core/address.ts`, `readAddress(search, known)`; it returns the repaired values and the notes for the console.
+- A take of the game: `src/capture/worldtake.ts`, format `vr-poker-world-take`. `worldAt(take, t)` is the world `t` ticks into the take; drawing reads that and nothing else.
