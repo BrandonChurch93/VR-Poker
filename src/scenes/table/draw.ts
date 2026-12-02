@@ -9,6 +9,7 @@ import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_T
 import { KINDS, kindOf } from "./kinds";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
+import { rankingCardTexture } from "../../ui/words3d";
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -75,7 +76,7 @@ const arc = (radius: number, width: number, from: number, to: number, y: number,
   return new THREE.Mesh(g, material);
 };
 
-export const buildTable = (stage: Stage, _ctx: Ctx): void => {
+export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const root = new THREE.Group();
   root.name = "table (stand-ins)";
   stage.root.add(root);
@@ -193,8 +194,27 @@ export const buildTable = (stage: Stage, _ctx: Ctx): void => {
       if (!flag) throw new Error(`The kind ${t.kind} has no stand-in flag for its part ${kindOf(t.kind).part}.`);
       flag(stage, mesh);
       shapes.set(t.id, mesh);
+      if (t.kind === "ranking_card") mesh.add(rankingFace());
     }
     return mesh;
+  };
+  /**
+   * The ranking card's face (the page's own picture, src/ui/words3d.ts) on the card's upper side: the whole
+   * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
+   * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
+   * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
+   */
+  const rankingFace = (): THREE.Mesh => {
+    const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
+    const box = kindOf("ranking_card").size;
+    const shrink = Math.min(box[0] / widthM, box[2] / heightM);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), new THREE.MeshBasicMaterial({ map: texture }));
+    face.name = "ranking_card face";
+    face.rotation.x = -Math.PI / 2;
+    face.position.y = Math.max(box[1], 0.001) / 2 + 0.0004;
+    face.userData.readAt = { widthM, heightM, shrink };
+    stage.standIn("table.words.ranking-card", face);
+    return face;
   };
   const liquidShapeOf = (t: Thing): THREE.Mesh => {
     let mesh = liquids.get(t.id);
