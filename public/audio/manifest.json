@@ -2978,6 +2978,41 @@
     }
    ]
   },
+  "ball.table": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/ball.table.1",
+     "seconds": 0.18,
+     "loop": null,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "ball.table.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.table.piece1.wav"
+    },
+    {
+     "file": "sfx/ball.table.2",
+     "seconds": 0.2,
+     "loop": null,
+     "peakDb": -5.8,
+     "index": 1,
+     "id": "ball.table.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.table.piece2.wav"
+    },
+    {
+     "file": "sfx/ball.table.3",
+     "seconds": 0.16,
+     "loop": null,
+     "peakDb": -7,
+     "index": 2,
+     "id": "ball.table.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.table.piece3.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7333,11 +7368,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "ball.table",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -24728,6 +24758,192 @@
       }
      }
     }
+   },
+   {
+    "id": "ball.table.1",
+    "row": "ball.table",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.table.piece1.wav",
+    "take_file": "ball.table.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1,
+    "cut": {
+     "start": 0,
+     "end": 0.18
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.15
+    },
+    "seconds": 0.18,
+    "held": 1,
+    "loudDb": -18,
+    "brightHz": 244,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.table.1.ogg",
+      "bytes": 3696,
+      "sha256": "7de403b4e71c2ee6",
+      "seconds": 0.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.table.1.mp3",
+      "bytes": 5780,
+      "sha256": "8ca2329bb68c8364",
+      "seconds": 0.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "ball.table.2",
+    "row": "ball.table",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.table.piece2.wav",
+    "take_file": "ball.table.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -5.3,
+    "cut": {
+     "start": 0,
+     "end": 0.2
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.17
+    },
+    "seconds": 0.2,
+    "held": 1,
+    "loudDb": -13.6,
+    "brightHz": 213,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.table.2.ogg",
+      "bytes": 3759,
+      "sha256": "af61e25c72d1dae8",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -6.2 dB in the source (allowed 3 dB under); read in 4 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.table.2.mp3",
+      "bytes": 6356,
+      "sha256": "1f94628a482f5201",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.2 dB in the source (allowed 3 dB under); read in 4 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "ball.table.3",
+    "row": "ball.table",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.table.piece3.wav",
+    "take_file": "ball.table.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -6.5,
+    "cut": {
+     "start": 0,
+     "end": 0.16
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.13
+    },
+    "seconds": 0.16,
+    "held": 1,
+    "loudDb": -12.5,
+    "brightHz": 208,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.table.3.ogg",
+      "bytes": 3544,
+      "sha256": "0f63cee45922ba60",
+      "seconds": 0.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 7680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.160 s on disk against 0.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.5 dB against -7.7 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.table.3.mp3",
+      "bytes": 5204,
+      "sha256": "1f9df31c26478aea",
+      "seconds": 0.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 7680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.160 s on disk against 0.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.7 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -33061,11 +33277,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "ball.table",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
