@@ -123,7 +123,7 @@ export const sounding = (world: World, ctx: Ctx, s: Sounding): SoundEvent | null
     return null;
   }
   const ix = indexOf(world);
-  const force = s.force !== undefined ? clamp01(s.force) : s.speed !== undefined ? forceOfSpeed(s.id, s.speed) : 0.5;
+  const force = s.force !== undefined ? clamp01(s.force) : s.speed !== undefined ? forceOfSpeed(s.id, s.speed) : TUNING.plainForce;
   const take = pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
   const spreadDb = (ctx.random.stream(`sound.level.${s.id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   const gain = Math.min(1, gainOfForce(force) * Math.pow(10, spreadDb / 20));

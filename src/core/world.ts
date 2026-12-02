@@ -8,6 +8,7 @@ import type { Random } from "./random";
 import type { ClockNumbers } from "./tick";
 import type { GameEvent, ManName, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
+import { emptyHandsMore, type HandsMore } from "../hands/state";
 
 export const WORLD_VERSION = 1;
 
@@ -124,10 +125,25 @@ export interface Thing {
   /** Anything else the kind needs, plain data: a card's rank, suit and faceUp; a glass's fill; a stack's count. */
   data: Record<string, number | string | boolean | null>;
 }
+/** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
+export interface ThingHappening {
+  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back";
+  /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
+  id: string;
+  at: Vec3;
+  /** How hard, in metres a second. */
+  speed: number;
+  /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
+  on: string;
+}
 export interface ThingsSlice {
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;
+  /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
+  happened: ThingHappening[];
+  /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
+  handWas: Record<HandSide, { p: Vec3; holds: string | null }>;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
@@ -164,6 +180,8 @@ export interface HandsSlice {
   presses: string[];
   /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
   autoplay: boolean;
+  /** The hands' own working state (src/hands/state.ts): the real hands, their speed, where each held thing is, the watch, the reader's memory. Added by hands_builder, Dec 2, 2026. */
+  more: HandsMore;
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
@@ -182,6 +200,33 @@ export interface ManState {
   /** Mood and temper as numbers the acting reads; tells showing now. */
   temper: number;
   tells: string[];
+  // ---- added by the owner of world.men (src/scenes/sal/puppet), Dec 2, 2026. Additive. ----
+  // A man's state changes only on a puppet step (clock.puppetStepHz), so that his pose, which is a
+  // function of this state, the seed and the tick alone, changes only there.
+  /** What the action is aimed at: seat names, counts. Plain strings and numbers. */
+  args: (string | number)[];
+  /** The tick the action ends. Always set; busyUntil is the same tick for an action of the game and null for idle business. */
+  actionUntil: number;
+  /** Where his hands and trunk were when the action began (two points in room space, then six angles): every action starts from there. */
+  from: number[];
+  /** His cards: "none", "down" (lying in front of him), "held" (in his hand) or "shown" (face up on the felt). */
+  cards: string;
+  /** The tick the line he is saying ends on. Copied from world.talk. */
+  lineUntil: number;
+  /** The point he looks at and the point he looked at before, room space; the tick the look changed; the tick it may wander again; how he turns (0 to 2). */
+  lookPoint: Vec3;
+  lookFromPoint: Vec3;
+  lookSince: number;
+  lookUntil: number;
+  lookVariant: number;
+  /** The variant used last for each action, so that none comes twice running. */
+  lastVariant: Record<string, number>;
+  /** The tick his next idle business may start. */
+  nextBusinessAt: number;
+  /** What happened since the last puppet step and has not been answered yet. */
+  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
+  /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
+  queue: { action: string; args: (string | number)[]; ticks: number }[];
 }
 export type MenSlice = Record<ManName, ManState>;
 
@@ -329,13 +374,26 @@ export interface SoundSlice {
   events: SoundEvent[];
 }
 
+/** Where a caption hangs in the room (src/ui/placer.ts): its middle, its turn, its size in metres. */
+export interface CaptionPlace {
+  p: Vec3;
+  q: Quat;
+  widthM: number;
+  heightM: number;
+  /** True when the speaker is out of view and the caption sits at the edge of view on his side. */
+  atEdge: boolean;
+  /** The tick it was hung on: it stays there, in the room, until it would leave the view or cover a face or the cards. */
+  sinceTick: number;
+}
 export interface Caption {
   lineId: string;
   speaker: ManName;
-  /** The words showing now (a long line shows in parts). */
+  /** The words showing now (a long line shows in parts). Rows are parted by a line feed. */
   text: string;
   fromTick: number;
   toTick: number;
+  /** Where it hangs (written by the real ui system); null or absent when the view has no free place for it this tick: then it is not drawn. */
+  place?: CaptionPlace | null;
 }
 /** world.ui, owned by src/ui. */
 export interface UiSlice {
@@ -347,6 +405,10 @@ export interface UiSlice {
   watchUp: boolean;
   /** "page" before Sit down, "seated" in the night, "over" after it. */
   screen: "page" | "seated" | "over";
+  /** The tick the help last opened or closed, so the card folds out and in on the game clock. */
+  helpSince: number;
+  /** The press-and-hold item of the help card under a fingertip now and the tick the hold began; null when none. */
+  hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }
 
 /** world.shop, owned by src/shop (Phase 6; empty until then). */
@@ -454,7 +516,31 @@ const stillHand = (side: HandSide, tableY: number): HandState => ({
   grip: null,
   gripBlend: 0,
 });
-const stillMan = (): ManState => ({ action: "idle", variant: 0, actionSince: 0, busyUntil: null, lookAt: null, lineId: null, lineSince: 0, temper: 0, tells: [] });
+const stillMan = (): ManState => ({
+  action: "idle",
+  variant: 0,
+  actionSince: 0,
+  busyUntil: null,
+  lookAt: null,
+  lineId: null,
+  lineSince: 0,
+  temper: 0,
+  tells: [],
+  args: [],
+  actionUntil: 0,
+  from: [],
+  cards: "none",
+  lineUntil: 0,
+  lookPoint: [0, 0, 0],
+  lookFromPoint: [0, 0, 0],
+  lookSince: 0,
+  lookUntil: 0,
+  lookVariant: 0,
+  lastVariant: {},
+  nextBusinessAt: 0,
+  inbox: [],
+  queue: [],
+});
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */
 export const stillInputs = (tick: number, c: ShowcaseConfig): Inputs => {
@@ -476,8 +562,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     mode,
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
-    things: { list: [], made: {} },
-    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
+    things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } } },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
       lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
@@ -491,7 +577,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
-    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page" },
+    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
     shop: { cardOpen: false, bought: [] },
   };
 };

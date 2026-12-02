@@ -159,6 +159,10 @@ describe("the three named views from the seat", () => {
     expect(v1("fan").y).toBeGreaterThan(0.5);
     expect(v1("neon").x).toBeGreaterThan(v1("dartboard").x);
     expect(v1("calendar").y).toBeLessThan(v1("shelf.board").y);
+    // How big the door is in V1 fixes how far the back wall is: its opening is 13.3 percent of the approved picture's width.
+    const doorShare = (seenIn(views.V1, [door.x + door.width / 2, eye[1], shell.zBack]).x - seenIn(views.V1, [door.x - door.width / 2, eye[1], shell.zBack]).x) / 2;
+    expect(doorShare).toBeGreaterThan(0.123);
+    expect(doorShare).toBeLessThan(0.143);
     // V2 looks right and V3 left: the wall each faces is ahead of it, the other behind.
     expect(seenIn(views.V2, middleOf("wall.right")).depth).toBeGreaterThan(0);
     expect(seenIn(views.V2, middleOf("wall.left")).depth).toBeLessThan(0);
