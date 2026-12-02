@@ -131,10 +131,25 @@ describe("every answer on the record, the mark held (the lead's Decision B34, De
         { row: "quiet", id: "quiet" },
       ],
     };
+    // The manager's written answers (M28): one take to the head of the list, one named with the tool's words where it stands.
+    // @ts-expect-error a plain module with no types
+    const { withDescribedFlags, MANAGER_HEAD, MANAGER_ANSWER } = await import("../pipeline/sound/lib/described.mjs");
+    const answers = [
+      { file: "liquid.thrown.take1.wav", call: "M28", head: true, words: "no remake, by M25; it goes to the head of the list" },
+      { file: "table.knock.piece2.wav", call: "M28", words: "no remake; it ships, named with the tool's words" },
+    ];
+    const marked = withDescribedFlags([{ id: "liquid.thrown.1", take_file: "liquid.thrown.take1.wav" }, { id: "table.knock.2", take_file: "table.knock.piece2.wav" }, { id: "other", take_file: "other.take1.wav" }], [], answers);
+    expect(marked[0].listenFirst).toEqual([`${MANAGER_HEAD} (M28): no remake, by M25; it goes to the head of the list`]);
+    expect(marked[1].listenFirst).toEqual([`${MANAGER_ANSWER} (M28): no remake; it ships, named with the tool's words`]);
+    expect(marked[2].listenFirst).toBeUndefined();
+    m.sfx.push({ row: "liquid.thrown", id: "liquid.thrown.1", listenFirst: [d("two of three fail, they only miss the thing in sounds_like"), ...marked[0].listenFirst] });
+    m.sfx[1].listenFirst?.push(...marked[1].listenFirst);
     const list = listenFirstOf(m);
-    expect(list.map((x: { id: string }) => x.id)).toEqual(["beer.cap.1", "pour.end.1", "bed.neon", "table.knock.2", "money.push.1"]);
-    expect(list.map((x: { order: string }) => LISTEN_ORDER.indexOf(x.order))).toEqual([0, 1, 2, 3, 4]);
-    expect(list[4].ids).toEqual(["money.push.1", "money.push.2"]); // one line a row
+    expect(list.map((x: { id: string }) => x.id)).toEqual(["beer.cap.1", "liquid.thrown.1", "pour.end.1", "bed.neon", "table.knock.2", "money.push.1"]);
+    expect(list.map((x: { order: string }) => LISTEN_ORDER.indexOf(x.order))).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(list[5].ids).toEqual(["money.push.1", "money.push.2"]); // one line a row
+    expect(list[1].why.some((w: string) => w.startsWith(MANAGER_HEAD) && w.includes("M28"))).toBe(true);
+    expect(list[4].why.some((w: string) => w.startsWith(MANAGER_ANSWER) && w.includes("named with the tool's words"))).toBe(true);
   });
   it("a held take is named to listen to first with the tool's words; a flag of an earlier run is taken away", async () => {
     // @ts-expect-error a plain module with no types

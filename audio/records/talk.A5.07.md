@@ -77,3 +77,23 @@
   - PASS: each file written holds its cut: 1 of 1 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-41.8 dB: 40 dB under the scene's peak) where the scene is not (A5.07 -1.8 dB against -1.8 dB); files that do not: none
 - Rows that failed a check: A5.07
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 2, 2026, 4:10:42 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A5.07`
+- The row's words: "One.". Sent: "[flat, no hurry] One."
+- Take `audio/voice/source/A5.07.take1.remake.wav` (sha256 2061b2dd08caae01): sounding runs 0.410 to 1.000, 1.520 to 2.070 s; the silence between the halves 1.000 to 1.520 s (0.520 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.600 to 2.000 s, in the second stretch
+  - A5.07.take1.remake, first stretch, 0.260 to 1.150 s: small.en heard "1"; medium.en heard "One." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A5.07.take1.remake, second stretch, 1.370 to 2.220 s: small.en heard "1"; medium.en heard "1." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Kept: the second stretch of `A5.07.take1.remake`, 1.370 to 2.220 s (0.850 s), the one in which the service's letters lie: `audio/voice/cuts/A5.07.wav` (sha256 6a06ebf8975f6dd2)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A5.07.wav` (0.260 to 1.150 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.230 to 0.630 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -2.3 dB
+  - PASS: the file holds its cut: 0.850 s on disk against 0.850 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.230 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.080 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -1,0 +1,149 @@
+{
+ "id": "D2.83",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[still giggling, wants the ending] [giggles] Did he finish the race?",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 39.38,
+  "end": 42.12
+ },
+ "seconds": 2.74,
+ "words": {
+  "start": 0.543,
+  "end": 1.946
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.057,
+   "end": -0.017
+  },
+  {
+   "c": " ",
+   "start": 0.503,
+   "end": 0.543
+  },
+  {
+   "c": "D",
+   "start": 0.543,
+   "end": 0.57
+  },
+  {
+   "c": "i",
+   "start": 0.57,
+   "end": 0.596
+  },
+  {
+   "c": "d",
+   "start": 0.596,
+   "end": 0.623
+  },
+  {
+   "c": " ",
+   "start": 0.623,
+   "end": 0.703
+  },
+  {
+   "c": "h",
+   "start": 0.703,
+   "end": 0.743
+  },
+  {
+   "c": "e",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "c": " ",
+   "start": 0.783,
+   "end": 0.943
+  },
+  {
+   "c": "f",
+   "start": 0.943,
+   "end": 0.97
+  },
+  {
+   "c": "i",
+   "start": 0.97,
+   "end": 0.996
+  },
+  {
+   "c": "n",
+   "start": 0.996,
+   "end": 1.023
+  },
+  {
+   "c": "i",
+   "start": 1.023,
+   "end": 1.05
+  },
+  {
+   "c": "s",
+   "start": 1.05,
+   "end": 1.076
+  },
+  {
+   "c": "h",
+   "start": 1.076,
+   "end": 1.103
+  },
+  {
+   "c": " ",
+   "start": 1.103,
+   "end": 1.143
+  },
+  {
+   "c": "t",
+   "start": 1.143,
+   "end": 1.156
+  },
+  {
+   "c": "h",
+   "start": 1.156,
+   "end": 1.17
+  },
+  {
+   "c": "e",
+   "start": 1.17,
+   "end": 1.183
+  },
+  {
+   "c": " ",
+   "start": 1.183,
+   "end": 1.263
+  },
+  {
+   "c": "r",
+   "start": 1.263,
+   "end": 1.423
+  },
+  {
+   "c": "a",
+   "start": 1.423,
+   "end": 1.583
+  },
+  {
+   "c": "c",
+   "start": 1.583,
+   "end": 1.743
+  },
+  {
+   "c": "e",
+   "start": 1.743,
+   "end": 1.903
+  },
+  {
+   "c": "?",
+   "start": 1.903,
+   "end": 1.946
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

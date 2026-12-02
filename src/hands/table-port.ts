@@ -14,7 +14,7 @@
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
-import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -22,6 +22,8 @@ import { moreOf } from "./system";
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
 /** The stand-in size of the fan as the hand grips it: the same numbers the grips were tested with. */
+/** Half the long side of a card (the table's own number for the kind). */
+const CARD_HALF_LONG_M = kindOf("card").size[2] / 2;
 const FAN_SIZE = { radius: 0.06, halfHeight: 0.002 } as const;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
@@ -87,7 +89,7 @@ export const tableFollowingHands = (table: System): System => ({
 });
 
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), flat: isFlat(t), where: t.where });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
@@ -151,6 +153,7 @@ export const realTablePort = (): TablePort => {
     }),
     playerMoney: (world) => moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep).map((t) => ({ id: t.id, units: stacksWorth(t), pastLine: isPastLineOf("You", flat(t.p)), p: t.p })),
     playerCards: (world) => playersCards(world).map(cardOf),
+    keysOverLine: (world) => world.things.list.some((t) => t.kind === "keys" && t.heldBy === null && t.where !== "away" && t.where !== "man" && isPastLineOf("You", flat(t.p))),
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => {
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";

@@ -1,0 +1,94 @@
+{
+ "id": "D2.08",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, moving it along] Why'd it end?",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 27.07,
+  "end": 28.15
+ },
+ "seconds": 1.08,
+ "words": {
+  "start": -0.028,
+  "end": 1.017
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.041,
+   "end": -0.028
+  },
+  {
+   "c": "W",
+   "start": -0.028,
+   "end": 0.025
+  },
+  {
+   "c": "h",
+   "start": 0.025,
+   "end": 0.079
+  },
+  {
+   "c": "y",
+   "start": 0.079,
+   "end": 0.132
+  },
+  {
+   "c": "'",
+   "start": 0.132,
+   "end": 0.172
+  },
+  {
+   "c": "d",
+   "start": 0.172,
+   "end": 0.212
+  },
+  {
+   "c": " ",
+   "start": 0.212,
+   "end": 0.292
+  },
+  {
+   "c": "i",
+   "start": 0.292,
+   "end": 0.332
+  },
+  {
+   "c": "t",
+   "start": 0.332,
+   "end": 0.372
+  },
+  {
+   "c": " ",
+   "start": 0.372,
+   "end": 0.452
+  },
+  {
+   "c": "e",
+   "start": 0.452,
+   "end": 0.639
+  },
+  {
+   "c": "n",
+   "start": 0.639,
+   "end": 0.825
+  },
+  {
+   "c": "d",
+   "start": 0.825,
+   "end": 1.012
+  },
+  {
+   "c": "?",
+   "start": 1.012,
+   "end": 1.017
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

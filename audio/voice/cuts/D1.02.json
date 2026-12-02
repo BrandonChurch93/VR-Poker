@@ -9,49 +9,49 @@
  "text_sent": "[flat, a correction] Sixty.",
  "scene": {
   "file": "audio/voice/source/debt.take1.wav",
-  "start": 3.505,
-  "end": 4.315
+  "start": 3.16,
+  "end": 4
  },
- "seconds": 0.81,
+ "seconds": 0.84,
  "words": {
-  "start": 0.122,
-  "end": 0.669
+  "start": 0.467,
+  "end": 1.014
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.068,
-   "end": 0.122
+   "start": 0.413,
+   "end": 0.467
   },
   {
    "c": "S",
-   "start": 0.122,
-   "end": 0.139
+   "start": 0.467,
+   "end": 0.484
   },
   {
    "c": "i",
-   "start": 0.139,
-   "end": 0.157
+   "start": 0.484,
+   "end": 0.502
   },
   {
    "c": "x",
-   "start": 0.157,
-   "end": 0.175
+   "start": 0.502,
+   "end": 0.52
   },
   {
    "c": "t",
-   "start": 0.175,
-   "end": 0.415
+   "start": 0.52,
+   "end": 0.76
   },
   {
    "c": "y",
-   "start": 0.415,
-   "end": 0.655
+   "start": 0.76,
+   "end": 1
   },
   {
    "c": ".",
-   "start": 0.655,
-   "end": 0.669
+   "start": 1,
+   "end": 1.014
   }
  ],
  "matched": "letter for letter",
