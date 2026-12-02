@@ -1,10 +1,10 @@
 # Hand-over of the sound's owner
 
-Written Dec 2, 2026, 9:03 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
+Written Dec 2, 2026, 9:05 AM MT by the sound's owner that started at 7:56 AM MT (the third; its limit ends 9:56 AM MT), for a fresh owner who does the buying of the buy menu's sounds. Labels: MEASURED (this owner ran it and read the number), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
 Where this text and the text of the owner before differ, this text wins. The text of the owner before is kept whole at the foot.
 
-## Where things stand (Dec 2, 2026, 9:03 AM MT)
+## Where things stand (Dec 2, 2026, 9:05 AM MT)
 
 - Branch `agent/pipeline-sound`. Its tip is named in the hand-over message to the lead; read it with `git fetch origin && git log -1 --format=%h origin/agent/pipeline-sound`. Everything of this owner is pushed. Nothing is left unpushed.
 - THIS OWNER MADE NO PAID CALL, used no credential and bought nothing (MEASURED: the ledger has 274 rows and 8,556 credits, as it had at 7:56 AM MT).
@@ -14,7 +14,7 @@ Where this text and the text of the owner before differ, this text wins. The tex
 - Disk: 17 GB free (MEASURED, 8:35 AM MT). Keep 3 GB free.
 - This machine has no Python tools (no aligner, no speech-to-text). So the whole `ship` was never run here: only `ship --id <row>`. The buying needs neither tool: the loop ships one sound row at a time.
 
-## What is pushed by this owner (7:56 to 9:03 AM MT), in the order it was done
+## What is pushed by this owner (7:56 to 9:05 AM MT), in the order it was done
 
 1. `69dfb0e`: the manager's call M42 in the list's maker: one number of the list changes and nothing else (`pipeline/sound/lib/noplace.mjs`, `audio/records/NO-PLACE.md`). No level of any sound was moved.
 2. `ceabd86`: the open items of the owner before. The `gate` command has a test (`tests/sound.gate.test.ts`: the record in the repo must equal a fresh run of `gate` but for its first line). The notes on `pipeline/sound/align/requirements.txt` are in the README. The buy menu's plan on paper and a dry run with no call.
@@ -193,8 +193,9 @@ Stop, buy nothing more, and write the lead what the last line and `out/work/soun
 
 1. Step 2 above (set up), now.
 2. Wait for the lead's written word. Buy nothing before it and nothing before 10:00 AM MT.
-3. Steps 3 to 7.
-4. A heartbeat to the lead every 20 minutes: what is done with MEASURED numbers, what is next, the pushed commit.
+3. Steps 3 to 7, with this from the lead (9:06 AM MT): the two gaps of step 5a, points 8 and 9, are the next owner's FIRST JOB BEFORE ANY PAID CALL of `tape.load` and `crackers.string`: a command that writes the result of the no-cost roads on a `one` take's ledger note, so that its one remake comes due, with a test that makes no call. The rows before them do not wait for it.
+4. Where those two rows stand in the order (MEASURED from the plan, 9:05 AM MT, no call): the shop is 87 calls; `tape.load` is call 48 and `crackers.string` is calls 61 and 62, counted with no remake between. The loop takes the calls in order and cannot skip one that waits (`nextCall` in `lib/plan.mjs`). So calls 1 to 47 (18 rows, `menu.pick` to `tape.buttons`) can be bought before the job is done; everything from call 48 on stands behind `tape.load`. Before each run of the loop read `node pipeline/sound/sound.mjs next`: if it names `tape.load` or `crackers.string` and the job is not done and pushed, do not start the loop. A remake before call 48 moves the count: give `--calls` no more than what is left up to `tape.buttons`, and read `next` again.
+5. A heartbeat to the lead every 20 minutes: what is done with MEASURED numbers, what is next, the pushed commit.
 
 ---
 
