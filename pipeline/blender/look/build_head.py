@@ -933,6 +933,8 @@ def stills(H, objs, table, which, prefix=""):
         top = V[skin][:, 2].max()
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
+        if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin)
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
     if not prefix:
@@ -1004,8 +1006,8 @@ def glb_points(path):
 def eye_showing(V, tris, c, r):
     """how many points of the front half of an eyeball show from straight in front: a point shows when no
     triangle of the skin lies in front of it. The same count as the face player's check (src/faces/glb.ts)."""
-    th = np.linspace(0, math.pi / 2, 9)[:, None]
-    ph = np.linspace(0, 2 * math.pi, 24, endpoint=False)[None]
+    th = np.linspace(0, math.pi / 2, 17)[:, None]
+    ph = np.linspace(0, 2 * math.pi, 48, endpoint=False)[None]
     E = np.c_[(r * np.sin(th) * np.cos(ph)).ravel() + c[0], (-r * np.cos(th) * np.ones_like(ph)).ravel() + c[1], (r * np.sin(th) * np.sin(ph)).ravel() + c[2]]
     A, B, C = V[tris[:, 0]], V[tris[:, 1]], V[tris[:, 2]]
     box = (np.maximum(np.maximum(A[:, 0], B[:, 0]), C[:, 0]) > c[0] - r) & (np.minimum(np.minimum(A[:, 0], B[:, 0]), C[:, 0]) < c[0] + r) & \
@@ -1038,17 +1040,19 @@ def fit_blink(H, tier):
         e = H["eyes"][side]
         c, r = np.array(e["c"]), e["r"]
         d = H["shapes"]["eyeBlink" + name]
-        show = lambda v: eye_showing(H["verts"] + v * d, tris, c, r)
+        # as the face player shuts them: on his resting face (the neutral sheet), not on the bare head
+        base = H["verts"] + sum(w * H["shapes"][k] for k, w in MANCFG["presets"]["neutral"].items() if k in H["shapes"] and not k.startswith("eyeBlink"))
+        show = lambda v: eye_showing(base + v * d, tris, c, r)
         open_n, front = show(0.0)
         before = show(1.0)[0]
         gain = None
         for v in np.arange(0.5, 1.6001, 0.01):
             if show(v)[0] == 0:
-                gain = round(float(v) + 0.03, 2)
+                gain = round(float(v) + 0.08, 2)       # past the first shut value: the file's triangles are not the builder's
                 break
         if gain is not None:
             H["shapes"]["eyeBlink" + name] = d * gain
-        after = eye_showing(H["verts"] + H["shapes"]["eyeBlink" + name], tris, c, r)[0]
+        after = eye_showing(base + H["shapes"]["eyeBlink" + name], tris, c, r)[0]
         out[name.lower()] = dict(front_points=front, showing_open=open_n, showing_at_1_before=before, scale=gain, showing_at_1=after, shut_at=1.0 if after == 0 else None)
     REC.setdefault("lids", {})[tier] = out
     return out
@@ -1091,6 +1095,69 @@ def mouth_checks(H):
     over = {k: round(float(w), 3) for p in list(MANCFG["presets"].values()) for k, w in p.items() if w > 1.0}
     out["preset_values_over_1"] = over
     return out
+
+
+def fit_speech(H, tier):
+    """two speech shapes are fitted on the points, as the blink is, because their look is read off the mesh:
+    P (viseme_PP): the lips meet and do not pass each other; F (viseme_FF): the upper lip stands clear above
+    the edge of the upper front teeth and the lower lip's top comes to that edge. Each is the recipe's own
+    units with weights searched in steps; the weights found and what was measured go to the record."""
+    V, part, sh = H["verts"], H["part"], H["shapes"]
+    need = ("mouthRollUpper", "mouthRollLower", "mouthPressLeft", "mouthPressRight", "mouthClose", "jawOpen", "mouthShrugLower", "mouthUpperUpLeft", "mouthUpperUpRight")
+    if any(k not in sh for k in need):
+        REC.setdefault("speech_fit", {})[tier] = dict(note="not fitted: the units are not all on this head")
+        return
+    skin = part == "skin"
+    ru, rl = np.linalg.norm(sh["mouthRollUpper"], axis=1) * skin, np.linalg.norm(sh["mouthRollLower"], axis=1) * skin
+    mid = np.abs(V[:, 0]) < 0.006
+    upper, lower = mid & (ru > 0.3 * ru.max()), mid & (rl > 0.3 * rl.max())
+    tu = (part == "teeth_upper") & (np.abs(V[:, 0]) < 0.012)
+    if not upper.any() or not lower.any() or not tu.any():
+        REC.setdefault("speech_fit", {})[tier] = dict(note="not fitted: lips or upper teeth not found at the middle")
+        return
+    carry = MANCFG.get("cigar", {}).get("shape")
+    base = V + (sh[carry] if carry in sh else 0.0)
+    out = {}
+    # P: as much of the lips' roll as leaves them touching (0 to 0.5 mm of overlap), never passing
+    pair = sh["mouthPressLeft"] + sh["mouthPressRight"]
+    best = None
+    for press in (0.55, 0.45, 0.35, 0.25, 0.15):           # the strongest press first, then the most roll, that still only touches
+        for roll in np.arange(0.35, -0.001, -0.025):
+            for close in (0.05, 0.0):
+                d = press * pair + close * sh["mouthClose"] + roll * (sh["mouthRollUpper"] + sh["mouthRollLower"])
+                g = float((base + d)[upper][:, 2].min() - (base + d)[lower][:, 2].max())
+                score = 0.0 if -0.0005 <= g <= 0.0001 else abs(g + 0.0002)
+                if best is None or score < best[0] - 1e-7:
+                    best = (score, close, float(roll), g, d, press)
+    sh["viseme_PP"] = best[4]
+    out["viseme_PP"] = dict(mouthPress=best[5], mouthClose=best[1], roll=round(best[2], 3), gap_mm=round(best[3] * 1000, 2))
+    # F: upper lip up until it clears the teeth's edge by 2.2 mm; lower lip's top brought to that edge
+    edge = float(base[tu][:, 2].min())
+    up = sh["mouthUpperUpLeft"] + sh["mouthUpperUpRight"]
+    u = 1.0
+    for cand in np.arange(0.0, 1.0001, 0.05):
+        if float((base + cand * up)[upper][:, 2].min()) - edge >= 0.0022:
+            u = float(cand)
+            break
+    u = max(u, 0.35)          # the recipe's own lift of the upper lip is kept: the teeth's edge is what an F shows
+    best = None
+    for roll in (0.3, 0.45, 0.6, 0.75):
+        for jaw in (0.0, 0.03, 0.06, 0.1, 0.15, 0.2):
+            for shrug in np.arange(0.0, 1.0001, 0.1):
+                d = u * up + roll * sh["mouthRollLower"] + jaw * sh["jawOpen"] + shrug * sh["mouthShrugLower"]
+                P = base + d
+                top = float(P[lower][:, 2].max()) - edge
+                clear = float(P[upper][:, 2].min()) - edge
+                score = abs(top) + (0.01 if clear < 0.0016 else 0.0) + 0.0004 * roll
+                if best is None or score < best[0] - 1e-6:
+                    best = (score, roll, jaw, float(shrug), top, clear, d)
+    sh["viseme_FF"] = best[6]
+    a, b = (base + best[6])[lower], (base + best[6])[tu]
+    out["viseme_FF"] = dict(mouthUpperUp=round(u, 2), mouthRollLower=best[1], jawOpen=best[2], mouthShrugLower=round(best[3], 2),
+                            upper_lip_above_teeth_edge_mm=round(best[5] * 1000, 2), lower_lip_top_above_teeth_edge_mm=round(best[4] * 1000, 2),
+                            lower_lip_to_upper_teeth_mm=round(float(np.sqrt(((a[:, None] - b[None]) ** 2).sum(2)).min()) * 1000, 2),
+                            teeth_edge_z_mm=round(edge * 1000, 2))
+    REC.setdefault("speech_fit", {})[tier] = out
 
 
 PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5}
@@ -1138,6 +1205,7 @@ def main():
     levels = 1 if n0 * 4.3 <= film_b else 0
     H = make(levels) if levels else H0
     H["lids"] = fit_blink(H, "film")
+    fit_speech(H, "film")
     lap("build_film")
     REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
@@ -1184,6 +1252,7 @@ def main():
                 how = "template layout decimated (collapse), shapes carried over by nearest place on the old surface"
             if HR is not H or "lids" not in HR:
                 HR["lids"] = fit_blink(HR, "rough")
+                fit_speech(HR, "rough")
             e = export(HR, rn, base + ".rough.glb")
             if e["head_points"] <= rough_b:
                 break
