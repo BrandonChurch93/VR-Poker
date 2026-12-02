@@ -643,6 +643,46 @@
      "peakDb": -9.8
     }
    }
+  },
+  {
+   "id": "cards.deal.1",
+   "row": "cards.deal",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.deal.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0.08,
+    "end": 5.61
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 5.5
+   },
+   "seconds": 5.53,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.deal.1.ogg",
+     "bytes": 95028,
+     "sha256": "3296b8625f1bee83",
+     "seconds": 5.53,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -7.9
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.deal.1.mp3",
+     "bytes": 134228,
+     "sha256": "8094d3bd72b26992",
+     "seconds": 5.53,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.1
+    }
+   }
   }
  ],
  "voice": [
