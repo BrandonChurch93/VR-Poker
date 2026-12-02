@@ -87,13 +87,6 @@ export const TUNING = {
   guardWatchFrames: 4096,
   /** Two samples over the threshold less than this far apart, in seconds, are one hold of the guard. */
   guardHoldJoinSeconds: 0.05,
-  /**
-   * READ BY NOTHING IN src/sound. The live player's send to the room is 1 (decision B84): the room's
-   * level is the function's own gain (mix.roomTailBelowDryDb). This line stands only because
-   * tools/mix.mjs and tests/tools.media.test.ts still read it; it goes in the join in which the
-   * mixer takes `roomEars` (the tools owner's word, 2 December 2026, 6:34 AM MT).
-   */
-  roomSendDb: -14,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
   pannerRefDistanceM: 1.0,
   pannerRolloff: 1.0,
