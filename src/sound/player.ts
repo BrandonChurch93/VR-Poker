@@ -52,7 +52,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release">;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
   config: ShowcaseConfig;
   clock: ClockNumbers;
 }
@@ -241,7 +241,8 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       }
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
     }
-    const fade = row.fadeTicks / clock.tickHz;
+    // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
+    const fade = row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(now, offset);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null };
@@ -255,6 +256,12 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     return true;
   };
 
+  const canCome = (row: SoundEvent): boolean => {
+    const pieces = loader.pieces(row.id);
+    const state = loader.fileState(row.id, pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0);
+    return state === "waiting" || state === "fetched";
+  };
+
   const play = (row: SoundEvent, worldTick: number) => {
     // A row is written during its own tick and read after it: one tick old is on time.
     const lateTicks = Math.max(0, worldTick - row.tick - 1);
@@ -265,7 +272,9 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       return;
     }
     if (begin(row, late ? lateTicks : 0)) return;
-    if (row.key !== null && (row.loop || row.kind === "music")) {
+    // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
+    // held and started when it is here, at the place in the file the night has come to by then.
+    if (row.key !== null && long && canCome(row)) {
       waiting.set(row.key, row);
       loader.want([row.id]);
     } else counts.notLoaded++;
@@ -367,6 +376,11 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
       for (const [key, row] of [...waiting]) {
         if (begin(row, Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
+        else if (!canCome(row)) {
+          // Its file turned out not to be on the site, or not to decode.
+          waiting.delete(key);
+          counts.notLoaded++;
+        }
       }
       const now = audio.currentTime;
       for (const v of [...keyed.values(), ...loose]) {

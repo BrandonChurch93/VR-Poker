@@ -60,6 +60,9 @@ export const TUNING = {
   lateSeconds: 0.25,
   /** How long before the radio comes to its next piece that piece is fetched and decoded. */
   musicAheadSeconds: 30,
+  /** How much memory the decoded lines may take, in megabytes (a second of a line is 0.18 MB decoded).
+   *  Past it a line is kept as it came and decoded when the talk comes to it. */
+  decodedLinesMb: 96,
   /** How many files are fetched at once. */
   loaderParallel: 4,
   /** kit/02-SUBJECT.md, Progressive loading: "the first night's lines while the player reads the button;

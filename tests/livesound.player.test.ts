@@ -14,11 +14,11 @@ const live: FrameInfo = { tick: 0, shutter: 0, next: null, frame: -1, seed: 1987
 const db = (v: number) => Math.pow(10, v / 20);
 const hz = config.clock.tickHz;
 
-const page = async (options: SiteOptions = {}, sit = true) => {
+const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: number) => {
   const site = madeUpSite(options);
   const audio = new FakeAudio();
   let contexts = 0;
-  const sound = createSound({ makeAudio: () => (contexts++, audio), fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true });
+  const sound = createSound({ makeAudio: () => (contexts++, audio), fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true, decodedLinesMb });
   await sound.prepare();
   await sound.parts().loader?.idle();
   if (sit) {
@@ -256,6 +256,34 @@ describe("the pieces and the loops", () => {
     expect(cut.connected).toBe(false);
     expect(whole.connected).toBe(false);
     expect(sound.parts().player?.sounding()).not.toContain("line:Sal");
+  });
+  it("holds a line that is fetched and not decoded, decodes it, and starts it where the night has come to", async () => {
+    // Room for one decoded line of 1.5 s (0.27 MB at 48 kHz, one channel): the two others stay as they came.
+    // (No music on this made-up site: the line is the one thing that can be held.)
+    const { audio, sound, night } = await page({ music: [] }, true, 0.3);
+    const loader = sound.parts().loader;
+    expect(loader?.fileState("A1.01")).toBe("loaded");
+    expect(loader?.fileState("A1.02")).toBe("fetched");
+    expect(sound.isLineLoaded("A1.02")).toBe(false);
+    // It may be called all the same: its bytes are here.
+    expect(sound.lineReady("A1.02")).toBe(true);
+    const world = night(110, { lines: [{ tick: 100, speaker: "Sal", lineId: "A1.02", ticks: 90 }] });
+    // The decoder has not answered inside the night's steps: the line is held, not skipped.
+    expect(startsOf(audio, 1.5).length).toBe(0);
+    expect(sound.parts().player?.stats().waitingForFile).toBe(1);
+    expect(sound.parts().player?.stats().notLoaded).toBe(0);
+    await settle();
+    expect(loader?.fileState("A1.02")).toBe("loaded");
+    // To make room the loader let go of a line not played yet, and never more than the budget stays decoded.
+    expect(loader?.fileState("A1.01")).toBe("fetched");
+    expect(loader?.stats().decodedLineMegabytes).toBeLessThanOrEqual(0.3);
+    sound.system.draw?.(world, { ...live, tick: 110, frame: -1 });
+    const [line] = startsOf(audio, 1.5);
+    // Said on tick 100, started on the frame of tick 110: nine ticks into its file, never from its top.
+    expect(line.started?.offset).toBeCloseTo(9 / hz, 9);
+    expect(sound.parts().player?.stats().waitingForFile).toBe(0);
+    // The log holds the line on the tick it was said, as it does with every file loaded.
+    expect(world.sound.events.find((e) => e.id === "A1.02")?.tick).toBe(100);
   });
   it("skips a sound whose file is not loaded, counts it, and goes on", async () => {
     const { audio, sound, night } = await page({ without: [1, 2, 3, 4, 5].map((n) => `audio/opus/sfx/cards.deal.${n}.ogg`) });
