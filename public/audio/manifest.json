@@ -2357,6 +2357,31 @@
     }
    ]
   },
+  "hair.ruffle": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/hair.ruffle.1",
+     "seconds": 1.4,
+     "loop": null,
+     "peakDb": -26,
+     "index": 0,
+     "id": "hair.ruffle.1",
+     "take": 1,
+     "source": "audio/sfx/source/hair.ruffle.piece1.wav"
+    },
+    {
+     "file": "sfx/hair.ruffle.2",
+     "seconds": 1.37,
+     "loop": null,
+     "peakDb": -23.5,
+     "index": 1,
+     "id": "hair.ruffle.2",
+     "take": 1,
+     "source": "audio/sfx/source/hair.ruffle.piece2.wav"
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -2542,11 +2567,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "hair.ruffle",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -14389,6 +14409,128 @@
       }
      }
     }
+   },
+   {
+    "id": "hair.ruffle.1",
+    "row": "hair.ruffle",
+    "kind": "perf",
+    "group": "hands",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/hair.ruffle.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.8,
+    "cut": {
+     "start": 0.08,
+     "end": 1.48
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.4
+    },
+    "seconds": 1.4,
+    "held": 1,
+    "loudDb": -39.9,
+    "brightHz": 6456,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/hair.ruffle.1.ogg",
+      "bytes": 23052,
+      "sha256": "5114e860ebe643f9",
+      "seconds": 1.4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 67200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.400 s on disk against 1.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.9 dB against -26.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/hair.ruffle.1.mp3",
+      "bytes": 35156,
+      "sha256": "0ec74b0ae896f1ce",
+      "seconds": 1.4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 67200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.400 s on disk against 1.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.2 dB against -26.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "hair.ruffle.2",
+    "row": "hair.ruffle",
+    "kind": "perf",
+    "group": "hands",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/hair.ruffle.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.11,
+     "end": 1.48
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.37
+    },
+    "seconds": 1.37,
+    "held": 1,
+    "loudDb": -41.7,
+    "brightHz": 6840,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/hair.ruffle.2.ogg",
+      "bytes": 21352,
+      "sha256": "b411aecc91b799f6",
+      "seconds": 1.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -23.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.8 dB against -25.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/hair.ruffle.2.mp3",
+      "bytes": 34580,
+      "sha256": "9f31a17d9a1c7ff8",
+      "seconds": 1.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -23.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.6 dB against -25.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -14874,11 +15016,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "hair.ruffle",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
