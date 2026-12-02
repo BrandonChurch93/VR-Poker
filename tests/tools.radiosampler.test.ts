@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf } from "../tools/radiosampler.mjs";
+import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf, staticWords } from "../tools/radiosampler.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { speakerBand } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper
@@ -97,6 +97,23 @@ describe("the radio sampler", () => {
     const opening = cards[0].blocks.map((b: { text: string }) => b.text).join(" ");
     expect(opening).toContain("not a take of the game");
     expect(opening).toContain(`${GAP} s here; in the game ${timing.radio.gapSeconds[0]} to ${timing.radio.gapSeconds[1]} s, drawn by the seed`);
+  });
+  it("says on the opening card how far the static plays under its music, from the levels the mix sets, and leads that block with the mark", () => {
+    const music = cfg.mix.voiceLufs - cfg.mix.radioBelowVoiceDb;
+    const bed = cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb;
+    const under = staticWords(music, bed);
+    expect(under).toBe(`The static plays ${music - bed} dB under its music before the speaker's band (the static at ${bed} LUFS as a bed, a piece at ${music} LUFS).`);
+    expect(music - bed).toBe(6);
+    expect(staticWords(-40, -37)).toContain("3 dB over its music");
+    expect(staticWords(undefined, bed)).toBe("");
+    expect(under).not.toMatch(/sounds? (good|right|clear|natural)/i);
+    const fps = cfg.formats.preview.fps;
+    const args = { nn: 8, fps, tickHz, level: "LEVEL.", gapSeconds: GAP, gameGapSeconds: timing.radio.gapSeconds };
+    const plain = cardsOf(plan, "/tmp/x", args)[0];
+    const full = cardsOf(plan, "/tmp/x", { ...args, underMusic: under, mark: "made before M36's room" })[0];
+    expect(full.blocks).toHaveLength(plain.blocks.length);
+    expect(plain.blocks.some((b: { text: string }) => b.text === "LEVEL.")).toBe(true);
+    expect(full.blocks.some((b: { text: string }) => b.text === `Mark: made before M36's room. LEVEL. ${under}`)).toBe(true);
   });
   it("the beds are the ten rows of group beds and no others (Decision B60)", () => {
     expect([...bedIdsOf(repo)].sort()).toEqual(["bed.fan_motor", "bed.neon", "bed.radio_static", "bed.room_tone", "bed.street", "fan.tick", "neon.flicker", "street.car_pass", "street.horn_far", "street.siren_pass"]);
