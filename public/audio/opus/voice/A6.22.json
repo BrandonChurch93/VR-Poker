@@ -1,0 +1,104 @@
+{
+ "id": "A6.22",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a quiet dare] Let's find out.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 25.605,
+  "end": 27.37
+ },
+ "seconds": 1.765,
+ "words": {
+  "start": 0.076,
+  "end": 1.283
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.07,
+   "end": 0.076
+  },
+  {
+   "c": "L",
+   "start": 0.076,
+   "end": 0.129
+  },
+  {
+   "c": "e",
+   "start": 0.129,
+   "end": 0.183
+  },
+  {
+   "c": "t",
+   "start": 0.183,
+   "end": 0.236
+  },
+  {
+   "c": "'",
+   "start": 0.236,
+   "end": 0.276
+  },
+  {
+   "c": "s",
+   "start": 0.276,
+   "end": 0.316
+  },
+  {
+   "c": " ",
+   "start": 0.316,
+   "end": 0.396
+  },
+  {
+   "c": "f",
+   "start": 0.396,
+   "end": 0.456
+  },
+  {
+   "c": "i",
+   "start": 0.456,
+   "end": 0.516
+  },
+  {
+   "c": "n",
+   "start": 0.516,
+   "end": 0.576
+  },
+  {
+   "c": "d",
+   "start": 0.576,
+   "end": 0.636
+  },
+  {
+   "c": " ",
+   "start": 0.636,
+   "end": 0.716
+  },
+  {
+   "c": "o",
+   "start": 0.716,
+   "end": 0.903
+  },
+  {
+   "c": "u",
+   "start": 0.903,
+   "end": 1.089
+  },
+  {
+   "c": "t",
+   "start": 1.089,
+   "end": 1.276
+  },
+  {
+   "c": ".",
+   "start": 1.276,
+   "end": 1.283
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

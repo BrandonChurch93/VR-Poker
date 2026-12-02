@@ -1,0 +1,174 @@
+{
+ "id": "A2.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[easy, routine, thrown away] Five-card draw, nothing wild.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 1.41,
+  "end": 3.373
+ },
+ "seconds": 1.963,
+ "words": {
+  "start": 0.031,
+  "end": 1.963
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.024,
+   "end": 0.031
+  },
+  {
+   "c": "F",
+   "start": 0.031,
+   "end": 0.071
+  },
+  {
+   "c": "i",
+   "start": 0.071,
+   "end": 0.111
+  },
+  {
+   "c": "v",
+   "start": 0.111,
+   "end": 0.151
+  },
+  {
+   "c": "e",
+   "start": 0.151,
+   "end": 0.191
+  },
+  {
+   "c": "-",
+   "start": 0.191,
+   "end": 0.255
+  },
+  {
+   "c": "c",
+   "start": 0.255,
+   "end": 0.319
+  },
+  {
+   "c": "a",
+   "start": 0.319,
+   "end": 0.383
+  },
+  {
+   "c": "r",
+   "start": 0.383,
+   "end": 0.447
+  },
+  {
+   "c": "d",
+   "start": 0.447,
+   "end": 0.511
+  },
+  {
+   "c": " ",
+   "start": 0.511,
+   "end": 0.591
+  },
+  {
+   "c": "d",
+   "start": 0.591,
+   "end": 0.651
+  },
+  {
+   "c": "r",
+   "start": 0.651,
+   "end": 0.711
+  },
+  {
+   "c": "a",
+   "start": 0.711,
+   "end": 0.771
+  },
+  {
+   "c": "w",
+   "start": 0.771,
+   "end": 0.831
+  },
+  {
+   "c": ",",
+   "start": 0.831,
+   "end": 0.951
+  },
+  {
+   "c": " ",
+   "start": 0.951,
+   "end": 1.071
+  },
+  {
+   "c": "n",
+   "start": 1.071,
+   "end": 1.105
+  },
+  {
+   "c": "o",
+   "start": 1.105,
+   "end": 1.14
+  },
+  {
+   "c": "t",
+   "start": 1.14,
+   "end": 1.174
+  },
+  {
+   "c": "h",
+   "start": 1.174,
+   "end": 1.208
+  },
+  {
+   "c": "i",
+   "start": 1.208,
+   "end": 1.242
+  },
+  {
+   "c": "n",
+   "start": 1.242,
+   "end": 1.277
+  },
+  {
+   "c": "g",
+   "start": 1.277,
+   "end": 1.311
+  },
+  {
+   "c": " ",
+   "start": 1.311,
+   "end": 1.391
+  },
+  {
+   "c": "w",
+   "start": 1.391,
+   "end": 1.531
+  },
+  {
+   "c": "i",
+   "start": 1.531,
+   "end": 1.671
+  },
+  {
+   "c": "l",
+   "start": 1.671,
+   "end": 1.811
+  },
+  {
+   "c": "d",
+   "start": 1.811,
+   "end": 1.951
+  },
+  {
+   "c": ".",
+   "start": 1.951,
+   "end": 1.963
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

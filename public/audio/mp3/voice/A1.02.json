@@ -1,0 +1,124 @@
+{
+ "id": "A1.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, brisk] Ante up, gentlemen.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 0.02,
+  "end": 1.245
+ },
+ "seconds": 1.225,
+ "words": {
+  "start": 0.06,
+  "end": 1.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.054,
+   "end": 0.06
+  },
+  {
+   "c": "A",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "n",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "t",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": "e",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "u",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "p",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": ",",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": " ",
+   "start": 0.5,
+   "end": 0.54
+  },
+  {
+   "c": "g",
+   "start": 0.54,
+   "end": 0.58
+  },
+  {
+   "c": "e",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "n",
+   "start": 0.62,
+   "end": 0.66
+  },
+  {
+   "c": "t",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "c": "l",
+   "start": 0.7,
+   "end": 0.748
+  },
+  {
+   "c": "e",
+   "start": 0.748,
+   "end": 0.796
+  },
+  {
+   "c": "m",
+   "start": 0.796,
+   "end": 0.844
+  },
+  {
+   "c": "e",
+   "start": 0.844,
+   "end": 0.892
+  },
+  {
+   "c": "n",
+   "start": 0.892,
+   "end": 0.94
+  },
+  {
+   "c": ".",
+   "start": 0.94,
+   "end": 1.34
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

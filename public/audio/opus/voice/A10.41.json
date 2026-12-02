@@ -1,0 +1,134 @@
+{
+ "id": "A10.41",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[stricken, then sinking] Damn! [groans] That was rent.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 38.895,
+  "end": 42.39
+ },
+ "seconds": 3.495,
+ "words": {
+  "start": 0.066,
+  "end": 2.786
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.059,
+   "end": 0.066
+  },
+  {
+   "c": "D",
+   "start": 0.066,
+   "end": 0.206
+  },
+  {
+   "c": "a",
+   "start": 0.206,
+   "end": 0.346
+  },
+  {
+   "c": "m",
+   "start": 0.346,
+   "end": 0.486
+  },
+  {
+   "c": "n",
+   "start": 0.486,
+   "end": 0.626
+  },
+  {
+   "c": "!",
+   "start": 0.626,
+   "end": 0.786
+  },
+  {
+   "c": " ",
+   "start": 0.786,
+   "end": 0.946
+  },
+  {
+   "c": " ",
+   "start": 1.639,
+   "end": 1.693
+  },
+  {
+   "c": "T",
+   "start": 1.693,
+   "end": 1.706
+  },
+  {
+   "c": "h",
+   "start": 1.706,
+   "end": 1.719
+  },
+  {
+   "c": "a",
+   "start": 1.719,
+   "end": 1.733
+  },
+  {
+   "c": "t",
+   "start": 1.733,
+   "end": 1.746
+  },
+  {
+   "c": " ",
+   "start": 1.746,
+   "end": 1.826
+  },
+  {
+   "c": "w",
+   "start": 1.826,
+   "end": 1.853
+  },
+  {
+   "c": "a",
+   "start": 1.853,
+   "end": 1.879
+  },
+  {
+   "c": "s",
+   "start": 1.879,
+   "end": 1.906
+  },
+  {
+   "c": " ",
+   "start": 1.906,
+   "end": 2.066
+  },
+  {
+   "c": "r",
+   "start": 2.066,
+   "end": 2.186
+  },
+  {
+   "c": "e",
+   "start": 2.186,
+   "end": 2.306
+  },
+  {
+   "c": "n",
+   "start": 2.306,
+   "end": 2.426
+  },
+  {
+   "c": "t",
+   "start": 2.426,
+   "end": 2.546
+  },
+  {
+   "c": ".",
+   "start": 2.546,
+   "end": 2.786
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

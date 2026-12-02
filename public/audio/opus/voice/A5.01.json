@@ -1,0 +1,109 @@
+{
+ "id": "A5.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, brisk] Cards, how many?",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 12.055,
+  "end": 13.434
+ },
+ "seconds": 1.379,
+ "words": {
+  "start": 0.026,
+  "end": 1.313
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.02,
+   "end": 0.026
+  },
+  {
+   "c": "C",
+   "start": 0.026,
+   "end": 0.106
+  },
+  {
+   "c": "a",
+   "start": 0.106,
+   "end": 0.186
+  },
+  {
+   "c": "r",
+   "start": 0.186,
+   "end": 0.266
+  },
+  {
+   "c": "d",
+   "start": 0.266,
+   "end": 0.346
+  },
+  {
+   "c": "s",
+   "start": 0.346,
+   "end": 0.426
+  },
+  {
+   "c": ",",
+   "start": 0.426,
+   "end": 0.546
+  },
+  {
+   "c": " ",
+   "start": 0.546,
+   "end": 0.666
+  },
+  {
+   "c": "h",
+   "start": 0.666,
+   "end": 0.693
+  },
+  {
+   "c": "o",
+   "start": 0.693,
+   "end": 0.719
+  },
+  {
+   "c": "w",
+   "start": 0.719,
+   "end": 0.746
+  },
+  {
+   "c": " ",
+   "start": 0.746,
+   "end": 0.826
+  },
+  {
+   "c": "m",
+   "start": 0.826,
+   "end": 0.946
+  },
+  {
+   "c": "a",
+   "start": 0.946,
+   "end": 1.066
+  },
+  {
+   "c": "n",
+   "start": 1.066,
+   "end": 1.186
+  },
+  {
+   "c": "y",
+   "start": 1.186,
+   "end": 1.306
+  },
+  {
+   "c": "?",
+   "start": 1.306,
+   "end": 1.313
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

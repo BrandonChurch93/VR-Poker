@@ -1,0 +1,154 @@
+{
+ "id": "A10.18",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, quietly pleased] That pays for the jacket.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 37.275,
+  "end": 38.895
+ },
+ "seconds": 1.62,
+ "words": {
+  "start": 0.006,
+  "end": 1.613
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.001,
+   "end": 0.006
+  },
+  {
+   "c": "T",
+   "start": 0.006,
+   "end": 0.066
+  },
+  {
+   "c": "h",
+   "start": 0.066,
+   "end": 0.126
+  },
+  {
+   "c": "a",
+   "start": 0.126,
+   "end": 0.186
+  },
+  {
+   "c": "t",
+   "start": 0.186,
+   "end": 0.246
+  },
+  {
+   "c": " ",
+   "start": 0.246,
+   "end": 0.286
+  },
+  {
+   "c": "p",
+   "start": 0.286,
+   "end": 0.326
+  },
+  {
+   "c": "a",
+   "start": 0.326,
+   "end": 0.406
+  },
+  {
+   "c": "y",
+   "start": 0.406,
+   "end": 0.486
+  },
+  {
+   "c": "s",
+   "start": 0.486,
+   "end": 0.566
+  },
+  {
+   "c": " ",
+   "start": 0.566,
+   "end": 0.606
+  },
+  {
+   "c": "f",
+   "start": 0.606,
+   "end": 0.619
+  },
+  {
+   "c": "o",
+   "start": 0.619,
+   "end": 0.633
+  },
+  {
+   "c": "r",
+   "start": 0.633,
+   "end": 0.646
+  },
+  {
+   "c": " ",
+   "start": 0.646,
+   "end": 0.726
+  },
+  {
+   "c": "t",
+   "start": 0.726,
+   "end": 0.753
+  },
+  {
+   "c": "h",
+   "start": 0.753,
+   "end": 0.779
+  },
+  {
+   "c": "e",
+   "start": 0.779,
+   "end": 0.806
+  },
+  {
+   "c": " ",
+   "start": 0.806,
+   "end": 0.886
+  },
+  {
+   "c": "j",
+   "start": 0.886,
+   "end": 0.966
+  },
+  {
+   "c": "a",
+   "start": 0.966,
+   "end": 1.094
+  },
+  {
+   "c": "c",
+   "start": 1.094,
+   "end": 1.222
+  },
+  {
+   "c": "k",
+   "start": 1.222,
+   "end": 1.35
+  },
+  {
+   "c": "e",
+   "start": 1.35,
+   "end": 1.478
+  },
+  {
+   "c": "t",
+   "start": 1.478,
+   "end": 1.606
+  },
+  {
+   "c": ".",
+   "start": 1.606,
+   "end": 1.613
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

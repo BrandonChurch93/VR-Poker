@@ -1,0 +1,174 @@
+{
+ "id": "A6.27",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[excited, sure of it] I'm betting, I got a feeling!",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 3.39,
+  "end": 5.361
+ },
+ "seconds": 1.971,
+ "words": {
+  "start": 0.131,
+  "end": 1.899
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.119,
+   "end": 0.131
+  },
+  {
+   "c": "I",
+   "start": 0.131,
+   "end": 0.211
+  },
+  {
+   "c": "'",
+   "start": 0.211,
+   "end": 0.251
+  },
+  {
+   "c": "m",
+   "start": 0.251,
+   "end": 0.291
+  },
+  {
+   "c": " ",
+   "start": 0.291,
+   "end": 0.371
+  },
+  {
+   "c": "b",
+   "start": 0.371,
+   "end": 0.424
+  },
+  {
+   "c": "e",
+   "start": 0.424,
+   "end": 0.478
+  },
+  {
+   "c": "t",
+   "start": 0.478,
+   "end": 0.531
+  },
+  {
+   "c": "t",
+   "start": 0.531,
+   "end": 0.571
+  },
+  {
+   "c": "i",
+   "start": 0.571,
+   "end": 0.611
+  },
+  {
+   "c": "n",
+   "start": 0.611,
+   "end": 0.651
+  },
+  {
+   "c": "g",
+   "start": 0.651,
+   "end": 0.691
+  },
+  {
+   "c": ",",
+   "start": 0.691,
+   "end": 0.851
+  },
+  {
+   "c": " ",
+   "start": 0.851,
+   "end": 1.011
+  },
+  {
+   "c": "I",
+   "start": 1.011,
+   "end": 1.091
+  },
+  {
+   "c": " ",
+   "start": 1.091,
+   "end": 1.171
+  },
+  {
+   "c": "g",
+   "start": 1.171,
+   "end": 1.198
+  },
+  {
+   "c": "o",
+   "start": 1.198,
+   "end": 1.224
+  },
+  {
+   "c": "t",
+   "start": 1.224,
+   "end": 1.251
+  },
+  {
+   "c": " ",
+   "start": 1.251,
+   "end": 1.411
+  },
+  {
+   "c": "a",
+   "start": 1.411,
+   "end": 1.451
+  },
+  {
+   "c": " ",
+   "start": 1.451,
+   "end": 1.491
+  },
+  {
+   "c": "f",
+   "start": 1.491,
+   "end": 1.531
+  },
+  {
+   "c": "e",
+   "start": 1.531,
+   "end": 1.571
+  },
+  {
+   "c": "e",
+   "start": 1.571,
+   "end": 1.635
+  },
+  {
+   "c": "l",
+   "start": 1.635,
+   "end": 1.699
+  },
+  {
+   "c": "i",
+   "start": 1.699,
+   "end": 1.763
+  },
+  {
+   "c": "n",
+   "start": 1.763,
+   "end": 1.827
+  },
+  {
+   "c": "g",
+   "start": 1.827,
+   "end": 1.891
+  },
+  {
+   "c": "!",
+   "start": 1.891,
+   "end": 1.899
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -1,0 +1,114 @@
+{
+ "id": "A6.38",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a little curious] I'll pay to look.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 6.401,
+  "end": 7.441
+ },
+ "seconds": 1.04,
+ "words": {
+  "start": 0,
+  "end": 0.969
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.006,
+   "end": 0
+  },
+  {
+   "c": "I",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "c": "'",
+   "start": 0.08,
+   "end": 0.107
+  },
+  {
+   "c": "l",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "c": "l",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "p",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "c": "a",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "c": "y",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "t",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "o",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "l",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "o",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "o",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "k",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": ".",
+   "start": 0.96,
+   "end": 0.969
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

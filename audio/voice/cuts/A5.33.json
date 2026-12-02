@@ -1,0 +1,129 @@
+{
+ "id": "A5.33",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, brisk] Bets are twenty now.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 20.985,
+  "end": 22.515
+ },
+ "seconds": 1.53,
+ "words": {
+  "start": 0.216,
+  "end": 1.503
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.209,
+   "end": 0.216
+  },
+  {
+   "c": "B",
+   "start": 0.216,
+   "end": 0.296
+  },
+  {
+   "c": "e",
+   "start": 0.296,
+   "end": 0.323
+  },
+  {
+   "c": "t",
+   "start": 0.323,
+   "end": 0.349
+  },
+  {
+   "c": "s",
+   "start": 0.349,
+   "end": 0.376
+  },
+  {
+   "c": " ",
+   "start": 0.376,
+   "end": 0.456
+  },
+  {
+   "c": "a",
+   "start": 0.456,
+   "end": 0.483
+  },
+  {
+   "c": "r",
+   "start": 0.483,
+   "end": 0.509
+  },
+  {
+   "c": "e",
+   "start": 0.509,
+   "end": 0.536
+  },
+  {
+   "c": " ",
+   "start": 0.536,
+   "end": 0.616
+  },
+  {
+   "c": "t",
+   "start": 0.616,
+   "end": 0.656
+  },
+  {
+   "c": "w",
+   "start": 0.656,
+   "end": 0.696
+  },
+  {
+   "c": "e",
+   "start": 0.696,
+   "end": 0.736
+  },
+  {
+   "c": "n",
+   "start": 0.736,
+   "end": 0.776
+  },
+  {
+   "c": "t",
+   "start": 0.776,
+   "end": 0.816
+  },
+  {
+   "c": "y",
+   "start": 0.816,
+   "end": 0.856
+  },
+  {
+   "c": " ",
+   "start": 0.856,
+   "end": 1.016
+  },
+  {
+   "c": "n",
+   "start": 1.016,
+   "end": 1.176
+  },
+  {
+   "c": "o",
+   "start": 1.176,
+   "end": 1.336
+  },
+  {
+   "c": "w",
+   "start": 1.336,
+   "end": 1.496
+  },
+  {
+   "c": ".",
+   "start": 1.496,
+   "end": 1.503
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

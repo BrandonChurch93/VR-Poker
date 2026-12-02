@@ -1,0 +1,144 @@
+{
+ "id": "A9.16",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mock innocent] Two pair. Is that good?",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 32.82,
+  "end": 35.515
+ },
+ "seconds": 2.695,
+ "words": {
+  "start": 0.061,
+  "end": 2.074
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.054,
+   "end": 0.061
+  },
+  {
+   "c": "T",
+   "start": 0.061,
+   "end": 0.114
+  },
+  {
+   "c": "w",
+   "start": 0.114,
+   "end": 0.168
+  },
+  {
+   "c": "o",
+   "start": 0.168,
+   "end": 0.221
+  },
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.301
+  },
+  {
+   "c": "p",
+   "start": 0.301,
+   "end": 0.401
+  },
+  {
+   "c": "a",
+   "start": 0.401,
+   "end": 0.501
+  },
+  {
+   "c": "i",
+   "start": 0.501,
+   "end": 0.601
+  },
+  {
+   "c": "r",
+   "start": 0.601,
+   "end": 0.701
+  },
+  {
+   "c": ".",
+   "start": 0.701,
+   "end": 0.901
+  },
+  {
+   "c": " ",
+   "start": 0.901,
+   "end": 1.101
+  },
+  {
+   "c": "I",
+   "start": 1.101,
+   "end": 1.181
+  },
+  {
+   "c": "s",
+   "start": 1.181,
+   "end": 1.261
+  },
+  {
+   "c": " ",
+   "start": 1.261,
+   "end": 1.381
+  },
+  {
+   "c": "t",
+   "start": 1.381,
+   "end": 1.411
+  },
+  {
+   "c": "h",
+   "start": 1.411,
+   "end": 1.441
+  },
+  {
+   "c": "a",
+   "start": 1.441,
+   "end": 1.471
+  },
+  {
+   "c": "t",
+   "start": 1.471,
+   "end": 1.501
+  },
+  {
+   "c": " ",
+   "start": 1.501,
+   "end": 1.781
+  },
+  {
+   "c": "g",
+   "start": 1.781,
+   "end": 1.851
+  },
+  {
+   "c": "o",
+   "start": 1.851,
+   "end": 1.921
+  },
+  {
+   "c": "o",
+   "start": 1.921,
+   "end": 1.991
+  },
+  {
+   "c": "d",
+   "start": 1.991,
+   "end": 2.061
+  },
+  {
+   "c": "?",
+   "start": 2.061,
+   "end": 2.074
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
