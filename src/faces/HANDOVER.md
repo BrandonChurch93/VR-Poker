@@ -30,6 +30,8 @@ No line was added to `package.json`: this folder has no npm script. Nothing outs
 - Nothing of the head is open on this folder's tests: on the head of `origin/agent/blender-look` 2aa71f1 the lid test and the cigar test pass on both files (section 3). They must stay as strict as they are.
 - The head file's own numbers are read from the file (`headNumbersOf`, `rideMOf` in `names.ts`). `HEAD_NUMBERS_STATED` in `live.ts` is only the fall-back for a head file with none; with no `rideM` the cigar keeps its place.
 - The cigar's place: the player takes the node's place in the file as its place with every shape at 0, and adds the ride of every shape. The head's script says the same (STATED: `pipeline/blender/look/build_head.py` at 8a77c1c, in `export`: it poses with no shape and leaves the cigar's own shape out of the ride). At Sal's rest face the film cigar then sits 0.5, 1.6, 1.7 mm from the file's place.
+- No head is under `public/models/sal/` yet (it is written at the Look lock, STATED by the lead). Until then the viewer shows no head with its default path and says so in its status; on the bench the address names the file (`&head=`).
+- The rough head carries 53 of the config's 68 shapes (MEASURED at 2aa71f1; it lacks 15, named by the head test's log). A shape the loaded head lacks is left out by `applyFace`; nothing fails.
 - Vince and Donnie: no head, no sheet. Their rest face is all 0 (STATED in `rest.ts`), their own thing has no node name yet (`OWN_THING` in `names.ts`).
 - `startledAt` (a blink after a loud noise) and `lastLineId` are asked of the men's scenes (request 6). The player plays without them.
 - The numbers of `LIVE` are starting numbers. No reviewer has judged one of them.
@@ -55,7 +57,9 @@ All on this machine, Dec 2, 2026, between 4:50 and 5:50 AM MT.
 - The same seed and input give byte-equal faces: 3 men, 3,600 ticks, drawn in two orders.
 - Over 100,000 faces across the mood mixes, tempers, tells and body numbers: largest shape value 1.0, smallest 0.
 - A cut line: `jawOpen` over 0.5 one tick before the cut; 0 at the next step, state `cut`, the file's last frame.
-- `npx vitest run`, whole, alone on the machine, at 5:05 AM MT on 10d9ba1 plus this file: 77 files, 988 tests; 986 pass, 1 skipped, 1 fails. The one that fails is the rough head's right lid above, and no other. On a machine with no head file built that test skips.
+- `npx vitest run`, whole, alone on the machine, 5:40 to 5:45 AM MT, on b5b3e76 (this branch with `main` at beaa122 merged, the head of blender-look 2aa71f1 built in `out/work/look/ict_facekit/`): 87 files, 1,108 tests; 1,106 pass, 2 skipped, 0 fail; 4 min 12 s. The 2 skipped are in `tests/pipeline-faces.test.ts`, not this folder's. On a machine with no head file built, this folder's 8 head tests skip and say so.
+- The whole run before that, 5:05 AM MT on 10d9ba1: 77 files, 988 tests; 986 pass, 1 skipped, 1 fails (the rough lid of the head of that hour).
+- The bench page with `public/faces/` from `main` and no `&faces=` (5:45 AM), head of 2aa71f1: asked and answered 200: `/faces/index.json`, `/faces/D1.79.json`, `/audio/manifest.json`, the head file; 206: `/audio/opus/voice/D1.79.ogg`. Film: "eye numbers file", "cigar: rides 47 shapes (file)", with `jawOpen` held at 1 the cigar sits (3.0, -15.6, -9.3) mm from its place in the file. Rough (`&tier=rough`): 53 shapes, "cigar: rides 34 shapes (file)", (3.5, -17.4, -10.0) mm. Row `D1.79` played to its end on both; the face was 0.019 to 0.109 s behind the page's clock at about 10 pictures a second (software drawing).
 - The viewer on the bench page, film head, the build's browser drawing in software: 68 shapes found by name; a test row held on its closure gives `viseme_PP` 1 and `jawOpen` 0; row `D1.79` played from Play to its end went through the states playing, over, none; a row with no file played as `no-file` with `jawOpen` 0 and Sal's clench at 1; the face stayed between 0.012 and 0.089 s behind the page's clock (one face step is 0.067 s).
 
 ## 4. Every command, with its time
@@ -70,7 +74,7 @@ All on this machine, Dec 2, 2026, between 4:50 and 5:50 AM MT.
 | `FACES_DIR=out/work/faces-real/public/faces npx vitest run tests/faces.test.ts` | The files tests on that folder | 8 seconds |
 | `git worktree add --detach /tmp/look origin/agent/blender-look`, link `.tools` and `node_modules` into it, run the head's one command there, then `FACES_HEAD_DIR=/tmp/look/out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts` | The head tests on a head built from another branch | 2.5 minutes, then 2 seconds |
 | `npx vite --port 5199 --strictPort`, then open `/src/faces/viewer.html?man=Sal&line=D1.79&stepped=1&head=/out/work/look/ict_facekit/sal-head&faces=/out/work/faces-real/public/faces` | The bench page | starts in 1 second |
-| `npx vitest run` | The whole suite, alone on the machine | 4 minutes 15 seconds |
+| `npx vitest run` | The whole suite, alone on the machine | 4 minutes 12 seconds (5:40 AM), 4 minutes 15 seconds (5:05 AM) |
 
 A still of the bench page: with the browser of `tools/lib/browser.mjs` as it is, `page.screenshot` does not come back on this page (MEASURED: timed out at 15 s and at 30 s). In the same browser started without the capture flags (no `--disable-frame-rate-limit`, no `--disable-gpu-vsync`) it comes back and shows the picture and the panel (MEASURED). With the capture flags, use the canvas: call `faceViewer.draw()` and then `canvas.toDataURL("image/png")` in the same `page.evaluate`.
 
