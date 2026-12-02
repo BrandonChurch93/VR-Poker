@@ -125,7 +125,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.args = args;
     s.actionSince = T;
     // An action ends on a puppet step.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args), ctx)) / k) * k);
+    // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
+    // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
+    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
