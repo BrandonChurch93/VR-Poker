@@ -20,6 +20,7 @@ UNKNOWN and stay UNKNOWN in this plan.
 | `xr-emulator.ts` | The only file that imports the emulator. Installs a frame pump and IWER with the Meta Quest 3 profile, stereo on. Reached only by a dynamic import. |
 | `harness.ts`, `index.html` | The test page: three procedural heads with the 69 named face shapes, one shadow-casting spot lamp, a table disc, a room box. It draws only when a script asks. |
 | `measure.mjs` | Starts Vite, opens the page in the headless browser, steps frames, proves the scripted input, writes `records/`. |
+| `side-checks.mjs` | Small extra checks quoted in the traps: what the plain page requests, `installRuntime()` without the force option, press and release in one step, `setPin`, a hand shape, no frames while nothing steps. Prints to the terminal, writes nothing. |
 | `records/emulator_measure.json` | Every number below, and the full input proof. |
 | `records/still.plain.png`, `records/still.emulator.left-eye.png` | One still of each case. |
 | `records/look.close.0-shapes.png`, `records/look.close.69-shapes.png` | One face from half a metre with none and all of its shapes in use (not timed). |
@@ -110,7 +111,8 @@ pump.step(); // every later step: one device frame, one render of both eyes
 
 From Playwright the same thing is `await page.evaluate(() => window.emuHarness.step())`, or
 `window.emuHarness.run(n)` for n frames (one browser task each). MEASURED: across the timed runs every step
-drew exactly one frame, and between steps the frame counter did not move.
+drew exactly one frame, and between steps the frame counter did not move (`side-checks.mjs`: after 1.5 s of
+real time with no step, the next stepped frame was number 16 and the one before the wait was 15).
 
 The time handed to the callback and stamped on the `XRFrame` is the emulator's own `performance.now()`
 (STATED: same file, `const now = performance.now()`). A test must not take game time from it: count frames.
@@ -140,17 +142,47 @@ device.controllers.right.updateButtonValue("trigger", 1);  // selectstart; back 
 device.controllers.right.updateButtonValue("squeeze", 1);  // squeezestart; back to 0: squeeze, squeezeend
 ```
 
-Other things the device object offers, read in `node_modules/iwer/lib/device/*.d.ts` and NOT tried here
-(STATED there, UNKNOWN whether they behave): `hands.right.poseId = "fist"` and 20 other built-in hand shapes,
-`setFingerPose`, `setPin({ anchor: "index-tip", target })` to hold a fingertip or the wrist at an exact point,
-`controllers.right.updateAxes("thumbstick", x, y)`, `updateButtonTouch`, the buttons `a-button`, `b-button`,
-`x-button`, `y-button`, `thumbstick`, `thumbrest`, `device.recenter()`, `device.updateVisibilityState()`.
+Other things the device object offers, read in `node_modules/iwer/lib/device/*.d.ts` (STATED there). Tried
+here (MEASURED, see below): `hands.right.poseId = "fist"` (24 built-in shape names) and
+`setPin({ anchor: "index-tip", target })`, which holds a fingertip at an exact point.
+`controllers.left.updateAxes("thumbstick", x, y)` ran without an error but its value was not read back. NOT
+tried, so UNKNOWN whether they behave: `setFingerPose`, `updateButtonTouch`, the buttons `a-button`,
+`b-button`, `x-button`, `y-button`, `thumbstick`, `thumbrest`, `device.recenter()`,
+`device.updateVisibilityState()`.
 
-<!--INPUT-->
+Scripted input, read back from the `XRFrame` of the next stepped frame (MEASURED, every line; the full poses are in `records/emulator_measure.json` under `inputProof`):
+
+| What the test set | Events that arrived in the next stepped frame |
+|---|---|
+| set head to (0.1, 1.5, 0.4), turned 20 degrees about up | none |
+| switch to tracked hands; right hand set to (0.2, 1.1, -0.3), left to (-0.2, 1.1, -0.3) | none |
+| right hand pinch set to 1 | selectstart (right) |
+| right hand pinch held one more frame | none |
+| right hand pinch set to 0 | select (right), selectend (right) |
+| right hand moved to (0.05, 0.95, -0.45) | none |
+| left hand pinch set to 1 | selectstart (left) |
+| left hand pinch set to 0 | select (left), selectend (left) |
+| switch to controllers; right set to (0.25, 1.0, -0.35), left to (-0.25, 1.0, -0.35) | none |
+| right trigger set to 1 | selectstart (right) |
+| right trigger set to 0 | select (right), selectend (right) |
+| right squeeze set to 1 | squeezestart (right) |
+| right squeeze set to 0 | squeeze (right), squeezeend (right) |
+| left trigger and squeeze set to 1 in the same frame | selectstart (left), squeezestart (left) |
+| left trigger and squeeze set to 0 | select (left), selectend (left), squeeze (left), squeezeend (left) |
+
+Readings from the same run (MEASURED):
+
+- Head set to (0.1, 1.5, 0.4) and turned 20 degrees about up: `frame.getViewerPose(refSpace)` gives exactly that position and the quaternion (0, 0.17365, 0, 0.98481); the eyes are at (0.0704, 1.5, 0.41077) and (0.1296, 1.5, 0.38923), 0.063 m apart.
+- Hands: 2 input sources, each with a `hand` of 25 joints, profiles `oculus-hand`, `generic-hand`, `generic-hand-select`, `generic-trigger`. Right hand set to (0.2, 1.1, -0.3): the target-ray pose reads exactly that; the wrist joint reads (0.24914, 1.10215, -0.18298) and the grip (0.22879, 1.10171, -0.25463).
+- Pinch at 1: thumb tip to index tip 0.00208 m and `gamepad.buttons[0].value` 1; open hand 0.09417 m. Pinch at 0.5: 0.05331 m, button value 0.5, no event.
+- Controllers: profiles `meta-quest-touch-plus`, `oculus-touch-v3`, `oculus-touch`, `generic-trigger-squeeze-thumbstick`. Right set to (0.25, 1.0, -0.35): target ray exact, grip (0.25398, 0.98414, -0.30036).
+- `hands.right.setPin({ anchor: "index-tip", target: [0.1, 0.8, -0.4] })`: the index-tip joint read back exactly (0.1, 0.8, -0.4) (`tools/emulator/side-checks.mjs`).
+- `hands.right.poseId = "fist"`: accepted, thumb to index 0.04519 m; 24 shape names are offered (`hands.right.poseIds`).
+- Nothing in the list failed.
 
 ## The measurement
 
-<!--MACHINE-->
+Machine (MEASURED by the script): Intel(R) Xeon(R) Processor @ 2.90GHz, 4 cores, 7.8 GB of memory, linux 6.1.155, Node v20.20.2, Google Chrome for Testing 159.0.8154.6 headless. There is no graphics card: WebGL2 runs on the processor through SwiftShader (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`). Every millisecond below is this machine's software drawing and says nothing about a headset. Run of Dec 1, 2026, 9:57 PM MT.
 
 What is drawn: three heads built in code from a seeded generator (seed `config.seed` = 1987, never
 `Math.random`), each a closed lat-long surface with ears, nose, chin, brow and eye sockets; each head has all
@@ -165,11 +197,39 @@ How a frame is timed: `performance.now()` around "set the shape values, `rendere
 one pixel". In the emulator a second number is taken around the whole `pump.step()`, so the emulator's own
 work per frame is visible. Each case: a fresh browser, 10 warm-up frames, then 60 timed frames.
 
-<!--TABLE-->
+| Case | Drawn size | Draw ms: median (p10, p90) | Whole step ms, median | Draw calls | Triangles | Heads hidden, ms |
+|---|---|---|---|---|---|---|
+| plain page, 3 x 30,000 points | 1280x720, one view | 299.4 (289.9, 321.4) | 299.4 | 9 | 353,948 | 70.2 (3 calls) |
+| plain page, 3 x 8,000 points | 1280x720, one view | 137.6 (131, 148.1) | 137.6 | 9 | 93,188 | 73.4 (3 calls) |
+| emulator session, 3 x 30,000 points | 640x720 per eye, two eyes side by side in a 1280x720 canvas | 442.8 (429.8, 535) | 449.3 | 14 | 530,928 | 74.7 (5 calls) |
+| emulator session, 3 x 8,000 points | 640x720 per eye, two eyes side by side in a 1280x720 canvas | 183.5 (176.4, 202) | 189.1 | 14 | 139,788 | 76.5 (5 calls) |
+| control: plain page, 3 x 30,000 points, heads built with no shapes at all | 1280x720, one view | 120.3 (116.6, 132) | 120.3 | 9 | 353,948 | 85.1 (3 calls) |
+| control: emulator session, 3 x 30,000 points, no shapes at all | 640x720 per eye, two eyes side by side in a 1280x720 canvas | 153.8 (147.3, 191.1) | 160.1 | 14 | 530,928 | 76 (5 calls) |
+| emulator session, 3 x 30,000 points, window made 3360x1760 by the script | 1680x1760 per eye, two eyes side by side in a 3360x1760 canvas | 859.4 (821.7, 968.4) | 906.4 | 14 | 530,928 | 450 (5 calls) |
+
+All MEASURED. "Draw ms" is: set the face values, `renderer.render`, then a 1x1 `gl.readPixels` so the drawing has really finished. "Whole step" is the one call that steps the frame pump, so in the emulator rows it also holds the emulator's own work for the frame. "Heads hidden" is the same frame with the three heads switched off: the room box, the table disc and the lamp's shadow pass alone. The 60 timed frames use 8 to 12 shapes a head, chosen from the frame number.
+
+Cost of the number of shapes in use (MEASURED: median draw ms of 9 draws of one fixed frame, with exactly that many shapes above zero on each head; all 69 stay on the mesh):
+
+| Case | 0 in use | 1 in use | 10 in use | 35 in use | 69 in use |
+|---|---|---|---|---|---|
+| plain page, 3 x 30,000 points | 271.7 | 283.3 | 311.2 | 386.7 | 604.9 |
+| plain page, 3 x 8,000 points | 132.4 | 133 | 134.7 | 156.1 | 208.3 |
+| emulator session, 3 x 30,000 points | 405.9 | 416 | 451.7 | 565 | 961.8 |
+| emulator session, 3 x 8,000 points | 189.3 | 175 | 188.6 | 214.5 | 303.4 |
+| emulator session, 3 x 30,000 points, window made 3360x1760 by the script | 820.9 | 823.4 | 870 | 977.6 | 1332.9 |
 
 How to read it:
 
-<!--READING-->
+- The task asked for 1 shape against 69. On the plain page with 30,000 points: 283.3 ms with 1 in use, 604.9 ms with 69 in use, 2.1 times as long. In the emulator session: 416 ms against 961.8 ms, 2.3 times. With 8,000 points: 133 against 208.3 on the plain page, 175 against 303.4 in the emulator session. MEASURED.
+- From 0 to about 10 shapes in use the cost barely moves; it climbs after that (35, then 69). MEASURED here. Why: three.js 0.185 reads every shape from one texture and its vertex shader loops over all 69, skipping the ones at zero (STATED: `node_modules/three/src/renderers/shaders/ShaderChunk/morphtarget_vertex.glsl.js` and `morphinstance_vertex.glsl.js`); on this machine that loop runs on the processor.
+- The larger cost is having the shapes on the mesh at all. The same 30,000-point heads built with no shapes draw in 120.3 ms on the plain page and 153.8 ms in the emulator session, against 271.7 ms and 405.9 ms for heads that carry 69 shapes with none in use. MEASURED. So on this machine a head that carries 69 unused shapes costs about 2.3 times a head with none. Whether a headset's graphics chip shows the same is UNKNOWN.
+- The emulator session costs 1.5 times the plain page at 30,000 points (442.8 against 299.4 ms) and 1.3 times at 8,000 (183.5 against 137.6 ms), with the same total number of pixels (two 640x720 eyes = one 1280x720 view). MEASURED. The difference is the heads being processed once more for the second eye: draw calls go from 9 to 14 and triangles from 353,948 to 530,928. The shadow pass is done once, not once an eye.
+- 8,000 points against 30,000: 137.6 against 299.4 ms on the plain page, 183.5 against 442.8 ms in the emulator session. MEASURED.
+- The emulator itself adds little at this window size: whole step minus draw is 6.3 ms median at 1280x720 (p90 7.3). At 3360x1760 it is 47.4 ms, which on this machine is its clear of a larger canvas done in software. MEASURED.
+- The last row is NOT a headset size given by the emulator. The emulator takes its eye size from the window (trap 2); the script made the window 3360x1760 so each eye is 1680x1760, to see what more pixels cost here. With the heads hidden that frame is already 450 ms, against 74.7 ms at 1280x720: software drawing pays for every pixel. What size a real Quest 3 draws at is UNKNOWN from this work.
+- First frame after load (shader compile and the upload of the shape textures, MEASURED): 1153.6 ms plain and 465.4 ms emulator at 30,000 points. The 10 warm-up frames keep it out of the table.
+- p90 is well above the median in several rows because a 4-core machine with a software renderer has pauses of its own; the medians repeated within about 5% between two full runs made in the same hour (MEASURED: for example emulator 30,000 points 456.7 then 442.8 ms, plain 30,000 points 302.2 then 299.4 ms).
 
 To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/measure.mjs --big`
 (about 9 minutes here). `--frames`, `--warmup` and `--only plain|emulator` are optional.
@@ -194,19 +254,19 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
 5. **The pump holds every `requestAnimationFrame` on the page**, not just the emulator's. Anything else that
    animates with it moves only when the test steps. That is wanted in a test; just know it.
 6. **Headless Chrome already has a `navigator.xr`** (MEASURED: an `XRSystem` object that answers `false` to
-   `isSessionSupported("immersive-vr")`). <!--FORCE-->
+   `isSessionSupported("immersive-vr")`). MEASURED (`side-checks.mjs`): `installRuntime()` with no option then does nothing but warn ("IWER: a native WebXR runtime is already available on navigator.xr; skipping installRuntime. Pass { forceInstall: true } to override."), `navigator.xr` stays the browser's own and `immersive-vr` stays unsupported. `xr-emulator.ts` passes `{ forceInstall: true }`.
 7. **The page's user agent changes** to the Quest 3 browser's while the emulator is installed (MEASURED:
    `navigator.userAgent` read `... Quest 3 ... OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR ...`). Code
    that sniffs the user agent sees a headset.
 8. **Input is applied at the next frame, and `select` comes on release.** A pinch or trigger set to 1 gives
    `selectstart` at the start of the next stepped frame; set back to 0 it gives `select` then `selectend` at
    the start of the frame after. A whole press takes two steps. The events fire before the session's frame
-   callbacks of that frame. <!--SAMEFRAME-->
+   callbacks of that frame. A press and a release set between the same two steps give NO event at all (MEASURED: `updatePinchValue(1)` then `updatePinchValue(0)`, then two steps, nothing arrived). `setPinchValueImmediate(0)` and `setButtonValueImmediate(id, 0)` on a held press give `selectend` WITHOUT `select` (MEASURED for the pinch; STATED as meant, a cancel, in `node_modules/iwer/lib/device/XRHandInput.js` and `XRController.js`). For a normal press use the `update...` calls and step between press and release.
 9. **`position` of a hand or a controller is the origin of its pointing ray, not the wrist or the grip.**
    MEASURED: right hand set to (0.2, 1.1, -0.3) reads back exactly as the target-ray pose; its wrist joint is
    at (0.249, 1.102, -0.183) and its grip at (0.229, 1.102, -0.255). Right controller set to
    (0.25, 1.0, -0.35): target ray exact, grip at (0.254, 0.984, -0.300). For "the fingertip touches this chip"
-   use the joint poses you read back, or try `setPin` (not tried).
+   use the joint poses you read back, or `setPin`, which put the index tip exactly on the point asked for (MEASURED, `side-checks.mjs`).
 10. **Do not use the emulator's timed helpers in tests.** `device.remote` (animate to a pose, run a sequence,
     timed select) advances by the measured wall-clock time between frames, capped at 100 ms. STATED:
     `XRDeviceBase.js`, `onFrameStart` and `MAX_REMOTE_FRAME_MS`. On a machine that takes 460 ms a frame that is
@@ -225,9 +285,9 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
     degrees either side of Sal around the table's centre, so every timed view holds all three heads. Their
     points are processed either way (the harness turns frustum culling off for the heads), but their pixels
     would not be.
-15. **Memory for the shapes.** 69 targets of positions and normals on 30,000 points are <!--MORPHMB--> MB of
+15. **Memory for the shapes.** 69 targets of positions and normals on 30,000 points are 47.4 MB of
     floats a head before three.js packs them into one texture array a head (MEASURED: the arrays' byte length;
-    the texture's size on the graphics side is not measured). Three heads built in <!--BUILDMS--> s of
+    the texture's size on the graphics side is not measured). Three heads built in 1.2 s of
     JavaScript here.
 
 ## What stays UNKNOWN
