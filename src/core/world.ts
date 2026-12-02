@@ -199,6 +199,8 @@ export interface ManState {
   nextBusinessAt: number;
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
+  /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
+  queue: { action: string; args: (string | number)[]; ticks: number }[];
 }
 export type MenSlice = Record<ManName, ManState>;
 
@@ -424,6 +426,7 @@ const stillMan = (): ManState => ({
   lastVariant: {},
   nextBusinessAt: 0,
   inbox: [],
+  queue: [],
 });
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */

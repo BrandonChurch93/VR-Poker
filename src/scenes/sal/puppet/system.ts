@@ -10,7 +10,7 @@ import { standIn } from "../../../core/parts";
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { LINE } from "../../../talk/data";
-import { actionOf, LOOK_VARIANTS } from "./actions";
+import { actionOf, LOOK_VARIANTS, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { respond, type Response } from "./respond";
@@ -56,7 +56,7 @@ export const makeManSystem = (ch: Character): System => {
     s.lookVariant = v;
   };
 
-  const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number): void => {
+  const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     const def = actionOf(name);
     // Every action starts from where his hands and trunk are now.
     s.from = fromOf(toldAt(s, T, ch, ctx.config));
@@ -75,7 +75,7 @@ export const makeManSystem = (ch: Character): System => {
     s.args = args;
     s.actionSince = T;
     // An action ends on a puppet step.
-    s.actionUntil = T + Math.max(k, Math.floor(ticksOf(def.seconds(args), ctx) / k) * k);
+    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args), ctx)) / k) * k);
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -124,7 +124,7 @@ export const makeManSystem = (ch: Character): System => {
     // The happenings, in the order they came. The last action of the game among them is the one he does.
     const inbox: Response[] = s.inbox;
     s.inbox = [];
-    let must: Response | null = null;
+    const musts: Response[] = [];
     let may: Response | null = null;
     let lookTo: string | null | undefined;
     let cards: string | null = null;
@@ -133,16 +133,28 @@ export const makeManSystem = (ch: Character): System => {
       if (r.tellOff) s.tells = s.tells.filter((t) => t !== r.tellOff);
       if (r.cards) cards = r.cards;
       if (r.action) {
-        if (r.must) must = r;
+        if (r.must) musts.push(r);
         else if (!may) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
     }
-    const free = s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game";
-    const chosen = must ?? (free ? may : null);
-    if (chosen?.action) {
-      start(s, chosen.action, chosen.args ?? [], T, world, ctx, k);
+    const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game");
+    if (musts.length > 0) {
+      // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
+      const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
+      const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      s.queue = run.slice(1);
+      start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
       if (cards) s.cards = cards;
-      if (chosen.look) look(s, chosen.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (T >= s.actionUntil && s.queue.length > 0) {
+      const next = s.queue[0];
+      s.queue = s.queue.slice(1);
+      start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      if (cards) s.cards = cards;
+    } else if (free && may?.action) {
+      start(s, may.action, may.args ?? [], T, world, ctx, k);
+      if (cards) s.cards = cards;
+      if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
     } else if (cards && cards !== s.cards) {
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);

@@ -55,7 +55,19 @@ export interface ActionDef {
 /** The plain time a change of pose takes, seconds. A stand-in number of the acting, held here once. */
 export const PLAIN_MOVE = 0.2;
 
-const low = (v: number | readonly [number, number]): number => (typeof v === "number" ? v : v[0]);
+/**
+ * The most seconds a run of actions of the game takes when the game asks one man for several on one tick
+ * (he tops up and calls; Sal folds the last hand and the pot is his to push): two of a man's quickest
+ * moves, or the longest of the run when that is longer. The run is squeezed to fit.
+ */
+export const runMostSeconds = (seconds: readonly number[]): number => {
+  const sum = seconds.reduce((a, b) => a + b, 0);
+  return Math.max(...seconds, Math.min(sum, low(P.manMove) * 1.8));
+};
+
+function low(v: number | readonly [number, number]): number {
+  return typeof v === "number" ? v : v[0];
+}
 const R = (to: string, up = 0, right = 0, fwd = 0): Reach => ({ to, up, right, fwd });
 const fixed = (seconds: number) => () => seconds;
 const laughOpen = (ch: Character) => Math.min(1, Math.max(0.12, (ch.gesture - 0.5) * 2));
