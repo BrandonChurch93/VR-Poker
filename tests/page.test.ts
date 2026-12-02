@@ -41,6 +41,8 @@ const before = () => {
   const queue: [number, FrameRequestCallback][] = [];
   let handle = 0;
   let stamp = 0;
+  // The browser's own next drawn frame, kept for the one check that needs the browser to lay the page out again.
+  (window as unknown as { realFrame(done: () => void): void }).realFrame = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (callback) => {
     queue.push([++handle, callback]);
     return handle;
@@ -307,9 +309,13 @@ describe("the page where the game cannot be played", () => {
     expect(p.state).toBe("phone");
     expect(p.calls).toEqual([]);
     // The same page made wide is the first view again; at the width in the tuning it is still a phone's.
+    // The browser tells a page its width changed when it next draws; the check waits for that drawn frame, not for a time.
+    const laidOut = () => page.evaluate(() => new Promise<void>((done) => (window as unknown as { realFrame(f: () => void): void }).realFrame(() => (window as unknown as { realFrame(f: () => void): void }).realFrame(() => done()))));
     await page.setViewportSize({ width: ui.page.phoneMaxWidthPx, height: 844 });
+    await laidOut();
     expect((await read(page)).state).toBe("phone");
     await page.setViewportSize({ width: ui.page.phoneMaxWidthPx + 1, height: 844 });
+    await laidOut();
     expect((await read(page)).state).toBe("first");
     await page.context().browser()!.close();
   }, 120000);
