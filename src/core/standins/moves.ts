@@ -1,14 +1,13 @@
-// STAND-IN for the move reader of src/hands (slot "moves") in a night played BY NAME, with no hands playing:
-// the whole-night tests, autopilot, the keys of the page, a script of named moves. The real reader
-// (movesSystem of src/hands) reads the moves off what the hands did to the stacks, the cards and the keys;
-// it takes this one's place in a night played by hands (makeSystems({ playerByHands: true }), with
-// autoplayHands of src/hands/player-script.ts as the engine's source). The two are never in one list:
-// MEASURED Dec 2, 2026, side by side in a night of named moves the real reader told "show" a second time 73
-// ticks after the named "show", reading the cards the table had turned for the game.
-// This one reads no hand at all. It hands the game:
-//   - the moves named outright (a press "move:<json of a PlayerInput>") and the watch's "leave";
-//   - with world.hands.autoplay on, the moves of the made-up player of src/game/player.ts, each on the tick
-//     its wait is over (his waits already hold the commit time).
+// STAND-IN for a player's hands in a night played BY NAME, with no hands playing (slot "moves", after the
+// real reader): the whole-night tests, autopilot, the nights on paper checked in the engine.
+// The stand-in READER that was here is gone (the lead's decision B41, Dec 2, 2026): movesSystem of src/hands
+// is in every night's list, reads the moves off what the hands did, and is the one reader of the presses
+// "move:<json of a PlayerInput>" and of the watch's "leave". This system reads nothing: no hand, no press.
+// It only adds, after the reader's moves of the tick:
+//   - with world.hands.autoplay on, the moves of the made-up player of src/game/player.ts, by name, each on
+//     the tick its wait is over (his waits already hold the commit time).
+// It is not in a night played by hands (makeSystems({ playerByHands: true }), where autoplayHands of
+// src/hands/player-script.ts makes the same player's moves with hands).
 // The made-up player is asked the same questions in the same order as in the night on paper, so a night
 // played here is the night `npm run night` prints for the same seed.
 import type { PlayerInput } from "../../game/game";
@@ -17,9 +16,7 @@ import { madeUpNightPlayer, type NightPlayer } from "../../game/player";
 import { standIn } from "../parts";
 import type { System } from "../world";
 
-const isMove = (v: unknown): v is PlayerInput => typeof v === "object" && v !== null && typeof (v as { do?: unknown }).do === "string";
-
-export const movesStandIn = (): System => {
+export const madeUpPlayerByName = (): System => {
   let player: NightPlayer | null = null;
   let n: GameNumbers;
   // The wait the made-up player has a plan for, and the plan.
@@ -30,7 +27,8 @@ export const movesStandIn = (): System => {
   let gaveOnStep = -1;
   let meanwhileAskedStep = -1;
   return {
-    name: "moves",
+    // Two systems may not share a name; the reader is "moves".
+    name: "moves.madeUpPlayer",
     slot: "moves",
     init(world, ctx) {
       standIn("hands.move-reading");
@@ -42,26 +40,11 @@ export const movesStandIn = (): System => {
       refusedTries = 0;
       gaveOnStep = -1;
       meanwhileAskedStep = -1;
-      world.hands.moves = [];
-      world.hands.presses = [];
+      // world.hands.moves and presses are the reader's, set before this system on every tick.
       world.hands.reading = [];
     },
-    step(world, inputs, tick) {
+    step(world, _inputs, tick) {
       const hands = world.hands;
-      hands.moves = [];
-      for (const press of inputs.presses) {
-        if (!press.startsWith("move:")) continue;
-        try {
-          const move: unknown = JSON.parse(press.slice(5));
-          if (isMove(move)) hands.moves.push(move);
-        } catch {
-          // A press that is not a move is no move.
-        }
-      }
-      // The presses that are not moves are the watch's; "Leave the table" on it is a move.
-      hands.presses = inputs.presses.filter((press) => !press.startsWith("move:"));
-      if (hands.presses.includes("watch.leave")) hands.moves.push({ do: "leave" });
-
       const game = world.game;
       const step = game.pending;
       const view = game.view;

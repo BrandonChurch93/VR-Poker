@@ -1,0 +1,204 @@
+{
+  "note": "Numbers of the head route that are not in config/showcase.json yet (config/look.json comes with the look). Template facts are quoted from each template's own files.",
+  "frame": "Blender: X is the man's own left, Z is up, he faces -Y. Metres. Origin midway between the centres of the eyeballs.",
+  "eyeDistanceM": 0.064,
+  "deltaFloorM": 2e-05,
+  "templates": {
+    "ict_facekit": {
+      "mouthPartsShiftM": {"note": "round 2, third pass: the lower row sat high and showed under the cigar in the laugh", "teeth_lower": [0, 0, -0.008]},
+      "repo": "https://github.com/USC-ICT/ICT-FaceKit",
+      "commit": "da5f95a607f5e6b37755b38d3385d7f2853732e5",
+      "folder": "ICT-FaceKit",
+      "neutral": "FaceXModel/generic_neutral_mesh.obj",
+      "shapeFolder": "FaceXModel",
+      "licenceFile": "LICENSE",
+      "ranges": {
+        "note": "vertex index ranges, first and last, from the README table 'Face Model Topology' and 'Teeth Details'",
+        "skin": [
+          [
+            0,
+            11247
+          ],
+          [
+            13294,
+            14061
+          ]
+        ],
+        "mouth_interior": [
+          [
+            11248,
+            13293
+          ]
+        ],
+        "gums_tongue": [
+          [
+            14062,
+            17038
+          ]
+        ],
+        "teeth_upper": [
+          [
+            17039,
+            19246
+          ]
+        ],
+        "teeth_lower": [
+          [
+            19247,
+            21450
+          ]
+        ],
+        "eye_L": [
+          [
+            21451,
+            23020
+          ]
+        ],
+        "eye_R": [
+          [
+            23021,
+            24590
+          ]
+        ],
+        "dropped": [
+          [
+            24591,
+            26718
+          ]
+        ]
+      },
+      "sides": {
+        "Left": "_L",
+        "Right": "_R"
+      },
+      "sumOfSides": [
+        "browInnerUp",
+        "cheekPuff"
+      ]
+    },
+    "mpfb2": {
+      "repo": "https://github.com/makehumancommunity/mpfb2",
+      "commit": "d9648f3257a0b9712281d466245f30d656250154",
+      "folder": "mpfb2",
+      "neutral": "src/mpfb/data/3dobjs/base.obj",
+      "groupsFile": "src/mpfb/data/mesh_metadata/basemesh_vertex_groups.json",
+      "licenceFiles": [
+        "LICENSE.md",
+        "LICENSE.ASSETS.md",
+        "LICENSE.CODE.md"
+      ],
+      "packs": {
+        "faceunits01": {
+          "url": "https://files.makehumancommunity.org/functional/faceunits01.zip",
+          "sha256": "d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146",
+          "folder": "mpfb_packs/faceunits01/targets/faceunits"
+        },
+        "visemes02": {
+          "url": "https://files.makehumancommunity.org/functional/visemes02.zip",
+          "sha256": "a69ab6fb95ddd5f56f70acc7e859f5f9c6ae613c527d577ea1571eff2183d29e",
+          "folder": "mpfb_packs/visemes02/targets/visemes"
+        }
+      },
+      "groups": {
+        "body": "body",
+        "tongue": "helper-tongue",
+        "teeth_upper": "helper-upper-teeth",
+        "teeth_lower": "helper-lower-teeth",
+        "eye_L": "helper-l-eye",
+        "eye_R": "helper-r-eye"
+      },
+      "mouthBag": {
+        "note": "the base mesh has no inside of the mouth, so the builder adds a dark bag behind the teeth; places in the common frame",
+        "at": [
+          0,
+          0.014,
+          -0.074
+        ],
+        "radius": [
+          0.034,
+          0.046,
+          0.034
+        ],
+        "frontCutY": -0.012
+      },
+      "mouthPartsShiftM": {
+        "note": "the base mesh hides its upper teeth behind the lip; after the sculpt they are set this much lower so that a laugh shows them",
+        "teeth_upper": [
+          0,
+          0,
+          -0.007
+        ]
+      }
+    }
+  },
+  "eyeTurnDegrees": {
+    "in": 30,
+    "out": 32,
+    "up": 22,
+    "down": 26
+  },
+  "stretch": {
+    "note": "A triangle is 'stretched' when its longest principal stretch is past the first number, 'squeezed' when its shortest is under the second; reported per shape at value 1.",
+    "stretchedOver": 1.25,
+    "squeezedUnder": 0.8,
+    "worstCrops": 6,
+    "mixes": [
+      {"name": "jawOpen 1 + mouthClose 1", "why": "mouthClose shuts the lips over an opened jaw and is not meant to be used alone", "weights": {"jawOpen": 1.0, "mouthClose": 1.0}}
+    ]
+  },
+  "render": {
+    "samples": 32,
+    "panel": [
+      600,
+      448
+    ],
+    "mouth": [
+      360,
+      360
+    ],
+    "crop": [
+      300,
+      300
+    ],
+    "keyWatts": 50,
+    "world": 0.3,
+    "backdrop": 0.86,
+    "eyes": [
+      600,
+      270
+    ],
+    "eyeHeightM": 0.085,
+    "eyePoses": {
+      "1_open": {},
+      "2_closed": {
+        "eyeBlinkLeft": 1,
+        "eyeBlinkRight": 1
+      },
+      "3_up": {
+        "eyeLookUpLeft": 1,
+        "eyeLookUpRight": 1
+      },
+      "4_down": {
+        "eyeLookDownLeft": 1,
+        "eyeLookDownRight": 1
+      },
+      "5_his_left": {
+        "eyeLookOutLeft": 1,
+        "eyeLookInRight": 1
+      },
+      "6_wide": {
+        "eyeWideLeft": 1,
+        "eyeWideRight": 1
+      }
+    }
+  },
+  "roughParts": {
+    "teeth_upper": 300,
+    "teeth_lower": 300,
+    "tongue": 150,
+    "gums": 250,
+    "mouth_interior": 250
+  },
+  "neckCutBelowEyesM": 0.155,
+  "neckNote": "skin below this height under the eyes is left out: his collar hides it"
+}
