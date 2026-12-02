@@ -143,7 +143,7 @@ export interface ThingsSlice {
   /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
   happened: ThingHappening[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
-  handWas: Record<HandSide, { p: Vec3; holds: string | null }>;
+  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number }>;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
@@ -223,6 +223,18 @@ export interface ManState {
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */
   nextBusinessAt: number;
+  /** The player's head and two wrists as he saw them on his last puppet step (nine numbers, room space), and the tick he last saw one of them move, or null. */
+  playerAt: number[];
+  playerMovedAt: number | null;
+  /**
+   * Where the middle of his head, his mouth and his two hands are, room space, as of his last puppet step.
+   * Written by his own system for the folders that only need a place (captions, sound, the table);
+   * left out by a stand-in man that has no body. The functions of src/scenes/sal/puppet/api.ts give the same.
+   */
+  head?: Vec3;
+  mouth?: Vec3;
+  handL?: Vec3;
+  handR?: Vec3;
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
@@ -538,6 +550,8 @@ const stillMan = (): ManState => ({
   lookVariant: 0,
   lastVariant: {},
   nextBusinessAt: 0,
+  playerAt: [],
+  playerMovedAt: null,
   inbox: [],
   queue: [],
 });

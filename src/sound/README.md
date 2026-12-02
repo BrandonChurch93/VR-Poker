@@ -14,7 +14,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
 | `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read |
 | `radio.ts` | The radio's seeded order, as a function of the seed and the tick |
-| `places.ts` | Where a named source is (`setPlaces` hands in the real places) |
+| `places.ts` | Where a named source is: the room's own places are read from src/scenes/room; `setPlaces` hands in others (a mouth) |
 | `book.ts` | sound/sounds.json by id |
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
@@ -36,8 +36,10 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 - A line (`kind: "line"`, key `line:<speaker>`) has no `stop` when it runs to its end. It has one
   when it is cut off or talked over, on the tick of the cut. Its length is the measured length in
   the list, never read from the audio.
-- Music (`kind: "music"`, key `radio`) has a `stop` only when the radio moves on before the piece
-  has ended. `bed.radio_static` (key `bed.radio_static`) runs under it and through the gaps.
+- Music (`kind: "music"`) of the radio is one piece at a time. Its row is the room's (key
+  `radio.music`) where the room writes it, and this folder's (key `radio`) where it does not; either
+  way `offsetTicks` is how far into the file the radio is. `bed.radio_static` (key
+  `bed.radio_static`) runs under it and through the gaps.
 - A `source` of `thing:<id>`, `hand:left` or `hand:right` moves: `at` is where it was on the row's
   tick, and the live player follows it after that (`placeOf`). The player's head is not in the log:
   a mix that places sounds reads the head from the world of each tick.
@@ -60,3 +62,21 @@ second set; if both fail the answer is "cannot-decode". `sound.mustFail(start)` 
 and for a site with no list or no probe once `SOUND_IS_SHIPPED` is true. When it is true:
 `sound.sitDown()` answers false and does nothing, and `system.init` throws `NoSoundError` in every
 mode but capture. `sound.statsLine()` names the set that was loaded, or why none was.
+
+## Beside the room
+
+The room (src/scenes/room) may write some rows itself: the fan's tick, the neon's level on a pull of
+the chain, the radio's piece. Each is in the log once whoever writes it: where the tick already holds
+the room's row, `system.ts` adds none; where the room writes none, `system.ts` writes it on the same
+tick from the same place (tests/livesound.engine.test.ts, "beside the real room"). The beds and the
+static under the radio are always this folder's.
+
+## What is kept decoded
+
+A decoded sound is many times the size of its file. Music is fetched a piece at a time, a little
+before the radio comes to it, and let go when it has ended. Decoded lines are kept inside
+`TUNING.decodedLinesMb`: past that a line is kept as it came (`fileState` "fetched") and decoded when
+the talk comes to it (`world.talk.coming`, or the row itself); a played line is let go first. A line
+that is not decoded when its row comes is held and starts at the place in its file the night has
+come to. `lineReady` is true for a fetched line; `isLineLoaded` is true only for a decoded one.
+

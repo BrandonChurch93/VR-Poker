@@ -47,7 +47,7 @@ export interface Placement {
   /** The card's size in metres. */
   widthM: number;
   heightM: number;
-  /** The height of a capital letter in metres, and in degrees as seen from the eyes. */
+  /** The height of a capital letter in metres, and in degrees as the eyes see the one that looks smallest (in the card's far corner). */
   capM: number;
   capDegrees: number;
   distanceM: number;
@@ -192,6 +192,25 @@ const clearOf = (input: PlacerInput, rect: Rect): boolean => {
 };
 
 /**
+ * The height in metres of a capital letter on a flat card of words that faces the eyes from
+ * distanceM away, so that the capital that looks smallest (the one in the card's far corner) still
+ * stands `degrees` tall to the eyes. The letters in the middle of the card then stand a little taller.
+ */
+export const capMetresFor = (widthCaps: number, heightCaps: number, distanceM: number, degrees: number): number => {
+  const want = rad(degrees);
+  let capM = 2 * distanceM * Math.tan(want / 2);
+  for (let i = 0; i < 12; i++) {
+    const w = (widthCaps * capM) / 2;
+    const h = (heightCaps * capM) / 2;
+    const top: Vec3 = [w, h, -distanceM];
+    const foot: Vec3 = [w, h - capM, -distanceM];
+    const seenAs = Math.acos(Math.min(1, (top[0] * foot[0] + top[1] * foot[1] + top[2] * foot[2]) / (len(top) * len(foot))));
+    capM *= want / seenAs;
+  }
+  return capM;
+};
+
+/**
  * Where the caption goes. The first choice is just under the speaker's face; from there the nearest
  * free place is taken, a place lower down before one higher up. Null only when the view has no free
  * place of that size at all: then the caption is not shown rather than laid over a face or the cards.
@@ -203,7 +222,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const mid: Vec3 = mul(add(input.speaker.min, input.speaker.max), 0.5);
   const away = len(sub(mid, view.eye));
   const distanceM = Math.min(t.farM, Math.max(t.nearM, away * t.depthShare));
-  const capM = 2 * distanceM * Math.tan(rad(c.captions.textHeightDegrees) / 2);
+  const capM = capMetresFor(input.widthCaps, input.heightCaps, distanceM, c.captions.textHeightDegrees);
   const widthM = input.widthCaps * capM;
   const heightM = input.heightCaps * capM;
   const halfH = heightM / 2 / distanceM;
@@ -250,7 +269,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     widthM,
     heightM,
     capM,
-    capDegrees: (2 * Math.atan(capM / 2 / distanceM) * 180) / Math.PI,
+    capDegrees: c.captions.textHeightDegrees,
     distanceM,
     atEdge: !inView,
     rect: hung.rect,
