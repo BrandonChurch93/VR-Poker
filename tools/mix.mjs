@@ -79,11 +79,20 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     return cache.get(key);
   };
   const tickHz = take.clock.tickHz;
-  // The whole take is mixed and the stretch cut out of it, so a sound that began before the stretch is in it.
-  const whole = renderMix({ events: take.events ?? [], ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb });
+  // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
+  // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
+  // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
+  const all = renderMix({ events: take.events ?? [], ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb });
   const perTick = RATE / tickHz;
-  const cut = (x) => x.subarray(fromTick * perTick, (fromTick + span) * perTick);
-  return { ...whole, left: cut(whole.left), right: cut(whole.right), used, fromTick, ticks: span, seconds: span / tickHz };
+  const fade = Math.round(OWN.endFadeSeconds * RATE);
+  const cut = (x) => {
+    const y = x.slice(fromTick * perTick, (fromTick + span) * perTick);
+    const n = Math.min(fade, y.length >> 1);
+    if (fromTick > 0) for (let i = 0; i < n; i++) y[i] *= i / n;
+    if (fromTick + span < take.ticks) for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n;
+    return y;
+  };
+  return { ...all, left: cut(all.left), right: cut(all.right), used, fromTick, ticks: span, seconds: span / tickHz };
 };
 
 const run = async (argv) => {
