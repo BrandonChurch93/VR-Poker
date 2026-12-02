@@ -1,0 +1,541 @@
+// THE CONTRACT IN TYPES (src/core/CONTRACT.md says the same in words; read that first).
+// The World is the whole state of the game as plain data (kit/05-ARCHITECTURE.md, The state), plus the tick.
+// Plain data means: numbers, strings, booleans, null, arrays and plain objects only. No class, no Map, no
+// three.js object, no function. JSON.stringify(world) is the state; state() of the frame interface returns it.
+// Each slice has ONE owner folder. Only the owner writes its slice; everyone may read every slice.
+import type { ShowcaseConfig } from "./config";
+import type { Random } from "./random";
+import type { ClockNumbers } from "./tick";
+import type { GameEvent, ManName, TableView } from "../game/events";
+import type { PlayerInput, Step } from "../game/game";
+
+export const WORLD_VERSION = 1;
+
+// ---- space ----
+// Room space, in metres. The origin is on the floor under the centre of the table. y is up.
+// The player sits at +z and looks toward -z. Sal sits at -z, Vince at -x (the player's left),
+// Donnie at +x (the player's right). The top of the felt is at y = config.seat.tableHeightM.
+export type Vec3 = [number, number, number];
+/** A rotation as x, y, z, w. */
+export type Quat = [number, number, number, number];
+export interface Pose {
+  p: Vec3;
+  q: Quat;
+}
+export const noTurn = (): Quat => [0, 0, 0, 1];
+
+// ---- (b) the inputs of one tick ----
+export type HandSide = "left" | "right";
+export const HAND_SIDES: readonly HandSide[] = ["left", "right"];
+/** Thumb, index, middle, ring, little. */
+export type FiveFingers = [number, number, number, number, number];
+
+/**
+ * One hand in one tick. Tracked hands, controllers, mouse hands and scripted hands all give exactly this.
+ * A source that has no finger joints (a controller, the mouse, a script) leaves `joints` null and gives
+ * `pinch` and `curl`; the hands system (src/hands) makes the drawn fingers from them.
+ */
+export interface HandInput {
+  /** False: the source lost this hand this tick. The hands system keeps the last pose and lets go of nothing. */
+  tracked: boolean;
+  /** The wrist, in room space. */
+  wrist: Pose;
+  /** 0 open to 1 closed: thumb tip against index tip. A controller's trigger; the mouse button. */
+  pinch: number;
+  /** 0 straight to 1 curled, thumb to little finger. A controller's squeeze curls the last three. */
+  curl: FiveFingers;
+  /** The 25 joints of a tracked hand in WebXR order, 7 numbers each (place then rotation), room space; or null. */
+  joints: number[] | null;
+  /**
+   * What the hand holds, as the source says it:
+   *   undefined  the source does not say: the hands system decides from pinch, curl and reach (tracked, mouse, controller)
+   *   a thing id the source says the hand holds this thing (scripted hands): the hands system puts it in its authored grip
+   *   null       the source says the hand holds nothing: anything held is let go this tick
+   */
+  holds?: string | null;
+}
+
+export interface Inputs {
+  /** The tick these inputs are for. */
+  tick: number;
+  /** The player's head (the eyes), in room space. */
+  head: Pose;
+  hands: Record<HandSide, HandInput>;
+  /**
+   * Presses that are not a pose: the watch's two buttons and the house card's rows, by name
+   * ("watch.leave", "watch.help", "shop.buy:<item id>"). Empty on most ticks. A source may only add a name
+   * the hands system would also have read from the poses; it is here so a script can press without a finger path.
+   * For tests and scripts only, a press may also be "move:" followed by the JSON of a PlayerInput: the move
+   * reader hands that move to the game on this tick as if the hands had made it and the commit wait were over.
+   */
+  presses: string[];
+}
+
+/** Where inputs come from. One source is active at a time; the engine asks it once a tick. */
+export interface InputSource {
+  readonly name: "tracked" | "controllers" | "mouse" | "keys" | "scripted" | "still";
+  /** The inputs of that tick. Must depend only on the tick and on what the source was given before it. */
+  at(tick: number, world: Readonly<World>): Inputs;
+}
+
+// ---- (a) the world ----
+export type Mode = "live" | "autopilot" | "capture" | "probe" | "face";
+export type SeatOfAMan = ManName;
+
+/** world.game, owned by src/game. */
+export interface GameSlice {
+  /** False until "Sit down" (or a preset) has started the night. */
+  started: boolean;
+  /** The table as the game sees it now: the night, the hand, the stage, whose turn, every seat's money, the pot, the player's cards. */
+  view: TableView | null;
+  /** What the game waits for next and from whom; null between nights. */
+  pending: Step | null;
+  /** The happenings of THIS tick, in order. Emptied at the start of the game's step. Everyone after the game reads them here. */
+  happenings: GameEvent[];
+  /** How many happenings the night has had before this tick (so a reader can number them). */
+  happeningsBefore: number;
+  /** The tick the present wait began on (for nudges and the keys hold). */
+  waitingSince: number;
+  /** Goes up by one each time the thing waited for changes: tells a new wait from the same one. */
+  stepNumber: number;
+  /** True once the night is over and its last line has been said: nothing more will happen. */
+  over: boolean;
+}
+
+export type ThingPlace = "table" | "floor" | "hand" | "man" | "air" | "away";
+/** One loose thing. world.things, owned by src/scenes/table. */
+export interface Thing {
+  /** Unique for the night: "card.3", "stack.You.4", "roll.You.1", "glass.1", "keys", "lighter.1". */
+  id: string;
+  /** What it is: "card", "stack", "roll", "glass", "whiskey_bottle", "keys", ... The grip and the stand-in are looked up by this. */
+  kind: string;
+  p: Vec3;
+  q: Quat;
+  /** Metres a second and radians a second. */
+  v: Vec3;
+  w: Vec3;
+  /** At rest: not stepped until something touches it. */
+  asleep: boolean;
+  /** The hand holding it, or null. Written by the things system from world.hands. */
+  heldBy: HandSide | null;
+  where: ThingPlace;
+  /** Whose it is or who has it when `where` is "man" or it lies in front of a seat: a seat name, or null. */
+  owner: string | null;
+  /** Anything else the kind needs, plain data: a card's rank, suit and faceUp; a glass's fill; a stack's count. */
+  data: Record<string, number | string | boolean | null>;
+}
+export interface ThingsSlice {
+  list: Thing[];
+  /** Counts used to make new ids, by kind. */
+  made: Record<string, number>;
+}
+
+/** A move the move reader has read and the game has not yet been given. */
+export interface ReadMove {
+  /** The tick the hand let go (or the knock landed). */
+  sinceTick: number;
+  /** The tick it commits on: sinceTick + game.commitSeconds in ticks, pushed later each tick anything about it changes. */
+  commitTick: number;
+  input: PlayerInput;
+}
+/** One of the player's hands as the hands system left it this tick. */
+export interface HandState {
+  tracked: boolean;
+  wrist: Pose;
+  pinch: number;
+  curl: FiveFingers;
+  /** The id of the thing held, or null. */
+  holds: string | null;
+  /** The grip in use: a name of config.hands.coreGrips or genericGrips, or null. */
+  grip: string | null;
+  /** 0 to 1: how far the fingers have blended into the grip. */
+  gripBlend: number;
+}
+/** world.hands, owned by src/hands. */
+export interface HandsSlice {
+  left: HandState;
+  right: HandState;
+  head: Pose;
+  /** Moves seen and still inside game.commitSeconds. */
+  reading: ReadMove[];
+  /** Moves that commit THIS tick, in order. Emptied at the start of the move reader's step. The game takes them the same tick. */
+  moves: PlayerInput[];
+  /** Presses read this tick (see Inputs.presses). Emptied each tick. */
+  presses: string[];
+  /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
+  autoplay: boolean;
+}
+
+/** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
+export interface ManState {
+  /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
+  action: string;
+  variant: number;
+  actionSince: number;
+  /** The tick the action ends, or null for one that holds. While tick < busyUntil he may not start a move of the game. */
+  busyUntil: number | null;
+  /** Where he looks: a seat name, a thing id, "cards", "table" or null. */
+  lookAt: string | null;
+  /** The line he is saying (a row of script/lines.json) and the tick it began, or null. Copied from world.talk. */
+  lineId: string | null;
+  lineSince: number;
+  /** Mood and temper as numbers the acting reads; tells showing now. */
+  temper: number;
+  tells: string[];
+}
+export type MenSlice = Record<ManName, ManState>;
+
+/**
+ * world.room, owned by src/scenes/room. What each field means, and the functions that read it for other
+ * folders (the lamp's place and light, the solids, the sound places, the views), is in src/scenes/room/index.ts.
+ */
+export interface RoomSlice {
+  lamp: {
+    /** What the last pull of the chain asked for. The light follows it over several ticks: read `level`. */
+    on: boolean;
+    /** The swing toward +x, in radians from hanging straight, and its speed in radians a second. */
+    swing: number;
+    swingSpeed: number;
+    /** How many times the chain has been pulled this night. */
+    pulls: number;
+    /** The swing toward +z and its speed. */
+    swingZ: number;
+    swingZSpeed: number;
+    /** 0 dark to 1 full: what the lamp's light group is multiplied by. Never jumps: it ramps after a pull. */
+    level: number;
+    /** The tick of the last pull; -1 before the first. */
+    changedAt: number;
+    /** The hand that has hold of the pull chain, the height of its wrist when it took hold, and how far it has drawn the chain down, in metres. */
+    chainHeldBy: HandSide | null;
+    chainGrabY: number;
+    chainPull: number;
+    /** False after a pull until the chain has risen back: one draw of the hand is one pull. */
+    chainArmed: boolean;
+    /** True while a hand or a thrown thing touches the shade. */
+    touched: boolean;
+  };
+  fan: {
+    on: boolean;
+    /** The angle of the turn, radians, 0 up to 2 pi; and the speed in radians a second. */
+    angle: number;
+    speed: number;
+    /** Whole ticks into the present turn, and whole turns made this night. */
+    phase: number;
+    turns: number;
+  };
+  beads: {
+    /** The strands' swing through the opening (toward +z, into the room), radians, and its speed. */
+    swing: number;
+    swingSpeed: number;
+    /** True while a thing is passing through them. */
+    touched: boolean;
+    /** The tick a draught next stirs them. */
+    nextStirAt: number;
+  };
+  neon: {
+    on: boolean;
+    /** The tick its last stutter began. */
+    flickerFrom: number;
+    /** It stutters until this tick. */
+    flickerUntil: number;
+    /** 0 dark to 1 full: what the neon's light group is multiplied by. */
+    level: number;
+    /** The tick the next stutter is due. */
+    nextFlickerAt: number;
+  };
+  /** The radio's piece (an id of config.music.radio) and the tick it began; null in the gap of static between two pieces. */
+  radio: {
+    pieceId: string | null;
+    since: number;
+  };
+  /** What the radio plays next (the room's own; kept apart from `radio` so that `radio` stays as the contract first had it). */
+  radioQueue: {
+    /** The seeded order the pieces play in this time round, and which of them is playing or was last. */
+    order: string[];
+    index: number;
+    /** Ticks into the piece's file at `since` (only the night's first piece starts part way through). */
+    offsetTicks: number;
+    /** The tick the piece ends, and the tick the next begins. */
+    endsAt: number;
+    nextAt: number;
+  };
+  /** Spills, soot and other marks, each a point and a size. */
+  marks: { kind: string; at: Vec3; size: number; tick: number }[];
+  /** Where the player's wrists were a tick ago, to tell how fast a hand strikes the lamp. */
+  handsWas: Record<HandSide, Vec3>;
+}
+
+/** One line being said or just said. */
+export interface SpokenLine {
+  lineId: string;
+  speaker: ManName;
+  /** "line" has a caption; "sound" and "cue" have none. */
+  what: "line" | "sound" | "cue";
+  startTick: number;
+  /** The tick it ends: from the voice file's length once it has one, else the silent length of kit/11, section 6. */
+  endTick: number;
+  /** Set when it was cut off, to the tick of the cut. */
+  cutTick: number | null;
+  momentId: string | null;
+}
+/** world.talk, owned by src/talk. */
+export interface TalkSlice {
+  /** Lines that started THIS tick. Emptied each tick. */
+  started: SpokenLine[];
+  /** Lines being said now, at most one a man. */
+  speaking: SpokenLine[];
+  /** Lines the talk has answered with that start on a later tick. */
+  coming: SpokenLine[];
+  /** How many lines the night has had. */
+  said: number;
+  /** What the browser keeps between nights (kit/11, section 5), as it stands now. */
+  memory: { nightsPlayed: number; lastNightBust: boolean; heard: string[] };
+}
+
+// ---- (e) the sound event log ----
+/**
+ * One row of the log that events() returns and `npm run mix` places. Any system adds rows with
+ * addSound(world, row); nothing else writes world.sound.
+ */
+export interface SoundEvent {
+  /** The tick it starts on (for "stop" and "set": the tick it takes effect). */
+  tick: number;
+  /** "play" starts a file. "stop" ends the one with the same key. "set" changes gain or place of the one with the same key. */
+  action: "play" | "stop" | "set";
+  /** A sound id of sound/sounds.json, a music piece id of the same file, or a line id of script/lines.json. */
+  id: string;
+  kind: "sound" | "line" | "music";
+  /** Where it sounds, in room space, at this tick; null for a bed that has no place. */
+  at: Vec3 | null;
+  /** A named source that moves, so the mix can follow it: "Sal.mouth", "radio", "thing:<id>", "hand:left", "room"; or null. */
+  source: string | null;
+  /** 0 to 1, straight, before the mix's own levels (config.mix). */
+  gain: number;
+  /** Which kept take of the file to play, from 0; picked by the seed by whoever adds the row. */
+  take: number;
+  /** Playing speed, 1 as recorded. */
+  rate: number;
+  /** True: it loops until a "stop" with the same key. */
+  loop: boolean;
+  /** Names one playing sound so a later row can stop or set it. Null for a one-shot nobody touches again. */
+  key: string | null;
+  /** Ticks into the file to start from (the radio's place); ticks to fade in or out over. */
+  offsetTicks: number;
+  fadeTicks: number;
+}
+/** world.sound, owned by src/sound. */
+export interface SoundSlice {
+  /** The whole night's rows, in tick order. */
+  events: SoundEvent[];
+}
+
+export interface Caption {
+  lineId: string;
+  speaker: ManName;
+  /** The words showing now (a long line shows in parts). */
+  text: string;
+  fromTick: number;
+  toTick: number;
+}
+/** world.ui, owned by src/ui. */
+export interface UiSlice {
+  captionsOn: boolean;
+  captions: Caption[];
+  helpOpen: boolean;
+  /** The name of the player's hand under the fan, shown while the help is open; null when not shown. */
+  handName: string | null;
+  watchUp: boolean;
+  /** "page" before Sit down, "seated" in the night, "over" after it. */
+  screen: "page" | "seated" | "over";
+}
+
+/** world.shop, owned by src/shop (Phase 6; empty until then). */
+export interface ShopSlice {
+  cardOpen: boolean;
+  /** Item ids bought this night, in order, each with the tick. */
+  bought: { item: string; tick: number }[];
+}
+
+export interface World {
+  version: typeof WORLD_VERSION;
+  /** The tick the state is AT: the number of ticks stepped since the night's tick 0. */
+  tick: number;
+  seed: number;
+  mode: Mode;
+  preset: string;
+  game: GameSlice;
+  things: ThingsSlice;
+  hands: HandsSlice;
+  men: MenSlice;
+  room: RoomSlice;
+  talk: TalkSlice;
+  sound: SoundSlice;
+  ui: UiSlice;
+  shop: ShopSlice;
+}
+export type SliceName = "game" | "things" | "hands" | "men" | "room" | "talk" | "sound" | "ui" | "shop";
+export const SLICE_OWNER: Record<SliceName, string> = {
+  game: "src/game",
+  things: "src/scenes/table",
+  hands: "src/hands",
+  men: "src/scenes/sal, src/scenes/vince, src/scenes/donnie",
+  room: "src/scenes/room",
+  talk: "src/talk",
+  sound: "src/sound",
+  ui: "src/ui",
+  shop: "src/shop",
+};
+
+// ---- (c) a system ----
+/** The fixed order systems step in, every tick. A slot may hold several systems; inside a slot they step in the order they were registered. */
+export const SYSTEM_ORDER = ["inputs", "hands", "things", "moves", "game", "men", "room", "talk", "sound", "ui"] as const;
+export type SystemSlot = (typeof SYSTEM_ORDER)[number];
+
+/** Everything a system is given besides the world and the inputs. Nothing else may be read: no wall clock, no Math.random, no storage. */
+export interface Ctx {
+  readonly config: ShowcaseConfig;
+  /** The night's seeded streams. A system takes only streams named "<its own name>.<anything>". */
+  readonly random: Random;
+  /** The tick clock's numbers: tickHz, physicsSubsteps, puppetStepHz, captureFps, maxCatchUpTicks, faceStepHz. */
+  readonly clock: ClockNumbers;
+}
+
+/** What draw() is told about the frame. */
+export interface FrameInfo {
+  /** The whole tick the world is at. */
+  tick: number;
+  /** 0 to 1: how far through the frame's open shutter this sample is. 0 when the tier has one sample. */
+  shutter: number;
+  /** The world one tick later, for things that move inside the shutter; null at the end of a take or in live play. */
+  next: Readonly<World> | null;
+  /** The frame of a capture (tick over ticks a frame), or -1 in live play. */
+  frame: number;
+  seed: number;
+  tier: "rough" | "preview" | "film";
+  /** "none", "standins", or another view of kit/04-LOOK.md, section 9. */
+  diagnostic: string;
+  captions: boolean;
+}
+
+/** What build() is given. Three.js types are only named here, so this file loads in a test with no browser. */
+export interface Stage {
+  /** Add everything to this group; the engine owns the scene, the camera, the renderer and the grade. */
+  readonly root: import("three").Group;
+  readonly scene: import("three").Scene;
+  readonly camera: import("three").PerspectiveCamera;
+  readonly tier: "rough" | "preview" | "film";
+  /** Marks an object and everything under it as the stand-in of a part (see src/core/parts.ts). */
+  standIn(partId: string, object: import("three").Object3D): void;
+}
+
+export interface System {
+  /** Unique: "hands", "things", "sal", "room", ... Also the first word of its random streams. */
+  readonly name: string;
+  readonly slot: SystemSlot;
+  /** Fills its own slice of a fresh world. Called once a night, in the fixed order, before tick 0 is stepped. */
+  init(world: World, ctx: Ctx): void;
+  /**
+   * Steps its slice by one tick: from the state at `tick` to the state at `tick + 1`, reading the inputs of `tick`.
+   * It may read any slice, and writes only its own (and adds rows with addSound). No drawing here.
+   */
+  step(world: World, inputs: Inputs, tick: number, ctx: Ctx): void;
+  /** Drawing, in a browser only. build() once after loading; draw() for each drawn sample, from the world alone. */
+  build?(stage: Stage, ctx: Ctx): void | Promise<void>;
+  draw?(world: Readonly<World>, frame: FrameInfo): void;
+}
+
+// ---- empty factories ----
+const stillHand = (side: HandSide, tableY: number): HandState => ({
+  tracked: true,
+  wrist: { p: [side === "left" ? -0.18 : 0.18, tableY + 0.03, 0.42], q: noTurn() },
+  pinch: 0,
+  curl: [0, 0, 0, 0, 0],
+  holds: null,
+  grip: null,
+  gripBlend: 0,
+});
+const stillMan = (): ManState => ({ action: "idle", variant: 0, actionSince: 0, busyUntil: null, lookAt: null, lineId: null, lineSince: 0, temper: 0, tells: [] });
+
+/** The head and hands at rest at the seat: what a source gives when nobody moves. */
+export const stillInputs = (tick: number, c: ShowcaseConfig): Inputs => {
+  const y = c.seat.tableHeightM;
+  const hand = (side: HandSide): HandInput => {
+    const h = stillHand(side, y);
+    return { tracked: true, wrist: h.wrist, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null };
+  };
+  return { tick, head: { p: [0, c.seat.eyeHeightM, c.seat.tableDiameterM / 2 + 0.3], q: noTurn() }, hands: { left: hand("left"), right: hand("right") }, presses: [] };
+};
+
+/** A world with every slice empty, at tick 0. Each system's init() then fills its own slice. */
+export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "capture", preset = ""): World => {
+  const y = c.seat.tableHeightM;
+  return {
+    version: WORLD_VERSION,
+    tick: 0,
+    seed,
+    mode,
+    preset,
+    game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
+    things: { list: [], made: {} },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
+    men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
+    room: {
+      lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
+      fan: { on: true, angle: 0, speed: 0, phase: 0, turns: 0 },
+      beads: { swing: 0, swingSpeed: 0, touched: false, nextStirAt: 0 },
+      neon: { on: true, flickerFrom: 0, flickerUntil: 0, level: 1, nextFlickerAt: 0 },
+      radio: { pieceId: null, since: 0 },
+      radioQueue: { order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
+      marks: [],
+      handsWas: { left: [...stillHand("left", y).wrist.p], right: [...stillHand("right", y).wrist.p] },
+    },
+    talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
+    sound: { events: [] },
+    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page" },
+    shop: { cardOpen: false, bought: [] },
+  };
+};
+
+/** The only way a row gets into the sound log. Fills what is left out with the plain values. */
+export const addSound = (
+  world: World,
+  row: Pick<SoundEvent, "id"> & Partial<Omit<SoundEvent, "id" | "tick">>,
+): SoundEvent => {
+  const event: SoundEvent = {
+    tick: world.tick,
+    action: row.action ?? "play",
+    id: row.id,
+    kind: row.kind ?? "sound",
+    at: row.at ?? null,
+    source: row.source ?? null,
+    gain: row.gain ?? 1,
+    take: row.take ?? 0,
+    rate: row.rate ?? 1,
+    loop: row.loop ?? false,
+    key: row.key ?? null,
+    offsetTicks: row.offsetTicks ?? 0,
+    fadeTicks: row.fadeTicks ?? 0,
+  };
+  world.sound.events.push(event);
+  return event;
+};
+
+// ---- (g) the page ----
+/** What src/main.ts gives src/ui (src/ui/index.ts exports `mountPage(page: Page): void`; main calls it once). */
+export interface Page {
+  readonly mode: Mode;
+  /** Resolves when everything the first frame needs is loaded. */
+  readonly ready: Promise<unknown>;
+  /** True when this browser can start a headset session. */
+  canHeadset(): Promise<boolean>;
+  /**
+   * "Sit down" was pressed. Draws the night's seed (unless the address named one), reads the memory of
+   * earlier nights, starts the night at tick 0 and the loop, and, if `headset` is true, asks for the session.
+   * Resolves with the seed once the first tick has been stepped. Must be called from the press itself.
+   */
+  sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number }>;
+  /** The night is over or the player left: back to the page. */
+  standUp(): void;
+  /** The world now. For reading; the ui writes only world.ui, in its own system. */
+  world(): Readonly<World>;
+}

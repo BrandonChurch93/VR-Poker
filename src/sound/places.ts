@@ -1,0 +1,48 @@
+// Where a named source is, from the world alone (kit/12-SOUND.md, section 8: "Every sound plays from
+// its source's place"). The names are those of src/core/CONTRACT.md, section E, and four of the
+// room's own: "fan", "neon", "street", "radio". "room" has no place: it is everywhere.
+import type { ShowcaseConfig } from "../core/config";
+import type { Vec3, World } from "../core/world";
+import { STAND_IN_MOUTH, STAND_IN_PLACES } from "./tuning";
+
+const fixed = new Map<string, Vec3>();
+
+/** The room and the men hand in the real places of what never moves (a mouth, the fan, the radio).
+ *  A place given here beats the stand-in number of src/sound/tuning.ts. Give them before the night
+ *  starts and the same in every mode: a place is written into the event log. */
+export const setPlaces = (places: Record<string, Vec3>): void => {
+  for (const [name, p] of Object.entries(places)) fixed.set(name, [p[0], p[1], p[2]]);
+};
+export const clearPlaces = (): void => fixed.clear();
+
+const mouth = (man: string, c: ShowcaseConfig): Vec3 | null => {
+  const rel = (c.seat.heightsRelativeToVince as Record<string, number>)[man];
+  if (rel === undefined) return null;
+  const out = c.seat.tableDiameterM / 2 + STAND_IN_MOUTH.beyondTableEdgeM;
+  const y = c.seat.eyeHeightM * rel - STAND_IN_MOUTH.underEyesM;
+  // src/core/world.ts: Sal sits at -z, Vince at -x (the player's left), Donnie at +x.
+  return man === "Sal" ? [0, y, -out] : man === "Vince" ? [-out, y, 0] : [out, y, 0];
+};
+
+/** The place of a named source now, or null when it has none or is not known. */
+export const placeOf = (source: string | null, world: Readonly<World>, c: ShowcaseConfig): Vec3 | null => {
+  if (!source || source === "room") return null;
+  const given = fixed.get(source);
+  if (given) return [given[0], given[1], given[2]];
+  if (source.startsWith("thing:")) {
+    const id = source.slice(6);
+    const thing = world.things.list.find((t) => t.id === id);
+    return thing ? [thing.p[0], thing.p[1], thing.p[2]] : null;
+  }
+  if (source === "hand:left" || source === "hand:right") {
+    const p = world.hands[source === "hand:left" ? "left" : "right"].wrist.p;
+    return [p[0], p[1], p[2]];
+  }
+  if (source === "head") {
+    const p = world.hands.head.p;
+    return [p[0], p[1], p[2]];
+  }
+  if (source.endsWith(".mouth")) return mouth(source.slice(0, -6), c);
+  const standIn = STAND_IN_PLACES[source];
+  return standIn ? [standIn[0], standIn[1], standIn[2]] : null;
+};

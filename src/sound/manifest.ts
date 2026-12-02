@@ -1,0 +1,151 @@
+// The list of the sound files that ship (public/audio/manifest.json, written by the owner of
+// pipeline/sound/). Two sets of the same sounds: the first in the format the game loads, the second
+// in its second choice (audio/FORMAT.json, `game`; kit/addenda/005, road A). The shape, as the lead
+// gave it on Dec 2, 2026:
+//   { version,
+//     sets:  { first: { dir, ext, mime, probe }, second: { dir, ext, mime, probe } },
+//     items: { "<sound id or line id>": { kind: "sound" | "loop" | "line" | "music",
+//                pieces: [ { file, seconds, loop: null | { start, end } } ] } } }
+// `file` and `probe` are paths inside a set's folder, without the extension. `seconds` is the measured
+// length: the game times a line by it and never by the audio clock (kit/12-SOUND.md, section 8).
+// A piece may also carry `lufs` (its measured loudness) and `peakDb`; both are optional.
+import { plannedBook, type Book } from "./book";
+
+export type SetName = "first" | "second";
+export const SET_NAMES: readonly SetName[] = ["first", "second"];
+export interface SoundSet {
+  dir: string;
+  ext: string;
+  mime: string;
+  probe: string;
+}
+export interface Piece {
+  file: string;
+  seconds: number;
+  /** A loop shipped wrapped plays only this stretch round and round, in seconds; null plays the whole file. */
+  loop: { start: number; end: number } | null;
+  lufs?: number;
+  peakDb?: number;
+}
+export type ItemKind = "sound" | "loop" | "line" | "music";
+export interface Item {
+  kind: ItemKind;
+  pieces: Piece[];
+}
+export interface Manifest {
+  version: number;
+  sets: Partial<Record<SetName, SoundSet>>;
+  items: Record<string, Item>;
+}
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const KINDS: readonly string[] = ["sound", "loop", "line", "music"];
+
+/**
+ * Reads a manifest as it came off the wire. Never throws: what cannot be read is left out and named
+ * in `problems`, and the game goes on without that sound.
+ */
+export const readManifest = (raw: unknown): { manifest: Manifest; problems: string[] } => {
+  const problems: string[] = [];
+  const manifest: Manifest = { version: 0, sets: {}, items: {} };
+  if (!isObject(raw)) return { manifest, problems: ["the sound list is not an object"] };
+  manifest.version = typeof raw.version === "number" ? raw.version : 0;
+  const sets = isObject(raw.sets) ? raw.sets : {};
+  for (const name of SET_NAMES) {
+    const s = sets[name];
+    if (!isObject(s)) continue;
+    if (typeof s.dir !== "string" || typeof s.ext !== "string" || typeof s.probe !== "string") {
+      problems.push(`set ${name}: dir, ext and probe must be text`);
+      continue;
+    }
+    manifest.sets[name] = { dir: s.dir, ext: s.ext.replace(/^\./, ""), mime: typeof s.mime === "string" ? s.mime : "", probe: s.probe };
+  }
+  if (!manifest.sets.first && !manifest.sets.second) problems.push("the sound list names no set");
+  const items = isObject(raw.items) ? raw.items : {};
+  for (const [id, item] of Object.entries(items)) {
+    if (!isObject(item) || !KINDS.includes(item.kind as string) || !Array.isArray(item.pieces)) {
+      problems.push(`${id}: not an item with a kind and pieces`);
+      continue;
+    }
+    const pieces: Piece[] = [];
+    for (const p of item.pieces as unknown[]) {
+      if (!isObject(p) || typeof p.file !== "string" || typeof p.seconds !== "number" || !(p.seconds > 0)) {
+        problems.push(`${id}: a piece without a file or a measured length`);
+        continue;
+      }
+      const l = p.loop;
+      const loop = isObject(l) && typeof l.start === "number" && typeof l.end === "number" && l.end > l.start && l.start >= 0 ? { start: l.start, end: l.end } : null;
+      if (l != null && !loop) problems.push(`${id}: loop points that cannot be read; the whole file loops`);
+      const piece: Piece = { file: p.file, seconds: p.seconds, loop };
+      if (typeof p.lufs === "number") piece.lufs = p.lufs;
+      if (typeof p.peakDb === "number") piece.peakDb = p.peakDb;
+      pieces.push(piece);
+    }
+    if (pieces.length) manifest.items[id] = { kind: item.kind as ItemKind, pieces };
+    else problems.push(`${id}: no piece that can be read`);
+  }
+  return { manifest, problems };
+};
+
+const withExt = (file: string, ext: string) => (file.toLowerCase().endsWith(`.${ext.toLowerCase()}`) ? file : `${file}.${ext}`);
+const join = (...parts: string[]) =>
+  parts
+    .filter((p) => p !== "")
+    .map((p, i) => (i === 0 ? p.replace(/\/+$/, "") : p.replace(/^\/+|\/+$/g, "")))
+    .join("/");
+
+/**
+ * The address of a set's folder. `dir` is read from the folder the manifest lies in ("opus"), or,
+ * when it is written from the repo or the site ("public/audio/opus", "audio/opus"), from the site.
+ */
+export const setFolder = (set: SoundSet, manifestUrl: string): string => {
+  const folder = manifestUrl.includes("/") ? manifestUrl.slice(0, manifestUrl.lastIndexOf("/")) : "";
+  const dir = set.dir.replace(/^\.\//, "").replace(/^public\//, "");
+  if (dir.startsWith("/")) return dir.replace(/\/+$/, "");
+  if (dir.startsWith("audio/") || dir === "audio") {
+    // The site's own folder is the one the manifest's "audio" folder lies in.
+    const site = folder.replace(/\/?audio$/, "");
+    return join(site, dir) || dir;
+  }
+  return join(folder, dir) || dir;
+};
+export const urlOfFile = (manifest: Manifest, setName: SetName, file: string, manifestUrl: string): string | null => {
+  const set = manifest.sets[setName];
+  return set ? join(setFolder(set, manifestUrl), withExt(file, set.ext)) : null;
+};
+export const urlOfProbe = (manifest: Manifest, setName: SetName, manifestUrl: string): string | null => {
+  const set = manifest.sets[setName];
+  return set ? urlOfFile(manifest, setName, set.probe, manifestUrl) : null;
+};
+
+/** A line's measured length, from the list alone. Undefined: the line has no voice file. */
+export const lineSecondsFrom = (manifest: Manifest) => (lineId: string): number | undefined => {
+  const item = manifest.items[lineId];
+  return item && item.kind === "line" ? item.pieces[0]?.seconds : undefined;
+};
+
+/**
+ * The pieces that ship, for choosing one (src/sound/log.ts, useBook). Where every piece of a sound
+ * carries its measured loudness they run from the quietest to the loudest; otherwise in the order
+ * they were cut. A sound with no shipped file keeps the planner's count, so the log of a night does
+ * not change when a file arrives late.
+ */
+export const bookFromManifest = (manifest: Manifest): Book => {
+  const made = new Map<string, readonly number[]>();
+  return {
+    ranked(id) {
+      let r = made.get(id);
+      if (r) return r;
+      const item = manifest.items[id];
+      if (!item || item.kind === "line" || item.kind === "music") r = plannedBook.ranked(id);
+      else {
+        const order = item.pieces.map((_, i) => i);
+        const level = (i: number) => item.pieces[i].lufs ?? item.pieces[i].peakDb;
+        if (order.every((i) => level(i) !== undefined)) order.sort((a, b) => (level(a) as number) - (level(b) as number) || a - b);
+        r = order;
+      }
+      made.set(id, r);
+      return r;
+    },
+  };
+};
