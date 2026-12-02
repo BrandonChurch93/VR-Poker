@@ -3,27 +3,27 @@
   "performances": {
     "sal.action.idle-at-the-table.2": {
       "hand": "R",
-      "out": 5,
-      "back": 49,
-      "steps": 68
+      "out": 6,
+      "back": 50,
+      "steps": 71
     },
     "sal.action.sip.1": {
       "hand": "R",
-      "out": 9,
-      "back": 37,
-      "steps": 55
+      "out": 10,
+      "back": 43,
+      "steps": 60
     },
     "sal.action.sip.2": {
       "hand": "R",
-      "out": 9,
-      "back": 54,
+      "out": 10,
+      "back": 55,
       "steps": 72
     },
     "sal.action.sip.3": {
       "hand": "R",
-      "out": 9,
-      "back": 24,
-      "steps": 41
+      "out": 10,
+      "back": 26,
+      "steps": 42
     }
   }
 }

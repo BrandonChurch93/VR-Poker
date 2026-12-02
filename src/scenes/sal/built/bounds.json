@@ -1,10 +1,10 @@
 {
  "about": "Made by `npm run sal:places` from the body's and the head's film files (src/scenes/sal/built/bounds.ts). Do not edit by hand. Each mesh of the built Sal over every step of every performance, seated: how low and how high any point of it stands above the floor (metres), and, for a skinned mesh with no bone at or under the chest, a ball in the mesh's own space that holds every point in every step with marginM on top. load.ts leaves three.js's culling on for a mesh with a ball when the file it loads has the same count of points (the film's under `meshes`, the rough's under `rough`), performances and steps; every other skinned mesh is never culled, as before. A height here is of the performances alone: the look's turn of the shoulders and the head and the breath come on top for the meshes under the chest.",
  "from": {
-  "body": "c5493140238e54daf35e71af8aa5b9e95b1cfc62ca4bd243a72e7fcbca57807c"
+  "body": "b4464cf476552d96236cafe55e0f6dfefe4ee53a1bc53e0c214205a74f661a25"
  },
- "performances": 129,
- "steps": 4856,
+ "performances": 133,
+ "steps": 5059,
  "marginM": 0.01,
  "meshes": {
   "sal_body": {
@@ -29,7 +29,7 @@
    "points": 9392,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4773,
+   "yMinM": 0.4772,
    "yMaxM": 1.4351,
    "highestAt": "sal.act.H1.15.1 step 9",
    "ball": null
@@ -39,15 +39,15 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.8783,
-   "yMaxM": 1.0419,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "yMaxM": 1.0502,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "sal_ring": {
    "points": 153,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.7776,
+   "yMinM": 0.7758,
    "yMaxM": 1.5212,
    "highestAt": "sal.act.H1.15.1 step 9",
    "ball": null
@@ -81,9 +81,9 @@
    "points": 167,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.834,
+   "yMinM": 0.8263,
    "yMaxM": 1.1597,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "sal_trousers": {
@@ -91,15 +91,15 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.2538,
-   "yMaxM": 0.6633,
+   "yMaxM": 0.6646,
    "highestAt": "sal.act.H1.04.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4586,
+     0.4592,
      0.099
     ],
-    "radiusM": 0.4297
+    "radiusM": 0.4301
    }
   },
   "sal_waistcoat": {
@@ -107,98 +107,98 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.5771,
-   "yMaxM": 1.1345,
-   "highestAt": "sal.action.laugh.3 step 3",
+   "yMaxM": 1.1421,
+   "highestAt": "sal.act.H1.04.1 step 3",
    "ball": null
   },
   "head": {
    "points": 17777,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0682,
+   "yMinM": 1.062,
    "yMaxM": 1.4082,
-   "highestAt": "sal.action.look-at-the-player.2 step 5",
+   "highestAt": "sal.action.call-the-ante.2 step 19",
    "ball": null
   },
   "cigar_1": {
    "points": 160,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0984,
+   "yMinM": 1.0928,
    "yMaxM": 1.2916,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "cigar_2": {
    "points": 40,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.1125,
+   "yMinM": 1.1055,
    "yMaxM": 1.2883,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "cigar_3": {
    "points": 60,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0957,
+   "yMinM": 1.0905,
    "yMaxM": 1.2913,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "eyeball_L_1": {
    "points": 288,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2044,
-   "yMaxM": 1.3372,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.198,
+   "yMaxM": 1.3358,
+   "highestAt": "sal.action.lean-back.2 step 8",
    "ball": null
   },
   "eyeball_L_2": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2101,
-   "yMaxM": 1.3282,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.2031,
+   "yMaxM": 1.3276,
+   "highestAt": "sal.action.lean-back.1 step 17",
    "ball": null
   },
   "eyeball_L_3": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2145,
-   "yMaxM": 1.3232,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.2073,
+   "yMaxM": 1.3228,
+   "highestAt": "sal.action.lean-back.1 step 16",
    "ball": null
   },
   "eyeball_R_1": {
    "points": 288,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2044,
-   "yMaxM": 1.3363,
-   "highestAt": "sal.action.laugh.3 step 3",
+   "yMinM": 1.1931,
+   "yMaxM": 1.3367,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   },
   "eyeball_R_2": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2101,
-   "yMaxM": 1.3276,
-   "highestAt": "sal.action.lean-back.1 step 17",
+   "yMinM": 1.1983,
+   "yMaxM": 1.3289,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   },
   "eyeball_R_3": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2145,
-   "yMaxM": 1.3228,
-   "highestAt": "sal.action.lean-back.1 step 16",
+   "yMinM": 1.2025,
+   "yMaxM": 1.3241,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   }
  },
@@ -225,7 +225,7 @@
    "points": 3235,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4773,
+   "yMinM": 0.4772,
    "yMaxM": 1.4351,
    "highestAt": "sal.act.H1.15.1 step 9",
    "ball": null
@@ -235,15 +235,15 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.8783,
-   "yMaxM": 1.0378,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "yMaxM": 1.0475,
+   "highestAt": "sal.answer.hands.head.sal.1 step 10",
    "ball": null
   },
   "sal_ring": {
    "points": 45,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.7776,
+   "yMinM": 0.7762,
    "yMaxM": 1.5204,
    "highestAt": "sal.act.H1.15.1 step 9",
    "ball": null
@@ -277,9 +277,9 @@
    "points": 87,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.834,
+   "yMinM": 0.8263,
    "yMaxM": 1.1597,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "sal_trousers": {
@@ -287,15 +287,15 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.254,
-   "yMaxM": 0.6633,
+   "yMaxM": 0.6645,
    "highestAt": "sal.act.H1.04.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4587,
+     0.4593,
      0.0978
     ],
-    "radiusM": 0.4288
+    "radiusM": 0.4291
    }
   },
   "sal_waistcoat": {
@@ -303,98 +303,98 @@
    "skinned": true,
    "underChest": true,
    "yMinM": 0.5772,
-   "yMaxM": 1.1345,
-   "highestAt": "sal.action.laugh.3 step 3",
+   "yMaxM": 1.1421,
+   "highestAt": "sal.act.H1.04.1 step 3",
    "ball": null
   },
   "head": {
-   "points": 7902,
+   "points": 7899,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0682,
+   "yMinM": 1.0619,
    "yMaxM": 1.4082,
-   "highestAt": "sal.action.look-at-the-player.2 step 5",
+   "highestAt": "sal.action.call-the-ante.2 step 19",
    "ball": null
   },
   "cigar_1": {
    "points": 160,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0984,
+   "yMinM": 1.0928,
    "yMaxM": 1.2916,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "cigar_2": {
    "points": 40,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.1125,
+   "yMinM": 1.1055,
    "yMaxM": 1.2883,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "cigar_3": {
    "points": 60,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.0957,
+   "yMinM": 1.0905,
    "yMaxM": 1.2913,
-   "highestAt": "sal.act.H1.04.1 step 3",
+   "highestAt": "sal.answer.use.hairspray.fire.sal.1 step 3",
    "ball": null
   },
   "eyeball_L_1": {
    "points": 288,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2044,
-   "yMaxM": 1.3372,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.198,
+   "yMaxM": 1.3358,
+   "highestAt": "sal.action.lean-back.2 step 8",
    "ball": null
   },
   "eyeball_L_2": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2101,
-   "yMaxM": 1.3282,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.2031,
+   "yMaxM": 1.3276,
+   "highestAt": "sal.action.lean-back.1 step 17",
    "ball": null
   },
   "eyeball_L_3": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2145,
-   "yMaxM": 1.3232,
-   "highestAt": "sal.answer.hands.head.sal.1 step 10",
+   "yMinM": 1.2073,
+   "yMaxM": 1.3228,
+   "highestAt": "sal.action.lean-back.1 step 16",
    "ball": null
   },
   "eyeball_R_1": {
    "points": 288,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2044,
-   "yMaxM": 1.3363,
-   "highestAt": "sal.action.laugh.3 step 3",
+   "yMinM": 1.1931,
+   "yMaxM": 1.3367,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   },
   "eyeball_R_2": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2101,
-   "yMaxM": 1.3276,
-   "highestAt": "sal.action.lean-back.1 step 17",
+   "yMinM": 1.1983,
+   "yMaxM": 1.3289,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   },
   "eyeball_R_3": {
    "points": 72,
    "skinned": false,
    "underChest": true,
-   "yMinM": 1.2145,
-   "yMaxM": 1.3228,
-   "highestAt": "sal.action.lean-back.1 step 16",
+   "yMinM": 1.2025,
+   "yMaxM": 1.3241,
+   "highestAt": "sal.act.H1.04.1 step 4",
    "ball": null
   }
  }

@@ -18,6 +18,14 @@
       "sal.action.lean-back.1",
       "sal.action.lean-back.2",
       "sal.action.lean-back.3"
+    ],
+    "ante": [
+      "sal.action.ante.1",
+      "sal.action.ante.2",
+      "sal.action.ante.3"
+    ],
+    "match the keys": [
+      "sal.action.match-the-keys.1"
     ]
   }
 }
