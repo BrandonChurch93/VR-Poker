@@ -130,11 +130,13 @@ describe("the radio sampler's card after M39 (kit/addenda/011)", () => {
     { title: "Nile's Blues", lufs: -21.29, lufsAfterBand: -26.52, tape: false },
     { title: "Two Finger Johnny", lufs: -23.44, lufsAfterBand: -22.85, tape: true },
   ];
-  it("gives the rule in one sentence and the five numbers, each the list's lufsAfterBand less its lufs", () => {
+  it("gives the rule in one sentence and the five numbers, each the loudness after the band less the loudness before it", () => {
     const game = cfg.mix.voiceLufs - cfg.mix.radioBelowVoiceDb;
     const w = afterBandWords(cfg.mix, moves);
     expect(w).toBe(`In the game a piece is levelled by its loudness after its speaker's band, so every song leaves the radio at ${game} LUFS, ${cfg.mix.radioBelowVoiceDb} dB under a voice. The band moves a piece's loudness, in dB: Last Kiss Goodnight -2.64, In Your Arms +1.21, Apero Hour -5.61, Nile's Blues -5.23; the tape's band, Two Finger Johnny +0.59.`);
     expect(w).not.toMatch(/sounds? (good|right|clear|natural)|Brandon/i);
+    // Where a row carries the move taken before rounding, the card gives that one (In Your Arms: +1.20, not +1.21).
+    expect(afterBandWords(cfg.mix, moves.map((m, i) => (i === 1 ? { ...m, bandMovesDb: 1.2 } : m)))).toContain("In Your Arms +1.20,");
     // While the list has no such number for one piece the sentence is not written.
     expect(afterBandWords(cfg.mix, [...moves.slice(0, 4), { title: "x", lufs: -23, lufsAfterBand: undefined, tape: true }])).toBe("");
     expect(afterBandWords(cfg.mix, [])).toBe("");

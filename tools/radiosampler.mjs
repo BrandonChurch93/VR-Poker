@@ -24,9 +24,9 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { UsageError, main, parse, sha256Of, shown, needDisk, recordOf, writeJson, config, root, at } from "./lib/cli.mjs";
-import { FROM, RATE, integratedLufs, narrowBand, truePeakDb } from "./lib/mixer.mjs";
+import { FROM, RATE, integratedLufs, levelLufs, lufsAfterBand, narrowBand, truePeakDb } from "./lib/mixer.mjs";
 import { decode } from "./lib/loader.mjs";
-import { SOUND_TUNING, mixTake, readManifest } from "./mix.mjs";
+import { SOUND_TUNING, candidates, mixTake, readManifest } from "./mix.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
@@ -116,13 +116,14 @@ export const staticWords = (musicLufs, staticLufs, asHeard = false) => {
 
 /**
  * The rule of M39 (kit/addenda/011) in one sentence, and the five numbers: how far its band moves the loudness
- * of each of the five pieces of music, which is the list's lufsAfterBand less its lufs. `moves` is one row a
- * piece: { title, lufs, lufsAfterBand, tape }. Gives "" while the list has no such number for one of them. Pure.
+ * of each of the five pieces of music: its loudness after the band less its loudness before it. `moves` is one
+ * row a piece: { title, lufs, lufsAfterBand, tape }. Gives "" while the list has no such number for one of them. Pure.
  */
 export const afterBandWords = (mix, moves) => {
   if (!moves.length || moves.some((m) => !Number.isFinite(m.lufs) || !Number.isFinite(m.lufsAfterBand))) return "";
   const game = mix.voiceLufs - mix.radioBelowVoiceDb;
-  const by = (m) => `${m.title} ${signed(m.lufsAfterBand - m.lufs)}`;
+  // The move is taken before rounding where the row has it, so the card and the record give one number.
+  const by = (m) => `${m.title} ${signed(Number.isFinite(m.bandMovesDb) ? m.bandMovesDb : m.lufsAfterBand - m.lufs)}`;
   const songs = moves.filter((m) => !m.tape);
   const tape = moves.filter((m) => m.tape);
   return `In the game a piece is levelled by its loudness after its speaker's band, so every song leaves the radio at ${game} LUFS, ${mix.radioBelowVoiceDb} dB under a voice. The band moves a piece's loudness, in dB: ${songs.map(by).join(", ")}${tape.length ? `; the tape's band, ${tape.map(by).join(", ")}` : ""}.`;
@@ -225,15 +226,25 @@ const run = async (argv) => {
         fileLufs: level.fileLufs, lufsFrom: level.lufsFrom, measure: level.measure, configMeasuredLufs: cfg.music.radio[p.n - 1].measuredLufs,
         toMatchLufsDb: num(cfg.music.matchLufs - level.fileLufs), matchLufs: cfg.music.matchLufs, thenToTheRadiosLevelDb: num(gameLufs - cfg.music.matchLufs), gainDb: level.gainDb, targetLufs: level.targetLufs,
         theSpeakersBandChangesDb: bandChangesDb, inTheMixAtTheGamesLevelLufs: num(inMix),
-        note: "MEASURED. fileLufs is of the file read as one channel, as the mix loads it (the mean of its two); music.radio[].measuredLufs in the config is the pipeline's own reading and is set beside it. theSpeakersBandChangesDb is the loudness of this stretch alone after the band less its loudness before it (under 0: the band took that much away). inTheMixAtTheGamesLevelLufs is the piece's stretch in the finished mix with the static under it, through the band, the place and the room, with the one gain taken out again.",
+        note: "MEASURED. fileLufs is the loudness the level was set from, named by lufsFrom: after M39 the list's lufsAfterBand, the shipped file after the speaker's band; before it, the file read as one channel, as the mix loads it (the mean of its two); music.radio[].measuredLufs in the config is the pipeline's own reading and is set beside it. theSpeakersBandChangesDb is the loudness of this stretch alone after the band less its loudness before it (under 0: the band took that much away). inTheMixAtTheGamesLevelLufs is the piece's stretch in the finished mix with the static under it, through the band, the place and the room, with the one gain taken out again.",
       },
     };
   });
   const takes = pieces.map((x) => x.level.theSpeakersBandChangesDb);
   const bandTakesDb = [Math.min(...takes), Math.max(...takes)];
   // M39: once the list gives each piece its loudness after its band, the card says the rule and the five numbers.
-  const listedPiece = (id) => readManifest()?.items?.[id]?.pieces?.[0] ?? {};
-  const moves = [...cfg.music.radio.map((m) => ({ ...m, tape: false })), ...(cfg.music.tape ? [{ ...cfg.music.tape, tape: true }] : [])].map((m) => ({ id: m.id, title: m.title, tape: m.tape, lufs: listedPiece(m.id).lufs, lufsAfterBand: listedPiece(m.id).lufsAfterBand }));
+  // Each number is measured here on the shipped file, whole, before and after its band, and set beside the list's.
+  const list = readManifest();
+  const moves = [...cfg.music.radio.map((m) => ({ ...m, tape: false })), ...(cfg.music.tape ? [{ ...cfg.music.tape, tape: true }] : [])].map((m) => {
+    const listed = list?.items?.[m.id]?.pieces?.[0] ?? {};
+    const c = candidates({ kind: "music", id: m.id, take: 0 }, cfg, { manifest: list }).find((x) => existsSync(x.file));
+    const row = { id: m.id, title: m.title, tape: m.tape, listLufs: listed.lufs, listLufsAfterBand: listed.lufsAfterBand, file: c ? shown(c.file) : null };
+    if (!c || typeof listed.lufsAfterBand !== "number") return row;
+    const whole = decode(c.file);
+    const before = levelLufs([whole]).lufs;
+    const after = lufsAfterBand(whole, m.tape ? SOUND_TUNING.tapeBandHz : SOUND_TUNING.radioBandHz).lufs;
+    return { ...row, lufs: num(before), lufsAfterBand: num(after), bandHz: m.tape ? SOUND_TUNING.tapeBandHz : SOUND_TUNING.radioBandHz, bandMovesDb: num(after - before), listLessMeasuredDb: num(listed.lufsAfterBand - after) };
+  });
   const asHeard = pieces.every((x) => x.level.lufsFrom === FROM.listedAfterBand);
   const afterBand = asHeard ? afterBandWords(cfg.mix, moves) : "";
   const level = levelWords(stats, cfg.mix, bandTakesDb, afterBand);
@@ -263,10 +274,10 @@ const run = async (argv) => {
     format: { width, height, fps, frames, seconds: num(frames / fps, 4) }, own: OWN, mix: cfg.mix, music: { matchLufs: cfg.music.matchLufs, creditPattern: cfg.music.creditPattern, sourceDir: cfg.music.sourceDir },
     fromTheGame: { radioAt: g.at, from: "radioAt of src/scenes/room/room.ts", key: g.key, stopFadeSeconds: g.stopFadeSeconds, gapSeconds: OWN.gapSeconds, gapFrom: "OWN.gapSeconds of tools/radiosampler.mjs, checked to lie inside the game's span", theGamesGapSeconds: g.roomGapSeconds, gapNote: "STATED: the game draws its gap between the two numbers of timing.radio.gapSeconds (src/scenes/room/layout.ts) by the seed (Decision B65); the sampler keeps one number inside that span.", radioBandHz: SOUND_TUNING.radioBandHz, roomSendDb: SOUND_TUNING.roomSendDb, staticFadeSeconds: g.bedFadeSeconds, listener: "the seat, facing -z (listenerOf of tools/mix.mjs with no head in the log)" },
     levelRule: mixed.rule,
-    levels: `Each piece is set by its loudness to mix.voiceLufs - mix.radioBelowVoiceDb (${gameLufs} LUFS): the same as bringing it to music.matchLufs (${cfg.music.matchLufs}) first and then ${num(gameLufs - cfg.music.matchLufs)} dB to the radio's level; both steps are under pieces[].level. The level is set before the speaker's band (Decision B56). The static is a bed: mix.voiceLufs - mix.bedsBelowVoiceDb. Then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb on the read-back of the finished file.`,
+    levels: `Each piece is set by its loudness to mix.voiceLufs - mix.radioBelowVoiceDb (${gameLufs} LUFS): the same as bringing it to music.matchLufs (${cfg.music.matchLufs}) first and then ${num(gameLufs - cfg.music.matchLufs)} dB to the radio's level; both steps are under pieces[].level. ${asHeard ? "The loudness that sets it is the list's lufsAfterBand, the piece's loudness after the speaker's band (kit/addenda/011, the manager's call M39); the static's too." : "The level is set before the speaker's band (Decision B56)."} The static is a bed: mix.voiceLufs - mix.bedsBelowVoiceDb. Then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb on the read-back of the finished file.`,
     program: { beforeProgram: mixed.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, gameRadioLufs: gameLufs, theSpeakersBandChangesDb: bandTakesDb,
       peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries, note: "The limit is checked on the finished file. Each try: the gain taken off the whole sound, its true peak as handed to the coder, its true peak read back after the coder. MEASURED." },
-      words: level, theStaticUnderTheMusic: underMusic, levelledAfterTheBand: asHeard ? { rule: "kit/addenda/011 (the manager's call M39): a piece that plays through a band is levelled by its loudness after that band, the list's lufsAfterBand", words: afterBand, moves: moves.map((m) => ({ ...m, bandMovesDb: num(m.lufsAfterBand - m.lufs) })), from: "the list of what ships: lufsAfterBand less lufs of each piece" } : null },
+      words: level, theStaticUnderTheMusic: underMusic, levelledAfterTheBand: asHeard ? { rule: "kit/addenda/011 (the manager's call M39): a piece that plays through a band is levelled by its loudness after that band, the list's lufsAfterBand", words: afterBand, moves, from: "MEASURED here on each shipped file, whole, read as one channel as the mix loads it: lufsAfterBand is its loudness after its band, lufs before it, bandMovesDb the one less the other; listLufsAfterBand is the list's number and listLessMeasuredDb is how far it lies from this run's" } : null },
     readBack: { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(read)), seconds: num(read[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" },
     checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     pieces, gaps: plan.gaps.map((x) => ({ ...x, startSeconds: x.startTick / tickHz, seconds: x.ticks / tickHz })),
