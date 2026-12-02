@@ -50,3 +50,45 @@ turned less far left; the views have not been changed (see Not yet settled).
 - The fan's blades against V1; the crates behind the kegs (the top one's upper edge is at 0.22 of the height in V1 and
   at about 0.265 in the look); the calendar; the plaster patches of the back and right walls against V1's patches.
 - The phone was not measured again after it was given the picture's size.
+
+## The field of view the pictures are set against (UNKNOWN which is meant)
+
+Asked by the lead, Dec 2, 2026, 2:27 AM MT; worked out by arithmetic at 2:28 to 2:31 AM MT, with no look. Two readings
+of `formats.seatFovDegrees` (70):
+
+- A, what the code does (`views` in layout.ts, src/capture/api.ts): 70 degrees is three.js's upright angle, which at
+  16:9 is 102.4 degrees wide. Every number above was taken under A.
+- B, what kit/04-LOOK.md, section 4, says ("the view is `formats.seatFovDegrees` wide"): 70 degrees wide, 43.0 high.
+
+Neither the kit nor the config gives the room's box or the size of the door, kegs, dartboard, neon or phone
+(MEASURED by search at 2:30 AM MT): they are the room's own numbers in layout.ts. The back wall's distance (2.7 m from
+the eye) was itself worked out from the door's share of V1 under A, so the back-wall rows below lean on A; the table
+(config) and Sal's head (the stand-in of main) do not.
+
+| The thing, at its place before the moves of 2:13 AM MT | V1 (READ ROUGHLY off the 0.02 grid) | Under A, pitch -5.5 | Under B, pitch -5.5 / pitch -10.5 (the table's far edge kept at 0.645 of the height) |
+| --- | --- | --- | --- |
+| The table, 1.2 m, its widest line, of the width | 0.85 to 0.87 | 0.513 (0.66 at the frame's bottom edge, MEASURED in the look of 2:12) | 0.912 / 0.884 |
+| Sal's head, 0.284 m across, of the width | 0.075 | 0.066 | 0.117 / 0.119 |
+| Sal's head, its middle, of the height | 0.34 | 0.395 | 0.314 / 0.198 |
+| The door's opening, 0.9 m at x 0.85, of the width | 0.547 to 0.680 | 0.560 to 0.694 | 0.606 to 0.845 / 0.608 to 0.850 |
+| The door's top, 2.05 m, of the height | 0.147 | 0.197 | -0.038 / -0.175 (above the frame) |
+| The dartboard, 0.45 m, of the width | 0.073 | 0.069 | 0.123 / 0.127 |
+| The dartboard's middle, 1.75 m up, of the height | 0.227 | 0.281 | 0.110 / -0.016 |
+| The tall keg stack's middle, x -0.82, of the width | 0.349 | 0.322 | 0.183 / 0.172 |
+| The phone's middle, x 1.58, of the width | 0.739 | 0.741 | 0.929 / 0.939 |
+| The room's back corners, of the width | the left corner about 0.32 (READ ROUGHLY at 1:00 AM MT as 24 degrees left under A); no right corner, the back wall runs to the right edge | 0.201 and 0.799 | -0.031 and 1.031 / -0.038 and 1.038 |
+
+The width of view each thing alone asks for, at these sizes and distances: the table 72 to 73 degrees, Sal's head 94,
+the dartboard 98, the door 103. Under B the same sizes fit V1 only with the door 4.83 m from the eye, the dartboard
+4.40 m and Sal's head 2.70 m (they are 2.7, 2.685 and 1.755 m). What V1 asks for under B with the back wall left
+2.7 m away (pitch -5.5 / -10.5): a door 0.51 m wide at x 0.43 with its head 1.68 / 1.44 m up; a dartboard 0.27 m
+across, 1.51 / 1.28 m up; the neon's middle 1.56 / 1.26 m up; a phone 0.18 by 0.21 m; a tall keg stack 0.15 m across at
+x -0.40; the shelf's right end on the back wall at x -1.24. No conclusion is drawn here. Whichever reading is chosen,
+the places are numbers in layout.ts and nowhere else: the Blender script reads them from room.layout.json, which is
+written from layout.ts. MEASURED Dec 2, 2026, 2:31 AM MT, on copies under out/work/: with the door's x, the neon,
+the keg stacks, the radio, the dartboard, the phone, the calendar, the shelf, the right-wall kegs and crates, the back
+crates and the fan each moved 0.2 m in the JSON, the built file had each of them moved by the same 0.2 m, within 2 mm (the doorway's gap in the back wall from x 0.30
+to 1.20 became 0.50 to 1.40), and the floor, the lamp and the outer walls stayed. A moved thing's dents move a little
+with it (that 2 mm), since the hand-made unevenness is a noise of the place. Moving a number means writing
+room.layout.json again and running the script again (the rough set took 1.3 s): the two files are built again by the
+script, nothing is shaped again by hand.
