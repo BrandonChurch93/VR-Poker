@@ -273,3 +273,36 @@ describe("Sal's built body: the head is drawn larger by ONE number, on the node 
     if (k === 1.18) expect(Math.abs(share - P1), "at 1.18 the share stands nearer P1's than before").toBeLessThan(Math.abs(BEFORE - P1));
   });
 });
+
+describe("Sal's laugh: the action holds the posture, the shoulders' beat is ONE number of body.json for the scene", () => {
+  // The lead's ruling of Dec 2, 2026, 3:04 PM MT (kit/14-FACES.md: "Each pulse is a small jaw, cheek and shoulder beat."):
+  // the scene adds one shoulder beat for each pulse of the face; laugh 1 holds no shoulder pulse of its own.
+  type Pose = { base?: string; shrug?: [number, number] };
+  type Acts = { poses: Record<string, Pose>; performances: { id: string; beats: [string, number, number][] }[] };
+  const acts = JSON.parse(readFileSync("pipeline/blender/sal/actions.json", "utf8")) as Acts;
+  const shrugOf = (name: string): [number, number] => {
+    const p = acts.poses[name];
+    return p.shrug ?? (p.base ? shrugOf(p.base) : [0, 0]);
+  };
+
+  it("body.json laughBeat: a turn of the two shoulder bones, and the rise it says is that turn at the bone's length", () => {
+    const body = JSON.parse(readFileSync(BODY, "utf8")) as {
+      laughBeat: { shoulderTurnDegAtBeat1: number; shoulderRiseAtBeat1M: number; bones: Record<string, number> };
+      arm: { shoulder: number[]; collarBoneFromX: number };
+    };
+    const beat = body.laughBeat;
+    expect(beat.shoulderTurnDegAtBeat1, "the turn at beat 1, degrees").toBeGreaterThan(0);
+    expect(Object.keys(beat.bones).sort(), "the bones that take it").toEqual(["shoulder_L", "shoulder_R"]);
+    const bone = Math.hypot(body.arm.shoulder[0] - body.arm.collarBoneFromX, 0.02);        // build_body.py: the bone 'shoulder'
+    const rise = bone * Math.sin((beat.shoulderTurnDegAtBeat1 * Math.PI) / 180);
+    expect(Math.abs(rise - beat.shoulderRiseAtBeat1M), `the bone is ${bone.toFixed(4)} m: the rise is ${rise.toFixed(4)} m`).toBeLessThan(0.0005);
+  });
+
+  it("laugh 1 holds one shrug through all its laugh poses: no shoulder pulse of its own", () => {
+    const first = acts.performances.filter((p) => p.id === "sal.action.laugh")[0];
+    const held = first.beats.map((b) => b[0]).filter((n) => n.startsWith("laugh_"));
+    expect(held.length, "laugh 1 holds laugh poses").toBeGreaterThan(1);
+    const shrugs = new Set(held.map((n) => shrugOf(n).join(",")));
+    expect([...shrugs], `the shrug of ${[...new Set(held)].join(", ")}`).toHaveLength(1);
+  });
+});

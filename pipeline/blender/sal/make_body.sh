@@ -68,6 +68,7 @@ python3 $HERE/frame_v1.py $OUT > /dev/null
 python3 $HERE/make_sheets.py $OUT body
 python3 $HERE/make_sheets.py $OUT actions
 python3 $HERE/make_sheets.py $OUT seat_p1      # Sal from the seat beside the copy of P1 (for the men's card)
+python3 $HERE/rule_sheet.py $OUT            # the one rule of shares.py drawn on both pictures, and the close pair (collar and knot)
 same
 # the record of what was measured, written from the records of this build
 python3 $HERE/results.py $OUT

@@ -99,6 +99,7 @@
     "lean_back_lapel": { "base": "lean_back", "R": { "hold": [-0.12, -0.27, 1.02], "dir": [0.3, 0.1, 0.95], "palm": [0.2, 1, 0], "elbow": [-1, 0, -0.5], "grip": "claw" } },
 
     "laugh_back_a": { "base": "lean_back", "shrug": [12, 12] },
+    "laugh_back_hold": { "base": "lean_back", "shrug": [3, 3] },
     "laugh_back_b": { "base": "lean_back", "lean": -9, "shrug": [3, 3] },
     "laugh_fwd_a": { "base": "home", "lean": 17, "shrug": [12, 12] },
     "laugh_fwd_b": { "base": "home", "lean": 21, "shrug": [3, 3] },
@@ -309,7 +310,7 @@
     { "id": "sal.action.lean-back", "what": "leans back, hands on his belly", "beats": [["table", 1, 2], ["lean_back_belly", 3, 24], ["table", 3, 3], ["home", 1, 6]], "shows": ["lean back"] },
     { "id": "sal.action.lean-back", "what": "leans back, his right hand at his lapel", "beats": [["lean_back", 2, 4], ["lean_back_lapel", 2, 20], ["home", 3, 8]], "shows": ["lean back"] },
 
-    { "id": "sal.action.laugh", "what": "throws himself back, shoulders bounce, slaps the table", "beats": [["laugh_back_a", 1, 2], ["laugh_back_b", 0, 2], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 2], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 2], ["slap_up", 1, 2], ["slap_down", 0, 6], ["home", 2, 8]] },
+    { "id": "sal.action.laugh", "what": "throws himself back and rocks, slaps the table (no shoulder pulse of its own: the scene adds one beat for each pulse of the face, body.json laughBeat; the lead's ruling of Dec 2, 3:04 PM MT)", "beats": [["laugh_back_hold", 1, 2], ["laugh_back_b", 0, 2], ["laugh_back_hold", 0, 2], ["laugh_back_b", 0, 2], ["laugh_back_hold", 0, 2], ["laugh_back_b", 0, 2], ["slap_up", 1, 2], ["slap_down", 0, 6], ["home", 2, 8]] },
     { "id": "sal.action.laugh", "what": "doubles over the table, shoulders bounce, two slaps", "beats": [["laugh_dbl_a", 1, 2], ["laugh_dbl_b", 0, 2], ["laugh_dbl_a", 0, 2], ["laugh_dbl_b", 0, 2], ["slap_up", 1, 2], ["slap_down", 0, 3], ["slap_up", 0, 2], ["slap_down", 0, 3], ["laugh_dbl_a", 0, 2], ["laugh_dbl_b", 0, 4], ["home", 2, 8]] },
     { "id": "sal.action.laugh", "what": "rocks from side to side with his right hand on his belly", "beats": [["laugh_side_l", 1, 3], ["laugh_side_r", 0, 3], ["laugh_side_l", 0, 3], ["laugh_side_r", 0, 3], ["laugh_back_a", 0, 2], ["laugh_back_b", 0, 5], ["home", 2, 8]] },
 

@@ -32,6 +32,13 @@
   "hipAboveSeatM": 0.023,
   "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md. Those numbers were with the head file of 5:00 AM MT; with the head built from the head builder's script as merged in 64eda6e the eyes sit 0.008 m higher over the neck, so 0.023 gives seated eyes 1.294 m (MEASURED 6:16 and 6:21 AM MT). The ruled 0.023 is kept; 0.015 would give 1.286 m again.",
   "eyeForwardOfHipsM": 0.125,
+  "laughBeat": {
+    "shoulderTurnDegAtBeat1": 9,
+    "shoulderRiseAtBeat1M": 0.0271,
+    "bones": { "shoulder_L": 1.0, "shoulder_R": 1.0 },
+    "turn": "each bone about its own X axis by shoulderTurnDegAtBeat1 x beat, on top of what the action holds (the same turn as the pose key `shrug` of actions.json)",
+    "note": "A STARTING NUMBER (the lead's ruling of Dec 2, 2026, 3:04 PM MT, by kit/14-FACES.md line 64: 'Each pulse is a small jaw, cheek and shoulder beat.'). The laugh actions hold the posture; the scene adds this beat from face.breath.beat (0 to 1). 9 degrees is what laugh 1 held as its own pulse until this day (shrug 12 against 3); the bone is 0.1732 m long, so its far end, the shoulder joint, rises 27.1 mm at beat 1. MEASURED on a trial with 9 degrees more on every pose of laugh 1: through points 0 (before 0), layer points 0, cloth points in the head 0, hand points in the trunk 0. Not measured on other rows. Nothing in the build reads this key."
+  },
   "headMount": {
     "node": "sal_head_mount",
     "bone": "head",
