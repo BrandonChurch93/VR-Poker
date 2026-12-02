@@ -201,6 +201,13 @@ describe("the samplers: the cards' times and the levels", () => {
     const plan1 = planOf(tinySounds, tinyManifest)[1];
     const cards = cardsOf(plan1, timelineOf(plan1.items, fps), "x", held);
     expect(cards[0].blocks.some((b: any) => b.text === words)).toBe(true);
+    // --mark leads the block of the levels and adds no block of its own; with no level it stands alone.
+    const marked = cardsOf(plan1, timelineOf(plan1.items, fps), "x", held, "made before M36's room");
+    expect(marked[0].blocks).toHaveLength(cards[0].blocks.length);
+    expect(marked[0].blocks.some((b: any) => b.text === `Mark: made before M36's room. ${words}`)).toBe(true);
+    const bare = cardsOf(plan1, timelineOf(plan1.items, fps), "x", null, "a mark");
+    expect(bare[0].blocks.at(-1).text).toBe("Mark: a mark.");
+    expect(cardsOf(plan1, timelineOf(plan1.items, fps), "x")[0].blocks.some((b: any) => /^Mark:/.test(b.text))).toBe(false);
   });
 });
 

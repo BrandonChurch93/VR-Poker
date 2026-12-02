@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, duckOf, lineSpanOf, renderMix, voicesOf } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { TURNED_BY, bedIdsOf, classOf, duckFor, mixerDuckOf, turnedDownUnderVoice } from "../tools/mix.mjs";
+import { TURNED_BY, bedIdsOf, classOf, duckFor, linesOverRestOf, mixerDuckOf, turnedDownUnderVoice } from "../tools/mix.mjs";
 import { TUNING } from "../src/sound/tuning";
 import { busOf } from "../src/sound/player";
 
@@ -137,6 +137,27 @@ describe("the turn under a voice in the mix (renderMix)", () => {
     expect(on.duck.gainAt(3)).toBeCloseTo(said.gainAt(3), 12);
   });
 
+  it("names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there", () => {
+    const load = loadOf({ "A1.01": sine(300, 2, -6), "chips.steady": steady(6, 0.05) });
+    const m = renderMix({ ...base, load, events: [plain, line], duck });
+    const h = m.stats.highest;
+    const top = (ch: Float32Array) => ch.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+    const side = top(m.left) >= top(m.right) ? "left" : "right";
+    expect(h.side).toBe(side);
+    expect(h.sampleDb).toBeCloseTo(db(Math.max(top(m.left), top(m.right))), 2);
+    expect(Math.abs((side === "left" ? m.left : m.right)[Math.round(h.seconds * RATE)])).toBeCloseTo(Math.max(top(m.left), top(m.right)), 6);
+    expect(h.seconds).toBeGreaterThanOrEqual(2);
+    expect(h.seconds).toBeLessThanOrEqual(4);
+    expect(h.byAVoice).toBe(true);
+    expect(h.voicesDb).toBeGreaterThan(h.restDb);
+    expect(h.voices.map((v: { id: string }) => v.id)).toEqual(["A1.01"]);
+    expect(h.others.map((r: { id: string }) => r.id)).toEqual(["chips.steady"]);
+    // With no voice the highest sample is not a voice's, and none is named.
+    const alone = renderMix({ ...base, load, events: [plain], duck });
+    expect(alone.stats.highest.byAVoice).toBe(false);
+    expect(alone.stats.highest.voices).toEqual([]);
+  });
+
   it("turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line", () => {
     const bank = { "A1.01": sine(300, 2, -20), "bed.hum": sine(120, 6, -30), "radio.1": sine(1000, 6, -30), "chips.steady": sine(2000, 6, -30) };
     const events = [{ tick: 0, id: "bed.hum", loop: true, key: "bed" }, { tick: 0, id: "radio.1", kind: "music", key: "radio" }, line];
@@ -221,3 +242,19 @@ describe("which rows are turned: the mixer's list is the live player's list", ()
     expect(turnedDownUnderVoice({ id: "bed.radio_static", kind: "sound" }, bedIds)).toBe(false);
   });
 });
+// The kit's "stretch with a voice" (kit/12, section 8) is a line over its whole length.
+describe("the lines over everything else, each over its whole length", () => {
+  it("counts the lines that reach the config's number, names the lowest, and leaves out a line that was not heard", () => {
+    const min: number = cfg.mix.voiceOverRestMinDb;
+    const lines = [{ tick: 10, id: "A1.01", overRestDb: 14.2 }, { tick: 90, id: "A5.33", overRestDb: 13.78 }, { tick: 200, id: "A2.02", overRestDb: null }];
+    const all = linesOverRestOf(lines, min);
+    expect(all).toMatchObject({ count: 2, reach: 2, minDb: min, all: true, lowest: { id: "A5.33", tick: 90, db: 13.78 } });
+    expect(all.words).toBe(`MEASURED: 2 of 2 lines stand ${min} dB or more over everything else, each over its whole length (kit/12, section 8); the lowest is A5.33 at 13.78 dB.`);
+    const one = linesOverRestOf([...lines, { tick: 300, id: "A3.03", overRestDb: min - 0.01 }], min);
+    expect(one).toMatchObject({ count: 3, reach: 2, all: false, lowest: { id: "A3.03" } });
+    expect(linesOverRestOf([{ tick: 1, id: "x", overRestDb: min }], min).all).toBe(true); // the number itself reaches
+    expect(linesOverRestOf([], min)).toBeNull();
+    expect(linesOverRestOf(undefined, min)).toBeNull();
+  });
+});
+

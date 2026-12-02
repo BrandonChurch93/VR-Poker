@@ -64,6 +64,13 @@ export const bandFilter = (kind, hz, rate = RATE, q = 1) => {
 /** One channel through the band [low, high] in hertz. */
 export const narrowBand = (samples, [low, high], rate = RATE) => biquad(biquad(samples, bandFilter("highpass", low, rate)), bandFilter("lowpass", high, rate));
 
+/**
+ * The loudness of a piece after the band it plays through, as the mixer runs that band (the manager's call M39):
+ * { lufs, measure } of `levelLufs` on one channel after `narrowBand`. The list's `lufsAfterBand` is this number,
+ * measured once at ship on the shipped file. Pure.
+ */
+export const lufsAfterBand = (samples, band, rate = RATE) => levelLufs([Float32Array.from(narrowBand(samples, band, rate))], rate);
+
 /** The energy of each 0.4 s block, hopping 0.1 s, summed over the channels (each already K-weighted). */
 export const blockEnergies = (weighted, rate = RATE) => {
   const size = Math.round(0.4 * rate);
@@ -222,7 +229,7 @@ export const roomTailOverDryDb = (seconds, sendDb, rate = RATE) => {
 };
 
 /** Where a number of a row's level came from, for the record. */
-export const FROM = { listed: "listed", measured: "measured, not listed" };
+export const FROM = { listed: "listed", measured: "measured, not listed", listedAfterBand: "listed, after its band (lufsAfterBand)", measuredAfterBand: "measured after its band, not listed" };
 
 /**
  * The level of one piece, without mixing anything: its loudness and (for a voice) its peak from the list of
@@ -231,11 +238,26 @@ export const FROM = { listed: "listed", measured: "measured, not listed" };
  * Returns { class, fileLufs, measure, lufsFrom, filePeakDb, peakFrom, targetLufs, gainDbExact, gain, heldDb }.
  * `heldDb` is how far under its level a voice is kept by its own peak (0 when it is not).
  */
-export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf) => {
+export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf, through = null) => {
+  // `through` is { band, id } for a row that plays through a band (the radio's speaker, the tape's). Such a row
+  // is levelled by its loudness AFTER that band (the manager's call M39): the list's lufsAfterBand. A row of the
+  // list without that number stops the mix. A file that is not of the list is measured after its band here.
+  const band = cls !== "sound" && through?.band ? through.band : null;
   const target = cls === "voice" ? mix.voiceLufs : cls === "bed" ? mix.voiceLufs - mix.bedsBelowVoiceDb : cls === "radio" ? mix.voiceLufs - mix.radioBelowVoiceDb : null;
   let lufs = null, measure = null, lufsFrom = null, peakDb = null, peakFrom = null;
   if (cls !== "sound") {
-    if (Number.isFinite(piece?.lufs)) {
+    if (band && Number.isFinite(piece?.lufsAfterBand)) {
+      lufs = piece.lufsAfterBand;
+      measure = piece.measure ?? null;
+      lufsFrom = FROM.listedAfterBand;
+    } else if (band && piece && (Number.isFinite(piece.lufs) || piece.listed === true)) {
+      throw new Error(`The row ${through.id ?? "(no id)"} plays through a band (${band[0]} to ${band[1]} Hz) and the list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after that band (the manager's call M39); the number is measured once at ship (npm run sound -- ship) and never guessed here.`);
+    } else if (band) {
+      const m = lufsAfterBand(samplesOf(), band);
+      lufs = m.lufs;
+      measure = m.measure;
+      lufsFrom = FROM.measuredAfterBand;
+    } else if (Number.isFinite(piece?.lufs)) {
       lufs = piece.lufs;
       measure = piece.measure ?? null;
       lufsFrom = FROM.listed;
@@ -259,7 +281,7 @@ export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf) => {
   const answer = gainOf(cls, { lufs: Number.isFinite(lufs) ? lufs : undefined, peakDb: Number.isFinite(peakDb) ? peakDb : undefined }, mix);
   const db = typeof answer === "number" ? answer : answer.gainDb;
   const heldDb = cls === "voice" && Number.isFinite(lufs) ? Math.max(0, mix.voiceLufs - lufs - db) : 0;
-  return { class: cls, fileLufs: lufs, measure, lufsFrom, filePeakDb: peakDb, peakFrom, targetLufs: target, gainDbExact: db, gain: gainDb(db), heldDb };
+  return { class: cls, fileLufs: lufs, measure, lufsFrom, filePeakDb: peakDb, peakFrom, targetLufs: target, gainDbExact: db, gain: gainDb(db), heldDb, ...(band ? { band, beforeBandLufs: Number.isFinite(piece?.lufs) ? piece.lufs : null } : {}) };
 };
 
 /** Which level rule a row falls under: a voice, a bed, the radio or tape, or a plain sound. */
@@ -380,6 +402,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const bus = { voice: pair(), rest: pair(), plain: duck ? pair() : null };
   const send = { voice: new Float32Array(length), rest: new Float32Array(length), plain: duck ? new Float32Array(length) : null };
   const lines = [];
+  const ownTops = new Map();
   let turnedRows = 0;
   const { voices, notes } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
@@ -401,11 +424,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     const cls = classOfRow(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
+    const band = speakerBand(r);
     if (!levels.has(levelKey)) {
-      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf));
+      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf, band ? { band, id: r.id } : null));
     }
     const fileGain = levels.get(levelKey).gain;
-    const band = speakerBand(r);
     const start = v.startTick * perTick;
     const natural = r.loop ? Infinity : Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
     const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) : start + natural);
@@ -423,6 +446,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     let place = placeOf(v.changes[0].at, listener(v.changes[0].tick), referenceDistanceM);
     let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
     if (end <= 0) continue; // it ran out before the stretch began
+    // A voice's own highest sample in the mix and when it is, for the record of what holds a file by its peak.
+    let ownTop = 0;
+    let ownTopAt = -1;
     for (let n = Math.max(0, start); n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
@@ -447,6 +473,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       out[0][n] += s * place.left;
       out[1][n] += s * place.right;
       if (wet) wet[n] += s;
+      if (cls === "voice") {
+        const a = Math.abs(s) * Math.max(place.left, place.right);
+        if (a > ownTop) { ownTop = a; ownTopAt = n; }
+      }
     }
     if (alone) {
       const narrow = narrowBand(alone.s, band);
@@ -457,6 +487,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       }
     }
     if (turned) turnedRows++;
+    if (cls === "voice" && ownTopAt >= 0) ownTops.set(`${r.tick}|${r.id}`, { value: ownTop, at: ownTopAt });
     played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
   }
   // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
@@ -574,6 +605,36 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const lufs = integratedLufs([left, right]);
   const peak = truePeakDb([left, right]);
   const num = (v) => (Number.isFinite(v) ? Number(v.toFixed(2)) : null);
+  // The highest sample of the mix: when it is, which rows sound there, and how much of it is the voices'.
+  // A file that the peak limit holds under mix.programLufs is held by this instant (decision B75).
+  let top = -1;
+  let topSide = 0;
+  let topValue = 0;
+  for (let n = 0; n < length; n++) {
+    const l = Math.abs(left[n]);
+    const r = Math.abs(right[n]);
+    if (l > topValue) { topValue = l; top = n; topSide = 0; }
+    if (r > topValue) { topValue = r; top = n; topSide = 1; }
+  }
+  const dbOf = (v) => (Math.abs(v) > 0 ? Number((20 * Math.log10(Math.abs(v))).toFixed(2)) : null);
+  let highest = null;
+  if (top >= 0) {
+    const fade = length - top <= endFade ? (length - top) / endFade : 1;
+    const voicePart = bus.voice[topSide][top] * fade * g;
+    const restPart = (bus.rest[topSide][top] + (duck ? bus.plain[topSide][top] : 0)) * fade * g;
+    const sounding = played.filter((r) => { const from = Math.max(0, r.tick * perTick); return from <= top && top < from + r.seconds * RATE; });
+    highest = {
+      seconds: Number((top / RATE).toFixed(4)), side: topSide === 0 ? "left" : "right", sampleDb: dbOf(topValue),
+      voicesDb: dbOf(voicePart), restDb: dbOf(restPart), byAVoice: Math.abs(voicePart) > Math.abs(restPart),
+      voices: sounding.filter((r) => r.class === "voice").map((r) => {
+        const own = ownTops.get(`${r.tick}|${r.id}`);
+        return { tick: r.tick, id: r.id, ...(own ? { ownHighestDb: dbOf(own.value * g), ownHighestAtSeconds: Number((own.at / RATE).toFixed(4)), itsOwnHighestIsThisSample: own.at === top } : {}) };
+      }),
+      others: sounding.filter((r) => r.class !== "voice").map((r) => ({ tick: r.tick, id: r.id, class: r.class })),
+      voicesAloneTruePeakDb: num(truePeakDb(bus.voice.map((ch) => ch.map((x) => x * g)))),
+      note: "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain.",
+    };
+  }
   return {
     left,
     right,
@@ -590,12 +651,13 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       heldByPeak,
       lufs: num(lufs),
       truePeakDb: num(peak),
+      highest,
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,
       lines: lineLevels,
       duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
-      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
+      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
     skipped,

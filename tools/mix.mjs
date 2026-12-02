@@ -106,6 +106,34 @@ export const mixerDuckOf = ({ events, ticks, secondsOf, mix = config().mix, tick
   return { ...duckOf({ spans: lines, depthDb: d.depthDb, rampSeconds: d.rampSeconds }), turned: (row) => d.turned(plainRow(row)), lines, turnedBy: TURNED_BY };
 };
 
+/** The manager's call M39: after the band and their gain the songs lie within this many dB of one another. */
+export const SONGS_WITHIN_DB = 0.5;
+/**
+ * The check of M39 over the levels of a mix (`stats.levels`, or rows { id, class, band, fileLufs, gainDb }):
+ * the rows of class "radio" that play through `band` (the radio's), each at its loudness after the band plus
+ * its gain; how far apart the highest and the lowest lie, and whether that is within SONGS_WITHIN_DB. Pure.
+ */
+export const songsAfterBandOf = (levels, band, withinDb = SONGS_WITHIN_DB) => {
+  const rows = Object.entries(levels ?? {}).map(([key, v]) => ({ key, ...v })).filter((v) => v.class === "radio" && Array.isArray(v.band) && v.band[0] === band[0] && v.band[1] === band[1] && Number.isFinite(v.fileLufs) && Number.isFinite(v.gainDb));
+  if (!rows.length) return null;
+  const songs = rows.map((v) => ({ id: v.id ?? v.key.split("|")[1] ?? v.key, lufsAfterBand: v.fileLufs, from: v.lufsFrom ?? null, gainDb: v.gainDb, afterBandAndGainLufs: Number((v.fileLufs + v.gainDb).toFixed(2)) }));
+  const at = songs.map((x) => x.afterBandAndGainLufs);
+  const spreadDb = Number((Math.max(...at) - Math.min(...at)).toFixed(2));
+  return { band, withinDb, count: songs.length, spreadDb, within: spreadDb <= withinDb, songs, how: "each song's loudness after the band (lufsAfterBand) plus the gain the level rule gave it; the highest less the lowest" };
+};
+
+/**
+ * The kit's "stretch with a voice" (kit/12, section 8) is a line over its whole length. This counts the lines
+ * heard that stand `minDb` or more over everything else, and names the lowest. Pure.
+ */
+export const linesOverRestOf = (lines, minDb) => {
+  const heard = (lines ?? []).filter((l) => typeof l.overRestDb === "number");
+  if (!heard.length) return null;
+  const lowest = heard.reduce((a, b) => (b.overRestDb < a.overRestDb ? b : a));
+  const reach = heard.filter((l) => l.overRestDb >= minDb).length;
+  return { count: heard.length, reach, minDb, lowest: { id: lowest.id, tick: lowest.tick, db: lowest.overRestDb }, all: reach === heard.length, words: `MEASURED: ${reach} of ${heard.length} lines stand ${minDb} dB or more over everything else, each over its whole length (kit/12, section 8); the lowest is ${lowest.id} at ${lowest.overRestDb.toFixed(2)} dB.` };
+};
+
 export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb] [--no-duck]";
 
 /** The fades at the two ends of a stretch cut out of a source, in seconds: the shipping command's own (pipeline/sound/lib/ship.mjs). */
@@ -157,7 +185,7 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
   const piece = row.kind === "sound" ? pieces.find((p) => p?.index === row.take) ?? null : pieces[0] ?? null;
   const file = piece ? inside(base, piece.source) : null;
   // What the list says of the shipped piece's level: the mix reads these before it measures anything (M31).
-  const listed = piece ? { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined } : null;
+  const listed = piece ? { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined, lufsAfterBand: typeof piece.lufsAfterBand === "number" ? piece.lufsAfterBand : undefined, listed: true } : null;
   // A piece of music is what the game plays: the shipped file of the list, in the first of the list's sets that
   // has it (Decision B64). Its source stands in only where no shipped file is there.
   if (row.kind === "music" && piece && typeof piece.file === "string") {
@@ -304,9 +332,10 @@ export const mixerGainOf = (row, cfg, { base = root, sounds = null, manifest = r
     }
     return samples;
   };
-  const l = levelOf(cls, c.listed ?? null, samplesOf, cfg.mix, gainDbOf);
+  const band = speakerBand(r);
+  const l = levelOf(cls, c.listed ?? null, samplesOf, cfg.mix, gainDbOf, band ? { band, id: r.id } : null);
   const num = (v) => (Number.isFinite(v) ? Number(v.toFixed(2)) : null);
-  return { class: cls, gainDb: num(l.gainDbExact), lufs: num(l.fileLufs), peakDb: num(l.filePeakDb), from: l.lufsFrom, lufsFrom: l.lufsFrom, peakFrom: l.peakFrom, heldByItsPeakDb: num(l.heldDb), file: shown(c.file), rule: RULE };
+  return { class: cls, gainDb: num(l.gainDbExact), lufs: num(l.fileLufs), peakDb: num(l.filePeakDb), from: l.lufsFrom, lufsFrom: l.lufsFrom, peakFrom: l.peakFrom, heldByItsPeakDb: num(l.heldDb), ...(l.band ? { band: l.band, beforeBandLufs: num(l.beforeBandLufs) } : {}), file: shown(c.file), rule: RULE };
 };
 
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
@@ -369,15 +398,19 @@ const run = async (argv) => {
   writeFileSync(out, bytes);
   const s = m.stats;
   const overRest = typeof s.voiceOverRestDb === "number" ? s.voiceOverRestDb : null;
+  const byLine = linesOverRestOf(s.lines, cfg.mix.voiceOverRestMinDb);
+  const songs = songsAfterBandOf(s.levels, SOUND_TUNING.radioBandHz);
   const checks = {
     truePeak: s.silent ? null : s.truePeakDb <= cfg.mix.truePeakMaxDb,
     program: s.lufs === null ? null : Math.abs(s.lufs - cfg.mix.programLufs) <= 0.5 || s.heldByPeak,
     voiceOverRest: overRest === null ? null : overRest >= cfg.mix.voiceOverRestMinDb,
+    everyLineOverRest: byLine === null ? null : byLine.all,
+    songsAfterBand: songs === null ? null : songs.within,
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
     fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
-    whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
+    whole: s.skipped === 0, stats: s, checks, theSongsAfterTheBand: songs, theLinesOverTheRest: byLine === null ? null : { ...byLine, blocks: "The share of 0.4 s blocks with a voice (stats.voiceBlocks) is for knowing and fails nothing." }, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
   }));
@@ -391,6 +424,7 @@ const run = async (argv) => {
   if (Object.keys(m.used).length) console.log(`Sources: ${roads.a ?? 0} the piece's own cut played whole (road a), ${roads.b ?? 0} cut and turned by the list's record (road b), ${roads.whole ?? 0} named another way and played whole; each is in the record.`);
   if (s.skipped && !s.silent) console.log("The mix is not whole: the levels below are of the sounds that have a file, brought to the program level without the rest.");
   console.log(s.silent ? "The mix is silence: no sound of this take has a file yet." : `Loudness ${s.lufs === null ? "not measurable (under 0.4 s of sound)" : `${s.lufs} LUFS (mix.programLufs ${cfg.mix.programLufs}${s.heldByPeak ? "; held under it by the peak limit" : ""})`}, true peak ${s.truePeakDb} dB (mix.truePeakMaxDb ${cfg.mix.truePeakMaxDb}), program gain ${s.programGainDb} dB${overRest === null ? "" : `; the voices stand ${overRest} dB over the rest (mix.voiceOverRestMinDb ${cfg.mix.voiceOverRestMinDb}: ${checks.voiceOverRest ? "met" : "NOT met"})`}.`);
+  if (byLine) console.log(`${byLine.words} The share of 0.4 s blocks below is for knowing and fails nothing.`);
   if (s.voiceBlocks) console.log(`Under a voice the plain sounds are ${s.duck.on ? `turned down by ${s.duck.depthDb} dB (ramp ${s.duck.rampSeconds} s; ${s.duck.rowsTurned} rows turned, ${s.duck.lines} lines, ${s.duck.secondsDown} s down)` : "NOT turned down (--no-duck)"}. Of ${s.voiceBlocks.count} blocks of 0.4 s with a voice, ${(s.voiceBlocks.shareOverRest * 100).toFixed(1)}% have the voices ${s.voiceBlocks.atOrOverDb} dB or more over everything else together, ${(s.voiceBlocks.shareOverPlain * 100).toFixed(1)}% over the plain sounds alone (of the ${s.voiceBlocks.insideLines.count} blocks wholly inside a line: ${(s.voiceBlocks.insideLines.shareOverRest * 100).toFixed(1)}% and ${(s.voiceBlocks.insideLines.shareOverPlain * 100).toFixed(1)}%); over the plain sounds alone the voices stand ${s.voiceOverPlainDb} dB; the lowest block is ${s.voiceBlocks.lowestOverRest.db} dB at ${s.voiceBlocks.lowestOverRest.fromSeconds} s.`);
   return 0;
 };

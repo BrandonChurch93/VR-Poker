@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE } from "../tools/lib/mixer.mjs";
 import { captionParts } from "../src/talk/captions";
@@ -236,3 +236,87 @@ describe("talkreview --take: the rows of a take against the rows of the piece", 
     expect(reviewSet.pieces.find((p: any) => p.key === OWN.inRoomKey).ids.length).toBe(23);
   });
 });
+// The manager's call M38: the nine files share one gain, the smallest of the nine. No limiter.
+describe("the one gain of the nine files of test talking (M38)", () => {
+  const nine = [1.3, 1.85, 1.58, 1.9, 1.54, 1.49, 1.65, 1.29, 0.15].map((ownGainDb, i) => ({ nn: i + 1, name: `f${i + 1}.mp4`, ownGainDb, trimDb: i === 8 ? 0.43 : 0, effectiveDb: Number((ownGainDb - (i === 8 ? 0.43 : 0)).toFixed(4)) }));
+
+  it("is the smallest of the files' own gains, each less what the peak hold took off it", () => {
+    const shared = sharedGainOf(nine);
+    expect(shared.db).toBe(-0.28);
+    expect(shared.smallest).toEqual({ nn: 9, name: "f9.mp4" });
+    expect(shared.files).toHaveLength(9);
+    expect(shared.rule).toMatch(/smallest/);
+    expect(shared.rule).toMatch(/No limiter/);
+    for (const f of nine) expect(shared.db).toBeLessThanOrEqual(f.effectiveDb);
+    // Any file may be the smallest; no file is left out and none is needed twice.
+    expect(sharedGainOf([nine[3], nine[7], nine[0]]).smallest.nn).toBe(8);
+    expect(() => sharedGainOf([])).toThrow(/No file/);
+  });
+
+  it("says so in one sentence, with the number, on the dry cards and on the ninth's", () => {
+    const shared = sharedGainOf(nine);
+    const one = oneGainWords(shared);
+    expect(one).toBe("The nine files of test talking share one gain, -0.28 dB (the smallest of them, file 09's), so a voice is as loud in every file as it is against the others in the game.");
+    const stats = { lufs: -20.62, truePeakDb: -4.2, programGainDb: -0.28, heldByPeak: false };
+    const dry = levelWords(stats, cfg.mix, 2, shared);
+    expect(dry).toContain(one);
+    expect(dry).toContain("-20.62 LUFS, true peak -4.20 dB");
+    expect(dry).toContain("2 rows are held so");
+    expect(dry).toContain("No limiter and no compressor.");
+    // With one gain for the nine no card claims the file reaches mix.programLufs, and none says "held by the peak of its loudest row".
+    expect(dry).not.toContain("It reaches");
+    expect(dry).not.toContain("loudest row");
+    const room = inRoomLevelWords({ ...stats, lufs: -22.24, truePeakDb: -1.02, heldByPeak: true }, cfg.mix, 0, shared);
+    expect(room).toContain(one);
+    expect(room).toContain("-22.24 LUFS, true peak -1.02 dB");
+    expect(room).toContain(`the beds ${cfg.mix.bedsBelowVoiceDb} dB and the radio ${cfg.mix.radioBelowVoiceDb} dB under a voice`);
+    for (const w of [one, dry, room]) expect(w).not.toMatch(/sacrific|Brandon|barred|sounds? (good|right|clear|natural)/i);
+    // Without a shared gain the words are the old ones: the file's own gain.
+    expect(levelWords(stats, cfg.mix, 0)).toContain("then one gain for the whole file: -0.28 dB");
+  });
+
+  it("makes nothing without the ninth's take, and never the nine and one piece at once", async () => {
+    await expect(run([])).rejects.toThrow(/share one gain.*--take/s);
+    await expect(run(["--piece", "hand"])).rejects.toThrow(/--take/);
+    await expect(run(["--take", "x.take.json", "--all", "--piece", "hand"])).rejects.toThrow(/--all makes the nine/);
+    await expect(run(["--take", join(repo, "out", "work", "no-such.take.json")])).rejects.toThrow(/There is no take/);
+  });
+});
+
+describe("the sentences of the ninth file's levels card", () => {
+  it("says by how much and how fast the table's sounds are turned down under a line (M35), with the mix's numbers", () => {
+    expect(duckWords({ on: true, depthDb: cfg.mix.voiceOverRestMinDb, rampSeconds: 0.08 })).toBe(`While a line is said, the table's sounds are turned down by ${cfg.mix.voiceOverRestMinDb} dB: 0.08 s on the way down, 0.08 s on the way back up. The beds, the radio and the voices keep their level.`);
+    expect(duckWords({ on: false, depthDb: 10, rampSeconds: 0.08 })).toBe("The table's sounds are not turned down under a line in this file.");
+    expect(duckWords(null)).toBe("");
+  });
+
+  it("says what a file held by the peak reads and names the row at its highest sample (B75), in the file's own seconds", () => {
+    const highest = { seconds: 54.4452, side: "right", sampleDb: -1.06, voicesDb: -0.99, restDb: -43.07, byAVoice: true, voices: [{ tick: 3200, id: "A6.43", itsOwnHighestIsThisSample: true }, { tick: 3100, id: "A6.38", itsOwnHighestIsThisSample: false }], others: [{ id: "bed.room" }] };
+    const stats = { lufs: -22.24, truePeakDb: -1.02, heldByPeak: true, highest };
+    const w = heldByPeakWords(stats, cfg.mix, 30);
+    expect(w).toContain(`this file reads -22.24 LUFS, ${(cfg.mix.programLufs + 22.24).toFixed(2)} dB under the ${cfg.mix.programLufs} LUFS`);
+    expect(w).toContain("at 84.45 s");
+    expect(w).toContain("a voice (row A6.43)");
+    expect(w).not.toContain("A6.38");
+    expect(w).toContain(`the peak limit of ${cfg.mix.truePeakMaxDb} dB`);
+    expect(w).toContain("no limiter is put on a file under review");
+    expect(w).not.toMatch(/sacrific|Brandon|barred/i);
+    const notVoice = heldByPeakWords({ ...stats, highest: { ...highest, byAVoice: false, voices: [] } }, cfg.mix);
+    expect(notVoice).toContain("not a voice (bed.room)");
+    expect(heldByPeakWords({ ...stats, heldByPeak: false }, cfg.mix)).toBe("");
+    expect(heldByPeakWords({ ...stats, lufs: null }, cfg.mix)).toBe("");
+  });
+
+  it("leads the levels block with the mark, and adds no block for it", () => {
+    const p = piecesOf(reviewSet, lines, manifest, momentOf, () => true)[0];
+    const s = scheduleOf(p.rows, cfg.talk, TUNING, hz);
+    const shown = stretchesOf(s, hz, fps, (id: string, a: number, b: number) => captionParts(id, a, b));
+    const args = { spoken: (id: string) => LINE.get(id)!.spoken, tickHz: hz, fps, level: "LEVEL." };
+    const plain = cardsOf({ ...p, schedule: s, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shown, "/tmp/x", args)[0];
+    const marked = cardsOf({ ...p, schedule: s, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shown, "/tmp/x", { ...args, mark: "made before M36's room" })[0];
+    expect(marked.blocks).toHaveLength(plain.blocks.length);
+    expect(plain.blocks.at(-1).text).toBe("LEVEL.");
+    expect(marked.blocks.at(-1).text).toBe("Mark: made before M36's room. LEVEL.");
+  });
+});
+
