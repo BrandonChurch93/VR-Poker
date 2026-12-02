@@ -1,6 +1,6 @@
 # Hand-over of the engine's owner (the fourth one)
 
-Written Dec 2, 2026, 9:05 AM Mountain Time (the sandbox clock; the lead's clock ran about 3 minutes
+Written Dec 2, 2026, 9:05 AM Mountain Time and brought up to 9:27 AM after join 28 (the sandbox clock; the lead's clock ran about 3 minutes
 ahead of it). Branch `agent/core`. Started 7:59 AM MT.
 
 Every claim is labelled MEASURED (I ran it and read the number), STATED (someone or some page says so) or
@@ -23,7 +23,9 @@ All on `origin/agent/core`. Every commit and every merge of mine ends with the t
 | 62a9f13 | The count of draws by part, a command that can be run again (`npm run draws`, src/capture/testing/draws.mjs; the page's `measure.draws`). CUT 1 of the draws (B109, B118): a card is 3 draws and not 6, a seat's stitches of the line are one shape, plain materials that are the same are one. | Eleven pairs of stills before and after, the same bytes (below). The lead compared six of them himself. In join 29 (STATED by the lead, 8:55 AM MT). |
 | a0c66db, 4da721f4, 2883e55f | Merges of origin/main (4da721f4 has join 27, c9eda71f; 2883e55f has the records of 3d905523). A slip of mine: 579b2dd0 was pushed at 8:58 without main's 3d905523 (records only) merged first; it is merged in 2883e55f. | |
 | 579b2dd0 | CUT 2 of the draws (B126): every loose thing of the table but the ranking card is a row of its kind's one shape (src/core/instances.ts, src/scenes/table/draw.ts); the liquids are one shape. Its own commit, so that a join can hold it out. | Twelve pairs and the two tool views, the same bytes (below). tests/table.draw.test.ts (6). ON A HEADSET: UNKNOWN. Instanced drawing in two eyes was never run on one. In the emulator's two eyes tests/engine.headset.test.ts passed 5 of 5 with the cut (MEASURED in the whole run); a pair of two-eye stills before and after was NOT made (two tries ran out of time on this machine). |
-| the commit after | This file. | |
+| dbcc5269 | This file, first written. | |
+| 0ba2a711, f1a71aa8 | Merges of origin/main: the records of e98305e5, then JOIN 28, THE SOUND JOIN (3b25ed4c). A second slip of the same kind: dbcc5269 was pushed while main had moved to e98305e5 (records only). | The ten files after each merge. |
+| the commit after | B114's test, tests/page.soundlist.test.ts (2 tests), and this file brought up to date. | The whole vitest (below). |
 
 ## The draws (job 2), MEASURED
 
@@ -130,9 +132,9 @@ room (19) are next after that.
   9:00 AM MT: not started unless it lands whole with its test before 9:40. I judged it could not (two
   browser tests in the emulator, the whole vitest again and this file inside 40 minutes, and three things
   not yet measured). It is the second job below, with what I read in the code.
-- B114 (the test for a sound list with a bad row): NOT BUILT. The sound join (join 28) was not on main
-  when I stopped (at 9:02 AM MT main was 3d905523, records only; the lead said at 8:55 that join 28 was in its checks). Step 4 below.
-- The note with the guard's count at a narrower window (`/?seed=2&stats=1`): NOT DONE, for the same reason.
+- B114 (the test for a sound list with a bad row): DONE after join 28 came onto main at 9:11 AM MT.
+  Step 4 below has what was MEASURED, and one thing for the lead to weigh.
+- The note with the guard's count at a narrower window (`/?seed=2&stats=1`): MEASURED. Step 5 below.
 - The hands in rows: not done (above).
 
 ## Every command, with its minutes (MEASURED on this machine, 4 cores, 8 GB)
@@ -148,13 +150,15 @@ room (19) are next after that.
 | `npx vitest run tests/engine.headset.test.ts` | 75 s alone; 111 to 330 s beside other jobs |
 | config, engine.headsetgrade, engine.headset, engine.madeup, engine, men, men.asked, page.seatpress (8 files, 87 tests) | 3 min 42 s |
 | `npm run -s parts` | under 1 min |
-| The whole `npx vitest run`, alone | 6.4 min (383 s) |
+| `npx vitest run tests/page.soundlist.test.ts` (2 tests) | 10 s |
+| The same ten files (96 tests) | 217 and 221 s |
+| The whole `npx vitest run`, alone | 383 s before join 28; 404 s (6.7 min) with it |
 
-The whole vitest, alone (MEASURED): at 579b2dd0, 8:51 to 8:58 AM MT: 111 test files passed and 2 skipped (113); 1,263 tests
-passed and 14 skipped (1,277); none failed; 383 s. After it came a merge of main that brings two records
-of the kit (kit/CLOCK.json, kit/PROGRESS.md) and this file; no line of `src/` or `tests/` changed, so the
-whole run was not made again. The eight files of the table were run on the merged tree before the push
-(ten files with the two of the table, 9:03 to 9:07 AM MT: 96 tests passed, none failed, 217 s; MEASURED).
+The whole vitest, alone (MEASURED), on the tree that is pushed (join 28 merged, f1a71aa8, with B114's new
+test file), 9:13 to 9:20 AM MT: 125 test files passed and 2 skipped (127); 1,393 tests passed and 14
+skipped (1,407); none failed; 404 s. After it only this file changed. Before join 28, at 579b2dd0 (8:51
+to 8:58 AM MT): 111 files passed and 2 skipped (113); 1,263 tests passed and 14 skipped (1,277); none
+failed; 383 s.
 
 Do not edit `src/` or `tests/` while a browser test or a whole run is going: the page reloads. The tools'
 pages (`npm run draws`, `take`, `determinism`) draw from a copy built when the command starts; `src/` may
@@ -246,7 +250,12 @@ link `node_modules` into it. A job left running behind a command must be started
    - Not yet measured, measure first: (i) in the emulator iwer throws inside its own frame on a lost
      context, before the game's loop is called (20 frames of 20). "No frame throws" in the test may need
      `renderer.setAnimationLoop(null)` at the loss and `setAnimationLoop(loop)` at the restore; whether
-     iwer then stays quiet is UNKNOWN. (ii) The 5 s must be counted by a timer and not by frames (the
+     iwer then stays quiet is UNKNOWN. SINCE JOIN 28 the emulator's own pump (tools/emulator/xr-emulator.ts,
+     README point 16; the tools' owner's) looks first and THROWS "The WebGL context is lost: frame N of
+     the session…" on a lost context, hands no frame on and does not try again. M45's test wants frames
+     to go on through a loss with no error, so the pump needs a way to be told that a loss is expected:
+     that is a request to the lead for the tools' owner, word for word, before the test can be written.
+     (ii) The 5 s must be counted by a timer and not by frames (the
      frames may stop). (iii) Whether "Sit down" starts a picture again after a context that never came
      back: UNKNOWN.
    - The road a session's end takes today: the session's `end` event (src/capture/headset.ts, line 46)
@@ -268,14 +277,31 @@ link `node_modules` into it. A job left running behind a command must be started
    - The test: tests/engine.headset.test.ts is the pattern (iwer; 75 s alone). The loss is forced with
      the `WEBGL_lose_context` extension (`loseContext()`, `restoreContext()`); my scratch
      `lost-scratch.mjs` (not in the repo) did both and read the ticks before and after.
-4. B114, when the lead says the sound join is on main:
- one test (a sound list with a bad row makes the
-   note read `copy.loadFailed` followed by the reason's sentence naming the row, and `window.vrPoker.failed`
-   carries it; `SoundListError` from src/sound/index.ts: `name` "SoundListError", `code`
-   "no-lufs-after-band", `row`, `band` [lowHz, highHz], `message`) and one line here. Nothing is built in
-   src/main.ts: the rejection stays on the road a wrong config takes.
-5. Then open `/?seed=2&stats=1` at a narrower window and write the note with the guard's count (the
-   third owner's step 3 below).
+4. B114: DONE (tests/page.soundlist.test.ts, 2 tests, 10 s; nothing built in src/main.ts). MEASURED on
+   the real page in the desktop browser, with the shipped list and `lufsAfterBand` taken out of the one
+   piece of `radio.last_kiss_goodnight`: `window.vrPoker.failed` and the note's text both read "The test
+   page could not load: The row radio.last_kiss_goodnight plays through a band (300 to 3400 Hz) and the
+   list gives it no lufsAfterBand. A piece that plays through a band is levelled by its loudness after
+   that band (the manager's call M39, kit/addenda/011). The number is written when the files ship; it is
+   never guessed."; `vrPoker.ready` is rejected with the same words; with the shipped list as it is the
+   page starts. FOR THE LEAD TO WEIGH, not decided by me and nothing changed: that note is NOT SEEN. The
+   page of src/ui goes to its state "failedStart" (`given.ready.catch` in `attach`), where the style
+   sheet hides the note (`display: none`, a box of 0x0, MEASURED). What is seen is the stand-in still,
+   "Stand-in picture, not a frame of the game yet.", and the sentence "The game did not start here, so
+   try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset."; no button. So
+   the row's name reaches a helper command and the log, and a person at the page reads a sentence that
+   sends him to another browser. The third owner's line below ("no picture of the room is shown") was
+   STATED from reading; this is what was MEASURED.
+5. The note with `/?seed=2&stats=1`, MEASURED at 9:22 AM MT in the desktop browser, 120 ticks after
+   "Sit down" (tick 140; the six lines of text were 59, 98, 22, 238, 55 and 267 characters, the last one
+   the sound's line with "guard held 0 times"): window 1280x720, 8 rows used of the 8 held, nothing
+   hidden and no row to spare; 1024x720, the same 8 of 8; 821x720 (one pixel over the phone's width,
+   `phoneMaxWidthPx` 820 in src/ui/tuning.ts), 10 rows needed of the 8 held, so the note scrolls and 2
+   rows are not seen until it is scrolled; at 800 and 640 the page is the phone's page and "Sit down"
+   cannot be pressed (MEASURED: the press timed out). A longer line of the sound or of the talk at
+   1280 would not fit either: the 8 rows are full there. Not mended: `--note-rows` and the note's words
+   are for the lead to rule (a ninth row moves the picture). The scratch scripts are
+   `out/work/scratch/stats-scratch.mjs` and `badrow-scratch.mjs` in my clone, not in the repo.
 6. The hands in rows (above), with the lead's word on the test first.
 7. A headset, when one is worn: cut 2 in two eyes (UNKNOWN today), and the third owner's step 4 below.
 
