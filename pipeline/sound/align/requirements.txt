@@ -1,6 +1,12 @@
 # The free forced aligner of kit/addenda/009, section 4 (M23). A tool of the build: nothing of it ships.
 # Pinned. CPU only, no account. Install from the CPU index of PyTorch:
 #   python3 -m venv out/work/align/venv && out/work/align/venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu -r pipeline/sound/align/requirements.txt
+# On a fresh machine that one line fails: numpy 2.5.5 is not on PyTorch's CPU index (STATED by the sound files'
+# third owner, who met it Dec 2, 2026; not run again since). What worked there, in three steps:
+#   python3 -m venv out/work/align/venv
+#   out/work/align/venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchaudio==2.9.1
+#   out/work/align/venv/bin/pip install numpy==2.5.5
+# Keep the CPU index on the first step: without it pip pulls the CUDA wheels, which are several GB of disk.
 # The model (WAV2VEC2_ASR_BASE_960H, MIT) is fetched once by torchaudio from download.pytorch.org into ~/.cache/torch.
 torch==2.9.1
 torchaudio==2.9.1
