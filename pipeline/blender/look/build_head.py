@@ -32,13 +32,16 @@ T0 = time.perf_counter()
 ARGV = sys.argv[sys.argv.index("--") + 1:]
 CONFIG_PATH, MAN, TEMPLATE, OUT = ARGV[:4]
 FLAGS = set(ARGV[4:])
+SAMPLES = [int(f.split("=")[1]) for f in FLAGS if f.startswith("--samples=")]          # fewer samples for a quick look
+SPEECH_SET = ([f.split("=")[1] for f in FLAGS if f.startswith("--speech-set=")] or ["units"])[0]   # which set carries the 15 names
 CFG = json.load(open(CONFIG_PATH))
 LOOK = json.load(open(os.path.join(HERE, "look.json")))
 SPEECH = json.load(open(os.path.join(HERE, "speech_from_units.json")))
 MAN_PATH = os.path.join(HERE, "..", MAN.lower(), MAN.lower() + ".json")
 MANCFG = json.load(open(MAN_PATH))
 for _name, _own in MANCFG.get("presetTuning", {}).get(sys.argv[sys.argv.index("--") + 3], {}).items():
-    MANCFG["presets"][_name].update(_own)      # this template's own weights for a preset
+    if _name != "note":
+        MANCFG["presets"][_name].update(_own)      # this template's own weights for a preset
 TOOLS = os.path.join(HERE, "..", "..", "..", ".tools", "templates")
 NAMES = TP.shape_names(CFG, MAN)
 FACES = CFG["faces"]
@@ -257,18 +260,43 @@ def make(levels):
         add_bag(H, bag)
     if levels:
         H = subdivide(H, levels)
+    if MANCFG.get("teeth"):
+        builder_teeth(H, MANCFG["teeth"])
+    if MANCFG.get("tongue") and not (H["part"] == "tongue").any():
+        builder_tongue(H, MANCFG["tongue"])
+    # the rest face: a share of some of the template's own units is laid into it (heavy lids, a mouth that is not turned down)
+    rest_mix = dict(MANCFG.get("restMix", {}))
+    rest_mix.update({k: v for k, v in MANCFG.get("restMixByTemplate", {}).get(TEMPLATE, {}).items() if k != "note"})
+    rest_mix.pop("note", None)
+    if rest_mix:
+        H["verts"] = H["verts"] + sum(w * H["shapes"][k] for k, w in rest_mix.items())
+        for k, w in rest_mix.items():
+            if w > 0:
+                H["shapes"][k] = H["shapes"][k] * (1 - w)      # its full value still reaches the same place
+    REC["rest_mix"] = rest_mix
     P0 = H["verts"]
     part = H["part"]
-    S = SC.Sculpt(MANCFG["sculpt"])
+    # the man's own corrections to a unit: pushes in the common frame, the same for any template
+    softp = np.isin(part, SOFT)
+    for key, ops in MANCFG.get("shapeOps", {}).items():
+        if key == "note":
+            continue
+        for name, oo in (((key[:-1] + "Left", ops), (key[:-1] + "Right", SC.mirrored(ops))) if key.endswith("*") else ((key, ops),)):
+            d = SC.displace(oo, P0) * softp[:, None]
+            d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"] * 5] = 0.0
+            g = MANCFG.get("templateShare", {}).get(key, 1.0)      # how much of the template's own move is kept under the correction
+            H["shapes"][name] = H["shapes"][name] * g + d
+    S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
     dm = MANCFG["sculpt"].get("dome")
     if dm:                      # templates differ in how high the skull is; both are brought to the man's own
         top0 = float(P0[part == "skin"][:, 2].max())
         S.dome = (dm["fromM"], (dm["topM"] - dm["fromM"]) / (top0 - dm["fromM"]))
         REC["dome"] = dict(template_top_m=round(top0, 4), factor=round(S.dome[1], 3))
     er = MANCFG["sculpt"]["eyeRigid"]
+    back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])      # the eyes sit back in their sockets
     for e in eyes.values():
-        S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"]))
-        e["c"] = S.raw(e["c0"][None])[0]
+        S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"], back))
+        e["c"] = S.raw(e["c0"][None])[0] + back
         e["r"] = e["r0"] * MANCFG["sculpt"]["eyeScale"]
     soft = np.isin(part, SOFT)
     cm = P0[part == "teeth_upper"].mean(0)
@@ -281,11 +309,12 @@ def make(levels):
         if pname != "note":
             W[part == pname] += np.array(mv)
     shapes = {}
+    step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
     for k, d in H["shapes"].items():
         nd = np.zeros_like(d)
         rows = np.where((d != 0).any(1))[0]
         rs, rm = rows[soft[rows]], rows[~soft[rows]]
-        nd[rs] = S.warp(P0[rs] + d[rs]) - W[rs]
+        nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
@@ -294,13 +323,19 @@ def make(levels):
     skin = part == "skin"
     lift = np.zeros(len(W))
     hair = np.zeros(len(W))
-    for r in MANCFG["sculpt"]["reliefs"]:
+    shade = np.ones(len(W))
+    more = [r for r in MANCFG["sculpt"].get("reliefsByTemplate", {}).get(TEMPLATE, [])]     # what one template lacks (nostrils, say)
+    for r in MANCFG["sculpt"]["reliefs"] + more:
         m = SC.relief_mask(P0, r) * skin
         lift += m * r["heightM"]
-        hair = np.maximum(hair, m)
+        if r.get("clay", "hair") == "hair":
+            hair = np.maximum(hair, m)
+        else:                               # "shade": the skin's own clay, darker (a hollow)
+            shade = np.minimum(shade, 1 - m * (1 - r["shade"]))
     lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin
     W = W + N * lift[:, None]
     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
+    colour = colour * shade[:, None]
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0)
     builder_shapes(H)
@@ -313,6 +348,99 @@ def make(levels):
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")
     return H
+
+
+def drop_points(H, gone):
+    keep = np.where(~gone)[0]
+    remap = -np.ones(len(H["verts"]), dtype=np.int64)
+    remap[keep] = np.arange(len(keep))
+    kp = [i for i, p in enumerate(H["polys"]) if all(remap[j] >= 0 for j in p)]
+    H["polys"] = [tuple(int(remap[j]) for j in H["polys"][i]) for i in kp]
+    if H["uvs"] is not None:
+        H["uvs"] = [H["uvs"][i] for i in kp]
+    H["verts"], H["part"] = H["verts"][keep], H["part"][keep]
+    H["shapes"] = {k: d[keep] for k, d in H["shapes"].items()}
+
+
+def add_points(H, V, P, part, deltas):
+    n0 = len(H["verts"])
+    H["verts"] = np.vstack([H["verts"], V])
+    H["polys"] += [tuple(n0 + i for i in q) for q in P]
+    if H["uvs"] is not None:
+        H["uvs"] += [tuple((0.0, 0.0) for _ in q) for q in P]
+    H["part"] = np.concatenate([H["part"], np.array([part] * len(V), dtype=object)])
+    for k in H["shapes"]:
+        H["shapes"][k] = np.vstack([H["shapes"][k], deltas[k]])
+
+
+def builder_teeth(H, spec):
+    """the template's teeth are replaced by the builder's own row of separate teeth, fitted to
+    the template's arch, so that every head has the same teeth (as with the eyeballs). Each
+    tooth moves as the template's teeth did at its place."""
+    rings, seg = 3, 6
+    for jaw, up in (("teeth_upper", True), ("teeth_lower", False)):
+        ii = np.where(H["part"] == jaw)[0]
+        T = H["verts"][ii]
+        xmax = np.abs(T[:, 0]).max()
+        xh = xmax * spec["archShare"]
+        yf = T[np.abs(T[:, 0]) < 0.004][:, 1].min()
+        yb = T[np.abs(T[:, 0]) > 0.8 * xmax][:, 1].mean()
+        front = T[T[:, 1] < yf + 0.005]
+        edge = front[:, 2].min() if up else front[:, 2].max()
+        n, amax, D = spec["perJaw"], math.radians(spec["archDegrees"]), (yb - yf)
+        pos = lambda a: np.array([xh * math.sin(a * amax), yf + D * (1 - math.cos(a * amax)), 0.0])
+        V, P, src = [], [], []
+        for t in range(n):
+            a0, a1 = t / n * 2 - 1, (t + 1) / n * 2 - 1
+            c, w = (pos(a0) + pos(a1)) / 2, np.linalg.norm(pos(a1) - pos(a0))
+            tan = (pos(a1) - pos(a0)) / w
+            nor = np.array([tan[1], -tan[0], 0.0])
+            h = spec["heightM"] * (1.0 if abs((a0 + a1) / 2) < 0.5 else 0.85)
+            c[2] = edge + (h / 2 if up else -h / 2)
+            base = len(V)
+            pts = [(0, 0, -1.0)] + [(math.cos(ph) * math.cos(lm), math.cos(ph) * math.sin(lm), math.sin(ph))
+                                    for ph in [(-0.5 + (r + 1) / (rings + 1)) * math.pi for r in range(rings)]
+                                    for lm in [2 * math.pi * j / seg for j in range(seg)]] + [(0, 0, 1.0)]
+            for q in pts:
+                b = [math.copysign(abs(v) ** spec["boxy"], v) for v in q]
+                V.append(c + tan * b[0] * w * 0.47 + nor * b[1] * spec["thickM"] / 2 + np.array([0, 0, b[2] * h / 2]))
+            for j in range(seg):
+                P.append((base, base + 1 + (j + 1) % seg, base + 1 + j))
+                for r in range(rings - 1):
+                    q0 = base + 1 + r * seg
+                    P.append((q0 + j, q0 + (j + 1) % seg, q0 + seg + (j + 1) % seg, q0 + seg + j))
+                top = base + 1 + (rings - 1) * seg
+                P.append((top + j, top + (j + 1) % seg, base + 1 + rings * seg))
+            src += [int(ii[np.argmin(np.linalg.norm(T - c, axis=1))])] * len(pts)
+        deltas = {k: d[src] for k, d in H["shapes"].items()}
+        H["part"][ii] = "gone"
+        add_points(H, np.array(V), P, jaw, deltas)
+    drop_points(H, H["part"] == "gone")
+    REC["notes"].append(f"teeth: the builder's own row of {spec['perJaw']} separate teeth a jaw, fitted to the template's arch; the template's teeth are left out")
+
+
+def builder_tongue(H, spec):
+    """a head whose template has no tongue as a part of its own gets the builder's: a flat rounded
+    slab behind the lower front teeth that rides with the lower jaw (it moves as the lower teeth do)."""
+    lower = np.where(H["part"] == "teeth_lower")[0]
+    T = H["verts"][lower]
+    yf = T[np.abs(T[:, 0]) < 0.004][:, 1].min()
+    edge = T[T[:, 1] < yf + 0.005][:, 2].max()
+    w, L, h = spec["halfWidthM"], spec["lengthM"], spec["thickM"]
+    c = np.array([0.0, yf + spec["behindTeethM"] + L / 2, edge - spec["belowEdgeM"] - h / 2])
+    rows, cols = 8, 12
+    V, P = [], []
+    for i in range(rows + 1):
+        th = math.pi * i / rows                # pole on -Y: the tip
+        for j in range(cols):
+            ph = 2 * math.pi * j / cols
+            V.append(c + np.array([w * math.sin(th) ** 0.7 * math.cos(ph), -L / 2 * math.cos(th), h / 2 * math.sin(th) ** 0.7 * math.sin(ph)]))
+    for i in range(rows):
+        for j in range(cols):
+            P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
+    deltas = {k: np.repeat(d[lower].mean(0)[None], len(V), axis=0) for k, d in H["shapes"].items()}
+    add_points(H, np.array(V), P, "tongue", deltas)
+    REC["notes"].append(f"tongue: the builder's own, {len(V)} points (the template has none as a part of its own); it rides with the lower teeth")
 
 
 def add_bag(H, bag):
@@ -357,7 +485,7 @@ def builder_shapes(H):
         b = tg["box"]
         jo = np.linalg.norm(sh["jawOpen"], axis=1) > 0
         tmask = ((part == "gums") & jo) * (1 - SC.smooth(b["xHalf"] * 0.7, b["xHalf"], np.abs(P0[:, 0]))) \
-            * SC.smooth(b["yFront"], b["yFront"] + 0.006, P0[:, 1]) * (1 - SC.smooth(b["yBack"] - 0.01, b["yBack"], P0[:, 1])) \
+            * SC.smooth(b["yFront"], b["yFront"] + b.get("yFrontFade", 0.006), P0[:, 1]) * (1 - SC.smooth(b["yBack"] - 0.01, b["yBack"], P0[:, 1])) \
             * SC.smooth(b["zLow"], b["zTop"], P0[:, 2])
         REC["notes"].append(f"tongue found by place in the gums piece: {int((tmask > 0.5).sum())} points")
     ty = P0[tmask > 0.5][:, 1] if (tmask > 0.5).any() else np.array([0.0, 0.01])
@@ -366,16 +494,42 @@ def builder_shapes(H):
     helpers = {"tongueTip": (tmask * front)[:, None] * np.array(tg["tipLiftM"]) * J,
                "tongueBack": (tmask * (1 - front))[:, None] * np.array(tg["backLiftM"]) * J}
     if "tongueOut" not in sh:
-        sh["tongueOut"] = (tmask * (0.35 + 0.65 * front))[:, None] * np.array(tg["outM"]) * J
-        made["tongueOut"] = "builder: the tongue slid forward"
+        out = np.array(tg["outM"], dtype=float) * J
+        W = H["verts"]                      # measured on the sculpted head: the sculpt moves teeth and tongue apart
+        tu, tl = part == "teeth_upper", part == "teeth_lower"
+        tip = (tmask > 0.5) & (front > 0.5)
+        if tu.any() and tl.any() and tip.any():
+            # far enough that the tip passes the front teeth by pastTeethM, whatever the template's tongue length,
+            # and up, so that it lies on the lower front teeth and not behind them
+            teeth_y = min(W[tu][:, 1].min(), W[tl][:, 1].min())
+            edge = W[tl & (W[:, 1] < W[tl][:, 1].min() + 0.004)][:, 2].max()
+            tip_y, tip_z = W[tip][:, 1].min(), np.median(W[tip][:, 2])
+            at = tg.get("reachedAt", 1.0)            # the value of tongueOut at which the tip is there (TH uses less than 1)
+            out[1] = -max(tip_y - (teeth_y - tg.get("pastTeethM", 0.004)), 0.0) / at
+            out[2] = max(edge + tg.get("overTeethM", 0.001) - tip_z, 0.0) / at
+            REC["notes"].append(f"tongueOut made by the builder: tip y {tip_y:.4f} z {tip_z:.4f}, front teeth y {teeth_y:.4f}, lower teeth edge z {edge:.4f}, "
+                                f"upper teeth edge z {W[tu][:, 2].min():.4f}; slide {-out[1]:.4f} m, rise {out[2]:.4f} m")
+        sh["tongueOut"] = (tmask * (0.35 + 0.65 * front))[:, None] * out
+        made["tongueOut"] = "builder: the tongue slid forward until its tip passes the front teeth"
+    # the 15 speech shapes, two sets: "units" is one recipe of mixes of the head's own units, the same for
+    # every template; "template" is what the template brings, where it brings any. --speech-set says which
+    # set carries the 15 names in the files; the other is kept for stills.
+    sets = {"units": {}, "template": {}}
     for name in FACES["shapes"]["visemes"]:
         if name in sh:
-            continue
+            sets["template"][name] = sh[name]
         d = np.zeros_like(H["verts"])
         for k, w in SPEECH["mixes"][name].items():
             d += w * (helpers[k] if k in helpers else sh[k])
-        made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name])
-        sh[name] = d
+        sets["units"][name] = d
+    use = SPEECH_SET if len(sets[SPEECH_SET]) == len(FACES["shapes"]["visemes"]) else "units"
+    for name in FACES["shapes"]["visemes"]:
+        sh[name] = sets[use][name].copy()
+        if use == "units":
+            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name])
+    H["speech_sets"] = {k: v for k, v in sets.items() if len(v) == len(FACES["shapes"]["visemes"])}
+    REC["speech_set_in_files"] = use
+    REC["speech_sets_built"] = sorted(H["speech_sets"])
     for name in FACES["shapes"]["visemes"]:
         if not (sh[name] != 0).any():      # silence: glTF needs a target that moves something
             lip = np.argmax(np.linalg.norm(sh["mouthClose"], axis=1))
@@ -389,25 +543,42 @@ def builder_shapes(H):
         dsm = np.linalg.norm(sh[cg["cornerFrom"] + cg["side"]], axis=1) * skin
         corner = V[np.argmax(dsm)]
         a0 = corner + np.array([-side * cg["inFromCornerM"], 0, 0])
-        near = skin & (np.hypot(V[:, 0] - a0[0], V[:, 2] - a0[2]) < 0.006)
-        a0[1] = V[near][:, 1].min() + cg["behindLipM"]
+        near = skin & (np.abs(V[:, 0] - a0[0]) < 0.005) & (np.abs(V[:, 2] - corner[2]) < 0.03) & (V[:, 1] < corner[1] + 0.01)
+        # which lip a point belongs to is read from the jaw: what the jaw carries is the lower lip (1), what
+        # it leaves is the upper lip (0); at the corner, where the two join, it is neither and is not parted
+        jo = np.linalg.norm(sh["jawOpen"], axis=1)
+        jref = np.median(jo[near & (jo > 0.6 * jo[near].max())])
+        lower = SC.smooth(0.25, 0.6, jo / jref)
+        frontal = near & (V[:, 1] < V[near][:, 1].min() + 0.008)          # the lips as seen from the front, not their inner sides
+        a0[2] = V[frontal & (lower > 0.5)][:, 2].max() + cg.get("aboveLipLineM", 0.0)
+        lips = near & (np.abs(V[:, 2] - a0[2]) < 0.012)
+        a0[1] = V[lips][:, 1].min() + cg["behindLipM"]
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
         ax /= np.linalg.norm(ax)
+        hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
+        up = np.cross(hz, ax); up /= np.linalg.norm(up)
         r = cg["radiusM"]
         rel = V - a0
-        t = rel @ ax
-        radial = rel - t[:, None] * ax
-        dist = np.linalg.norm(radial, axis=1)
-        win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(0.004, 0.012, t))
-        fade = 1 - SC.smooth(1.2 * r, cg["reachRadii"] * r, dist)
-        push = (np.sqrt(dist ** 2 + (r * win) ** 2) - dist) * fade * np.isin(part, SOFT)
-        u = radial / np.maximum(dist, 1e-9)[:, None]
-        d = u * push[:, None]
+        t, rho, v = rel @ ax, np.abs(rel @ hz), rel @ up
+        # the lips part round it: above and below the cigar they clear its roundness, and beside it the gap
+        # tapers shut before the corner, so no point is pinched where lip meets cigar
+        win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(cg["lipReachM"] * 0.4, cg["lipReachM"], t))
+        # the gap across the lips: the cigar's own roundness, then a straight run (the tangent) that closes
+        # at taperRadii radii from its middle, and always before the corner
+        T = min(cg["taperRadii"], 0.9 * cg["inFromCornerM"] / r)
+        q = rho / r
+        prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
+        taper = T * r
+        gap = r * cg["clearance"] * win * prof
+        fade = 1 - SC.smooth(1.3 * r, cg["reachRadii"] * r, np.abs(v))
+        softp = np.isin(part, SOFT)
+        way = 1 - 2 * lower                                   # +1 the upper lip goes up, -1 the lower lip goes down
+        d = up[None] * ((way * np.sqrt(v ** 2 + gap ** 2) - v) * np.abs(way) * (gap > 0) * fade * softp)[:, None]
+        d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
         d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"]] = 0.0
         sh[cg["shape"]] = d
-        made[cg["shape"]] = "builder: lips pushed round the thing he holds"
-        newd = np.linalg.norm((V + d - a0) - ((V + d - a0) @ ax)[:, None] * ax, axis=1)
-        ring = np.where(skin & (newd < 1.35 * r) & (t > -0.008) & (t < 0.006))[0]
+        made[cg["shape"]] = "builder: lips parted round the thing he holds"
+        ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
         H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
     for k in NAMES:
         if k not in sh:
@@ -440,7 +611,7 @@ def clear_eyes(H, gap=0.0003):
     REC["eye_clearance_points_moved_at_rest"] = moved
 
 
-def build_objects(H, names, one_material=False):
+def build_objects(H, names, one_material=False, extra=None):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     for m in list(bpy.data.meshes):            # so that the head's mesh keeps the plain name the game looks for
@@ -459,6 +630,9 @@ def build_objects(H, names, one_material=False):
     for k in names:
         kb = head.shape_key_add(name=k, from_mix=False)
         kb.data.foreach_set("co", (H["verts"] + H["shapes"][k]).ravel())
+    for k, d in (extra or {}).items():       # shapes for stills only (the second set of speech shapes); never exported
+        kb = head.shape_key_add(name=k, from_mix=False)
+        kb.data.foreach_set("co", (H["verts"] + d).ravel())
     objs = {"head": head}
     em = [clay("clay_eye", CLAY["eye"], rough=0.35), clay("clay_iris", CLAY["iris"], rough=0.3)]
     for side, e in H["eyes"].items():
@@ -568,7 +742,7 @@ def studio():
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
-    sc.cycles.samples = LOOK["render"]["samples"]
+    sc.cycles.samples = SAMPLES[0] if SAMPLES else LOOK["render"]["samples"]
     sc.cycles.use_denoising = True
     sc.render.threads_mode = "AUTO"
     sc.view_settings.view_transform = "Standard"
@@ -654,9 +828,10 @@ def stills(H, objs, table, which, prefix=""):
         pose(H, objs, wts, carried=False)
         shoot(cam, os.path.join(OUT, "stills", f"eyes_{tag}.png"), (0, 0, 0.004), LOOK["render"]["eyeHeightM"], LOOK["render"]["eyes"])
     lap("stills_eyes")
-    for name in FACES["shapes"]["visemes"] if "speech" in which else []:
-        pose(H, objs, {name: 1.0}, carried=False)
-        shoot(cam, os.path.join(OUT, "stills", f"speech_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
+    for sname in sorted(H.get("speech_sets", {})) if "speech" in which else []:
+        for name in FACES["shapes"]["visemes"]:
+            pose(H, objs, {f"{sname}:{name}": 1.0}, carried=False)
+            shoot(cam, os.path.join(OUT, "stills", f"speech_{sname}_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
     lap("stills_speech")
     rank = sorted([r for r in table if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[: LOOK["stretch"]["worstCrops"] if "stretch" in which else 0]
     for o in bpy.data.objects:
@@ -715,7 +890,7 @@ def main():
     table = stretch_table(H, NAMES)
     REC["stretch"] = table
     lap("stretch")
-    objs = build_objects(H, NAMES)
+    objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
     lap("objects")
     WHICH = [f.split("=")[1].split(",") for f in FLAGS if f.startswith("--stills=")]
     if WHICH:

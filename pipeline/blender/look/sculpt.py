@@ -34,45 +34,66 @@ def _seg_dist(X, Z, pts):
     return best
 
 
+def displace(ops, P):
+    """the sum of the pushes `ops` at the places P (common frame, metres)."""
+    D = np.zeros_like(P)
+    for op in ops:
+        k = op["op"]
+        if k == "ramp":
+            m = np.ones(len(P))
+            for a in op["masks"]:
+                m = m * smooth(a["from"], a["to"], _axis(P, a))
+            d = np.zeros_like(P)
+            if "scale" in op:
+                d += (P - np.array(op.get("about", [0, 0, 0]))) * (np.array(op["scale"]) - 1.0)
+            if "move" in op:
+                d += np.array(op["move"])
+            D += d * m[:, None]
+        elif k == "blob":
+            for sx in ((1, -1) if op.get("mirror") else (1,)):
+                c = np.array(op["at"]) * (sx, 1, 1)
+                g = np.exp(-(((P - c) / np.array(op["radius"])) ** 2).sum(1))
+                d = np.zeros_like(P)
+                if "move" in op:
+                    d += np.array(op["move"]) * (sx, 1, 1)
+                if "swell" in op:
+                    d += (P - c) * np.array(op["swell"])
+                D += d * g[:, None]
+        elif k == "crease":
+            for sx in ((1, -1) if op.get("mirror") else (1,)):
+                dist = _seg_dist(P[:, 0] * sx, P[:, 2], op["line"])
+                g = np.exp(-(dist / op["width"]) ** 2) * (1 - smooth(op["frontUntilY"], op["frontUntilY"] + 0.02, P[:, 1]))
+                D[:, 1] += op["depth"] * g
+        else:
+            raise SystemExit(f"sculpt: unknown op {k}")
+    return D
+
+
+def mirrored(ops):
+    """the same pushes for the other side of the face (X flipped)."""
+    out = []
+    for op in ops:
+        o = dict(op)
+        if o["op"] != "blob" or o.get("mirror"):
+            raise SystemExit("sculpt: only one-sided blobs can be mirrored")
+        o["at"] = [-o["at"][0], o["at"][1], o["at"][2]]
+        if "move" in o:
+            o["move"] = [-o["move"][0], o["move"][1], o["move"][2]]
+        out.append(o)
+    return out
+
+
 class Sculpt:
-    def __init__(self, spec):
-        self.ops = spec["ops"]
+    def __init__(self, spec, template=None):
+        # opsByTemplate: pushes one template needs and the other does not (its nose ends lower, say); counted in that head's minutes
+        self.ops = spec["ops"] + spec.get("opsByTemplate", {}).get(template, [])
+        self.late = spec.get("lateOps", [])   # pushes laid over the stiff eye regions: lids, bags, the hood of the brow
         self.scale = np.array(spec["scale"], dtype=np.float64)
-        self.eyes = []          # (centre in the common frame, inner radius, outer radius, scale)
+        self.eyes = []          # (centre in the common frame, inner radius, outer radius, scale, set back)
         self.dome = None        # (from z, factor): the skull above the brows brought to one height before the ops
 
     def _disp(self, P):
-        D = np.zeros_like(P)
-        for op in self.ops:
-            k = op["op"]
-            if k == "ramp":
-                m = np.ones(len(P))
-                for a in op["masks"]:
-                    m = m * smooth(a["from"], a["to"], _axis(P, a))
-                d = np.zeros_like(P)
-                if "scale" in op:
-                    d += (P - np.array(op.get("about", [0, 0, 0]))) * (np.array(op["scale"]) - 1.0)
-                if "move" in op:
-                    d += np.array(op["move"])
-                D += d * m[:, None]
-            elif k == "blob":
-                for sx in ((1, -1) if op.get("mirror") else (1,)):
-                    c = np.array(op["at"]) * (sx, 1, 1)
-                    g = np.exp(-(((P - c) / np.array(op["radius"])) ** 2).sum(1))
-                    d = np.zeros_like(P)
-                    if "move" in op:
-                        d += np.array(op["move"]) * (sx, 1, 1)
-                    if "swell" in op:
-                        d += (P - c) * np.array(op["swell"])
-                    D += d * g[:, None]
-            elif k == "crease":
-                for sx in ((1, -1) if op.get("mirror") else (1,)):
-                    dist = _seg_dist(P[:, 0] * sx, P[:, 2], op["line"])
-                    g = np.exp(-(dist / op["width"]) ** 2) * (1 - smooth(op["frontUntilY"], op["frontUntilY"] + 0.02, P[:, 1]))
-                    D[:, 1] += op["depth"] * g
-            else:
-                raise SystemExit(f"sculpt: unknown op {k}")
-        return D
+        return displace(self.ops, P)
 
     def raw(self, P):
         if self.dome:
@@ -85,10 +106,12 @@ class Sculpt:
     def warp(self, P):
         """the skin: the warp, made rigid around each eye so lids still fit a ball."""
         W = self.raw(P)
-        for c, r_in, r_out, s in self.eyes:
+        for c, r_in, r_out, s, back in self.eyes:
             m = 1 - smooth(r_in, r_out, np.linalg.norm(P - c, axis=1))
-            rigid = self.raw(c[None])[0] + (P - c) * s
+            rigid = self.raw(c[None])[0] + back + (P - c) * s
             W = W * (1 - m[:, None]) + rigid * m[:, None]
+        if self.late:
+            W = W + displace(self.late, P) * self.scale
         return W
 
     def jacobian_diag(self, c, h=0.004):
@@ -122,12 +145,18 @@ def thumb_marks(P, spec):
 
 
 def relief_mask(P, spec):
-    """a raised strip (a brow, a fringe of hair): 0..1 per point, in the common frame."""
+    """a raised strip (a brow, a fringe of hair) or a sunk spot (a nostril): 0..1 per point, in the common frame."""
     if spec["kind"] == "line":
         m = np.zeros(len(P))
         for sx in ((1, -1) if spec.get("mirror") else (1,)):
             d = _seg_dist(P[:, 0] * sx, P[:, 2], spec["line"])
             m = np.maximum(m, (1 - smooth(spec["halfWidth"] * 0.6, spec["halfWidth"], d)) * (1 - smooth(spec["frontUntilY"], spec["frontUntilY"] + 0.01, P[:, 1])))
+        return m
+    if spec["kind"] == "spot":              # a small round patch in space: a nostril
+        m = np.zeros(len(P))
+        for sx in ((1, -1) if spec.get("mirror") else (1,)):
+            q = np.sqrt((((P - np.array(spec["at"]) * (sx, 1, 1)) / np.array(spec["radius"])) ** 2).sum(1))
+            m = np.maximum(m, 1 - smooth(0.6, 1.0, q))
         return m
     if spec["kind"] == "band":
         m = np.ones(len(P))
