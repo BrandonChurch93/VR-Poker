@@ -214,6 +214,11 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0): boolean => {
  * stands `degrees` tall to the eyes: no letter is under config captions.textHeightDegrees. A flat card's
  * letters look bigger toward its middle (by the square of the cosine of the angle off it), so the letters
  * in the middle of the card stand a little taller: capDegreesAtMiddle says how much.
+ *
+ * Decision B35 (the lead, Dec 2, 2026): config captions.textHeightDegrees is a FLOOR met by the smallest
+ * letter of a card: 1.40 degrees at the far corner, 1.44 to 1.48 in the middle of a wide caption
+ * (kit/03-METHOD.md says the text height "meets" the number). Do not move the unit to the card's middle:
+ * the corners of a caption then stand 1.34, of the help card 1.29, of the ranking card 1.28 (MEASURED).
  */
 export const capMetresFor = (widthCaps: number, heightCaps: number, distanceM: number, degrees: number): number => {
   const want = rad(degrees);
