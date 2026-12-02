@@ -2,8 +2,8 @@
 // src/game/night.ts stepped one tick at a time with the world, with nobody playing for the player: his
 // moves are the PlayerInputs the move reader put on world.hands.moves this tick. The talk joins as the
 // night's hook, exactly as on paper, so a night in the engine is the night on paper, happening for happening.
-import type { Ctx, System, World } from "../core/world";
-import type { Card, NightHook, NightHookObject, SeatName } from "./events";
+import { ROWS_WHOLE_MEN, type Ctx, type System, type World } from "../core/world";
+import type { Card, ManName, NightHook, NightHookObject, SeatName } from "./events";
 import { createNight, type Night } from "./night";
 import { gameNumbers, type GameNumbers } from "./numbers";
 
@@ -16,8 +16,20 @@ export interface GameSetup {
   numbers?: (n: GameNumbers) => GameNumbers;
 }
 
-export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | null } => {
+/**
+ * What the gate of the rows held (config.game.orderedRowsWhole): the ticks a step that was due waited only
+ * because a built row was still playing. `rows`: by the row that held it, "<man>|<action>|<variant>|<the tick
+ * it began>". `bySeat`: by the seat whose step waited. Empty while the key is false.
+ */
+export interface GateWaits {
+  rows: Record<string, number>;
+  bySeat: Partial<Record<SeatName, number>>;
+}
+
+export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | null; gateWaits(): GateWaits } => {
   let night: Night | null = null;
+  let rowsWhole = false;
+  let gate: GateWaits = { rows: {}, bySeat: {} };
   let seenStep = -1;
   // How many of the night's happenings the world has been shown.
   let shown = 0;
@@ -39,10 +51,20 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     name: "game",
     slot: "game",
     night: () => night,
+    gateWaits: () => gate,
     init(world, ctx) {
       const base = gameNumbers(ctx.config);
       const hook = setup.hook?.(world, ctx) ?? null;
       const told: NightHookObject | null = !hook ? null : typeof hook === "function" ? { tell: hook } : hook;
+      rowsWhole = ctx.config.game.orderedRowsWhole === true;
+      gate = { rows: {}, bySeat: {} };
+      // One tick a step that was due waited at the gate of the rows, counted by the row that held it.
+      const waitedAt = (seat: SeatName, holder: ManName) => {
+        const his = world.men[holder];
+        const key = `${holder}|${his.action}|${his.variant}|${his.actionSince}`;
+        gate.rows[key] = (gate.rows[key] ?? 0) + 1;
+        gate.bySeat[seat] = (gate.bySeat[seat] ?? 0) + 1;
+      };
       night = createNight({
         seed: world.seed,
         random: ctx.random,
@@ -58,7 +80,23 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
               // A man does not move while he is saying a line (the talk), nor in the middle of an action of his body (the men).
               mayMove: (seat: SeatName, tick, v) => {
                 const man = seat === "You" ? null : world.men[seat];
-                if (man && man.busyUntil !== null && tick < man.busyUntil) return false;
+                if (man && man.busyUntil !== null && tick < man.busyUntil) {
+                  if (rowsWhole && tick >= (man.engineUntil ?? 0)) waitedAt(seat, seat as ManName);
+                  return false;
+                }
+                // THE GATE OF THE ROWS (config.game.orderedRowsWhole; the lead's rulings of Dec 2, 2026, 3:38 and
+                // 4:00 PM MT, the manager's M78): a man's step also waits while a man whose rows gate (Sal today)
+                // is inside an action the game ordered, so that no order of that step waits in his queue and
+                // nothing on the table moves before the hands that move it. The player's step is never held.
+                if (rowsWhole && man) {
+                  for (const m of ROWS_WHOLE_MEN) {
+                    const his = world.men[m];
+                    if (m !== seat && his.busyUntil !== null && tick < his.busyUntil) {
+                      waitedAt(seat, m);
+                      return false;
+                    }
+                  }
+                }
                 return told?.mayMove ? told.mayMove(seat, tick, v) : true;
               },
             },

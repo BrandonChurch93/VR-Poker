@@ -84,7 +84,7 @@ export const TABLE_KINDS = [
   "cigar.light",
   "teller.out_of_view", // man: the player has turned so that this man is out of his view
   "teller.in_view", // man
-  "siren.pass", // the siren outside (sound street.siren_pass) starts to pass
+  "siren.pass", // a siren outside (sound street.siren_pass) is due: the talk starts it at the first calm table (kit/addenda/014)
 ] as const;
 export type TableKind = (typeof TABLE_KINDS)[number];
 

@@ -1255,11 +1255,11 @@
     },
     "open laugh": {
       "sal_cigarClench": 0.7,
-      "jawOpen": 0.78,
-      "mouthSmileLeft": 0.9,
-      "mouthSmileRight": 0.65,
-      "cheekSquintLeft": 0.8,
-      "cheekSquintRight": 0.8,
+      "jawOpen": 0.55,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.9,
+      "cheekSquintRight": 0.9,
       "eyeSquintLeft": 0.0,
       "eyeSquintRight": 0.0,
       "eyeBlinkLeft": 0.0,
@@ -1267,12 +1267,12 @@
       "browOuterUpLeft": 1.0,
       "browOuterUpRight": 1.0,
       "browInnerUp": 1.0,
-      "mouthUpperUpLeft": 0.2,
-      "mouthUpperUpRight": 0.1,
+      "mouthUpperUpLeft": 0.6,
+      "mouthUpperUpRight": 0.6,
       "mouthLowerDownLeft": 0.0,
       "mouthLowerDownRight": 0.0,
-      "eyeWideLeft": 0.7,
-      "eyeWideRight": 0.7
+      "eyeWideLeft": 0.4,
+      "eyeWideRight": 0.4
     },
     "scowl": {
       "sal_cigarClench": 1,
