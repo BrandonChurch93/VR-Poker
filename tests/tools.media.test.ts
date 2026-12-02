@@ -459,6 +459,27 @@ describe("mix", () => {
     expect(whyNot(plainRow({ tick: 0, id: "tick.y" }))).toContain("no list of what ships");
     expect(whyNot(plainRow({ tick: 0, id: "L3.03", kind: "line" }), { manifest })).toContain("audio/voice/cuts has no cut of it");
   });
+  it("loads a piece of music as the game does: the list's shipped file, first set first, and its source only after (Decision B64)", () => {
+    const base = madeUp();
+    const music = cfg.music.radio[0];
+    const source = `${cfg.music.sourceDir}/${music.file}`;
+    const items = { [music.id]: { kind: "music", pieces: [{ file: `music/${music.id}`, seconds: music.seconds, loop: null, lufs: -21.5, peakDb: -1.8, measure: "integrated, gated (BS.1770)", index: 0, id: music.id, take: 1, source }] } };
+    const sets = { first: { dir: "opus", ext: "ogg" }, second: { dir: "mp3", ext: "mp3" } };
+    const got = candidates(plainRow({ tick: 0, id: music.id, kind: "music" }), cfg, { base, manifest: { items, facts: new Map(), sets } });
+    expect(got.map((c: { file: string; by: string }) => [c.file, c.by])).toEqual([
+      [join(base, "public", "audio", "opus", "music", `${music.id}.ogg`), "the list's shipped file"],
+      [join(base, "public", "audio", "mp3", "music", `${music.id}.mp3`), "the list's shipped file"],
+      [join(base, source), "the list's source"],
+    ]);
+    // Each carries what the list says of the shipped piece's level, and a shipped file is played whole.
+    for (const c of got) expect(c.listed).toMatchObject({ lufs: -21.5, measure: "integrated, gated (BS.1770)" });
+    expect(roadOf(got[0], music.seconds)).toMatchObject({ road: "whole" });
+    expect(roadOf(got[0], music.seconds).why).toContain("the file the game loads");
+    // A list with no sets names no shipped file; a sound and a line are never read from the files that ship.
+    expect(candidates(plainRow({ tick: 0, id: music.id, kind: "music" }), cfg, { base, manifest: { items, facts: new Map(), sets: null } }).map((c: { by: string }) => c.by)).toEqual(["the list's source"]);
+    const manifest = { ...readManifest(base), sets };
+    for (const row of [{ id: "tick.x" }, { id: "L1.01", kind: "line" }]) for (const c of candidates(plainRow({ tick: 0, ...row }), cfg, { base, manifest })) expect(c.file).not.toContain("public/");
+  });
   it("plays the piece and not the whole source: the stretch the record names, at the level it ships at, when the row says and not later", () => {
     const base = madeUp();
     const source = decode(join(base, "audio/sfx/source/tick.x.take1.remake.wav"));

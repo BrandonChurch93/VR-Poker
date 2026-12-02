@@ -13,7 +13,10 @@
 //   - a voice is never given a gain that puts its own true peak over mix.truePeakMaxDb (Decision B50);
 //   - the whole is brought to mix.programLufs and held under mix.truePeakMaxDb (true peak);
 //   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb).
-// It reads the WAV sources under audio/, never the files that ship, and it never builds a source's path
+// A piece of music is the one thing read from the files that ship (Decision B64: a sampler plays what the
+// game plays): the list's shipped file of the piece, in the first of the list's sets that has it, and its
+// source only where no shipped file is there; the record names which. For every sound and every line
+// it reads the WAV sources under audio/, never the files that ship, and it never builds a source's path
 // (Decision B26): public/audio/manifest.json names each kept piece's `source` and its `index`, and a row's
 // `take` is the index of the piece the game chose (src/sound/log.ts). Two roads, the first that fits (the
 // lead, Dec 2, 2026, 2:34 AM MT), and the mix's record names the road each sound took:
@@ -78,7 +81,7 @@ export const readManifest = (base = root) => {
     const items = raw && typeof raw.items === "object" && raw.items ? raw.items : {};
     const facts = new Map();
     for (const e of [...(raw.record?.sfx ?? []), ...(raw.record?.voice ?? [])]) if (e && typeof e.id === "string") facts.set(e.id, e);
-    return { file, items, facts };
+    return { file, items, facts, sets: raw.sets && typeof raw.sets === "object" ? raw.sets : null };
   } catch {
     return null;
   }
@@ -111,6 +114,16 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
   // A line and a piece of music have one piece; a sound's row names the piece by its `index`.
   const piece = row.kind === "sound" ? pieces.find((p) => p?.index === row.take) ?? null : pieces[0] ?? null;
   const file = piece ? inside(base, piece.source) : null;
+  // What the list says of the shipped piece's level: the mix reads these before it measures anything (M31).
+  const listed = piece ? { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined } : null;
+  // A piece of music is what the game plays: the shipped file of the list, in the first of the list's sets that
+  // has it (Decision B64). Its source stands in only where no shipped file is there.
+  if (row.kind === "music" && piece && typeof piece.file === "string") {
+    for (const set of [manifest.sets?.first, manifest.sets?.second]) {
+      const shipped = set && typeof set.dir === "string" && typeof set.ext === "string" ? inside(base, join("public", "audio", set.dir, `${piece.file}.${set.ext}`)) : null;
+      if (shipped) list.push({ ...whole_(shipped, "the list's shipped file"), listed });
+    }
+  }
   if (file) {
     const fact = manifest.facts?.get(piece.id) ?? null;
     const cut = fact?.cut && typeof fact.cut.start === "number" && typeof fact.cut.end === "number" && fact.cut.end > fact.cut.start && fact.cut.start >= 0 ? { start: fact.cut.start, end: fact.cut.end } : null;
@@ -119,8 +132,7 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
       file, by: "the list's source",
       piece: { seconds: typeof piece.seconds === "number" && piece.seconds > 0 ? piece.seconds : null, loopSeconds: loop },
       cut, gainDb: typeof fact?.gainDb === "number" ? fact.gainDb : 0, seconds: typeof fact?.seconds === "number" && fact.seconds > 0 && !fact.loop ? fact.seconds : null,
-      // What the list says of the shipped piece's level: the mix reads these before it measures anything (M31).
-      listed: { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined },
+      listed,
     });
   }
   if (row.kind === "line" && !file) list.push(whole_(join(base, "audio", "voice", "cuts", `${row.id}.wav`), "audio/voice/cuts"));
@@ -136,6 +148,7 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
  * "b" the list's record says what of it is the piece; "whole" nothing is known of it but its file. Pure.
  */
 export const roadOf = (c, lengthSeconds) => {
+  if (c.by === "the list's shipped file") return { road: "whole", why: "the file the game loads: the list's shipped file, in the first of the list's sets that has it; played whole" };
   if (c.by !== "the list's source") return { road: "whole", why: `named by ${c.by}; played whole` };
   const near = (want) => want !== null && Math.abs(lengthSeconds - want) <= OWN_CUT_WITHIN_SECONDS;
   const ownLength = near(c.piece?.seconds ?? null) || near(c.piece?.loopSeconds ?? null);
