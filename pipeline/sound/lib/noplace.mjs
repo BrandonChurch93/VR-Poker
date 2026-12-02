@@ -14,6 +14,17 @@ export const NO_PLACE_TICKS = 3;
 /** The seed of the made-up world. Which bed has a place does not hang on it; it picks the radio's piece. */
 export const NO_PLACE_SEED = 1;
 
+/** The game's own config, as the page reads it (src/core/config.ts). */
+const { config: GAME_CONFIG } = await fromSrc("core", "config.ts");
+/** The kit's level for a bed: `mix.voiceLufs` less `mix.bedsBelowVoiceDb` (kit/12-SOUND.md, section 8). Read, not written here. */
+export const BED_LUFS = GAME_CONFIG.mix.voiceLufs - GAME_CONFIG.mix.bedsBelowVoiceDb;
+/**
+ * What the page plays such a row at, as somebody else measured it on this list. STATED, not measured here:
+ * the tools' owner's two numbers, passed on by the lead (Dec 2, 2026, 8:20 AM MT). `now` is with the list's
+ * two-channel number, `before` with the one-channel number the list had.
+ */
+export const PAGE_PLAYS_STATED = { "bed.room_tone": { now: -43.04, before: -39.84, by: "the tools' owner", passedOn: "the lead, Dec 2, 2026, 8:20 AM MT" } };
+
 /**
  * The rows of the sound log after the first ticks, one for each id: { id, kind, source, at }.
  * `at` is the place in the room's metres, or null where the page plays the row with no place.

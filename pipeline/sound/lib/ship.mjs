@@ -11,7 +11,7 @@ import { levelLufs, narrowBand, RATE } from "../../../tools/lib/mixer.mjs";
 import { speakerBand } from "../../../tools/mix.mjs";
 import { bedIdsOf, decode as mixDecode } from "../../../tools/lib/loader.mjs";
 import { ffmpeg } from "../../../tools/lib/cli.mjs";
-import { hasNoPlace, NO_PLACE, FIRST_ROWS } from "./noplace.mjs";
+import { hasNoPlace, NO_PLACE, FIRST_ROWS, BED_LUFS, PAGE_PLAYS_STATED } from "./noplace.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
 import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
@@ -173,6 +173,29 @@ export const NO_PLACE_ROWS = NO_PLACE;
  * over both channels; the piece says so (`lufsChannels: 2`) and keeps the one-channel number beside it
  * (`foldLufs`; the lead's ruling B115), in the list and in its record; the record also has `lufsOver`. Every other row keeps the one-channel number, as before.
  */
+/** The first words of the line that lists a row for its level (the manager's call M42: "it is listed for him"). */
+export const LEVEL_LISTED = "listed for its level";
+/** The order's name of that line on the list of things to listen to first. It stands at the head of the beds. */
+export const LEVEL_ORDER = "a bed listed for its level: the list's number for it changed by the manager's call M42; no file changed";
+/**
+ * The line itself, in plain words, from the numbers of the first set's shipped file: what the list had (the
+ * one-channel fold), what it has now (over both channels), and what the page then plays. The page's own level is
+ * worked out here from the list's numbers; the two numbers somebody measured on the page are STATED beside it.
+ * Null for an entry that does not carry the two-channel number. Pure.
+ */
+export const levelListedWords = (e, sets, bedLufs = BED_LUFS, stated = PAGE_PLAYS_STATED) => {
+  const f = sets.map((x) => e.files?.[x.name]).find((x) => x?.lufsOver);
+  if (!f || typeof f.lufs !== "number" || typeof f.foldLufs !== "number") return null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  // The page turns a bed by (the kit's level less the list's number); the file itself reads lufsBothChannels.
+  const file = typeof f.lufsBothChannels === "number" ? f.lufsBothChannels : f.lufs;
+  const now = r2(file + (bedLufs - f.lufs));
+  const before = r2(file + (bedLufs - f.foldLufs));
+  const st = stated[e.row];
+  return `${LEVEL_LISTED} (the manager's call M42, Dec 2, 2026, 7:53 AM MT; no sound file was changed and nothing was bought): the page plays this bed with no place, so both channels of its file sound, each as it is. The list had ${f.foldLufs} LUFS for it: that is the file folded to one channel, which is not what plays. The list has ${f.lufs} LUFS now: the file's loudness over both channels (BS.1770; ${file} MEASURED on the shipped file). The page sets a bed's level from the list's number, so this bed now plays ${r1(f.lufs - f.foldLufs)} dB lower than it did. By the list's own numbers it plays at ${now} LUFS now and played at ${before} before; the kit's level for a bed is ${bedLufs} LUFS (mix.voiceLufs less mix.bedsBelowVoiceDb).${st ? ` STATED by ${st.by}, measured on this list as the page plays it (passed on by ${st.passedOn}): ${st.now} LUFS now, ${st.before} before.` : ""} How it sounds is UNKNOWN: nobody in the build has heard it. The record: audio/records/NO-PLACE.md.`;
+};
+
 export const listLevels = (row, entries, ctx, placeless = noPlace) => {
   const band = bandOf(row);
   for (const e of entries) for (const set of ctx.sets) if (e.files?.[set.name]?.file) {
@@ -189,6 +212,13 @@ export const listLevels = (row, entries, ctx, placeless = noPlace) => {
   // Dec 2, 2026, 6:50 AM MT). The same measure on that cut is kept in the record beside the shipped files' numbers,
   // so the two can be held against each other. The list carries the shipped file's number, as it does for `lufs`.
   if (band) for (const e of entries) if (e.source && fs.existsSync(path.join(ctx.root, e.source))) e.sourceAfterBand = { file: e.source, ...levelAfterBand(path.join(ctx.root, e.source), band) };
+  // M42, "it is listed for him": a row that carries the two-channel number says so in one line of its own,
+  // kept on the entry and put on the list of things to listen to first by `listenFirstOf`.
+  for (const e of entries) {
+    const words = levelListedWords(e, ctx.sets);
+    if (words) e.levelListed = words;
+    else delete e.levelListed;
+  }
   return entries;
 };
 /** M42: the lines of audio/records/NO-PLACE.md, from the list's record. Every number is MEASURED at ship. */
@@ -943,7 +973,9 @@ export const listenFirstOf = (m) => {
     if (e.listenFirst.some((w) => String(w).includes("two of three answers name something in must_not"))) return 4;
     return 5;
   };
-  const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ e, c: classOf(e) }));
+  // A row listed for its level (M42) has one line of its own, apart from the classes below: see `levelLines`.
+  const levelRows = (m.sfx ?? []).filter((e) => e.levelListed);
+  const flagged = (m.sfx ?? []).filter((e) => e.listenFirst?.length && !e.levelListed).map((e) => ({ e, c: classOf(e) }));
   const out = [];
   // Within the head, the row of the manager's remakes stands before a take his answer only sends there (Decision B43).
   const headFirst = (list) => [...list.filter(({ e }) => e.listenFirst.some(remadeRow)), ...list.filter(({ e }) => !e.listenFirst.some(remadeRow))];
@@ -964,10 +996,13 @@ export const listenFirstOf = (m) => {
   // Decision B50: a voice row held by its peak by more than 1 dB stands behind the head of Decision B43 (the
   // manager's rows and the M26 first take) and before everything else. It is listed once, with all its reasons.
   const peakOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_PEAK));
+  // The lead's word (Dec 2, 2026, 8:20 AM MT): the line stands at the head of the beds, which open the last class.
+  // The row is listed once: its level first, then whatever else named it (a blind description, say).
+  const levelLines = levelRows.map((e) => ({ row: e.row, id: e.id, order: LEVEL_ORDER, why: [e.levelListed, ...(e.listenFirst ?? [])] }));
   const b43 = head.filter((x) => x.order === LISTEN_ORDER[0] || x.order === LISTEN_ORDER[1]);
   const afterB43 = head.filter((x) => !b43.includes(x));
   const others = voice.filter((e) => !peakOf(e));
-  return [...b43, ...voice.filter(peakOf).map((e) => voiceLine(e, VOICE_ORDER[4])), ...afterB43, ...others.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...others.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...others.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...others.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
+  return [...b43, ...voice.filter(peakOf).map((e) => voiceLine(e, VOICE_ORDER[4])), ...afterB43, ...others.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...others.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...levelLines, ...rest, ...others.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...others.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
 };
 
 export const writeManifest = (file, m) => {

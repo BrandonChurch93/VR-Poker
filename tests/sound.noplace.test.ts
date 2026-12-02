@@ -8,9 +8,9 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 // @ts-expect-error a plain module of the pipeline
-import { listLevels, bothChannels, bothChannelsLevel, mixLevel, isBed, noPlace, NO_PLACE_ROWS, noPlaceLines } from "../pipeline/sound/lib/ship.mjs";
+import { listLevels, bothChannels, bothChannelsLevel, mixLevel, isBed, noPlace, NO_PLACE_ROWS, noPlaceLines, levelListedWords, listenFirstOf, LEVEL_LISTED, LEVEL_ORDER } from "../pipeline/sound/lib/ship.mjs";
 // @ts-expect-error a plain module of the pipeline
-import { firstRows, FIRST_ROWS } from "../pipeline/sound/lib/noplace.mjs";
+import { firstRows, FIRST_ROWS, BED_LUFS, PAGE_PLAYS_STATED } from "../pipeline/sound/lib/noplace.mjs";
 // @ts-expect-error a plain module of the tools
 import { integratedLufs, levelLufs, RATE } from "../tools/lib/mixer.mjs";
 // @ts-expect-error a plain module of the tools
@@ -195,5 +195,85 @@ describe("the maker's rule, on files made here (M42)", () => {
     expect(text).toContain("| `bed.room_tone` | sound | room | none |");
     expect(text).toContain("Rows of the list that carry the two-channel number: 1.");
     expect(fs.readFileSync(path.join(root, "audio/records/NO-PLACE.md"), "utf8")).toContain("| `bed.room_tone` | opus | `public/audio/opus/sfx/bed.room_tone.ogg` | 2 | -37.23 | -37.2 | -40.4 |");
+  });
+});
+
+// The lead's word (Dec 2, 2026, 8:20 AM MT), on the manager's M42 ("his ear settles the levels at Review stop 2 as
+// before, and it is listed for him"): the row has one line of its own on the list of things to listen to first,
+// at the head of the beds, for its level.
+describe("M42: the row is listed for its level, in one line of its own at the head of the beds", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "public/audio/manifest.json"), "utf8"));
+  const list = manifest.listenFirst as { row: string; id: string; ids?: string[]; order: string; why: string[] }[];
+  const sets = [{ name: "opus" }, { name: "mp3" }];
+  const bedLufs = config.mix.voiceLufs - config.mix.bedsBelowVoiceDb;
+
+  it("the kit's level for a bed is read from the game's config, not written in the pipeline", () => {
+    expect(BED_LUFS).toBe(bedLufs);
+  });
+
+  it("the words give what the list had, what it has, and what the page then plays, worked out from the list's own numbers", () => {
+    const e = { id: "x", row: "x", files: { opus: { lufs: -37.2, foldLufs: -40.4, lufsBothChannels: -37.23, lufsOver: "both channels" } } };
+    const words = levelListedWords(e, sets, -43, {}) as string;
+    expect(words.startsWith(LEVEL_LISTED)).toBe(true);
+    expect(words).toContain("The list had -40.4 LUFS");
+    expect(words).toContain("The list has -37.2 LUFS now");
+    expect(words).toContain("-37.23 MEASURED on the shipped file");
+    expect(words).toContain("plays 3.2 dB lower than it did");
+    // -37.23 turned by (-43 less -37.2) is -43.03; turned by (-43 less -40.4) it was -39.83.
+    expect(words).toContain("plays at -43.03 LUFS now and played at -39.83 before");
+    expect(words).toContain("the kit's level for a bed is -43 LUFS");
+    expect(words).toContain("How it sounds is UNKNOWN");
+    expect(words).not.toContain("STATED by");
+    // Somebody else's measure is given as STATED, with who measured and who passed it on.
+    const withStated = levelListedWords(e, sets, -43, { x: { now: -43.04, before: -39.84, by: "the tools' owner", passedOn: "the lead" } }) as string;
+    expect(withStated).toContain("STATED by the tools' owner, measured on this list as the page plays it (passed on by the lead): -43.04 LUFS now, -39.84 before.");
+  });
+
+  it("a row that keeps the one-channel number gets no such line", () => {
+    expect(levelListedWords({ id: "y", row: "y", files: { opus: { lufs: -40 } } }, sets)).toBeNull();
+    for (const e of manifest.record.sfx) if (e.id !== "bed.room_tone") expect(e.levelListed, e.id).toBeUndefined();
+  });
+
+  it("the list names bed.room_tone once, under its own order, and the line agrees with the list's numbers", () => {
+    const mine = list.filter((x) => x.row === "bed.room_tone" || (x.ids ?? [x.id]).includes("bed.room_tone"));
+    expect(mine.length).toBe(1);
+    expect(mine[0].order).toBe(LEVEL_ORDER);
+    const piece = manifest.items["bed.room_tone"].pieces[0];
+    expect(mine[0].why[0]).toContain(`The list had ${piece.foldLufs} LUFS`);
+    expect(mine[0].why[0]).toContain(`The list has ${piece.lufs} LUFS now`);
+    expect(mine[0].why[0]).toContain(`the kit's level for a bed is ${bedLufs} LUFS`);
+    const said = mine[0].why[0].match(/plays at (-?[\d.]+) LUFS now and played at (-?[\d.]+) before/);
+    expect(said).toBeTruthy();
+    // The bed alone reads the kit's level within 0.5 dB as the page plays it (the manager's bound in M42).
+    expect(Math.abs(Number(said![1]) - bedLufs)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(Number(said![1]) - PAGE_PLAYS_STATED["bed.room_tone"].now)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(Number(said![2]) - PAGE_PLAYS_STATED["bed.room_tone"].before)).toBeLessThanOrEqual(0.05);
+    // Whatever else named the row is kept behind the level's line: nothing is dropped from the list.
+    expect(mine[0].why.slice(1).some((w) => w.startsWith("blind description"))).toBe(true);
+  });
+
+  it("it stands at the head of the beds: every other bed the list names comes after it, and the next line is a bed", () => {
+    const beds = (JSON.parse(fs.readFileSync(path.join(root, "sound/sounds.json"), "utf8")).sounds as { id: string; group: string }[]).filter((s) => s.group === "beds").map((s) => s.id);
+    const at = list.findIndex((x) => x.row === "bed.room_tone");
+    const others = list.map((x, i) => ({ x, i })).filter(({ x }) => x.row !== "bed.room_tone" && beds.includes(x.row));
+    expect(others.length).toBeGreaterThan(0);
+    for (const { x, i } of others) expect(i, x.row).toBeGreaterThan(at);
+    expect(beds).toContain(list[at + 1].row);
+  });
+
+  it("listenFirstOf puts such a row once, before the last class, and leaves every other line where it was", () => {
+    const d = "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like";
+    const sfx = [
+      { row: "a.one", id: "a.one.1", listenFirst: [d] },
+      { row: "bed.x", id: "bed.x", listenFirst: [d], levelListed: `${LEVEL_LISTED}: words` },
+      { row: "b.two", id: "b.two.1", listenFirst: ["cut again at no cost (kit/addenda/008, section 3.3)"] },
+      { row: "bed.y", id: "bed.y", levelListed: `${LEVEL_LISTED}: other words` },
+    ];
+    const out = listenFirstOf({ sfx, voice: [] }) as { row: string; order: string; why: string[] }[];
+    expect(out.map((x) => x.row)).toEqual(["b.two", "bed.x", "bed.y", "a.one"]);
+    expect(out[1]).toMatchObject({ order: LEVEL_ORDER, why: [`${LEVEL_LISTED}: words`, d] });
+    expect(out[2]).toMatchObject({ order: LEVEL_ORDER, why: [`${LEVEL_LISTED}: other words`] });
+    const without = listenFirstOf({ sfx: sfx.map(({ levelListed: _gone, ...e }) => e), voice: [] }) as { row: string }[];
+    expect(without.map((x) => x.row)).toEqual(["b.two", "a.one", "bed.x"]);
   });
 });
