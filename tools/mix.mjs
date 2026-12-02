@@ -298,7 +298,12 @@ export const soundLogOf = (take) => {
  * tape in the boombox) is told by the row's `source` in src/sound/player.ts; the log this command reads has
  * no such field yet, so such a row gets the radio's band here: STATED, to be mended with the boombox.
  */
-export const speakerBand = (row) => (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : row.kind === "music" || row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : null);
+// Decision B173 (the lead, Dec 2, 2026, 10:45 AM MT): the mixer follows the game. A band only where the game's
+// `bandOf` (src/sound/player.ts) gives one: a row on the radio's bus, which is the music, `bed.radio_static` and
+// `tape.hiss`; the tape's band for the tape's among them. `tape.buttons` and `tape.load` are a hand on the machine,
+// in the room, through no speaker: no band. tests/sound.band.test.ts holds this rule to the game's, row by row.
+export const speakerBand = (row) =>
+  row.kind === "music" ? (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : SOUND_TUNING.radioBandHz) : row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : row.id === "tape.hiss" ? SOUND_TUNING.tapeBandHz : null;
 
 /**
  * The tape over the radio (the lead's B107; the mixer follows the page, M40). The live player plays music from
