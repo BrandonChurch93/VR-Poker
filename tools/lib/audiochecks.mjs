@@ -443,3 +443,182 @@ export const hitsByDip = (samples, rate, checks, dipDb, withinDb = 20) => {
   }
   return count;
 };
+
+// ---- the pass marks of kit/addenda/012, section 3.2 (the manager's call M56) ----
+// Brandon's notes of Dec 2, 2026, about 12:30 PM MT, opened four remakes. The manager gave each a few marks that
+// need no ears: "starting numbers of mine for checks that need no ears. They are run beside the kit's own checks
+// and reported with every take." They are tell-tales, never a word on how a sound sounds. A number here is tuned
+// only with the reason logged and told to the lead first.
+
+/** The marks' numbers, as the addendum has them. */
+export const NOTE_MARKS = {
+  lowHz: 500, // "the energy below 500 Hz"
+  nearPeakSliceSeconds: 0.001, // "slices of 1 ms, by each slice's loudest sample"
+  nearPeakWithinDb: 20, // "within 20 dB of its peak"
+  runSliceSeconds: 0.01, // "slices of 10 ms"
+  runWithinDb: 25, // "within 25 dB of the file's loudest slice"
+  runJoinSeconds: 0.15, // "dips under 0.15 s joined"
+  ash: { lowShareUnder: 0.25, crestMaxDb: 18, minSeconds: 0.25, maxSeconds: 1.0 },
+  watch: { nearPeakMaxMs: 25, maxSeconds: 0.2, lowShareUnder: 0.1 },
+  peanut: { silenceSeconds: 0.1, minSeconds: 0.1, maxSeconds: 0.5 },
+  laugh: { runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 3 },
+};
+
+/** The power spectrum's sums of a whole cut: one transform of the cut, padded with silence to a power of two. */
+const spectrumSums = (samples, rate, hz) => {
+  let N = 1;
+  while (N < samples.length) N <<= 1;
+  const re = new Float64Array(N);
+  const im = new Float64Array(N);
+  for (let i = 0; i < samples.length; i++) re[i] = samples[i];
+  for (let i = 1, j = 0; i < N; i++) {
+    let bit = N >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const t = re[i];
+      re[i] = re[j];
+      re[j] = t;
+    }
+  }
+  for (let len = 2; len <= N; len <<= 1) {
+    const ang = (-2 * Math.PI) / len;
+    const wr0 = Math.cos(ang);
+    const wi0 = Math.sin(ang);
+    for (let i = 0; i < N; i += len) {
+      let wr = 1;
+      let wi = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = i + k;
+        const b = a + len / 2;
+        const xr = re[b] * wr - im[b] * wi;
+        const xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr;
+        im[b] = im[a] - xi;
+        re[a] += xr;
+        im[a] += xi;
+        const nwr = wr * wr0 - wi * wi0;
+        wi = wr * wi0 + wi * wr0;
+        wr = nwr;
+      }
+    }
+  }
+  let low = 0;
+  let all = 0;
+  for (let k = 0; k <= N / 2; k++) {
+    const p = re[k] * re[k] + im[k] * im[k];
+    all += p;
+    if ((k * rate) / N < hz) low += p;
+  }
+  return { low, all };
+};
+
+/** The share of a cut's energy that lies under `hz` (0 to 1). A silent cut gives 0. */
+export const lowShare = (samples, rate, hz = NOTE_MARKS.lowHz) => {
+  if (!samples.length) return 0;
+  const { low, all } = spectrumSums(samples, rate, hz);
+  return all > 0 ? low / all : 0;
+};
+
+/** How far the loudest sample stands over the cut's mean level (its RMS over the whole cut), in dB. A hiss is even, a knock is a spike. */
+export const crestDb = (samples) => db(peak(samples)) - db(rms(samples));
+
+/** How many milliseconds of a cut lie within `withinDb` of its peak: slices of 1 ms, each by its loudest sample. */
+export const msNearPeak = (samples, rate, withinDb = NOTE_MARKS.nearPeakWithinDb) => {
+  const top = peak(samples);
+  if (top === 0) return 0;
+  const { size, levels } = sliceLevels(samples, rate, NOTE_MARKS.nearPeakSliceSeconds);
+  const floor = top * Math.pow(10, -withinDb / 20);
+  let n = 0;
+  for (const v of levels) if (v >= floor) n++;
+  return (n * size * 1000) / rate;
+};
+
+/**
+ * The runs of sound of a cut, as the addendum counts them: slices of 10 ms, each by its loudest sample; a slice
+ * sounds when it is within 25 dB of the loudest slice; a dip shorter than `joinSeconds` does not part a run.
+ * Returns [{ start, end }] in seconds.
+ */
+export const soundRuns = (samples, rate, joinSeconds = NOTE_MARKS.runJoinSeconds, withinDb = NOTE_MARKS.runWithinDb) => {
+  const top = peak(samples);
+  if (top === 0) return [];
+  const { size, levels } = sliceLevels(samples, rate, NOTE_MARKS.runSliceSeconds);
+  const floor = top * Math.pow(10, -withinDb / 20);
+  const sec = size / rate;
+  const runs = [];
+  let start = -1;
+  for (let s = 0; s <= levels.length; s++) {
+    const loud = s < levels.length && levels[s] >= floor;
+    if (loud && start < 0) start = s;
+    if (!loud && start >= 0) {
+      runs.push({ start: start * sec, end: Math.min(samples.length / rate, s * sec) });
+      start = -1;
+    }
+  }
+  const joined = [];
+  for (const r of runs) {
+    const last = joined[joined.length - 1];
+    if (last && r.start - last.end < joinSeconds - 1e-9) last.end = r.end;
+    else joined.push({ ...r });
+  }
+  return joined;
+};
+
+const pct = (x) => `${(x * 100).toFixed(0)}%`;
+const runWords = (runs) => runs.map((r) => `${f(r.start)} to ${f(r.end)} s (${f(r.end - r.start)} s)`).join("; ") || "none";
+
+/** (1) cigar.ash: "under 25% of the energy below 500 Hz; the loudest sample no more than 18 dB over the cut's mean level; the cut 0.25 to 1.0 s long". */
+export const marksAsh = (samples, rate) => {
+  const M = NOTE_MARKS.ash;
+  const share = lowShare(samples, rate);
+  const crest = crestDb(samples);
+  const seconds = samples.length / rate;
+  return [
+    { name: "ash: energy under 500 Hz", pass: share < M.lowShareUnder, value: share, detail: `${pct(share)} of the cut's energy lies under ${NOTE_MARKS.lowHz} Hz (under ${pct(M.lowShareUnder)} asked)` },
+    { name: "ash: no spike", pass: crest <= M.crestMaxDb + 1e-9, value: crest, detail: `the loudest sample stands ${f(crest, 1)} dB over the cut's mean level (no more than ${M.crestMaxDb} dB asked: a hiss is even, a knock is a spike)` },
+    { name: "ash: length", pass: seconds >= M.minSeconds - 1e-9 && seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (${M.minSeconds} to ${M.maxSeconds} s asked)` },
+  ];
+};
+
+/** (2) watch.button: "no more than 25 ms within 20 dB of the peak; the cut no longer than 0.2 s; under 10% of the energy below 500 Hz". */
+export const marksWatch = (samples, rate) => {
+  const M = NOTE_MARKS.watch;
+  const ms = msNearPeak(samples, rate);
+  const share = lowShare(samples, rate);
+  const seconds = samples.length / rate;
+  return [
+    { name: "watch: a tick, not a click", pass: ms <= M.nearPeakMaxMs + 1e-9, value: ms, detail: `${f(ms, 0)} ms of the cut lie within ${NOTE_MARKS.nearPeakWithinDb} dB of its peak, in slices of 1 ms by each slice's loudest sample (no more than ${M.nearPeakMaxMs} ms asked)` },
+    { name: "watch: length", pass: seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (no longer than ${M.maxSeconds} s asked)` },
+    { name: "watch: energy under 500 Hz", pass: share < M.lowShareUnder, value: share, detail: `${pct(share)} of the cut's energy lies under ${NOTE_MARKS.lowHz} Hz (under ${pct(M.lowShareUnder)} asked)` },
+  ];
+};
+
+/** (3) peanut.ashtray, piece 1: "one hit only (no second sound after a silence of 0.1 s or more); the cut 0.1 to 0.5 s long". */
+export const marksPeanut = (samples, rate) => {
+  const M = NOTE_MARKS.peanut;
+  const runs = soundRuns(samples, rate, M.silenceSeconds);
+  const seconds = samples.length / rate;
+  return [
+    { name: "peanut: one hit only", pass: runs.length === 1, value: runs.length, detail: `${runs.length} sound${runs.length === 1 ? "" : "s"} parted by a silence of ${M.silenceSeconds} s or more (one asked): ${runWords(runs)}; counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice` },
+    { name: "peanut: length", pass: seconds >= M.minSeconds - 1e-9 && seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (${M.minSeconds} to ${M.maxSeconds} s asked)` },
+  ];
+};
+
+/** (4) Vince's laugh, C6.21: "one unbroken run of at least 0.3 s; no silence of 0.3 s or more lies between its first and its last sound; the cut is no longer than 3 s". */
+export const marksLaugh = (samples, rate) => {
+  const M = NOTE_MARKS.laugh;
+  const runs = soundRuns(samples, rate);
+  const longest = runs.reduce((t, r) => Math.max(t, r.end - r.start), 0);
+  const gaps = runs.slice(1).map((r, i) => r.start - runs[i].end);
+  const widest = gaps.reduce((t, g) => Math.max(t, g), 0);
+  const seconds = samples.length / rate;
+  return [
+    { name: "laugh: one unbroken run", pass: longest >= M.runMinSeconds - 1e-9, value: longest, detail: `the longest unbroken run is ${f(longest)} s (at least ${M.runMinSeconds} s asked); ${runs.length} run${runs.length === 1 ? "" : "s"}: ${runWords(runs)}; counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, dips under ${NOTE_MARKS.runJoinSeconds} s joined` },
+    { name: "laugh: no silence inside", pass: widest < M.silenceMaxSeconds - 1e-9, value: widest, detail: `the widest silence between the first and the last sound is ${f(widest)} s (under ${M.silenceMaxSeconds} s asked)${gaps.length ? `; the silences: ${gaps.map((g) => f(g)).join(", ")} s` : ""}` },
+    { name: "laugh: length", pass: seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (no longer than ${M.maxSeconds} s asked)` },
+  ];
+};
+
+/** Which marks a row has: the three sound rows and the one voice row of kit/addenda/012, section 3.2. Null for every other row. */
+export const NOTE_MARK_ROWS = { "cigar.ash": marksAsh, "watch.button": marksWatch, "peanut.ashtray": marksPeanut, "C6.21": marksLaugh };
+export const passMarksOf = (rowId) => NOTE_MARK_ROWS[rowId] ?? null;

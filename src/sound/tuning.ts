@@ -47,8 +47,6 @@ export const TUNING = {
   bedFadeSeconds: 0.5,
   /** How many of the rows skipped for a file not loaded the player keeps by name, for the stats line. */
   skippedKept: 8,
-  /** How long after the radio's last piece stopped the static under it stops too. */
-  radioStaticAfterSeconds: 10,
 
   // ---- live playing only (src/sound/player.ts); the offline mix has its own tool ----
   /** kit/12-SOUND.md, section 7: "one speaker, narrow band". The band of the radio, and of the tape,

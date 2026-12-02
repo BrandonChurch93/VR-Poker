@@ -16,7 +16,7 @@
 //     its distance from the head. While a voice sounds, the table's sounds are turned down by
 //     mix.voiceOverRestMinDb
 //   loops by the list's loop points
-//   the radio as one small speaker: one channel, a narrow band, from its place, static under it;
+//   the radio as one small speaker: one channel, a narrow band, from its place, static in its gaps;
 //     the tape wider and louder (kit/12-SOUND.md, section 7)
 // In capture this file is never made: nothing plays, and `npm run mix` reads the same log.
 import type { ShowcaseConfig } from "../core/config";

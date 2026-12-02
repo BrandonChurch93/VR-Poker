@@ -27,6 +27,7 @@ const room = !process.argv.includes("--no-room");
 const takeFile = flag("take", null);
 // --limiter: M41's proof (iii): each take again with the limiter alone, set against the render with the guard off.
 // --page: and once more with the guard as the page has it (the limiter, then the fixed curve).
+//   Every sample over the line after it is named: the frame, the ear, the value, the take's tick and what sounded.
 const withPage = process.argv.includes("--page");
 const withLimiter = withPage || process.argv.includes("--limiter");
 const seeds = takeFile ? [] : String(flag("seeds", "1987,2,3")).split(",").map(Number);
@@ -153,6 +154,16 @@ try {
             const o = await page.evaluate((d) => soundOffline.overLast(d), p.thresholdDb);
             answer.page = { what: "the same take with the guard as the page has it (the limiter, then the fixed curve)", limiterState: c.stats.limiter, topDb: o.topDb, over: o.over, guardHolds: c.stats.guardHolds, guardHeldSeconds: c.stats.guardHeldSeconds, guardDeepestDb: c.stats.guardDeepestDb };
             console.log(`${job.name}, THE PAGE'S GUARD (the limiter ${c.stats.limiter}, then the fixed curve): highest sample ${o.topDb.toFixed(6)} dB, ${o.over} samples over ${p.thresholdDb} dB. The count (M37, read before the limiter): ${c.stats.guardHolds} holds, ${(c.stats.guardHeldSeconds * 1000).toFixed(0)} ms, deepest ${c.stats.guardDeepestDb.toFixed(3)} dB. ${secs()} s.`);
+            // A sample over the line after the page's guard is named: the take's tick (the frame less the guard's
+            // own delay, the limiter's look and the curve's filters), its value, and what sounded on that tick.
+            const curveDelay = 173;
+            answer.page.overAt = o.where.map((w) => {
+              const tick = Math.min(job.take.ticks, Math.floor((Math.max(0, w.frame - p.delay - curveDelay) / rate) * hz));
+              const rows = soundingAt(job.take, hz, tick);
+              const of = (kind) => [...new Set(rows.filter((r) => r.kind === kind).map((r) => r.id))].sort();
+              return { frame: w.frame, ear: w.ear === 0 ? "left" : "right", value: w.value, db: w.db, overTheLineDb: w.db - p.thresholdDb, tick, seconds: Number((w.frame / rate).toFixed(4)), voice: of("voice"), oneShot: of("one-shot"), radio: of("radio"), bed: of("bed") };
+            });
+            for (const w of answer.page.overAt) console.log(`  over ${p.thresholdDb} dB after the page's guard: frame ${w.frame} (${w.seconds} s, the take's tick ${w.tick}), ${w.ear} ear, sample ${w.value} (${w.db.toFixed(8)} dB, ${w.overTheLineDb.toExponential(2)} dB over the line); voice: ${w.voice.join(", ") || "none"}; one-shot: ${w.oneShot.join(", ") || "none"}; radio: ${w.radio.join(", ") || "none"}; beds: ${w.bed.join(", ") || "none"}`);
           }
         }
         mkdirSync(join(root, "out/work/sound"), { recursive: true });

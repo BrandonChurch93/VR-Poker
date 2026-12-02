@@ -166,3 +166,17 @@ export const turnedDownUnderVoice = (row: { id: string; kind: string }, bedIds: 
 
 /** Decibels as a straight gain. */
 export const gainOfDb = (db: number): number => Math.pow(10, db / 20);
+
+/**
+ * THE TRIM OF ONE SOUND, in decibels: config `mix.trimDb`, by the sound's id (Brandon's notes at Review
+ * stop 2, the manager's calls M57 and M58). 0 for an id that has none. It is laid over the level the
+ * sound's class has, and it is written into the row's own gain in the sound log (`trimGainOf`), so the
+ * page's player and the offline mixer, which both play a row at its gain, play the same number.
+ */
+export const trimDbOf = (id: string, mix: { trimDb?: Readonly<Record<string, number>> } | undefined): number => {
+  const db = mix?.trimDb?.[id];
+  return typeof db === "number" && Number.isFinite(db) ? db : 0;
+};
+
+/** The trim as a straight gain, to six places as every gain of the log is. 1 for an id that has none. */
+export const trimGainOf = (id: string, mix: { trimDb?: Readonly<Record<string, number>> } | undefined): number => Math.round(gainOfDb(trimDbOf(id, mix)) * 1e6) / 1e6;
