@@ -32,11 +32,6 @@
  ],
  "uv": "TEXCOORD_0",
  "groups": {
-  "neon": {
-   "seconds": 239.3,
-   "top": 5.460573,
-   "mean": 0.040229
-  },
   "lamp": {
    "seconds": 434.6,
    "parts": {
@@ -77,6 +72,11 @@
    },
    "top": 0.687346,
    "mean": 0.066658
+  },
+  "neon": {
+   "seconds": 239.3,
+   "top": 5.460573,
+   "mean": 0.040229
   },
   "fill": {
    "seconds": 79.2,
