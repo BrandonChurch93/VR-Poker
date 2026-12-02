@@ -1043,6 +1043,166 @@
      "peakDb": -20.8
     }
    }
+  },
+  {
+   "id": "money.drop.1",
+   "row": "money.drop",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.drop.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0.23,
+    "end": 0.84
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.58
+   },
+   "seconds": 0.61,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.drop.1.ogg",
+     "bytes": 9947,
+     "sha256": "b239f78ead4ab7af",
+     "seconds": 0.61,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -5.4
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.drop.1.mp3",
+     "bytes": 16148,
+     "sha256": "4606ad144f15f2ab",
+     "seconds": 0.61,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -5.9
+    }
+   }
+  },
+  {
+   "id": "money.drop.2",
+   "row": "money.drop",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.drop.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 2,
+   "cut": {
+    "start": 1.12,
+    "end": 2.26
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 1.11
+   },
+   "seconds": 1.14,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.drop.2.ogg",
+     "bytes": 17316,
+     "sha256": "2795b4c967a296d1",
+     "seconds": 1.14,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.5
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.drop.2.mp3",
+     "bytes": 28820,
+     "sha256": "06cbece2f31da272",
+     "seconds": 1.14,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.5
+    }
+   }
+  },
+  {
+   "id": "money.drop.3",
+   "row": "money.drop",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.drop.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 3,
+   "cut": {
+    "start": 2.89,
+    "end": 3.3
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.38
+   },
+   "seconds": 0.41,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.drop.3.ogg",
+     "bytes": 7201,
+     "sha256": "ccadcd14367c6e87",
+     "seconds": 0.41,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -25.7
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.drop.3.mp3",
+     "bytes": 11540,
+     "sha256": "3fb60ba5c529ec87",
+     "seconds": 0.41,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -26
+    }
+   }
+  },
+  {
+   "id": "money.drop.4",
+   "row": "money.drop",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/money.drop.take1.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 4,
+   "cut": {
+    "start": 3.77,
+    "end": 4.59
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.79
+   },
+   "seconds": 0.82,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/money.drop.4.ogg",
+     "bytes": 12936,
+     "sha256": "bcdafb0f4c2cf734",
+     "seconds": 0.82,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -1
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/money.drop.4.mp3",
+     "bytes": 21332,
+     "sha256": "b467314e5333a1d0",
+     "seconds": 0.82,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -1.1
+    }
+   }
   }
  ],
  "voice": [
