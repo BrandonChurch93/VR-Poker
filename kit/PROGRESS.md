@@ -72,13 +72,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 2, 2026, 9:04 AM MT
+- Tick: Dec 2, 2026, 9:09 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 4 h 60 min (open); phase 4 4 h 60 min (open); phase 5 4 h 60 min (open).
-- Last status: Dec 2, 2026, 9:04 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 5 h 06 min (open); phase 4 5 h 06 min (open); phase 5 5 h 06 min (open).
+- Last status: Dec 2, 2026, 9:04 AM MT, 6 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -912,3 +912,4 @@ none
 - Task 1, continued, 8:43 to 8:58: the wake-up run of 8:36 came into this turn (silenced; approved pictures 15 OK; clock run); join 27 built, gated, uploaded at about 8:48 and seen signed out in the desktop Chrome (lobby, Credits, the seat); `scratch/join27` deleted on origin; join 28 (the one sound join) gathered at `752dce5f` at 8:46:34 and in its checks; B131 (the limiter follows), B132 (the buyer's loop), B133 (B112's reading); the manager mailed at 8:56 AM MT; the two further pairs of cut 1 compared by the lead (the same bytes); next: Status 26, land join 28 when its seven checks are exit 0, its upload and look, then join 29.
 - Task 1, continued, 8:58 to 9:05: the manager's mail of 8:55 (M44, M45, M41 whole, Sal's reach asked of Brandon) logged and passed on; hand-overs and heartbeats of seven helpers read and answered; B134 to B140; `r5`, `r6` and `tools_owner_four` started; cut 2's four attached pairs compared (the same bytes); join 28's whole vitest still running; next: Status 26, then land join 28.
 - Task 1, continued, 9:05 to 9:10: Status 26 stamped 9:04 and its four pictures shared; the manager mailed at 9:08; `r5` and `r6` answered, B136 corrected (B142); B141; join 28's vitest exit 0 (1,390 passed), build, hostcheck, parts, determinism exit 0, the sound check running; next: land join 28, its upload and signed-out look, RENDER to `tools_owner_four`, the word to the helpers, then join 29.
+- Task 1, continued, 9:08 to 9:12: JOIN 28 LANDED on main `3b25ed4c`, pushed 9:08:46 AM MT (seven checks exit 0 on `752dce5f`; main differs from it only in `kit/CLOCK.json` and `kit/PROGRESS.md`); built on main (exit 0), the upload gate passed 9:09:15, `hostcheck --strict` 14 of 14, UPLOADED at 9:11 AM MT; MEASURED through the proxy at 9:11:31: the served script `assets/index-DpEdzjQf.js` is byte for byte the built one (1,685,638 bytes); the signed-out look in a desktop browser is still owed (the Push log and Live address lines with it). RENDER given to `tools_owner_four` on `3b25ed4c` at 9:10; `sound_files_two` told there is no `lufsAfterBand` item for it (the mixer is the tools owner's file); `sound_engine_four` told to merge main and run its three proofs; `head_builder_five` given B142. In at 9:08 to 9:10, not yet written up: `faces_owner_three`'s hand-over (`agent/faces` `50b81da1`, code as tested `00cc082`; its merge `5b6a1593` without the trailer stands; the second collar head's ten frames, sets P and Y), `look_builder_three`'s item 2 (`agent/world` `fed97ec6`: the room's still objects 12 draws to 5, 0 of 4,161,600 pixels differ at V1, V2, V3; `tests/room.light.test.ts` changed). Mail to the manager at 9:12. Status 26 delivered at about 9:13 AM MT (stamped 9:04), no notification.
