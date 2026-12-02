@@ -58,6 +58,8 @@
       "spine_2Below": 0.96,
       "blendM": 0.06,
       "underSleeveDeeperM": 0.016,
+      "armholeClearM": 0.125,
+      "armholeNote": "the waistcoat and the shirt front are cut away within this far of a shoulder joint: the sleeve top (radius 0.088) is set in there and turns with the arm",
       "underSleeveWithinM": 0.13,
       "underSleeveNote": "within this far of a shoulder joint the waistcoat and shirt lie this much deeper under the jacket (they are not seen there), so the set-in sleeve never cuts them when the arm reaches"
     },
@@ -180,7 +182,9 @@
     "upperDir": [0.33, -0.02, -0.94],
     "foreDir": [0.2, -0.09, -0.96],
     "sleeveR": [0.088, 0.08, 0.068],
-    "sleeveEndsBeforeWristM": 0.015,
+    "sleeveEndsBeforeWristM": 0.021,
+    "wristBendFromToM": [0.0, 0.04],
+    "wristBendNote": "the wrist bends between these two distances past the wrist joint, so the sleeve, the cuff and the clay under them all keep to the forearm and the clay never slides out of the cuff when the hand bends",
     "collarBoneFromX": 0.04
   },
   "hand": {

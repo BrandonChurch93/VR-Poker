@@ -6,6 +6,7 @@
 #
 # Reads config/showcase.json, pipeline/blender/sal/body.json, actions.json, and (read only) sal.json and the head's
 # file. Writes out/work/sal/ (git-ignored). Needs Blender: bash pipeline/blender/install.sh
+# Needs the head's starting file: bash pipeline/blender/look/fetch_templates.sh (step 0 below runs it when it is missing).
 # Needs copies of the approved pictures for the sheets; they are made here, the originals are only read.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -18,8 +19,17 @@ run() { "$BL" --background --factory-startup --python "$HERE/build_body.py" -- c
 
 mkdir -p "$OUT/ref"
 # the head (the head builder's script): built only when its file is missing; the body measures it, never changes it
+# A fresh clone has no starting head: fetch it once with  bash pipeline/blender/look/fetch_templates.sh
+# The script stops here when the head cannot be built, so that a body is never measured on sal.json's numbers unseen.
 if [ ! -f "$HEAD/sal-head.film.glb" ]; then
+  if [ ! -d .tools/templates/ICT-FaceKit ]; then
+    bash pipeline/blender/look/fetch_templates.sh
+  fi
   "$BL" --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit "$HEAD" --export | tail -2
+fi
+if [ ! -f "$HEAD/sal-head.film.glb" ]; then
+  echo "STOP: the head file $HEAD/sal-head.film.glb could not be built. Run: bash pipeline/blender/look/fetch_templates.sh  and read the error above." >&2
+  exit 1
 fi
 # copies of the approved pictures (never the originals)
 python3 - <<'PY'

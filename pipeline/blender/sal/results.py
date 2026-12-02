@@ -158,10 +158,20 @@ if F and F.get('actions'):
     w(f"{f['keysOffTheStepGrid']} keys off the grid of 1/{a['stepHz (config clock.puppetStepHz)']} s (config `clock.puppetStepHz`), {f['channelsOnNeckOrHead']} channels on `neck` or `head`,")
     w(f"longest {f['longestSeconds']} s, {f['keysWritten']} keys. Keys are written only where a pose changes.")
     w('')
-    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) |')
-    w('| --- | --- | --- | --- | --- | --- | --- | --- |')
+    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) |')
+    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
     for p in a['performances']:
-        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} |")
+        it, ip = p.get('inTrunkM', {}), p.get('inTrunkPoints', {})
+        arms = ' | '.join(f"{ip.get(c, 0)}, {it.get(c, 0):.4f}" for c in ('hand', 'lowerSleeve', 'upperSleeve'))
+        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} | {arms} |")
+    w('')
+    ps = a['performances']
+    w(f"Counts, MEASURED, of {len(ps)} performances: {sum(1 for p in ps if p['layersWorstM'] < -0.001 or p.get('throughPoints', 0))} with a layer fault; "
+      f"{sum(1 for p in ps if p['tableWorstM'] >= 0.002)} with a point 0.002 m or deeper in the table stand-in; "
+      f"{sum(1 for p in ps if p['reachShortM'] > 0)} with a reach that stops short; "
+      f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('hand', 0))} with a hand point deeper than 0.002 m in the trunk; "
+      f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('lowerSleeve', 0))} with a lower-sleeve point deeper than 0.002 m in the trunk; "
+      f"{sum(1 for p in ps if p.get('inThighPoints', {}).get('hand', 0) or p.get('inThighPoints', {}).get('lowerSleeve', 0))} with a hand or sleeve point in a thigh.")
     w('')
     built = {}
     for p in a['performances']:
@@ -208,7 +218,8 @@ if F and F.get('actions'):
     w('')
     w('### No clothing through the body, over every step of every action (job 2)')
     w('')
-    w('Two measures, both MEASURED on the film level. Neither is zero, so this check DOES NOT PASS yet.')
+    bad = sum(1 for k in lay if lay[k][0] < -0.001 or lay[k][1]) + sum(1 for k in thr if thr[k][1])
+    w('Two measures, both MEASURED on the film level. ' + ('Every pair reads 0 points through and no gap under -0.001 m in every step of every performance built.' if not bad else 'Not every pair is zero, so this check DOES NOT PASS yet.'))
     w('')
     w('Measure 1, the layer gap: at rest, each point of an inner layer is paired with the point of the outer layer straight')
     w('out over it (within 3 cm, the outermost face). In every pose the gap of the pair is read; negative means the inner')
@@ -223,10 +234,30 @@ if F and F.get('actions'):
         t = thr.get(k, [0, 0, '', None])
         w(f"| {k} | {watched.get(k)} | {lay[k][0]:.4f}, {lay[k][1]}, {lay[k][2] or 'none'} | {t[0]:.4f}, {t[1]}, {t[2] or 'none'}, {t[3] or ''} |")
     w('')
-    w('What these measures do not see: a hand entering the trunk, a sleeve against the trunk, a finger against a finger.')
+    w('What these two measures do not see: a finger against a finger; the head and the neck against a hand.')
     w('There is no clay under the clothes (only the hands, the wrists and the neck are clay), so a body cannot show')
-    w('through the trunk\'s cloth. The worst places are the front of the shoulder, where the sleeve is set into the jacket')
-    w('and turns with the arm over the waistcoat and shirt, and the wrist inside the cuff when the hand bends far.')
+    w("through the trunk's cloth. The waistcoat and the shirt front are cut away round the sleeve's set-in top")
+    w('(`trunk.bones.armholeClearM`), and the wrist bends past the cuff (`arm.wristBendFromToM`): both mends are in `body.json`.')
+    w('')
+    w('### A hand or a sleeve inside the trunk or a thigh (a third measure, added Dec 2)')
+    w('')
+    ait = [v for k, v in a.items() if k.startswith('armsInTrunk (')]
+    if ait:
+        ait = ait[0]
+        rest = a[[k for k in a if k.startswith('armsInTrunkAtRest')][0]]
+        wat = a['armsInTrunkPointsWatched']
+        w('The trunk is taken as a solid from its own outline numbers (`body.json` `trunk.profile`, the outside of the jacket, hem to')
+        w('top), turned with the spine bones; each thigh as a round bar from hip to knee. The shoulders\' own move is not in the solid.')
+        w('The line of 0.002 m is this file\'s own (the same as the table\'s); the kit gives none. All MEASURED.')
+        w('')
+        w('| Points of | Watched | Deepest in the trunk (m), most points past 2 mm, where | Deepest in a thigh (m), most points, where | Deepest at rest, set in by the build (m) |')
+        w('| --- | --- | --- | --- | --- |')
+        names = {'hand': 'the clay hands and the ring', 'lowerSleeve': 'the cuffs and the sleeves below the elbow', 'upperSleeve': 'the sleeves above the elbow (deeper than at rest)'}
+        for c, v in ait.items():
+            w(f"| {names[c]} | {wat[c]} | {v['trunk'][0]:.4f}, {v['trunk'][1]}, {v['trunk'][2] or 'none'} | {v['thigh'][0]:.4f}, {v['thigh'][1]}, {v['thigh'][2] or 'none'} | {rest[c]:.4f} |")
+        w('')
+        w('The sleeves are set into the trunk at rest by the build (the last column): his arms hang against his sides and the')
+        w('sleeve passes into the jacket there. So the lower-sleeve number is not zero even before he moves.')
     w('')
     w('### Against the table (a plain stand-in: a disc of the table\'s size with the rail; the real table is the table owner\'s)')
     w('')

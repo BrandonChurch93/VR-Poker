@@ -165,9 +165,18 @@ def solve(v):
         M[n] = rest[n].copy()
     lean, side, twist = (math.radians(x) for x in v[0:3])
     prev = 'hips'
+    # the rail holds his belly: when he leans forward the two lower joints of the spine turn no further than the rail
+    # lets them (rules.railHoldsBellyDeg), and the chest takes the rest. Leaning back is shared out as before.
+    leans = {n: lean * R['spineShares'][n] for n in ('spine_1', 'spine_2', 'chest')}
+    if lean > 0:
+        for n in ('spine_1', 'spine_2'):
+            most = math.radians(R['railHoldsBellyDeg'][n])
+            if leans[n] > most:
+                leans['chest'] += leans[n] - most
+                leans[n] = most
     for n in ('spine_1', 'spine_2', 'chest'):
         s = R['spineShares'][n]
-        q = (Quaternion((0, 1, 0), twist * s) @ Quaternion((0, 0, 1), -side * s) @ Quaternion((1, 0, 0), lean * s))
+        q = (Quaternion((0, 1, 0), twist * s) @ Quaternion((0, 0, 1), -side * s) @ Quaternion((1, 0, 0), leans[n]))
         Q[n] = q
         M[n] = M[prev] @ loc[n] @ q.to_matrix().to_4x4()
         prev = n
@@ -202,19 +211,35 @@ def solve(v):
         if lift > 0:
             W[2] += lift
         l1, l2 = S['len'][sd]
-        to = W - Sp
-        dist = np.linalg.norm(to)
         far = (l1 + l2) * 0.995
-        if dist > far:
-            info['short'][k] = float(dist - far)
-            W = Sp + to / dist * far
-            dist = far
-        a = (W - Sp) / dist
-        x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
-        hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
-        h = np.array(v[o + 9:o + 12])
-        h = _unit(h - np.dot(h, a) * a)
-        E = Sp + a * x + h * hgt
+        for _try in range(5):
+            to = W - Sp
+            dist = np.linalg.norm(to)
+            info['short'][k] = 0.0
+            if dist > far:
+                info['short'][k] = float(dist - far)
+                W = Sp + to / dist * far
+                dist = far
+            a = (W - Sp) / dist
+            x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
+            hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
+            h = np.array(v[o + 9:o + 12])
+            h = _unit(h - np.dot(h, a) * a)
+            E = Sp + a * x + h * hgt
+            # the sleeve on the forearm: no point of it under the table's top (its hem is wider than the wrist is high)
+            f = (W - E) / np.linalg.norm(W - E)
+            u1 = _unit(np.cross(f, [0.0, 0.0, 1.0]) if abs(f[2]) < 0.99 else [1.0, 0.0, 0.0])
+            u2 = np.cross(f, u1)
+            need = 0.0
+            for back, rad in S['sleeveRings']:
+                c = W - f * back
+                for ia in range(12):
+                    ang = 2 * math.pi * ia / 12
+                    q = c + (u1 * math.cos(ang) + u2 * math.sin(ang)) * rad
+                    need = max(need, _surface(q) + R['sleeveAboveTableM'] - q[2])
+            if need <= 1e-5:
+                break
+            W = W + np.array([0.0, 0.0, need])
         Ru = _swing(U0, E - Sp)
         Mu = _with_rot(U0, Ru)
         Q['upper_arm' + sd] = (U0.to_3x3().normalized().inverted() @ Ru).to_quaternion()
@@ -387,6 +412,11 @@ def _measure(G, ev):
                 n_thr += 1
                 if back[3] > worst:
                     worst, at = back[3], [round(float(x), 3) for x in c['rest'][kk]]
+                if os.environ.get('SAL_DEBUG'):
+                    ob = G['OBJS'][c['inner']]
+                    gn = [g.name for g in ob.vertex_groups]
+                    print('DEBUG through', c['inner'], c['outer'], round(back[3], 4), c['rest'][kk].round(3), 'now', co_i[i].round(3), 'normal', nr_i[i].round(2),
+                          {gn[g.group]: round(g.weight, 2) for g in ob.data.vertices[int(i)].groups if g.weight > 0.01})
         out['through'][c['inner'] + ' under ' + c['outer']] = (worst, n_thr, at)
     r0, cy = S['tableR'], S['tableY']
     for name in ('sal_body', 'sal_jacket', 'sal_shirt', 'sal_waistcoat', 'sal_ring', 'sal_buttons', 'sal_trousers'):
@@ -397,6 +427,106 @@ def _measure(G, ev):
         inside = (depth > 0) & (co[:, 2] > S['top'] - S['tableThick'])
         d = depth[inside]
         out['table'][name] = (float(d.max()) if len(d) else 0.0, int((d > 0.002).sum()))
+        if os.environ.get('SAL_DEBUG') and len(d) and d.max() > 0.002:
+            ob = G['OBJS'][name]
+            gn = [g.name for g in ob.vertex_groups]
+            i = int(np.where(inside)[0][int(d.argmax())])
+            print('DEBUG table', name, round(float(d.max()), 4), 'now', co[i].round(3), 'rest', np.array(ob.data.vertices[i].co).round(3),
+                  {gn[g.group]: round(g.weight, 2) for g in ob.data.vertices[i].groups if g.weight > 0.01})
+    return out
+
+
+# ---------------------------------------------------------------- an arm or a hand inside the trunk or a thigh
+ARM_CLASSES = ('hand', 'lowerSleeve', 'upperSleeve')
+
+
+def _solid_setup(G):
+    """What the layer checks do not see: a hand, a cuff or a sleeve pushed INTO the trunk or a thigh.
+    The trunk is taken as a solid from its own outline numbers (body.json trunk.profile, the outside of the jacket,
+    from the jacket's hem to its top), turned with the spine bones as the clothes are; each thigh as a round bar from
+    hip to knee (trousers.thighR). The shoulders' own move (shrug, forward) is not in this solid.
+    Watched: every point of the clay hands and the ring ('hand'); every point of the cuffs and of the sleeves and
+    their buttons that keeps mostly to the forearm or the hand ('lowerSleeve'); the sleeve points that keep mostly
+    to the upper arm ('upperSleeve': these are set into the trunk at rest, so for them the number is how much DEEPER
+    than at rest)."""
+    B, DZ, TOR, J = G['B'], G['DZ'], G['TOR'], G['J']
+    zs = np.linspace(J['hemZ'], J['topZ'], 240)
+    S['solid'] = {'z': zs, 'tab': np.array([TOR(z) for z in zs]), 'DZ': DZ, 'lo': J['hemZ'], 'hi': J['topZ']}
+    TB = G['TB']
+    S['solid']['cuts'] = [('hips', -1e9), ('spine_1', TB['hipsBelow']), ('spine_2', TB['spine_1Below']), ('chest', TB['spine_2Below'])]
+    S['solid']['blend'] = TB['blendM']
+    hip, knee = np.array(G['LEGJ']['hip'], float), np.array(G['LEGJ']['knee'], float)
+    S['solid']['thighs'] = [(hip * [sx, 1, 1], knee * [sx, 1, 1]) for sx in (1, -1)]
+    S['solid']['thighR'] = B['trousers']['thighR']
+    pick = {}
+    for name in ('sal_body', 'sal_ring', 'sal_shirt', 'sal_jacket', 'sal_buttons'):
+        ob = G['OBJS'][name]
+        gn = [g.name for g in ob.vertex_groups]
+        cls = {c: [] for c in ARM_CLASSES}
+        for v in ob.data.vertices:
+            n = gn[max(v.groups, key=lambda g: g.weight).group].split('_')[0]
+            if n in ('hand', 'thumb', 'index', 'middle', 'ring', 'little', 'forearm'):
+                cls['hand' if name in ('sal_body', 'sal_ring') else 'lowerSleeve'].append(v.index)
+            elif n == 'upper' and name in ('sal_jacket', 'sal_buttons'):
+                cls['upperSleeve'].append(v.index)
+        pick[name] = {c: np.array(i, int) for c, i in cls.items() if i}
+    S['solid']['pick'] = pick
+    S['solid']['rest'] = None
+    ev = _eval(G)
+    S['solid']['rest'] = {name: {c: _solid_depth(G, ev[name][0][i])[0] for c, i in cl.items()} for name, cl in pick.items()}
+
+
+def _solid_depth(G, pts):
+    """How deep each point lies inside the trunk solid and inside a thigh (0 when outside), in metres."""
+    so = S['solid']
+    pb = G['ARMO'].pose.bones
+    mats = {n: np.array(pb[n].matrix @ S['rest'][n].inverted()) for n, _ in so['cuts']}
+    p = np.c_[pts, np.ones(len(pts))]
+    q = pts.copy()
+    b = so['blend']
+    for _ in range(4):                                   # back to where the point lies on the trunk at rest
+        z = q[:, 2] - so['DZ']
+        M = np.zeros((len(pts), 4, 4))
+        tot = np.zeros(len(pts))
+        for k, (name, lo) in enumerate(so['cuts']):
+            hi = so['cuts'][k + 1][1] if k + 1 < len(so['cuts']) else 1e9
+            t0 = np.clip((z - (lo - b)) / (2 * b), 0, 1)
+            t1 = np.clip((z - (hi - b)) / (2 * b), 0, 1)
+            w = (t0 * t0 * (3 - 2 * t0)) * (1 - t1 * t1 * (3 - 2 * t1))
+            M += w[:, None, None] * mats[name]
+            tot += w
+        M /= tot[:, None, None]
+        q = np.linalg.solve(M, p[:, :, None])[:, :3, 0]
+    z = q[:, 2] - so['DZ']
+    rx, ryf, ryb, cy, e = (np.interp(z, so['z'], so['tab'][:, k]) for k in range(5))
+    yy = q[:, 1] - cy
+    ry = np.where(yy < 0, ryf, ryb)
+    f = (np.abs(q[:, 0] / rx) ** e + np.abs(yy / ry) ** e) ** (1 / e)
+    r = np.hypot(q[:, 0], yy)
+    d = np.where(f > 1e-6, r * (1 / np.maximum(f, 1e-6) - 1), np.minimum(rx, ry))
+    d = np.minimum(d, np.minimum(z - so['lo'], so['hi'] - z))
+    trunk = np.maximum(d, 0.0)
+    thigh = np.zeros(len(pts))
+    for a, c in so['thighs']:
+        ac = c - a
+        t = np.clip(((pts - a) @ ac) / (ac @ ac), 0, 1)
+        dist = np.linalg.norm(pts - (a + t[:, None] * ac), axis=1)
+        thigh = np.maximum(thigh, so['thighR'] - dist)
+    return trunk, np.maximum(thigh, 0.0)
+
+
+def _measure_solid(G, ev):
+    out = {}
+    for c in ARM_CLASSES:
+        out[c] = [0.0, 0, 0.0, 0]                       # trunk: deepest, points over 2 mm; thigh: deepest, points over 2 mm
+    for name, cl in S['solid']['pick'].items():
+        for c, i in cl.items():
+            trunk, thigh = _solid_depth(G, ev[name][0][i])
+            if c == 'upperSleeve':
+                trunk = np.maximum(trunk - S['solid']['rest'][name][c], 0.0)
+            o = out[c]
+            o[0], o[1] = max(o[0], float(trunk.max())), o[1] + int((trunk > 0.002).sum())
+            o[2], o[3] = max(o[2], float(thigh.max())), o[3] + int((thigh > 0.002).sum())
     return out
 
 
@@ -410,21 +540,44 @@ def run(G):
     S['felt'] = G['TABLE_Z']
     S['feltR'] = G['B']['sources']['feltRadiusM']
     S['hz'] = G['C']['clock']['puppetStepHz']
+    ARMJ, l2 = G['B']['arm'], G['B']['arm']['foreM']
+    hem = ARMJ['sleeveEndsBeforeWristM']
+    r1, r2 = ARMJ['sleeveR'][1], ARMJ['sleeveR'][2]
+    # rings of the lower sleeve, as [how far back from the wrist, radius]: the hem with its seam and buttons, and two more up the forearm
+    S['sleeveRings'] = [[hem + b, r2 + (r1 - r2) * b / (l2 - hem) + 0.004] for b in (0.0, 0.06, 0.12)]
     _setup(G)
     _rest_pose(G)
     _cover_setup(G)
+    _solid_setup(G)
     arm = G['ARMO']
+    if G['OPT'].get('poses'):
+        # a tool for the one who writes poses:  --poses  prints the checks of every pose on its own, held
+        S['where'] = {}
+        for name in A['poses']:
+            Q, info = solve(pose_vec(name))
+            apply(G, Q)
+            ev = _eval(G)
+            m = _measure(G, ev)
+            so = _measure_solid(G, ev)
+            print('POSE', name.ljust(24), 'short L %.3f R %.3f' % tuple(info['short']),
+                  '| layers %.4f' % min([g for g, n in m['layers'].values()] or [0]), 'through', sum(n for d, n, at in m['through'].values()),
+                  '| table %.4f' % max(d for d, n in m['table'].values()),
+                  '| hand in trunk %.4f, lower sleeve %.4f, upper %.4f' % (so['hand'][0], so['lowerSleeve'][0], so['upperSleeve'][0]),
+                  '| thigh %.4f' % max(so['hand'][2], so['lowerSleeve'][2]))
+        _rest_pose(G)
     perfs, count = [], {}
     worst_layers, worst_table = {}, {}
     cache = {}
     fk_err = 0.0
-    where_layers, cachew, worst_through = {}, {}, {}
+    where_layers, cachew, worst_through, worst_solid = {}, {}, {}, {}
     for perf in A['performances']:
         count[perf['id']] = count.get(perf['id'], 0) + 1
         name = f"{perf['id']}.{count[perf['id']]}"
         steps = timeline(perf)
         qs, rec = [], {'name': name, 'id': perf['id'], 'what': perf['what'], 'steps': len(steps), 'seconds': round(len(steps) / S['hz'], 3),
                        'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0}
+        for k in ('inTrunkM', 'inTrunkPoints', 'inThighM', 'inThighPoints'):
+            rec[k] = {c: 0 for c in ARM_CLASSES}
         for v, held in steps:
             key = v.tobytes()
             if key not in cache:
@@ -433,7 +586,9 @@ def run(G):
                 for k, sd in enumerate(('_L', '_R')):
                     fk_err = max(fk_err, (arm.pose.bones['hand' + sd].matrix.translation - Vector(info['wrist'][k])).length)
                 S['where'] = {}
-                m = _measure(G, _eval(G))
+                ev = _eval(G)
+                m = _measure(G, ev)
+                m['solid'] = _measure_solid(G, ev)
                 cachew[key] = dict(S['where'])
                 cache[key] = (Q, info, m)
             Q, info, m = cache[key]
@@ -458,10 +613,22 @@ def run(G):
             for k, (dpt, n) in m['table'].items():
                 if dpt > rec['tableWorstM']:
                     rec['tableWorstM'] = dpt
+                    rec['tableWorstIn'] = k + (' at ' + held if held else ' between two poses')
                 rec['tablePointsIn'] = max(rec['tablePointsIn'], n)
                 w = worst_table.setdefault(k, [0.0, 0, ''])
                 if dpt > w[0]:
                     worst_table[k] = [dpt, max(n, w[1]), name]
+            for c, (dt, nt, dl, nl) in m['solid'].items():
+                rec['inTrunkM'][c] = max(rec['inTrunkM'][c], round(dt, 4))
+                rec['inTrunkPoints'][c] = max(rec['inTrunkPoints'][c], nt)
+                rec['inThighM'][c] = max(rec['inThighM'][c], round(dl, 4))
+                rec['inThighPoints'][c] = max(rec['inThighPoints'][c], nl)
+                w = worst_solid.setdefault(c, {'trunk': [0.0, 0, ''], 'thigh': [0.0, 0, '']})
+                for part, dd, nn in (('trunk', dt, nt), ('thigh', dl, nl)):
+                    if dd > w[part][0]:
+                        w[part] = [round(dd, 4), max(nn, w[part][1]), name]
+                    elif nn > w[part][1]:
+                        w[part][1] = nn
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
@@ -495,6 +662,10 @@ def run(G):
         'table (deepest point inside the table stand-in, metres; points deeper than 2 mm; where)': {k: [round(v[0], 4), v[1], v[2]] for k, v in worst_table.items()},
         'tableStandIn': {'radiusM': S['tableR'], 'railTopZ': round(S['top'], 4), 'feltZ': S['felt'], 'feltRadiusM': S['feltR'], 'thickM': S['tableThick'],
                          'note': 'a plain disc: config seat.tableDiameterM and seat.tableHeightM (the felt), the rail rise and the felt radius copied from src/scenes/table/layout.ts into body.json; the thickness is this file\'s own number'},
+        'armsInTrunk (deepest point of a hand, a lower sleeve or cuff, an upper sleeve inside the trunk solid and inside a thigh, metres; most points deeper than 2 mm; where. For the upper sleeve: deeper than at rest)': worst_solid,
+        'armsInTrunkAtRest (deepest, metres: what the build itself sets into the trunk before any action)': {
+            c: round(max([float(r[c].max()) for r in S['solid']['rest'].values() if c in r] or [0.0]), 4) for c in ARM_CLASSES},
+        'armsInTrunkPointsWatched': {c: int(sum(len(cl[c]) for cl in S['solid']['pick'].values() if c in cl)) for c in ARM_CLASSES},
         'wristSolveErrorM (my bone arithmetic against Blender, worst over all steps)': round(fk_err, 6),
         'ashtrayGapM (hold point of the right hand to the ashtray place, on the plan, at his furthest reach)': round(ash_gap, 3),
         'cigarPlace': S['cigarFrom'],
