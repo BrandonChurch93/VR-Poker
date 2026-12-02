@@ -539,7 +539,7 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
 };
 
 /** One row's cut, as the record writes it. */
-const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}`}` : ""}; file \`audio/voice/cuts/${c.id}.wav\``;
+const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}: that slice (${E.checks.levelWindowSeconds} s) is ${f(c.boundaryAfter.quietestDb, 1)} dB under the scene's peak (silence is ${E.checks.silenceBelowPeakDb} dB under it), and the gap between the two rows' words by the timing data is ${f(c.boundaryAfter.wordsGap, 3)} s`}` : ""}; file \`audio/voice/cuts/${c.id}.wav\``;
 
 /** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
 const recutScene = ({ key, sceneRows, inputs, reason }) => {
