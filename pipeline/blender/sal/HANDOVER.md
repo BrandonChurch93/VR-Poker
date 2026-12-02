@@ -1,6 +1,6 @@
 # Sal's body: hand-over
 
-Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:52 PM MT, on the file
+Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:49 PM MT, on the file
 sal_body_four wrote at 12:07 PM MT (and sal_body_three before it, 9:37 AM MT). Labels: MEASURED (I ran it and read the
 number), STATED (a file or a person says so), UNKNOWN, SEEN (on a picture, with no judgement). Nothing here says a
 body or a pose is good or finished. The numbers are in `RESULTS.md` (written by `results.py` from the records of the
@@ -19,8 +19,9 @@ an older build, today's number is here and in `RESULTS.md`. Nothing here says a 
 
 ### A.1 What is pushed, and the last full build (all MEASURED)
 
-- Branch `agent/blender-sal`, pushed at the commit that holds this file; the one before it is b90f161a (a merge of
-  `origin/main` at 090b0b93). Everything in the folder is pushed.
+- Branch `agent/blender-sal`, pushed at the commit that holds this file (this file only changed after b90f161a,
+  which holds build 3 and a merge of `origin/main` at 090b0b93; a later merge took `origin/main` at 5786a043, which
+  changed `kit/CLOCK.json` and `kit/PROGRESS.md` only). Everything in the folder is pushed.
 - BUILD 3, the last: `bash pipeline/blender/sal/make_body.sh`, 1:24:43 to 1:34:09 PM MT, 9 min 26 s with a strips
   run of 4 rows beside it. 133 performances (129 at my start: idle 4, 5, 6 were added before build 1; then ante 1 to
   3 and match-the-keys 1). EVERY COUNT 0 (the Counts line of `RESULTS.md` section 5); `touchTried` 6 of 6 true;
