@@ -124,6 +124,12 @@ export interface GameOptions {
   readonly onEvent?: (event: GameEvent, game: Game) => void;
   /** For tests and presets only: the deck of a hand, top card first, in place of a shuffled one. Asked once a deal. */
   readonly stackedDeck?: (handNumber: number, deal: number) => Card[] | null;
+  /**
+   * Ruling B180: the tells of a deal are held back at `deal_done` until `showDealTells()` is called. The night
+   * sets it and calls that on the tick `deal_done` stood on before B162, when the cards lie. Not set: the tells
+   * show with `deal_done`, as ever.
+   */
+  readonly holdDealTells?: boolean;
 }
 
 type Refusal = MoveRefused["reason"];
@@ -153,6 +159,9 @@ export class Game {
 
   private readonly onEvent?: (event: GameEvent, game: Game) => void;
   private readonly stackedDeck?: GameOptions["stackedDeck"];
+  private readonly holdDealTells: boolean;
+  /** True from a `deal_done` until `showDealTells()`, when the option is set (B180). */
+  private dealTellsHeld = false;
   private readonly seats: Record<SeatName, Seat>;
   private readonly order: readonly SeatName[];
   private started = false;
@@ -202,6 +211,7 @@ export class Game {
     this.lastNightBust = options.lastNightBust ?? false;
     this.onEvent = options.onEvent;
     this.stackedDeck = options.stackedDeck;
+    this.holdDealTells = options.holdDealTells ?? false;
     this.order = this.n.order;
     const seat = (name: SeatName): Seat => ({
       name,
@@ -419,6 +429,13 @@ export class Game {
     this.nextAnte();
   }
 
+  /** B180: the dealt cards lie; the tells held back at `deal_done` show now. Does nothing when none are held. */
+  showDealTells(): void {
+    if (!this.dealTellsHeld) return;
+    this.dealTellsHeld = false;
+    this.updateTells();
+  }
+
   private finishDeal(): void {
     this.deals++;
     const stacked = this.stackedDeck?.(this.handNumber, this.deals);
@@ -431,6 +448,8 @@ export class Game {
     for (const m of this.n.menInOrder) this.seats[m].looseThisHand = this.random.stream(`man.${m}`).chance(this.n.men[m].looseness);
     this.stage = "before_draw";
     this.emit({ kind: "deal_done", seatsDealt: dealt });
+    // B180: a man's face does not answer cards that do not lie yet. The night says when they lie.
+    if (this.holdDealTells) this.dealTellsHeld = true;
     this.updateTells();
     this.next = { actor: this.n.dealer, what: "open_round" };
   }
@@ -1162,6 +1181,8 @@ export class Game {
 
   /** Works out which tells should be showing and says what changed (kit/02-SUBJECT.md, What makes each man himself). */
   private updateTells(): void {
+    // Held after a deal (B180): nothing shows and nothing stops until the night calls `showDealTells()`.
+    if (this.dealTellsHeld) return;
     for (const m of this.n.menInOrder) {
       const seat = this.seats[m];
       const holds = seat.inHand && seat.cards.length === 5;

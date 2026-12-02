@@ -115,6 +115,8 @@ export const createNight = (options: NightOptions = {}): Night => {
     nightNumber: options.nightNumber,
     lastNightBust: options.lastNightBust,
     stackedDeck: options.stackedDeck,
+    // B180: the tells of a deal show on the tick `deal_done` stood on before B162 (see `tellsDueTick`).
+    holdDealTells: true,
     onEvent: (e) => record(e),
   });
 
@@ -197,7 +199,14 @@ export const createNight = (options: NightOptions = {}): Night => {
         // After the deal: the twenty cards' time, then the wait before the betting, less the one tick that
         // `finish_deal` itself took (a wait of 0 is still one tick). So the round opens on the very tick it
         // opened on before B162, and every later tick of the night is the same. After the draw: as before.
-        return afterDeal ? seconds(paceSeconds.deal) + seconds(paceSeconds.beforeBetting) - 1 / n.tickHz : seconds(paceSeconds.beforeBetting);
+        if (afterDeal) {
+          const deal = seconds(paceSeconds.deal);
+          // B180: the tells the game holds back at `deal_done` show when the twenty cards' time is over, the
+          // tick `deal_done` stood on before B162.
+          tellsDueTick = clock.tick + ticksOf(n, deal) - 1;
+          return deal + seconds(paceSeconds.beforeBetting) - 1 / n.tickHz;
+        }
+        return seconds(paceSeconds.beforeBetting);
       case "turn":
         return seconds(paceSeconds.manMove);
       case "open_draw":
@@ -229,6 +238,8 @@ export const createNight = (options: NightOptions = {}): Night => {
   let stepNumber = 0;
   /** True while the step waited on came straight after `finish_deal`. */
   let afterDeal = false;
+  /** B180: the tick the tells of the deal show on (the tick `deal_done` stood on before B162), or null. */
+  let tellsDueTick: number | null = null;
   // The player's plan for a step of his own.
   let planInput: PlayerInput | "keep_keys" | null = null;
   // His reason for it, for the reader of the night on paper. Null when the plan gave none.
@@ -287,6 +298,10 @@ export const createNight = (options: NightOptions = {}): Night => {
     if (game.over) return;
     if (clock.tick > maxTicks) throw new Error(`The night with seed ${seed} did not end in ${maxTicks} ticks.`);
     game.tick = clock.tick;
+    if (tellsDueTick !== null && clock.tick >= tellsDueTick) {
+      tellsDueTick = null;
+      game.showDealTells();
+    }
     const view = game.view();
 
     // Things the player's script holds for this point of this hand.

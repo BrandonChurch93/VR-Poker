@@ -141,23 +141,22 @@ describe("for the reader of the night on paper: the cards, and why the made-up p
       // (Less one tick: `deal_done` comes one tick after `deal_started`, the least the night can wait.)
       const back = ticksOf(gameNumbers(), paceSeconds.deal) - 1;
       expect(back).toBe(paceSeconds.deal * 60 - 1);
-      // A tell that shows on the tick of `deal_done` (a man's face as he gets his cards) stands on that tick
-      // still, so it moved with it: it is put back with it. (Said to the lead: such a tell now shows before
-      // the man's cards lie on the felt.)
-      let dealTick = -1;
-      let tellsMoved = 0;
+      // Ruling B180: a tell of the deal keeps the tick it had before B162 (the tick `deal_done` stood on then,
+      // when the cards lie), so `deal_done` alone is put back. The tells that stand on that old tick are counted.
+      let dealWas = -1;
+      let tellsOnTheOldTick = 0;
+      let tellsWithDealDone = 0;
       const stripped = withoutTheReaders(nightOf(seed).events).map((e) => {
         if (e.kind === "deal_done") {
-          dealTick = e.tick;
+          dealWas = e.tick;
           return { ...e, tick: e.tick + back };
         }
-        if (e.kind === "tell_shows" && e.tick === dealTick) {
-          tellsMoved++;
-          return { ...e, tick: e.tick + back };
-        }
+        if (e.kind === "tell_shows" && e.tick === dealWas) tellsWithDealDone++;
+        if (e.kind === "tell_shows" && e.tick === dealWas + back) tellsOnTheOldTick++;
         return e;
       });
-      console.log(`The night on paper after B162, MEASURED (seed ${seed}): ${tellsMoved} tells show on the tick of deal_done, ${back} ticks earlier than before B162.`);
+      expect(tellsWithDealDone, `seed ${seed}: no tell shows on deal_done's own tick`).toBe(0);
+      console.log(`The night on paper after B162 and B180, MEASURED (seed ${seed}): ${tellsOnTheOldTick} tells of a deal show ${back} ticks after deal_done (the tick deal_done stood on before B162); ${tellsWithDealDone} show on deal_done's own tick.`);
       const text = JSON.stringify(stripped);
       expect({ happenings: stripped.length, chars: text.length, sha256: createHash("sha256").update(text).digest("hex") }, `seed ${seed}`).toEqual(at5139c1b[seed]);
       // And something was taken out: the additions are there.
