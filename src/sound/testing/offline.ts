@@ -11,7 +11,7 @@ import type { SoundEvent, World } from "../../core/world";
 import type { AudioLike, BufferLike } from "../audio-types";
 import type { Loader } from "../loader";
 import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest";
-import { createPlayer } from "../player";
+import { createPlayer, guardOut } from "../player";
 import { fallSeconds } from "./room-measures";
 import { TUNING } from "../tuning";
 
@@ -330,6 +330,63 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   return { preset: take.preset, seed: take.seed, ticks: take.ticks, seconds, frames: out.length, rows: take.sound.length, files: buffers.size, notOnList: [...notOnList].sort(), notFetched, stats: player.stats(), samplePeakDb, peakTick, soundingAtPeak: soundingAt[peakTick] ?? [], overFullScale: over };
 };
 
+// ---- the guard's table over the last render (decision B83) ----
+export interface GuardHold {
+  /** The first frame over the threshold, and the last. */
+  firstFrame: number;
+  lastFrame: number;
+  /** How many frames in it have a sample over the threshold on either side: the samples the guard changes. */
+  changed: number;
+  /** The highest sample in it, in dB of full scale, and what the guard does to that sample, in dB. */
+  topDb: number;
+  deepestDb: number;
+}
+export interface GuardTable {
+  thresholdDb: number;
+  frames: number;
+  /** Frames with a sample over the threshold on either side, over the whole render. */
+  changed: number;
+  deepestDb: number;
+  /** Every hold when there are no more than `most`; else the `most` deepest. `holdCount` is all of them. */
+  holds: GuardHold[];
+  holdCount: number;
+}
+/**
+ * Reads the last render (made with the guard OFF) as the guard would meet it: every frame whose
+ * sample on either side is over mix.truePeakMaxDb is a sample the guard changes. Holds are joined
+ * as the player's own count joins them (TUNING.guardHoldJoinSeconds). It does not see the guard's
+ * finer steps between two samples.
+ */
+export const guardTable = (most = 200): GuardTable => {
+  const threshold = Math.pow(10, config.mix.truePeakMaxDb / 20);
+  const ceiling = Math.pow(10, TUNING.guardCeilingDb / 20);
+  const join = Math.round(TUNING.guardHoldJoinSeconds * RATE);
+  const [l, r] = last;
+  const holds: GuardHold[] = [];
+  let now: { firstFrame: number; lastFrame: number; changed: number; top: number } | null = null;
+  let changed = 0;
+  const close = () => {
+    if (!now) return;
+    holds.push({ firstFrame: now.firstFrame, lastFrame: now.lastFrame, changed: now.changed, topDb: dbOf(now.top), deepestDb: dbOf(guardOut(now.top, threshold, ceiling) / now.top) });
+    now = null;
+  };
+  const n = l ? l.length : 0;
+  for (let i = 0; i < n; i++) {
+    const v = Math.max(Math.abs(l[i]), Math.abs(r[i]));
+    if (!(v > threshold)) continue;
+    changed++;
+    if (now && i - now.lastFrame >= join) close();
+    if (!now) now = { firstFrame: i, lastFrame: i, changed: 0, top: 0 };
+    now.lastFrame = i;
+    now.changed++;
+    if (v > now.top) now.top = v;
+  }
+  close();
+  const deepestDb = holds.reduce((d, h) => Math.min(d, h.deepestDb), 0);
+  const kept = holds.length > most ? [...holds].sort((a, b) => a.deepestDb - b.deepestDb).slice(0, most).sort((a, b) => a.firstFrame - b.firstFrame) : holds;
+  return { thresholdDb: config.mix.truePeakMaxDb, frames: n, changed, deepestDb, holds: kept, holdCount: holds.length };
+};
+
 // ---- the browser's table of head shapes, loaded before any placed render ----
 // A FINDING (2 December 2026, MEASURED in the build's headless browser, 4 cores): the browser loads
 // its table of head shapes (HRTF) on a thread of its own the first time a panner asks for it. An
@@ -475,4 +532,4 @@ export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadTo
 };
 
 // `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING } });
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });
