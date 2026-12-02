@@ -229,10 +229,10 @@ How to read it:
 - The emulator itself adds little at this window size: whole step minus draw is 6.3 ms median at 1280x720 (p90 7.3). At 3360x1760 it is 47.4 ms, which on this machine is its clear of a larger canvas done in software. MEASURED.
 - The last row is NOT a headset size given by the emulator. The emulator takes its eye size from the window (trap 2); the script made the window 3360x1760 so each eye is 1680x1760, to see what more pixels cost here. With the heads hidden that frame is already 450 ms, against 74.7 ms at 1280x720: software drawing pays for every pixel. What size a real Quest 3 draws at is UNKNOWN from this work.
 - First frame after load (shader compile and the upload of the shape textures, MEASURED): 1153.6 ms plain and 465.4 ms emulator at 30,000 points. The 10 warm-up frames keep it out of the table.
-- p90 is well above the median in several rows because a 4-core machine with a software renderer has pauses of its own; the medians repeated within about 5% between two full runs made in the same hour (MEASURED: for example emulator 30,000 points 456.7 then 442.8 ms, plain 30,000 points 302.2 then 299.4 ms).
+- p90 is well above the median in several rows because a 4-core machine with a software renderer has pauses of its own; an earlier full run in the same hour gave medians within about 5% of these (emulator 30,000 points 456.7 then 442.8 ms, plain 30,000 points 302.2 then 299.4 ms). That earlier run's file was overwritten by this one, so its two figures rest on the helper's working notes only; `records/emulator_measure.json` holds the second run.
 
 To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/measure.mjs --big`
-(about 9 minutes here). `--frames`, `--warmup` and `--only plain|emulator` are optional.
+(about 6 minutes here). `--frames`, `--warmup` and `--only plain|emulator` are optional.
 
 ## Traps
 
