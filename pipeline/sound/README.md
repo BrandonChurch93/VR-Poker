@@ -31,7 +31,7 @@ Nothing of `tools/` is copied here, so the list and the offline mix cannot part.
 
 ## The loudness after the band (M39)
 
-"A piece that plays through a band is levelled by its loudness after that band" (the manager, Dec 2, 2026, 6:44 AM MT). At ship, every piece that plays through a band gets `lufsAfterBand` in `public/audio/manifest.json`, beside `lufs`: `levelLufs` of the whole shipped file after `narrowBand`, one channel as the mix decodes it, to a hundredth. It is measured once and stored; nothing is measured when the game runs; no sound file is changed. The rows today: the four radio songs and `bed.radio_static` (the radio's band), `tape.donnie` (the tape's band). The numbers before and after: `audio/records/AFTER-BAND.md`, written at every ship. The test: `tests/sound.band.test.ts`.
+"A piece that plays through a band is levelled by its loudness after that band" (the manager, Dec 2, 2026, 6:44 AM MT). At ship, every piece that plays through a band gets `lufsAfterBand` in `public/audio/manifest.json`, beside `lufs`: the mixer's own `lufsAfterBand` of `tools/lib/mixer.mjs` (`levelLufs` after `narrowBand`), called by `levelAfterBand` of `lib/ship.mjs` on the whole shipped file, one channel as the mix decodes it, to a hundredth. It is measured once and stored; nothing is measured when the game runs; no sound file is changed. The rows today: the four radio songs and `bed.radio_static` (the radio's band), `tape.donnie` (the tape's band). The numbers before and after: `audio/records/AFTER-BAND.md`, written at every ship. The test: `tests/sound.band.test.ts`.
 
 ## A row with no place (M42)
 

@@ -10,7 +10,7 @@ import { bandOf, levelAfterBand, listLevels, afterBandLines } from "../pipeline/
 // @ts-expect-error a plain module of the pipeline
 import { wavHeader } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module of the tools
-import { levelLufs, narrowBand, RATE } from "../tools/lib/mixer.mjs";
+import { levelLufs, narrowBand, lufsAfterBand, RATE } from "../tools/lib/mixer.mjs";
 // @ts-expect-error a plain module of the tools
 import { speakerBand } from "../tools/mix.mjs";
 // @ts-expect-error a plain module of the tools
@@ -61,6 +61,27 @@ describe("a piece that plays through a band carries its loudness after that band
     }
   });
 
+  it("the number after the band is the mixer's own `lufsAfterBand` of the same file, to the last digit shown, for both bands", () => {
+    // The lead, Dec 2, 2026, 9:36 AM MT: `levelAfterBand` calls the mixer's own export, so the two cannot drift.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sound-band-"));
+    try {
+      const file = twoTones(dir);
+      const samples = mixDecode(file);
+      for (const band of [TUNING.radioBandHz, TUNING.tapeBandHz]) {
+        const mixers = lufsAfterBand(samples, band).lufs;
+        expect(Number.isFinite(mixers)).toBe(true);
+        expect(levelAfterBand(file, band).lufsAfterBand).toBe(Math.round(mixers * 100) / 100);
+      }
+      // A silent file has no number, as before.
+      const silent = path.join(dir, "silent.wav");
+      fs.writeFileSync(silent, Buffer.concat([wavHeader(RATE * 2 * 2, RATE, 1), Buffer.alloc(RATE * 2 * 2)]));
+      expect("lufsAfterBand" in levelAfterBand(silent, TUNING.radioBandHz)).toBe(false);
+      expect(levelAfterBand(silent, TUNING.radioBandHz).bandHz).toEqual(TUNING.radioBandHz);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("at ship a row through a band gets the number on every set's file, and a row through none gets none", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sound-band-"));
     try {
@@ -97,6 +118,9 @@ describe("a piece that plays through a band carries its loudness after that band
         const file = path.join(root, "public/audio", list.sets.first.dir, `${p.file}.${list.sets.first.ext}`);
         const again = levelLufs([narrowBand(mixDecode(file), speakerBand(rowOf(id, item)))], RATE).lufs;
         expect(Math.abs(again - (p.lufsAfterBand as number)), `${id}: ${again.toFixed(3)} measured against ${p.lufsAfterBand} listed`).toBeLessThanOrEqual(0.006);
+        // And it is the mixer's own `lufsAfterBand` of that file, to the last digit the list shows.
+        const mixers = lufsAfterBand(mixDecode(file), speakerBand(rowOf(id, item))).lufs;
+        expect(Math.round(mixers * 100) / 100, `${id}: the mixer's own lufsAfterBand, to a hundredth`).toBe(p.lufsAfterBand);
       }
     }
   }, 120000);

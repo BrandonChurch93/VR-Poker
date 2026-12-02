@@ -1,10 +1,10 @@
 # The loudness after the band (M39)
 
-Written by `npm run sound -- ship` (Dec 2, 2026, 8:21:55 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
+Written by `npm run sound -- ship` (Dec 2, 2026, 10:02:12 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
 
 - The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness after that band." Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.
-- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.
-- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. "Before" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.
+- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number), run by the mixer's own `lufsAfterBand`, which this command calls. The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.
+- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. After the band it is the mixer's own export `lufsAfterBand` of that file, called and not built again here (the lead, Dec 2, 2026, 9:36 AM MT), so the list's number and the mixer's cannot drift apart. "Before" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.
 - Which file each number was read on: the shipped file named in its row of the table. The list (`public/audio/manifest.json`) carries the number of the first set's file, the same file its `lufs` is read on (the lead's word, Dec 2, 2026, 6:59 AM MT).
 - How any of it sounds: UNKNOWN. Nobody in the build can hear.
 

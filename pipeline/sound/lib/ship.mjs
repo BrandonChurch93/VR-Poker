@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
-import { levelLufs, narrowBand, RATE } from "../../../tools/lib/mixer.mjs";
+import { levelLufs, lufsAfterBand as mixerLufsAfterBand, RATE } from "../../../tools/lib/mixer.mjs";
 import { speakerBand } from "../../../tools/mix.mjs";
 import { bedIdsOf, decode as mixDecode } from "../../../tools/lib/loader.mjs";
 import { ffmpeg } from "../../../tools/lib/cli.mjs";
@@ -128,19 +128,22 @@ export const mixLevel = (file) => {
  * after that band." Which row goes through which band is the mixer's own rule, `speakerBand` of tools/mix.mjs: an id
  * that starts with "tape." takes TUNING.tapeBandHz, a row of kind "music" and `bed.radio_static` take
  * TUNING.radioBandHz (both numbers are the game's, src/sound/tuning.ts), every other row none. The band is the
- * mixer's own `narrowBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
+ * mixer's own, inside `lufsAfterBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
  */
 export const bandOf = (row) => speakerBand({ id: row.id, kind: row.kind });
 const r2 = (x) => Math.round(x * 100) / 100;
 /**
- * M39: the loudness of a whole shipped file after its band, by B64's measure (`levelLufs` on the file as the mix
- * decodes it, one channel). Measured once, at ship, and stored: nothing is measured when the game runs.
+ * M39: the loudness of a whole shipped file after its band, by B64's measure, on the file as the mix decodes it
+ * (one channel). The number after the band is the mixer's own `lufsAfterBand` of tools/lib/mixer.mjs, called and
+ * not built again here (the lead, Dec 2, 2026, 9:36 AM MT), so the list and the mixer cannot drift apart: the band
+ * and the measure are whatever that one function runs. Measured once, at ship, and stored: nothing is measured
+ * when the game runs.
  * Returns { lufsAfterBand, bandHz, lufsBeforeBand, bandChangesDb }, to a hundredth; a silent file has no number.
  */
 export const levelAfterBand = (file, band) => {
   const samples = mixDecode(file);
   const before = levelLufs([samples], RATE).lufs;
-  const after = levelLufs([narrowBand(samples, band)], RATE).lufs;
+  const after = mixerLufsAfterBand(samples, band, RATE).lufs;
   return Number.isFinite(after) && Number.isFinite(before) ? { lufsAfterBand: r2(after), bandHz: [...band], lufsBeforeBand: r2(before), bandChangesDb: r2(after - before) } : { bandHz: [...band] };
 };
 /** The two channels of a file at 48 kHz, each as numbers from -1 to 1, as ffmpeg decodes them. Nothing is folded. */
@@ -260,8 +263,8 @@ export const afterBandLines = (m, sets, when) => {
     `Written by \`npm run sound -- ship\` (${when}). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.`,
     "",
     "- The manager's call M39 (Dec 2, 2026, 6:44 AM MT): \"a piece that plays through a band is levelled by its loudness after that band.\" Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.",
-    "- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.",
-    "- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. \"Before\" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.",
+    "- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number), run by the mixer's own `lufsAfterBand`, which this command calls. The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.",
+    "- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. After the band it is the mixer's own export `lufsAfterBand` of that file, called and not built again here (the lead, Dec 2, 2026, 9:36 AM MT), so the list's number and the mixer's cannot drift apart. \"Before\" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.",
     "- Which file each number was read on: the shipped file named in its row of the table. The list (`public/audio/manifest.json`) carries the number of the first set's file, the same file its `lufs` is read on (the lead's word, Dec 2, 2026, 6:59 AM MT).",
     "- How any of it sounds: UNKNOWN. Nobody in the build can hear.",
     "",
