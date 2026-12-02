@@ -34,7 +34,7 @@ interface Read {
   lastTick: number;
   /** A hash of the game's and the talk's slices, chained tick by tick. */
   game: string;
-  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
+  men: Record<ManName, { whole: Row; cut: Row; onCut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
 }
 
 /** Where his hands and his two own things are: a thing is in the hand that holds it, on its way when a cut took it out, and else at its own place. */
@@ -56,7 +56,7 @@ const play = (seed: number, eased: boolean): Read => {
   const men = {} as Read["men"];
   const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
   for (const m of MEN) {
-    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
+    men[m] = { whole: zero(), cut: zero(), onCut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
     st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
   }
   let chain = createHash("sha256").update(String(seed)).digest("hex");
@@ -129,6 +129,8 @@ const play = (seed: number, eased: boolean): Read => {
           const move = mm(now.p[n], m.prev[n]);
           m.cur[n] = Math.max(m.cur[n], move);
           if (w.tick - m.cutAt < CUT_WINDOW_TICKS) o.cut[n] = Math.max(o.cut[n], move);
+          // The puppet step that ends on the cut's own tick: from where he was drawn a step ago to where the new action begins.
+          if (w.tick === m.cutAt) o.onCut[n] = Math.max(o.onCut[n], move);
         }
       }
       m.prev = now.p;
@@ -164,7 +166,7 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
       for (const seed of SEEDS) {
         const after = read(seed, true).men[man];
         const before = read(seed, false).men[man];
-        lines.push(`  seed ${seed}: ${after.cuts} cuts. At a cut, before: ${round(before.cut)}; after: ${round(after.cut)}`);
+        lines.push(`  seed ${seed}: ${after.cuts} cuts. At a cut, before: ${round(before.cut)}; after: ${round(after.cut)}; on the cut's own tick: ${NAMES.map((n) => `${n} ${after.onCut[n].toFixed(2)}`).join(", ")}`);
         expect(after.cuts, `${man} has cuts in the night of seed ${seed}`).toBeGreaterThan(0);
         for (const n of NAMES) {
           // The cigar is Sal's; for the others that name is only their mouth point.

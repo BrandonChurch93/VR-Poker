@@ -150,17 +150,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
 
   const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     const def = actionOf(name);
-    // Every action starts from where his hands and trunk are now.
-    const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
     const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // Every action starts from where his hands and trunk are now. At a cut "now" is where he was drawn last,
+    // a puppet step ago: the cut's own tick is still, and the eased move begins from the pose that was seen.
+    // (Read on the cut's tick, the action that was cut made one more whole step of its own, never drawn as
+    // its own, before the ease began: the seventh owner's finding, hand-over of Dec 2, 2026, 3:05 PM MT.)
+    const seenAt = cut && T - k >= s.actionSince ? T - k : T;
+    const before = toldAt(s, seenAt, ch, ctx.config);
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
     // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
     const carried: ManState["carried"] = [];
     const keepsFan = before.holdL === "cards" && s.cards === "held";
     if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
-      const pose = poseOf(s, T, world.seed, ch, ctx.config);
+      const pose = poseOf(s, seenAt, world.seed, ch, ctx.config);
       for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
       // A thing the cut action's keys put into his hand on this very puppet step was never drawn there: it is
       // not carried and stays where it was (Sal's cigar in his teeth, seed 3 tick 76952: 603 mm else).
