@@ -95,7 +95,11 @@ export const trial116: {
   others: boolean;
   starts: { man: string; action: string; variant: number; since: number; engineTicks: number; builtTicks: number | null; until: number; engineUntil: number }[];
   engineUntil: Record<string, number>;
-} = { sal: false, others: false, starts: [], engineUntil: {} };
+  /** A3 (the lead's ruling of 3:38 PM MT): an order that comes while Sal is inside a built row waits in his queue until the row is whole. */
+  queue: boolean;
+  /** Each order that waited so: the action, the tick it came, the tick it started (filled at its start). */
+  waited: { action: string; came: number; started: number | null; behind: string }[];
+} = { sal: false, others: false, starts: [], engineUntil: {}, queue: false, waited: [] };
 
 /** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
 export const IDLE_PICKS = 720720;
@@ -333,13 +337,25 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
       const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
       const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
-      s.queue = run.slice(1);
-      start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
-      if (cards) s.cards = cards;
+      // THE TRIAL A3: inside a built row of an ordered action of Sal's, the new orders wait behind it.
+      const inBuiltRow = trial116.queue && me === "Sal" && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds("sal", s.action, s.variant) !== null;
+      if (inBuiltRow) {
+        s.queue = [...s.queue, ...run];
+        for (const r of run) trial116.waited.push({ action: r.action, came: T, started: null, behind: s.action });
+        if (cards) s.cards = cards;
+      } else {
+        s.queue = run.slice(1);
+        start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
+        if (cards) s.cards = cards;
+      }
     } else if (T >= s.actionUntil && s.queue.length > 0) {
       const next = s.queue[0];
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      if (trial116.queue && me === "Sal") {
+        const w = trial116.waited.find((x) => x.started === null && x.action === next.action);
+        if (w) w.started = T;
+      }
       if (cards) s.cards = cards;
     } else if (free && may?.action) {
       start(s, may.action, may.args ?? [], T, world, ctx, k);

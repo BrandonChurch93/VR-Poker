@@ -36,6 +36,7 @@ const WAYS = [
   { name: "A2 all three by Sal's rows; own next step waits", sal: true, others: true, wholeTable: false },
   { name: "B1 Sal's rows; the whole table waits", sal: true, others: false, wholeTable: true },
   { name: "B2 all three by Sal's rows; the whole table waits", sal: true, others: true, wholeTable: true },
+  { name: "A3 Sal's rows; the gate is on Sal, whoever orders him (the ruling)", sal: true, others: false, wholeTable: false, queue: true },
 ];
 const only = process.argv.find((a) => a.startsWith("--way="))?.slice(6);
 const seeds = process.argv.filter((a) => /^\d+$/.test(a)).map(Number);
@@ -46,6 +47,8 @@ for (const way of WAYS) {
     trial116.others = way.others;
     trial116.starts = [];
     trial116.engineUntil = {};
+    trial116.queue = !!(way as { queue?: boolean }).queue;
+    trial116.waited = [];
     trialGame.wholeTable = way.wholeTable;
     trialGame.waited = {};
     const n = handSecondsOf(seed);
@@ -64,6 +67,16 @@ for (const way of WAYS) {
         if (ran >= s.builtTicks) o.whole++;
       });
     }
+    // Every row of Sal's still cut: its name, what cut it, the ticks it ran of its own.
+    const cut: string[] = [];
+    (byMan.Sal ?? []).forEach((s, i, list) => {
+      const next = list[i + 1];
+      if (s.builtTicks === null || !next) return;
+      const ran = Math.min(s.until, next.since) - s.since;
+      if (ran < s.builtTicks) cut.push(`${s.action} #${s.variant} at tick ${s.since}: ran ${ran} of ${s.builtTicks} ticks, cut by ${next.action} at ${next.since}`);
+    });
+    const held = trial116.waited.filter((w) => w.started !== null).map((w) => ({ ...w, ticks: (w.started as number) - w.came }));
+    const longestHeld = held.reduce((a, b) => (b.ticks > a.ticks ? b : a), { action: "", came: 0, started: 0, behind: "", ticks: 0 });
     const waits = Object.entries(trialGame.waited).sort((a, b) => b[1] - a[1]);
     const total = waits.reduce((a, [, t]) => a + t, 0);
     const top = waits[0];
@@ -81,6 +94,11 @@ for (const way of WAYS) {
         waitAddedSeconds: r1(total / hz),
         longestWaitAdded: top ? `${r2(top[1] / hz)} s at ${top[0]}` : "none",
         shown,
+        cut,
+        ordersHeld: held.length,
+        ordersHeldSeconds: r1(held.reduce((a, b) => a + b.ticks, 0) / hz),
+        ordersNeverStarted: trial116.waited.filter((w) => w.started === null).length,
+        longestHeld: longestHeld.ticks ? `${r2(longestHeld.ticks / hz)} s: ${longestHeld.action} behind ${longestHeld.behind}, came at tick ${longestHeld.came}` : "none",
         each: n.seconds.map(r1),
       }),
     );
