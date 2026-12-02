@@ -51,6 +51,8 @@ export interface JoinOptions {
   head: Head;
   /** The baked face files of his lines (src/faces/store.ts). Left out: every line plays with a resting mouth. */
   lines?: { get(id: string | null | undefined): Performance | null };
+  /** The cigar's steps, read from the body's record beside the file (the tests do). Left out: cigar.json, made from the record by `npm run sal:played`. */
+  cigar?: Readonly<Record<string, CigarStepsRow>>;
   /** Face steps (true, and left out) or smooth (false): what a capture sets (kit/14; src/faces/HANDOVER.md, section 8). */
   stepped?: boolean;
 }
@@ -77,6 +79,8 @@ export interface BuiltSal {
   clips: ReadonlyMap<string, Clip>;
   /** The bones the performance writes: every bone of the body's file. */
   bones: readonly THREE.Object3D[];
+  /** The cigar's steps he was joined with. */
+  cigar: Readonly<Record<string, CigarStepsRow>>;
   /** The face in steps (true) or smooth (false); may be changed between frames. */
   stepped: boolean;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
@@ -143,6 +147,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
   const names: ReadonlySet<string> = new Set(clips.keys());
   const head = options.head;
+  const cigar = options.cigar ?? CIGAR;
   mountHead(body, head);
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
@@ -193,7 +198,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
 
   const cigarWanted = (now: Now): "head" | "L" | "R" => {
-    const steps = CIGAR[now.name];
+    const steps = cigar[now.name];
     const clip = clips.get(now.name);
     if (!steps || !clip || clip.steps !== steps.steps || now.as !== "PLAYS") return "head";
     return now.step >= steps.out && now.step < steps.back ? steps.hand : "head";
@@ -213,7 +218,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       else {
         if (own.heldBy !== null) moveOwnThing(body, head, "head");
         own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
-        pose(now.name, CIGAR[now.name]!.out);
+        pose(now.name, cigar[now.name]!.out);
         root.updateMatrixWorld(true);
         moveOwnThing(body, head, want);
       }
@@ -266,7 +271,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return { now, face, cigar: want, order };
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, stepped: options.stepped !== false, drawAt, pose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };
   return man;
 };
 

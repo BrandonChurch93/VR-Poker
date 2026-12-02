@@ -13,7 +13,7 @@ import { BODY_PARTS, moveOwnThing } from "../src/faces/body";
 import { faceAt } from "../src/faces/face";
 import { curveAt } from "../src/faces/performance";
 import type { Face } from "../src/faces/types";
-import { BREATH_M, CIGAR, seatSal, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
+import { BREATH_M, seatSal, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import { boneNumbers, builtOnDisk, builtPaths, joinFromDisk, lineOnDisk } from "../src/scenes/sal/built/testing";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
@@ -339,7 +339,9 @@ describe("the built Sal, joined: his body's file, his head's file and the face p
     const man = await joinFromDisk("film");
     seatSal(man, config);
     const tip = cigarTipOf(man.head)!;
-    const [name, steps] = Object.entries(CIGAR)[0]!;
+    // the steps come from the record beside the body file on this machine, not from a number kept here
+    expect(Object.keys(man.cigar).length, "performances whose record names the steps the cigar leaves and comes back").toBeGreaterThan(0);
+    const [name, steps] = Object.entries(man.cigar)[0]!;
     // 1. moveOwnThing itself, in one pose: the tip before and after the call
     man.pose(name, steps.out);
     man.root.updateMatrixWorld(true);

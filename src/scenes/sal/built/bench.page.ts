@@ -1,0 +1,203 @@
+// THE BENCH PAGE OF THE BUILT SAL (bench.html). The joined man alone, seated where the game seats him,
+// drawn by this page's own renderer under the world's own live lights (src/world, buildLights) with the
+// lamp at rest. The files' own materials are drawn as the files give them: they name none of the world's.
+// No table, no room, no other man. Everything shown is a function of what the tool asks: a line and its
+// frame, or a performance and its step; nothing runs on a clock.
+import * as THREE from "three";
+import { config, type Tier } from "../../../core/config";
+import { emptyWorld, type FrameInfo, type World } from "../../../core/world";
+import type { Performances } from "../../../faces/store";
+import type { Face } from "../../../faces/types";
+import { buildLights } from "../../../world";
+import { lampPlaces, neonAt } from "../../room/room";
+import { VIEW_FROM_SEAT } from "../../table/layout";
+import { shippedFiles } from "./index";
+import { loadBuiltSal } from "./load";
+import { seatSal, type BuiltSal, type Shown } from "./man";
+import { cigarTipNow, cigarTipOf } from "./measure";
+
+const ask = new URLSearchParams(location.search);
+const container = document.getElementById("bench")!;
+const tier = (["film", "preview", "rough"].includes(ask.get("tier") ?? "") ? ask.get("tier") : "film") as Tier;
+// The one address word: where the built files are read from.
+const from = ask.get("files");
+const files = from ? { body: `/${from}/sal/sal-body`, head: `/${from}/look/ict_facekit/sal-head` } : shippedFiles(import.meta.env.BASE_URL);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x202326);
+const lights = buildLights(scene, neonAt);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 20);
+const EYE = VIEW_FROM_SEAT.from;
+
+interface BenchNumbers {
+  performance: string;
+  step: number;
+  as: string;
+  cigar: string;
+  /** The cigar's tip in the room, metres, and on the picture, pixels from the top left. */
+  cigarTipM: [number, number, number] | null;
+  cigarTipPx: [number, number] | null;
+  /** The point between his eyes on the picture, pixels. */
+  eyesPx: [number, number];
+  line: { id: string | null; frame: number; state: string; closed: boolean };
+  jawOpen: number;
+  head: Face["head"];
+  shoulders: number;
+  breath: number;
+  stepped: boolean;
+  size: [number, number];
+}
+
+let man: BuiltSal | null = null;
+let tip: THREE.Vector3 | null = null;
+let world: World = emptyWorld(config, config.seed);
+let play: { name: string; step: number } | undefined;
+let faceGiven: Face | undefined;
+let shown: Shown | null = null;
+let aim: "head" | "body" = "head";
+let fov = 9;
+
+const frameInfo = (): FrameInfo => ({ tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic: "none", captions: false });
+const pixel = (v: THREE.Vector3): [number, number] => {
+  const size = renderer.getSize(new THREE.Vector2());
+  const p = v.clone().project(camera);
+  return [Math.round(((p.x + 1) / 2) * size.x * 10) / 10, Math.round(((1 - p.y) / 2) * size.y * 10) / 10];
+};
+const eyesNow = (): THREE.Vector3 => {
+  const h = man!.head;
+  return h.eyes.left && h.eyes.right ? h.eyes.left.getWorldPosition(new THREE.Vector3()).add(h.eyes.right.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5) : h.root.getWorldPosition(new THREE.Vector3());
+};
+const draw = (): void => {
+  if (!man) return;
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+  const size = renderer.getSize(new THREE.Vector2());
+  if (size.x !== width || size.y !== height) renderer.setSize(width, height, false);
+  shown = man.drawAt(world, world.tick, { play, face: faceGiven });
+  const places = lampPlaces();
+  lights.set({ lamp: 1, neon: 1, bulb: places.bulb, pivot: places.pivot }, frameInfo());
+  camera.fov = fov;
+  camera.aspect = width / Math.max(1, height);
+  camera.position.set(EYE[0], EYE[1], EYE[2]);
+  const at = aim === "head" ? eyesNow() : man.root.getObjectByName("chest")!.getWorldPosition(new THREE.Vector3());
+  camera.lookAt(at);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+};
+
+const quiet = (): void => {
+  world = emptyWorld(config, config.seed);
+  world.tick = 6000;
+  const s = world.men.Sal;
+  // He looks at the player's eyes, and has for long: the live layer aims him and nothing is on its way.
+  s.lookPoint = [EYE[0], EYE[1], EYE[2]];
+  s.lookFromPoint = [EYE[0], EYE[1], EYE[2]];
+  s.lookSince = 0;
+  play = undefined;
+  faceGiven = undefined;
+};
+
+const bench = {
+  ready: null as Promise<string> | null,
+  files,
+  tier,
+  eye: EYE,
+  /** The camera: at the player's eye, aimed at the point between his eyes ("head") or at his chest ("body"), this many degrees high. */
+  view(to: "head" | "body", degrees: number): void {
+    aim = to;
+    fov = degrees;
+  },
+  /** At rest: no line, the puppet's idle (the home pose), looking at the player. */
+  rest(): void {
+    quiet();
+  },
+  /** Frame `frame` of the baked face file of a line of his (the file's own frames, faces.bakeHz), smooth or stepped. */
+  line(id: string, frame: number, stepped = false): boolean {
+    quiet();
+    const p = lines?.get(id) ?? null;
+    if (!p) return false;
+    const s = world.men.Sal;
+    const start = 6000;
+    s.lineId = id;
+    s.lastLineId = id;
+    s.lineSince = start;
+    s.lineUntil = start + Math.ceil(((p.frames - 1) * config.clock.tickHz) / p.hz) + 1;
+    world.talk.speaking = [{ lineId: id, speaker: "Sal", what: "line", startTick: start, endTick: s.lineUntil, cutTick: null, momentId: null }];
+    world.tick = start + Math.round((frame * config.clock.tickHz) / p.hz);
+    man!.stepped = stepped;
+    return true;
+  },
+  /** One performance of the body's file at one of its steps, with a face that looks at the player. */
+  performance(name: string, step: number): boolean {
+    quiet();
+    if (!man!.names.has(name)) return false;
+    play = { name, step };
+    return true;
+  },
+  steps(name: string): number {
+    return man?.clips.get(name)?.steps ?? 0;
+  },
+  names(): string[] {
+    return man ? [...man.names] : [];
+  },
+  /** Draws and gives the picture as a PNG. */
+  picture(): string {
+    draw();
+    return renderer.domElement.toDataURL("image/png");
+  },
+  /** What was drawn last, in numbers. */
+  numbers(): BenchNumbers | null {
+    if (!man || !shown) return null;
+    const size = renderer.getSize(new THREE.Vector2());
+    const tipM = tip ? cigarTipNow(man.head, tip) : null;
+    return {
+      performance: shown.now.name,
+      step: shown.now.step,
+      as: shown.now.as,
+      cigar: shown.cigar,
+      cigarTipM: tipM,
+      cigarTipPx: tipM ? pixel(new THREE.Vector3(tipM[0], tipM[1], tipM[2])) : null,
+      eyesPx: pixel(eyesNow()),
+      line: { id: world.men.Sal.lineId, frame: shown.face.line.frame, state: shown.face.line.state, closed: shown.face.line.closed },
+      jawOpen: shown.face.shapes.jawOpen ?? 0,
+      head: shown.face.head,
+      shoulders: shown.face.shoulders.yaw,
+      breath: shown.face.breath.chest * shown.face.breath.depth,
+      stepped: man.stepped,
+      size: [size.x, size.y],
+    };
+  },
+};
+let lines: Performances | null = null;
+
+bench.ready = (async () => {
+  const { loadFaceIndex, loadPerformances } = await import("../../../faces/store");
+  const index = await loadFaceIndex("/faces");
+  const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
+  lines = await loadPerformances({ url: "/faces", ids });
+  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false });
+  seatSal(man, config);
+  scene.add(man.root);
+  tip = cigarTipOf(man.head);
+  quiet();
+  draw();
+  return `body ${files.body}, head ${files.head}, tier ${tier}: ${man.names.size} performances, ${man.head.names.length} face shapes`;
+})();
+(window as unknown as { bench: typeof bench }).bench = bench;
+
+// ?still=1: the page draws only when it is asked to.
+if (ask.get("still") !== "1") {
+  const loop = (): void => {
+    draw();
+    requestAnimationFrame(loop);
+  };
+  void bench.ready.then(loop);
+}

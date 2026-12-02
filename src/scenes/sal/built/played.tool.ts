@@ -1,7 +1,6 @@
 // `npm run sal:played`: reads the body's built file and its record and writes PLAYED.md and cigar.json
 // beside this file. `--body <glb>` and `--record <json>` name other files than the ones under out/work/sal/;
 // `--check` writes nothing and fails when the two files on disk are not what it would write.
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +47,29 @@ export const cigarOf = (rows: readonly RecordRow[]): Record<string, CigarStepsRo
   return out;
 };
 
+/** The lines the table names, found at each run: [file, the words looked for on the line]. */
+const WHERE: Record<string, [string, string]> = {
+  puppetLook: ["src/scenes/sal/puppet/system.ts", "s.lookPoint = point;"],
+  liveLook: ["src/faces/live.ts", "if (!m || !seat || !m.lookPoint)"],
+  manFaceAt: ["src/scenes/sal/built/man.ts", "face = faceAt({"],
+  manApplyFace: ["src/scenes/sal/built/man.ts", "applyFace(head, face);"],
+  manApplyBody: ["src/scenes/sal/built/man.ts", "applyBody(body, face);"],
+  manShoulders: ["src/scenes/sal/built/man.ts", "yawOnTop(chest, face.shoulders.yaw);"],
+  kitTell: ["kit/02-SUBJECT.md", "| His tell |"],
+  gameTell: ["src/game/game.ts", 'want.push("sal_puffs_faster")'],
+  puppetTell: ["src/scenes/sal/puppet/system.ts", 's.tells.includes("sal_puffs_faster")'],
+  characterTell: ["src/scenes/sal/character.ts", 'tell: "sal_puffs_faster"'],
+  contractTell: ["src/faces/CONTRACT.md", "`sal_puffs_faster` shortens"],
+};
+export const whereNow = (): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const [key, [file, words]] of Object.entries(WHERE)) {
+    const at = existsSync(join(repo, file)) ? readFileSync(join(repo, file), "utf8").split("\n").findIndex((l) => l.includes(words)) : -1;
+    out[key] = at >= 0 ? `${file}:${at + 1}` : `${file}: the words \`${words}\` were not found`;
+  }
+  return out;
+};
+
 export const readInput = (bodyFile: string, recordFile: string): { input: TableInput; cigarText: string } => {
   const gltf = glbJson(bodyFile);
   const stepHz = config.clock.puppetStepHz;
@@ -61,19 +83,18 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
   const parts = JSON.parse(readFileSync(join(repo, "parts", "PARTS.json"), "utf8")) as { rows: { id: string }[] };
   const ids = parts.rows.map((r) => r.id);
   const cigar = cigarOf(rows);
-  const sha = createHash("sha256").update(readFileSync(bodyFile)).digest("hex");
   const input: TableInput = {
     performances,
     acts: ids.filter((id) => id.startsWith("sal.act.")),
     answers: ids.filter((id) => id.startsWith("sal.answer.")),
-    from: `the body's file of ${readFileSync(bodyFile).length} bytes, sha256 ${sha} (${performances.length} performances)${record ? ", and its record beside it" : "; no record was beside it, so no words and no cigar steps"}; parts/PARTS.json; src/scenes/sal/puppet/actions.ts; src/scenes/sal/parts.ts`,
+    from: `the body's file (${performances.length} performances; its bytes and sha256 are not kept here, so a new body with the same performances and words gives the same table)${record ? ", and its record beside it" : "; no record was beside it, so no words and no cigar steps"}; parts/PARTS.json; src/scenes/sal/puppet/actions.ts; src/scenes/sal/parts.ts`,
     cigar,
     stepHz,
+    where: whereNow(),
   };
   const cigarText = `${JSON.stringify(
     {
       about: "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record reaches the pose `puff_reach` twice; `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
-      bodySha256: sha,
       performances: cigar,
     },
     null,

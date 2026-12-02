@@ -14,6 +14,8 @@ export interface TableInput {
   from: string;
   cigar: Record<string, CigarStepsRow>;
   stepHz: number;
+  /** Lines of the repo the tool found at this run, "file:line" by a short key (played.tool.ts, WHERE); a key not found reads "file: not found". */
+  where: Record<string, string>;
 }
 export interface GameRow {
   /** One per thing the puppet's system can make him do: "action <name> #<variant>", "look <name> #<n>", "tell", "act <line>", "answer <id>". */
@@ -22,6 +24,29 @@ export interface GameRow {
   name: string | null;
   why: string;
 }
+
+/** The words that carry the meaning of a row's name or of a performance's own words: lower case, four letters and more, cut to their first four. */
+const STOP = new Set(["with", "from", "that", "this", "then", "into", "onto", "over", "them", "they", "both", "each", "once", "twice", "back", "down", "away", "left", "right", "towards", "toward", "across"]);
+export const wordsOf = (text: string): Set<string> =>
+  new Set(
+    text
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((w) => w.length >= 4 && !STOP.has(w))
+      .map((w) => w.slice(0, 4)),
+  );
+/**
+ * True when the row's name is not the name of the performance's own part, and not one meaning word of the
+ * row's name is among the performance's own words. A count of letters, not a reading.
+ */
+export const saysSomethingElse = (rowName: string, performance: string, what: string): boolean => {
+  if (what.trim() === "") return false;
+  const part = performance.replace(/\.\d+$/, "").replace(/^sal\.(action|act|answer)\./, "").replace(/-/g, " ");
+  if (part === rowName) return false;
+  const own = wordsOf(what);
+  const row = [...wordsOf(rowName)];
+  return row.length > 0 && !row.some((w) => own.has(w));
+};
 
 const secondsOf = (action: string): string => {
   try {
@@ -35,6 +60,7 @@ const secondsOf = (action: string): string => {
 /** Every row of the game's side, in a fixed order. */
 export const gameRows = (input: TableInput): GameRow[] => {
   const names = new Set(input.performances.map((p) => p.name));
+  const w = (key: string): string => input.where[key] ?? `${key}: not found`;
   const rows: GameRow[] = [];
   for (const [action, def] of Object.entries(ACTIONS)) {
     for (let v = 0; v < def.variants; v++) rows.push({ id: `action ${action} #${v}`, ...playedFor(action, v, names) });
@@ -44,17 +70,18 @@ export const gameRows = (input: TableInput): GameRow[] => {
     for (let v = 0; v < LOOKS.variants; v++) {
       rows.push({
         id: `look ${look} #${v}`,
-        kind: "UNKNOWN",
+        kind: "PLAYS",
         name: null,
-        why: `a look is not an action of the puppet: it lies over every action (lookAt, lookVariant) and the face player aims the head. The file has ${countOf(part, names)} of ${part}, each a move of the trunk of its own; no word says whether one plays at a look, or which`,
+        why: `the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (${w("puppetLook")}); faceAt reads them (${w("liveLook")}) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt ${w("manFaceAt")}, applyFace (the eyes) ${w("manApplyFace")}, applyBody (the bones neck and head) ${w("manApplyBody")}, and face.shoulders.yaw on the bone chest ${w("manShoulders")}. The puppet's way of turning (variant ${v}) changes nothing on the built man. The file has ${countOf(part, names)} of ${part}, each a move of the trunk of its own: no code starts one today`,
       });
     }
   }
+  const tellWords = input.performances.filter((p) => /\bbluff|\btell\b/i.test(p.what ?? ""));
   rows.push({
     id: "tell sal_puffs_faster",
     kind: "UNKNOWN",
     name: null,
-    why: `a tell starts no action: it is a word in world.men.Sal.tells and his business comes sooner (system.ts). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell; no word says when it plays`,
+    why: `a tell starts no action. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and the face's puff beats shorter (${w("contractTell")}). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell. Performances whose own words have "bluff" or "tell": ${tellWords.length === 0 ? "none" : tellWords.map((p) => `${p.name}: "${p.what}"`).join("; ")}. Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today`,
   });
   for (const id of input.acts) {
     const line = id.slice("sal.act.".length);
@@ -72,24 +99,34 @@ export const gameRows = (input: TableInput): GameRow[] => {
 
 export interface FileRow {
   name: string;
-  /** What in the game plays it; empty with `unknown` empty too: NEVER. */
+  /** Rows of the game that play it (PLAYS). */
   playedBy: string[];
+  /** Rows of the game that play it as number 1 of several while it is not ruled which (UNKNOWN with a name). */
+  notRuled: string[];
   /** Rows of the game that may be meant to play it, where no word says which. */
   unknown: string[];
+  /** PLAYED, NUMBER 1 (not ruled which, plays), BUILT NEVER STARTED (a number 2 or 3 of a row that plays number 1), NO WORD WHICH, or NEVER. */
+  state: "PLAYED" | "NUMBER 1" | "BUILT, NEVER STARTED" | "NO WORD WHICH" | "NEVER";
 }
 export const fileRows = (input: TableInput): FileRow[] => {
   const rows = gameRows(input);
   const names = new Set(input.performances.map((p) => p.name));
   return input.performances.map((p) => {
     const playedBy = rows.filter((r) => r.kind === "PLAYS" && r.name === p.name).map((r) => r.id);
+    const notRuled = rows.filter((r) => r.kind === "UNKNOWN" && r.name === p.name).map((r) => r.id);
     const part = p.name.replace(/\.\d+$/, "");
     const unknown: string[] = [];
+    let numberOnePlays = false;
     for (const [action, def] of Object.entries(ACTIONS)) {
       if (PART_OF[action] !== part) continue;
-      if (playedFor(action, 0, names).kind === "UNKNOWN") unknown.push(`action ${action} (${def.variants} in the puppet)`);
+      const played = playedFor(action, 0, names);
+      if (played.kind !== "UNKNOWN") continue;
+      if (played.name !== null) numberOnePlays = true;
+      unknown.push(`action ${action} (${def.variants} in the puppet)`);
     }
     if (SIDE_PARTS[part]) unknown.push(SIDE_PARTS[part]!);
-    return { name: p.name, playedBy, unknown };
+    const state = playedBy.length > 0 ? "PLAYED" : notRuled.length > 0 ? "NUMBER 1" : numberOnePlays ? "BUILT, NEVER STARTED" : unknown.length > 0 ? "NO WORD WHICH" : "NEVER";
+    return { name: p.name, playedBy, notRuled, unknown, state };
   });
 };
 
@@ -99,9 +136,10 @@ export const tableText = (input: TableInput): string => {
   const rows = gameRows(input);
   const files = fileRows(input);
   const count = (k: string) => rows.filter((r) => r.kind === k).length;
-  const never = files.filter((f) => f.playedBy.length === 0 && f.unknown.length === 0).length;
-  const maybe = files.filter((f) => f.playedBy.length === 0 && f.unknown.length > 0).length;
+  const state = (k: FileRow["state"]) => files.filter((f) => f.state === k);
   const stepsOf = new Map(input.performances.map((p) => [p.name, p.steps]));
+  const whatOf = new Map(input.performances.map((p) => [p.name, p.what ?? ""]));
+  const nameOfRow = (id: string): string => id.replace(/^(action|look|act|answer|tell) /, "").replace(/ #\d+$/, "");
   const out: string[] = [];
   out.push("# What plays what: the game and Sal's body file");
   out.push("");
@@ -110,23 +148,28 @@ export const tableText = (input: TableInput): string => {
   out.push("");
   out.push("The rule (src/scenes/sal/built/played.ts): parts.ts names the part of a puppet action; the file names its");
   out.push("performances `<part>.<number>`; where the puppet has as many variants as the file has performances, variant");
-  out.push("v plays number v + 1; an action that began with a line whose act it is plays `sal.act.<line>.1`. Anything");
-  out.push("else is UNKNOWN (no word says which) or NONE (nothing to play): he then holds the home pose, step 0 of");
-  out.push("`sal.action.idle-at-the-table.1`. Nothing is guessed.");
+  out.push("v plays number v + 1; an action that began with a line whose act it is plays `sal.act.<line>.1`. Where the");
+  out.push("puppet has one of an action and the file has several, it is not ruled which: the row stays UNKNOWN and number 1");
+  out.push("plays until it is ruled (the lead, Dec 2, 2026). Anything else is UNKNOWN (no word says which) or NONE (nothing");
+  out.push("to play): he then holds the home pose, step 0 of `sal.action.idle-at-the-table.1`. Nothing is guessed.");
   out.push("");
-  out.push(`Counts: ${rows.length} rows of the game: ${count("PLAYS")} PLAYS, ${count("UNKNOWN")} UNKNOWN, ${count("NONE")} NONE. ${files.length} performances in the file: ${files.length - never - maybe} played, ${maybe} with no word which row plays them, ${never} NEVER.`);
+  out.push(
+    `Counts: ${rows.length} rows of the game: ${count("PLAYS")} PLAYS (${rows.filter((r) => r.kind === "PLAYS" && r.name === null).length} of them the live layer, no performance), ${count("UNKNOWN")} UNKNOWN (${rows.filter((r) => r.kind === "UNKNOWN" && r.name !== null).length} of them play number 1 until ruled), ${count("NONE")} NONE. ${files.length} performances in the file: ${state("PLAYED").length} played, ${state("NUMBER 1").length} played as number 1 of a row not ruled, ${state("BUILT, NEVER STARTED").length} built and never started (the other numbers of those rows), ${state("NO WORD WHICH").length} with no word which row plays them, ${state("NEVER").length} that no code starts today.`,
+  );
   out.push("");
   out.push("The length: a performance is played one step of the file each puppet step, from the action's first tick.");
   out.push("If the puppet's action is shorter, the performance is cut where the action ends; if longer, its last step holds.");
   out.push("");
   out.push("## A. From the game to the file");
   out.push("");
-  out.push("| Row of the game | Plays | Performance | Steps in the file | Seconds in the file | Seconds of the puppet's action | Why |");
-  out.push("| --- | --- | --- | --- | --- | --- | --- |");
+  out.push("| Row of the game | Plays | Performance | Steps in the file | Seconds in the file | Seconds of the puppet's action | The performance's own words (the body's record) | Why |");
+  out.push("| --- | --- | --- | --- | --- | --- | --- | --- |");
   for (const r of rows) {
     const steps = r.name ? stepsOf.get(r.name) : undefined;
     const action = r.id.startsWith("action ") ? r.id.slice(7).replace(/ #\d+$/, "") : null;
-    out.push(`| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${action ? secondsOf(action) : ""} | ${cell(r.why)} |`);
+    out.push(
+      `| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${action ? secondsOf(action) : ""} | ${r.name ? cell(whatOf.get(r.name) ?? "") : ""} | ${cell(r.why)} |`,
+    );
   }
   out.push("");
   out.push("## B. From the file to the game");
@@ -134,11 +177,50 @@ export const tableText = (input: TableInput): string => {
   out.push("| Performance | Steps | Played by | The cigar (cigar.json) | The file's own words |");
   out.push("| --- | --- | --- | --- | --- |");
   for (const f of files) {
-    const by = f.playedBy.length > 0 ? f.playedBy.join("; ") : f.unknown.length > 0 ? `UNKNOWN: ${f.unknown.join("; ")}` : "NEVER";
+    const by =
+      f.state === "PLAYED"
+        ? f.playedBy.join("; ")
+        : f.state === "NUMBER 1"
+          ? `NUMBER 1, not ruled which: ${f.notRuled.join("; ")}`
+          : f.state === "BUILT, NEVER STARTED"
+            ? `BUILT, NEVER STARTED: number 1 plays for ${f.unknown.join("; ")}`
+            : f.state === "NO WORD WHICH"
+              ? `UNKNOWN: ${f.unknown.join("; ")}`
+              : "NEVER: no code starts it today";
     const c = input.cigar[f.name];
     const p = input.performances.find((x) => x.name === f.name)!;
     out.push(`| \`${f.name}\` | ${p.steps} | ${cell(by)} | ${c ? `hand ${c.hand} from step ${c.out}, mouth from step ${c.back}` : "in his mouth"} | ${cell(p.what ?? "")} |`);
   }
+  out.push("");
+  out.push("## C. Plays, but the performance's own words say something else");
+  out.push("");
+  out.push("For the body's builder; not mended here. The tool's test is a count of letters, not a reading: a row is listed when");
+  out.push("its name is not the name of the performance's own part, and not one word of four letters or more of the row's name");
+  out.push("(cut to its first four letters) is among the performance's own words in the body's record. A row not listed is");
+  out.push("not thereby the same thing.");
+  out.push("");
+  const other = rows.filter((r) => r.name !== null && saysSomethingElse(nameOfRow(r.id), r.name, whatOf.get(r.name) ?? ""));
+  if (other.length === 0) out.push("None by this test.");
+  for (const r of other) out.push(`- ${r.id} ${r.kind === "PLAYS" ? "plays" : "plays (number 1, not ruled)"} \`${r.name}\`, whose own words are: "${cell(whatOf.get(r.name!) ?? "")}"`);
+  out.push("");
+  out.push("## D. Built and never started");
+  out.push("");
+  const list = (title: string, k: FileRow["state"], say: (f: FileRow) => string): void => {
+    const these = state(k);
+    out.push(`### ${title}: ${these.length}`);
+    out.push("");
+    if (these.length === 0) out.push("None.");
+    for (const f of these) out.push(`- \`${f.name}\`: ${say(f)}`);
+    out.push("");
+  };
+  list("No code starts it today", "NEVER", () => "no code starts it today");
+  list("Built, never started: the other numbers of a row that plays number 1 until it is ruled", "BUILT, NEVER STARTED", (f) => `number 1 plays for ${cell(f.unknown.join("; "))}`);
+  list("No word says which row plays it", "NO WORD WHICH", (f) => cell(f.unknown.join("; ")));
+  out.push(`All three: ${state("NEVER").length + state("BUILT, NEVER STARTED").length + state("NO WORD WHICH").length} of ${files.length} performances are started by no code today.`);
+  out.push("");
+  out.push("## E. The rows that stay UNKNOWN: what the tool looked for and did not find");
+  out.push("");
+  for (const r of rows.filter((x) => x.kind === "UNKNOWN")) out.push(`- ${r.id}: ${cell(r.why)}`);
   out.push("");
   return out.join("\n");
 };

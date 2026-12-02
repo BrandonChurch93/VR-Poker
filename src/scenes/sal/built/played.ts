@@ -6,7 +6,9 @@
 //      v plays number v + 1. Where the puppet has one and the file has one, that one plays.
 //   3. An action that began with a line of his whose act is that action (parts.ts, ACTS) plays the act's own
 //      performance, "sal.act.<line>.1".
-//   4. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
+//   4. Where the puppet has one of an action and the file has several, no word says which: the row stays
+//      UNKNOWN and number 1 plays until it is ruled (the lead, Dec 2, 2026).
+//   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
@@ -87,7 +89,20 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
   const variants = ACTIONS[action]?.variants ?? 1;
-  if (variants !== inFile) return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}: no word says which plays` };
+  if (variants !== inFile) {
+    const looked = "Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none";
+    // One in the puppet, several in the file: not ruled which. Number 1 plays until it is (the lead, Dec 2, 2026); the others are built and never started.
+    if (variants === 1)
+      return {
+        kind: "UNKNOWN",
+        name: `${part}.1`,
+        why:
+          action === "idle"
+            ? `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. The first step of number 1 is held (the home pose): the puppet's idle has no end, and the breath on top is the face player's`
+            : `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. Number 1 plays until it is ruled`,
+      };
+    return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}. ${looked}. He holds the home pose` };
+  }
   return { kind: "PLAYS", name: `${part}.${variant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
 };
 
