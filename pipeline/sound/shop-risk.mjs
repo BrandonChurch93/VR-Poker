@@ -61,7 +61,10 @@ const whyRemade = (note) => {
 export const shopRisk = () => {
   const config = J("config/showcase.json");
   const list = J("sound/sounds.json").sounds;
-  const all = readLedger(path.join(root, "audio/LEDGER.csv"));
+  // The history is the rows bought before the shop. A call for a row of the shop is left out, so this paper
+  // stays what it was when the buying starts: it is the reading made before, not a tally of the buying.
+  const shopIds = new Set(list.filter((r) => r.group === "shop").map((r) => r.id));
+  const all = readLedger(path.join(root, "audio/LEDGER.csv")).filter((r) => !shopIds.has(r.row_id));
   // The price the buyer's own plan uses: the one measured on the ledger, the stated one where none is measured.
   const measured = measuredPrice(all, "sound");
   const price = measured ?? config.elevenlabs.statedPrices.soundCreditsPerSecond;
@@ -138,7 +141,7 @@ export const shopRiskLines = (when, d = shopRisk()) => {
     "",
     "## What the rows already bought show (MEASURED)",
     "",
-    "A \"failed\" call is one whose note in the ledger names a check not passed at its first reading. A \"no-cost road\" is a second reading or cut of a take already bought, with no call.",
+    "The history is the 88 rows bought before the shop; a call for a row of the shop is not counted here, so this paper does not change as the shop is bought. A \"failed\" call is one whose note in the ledger names a check not passed at its first reading. A \"no-cost road\" is a second reading or cut of a take already bought, with no call.",
     "",
     "| Kind | Bought rows | Calls | Calls that failed a check at first (which) | Rows with a remake (for which check) | Rows with a no-cost road |",
     "| --- | --- | --- | --- | --- | --- |",
@@ -146,7 +149,7 @@ export const shopRiskLines = (when, d = shopRisk()) => {
     "",
     `- A \`perf\` row of the shop is bought one event a call (Decision B19), so the first three lines are its history. Before B19, ${d.whole.length} \`perf\` rows were bought as whole takes (${d.whole.reduce((t, b) => t + b.whole.length, 0)} calls: ${names(d.whole)}) and ${d.whole.reduce((t, b) => t + b.whole.filter((r) => firstResult(r.note) === "separate pieces").length, 0)} of those calls failed \`separate pieces\`. No row of the shop is bought that way, so that check is not in the table below.`,
     `- Retried after a call that kept no file: ${names(d.kinds.flatMap((k) => k.retried))} (the answer came back, then the command stopped on the account read, HTTP 429; the command was mended at 1:35 AM MT). One charge of 28 credits kept no file.`,
-    `- All ${d.soundCalls} sound calls of the ledger, by the check their note names as not passed at first: ${Object.entries(d.firstFails).map(([c, n]) => `${c} ${n}`).join("; ")}. No note names the length, the channels or clipping. \`not silent\` failed by a bound that is no longer the bound (-30 dB then, -45 dB now, M13).`,
+    `- All ${d.soundCalls} sound calls of the ledger for rows that are not of the shop, by the check their note names as not passed at first: ${Object.entries(d.firstFails).map(([c, n]) => `${c} ${n}`).join("; ")}. No note names the length, the channels or clipping. \`not silent\` failed by a bound that is no longer the bound (-30 dB then, -45 dB now, M13).`,
     "- A blind description fails no take and buys no remake (addendum 009, section 6, M25). It is not a risk of credits.",
     "",
     "## The 44 rows, the worse risk first",
@@ -172,10 +175,12 @@ export const shopRiskLines = (when, d = shopRisk()) => {
     "- not seen: one lasting sound or one event. Nothing of this kind tripped a check.",
     "- What the reading cannot see: whether the service makes what the words ask. `pour.stream` asked for \"a steady thin stream\" and its ends lay 2.24 and 2.97 dB apart.",
     "",
-    "## What is done at a failed check (kit/12-SOUND.md, sections 4 to 6; addendum 008)",
+    "## What is done at a failed check (kit/12-SOUND.md, sections 4 to 6; addendum 008; the manager's call M16; Decisions B20 and B22)",
     "",
-    "- First the no-cost roads on the take already bought: a stray tick after the main sound is trimmed with the tail (addendum 008, section 3.2); a loop that fails only its two ends is tried on its longest level stretch, crossfaded (section 3.3).",
-    "- Then one remake of that call, at the call's own cost. No second remake: the row is reported to the lead with the measure.",
+    "- A take that fails only a check of its shape (`one sound, no hole`, `the loop's two ends`) buys no remake at once (M16). The check tries its own road at no cost first: a stray tick after the main sound is trimmed with the tail (addendum 008, section 3.2); a loop is tried on its longest level stretch, crossfaded (section 3.3).",
+    "- Where the road passes, the take passes and nothing more is bought. Where the loop's road finds no cut, the ledger's note says \"no cut of the take passes\" and the one remake is due.",
+    "- A `one` take with a hole and no stray tick is held and the order moves on (`pipeline/sound/lib/shape.mjs`). By B22 two roads at no cost come first: the row's own number in `pipeline/sound/one-silence.json` (only where `sounds_like` names more than one sound, the one hole is no longer than 1.5 s and the blind description misses nothing), or a cut at the hole. Each needs the lead's word. Only if both fail is the one remake bought.",
+    "- So \"A remake adds\" in the table is the most a row can add: the one remake of each named call, where no road at no cost mends it. No second remake: the row goes to the lead with its measure.",
     "- The words of a row are not changed by the build. A row whose words ask for what a check forbids is a question for the manager.",
     "",
   ];

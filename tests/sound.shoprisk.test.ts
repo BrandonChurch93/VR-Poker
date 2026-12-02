@@ -14,6 +14,9 @@ import { readLedger } from "../pipeline/sound/lib/ledger.mjs";
 const root = path.join(__dirname, "..");
 const J = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const list = J("sound/sounds.json").sounds as { id: string; group: string; kind: string }[];
+const shopIds = new Set(list.filter((r) => r.group === "shop").map((r) => r.id));
+// The ledger as it stood before the shop: the paper reads that, so it does not change while the shop is bought.
+const before = (readLedger(path.join(root, "audio/LEDGER.csv")) as { kind: string; row_id: string }[]).filter((r) => !shopIds.has(r.row_id));
 const d = shopRisk();
 
 describe("the buy menu's rows on paper", () => {
@@ -24,9 +27,9 @@ describe("the buy menu's rows on paper", () => {
     for (const id of Object.keys(READING)) expect(shop, id).toContain(id);
   });
 
-  it("each row's calls and credits are the buyer's own plan's", () => {
+  it("each row's calls and credits are the buyer's own plan's, as it stood before the shop", () => {
     const config = J("config/showcase.json");
-    const plan = makePlan({ config, sounds: list, pieces: J(config.talk.reviewSet).pieces, lines: J("script/lines.json"), ledger: readLedger(path.join(root, "audio/LEDGER.csv")), moments: J("script/moments.json").moments });
+    const plan = makePlan({ config, sounds: list, pieces: J(config.talk.reviewSet).pieces, lines: J("script/lines.json"), ledger: before, moments: J("script/moments.json").moments });
     const units = plan.rows.find((r: { key: string }) => r.key === "shop").units as { id: string; cost: number }[];
     for (const s of d.shop) {
       const mine = units.filter((u) => u.id === s.row.id);
@@ -50,7 +53,7 @@ describe("the buy menu's rows on paper", () => {
   });
 
   it("the history counts every bought row's calls of the ledger once", () => {
-    const ledger = (readLedger(path.join(root, "audio/LEDGER.csv")) as { kind: string; row_id: string }[]).filter((r) => r.kind === "sound");
+    const ledger = before.filter((r) => r.kind === "sound");
     expect(d.soundCalls).toBe(ledger.length);
     expect(d.bought.length).toBe(list.filter((r) => r.group !== "shop").length);
     expect(d.bought.reduce((t: number, b: { calls: unknown[] }) => t + b.calls.length, 0)).toBe(ledger.length);
