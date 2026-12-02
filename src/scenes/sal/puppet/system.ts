@@ -8,11 +8,12 @@
 // changes only there too: a stepped puppet, never a still one.
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
@@ -119,7 +120,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
     s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
     if (same) return;
-    s.lookFromPoint = tidy3(headPointNow(s, T, k));
+    // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
+    // look is written: each part of the new look starts from where it is, so a look begun inside the look
+    // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
+    const from = lookFromNow(world, me, T, ctx.config);
+    s.lookFromEyes = tidy3(from.eyes);
+    s.lookFromPoint = tidy3(from.head);
+    s.lookFromShoulders = tidy3(from.shoulders);
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
@@ -212,6 +219,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
+    s.lookFromEyes = aheadOf(ch, ctx.config);
+    s.lookFromShoulders = aheadOf(ch, ctx.config);
     s.lookAt = "You";
     s.lookUntil = ticksOf(1.5, ctx);
     start(s, "idle", [], 0, world, ctx, k);
