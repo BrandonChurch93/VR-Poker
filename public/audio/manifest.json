@@ -1872,6 +1872,51 @@
     }
    ]
   },
+  "cloth.leather": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cloth.leather.1",
+     "seconds": 0.86,
+     "loop": null,
+     "peakDb": -23.6,
+     "index": 0,
+     "id": "cloth.leather.1",
+     "take": 1,
+     "source": "audio/sfx/source/cloth.leather.piece1.wav"
+    },
+    {
+     "file": "sfx/cloth.leather.2",
+     "seconds": 0.86,
+     "loop": null,
+     "peakDb": -25.5,
+     "index": 1,
+     "id": "cloth.leather.2",
+     "take": 1,
+     "source": "audio/sfx/source/cloth.leather.piece2.wav"
+    },
+    {
+     "file": "sfx/cloth.leather.3",
+     "seconds": 0.9,
+     "loop": null,
+     "peakDb": -26.6,
+     "index": 2,
+     "id": "cloth.leather.3",
+     "take": 1,
+     "source": "audio/sfx/source/cloth.leather.piece3.wav"
+    },
+    {
+     "file": "sfx/cloth.leather.4",
+     "seconds": 0.87,
+     "loop": null,
+     "peakDb": -22.4,
+     "index": 3,
+     "id": "cloth.leather.4",
+     "take": 1,
+     "source": "audio/sfx/source/cloth.leather.piece4.wav"
+    }
+   ]
+  },
   "drop.felt": {
    "kind": "sound",
    "pieces": [
@@ -2267,11 +2312,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "cloth.leather",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -11554,6 +11594,250 @@
     }
    },
    {
+    "id": "cloth.leather.1",
+    "row": "cloth.leather",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cloth.leather.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 0.96
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.83
+    },
+    "seconds": 0.86,
+    "held": 1,
+    "loudDb": -40.5,
+    "brightHz": 1151,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cloth.leather.1.ogg",
+      "bytes": 15055,
+      "sha256": "183728012617a0ae",
+      "seconds": 0.86,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -23.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -23.8 dB against -23.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cloth.leather.1.mp3",
+      "bytes": 21908,
+      "sha256": "95eea94886c48c3a",
+      "seconds": 0.86,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -23.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.2 dB against -23.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cloth.leather.2",
+    "row": "cloth.leather",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cloth.leather.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.8,
+    "cut": {
+     "start": 0.09,
+     "end": 0.95
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.83
+    },
+    "seconds": 0.86,
+    "held": 1,
+    "loudDb": -37.7,
+    "brightHz": 786,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cloth.leather.2.ogg",
+      "bytes": 13924,
+      "sha256": "2cb0226727993c47",
+      "seconds": 0.86,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -25.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.4 dB against -27.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cloth.leather.2.mp3",
+      "bytes": 21908,
+      "sha256": "251a7267fb74da42",
+      "seconds": 0.86,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.9 dB against -27.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cloth.leather.3",
+    "row": "cloth.leather",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cloth.leather.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -4.8,
+    "cut": {
+     "start": 0.08,
+     "end": 0.98
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.87
+    },
+    "seconds": 0.9,
+    "held": 1,
+    "loudDb": -35.8,
+    "brightHz": 1056,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cloth.leather.3.ogg",
+      "bytes": 13781,
+      "sha256": "9b10b910af3dd297",
+      "seconds": 0.9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.1 dB against -26.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cloth.leather.3.mp3",
+      "bytes": 23060,
+      "sha256": "94a9bb0b029fa300",
+      "seconds": 0.9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -26.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.1 dB against -26.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cloth.leather.4",
+    "row": "cloth.leather",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cloth.leather.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.2,
+    "cut": {
+     "start": 0.09,
+     "end": 0.96
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.84
+    },
+    "seconds": 0.87,
+    "held": 1,
+    "loudDb": -40.7,
+    "brightHz": 1206,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cloth.leather.4.ogg",
+      "bytes": 13933,
+      "sha256": "5a3337e3981c2995",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -22.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.1 dB against -25.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cloth.leather.4.mp3",
+      "bytes": 22484,
+      "sha256": "b48f3184c0c5ee8a",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -22.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -25.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "drop.felt.1",
     "row": "drop.felt",
     "kind": "perf",
@@ -13135,11 +13419,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "cloth.leather",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
