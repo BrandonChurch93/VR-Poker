@@ -91,6 +91,8 @@ export interface PlayerDeps {
   clock: ClockNumbers;
   /** false: the master goes straight to the output, with no guard. Only for a measure of the guard itself. */
   guard?: boolean;
+  /** false: no panner is made when the player is made. Only for the measure of that panner itself (sound:liveplaced). */
+  tableAtLoad?: boolean;
 }
 
 /** The rule of levels a row falls under (src/sound/levels.ts): the same answer as the mixer's. */
@@ -201,8 +203,16 @@ export const guardCurve = (thresholdDb: number, ceilingDb: number, reachDb: numb
   return curve;
 };
 
-export const createPlayer = ({ audio, loader, config, clock, guard = true }: PlayerDeps) => {
+export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true }: PlayerDeps) => {
   const mix = config.mix;
+  // THE TABLE OF HEAD SHAPES, ASKED FOR AT LOAD (the lead, 2 December 2026). A browser may load the
+  // table a placed sound needs only when the first panner asks for it, and may give nothing at the
+  // place until it has it. The player is made when the sound is prepared, long before "Sit down":
+  // one panner is made here and kept, joined to nothing. It plays nothing and changes nothing that
+  // plays. MEASURED in the build's own browser: a placed sound loses nothing with it or without it
+  // (README, "The table of head shapes"). For other browsers this is cover, and UNKNOWN.
+  const tableFirst = tableAtLoad ? audio.createPanner() : null;
+  if (tableFirst) tableFirst.panningModel = "HRTF";
   // Where each level was last sent. An AudioParam's own `value` is not read back or written while a
   // ramp runs: writing it would end the ramp at once.
   const sent = new WeakMap<ParamLike, number>();
@@ -542,6 +552,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
   };
 
   return {
+    /** The panner made at load so that the browser has its table of head shapes before the first placed sound; null: none was asked for. */
+    tableFirst,
     /** "Sit down" was pressed: from the press itself. Until now the page was silent. */
     async resume() {
       running = true;

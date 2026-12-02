@@ -158,6 +158,43 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     expect(far.tailOverDryDb - near.tailOverDryDb).toBeGreaterThan(10);
   }, 60_000);
 
+  // ---- B90: what a sound with no place, and a voice at Sal's mouth, read at the two ears ----
+  it("B90: a tone with no place leaves at its own level on each side; a voice and a plain sound at Sal's mouth are measured beside it", async () => {
+    // The tools' owner measured the mixer the same way (6:53 AM MT, 2 December 2026): a 1000 Hz tone of 1 s, the room off,
+    // the level at each ear against the tone's own, with the row's gain at 0 dB. Sal's mouth as the take places a line:
+    // [0, 0.926, -0.9], heard from [0, 1.2, 0.9] (the head of this page), 1.821 m, straight ahead.
+    const mouth: [number, number, number] = [0, 0.926, -0.9];
+    expect(config.seat.eyeHeightM).toBe(1.2);
+    expect(config.seat.tableDiameterM / 2 + 0.3).toBeCloseTo(0.9, 9);
+    const job = (row: RowJob["row"], listed: RowJob["listed"]): RowJob => ({ row, listed, shape: { what: "tone", hz: 1000, db: -20, seconds: 1, channels: [1] }, seconds: 1, room: false, window: [0.25, 0.75] });
+    // A line whose listed loudness is mix.voiceLufs gets a gain of 0 dB; a plain sound plays as its file.
+    const voice = { lufs: config.mix.voiceLufs, peakDb: -20 };
+    const cases: [string, RowJob][] = [
+      ["a plain sound with no place", job({ id: "test.tone", kind: "sound" }, {})],
+      ["a voice with no place", job({ id: "A1.01", kind: "line", key: "line:test" }, voice)],
+      ["a voice at Sal's mouth", job({ id: "A1.01", kind: "line", key: "line:test", at: mouth }, voice)],
+      ["a plain sound at Sal's mouth", job({ id: "test.tone", kind: "sound", at: mouth }, {})],
+    ];
+    // The tone's own level: a sine at -20 dB of full scale stands 3.01 dB under that as a mean.
+    const own = -20 + 20 * Math.log10(Math.SQRT1_2);
+    const read: Record<string, { left: number; right: number; together: number }> = {};
+    for (const [name, j] of cases) {
+      const a = await page.evaluate((x) => soundOffline.renderRow(x), j);
+      expect(a.started, name).toBe(1);
+      const [left, right] = [a.rmsDb[0] - own, a.rmsDb[1] - own];
+      read[name] = { left, right, together: 10 * Math.log10(Math.pow(10, left / 10) + Math.pow(10, right / 10)) };
+    }
+    console.log(`B90, MEASURED in the browser, the level at each ear against the tone's own (left, right, both together), the room off: ${Object.entries(read).map(([name, r]) => `${name} ${r.left.toFixed(2)}, ${r.right.toFixed(2)}, ${r.together.toFixed(2)} dB`).join("; ")}. No place less placed, a voice, both ears together: ${(read["a voice with no place"].together - read["a voice at Sal's mouth"].together).toFixed(2)} dB.`);
+    // What the page plays today, held until the lead rules on B90: a sound with no place is the browser's own
+    // up-mix of one channel, the same samples on each side.
+    for (const name of ["a plain sound with no place", "a voice with no place"]) {
+      expect(read[name].left, name).toBeCloseTo(0, 2);
+      expect(read[name].right, name).toBeCloseTo(0, 2);
+    }
+    // A voice does not fall with its distance; a plain sound does, by the panner's own rule (1 / distance from 1 m).
+    expect(read["a voice at Sal's mouth"].together - read["a plain sound at Sal's mouth"].together).toBeCloseTo(20 * Math.log10(1.821), 1);
+  }, 60_000);
+
   // ---- the guard at the master (decision B74) ----
   const plainTone = (db: number, guard: boolean, hz = 1000): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] });
   const truePeakOf = (a: RowAnswer, fromSeconds = 0.5): number => truePeakDb((a.samples as number[][]).map((x) => Float32Array.from(x.slice(Math.round(fromSeconds * 48000)))));

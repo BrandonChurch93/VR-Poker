@@ -339,8 +339,8 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
 // table takes 0.3 s. A render with the panner's other law ("equalpower") never waited.
 // So: make one panner, keep it (the table stays loaded while a panner lives), wait, and only then
 // render once to see that a placed render ends. The caller starts a fresh browser if it does not.
-// This is the offline render's trouble only: a page that plays live gets silence from a placed
-// sound until the table is loaded, and never waits (STATED from the browser's rules, not measured).
+// This is the offline render's trouble only. A page that plays live never waits; MEASURED below
+// (liveFirstPlaced), a placed sound in a live context of this browser loses nothing at its start.
 const kept: unknown[] = [];
 /** Loads the table of head shapes and proves one placed render. Answers how long the proof took, in ms. */
 export const loadPlaces = async (waitMs: number): Promise<number> => {
@@ -366,5 +366,113 @@ export const loadPlaces = async (waitMs: number): Promise<number> => {
   return performance.now() - from;
 };
 
+// ---- a live context: how long a placed sound gives nothing after the press ----
+export interface LivePlaced {
+  /** From the press until the context says it runs, in ms of the page's clock. */
+  runningMs: number;
+  /** From the press until the page saw signal after the place, in ms of the page's clock; null: never in the wait. */
+  afterPlaceMs: number | null;
+  /** The first sample of the tone before its place, in frames of the context from its start; null: never. */
+  beforePlaceFrame: number | null;
+  /** The same after its place. */
+  afterPlaceFrame: number | null;
+  /** The second less the first, in ms of the context's own time: how long the place gave nothing while the tone ran. */
+  silentMs: number | null;
+  /** true: the player made its panner at load (as built). false: it was told not to, for this measure. */
+  tableAtLoad: boolean;
+  /** How long the page waited between making the player and the press, in ms. */
+  loadToPressMs: number;
+  rate: number;
+}
+// Counts frames on the sound's own thread, so a busy page cannot blur the answer.
+const FIRST_SAMPLE = `registerProcessor("first-sample", class extends AudioWorkletProcessor {
+  constructor() { super(); this.n = 0; this.first = [-1, -1]; }
+  process(inputs) {
+    for (let k = 0; k < 2; k++) {
+      if (this.first[k] >= 0) continue;
+      const ch = inputs[k][0];
+      if (!ch) continue;
+      for (let i = 0; i < ch.length; i++) if (ch[i] !== 0) { this.first[k] = this.n + i; this.port.postMessage({ k, frame: this.first[k] }); break; }
+    }
+    this.n += 128;
+    return true;
+  }
+});`;
+/**
+ * The real player on a LIVE context of the page, made as the page makes it (src/sound/index.ts): the
+ * context waits, the press starts it, and on the same tick a voice plays at Sal's mouth. One counter
+ * on the sound's own thread reads the first sample of the tone before the place and after it. The
+ * counter's own output is shut: it changes nothing the output gets.
+ * `tableAtLoad` false: the player is told not to make its panner at load, to set the two side by
+ * side. `loadToPressMs`: how long the page waits between making the player and the press.
+ */
+export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadToPressMs = 0): Promise<LivePlaced> => {
+  const ctx = new AudioContext({ sampleRate: RATE, latencyHint: "interactive" });
+  await ctx.suspend(); // a browser gives no running context before a press; the build's own browser would
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([FIRST_SAMPLE], { type: "text/javascript" })));
+  const counter = new AudioWorkletNode(ctx, "first-sample", { numberOfInputs: 2, numberOfOutputs: 1 });
+  const shut = ctx.createGain();
+  shut.gain.value = 0;
+  counter.connect(shut);
+  shut.connect(ctx.destination);
+  const first: (number | null)[] = [null, null];
+  let seenAt: number | null = null;
+  let pressed = 0;
+  counter.port.onmessage = (e: MessageEvent<{ k: number; frame: number }>) => {
+    first[e.data.k] = e.data.frame;
+    if (e.data.k === 1) seenAt = performance.now() - pressed;
+  };
+  const audio = {
+    get currentTime() {
+      return ctx.currentTime;
+    },
+    get state() {
+      return ctx.state;
+    },
+    sampleRate: ctx.sampleRate,
+    destination: ctx.destination,
+    listener: ctx.listener,
+    resume: () => ctx.resume(),
+    suspend: () => ctx.suspend(),
+    createGain: () => ctx.createGain(),
+    createBufferSource: () => {
+      const s = ctx.createBufferSource();
+      s.connect(counter, 0, 0);
+      return s;
+    },
+    createPanner: () => {
+      const p = ctx.createPanner();
+      p.connect(counter, 0, 1);
+      return p;
+    },
+    createBiquadFilter: () => ctx.createBiquadFilter(),
+    createConvolver: () => ctx.createConvolver(),
+    createWaveShaper: () => ctx.createWaveShaper(),
+    createAnalyser: () => ctx.createAnalyser(),
+    createChannelSplitter: (outputs: number) => ctx.createChannelSplitter(outputs),
+    createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
+  } as unknown as AudioLike;
+  const seconds = waitMs / 1000 + 1;
+  const file = ctx.createBuffer(1, Math.round(seconds * RATE), RATE);
+  const data = file.getChannelData(0);
+  // A cosine: the very first sample is not zero.
+  for (let i = 0; i < data.length; i++) data[i] = 0.25 * Math.cos((2 * Math.PI * 1000 * i) / RATE);
+  const piece: Piece = { file: "made-up", seconds, loop: null, lufs: config.mix.voiceLufs, peakDb: -12 };
+  const loader = held(new Map([["made.tone", [piece]]]), new Map([["made.tone#0", file as unknown as BufferLike]]));
+  const player = createPlayer({ audio, loader, config, clock, tableAtLoad });
+  if (loadToPressMs > 0) await new Promise((done) => setTimeout(done, loadToPressMs));
+  kept.push(ctx, player, counter);
+  // The press.
+  pressed = performance.now();
+  let runningMs = -1;
+  void player.resume().then(() => (runningMs = performance.now() - pressed));
+  player.sync(bare(1, [row({ id: "made.tone", kind: "line", at: [0, 0.926, -0.9], source: "Sal.mouth" })]));
+  while (performance.now() - pressed < waitMs && first[1] === null) await new Promise((done) => setTimeout(done, 5));
+  await new Promise((done) => setTimeout(done, 50));
+  player.standUp();
+  const silentMs = first[0] !== null && first[1] !== null ? ((first[1] - first[0]) / ctx.sampleRate) * 1000 : null;
+  return { runningMs, afterPlaceMs: seenAt, beforePlaceFrame: first[0], afterPlaceFrame: first[1], silentMs, tableAtLoad, loadToPressMs, rate: ctx.sampleRate };
+};
+
 // `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, loadPlaces, chunk, mix: config.mix, tuning: TUNING } });
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING } });
