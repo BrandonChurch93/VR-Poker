@@ -143,6 +143,19 @@
     }
    ]
   },
+  "street.siren_pass": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/street.siren_pass",
+     "seconds": 12,
+     "loop": null,
+     "peakDb": -1.5,
+     "id": "street.siren_pass",
+     "take": 1
+    }
+   ]
+  },
   "bed.radio_static": {
    "kind": "loop",
    "pieces": [
@@ -1347,6 +1360,57 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.1 dB against -24.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "street.siren_pass",
+    "row": "street.siren_pass",
+    "kind": "one",
+    "group": "beds",
+    "take": 1,
+    "source": "audio/sfx/source/street.siren_pass.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.73,
+     "end": 10.19
+    },
+    "seconds": 12,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/street.siren_pass.ogg",
+      "bytes": 178776,
+      "sha256": "edf3dea7e207ed47",
+      "seconds": 12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 576000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 12.000 s on disk against 12.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/street.siren_pass.mp3",
+      "bytes": 289172,
+      "sha256": "a50dc81e017a0c14",
+      "seconds": 12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 576000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 12.000 s on disk against 12.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
