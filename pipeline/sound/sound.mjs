@@ -80,7 +80,17 @@ const needWrapper = () => {
   if (!dry && !wrapped()) fail("This command calls the API. Run it through the saved credential: pplx credentials run <handle> -- node pipeline/sound/sound.mjs ...");
 };
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "vrpoker-sound-"));
-process.on("exit", () => fs.rmSync(tmpDir, { recursive: true, force: true }));
+process.on("exit", () => {
+  try {
+    if (unkept && fs.existsSync(unkept.file)) {
+      const dir = path.join(root, "out/work/sound/unkept");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.copyFileSync(unkept.file, path.join(dir, `${unkept.name}.${Date.now()}${path.extname(unkept.file)}`));
+      console.error(`An answer that was paid for and not yet kept is saved under out/work/sound/unkept/ (${unkept.name}).`);
+    }
+  } catch {}
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
 
 const KEEP_HEADERS = ["content-type", "character-cost", "request-id", "history-item-id", "content-length", "date"];
 const readHeaders = (file) => {
@@ -127,8 +137,39 @@ const post = (route, body, outFile) => {
 };
 
 let dryLeft = 100000;
-const readAccount = () => {
-  if (dry) return { tier: "dry run", used: 0, limit: 100000, left: dryLeft };
+/**
+ * The account's reading. The service answers HTTP 429 when it is read too often (MEASURED Dec 2, 2026, 1:08 and
+ * 1:28 AM MT, 23 and 17 calls into a run), so a read is tried again, 6 s apart. `readAccount` is the read BEFORE
+ * a call: with no reading nothing is bought. `readAccountAfter` is the read AFTER a call: the answer is already
+ * here and paid for, so no failed read may stop the command (the take of glass.smash, take 2, was lost that way).
+ */
+const readAccountOnce = () => {
+  if (dry) return { ok: true, tier: "dry run", used: 0, limit: 100000, left: dryLeft };
+  const { status, json, curlError } = getJson("/v1/user/subscription");
+  if (status !== 200 || !json || typeof json.character_limit !== "number") return { ok: false, status, curlError };
+  return { ok: true, tier: json.tier, used: json.character_count, limit: json.character_limit, left: json.character_limit - json.character_count };
+};
+const readAccount = (tries = 5) => {
+  let a = readAccountOnce();
+  for (let i = 1; i < tries && !a.ok; i++) {
+    spawnSync("sleep", ["6"]);
+    a = readAccountOnce();
+  }
+  if (!a.ok) fail(`The account could not be read (HTTP ${a.status}${a.curlError ? `; ${a.curlError}` : ""}), tried ${tries} times. Nothing was bought.`);
+  return a;
+};
+const readAccountAfter = (before, tries = 1) => {
+  let a = readAccountOnce();
+  for (let i = 1; i < tries && !a.ok; i++) {
+    spawnSync("sleep", ["6"]);
+    a = readAccountOnce();
+  }
+  if (a.ok) return a;
+  console.log(`The account could not be read after the call (HTTP ${a.status}); the call's answer is kept all the same and the reading is left empty.`);
+  return { ok: false, tier: before.tier, used: null, limit: before.limit, left: null };
+};
+/** An answer that came back and is not yet kept: saved from the temporary folder if the command stops before it is. */
+let unkept = null;
   const { status, json, curlError } = getJson("/v1/user/subscription");
   if (status !== 200 || !json || typeof json.character_limit !== "number") fail(`The account could not be read (HTTP ${status}${curlError ? `; ${curlError}` : ""}). Nothing was bought.`);
   return { tier: json.tier, used: json.character_count, limit: json.character_limit, left: json.character_limit - json.character_count };
@@ -291,13 +332,15 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    let after = readAccount();
-    // Where the API's header gives the charge it is the charge of record, and the account is not waited for.
-    for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && before.left - after.left === 0; i++) {
+    if (res.status === 200) unkept = { file: raw, name: `${id}.take${take}${remake ? ".remake" : ""}` };
+    // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
+    let after = readAccountAfter(before, headerCost === null ? 5 : 1);
+    for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
       spawnSync("sleep", ["4"]);
-      after = readAccount();
+      after = readAccountAfter(before, 5);
     }
-    const drop = before.left - after.left;
+    const drop = after.left === null ? 0 : before.left - after.left;
+    const chargeUnknown = res.status === 200 && headerCost === null && after.left === null;
 
     if (res.status !== 200) {
       const message = res.status ? errorText(raw) : `no answer (curl exit ${res.curlExit}: ${res.curlError})`;
@@ -336,8 +379,9 @@ const cmdBuy = () => {
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
-    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : Math.max(0, drop);
-    const how = headerCost !== null ? "the API's character-cost header" : "the drop between the two account reads (the API reported no cost)";
+    unkept = null;
+    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : chargeUnknown ? planned : Math.max(0, drop);
+    const how = headerCost !== null ? "the API's character-cost header" : chargeUnknown ? "the planned cost (the API reported no cost and the account could not be read: the charge is UNKNOWN)" : "the drop between the two account reads (the API reported no cost)";
     rows = closeRow(rows, planned_.index, { charged, accountRemaining: after.left, note: `charged by ${headerCost !== null ? "the API's header" : "the drop between the two reads"}; the account dropped ${drop}; kept ${path.basename(kept)}` });
     writeLedger(P.ledger, rows);
     if (!fs.existsSync(P.format) || !formatNow().measured) {
@@ -654,14 +698,14 @@ const cmdScene = () => {
     }
     // The account's counter lags a call by up to a minute: where neither the header nor the history gives
     // the charge, a drop of 0 after an answered call is read again for up to 75 s.
-    let after = readAccount();
     const told = (headerCost !== null && Number.isFinite(headerCost)) || (hist.found && Number.isFinite(hist.charged));
-    for (let i = 0; i < 15 && !dry && res.status === 200 && !told && before.left - after.left === 0; i++) {
+    let after = readAccountAfter(before, told ? 1 : 5);
+    for (let i = 0; i < 15 && !dry && res.status === 200 && !told && after.left !== null && before.left - after.left === 0; i++) {
       spawnSync("sleep", ["5"]);
-      after = readAccount();
+      after = readAccountAfter(before, 5);
     }
-    const drop = before.left - after.left;
-    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : hist.found && Number.isFinite(hist.charged) ? hist.charged : Math.max(0, drop);
+    const drop = after.left === null ? 0 : before.left - after.left;
+    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : hist.found && Number.isFinite(hist.charged) ? hist.charged : answered && after.left === null ? planned : Math.max(0, drop);
     const how = headerCost !== null && Number.isFinite(headerCost) ? "the API's character-cost header" : hist.found && Number.isFinite(hist.charged) ? "the service's history item of the call" : "the drop between the two account reads (the API reported no cost)";
 
     if (!answered) {
