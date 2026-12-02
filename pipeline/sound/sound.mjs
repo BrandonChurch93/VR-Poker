@@ -39,6 +39,7 @@ import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor } from "./lib/shape.mjs";
+import { madeAs, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept } from "./lib/plan.mjs";
 import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
@@ -256,7 +257,8 @@ const closeCutOff = (rows) => {
 
 const scriptLines = () => JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
 const allPieces = () => JSON.parse(fs.readFileSync(path.join(root, config.talk.reviewSet), "utf8")).pieces;
-const planNow = (rows) => makePlan({ config, sounds: sounds(), pieces: allPieces(), lines: scriptLines(), ledger: rows });
+const scriptMoments = () => JSON.parse(fs.readFileSync(path.join(root, "script/moments.json"), "utf8")).moments;
+const planNow = (rows) => makePlan({ config, sounds: sounds(), pieces: allPieces(), lines: scriptLines(), ledger: rows, moments: scriptMoments() });
 /** The order guard (kit/addenda/002; the manager's call M7): only the next open row of elevenlabs.order, named by its words. */
 const orderGuard = (rows, ask) => {
   const g = guard(planNow(rows), ask, new Date());
@@ -512,6 +514,7 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
       speaker: c.speaker,
       kind: c.kind,
       piece: key,
+      ...(lineOf ? { of: lineOf, made: "one line alone" } : {}),
       take: stem,
       model: E.voiceModel,
       voice_id: c.voice_id,
@@ -609,12 +612,39 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
   process.exit(m.passed ? 0 : 3);
 };
 
+/** The piece a line made alone belongs to, while the scene command works on that line (kit/addenda/004, section 5). */
+let lineOf = null;
 const cmdScene = () => {
   if (!flag("recut")) needWrapper();
-  const key = flag("piece");
-  const piece = pieces().find((p) => p.key === key);
+  let key = flag("piece");
+  let piece = pieces().find((p) => p.key === key);
   if (!piece) fail(`No piece "${key}" in ${config.talk.reviewSet}. Nothing was bought.`);
   const all = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
+  // kit/addenda/004, section 5 (M17; Decision B23): a piece that is not a conversation is made one line at a time.
+  const lineId = flag("line");
+  const how = madeAs(piece, scriptMoments());
+  if (lineId) {
+    if (lineId === true || !piece.ids.includes(lineId)) fail(`--line needs a row of the piece ${key}. Nothing was bought.`);
+    if (how !== "lines") fail(`The piece ${key} is a conversation (a \`sequence\` moment or a reply chain, script/moments.json): it is made as one scene, not one line at a time (kit/11-TALK.md, section 7). Nothing was bought.`);
+    const row = all.find((l) => l.id === lineId);
+    if (!row) fail(`The row ${lineId} is not in script/lines.json. Nothing was bought.`);
+    const whole = piece;
+    const chars = (id) => {
+      const r = all.find((l) => l.id === id);
+      return sceneCharacters(sceneInputs([r], E.voices));
+    };
+    // The planned calls of the whole piece, each rounded up, against what the piece cost as one scene.
+    const price = voicePrice(readLedger(P.ledger));
+    const sum = whole.ids.reduce((t, id) => t + Math.ceil(chars(id) * price), 0);
+    const most = Math.floor(Math.ceil(whole.ids.reduce((t, id) => t + chars(id), 0) * price) * LINES_SUM_OVER_SCENE);
+    if (sum > most) fail(`The ${whole.ids.length} rows of ${key}, each made alone and rounded up, are planned at ${sum} credits, over ${most} (the piece as one scene and ${Math.round((LINES_SUM_OVER_SCENE - 1) * 100)} in 100 for rounding; Decision B23). Nothing was bought.`);
+    // The first line voiced alone gives the price a character of a line; over 1 credit a character the piece stops.
+    const dear = readLedger(P.ledger).find((r) => r.kind === "voice" && r.note.includes(LINE_NOTE) && num(r.credits_charged) > 0 && num(r.credits_charged) / Math.max(1, num(r.seconds_or_characters)) > LINE_PRICE_STOP);
+    if (dear && dear.row_id !== lineId) fail(`A line voiced alone (${dear.row_id}) cost ${dear.credits_charged} credits for ${dear.seconds_or_characters} characters, more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5). Nothing was bought.`);
+    lineOf = key;
+    piece = { key: lineId, name: `${whole.name}: the row ${lineId}, made alone`, ids: [lineId], characters: chars(lineId) - (row.kind !== "line" ? wordlessFiller.length : 0) };
+    key = lineId;
+  } else if (how === "lines" && !flag("recut")) fail(`The piece ${key} is not a conversation: every one of its rows sits in a moment that is neither a \`sequence\` nor a reply chain (script/moments.json). Its rows are made one line at a time: --piece ${key} --line <row id> (kit/addenda/004, section 5). Nothing was bought.`);
   const sceneRows = piece.ids.map((id) => all.find((l) => l.id === id));
   const missing = piece.ids.filter((_, i) => !sceneRows[i]);
   if (missing.length) fail(`The piece ${key} names rows that are not in script/lines.json: ${missing.join(", ")}. Nothing was bought.`);
@@ -679,7 +709,7 @@ const cmdScene = () => {
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
     const body = { inputs, model_id: E.voiceModel };
-    const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; one scene of ${sceneRows.length} rows (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
+    const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; ${lineOf ? `${LINE_NOTE}, of the piece ${lineOf}` : `one scene of ${sceneRows.length} rows`} (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
     rows = planned_.rows;
     writeLedger(P.ledger, rows);
     console.log(`Planned ${planned} credits for the scene ${key} (${why}; ${characters} characters in ${sceneRows.length} rows); running total ${may.total} of ${E.cap}; the account has ${before.left}. Calling.`);

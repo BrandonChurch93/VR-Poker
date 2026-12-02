@@ -56,12 +56,12 @@ for (;;) {
   if (calls >= maxCalls) stop(`the ${maxCalls} calls asked for are made`);
   if (Date.now() > until) stop("the time given to this run is up");
   const ledger = readLedger(ledgerFile);
-  const plan = makePlan({ config, sounds, pieces, lines, ledger });
+  const plan = makePlan({ config, sounds, pieces, lines, ledger, moments: read("script/moments.json").moments });
   const next = nextCall(plan, new Date());
   if (!next.unit) stop(next.why);
   const u = next.unit;
   if (onlyKind && u.kind !== onlyKind) stop(`the next call is a ${u.kind} call (${u.id}) and this run buys ${onlyKind} only`);
-  if (u.kind === "voice" && next.remake) stop(`the voice scene ${u.id} failed a machine check: the buyer looks at it (a second cut with --recut if the cut is at fault, the one remake only for a fault of the scene)`, 10);
+  if (u.kind === "voice" && next.remake && !u.line) stop(`the voice scene ${u.id} failed a machine check: the buyer looks at it (a second cut with --recut if the cut is at fault, the one remake only for a fault of the scene)`, 10);
   if (git("status", "--short").stdout.trim()) stop("the work tree is not clean before a paid call: the last call's files are committed and pushed first", 11);
 
   let a;
@@ -77,7 +77,12 @@ for (;;) {
       if (words) a.push("--prompt", words);
     } else if (next.retry) a.push("--retry", "the call before gave no kept take, see its row");
   } else {
-    a = ["scene", "--piece", u.id];
+    a = u.line ? ["scene", "--piece", u.of, "--line", u.id] : ["scene", "--piece", u.id];
+    // A line made alone that failed a machine check is remade once, alone (kit/addenda/004, section 5).
+    if (next.remake && u.line) {
+      const mine = ledger.filter((r) => r.row_id === u.id && r.kind === "voice" && num(r.credits_charged) > 0);
+      a.push("--remake", `failed check, ${((mine.pop()?.note ?? "").match(/check not passed: ([^;]*)/) || [])[1] ?? "a machine check"}`);
+    }
     if (next.retry) a.push("--retry", "the call before gave no kept take, see its row");
   }
   const started = Date.now();

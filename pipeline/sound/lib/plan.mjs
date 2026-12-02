@@ -4,6 +4,7 @@
 import { num, runningTotal, measuredPrice } from "./ledger.mjs";
 import { wordlessFiller } from "./scene.mjs";
 import { waitsOnNoCostRoads } from "./shape.mjs";
+import { madeAs, LINE_PRICE_STOP, LINE_NOTE } from "./lines.mjs";
 import { THIRD_BUY_ROWS, THIRD_BUY_CAP, THIRD_BUY_READY, callSecondsAt } from "./pieces.mjs";
 
 /**
@@ -113,7 +114,7 @@ export const pieceCharacters = (piece, lines) => {
  * `data`: { config, sounds, pieces, lines, ledger, holds }. `holds` is HOLDS unless a test gives its own.
  * `oneEventACall` is true in the build; the tests of the order as the kit counted it (whole takes) pass false.
  */
-export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY }) => {
+export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY, moments = null }) => {
   const E = config.elevenlabs;
   const prices = {
     sound: measuredPrice(ledger, "sound") ?? E.statedPrices.soundCreditsPerSecond,
@@ -179,8 +180,23 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS,
       // The whole take and its remake both failed: they stay in the ledger, and the row is bought once more by pieces.
       return [...Array.from({ length: s.takes }, (_, i) => ({ ...wholeUnit(s, i), state: "replaced", why: "the whole take and its one remake failed; the row is bought once more, one event a call (kit/addenda/007, section 3.4)" })), ...pieceUnits(s, road)];
     });
+  // A piece that is not a conversation is voiced one line at a time (kit/addenda/004, section 5): one unit a row.
+  // The scene bought for such a piece before the rule stays in the ledger as a take not kept.
+  const lineUnits = (p) => {
+    const alone = ledger.filter((r) => r.kind === "voice" && r.note.includes(LINE_NOTE) && num(r.credits_charged) > 0 && !BAD.test(r.note));
+    const dear = alone.find((r) => num(r.credits_charged) / Math.max(1, num(r.seconds_or_characters)) > LINE_PRICE_STOP);
+    return p.ids.map((id) => {
+      const row = lines.find((l) => l.id === id) ?? {};
+      const characters = String(row.v4 ?? "").length + (row.kind !== "line" ? wordlessFiller.length : 0);
+      const st = unitState(ledger, id, "voice", 1, E.paidRetries);
+      const due = st.state === "waiting" || st.state === "retry due" || st.state === "remake due";
+      const u = { kind: "voice", id, take: 1, takes: 1, line: true, of: p.key, amount: characters, wordless: row.kind !== "line" ? 1 : 0, cost: callCost(characters, prices.voice), ...st };
+      return dear && due ? { ...u, was: st.state, state: "held", decision: "M17", why: `a line voiced alone (${dear.row_id}) cost more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5)` } : u;
+    });
+  };
   const voiceUnits = (list) =>
-    list.map((p) => {
+    list.flatMap((p) => {
+      if (moments && madeAs(p, moments) === "lines") return lineUnits(p);
       const { characters, wordless } = pieceCharacters(p, lines);
       const st = unitState(ledger, p.key, "voice", 1, E.paidRetries);
       // A voice scene's remake is never bought unattended (kit/addenda/004: a fault of the cut is mended by a second cut).
