@@ -1,0 +1,125 @@
+# The Phase 5 gate, measured (Dec 2, 2026, 6:41 AM MT)
+
+Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
+
+## 1. Rows above the stop with a kept, shipped file
+
+| What | Rows | With a shipped file | With every file the row asks | Short | None |
+| --- | --- | --- | --- | --- | --- |
+| Sounds, every group but `shop` | 88 | 88 | 87 | 1 | 0 |
+| Review talking, rows of the 8 pieces | 76 | 76 | 76 | 0 | 0 |
+
+- Shipped files a set: 219 sound files, 76 voice files, 5 music files.
+- Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
+- Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
+- Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+
+## 2. Rows that wait, with their planned cost
+
+- The buy menu's sounds (group `shop`): 44 rows of 44, 87 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 180.5 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- At the measured price, 11.04 credits a second (the ledger): 2058 credits. Projection: 8556 + 2058 = 10614 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 7220 credits. Projection: 8556 + 7220 = 15776 of 25000.
+- Each row with its calls and its cost at the measured price:
+
+| Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
+| --- | --- | --- | --- | --- | --- |
+| `menu.pick` | perf | 2 | 3 | 34 | 120 |
+| `menu.tap` | perf | 4 | 2 | 24 | 80 |
+| `shop.under` | one | 2 | 5 | 56 | 200 |
+| `shop.slide` | perf | 3 | 4.5 | 51 | 180 |
+| `darts.board` | perf | 4 | 4 | 48 | 160 |
+| `darts.wall` | perf | 3 | 3 | 36 | 120 |
+| `darts.bounce` | perf | 2 | 3 | 34 | 120 |
+| `ball.floor` | perf | 4 | 4 | 48 | 160 |
+| `ball.table` | perf | 3 | 3 | 36 | 120 |
+| `ball.wall` | perf | 3 | 3 | 36 | 120 |
+| `ball.head` | perf | 2 | 2 | 24 | 80 |
+| `coins.break` | one | 1 | 3 | 34 | 120 |
+| `coins.scatter` | one | 2 | 8 | 90 | 320 |
+| `coins.single` | perf | 3 | 3 | 36 | 120 |
+| `camera.shot` | one | 2 | 6 | 68 | 240 |
+| `camera.charge` | one | 1 | 3 | 34 | 120 |
+| `camera.print` | perf | 2 | 3 | 34 | 120 |
+| `tape.buttons` | perf | 4 | 4 | 48 | 160 |
+| `tape.load` | one | 1 | 3 | 34 | 120 |
+| `tape.hiss` | loop | 1 | 10 | 111 | 400 |
+| `spray.burst` | perf | 3 | 4.5 | 51 | 180 |
+| `spray.stream` | loop | 1 | 4 | 45 | 160 |
+| `spray.shake` | perf | 2 | 3 | 34 | 120 |
+| `fire.ball` | one | 2 | 4 | 46 | 160 |
+| `flare.strike` | one | 1 | 3 | 34 | 120 |
+| `flare.burn` | loop | 1 | 10 | 111 | 400 |
+| `crackers.fuse` | one | 1 | 2 | 23 | 80 |
+| `crackers.string` | one | 2 | 8 | 90 | 320 |
+| `crackers.single` | perf | 3 | 3 | 36 | 120 |
+| `rocket.launch` | one | 2 | 6 | 68 | 240 |
+| `rocket.skitter` | one | 1 | 3 | 34 | 120 |
+| `ext.pin` | perf | 2 | 3 | 34 | 120 |
+| `ext.start` | one | 1 | 1.5 | 17 | 60 |
+| `ext.blast` | loop | 1 | 8 | 89 | 320 |
+| `ext.end` | one | 1 | 1.5 | 17 | 60 |
+| `ext.down` | perf | 2 | 2 | 24 | 80 |
+| `clip.on` | one | 1 | 1.5 | 17 | 60 |
+| `clip.buzz` | loop | 1 | 8 | 89 | 320 |
+| `clip.cut` | loop | 1 | 6 | 67 | 240 |
+| `clip.off` | one | 1 | 1 | 12 | 40 |
+| `tonic.open` | perf | 2 | 3 | 34 | 120 |
+| `tonic.splash` | one | 2 | 6 | 68 | 240 |
+| `tonic.grow` | one | 2 | 6 | 68 | 240 |
+| `drop.can_floor` | perf | 2 | 3 | 34 | 120 |
+
+- Other calls above the stop that are not bought: 1.
+  - `beer.cap` take 2: failed (the take and its one remake both failed a check); a call would cost 23. No call is owed: the take and its one remake both failed a check (kit/12, section 4); the manager is told and the order moved on.
+
+## 3. The checks of kit/12, section 6, recorded for each kept file
+
+Kept takes that ship: 215 source files of 88 rows; shipped files read: 590 (two sets).
+
+| Check | Recorded | Not recorded or not passed |
+| --- | --- | --- |
+| The take has its ledger row | 215 of 215 | none |
+| The row has its record `audio/records/<id>.md` | 88 of 88 | none |
+| The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 88 of 88 | none |
+| The manifest says the shipped piece's machine checks are passed | 219 of 219 | none |
+| The file that ships is read back from disk (decodes, length, sounds where its source does) | 590 of 590 | none |
+| Loops: the join passes on the take | 7 of 7 | none |
+| Loops: the join is proven on the file that ships, in both sets | 7 of 7 | none |
+| Blind description by a tool on the record (`sounds-heard.json`) | 213 of 215 | fan.tick.take1.remake.wav, money.drop.take1.remake.wav |
+| Voice: the speech-to-text check on the record (`words-heard.json`) | 76 of 76 | none |
+| Voice: the timing check on the record | 76 of 76 recorded; 73 passed | not passed, shipped as they came (Decision B48): A5.07, C6.21, D1.13 |
+
+- Takes that ship though their own ledger note names a check not passed, each passed by a road at no cost that the note or the row's record names: 8.
+  - `bed.neon.take1.remake.wav`: failed check, not silent; format pcm_48000; account before 99992; charged by the API's header; the account dropped 0; kept bed.neon.take1.remake.wav; checks passed
+  - `bed.radio_static.take1.remake.wav`: failed check, not silent; format pcm_48000; account before 98617; charged by the API's header; the account dropped 0; kept bed.radio_static.take1.remake.wav; checks passed
+  - `money.drop.take1.wav`: check not passed: separate pieces; no cut of the take passes (the second cut at no cost found no fourth whole event at any silence from 0.3 s to 0.05 s: audio/records/money.drop.second-cut.md)
+  - `money.drop.take1.remake.wav`: check not passed: separate pieces; whole events counted with no call (Dec 2, 2026, 6:23:31 AM MT; Decision B82): 4 of the 4 the row keeps: checks passed
+  - `pour.stream.take1.remake.wav`: failed check, the loop's two ends; format pcm_48000; account before 97495; charged by the API's header; the account dropped 0; kept pour.stream.take1.remake.wav; check not passed: the loop's two ends; checked again with no call (Dec 2, 2026, 2:14:31 AM MT: cut
+  - `beer.cap.take1.wav`: check not passed: the blind description (two of three fail, descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked ag
+  - `dice.floor.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96553; charged by the API's header; the account dropped 309; kept dice.floor.take1.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/
+  - `dice.floor.take2.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96244; charged by the API's header; the account dropped 0; kept dice.floor.take2.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/ad
+- Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
+
+## 4. The ledger
+
+- Rows (calls): 274. Credits charged, summed row by row: 8556. The last row's running total: 8556. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 272. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1895 of the 8556 spent, in 28 ledger rows.
+
+## 5. The music lines
+
+- `CREDITS.md` names 5 of the 5 shipped music files by title. The Credits page of the game is not this folder's and is not measured here: UNKNOWN.
+
+## 6. The list of things to listen to first, as the manifest has it
+
+137 entries. By their order:
+
+- 3: a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43): `glass.tip.1`, `glass.tip.2`, `liquid.thrown.1`
+- 1: a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26): `beer.cap.1`
+- 8: a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50): `C6.21`, `D1.81`, `D1.82`, `D1.r01`, `D1.r03`, `D2.06`, `D2.75`, `D2.81`
+- 19: a row passed by a no-cost road, or a piece flagged by a measure: `cards.deal.5`, `cards.slide.4`, `money.drop.4`, `money.roll.2`, `money.roll.3`, `table.knock.2`, `table.knock.3`, `table.knock.4`, `pour.stream`, `pour.glug.2`, `beer.down.2`, `lighter.strike.1`, `lighter.miss.2`, `cigar.draw.1`, `cigar.ash.2`, `peanut.bowl.2`, `peanut.ashtray.1`, `dice.floor.1`, `dice.floor.2`
+- 3: two of three blind descriptions name something in must_not: `cards.pickup.2`, `cards.pickup.3`, `money.jacket.1`
+- 5: a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24): `A1.02`, `A5.07`, `D2.02`, `D2.04`, `D2.10`
+- 71: the blind descriptions only miss the thing in sounds_like (one line a row): `bed.room_tone`, `bed.fan_motor`, `neon.flicker.1`, `bed.street`, `bed.radio_static`, `cards.riffle.2`, `cards.deal.1`, `cards.toss.2`, `cards.flip.1`, `cards.pickup.1`, `cards.slide.1`, `cards.floor`, `money.push.1`, `money.drop.1`, `money.rake.1`, `money.roll.1`, `money.handle.1`, `money.jacket.2`, `table.knock.1`, `keys.drop.1`, `keys.handle.1`, `table.slap.1`, `card.ranking.1`, `glass.down_felt.1`, `glass.down_wood.1`, `glass.clink.1`, `pour.short.2`, `pour.glug.1`, `pour.end.1`, `pour.overflow`, `bottle.down.2`, `beer.crate.1`, `beer.down.1`, `glass.bounce.1`, `liquid.thrown.2`, `lighter.open.2`, `lighter.strike.2`, `lighter.miss.1`, `lighter.flame`, `cigar.draw.2`, `cigar.ash.1`, `cigar.cut.1`, `peanut.crack.1`, `peanut.bowl.1`, `peanut.crunch.1`, `peanut.head.1`, `peanut.leather.1`, `peanut.plop.1`, `peanut.ashtray.2`, `peanut.land.1`, `dice.roll.2`, `dice.shake.1`, `lamp.chain.1`, `lamp.swing`, `watch.button.1`, `chair.creak.1`, `chair.scrape.1`, `cloth.leather.1`, `cloth.wool.1`, `cloth.satin.1`, `beads.click.1`, `felt.brush.1`, `drop.felt.1`, `drop.metal_floor.1`, `drop.plastic_floor.1`, `drop.wall.1`, `hit.slap.1`, `hit.pat.1`, `hit.head_pat.1`, `hit.body.1`, `hair.ruffle.1`
+- 25: a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48): `A5.16`, `A5.33`, `A6.22`, `A6.38`, `A6.79`, `C6.24`, `C14.02`, `C14.03`, `C14.04`, `D1.01`, `D1.02`, `D1.03`, `D1.04`, `D1.11`, `D1.13`, `D1.14`, `D2.08`, `D2.12`, `D2.71`, `D2.73`, `D2.76`, `D2.78`, `D2.80`, `D2.82`, `D2.83`
+- 2: a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39): `A6.66`, `A7.09`
+

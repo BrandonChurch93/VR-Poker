@@ -380,6 +380,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const bus = { voice: pair(), rest: pair(), plain: duck ? pair() : null };
   const send = { voice: new Float32Array(length), rest: new Float32Array(length), plain: duck ? new Float32Array(length) : null };
   const lines = [];
+  const ownTops = new Map();
   let turnedRows = 0;
   const { voices, notes } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
@@ -423,6 +424,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     let place = placeOf(v.changes[0].at, listener(v.changes[0].tick), referenceDistanceM);
     let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
     if (end <= 0) continue; // it ran out before the stretch began
+    // A voice's own highest sample in the mix and when it is, for the record of what holds a file by its peak.
+    let ownTop = 0;
+    let ownTopAt = -1;
     for (let n = Math.max(0, start); n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
@@ -447,6 +451,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       out[0][n] += s * place.left;
       out[1][n] += s * place.right;
       if (wet) wet[n] += s;
+      if (cls === "voice") {
+        const a = Math.abs(s) * Math.max(place.left, place.right);
+        if (a > ownTop) { ownTop = a; ownTopAt = n; }
+      }
     }
     if (alone) {
       const narrow = narrowBand(alone.s, band);
@@ -457,6 +465,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       }
     }
     if (turned) turnedRows++;
+    if (cls === "voice" && ownTopAt >= 0) ownTops.set(`${r.tick}|${r.id}`, { value: ownTop, at: ownTopAt });
     played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
   }
   // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
@@ -574,6 +583,36 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const lufs = integratedLufs([left, right]);
   const peak = truePeakDb([left, right]);
   const num = (v) => (Number.isFinite(v) ? Number(v.toFixed(2)) : null);
+  // The highest sample of the mix: when it is, which rows sound there, and how much of it is the voices'.
+  // A file that the peak limit holds under mix.programLufs is held by this instant (decision B75).
+  let top = -1;
+  let topSide = 0;
+  let topValue = 0;
+  for (let n = 0; n < length; n++) {
+    const l = Math.abs(left[n]);
+    const r = Math.abs(right[n]);
+    if (l > topValue) { topValue = l; top = n; topSide = 0; }
+    if (r > topValue) { topValue = r; top = n; topSide = 1; }
+  }
+  const dbOf = (v) => (Math.abs(v) > 0 ? Number((20 * Math.log10(Math.abs(v))).toFixed(2)) : null);
+  let highest = null;
+  if (top >= 0) {
+    const fade = length - top <= endFade ? (length - top) / endFade : 1;
+    const voicePart = bus.voice[topSide][top] * fade * g;
+    const restPart = (bus.rest[topSide][top] + (duck ? bus.plain[topSide][top] : 0)) * fade * g;
+    const sounding = played.filter((r) => { const from = Math.max(0, r.tick * perTick); return from <= top && top < from + r.seconds * RATE; });
+    highest = {
+      seconds: Number((top / RATE).toFixed(4)), side: topSide === 0 ? "left" : "right", sampleDb: dbOf(topValue),
+      voicesDb: dbOf(voicePart), restDb: dbOf(restPart), byAVoice: Math.abs(voicePart) > Math.abs(restPart),
+      voices: sounding.filter((r) => r.class === "voice").map((r) => {
+        const own = ownTops.get(`${r.tick}|${r.id}`);
+        return { tick: r.tick, id: r.id, ...(own ? { ownHighestDb: dbOf(own.value * g), ownHighestAtSeconds: Number((own.at / RATE).toFixed(4)), itsOwnHighestIsThisSample: own.at === top } : {}) };
+      }),
+      others: sounding.filter((r) => r.class !== "voice").map((r) => ({ tick: r.tick, id: r.id, class: r.class })),
+      voicesAloneTruePeakDb: num(truePeakDb(bus.voice.map((ch) => ch.map((x) => x * g)))),
+      note: "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain.",
+    };
+  }
   return {
     left,
     right,
@@ -590,6 +629,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       heldByPeak,
       lufs: num(lufs),
       truePeakDb: num(peak),
+      highest,
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,

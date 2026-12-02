@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 6:05 AM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 6:21 AM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -8,8 +8,8 @@ the sheets go to fresh reviewers.
 
 | Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| film | 15168 | 29476 | 10 | 8 | 51 | 2158824 | 40 |
-| rough | 5313 | 10068 | 10 | 8 | 51 | 1387340 | 40 |
+| film | 15168 | 29476 | 10 | 8 | 51 | 2158608 | 40 |
+| rough | 5313 | 10068 | 10 | 8 | 51 | 1387124 | 40 |
 
 All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).
 
@@ -30,16 +30,16 @@ All MEASURED. The two levels come from one recipe: `density` in `body.json` (fil
 
 | What | Number | Label and source |
 | --- | --- | --- |
-| Standing height | 1.494 | MEASURED on the build. Asked: config `seat.heightsRelativeToVince.Sal` 0.83 x 1.8 (`picture.ts` `NOT_IN_CONFIG.vinceStandingM`) = 1.494 |
-| Eyes, standing | 1.373 | MEASURED |
+| Standing height | 1.494 | MEASURED on the build. Asked: config `seat.heightsRelativeToVince.Sal` 0.83 x 1.8 (config `seat.vinceStandingM`) = 1.494 |
+| Eyes, standing | 1.381 | MEASURED |
 | Across the jacket's sleeves | 0.7894 | MEASURED |
 | Across the hands, arms hanging | 0.8338 | MEASURED |
 | Trunk depth, standing | 0.421 | MEASURED |
 | Hand, wrist to the tip of the middle finger | 0.2191 | MEASURED |
-| Eyes, seated | 1.286 | MEASURED, with `hipAboveSeatM` 0.023 (this file's own number; see section 4) |
+| Eyes, seated | 1.294 | MEASURED, with `hipAboveSeatM` 0.023 (this file's own number; see section 4) |
 | Top of head, seated | 1.407 | MEASURED |
-| Lowest point, seated (soles) | 0.1739 | MEASURED: his soles hang this far above the floor on a seat 0.45 high (`layout.ts` `SEAT_HEIGHT_M`) |
-| Collar over the head's neck cut | 0.0189 | MEASURED on the head's file at build time |
+| Lowest point, seated (soles) | 0.1739 | MEASURED: his soles hang this far above the floor on a seat 0.45 high (config `seat.seatHeightM`) |
+| Collar over the head's neck cut | 0.0194 | MEASURED on the head's file at build time |
 
 ## 3. The outline against P1
 
@@ -48,17 +48,17 @@ and on the standing stills. All MEASURED. Twentieths 1 to 4 are the head (the he
 
 ```
 front P1    0.17 0.18 0.17 0.19 0.37 0.41 0.44 0.48 0.50 0.52 0.53 0.52 0.52 0.47 0.28 0.28 0.27 0.27 0.27 0.33
-front build 0.10 0.14 0.16 0.16 0.38 0.42 0.45 0.48 0.50 0.52 0.52 0.53 0.54 0.53 0.30 0.29 0.29 0.29 0.29 0.34
+front build 0.10 0.14 0.13 0.16 0.38 0.42 0.45 0.48 0.50 0.52 0.52 0.53 0.54 0.53 0.30 0.29 0.29 0.29 0.29 0.34
       body's largest gap +0.060 of the height at twentieth 14; mean 0.016
 side  P1    0.20 0.22 0.22 0.20 0.20 0.25 0.26 0.28 0.28 0.29 0.29 0.29 0.19 0.16 0.15 0.13 0.13 0.12 0.26 0.25
-side  build 0.11 0.16 0.17 0.16 0.20 0.24 0.26 0.28 0.29 0.29 0.29 0.28 0.24 0.17 0.14 0.14 0.13 0.13 0.13 0.23
-      body's largest gap -0.137 of the height at twentieth 19; mean 0.017
+side  build 0.12 0.16 0.17 0.14 0.19 0.24 0.26 0.28 0.29 0.29 0.29 0.28 0.24 0.17 0.14 0.14 0.13 0.13 0.13 0.23
+      body's largest gap -0.137 of the height at twentieth 19; mean 0.018
 side, back edge from the skull's upright line, P1    -0.05 -0.07 -0.06 -0.09 -0.13 -0.14 -0.14 -0.14 -0.14 -0.14 -0.14 -0.14 -0.10 -0.09 -0.08 -0.08 -0.09 -0.09 -0.12 -0.13
-side, back edge from the skull's upright line, build -0.06 -0.07 -0.06 -0.05 -0.11 -0.13 -0.14 -0.14 -0.14 -0.14 -0.14 -0.14 -0.13 -0.10 -0.10 -0.09 -0.09 -0.09 -0.09 -0.09
+side, back edge from the skull's upright line, build -0.06 -0.08 -0.05 -0.05 -0.11 -0.13 -0.14 -0.14 -0.14 -0.14 -0.14 -0.14 -0.13 -0.10 -0.10 -0.09 -0.09 -0.09 -0.09 -0.09
       twentieths 5 to 14: largest gap -0.027 at twentieth 13; mean 0.009
 side, front edge from the skull's upright line, P1    +0.05 +0.10 +0.12 +0.11 +0.05 +0.10 +0.12 +0.14 +0.15 +0.15 +0.15 +0.14 +0.09 +0.07 +0.06 +0.05 +0.04 +0.04 +0.11 +0.12
-side, front edge from the skull's upright line, build +0.06 +0.08 +0.10 +0.09 +0.09 +0.11 +0.12 +0.14 +0.14 +0.14 +0.14 +0.13 +0.11 +0.07 +0.04 +0.04 +0.04 +0.04 +0.04 +0.14
-      twentieths 5 to 14: largest gap +0.036 at twentieth 5; mean 0.011
+side, front edge from the skull's upright line, build +0.06 +0.08 +0.10 +0.08 +0.08 +0.11 +0.12 +0.14 +0.14 +0.14 +0.14 +0.13 +0.11 +0.07 +0.04 +0.04 +0.04 +0.04 +0.04 +0.14
+      twentieths 5 to 14: largest gap +0.034 at twentieth 5; mean 0.010
 ```
 
 The upright line is through the middle of the skull's top twentieth; it stands in for the ear's line.
@@ -72,11 +72,11 @@ straight ahead, 10.1 degrees down (`fit.ts` `FITTED.V1.pitch`), upright angle co
 
 | | Top of head | Eye line | Chin | Seated eyes (m) | Label |
 | --- | --- | --- | --- | --- | --- |
-| hipAboveSeatM 0.1 | 0.246 | 0.295 | 0.369 | 1.363 | MEASURED (worked out with the camera; the top checked on the render) |
-| hipAboveSeatM 0.023 | 0.281 | 0.332 | 0.405 | 1.286 | MEASURED (worked out with the camera; the top checked on the render) |
+| hipAboveSeatM 0.1 | 0.247 | 0.291 | 0.363 | 1.371 | MEASURED (worked out with the camera; the top checked on the render) |
+| hipAboveSeatM 0.023 | 0.282 | 0.328 | 0.399 | 1.294 | MEASURED (worked out with the camera; the top checked on the render) |
 | the copy of V1 | 0.262 | 0.338 | 0.432 | | READ by eye off a grid of fiftieths, about 0.005 either way |
 
-V1's head is 0.170 of the frame from top to chin; the build's is 0.123. The head's size is the head builder's and the
+V1's head is 0.170 of the frame from top to chin; the build's is 0.117. The head's size is the head builder's and the
 distance is the table's. `body.json` holds `hipAboveSeatM` 0.023 (the lead's ruling B72; STATED). Nothing is scaled; see section 4b.
 
 ### 4b. How big he and the table stand in V1 and in the build (frame_v1.py)
@@ -89,8 +89,8 @@ V1 is READ by eye off a grid of hundredths over a copy, about 0.005 either way. 
 | --- | --- | --- | --- | --- | --- |
 | a | the jacket's outer edges, at its widest (the sleeves) | 0.255 | 0.2051 | 1.243 | MEASURED on the still: widest row of the man between his chin and the rail, row 0.599, 0.397 to 0.602 |
 | a2 | the jacket's outer edges at the shoulder line (row 0.45) | 0.187 | not measured | none | not measured apart: the build is widest at the sleeves too |
-| b | head, top to chin | 0.17 | 0.124 | 1.371 | top MEASURED on the still (0.281), chin WORKED OUT (0.405) |
-| c | the head's greatest width (ear to ear) | 0.078 | 0.0618 | 1.262 | MEASURED on the still: widest row of the head above the mouth, row 0.340, 0.469 to 0.531 |
+| b | head, top to chin | 0.17 | 0.118 | 1.441 | top MEASURED on the still (0.281), chin WORKED OUT (0.399) |
+| c | the head's greatest width (ear to ear) | 0.078 | 0.0581 | 1.343 | MEASURED on the still: widest row of the head above the mouth, row 0.335, 0.471 to 0.529 |
 | d_row | the top of the table's rail where it passes in front of him (row) | 0.647 | 0.582 | row: V1 lower by 0.065 | WORKED OUT: the rail's top nearest him (y -0.259, z 0.752) on the centre line; the highest table row that shows beside him on the still is 0.580 |
 | d_wide | the table's width in the frame at its widest (the frame's bottom edge cuts the table before its widest row: this is the widest row that shows, so the true number is larger) | 0.865 | 0.6338 | 1.365 | MEASURED on the still: widest row of the table, row 0.899, 0.183 to 0.817 (all of it inside the frame) |
 | e_card | one card in his hand, its long edge | 0.086 | 0.0419 | 2.053 | WORKED OUT: a card 0.087 m long, upright at the hold point of his left hand, 1.483 m from the camera |
@@ -100,7 +100,8 @@ V1 is READ by eye off a grid of hundredths over a copy, about 0.005 either way. 
 | f_w | his whiskey glass, width at the rim | 0.038 | 0.0235 | 1.617 | WORKED OUT: the same glass, 0.078 m across |
 
 What the table says, as numbers only: every thing that is in both stands larger in V1 than in the build, the table
-included. The man by 1.24 to 1.37, the table by 1.37 or more, his glass by 1.6 to 1.8, a card by 2.05.
+included. The man by 1.243 to 1.441, the table by 1.365 or more, his glass by 1.617 to 1.842, a card by 2.053.
+The hand row is not like for like (see its notes).
 
 ## 5. The actions
 
@@ -146,8 +147,8 @@ longest 4.733 s, 747 keys. Keys are written only where a pose changes.
 | `sal.action.look-at-the-player.1` | leans in across the table (the body's part; the head is aimed live) | 36 | 2.4 | 0.0000 | 0, 0.0000 | 48, 0.0104 | 0.0000 |
 | `sal.action.look-at-the-player.2` | sits back and opens a palm to the player | 34 | 2.267 | -0.0014 | 6, 0.0156 | 26, 0.0097 | 0.0000 |
 | `sal.action.look-at-the-player.3` | leans in and taps the table | 37 | 2.467 | 0.0000 | 0, 0.0000 | 35, 0.0110 | 0.0000 |
-| `sal.action.look-at-another-man.1` | turns his chest to the man on his left | 36 | 2.4 | 0.0000 | 0, 0.0000 | 26, 0.0142 | 0.0000 |
-| `sal.action.look-at-another-man.2` | turns his chest to the man on his right | 36 | 2.4 | 0.0000 | 0, 0.0000 | 23, 0.0120 | 0.0000 |
+| `sal.action.look-at-another-man.1` | turns his chest to the man on his left | 36 | 2.4 | 0.0000 | 0, 0.0000 | 26, 0.0141 | 0.0000 |
+| `sal.action.look-at-another-man.2` | turns his chest to the man on his right | 36 | 2.4 | 0.0000 | 0, 0.0000 | 23, 0.0116 | 0.0000 |
 | `sal.action.look-at-another-man.3` | leans on his right forearm towards the man on his right | 38 | 2.533 | 0.0000 | 0, 0.0000 | 29, 0.0138 | 0.0000 |
 | `sal.action.deal.1` | Sal's deal: picks up the deck, one round of four cards (left man, player, right man, himself). The round is played five times for five cards each. | 63 | 4.2 | -0.0081 | 3, 0.0200 | 48, 0.0147 | 0.0677 |
 
@@ -278,10 +279,10 @@ Measure 2, through: in every pose, a watched inner point counts when no face of 
 
 | Pair | Points watched | Measure 1: worst gap (m), most points past 1 mm, where | Measure 2: deepest (m), most points, where, the point at rest |
 | --- | --- | --- | --- |
-| sal_body under sal_shirt | 84 | -0.0081, 3, sal.action.deal.1 | 0.0286, 3, sal.action.raise.1, [-0.346, -0.018, 0.6] |
-| sal_body under sal_jacket | 39 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_waistcoat | 288 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_jacket | 447 | -0.0120, 6, sal.action.pull-in-the-pot.2 | 0.0156, 12, sal.action.look-at-the-player.2, [-0.214, -0.099, 1.07] |
+| sal_body under sal_shirt | 85 | -0.0081, 3, sal.action.deal.1 | 0.0286, 3, sal.action.raise.1, [-0.346, -0.018, 0.6] |
+| sal_body under sal_jacket | 36 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_waistcoat | 280 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_jacket | 412 | -0.0120, 6, sal.action.pull-in-the-pot.2 | 0.0156, 12, sal.action.look-at-the-player.2, [-0.214, -0.099, 1.07] |
 | sal_waistcoat under sal_jacket | 633 | -0.0113, 8, sal.action.pull-in-the-pot.2 | 0.0078, 20, sal.action.laugh.3, [-0.218, -0.113, 1.058] |
 | sal_tie under sal_waistcoat | 7 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_trousers under sal_waistcoat | 84 | 0.0000, 0, none | 0.0000, 0, none,  |
@@ -305,7 +306,7 @@ and turns with the arm over the waistcoat and shirt, and the wrist inside the cu
 | `sal_trousers` | 0.0000 | 0 | none |
 
 - The ashtray: its place is `PLACES.ashtray` in `layout.ts`; at his furthest reach the hold point of his right hand stops 0.348 m short of it (MEASURED). He taps the ash towards it, not into it.
-- The wrist solve against Blender's own bone places: 1e-06 m (MEASURED).
+- The wrist solve against Blender's own bone places: 0.0 m (MEASURED).
 
 ## 7. The cost against budgets.rough
 
@@ -315,11 +316,11 @@ The kit asks two levels; both are measured. A draw call is counted as one mesh w
 | File | Triangles | Draw calls | Textures | Share of the triangle budget | Share of the draw calls |
 | --- | --- | --- | --- | --- | --- |
 | body, film | 29476 | 10 | 0 images, 0 MB | 0.147 | 0.10 |
-| head (the head builder's), film | 35296 | 8 | 0 images, 0 MB | 0.176 | 0.08 |
+| head (the head builder's), film | 35616 | 10 | 0 images, 0 MB | 0.178 | 0.10 |
 | body, rough | 10068 | 10 | 0 images, 0 MB | 0.050 | 0.10 |
-| head (the head builder's), rough | 16331 | 8 | 0 images, 0 MB | 0.082 | 0.08 |
-| Sal whole, film | 64772 | 18 | 0 MB | 0.324 | 0.18 |
-| Sal whole, rough | 26399 | 18 | 0 MB | 0.132 | 0.18 |
+| head (the head builder's), rough | 16642 | 10 | 0 images, 0 MB | 0.083 | 0.10 |
+| Sal whole, film | 65092 | 20 | 0 MB | 0.325 | 0.20 |
+| Sal whole, rough | 26710 | 20 | 0 MB | 0.134 | 0.20 |
 
 All MEASURED on the files. The files hold plain colours and no texture: the look's materials are put on by name in
 the browser, and their texture memory is not in this count (UNKNOWN here). The budget is for the whole scene: the
@@ -327,5 +328,5 @@ other two men, the table and the room share it.
 
 ## 8. The same input gives the same file
 
-MEASURED: the film file built twice from the same text: sha256 `eaa8bc1aef5bf015376b204d9fe3d96b2ecdd18dc0d5c03401a1f3f95995d240` and `eaa8bc1aef5bf015376b204d9fe3d96b2ecdd18dc0d5c03401a1f3f95995d240`: the same.
+MEASURED: the film file built twice from the same text: sha256 `1160b47856095482a346d91f2d7d4796738f354fa6219b807827b318120d9b51` and `1160b47856095482a346d91f2d7d4796738f354fa6219b807827b318120d9b51`: the same.
 

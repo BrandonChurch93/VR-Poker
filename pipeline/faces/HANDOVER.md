@@ -1,5 +1,9 @@
 # pipeline/faces: hand-over
 
+THE HAND-OVER OF TODAY IS `src/faces/HANDOVER.md`: one file for both folders (the face player and
+this pipeline), kept by their one owner since Dec 2, 2026, 6:34 AM MT, on the branch `agent/faces`.
+Read that first. This file stays as the first builder's record; where the two differ, that one holds.
+
 Written Dec 2, 2026, by the builder of the faces pipeline, branch `agent/pipeline-faces`.
 Times are Mountain Time. Every claim is labelled MEASURED (run here, number read), STATED (someone or
 some page says so) or UNKNOWN. Nobody in this build has heard a sound or watched a face move.
@@ -28,6 +32,7 @@ some page says so) or UNKNOWN. Nobody in this build has heard a sound or watched
 | `npm run faces -- score` | the mesh scores alone, into `records/score.json` | 2 s |
 | `npm run faces -- choice` | the three mouth routes on one voiced Sal line, into `records/choice.json` | 3 s (the model's first run on a line adds about 1 s) |
 | `npm run faces -- sheet --row <id>` | a sheet of stills for each route (Blender), into `out/work/faces/sheets/<id>/` | 1 min 49 s for the three routes |
+| `node pipeline/faces/player_sheet.mjs --row <id>` | the face player in the browser saying a row, every step one small frame, stepped and smooth, the lips' gap counted in pixels on each; into `out/work/faces/player/<id>/` (added by the second owner; needs Python 3 with Pillow and the head in `out/work/look/ict_facekit/`) | about 2 min 30 s a row |
 | `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Sal's head (not mine; the scores need it) | 2 min 25 s |
 | `npx vitest run tests/pipeline-faces.test.ts` | my tests | 4 s |
 

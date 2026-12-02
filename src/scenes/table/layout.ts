@@ -133,10 +133,10 @@ export interface Box {
   read: string;
 }
 /**
- * The seat height. T says "seat height" for the crate and the config has no number for it.
- * A stand-in number of table_builder's; asked of the lead as a config key (seat.seatHeightM).
+ * The seat height. T says "seat height" for the crate; the number is the config's, key seat.seatHeightM
+ * (its reason is in seat.note). The name is kept for the files that read it from here.
  */
-export const SEAT_HEIGHT_M = 0.45;
+export const SEAT_HEIGHT_M: number = seat.seatHeightM;
 export const SIDE_TABLE: Box = { x0: 0.469, x1: 0.925, z0: 0.58, z1: 1.033, top: seat.tableHeightM, read: "T: the right spot, pixels x 1054 to 1310, y 1126 to 1381; 'table height'" };
 export const CRATE: Box = { x0: -0.966, x1: -0.432, z0: 0.617, z1: 1.014, top: SEAT_HEIGHT_M, read: "T: the left spot, pixels x 248 to 548, y 1147 to 1370; 'seat height'" };
 /**

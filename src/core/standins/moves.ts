@@ -26,6 +26,9 @@ export const madeUpPlayerByName = (): System => {
   let refusedTries = 0;
   let gaveOnStep = -1;
   let meanwhileAskedStep = -1;
+  // True while world.hands.reading holds what he put there himself. With autoplay off the list is the real
+  // reader's (movesSystem of src/hands), and he leaves it alone.
+  let wrote = false;
   return {
     // Two systems may not share a name; the reader is "moves".
     name: "moves.madeUpPlayer",
@@ -40,6 +43,7 @@ export const madeUpPlayerByName = (): System => {
       refusedTries = 0;
       gaveOnStep = -1;
       meanwhileAskedStep = -1;
+      wrote = false;
       // world.hands.moves and presses are the reader's, set before this system on every tick.
       world.hands.reading = [];
     },
@@ -48,8 +52,15 @@ export const madeUpPlayerByName = (): System => {
       const game = world.game;
       const step = game.pending;
       const view = game.view;
-      if (!hands.autoplay || !player || !step || !view || view.nightOver) {
+      if (!hands.autoplay) {
+        // Not his night to play: he takes back only what he wrote, and touches nothing else.
+        if (wrote) hands.reading = [];
+        wrote = false;
+        return;
+      }
+      if (!player || !step || !view || view.nightOver) {
         hands.reading = [];
+        wrote = false;
         return;
       }
       if (step.actor === "You") {
@@ -58,6 +69,7 @@ export const madeUpPlayerByName = (): System => {
           planned = p.input;
           plannedStep = game.stepNumber;
           hands.reading = p.input === "keep_keys" ? [] : [{ sinceTick: tick, commitTick: 0, input: p.input }];
+          wrote = hands.reading.length > 0;
           return ticksOf(n, p.waitSeconds);
         };
         if (plannedStep !== game.stepNumber) {
@@ -76,11 +88,13 @@ export const madeUpPlayerByName = (): System => {
         if (tick >= dueTick && planned && planned !== "keep_keys") {
           hands.moves.push(planned);
           hands.reading = [];
+          wrote = false;
           gaveOnStep = game.stepNumber;
         }
         return;
       }
       hands.reading = [];
+      wrote = false;
       // A man's or the dealer's step is waited on. Between hands the player may get up; else he may do something meanwhile.
       if (step.what === "start_hand" && view.handNumber > 0 && player.leavesNow(view)) {
         hands.moves.push({ do: "leave" });
