@@ -9,7 +9,7 @@ import type { ManState } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { actionOf, PLAIN_MOVE, type Key, type Reach } from "./actions";
 import type { Character } from "./character";
-import { fromPictureT, NOT_IN_CONFIG, seatPlace, standingM, THING_PX } from "./picture";
+import { fromPictureT, NOT_IN_CONFIG, seatPlace, standingM, TABLE_STAND_IN, THING_PX } from "./picture";
 import { add, clamp, dot, len, lerp, lerp3, mul, norm, sub, tidy, tidy3, turn, UP, type V3 } from "./vec";
 
 export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
@@ -104,10 +104,7 @@ const trunkOf = (fr: Frame, sz: Sizes, lean: number, side: number, twist: number
 export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: Pick<Trunk, "head" | "neckBase" | "chest" | "hips">): V3 => {
   const y = fr.tableY;
   const toward = (d: number, right = 0, up = 0): V3 => add(add(mul(fr.f, -d), mul(fr.r, right)), [0, y + up, 0]);
-  const seatCards = (seat: SeatName): V3 => {
-    const o = frameOf(seat);
-    return add(mul(o.f, -(o.tableR - 0.2)), [0, y + 0.01, 0]);
-  };
+  const seatCards = (seat: SeatName): V3 => [TABLE_STAND_IN.rows[seat][0], y + 0.01, TABLE_STAND_IN.rows[seat][1]];
   const short = (from: V3, to: V3, d: number): V3 => {
     const way = sub(to, from);
     const l = len(way);
@@ -136,13 +133,17 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "handL":
       return toward(fr.tableR - 0.05, -0.17, 0.05);
     case "cards":
-      return toward(fr.tableR - 0.2, 0, 0.01);
+      return seatCards(ch.name);
     case "fan":
       return toward(fr.tableR + 0.03, -0.1, 0.17);
     case "fanUp":
       return toward(fr.tableR + 0.06, -0.06, 0.3);
     case "line":
-      return toward(0.24, 0.06, 0.01);
+      // Past his line: inside the ring, a little to the side of the pot's middle.
+      return toward(TABLE_STAND_IN.lineRadiusM - 0.07, 0.04, 0.01);
+    case "knock":
+      // On the felt on his own side of the line.
+      return toward(TABLE_STAND_IN.lineRadiusM + 0.1, 0.06, 0.01);
     case "pot":
       return toward(0.07, 0, 0.02);
     case "table":
@@ -217,6 +218,8 @@ export const keysOf = (ch: Character, action: string, variant: number, args: rea
   return keys;
 };
 
+/** How far a reach may take the trunk toward the table, radians: a short man (Sal) pushing past his line comes well off the back of his chair. */
+const REACH_LEAN_MOST = 0.66;
 const BODY = ["lean", "side", "twist", "nod", "tilt", "shrug"] as const;
 const FACE = ["open", "smile", "brow", "puff"] as const;
 type BodyName = (typeof BODY)[number];
@@ -388,10 +391,10 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   let tr = trunkOf(fr, sz, lean, side, twist, told.body.shrug, rise, bounce);
   // A hand that cannot reach takes the trunk with it.
   const reach = (sz.upperArm + sz.forearm) * 0.97;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const over = Math.max(len(sub(told.R, tr.shoulderR)), len(sub(told.L, tr.shoulderL))) - reach;
-    if (over <= 0.002 || lean > 0.5) break;
-    lean = Math.min(0.5, lean + (over / sz.trunk) * 0.9);
+    if (over <= 0.002 || lean > REACH_LEAN_MOST) break;
+    lean = Math.min(REACH_LEAN_MOST, lean + (over / sz.trunk) * 0.9);
     tr = trunkOf(fr, sz, lean, side, twist, told.body.shrug, rise, bounce);
   }
   const down: V3 = [0, -1, 0];

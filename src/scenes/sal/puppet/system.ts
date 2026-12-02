@@ -6,7 +6,6 @@
 // His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
 // his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
 // changes only there too: a stepped puppet, never a still one.
-import { standIn } from "../../../core/parts";
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { LINE } from "../../../talk/data";
@@ -47,6 +46,8 @@ export const makeManSystem = (ch: Character): System => {
     s.lookFromPoint = tidy3(headPointNow(s, T, k));
     s.lookPoint = point;
     s.lookAt = target;
+    if (target === "You") ch.flags.look("player");
+    else if (target !== null && isMan(target)) ch.flags.look("man");
     s.lookSince = T;
     s.lookUntil = T + holdTicks;
     // Three ways of turning to look, never the same twice running.
@@ -65,11 +66,9 @@ export const makeManSystem = (ch: Character): System => {
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
       if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
-    if (name !== "idle") {
-      s.lastVariant[name] = v;
-      // The action is a stand-in for the part of the same name (CONTRACT.md, F).
-      standIn(`${ch.unit}.action.${name.replace(/ /g, "-")}`);
-    }
+    if (name !== "idle") s.lastVariant[name] = v;
+    // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
+    ch.flags.action(name);
     s.action = name;
     s.variant = v;
     s.args = args;
@@ -129,7 +128,10 @@ export const makeManSystem = (ch: Character): System => {
     let lookTo: string | null | undefined;
     let cards: string | null = null;
     for (const r of inbox) {
-      if (r.tellOn && !s.tells.includes(r.tellOn)) s.tells = [...s.tells, r.tellOn];
+      if (r.tellOn && !s.tells.includes(r.tellOn)) {
+        s.tells = [...s.tells, r.tellOn];
+        ch.flags.tell();
+      }
       if (r.tellOff) s.tells = s.tells.filter((t) => t !== r.tellOff);
       if (r.cards) cards = r.cards;
       if (r.action) {
