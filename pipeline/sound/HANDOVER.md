@@ -2,6 +2,14 @@
 
 Written Dec 2, 2026, 4:22 AM MT and brought up to date at 4:28 AM MT (the lead's mails of 4:23 and 4:25: Decision B43, the manager's call M30, the timing notes) by the sound buyer that started at 2:50 AM MT, for a fresh owner. Labels: MEASURED (read from a tool or a file by the build), STATED (somebody's or a tool's word), UNKNOWN. Nobody in the build can hear: nothing here says how a sound or a voice sounds.
 
+## The timing check and its field (the sound's owner, Dec 2, 2026, 4:47 AM MT; kit/addenda/009, section 4; B44, B48)
+
+- The field: `public/audio/manifest.json`, `items["<row id>"].timing.passed`, a boolean on every voice row. `true`: every word of the timing that ships starts and ends inside the file's sounding stretch, and each word's start and end lie within 0.1 s of where the pinned forced aligner finds it; or the row has no spoken word. `false`: the timing that ships did not pass, or could not be checked (no kept answer for this exact file and no tool on the machine). An item with no `timing` is not a voice row.
+- Beside it: `timing.state` (one of five strings, `STATE` in `pipeline/sound/lib/retime.mjs`), `timing.by` (whose times ship), `timing.sound.from` and `timing.sound.to` (the start of the file's first sounding slice and the end of its last, seconds from the file's start, MEASURED on the lossless cut; Decision B48), `timing.firstWordAfterSound` (first word's start minus `sound.from`; `null` on a wordless row), `timing.words` (`[{ w, start, end }]`, every word, seconds from the file's start).
+- The same in the timing file beside each shipped voice file, `public/audio/<set>/voice/<row>.json`: `characters` (the letters that ship), `wordTimes` (the same list as `timing.words`), `timing` (the fields above and `why`, `toleranceSeconds`, `tool`, `cut` = first 16 hex of the checked cut's sha256, and on a row timed again `movedBy.start` and `movedBy.end`, each `{ w, by, timing, tool }`, `by` in seconds). The old field `words: { start, end }` is the span as it came from the service: do not read it for timing.
+- The service's data stays as it came in `audio/voice/source/<take>.json`. The letters as they came, moved to the cut's start, stay in `audio/voice/cuts/<row>.json` under `charactersAsCame` on a row timed again. They do not ship.
+- The check is part of `ship`: `shipVoice` (`pipeline/sound/lib/ship.mjs`) checks the very file it ships. The rule is `pipeline/sound/lib/retime.mjs`; the tool, its licences and how it was proven: `pipeline/sound/align/TOOL.md`; the tables: `audio/records/TIMING.md`.
+
 ## Where things stand
 
 - Branch `agent/pipeline-sound`. Start with `git fetch origin && git checkout agent/pipeline-sound && git merge --no-edit origin/main`, and do the same merge before every push. Merge, never rebase, never force push.

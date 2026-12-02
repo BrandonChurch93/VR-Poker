@@ -22,6 +22,162 @@
  "characters": [
   {
    "c": " ",
+   "start": 1.224,
+   "end": 1.224
+  },
+  {
+   "c": " ",
+   "start": 1.224,
+   "end": 1.224
+  },
+  {
+   "c": "A",
+   "start": 1.224,
+   "end": 1.284
+  },
+  {
+   "c": "w",
+   "start": 1.284,
+   "end": 1.304
+  },
+  {
+   "c": ",",
+   "start": 1.304,
+   "end": 1.304
+  },
+  {
+   "c": " ",
+   "start": 1.304,
+   "end": 1.524
+  },
+  {
+   "c": "c",
+   "start": 1.524,
+   "end": 1.685
+  },
+  {
+   "c": "o",
+   "start": 1.685,
+   "end": 1.705
+  },
+  {
+   "c": "m",
+   "start": 1.705,
+   "end": 1.765
+  },
+  {
+   "c": "e",
+   "start": 1.765,
+   "end": 1.785
+  },
+  {
+   "c": " ",
+   "start": 1.785,
+   "end": 2.146
+  },
+  {
+   "c": "o",
+   "start": 2.146,
+   "end": 2.206
+  },
+  {
+   "c": "n",
+   "start": 2.206,
+   "end": 2.247
+  },
+  {
+   "c": " ",
+   "start": 2.247,
+   "end": 2.828
+  },
+  {
+   "c": "—",
+   "start": 2.247,
+   "end": 2.828
+  },
+  {
+   "c": " ",
+   "start": 2.247,
+   "end": 2.828
+  },
+  {
+   "c": "o",
+   "start": 2.828,
+   "end": 2.868
+  },
+  {
+   "c": "u",
+   "start": 2.868,
+   "end": 3.009
+  },
+  {
+   "c": "t",
+   "start": 3.009,
+   "end": 3.049
+  },
+  {
+   "c": ".",
+   "start": 3.049,
+   "end": 3.049
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Aw,",
+   "start": 1.224,
+   "end": 1.304
+  },
+  {
+   "w": "come",
+   "start": 1.524,
+   "end": 1.785
+  },
+  {
+   "w": "on",
+   "start": 2.146,
+   "end": 2.247
+  },
+  {
+   "w": "out.",
+   "start": 2.828,
+   "end": 3.049
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e22191ee72375900",
+  "sound": {
+   "from": 0.03,
+   "to": 3.3
+  },
+  "firstWordAfterSound": 1.194,
+  "movedBy": {
+   "start": {
+    "w": "on",
+    "by": 0.216,
+    "timing": 1.93,
+    "tool": 2.146
+   },
+   "end": {
+    "w": "out.",
+    "by": 0.161,
+    "timing": 3.21,
+    "tool": 3.049
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.15,
    "end": 0.17
   },
@@ -120,7 +276,5 @@
    "start": 3.21,
    "end": 3.45
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

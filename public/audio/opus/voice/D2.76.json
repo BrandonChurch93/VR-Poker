@@ -20,25 +20,65 @@
  "characters": [
   {
    "c": " ",
-   "start": -0.284,
-   "end": -0.269
+   "start": 0.222,
+   "end": 0.222
   },
   {
    "c": "N",
-   "start": -0.269,
-   "end": 0.131
+   "start": 0.222,
+   "end": 0.445
   },
   {
    "c": "o",
-   "start": 0.131,
-   "end": 0.531
+   "start": 0.445,
+   "end": 0.485
   },
   {
    "c": ".",
-   "start": 0.531,
-   "end": 0.543
+   "start": 0.485,
+   "end": 0.485
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No.",
+   "start": 0.222,
+   "end": 0.485
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "90b74520cb421968",
+  "sound": {
+   "from": 0,
+   "to": 0.93
+  },
+  "firstWordAfterSound": 0.222,
+  "movedBy": {
+   "start": {
+    "w": "No.",
+    "by": 0.491,
+    "timing": -0.269,
+    "tool": 0.222
+   },
+   "end": {
+    "w": "No.",
+    "by": 0.046,
+    "timing": 0.531,
+    "tool": 0.485
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "No."
+  ]
+ }
 }

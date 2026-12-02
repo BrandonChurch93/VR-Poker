@@ -20,6 +20,137 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.784,
+   "end": 0.784
+  },
+  {
+   "c": " ",
+   "start": 0.784,
+   "end": 0.784
+  },
+  {
+   "c": "T",
+   "start": 0.784,
+   "end": 0.804
+  },
+  {
+   "c": "h",
+   "start": 0.804,
+   "end": 0.864
+  },
+  {
+   "c": "e",
+   "start": 0.864,
+   "end": 0.885
+  },
+  {
+   "c": " ",
+   "start": 0.885,
+   "end": 1.005
+  },
+  {
+   "c": "w",
+   "start": 1.005,
+   "end": 1.025
+  },
+  {
+   "c": "h",
+   "start": 1.025,
+   "end": 1.146
+  },
+  {
+   "c": "o",
+   "start": 1.146,
+   "end": 1.186
+  },
+  {
+   "c": "l",
+   "start": 1.186,
+   "end": 1.246
+  },
+  {
+   "c": "e",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.367
+  },
+  {
+   "c": "h",
+   "start": 1.367,
+   "end": 1.548
+  },
+  {
+   "c": "a",
+   "start": 1.548,
+   "end": 1.648
+  },
+  {
+   "c": "t",
+   "start": 1.648,
+   "end": 1.669
+  },
+  {
+   "c": "?",
+   "start": 1.669,
+   "end": 1.669
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.784,
+   "end": 0.885
+  },
+  {
+   "w": "whole",
+   "start": 1.005,
+   "end": 1.266
+  },
+  {
+   "w": "hat?",
+   "start": 1.367,
+   "end": 1.669
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a6fbcbe3bce0a0f0",
+  "sound": {
+   "from": 0.03,
+   "to": 1.83
+  },
+  "firstWordAfterSound": 0.754,
+  "movedBy": {
+   "start": {
+    "w": "whole",
+    "by": 0.534,
+    "timing": 0.471,
+    "tool": 1.005
+   },
+   "end": {
+    "w": "whole",
+    "by": 0.555,
+    "timing": 0.711,
+    "tool": 1.266
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.191,
    "end": 0.231
   },
@@ -98,7 +229,5 @@
    "start": 1.511,
    "end": 1.543
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }
