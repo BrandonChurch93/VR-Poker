@@ -97,6 +97,7 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 
 ## Round 2, third pass (the chosen head, `ict_facekit`, decision B40)
 
+- `cigar_skin.py <head.glb> ...` reads the cigar against the skin from outside the ride: the cigar's own mesh points, moved by the file's `rideM`, against the nearest place on the skin at `jawOpen` 0 to 1 and three visemes with the clench at 1 (the least distance; the points in the flesh). It is not part of the one command and of no test. Its first table is in `HANDOVER.md`, step 0.
 - `rebuild_all.sh --only=<template id>` builds one head alone with the teeth-and-tongue table and both checks; no sheets, no key, no letters.
 - `build_head.py --through` writes the table `through` into `record.json`: for every shape alone, the points of teeth and tongue that sit inside the flesh, beyond those at rest; with `through` in `--stills=` the four worst are kept as crops `stills/through_1.png` to `through_4.png`. Its limits are in `RESULTS.md`.
 - `sal.json` `teeth.lowerShare` and `teeth.widthShare`: the lower row's size as a share of the upper row's, and a tooth's width as a share of its place on the arch.
