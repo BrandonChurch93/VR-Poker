@@ -1039,6 +1039,31 @@
     }
    ]
   },
+  "glass.bounce": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/glass.bounce.1",
+     "seconds": 0.76,
+     "loop": null,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "glass.bounce.1",
+     "take": 1,
+     "source": "audio/sfx/source/glass.bounce.piece1.wav"
+    },
+    {
+     "file": "sfx/glass.bounce.2",
+     "seconds": 0.66,
+     "loop": null,
+     "peakDb": -3.7,
+     "index": 1,
+     "id": "glass.bounce.2",
+     "take": 1,
+     "source": "audio/sfx/source/glass.bounce.piece2.wav"
+    }
+   ]
+  },
   "liquid.thrown": {
    "kind": "sound",
    "pieces": [
@@ -1942,11 +1967,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "glass.bounce",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -7000,6 +7020,128 @@
     }
    },
    {
+    "id": "glass.bounce.1",
+    "row": "glass.bounce",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/glass.bounce.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.6,
+    "cut": {
+     "start": 0.06,
+     "end": 0.82
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.73
+    },
+    "seconds": 0.76,
+    "held": 1,
+    "loudDb": -17,
+    "brightHz": 1061,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.bounce.1.ogg",
+      "bytes": 13520,
+      "sha256": "eb8da3eeac5459e3",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.bounce.1.mp3",
+      "bytes": 19604,
+      "sha256": "94c30036a617f21b",
+      "seconds": 0.76,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "glass.bounce.2",
+    "row": "glass.bounce",
+    "kind": "perf",
+    "group": "drinks",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/glass.bounce.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.9,
+    "cut": {
+     "start": 0,
+     "end": 0.66
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.63
+    },
+    "seconds": 0.66,
+    "held": 1,
+    "loudDb": -14.6,
+    "brightHz": 871,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/glass.bounce.2.ogg",
+      "bytes": 11630,
+      "sha256": "6ce7a0913beb50e6",
+      "seconds": 0.66,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.660 s on disk against 0.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/glass.bounce.2.mp3",
+      "bytes": 17300,
+      "sha256": "ab2fd11ab9af9712",
+      "seconds": 0.66,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.660 s on disk against 0.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "liquid.thrown.1",
     "row": "liquid.thrown",
     "kind": "one",
@@ -11121,11 +11263,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "glass.bounce",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
