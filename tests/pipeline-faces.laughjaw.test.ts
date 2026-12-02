@@ -9,6 +9,7 @@ import config from "../config/showcase.json";
 
 const decode = (value: string | number | undefined, frames: number): number[] => (value === undefined ? new Array<number>(frames).fill(0) : typeof value === "number" ? new Array<number>(frames).fill(value / 255) : [...Buffer.from(value, "base64")].map((b) => b / 255));
 const sheetJaw = JSON.parse(readFileSync("pipeline/blender/sal/sal.json", "utf8")).presets["open laugh"].jawOpen as number;
+const sheetCheek = JSON.parse(readFileSync("pipeline/blender/sal/sal.json", "utf8")).presets["open laugh"].cheekSquintLeft as number;
 const read = (id: string) => {
   const f = JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8"));
   const note = JSON.parse(readFileSync(`pipeline/faces/records/rows/${id}.json`, "utf8")).wordless[0];
@@ -45,6 +46,18 @@ describe("the jaw of Sal's laugh by the sheet", () => {
       const biggest = beats.find((b) => b[2] === 1)!;
       expect(jaw[biggest[1]]!).toBeGreaterThan(note.size * sheetJaw + 0.1);
       expect(Math.max(...jaw)).toBeLessThanOrEqual(config.faces.checks.maxShapeValue);
+      // the cheeks keep the pulse's own number on top of the sheet's share (the lids no more open than before the laugh
+      // went by the sheet): at the biggest pulse the cheek is over the laugh's size times the sheet's own number
+      const cheek = decode(f.curves.cheekSquintLeft, f.frames);
+      expect(cheek[biggest[1]]!).toBeGreaterThan(note.size * sheetCheek + 0.1);
+      expect(Math.max(...cheek)).toBeLessThanOrEqual(config.faces.checks.maxShapeValue);
     });
   }
+
+  it.skipIf(!there("D1.r03"))("D1.r03, a row with no word: the cheek at the biggest pulse stops at the sheet's number", () => {
+    const { f, note, beats } = read("D1.r03");
+    const cheek = decode(f.curves.cheekSquintLeft, f.frames);
+    const biggest = beats.find((b) => b[2] === 1)!;
+    expect(Math.abs(cheek[biggest[1]]! - note.size * sheetCheek)).toBeLessThan(0.02);
+  });
 });

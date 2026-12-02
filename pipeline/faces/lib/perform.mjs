@@ -262,7 +262,11 @@ export function perform(inp) {
     const bySheet = kind.sheet && kind.bySheet && data.ownSheet ? kind.bySheet : null;
     const rawSheet = bySheet ? data.presets[kind.sheet] || {} : {};
     for (const [name, v] of Object.entries(kind.pulse)) {
-      const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : 0) : v;
+      // In a row WITH words the cheeks keep the pulse's own number on top of the sheet's share, as before the laugh went
+      // by the sheet: without it the lids stood more open at every pulse of D1.14 than before (cheekSquint 0.76 against
+      // 0.94 to 0.99; the fresh reviewer r24 read the eyes 4 to 7 px more open), and the manager's M72 does not let that
+      // row read as less of a laugh than it did. A row with no word keeps the sheet's number as the top.
+      const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : wordless ? 0 : v) : v;
       if (!top) continue;
       const c = curve(add, name);
       // By the sheet, in a row with NO word (a laugh and nothing else) the jaw is the pulse's alone, so the biggest
@@ -281,7 +285,7 @@ export function perform(inp) {
       const sheet = bySheet ? { ...presets[kind.sheet], ...Object.fromEntries(extras.filter((k) => rawSheet[k] !== undefined).map((k) => [k, rawSheet[k]])) } : presets[kind.sheet];
       for (const name of new Set([...Object.keys(sheet), ...Object.keys(neutral)])) {
         const c = curve(add, name), b = curve(base, name);
-        const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? bySheet.holdOfPulseShapes : bySheet.hold;
+        const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? (wordless ? bySheet.holdOfPulseShapes : 0.45) : bySheet.hold;
         for (let f = 0; f < frames; f++) {
           const d = (sheet[name] || 0) - b[f];
           // by the sheet, what the laugh takes AWAY from the face under it (the rest face's frown and shrug) stays away from
