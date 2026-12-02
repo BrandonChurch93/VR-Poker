@@ -623,14 +623,6 @@ export const plainSeatedHead = (man: ManName, c: ShowcaseConfig = config): V3 =>
   return [fr.seat[0], NOT_IN_CONFIG.chairSeatM + 0.045 * h + 0.45 * h, fr.seat[2]];
 };
 
-/**
- * The old name of `plainSeatedHead`, kept for one reader only: tests/faces.look.night.test.ts (the faces'
- * file, written on main before ruling B205 was joined) imports it from here as the seat's eye point.
- * It is NOT the point the others look at: that is `seatedHead` of rest.ts. To go when that test's line 16
- * reads `plainSeatedHead`.
- */
-export const seatedHead = plainSeatedHead;
-
 /** A straight-ahead point for a man who looks at nothing: the middle of the table at the height of his eyes. */
 export const aheadOf = (ch: Character, c: ShowcaseConfig = config): V3 => {
   const sz = sizesOf(ch, c);
