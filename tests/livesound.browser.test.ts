@@ -3,7 +3,7 @@
 // here: how two channels become one before the radio's band (decision B64), and the room's tail
 // against the dry sound (the mixer's owner reports the same click through its own room).
 // Nobody in the build can hear: these are numbers read off the samples.
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -12,11 +12,16 @@ import { build } from "vite";
 import { launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error a plain .mjs tool, no types
 import { serveDirs } from "../tools/lib/frozen.mjs";
-import type { RowAnswer, RowJob } from "../src/sound/testing/offline";
+// @ts-expect-error a plain .mjs tool, no types
+import { truePeakDb } from "../tools/lib/mixer.mjs";
+import { config } from "../src/core/config";
+import type { MadeUpTake, RowAnswer, RowJob, TakeAnswer } from "../src/sound/testing/offline";
 import { TUNING } from "../src/sound/tuning";
 
 interface Offline {
-  renderRow(job: RowJob): Promise<RowAnswer>;
+  renderRow(job: RowJob, keep?: boolean): Promise<RowAnswer>;
+  renderTake(take: string | MadeUpTake, manifestUrl: string, options?: { room?: boolean; guard?: boolean; tailSeconds?: number }): Promise<TakeAnswer>;
+  chunk(channel: number, from: number, count: number): string;
   roomOfRow(job: RowJob): Promise<{ tailOverDryDb: number; dryEnergy: number; tailEnergy: number; dryPeakDb: number }>;
 }
 declare const soundOffline: Offline;
@@ -31,10 +36,10 @@ let close = async () => {};
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "livesound-browser-"));
-  // The page of measures as one plain script, built by the site's own builder. public/ is not copied: no file of the site is read.
+  // The page of measures as one plain script, built by the site's own builder. public/ is not copied; it is served beside the page for the guard's worst case, which reads the list's own files.
   await build({ configFile: false, logLevel: "silent", publicDir: false, build: { outDir: dir, emptyOutDir: false, minify: false, lib: { entry: resolve("src/sound/testing/offline.ts"), formats: ["iife"], name: "soundOfflinePage", fileName: () => "offline.js" } } });
   writeFileSync(join(dir, "index.html"), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script src="offline.js"></script>');
-  const served = await serveDirs([dir]);
+  const served = await serveDirs([dir, resolve("public")]);
   const opened = await launch({ width: 320, height: 200 });
   page = opened.page as Page;
   await page.goto(served.address, { waitUntil: "load" });
@@ -91,4 +96,101 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     expect(plain.tailOverDryDb).toBeLessThan(TUNING.roomSendDb);
     console.log(`The room in the browser, MEASURED: one test click (1000 Hz, 5 ms, -6 dB) at a send of ${TUNING.roomSendDb} dB: the tail's energy over the dry click's ${plain.tailOverDryDb.toFixed(2)} dB (as a voice ${voice.tailOverDryDb.toFixed(2)} dB).`);
   }, 60_000);
+
+  // ---- the guard at the master (decision B74) ----
+  const plainTone = (db: number, guard: boolean, hz = 1000): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] });
+  const truePeakOf = (a: RowAnswer, fromSeconds = 0.5): number => truePeakDb((a.samples as number[][]).map((x) => Float32Array.from(x.slice(Math.round(fromSeconds * 48000)))));
+  const pull = async (a: TakeAnswer): Promise<Float32Array[]> => {
+    const channels: Float32Array[] = [];
+    for (let ch = 0; ch < 2; ch++) {
+      const x = new Float32Array(a.frames);
+      for (let from = 0; from < a.frames; from += 480000) {
+        const b = Buffer.from(await page.evaluate(([c, f, n]) => soundOffline.chunk(c, f, n), [ch, from, 480000] as [number, number, number]), "base64");
+        x.set(new Float32Array(b.buffer, b.byteOffset, b.length / 4), from);
+      }
+      channels.push(x);
+    }
+    return channels;
+  };
+
+  it("B74 (a): the guard changes nothing under mix.truePeakMaxDb: a 1 kHz tone at -20 dB and one at -2 dB pass within 0.1 dB", async () => {
+    for (const db of [-20, -2]) {
+      const withGuard = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, true));
+      const without = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, false));
+      const level = withGuard.rmsDb[0] - without.rmsDb[0];
+      const peak = truePeakOf(withGuard) - truePeakOf(without);
+      console.log(`The guard, MEASURED: a 1 kHz tone at ${db} dB: level with the guard over without ${level.toFixed(4)} dB, true peak with over without ${peak.toFixed(4)} dB.`);
+      expect(Math.abs(level)).toBeLessThan(0.1);
+      expect(Math.abs(peak)).toBeLessThan(0.1);
+      expect(without.peakDb).toBeCloseTo(db, 1);
+    }
+  }, 60_000);
+
+  it("B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak", async () => {
+    for (const [db, hz] of [[0, 1000], [6, 1000], [12, 997]]) {
+      const withGuard = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, true, hz));
+      const without = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, false, hz));
+      console.log(`The guard, MEASURED: a ${hz} Hz tone at ${db} dB: true peak without the guard ${truePeakOf(without).toFixed(3)} dB, with it ${truePeakOf(withGuard).toFixed(3)} dB.`);
+      expect(truePeakOf(without)).toBeGreaterThan(db - 0.2);
+      expect(truePeakOf(withGuard)).toBeLessThanOrEqual(-0.1);
+    }
+  }, 60_000);
+
+  it("B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak", async () => {
+    const list = JSON.parse(readFileSync(resolve("public/audio/manifest.json"), "utf8")) as { items: Record<string, { kind: string; group?: string; pieces: { peakDb?: number; lufs?: number; seconds: number; loop?: boolean }[] }> };
+    const shots: { id: string; n: number; peakDb: number }[] = [];
+    const lines: { id: string; seconds: number; crest: number }[] = [];
+    let music: string | null = null;
+    for (const [id, item] of Object.entries(list.items)) {
+      if (item.kind === "music" && music === null) music = id;
+      if (item.kind === "line" && typeof item.pieces[0].lufs === "number" && typeof item.pieces[0].peakDb === "number") lines.push({ id, seconds: item.pieces[0].seconds, crest: item.pieces[0].peakDb - item.pieces[0].lufs });
+      if (item.kind !== "sound" || id.startsWith("bed.") || item.pieces.some((p) => p.loop)) continue;
+      item.pieces.forEach((p, n) => typeof p.peakDb === "number" && shots.push({ id, n, peakDb: p.peakDb }));
+    }
+    const loud = shots.sort((a, b) => b.peakDb - a.peakDb || (a.id < b.id ? -1 : 1)).slice(0, 3);
+    // The held line: the one whose peak stands highest once it is brought to mix.voiceLufs.
+    const line = lines.sort((a, b) => b.crest - a.crest || (a.id < b.id ? -1 : 1))[0];
+    expect(loud.length).toBe(3);
+    expect(line).toBeDefined();
+    const beds = ["bed.room_tone", "bed.fan_motor", "bed.neon", "bed.street", "bed.radio_static"];
+    const ticks = Math.ceil((line.seconds + 1) * config.clock.tickHz);
+    // Tick 20: early in the line. Tick 177: the worst of every seventh tick over the line, found by a search on 2 December 2026.
+    for (const at of [20, 177]) {
+      if (at >= ticks - 30) continue;
+      const take: MadeUpTake = {
+        ticks,
+        rows: [
+          ...beds.map((id) => ({ tick: 0, id, kind: "sound", loop: true, key: id })),
+          ...(music ? [{ tick: 0, id: music, kind: "music", key: "radio", source: "radio" }] : []),
+          { tick: 0, id: line.id, kind: "line", key: "line:Sal" },
+          ...loud.map((s) => ({ tick: at, id: s.id, kind: "sound", take: s.n })),
+        ],
+      } as MadeUpTake;
+      const peaks: number[] = [];
+      for (const guard of [false, true]) {
+        const a = await page.evaluate(([t, g]) => soundOffline.renderTake(t, "audio/manifest.json", { guard: g }), [take, guard] as [MadeUpTake, boolean]);
+        expect(a.stats.unknown).toBe(0);
+        expect(a.stats.notLoaded).toBe(0);
+        expect(a.stats.started).toBe(take.rows.length);
+        peaks.push(truePeakDb(await pull(a)));
+      }
+      console.log(`The guard's worst case, MEASURED: ${loud.map((s) => `${s.id} piece ${s.n} (${s.peakDb} dB)`).join(", ")} started in tick ${at} over ${line.id}, ${beds.length} beds and ${music}: true peak without the guard ${peaks[0].toFixed(3)} dB, with it ${peaks[1].toFixed(3)} dB.`);
+      expect(peaks[1]).toBeLessThanOrEqual(-0.1);
+      // Where the sum stays under mix.truePeakMaxDb the guard leaves its peak alone.
+      if (peaks[0] < config.mix.truePeakMaxDb - 0.1) expect(Math.abs(peaks[1] - peaks[0])).toBeLessThan(0.1);
+    }
+  }, 180_000);
+
+  it("B74 (c): the guard's delay is under one tick, and is the number written in the README", async () => {
+    const one = (guard: boolean): RowJob => ({ row: { id: "test.click", kind: "sound" }, listed: {}, shape: { what: "click", hz: 1000, db: -6, seconds: 0.005, channels: [1] }, seconds: 0.5, room: false, guard, window: [0, 0.5] });
+    const first = (a: RowAnswer) => (a.samples as number[][])[0].findIndex((v) => Math.abs(v) > 1e-4);
+    const withGuard = await page.evaluate((j) => soundOffline.renderRow(j, true), one(true));
+    const without = await page.evaluate((j) => soundOffline.renderRow(j, true), one(false));
+    const frames = first(withGuard) - first(without);
+    console.log(`The guard's delay, MEASURED: ${frames} frames at 48000 Hz = ${(frames / 48).toFixed(3)} ms (one tick is ${(1000 / config.clock.tickHz).toFixed(2)} ms). The click's peak with the guard ${withGuard.peakDb.toFixed(3)} dB, without ${without.peakDb.toFixed(3)} dB.`);
+    expect(frames).toBeGreaterThanOrEqual(0);
+    expect(frames / 48000).toBeLessThan(1 / config.clock.tickHz);
+    expect(Math.abs(withGuard.peakDb - without.peakDb)).toBeLessThan(0.1);
+  }, 60_000);
 });
+

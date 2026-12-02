@@ -4,7 +4,7 @@
 //
 // Made-up sound files: a few bytes of text, "FAKE <format> <seconds> <channels>". The made-up decoder
 // decodes a format only while that format is in `decodes`; a test takes one out to make the decode fail.
-import type { AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike } from "../audio-types";
+import type { AudioLike, BufferLike, ConvolverLike, FilterLike, GainLike, ListenerLike, NodeLike, PannerLike, ParamLike, SourceLike, ShaperLike } from "../audio-types";
 
 export const fakeFile = (format: string, seconds: number, channels = 1): ArrayBuffer => {
   const bytes = new TextEncoder().encode(`FAKE ${format} ${seconds} ${channels}`);
@@ -123,6 +123,13 @@ export class FakeFilter extends FakeNode implements FilterLike {
     super("filter");
   }
 }
+export class FakeShaper extends FakeNode implements ShaperLike {
+  curve: Float32Array | null = null;
+  oversample = "none";
+  constructor() {
+    super("shaper");
+  }
+}
 export class FakeConvolver extends FakeNode implements ConvolverLike {
   buffer: BufferLike | null = null;
   normalize = true;
@@ -195,6 +202,9 @@ export class FakeAudio implements AudioLike {
   }
   createConvolver() {
     return this.keep(new FakeConvolver());
+  }
+  createWaveShaper() {
+    return this.keep(new FakeShaper());
   }
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room]
+// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard]
 // The peak of the live mix over a take, as the live player's own graph sums it: the take's sound
 // rows go through the real player (src/sound/player.ts) on the browser's own graph, rendered offline
 // in the build's headless browser (src/sound/testing/offline.ts), and the true peak of the samples is
@@ -24,6 +24,8 @@ const root = resolve(dirname(new URL(import.meta.url).pathname), "../../..");
 const base = resolve(flag("base", root));
 const takeFile = resolve(flag("take", join(root, "out/work/takes/hand.whole.s1987.take.json")));
 const room = !process.argv.includes("--no-room");
+// --no-guard: the master straight to the output (decision B74), to set the guard against no guard.
+const guard = !process.argv.includes("--no-guard");
 if (!existsSync(takeFile)) {
   console.error(`No take at ${takeFile}. Make it first: npm run take -- --preset hand.whole`);
   process.exit(2);
@@ -38,7 +40,7 @@ try {
   const { browser, page } = await launch({ width: 320, height: 200 });
   try {
     await page.goto(served.address, { waitUntil: "load" });
-    const a = await page.evaluate(([t, m, r]) => soundOffline.renderTake(t, m, { room: r }), [basename(takeFile), "audio/manifest.json", room]);
+    const a = await page.evaluate(([t, m, r, g]) => soundOffline.renderTake(t, m, { room: r, guard: g }), [basename(takeFile), "audio/manifest.json", room, guard]);
     const channels = [];
     for (let ch = 0; ch < 2; ch++) {
       const x = new Float32Array(a.frames);
@@ -53,9 +55,9 @@ try {
     const loud = levelLufs(channels);
     const answer = {
       what: "the live player's own graph over a take, rendered offline in the headless browser",
-      take: takeFile, list: join(base, "public/audio/manifest.json"), room,
+      take: takeFile, list: join(base, "public/audio/manifest.json"), room, guard,
       ...a,
-      truePeakDb: Number(peak.toFixed(2)), truePeakMaxDb: mix.truePeakMaxDb, over: peak > mix.truePeakMaxDb, underBy: Number((mix.truePeakMaxDb - peak).toFixed(2)),
+      truePeakDb: Number(peak.toFixed(2)), truePeakDbFine: Number(peak.toFixed(4)), lufsFine: loud.lufs === null ? null : Number(loud.lufs.toFixed(4)), truePeakMaxDb: mix.truePeakMaxDb, over: peak > mix.truePeakMaxDb, underBy: Number((mix.truePeakMaxDb - peak).toFixed(2)),
       lufs: loud.lufs === null ? null : Number(loud.lufs.toFixed(1)), lufsMeasure: loud.measure,
       note: "MEASURED. Every file loaded before the render; the master open from the first sample; rows whose id the list does not hold are silent (notOnList). Nobody in the build can hear.",
     };

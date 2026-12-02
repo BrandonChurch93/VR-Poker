@@ -12,6 +12,7 @@ import type { AudioLike, BufferLike } from "../audio-types";
 import type { Loader } from "../loader";
 import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest";
 import { createPlayer } from "../player";
+import { TUNING } from "../tuning";
 
 const RATE = 48000;
 const clock = clockNumbers(config);
@@ -33,6 +34,7 @@ const asAudio = (ctx: OfflineAudioContext): AudioLike =>
     createPanner: () => ctx.createPanner(),
     createBiquadFilter: () => ctx.createBiquadFilter(),
     createConvolver: () => ctx.createConvolver(),
+    createWaveShaper: () => ctx.createWaveShaper(),
     createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
   }) as unknown as AudioLike;
 
@@ -70,6 +72,8 @@ export interface RowJob {
   seconds: number;
   /** false: the room's return is shut, the render is the dry mix alone. */
   room: boolean;
+  /** false: the player is made without the guard at the master. Not given: with it. */
+  guard?: boolean;
   /** The stretch whose level is read, in seconds from the start. */
   window: [number, number];
 }
@@ -99,7 +103,7 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
   });
   const piece: Piece = { file: "made-up", seconds: job.seconds, loop: null, ...job.listed };
   const loader = held(new Map([[job.row.id, [piece]]]), new Map([[`${job.row.id}#0`, file as unknown as BufferLike]]));
-  const player = createPlayer({ audio: asAudio(ctx), loader, config, clock });
+  const player = createPlayer({ audio: asAudio(ctx), loader, config, clock, guard: job.guard !== false });
   await player.resume();
   // The master is open from the first sample: the fade of the press is not what is measured.
   player.master.gain.cancelScheduledValues(0);
@@ -159,6 +163,22 @@ const latest = <T>(rows: [number, T][], t: number): T => {
   return rows[low][1];
 };
 
+/** Rows made up for a measure, as a take with nothing in it but a head and a sound log. */
+export interface MadeUpTake {
+  ticks: number;
+  rows: (Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind" | "tick">)[];
+}
+const madeUp = (m: MadeUpTake): Take => {
+  const sound = m.rows.map((r) => row(r)).sort((a, b) => a.tick - b.tick);
+  const soundCount: [number, number][] = [];
+  for (let t = 0; t <= m.ticks; t++) {
+    // A row is in the log from the end of its own tick.
+    const n = sound.filter((r) => r.tick < t || t === 0 && r.tick === 0).length;
+    if (!soundCount.length || soundCount[soundCount.length - 1][1] !== n) soundCount.push([t, n]);
+  }
+  return { startTick: 0, ticks: m.ticks, seed: config.seed, preset: "made-up", slices: { hands: [[0, { head }]], things: [[0, { list: [] }]] }, sound, soundCount };
+};
+
 let last: Float32Array[] = [];
 /** A stretch of the last take's render, as base64 of 32-bit floats, for a measure outside the page. */
 export const chunk = (channel: number, from: number, count: number): string => {
@@ -188,8 +208,8 @@ export interface TakeAnswer {
 }
 
 /** A take's sound rows through the real player, tick by tick, on the browser's own graph. */
-export const renderTake = async (takeUrl: string, manifestUrl: string, options: { room?: boolean; tailSeconds?: number } = {}): Promise<TakeAnswer> => {
-  const take = (await (await fetch(takeUrl)).json()) as Take;
+export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean; tailSeconds?: number } = {}): Promise<TakeAnswer> => {
+  const take = typeof takeUrl === "string" ? ((await (await fetch(takeUrl)).json()) as Take) : madeUp(takeUrl);
   const { manifest } = readManifest(await (await fetch(manifestUrl)).json()) as { manifest: Manifest };
   const seconds = take.ticks / clock.tickHz + (options.tailSeconds ?? 1);
   const ctx = new OfflineAudioContext(2, Math.round(seconds * RATE), RATE);
@@ -225,7 +245,7 @@ export const renderTake = async (takeUrl: string, manifestUrl: string, options: 
     );
   }
   await Promise.all(jobs);
-  const player = createPlayer({ audio: asAudio(ctx), loader: held(pieces, buffers), config, clock });
+  const player = createPlayer({ audio: asAudio(ctx), loader: held(pieces, buffers), config, clock, guard: options.guard !== false });
   await player.resume();
   player.master.gain.cancelScheduledValues(0);
   player.master.gain.setValueAtTime(1, 0);
@@ -272,4 +292,5 @@ export const renderTake = async (takeUrl: string, manifestUrl: string, options: 
   return { preset: take.preset, seed: take.seed, ticks: take.ticks, seconds, frames: out.length, rows: take.sound.length, files: buffers.size, notOnList: [...notOnList].sort(), notFetched, stats: player.stats(), samplePeakDb, peakTick, soundingAtPeak: soundingAt[peakTick] ?? [], overFullScale: over };
 };
 
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, chunk, mix: config.mix } });
+// `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, chunk, mix: config.mix, tuning: TUNING } });
