@@ -1,6 +1,7 @@
 """Sal's answers: one strip of each DIFFERENT move among the rows sal.answer.*, for fresh reviewers. Plain Python with Pillow.
 
   python3 pipeline/blender/sal/answer_strips.py <trial folder> <out folder> [part of an id, default sal.answer]
+                                                 [--names=<performance>,...  only these, by the name in the file]
                                                  [--ids=<id>,<id>,...] [--first=<number of the first strip, default 1>]
 
 --ids: only these rows (the part after sal.answer. is enough), for a heartbeat that shows the rows that changed.
@@ -25,6 +26,7 @@ TRIAL, OUT = ARGS[0], ARGS[1]
 PART = ARGS[2] if len(ARGS) > 2 else 'sal.answer'
 IDS = [i for i in OPT.get('ids', '').split(',') if i]
 FIRST = int(OPT.get('first', 1))
+NAMES = [i for i in OPT.get('names', '').split(',') if i]      # --names=<performance>,...: only these, by the name in the file
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 BG = (40, 40, 44)
 os.makedirs(OUT, exist_ok=True)
@@ -41,6 +43,8 @@ rec = json.load(open(os.path.join(TRIAL, 'record.seated.film.json')))
 perfs = [p for p in rec['actions']['performances'] if PART in p['id']]
 if IDS:
     perfs = [p for p in perfs if any(p['id'] == i or p['id'].endswith('.' + i) for i in IDS)]
+if NAMES:
+    perfs = [p for p in rec['actions']['performances'] if p['name'] in NAMES]
 hz = rec['actions']['stepHz (config clock.puppetStepHz)']
 st = os.path.join(TRIAL, 'stills', 'actions')
 idx = json.load(open(os.path.join(st, 'index.json')))
@@ -59,7 +63,7 @@ def words(pid):
     words, its `how` and its `detail` (the act, where the script names one)"""
     ev = EVT.get(pid[len('sal.answer.'):]) if pid.startswith('sal.answer.') else None
     if not ev:
-        return 'no row of script/shop_events.json'
+        return None
     out = ['script/shop_events.json `when`: "%s"' % ev['when']]
     mo = MO.get(ev.get('moment') or '')
     if mo:
@@ -114,7 +118,12 @@ for n, (sha, ps) in enumerate(moves.items(), FIRST):
         j.save(name + '.jpg', quality=90)
     key.append('## Strip %02d (strip-%02d-eye, strip-%02d-side): %d row%s, %d steps, %.2f s' % (n, n, n, len(ps), '' if len(ps) == 1 else 's', ps[0]['steps'], ps[0]['seconds']))
     for p in ps:
-        key.append('- `%s`: %s' % (p['id'], words(p['id'])))
+        w = words(p['id'])
+        if w is None:                                      # not an answer: the row's own words, which quote the kit
+            w = 'the row\'s words (`what` in actions.json): "%s"' % p['what']
+            if p.get('shows'):
+                w += '. Shows the asked action%s: %s' % ('' if len(p['shows']) == 1 else 's', ', '.join('"%s"' % x for x in p['shows']))
+        key.append('- `%s`: %s' % (p['name'] if p['name'] != p['id'] + '.1' else p['id'], w))
     key.append('')
 open(os.path.join(OUT, 'KEY.md'), 'w').write('\n'.join(key))
 
@@ -144,6 +153,6 @@ chk = ['# The checks of every row drawn, MEASURED by the build (a worse number f
        '| row | steps | not 0 | ' + ' | '.join(head) + ' | upper sleeve deeper in the trunk than at rest, m |', '|' + ' --- |' * (len(head) + 4)]
 for bad, p in rows:
     c, up = numbers(p)
-    chk.append('| `%s` | %d | %d | ' % (p['id'], p['steps'], bad) + ' | '.join(str(v) for _, v in c) + ' | %.4f |' % up)
+    chk.append('| `%s` | %d | %d | ' % (p['name'] if p['name'] != p['id'] + '.1' else p['id'], p['steps'], bad) + ' | '.join(str(v) for _, v in c) + ' | %.4f |' % up)
 open(os.path.join(OUT, 'CHECKS.md'), 'w').write('\n'.join(chk) + '\n')
 print('moves', len(moves), 'rows', len(perfs), 'written', OUT)
