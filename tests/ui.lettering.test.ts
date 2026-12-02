@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { config } from "../src/core/config";
 import { copy } from "../src/copy";
+import mouseKeys from "../src/hands/mouse-keys.json";
 import { LINES } from "../src/talk/data";
 import { nameOfScore } from "../src/game/cards";
 import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
@@ -59,11 +60,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        384,
-        217,
+        360,
+        193,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"268615247e91746548c906bca7a0ac2581bf6d663f92690470a2283abf420bbf"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1533bbfaeafdc0839b86a542bc527504c8462e2585db04b3e96ead3b63b2db1c"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -166,6 +167,9 @@ describe("the page's words", () => {
     expect(source).toContain("END OF THE MOUSE-HAND KEYS");
     expect(copy.howTo.mouseKeys.length).toBeGreaterThan(0);
     for (const row of copy.howTo.mouseKeys) expect(row.length).toBe(2);
+    // The rows are the keys the mouse hands answer to (src/hands/mouse-keys.json), every one of them, in its order.
+    expect(copy.howTo.mouseKeys.map((row) => row[0])).toEqual([...mouseKeys.mouse.map((row) => row.input), ...mouseKeys.keys.map((row) => row.label)]);
+    expect(copy.howTo.mouseKeys.map((row) => row[1])).toEqual([...mouseKeys.mouse.map((row) => row.says), ...mouseKeys.keys.map((row) => row.says)]);
   });
   it("names the project as the config does, and the main button as the kit does", () => {
     expect(copy.title).toBe(config.name);

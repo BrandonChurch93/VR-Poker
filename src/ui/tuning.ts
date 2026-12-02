@@ -22,12 +22,12 @@ export const ui = {
   },
   backing: {
     /** The one soft backing: lamp-black, warm, see-through at the edge. Colours are sRGB 0 to 255. */
-    soft: { ground: [26, 19, 14], ink: [243, 228, 200], dim: [196, 178, 148], opacity: 0.8, feather: 0.7, corner: 0.9, mottle: 0.07 },
+    soft: { ground: [26, 19, 14], ink: [243, 228, 200], dim: [196, 178, 148], opacity: 0.8, feather: 0.6, corner: 0.9, mottle: 0.07 },
     /** The same lettering on worn card stock, for a thing that lies on the table. */
     card: { ground: [214, 196, 160], ink: [52, 38, 28], dim: [112, 88, 64], opacity: 1, feather: 0.06, corner: 0.35, mottle: 0.1 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
     standIn: [255, 0, 200],
-    pad: 0.85,
+    pad: 0.6,
     mottleCell: 1.6,
   },
   caption: {
@@ -41,17 +41,12 @@ export const ui = {
     farM: 2.5,
     /** Free space kept around faces, the player's cards and the edge of view, in degrees. */
     marginDegrees: 1,
+    /** More free space kept around the faces when a caption is first hung, so a head that sways does not at once push it away. */
+    headRoomDegrees: 3,
     /** The first choice is this far under the speaker's face, in degrees. */
     dropDegrees: 1.5,
     /** The search steps this far at a time, in degrees. */
     stepDegrees: 1,
-  },
-  /** Until the men's scenes give their heads' places, a face is taken to be here: a stand-in. */
-  standInFace: {
-    /** How far behind the rail a man's head is, its height above the felt for Vince, and half its size, in metres. */
-    behindRailM: 0.22,
-    aboveFeltM: 0.5,
-    halfM: 0.17,
   },
   /** Room kept around the player's cards, in metres. */
   cardPadM: 0.05,
