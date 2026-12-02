@@ -94,6 +94,14 @@ export interface MouseHands extends InputSource {
 export interface MouseOptions {
   fovDegrees?: number;
   aspect?: number;
+  /**
+   * The way the view straight ahead from the seat looks (room.v1), as a direction in room space. Given: the
+   * eyes start on it, so the first seated picture is the room's own view from the seat, with the three men's
+   * heads in it (kit/02-SUBJECT.md: "From the seat, looking straight ahead, Sal's head is in the middle third
+   * of the frame, Vince's in the left third and Donnie's in the right third"). A drag on empty space still
+   * turns the eyes down to the felt, as far as before. Left out: the eyes start on the middle of the table.
+   */
+  ahead?: Vec3;
 }
 
 const doOf = (code: string): MouseDo | null => (keys.keys.find((k) => k.codes.includes(code))?.do as MouseDo | undefined) ?? null;
@@ -112,12 +120,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const N = keys.numbers;
   const queue: { tick: number; event: MouseEvent }[] = [];
   const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false });
-  let s: State = { tick: -1, active: "right", x: 0, y: -0.2, button: false, looking: false, yaw: 0, pitch: 0, watchUp: false, left: hand("left"), right: hand("right") };
+  // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
+  // start turned up from that line to it; the drag's limits stay about the line to the table.
+  const toTable = norm(sub([0, feltY, 0.12], headAt));
+  const downOf = (v: Vec3) => Math.atan2(-v[1], Math.hypot(v[0], v[2]));
+  const limit = (N.lookPitchDegrees * Math.PI) / 180;
+  const startPitch = options.ahead ? clamp(downOf(toTable) - downOf(norm(options.ahead)), -limit, limit) : 0;
+  let s: State = { tick: -1, active: "right", x: 0, y: -0.2, button: false, looking: false, yaw: 0, pitch: startPitch, watchUp: false, left: hand("left"), right: hand("right") };
 
   // ---- the eyes: looking at the middle of the table, turned by a drag on empty space ----
   const camera = () => {
-    const base = norm(sub([0, feltY, 0.12], headAt));
-    const yawed = rot(qAxis([0, 1, 0], s.yaw), base);
+    const yawed = rot(qAxis([0, 1, 0], s.yaw), toTable);
     const right = norm(cross(yawed, [0, 1, 0]));
     const forward = rot(qAxis(right, s.pitch), yawed);
     return { forward, right, up: cross(right, forward) };

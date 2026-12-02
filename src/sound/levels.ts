@@ -114,5 +114,13 @@ export const classOf = (row: { id: string; kind: string }, bedIds: ReadonlySet<s
  */
 export const fallsWithDistance = (cls: LevelClass): boolean => cls === "sound";
 
+/**
+ * Is a row turned down while a voice sounds (kit/12-SOUND.md, "under a voice"; decision M35). Only a
+ * plain sound is: a voice, a bed and the radio are not, and neither is what comes out of the small
+ * speaker with the radio (the static of the radio, the hiss of the tape). One rule for both players.
+ */
+export const turnedDownUnderVoice = (row: { id: string; kind: string }, bedIds: ReadonlySet<string>): boolean =>
+  classOf(row, bedIds) === "sound" && row.id !== "bed.radio_static" && row.id !== "tape.hiss";
+
 /** Decibels as a straight gain. */
 export const gainOfDb = (db: number): number => Math.pow(10, db / 20);

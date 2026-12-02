@@ -23,7 +23,7 @@ import { clockNumbers, config as theConfig } from "../core/config";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
-import { lineSecondsFrom, readManifest, type Manifest } from "./manifest";
+import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { createPlayer, type Player } from "./player";
 import { radioAt } from "./radio";
 import { createSoundSystem } from "./system";
@@ -32,10 +32,10 @@ import { SOUND_IS_SHIPPED, TUNING } from "./tuning";
 export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
 export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
-export { bookFromManifest, lineSecondsFrom, readManifest, type Manifest } from "./manifest";
+export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime } from "./manifest";
 export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
 export { createPlayer, busOf, levelClassOf, liveLevelOf, type Player } from "./player";
-export { gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
+export { gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
 export { SOUND, BED_IDS, plannedBook } from "./book";
 export { SOUND_IS_SHIPPED } from "./tuning";
@@ -205,6 +205,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     lineReady: (lineId: string): boolean => loader?.lineReady(lineId) ?? true,
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
     lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
+    /** A line's word times and checked start and end as the list carries them; undefined when it carries none, or before the list is read. */
+    lineTiming: (lineId: string): LineTiming | undefined => (loader ? loader.lineTiming(lineId) : list ? lineTimingFrom(list)(lineId) : undefined),
     prepareList,
     /** A thing was just bought, or is about to sound: its files first. */
     want: (ids: readonly string[]) => loader?.want(ids),

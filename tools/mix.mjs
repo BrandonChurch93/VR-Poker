@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run mix -- --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]
+// npm run mix -- --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb] [--no-duck]
 // Run it as: node tools/mix.mjs --take out/work/takes/phase0.throw.s1987.take.json
 // The deterministic offline mix of a take's sound event log (kit/05-ARCHITECTURE.md, The helper commands;
 // src/core/CONTRACT.md, section E), by the numbers of `mix` in config/showcase.json:
@@ -12,7 +12,12 @@
 //     voices, the placed sounds and what comes out of the radio's speaker feed it);
 //   - a voice is never given a gain that puts its own true peak over mix.truePeakMaxDb (Decision B50);
 //   - the whole is brought to mix.programLufs and held under mix.truePeakMaxDb (true peak);
-//   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb).
+//   - while a line sounds, every plain sound (the rows of the live player's effects bus: not a bed, not the
+//     radio, not the tape's hiss, not a voice) is turned down by mix.voiceOverRestMinDb, in a straight ramp of
+//     TUNING.duckSeconds down and up, and its share of the room with it (the manager's call M35; the live
+//     player does the same in src/sound/player.ts). --no-duck leaves it out, to measure what it changes;
+//   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb): one number over all
+//     the voices, the share of the 0.4 s blocks with a voice that reach it, and one number for each line.
 // A piece of music is the one thing read from the files that ship (Decision B64: a sampler plays what the
 // game plays): the list's shipped file of the piece, in the first of the list's sets that has it, and its
 // source only where no shipped file is there; the record names which. For every sound and every line
@@ -41,7 +46,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { CLICK, OWN, RATE, classOf as ownClassOf, levelOf, plainRow, renderMix, roomTailOverDryDb, wavBytes } from "./lib/mixer.mjs";
+import { CLICK, OWN, RATE, classOf as ownClassOf, duckOf, levelOf, lineSpanOf, plainRow, renderMix, roomTailOverDryDb, voicesOf, wavBytes } from "./lib/mixer.mjs";
 import * as ownLevels from "./lib/levels.mjs";
 import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
@@ -64,7 +69,44 @@ export const fallsWithDistance = (cls) => (liveLevels ? liveLevels.fallsWithDist
 export const referenceDistanceM = SOUND_TUNING.pannerRefDistanceM;
 export const RULE = liveLevels ? "src/sound/levels.ts gainDbOf (the game's own, read through tsx)" : ownLevels.RULE;
 
-export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]";
+
+// The turn under a voice (the manager's call M35): which rows are turned is the game's own answer, never a
+// list of tools/. It is `turnedDownUnderVoice` of src/sound/levels.ts once that is there; until then the
+// live player's own `busOf` (src/sound/player.ts): a row is turned when it goes through the effects bus.
+const livePlayer = liveLevels?.turnedDownUnderVoice ? null : await fromSrc("sound", "player.ts");
+if (!liveLevels?.turnedDownUnderVoice && typeof livePlayer?.busOf !== "function") throw new Error("Neither turnedDownUnderVoice of src/sound/levels.ts nor busOf of src/sound/player.ts is there: the mix cannot tell which rows the live player turns down under a voice.");
+export const TURNED_BY = liveLevels?.turnedDownUnderVoice ? "turnedDownUnderVoice of src/sound/levels.ts (the game's own, read through tsx)" : "busOf of src/sound/player.ts (the game's own, read through tsx): a row on the effects bus";
+/** Whether the live player turns a row down while a line sounds. `row` is a row of the sound log. */
+export const turnedDownUnderVoice = (row, bedIds = bedIdsOf()) => (liveLevels?.turnedDownUnderVoice ? liveLevels.turnedDownUnderVoice(row, bedIds) : livePlayer.busOf(row) === "effects");
+/** What renderMix needs for the turn: the depth from the config, the ramp from src/sound/tuning.ts, the rows from the game. */
+export const duckFor = (mix, bedIds = bedIdsOf(), off = false) => {
+  if (!(SOUND_TUNING.duckSeconds >= 0)) throw new Error("TUNING.duckSeconds of src/sound/tuning.ts is not a number: the mix does not make up a ramp of its own.");
+  return { depthDb: mix.voiceOverRestMinDb, rampSeconds: SOUND_TUNING.duckSeconds, turned: (row) => turnedDownUnderVoice(row, bedIds), off };
+};
+
+/**
+ * The gain of the plain sounds over time in this mix, without mixing anything (M35: the test that the live
+ * player and the mix turn a plain sound down alike under a line asks this). `events` is a sound log counted
+ * from tick 0, `ticks` its length, `secondsOf(row)` the length in seconds of a line's decoded file (null for
+ * a line with no file: it does not sound). Seconds are from tick 0.
+ * Returns { depthDb, rampSeconds, turned(row), lines: [{ tick, id, fromSeconds, toSeconds }],
+ * spans: [{ fromSeconds, toSeconds }], points, gainAt(seconds), gainDbAt(seconds), turnedBy }.
+ * A line sounds from the tick of its `play` row to the end of its decoded file, or to the tick of its `stop`
+ * row: the live player's instants. The gain goes in a straight line over rampSeconds, down and up.
+ */
+export const mixerDuckOf = ({ events, ticks, secondsOf, mix = config().mix, tickHz = config().clock.tickHz, bedIds = bedIdsOf() }) => {
+  const lines = [];
+  for (const v of voicesOf(events, ticks).voices) {
+    if (classOf(v.row, bedIds) !== "voice") continue;
+    const seconds = secondsOf(v.row);
+    if (!(seconds > 0)) continue;
+    lines.push({ tick: v.row.tick, id: v.row.id, ...lineSpanOf(v, seconds, tickHz) });
+  }
+  const d = duckFor(mix, bedIds);
+  return { ...duckOf({ spans: lines, depthDb: d.depthDb, rampSeconds: d.rampSeconds }), turned: (row) => d.turned(plainRow(row)), lines, turnedBy: TURNED_BY };
+};
+
+export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb] [--no-duck]";
 
 /** The fades at the two ends of a stretch cut out of a source, in seconds: the shipping command's own (pipeline/sound/lib/ship.mjs). */
 export const CUT_FADE = { in: 0.005, out: 0.02 };
@@ -268,7 +310,7 @@ export const mixerGainOf = (row, cfg, { base = root, sounds = null, manifest = r
 };
 
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
-export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true } = {}) => {
+export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true, duck = true } = {}) => {
   const span = ticks ?? take.ticks - fromTick;
   if (fromTick < 0 || span < 1 || fromTick + span > take.ticks) throw new UsageError(`The take has ${take.ticks} ticks; ticks ${fromTick} to ${fromTick + span} are not all inside it.`);
   const manifest = readManifest(base);
@@ -295,7 +337,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -305,11 +347,11 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     if (fromTick + span < take.ticks) for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n;
     return y;
   };
-  return { ...all, left: cut(all.left), right: cut(all.right), rule: RULE, used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
+  return { ...all, left: cut(all.left), right: cut(all.right), rule: RULE, turnedBy: TURNED_BY, used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "sounds", "out", "from-tick", "ticks"], switches: ["no-reverb"] });
+  const o = parse(argv, { valued: ["take", "sounds", "out", "from-tick", "ticks"], switches: ["no-reverb", "no-duck"] });
   if (!o.take || o._.length) throw new UsageError("--take FILE is needed, and nothing else without a name.");
   const file = resolve(o.take);
   if (!existsSync(file)) throw new Error(`Take not found: ${o.take}`);
@@ -321,7 +363,7 @@ const run = async (argv) => {
   const ticks = o.ticks ? whole(o.ticks, "ticks", 1) : null;
   const sounds = o.sounds ? resolve(o.sounds) : null;
   if (sounds && !existsSync(sounds)) throw new UsageError(`--sounds ${o.sounds} is not a folder that exists.`);
-  const m = mixTake(take, cfg, { sounds, fromTick, ticks, reverb: !o["no-reverb"] });
+  const m = mixTake(take, cfg, { sounds, fromTick, ticks, reverb: !o["no-reverb"], duck: !o["no-duck"] });
   const out = safeOutput(o.out ? resolve(o.out) : join(at("out", "work", "mix"), `${basename(file).replace(/\.take\.json$/, "").replace(/\.json$/, "")}.mix.wav`));
   const bytes = wavBytes(m.left, m.right);
   writeFileSync(out, bytes);
@@ -334,7 +376,7 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
@@ -349,6 +391,7 @@ const run = async (argv) => {
   if (Object.keys(m.used).length) console.log(`Sources: ${roads.a ?? 0} the piece's own cut played whole (road a), ${roads.b ?? 0} cut and turned by the list's record (road b), ${roads.whole ?? 0} named another way and played whole; each is in the record.`);
   if (s.skipped && !s.silent) console.log("The mix is not whole: the levels below are of the sounds that have a file, brought to the program level without the rest.");
   console.log(s.silent ? "The mix is silence: no sound of this take has a file yet." : `Loudness ${s.lufs === null ? "not measurable (under 0.4 s of sound)" : `${s.lufs} LUFS (mix.programLufs ${cfg.mix.programLufs}${s.heldByPeak ? "; held under it by the peak limit" : ""})`}, true peak ${s.truePeakDb} dB (mix.truePeakMaxDb ${cfg.mix.truePeakMaxDb}), program gain ${s.programGainDb} dB${overRest === null ? "" : `; the voices stand ${overRest} dB over the rest (mix.voiceOverRestMinDb ${cfg.mix.voiceOverRestMinDb}: ${checks.voiceOverRest ? "met" : "NOT met"})`}.`);
+  if (s.voiceBlocks) console.log(`Under a voice the plain sounds are ${s.duck.on ? `turned down by ${s.duck.depthDb} dB (ramp ${s.duck.rampSeconds} s; ${s.duck.rowsTurned} rows turned, ${s.duck.lines} lines, ${s.duck.secondsDown} s down)` : "NOT turned down (--no-duck)"}. Of ${s.voiceBlocks.count} blocks of 0.4 s with a voice, ${(s.voiceBlocks.shareOverRest * 100).toFixed(1)}% have the voices ${s.voiceBlocks.atOrOverDb} dB or more over everything else together, ${(s.voiceBlocks.shareOverPlain * 100).toFixed(1)}% over the plain sounds alone (of the ${s.voiceBlocks.insideLines.count} blocks wholly inside a line: ${(s.voiceBlocks.insideLines.shareOverRest * 100).toFixed(1)}% and ${(s.voiceBlocks.insideLines.shareOverPlain * 100).toFixed(1)}%); over the plain sounds alone the voices stand ${s.voiceOverPlainDb} dB; the lowest block is ${s.voiceBlocks.lowestOverRest.db} dB at ${s.voiceBlocks.lowestOverRest.fromSeconds} s.`);
   return 0;
 };
 

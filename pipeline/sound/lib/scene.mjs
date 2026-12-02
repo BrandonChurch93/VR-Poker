@@ -211,6 +211,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       const serviceTime = [spans[i].heard?.end, spans[i + 1].heard?.start, spans[i].segment?.end, spans[i + 1].segment?.start].filter(Number.isFinite);
       let run = null;
       let how = "";
+      let afterWordless = false;
       if (between.length) {
         if (noWordBetween && serviceTime.length) {
           // Two wordless sounds with no word between them: the measured silence nearest the service's own time for the join.
@@ -221,6 +222,14 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
           // Before a row that opens with a wordless sound: the first measured silence after the last word of the row before.
           run = between.find((r) => !A || r.to >= A.last - WORD_TIME_SLACK_SECONDS) ?? between[0];
           how = "the first measured silence after the last word of the row before (the next row opens with a wordless sound)";
+        } else if (rows[i].kind !== "line" && between.some((r) => r.to - r.from >= WALL_SILENCE_SECONDS - 1e-9)) {
+          // Decision B68 (the lead, Dec 2, 2026, 5:31 AM MT): after a wordless row the wall is not placed by where
+          // the next row's first word was heard (MEASURED on the scene mustache: heard 0.54 s early, inside the
+          // laugh before it). It is the last measured silence of WALL_SILENCE_SECONDS or more before the end of
+          // that word: the next row begins at its first sound by level after it.
+          run = [...between].reverse().find((r) => r.to - r.from >= WALL_SILENCE_SECONDS - 1e-9);
+          how = `the last measured silence of ${WALL_SILENCE_SECONDS} s or more before the next row's first sound, by level (the row before is wordless; Decision B68)`;
+          afterWordless = true;
         } else {
           // Before any other row: the last measured silence before that row's first word.
           run = [...between].reverse().find((r) => !B || r.from <= B.first + WORD_TIME_SLACK_SECONDS) ?? between[between.length - 1];
@@ -231,7 +240,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       for (let s = at(lo); s <= at(hi); s++) if (levels[s] < levels[lowest]) lowest = s;
       const quietestDb = top > 0 ? (levels[lowest] > 0 ? -20 * Math.log10(levels[lowest] / top) : Infinity) : NaN;
       const wordsGap = A && B ? B.first - A.last : NaN;
-      if (run) boundaries.push({ t: middle(run), silent: true, silence: run.to - run.from, lo, hi, by: "the words heard", how, withoutWords: noWordBetween, wordsGap, quietestDb, silenceAt: { from: run.from, to: run.to } });
+      if (run) boundaries.push({ t: middle(run), silent: true, silence: run.to - run.from, lo, hi, by: "the words heard", how, withoutWords: noWordBetween, ...(afterWordless ? { afterWordless: true, firstWordHeardAt: B ? B.first : null } : {}), wordsGap, quietestDb, silenceAt: { from: run.from, to: run.to } });
       else boundaries.push({ t: (lowest + 0.5) * slice, silent: false, silence: 0, lo, hi, by: "the words heard", how: "no measured silence between the words of the two rows", withoutWords: noWordBetween, wordsGap, quietestDb });
       continue;
     }
@@ -352,6 +361,8 @@ const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
 /** The shortest stretch under the silence line that counts as a measured silence between two rows (kit/addenda/009, section 2: the joins' silences are 0.13 to 0.55 s wide). */
 export const MIN_SILENCE_SECONDS = 0.05;
+/** After a wordless row the join lies in the last silence this long or longer (Decision B68, the lead's number). */
+export const WALL_SILENCE_SECONDS = 0.2;
 /** How far a speech-to-text word time may lie from the sound of its word when a silence is picked by it. */
 export const WORD_TIME_SLACK_SECONDS = 0.15;
 

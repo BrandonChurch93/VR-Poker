@@ -45,6 +45,29 @@ export const TUNING = {
   radioBandHz: [300, 3400] as [number, number],
   tapeBandHz: [90, 9000] as [number, number],
   tapeAboveRadioDb: 8,
+  /**
+   * The guard at the master (decision B74): a fixed curve between the master and the output, so that
+   * the sum of many sounds at once stays under full scale, where the browser would clip. Under
+   * mix.truePeakMaxDb (the config's number, not one of these) a sample leaves as it came, so a voice
+   * that sounds alone is never touched. Over it, the sample is bent towards the ceiling and never
+   * reaches it. A curve has no memory: it needs no time to open (a compressor set as a limiter was
+   * measured first: it starts shut for about a second, and left the worst case at -0.02 dB).
+   * The ceiling, in decibels of full scale: the highest a sample can leave at. -0.8 is the highest of
+   * -0.5, -0.6, -0.7, -0.8 that held the true peak of the made-up worst case under -0.1 dB with room
+   * to spare (MEASURED -0.24 dB; -0.6 gave -0.10; tests/livesound.browser.test.ts measures it).
+   */
+  guardCeilingDb: -0.8,
+  /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
+  guardReachDb: 12,
+  /** The points of the curve's table. Odd, so that silence is exactly one of them. */
+  guardPoints: 16385,
+  /**
+   * The shaper's own finer steps between samples ("none", "2x" or "4x"). With "none" the curve holds
+   * the samples but not what lies between two of them (the worst case MEASURED +0.02 dB of true peak
+   * at this ceiling); with "4x" it holds both. The price is the delay of the browser's own filters:
+   * MEASURED 173 frames at 48000 Hz, 3.6 ms, under one tick.
+   */
+  guardOversample: "4x" as "none" | "2x" | "4x",
   /** How much of every dry sound is sent to the one short room (mix.roomReverbSeconds). */
   roomSendDb: -14,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
