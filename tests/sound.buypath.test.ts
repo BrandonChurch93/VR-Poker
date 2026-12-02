@@ -25,11 +25,21 @@ const SCENE = { piece: "debt", stem: "debt.take1", rows: ["D1.01", "D1.02", "D1.
 // the path must stop and say so. The tool is hidden from the command here by SOUND_STT_PYTHON.
 const LINE = { piece: "hand", stem: "A5.16.take1", rows: ["A5.16"] };
 
-/** A dry folder with the ledger less this take's rows, and the answer file the service would have sent. */
+// The ledger the dry buy runs on is this test's own (the lead's Decision B168, Dec 2, 2026, 10:32 AM MT): the
+// ledger as it stood before the first call of the buy menu's sounds (commit 472be066, 274 rows), kept beside this
+// file. On the live ledger a take can be due its remake at any hour, and the guard of every paid call
+// (pipeline/sound/lib/plan.mjs, `guard`) then rightly refuses every other buy, this dry one too. That rule stands;
+// what this file asks (a take heard and cut as it comes back) does not hang on the hour the tests are run.
+// If a row is ever put into the order before the scene `debt`, write this ledger again from the live one.
+const OWN_LEDGER = join(root, "tests/sound.buypath.ledger.csv");
+/** The cells of a ledger line before its note: time, row, kind, model, amount, planned, charged, running total. */
+const headOf = (line: string) => line.match(/^("[^"]*"|[^,]*)(,[^,]*){7},/)?.[0] ?? "";
+
+/** A dry folder with this test's own ledger less this take's rows, and the answer file the service would have sent. */
 const prepare = (key: string, stem: string) => {
   rmSync(dry, { recursive: true, force: true });
   mkdirSync(join(dry, "audio"), { recursive: true });
-  const csv = readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n");
+  const csv = readFileSync(OWN_LEDGER, "utf8").split("\n");
   writeFileSync(join(dry, "audio/LEDGER.csv"), csv.filter((l, i) => i === 0 || !l.includes(`,${key},voice,`)).join("\n"));
   copyFileSync(join(root, "audio/FORMAT.json"), join(dry, "audio/FORMAT.json"));
   const take = JSON.parse(readFileSync(join(root, `audio/voice/source/${stem}.json`), "utf8"));
@@ -54,6 +64,33 @@ describe("a voice take through the buy path, with no call (kit/addenda/009, sect
   beforeAll(() => {
     before = repoState();
   });
+
+  it("runs on a ledger of its own that is not made up: each of its rows stands in the live ledger, before the note", () => {
+    const own = readFileSync(OWN_LEDGER, "utf8").split("\n").filter((l) => l !== "");
+    const live = new Set(readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n").map(headOf));
+    expect(own.length).toBe(275);
+    expect(own[0]).toBe(readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n")[0]);
+    for (const l of own.slice(1)) {
+      expect(headOf(l), l.slice(0, 80)).not.toBe("");
+      expect(live.has(headOf(l)), l.slice(0, 80)).toBe(true);
+    }
+    // It holds the scene's own rows, which `prepare` takes out before the dry buy.
+    expect(own.some((l) => l.includes(`,${SCENE.piece},voice,`))).toBe(true);
+  });
+
+  it("the guard still refuses every other buy while a take is due its remake (the rule stands)", () => {
+    // The same dry buy, on this test's ledger with one more row: a sound take that failed a machine check.
+    const answer = prepare(SCENE.piece, SCENE.stem);
+    const file = join(dry, "audio/LEDGER.csv");
+    const rows = readFileSync(file, "utf8").split("\n").filter((l) => l !== "");
+    const last = Number(rows[rows.length - 1].match(/^("[^"]*"|[^,]*)(,[^,]*){7},/)![0].split(",").slice(-2)[0]);
+    rows.push(`"Dec 2, 2026, 10:13:36 AM MT",menu.pick,sound,eleven_text_to_sound_v3,1.5,17,17,${last + 17},0,piece 1 of 2; kept menu.pick.piece1.wav; check not passed: one sound, no hole`);
+    writeFileSync(file, rows.join("\n") + "\n");
+    const r = buy(SCENE.piece, null, answer);
+    expect(r.code).not.toBe(0);
+    expect(r.out + r.err).toContain("A take that failed a machine check is remade at once, once (kit/12-SOUND.md, section 4): menu.pick, take 1, is due its remake");
+    expect(existsSync(join(dry, `audio/voice/cuts/${SCENE.rows[0]}.json`))).toBe(false);
+  }, 150000);
 
   for (const t of [SCENE]) {
     const key = t.piece === "hand" ? t.rows[0] : t.piece;
