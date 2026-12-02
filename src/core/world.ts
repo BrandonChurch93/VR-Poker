@@ -236,6 +236,33 @@ export interface ManState {
   actionUntil: number;
   /** Where his hands and trunk were when the action began (two points in room space, then six angles): every action starts from there. */
   from: number[];
+  /**
+   * What his hands held when the action before was cut, and where each thing was then (room space). The thing
+   * travels from there to its own place over this action's first move; it does not jump (the lead's ruling
+   * B237). Empty when the action before ran whole and nothing was on its way.
+   */
+  carried: { what: string; hand: "L" | "R"; from: number[] }[];
+  /** True when this action was started over one that had not run out (a cut): each hand's first move is then spread from the action's first tick, eased in and out. */
+  cut: boolean;
+  /**
+   * The action that was cut, its variant and the tick it began; null when `cut` is false. With `actionSince`
+   * (the cut's tick) it says how far the action before had run: a drawer that plays whole performances finds
+   * the pose he was in from it and eases out of it, with no history of its own (B237).
+   */
+  cutOf: { action: string; variant: number; since: number; line: string | null; lineSince: number } | null;
+  /**
+   * The line as it stood on the first tick of the action he is doing: `lineId ?? lastLineId`, and `lineSince`.
+   * Kept so that `cutOf.line` and `cutOf.lineSince` can say, after a cut, which line the cut action began with
+   * (the built man names a line's act from them; asked by the scene's owner, Dec 2, 2026, 2:01 PM MT).
+   */
+  lineAtStart: string | null;
+  lineSinceAtStart: number;
+  /**
+   * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
+   * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
+   * row `idlePick % rows` from `actionSince`. The stand-in does not read it.
+   */
+  idlePick: number;
   /** His cards: "none", "down" (lying in front of him), "held" (in his hand) or "shown" (face up on the felt). */
   cards: string;
   /** The tick the line he is saying ends on. Copied from world.talk. */
@@ -581,6 +608,12 @@ const stillMan = (): ManState => ({
   args: [],
   actionUntil: 0,
   from: [],
+  carried: [],
+  cut: false,
+  cutOf: null,
+  lineAtStart: null,
+  lineSinceAtStart: 0,
+  idlePick: 0,
   cards: "none",
   lineUntil: 0,
   lookPoint: [0, 0, 0],

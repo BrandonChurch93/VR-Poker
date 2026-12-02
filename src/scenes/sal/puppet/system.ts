@@ -68,6 +68,21 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
 
+/**
+ * For a test only: false plays every cut as it was before the lead's ruling B237 (nothing carried, no eased
+ * first move), so that one test can step the same night both ways and hold that the game does not move.
+ */
+export const cutsForTest = { eased: true };
+
+/** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
+export const IDLE_PICKS = 720720;
+/** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
+export const idlePickAfter = (before: number, drawn: number): number => {
+  let pick = drawn;
+  while ([2, 3, 5, 7, 11, 13].some((p) => (pick - before) % p === 0)) pick = (pick + 1) % IDLE_PICKS;
+  return pick;
+};
+
 export interface ManSystemOptions {
   /**
    * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
@@ -111,7 +126,29 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     const def = actionOf(name);
     // Every action starts from where his hands and trunk are now.
-    s.from = fromOf(toldAt(s, T, ch, ctx.config));
+    const before = toldAt(s, T, ch, ctx.config);
+    // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
+    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
+    // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
+    // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
+    const carried: ManState["carried"] = [];
+    const keepsFan = before.holdL === "cards" && s.cards === "held";
+    if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
+      const pose = poseOf(s, T, world.seed, ch, ctx.config);
+      for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
+      if (cut && pose.holdsR !== null) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+    }
+    s.from = fromOf(before);
+    s.carried = carried;
+    // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
+    // was in from this and `actionSince`, and keeps no history of its own (B237).
+    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cut = cut;
+    // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
+    s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = s.lineSince;
     let v = 0;
     if (def.variants > 1) {
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
@@ -119,7 +156,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     if (name !== "idle") s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
-    ch.flags.action(name);
+    ch.flags.action(name, v);
+    // His idle's own draw (B237 (3)): a number from a stream nothing else reads, so no other draw of the night
+    // moves. A drawer that has idle performances of its own (the built man's rows whose `shows` is empty) plays
+    // row `idlePick % rows` from `actionSince`. The number is moved on until its step from the one before is
+    // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
+    // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
+    if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
     s.action = name;
     s.variant = v;
     s.args = args;
