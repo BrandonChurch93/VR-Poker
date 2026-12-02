@@ -2632,7 +2632,7 @@
   {
    "row": "cards.deal",
    "take": 1,
-   "why": "3 of the 5 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+   "why": "4 of the 5 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -15277,7 +15277,7 @@
    {
     "row": "cards.deal",
     "take": 1,
-    "why": "3 of the 5 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+    "why": "4 of the 5 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
