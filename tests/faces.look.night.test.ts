@@ -16,7 +16,7 @@ import type { ManName } from "../src/game/events";
 import { HEAD_NUMBERS_STATED, liveOf, lookAtTick, lookFromNow, turnTo } from "../src/faces";
 import type { FaceWorld, Seat } from "../src/faces";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
-import { frameOf, headPointNow, seatedHead } from "../src/scenes/sal/puppet/pose";
+import { frameOf, headPointNow, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
 import { tidy3 } from "../src/scenes/sal/puppet/vec";
 
 const MEN3: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -34,7 +34,7 @@ type Slice = { lookPoint: Vec3; lookFromPoint: Vec3; lookSince: number; lookVari
 const stepTicks = hz / config.clock.puppetStepHz;
 const copy = (m: Slice): Slice => ({ lookPoint: [...m.lookPoint] as Vec3, lookFromPoint: [...m.lookFromPoint] as Vec3, lookSince: m.lookSince, lookVariant: m.lookVariant, lookFromEyes: m.lookFromEyes ? ([...m.lookFromEyes] as Vec3) : null, lookFromShoulders: m.lookFromShoulders ? ([...m.lookFromShoulders] as Vec3) : null });
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-const seatOf = (man: ManName): Seat => ({ eyes: seatedHead(man, config) as Vec3, forward: frameOf(man, config).f as Vec3, up: [0, 1, 0] });
+const seatOf = (man: ManName): Seat => ({ eyes: plainSeatedHead(man, config) as Vec3, forward: frameOf(man, config).f as Vec3, up: [0, 1, 0] });
 
 interface Most { head: number; headPitch: number; shoulders: number; eyes: number; aimOver: number; looks: number; quick: number; ticks: number }
 
