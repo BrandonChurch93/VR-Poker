@@ -87,13 +87,33 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 2, the remake (Dec 2, 2026, 10:35:11 AM MT)
+
+- Why this call: remake of take 2 of 2: failed check, one sound, no hole
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A small bottle rocket firework: fuse hiss, a thin rising whistle, then one sharp pop, indoors. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices. Every sound named here is heard, each closely after the one before, with no long silence between them." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Length of the prompt sent: 282 characters
+- Settings: duration_seconds 3, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 34, charged 33 by the API's character-cost header; running total 10295 of 25000. The account read 90086 before and 90086 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 17:35:07 GMT; character-cost: 33; content-type: audio/pcm; content-length: 576000
+- File kept: `audio/sfx/source/rocket.launch.take2.remake.wav` (576044 bytes, sha256 c89c8107c0e62915); raw 16-bit PCM at 48000 Hz, read as 2 channels (3.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.96 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 3.000 s, 48000 Hz, 2 channels; loudest sample -1.7 dB; true peak -1.7 dB; loudness -28.4 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -3.1 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - FAIL: one sound, no hole: 3 sounding parts; the longest silence between two is 1.480 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:35:02 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 10:35:12 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Take 1: NOTHING SHIPS: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- `rocket.launch.2`: take 2, the whole take (3.000 s; its sound runs 0.03 to 2.24 s); turned down 0.1 dB (true peak -0.9 dB, over -1 dB); `public/audio/opus/sfx/rocket.launch.2.ogg` (47119 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/rocket.launch.2.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `rocket.launch.2`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/rocket.launch.piece2.wav` (576044 bytes, sha256 427962ed764d1448); both sets are encoded from it with no filter added
+- Take 2: NOTHING SHIPS: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
