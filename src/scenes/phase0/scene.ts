@@ -128,6 +128,15 @@ export interface Phase0Scene {
 
 const std = (hex: number, roughness = 0.9, metalness = 0) => new THREE.MeshStandardMaterial({ color: hex, roughness, metalness });
 
+/** A capsule from one point to another, already in place, so that the ends of arms and tubes meet. */
+const limb = (a: THREE.Vector3, b: THREE.Vector3, radius: number, capSeg: number, radialSeg: number) => {
+  const dir = b.clone().sub(a);
+  const g = new THREE.CapsuleGeometry(radius, dir.length(), capSeg, radialSeg);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()));
+  g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+  return g;
+};
+
 export const loadHead = async (set: AssetSet): Promise<THREE.Object3D> => {
   const file = `${import.meta.env.BASE_URL}models/test/test-head.${set}.glb`;
   const gltf = await new GLTFLoader().loadAsync(file);
@@ -182,11 +191,14 @@ export const buildPhase0Scene = async (set: AssetSet): Promise<Phase0Scene> => {
   room.add(new THREE.BoxGeometry(0.34, 0.2, 0.16, seg(16), seg(10), 4), darkWood, -2.5, 0.7, -2.4);
   for (let i = 0; i < 3; i++) room.add(new THREE.CylinderGeometry(0.014, 0.014, 0.02, seg(32), 1).rotateX(Math.PI / 2), brass, -2.6 + i * 0.1, 0.66, -2.31);
   const neonMat = new THREE.MeshStandardMaterial({ color: 0x1a0508, emissive: new THREE.Color(look.lightGroups.neon.colour), emissiveIntensity: 2.6, roughness: 0.4 });
-  for (let i = 0; i < 4; i++) {
-    const pts: THREE.Vector3[] = [];
-    for (let k = 0; k <= 24; k++) pts.push(new THREE.Vector3(Math.sin(k * 0.52 + i) * 0.11, k * 0.018 - 0.21, Math.cos(k * 0.9 + i * 2) * 0.012));
-    room.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), seg(220), 0.009, seg(12), false), neonMat, -1.9 + i * 0.3, 2.3, -3.17);
-  }
+  // The sign is a stand-in with no lettering: a frame and a glass, straight tubes whose ends meet, above the bottles.
+  const signAt = new THREE.Vector3(-1.3, 2.68, -3.17);
+  const P = (x: number, y: number) => new THREE.Vector3(signAt.x + x, signAt.y + y, signAt.z);
+  const tubes: [THREE.Vector3, THREE.Vector3][] = [
+    [P(-0.42, -0.2), P(0.42, -0.2)], [P(0.42, -0.2), P(0.42, 0.2)], [P(0.42, 0.2), P(-0.42, 0.2)], [P(-0.42, 0.2), P(-0.42, -0.2)],
+    [P(-0.12, 0.12), P(0.12, 0.12)], [P(-0.12, 0.12), P(0, -0.02)], [P(0.12, 0.12), P(0, -0.02)], [P(0, -0.02), P(0, -0.13)], [P(-0.07, -0.13), P(0.07, -0.13)],
+  ];
+  for (const [a, b] of tubes) room.add(limb(a, b, 0.011, seg(8), seg(16)), neonMat, 0, 0, 0);
   // Four chairs.
   const chairAt: [number, number, number][] = [[0, C.z - tableR - 0.42, 0], [-(tableR + 0.42), C.z, Math.PI / 2], [tableR + 0.42, C.z, -Math.PI / 2], [0, C.z + tableR + 0.5, Math.PI]];
   for (const [x, z, turn] of chairAt) {
@@ -257,13 +269,19 @@ export const buildPhase0Scene = async (set: AssetSet): Promise<Phase0Scene> => {
     const parts = new Batch();
     const shoulderY = 0.72 + 0.5 * scale;
     parts.add(new THREE.CapsuleGeometry(0.2, 0.4 * scale, seg(32), seg(128)), cloth[index], 0, 0.52 + 0.24 * scale, 0);
+    // Shoulders, arms and neck are joined point to point: nothing floats (the platform's picture check, Dec 1, 2026).
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    parts.add(limb(V(-0.2, shoulderY - 0.1, 0), V(0.2, shoulderY - 0.1, 0), 0.075, seg(16), seg(64)), cloth[index], 0, 0, 0);
     for (const side of [-1, 1]) {
-      parts.add(new THREE.CapsuleGeometry(0.055, 0.26, seg(16), seg(64)), cloth[index], side * 0.26, shoulderY - 0.17, 0.06, 0.5, 0, side * 0.2);
-      parts.add(new THREE.CapsuleGeometry(0.045, 0.24, seg(16), seg(64)), cloth[index], side * 0.24, shoulderY - 0.37, 0.24, 1.35, 0, side * -0.3);
+      const shoulder = V(side * 0.22, shoulderY - 0.1, 0);
+      const elbow = V(side * 0.3, shoulderY - 0.34, 0.09);
+      const wrist = V(side * 0.2, shoulderY - 0.4, 0.37);
+      parts.add(limb(shoulder, elbow, 0.055, seg(16), seg(64)), cloth[index], 0, 0, 0);
+      parts.add(limb(elbow, wrist, 0.045, seg(16), seg(64)), cloth[index], 0, 0, 0);
       parts.add(new THREE.SphereGeometry(0.05, seg(64), seg(48)), skin, side * 0.2, shoulderY - 0.4, 0.4);
       for (let f = 0; f < 4; f++) parts.add(new THREE.CapsuleGeometry(0.009, 0.05, seg(8), seg(20)), skin, side * 0.2 + (f - 1.5) * 0.021, shoulderY - 0.41, 0.46, 1.5, 0, 0);
     }
-    parts.add(new THREE.CylinderGeometry(0.05, 0.06, 0.1, seg(48), seg(8)), skin, 0, shoulderY + 0.06, 0);
+    parts.add(new THREE.CylinderGeometry(0.05, 0.06, 0.28, seg(48), seg(8)), skin, 0, shoulderY - 0.03, 0);
     parts.build(body, `${name}.body`);
     const head = source.clone(true);
     head.name = `${name}.head`;
@@ -349,7 +367,7 @@ export const buildPhase0Scene = async (set: AssetSet): Promise<Phase0Scene> => {
   scene.add(lampRig);
   scene.add(new THREE.HemisphereLight(new THREE.Color(L.fill.sky), new THREE.Color(L.fill.ground), L.fill.strength));
   const neon = new THREE.PointLight(new THREE.Color(L.neon.colour), L.neon.strength, 5, 2);
-  neon.position.set(-1.45, 2.3, -3.0);
+  neon.position.set(-1.3, 2.68, -3.0);
   scene.add(neon);
 
   // Smoke: look.smoke.layers sheets between the seat and the far wall, one draw.
