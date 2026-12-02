@@ -167,6 +167,8 @@ none
 
 ## Calls by the manager
 
+Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
+
 Each call the manager makes in Brandon's place about how the build is done: the date and time in Mountain Time, the call in one line, and where it was applied (`AGENTS.md`, The manager). Calls made at planning are written in the kit where they apply, each marked as the manager's or the planner's.
 
 none
@@ -209,6 +211,7 @@ Each has a limit of `work.agentWaitMinutes` minutes and reports by message to th
 | --- | --- | --- | --- | --- | --- | --- |
 | `sandbox_tester` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/phase0-helper` | Step 7: clone, check the pictures, `npm ci`, `caps`, two looks with their hashes, return a video, push a branch, read the ElevenLabs credits at no cost | running |
 | `blender_route_builder` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/pipeline-blender` | Steps 6 and 11: install Blender with no window, build a test head with every name in `faces.shapes` at the film and rough point counts, export glTF dense and sparse, sizes and times | running |
+| `chart_reader` | its own | Dec 1, 9:20 PM | 9:50 PM | none (files only) | Step 7: reads eight test charts of small digits, 1024 to 3840 pixels wide, to measure the largest picture a reviewer sees unshrunk. The answers are kept in `out/work/phase0/reviewer_chart_truth.json` on the lead's machine | running |
 
 Six agents from the picture rounds (`look_a_painter` to `look_f_painter`) are idle and are not used by the build.
 
