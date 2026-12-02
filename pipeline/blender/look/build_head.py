@@ -751,6 +751,39 @@ def builder_shapes(H):
         # and the face player's test failed on the rough head. The ride is read by ride_ring() below instead.
         ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
         H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
+        hold = cg.get("lipsHold")
+        if hold:
+            # the lips keep hold of it: in a small collar round the cigar every other shape moves the lips as one piece,
+            # with the cigar. No ride of a stiff cigar can do it alone: the lips part wider than the cigar at most
+            # speech shapes, and a ride only shares that opening out between over and under (cigar_hold.py, 2 December).
+            # The piece's move (the cigar's ride) is half the upper lip's move plus half the lower lip's in the collar.
+            rc = V + d - a0                                    # with the clench on: the lips lie round the cigar
+            tc, hc, vc = rc @ ax, rc @ hz, rc @ up
+            radc = np.hypot(hc, vc)
+            c2 = (hc / np.maximum(radc, 1e-9)) ** 2            # 1 along the lips, 0 straight up or down
+            flen = hold["fadeAcrossM"] * c2 + hold["fadeUpDownM"] * (1 - c2)
+            wc = (1 - SC.smooth(0.0, 1.0, (radc - r - hold["fullWithinM"]) / flen)) * SC.smooth(-hold["fromInsideM"], -hold["fullFromInsideM"], tc) * softp
+            # the middle of the mouth is left as it was: the closures and the F are read there, away from the cigar (kit/14, 5)
+            wc = wc * SC.smooth(hold["middleFreeM"], hold["middleFullM"], side * V[:, 0])
+            lo, hi = (wc > 0.5) & skin & (lower > 0.6), (wc > 0.5) & skin & (lower < 0.25)
+            core = np.where((wc > 0.999) & skin)[0]
+            rides, changed, share = {}, 0, hold.get("lowerLipShare", 0.5)
+            if lo.any() and hi.any() and len(core):
+                for k in list(sh):
+                    if k == cg["shape"] or float(np.linalg.norm(sh[k][wc > 0], axis=1).max()) < 1e-4:
+                        continue
+                    m = share * sh[k][lo].mean(0) + (1 - share) * sh[k][hi].mean(0)
+                    # only across the cigar: along its own middle line a lip slides on it and opens no gap, so that part
+                    # of each point's move is kept (the whole move, held stiff, pushed the upper lip back onto the teeth)
+                    across = (m[None] - sh[k]) - ((m[None] - sh[k]) @ ax)[:, None] * ax[None]
+                    dk = sh[k] + wc[:, None] * across
+                    dk[np.linalg.norm(dk, axis=1) < LOOK["deltaFloorM"]] = 0.0
+                    sh[k], rides[k] = dk, m
+                    changed += 1
+                H["cigar"].update(hold_ride=rides, hold_core=core, hold_n=len(V))
+            REC["cigar_lips_hold"] = dict(points_in_the_collar=int((wc > 0).sum()), points_held_whole=int(len(core)), lower_lip_points=int(lo.sum()),
+                                          upper_lip_points=int(hi.sum()), shapes_changed=changed,
+                                          jawOpen_ride_mm=[round(float(x) * 1000, 1) for x in rides.get("jawOpen", np.zeros(3))])
     for k in NAMES:
         if k not in sh:
             raise SystemExit(f"FAIL: no shape and no recipe for {k}")
@@ -801,6 +834,15 @@ def cigar_mesh(c, axis):
     P.append(tuple(range(seg))[::-1]); M.append(0)
     P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
     return V, P, M
+
+
+def ride_vec(H, k):
+    """the cigar's move at shape k = 1. Where the lips hold it (cigar.lipsHold) it is the move of the collar's piece;
+    otherwise the mean move of the ride's skin points."""
+    cg = H["cigar"]
+    if "hold_ride" in cg:
+        return cg["hold_ride"].get(k, np.zeros(3))
+    return H["shapes"][k][ride_ring(H)].mean(0)
 
 
 def ride_ring(H):
@@ -904,8 +946,7 @@ def pose(H, objs, weights, carried=True):
         cg = H["cigar"]
         objs["cigar"].hide_render = not carried
         own = MANCFG["cigar"]["shape"]
-        ring = ride_ring(H)
-        off = sum((w(k) * H["shapes"][k][ring].mean(0) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
+        off = sum((w(k) * ride_vec(H, k) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
         objs["cigar"].location = cg["a0"] + off
 
 
@@ -1296,6 +1337,10 @@ def fit_speech(H, tier):
                             lower_lip_to_upper_teeth_mm=round(float(np.sqrt(((a[:, None] - b[None]) ** 2).sum(2)).min()) * 1000, 2),
                             teeth_edge_z_mm=round(edge * 1000, 2))
     REC.setdefault("speech_fit", {})[tier] = out
+    cgd = H.get("cigar")
+    if cgd and "hold_ride" in cgd and cgd.get("hold_n") == len(V):       # the two fitted shapes are mixes of held units: their ride is read again
+        for k in ("viseme_PP", "viseme_FF"):
+            cgd["hold_ride"][k] = sh[k][cgd["hold_core"]].mean(0)
 
 
 PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5}
@@ -1319,8 +1364,7 @@ def export(H, names, path):
     pa.data.foreach_set("value", np.array([PART_NUMBER.get(p, 0) for p in H["part"]], dtype=np.float32))
     if "cigar" in objs:        # the cigar rides on the lips: its place is its rest place plus, for each shape, weight x rideM
         cg, own = H["cigar"], MANCFG["cigar"]["shape"]
-        ring = ride_ring(H)
-        ride = {k: H["shapes"][k][ring].mean(0) for k in names if k != own}
+        ride = {k: ride_vec(H, k) for k in names if k != own}
         objs["cigar"]["rideM"] = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
         objs["cigar"]["ridesOn"] = "head"
     t = time.perf_counter()

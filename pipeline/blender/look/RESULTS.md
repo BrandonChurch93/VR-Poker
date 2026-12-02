@@ -2,6 +2,132 @@
 
 The newest part is on top: the session of head_builder_four (2 December 2026, 6:28 to 8:13 AM Mountain Time), then round 2's third pass (the chosen head and the hand-over), then round 2 as reviewed (`ac9e80f`), then round 1, all three unchanged. Rounds 4 to 7 (head_builder_three) have no part here: their numbers are in `git show 39da6afc:pipeline/blender/look/HANDOVER.md`.
 
+## Session of head_builder_five (2 December 2026): the lips keep hold of the cigar
+
+What changed: `cigar.lipsHold` in `sal.json` and the collar block in `build_head.py` (after the cigar's place is set). In a collar round the cigar every other shape moves the lips, across the cigar's middle line only, as one piece with the cigar, and the cigar's ride is that piece's move. Why: MEASURED with the new `cigar_hold.py` on the head of 5700592e, the lips parted wider than the cigar at 13 of 20 rows, and a ride could only share that opening between over and under. Two reviewers named an opening over the cigar with teeth seen through at frames 49, 131 and 178 of D1.79 on that head (STATED by the lead, B125). The lead chose the collar at 8:31 AM MT. No reviewer has seen the collar head yet: nothing here says how it looks.
+
+Base = the head of 5700592e, built on this machine; now = the collar head. All MEASURED on those two builds unless marked.
+
+### Worse than the base, first
+
+- Stretch worse by more than 0.05 on 17 shapes: mouthStretchLeft 1.796 -> 2.62; mouthFrownLeft 1.645 -> 2.348; jawOpen 3.08 -> 3.645; viseme_aa 2.537 -> 2.997; mouthSmileLeft 1.828 -> 2.275; viseme_E 1.806 -> 2.218; mouthRollLower 1.815 -> 2.109; viseme_kk 1.546 -> 1.832; viseme_I 1.614 -> 1.895; viseme_TH 1.467 -> 1.663; viseme_SS 1.512 -> 1.699; mouthDimpleLeft 1.466 -> 1.639; viseme_DD 1.432 -> 1.6; viseme_nn 1.256 -> 1.365; viseme_CH 2.125 -> 2.226; viseme_O 2.368 -> 2.468; jawForward 1.545 -> 1.625. Median 1.695 -> 1.712; jawOpen 1 + mouthClose 1 2.015 -> 2.032.
+- Teeth or tongue outside the skin worse on 12 rows (points, deepest mm): jawOpen {teeth_upper: (48, 2.81)} -> {teeth_upper: (49, 2.81)}; mouthFrownLeft {teeth_upper: (5, 1.11)} -> {teeth_upper: (5, 1.12)}; mouthRollUpper {teeth_upper: (89, 7.23)} -> {teeth_upper: (92, 7.06)}; mouthShrugLower {teeth_upper: (2, 0.24)} -> {teeth_upper: (2, 10.41)}; mouthLowerDownLeft {teeth_upper: (1, 0.16)} -> {teeth_upper: (2, 0.29)}; viseme_FF {teeth_lower: (20, 2.8)} -> {teeth_upper: (4, 1.0), teeth_lower: (20, 2.8)}; viseme_TH {teeth_upper: (4, 0.57)} -> {teeth_upper: (4, 0.69)}; viseme_DD {teeth_upper: (4, 0.37)} -> {teeth_upper: (4, 0.5)}; viseme_kk {teeth_upper: (6, 0.97)} -> {teeth_upper: (8, 0.97)}; viseme_nn {teeth_upper: (4, 0.27)} -> {teeth_upper: (4, 0.35)}; viseme_aa {teeth_upper: (24, 2.15)} -> {teeth_upper: (32, 2.15)}; viseme_I {teeth_upper: (12, 1.59), teeth_lower: (6, 1.29)} -> {teeth_upper: (14, 1.59), teeth_lower: (6, 1.29)}.
+- The opening seen UNDER the cigar from the front is taller at the three frames and at the wide rows (tallest mm): jawOpen 0.5 3.0 -> 6.0; jawOpen 1 10.5 -> 17.5; viseme_aa 1 7.5 -> 13.0; viseme_O 1 7.5 -> 11.5; viseme_U 1 2.0 -> 3.0; f49 3.5 -> 7.5; f131 4.5 -> 9.0; f178 4.5 -> 9.0. My bar 4 as I first wrote it (front under at most 1.0 mm) is NOT MET: the mouth now opens beside the cigar, toward the middle, and the cigar's held end is seen across that opening.
+- Film head, upper teeth inside the cigar's body at the wide rows (points, deepest mm): jawOpen 0.5 26, 4.82 -> 45, 8.33; jawOpen 1 0, 0.0 -> 6, 0.88; viseme_aa 1 0, 0.0 -> 25, 5.03; viseme_O 1 10, 3.76 -> 32, 9.31; viseme_U 1 9, 4.84 -> 15, 7.92; f49 27, 5.57 -> 49, 9.08; f131 17, 3.71 -> 37, 7.91; f178 16, 3.48 -> 37, 7.74. The cigar now drops less with the jaw (ride at jawOpen 1: [-0.0, -20.8, -13.3] -> [-0.6, -13.9, -10.7] mm), so it stays nearer the upper teeth.
+- SEEN in my stills at jawOpen 1 (front and player's eye): a straight upright edge in the lower lip at the cigar's inner side, where the held lip meets the free lip. It is not on the base.
+
+### Counts
+
+- sal-head.film.glb: points 17777 -> 17777; shape names 68 -> 68; bytes 7402392 -> 7291176.
+- sal-head.rough.glb: points 7902 -> 7902; shape names 53 -> 53; bytes 2561376 -> 2568464.
+- The 68 names (52 + 15 + sal_cigarClench): present on the film file, by `npm run faces -- check` (68 shapes) and the gate.
+- Gate (tests/faces.head.test.ts, tests/look.winding.test.ts on the new files): 12 of 12 pass. The cigar test: film 7.4 mm apart (limit 12.4), rough 5.3 mm apart (limit 6.3). On the base: film 0.0, rough 0.0 by the way the ride was made.
+- `npm run faces -- check`: no FAIL; closures 31 of 31; lip-to-teeth 25 of 25, 0.24 to 5.33 mm (median 0.84); jaw 30 of 30, lowest 0.66, median 0.782. The same as on the base.
+- The middle of the mouth (record.json, mouth_checks), base -> now: open gap viseme_aa 27.01 -> 27.01, jawOpen 33.33 -> 33.33 mm; viseme_PP gap -0.5 -> -0.5 mm; lower lip to upper teeth at viseme_FF 0.81 -> 0.81 mm.
+- The whole `npx vitest run`: UNKNOWN on this machine (not run yet; 1,266 tests in 111 files is STATED by the last hand-over).
+
+### The cigar, by cigar_hold.py (from outside the ride; clench 1). mm; ring: how far the cigar's face stands clear of the flesh (negative: bedded)
+
+#### film
+
+| Row | ring under, base -> now | ring over | ring corner | front: under tallest mm (mm2) | front: over tallest mm (mm2) | what shows under, now (mm2) | points in flesh in front of the lip line |
+|---|---|---|---|---|---|---|---|
+| jawOpen 0 | -4.92 -> -4.92 | -4.57 -> -4.57 | -3.22 -> -3.22 | 0.0 (0.0) -> 0.0 (0.0) | 0.0 (0.0) -> 0.0 (0.0) | - | 0 -> 0 |
+| jawOpen 0.5 | 0.33 -> -4.93 | 2.44 -> -4.57 | -0.53 -> -3.21 | 3.0 (7.0) -> 6.0 (10.0) | 8.5 (92.0) -> 5.0 (6.8) | gums 10 | 0 -> 0 |
+| jawOpen 1 | 6.03 -> -4.79 | 8.88 -> -4.58 | 1.94 -> -3.2 | 10.5 (116.2) -> 17.5 (70.8) | 17.5 (301.8) -> 10.5 (26.8) | gums 71 | 0 -> 0 |
+| viseme_aa 1 | 3.79 -> -4.93 | 7.12 -> -4.55 | 0.91 -> -3.25 | 7.5 (68.5) -> 13.0 (50.5) | 14.0 (216.0) -> 8.5 (23.5) | gums 50 | 0 -> 0 |
+| viseme_O 1 | -5.64 -> -5.18 | -5.36 -> -4.68 | -7.42 -> -3.2 | 7.5 (38.5) -> 11.5 (51.0) | 12.0 (94.2) -> 7.0 (8.8) | lower teeth 3, tongue 9, gums 39 | 0 -> 0 |
+| viseme_U 1 | -12.45 -> -4.91 | -10.59 -> -4.69 | -12.91 -> -3.21 | 2.0 (1.5) -> 3.0 (2.8) | 4.5 (4.0) -> 1.0 (0.5) | gums 3 | 0 -> 0 |
+| f49 | 0.91 -> -4.93 | 4.19 -> -4.56 | 1.12 -> -3.2 | 3.5 (13.2) -> 7.5 (16.5) | 9.5 (131.2) -> 6.0 (18.2) | tongue 15, gums 2 | 0 -> 0 |
+| f131 | 1.69 -> -4.93 | 5.16 -> -4.53 | 1.66 -> -3.2 | 4.5 (23.8) -> 9.0 (23.8) | 10.5 (162.8) -> 7.0 (20.0) | gums 24 | 0 -> 0 |
+| f178 | 1.73 -> -4.92 | 5.19 -> -4.54 | 1.3 -> -3.2 | 4.5 (23.2) -> 9.0 (24.0) | 10.5 (164.8) -> 6.5 (18.2) | gums 24 | 0 -> 0 |
+
+All 23 rows now (20 rows and the three frames), ring least and most: under -5.18 to -4.79, over -4.69 to -4.53, corner -3.26 to -3.17 (rest: -4.92, -4.57, -3.22).
+
+#### rough
+
+| Row | ring under, base -> now | ring over | ring corner | front: under tallest mm (mm2) | front: over tallest mm (mm2) | what shows under, now (mm2) | points in flesh in front of the lip line |
+|---|---|---|---|---|---|---|---|
+| jawOpen 0 | -5.92 -> -5.92 | -5.08 -> -5.08 | -4.63 -> -4.63 | 0.0 (0.0) -> 0.0 (0.0) | 0.0 (0.0) -> 0.0 (0.0) | - | 0 -> 0 |
+| jawOpen 0.5 | 4.12 -> -5.57 | -1.82 -> -5.06 | -2.45 -> -4.37 | 7.5 (65.2) -> 6.5 (10.0) | 4.5 (4.0) -> 5.0 (7.2) | gums 10 | 0 -> 0 |
+| jawOpen 1 | 15.63 -> -4.85 | 0.71 -> -5.11 | -1.13 -> -4.01 | 19.5 (324.2) -> 17.5 (64.5) | 9.0 (61.0) -> 11.0 (25.0) | gums 64 | 0 -> 0 |
+| viseme_aa 1 | 10.27 -> -5.22 | 0.7 -> -5.04 | -1.28 -> -4.23 | 14.5 (220.2) -> 13.5 (45.0) | 7.5 (36.8) -> 9.0 (19.8) | gums 45 | 0 -> 0 |
+| viseme_O 1 | -0.46 -> -5.64 | -9.3 -> -5.08 | -8.44 -> -4.62 | 13.5 (105.8) -> 11.5 (53.2) | 7.5 (11.5) -> 7.0 (8.8) | lower teeth 4, tongue 12, gums 38 | 0 -> 0 |
+| viseme_U 1 | -11.93 -> -5.61 | -12.28 -> -5.15 | -12.57 -> -4.72 | 4.5 (9.0) -> 3.0 (2.8) | 3.5 (2.2) -> 1.0 (0.5) | gums 3 | 0 -> 0 |
+| f49 | 4.65 -> -5.58 | -0.43 -> -5.08 | 0.99 -> -4.55 | 8.0 (88.2) -> 7.5 (13.8) | 5.5 (10.0) -> 6.0 (16.5) | tongue 12, gums 2 | 0 -> 0 |
+| f131 | 6.23 -> -5.52 | -0.07 -> -5.05 | 1.68 -> -4.47 | 10.0 (126.5) -> 9.0 (20.0) | 6.0 (14.2) -> 7.0 (16.5) | gums 20 | 0 -> 0 |
+| f178 | 6.22 -> -5.47 | -0.04 -> -5.06 | 1.42 -> -4.43 | 10.0 (126.5) -> 9.0 (20.5) | 6.0 (14.0) -> 7.0 (15.8) | gums 20 | 0 -> 0 |
+
+All 23 rows now (20 rows and the three frames), ring least and most: under -5.92 to -4.85, over -5.15 to -5.02, corner -5.05 to -4.01 (rest: -5.92, -5.08, -4.63).
+
+### The teeth against the cigar (tooth points inside the cigar's body, deepest mm; cigar points inside a tooth). The cigar is 15.6 mm in radius at its band (14.9 where it crosses the lips and at the ring 18 mm inside, 6.7 at its inner tip) and runs from 24 mm inside its place on the lips to 100 mm outside
+
+| Row | film upper, base -> now | film lower | rough upper | rough lower |
+|---|---|---|---|---|
+| jawOpen 0 | 58, 13.84; 0 -> 58, 13.84; 0 | 12, 5.63; 0 -> 12, 5.63; 0 | 58, 13.84; 0 -> 58, 13.84; 0 | 12, 5.63; 0 -> 12, 5.63; 0 |
+| jawOpen 0.5 | 26, 4.82; 0 -> 45, 8.33; 2 | 0, 0.00; 0 -> 0, 0.00; 0 | 49, 9.16; 2 -> 45, 8.33; 2 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| jawOpen 1 | 0, 0.00; 0 -> 6, 0.88; 0 | 0, 0.00; 0 -> 0, 0.00; 0 | 15, 3.03; 0 -> 6, 0.88; 0 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| viseme_aa 1 | 0, 0.00; 0 -> 25, 5.03; 0 | 0, 0.00; 0 -> 0, 0.00; 0 | 31, 6.51; 2 -> 25, 5.03; 0 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| viseme_O 1 | 10, 3.76; 3 -> 32, 9.31; 4 | 0, 0.00; 0 -> 0, 0.00; 0 | 24, 8.36; 4 -> 32, 9.31; 4 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| viseme_U 1 | 9, 4.84; 4 -> 15, 7.92; 7 | 0, 0.00; 0 -> 0, 0.00; 0 | 14, 8.39; 7 -> 15, 7.92; 7 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| f49 | 27, 5.57; 1 -> 49, 9.08; 2 | 0, 0.00; 0 -> 0, 0.00; 0 | 52, 10.19; 2 -> 49, 9.08; 2 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| f131 | 17, 3.71; 0 -> 37, 7.91; 1 | 0, 0.00; 0 -> 0, 0.00; 0 | 48, 9.12; 2 -> 37, 7.91; 1 | 0, 0.00; 0 -> 0, 0.00; 0 |
+| f178 | 16, 3.48; 0 -> 37, 7.74; 1 | 0, 0.00; 0 -> 0, 0.00; 0 | 48, 8.97; 2 -> 37, 7.74; 1 | 0, 0.00; 0 -> 0, 0.00; 0 |
+
+At rest, on both heads, 58 points of the upper teeth and 12 of the lower teeth are inside the cigar's held end, to 13.84 mm deep: the held end runs through the teeth. The collar moves lips, not teeth.
+
+### Stretch (99th part of a hundred of the triangles moved), base -> now
+
+| Shape | base | now |
+|---|---|---|
+| mouthClose | 8.76 | 7.657 |
+| jawOpen | 3.08 | 3.645 |
+| mouthRollUpper | 3.287 | 3.265 |
+| mouthLeft | 3.041 | 3.061 |
+| viseme_aa | 2.537 | 2.997 |
+| mouthRight | 3.182 | 2.867 |
+| eyeLookDownLeft | 2.83 | 2.83 |
+| eyeLookDownRight | 2.83 | 2.83 |
+| mouthFunnel | 2.735 | 2.728 |
+| eyeBlinkLeft | 2.635 | 2.635 |
+| jawOpen 1 + mouthClose 1 | 2.015 | 2.032 |
+| median of 67 shapes | 1.695 | 1.712 |
+
+Better by more than 0.05: mouthClose 8.76 -> 7.657; mouthRight 3.182 -> 2.867; mouthShrugLower 2.55 -> 2.421; mouthLowerDownLeft 1.862 -> 1.727; mouthLowerDownRight 2.116 -> 1.948.
+
+### Pass-through: points of teeth and tongue outside the skin (count, deepest mm), every row that differs, and rest
+
+| Shape | base | now |
+|---|---|---|
+| (rest) | {teeth_upper: (6, 1.15)} | {teeth_upper: (6, 1.15)} |
+| jawRight | {teeth_upper: (7, 1.88)} | {teeth_upper: (5, 1.88)} |
+| jawOpen | {teeth_upper: (48, 2.81)} | {teeth_upper: (49, 2.81)} |
+| mouthClose | {teeth_upper: (2, 14.01)} | {teeth_upper: (1, 7.92)} |
+| mouthRight | {teeth_upper: (39, 3.38), teeth_lower: (6, 1.05)} | {teeth_upper: (22, 3.38), teeth_lower: (3, 0.81)} |
+| mouthFrownLeft | {teeth_upper: (5, 1.11)} | {teeth_upper: (5, 1.12)} |
+| mouthRollLower | {teeth_upper: (47, 5.03), teeth_lower: (140, 13.66), tongue: (24, 7.13)} | {teeth_upper: (39, 4.74), teeth_lower: (137, 13.66), tongue: (24, 7.13)} |
+| mouthRollUpper | {teeth_upper: (89, 7.23)} | {teeth_upper: (92, 7.06)} |
+| mouthShrugLower | {teeth_upper: (2, 0.24)} | {teeth_upper: (2, 10.41)} |
+| mouthLowerDownLeft | {teeth_upper: (1, 0.16)} | {teeth_upper: (2, 0.29)} |
+| viseme_FF | {teeth_lower: (20, 2.8)} | {teeth_upper: (4, 1.0), teeth_lower: (20, 2.8)} |
+| viseme_TH | {teeth_upper: (4, 0.57)} | {teeth_upper: (4, 0.69)} |
+| viseme_DD | {teeth_upper: (4, 0.37)} | {teeth_upper: (4, 0.5)} |
+| viseme_kk | {teeth_upper: (6, 0.97)} | {teeth_upper: (8, 0.97)} |
+| viseme_nn | {teeth_upper: (4, 0.27)} | {teeth_upper: (4, 0.35)} |
+| viseme_aa | {teeth_upper: (24, 2.15)} | {teeth_upper: (32, 2.15)} |
+| viseme_I | {teeth_upper: (12, 1.59), teeth_lower: (6, 1.29)} | {teeth_upper: (14, 1.59), teeth_lower: (6, 1.29)} |
+
+### measure_face.py, rows above 0.75 only (share of the face's width), preset 1 against a copy of F1's rest panel
+
+| Height | F1 | head of 5700592e | head now |
+|---|---|---|---|
+| 0.80 | 0.688 | 0.693 | 0.693 |
+| 0.85 | 0.706 | 0.626 | 0.626 |
+| 0.90 | 0.713 | 0.558 | 0.558 |
+| 0.95 | 0.713 | 0.423 | 0.423 |
+
+The rows 0.90 and 0.95 are the collar and neck: the body's (B104), STATED by the brief.
+
 ## Session of head_builder_four (2 December 2026): the lower face from forms, the jaw, F and V, fault 18, the eyes, the cigar's ride
 
 Every number is MEASURED (a command of this folder, the face player's test or the faces' check printed it) unless it is marked STATED or UNKNOWN. Nothing here says a face is good or finished. No mouth shape is proven by a talking clip. The base is the head of ad65ac4 (the middle row of the sheets); "now" is the full build of b4f8755 (2 min 30 s).
