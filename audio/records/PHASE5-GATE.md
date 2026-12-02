@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 10:49 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 10:57 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -27,10 +27,9 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
 
-- Held in the buy menu's sounds, no call owed: 3 takes of 2 rows, 198 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), there is no third buy (kit/12-SOUND.md, section 4), and the manager is told.
-  - `tape.load` take 1: held; the take and its one remake both failed a check; no call owed; cost 66 credits. No file of the row ships.
-  - `rocket.launch` take 1: held; the take and its one remake both failed a check; no call owed; cost 66 credits. No file of the row ships.
-  - `rocket.launch` take 2: held; the take and its one remake both failed a check; no call owed; cost 66 credits. No file of the row ships.
+- Held and waiting in the buy menu's sounds: 2 rows (3 takes), 198 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed). Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.
+  - `tape.load`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; no call owed until then; cost 66 credits. No file of the row ships.
+  - `rocket.launch`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; take 2: the take and its one remake both failed a check; no call owed until then; cost 132 credits. No file of the row ships.
 
 - Other calls above the stop that are not bought: 1.
   - `beer.cap` take 2: failed (the take and its one remake both failed a check); a call would cost 23. No call is owed: the take and its one remake both failed a check (kit/12, section 4); the manager is told and the order moved on.
