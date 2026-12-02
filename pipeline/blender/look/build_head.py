@@ -1216,6 +1216,87 @@ def teeth_clear_of_the_lip(H, label):
                                                                         mean_mm=round(float(np.mean(moved)), 2) if moved else 0.0, not_cleared=left)
 
 
+def teeth_clear_of_the_lip_by_shape(H, label):
+    """kit/14, section 9 for a shape alone (step 6): where a shape at its full value brings a lip or a cheek onto the
+    teeth, the teeth give way in that shape. The rule is through_table's own, read on the head with the shape at 1.
+    A tooth with a point that counts is tried WHOLE, a tenth of a millimetre at a time, in each of the ways named
+    (back: straight into the mouth; in: toward the middle of the mouth), until no point of it counts and the points
+    that counted stand gapM clear; never further than mostM. The shortest way is taken and added to that shape's own
+    moves of the tooth's points, so no tooth is bent. A tooth that cannot be cleared within mostM is left where it was;
+    its points stay counted and the record says how many. No skin is moved; the rest is not touched. Only the shapes
+    and parts named in sal.json (teethClearOfLipByShape)."""
+    spec = MANCFG.get("teethClearOfLipByShape")
+    if not spec or H.get("teeth_cleared_by_shape"):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    front = Vector((0, -1, 0))
+    teeth = {}                                  # each tooth: the points of one island of the mesh
+    for n in spec["parts"]:
+        ii = np.where(part == n)[0]
+        root = {int(i): int(i) for i in ii}
+
+        def find(a):
+            while root[a] != a:
+                root[a] = root[root[a]]
+                a = root[a]
+            return a
+        for p in H["polys"]:
+            if int(p[0]) in root:
+                for q in p[1:]:
+                    root[find(int(q))] = find(int(p[0]))
+        for i in ii:
+            teeth.setdefault(find(int(i)), []).append(int(i))
+    steps = int(round(spec["mostM"] / 0.0001))
+    rec = {}
+    for k in spec["shapes"]:
+        d = H["shapes"][k]
+        P = V + d
+        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+
+        def inside(q):
+            o, hits = Vector(q), 0
+            while hits < 12:
+                hit = tree.ray_cast(o, front, 0.2)
+                if hit[0] is None:
+                    break
+                hits += 1
+                o = hit[0] + front * 1e-5
+            return hits % 2 == 1
+        counted = moved = left = 0
+        furthest, by_way = 0.0, {}
+        for ii in teeth.values():
+            Q = P[ii].astype(np.float64)
+            was = [inside(tuple(q)) for q in Q]
+            if not any(was):
+                continue
+            counted += sum(was)
+            best = None
+            for way in spec["ways"]:
+                w = np.array((0.0, 1.0, 0.0)) if way == "back" else np.array((-1.0 if Q[:, 0].mean() > 0 else 1.0, 0.0, 0.0))
+                if way == "in" and abs(Q[:, 0].mean()) < 0.005:
+                    continue                     # a front tooth has no way in
+                for st in range(1, (best[0] if best else steps + 1)):
+                    R = Q + w * st * 0.0001
+                    if all(not inside(tuple(r)) and (not wa or tree.find_nearest(Vector(tuple(r)))[3] >= spec["gapM"]) for r, wa in zip(R, was)):
+                        best = (st, way, w)
+                        break
+            if best is None:
+                left += sum(was)
+                continue
+            d[ii] += (best[2] * best[0] * 0.0001).astype(d.dtype)
+            moved += 1
+            furthest = max(furthest, best[0] * 0.0001)
+            by_way[best[1]] = by_way.get(best[1], 0) + 1
+        rec[k] = dict(points_in_the_flesh=counted, teeth_moved=moved, teeth_moved_by_way=by_way, furthest_mm=round(furthest * 1000, 1),
+                      points_not_cleared_within_most=left)
+    H["teeth_cleared_by_shape"] = True
+    REC.setdefault("teeth_cleared_of_the_lip_by_shape", {})[label] = rec
+
+
 # ---------------------------------------------------------------- stills
 def studio():
     sc = bpy.context.scene
@@ -1564,6 +1645,7 @@ def main():
     H["lids"] = fit_blink(H, "film")
     fit_speech(H, "film")
     teeth_clear_of_the_lip(H, "film")
+    teeth_clear_of_the_lip_by_shape(H, "film")
     lap("build_film")
     REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
@@ -1618,6 +1700,7 @@ def main():
         if H0 is not H:
             fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
         teeth_clear_of_the_lip(H0, "rough")
+        teeth_clear_of_the_lip_by_shape(H0, "rough")
         HR = H0
         how = "template layout as it comes"
         target = rough_b

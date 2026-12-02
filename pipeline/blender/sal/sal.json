@@ -1467,6 +1467,24 @@
     "gapM": 0.0002,
     "mostM": 0.003
   },
+  "teethClearOfLipByShape": {
+    "note": "kit/14, section 9 for a shape alone (step 6): with one of these shapes at 1, a tooth (of these parts) with a point in the flesh of a lip or a cheek (through_table's own ray rule) is tried whole, 0.1 mm at a time, in each of the ways (back: straight into the mouth; in: toward the middle of the mouth) until no point of it counts and the points that counted are gapM clear; the shortest way is added to that shape's own moves of the tooth; never further than mostM; a tooth that needs more is left where it was and its points are named in the record; no skin is moved",
+    "shapes": [
+      "viseme_aa",
+      "viseme_FF",
+      "mouthLeft"
+    ],
+    "parts": [
+      "teeth_upper",
+      "teeth_lower"
+    ],
+    "ways": [
+      "back",
+      "in"
+    ],
+    "gapM": 0.0002,
+    "mostM": 0.003
+  },
   "shapeOps": {
     "note": "Sal's corrections to the template's units, as pushes in the common frame (the same for every template). A name ending in * is made for Left as written and mirrored for Right.",
     "browOuterUp*": [
