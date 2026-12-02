@@ -1,0 +1,165 @@
+{
+ "id": "G3.23",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.333,
+ "frames": 81,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "There's",
+   "sounds": "DH EH1 R Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.431
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 0.481,
+   "end": 0.531
+  },
+  {
+   "word": "good",
+   "sounds": "G UH1 D",
+   "from": "dictionary",
+   "start": 0.582,
+   "end": 0.782
+  },
+  {
+   "word": "part",
+   "sounds": "P AA1 R T",
+   "from": "dictionary",
+   "start": 0.832,
+   "end": 1.033
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.164
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.164,
+   "end": 0.289
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.289,
+   "end": 0.348
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.348,
+   "end": 0.431
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.481,
+   "end": 0.531
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.582,
+   "end": 0.63
+  },
+  {
+   "word": 2,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.63,
+   "end": 0.734
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.734,
+   "end": 0.782
+  },
+  {
+   "word": 3,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.832,
+   "end": 0.872
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.872,
+   "end": 0.955
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.955,
+   "end": 0.994
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.994,
+   "end": 1.033
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "There's"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.9
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

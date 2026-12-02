@@ -1,5 +1,18 @@
 import { createServer } from "vite";
 import { launch } from "../lib/browser.mjs";
+import { MOST_MS, waitForSign } from "../lib/sign.mjs";
+// Each page is waited for by the sign it gives (window.emuHarness, then its promise `ready`:
+// tools/emulator/harness.ts), not by the browser's own limit of 30 s, which a loaded machine overruns while
+// the page is still being built. MOST_MS is a ceiling for a page that never speaks; a page error ends the
+// wait at once. The 1.5 s under (d) is no wait for the page: it is the stretch that check measures.
+const open = async (page, url) => {
+  page.setDefaultTimeout(MOST_MS);
+  page.setDefaultNavigationTimeout(MOST_MS);
+  await page.goto(url, { waitUntil: "commit" });
+  const seconds = await waitForSign(page, () => Boolean(window.emuHarness), { what: "window.emuHarness" });
+  await page.evaluate(() => window.emuHarness.ready);
+  return seconds;
+};
 const root = new URL("../..", import.meta.url).pathname;
 const s = await createServer({ root, logLevel: "error", server: { host: "127.0.0.1", port: 5321, strictPort: true, hmr: false, watch: null }, optimizeDeps: { include: ["three", "iwer"] } });
 await s.listen();
@@ -8,7 +21,7 @@ const base = "http://127.0.0.1:5321/tools/emulator/index.html?points=8000";
 {
   const { browser, page } = await launch({ width: 1280, height: 720 });
   const reqs = []; page.on("request", (r) => reqs.push(r.url()));
-  await page.goto(base); await page.waitForFunction(() => window.emuHarness); await page.evaluate(() => window.emuHarness.ready);
+  console.log("(a0) the plain page gave its sign (window.emuHarness) after", await open(page, base), "s");
   await page.evaluate(() => window.emuHarness.run(3).then(() => 1));
   console.log("(a) plain page requests:", reqs.length, "of which emulator:", reqs.filter((u) => /iwer|xr-emulator|gl-matrix|layers-polyfill/.test(u)));
   console.log("    plain page navigator.userAgent has Quest:", await page.evaluate(() => /Quest/.test(navigator.userAgent)));
@@ -31,7 +44,7 @@ const base = "http://127.0.0.1:5321/tools/emulator/index.html?points=8000";
 {
   const { browser, page } = await launch({ width: 1280, height: 720 });
   const reqs = []; page.on("request", (r) => reqs.push(r.url()));
-  await page.goto(base + "&xr=emulator"); await page.waitForFunction(() => window.emuHarness); await page.evaluate(() => window.emuHarness.ready);
+  console.log("(c00) the emulator page gave its sign (window.emuHarness) after", await open(page, base + "&xr=emulator"), "s");
   console.log("(c0) emulator page requested:", reqs.filter((u) => /iwer|xr-emulator/.test(u)).map((u) => u.replace(/^.*5321/, "")));
   const r = await page.evaluate(() => {
     const h = window.emuHarness; const d = h.device(); const out = {};

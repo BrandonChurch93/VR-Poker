@@ -1,0 +1,142 @@
+{
+ "id": "D1.57",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "How's",
+   "sounds": "HH AW1 Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.336
+  },
+  {
+   "word": "that",
+   "sounds": "DH AE1 T",
+   "from": "dictionary",
+   "start": 0.387,
+   "end": 0.592
+  },
+  {
+   "word": "going",
+   "sounds": "G OW1 IH0 NG",
+   "from": "dictionary",
+   "start": 0.643,
+   "end": 0.899
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.111
+  },
+  {
+   "word": 0,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.111,
+   "end": 0.258
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.258,
+   "end": 0.336
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.387,
+   "end": 0.451
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.451,
+   "end": 0.547
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.547,
+   "end": 0.592
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.643,
+   "end": 0.683
+  },
+  {
+   "word": 2,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.683,
+   "end": 0.792
+  },
+  {
+   "word": 2,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.792,
+   "end": 0.853
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.853,
+   "end": 0.899
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "going"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

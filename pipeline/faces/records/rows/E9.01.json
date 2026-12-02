@@ -1,0 +1,182 @@
+{
+ "id": "E9.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.533,
+ "frames": 93,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Leaving",
+   "sounds": "L IY1 V IH0 NG",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.446
+  },
+  {
+   "word": "With",
+   "sounds": "W IH1 DH",
+   "from": "dictionary",
+   "start": 0.551,
+   "end": 0.76
+  },
+  {
+   "word": "my",
+   "sounds": "M AY1",
+   "from": "dictionary",
+   "start": 0.812,
+   "end": 0.917
+  },
+  {
+   "word": "money",
+   "sounds": "M AH1 N IY0",
+   "from": "dictionary",
+   "start": 0.969,
+   "end": 1.231
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.131
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.131,
+   "end": 0.24
+  },
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.24,
+   "end": 0.312
+  },
+  {
+   "word": 0,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.312,
+   "end": 0.388
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.388,
+   "end": 0.446
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.551,
+   "end": 0.591
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.591,
+   "end": 0.693
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.693,
+   "end": 0.76
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.812,
+   "end": 0.843
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.843,
+   "end": 0.917
+  },
+  {
+   "word": 3,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.969,
+   "end": 1.02
+  },
+  {
+   "word": 3,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.02,
+   "end": 1.114
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.114,
+   "end": 1.165
+  },
+  {
+   "word": 3,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.165,
+   "end": 1.231
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Leaving",
+  "money"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

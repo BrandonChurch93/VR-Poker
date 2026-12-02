@@ -515,6 +515,34 @@ export const timingFlags = (e) => {
   return out;
 };
 
+/** The first words of the flag of a voice row whose peak holds it under mix.voiceLufs (Decision B50). */
+export const VOICE_PEAK = "a voice row held by its peak";
+/** A row held by more than this many decibels is named in the list to listen to first (Decision B50: 1 dB). */
+export const PEAK_HOLD_FLAG_DB = 1;
+
+/**
+ * A voice row's gain in the mix (Decision B50, the lead, Dec 2, 2026, 4:53 AM MT): the smaller of
+ * (mix.voiceLufs minus its lufs) and (mix.truePeakMaxDb minus its peakDb), by the numbers of the file that ships.
+ * `heldDb` is how far under mix.voiceLufs the row then plays: 0 when its loudness sets the gain. Pure.
+ * A row with no loudness (its file is too short for the measure) has its gain by the peak alone and no `heldDb`.
+ */
+export const voiceGain = ({ lufs, peakDb }, mix) => {
+  const r = (x) => Math.round(x * 10) / 10;
+  const byPeak = mix.truePeakMaxDb - peakDb;
+  if (typeof lufs !== "number") return { gainDb: r(byPeak), by: "peak", heldDb: null };
+  const byLoudness = mix.voiceLufs - lufs;
+  return byPeak < byLoudness ? { gainDb: r(byPeak), by: "peak", heldDb: r(byLoudness - byPeak) } : { gainDb: r(byLoudness), by: "loudness", heldDb: 0 };
+};
+
+/** The flag Decision B50 gives a shipped voice row held by its peak by more than PEAK_HOLD_FLAG_DB, or []. Pure. */
+export const peakFlags = (e, mix, setName) => {
+  const f = e?.files?.[setName];
+  if (!f || typeof f.peakDb !== "number") return [];
+  const g = voiceGain(f, mix);
+  if (g.by !== "peak" || g.heldDb === null || g.heldDb <= PEAK_HOLD_FLAG_DB + 1e-9) return [];
+  return [`${VOICE_PEAK} (Decision B50): the file that ships measures ${f.lufs} LUFS with its loudest sample at ${f.peakDb} dB. To reach mix.voiceLufs (${mix.voiceLufs}) it would be turned up ${Math.round((mix.voiceLufs - f.lufs) * 10) / 10} dB; mix.truePeakMaxDb (${mix.truePeakMaxDb}) lets it be turned up ${g.gainDb} dB. It plays ${g.heldDb} dB under the other lines, more than ${PEAK_HOLD_FLAG_DB} dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again`];
+};
+
 /** One short shipped file a set for the decode test at the start (kit/addenda/005): a copy of a kept piece. */
 export const shipDecodeTest = (entry, ctx) => {
   const out = {};
@@ -535,7 +563,7 @@ export const shipDecodeTest = (entry, ctx) => {
  * (each file's bytes, hash, read-back, loop proof) is under `record`, which the game does not read.
  */
 const MIME = { ogg: 'audio/ogg; codecs="opus"', mp3: "audio/mpeg" };
-const emptyRecord = () => ({ note: "", sets: {}, decodeTest: null, sfx: [], voice: [], notShipped: [] });
+const emptyRecord = () => ({ note: "", sets: {}, decodeTest: null, sfx: [], voice: [], music: [], notShipped: [] });
 export const readManifest = (file) => {
   if (!fs.existsSync(file)) return emptyRecord();
   const raw = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -568,6 +596,14 @@ export const gameManifest = (m) => {
       ? { passed: t.passed === true, state: t.state, by: t.by, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, words: t.words }
       : { passed: false, state: "not checked: shipped before the check was part of ship", by: null, sound: null, firstWordAfterSound: null, words: [] };
   }
+  // The music (kit/12-SOUND.md, section 7): the radio's pieces and the tape, each one item of kind "music". The
+  // loudness and true peak are measured on the file that ships; `credit` is the line of music.creditPattern.
+  // The game's loader keeps an item of this kind out of its first load.
+  for (const e of m.music ?? []) {
+    const f = e.files[first];
+    if (!f) continue;
+    items[e.id] = { kind: "music", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, lufs: f.lufs, peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }], title: e.title, credit: e.credit, firstLoad: false };
+  }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };
 /** The first words of the flag of a take that ships again by kit/addenda/009, section 7 (M26). */
@@ -580,6 +616,7 @@ export const VOICE_ORDER = [
   "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
   "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
   "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+  "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
 ];
 export const REMAKE_SHIPS = "a remake the manager answered for ships";
 export const REMAKE_NONE = "no remake the manager answered for passed";
@@ -634,7 +671,13 @@ export const listenFirstOf = (m) => {
   const voiceLine = (e, order) => ({ row: e.id, id: e.id, piece: e.piece, order, why: e.listenFirst });
   const head = out.filter((x) => x.order !== LISTEN_ORDER[5]);
   const rest = out.filter((x) => x.order === LISTEN_ORDER[5]);
-  return [...head, ...voice.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...voice.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...voice.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...voice.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
+  // Decision B50: a voice row held by its peak by more than 1 dB stands behind the head of Decision B43 (the
+  // manager's rows and the M26 first take) and before everything else. It is listed once, with all its reasons.
+  const peakOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_PEAK));
+  const b43 = head.filter((x) => x.order === LISTEN_ORDER[0] || x.order === LISTEN_ORDER[1]);
+  const afterB43 = head.filter((x) => !b43.includes(x));
+  const others = voice.filter((e) => !peakOf(e));
+  return [...b43, ...voice.filter(peakOf).map((e) => voiceLine(e, VOICE_ORDER[4])), ...afterB43, ...others.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...others.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...rest, ...others.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...others.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
 };
 
 export const writeManifest = (file, m) => {
@@ -658,7 +701,15 @@ export const megabytes = (manifest) => {
       if (b > largest) largest = b;
     }
     bytes += manifest.decodeTest?.[name]?.bytes ?? 0;
-    out[name] = { bytes, mb: bytes / 1e6, largestMb: largest / 1e6 };
+    // The music is counted by itself too: it is no part of the first load.
+    let music = 0;
+    for (const e of manifest.music ?? []) {
+      const b = e.files?.[name]?.bytes ?? 0;
+      music += b;
+      if (b > largest) largest = b;
+    }
+    bytes += music;
+    out[name] = { bytes, mb: bytes / 1e6, largestMb: largest / 1e6, musicMb: music / 1e6 };
   }
   return out;
 };

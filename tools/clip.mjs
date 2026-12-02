@@ -33,7 +33,8 @@ import { fileURLToPath } from "node:url";
 import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { mountainTime } from "./lib/paths.mjs";
 import { mixTake } from "./mix.mjs";
-import { RATE, wavBytes } from "./lib/mixer.mjs";
+import { RATE } from "./lib/mixer.mjs";
+import { holdPeak } from "./lib/cardvideo.mjs";
 
 export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
@@ -313,7 +314,9 @@ const run = async (argv) => {
     // The sound: the mix of the same stretch of the same take.
     const m = mixTake(take, cfg, { sounds, fromTick: plan.fromTick, ticks: plan.ticks });
     const wav = join(dir, "sound.wav");
-    writeFileSync(wav, wavBytes(m.left, m.right));
+    // The limit is the finished file's (Decision B49): the sound is tried through the coder and the one gain of
+    // the whole clip lowered until the true peak read back holds. No limiter.
+    const held = holdPeak({ left: m.left, right: m.right, maxDb: cfg.mix.truePeakMaxDb, wav, kbps: 192 });
     if (m.left.length !== (plan.frames * RATE) / fps) throw new Error(`The mix is ${m.left.length} samples; ${plan.frames} frames at ${fps} a second are ${(plan.frames * RATE) / fps}.`);
     const list = join(dir, "chunks.txt");
     writeFileSync(list, state.done.map((d) => `file '${d.file}'\n`).join(""));
@@ -338,7 +341,8 @@ const run = async (argv) => {
       view, tier, samples: info.samples, format, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone: true, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: info.renderer, standIns: info.standIns, stats,
-      sound: { mixCode, mix: cfg.mix, stats: m.stats, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
+      sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
+        finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
     });
     Object.assign(state, { pid: null, finished: base.made, finishedAt: mountainTime(statSync(out).mtime), output: shown(out), outputSha256: outSha256 });
