@@ -12,7 +12,7 @@ import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, p
 // @ts-expect-error plain JavaScript helper
 import { gainDbOf, heldVoicesOf, heldWords } from "../tools/lib/levels.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, fallsWithDistance, referenceDistanceM, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, pieceOf, readManifest, roadOf, soundLogOf, songsAfterBandOf, SONGS_WITHIN_DB, speakerBand, whyNot } from "../tools/mix.mjs";
+import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, fallsWithDistance, referenceDistanceM, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, LIVE_ROOM, pieceOf, readManifest, roadOf, soundLogOf, songsAfterBandOf, SONGS_WITHIN_DB, speakerBand, whyNot } from "../tools/mix.mjs";
 import { TUNING as PLAYER_TUNING } from "../src/sound/tuning";
 
 /** Where a placed sound is as loud as its file: the game's own number, never one of tools/. */
@@ -354,9 +354,18 @@ describe("the mixer", () => {
     const files = ["mix.mjs", "clip.mjs", "sampler.mjs", "talkreview.mjs", "lib/mixer.mjs", "lib/levels.mjs", "lib/loader.mjs", "lib/cardvideo.mjs"];
     for (const f of files) expect(readFileSync(join(repo, "tools", f), "utf8"), f).not.toMatch(/send\w*\s*[:=]\s*-\s*(20|14)\b/i);
     const room = roomOf(cfg.mix);
-    expect(room.sendDb).toBe(PLAYER_TUNING.roomSendDb);
-    expect(room.click).toEqual(CLICK);
-    expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, PLAYER_TUNING.roomSendDb), 1);
+    if (LIVE_ROOM) {
+      // M36 (kit/addenda/010): the room is the game's two ears with no send; the one number is the game's own
+      // measure, held against the config's. tests/tools.room.test.ts holds the rest.
+      expect(room.sendDb).toBeUndefined();
+      expect(room.ears).toBe(2);
+      expect(room.askedDb).toBe(-cfg.mix.roomTailBelowDryDb);
+      expect(room.holds).toBe(true);
+    } else {
+      expect(room.sendDb).toBe(PLAYER_TUNING.roomSendDb);
+      expect(room.click).toEqual(CLICK);
+      expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, PLAYER_TUNING.roomSendDb), 1);
+    }
     // 6 dB more send is 6 dB more tail; no room, no tail.
     expect(roomTailOverDryDb(0.5, -8) - roomTailOverDryDb(0.5, -14)).toBeCloseTo(6, 3);
     expect(Number.isFinite(room.tailOverDryDb)).toBe(true);

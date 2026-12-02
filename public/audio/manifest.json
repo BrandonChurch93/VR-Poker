@@ -26,8 +26,10 @@
       "start": 0.5,
       "end": 30.5
      },
-     "lufs": -40.4,
+     "lufs": -37.2,
      "measure": "integrated, gated (BS.1770)",
+     "lufsChannels": 2,
+     "foldLufs": -40.4,
      "peakDb": -26,
      "index": 0,
      "id": "bed.room_tone",
@@ -7410,12 +7412,10 @@
   {
    "row": "bed.room_tone",
    "id": "bed.room_tone",
-   "ids": [
-    "bed.room_tone"
-   ],
-   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
+   "order": "a bed listed for its level: the list's number for it changed by the manager's call M42; no file changed",
    "why": [
-    "bed.room_tone: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Airplane cabin humming.\" (fails, b); 2: \"An engine running.\" (fails, b); 3: \"A continuous engine hum.\" (fails, b)"
+    "listed for its level (the manager's call M42, Dec 2, 2026, 7:53 AM MT; no sound file was changed and nothing was bought): the page plays this bed with no place, so both channels of its file sound, each as it is. The list had -40.4 LUFS for it: that is the file folded to one channel, which is not what plays. The list has -37.2 LUFS now: the file's loudness over both channels (BS.1770; -37.23 MEASURED on the shipped file). The page sets a bed's level from the list's number, so this bed now plays 3.2 dB lower than it did. By the list's own numbers it plays at -43.03 LUFS now and played at -39.83 before; the kit's level for a bed is -43 LUFS (mix.voiceLufs less mix.bedsBelowVoiceDb). STATED by the tools' owner, measured on this list as the page plays it (passed on by the lead, Dec 2, 2026, 8:20 AM MT): -43.04 LUFS now, -39.84 before. How it sounds is UNKNOWN: nobody in the build has heard it. The record: audio/records/NO-PLACE.md.",
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Airplane cabin humming.\" (fails, b); 2: \"An engine running.\" (fails, b); 3: \"A continuous engine hum.\" (fails, b)"
    ]
   },
   {
@@ -8758,8 +8758,12 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       },
-      "lufs": -40.4,
-      "measure": "integrated, gated (BS.1770)"
+      "lufs": -37.2,
+      "measure": "integrated, gated (BS.1770)",
+      "lufsBothChannels": -37.23,
+      "lufsChannels": 2,
+      "foldLufs": -40.4,
+      "lufsOver": "both channels (M42: the page plays this row with no place)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.room_tone.mp3",
@@ -8777,10 +8781,15 @@
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.5 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       },
-      "lufs": -40.6,
-      "measure": "integrated, gated (BS.1770)"
+      "lufs": -37.5,
+      "measure": "integrated, gated (BS.1770)",
+      "lufsBothChannels": -37.5,
+      "lufsChannels": 2,
+      "foldLufs": -40.6,
+      "lufsOver": "both channels (M42: the page plays this row with no place)"
      }
     },
+    "levelListed": "listed for its level (the manager's call M42, Dec 2, 2026, 7:53 AM MT; no sound file was changed and nothing was bought): the page plays this bed with no place, so both channels of its file sound, each as it is. The list had -40.4 LUFS for it: that is the file folded to one channel, which is not what plays. The list has -37.2 LUFS now: the file's loudness over both channels (BS.1770; -37.23 MEASURED on the shipped file). The page sets a bed's level from the list's number, so this bed now plays 3.2 dB lower than it did. By the list's own numbers it plays at -43.03 LUFS now and played at -39.83 before; the kit's level for a bed is -43 LUFS (mix.voiceLufs less mix.bedsBelowVoiceDb). STATED by the tools' owner, measured on this list as the page plays it (passed on by the lead, Dec 2, 2026, 8:20 AM MT): -43.04 LUFS now, -39.84 before. How it sounds is UNKNOWN: nobody in the build has heard it. The record: audio/records/NO-PLACE.md.",
     "listenFirst": [
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Airplane cabin humming.\" (fails, b); 2: \"An engine running.\" (fails, b); 3: \"A continuous engine hum.\" (fails, b)"
     ]

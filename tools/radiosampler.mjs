@@ -201,7 +201,8 @@ const run = async (argv) => {
   const rows = rowsOf(plan, { at: g.at, key: g.key, source: g.source, stopFadeTicks: Math.round(g.stopFadeSeconds * tickHz), staticFadeTicks: Math.round(g.bedFadeSeconds * tickHz) });
   // An event log of the tool's own in the shape the mix reads; no head in it, so it is heard from the seat.
   const log = { format: "vr-poker-take", preset: "the radio sampler's own event log (not a take of the game)", seed: null, clock: { tickHz }, ticks: plan.ticks, events: rows };
-  const mixed = mixTake(log, cfg, {});
+  // `tape: false`: the sampler is made as it was, held by its peak, with no other gain (B107). It holds no tape row.
+  const mixed = mixTake(log, cfg, { tape: false });
   if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} row(s): ${mixed.skipped.map((s) => `${s.id} (${s.why})`).join(", ")}. The radio sampler is never made with a piece missing.`);
   const frames = Math.round((plan.ticks / tickHz) * fps);
   const length = Math.round((frames / fps) * RATE);
