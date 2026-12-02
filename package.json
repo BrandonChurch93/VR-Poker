@@ -19,6 +19,7 @@
     "sheet": "node tools/sheet.mjs",
     "take": "node tools/take.mjs",
     "night": "node tools/night.mjs",
+    "signedout": "node tools/signedout.mjs",
     "determinism": "node tools/determinism.mjs",
     "budget": "node tools/budget.mjs",
     "test": "vitest run",

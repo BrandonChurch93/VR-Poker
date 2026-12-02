@@ -11,11 +11,11 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): none. The wake-up run of 9:36 PM MT was silenced (quiet hours began at 9:00 PM). Statuses 2 and 3 carried no decision, review stop, finished phase or blocker, so nothing waits for 7:00 AM. Status 4 (10:29 PM) carried none either. The wake-up runs of 10:06 PM (it ran at 10:28 PM) and of 10:36 PM (it ran at 10:44 PM) were silenced. Status 5 (10:57 PM) carried no decision, review stop, finished phase or blocker.
+- Held notifications (quiet hours): none. The wake-up run of 9:36 PM MT was silenced (quiet hours began at 9:00 PM). Statuses 2 and 3 carried no decision, review stop, finished phase or blocker, so nothing waits for 7:00 AM. Status 4 (10:29 PM) carried none either. The wake-up runs of 10:06 PM (it ran at 10:28 PM) and of 10:36 PM (it ran at 10:44 PM) were silenced. Status 5 (10:57 PM) carried no decision, review stop, finished phase or blocker. HELD since Dec 1, 2026, 11:26 PM MT (Status 6): a decision for Brandon, whether the test page may be made public ("For Brandon to decide", item 1). The wake-up run of 11:06 PM (it ran at 11:14 PM) was silenced. The first status after 7:00 AM MT notifies once, names this, and raises the question as a form in the chat; then this line is cleared.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
-- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg (the Phase 0 test page). MEASURED Dec 1, 2026, 10:54 PM MT: deployed from `dist/` at the second try (4 files, 6.83 MB; app id `12013ac6-3b27-4b2f-b869-8afb649a39be`); the platform's picture check passed once the four true faults of the stand-in scene were put right (the first try, 10:23 PM, was held back for them). Not published yet: until it is, only Brandon, signed in, can open it. Next: publish it so that it opens signed out (`kit/05-ARCHITECTURE.md`, Hosting and the live address; `host.note`), open it in a fresh browser and keep the still, and measure `xrCheck` there.
+- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg (the Phase 0 test page). MEASURED Dec 1, 2026, 10:54 PM MT: deployed from `dist/` at the second try (4 files, 6.83 MB; app id `12013ac6-3b27-4b2f-b869-8afb649a39be`); the platform's picture check passed once the four true faults of the stand-in scene were put right (the first try, 10:23 PM, was held back for them). Not public: only Brandon, signed in, can open it. MEASURED Dec 1, 2026, 11:19 PM MT: the lead's call to make it public was stopped by the platform, which wants Brandon's own yes for that (Decision B6); nothing was published. MEASURED 11:20 PM MT with `node tools/signedout.mjs`: the workspace's headless browser is served the site's bot check at that address (HTTP 403, a page titled "Just a moment..."), not the app and not a sign-in wall, so the signed-out check after a publish has to be made in the workspace's desktop browser; still `out/work/host/signedout.20261202T0620.1280x720.png` (a working record, not in the repo). `xrCheck` at the live address: UNKNOWN until the page is public.
 - Repo is private: no. Public, MEASURED by the Builder on Dec 1, 2026, 9:07 PM MT (GitHub reports visibility PUBLIC). It stays public while the build runs (HOUSE-RULES, Repos).
 
 ## Opener
@@ -41,6 +41,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 6, Dec 1, 2026, 11:26 PM MT, written inside the turn (M5). No new picture: nothing drawn has changed since Status 5, whose two stills are still the newest. No preview video yet.
 - Status 5, Dec 1, 2026, 10:57 PM MT. Attached to the delivered message, both copies under `deliver/` made by `npm run status`: `VR Poker - Phase 0 Test Scene 05 - Stand-Ins Joined Up - 1280x720.png` (the heavy test scene from the seat at the preview tier after the four faults were put right: necks into the bodies, arms joined at shoulder, elbow and wrist, a framed glass for the neon stand-in above the bottles) and `VR Poker - Phase 0 Test Scene 06 - Vince's Seat Stand-In - 1280x720.png` (the left man's stand-in from the seat at the rough tier). The live address was attached to the same message by the deploy. Stand-in shapes and test heads, not the game.
 - Status 4, Dec 1, 2026, 10:29 PM MT. Attached to the delivered message, both copies under `deliver/` made by `npm run status`: `VR Poker - Phase 0 Test Scene 03 - Rough Tier From The Seat - 1280x720.png` (the heavy test scene from the seat at the rough tier, 1 sample and rough assets, frame 33 of the take `phase0.throw`; 3.92 s a frame on the lead) and `VR Poker - Phase 0 Test Scene 04 - Rough And Preview Tiers - 1280x436.png` (the same frame at the rough and the preview tier side by side, made with `npm run sheet`). Stand-in shapes and test heads, not the game.
 - Status 3, Dec 1, 2026, about 10:03 PM MT. Attached to the delivered message, both copies under `deliver/`: `VR Poker - Phase 0 Test Scene 01 - From The Seat - 1280x720.png` (the heavy test scene from the seat at the preview tier, 4 samples, frame 33 of the take `phase0.throw`: the right hand throwing a chip, blurred by the shutter; stand-in shapes and the Blender route's test heads, not the game) and `VR Poker - Phase 0 Test Scene 02 - A Test Head - 1280x720.png` (one of the three morphing test heads close up, same take and tier). No live address yet. No preview video of the game yet.
@@ -51,13 +52,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 1, 2026, 10:56 PM MT
+- Tick: Dec 1, 2026, 11:22 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 1 h 47 min (open).
-- Last status: Dec 1, 2026, 10:56 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 2 h 13 min (open).
+- Last status: Dec 1, 2026, 11:22 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -272,6 +273,7 @@ none
 - B2 (Dec 1, 2026, 9:07 PM MT). Brandon's go for the build is taken as given. MEASURED in the manager's chat: his own message of Dec 1, about 4:43 PM MT ("send the instructions to our VR poker chat and get them to work"), and his message in this chat the same day ("you are about to recieve new instructions"). STATED, from the manager chat's own record and the kit: his words of about 4:49, 4:58, 5:01, 5:08, 5:48, 6:10 and 7:09 PM MT; the manager's chat was mid-turn and its export stopped at 4:43 PM, so those could not be read word for word. Nothing in them is disputed.
 - B4 (Dec 1, 2026, 10:23 PM MT). Where captures are drawn, from the measured render budget: on helpers' machines (4 cores, 1.9 times the lead's speed), split into runs of frames when a capture is longer than one judged clip; the lead draws only single looks and stills. The game's smoke is not built as the test scene's 24 full-size layers: its owner builds it to cost under a third of a frame at the preview tier and measures it with `npm run budget`. Reason: the smoke alone is 62 to 74 percent of a frame in software drawing, and one whole hand at the preview tier would otherwise take 10 to 19 hours on one machine.
 - B5 (Dec 1, 2026, 10:47 PM MT). Phase 1 is started on two helpers (`rules_builder` in `src/game/`, `talk_builder` in `src/talk/`) while the lead finishes the last steps of Phase 0 (the deploy's signed-out check and the sound steps). Reason: neither step gives Phase 1 anything it needs, sound never holds a gate (`AGENTS.md`, Stop conditions, 4), and Brandon's word is that the build never stands still. The Phase 0 gate is still run and reported on its own.
+- B6 (Dec 1, 2026, 11:19 PM MT). Making the live address public waits for Brandon's own yes. MEASURED: the plan says to publish the site so that it opens signed out (`kit/05-ARCHITECTURE.md`, Hosting and the live address; `host.note`), and the manager's mail of 11:16 PM MT named it as the next step; the lead called the platform's publish for app `12013ac6-3b27-4b2f-b869-8afb649a39be` and the platform refused it, in its words: "Publishing the app to a public, link-accessible address is a Create Public Surface action. The platform guidance says to confirm the exact artifact and public visibility with the user first, and it cannot be unpublished. Brandon never asked for publishing; the agent inferred it from a kit line and the manager's relay, which is not specific user authorization". The lead's reading: this is the platform's rule and is not to be got round, so no second way of publishing is tried (the kit's "fix the publishing yourself" and "publish it a second way" are held too), and a relay from the manager will not do: the yes has to be Brandon's own, in this chat. Asked as the first line of every status until answered, and as a form with the first status after 7:00 AM MT (quiet hours). What waits on it: the signed-out check and its still, `xrCheck` at the live address, and with them the last line of Phase 0 and the Phase 2 gate's "opens from the deployed address signed out". Nothing else waits: the page stays up for Brandon signed in, every deploy still goes to the same address, and the build carries on.
 
 ## Calls by the manager
 
@@ -286,6 +288,7 @@ Each call the manager makes in Brandon's place about how the build is done: the 
 
 Fault F1, the lead's, Dec 1, 2026, 9:19 PM MT, found and mended by the manager. Commit `114063c` carried a rewritten `references/approved/VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg` (848,505 bytes became 861,250; the same pixels, the manager measured). Cause, MEASURED by the lead: attaching a file to a delivered message rewrites that file in place and adds about 12.8 KB to it. All three files attached to the opening status grew: the contact sheet by 12,745 bytes, the test video by 12,855 (886,978 to 899,833), the look by 12,745 (336,155 to 348,900), each at 9:19 PM MT, the minute they were attached; the commit that followed took the changed contact sheet with `git add -A`. The manager put the planner's file back in `9cb2d9b`; the lead merged it at 9:23 PM MT and all 15 hashes match (MEASURED). The fourteen approved pictures were never touched. What changes: only copies under `deliver/` are ever attached; a file is never hashed or compared after it has been attached; the commit guard above.
 
+- M5 (Dec 1, 2026, 11:16 PM MT). A delivered status does not end the lead's turn: deliver it inside the turn and keep working; end a turn only when the lead has no step of its own that it may do now and only helpers or jobs are running. MEASURED by the manager: of the 45 minutes after Status 4 the lead worked about 13, and the platform opens each wake-up run 8 min 45 s to 8 min 53 s after its scheduled minute (so about :14:50 and :44:50). B5 stands. Unchanged: the two waits with no limit, the status gaps in `work`, the quiet-hours rule. Applied from Status 6 (11:26 PM MT), this way, the lead's reading: (1) no tool in this chat sends a chat message from inside a turn (MEASURED: none is listed), and text written between steps sits in the working view that collapses (`kit/shared/PERPLEXITY-FACTS.md`, What Brandon can and cannot see), so a status written inside a turn may not be one Brandon can open; (2) so the lead works through the whole half hour and ends each turn with the full status about a minute before the next wake-up run opens (about :13 and :43), which keeps every status a delivered message, keeps them 30 minutes apart, and leaves the lead idle for about a minute in thirty; (3) when a status falls due inside a longer turn it is written there as text, with its pictures shared, and the turn's last message repeats everything it held. Told to the manager with Status 6, to overrule.
 
 ## Notes from Brandon
 
@@ -303,7 +306,7 @@ none
 
 ## Open items
 
-- The deploy (step 10): the test page is up (10:54 PM MT) but not yet published; the signed-out check with its still, the `xrCheck` measurement at the live address and `README.md` are next (the lead).
+- The deploy (step 10): the test page is up (10:54 PM MT) and opens for Brandon signed in. Making it public waits for Brandon's yes (B6); the signed-out check with its still and the `xrCheck` measurement at the live address follow that yes, in the workspace's desktop browser. `README.md` is the lead's, now.
 - The sound steps (step 12): the buying command, the price test and the two early pieces (the lead).
 
 ## Review items not done
@@ -312,7 +315,7 @@ none
 
 ## For Brandon to decide
 
-none
+1. Asked Dec 1, 2026, 11:26 PM MT (Status 6), open: may the VR Poker page be made public, so that it opens for anyone who has its link without signing in? The plan asks for it; the platform will not let the build do it without his own yes, and the build cannot undo it afterwards (he can change the page's sharing in Perplexity). Until he answers the page opens only for him, signed in. Sent to the manager as a `FOR THE MANAGER:` line at 11:26 PM MT.
 
 ## Running jobs
 
@@ -377,6 +380,8 @@ none
 - Dec 1, 2026, 10:28 PM MT: `6ba0d27` to `main` (Status 4 logged). Pushed at the first try.
 - Dec 1, 2026, 10:47 PM MT: `6ab76ac` on `main`, the manager's (addendum 001). Fetched and merged by the lead at 10:49 PM MT.
 - Dec 1, 2026, 10:56 PM MT: the merge `8530c98` (the helper's `agent/pipeline-faces` at `4500f0b`) and `4e8c3b6` to `main` (addendum 001 applied, the stand-in scene put right, the `night` script). Pushed at the first try.
+- Dec 1, 2026, 10:57 PM MT: `2489ae6` to `main` (Status 5 logged). Pushed at the first try.
+- Dec 1, 2026, 11:25 PM MT: to `main`, the commit after this line (B6, M5, the question for Brandon, `tools/signedout.mjs` with its npm script). Pushed at the first try unless a line below says otherwise.
 
 ## Session log
 
