@@ -1,0 +1,907 @@
+VR Poker - A Night On Paper 03
+==============================
+Seed 3. Five-card draw, four seats in the order Donnie, You, Vince, Sal; Sal deals every hand.
+Each line: the time from the start of the night [minutes:seconds tick], then what happened. 60 ticks are one second.
+The player is a made-up one whose moves come from the seed. A "Why" after a man's move is the rule of his play that decided it.
+The talk is not joined in this night: no hook was given, so no line is said. The happenings a line would answer are all here.
+
+[00:00.00 tick      0] The night starts. The player sits down with $200. Night 1. Seed 3.
+
+---- Hand 1 ----
+[00:02.00 tick    120] The hand starts (early in the night).
+[00:02.00 tick    120] Sal calls for the ante: 1 stack ($10) each.
+[00:02.50 tick    150] Donnie antes $10.
+[00:03.00 tick    180] Vince antes $10.
+[00:03.50 tick    210] Sal antes $10.
+[00:06.18 tick    371] The player antes $10.
+[00:07.18 tick    431] Sal shuffles.
+[00:11.18 tick    671] Sal deals, one card at a time.
+[00:16.18 tick    971] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[00:16.18 tick    971] Tell: Donnie grins.
+[00:17.68 tick   1061] The betting before the draw starts. A bet is 1 stack ($10).
+[00:17.68 tick   1061] Donnie's turn: nothing to call.
+[00:17.70 tick   1062] The player pours a drink for Donnie: his tell shows plainly for the rest of this hand and the next 2 hands.
+[00:18.85 tick   1131] Donnie bets $10. Why: he holds a strong hand and bets it.
+[00:18.85 tick   1131] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[00:21.62 tick   1297] Not counted: the player tried knock; a knock is a check, and there is a bet to answer: it is still his turn.
+[00:24.58 tick   1475] The player folds.
+[00:24.58 tick   1475] Vince's turn: $10 to call.
+[00:27.72 tick   1663] Vince calls $10. Why: he holds one pair and calls.
+[00:27.72 tick   1663] Sal's turn: $10 to call.
+[00:28.80 tick   1728] Sal calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[00:28.80 tick   1728] The betting before the draw is over. The pot is $70. Still in: Donnie, Vince, Sal.
+[00:30.30 tick   1818] The draw. Each may give up as many as 3 cards; Sal draws last.
+[00:30.30 tick   1818] Donnie's draw.
+[00:32.92 tick   1975] Donnie swaps 1 card. Why: he keeps his two pair and takes one.
+[00:32.92 tick   1975] Vince's draw.
+[00:35.08 tick   2105] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[00:35.08 tick   2105] Sal's draw.
+[00:38.53 tick   2312] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[00:40.03 tick   2402] The betting after the draw starts. A bet is 2 stacks ($20).
+[00:40.03 tick   2402] Donnie's turn: nothing to call.
+[00:42.70 tick   2562] Donnie bets $20. Why: he holds a strong hand and bets it.
+[00:42.70 tick   2562] Vince's turn: $20 to call.
+[00:45.05 tick   2703] Vince calls $20. Why: he holds one pair and calls.
+[00:45.05 tick   2703] Sal's turn: $20 to call.
+[00:47.05 tick   2823] Sal folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[00:47.05 tick   2823] The betting after the draw is over. The pot is $110. Still in: Donnie, Vince.
+[00:48.55 tick   2913] The showdown between Donnie, Vince.
+[00:50.55 tick   3033] Donnie shows K♣ K♥ Q♦ 5♦ 5♠: two pair, kings and fives.
+[00:52.55 tick   3153] Vince shows A♠ 10♥ 7♦ 7♥ 3♣: pair of sevens.
+[00:54.05 tick   3243] The pot of $110 goes to Donnie (the best hand, two pair). Shares: Donnie $110.
+[00:56.55 tick   3393] Sal pushes the pot to Donnie.
+[00:58.55 tick   3513] Tell over: Donnie grins no longer.
+[00:58.55 tick   3513] The hand is over. Money: Donnie $270, the player $190, Vince $160, Sal $180.
+
+---- Hand 2 ----
+[01:00.55 tick   3633] The hand starts (early in the night).
+[01:00.55 tick   3633] Sal calls for the ante: 1 stack ($10) each.
+[01:01.05 tick   3663] Donnie antes $10.
+[01:01.55 tick   3693] Vince antes $10.
+[01:02.05 tick   3723] Sal antes $10.
+[01:06.15 tick   3969] The player antes $10.
+[01:07.15 tick   4029] Sal shuffles.
+[01:11.15 tick   4269] Sal deals, one card at a time.
+[01:16.15 tick   4569] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[01:17.65 tick   4659] The betting before the draw starts. A bet is 1 stack ($10).
+[01:17.65 tick   4659] Donnie's turn: nothing to call.
+[01:20.20 tick   4812] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[01:20.20 tick   4812] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[01:23.30 tick   4998] The player folds.
+[01:23.30 tick   4998] Vince's turn: $10 to call.
+[01:26.60 tick   5196] Vince calls $10. Why: he holds one pair and calls.
+[01:26.60 tick   5196] Sal's turn: $10 to call.
+[01:27.62 tick   5257] Sal calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[01:27.62 tick   5257] The betting before the draw is over. The pot is $70. Still in: Donnie, Vince, Sal.
+[01:29.12 tick   5347] The draw. Each may give up as many as 3 cards; Sal draws last.
+[01:29.12 tick   5347] Donnie's draw.
+[01:31.58 tick   5495] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[01:31.58 tick   5495] Vince's draw.
+[01:34.97 tick   5698] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[01:34.97 tick   5698] Sal's draw.
+[01:37.82 tick   5869] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[01:39.32 tick   5959] The betting after the draw starts. A bet is 2 stacks ($20).
+[01:39.32 tick   5959] Donnie's turn: nothing to call.
+[01:41.18 tick   6071] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[01:41.18 tick   6071] Vince's turn: $20 to call.
+[01:43.73 tick   6224] Vince calls $20. Why: he holds one pair and calls.
+[01:43.73 tick   6224] Sal's turn: $20 to call.
+[01:46.22 tick   6373] Sal folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[01:46.22 tick   6373] The betting after the draw is over. The pot is $110. Still in: Donnie, Vince.
+[01:47.72 tick   6463] The showdown between Donnie, Vince.
+[01:49.72 tick   6583] Donnie shows J♦ 9♣ 9♥ 6♠ 5♣: pair of nines.
+[01:51.72 tick   6703] Vince shows 10♣ 7♦ 7♥ 6♥ 2♦: pair of sevens.
+[01:53.22 tick   6793] The pot of $110 goes to Donnie (the best hand, one pair). Shares: Donnie $110.
+[01:55.72 tick   6943] Sal pushes the pot to Donnie.
+[01:57.72 tick   7063] The hand is over. Money: Donnie $340, the player $180, Vince $120, Sal $160.
+
+---- Hand 3 ----
+[01:59.72 tick   7183] The hand starts (early in the night).
+[01:59.72 tick   7183] Sal calls for the ante: 1 stack ($10) each.
+[02:00.22 tick   7213] Donnie antes $10.
+[02:00.72 tick   7243] Vince antes $10.
+[02:01.22 tick   7273] Sal antes $10.
+[02:05.75 tick   7545] The player antes $10.
+[02:06.75 tick   7605] Sal shuffles.
+[02:10.75 tick   7845] Sal deals, one card at a time.
+[02:15.75 tick   8145] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[02:17.25 tick   8235] The betting before the draw starts. A bet is 1 stack ($10).
+[02:17.25 tick   8235] Donnie's turn: nothing to call.
+[02:18.60 tick   8316] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[02:18.60 tick   8316] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[02:21.37 tick   8482] The player calls $10.
+[02:21.37 tick   8482] Vince's turn: $10 to call.
+[02:22.65 tick   8559] Vince calls $10. Why: he holds one pair and calls.
+[02:22.65 tick   8559] Sal's turn: $10 to call.
+[02:25.17 tick   8710] Sal calls $10. Why: he holds one pair and calls.
+[02:25.17 tick   8710] The betting before the draw is over. The pot is $80. Still in: Donnie, the player, Vince, Sal.
+[02:26.67 tick   8800] The draw. Each may give up as many as 3 cards; Sal draws last.
+[02:26.67 tick   8800] Donnie's draw.
+[02:28.78 tick   8927] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[02:28.78 tick   8927] The player's draw.
+[02:34.27 tick   9256] The player swaps 3 cards.
+[02:34.27 tick   9256] Vince's draw.
+[02:37.35 tick   9441] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[02:37.35 tick   9441] Sal's draw.
+[02:40.35 tick   9621] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[02:41.85 tick   9711] The betting after the draw starts. A bet is 2 stacks ($20).
+[02:41.85 tick   9711] Donnie's turn: nothing to call.
+[02:44.92 tick   9895] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[02:44.92 tick   9895] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[02:50.63 tick  10238] The player folds.
+[02:50.63 tick  10238] Vince's turn: $20 to call.
+[02:53.38 tick  10403] Vince calls $20. Why: he holds one pair and calls.
+[02:53.38 tick  10403] Sal's turn: $20 to call.
+[02:55.70 tick  10542] Sal calls $20. Why: he holds one pair and calls.
+[02:55.70 tick  10542] The betting after the draw is over. The pot is $140. Still in: Donnie, Vince, Sal.
+[02:57.20 tick  10632] The showdown between Donnie, Vince, Sal.
+[02:59.20 tick  10752] Donnie shows K♣ K♥ J♠ 10♥ 4♥: pair of kings.
+[03:01.20 tick  10872] Vince shows A♦ Q♠ 3♠ 2♥ 2♠: pair of twos.
+[03:03.20 tick  10992] Sal shows 9♦ 9♠ 7♠ 6♠ 4♦: pair of nines.
+[03:04.70 tick  11082] The pot of $140 goes to Donnie (the best hand, one pair). Shares: Donnie $140.
+[03:07.20 tick  11232] Sal pushes the pot to Donnie.
+[03:09.20 tick  11352] The hand is over. Money: Donnie $440, the player $160, Vince $80, Sal $120.
+
+---- Hand 4 ----
+[03:11.20 tick  11472] The hand starts (early in the night).
+[03:11.20 tick  11472] Sal calls for the ante: 1 stack ($10) each.
+[03:11.70 tick  11502] Donnie antes $10.
+[03:12.20 tick  11532] Vince antes $10.
+[03:12.70 tick  11562] Sal antes $10.
+[03:17.87 tick  11872] The player antes $10.
+[03:18.87 tick  11932] Sal shuffles.
+[03:22.87 tick  12172] Sal deals, one card at a time.
+[03:27.87 tick  12472] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[03:29.37 tick  12562] The betting before the draw starts. A bet is 1 stack ($10).
+[03:29.37 tick  12562] Donnie's turn: nothing to call.
+[03:30.85 tick  12651] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[03:30.85 tick  12651] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[03:34.50 tick  12870] The player calls $10.
+[03:34.50 tick  12870] Vince's turn: $10 to call.
+[03:36.17 tick  12970] Vince raises, putting in $20 (over Donnie). Why: he holds less than a pair and raises anyway: his bluff came up.
+[03:36.17 tick  12970] Sal's turn: $20 to call.
+[03:38.90 tick  13134] Sal calls $20. Why: he holds one pair and calls.
+[03:38.90 tick  13134] Donnie's turn: $10 to call.
+[03:41.37 tick  13282] Donnie calls $10. Why: he holds one pair and calls.
+[03:41.37 tick  13282] The player's turn: $10 to call.
+[03:46.00 tick  13560] The player calls $10.
+[03:46.00 tick  13560] The betting before the draw is over. The pot is $120. Still in: Donnie, the player, Vince, Sal.
+[03:47.50 tick  13650] The draw. Each may give up as many as 3 cards; Sal draws last.
+[03:47.50 tick  13650] Donnie's draw.
+[03:50.57 tick  13834] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[03:50.57 tick  13834] Tell: Donnie grins.
+[03:50.57 tick  13834] The player's draw.
+[03:53.77 tick  14026] Not counted: the player tried cards_past_line; more cards than the draw allows: they go back to him and it is still his turn.
+[03:57.95 tick  14277] The player swaps 3 cards.
+[03:57.95 tick  14277] Vince's draw.
+[04:00.65 tick  14439] Vince swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[04:00.65 tick  14439] Sal's draw.
+[04:03.32 tick  14599] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[04:04.82 tick  14689] The betting after the draw starts. A bet is 2 stacks ($20).
+[04:04.82 tick  14689] Donnie's turn: nothing to call.
+[04:06.45 tick  14787] Donnie bets $20. Why: he holds a strong hand and bets it.
+[04:06.45 tick  14787] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[04:10.23 tick  15014] The player calls $20.
+[04:10.23 tick  15014] Vince's turn: $20 to call.
+[04:12.83 tick  15170] Vince folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[04:12.83 tick  15170] Sal's turn: $20 to call.
+[04:15.37 tick  15322] Sal raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[04:15.37 tick  15322] Donnie's turn: $20 to call.
+[04:17.87 tick  15472] Donnie calls $20. Why: he holds two pair and calls: the bet has been raised already.
+[04:17.87 tick  15472] The player's turn: $20 to call.
+[04:21.10 tick  15666] The player calls $20.
+[04:21.10 tick  15666] The betting after the draw is over. The pot is $240. Still in: Donnie, the player, Sal.
+[04:22.60 tick  15756] The showdown between Donnie, the player, Sal.
+[04:24.60 tick  15876] Donnie shows A♦ A♥ 7♦ 7♥ 4♣: two pair, aces and sevens.
+[04:27.58 tick  16055] The player shows A♠ K♣ K♥ 7♠ 5♣: pair of kings.
+[04:29.58 tick  16175] Sal shows Q♣ Q♦ Q♥ 10♠ 9♣: three queens.
+[04:31.08 tick  16265] The pot of $240 goes to Sal (the best hand, three of a kind). Shares: Sal $240.
+[04:33.58 tick  16415] Sal pushes the pot to Sal.
+[04:35.58 tick  16535] Tell over: Donnie grins no longer.
+[04:35.58 tick  16535] The hand is over. Money: Donnie $370, the player $90, Vince $50, Sal $290.
+
+---- Hand 5 ----
+[04:37.58 tick  16655] The hand starts (middle in the night).
+[04:37.58 tick  16655] Sal calls for the ante: 1 stack ($10) each.
+[04:38.08 tick  16685] Donnie antes $10.
+[04:38.58 tick  16715] Vince antes $10.
+[04:39.08 tick  16745] Sal antes $10.
+[04:43.80 tick  17028] The player antes $10.
+[04:44.80 tick  17088] Sal shuffles.
+[04:48.80 tick  17328] Sal deals, one card at a time.
+[04:53.80 tick  17628] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[04:55.30 tick  17718] The betting before the draw starts. A bet is 1 stack ($10).
+[04:55.30 tick  17718] Donnie's turn: nothing to call.
+[04:58.63 tick  17918] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[04:58.63 tick  17918] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[05:05.27 tick  18316] The player folds.
+[05:05.27 tick  18316] Vince's turn: $10 to call.
+[05:06.48 tick  18389] Vince calls $10. Why: he holds one pair and calls.
+[05:06.48 tick  18389] Sal's turn: $10 to call.
+[05:08.05 tick  18483] Sal raises, putting in $20 (over Donnie). Why: he holds less than a pair and raises anyway: his bluff came up.
+[05:08.05 tick  18483] Tell: Sal puffs faster on his cigar.
+[05:08.05 tick  18483] Donnie's turn: $10 to call.
+[05:09.98 tick  18599] Donnie calls $10. Why: he holds one pair and calls.
+[05:09.98 tick  18599] Vince's turn: $10 to call.
+[05:12.70 tick  18762] Vince calls $10. Why: he holds one pair and calls.
+[05:12.70 tick  18762] The betting before the draw is over. The pot is $100. Still in: Donnie, Vince, Sal.
+[05:14.20 tick  18852] The draw. Each may give up as many as 3 cards; Sal draws last.
+[05:14.20 tick  18852] Donnie's draw.
+[05:17.15 tick  19029] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[05:17.15 tick  19029] Tell: Donnie grins.
+[05:17.15 tick  19029] Vince's draw.
+[05:20.52 tick  19231] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[05:20.52 tick  19231] Sal's draw.
+[05:23.90 tick  19434] Sal swaps 1 card. Why: he holds less than a pair and is bluffing, so he takes one card to look like two pair.
+[05:23.90 tick  19434] Tell over: Sal puffs faster on his cigar no longer.
+[05:25.40 tick  19524] The betting after the draw starts. A bet is 2 stacks ($20).
+[05:25.40 tick  19524] Donnie's turn: nothing to call.
+[05:28.85 tick  19731] Donnie bets $20. Why: he holds a strong hand and bets it.
+[05:28.85 tick  19731] Vince's turn: $20 to call.
+[05:30.72 tick  19843] Vince calls $20. Why: he holds one pair and calls.
+[05:30.72 tick  19843] Sal's turn: $20 to call.
+[05:33.08 tick  19985] Sal calls $20. Why: he holds one pair and calls.
+[05:33.08 tick  19985] The betting after the draw is over. The pot is $160. Still in: Donnie, Vince, Sal.
+[05:34.58 tick  20075] The showdown between Donnie, Vince, Sal.
+[05:36.58 tick  20195] Donnie shows A♦ A♠ J♣ J♥ 2♦: two pair, aces and jacks.
+[05:38.58 tick  20315] Vince shows Q♥ 8♠ 4♥ 2♥ 2♠: pair of twos.
+[05:40.58 tick  20435] Sal shows J♦ J♠ 8♦ 7♦ 5♥: pair of jacks.
+[05:42.08 tick  20525] The pot of $160 goes to Donnie (the best hand, two pair). Shares: Donnie $160.
+[05:44.58 tick  20675] Sal pushes the pot to Donnie.
+[05:46.58 tick  20795] Tell over: Donnie grins no longer.
+[05:46.58 tick  20795] The hand is over. Money: Donnie $480, the player $80, Vince $0, Sal $240.
+
+---- Hand 6 ----
+[05:48.58 tick  20915] The hand starts (middle in the night).
+[05:48.58 tick  20915] Sal calls for the ante: 1 stack ($10) each.
+[05:49.08 tick  20945] Donnie antes $10.
+[05:49.58 tick  20975] Vince is short and pulls $200 more out of his pocket (his first time tonight).
+[05:49.58 tick  20975] Vince antes $10.
+[05:50.08 tick  21005] Sal antes $10.
+[05:52.45 tick  21147] The player antes $10.
+[05:53.45 tick  21207] Sal shuffles.
+[05:57.45 tick  21447] Sal deals, one card at a time.
+[06:02.45 tick  21747] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[06:03.95 tick  21837] The betting before the draw starts. A bet is 1 stack ($10).
+[06:03.95 tick  21837] Donnie's turn: nothing to call.
+[06:06.05 tick  21963] Donnie bets $10. Why: he holds less than a pair and bets anyway: his bluff came up.
+[06:06.05 tick  21963] Tell: Donnie goes quiet.
+[06:06.05 tick  21963] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[06:13.13 tick  22388] The player calls $10.
+[06:13.13 tick  22388] Vince's turn: $10 to call.
+[06:15.43 tick  22526] Vince calls $10. Why: he holds one pair and calls.
+[06:15.43 tick  22526] Sal's turn: $10 to call.
+[06:18.32 tick  22699] Sal folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[06:18.32 tick  22699] The betting before the draw is over. The pot is $70. Still in: Donnie, the player, Vince.
+[06:19.82 tick  22789] The draw. Each may give up as many as 3 cards; Sal draws last.
+[06:19.82 tick  22789] Donnie's draw.
+[06:23.12 tick  22987] Donnie swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[06:23.12 tick  22987] The player's draw.
+[06:27.83 tick  23270] The player swaps 3 cards.
+[06:27.83 tick  23270] Vince's draw.
+[06:30.83 tick  23450] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[06:32.33 tick  23540] The betting after the draw starts. A bet is 2 stacks ($20).
+[06:32.33 tick  23540] Donnie's turn: nothing to call.
+[06:35.77 tick  23746] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[06:35.77 tick  23746] The player's turn: nothing to call.
+[06:40.37 tick  24022] Sal breaks a roll of the player's into stacks (0 rolls left, 6 stacks loose).
+[06:40.37 tick  24022] The player bets $20.
+[06:40.37 tick  24022] Vince's turn: $20 to call.
+[06:42.38 tick  24143] Vince calls $20. Why: he holds one pair and calls.
+[06:42.38 tick  24143] Donnie's turn: $20 to call.
+[06:44.32 tick  24259] Donnie folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[06:44.32 tick  24259] Tell over: Donnie goes quiet no longer.
+[06:44.32 tick  24259] The betting after the draw is over. The pot is $110. Still in: the player, Vince.
+[06:45.82 tick  24349] The showdown between the player, Vince.
+[06:48.30 tick  24498] The player shows 6♥ 4♠ 3♣ 3♥ 3♠: three threes.
+[06:50.30 tick  24618] Vince shows Q♣ Q♠ 9♠ 6♠ 2♣: pair of queens.
+[06:51.80 tick  24708] The pot of $110 goes to the player (the best hand, three of a kind). Shares: the player $110.
+[06:54.30 tick  24858] Sal pushes the pot to the player.
+[06:56.30 tick  24978] The hand is over. Money: Donnie $460, the player $150, Vince $160, Sal $230.
+
+---- Hand 7 ----
+[06:58.30 tick  25098] The hand starts (middle in the night).
+[06:58.30 tick  25098] Sal calls for the ante: 1 stack ($10) each.
+[06:58.80 tick  25128] Donnie antes $10.
+[06:59.30 tick  25158] Vince antes $10.
+[06:59.80 tick  25188] Sal antes $10.
+[07:05.80 tick  25548] The player has taken 6 seconds over his ante: nudge 1 is due. The game does not move for him.
+[07:14.80 tick  26088] The player has taken 15 seconds over his ante: nudge 2 is due. The game does not move for him.
+[07:17.32 tick  26239] The player antes $10.
+[07:18.32 tick  26299] Sal shuffles.
+[07:22.32 tick  26539] Sal deals, one card at a time.
+[07:27.32 tick  26839] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[07:28.82 tick  26929] The betting before the draw starts. A bet is 1 stack ($10).
+[07:28.82 tick  26929] Donnie's turn: nothing to call.
+[07:31.85 tick  27111] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[07:31.85 tick  27111] The player's turn: nothing to call.
+[07:38.45 tick  27507] The player checks.
+[07:38.45 tick  27507] Vince's turn: nothing to call.
+[07:40.05 tick  27603] Vince checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[07:40.05 tick  27603] Sal's turn: nothing to call.
+[07:42.63 tick  27758] Sal bets $10. Why: he holds less than a pair and bets anyway: his bluff came up.
+[07:42.63 tick  27758] Tell: Sal puffs faster on his cigar.
+[07:42.63 tick  27758] Donnie's turn: $10 to call.
+[07:44.50 tick  27870] Donnie calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[07:44.50 tick  27870] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[07:56.50 tick  28590] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[07:59.08 tick  28745] The player calls $10.
+[07:59.08 tick  28745] Vince's turn: $10 to call.
+[08:01.27 tick  28876] Vince folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[08:01.27 tick  28876] The betting before the draw is over. The pot is $70. Still in: Donnie, the player, Sal.
+[08:02.77 tick  28966] The draw. Each may give up as many as 3 cards; Sal draws last.
+[08:02.77 tick  28966] Donnie's draw.
+[08:04.85 tick  29091] Donnie swaps 2 cards. Why: he holds three cards of one suit and takes two: he chases.
+[08:04.85 tick  29091] The player's draw.
+[08:08.48 tick  29309] The player swaps 3 cards.
+[08:08.48 tick  29309] Sal's draw.
+[08:11.22 tick  29473] Sal swaps 1 card. Why: he holds less than a pair and is bluffing, so he takes one card to look like two pair.
+[08:12.72 tick  29563] The betting after the draw starts. A bet is 2 stacks ($20).
+[08:12.72 tick  29563] Donnie's turn: nothing to call.
+[08:12.73 tick  29564] Not counted: the player tried push_stacks; it is not his turn, so nothing counts and his things go back.
+[08:15.72 tick  29743] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[08:15.72 tick  29743] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[08:22.55 tick  30153] Not counted: the player tried push_stacks; too few stacks for the move: they stay past the line and it is still his turn.
+[08:26.77 tick  30406] The player calls $20.
+[08:26.77 tick  30406] Sal's turn: $20 to call.
+[08:28.93 tick  30536] Sal folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[08:28.93 tick  30536] Tell over: Sal puffs faster on his cigar no longer.
+[08:28.93 tick  30536] The betting after the draw is over. The pot is $110. Still in: Donnie, the player.
+[08:30.43 tick  30626] The showdown between Donnie, the player.
+[08:32.43 tick  30746] Donnie shows A♦ A♥ 10♦ 5♦ 3♠: pair of aces.
+[08:34.42 tick  30865] The player shows A♠ 9♦ 9♥ 7♣ 6♥: pair of nines.
+[08:35.92 tick  30955] The pot of $110 goes to Donnie (the best hand, one pair). Shares: Donnie $110.
+[08:38.42 tick  31105] Sal pushes the pot to Donnie.
+[08:40.42 tick  31225] The hand is over. Money: Donnie $530, the player $110, Vince $150, Sal $210.
+
+---- Hand 8 ----
+[08:42.42 tick  31345] The hand starts (middle in the night).
+[08:42.42 tick  31345] Sal calls for the ante: 1 stack ($10) each.
+[08:42.92 tick  31375] Donnie antes $10.
+[08:43.42 tick  31405] Vince antes $10.
+[08:43.92 tick  31435] Sal antes $10.
+[08:48.98 tick  31739] The player antes $10.
+[08:49.98 tick  31799] Sal shuffles.
+[08:53.98 tick  32039] Sal deals, one card at a time.
+[08:58.98 tick  32339] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[08:58.98 tick  32339] Tell: Donnie grins.
+[09:00.48 tick  32429] The betting before the draw starts. A bet is 1 stack ($10).
+[09:00.48 tick  32429] Donnie's turn: nothing to call.
+[09:03.02 tick  32581] Donnie bets $10. Why: he holds a strong hand and bets it.
+[09:03.02 tick  32581] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[09:07.18 tick  32831] The player calls $10.
+[09:07.18 tick  32831] Vince's turn: $10 to call.
+[09:09.40 tick  32964] Vince calls $10. Why: he holds one pair and calls.
+[09:09.40 tick  32964] Sal's turn: $10 to call.
+[09:11.45 tick  33087] Sal calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[09:11.45 tick  33087] The betting before the draw is over. The pot is $80. Still in: Donnie, the player, Vince, Sal.
+[09:12.95 tick  33177] The draw. Each may give up as many as 3 cards; Sal draws last.
+[09:12.95 tick  33177] Donnie's draw.
+[09:15.35 tick  33321] Donnie swaps 1 card. Why: he keeps his two pair and takes one.
+[09:15.35 tick  33321] The player's draw.
+[09:18.52 tick  33511] The player swaps 3 cards.
+[09:18.52 tick  33511] Vince's draw.
+[09:20.72 tick  33643] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[09:20.72 tick  33643] Sal's draw.
+[09:23.23 tick  33794] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[09:24.73 tick  33884] The betting after the draw starts. A bet is 2 stacks ($20).
+[09:24.73 tick  33884] Donnie's turn: nothing to call.
+[09:26.38 tick  33983] Donnie bets $20. Why: he holds a strong hand and bets it.
+[09:26.38 tick  33983] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[09:38.38 tick  34703] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[09:47.70 tick  35262] The player raises, putting in $40 (over Donnie).
+[09:47.70 tick  35262] Vince's turn: $40 to call.
+[09:50.03 tick  35402] Vince calls $40. Why: he holds one pair and calls a bet and a raise at once: this is one of his loose hands.
+[09:50.03 tick  35402] Sal's turn: $40 to call.
+[09:51.27 tick  35476] Sal calls $40. Why: he holds one pair and calls a bet and a raise at once: this is one of his loose hands.
+[09:51.27 tick  35476] Donnie's turn: $20 to call.
+[09:52.38 tick  35543] Donnie calls $20. Why: he holds two pair and calls: the bet has been raised already.
+[09:52.38 tick  35543] The betting after the draw is over. The pot is $240. Still in: Donnie, the player, Vince, Sal.
+[09:53.88 tick  35633] The showdown between Donnie, the player, Vince, Sal.
+[09:55.88 tick  35753] Donnie shows K♣ K♦ Q♣ Q♦ 9♠: two pair, kings and queens.
+[09:57.30 tick  35838] The player shows A♥ 9♥ 5♣ 5♥ 5♠: three fives.
+[09:59.30 tick  35958] Vince shows A♦ 10♦ 4♦ 4♥ 3♦: pair of fours.
+[10:01.30 tick  36078] Sal shows A♣ J♦ J♥ 9♦ 6♠: pair of jacks.
+[10:02.80 tick  36168] The pot of $240 goes to the player (the best hand, three of a kind). Shares: the player $240.
+[10:05.30 tick  36318] Sal pushes the pot to the player.
+[10:07.30 tick  36438] Tell over: Donnie grins no longer.
+[10:07.30 tick  36438] The hand is over. Money: Donnie $470, the player $290, Vince $90, Sal $150.
+
+---- Hand 9 ----
+[10:09.30 tick  36558] The hand starts (middle in the night).
+[10:09.30 tick  36558] Sal calls for the ante: 1 stack ($10) each.
+[10:09.80 tick  36588] Donnie antes $10.
+[10:10.30 tick  36618] Vince antes $10.
+[10:10.80 tick  36648] Sal antes $10.
+[10:13.93 tick  36836] The player antes $10.
+[10:14.93 tick  36896] Sal shuffles.
+[10:18.93 tick  37136] Sal deals, one card at a time.
+[10:23.93 tick  37436] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[10:25.43 tick  37526] The betting before the draw starts. A bet is 1 stack ($10).
+[10:25.43 tick  37526] Donnie's turn: nothing to call.
+[10:28.50 tick  37710] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[10:28.50 tick  37710] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[10:34.42 tick  38065] The player folds.
+[10:34.42 tick  38065] Vince's turn: $10 to call.
+[10:37.13 tick  38228] Vince calls $10. Why: he holds one pair and calls.
+[10:37.13 tick  38228] Sal's turn: $10 to call.
+[10:39.80 tick  38388] Sal raises, putting in $20 (over Donnie). Why: he holds a strong hand and raises.
+[10:39.80 tick  38388] Donnie's turn: $10 to call.
+[10:41.58 tick  38495] Donnie calls $10. Why: he holds one pair and calls.
+[10:41.58 tick  38495] Vince's turn: $10 to call.
+[10:43.77 tick  38626] Vince calls $10. Why: he holds one pair and calls.
+[10:43.77 tick  38626] The betting before the draw is over. The pot is $100. Still in: Donnie, Vince, Sal.
+[10:45.27 tick  38716] The draw. Each may give up as many as 3 cards; Sal draws last.
+[10:45.27 tick  38716] Donnie's draw.
+[10:47.67 tick  38860] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[10:47.67 tick  38860] Vince's draw.
+[10:49.87 tick  38992] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[10:49.87 tick  38992] Tell: Vince's toothpick stops moving.
+[10:49.87 tick  38992] Sal's draw.
+[10:52.45 tick  39147] Sal swaps 1 card. Why: he keeps his two pair and takes one.
+[10:53.95 tick  39237] The betting after the draw starts. A bet is 2 stacks ($20).
+[10:53.95 tick  39237] Donnie's turn: nothing to call.
+[10:55.67 tick  39340] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[10:55.67 tick  39340] Vince's turn: $20 to call.
+[10:58.77 tick  39526] Vince raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[10:58.77 tick  39526] Sal's turn: $40 to call.
+[11:00.60 tick  39636] Sal calls $40. Why: he holds two pair and calls: the bet has been raised already.
+[11:00.60 tick  39636] Donnie's turn: $20 to call.
+[11:01.83 tick  39710] Donnie calls $20. Why: he holds one pair and calls.
+[11:01.83 tick  39710] The betting after the draw is over. The pot is $220. Still in: Donnie, Vince, Sal.
+[11:03.33 tick  39800] The showdown between Donnie, Vince, Sal.
+[11:05.33 tick  39920] Donnie shows A♠ J♥ 9♥ 4♦ 4♥: pair of fours.
+[11:07.33 tick  40040] Vince shows K♣ K♥ 9♦ 8♣ 8♦: two pair, kings and eights.
+[11:09.33 tick  40160] Sal shows 5♣ 3♦ 3♠ 2♦ 2♥: two pair, threes and twos.
+[11:10.83 tick  40250] The pot of $220 goes to Vince (the best hand, two pair). Shares: Vince $220.
+[11:13.33 tick  40400] Sal pushes the pot to Vince.
+[11:15.33 tick  40520] Tell over: Vince's toothpick stops moving no longer.
+[11:15.33 tick  40520] The hand is over. Money: Donnie $400, the player $280, Vince $240, Sal $80.
+
+---- Hand 10 ----
+[11:17.33 tick  40640] The hand starts (middle in the night).
+[11:17.33 tick  40640] Sal calls for the ante: 1 stack ($10) each.
+[11:17.83 tick  40670] Donnie antes $10.
+[11:18.33 tick  40700] Vince antes $10.
+[11:18.83 tick  40730] Sal antes $10.
+[11:23.53 tick  41012] The player antes $10.
+[11:24.53 tick  41072] Sal shuffles.
+[11:28.53 tick  41312] Sal deals, one card at a time.
+[11:33.53 tick  41612] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[11:35.03 tick  41702] The betting before the draw starts. A bet is 1 stack ($10).
+[11:35.03 tick  41702] Donnie's turn: nothing to call.
+[11:38.32 tick  41899] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[11:38.32 tick  41899] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[11:50.32 tick  42619] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[11:59.97 tick  43198] The player folds.
+[11:59.97 tick  43198] Vince's turn: $10 to call.
+[12:01.85 tick  43311] Vince calls $10. Why: he holds one pair and calls.
+[12:01.85 tick  43311] Sal's turn: $10 to call.
+[12:03.23 tick  43394] Sal calls $10. Why: he holds one pair and calls.
+[12:03.23 tick  43394] The betting before the draw is over. The pot is $70. Still in: Donnie, Vince, Sal.
+[12:04.73 tick  43484] The draw. Each may give up as many as 3 cards; Sal draws last.
+[12:04.73 tick  43484] Donnie's draw.
+[12:07.38 tick  43643] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[12:07.38 tick  43643] Vince's draw.
+[12:10.38 tick  43823] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[12:10.38 tick  43823] Sal's draw.
+[12:13.47 tick  44008] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[12:14.97 tick  44098] The betting after the draw starts. A bet is 2 stacks ($20).
+[12:14.97 tick  44098] Donnie's turn: nothing to call.
+[12:17.00 tick  44220] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[12:17.00 tick  44220] Vince's turn: $20 to call.
+[12:20.30 tick  44418] Vince calls $20. Why: he holds one pair and calls.
+[12:20.30 tick  44418] Sal's turn: $20 to call.
+[12:23.68 tick  44621] Sal raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[12:23.68 tick  44621] Donnie's turn: $20 to call.
+[12:24.70 tick  44682] Donnie calls $20. Why: he holds one pair and calls.
+[12:24.70 tick  44682] Vince's turn: $20 to call.
+[12:27.48 tick  44849] Vince calls $20. Why: he holds one pair and calls.
+[12:27.48 tick  44849] The betting after the draw is over. The pot is $190. Still in: Donnie, Vince, Sal.
+[12:28.98 tick  44939] The showdown between Donnie, Vince, Sal.
+[12:30.98 tick  45059] Donnie shows K♣ J♠ 4♠ 3♦ 3♠: pair of threes.
+[12:32.98 tick  45179] Vince shows Q♠ 10♣ 4♣ 4♥ 2♣: pair of fours.
+[12:34.98 tick  45299] Sal shows A♦ A♥ A♠ Q♣ 9♣: three aces.
+[12:36.48 tick  45389] The pot of $190 goes to Sal (the best hand, three of a kind). Shares: Sal $190.
+[12:38.98 tick  45539] Sal pushes the pot to Sal.
+[12:40.98 tick  45659] The hand is over. Money: Donnie $340, the player $270, Vince $180, Sal $210.
+
+---- Hand 11 ----
+[12:42.98 tick  45779] The hand starts (middle in the night).
+[12:42.98 tick  45779] Sal calls for the ante: 1 stack ($10) each.
+[12:43.48 tick  45809] Donnie antes $10.
+[12:43.98 tick  45839] Vince antes $10.
+[12:44.48 tick  45869] Sal antes $10.
+[12:49.13 tick  46148] The player antes $10.
+[12:50.13 tick  46208] Sal shuffles.
+[12:54.13 tick  46448] Sal deals, one card at a time.
+[12:59.13 tick  46748] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[13:00.63 tick  46838] The betting before the draw starts. A bet is 1 stack ($10).
+[13:00.63 tick  46838] Donnie's turn: nothing to call.
+[13:03.65 tick  47019] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[13:03.65 tick  47019] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[13:09.88 tick  47393] The player calls $10.
+[13:09.88 tick  47393] Vince's turn: $10 to call.
+[13:11.70 tick  47502] Vince calls $10. Why: he holds one pair and calls.
+[13:11.70 tick  47502] Sal's turn: $10 to call.
+[13:15.08 tick  47705] Sal raises, putting in $20 (over Donnie). Why: he holds less than a pair and raises anyway: his bluff came up.
+[13:15.08 tick  47705] Tell: Sal puffs faster on his cigar.
+[13:15.08 tick  47705] Donnie's turn: $10 to call.
+[13:16.43 tick  47786] Donnie calls $10. Why: he holds one pair and calls.
+[13:16.43 tick  47786] The player's turn: $10 to call.
+[13:22.47 tick  48148] The player folds.
+[13:22.47 tick  48148] Vince's turn: $10 to call.
+[13:25.38 tick  48323] Vince calls $10. Why: he holds one pair and calls.
+[13:25.38 tick  48323] The betting before the draw is over. The pot is $110. Still in: Donnie, Vince, Sal.
+[13:26.88 tick  48413] The draw. Each may give up as many as 3 cards; Sal draws last.
+[13:26.88 tick  48413] Donnie's draw.
+[13:29.13 tick  48548] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[13:29.13 tick  48548] Vince's draw.
+[13:31.70 tick  48702] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[13:31.70 tick  48702] Sal's draw.
+[13:34.75 tick  48885] Sal swaps 1 card. Why: he holds less than a pair and is bluffing, so he takes one card to look like two pair.
+[13:36.25 tick  48975] The betting after the draw starts. A bet is 2 stacks ($20).
+[13:36.25 tick  48975] Donnie's turn: nothing to call.
+[13:39.25 tick  49155] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[13:39.25 tick  49155] Vince's turn: $20 to call.
+[13:40.58 tick  49235] Vince calls $20. Why: he holds one pair and calls.
+[13:40.58 tick  49235] Sal's turn: $20 to call.
+[13:43.37 tick  49402] Sal raises, putting in $40 (over Donnie). Why: he holds less than a pair and raises anyway: his bluff came up.
+[13:43.37 tick  49402] Donnie's turn: $20 to call.
+[13:45.43 tick  49526] Donnie calls $20. Why: he holds one pair and calls.
+[13:45.43 tick  49526] Vince's turn: $20 to call.
+[13:47.67 tick  49660] Vince calls $20. Why: he holds one pair and calls.
+[13:47.67 tick  49660] The betting after the draw is over. The pot is $230. Still in: Donnie, Vince, Sal.
+[13:49.17 tick  49750] The showdown between Donnie, Vince, Sal.
+[13:51.17 tick  49870] Donnie shows A♥ Q♣ 10♦ 10♠ 7♥: pair of tens.
+[13:53.17 tick  49990] Vince shows J♥ J♠ 10♥ 4♠ 2♠: pair of jacks.
+[13:55.17 tick  50110] Sal shows J♣ 10♣ 9♥ 6♦ 4♦: jack high.
+[13:56.67 tick  50200] The pot of $230 goes to Vince (the best hand, one pair). Shares: Vince $230.
+[13:59.17 tick  50350] Sal pushes the pot to Vince.
+[14:01.17 tick  50470] Tell over: Sal puffs faster on his cigar no longer.
+[14:01.17 tick  50470] The hand is over. Money: Donnie $270, the player $250, Vince $340, Sal $140.
+
+---- Hand 12 ----
+[14:03.17 tick  50590] The hand starts (middle in the night).
+[14:03.17 tick  50590] Sal calls for the ante: 1 stack ($10) each.
+[14:03.67 tick  50620] Donnie antes $10.
+[14:04.17 tick  50650] Vince antes $10.
+[14:04.67 tick  50680] Sal antes $10.
+[14:09.57 tick  50974] The player antes $10.
+[14:10.57 tick  51034] Sal shuffles.
+[14:14.57 tick  51274] Sal deals, one card at a time.
+[14:19.57 tick  51574] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[14:21.07 tick  51664] The betting before the draw starts. A bet is 1 stack ($10).
+[14:21.07 tick  51664] Donnie's turn: nothing to call.
+[14:22.97 tick  51778] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[14:22.97 tick  51778] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[14:26.47 tick  51988] The player calls $10.
+[14:26.47 tick  51988] Vince's turn: $10 to call.
+[14:28.77 tick  52126] Vince calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[14:28.77 tick  52126] Sal's turn: $10 to call.
+[14:31.15 tick  52269] Sal calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[14:31.15 tick  52269] The betting before the draw is over. The pot is $80. Still in: Donnie, the player, Vince, Sal.
+[14:32.65 tick  52359] The draw. Each may give up as many as 3 cards; Sal draws last.
+[14:32.65 tick  52359] Donnie's draw.
+[14:35.45 tick  52527] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[14:35.45 tick  52527] The player's draw.
+[14:42.53 tick  52952] The player swaps 3 cards.
+[14:42.53 tick  52952] Vince's draw.
+[14:45.17 tick  53110] Vince swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[14:45.17 tick  53110] Sal's draw.
+[14:48.17 tick  53290] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[14:49.67 tick  53380] The betting after the draw starts. A bet is 2 stacks ($20).
+[14:49.67 tick  53380] Donnie's turn: nothing to call.
+[14:51.67 tick  53500] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[14:51.67 tick  53500] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[14:56.82 tick  53809] The player folds.
+[14:56.82 tick  53809] Vince's turn: $20 to call.
+[14:59.52 tick  53971] Vince folds. Why: after the draw he still holds less than a pair and no bluff came up, so he folds.
+[14:59.52 tick  53971] Sal's turn: $20 to call.
+[15:01.40 tick  54084] Sal raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[15:01.40 tick  54084] Donnie's turn: $20 to call.
+[15:04.40 tick  54264] Donnie calls $20. Why: he holds one pair and calls.
+[15:04.40 tick  54264] The betting after the draw is over. The pot is $160. Still in: Donnie, Sal.
+[15:05.90 tick  54354] The showdown between Donnie, Sal.
+[15:07.90 tick  54474] Donnie shows A♦ J♦ 5♦ 5♥ 2♦: pair of fives.
+[15:09.90 tick  54594] Sal shows 10♣ 10♥ 10♠ 7♦ 6♥: three tens.
+[15:11.40 tick  54684] The pot of $160 goes to Sal (the best hand, three of a kind). Shares: Sal $160.
+[15:13.90 tick  54834] Sal pushes the pot to Sal.
+[15:15.90 tick  54954] The hand is over. Money: Donnie $210, the player $230, Vince $320, Sal $240.
+
+---- Hand 13 ----
+[15:17.90 tick  55074] The hand starts (late in the night).
+[15:17.90 tick  55074] Sal calls for the ante: 1 stack ($10) each.
+[15:18.40 tick  55104] Donnie antes $10.
+[15:18.90 tick  55134] Vince antes $10.
+[15:19.40 tick  55164] Sal antes $10.
+[15:21.83 tick  55310] The player antes $10.
+[15:22.83 tick  55370] Sal shuffles.
+[15:26.83 tick  55610] Sal deals, one card at a time.
+[15:31.83 tick  55910] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[15:31.83 tick  55910] Tell: Vince's toothpick stops moving.
+[15:33.33 tick  56000] The betting before the draw starts. A bet is 1 stack ($10).
+[15:33.33 tick  56000] Donnie's turn: nothing to call.
+[15:34.40 tick  56064] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[15:34.40 tick  56064] The player's turn: nothing to call.
+[15:40.62 tick  56437] The player bets $10.
+[15:40.62 tick  56437] Vince's turn: $10 to call.
+[15:41.97 tick  56518] Vince raises, putting in $20 (over the player). Why: he holds a strong hand and raises.
+[15:41.97 tick  56518] Sal's turn: $20 to call.
+[15:44.22 tick  56653] Sal calls $20. Why: he holds one pair and calls.
+[15:44.22 tick  56653] Donnie's turn: $20 to call.
+[15:46.73 tick  56804] Donnie calls $20. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[15:46.73 tick  56804] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[15:53.03 tick  57182] The player calls $10.
+[15:53.03 tick  57182] The betting before the draw is over. The pot is $120. Still in: Donnie, the player, Vince, Sal.
+[15:54.53 tick  57272] The draw. Each may give up as many as 3 cards; Sal draws last.
+[15:54.53 tick  57272] Donnie's draw.
+[15:56.98 tick  57419] Donnie swaps 2 cards. Why: he holds three cards of one suit and takes two: he chases.
+[15:56.98 tick  57419] The player's draw.
+[16:03.35 tick  57801] The player swaps 3 cards.
+[16:03.35 tick  57801] Vince's draw.
+[16:05.68 tick  57941] Vince swaps 2 cards. Why: he keeps his three of a kind and takes two.
+[16:05.68 tick  57941] Sal's draw.
+[16:08.20 tick  58092] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[16:09.70 tick  58182] The betting after the draw starts. A bet is 2 stacks ($20).
+[16:09.70 tick  58182] Donnie's turn: nothing to call.
+[16:12.53 tick  58352] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[16:12.53 tick  58352] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[16:16.32 tick  58579] The player calls $20.
+[16:16.32 tick  58579] Vince's turn: $20 to call.
+[16:17.40 tick  58644] Vince raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[16:17.40 tick  58644] Sal's turn: $40 to call.
+[16:20.28 tick  58817] Sal calls $40. Why: he holds two pair and calls: the bet has been raised already.
+[16:20.28 tick  58817] Donnie's turn: $20 to call.
+[16:21.53 tick  58892] Donnie calls $20. Why: he holds one pair and calls.
+[16:21.53 tick  58892] The player's turn: $20 to call.
+[16:27.63 tick  59258] The player calls $20.
+[16:27.63 tick  59258] The betting after the draw is over. The pot is $280. Still in: Donnie, the player, Vince, Sal.
+[16:29.13 tick  59348] The showdown between Donnie, the player, Vince, Sal.
+[16:31.13 tick  59468] Donnie shows J♥ 9♥ 7♥ 3♦ 3♥: pair of threes.
+[16:33.23 tick  59594] The player shows A♥ K♠ 10♦ 10♥ 9♠: pair of tens.
+[16:35.23 tick  59714] Vince shows K♦ K♥ 8♣ 8♥ 8♠: full house, eights over kings.
+[16:37.23 tick  59834] Sal shows 6♣ 5♦ 5♥ 4♦ 4♠: two pair, fives and fours.
+[16:38.73 tick  59924] The pot of $280 goes to Vince (the best hand, a full house). Shares: Vince $280.
+[16:41.23 tick  60074] Sal pushes the pot to Vince.
+[16:43.23 tick  60194] Tell over: Vince's toothpick stops moving no longer.
+[16:43.23 tick  60194] The hand is over. Money: Donnie $140, the player $160, Vince $530, Sal $170.
+
+---- Hand 14 ----
+[16:45.23 tick  60314] The hand starts (late in the night).
+[16:45.23 tick  60314] Sal calls for the ante: 1 stack ($10) each.
+[16:45.73 tick  60344] Donnie antes $10.
+[16:46.23 tick  60374] Vince antes $10.
+[16:46.73 tick  60404] Sal antes $10.
+[16:50.58 tick  60635] The player antes $10.
+[16:51.58 tick  60695] Sal shuffles.
+[16:55.58 tick  60935] Sal deals, one card at a time.
+[17:00.58 tick  61235] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[17:02.08 tick  61325] The betting before the draw starts. A bet is 1 stack ($10).
+[17:02.08 tick  61325] Donnie's turn: nothing to call.
+[17:04.37 tick  61462] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[17:04.37 tick  61462] The player's turn: nothing to call.
+[17:11.50 tick  61890] The player checks.
+[17:11.50 tick  61890] Vince's turn: nothing to call.
+[17:14.38 tick  62063] Vince checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[17:14.38 tick  62063] Sal's turn: nothing to call.
+[17:16.13 tick  62168] Sal bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[17:16.13 tick  62168] Donnie's turn: $10 to call.
+[17:19.55 tick  62373] Donnie raises, putting in $20 (over Sal). Why: he holds less than a pair and raises anyway: his bluff came up.
+[17:19.55 tick  62373] Tell: Donnie goes quiet.
+[17:19.55 tick  62373] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[17:26.43 tick  62786] The player calls $20.
+[17:26.43 tick  62786] Vince's turn: $20 to call.
+[17:28.82 tick  62929] Vince raises, putting in $30 (over Donnie; that was the last raise the round allows). Why: he holds less than a pair and raises anyway: his bluff came up.
+[17:28.82 tick  62929] Sal's turn: $20 to call.
+[17:30.90 tick  63054] Sal calls $20. Why: he holds one pair and calls.
+[17:30.90 tick  63054] Donnie's turn: $10 to call.
+[17:32.32 tick  63139] Donnie calls $10. Why: he holds less than a pair and stays in: this is one of his loose hands.
+[17:32.32 tick  63139] The player's turn: $10 to call.
+[17:39.23 tick  63554] The player calls $10.
+[17:39.23 tick  63554] The betting before the draw is over. The pot is $160. Still in: Donnie, the player, Vince, Sal.
+[17:40.73 tick  63644] The draw. Each may give up as many as 3 cards; Sal draws last.
+[17:40.73 tick  63644] Donnie's draw.
+[17:43.10 tick  63786] Donnie swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[17:43.10 tick  63786] Tell over: Donnie goes quiet no longer.
+[17:43.10 tick  63786] The player's draw.
+[17:45.87 tick  63952] The player swaps 3 cards.
+[17:45.87 tick  63952] Vince's draw.
+[17:48.98 tick  64139] Vince swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[17:48.98 tick  64139] Sal's draw.
+[17:51.93 tick  64316] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[17:53.43 tick  64406] The betting after the draw starts. A bet is 2 stacks ($20).
+[17:53.43 tick  64406] Donnie's turn: nothing to call.
+[17:55.13 tick  64508] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[17:55.13 tick  64508] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[18:07.13 tick  65228] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[18:16.08 tick  65765] The player calls $20.
+[18:16.08 tick  65765] Vince's turn: $20 to call.
+[18:18.58 tick  65915] Vince calls $20. Why: he holds one pair and calls.
+[18:18.58 tick  65915] Sal's turn: $20 to call.
+[18:20.15 tick  66009] Sal calls $20. Why: he holds one pair and calls.
+[18:20.15 tick  66009] The betting after the draw is over. The pot is $240. Still in: Donnie, the player, Vince, Sal.
+[18:21.65 tick  66099] The showdown between Donnie, the player, Vince, Sal.
+[18:23.65 tick  66219] Donnie shows K♣ J♦ J♥ 10♣ 5♦: pair of jacks.
+[18:25.77 tick  66346] The player shows J♣ J♠ 10♦ 6♥ 3♠: pair of jacks.
+[18:27.77 tick  66466] Vince shows A♠ 10♥ 10♠ 5♣ 4♣: pair of tens.
+[18:29.77 tick  66586] Sal shows Q♦ Q♠ 9♥ 8♥ 5♠: pair of queens.
+[18:31.27 tick  66676] The pot of $240 goes to Sal (the best hand, one pair). Shares: Sal $240.
+[18:33.77 tick  66826] Sal pushes the pot to Sal.
+[18:35.77 tick  66946] The hand is over. Money: Donnie $80, the player $100, Vince $470, Sal $350.
+
+---- Hand 15 ----
+[18:37.77 tick  67066] The hand starts (late in the night).
+[18:37.77 tick  67066] Sal calls for the ante: 1 stack ($10) each.
+[18:38.27 tick  67096] Donnie antes $10.
+[18:38.77 tick  67126] Vince antes $10.
+[18:39.27 tick  67156] Sal antes $10.
+[18:43.97 tick  67438] The player antes $10.
+[18:44.97 tick  67498] Sal shuffles.
+[18:48.97 tick  67738] Sal deals, one card at a time.
+[18:53.97 tick  68038] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[18:53.97 tick  68038] Tell: Vince's toothpick stops moving.
+[18:55.47 tick  68128] The betting before the draw starts. A bet is 1 stack ($10).
+[18:55.47 tick  68128] Donnie's turn: nothing to call.
+[18:58.67 tick  68320] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[18:58.67 tick  68320] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[19:04.67 tick  68680] The player calls $10.
+[19:04.67 tick  68680] Vince's turn: $10 to call.
+[19:07.37 tick  68842] Vince raises, putting in $20 (over Donnie). Why: he holds a strong hand and raises.
+[19:07.37 tick  68842] Sal's turn: $20 to call.
+[19:09.47 tick  68968] Sal folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[19:09.47 tick  68968] Donnie's turn: $10 to call.
+[19:10.63 tick  69038] Donnie calls $10. Why: he holds one pair and calls.
+[19:10.63 tick  69038] The player's turn: $10 to call.
+[19:14.00 tick  69240] The player calls $10.
+[19:14.00 tick  69240] The betting before the draw is over. The pot is $100. Still in: Donnie, the player, Vince.
+[19:15.50 tick  69330] The draw. Each may give up as many as 3 cards; Sal draws last.
+[19:15.50 tick  69330] Donnie's draw.
+[19:18.63 tick  69518] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[19:18.63 tick  69518] Tell: Donnie grins.
+[19:18.63 tick  69518] The player's draw.
+[19:21.52 tick  69691] The player swaps 3 cards.
+[19:21.52 tick  69691] Vince's draw.
+[19:24.45 tick  69867] Vince swaps 1 card. Why: he keeps his two pair and takes one.
+[19:25.95 tick  69957] The betting after the draw starts. A bet is 2 stacks ($20).
+[19:25.95 tick  69957] Donnie's turn: nothing to call.
+[19:27.00 tick  70020] Donnie bets $20. Why: he holds a strong hand and bets it.
+[19:27.00 tick  70020] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[19:32.65 tick  70359] The player calls $20.
+[19:32.65 tick  70359] Vince's turn: $20 to call.
+[19:35.77 tick  70546] Vince raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[19:35.77 tick  70546] Donnie's turn: $20 to call.
+[19:39.22 tick  70753] Donnie is short and pulls $200 more out of his pocket (his first time tonight).
+[19:39.22 tick  70753] Donnie raises, putting in $40 (over Vince; that was the last raise the round allows). Why: he holds a strong hand and raises.
+[19:39.22 tick  70753] The player's turn: $40 to call.
+[19:44.92 tick  71095] The player calls $40.
+[19:44.92 tick  71095] Vince's turn: $20 to call.
+[19:46.55 tick  71193] Vince calls $20. Why: he holds two pair and calls: the bet has been raised already.
+[19:46.55 tick  71193] The betting after the draw is over. The pot is $280. Still in: Donnie, the player, Vince.
+[19:48.05 tick  71283] The showdown between Donnie, the player, Vince.
+[19:50.05 tick  71403] Donnie shows K♣ K♦ K♥ 5♣ 3♦: three kings.
+[19:52.57 tick  71554] The player shows Q♠ 10♣ 9♥ 8♦ 8♠: pair of eights.
+[19:54.57 tick  71674] Vince shows A♠ 9♣ 9♦ 3♣ 3♠: two pair, nines and threes.
+[19:56.07 tick  71764] The pot of $280 goes to Donnie (the best hand, three of a kind). Shares: Donnie $280.
+[19:58.57 tick  71914] Sal pushes the pot to Donnie.
+[20:00.57 tick  72034] Tell over: Donnie grins no longer.
+[20:00.57 tick  72034] Tell over: Vince's toothpick stops moving no longer.
+[20:00.57 tick  72034] The hand is over. Money: Donnie $470, the player $10, Vince $380, Sal $340.
+
+---- Hand 16 ----
+[20:02.57 tick  72154] The hand starts (late in the night).
+[20:02.57 tick  72154] Sal calls for the ante: 1 stack ($10) each.
+[20:03.07 tick  72184] Donnie antes $10.
+[20:03.57 tick  72214] Vince antes $10.
+[20:04.07 tick  72244] Sal antes $10.
+[20:09.20 tick  72552] The player antes $10 and it is all he has: he is all in.
+[20:09.20 tick  72552] The player is all in (ante) for 0 stacks, his first time tonight. No more bets in this hand.
+[20:10.20 tick  72612] Sal shuffles.
+[20:14.20 tick  72852] Sal deals, one card at a time.
+[20:19.20 tick  73152] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[20:20.70 tick  73242] No betting before the draw: the player is all in and there are no more bets.
+[20:22.20 tick  73332] The draw. Each may give up as many as 3 cards; Sal draws last.
+[20:22.20 tick  73332] Donnie's draw.
+[20:25.02 tick  73501] Donnie swaps 2 cards. Why: he holds three cards of one suit and takes two: he chases.
+[20:25.02 tick  73501] The player's draw.
+[20:30.77 tick  73846] The player swaps 3 cards.
+[20:30.77 tick  73846] Vince's draw.
+[20:33.07 tick  73984] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[20:33.07 tick  73984] Sal's draw.
+[20:35.67 tick  74140] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[20:37.17 tick  74230] No betting after the draw: the player is all in and there are no more bets.
+[20:38.67 tick  74320] The showdown between Donnie, the player, Vince, Sal.
+[20:40.67 tick  74440] Donnie shows 10♠ 9♦ 9♠ 8♠ 4♠: pair of nines.
+[20:42.60 tick  74556] The player shows K♦ Q♣ Q♠ J♦ 3♥: pair of queens.
+[20:44.60 tick  74676] Vince shows A♦ 6♣ 4♣ 4♥ 3♠: pair of fours.
+[20:46.60 tick  74796] Sal shows A♠ K♠ Q♥ 10♣ 10♥: pair of tens.
+[20:48.10 tick  74886] The pot of $40 goes to the player (the best hand, one pair). Shares: the player $40.
+[20:50.60 tick  75036] Sal pushes the pot to the player.
+[20:52.60 tick  75156] The hand is over. Money: Donnie $460, the player $40, Vince $370, Sal $330.
+
+---- Hand 17 ----
+[20:54.60 tick  75276] The hand starts (late in the night).
+[20:54.60 tick  75276] Sal calls for the ante: 1 stack ($10) each.
+[20:55.10 tick  75306] Donnie antes $10.
+[20:55.60 tick  75336] Vince antes $10.
+[20:56.10 tick  75366] Sal antes $10.
+[21:02.10 tick  75726] The player has taken 6 seconds over his ante: nudge 1 is due. The game does not move for him.
+[21:11.10 tick  76266] The player has taken 15 seconds over his ante: nudge 2 is due. The game does not move for him.
+[21:13.20 tick  76392] The player antes $10.
+[21:14.20 tick  76452] Sal shuffles.
+[21:18.20 tick  76692] Sal deals, one card at a time.
+[21:23.20 tick  76992] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[21:24.70 tick  77082] The betting before the draw starts. A bet is 1 stack ($10).
+[21:24.70 tick  77082] Donnie's turn: nothing to call.
+[21:24.72 tick  77083] Not counted: the player tried push_stacks; it is not his turn, so nothing counts and his things go back.
+[21:26.12 tick  77167] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[21:26.12 tick  77167] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[21:32.47 tick  77548] The player calls $10.
+[21:32.47 tick  77548] Vince's turn: $10 to call.
+[21:35.78 tick  77747] Vince folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[21:35.78 tick  77747] Sal's turn: $10 to call.
+[21:37.28 tick  77837] Sal calls $10. Why: he holds one pair and calls.
+[21:37.28 tick  77837] The betting before the draw is over. The pot is $70. Still in: Donnie, the player, Sal.
+[21:38.78 tick  77927] The draw. Each may give up as many as 3 cards; Sal draws last.
+[21:38.78 tick  77927] Donnie's draw.
+[21:41.00 tick  78060] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[21:41.00 tick  78060] Tell: Donnie grins.
+[21:41.00 tick  78060] The player's draw.
+[21:44.30 tick  78258] The player swaps 3 cards.
+[21:44.30 tick  78258] Sal's draw.
+[21:47.62 tick  78457] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[21:49.12 tick  78547] The betting after the draw starts. A bet is 2 stacks ($20).
+[21:49.12 tick  78547] Donnie's turn: nothing to call.
+[21:51.28 tick  78677] Donnie bets $20. Why: he holds a strong hand and bets it.
+[21:51.28 tick  78677] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[22:03.28 tick  79397] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[22:13.82 tick  80029] The player calls $20 (he is all in).
+[22:13.82 tick  80029] The player is all in (call) for 2 stacks. No more bets in this hand.
+[22:13.82 tick  80029] Sal's turn: $20 to call.
+[22:16.33 tick  80180] Sal calls $20. Why: he holds a strong hand and calls: no raise is open to him.
+[22:16.33 tick  80180] The betting after the draw is over. The pot is $130. Still in: Donnie, the player, Sal.
+[22:17.83 tick  80270] The showdown between Donnie, the player, Sal.
+[22:19.83 tick  80390] Donnie shows A♦ A♥ A♠ 6♦ 2♦: three aces.
+[22:22.57 tick  80554] The player shows K♣ K♥ J♥ 10♥ 5♥: pair of kings.
+[22:24.57 tick  80674] Sal shows Q♣ 10♣ 10♦ 3♣ 3♠: two pair, tens and threes.
+[22:26.07 tick  80764] The pot of $130 goes to Donnie (the best hand, three of a kind). Shares: Donnie $130.
+[22:28.57 tick  80914] Sal pushes the pot to Donnie.
+[22:30.57 tick  81034] Tell over: Donnie grins no longer.
+[22:30.57 tick  81034] The hand is over. Money: Donnie $550, the player $0, Vince $360, Sal $290.
+
+---- Hand 18 (the hand for the keys) ----
+[22:32.57 tick  81154] The hand for the keys.
+[22:32.57 tick  81154] The player is out of money.
+[22:32.57 tick  81154] Sal offers one more hand for the car keys. The player has 20 seconds to put them past the line.
+[22:38.92 tick  81535] The player puts his car keys past the line.
+[22:40.42 tick  81625] Donnie puts $50 in against the keys.
+[22:41.92 tick  81715] Vince puts $50 in against the keys.
+[22:43.42 tick  81805] Sal puts $50 in against the keys.
+[22:44.42 tick  81865] Sal shuffles.
+[22:48.42 tick  82105] Sal deals, one card at a time.
+[22:53.42 tick  82405] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[22:54.92 tick  82495] No betting before the draw: there is no betting in the hand for the keys.
+[22:56.42 tick  82585] The draw. Each may give up as many as 3 cards; Sal draws last.
+[22:56.42 tick  82585] Donnie's draw.
+[22:59.92 tick  82795] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[22:59.92 tick  82795] The player's draw.
+[23:03.33 tick  83000] The player swaps 3 cards.
+[23:03.33 tick  83000] Vince's draw.
+[23:06.25 tick  83175] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[23:06.25 tick  83175] Sal's draw.
+[23:08.75 tick  83325] Sal swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[23:10.25 tick  83415] No betting after the draw: there is no betting in the hand for the keys.
+[23:11.75 tick  83505] The showdown between Donnie, the player, Vince, Sal.
+[23:13.75 tick  83625] Donnie shows J♦ 10♠ 9♦ 9♥ 3♠: pair of nines.
+[23:15.12 tick  83707] The player shows 9♠ 7♥ 4♥ 4♠ 2♣: pair of fours.
+[23:17.12 tick  83827] Vince shows K♥ 10♦ 6♦ 6♥ 4♦: pair of sixes.
+[23:19.12 tick  83947] Sal shows A♦ K♣ Q♠ 8♣ 8♠: pair of eights.
+[23:20.62 tick  84037] The pot of $150 goes to Donnie (the best hand, one pair). Shares: Donnie $150.
+[23:23.12 tick  84187] Sal pushes the pot to Donnie.
+[23:23.12 tick  84187] The player loses the hand for the keys.
+[23:25.12 tick  84307] The hand is over. Money: Donnie $650, the player $0, Vince $310, Sal $240.
+
+[23:29.12 tick  84547] The night is over: the player lost the hand for his car keys. 18 hands were started. The player has $0.
+
+In all: 860 happenings, 18 hands, 155 moves, 5 tries not counted, 0 lines said.
+The referee (src/game/referee.ts) followed every happening of this night and found nothing against the rules; the money added up after every happening.

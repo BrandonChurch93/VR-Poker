@@ -1,0 +1,45 @@
+{
+  "what": "the three kept nights of the Phase 1 gate",
+  "madeAt": "Dec 1, 2026, 11:32 PM MT",
+  "by": "rules_builder",
+  "commit": "b1ab188",
+  "talk": "The talk is not joined in this night: no hook was given, so no line is said. The happenings a line would answer are all here.",
+  "nights": [
+    {
+      "file": "VR Poker - A Night On Paper 01.txt",
+      "seed": 1987,
+      "hands": 23,
+      "happenings": 1074,
+      "ticks": 101011,
+      "ended": "left",
+      "playerDollars": 840,
+      "refereeProblems": 0,
+      "sameTwice": true,
+      "sha256": "c4b696a0849e61b443b9fbb0f4823226c73b7d0cae5616d8ce0ee879c29dbd5c"
+    },
+    {
+      "file": "VR Poker - A Night On Paper 02.txt",
+      "seed": 2,
+      "hands": 13,
+      "happenings": 611,
+      "ticks": 57533,
+      "ended": "kept_keys",
+      "playerDollars": 0,
+      "refereeProblems": 0,
+      "sameTwice": true,
+      "sha256": "65e80eed72e18c9a08f6dfa77b51aff42e3a44a3a8fcde97efd2e10530cb6591"
+    },
+    {
+      "file": "VR Poker - A Night On Paper 03.txt",
+      "seed": 3,
+      "hands": 18,
+      "happenings": 860,
+      "ticks": 84547,
+      "ended": "lost_keys_hand",
+      "playerDollars": 0,
+      "refereeProblems": 0,
+      "sameTwice": true,
+      "sha256": "8ebcb90af3a61de14ddac34b9fbd1347b38d5cd5a5eb0456fee36936b568afa3"
+    }
+  ]
+}
