@@ -1,0 +1,1886 @@
+{
+ "note": "kit/addenda/009, section 4 (M23). Written by node pipeline/sound/timing.mjs. Measures only; no row was timed again.",
+ "when": "Dec 2, 2026, 4:17 AM MT",
+ "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+ "numbers": {
+  "toleranceSeconds": 0.1,
+  "sliceSeconds": 0.01,
+  "silenceDbUnderPeak": 40,
+  "edgeSlackSeconds": 0.02
+ },
+ "rows": [
+  {
+   "id": "A1.02",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.04,
+    "to": 1.09
+   },
+   "words": 3,
+   "found": 2,
+   "worst": 0.05999999999999994,
+   "outside": [
+    "Ante"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "gentlemen",
+     "start": 0.56
+    },
+    {
+     "t": "gentlemen",
+     "start": 0.62
+    }
+   ]
+  },
+  {
+   "id": "A2.01",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.0599999999999996
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.32000000000000006,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "wild",
+     "start": 1.84
+    },
+    {
+     "t": "wild",
+     "start": 1.52
+    }
+   ]
+  },
+  {
+   "id": "A3.07",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.81
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.10999999999999999,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "to",
+     "start": 0.35
+    },
+    {
+     "t": "to",
+     "start": 0.24
+    }
+   ]
+  },
+  {
+   "id": "A5.01",
+   "piece": "hand",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.22
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.48,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "cards",
+     "start": 0.48
+    },
+    {
+     "t": "cards",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A5.07",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.15,
+    "to": 0.72
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.23,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "one",
+     "start": 0.23
+    },
+    {
+     "t": "one",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A5.16",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.4299999999999997
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.26,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "give",
+     "start": 0.26
+    },
+    {
+     "t": "give",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A5.20",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.2
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.358,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "dealer",
+     "start": 0.358
+    },
+    {
+     "t": "dealer",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A5.27",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.04
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.05,
+   "outside": [],
+   "state": "within",
+   "worstPair": [
+    {
+     "t": "two",
+     "start": 0.05
+    },
+    {
+     "t": "two",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A5.33",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.35
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.23,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "bets",
+     "start": 0.23
+    },
+    {
+     "t": "bets",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A6.11",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 2.88
+   },
+   "words": 9,
+   "found": 9,
+   "worst": 0.19999999999999973,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "i",
+     "start": 2.4
+    },
+    {
+     "t": "i",
+     "start": 2.2
+    }
+   ]
+  },
+  {
+   "id": "A6.22",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.27
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.21,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "lets",
+     "start": 0.21
+    },
+    {
+     "t": "lets",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A6.27",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 2.1399999999999997
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.1200000000000001,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "feeling",
+     "start": 1.6
+    },
+    {
+     "t": "feeling",
+     "start": 1.48
+    }
+   ]
+  },
+  {
+   "id": "A6.34",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.58
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.06,
+   "outside": [],
+   "state": "within",
+   "worstPair": [
+    {
+     "t": "call",
+     "start": 0.06
+    },
+    {
+     "t": "call",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A6.38",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.19
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.16,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "ill",
+     "start": 0.16
+    },
+    {
+     "t": "ill",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A6.43",
+   "piece": "hand",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.02,
+    "to": 2.07
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.08000000000000007,
+   "outside": [],
+   "state": "within",
+   "worstPair": [
+    {
+     "t": "it",
+     "start": 1.76
+    },
+    {
+     "t": "it",
+     "start": 1.68
+    }
+   ]
+  },
+  {
+   "id": "A6.48",
+   "piece": "hand",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.97
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.434,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "raise",
+     "start": 0.434
+    },
+    {
+     "t": "raise",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A6.66",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.4299999999999997
+   },
+   "words": 2,
+   "found": 2,
+   "worst": 0.2300000000000002,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "fold",
+     "start": 1.87
+    },
+    {
+     "t": "fold",
+     "start": 1.64
+    }
+   ]
+  },
+  {
+   "id": "A6.79",
+   "piece": "hand",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.3
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 1.05,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "aw",
+     "start": 1.05
+    },
+    {
+     "t": "aw",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A7.01",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.62
+   },
+   "words": 2,
+   "found": 2,
+   "worst": 0.13,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "show",
+     "start": 0.13
+    },
+    {
+     "t": "show",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "A7.09",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.38
+   },
+   "words": 2,
+   "found": 2,
+   "worst": 0.16999999999999993,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "vince",
+     "start": 0.81
+    },
+    {
+     "t": "vince",
+     "start": 0.98
+    }
+   ]
+  },
+  {
+   "id": "A9.16",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.97
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.09999999999999987,
+   "outside": [
+    "Two"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "is",
+     "start": 1.12
+    },
+    {
+     "t": "is",
+     "start": 1.22
+    }
+   ]
+  },
+  {
+   "id": "A10.18",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.72
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.1399999999999999,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "for",
+     "start": 0.7
+    },
+    {
+     "t": "for",
+     "start": 0.56
+    }
+   ]
+  },
+  {
+   "id": "A10.41",
+   "piece": "hand",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.21
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.79,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "that",
+     "start": 1.93
+    },
+    {
+     "t": "that",
+     "start": 1.14
+    }
+   ]
+  },
+  {
+   "id": "C6.19",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.6999999999999997
+   },
+   "words": 9,
+   "found": 9,
+   "worst": 0.1399999999999999,
+   "outside": [
+    "glass!"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "got",
+     "start": 1.44
+    },
+    {
+     "t": "got",
+     "start": 1.3
+    }
+   ]
+  },
+  {
+   "id": "C6.20",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 4.13
+   },
+   "words": 11,
+   "found": 11,
+   "worst": 0.43000000000000016,
+   "outside": [
+    "peanut."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "with",
+     "start": 2.89
+    },
+    {
+     "t": "with",
+     "start": 2.46
+    }
+   ]
+  },
+  {
+   "id": "C6.21",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.42
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 2.17,
+   "outside": [
+    "Heh."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "heh",
+     "start": 2.17
+    },
+    {
+     "t": "heh",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "C6.22",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.56
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.2600000000000001,
+   "outside": [
+    "laugh?"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "laugh",
+     "start": 1.08
+    },
+    {
+     "t": "laugh",
+     "start": 0.82
+    }
+   ]
+  },
+  {
+   "id": "C6.23",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.5799999999999996
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.3599999999999999,
+   "outside": [
+    "down!"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "down",
+     "start": 2.38
+    },
+    {
+     "t": "down",
+     "start": 2.02
+    }
+   ]
+  },
+  {
+   "id": "C6.24",
+   "piece": "peanut",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.85
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.14,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "no",
+     "start": 0.14
+    },
+    {
+     "t": "no",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "C14.01",
+   "piece": "head",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.92
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.32999999999999985,
+   "outside": [
+    "head."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "friend",
+     "start": 1.65
+    },
+    {
+     "t": "friend",
+     "start": 1.32
+    }
+   ]
+  },
+  {
+   "id": "C14.02",
+   "piece": "head",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.3499999999999996
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.72,
+   "outside": [
+    "pal!"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "nobody",
+     "start": 1.7
+    },
+    {
+     "t": "nobody",
+     "start": 0.98
+    }
+   ]
+  },
+  {
+   "id": "C14.03",
+   "piece": "head",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.44
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.17,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "lou",
+     "start": 0.17
+    },
+    {
+     "t": "lou",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "C14.04",
+   "piece": "head",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.01
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.71,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "florida",
+     "start": 0.71
+    },
+    {
+     "t": "florida",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D1.01",
+   "piece": "debt",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.9299999999999997
+   },
+   "words": 7,
+   "found": 7,
+   "worst": 0.27,
+   "outside": [
+    "you."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "i",
+     "start": 2.29
+    },
+    {
+     "t": "i",
+     "start": 2.02
+    }
+   ]
+  },
+  {
+   "id": "D1.02",
+   "piece": "debt",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.76
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.467,
+   "outside": [
+    "Sixty."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "sixty",
+     "start": 0.467
+    },
+    {
+     "t": "sixty",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D1.03",
+   "piece": "debt",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.0999999999999996
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.3700000000000001,
+   "outside": [
+    "it."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "im",
+     "start": 1.31
+    },
+    {
+     "t": "im",
+     "start": 0.94
+    }
+   ]
+  },
+  {
+   "id": "D1.04",
+   "piece": "debt",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.3699999999999997
+   },
+   "words": 7,
+   "found": 7,
+   "worst": 0.22999999999999998,
+   "outside": [
+    "it."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "you",
+     "start": 1.73
+    },
+    {
+     "t": "you",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "id": "D1.11",
+   "piece": "mustache",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.03
+   },
+   "words": 7,
+   "found": 7,
+   "worst": 0.16000000000000014,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "working",
+     "start": 2.44
+    },
+    {
+     "t": "working",
+     "start": 2.28
+    }
+   ]
+  },
+  {
+   "id": "D1.12",
+   "piece": "mustache",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.0799999999999996
+   },
+   "words": 7,
+   "found": 7,
+   "worst": 0.17000000000000004,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "like",
+     "start": 0.65
+    },
+    {
+     "t": "like",
+     "start": 0.48
+    }
+   ]
+  },
+  {
+   "id": "D1.13",
+   "piece": "mustache",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.0999999999999996
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.25,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "months",
+     "start": 1.43
+    },
+    {
+     "t": "months",
+     "start": 1.18
+    }
+   ]
+  },
+  {
+   "id": "D1.14",
+   "piece": "mustache",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.2699999999999996
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.20999999999999996,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "more",
+     "start": 2.31
+    },
+    {
+     "t": "more",
+     "start": 2.52
+    }
+   ]
+  },
+  {
+   "id": "D1.79",
+   "piece": "bottle",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.34
+   },
+   "words": 10,
+   "found": 10,
+   "worst": 0.18,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "is",
+     "start": 0.52
+    },
+    {
+     "t": "is",
+     "start": 0.34
+    }
+   ]
+  },
+  {
+   "id": "D1.80",
+   "piece": "bottle",
+   "model": "small.en",
+   "sound": {
+    "from": 0.06,
+    "to": 3.5999999999999996
+   },
+   "words": 11,
+   "found": 11,
+   "worst": 0.12,
+   "outside": [
+    "It's",
+    "bottle."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "stuff",
+     "start": 0.88
+    },
+    {
+     "t": "stuff",
+     "start": 0.76
+    }
+   ]
+  },
+  {
+   "id": "D1.81",
+   "piece": "bottle",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 2.1799999999999997
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.30000000000000004,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "never",
+     "start": 1.06
+    },
+    {
+     "t": "never",
+     "start": 0.76
+    }
+   ]
+  },
+  {
+   "id": "D1.82",
+   "piece": "bottle",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.07
+   },
+   "words": 5,
+   "found": 3,
+   "worst": 0.09999999999999998,
+   "outside": [],
+   "state": "within, not every word found by the tool",
+   "worstPair": [
+    {
+     "t": "that",
+     "start": 0.86
+    },
+    {
+     "t": "that",
+     "start": 0.76
+    }
+   ]
+  },
+  {
+   "id": "D1.r01",
+   "piece": "debt",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.15
+   },
+   "words": 0,
+   "found": 0,
+   "worst": null,
+   "outside": [],
+   "state": "no words",
+   "worstPair": null
+  },
+  {
+   "id": "D1.r03",
+   "piece": "mustache",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.1599999999999997
+   },
+   "words": 0,
+   "found": 0,
+   "worst": null,
+   "outside": [],
+   "state": "no words",
+   "worstPair": null
+  },
+  {
+   "id": "D2.01",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.2199999999999998
+   },
+   "words": 13,
+   "found": 13,
+   "worst": 0.19999999999999973,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "nine",
+     "start": 2.84
+    },
+    {
+     "t": "nine",
+     "start": 2.64
+    }
+   ]
+  },
+  {
+   "id": "D2.02",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.9699999999999998
+   },
+   "words": 4,
+   "found": 3,
+   "worst": 0.53,
+   "outside": [
+    "go."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "here",
+     "start": 1.81
+    },
+    {
+     "t": "here",
+     "start": 1.28
+    }
+   ]
+  },
+  {
+   "id": "D2.03",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 5.609999999999999
+   },
+   "words": 19,
+   "found": 19,
+   "worst": 0.2270000000000003,
+   "outside": [
+    "True",
+    "me."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "for",
+     "start": 4.947
+    },
+    {
+     "t": "for",
+     "start": 4.72
+    }
+   ]
+  },
+  {
+   "id": "D2.04",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.18
+   },
+   "words": 4,
+   "found": 3,
+   "worst": 0.16,
+   "outside": [
+    "A",
+    "signal"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "signal",
+     "start": 0
+    },
+    {
+     "t": "signal",
+     "start": 0.16
+    }
+   ]
+  },
+  {
+   "id": "D2.05",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.34
+   },
+   "words": 14,
+   "found": 14,
+   "worst": 0.2,
+   "outside": [
+    "Like"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "she",
+     "start": 0.14
+    },
+    {
+     "t": "she",
+     "start": 0.34
+    }
+   ]
+  },
+  {
+   "id": "D2.06",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 4.91
+   },
+   "words": 12,
+   "found": 12,
+   "worst": 0.18900000000000006,
+   "outside": [
+    "Kid,"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "the",
+     "start": 1.511
+    },
+    {
+     "t": "the",
+     "start": 1.7
+    }
+   ]
+  },
+  {
+   "id": "D2.07",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0,
+    "to": 2.32
+   },
+   "words": 8,
+   "found": 8,
+   "worst": 0.18800000000000003,
+   "outside": [
+    "That's"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "what",
+     "start": 0.152
+    },
+    {
+     "t": "what",
+     "start": 0.34
+    }
+   ]
+  },
+  {
+   "id": "D2.08",
+   "piece": "weather",
+   "model": "medium.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.96
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.26800000000000007,
+   "outside": [
+    "Why'd",
+    "end?"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "it",
+     "start": 0.292
+    },
+    {
+     "t": "it",
+     "start": 0.56
+    }
+   ]
+  },
+  {
+   "id": "D2.09",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 4.1899999999999995
+   },
+   "words": 13,
+   "found": 13,
+   "worst": 0.2570000000000001,
+   "outside": [
+    "She"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "she",
+     "start": 1.263
+    },
+    {
+     "t": "she",
+     "start": 1.52
+    }
+   ]
+  },
+  {
+   "id": "D2.10",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 3.4499999999999997
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.6070000000000002,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "allergies",
+     "start": 2.133
+    },
+    {
+     "t": "allergies",
+     "start": 2.74
+    }
+   ]
+  },
+  {
+   "id": "D2.11",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 0.93
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.427,
+   "outside": [
+    "You're",
+    "an"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "an",
+     "start": -0.107
+    },
+    {
+     "t": "an",
+     "start": 0.32
+    }
+   ]
+  },
+  {
+   "id": "D2.12",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.4299999999999997
+   },
+   "words": 9,
+   "found": 9,
+   "worst": 0.5070000000000001,
+   "outside": [
+    "I",
+    "got"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "ill",
+     "start": 1.053
+    },
+    {
+     "t": "ill",
+     "start": 1.56
+    }
+   ]
+  },
+  {
+   "id": "D2.70",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 4.779999999999999
+   },
+   "words": 15,
+   "found": 15,
+   "worst": 0.27,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "horse",
+     "start": 1.41
+    },
+    {
+     "t": "horse",
+     "start": 1.14
+    }
+   ]
+  },
+  {
+   "id": "D2.71",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.4099999999999997
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.8,
+   "outside": [
+    "yourself?"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "you",
+     "start": 0.8
+    },
+    {
+     "t": "you",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D2.72",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 3.6199999999999997
+   },
+   "words": 10,
+   "found": 10,
+   "worst": 0.46999999999999975,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "in",
+     "start": 2.05
+    },
+    {
+     "t": "in",
+     "start": 1.58
+    }
+   ]
+  },
+  {
+   "id": "D2.73",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 1.44
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.16,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "and",
+     "start": 0.16
+    },
+    {
+     "t": "and",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D2.74",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.8099999999999996
+   },
+   "words": 8,
+   "found": 8,
+   "worst": 0.4590000000000003,
+   "outside": [
+    "First"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "ten",
+     "start": 1.761
+    },
+    {
+     "t": "ten",
+     "start": 2.22
+    }
+   ]
+  },
+  {
+   "id": "D2.75",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 4.1499999999999995
+   },
+   "words": 13,
+   "found": 13,
+   "worst": 0.33899999999999997,
+   "outside": [
+    "Then",
+    "he"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "big",
+     "start": 2.141
+    },
+    {
+     "t": "big",
+     "start": 2.48
+    }
+   ]
+  },
+  {
+   "id": "D2.76",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0,
+    "to": 0.93
+   },
+   "words": 1,
+   "found": 1,
+   "worst": 0.269,
+   "outside": [
+    "No."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "no",
+     "start": -0.269
+    },
+    {
+     "t": "no",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D2.77",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 3.3499999999999996
+   },
+   "words": 7,
+   "found": 7,
+   "worst": 0.5390000000000001,
+   "outside": [
+    "He",
+    "stops."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "hat",
+     "start": 2.521
+    },
+    {
+     "t": "hat",
+     "start": 3.06
+    }
+   ]
+  },
+  {
+   "id": "D2.78",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 1.83
+   },
+   "words": 3,
+   "found": 3,
+   "worst": 0.389,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "whole",
+     "start": 0.471
+    },
+    {
+     "t": "whole",
+     "start": 0.86
+    }
+   ]
+  },
+  {
+   "id": "D2.79",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 5.49
+   },
+   "words": 20,
+   "found": 20,
+   "worst": 0.637,
+   "outside": [
+    "The",
+    "whole"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "cost",
+     "start": 2.883
+    },
+    {
+     "t": "cost",
+     "start": 3.52
+    }
+   ]
+  },
+  {
+   "id": "D2.80",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 1.83
+   },
+   "words": 6,
+   "found": 6,
+   "worst": 0.497,
+   "outside": [
+    "I",
+    "had"
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "had",
+     "start": -0.297
+    },
+    {
+     "t": "had",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "id": "D2.81",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 1.14
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.877,
+   "outside": [
+    "You",
+    "never",
+    "told",
+    "me",
+    "that."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "you",
+     "start": -0.877
+    },
+    {
+     "t": "you",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "id": "D2.82",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.02,
+    "to": 1.36
+   },
+   "words": 4,
+   "found": 4,
+   "worst": 0.907,
+   "outside": [
+    "I",
+    "was",
+    "being",
+    "polite."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "was",
+     "start": -0.727
+    },
+    {
+     "t": "was",
+     "start": 0.18
+    }
+   ]
+  },
+  {
+   "id": "D2.83",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.6599999999999997
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.9170000000000003,
+   "outside": [],
+   "state": "outside the tolerance",
+   "worstPair": [
+    {
+     "t": "race",
+     "start": 1.263
+    },
+    {
+     "t": "race",
+     "start": 2.18
+    }
+   ]
+  },
+  {
+   "id": "D2.84",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0.03,
+    "to": 2.3899999999999997
+   },
+   "words": 5,
+   "found": 5,
+   "worst": 0.957,
+   "outside": [
+    "Eventually."
+   ],
+   "state": "outside the sound",
+   "worstPair": [
+    {
+     "t": "everybody",
+     "start": 0.223
+    },
+    {
+     "t": "everybody",
+     "start": 1.18
+    }
+   ]
+  },
+  {
+   "id": "D2.r01",
+   "piece": "weather",
+   "model": "small.en",
+   "sound": {
+    "from": 0,
+    "to": 1.7
+   },
+   "words": 0,
+   "found": 0,
+   "worst": null,
+   "outside": [],
+   "state": "no words",
+   "worstPair": null
+  },
+  {
+   "id": "D2.r04",
+   "piece": "pride",
+   "model": "small.en",
+   "sound": {
+    "from": 0,
+    "to": 0.74
+   },
+   "words": 0,
+   "found": 0,
+   "worst": null,
+   "outside": [],
+   "state": "no words",
+   "worstPair": null
+  }
+ ]
+}
