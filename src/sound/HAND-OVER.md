@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's second owner)
 
-Written Dec 2, 2026, from 6:27 AM Mountain Time; pushed about 6:32. Branch `agent/sound-engine`. Nobody in the build
+Written Dec 2, 2026, from 6:27 AM Mountain Time; pushed about 6:36. Branch `agent/sound-engine`. Nobody in the build
 can hear: nothing here says how anything sounds. Every number is marked MEASURED (I ran it and read
 it), STATED (someone else said it, or it follows from a rule or from reading code and was not run) or
 UNKNOWN.
@@ -233,6 +233,19 @@ three kept nights": ask the lead; UNKNOWN to me. MEASURED so far on hand.whole, 
 
 - **M36 is not begun.** No line of it is built. See above.
 - **The guard's table over the three nights is not made.**
+- **One test of mine hangs in some runs: tests/livesound.browser.test.ts, "B81: the tail of a click
+  placed off the middle..."** MEASURED: in `npx vitest run tests/livesound` it passed at 6:17, at
+  6:19 and in the whole run of 6:21 to 6:26; it timed out at 60 s in two runs in a row at 6:30 and
+  6:32 (127 passed, 1 failed, 1 skipped, 1 todo; 79 s instead of 24); run alone
+  (`npx vitest run tests/livesound.browser`) it passed at 6:31 in 19 s (7 of 7). Between the passing
+  and the failing runs only .md files changed (this file, README.md, the kit's addendum 010 from
+  main). The machine was idle. The cause is UNKNOWN. It is the only test that renders a PLACED sound
+  (the browser's HRTF panner) offline, and it does so while other test files run beside it: that it
+  is the panner's own loading is a guess. I did not change it: the lead's word was no more code,
+  and M36 makes this test void. For the successor: the test that takes its place must not hang.
+  First try the same render with `panningModel` "equalpower" in a scratch copy, to see if the hang
+  goes with HRTF; the live game's panner would hang the same way only if the cause is in the
+  browser, which is worth knowing.
 - **The skipped row is not found.** The stats line names the first eight skipped rows. `src/main.ts`
   does not wait for `sound.buttonReady()` before "Sit down" (the engine owner's): a one-shot whose
   file is still on its way on its tick is skipped. That this was the cause is a guess.
@@ -252,7 +265,7 @@ three kept nights": ask the lead; UNKNOWN to me. MEASURED so far on hand.whole, 
 | Command | Took | Result when last run (on bf75305 with main 4c09c36 merged) |
 |---|---|---|
 | `npx tsc --noEmit` | 1 to 20 s | 0 errors |
-| `npx vitest run tests/livesound` | 24 s | 128 passed, 1 skipped (M35, no `mixerDuckOf` on this branch), 1 todo (B81) of 130 in 10 files |
+| `npx vitest run tests/livesound` | 24 s when all pass; 79 s when the B81 test hangs | three runs: 128 passed, 1 skipped (M35, no `mixerDuckOf` on this branch), 1 todo (B81) of 130 in 10 files. THE LAST TWO RUNS, 6:30 and 6:32: 127 passed, 1 FAILED (the B81 test timed out at 60 s, see "what is not done"), 1 skipped, 1 todo |
 | `npm run -s determinism -- --preset hand.whole` | 37 s | every check passed |
 | `npx vitest run` (the whole, alone) | 5 min 20 s (6:20:59 to 6:26:19 AM MT, nothing else running) | 1181 tests in 97 files: 1169 passed, 0 failed, 11 skipped, 1 todo |
 | `npm run take -- --preset hand.whole` | 10 s | the take in out/work/takes/ |
