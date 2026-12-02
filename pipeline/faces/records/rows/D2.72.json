@@ -407,5 +407,5 @@
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,
- "sound": "audio/voice/cuts/D2.72.wav"
+ "sound": "audio/voice/cuts/levelled/D2.72.wav"
 }
