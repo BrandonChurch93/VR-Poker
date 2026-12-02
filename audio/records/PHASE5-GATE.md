@@ -13,17 +13,18 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+- Named not shipped by the manifest: `ball.table` take 1: 1 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then
 
 ## 2. Rows that wait, with their planned cost
 
-- The buy menu's sounds (group `shop`): 36 rows of 44, 63 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 152.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 1727 credits. Projection: 8876 + 1727 = 10603 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 6080 credits. Projection: 8876 + 6080 = 14956 of 25000.
+- The buy menu's sounds (group `shop`): 36 rows of 44, 62 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 151.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- At the measured price, 11.05 credits a second (the ledger): 1715 credits. Projection: 8887 + 1715 = 10602 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 6040 credits. Projection: 8887 + 6040 = 14927 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
-| `ball.table` | perf | 3 | 3 | 36 | 120 |
+| `ball.table` | perf | 2 | 2 | 24 | 80 |
 | `ball.wall` | perf | 3 | 3 | 36 | 120 |
 | `ball.head` | perf | 2 | 2 | 24 | 80 |
 | `coins.break` | one | 1 | 3 | 34 | 120 |
@@ -93,9 +94,9 @@ Kept takes that ship: 239 source files of 96 rows; shipped files read: 638 (two 
 
 ## 4. The ledger
 
-- Rows (calls): 298. Credits charged, summed row by row: 8876. The last row's running total: 8876. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 296. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1895 of the 8876 spent, in 28 ledger rows.
+- Rows (calls): 299. Credits charged, summed row by row: 8887. The last row's running total: 8887. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 297. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1906 of the 8887 spent, in 29 ledger rows.
 
 ## 5. The music lines
 
