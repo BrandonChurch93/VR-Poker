@@ -67,6 +67,44 @@ for (const tier of ["film", "rough"] as const) {
       if (skin.partOfPoint) expect(skin.partOfPoint.length).toBe(skin.positions.length / 3);
     });
 
+    it.skipIf(!there)("the own thing rides with the lip under it: at jawOpen 1 the file's ride and the skin beside the thing move alike", () => {
+      const glb = readGlb(new Uint8Array(readFileSync(file)));
+      const skin = glb.parts.get(PARTS.head)!.primitives[0]!;
+      const thing = glb.parts.get(OWN_THING.Sal!);
+      const ride = rideMOf(thing?.extras);
+      if (!thing || !ride || !glb.shapeNames.includes("jawOpen")) {
+        console.log(`faces: the ${tier} head carries no ride for the own thing; nothing to compare`);
+        return;
+      }
+      const points: number[] = [];
+      for (const prim of thing.primitives) {
+        for (let i = 0; i < prim.positions.length; i += 3) {
+          points.push(prim.positions[i]! * thing.scale[0] + thing.translation[0], prim.positions[i + 1]! * thing.scale[1] + thing.translation[1], prim.positions[i + 2]! * thing.scale[2] + thing.translation[2]);
+        }
+      }
+      // The 24 points of the skin nearest the thing, with every shape at 0.
+      const rest = posed(skin, {});
+      const near: [number, number][] = [];
+      for (let i = 0; i < rest.length / 3; i++) {
+        if (skin.partOfPoint && skin.partOfPoint[i] !== 0) continue;
+        let best = Infinity;
+        for (let j = 0; j < points.length; j += 3) best = Math.min(best, Math.hypot(rest[i * 3]! - points[j]!, rest[i * 3 + 1]! - points[j + 1]!, rest[i * 3 + 2]! - points[j + 2]!));
+        near.push([best, i]);
+      }
+      near.sort((a, b) => a[0] - b[0]);
+      const lip = near.slice(0, 24);
+      const open = posed(skin, { jawOpen: 1 });
+      const skinMove = [0, 0, 0];
+      for (const [, i] of lip) for (let k = 0; k < 3; k++) skinMove[k]! += (open[i * 3 + k]! - rest[i * 3 + k]!) / lip.length;
+      const thingMove = ride.jawOpen ?? [0, 0, 0];
+      const apart = Math.hypot(thingMove[0]! - skinMove[0]!, thingMove[1]! - skinMove[1]!, thingMove[2]! - skinMove[2]!);
+      const mm = (v: number[]) => v.map((x) => (x * 1000).toFixed(1)).join(", ");
+      console.log(`faces: the ${tier} head at jawOpen 1: the 24 skin points nearest the ${thing.name} (within ${(lip[lip.length - 1]![0] * 1000).toFixed(1)} mm of it) move (${mm(skinMove)}) mm; the file's ride moves the ${thing.name} (${mm(thingMove)}) mm; they end ${(apart * 1000).toFixed(1)} mm apart`);
+      // The thing must not be left behind by more than half of what the lip moves. The half is this test's own
+      // number (STATED here, no kit number exists for it): a ride taken from other points than the lip's fails it.
+      expect(apart).toBeLessThan(0.5 * Math.hypot(skinMove[0]!, skinMove[1]!, skinMove[2]!));
+    });
+
     it.skipIf(!there)("lids close fully in a blink: with the player's blink on the head, no point of an eyeball shows from the front", () => {
       const glb = readGlb(new Uint8Array(readFileSync(file)));
       const head = glb.parts.get(PARTS.head)!;
