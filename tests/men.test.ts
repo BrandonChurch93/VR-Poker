@@ -14,6 +14,7 @@ import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSoli
 import { playMenNight } from "../src/scenes/sal/puppet/night";
 import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
 import { LINE, placeOf, ROWS, SEATS } from "../src/scenes/table/layout";
+import { FAN, holdPointOf } from "../src/scenes/table/cards";
 import { isPastTheLine } from "../src/scenes/table/money";
 import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "../src/scenes/sal/puppet/pose";
 import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respond";
@@ -75,6 +76,8 @@ interface Read {
   hips: Record<ManName, [number, number]>;
   spoke: Record<ManName, { lines: number; opened: number; openAfter: number }>;
   apiProblems: string[];
+  /** The farthest the hand that holds a fan was from the table helper's hold point outside an action of the game, metres. */
+  fanFarthest: number;
   marks: { man: ManName; action: string; mark: string; tick: number; since: number; until: number }[];
   /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
   releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
@@ -104,6 +107,7 @@ const readNight = (seed: number): Read => {
     hips: { Sal: [0, 0], Vince: [0, 0], Donnie: [0, 0] },
     spoke: { Sal: { lines: 0, opened: 0, openAfter: 0 }, Vince: { lines: 0, opened: 0, openAfter: 0 }, Donnie: { lines: 0, opened: 0, openAfter: 0 } },
     apiProblems: [],
+    fanFarthest: 0,
     marks: [],
     releases: [],
     acts: [],
@@ -183,6 +187,12 @@ const readNight = (seed: number): Read => {
           } else {
             line[man] = undefined;
             if (pose.mouthOpen > 0 && !isActing(world, man)) r.spoke[man].openAfter++;
+          }
+          // The hand that holds his fan is under the table helper's hold point unless an action of the game moves his cards.
+          if (pose.holdsL === "cards" && actionOf(s.action).kind !== "game") {
+            const hold = holdPointOf(man);
+            const d = Math.hypot(pose.handL[0] - hold[0], pose.handL[1] - hold[1], pose.handL[2] - hold[2]);
+            if (d > r.fanFarthest) r.fanFarthest = d;
           }
           // What the other folders read, on every 50th step.
           if ((tick / K) % 50 === 0) {
@@ -607,6 +617,13 @@ describe("the men: what they do", () => {
 
   it("what the other folders read of the men holds on every sampled step", () => {
     for (const night of all()) expect(night.apiProblems.slice(0, 5)).toEqual([]);
+  });
+
+  it("the hand that holds a man's fan stays under the table helper's hold point through his business and his reactions", () => {
+    for (const night of all()) {
+      expect(night.fanFarthest).toBeGreaterThan(0);
+      expect(night.fanFarthest).toBeLessThan(FAN.pivotM + 0.05);
+    }
   });
 
   it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {

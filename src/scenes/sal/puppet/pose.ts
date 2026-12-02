@@ -10,6 +10,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { actionOf, PLAIN_MOVE, type Key, type Reach } from "./actions";
 import type { Character } from "./character";
 import { LINE, placeOf, ROWS } from "../../table/layout";
+import { FAN, holdPointOf } from "../../table/cards";
 import { NOT_IN_CONFIG, seatPlace, standingM } from "./picture";
 import { add, clamp, dot, len, lerp, lerp3, mul, norm, sub, tidy, tidy3, turn, UP, type V3 } from "./vec";
 
@@ -102,6 +103,9 @@ const trunkOf = (fr: Frame, sz: Sizes, lean: number, side: number, twist: number
   };
 };
 
+/** How far under the table helper's hold point (the middle of the fan) the hand that holds the fan is: its pivot, FAN.pivotM. */
+export const FAN_HAND_BELOW_M = FAN.pivotM;
+
 /** A named place a hand goes to, in room space. */
 export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: Pick<Trunk, "head" | "neckBase" | "chest" | "hips">): V3 => {
   const y = fr.tableY;
@@ -113,6 +117,9 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     return l < d ? to : add(from, mul(way, d / l));
   };
   const deckhand = toward(fr.tableR - 0.12, -0.06, 0.1);
+  // Where the table helper holds a man's fan (its holdPointOf): his left hand is under it, at the cards' lower edge.
+  const hold = holdPointOf(ch.name);
+  const fan: V3 = [hold[0], hold[1] - FAN_HAND_BELOW_M, hold[2]];
   if (name.startsWith("seat:")) {
     const seat = name.slice(5);
     return isSeat(seat) ? seatCards(seat) : toward(0.1);
@@ -123,7 +130,7 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
   }
   if (name.startsWith("toss:")) {
     const what = name.slice(5);
-    if (what === "discards") return add(short(toward(fr.tableR + 0.03, -0.1, 0.17), onFelt("discards", y + 0.05), 0.24), [0, 0, 0]);
+    if (what === "discards") return short(fan, onFelt("discards", y + 0.05), 0.24);
     const to = isSeat(what) ? seatCards(what) : toward(0.1);
     const p = short(deckhand, to, 0.2);
     return [p[0], y + 0.05, p[2]];
@@ -137,9 +144,10 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "cards":
       return seatCards(ch.name);
     case "fan":
-      return toward(fr.tableR + 0.03, -0.1, 0.17);
+      return fan;
     case "fanUp":
-      return toward(fr.tableR + 0.06, -0.06, 0.3);
+      // Lifted to his eyes for a look: a little nearer to him and higher.
+      return add(fan, add(mul(fr.f, -0.03), [0, 0.13, 0]));
     case "line":
       // Past his line: inside the ring, a little to the side of the pot's middle.
       return toward(LINE.radius - 0.07, 0.04, 0.01);
@@ -250,6 +258,7 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   const plain = PLAIN_MOVE * ch.tempo;
   const rest = restOf(s);
   const has = s.from.length >= 12;
+  const kind = actionOf(s.action).kind;
 
   const numbers = <N extends string>(names: readonly N[], from: (n: N, i: number) => number): Record<N, number> => {
     const out = {} as Record<N, number>;
@@ -272,8 +281,10 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   const hand = (side: "L" | "R"): V3 => {
     const from: V3 = has ? (side === "L" ? [s.from[0], s.from[1], s.from[2]] : [s.from[3], s.from[4], s.from[5]]) : reachPoint(rest[side], ch, fr, sz, tr);
     const points: Point<V3>[] = [{ time: 0, v: from, move: 0 }];
+    // The hand that holds his fan stays under it through his idle business and his reactions: only an action of the game moves his cards.
+    const keeps = side === "L" && rest.holdL === "cards" && kind !== "game";
     for (const k of keys) {
-      const reach = k[side];
+      const reach = keeps ? undefined : k[side];
       if (reach) points.push({ time: k.at * dur, v: reachPoint(reach, ch, fr, sz, tr), move: k.move ?? plain });
     }
     points.push({ time: dur, v: reachPoint(rest[side], ch, fr, sz, tr), move: plain });
