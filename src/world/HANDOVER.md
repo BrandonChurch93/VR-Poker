@@ -298,7 +298,9 @@ MEASURED on `c22942d6` (the pushed tip; a clean tree), twice. A worse number fir
 - So that test's time sits near its own limit of 5 s on this machine when the whole run is going: it is the sound
   owner's to look at. I changed nothing for it.
 - Third run, started 9:47 AM on the merged tip `31b51d7a` (main c503bc4f in it), nothing else running: 0 failed,
-  1,390 passed, 14 skipped (124 files passed, 2 skipped), 397 s. After it only this file's words changed.
+  1,390 passed, 14 skipped (124 files passed, 2 skipped), 397 s. After it only this file's words changed, and main's
+  3fdfcb2c was merged (two files of the kit's records: `kit/CLOCK.json`, `kit/PROGRESS.md`); then `tsc` and the
+  look's 56 tests again, no whole run.
 - The lead passed the test near its limit on to the sound files' owner (9:50 AM).
 
 ## Commands, with their minutes (MEASURED on this machine, 4 cores, software drawing)
