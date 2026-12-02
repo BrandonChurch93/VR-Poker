@@ -163,7 +163,9 @@ tests again.
 
 Second whole run, MEASURED on `41b21360` (the pushed tip with all of that in it, a clean tree), started 11:07:24
 AM, nothing else running: 0 failed, 1,424 passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 409 s.
-After it only this file's words changed.
+After it only this file's words changed, and main's 861cb5da was merged (three files of the kit's records:
+`kit/CLOCK.json`, `kit/PROGRESS.md`, `kit/addenda/011-levelled-as-heard.md`); then `tsc` and the look's 65 tests
+again, no third whole run.
 
 ## Commands, with their minutes (MEASURED on this machine unless said)
 
