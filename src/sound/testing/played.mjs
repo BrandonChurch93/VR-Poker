@@ -5,6 +5,8 @@
 // not the shop's: the lines of the game's code that write that sound into the log today, or, where
 // no line does, the unit and phase that will. The code names no unit and no phase for a sound that
 // nothing plays, so such a row says UNKNOWN. Nothing is guessed.
+// Beside it stands what the kit and the script STATE of such a row (`statedOf`): the lines that name
+// its id, and a phase where a page gives one. That is what a page says, not what the code does.
 //
 // How a line counts as "plays it": the tool reads every .ts file of src/ (not src/sound/testing/,
 // which is made-up nights for tests) and finds
@@ -64,7 +66,7 @@ const callText = (text, open) => {
  * The table's facts from the list's rows and the files. Pure: the test feeds it a made-up tree.
  * `rows`: [{ id, group, source, when }]. `files`: [[path, text]].
  */
-export const playedTable = (rows, files) => {
+export const playedTable = (rows, files, papers = null) => {
   const ids = new Set(rows.map((r) => r.id));
   const code = files.map(([path, text]) => [path, noComments(text)]);
   // Names that stand for an id: const NAME = "id", and OBJ.key of const OBJ = { key: "id" }.
@@ -122,11 +124,77 @@ export const playedTable = (rows, files) => {
         const line = lineAt(text, s.index);
         if (!plays.get(s[1]).some((p) => p.file === path && p.line === line)) named.get(s[1]).push({ file: path, line });
       }
+  const stated = papers ? statedOf(rows, papers) : null;
   const out = rows.map((r) => {
     const p = plays.get(r.id).sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
-    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN" };
+    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN", stated: stated ? stated.get(r.id) : null };
   });
   return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), unread, missingRoads, files: files.length };
+};
+
+/**
+ * WHAT THE KIT AND THE SCRIPT STATE of a row (the lead's mail of 11:42 AM MT, Dec 2, 2026). The code
+ * names no unit and no phase for a sound nothing plays, so the cell "UNKNOWN" stays. Beside it this
+ * gives what is written down elsewhere, found by the tool and not by a reader:
+ *   - the lines of the kit's own files (`kit/NN-*.md`) and of `script/moments.json` that name the id;
+ *   - a phase of `kit/08-BUILD-ORDER.md`, where a kit file that names the id is in that phase's
+ *     "Read first" line, or where the name of the row's group stands in that phase's heading.
+ * It is STATED by those pages, never MEASURED, and it names no unit: no page names one for a sound.
+ * The addenda are not read: they speak of how the files are bought and cut, not of who plays them.
+ * Pure: `papers` is { kit: [[path, text]], order: [path, text], script: [[path, text]], groups: { group: name } }.
+ */
+export const statedOf = (rows, papers) => {
+  const phases = [];
+  papers.order[1].split("\n").forEach((l, i) => {
+    const m = /^## Phase (\d+) · (.+)$/.exec(l);
+    if (m) phases.push({ n: Number(m[1]), title: m[2].trim(), line: i + 1, reads: [], readLine: null });
+    else if (phases.length && l.startsWith("Read first:") && phases[phases.length - 1].readLine === null) {
+      const p = phases[phases.length - 1];
+      p.readLine = i + 1;
+      p.reads = [...l.matchAll(/`(kit\/[^`]+\.md)`/g)].map((x) => x[1]);
+    }
+  });
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const linesOf = (id, sets) => {
+    const re = new RegExp(`(^|[^A-Za-z0-9_.])${esc(id)}(?![A-Za-z0-9_]|\\.[A-Za-z0-9_])`);
+    const out = [];
+    for (const [file, text] of sets) text.split("\n").forEach((l, i) => re.test(l) && out.push({ file, line: i + 1 }));
+    return out;
+  };
+  const out = new Map();
+  for (const r of rows) {
+    const kit = linesOf(r.id, papers.kit);
+    const script = linesOf(r.id, papers.script);
+    const found = [];
+    const name = papers.groups?.[r.group] ?? null;
+    for (const p of phases) {
+      const why = [];
+      const files = [...new Set(kit.map((k) => k.file))].filter((f) => p.reads.includes(f));
+      for (const f of files) why.push(`${f} names it and is read first there (${papers.order[0]}:${p.readLine})`);
+      if (name && p.title.toLowerCase().includes(name.toLowerCase())) why.push(`the name of its group, "${name}", stands in that heading (${papers.order[0]}:${p.line})`);
+      if (why.length) found.push({ n: p.n, title: p.title, why });
+    }
+    out.set(r.id, { kit, script, phases: found });
+  }
+  return out;
+};
+
+export const statedText = (st) => {
+  if (!st) return "not looked for";
+  const at = (list) => list.map((k) => `${k.file}:${k.line}`).join(", ");
+  const parts = [];
+  if (st.kit.length) parts.push(`named in ${at(st.kit)}`);
+  if (st.script.length) parts.push(`named in ${at(st.script)}`);
+  for (const p of st.phases) parts.push(`Phase ${p.n} (${p.title}): ${p.why.join("; ")}`);
+  return parts.length ? `${parts.join(". ")}. Unit: named nowhere` : "nothing found";
+};
+
+export const readPapers = (root = ROOT) => {
+  const kit = readdirSync(join(root, "kit")).filter((f) => /^\d\d-.*\.md$/.test(f)).sort().map((f) => [`kit/${f}`, readFileSync(join(root, "kit", f), "utf8")]);
+  const order = kit.find(([f]) => f === "kit/08-BUILD-ORDER.md");
+  if (!order) throw new Error("kit/08-BUILD-ORDER.md is not found: the phases cannot be read.");
+  const script = ["script/moments.json"].filter((f) => existsSync(join(root, f))).map((f) => [f, readFileSync(join(root, f), "utf8")]);
+  return { kit: kit.filter(([f]) => f !== order[0]), order, script, groups: JSON.parse(readFileSync(join(root, "sound/sounds.json"), "utf8")).groups ?? {} };
 };
 
 const cell = (s) => String(s).replace(/\|/g, "/").replace(/\n/g, " ");
@@ -137,10 +205,19 @@ export const playedText = (t) => {
   o.push("\"The game's own\" is every row of the list that is not in the group `shop`. \"Plays it today\" is READ in the code: a line that writes that sound into the log (`sounding`, `addSound`, `startBed`), or a stretch of code whose ids reach one (named in the cell). It is not MEASURED in a night: a line may stand in code that no night reaches. A line that only names the id and writes no sound is in its own column.", "");
   o.push("\"The unit and phase that will\": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So each such row says UNKNOWN. The list's own words for the source and the moment are beside it; they are STATED by the list, and they are not an answer to who builds it or when.", "");
   o.push(`Rows: ${t.rows.length}. Played today by a line of the code: ${t.played.length}. UNKNOWN: ${t.unknown.length}. Files read: ${t.files}.`, "");
-  o.push("| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when |", "|---|---|---|---|---|---|");
+  const unplayed = t.rows.filter((r) => !r.plays.length);
+  const withPhase = unplayed.filter((r) => r.stated && r.stated.phases.length);
+  const withName = unplayed.filter((r) => r.stated && (r.stated.kit.length || r.stated.script.length));
+  o.push("The last column is what the kit and the script STATE of a row nothing plays, found by this tool: the lines of `kit/NN-*.md` and `script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that names the id is in that phase's \"Read first\" line or where the name of the row's group stands in that phase's heading. It is what those pages say, not what the code does, and it is not an order to anyone. No page names a unit for a sound. The addenda are not read (they speak of how files are bought and cut).", "");
+  o.push(`Of the ${unplayed.length} UNKNOWN rows: ${withName.length} are named by a page of the kit or the script; ${withPhase.length} have a phase STATED that way; ${unplayed.length - withPhase.length} have none.`, "");
+  o.push("| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it |", "|---|---|---|---|---|---|---|");
   for (const r of t.rows)
-    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} |`);
+    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} | ${r.plays.length ? "" : cell(statedText(r.stated))} |`);
   o.push("", "## The rows that say UNKNOWN", "", t.unknown.length ? t.unknown.join(", ") : "none", "");
+  o.push("## The UNKNOWN rows with a phase stated by the kit", "");
+  for (const r of withPhase) o.push(`- ${r.id}: ${r.stated.phases.map((p) => `Phase ${p.n}`).join(", ")}`);
+  if (!withPhase.length) o.push("none");
+  o.push("", "## The UNKNOWN rows with no phase stated anywhere the tool reads", "", unplayed.filter((r) => !withPhase.includes(r)).map((r) => r.id).join(", ") || "none", "");
   o.push("## Calls of a writer the tool read no id of the list from", "", "Each is a call whose id is not a string or a name the tool can follow (a variable, a row of another list). They are listed so that a sound played by such a call is not taken as unplayed without a look.", "");
   for (const u of t.unread) o.push(`- ${u.file}:${u.line} \`${cell(u.text).replace(/`/g, "'")}\``);
   if (!t.unread.length) o.push("none");
@@ -150,7 +227,7 @@ export const playedText = (t) => {
 export const gameRows = (root = ROOT) => JSON.parse(readFileSync(join(root, "sound/sounds.json"), "utf8")).sounds.filter((r) => r.group !== "shop");
 
 const main = () => {
-  const t = playedTable(gameRows(), readTree());
+  const t = playedTable(gameRows(), readTree(), readPapers());
   if (t.missingRoads.length) {
     for (const r of t.missingRoads) console.error(`sound:played: the stretch "${r.from}" of ${r.file} is not found; the tool must be taught where it went.`);
     return 2;

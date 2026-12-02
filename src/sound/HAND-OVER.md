@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's fifth owner, sound_engine_five)
 
-Written Dec 2, 2026, 11:05 AM to 11:40 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 11:05 AM to 11:48 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 Nobody in the build can hear: nothing here says how anything sounds. Every number is marked
 MEASURED (I ran it and read it), STATED (someone else said it, or it follows from reading code and
 was not run) or UNKNOWN. The fourth owner's hand-over is this file at commit 60658d12 (`git show
@@ -26,7 +26,9 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 | 8351e1ba, cdb171ed | `--keep` of the table tool: a record a take in `dealt/`, and `DEALT.md` made from the records |
 | d60b6b40 | `DEALT.md` and the two records (hand.whole seed 2, review.hand seed 27), made on a trial tree; the README's line |
 | 0c9962cd | Merge of `origin/main` c073e4ad. PUSHED at 11:24 AM MT (push mail 2) |
-| the commit after it | `testing/offline.ts` (`overLast` names where) and `testing/nightguard.mjs` (the "over" lines of `--page`); this file |
+| a531e3f4 | `testing/offline.ts` (`overLast` names where) and `testing/nightguard.mjs` (the "over" lines of `--page`); this file |
+| c7fbc118 | Merge of `origin/main` b821403e. PUSHED at 11:40 AM MT |
+| the commit after it | `testing/played.mjs`: the last column of PLAYED.md (what the kit and the script state); tests; this file |
 
 ## What was asked and what stands
 
@@ -123,6 +125,20 @@ the code, not measured in a night. tests/livesound.played.test.ts holds every ro
 the rows marked as played are those the code plays now: when another owner adds or removes a
 play, that test fails until `npm run sound:played` is run and PLAYED.md committed.
 
+THE UNIT AND PHASE OF THE 69, AS FAR AS A TOOL GETS (the lead, 11:42 AM MT). The cell "UNKNOWN"
+stays, because the code names none. Beside it the table now has a last column, what the kit and the
+script STATE of the row (`statedOf` in the tool): the lines of `kit/NN-*.md` and
+`script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that
+names the id is in that phase's "Read first" line, or where the name of the row's group stands in
+that phase's heading. MEASURED by the tool: of the 69, 8 are named by such a page; 7 have a phase
+STATED that way, all Phase 6 (peanut.land, hit.slap, hit.pat, hit.head_pat, hit.body, hair.ruffle,
+catch.palm; kit/13-SHOP.md names them and is read first in Phase 6, and for the six of group
+`hands` the group's name "Hands on the men" stands in Phase 6's heading); street.siren_pass is
+named by script/moments.json:40 with no phase; 62 have nothing. No page names a unit for a sound.
+The addenda are not read: they speak of how files are bought and cut. READ by me and not by the
+tool: kit/08-BUILD-ORDER.md line 108, Phase 5, says "Each sound is placed in the room"; it names no
+row and no unit, so the tool gives no row a phase from it.
+
 How the tool decides is at its head. Two things a fresh owner must know: an id built from parts at
 run time would be missed (there is none today; the 10 calls it could read no id from are listed
 at the foot of PLAYED.md, and all are rows of music, lines, or the writers' own insides); and the
@@ -150,8 +166,9 @@ browser of mine ran beside it; I read files and edited text while it ran). Resul
 (8) and tests/look.winding.test.ts (4); 2 more tests are skipped in tests/pipeline-faces.test.ts.
 None of them is mine and why they skip was not looked into. ONE THING TO KNOW: near the end of that
 run (about 11:31) I edited `src/sound/testing/offline.ts` and `src/sound/testing/nightguard.mjs`
-(the "over" lines below). The sound's own tests had started before that; the whole run was NOT
-made again after the edit. After the edit, MEASURED: `npx tsc --noEmit` exit 0 and
+(the "over" lines below), and after it `src/sound/testing/played.mjs`, `PLAYED.md` and
+tests/livesound.played.test.ts. The sound's own tests had started before the first edit. THE WHOLE
+RUN WAS NOT MADE AGAIN AFTER THOSE EDITS. After the edit, MEASURED: `npx tsc --noEmit` exit 0 and
 `npx vitest run tests/livesound` (the numbers are in the table of commands).
 
 ### Two numbers the lead asked about (11:31 AM MT)
@@ -210,7 +227,7 @@ Every command I ran, with its time (MEASURED on this machine):
 | `npm ci` | about 1 min |
 | `npm run build` | 2 s |
 | `npx tsc --noEmit` | 2 to 20 s |
-| `npx vitest run tests/livesound` | 42 to 45 s (18 files, 224 tests) |
+| `npx vitest run tests/livesound` | 42 to 45 s (18 files, 226 tests) |
 | `npx vitest run tests/livesound.deal` | 1.2 s |
 | `npx vitest run tests/tools.` (alone) | 51 s (18 files, 201 tests) |
 | `npx vitest run` (whole, alone) | 7.5 min (452 s; 133 files, 1480 tests) |
@@ -253,9 +270,14 @@ Every command I ran, with its time (MEASURED on this machine):
    draw of `cards.deal` becomes .5, .4, .3, both tables are made again, and the README's line on the
    draw is then true as written. If it is not: ask the lead whether the README's line "by peak" is
    to be corrected; I was told to leave it.
-4. The 69 rows of PLAYED.md that say UNKNOWN are with the lead. When a unit and a phase are named
-   for a row, they belong in the code or the plan, and the tool should read them from there, not
-   from a list typed into the tool.
+4. The 69 rows of PLAYED.md that say UNKNOWN are with the lead: 7 have a phase stated by the kit
+   (Phase 6), 62 have none, no row has a unit. The command is `npm run sound:played` (0.4 s);
+   `npm run sound:played -- --check` exits 1 when PLAYED.md is stale. When a unit and a phase are
+   named for a row, they belong in the code or in a page of the plan, and the tool should read
+   them from there (`readPapers` and `statedOf` are where to add a page), not from a list typed
+   into the tool. The tool does not read `parts/PARTS.json` rows of other units or the script's
+   lines: one row (lighter.flame) is a word in three men's parts there, and whether that word
+   means the sound is UNKNOWN.
 5. If the engine's owner changes when a `dealt` row is written (today: once, on the tick the
    card's way is written, before it leaves), read `deal.ts` at its head first: a row that comes
    after its own start tick is started at once and counted in `noneLeft`.

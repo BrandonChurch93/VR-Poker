@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 // @ts-expect-error a plain script of node, with no types of its own
-import { gameRows, playedTable, playedText, readTree, ROADS } from "../src/sound/testing/played.mjs";
+import { gameRows, playedTable, playedText, readPapers, readTree, ROADS, statedOf, statedText } from "../src/sound/testing/played.mjs";
 
 const own = (soundsRaw as { sounds: { id: string; group: string }[] }).sounds.filter((r) => r.group !== "shop");
 const file = readFileSync("src/sound/PLAYED.md", "utf8");
@@ -102,6 +102,55 @@ describe("the tool, on a made-up tree", () => {
     const text = playedText(t);
     expect(text).toContain("| a.four | g | nothing | UNKNOWN |");
     expect(text).toContain("Rows: 6. Played today by a line of the code: 4. UNKNOWN: 2.");
+  });
+
+  it("what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one", () => {
+    const order = ["kit/08-BUILD-ORDER.md", "# Order\n\n## Phase 5 · Sound\n\nRead first: `kit/12-SOUND.md`.\n\n## Phase 6 · The menu and the g of things (build team)\n\nRead first: `kit/13-SHOP.md`; every file in `kit/addenda/`.\n"];
+    const papers = {
+      kit: [
+        ["kit/12-SOUND.md", "no id here\n"],
+        ["kit/13-SHOP.md", "a slap is `a.four`.\nnot a.fourth and not xa.four\n"],
+      ],
+      order,
+      script: [["script/moments.json", '{\n "x": "the sound a.five passes"\n}\n']],
+      groups: { g: "The g of things", h: "Elsewhere" },
+    };
+    const st = statedOf([...rows, { id: "b.one", group: "h" }], papers);
+    // a.four: named on one line only (a longer id and a longer word are not it); the file is read first in Phase 6, and its group's name stands in that heading.
+    expect(st.get("a.four").kit).toEqual([{ file: "kit/13-SHOP.md", line: 1 }]);
+    expect(st.get("a.four").phases.map((p: { n: number }) => p.n)).toEqual([6]);
+    expect(st.get("a.four").phases[0].why).toHaveLength(2);
+    // a.five: named by the script; its group gives Phase 6 by the heading alone.
+    expect(st.get("a.five").script).toEqual([{ file: "script/moments.json", line: 2 }]);
+    expect(st.get("a.five").phases[0].why).toEqual(['the name of its group, "The g of things", stands in that heading (kit/08-BUILD-ORDER.md:7)']);
+    // b.one: nothing names it and no heading holds its group's name: nothing is made up.
+    expect(st.get("b.one")).toEqual({ kit: [], script: [], phases: [] });
+    expect(statedText(st.get("b.one"))).toBe("nothing found");
+    expect(statedText(st.get("a.four"))).toContain("Unit: named nowhere");
+    // In the table the cell of the code stays UNKNOWN; what the pages state stands beside it, and only for a row nothing plays.
+    const text = playedText(playedTable(rows, files, papers));
+    expect(text).toContain("| a.four | g | nothing | UNKNOWN |");
+    expect(text).toContain("Of the 2 UNKNOWN rows: 2 are named by a page of the kit or the script; 2 have a phase STATED that way; 0 have none.");
+    expect(text.split("\n").find((l: string) => l.startsWith("| a.one |"))).toMatch(/\| {2}\|$/);
+  });
+
+  it("every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)", () => {
+    const papers = readPapers();
+    const pages = new Map([...papers.kit, papers.order, ...papers.script] as [string, string][]);
+    let seen = 0;
+    for (const row of tableRows) {
+      const stated = row[6] ?? "";
+      for (const m of stated.matchAll(/((?:kit|script)\/[\w./-]+\.(?:md|json)):(\d+)/g)) {
+        if (m[1] === "kit/08-BUILD-ORDER.md") continue; // the phase's own lines: they name the file or the group, not the id
+        expect(pages.get(m[1])?.split("\n")[Number(m[2]) - 1] ?? "", `${row[0]} at ${m[1]}:${m[2]}`).toContain(row[0]);
+        seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    // The rows with a phase in the file are the rows the tool gives a phase now.
+    const now = playedTable(gameRows(), readTree(), papers);
+    const withPhase = now.rows.filter((r: { plays: unknown[]; stated: { phases: unknown[] } }) => !r.plays.length && r.stated.phases.length).map((r: { id: string }) => r.id);
+    expect(tableRows.filter((row) => /Phase \d/.test(row[6] ?? "")).map((row) => row[0])).toEqual(withPhase);
   });
 
   it("a road that is no longer in the code is a failure of the tool, not a silence", () => {
