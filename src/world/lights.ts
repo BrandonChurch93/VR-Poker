@@ -24,8 +24,58 @@ export interface WorldLights {
   set(now: LightsNow, frame: FrameInfo): void;
 }
 
+/**
+ * WHAT TAKES THE WIDE LIGHT'S SHADE (the sixth builder, Dec 2 2026; the step at the band's floor, found by the fifth).
+ * The wide light's shadow picture holds the heads' height only (`nearM` to `farM`). three.js lets a point take shade
+ * from a picture only while the point itself is inside the picture's box, so the shade stopped on one level line at
+ * the band's floor: on a trunk that crosses the floor, 11 steps of 255 gone in one row of pixels (MEASURED by the
+ * fifth at Donnie's place). What CASTS is still cut at the floor, as before. Two ways to end the line, each read
+ * from config/look.json (`lightGroups.lamp.wide.shadow`), neither on unless its key says so:
+ *  - `takeBelow`: a point under the floor still reads the picture, with its own depth held at the floor's. So it
+ *    takes the shade of what stands in the band over it, and of nothing else.
+ *  - `fadeM`: the shade fades to none over the last `fadeM` metres of the picture's depth above the floor.
+ * RULED by the lead on the measures (Dec 2 2026): `takeBelow` is on. `fadeM` is off and stays a key for the record:
+ * at 0.14 m two level edges of the floor's own stayed and shade was lost on up to 45,164 pixels of a film still.
+ * `takeBelow` costs: a film still 12.50 s against 12.22 s (means, alone); every point under the floor reads the picture.
+ * Both are one change to three.js's own lines for spot lights (the chunk `lights_fragment_begin`), so every
+ * material that takes the lights takes it, whoever made the material. The wide light is the second spot with a
+ * shadow: the lamp is added first and the wide light casts only while the lamp does (three.js keeps the order of
+ * the scene among lights with a shadow). `wideShadeLines` gives the changed chunk, or null when no key asks.
+ */
+const SPOT_SHADE = "directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;";
+/** The index of the wide light among the spots with a shadow. */
+export const WIDE_SHADOW_INDEX = 1;
+export interface WideShade {
+  takeBelow: boolean;
+  /** The picture's depth (0 at `nearM`, 1 at `farM`) from which the shade fades; 1 or more: no fade. */
+  fadeFromDepth: number;
+}
+export const wideShade = (shadow: { nearM: number; farM: number; takeBelow?: boolean; fadeM?: number } = look.lightGroups.lamp.wide.shadow): WideShade => {
+  const fadeM = shadow.fadeM ?? 0;
+  const z = shadow.farM - fadeM;
+  return { takeBelow: shadow.takeBelow === true, fadeFromDepth: fadeM > 0 ? (shadow.farM * (z - shadow.nearM)) / (z * (shadow.farM - shadow.nearM)) : 1 };
+};
+export const wideShadeLines = (chunk: string, how: WideShade = wideShade()): string | null => {
+  if (!how.takeBelow && how.fadeFromDepth >= 1) return null;
+  if (!chunk.includes(SPOT_SHADE)) throw new Error("three.js's lines for a spot light's shadow are not the ones src/world/lights.ts changes");
+  const lines = [
+    "{",
+    "\tvec4 wCoord = vSpotLightCoord[ i ];",
+    "\tfloat wFade = 0.0;",
+    `\tif ( UNROLLED_LOOP_INDEX == ${WIDE_SHADOW_INDEX} ) {`,
+    ...(how.fadeFromDepth < 1 ? [`\t\twFade = smoothstep( ${how.fadeFromDepth.toFixed(6)}, 1.0, wCoord.z / wCoord.w );`] : []),
+    ...(how.takeBelow ? ["\t\twCoord.z = min( wCoord.z, wCoord.w );"] : []),
+    "\t}",
+    "\tdirectLight.color *= ( directLight.visible && receiveShadow ) ? mix( getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, wCoord ), 1.0, wFade ) : 1.0;",
+    "}",
+  ];
+  return chunk.replace(SPOT_SHADE, lines.join("\n\t\t"));
+};
+const STOCK_SPOT_LINES = THREE.ShaderChunk.lights_fragment_begin;
+
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
+  THREE.ShaderChunk.lights_fragment_begin = wideShadeLines(STOCK_SPOT_LINES) ?? STOCK_SPOT_LINES;
   const group = new THREE.Group();
   group.name = "world.lights";
   const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(g.lamp.angleDegrees), g.lamp.softness, 2);
