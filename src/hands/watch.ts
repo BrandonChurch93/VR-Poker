@@ -30,3 +30,19 @@ export const watchSpots = (c: ShowcaseConfig): Record<WatchItem, WatchSpot> => {
 /** How far a fingertip (in the left wrist's frame) is from a spot: 0 anywhere on the drawn item. */
 export const farFromSpot = (tip: Vec3, spot: WatchSpot): number =>
   Math.hypot(Math.max(0, Math.abs(tip[0] - spot.at[0]) - spot.halfX), tip[1] - spot.at[1], Math.max(0, Math.abs(tip[2] - spot.at[2]) - spot.halfZ));
+
+/** What a fingertip (in the left wrist's frame) presses: the nearest spot within reach; the help's two items only while it is open. */
+export const touchedSpot = (c: ShowcaseConfig, tip: Vec3, helpOpen: boolean): WatchItem | null => {
+  const spots = watchSpots(c);
+  let best: WatchItem | null = null;
+  let least: number = T.watchTouchM;
+  for (const name of ["watch", "seat", "leave"] as const) {
+    if (name !== "watch" && !helpOpen) continue;
+    const far = farFromSpot(tip, spots[name]);
+    if (far <= least && (best === null || far < least)) {
+      best = name;
+      least = far;
+    }
+  }
+  return best;
+};
