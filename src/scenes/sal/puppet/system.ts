@@ -35,8 +35,6 @@ export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as co
  * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
  */
 const CARDS_WAIT_AT_MOST_SECONDS = 8;
-/** The actions a man picked himself that a line of his own cuts (a trial, the lead's ruling B231): the sip only. */
-const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip"]);
 
 /**
  * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
@@ -253,11 +251,6 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
-    // A TRIAL (the lead's ruling B231): a man does not speak with the glass at his lips. On the puppet step
-    // a line of his own starts while a sip he picked himself still runs, the sip is cut as an action of the
-    // game cuts it (above): what comes in its place, here his rest, starts from where his hands are now. A
-    // puff and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
-    if (s.lineId !== null && s.lineId !== wasSaying && CUT_BY_HIS_OWN_LINE.has(s.action) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
