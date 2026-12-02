@@ -407,7 +407,7 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   const ids = ctx.config.music.radio.map((p) => p.id);
   if (ids.length === 0) return;
   if (r.pieceId !== null && tick >= q.endsAt) {
-    // The piece is over: a short gap of static (bed.radio_static plays on under it), then the next.
+    // The piece is over: a short gap of static (bed.radio_static sounds only in this gap, never under a piece: M57), then the next.
     if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
     q.nextAt = tick + ticksOf(span(ctx, "room.radio", timing.radio.gapSeconds), hz);
     r.pieceId = null;

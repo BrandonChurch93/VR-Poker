@@ -457,19 +457,27 @@ export const beforeTops = (): number[] =>
     }
     return dbOf(top);
   });
-/** The last render: its highest sample in dB, and how many samples of it are over `db`. */
-export const overLast = (db: number): { topDb: number; over: number } => {
+/**
+ * The last render: its highest sample in dB, and how many samples of it are over `db`. `where` names
+ * the first `most` of them (the frame, the ear, the sample as it is and in dB), so that a count of
+ * one can be found in the take (the lead's mail of 11:31 AM MT, Dec 2, 2026, point 2).
+ */
+export const overLast = (db: number, most = 20): { topDb: number; over: number; where: { frame: number; ear: number; value: number; db: number }[] } => {
   const level = Math.pow(10, db / 20);
   let top = 0;
   let over = 0;
-  for (const x of last) {
+  const where: { frame: number; ear: number; value: number; db: number }[] = [];
+  last.forEach((x, ear) => {
     for (let i = 0; i < x.length; i++) {
       const v = Math.abs(x[i]);
       if (v > top) top = v;
-      if (v > level) over++;
+      if (v > level) {
+        over++;
+        if (where.length < most) where.push({ frame: i, ear, value: x[i], db: dbOf(v) });
+      }
     }
-  }
-  return { topDb: dbOf(top), over };
+  });
+  return { topDb: dbOf(top), over, where };
 };
 /** The last render against the kept one, `shift` frames later: how many frames differ, the largest difference, the first and last such frame. */
 export const differLast = (shift: number): { frames: number; differ: number; largest: number; largestDb: number; first: number; lastFrame: number } => {

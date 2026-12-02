@@ -145,6 +145,7 @@ interface EmulatedPage {
     headset: { state(): { on: boolean; presenting: boolean; seat: Pose | null; frames: number; seated: number; hands: Record<string, string> | null; head: Pose | null }; still(): Promise<string>; end(): Promise<unknown> };
     press(name: string): number;
     step(ticks: number): World;
+    contextHold: { state(): { lost: boolean; waiting: boolean; losses: number; restores: number; ends: number; afterMs: number } };
   };
   vrPokerEmulator: {
     what: string;
@@ -154,6 +155,9 @@ interface EmulatedPage {
     quit(): Promise<void>;
     setHead(pose: Pose): void;
     pump(frames?: number): number;
+    expectLoss(on?: boolean): void;
+    handOnLost(on?: boolean): void;
+    held(): { frames: number; losses: number; restores: number; holding: boolean; faults: number; lastFault: string | null; handedOnLost: number; handingOn: boolean; handedOnFaults: number; lastHandedOnFault: string | null };
     play(ticks: number, until?: string[]): { from: number; to: number; frames: number; happenings: string[]; read: string[]; lostTicks: number; maxWristErrorM: number; maxHeadErrorM: number; kinds: Record<string, number>; stopped: string };
   };
 }
@@ -356,6 +360,148 @@ describe("the page's headset session in the WebXR emulator (Quest 3 profile; the
     expect(second.page).toBe("first");
     // The page said nothing on the way: no error and no warning.
     expect(consoleLines.filter((line) => /^(error|pageerror|warning)/.test(line))).toEqual([]);
+  }, 600000);
+
+  // M45 IN THE EMULATOR (the manager's call M45; ruling B154; tools/emulator/README.md, "When a test expects
+  // the loss"). The context of the session is taken away with the browser's own WEBGL_lose_context, in a task
+  // of its own, and given back in another. First with the pump's hold on (`expectLoss`, the same switch as
+  // `installEmulator({ expectContextLoss: true })`): no frame reaches the page while the context is lost.
+  // Then with the frames handed on to the lost context (`handOnLost`): the page's own frame is called on it,
+  // and the pump counts what that frame writes as a fault. The emulator is not a headset: what a real
+  // headset does when it takes the context away stays UNKNOWN.
+  it("M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context", async () => {
+    const linesBefore = consoleLines.length;
+    await page.click("#sit");
+    let state = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
+    for (let i = 0; i < 400 && !(state.seat && state.head && (await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.seated()))); i++) {
+      state = await page.evaluate(async () => {
+        await new Promise<void>((r) => queueMicrotask(r));
+        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
+        return (window as unknown as EmulatedPage).vrPoker.headset.state();
+      });
+    }
+    expect(state.presenting).toBe(true);
+    const play = (n: number) => page.evaluate((k) => (window as unknown as EmulatedPage).vrPokerEmulator.play(k), n);
+    const first = await play(5);
+    expect(first.lostTicks).toBe(0);
+    /** Steps the pump that many frames, one at a time, and reads the page, the hold of the game and the pump's record. */
+    const pumpAndRead = (frames: number) =>
+      page.evaluate((n) => {
+        const v = (window as unknown as EmulatedPage).vrPoker;
+        const e = (window as unknown as EmulatedPage).vrPokerEmulator;
+        const ran: number[] = [];
+        let threw: string | null = null;
+        try {
+          for (let i = 0; i < n; i++) ran.push(e.pump(1));
+        } catch (fault) {
+          threw = String(fault);
+        }
+        const h = v.headset.state();
+        return { ran, threw, tick: v.state().tick, sessionFrames: h.frames, presenting: h.presenting, seated: v.seated(), hold: v.contextHold.state(), held: e.held(), page: document.body.dataset.page };
+      }, frames);
+    /** Takes the context away, or gives it back, and returns once the canvas has said so: a task of its own each time. */
+    const context = (what: "lose" | "restore") =>
+      page.evaluate(async (how) => {
+        const canvas = document.getElementById("view") as HTMLCanvasElement;
+        const gl = canvas.getContext("webgl2") as WebGL2RenderingContext;
+        const keep = window as unknown as { __lose?: WEBGL_lose_context | null };
+        const ext = (keep.__lose ??= gl.getExtension("WEBGL_lose_context"))!;
+        const said = new Promise<void>((r) => canvas.addEventListener(how === "lose" ? "webglcontextlost" : "webglcontextrestored", () => r(), { once: true }));
+        if (how === "lose") ext.loseContext();
+        else ext.restoreContext();
+        await said;
+        return gl.isContextLost();
+      }, what);
+
+    // 1. THE PUMP'S HOLD.
+    await page.evaluate(() => (window as unknown as EmulatedPage).vrPokerEmulator.expectLoss(true));
+    const before = await pumpAndRead(0);
+    expect(before.hold.lost).toBe(false);
+    expect(await context("lose")).toBe(true);
+    const during = await pumpAndRead(4);
+    expect(during.threw).toBe(null);
+    expect(during.ran).toEqual([0, 0, 0, 0]);
+    expect(during.held.holding).toBe(true);
+    expect(during.held.frames - before.held.frames).toBe(4);
+    expect(during.held.losses - before.held.losses).toBe(1);
+    // The game's own hold: lost, its timer waiting, and the night stands: no tick, no frame of the session.
+    expect(during.hold.lost).toBe(true);
+    expect(during.hold.waiting).toBe(true);
+    expect(during.hold.losses - before.hold.losses).toBe(1);
+    expect(during.tick).toBe(before.tick);
+    expect(during.sessionFrames).toBe(before.sessionFrames);
+    expect(during.presenting).toBe(true);
+    expect(during.seated).toBe(true);
+    expect(await context("restore")).toBe(false);
+    const after = await pumpAndRead(10);
+    expect(after.threw).toBe(null);
+    expect(after.held.holding).toBe(false);
+    expect(after.held.restores - before.held.restores).toBe(1);
+    expect(after.held.handedOnFaults).toBe(0);
+    expect(after.hold.lost).toBe(false);
+    expect(after.hold.waiting).toBe(false);
+    expect(after.hold.restores - before.hold.restores).toBe(1);
+    expect(after.hold.ends).toBe(before.hold.ends);
+    expect(after.presenting).toBe(true);
+    expect(after.seated).toBe(true);
+    expect(after.page).toBe("seated");
+    expect(after.sessionFrames).toBeGreaterThan(during.sessionFrames);
+    // The night goes on from where it stood: the made-up player's hands through the emulated device again.
+    const more = await play(5);
+    expect(more.from).toBeGreaterThanOrEqual(before.tick);
+    expect(more.to - more.from).toBe(5);
+    expect(more.lostTicks).toBe(0);
+    console.log(
+      `MEASURED in the emulator (not a headset), the pump's hold on: before the loss tick ${before.tick}, ${before.sessionFrames} frames of the session; 4 steps on the lost context ran ${JSON.stringify(during.ran)} callbacks, tick ${during.tick}, ${during.sessionFrames} frames, the game's hold ${JSON.stringify(during.hold)}; after the restore 10 steps ran ${JSON.stringify(after.ran)}, tick ${after.tick}, ${after.sessionFrames} frames, the pump's record ${JSON.stringify(after.held)}; 5 more ticks played from ${more.from} to ${more.to}, lost ticks ${more.lostTicks}`,
+    );
+
+    // 2. THE FRAMES HANDED ON TO THE LOST CONTEXT: the page's own frame is called while the context is lost.
+    await page.evaluate(() => (window as unknown as EmulatedPage).vrPokerEmulator.handOnLost(true));
+    const before2 = await pumpAndRead(0);
+    expect(await context("lose")).toBe(true);
+    const during2 = await pumpAndRead(4);
+    expect(during2.threw).toBe(null);
+    expect(during2.held.handedOnLost - before2.held.handedOnLost).toBe(4);
+    expect(during2.held.handedOnFaults).toBe(0);
+    expect(during2.held.lastHandedOnFault).toBe(null);
+    expect(during2.hold.lost).toBe(true);
+    // The frame is called and the night still stands: the game steps no tick on a lost context.
+    expect(during2.tick).toBe(before2.tick);
+    expect(await context("restore")).toBe(false);
+    const after2 = await pumpAndRead(10);
+    expect(after2.threw).toBe(null);
+    expect(after2.held.handedOnFaults).toBe(0);
+    expect(after2.held.handingOn).toBe(false);
+    expect(after2.hold.lost).toBe(false);
+    expect(after2.hold.ends).toBe(before.hold.ends);
+    expect(after2.presenting).toBe(true);
+    expect(after2.sessionFrames).toBeGreaterThan(during2.sessionFrames);
+    const last = await play(5);
+    expect(last.to - last.from).toBe(5);
+    expect(last.lostTicks).toBe(0);
+    console.log(
+      `MEASURED in the emulator (not a headset), the frames handed on: 4 steps on the lost context ran ${JSON.stringify(during2.ran)} callbacks, frames handed on ${during2.held.handedOnLost - before2.held.handedOnLost}, faults written by the page's frame ${during2.held.handedOnFaults}, tick ${before2.tick} then ${during2.tick}, frames of the session ${before2.sessionFrames} then ${during2.sessionFrames}; after the restore 10 steps ran ${JSON.stringify(after2.ran)}, tick ${after2.tick}, the pump's record ${JSON.stringify(after2.held)}`,
+    );
+    await page.evaluate(() => {
+      (window as unknown as EmulatedPage).vrPokerEmulator.handOnLost(false);
+      (window as unknown as EmulatedPage).vrPokerEmulator.expectLoss(false);
+    });
+    // The page said nothing on the way: no error and no warning.
+    expect(consoleLines.slice(linesBefore).filter((line) => /^(error|pageerror|warning)/.test(line))).toEqual([]);
+    // The session is ended by the page's own code, as in the test above.
+    const ended = await page.evaluate(async () => {
+      const p = (window as unknown as EmulatedPage).vrPoker.headset.end();
+      for (let i = 0; i < 50; i++) {
+        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
+        await new Promise<void>((r) => queueMicrotask(r));
+      }
+      await p;
+      (window as unknown as EmulatedPage).vrPokerEmulator.pump(3);
+      return { state: (window as unknown as EmulatedPage).vrPoker.headset.state(), seated: (window as unknown as EmulatedPage).vrPoker.seated(), page: document.body.dataset.page };
+    });
+    expect(ended.state.presenting).toBe(false);
+    expect(ended.seated).toBe(false);
+    expect(ended.page).toBe("first");
   }, 600000);
 });
 void w;

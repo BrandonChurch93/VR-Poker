@@ -797,7 +797,7 @@ The bowl is at your right hand. This is the one people will try first.
 | C6.11 | You hit Donnie | Donnie to you | Hey! Okay, you asked for it. | startled, then grinning | cuts in | 1st time; he throws one back at you |
 | C6.19 | It lands in Sal's glass | Donnie to the table | In the glass! He got it in the glass! | shouting, amazed | cuts in | Trailer pick. |
 | C6.20 |  | Sal to the table | That is now a three-dollar whiskey with a free peanut. | slow, dignified, an appraisal | a beat | studying the glass. Trailer pick. |
-| C6.21 |  | Vince to the table | Heh. | laughing, caught off guard, quick [sound: laughs first] | a beat | the first time only. Vince never laughs. This is the one time. Trailer pick. |
+| C6.21 |  | Vince to the table | Heh. | a real laugh, caught off guard, three beats [sound: laughs first] | a beat | the first time only. Vince never laughs. This is the one time. Trailer pick. |
 | C6.22 |  | Sal to the table | Did Vince just laugh? | stunned, hushed | a beat | Trailer pick. |
 | C6.23 |  | Donnie to the table | Vince laughed! Somebody write it down! | shouting, thrilled | right away | Trailer pick. |
 | C6.24 |  | Vince to the table | No I didn't. | flat, too fast | cuts in | Trailer pick. |
@@ -1341,7 +1341,7 @@ The lines I would reach for first when cutting the trailer, in script order. The
 | C6.10 | C6 Peanuts: You hit Vince | Vince | Thanks. | flat, unbothered |
 | C6.19 | C6 Peanuts: It lands in Sal's glass | Donnie | In the glass! He got it in the glass! | shouting, amazed |
 | C6.20 | C6 Peanuts: It lands in Sal's glass | Sal | That is now a three-dollar whiskey with a free peanut. | slow, dignified, an appraisal |
-| C6.21 | C6 Peanuts: It lands in Sal's glass | Vince | Heh. | laughing, caught off guard, quick [sound: laughs first] |
+| C6.21 | C6 Peanuts: It lands in Sal's glass | Vince | Heh. | a real laugh, caught off guard, three beats [sound: laughs first] |
 | C6.22 | C6 Peanuts: It lands in Sal's glass | Sal | Did Vince just laugh? | stunned, hushed |
 | C6.23 | C6 Peanuts: It lands in Sal's glass | Donnie | Vince laughed! Somebody write it down! | shouting, thrilled |
 | C6.24 | C6 Peanuts: It lands in Sal's glass | Vince | No I didn't. | flat, too fast |
