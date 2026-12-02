@@ -1,7 +1,7 @@
 // The live lights on what moves (src/world/lights.ts), and the men's light of the manager's word M46: a second, wide
-// light over the bulb (`upM`, the lead's ruling of Dec 2 2026) that lights faces from above, with no shadow of its own, that dims and goes out with the lamp;
+// light over the bulb (`upM`, the lead's ruling of Dec 2 2026) that lights faces from above, with a shadow of its own cut to the heads' height, that dims and goes out with the lamp;
 // and the bounce from below, lowered. Checked here without a browser: the new key of config/look.json is read, the
-// wide light throws no shadow while the lamp's own spot keeps its one, it is out when the lamp is out, and it stays
+// wide light throws its cut shadow while the lamp's own spot keeps its one, it is out when the lamp is out, and it stays
 // `upM` over the lamp's place as the lamp swings.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -42,19 +42,41 @@ describe("the live lights on what moves", () => {
       key.strength = kept;
     }
   });
-  it("throw one shadow, the lamp's own: the wide light has none at any level of the lamp", () => {
+  it("throw two shadows while the lamp is lit, the lamp's own and the wide light's cut one, and none when it is out", () => {
     const lights = built();
     const wide = wideOf(lights);
     for (const level of [1, 0.4, 0]) {
       lights.set(now(level), frame());
-      expect(wide.castShadow, `wide at ${level}`).toBe(false);
+      expect(wide.castShadow, `wide at ${level}`).toBe(level > 0);
       expect(lights.lamp.castShadow, `lamp at ${level}`).toBe(level > 0);
       const casting: string[] = [];
       lights.group.traverse((o) => {
         if ((o as THREE.Light).isLight && o.castShadow) casting.push(o.name);
       });
-      expect(casting, `at ${level}`).toEqual(level > 0 ? ["world.light.lamp"] : []);
+      expect(casting, `at ${level}`).toEqual(level > 0 ? ["world.light.lamp", "world.light.lamp-wide"] : []);
     }
+    // The wide light's picture: its numbers are the file's, and its box holds the heads' height and no more.
+    const key = look.lightGroups.lamp.wide.shadow;
+    expect(wide.shadow.bias).toBe(key.bias);
+    expect(wide.shadow.normalBias).toBe(key.normalBias);
+    expect(wide.shadow.focus).toBe(key.focus);
+    expect(wide.shadow.camera.near).toBe(key.nearM);
+    expect(wide.shadow.camera.far).toBe(key.farM);
+    expect(wide.shadow.mapSize.x).toBe(look.lightGroups.lamp.shadowMapPx);
+    lights.set(now(1), frame());
+    wide.updateMatrixWorld(true);
+    wide.target.updateMatrixWorld(true);
+    wide.shadow.updateMatrices(wide);
+    // three.js keeps the box's far end as set, since the wide light has no reach of its own (distance 0).
+    expect(wide.distance).toBe(0);
+    expect(wide.shadow.camera.far).toBe(key.farM);
+    const top = wide.position.y - key.nearM;
+    const bottom = wide.position.y - key.farM;
+    // Crowns stand at most 1.48 m up and chins at least 1.12 m (eyes 1.30 to 1.37 m; the head 0.105 over, 0.181 under).
+    expect(top).toBeGreaterThan(1.48);
+    expect(bottom).toBeLessThan(1.12);
+    // The felt is at 0.74 m: it and what lies on it are under the box.
+    expect(bottom).toBeGreaterThan(0.9);
   });
   it("put the wide light and the bounce out when the lamp is out, and leave the neon and the fill as they were", () => {
     const lights = built();

@@ -3,7 +3,7 @@
 // for the lamp's bounce (kit/03-METHOD.md stores bounce per group; that bake is the pipeline's and is not made yet).
 // The lamp has a second light at the same place, the wide one (the manager's word M46, the men's light): the lamp's
 // own spot ends about where the men's foreheads sit, so a face got its light from below. The wide light reaches the
-// faces from `upM` over the bulb (it moves with the bulb), dims and goes out with the lamp, and throws NO shadow: the room has one live shadow, the lamp's.
+// faces from `upM` over the bulb (it moves with the bulb), dims and goes out with the lamp, and throws a shadow of its own from what stands at the heads' height only (lightGroups.lamp.wide.shadow).
 // Every number is config/look.json's. Nothing random: where the bulb is drawn inside the shutter comes from the frame.
 import * as THREE from "three";
 import { look } from "../core/config";
@@ -18,7 +18,7 @@ export interface LightsNow extends GroupLevels {
 export interface WorldLights {
   group: THREE.Group;
   lamp: THREE.SpotLight;
-  /** The lamp's wide light for faces: `lightGroups.lamp.wide.upM` over the lamp's place, no shadow, out when the lamp is out. */
+  /** The lamp's wide light for faces: `lightGroups.lamp.wide.upM` over the lamp's place, a shadow cut to the heads' height, out when the lamp is out. */
   wide: THREE.SpotLight;
   neon: THREE.PointLight;
   set(now: LightsNow, frame: FrameInfo): void;
@@ -40,7 +40,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   lamp.shadow.camera.far = g.lamp.reachM;
   const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
   wide.name = "world.light.lamp-wide";
-  wide.castShadow = false;
+  wide.castShadow = true;
+  wide.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+  wide.shadow.bias = g.lamp.wide.shadow.bias;
+  wide.shadow.normalBias = g.lamp.wide.shadow.normalBias;
+  wide.shadow.focus = g.lamp.wide.shadow.focus;
+  wide.shadow.radius = g.lamp.shadowRadius;
+  // The picture's box holds the heads' height only: what is under it or over it is not drawn into it.
+  wide.shadow.camera.near = g.lamp.wide.shadow.nearM;
+  wide.shadow.camera.far = g.lamp.wide.shadow.farM;
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
@@ -70,6 +78,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     wide.position.y += g.lamp.wide.upM;
     wide.target.position.copy(lamp.target.position);
     wide.intensity = live.wide;
+    wide.castShadow = live.wide > 0;
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
