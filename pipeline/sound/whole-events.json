@@ -1,0 +1,19 @@
+{
+ "note": "Rows of several pieces whose pieces are counted as whole events (the lead's Decision B82, Dec 2, 2026, 6:12 AM MT; the manager's call M32; kit/addenda/007, section 4: 'A piece must still be a whole event'). A stretch named here was MEASURED to be the take between its events: it does not ship and does not count toward the row's `keep`. The first take's whole events stay; where they are fewer than `keep`, the row is filled from its one remake, the loudest whole stretches first. Read by `sound.mjs ship` and `sound.mjs events` (pipeline/sound/lib/events.mjs). Nothing here edits a source file and nothing here says how a piece sounds.",
+ "rows": {
+  "money.drop": {
+   "decision": "Decision B82",
+   "take": 1,
+   "notWhole": [
+    {
+     "file": "money.drop.take1.wav",
+     "start": 2.9,
+     "end": 3.27,
+     "why": "MEASURED (the manager, M32; the sound owner, audio/records/money.drop.second-cut.md): peak 24.5 dB under the take's peak where the take's three events peak 0, 4.1 and 7.0 dB under it; its body lies 35 to 49 dB under the peak, the level of the take between its events, with two spikes one slice long; no rise and fall as the events have. Ruled not a piece by the lead (B82)"
+    }
+   ],
+   "noCut": "no cut of the take passes (the second cut at no cost found no fourth whole event at any silence from 0.3 s to 0.05 s: audio/records/money.drop.second-cut.md)",
+   "words": "By M32 a piece that is not a whole event is not a piece. The stretch 2.90 to 3.27 s of take 1 leaves the shipped set at no cost; the first cut's four files stay on file under audio/sfx/cuts/first-cut/. Take 1's whole events stay; the row is filled from its one remake."
+  }
+ }
+}

@@ -11,6 +11,7 @@ import { levelLufs } from "../../../tools/lib/mixer.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
+import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -302,6 +303,92 @@ const shipPieces = (row, ctx) => {
 };
 
 /**
+ * Ships one piece of a `perf` take: its own lossless cut, then both sets. `all` are the take's pieces, `p` the
+ * one to ship, `before` the end of the kept piece before it in the same take (0 for the first). `flags` are
+ * reasons to listen to it first that the caller already has. Pushes the entry and the record's lines.
+ */
+const shipPerfPiece = ({ row, ctx, src, d, g, gainNote, take, base, all, p, before, pieceNumber, entries, lines, flags = [], takeWords = null }) => {
+  const prevAll = all[all.indexOf(p) - 1];
+  const nextAll = all[all.indexOf(p) + 1];
+  const start = Math.max(prevAll ? (prevAll.end + p.start) / 2 : 0, before, p.start - PIECE.lead);
+  const end = Math.min(nextAll ? (p.end + nextAll.start) / 2 : d.seconds, p.end + PIECE.tail);
+  const seconds = end - start;
+  const id = `${row.id}.${pieceNumber}`;
+  const filters = [...g.filters, `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
+  const made = holdPeak(id, ctx.truePeakMaxDb, (x) => {
+    const cut = renderCut(src, cutFile(ctx, row.id, pieceNumber), { start, seconds, filters: x ? [...filters, `volume=${x}dB`] : filters });
+    const fl = {};
+    for (const set of ctx.sets) {
+      const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+      encode(cut, out, set, set.sfx);
+      fl[set.name] = fileFacts(ctx.root, out, { mono: d.mono.subarray(Math.round(start * d.rate), Math.round(end * d.rate)), rate: d.rate, gainDb: g.gainDb + x }, ctx.checks);
+    }
+    return { files: fl, own: cut };
+  });
+  const files = made.files;
+  const own = made.own;
+  const held = made.peakHold ? { gainDb: r1(g.gainDb + made.extraDb), peakHold: made.peakHold } : {};
+  // A piece a measure names (pipeline/sound/measured-flags.json): it ships as it is and is listened to first.
+  const named = ctx.measuredFlags?.[id];
+  const first = [...(typeof flags === "function" ? flags(id) : flags), ...(named ? [`${MEASURE_FLAG} (${named.call}): ${named.words}`] : [])];
+  if (first.length) {
+    held.listenFirst = first;
+    for (const x of first) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${x}`);
+  }
+  lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
+  if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
+  entries.push({ id, ...base, source: path.relative(ctx.root, own), take_file: path.basename(src), piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files, ...held });
+  lines.push(`- \`${id}\`: ${takeWords ?? `take ${take}`}, piece ${p.n}, its sounding part ${p.start.toFixed(3)} to ${p.end.toFixed(3)} s; cut ${start.toFixed(3)} to ${end.toFixed(3)} s (${seconds.toFixed(3)} s: ${PIECE.lead} s of the silence before it and ${PIECE.tail} s after), faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
+};
+
+/**
+ * Ships a `perf` row named in pipeline/sound/whole-events.json (the lead's Decision B82; lib/events.mjs): the
+ * whole events of its first take, and where they are fewer than the row keeps, the loudest whole stretches of
+ * its one remake beside them. A stretch named not a whole event does not ship. Where the row is still short it
+ * ships the whole events it has and its first piece says so. No call is made and no file under source/ changes.
+ */
+const shipWholeEvents = (row, we, ctx) => {
+  const entries = [];
+  const lines = [];
+  const notShipped = [];
+  const read = (file, from) => {
+    const src = path.join(ctx.sourceDir, file);
+    if (!fs.existsSync(src)) return null;
+    const d = decode(src);
+    const slice = ctx.checks.levelWindowSeconds;
+    const all = cutPerf(d.mono, d.rate, ctx.checks).map((p, i) => ({ ...p, n: i + 1, beginsWithFile: p.start < slice / 2, endsWithFile: p.end > d.seconds - slice / 2, peakDb: db(peak(d.mono.subarray(Math.round(p.start * d.rate), Math.round(p.end * d.rate)))) }));
+    const samplePeak = r1(db(peak(d.mono)));
+    const g = gainFor(src, ctx.truePeakMaxDb, ctx.checks.peakMinDb, samplePeak);
+    const gainNote = g.gainDb < 0 ? `turned down ${-g.gainDb} dB (true peak ${g.truePeak} dB, over ${ctx.truePeakMaxDb} dB)` : g.gainDb > 0 ? `TURNED UP ${g.gainDb} dB at no cost (a quiet take: its loudest sample is ${samplePeak} dB, under ${ctx.checks.peakMinDb} dB and not under ${NOT_SILENT_MIN_DB} dB; kit/addenda/007, M13)` : `not turned down or up (true peak ${g.truePeak} dB)`;
+    return { file, from, src, d, all, g, gainNote, samplePeak };
+  };
+  const first = read(`${row.id}.take${we.take}.wav`, "first");
+  if (!first) return { entries, lines, notShipped };
+  const second = read(`${row.id}.take${we.take}.remake.wav`, "second");
+  const plan = planWholeEvents({ keep: row.keep, first: { file: first.file, pieces: first.all }, second: second ? { file: second.file, pieces: second.all } : null, notWhole: we.notWhole });
+  lines.push(`- The row's pieces are counted as whole events (${we.decision}; \`pipeline/sound/whole-events.json\`): \`${first.file}\` holds ${plan.firstWhole} of the ${row.keep} the row keeps${second ? `; ${plan.fromSecond} ${plan.fromSecond === 1 ? "is" : "are"} taken from its one remake \`${second.file}\`, the loudest whole stretch${plan.fromSecond === 1 ? "" : "es"} first (Decision B19); a stretch of the remake counts only where its peak lies no more than ${WHOLE_EVENT_UNDER_LOUDEST_DB} dB under that take's loudest stretch (the sound owner's number, logged)` : "; the row has no remake on disk"}`);
+  for (const take of [first, second].filter(Boolean)) for (const p of take.all) lines.push(`- \`${take.file}\`, stretch ${p.n}: ${p.start.toFixed(2)} to ${p.end.toFixed(2)} s, peak ${r1(p.peakDb)} dB (${r1(take.samplePeak - p.peakDb)} dB under the take's peak)${plan.kept.some((k) => k.file === take.file && k.n === p.n) ? ": ships" : `: NOT SHIPPED, ${plan.left.find((k) => k.file === take.file && k.n === p.n)?.why}`}`);
+  const short = plan.short ? `${EVENTS_SHORT} (${we.decision}): ${shortWords(plan.firstWhole, we.take, row.keep)}${second ? `; its remake \`${second.file}\` adds ${plan.fromSecond}` : ""}. The row ships ${plan.kept.length} piece${plan.kept.length === 1 ? "" : "s"}; nothing more is bought for it without the lead's word` : null;
+  if (short) lines.push(`- ${short}`);
+  let pieceNumber = 0;
+  const lastEnd = { first: 0, second: 0 };
+  for (const k of plan.kept) {
+    const take = k.from === "first" ? first : second;
+    const p = take.all.find((x) => x.n === k.n);
+    pieceNumber++;
+    const state = ctx.state ? ctx.state(row.id, we.take) : null;
+    const base = { row: row.id, kind: row.kind, group: row.group, take: we.take, source: path.relative(ctx.root, take.src), machineChecks: state === null ? "not read" : state === "bought" ? "passed" : `the row's whole events are counted over the take and its remake (${we.decision}); the ledger says: ${state}`, gainDb: take.g.gainDb };
+    const flags = [
+      ...(short && pieceNumber === 1 ? [short] : []),
+      ...(k.from === "second" ? [`${EVENT_FROM_REMAKE} (${we.decision}): \`${second.file}\`, stretch ${p.n}, ${p.start.toFixed(2)} to ${p.end.toFixed(2)} s, peak ${r1(p.peakDb)} dB; the first take's whole events peak ${plan.kept.filter((x) => x.from === "first").map((x) => r1(first.all.find((y) => y.n === x.n).peakDb)).join(", ")} dB. It comes from another call than the row's other pieces and is not brought to their level. UNKNOWN whether it is heard as the same kind of event`] : []),
+    ];
+    shipPerfPiece({ row, ctx, src: take.src, d: take.d, g: take.g, gainNote: take.gainNote, take: we.take, base, all: take.all, p, before: lastEnd[k.from], pieceNumber, entries, lines, flags, takeWords: k.from === "first" ? `take ${we.take}` : `the remake of take ${we.take}` });
+    lastEnd[k.from] = p.end;
+  }
+  return { entries, lines, notShipped };
+};
+
+/**
  * Ships one sound row: every take it has on disk, into both sets. Returns the row's entries for the manifest
  * and the lines for its record. `ctx`: { root, sourceDir, shipDir, sets, checks, truePeakMaxDb, workDir }.
  */
@@ -311,6 +398,8 @@ export const shipSound = (row, ctx) => {
   const notShipped = [];
   let pieceNumber = 0;
   clearCuts(ctx, row.id);
+  // A row whose pieces are counted as whole events over a take and its remake (Decision B82).
+  if (row.kind === "perf" && ctx.wholeEvents?.[row.id]) return shipWholeEvents(row, ctx.wholeEvents[row.id], ctx);
   // A row bought one event a call (Decision B19): its pieces are their own files.
   if (row.kind === "perf" && Array.from({ length: row.keep ?? 0 }, (_, i) => keptPieceFile(ctx.sourceDir, row.id, i + 1)).some(Boolean)) {
     const byPieces = shipPieces(row, ctx);
@@ -390,37 +479,7 @@ export const shipSound = (row, ctx) => {
       for (const p of all.filter((x) => x.leftOut)) lines.push(`- Take ${take}, piece ${p.n} (${p.start.toFixed(2)} to ${p.end.toFixed(2)} s): not kept, ${p.leftOut}`);
       kept.forEach((p, i) => {
         pieceNumber++;
-        const before = i === 0 ? 0 : kept[i - 1].end;
-        const prevAll = all[all.indexOf(p) - 1];
-        const nextAll = all[all.indexOf(p) + 1];
-        const start = Math.max(prevAll ? (prevAll.end + p.start) / 2 : 0, before, p.start - PIECE.lead);
-        const end = Math.min(nextAll ? (p.end + nextAll.start) / 2 : d.seconds, p.end + PIECE.tail);
-        const seconds = end - start;
-        const id = `${row.id}.${pieceNumber}`;
-        const filters = [...g.filters, `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
-        const made = holdPeak(id, ctx.truePeakMaxDb, (x) => {
-          const cut = renderCut(src, cutFile(ctx, row.id, pieceNumber), { start, seconds, filters: x ? [...filters, `volume=${x}dB`] : filters });
-          const fl = {};
-          for (const set of ctx.sets) {
-            const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
-            encode(cut, out, set, set.sfx);
-            fl[set.name] = fileFacts(ctx.root, out, { mono: d.mono.subarray(Math.round(start * d.rate), Math.round(end * d.rate)), rate: d.rate, gainDb: g.gainDb + x }, ctx.checks);
-          }
-          return { files: fl, own: cut };
-        });
-        const files = made.files;
-        const own = made.own;
-        const held = made.peakHold ? { gainDb: r1(g.gainDb + made.extraDb), peakHold: made.peakHold } : {};
-        // A piece a measure names (pipeline/sound/measured-flags.json): it ships as it is and is listened to first.
-        const named = ctx.measuredFlags?.[id];
-        if (named) {
-          held.listenFirst = [`${MEASURE_FLAG} (${named.call}): ${named.words}`];
-          lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${held.listenFirst[0]}`);
-        }
-        lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
-        if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
-        entries.push({ id, ...base, source: path.relative(ctx.root, own), take_file: path.basename(src), piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files, ...held });
-        lines.push(`- \`${id}\`: take ${take}, piece ${p.n}, its sounding part ${p.start.toFixed(3)} to ${p.end.toFixed(3)} s; cut ${start.toFixed(3)} to ${end.toFixed(3)} s (${seconds.toFixed(3)} s: ${PIECE.lead} s of the silence before it and ${PIECE.tail} s after), faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
+        shipPerfPiece({ row, ctx, src, d, g, gainNote, take, base, all, p, before: i === 0 ? 0 : kept[i - 1].end, pieceNumber, entries, lines });
       });
       continue;
     }

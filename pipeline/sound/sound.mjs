@@ -44,6 +44,7 @@ import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD } from "./lib/ship.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
+import { readWholeEvents, planWholeEvents, countedNote, shortWords } from "./lib/events.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
@@ -1038,7 +1039,7 @@ const shipContext = () => {
   const ledger = readLedger(P.ledger);
   // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
   const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
-  return { measuredFlags: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/measured-flags.json"), "utf8")).pieces, pieceCuts: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/piece-cuts.json"), "utf8")).rows, byDescription, managerRemake: (id) => managerRemake(id, ledger), firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { wholeEvents: readWholeEvents().rows, measuredFlags: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/measured-flags.json"), "utf8")).pieces, pieceCuts: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/piece-cuts.json"), "utf8")).rows, byDescription, managerRemake: (id) => managerRemake(id, ledger), firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */
@@ -1147,6 +1148,64 @@ const putShipped = (recordFile, title, lines) => {
  * row's record gets the lines. No call is made and no credits are spent.
  *   npm run sound -- recheck "<why the takes are checked again>"
  */
+/**
+ * Counts the whole events of a row named in pipeline/sound/whole-events.json (the lead's Decision B82), with no
+ * call, and writes what it finds on the ledger rows of the take and of its remake and in the row's record.
+ * A first take with fewer whole events than the row keeps fails "separate pieces", so the order's own plan names
+ * its one remake as due. A remake that fills the row passes; one that does not leaves the row failed.
+ */
+const cmdEvents = () => {
+  const id = flag("id");
+  const we = readWholeEvents().rows[id];
+  const row = sounds().find((s) => s.id === id);
+  if (!we || !row) fail(`pipeline/sound/whole-events.json names no row "${id}". Nothing was changed.`);
+  const read = (file) => {
+    const src = path.join(P.source, file);
+    if (!fs.existsSync(src)) return null;
+    const d = decode(src);
+    const slice = E.checks.levelWindowSeconds;
+    return { file, pieces: cutPerf(d.mono, d.rate, E.checks).map((p, i) => ({ ...p, n: i + 1, beginsWithFile: p.start < slice / 2, endsWithFile: p.end > d.seconds - slice / 2, peakDb: db(peak(d.mono.subarray(Math.round(p.start * d.rate), Math.round(p.end * d.rate)))) })) };
+  };
+  const first = read(`${id}.take${we.take}.wav`);
+  if (!first) fail(`${id}.take${we.take}.wav is not under audio/sfx/source/. Nothing was changed.`);
+  const second = read(`${id}.take${we.take}.remake.wav`);
+  const plan = planWholeEvents({ keep: row.keep, first, second, notWhole: we.notWhole });
+  const rows = readLedger(P.ledger).map((r) => ({ ...r }));
+  const said = [];
+  const mark = (r, whole, extra) => {
+    const now = whole >= row.keep ? "passed" : "not passed";
+    if (checksSay(r.note) === now) return;
+    r.note = `${r.note}; ${countedNote({ when: mtNow(), decision: we.decision, whole, keep: row.keep, noCut: extra })}`;
+    said.push(`${(/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]}: the ledger's row now says the checks are ${now}`);
+  };
+  const firstRow = rows.find((r) => r.row_id === id && r.kind === "sound" && r.note.includes(`kept ${first.file}`));
+  if (firstRow) mark(firstRow, plan.firstWhole, we.noCut);
+  const secondRow = second ? rows.find((r) => r.row_id === id && r.kind === "sound" && r.note.includes(`kept ${second.file}`)) : null;
+  if (secondRow) mark(secondRow, plan.kept.length, `over \`${first.file}\` (${plan.firstWhole}) and \`${second.file}\` (${plan.fromSecond})`);
+  const words = [
+    `## Whole events counted with no call (${mtNow()})`,
+    "",
+    `- Why: ${we.decision}. ${we.words}`,
+    `- \`${first.file}\`: ${plan.firstWhole} whole event${plan.firstWhole === 1 ? "" : "s"} of the ${row.keep} the row keeps${plan.firstWhole < row.keep ? `: ${shortWords(plan.firstWhole, we.take, row.keep)}` : ""}`,
+    ...(second ? [`- \`${second.file}\` (the one remake): ${second.pieces.length} stretch${second.pieces.length === 1 ? "" : "es"} at silences of ${E.checks.perfGapMinSeconds} s or longer; ${plan.fromSecond} taken to fill the row`] : ["- No remake of the take is on disk"]),
+    ...plan.left.map((l) => `  - \`${l.file}\`, stretch ${l.n}: not shipped: ${l.why}`),
+    `- The row now has ${plan.kept.length} of ${row.keep}${plan.short ? `: ${plan.short} short` : ""}. No call was made and no credits were spent by this count`,
+    ...said.map((x) => `- ${x}`),
+    "",
+  ].join("\n");
+  if (said.length) {
+    writeLedger(P.ledger, rows);
+    const recordFile = path.join(P.records, `${id}.md`);
+    const old = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8") : `# ${id}\n`;
+    const at = old.indexOf(MARK.start);
+    fs.writeFileSync(recordFile, at >= 0 ? `${old.slice(0, at).trimEnd()}\n\n${words}\n${old.slice(at)}` : `${old.trimEnd()}\n\n${words}`);
+  }
+  console.log(`${id}: ${first.file} holds ${plan.firstWhole} whole events of ${row.keep}${second ? `; ${second.file} adds ${plan.fromSecond}` : "; no remake on disk"}; the row has ${plan.kept.length} of ${row.keep}.`);
+  for (const l of plan.left) console.log(`  not shipped: ${l.file}, stretch ${l.n}: ${l.why}`);
+  for (const x of said) console.log(`  ${x}`);
+  if (!said.length) console.log("  The ledger already says so; nothing was written.");
+};
+
 const cmdRecheck = () => {
   const why = args[1] && !args[1].startsWith("--") ? args[1] : null;
   if (!why) fail('recheck needs its reason: npm run sound -- recheck "<why>".');
@@ -1452,6 +1511,6 @@ const cmdJudge = () => {
   }
 };
 
-const commands = { judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+const commands = { events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();

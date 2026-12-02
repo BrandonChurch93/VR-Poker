@@ -589,23 +589,13 @@
     },
     {
      "file": "sfx/money.drop.3",
-     "seconds": 0.41,
+     "seconds": 0.82,
      "loop": null,
-     "peakDb": -25.7,
+     "peakDb": -1,
      "index": 2,
      "id": "money.drop.3",
      "take": 1,
      "source": "audio/sfx/cuts/money.drop.piece3.wav"
-    },
-    {
-     "file": "sfx/money.drop.4",
-     "seconds": 0.82,
-     "loop": null,
-     "peakDb": -1,
-     "index": 3,
-     "id": "money.drop.4",
-     "take": 1,
-     "source": "audio/sfx/cuts/money.drop.piece4.wav"
     }
    ]
   },
@@ -7183,10 +7173,10 @@
   },
   {
    "row": "money.drop",
-   "id": "money.drop.3",
+   "id": "money.drop.1",
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "a piece named by a measure (M32): MEASURED by the manager: 0.41 s, peak -25.9 dB, 0.27 s to its loudest point; the row's other three pieces peak at -5.5, -8.4 and -1.4 dB within 0.03 s of their start; 27 dB apart by RMS. MEASURED by the sound owner on the take (slices of 0.01 s, against the take's peak, Dec 2, 2026, 5:31 AM MT): it stands alone, 0.67 s after piece 2 and 0.51 s before piece 4, with the take at -53 dB or lower on both sides; it has no rise and fall as the other three have; its body lies at -35 to -49 dB, the level of the take between its events, with two spikes of one slice each (-24 and -26 dB). THE SECOND CUT (M32 of 5:50 AM MT; kit/addenda/007, section 3.3) was made on Dec 2, 2026, about 6:05 AM MT, at no cost, and DOES NOT PASS, so this piece ships as the first cut has it. MEASURED (`node pipeline/sound/second-cut.mjs --id money.drop`, record audio/records/money.drop.second-cut.json): at silences from 0.3 s down to 0.05 s the take holds no fourth whole event. The only other stretch of sound is 0.69 to 0.81 s (0.12 s, above the 0.05 s floor; peak 13.0 dB under the take's peak; the 0.09 s before it lie 44 to 59 dB under the peak, which is the take's floor). It lies inside piece 1 of the first cut, and it measures as a part of that event, which section 3.3 does not allow as a piece: its peak comes 0.35 s after piece 1's loudest point and 8.9 dB under it, and the other two loud events hold the same kind of second bump inside them (piece 2: 0.18 s after, 10.2 dB under; piece 4: 0.29 s after, 10.7 dB under). Taking it would also cut piece 1 short at 0.60 s. STATED by a tool (`evaluate_audio`, three asks each on nameless copies cut as they would ship, Dec 2, 2026, 6:03 to 6:06 AM MT; a model's text, not a hearing; evidence only, kit/addenda/009, section 6): the stretch 0.69 to 0.81 s: \"A person speaking.\", \"Silence.\", \"Nothing.\"; this piece as it ships: \"A crunching bite.\", \"A clicking sound.\", \"A lighter clicking.\" None names a stack of bills or a papery pat; none names coins or chips. Whether this piece, or the stretch, is a whole event to a listener: UNKNOWN (nobody in the build can hear). Not turned up, not replaced; the first cut stays on file",
+    "fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word",
     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
    ]
   },
@@ -7576,17 +7566,15 @@
   },
   {
    "row": "money.drop",
-   "id": "money.drop.1",
+   "id": "money.drop.2",
    "ids": [
-    "money.drop.1",
     "money.drop.2",
-    "money.drop.4"
+    "money.drop.3"
    ],
    "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
    "why": [
-    "money.drop.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
     "money.drop.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)",
-    "money.drop.4: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
+    "money.drop.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
    ]
   },
   {
@@ -11461,7 +11449,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece1.wav",
-    "machineChecks": "passed",
+    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 1,
@@ -11511,6 +11499,7 @@
      }
     },
     "listenFirst": [
+     "fewer whole events than the row keeps (Decision B82): three whole events in take 1, keep asks 4. The row ships 3 pieces; nothing more is bought for it without the lead's word",
      "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
     ]
    },
@@ -11521,7 +11510,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece2.wav",
-    "machineChecks": "passed",
+    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 2,
@@ -11581,68 +11570,7 @@
     "group": "cards",
     "take": 1,
     "source": "audio/sfx/cuts/money.drop.piece3.wav",
-    "machineChecks": "passed",
-    "gainDb": 0,
-    "take_file": "money.drop.take1.wav",
-    "piece": 3,
-    "cut": {
-     "start": 2.89,
-     "end": 3.3
-    },
-    "sounding": {
-     "start": 0.01,
-     "end": 0.38
-    },
-    "seconds": 0.41,
-    "files": {
-     "opus": {
-      "file": "public/audio/opus/sfx/money.drop.3.ogg",
-      "bytes": 7201,
-      "sha256": "ccadcd14367c6e87",
-      "seconds": 0.41,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -25.7,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.9 dB against -25.9 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
-       ]
-      }
-     },
-     "mp3": {
-      "file": "public/audio/mp3/sfx/money.drop.3.mp3",
-      "bytes": 11540,
-      "sha256": "3fb60ba5c529ec87",
-      "seconds": 0.41,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -26,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -25.9 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
-       ]
-      }
-     }
-    },
-    "listenFirst": [
-     "a piece named by a measure (M32): MEASURED by the manager: 0.41 s, peak -25.9 dB, 0.27 s to its loudest point; the row's other three pieces peak at -5.5, -8.4 and -1.4 dB within 0.03 s of their start; 27 dB apart by RMS. MEASURED by the sound owner on the take (slices of 0.01 s, against the take's peak, Dec 2, 2026, 5:31 AM MT): it stands alone, 0.67 s after piece 2 and 0.51 s before piece 4, with the take at -53 dB or lower on both sides; it has no rise and fall as the other three have; its body lies at -35 to -49 dB, the level of the take between its events, with two spikes of one slice each (-24 and -26 dB). THE SECOND CUT (M32 of 5:50 AM MT; kit/addenda/007, section 3.3) was made on Dec 2, 2026, about 6:05 AM MT, at no cost, and DOES NOT PASS, so this piece ships as the first cut has it. MEASURED (`node pipeline/sound/second-cut.mjs --id money.drop`, record audio/records/money.drop.second-cut.json): at silences from 0.3 s down to 0.05 s the take holds no fourth whole event. The only other stretch of sound is 0.69 to 0.81 s (0.12 s, above the 0.05 s floor; peak 13.0 dB under the take's peak; the 0.09 s before it lie 44 to 59 dB under the peak, which is the take's floor). It lies inside piece 1 of the first cut, and it measures as a part of that event, which section 3.3 does not allow as a piece: its peak comes 0.35 s after piece 1's loudest point and 8.9 dB under it, and the other two loud events hold the same kind of second bump inside them (piece 2: 0.18 s after, 10.2 dB under; piece 4: 0.29 s after, 10.7 dB under). Taking it would also cut piece 1 short at 0.60 s. STATED by a tool (`evaluate_audio`, three asks each on nameless copies cut as they would ship, Dec 2, 2026, 6:03 to 6:06 AM MT; a model's text, not a hearing; evidence only, kit/addenda/009, section 6): the stretch 0.69 to 0.81 s: \"A person speaking.\", \"Silence.\", \"Nothing.\"; this piece as it ships: \"A crunching bite.\", \"A clicking sound.\", \"A lighter clicking.\" None names a stack of bills or a papery pat; none names coins or chips. Whether this piece, or the stretch, is a whole event to a listener: UNKNOWN (nobody in the build can hear). Not turned up, not replaced; the first cut stays on file",
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Paper tearing.\" (fails, b); 2: \"Tearing paper.\" (fails, b); 3: \"Paper tearing.\" (fails, b)"
-    ]
-   },
-   {
-    "id": "money.drop.4",
-    "row": "money.drop",
-    "kind": "perf",
-    "group": "cards",
-    "take": 1,
-    "source": "audio/sfx/cuts/money.drop.piece4.wav",
-    "machineChecks": "passed",
+    "machineChecks": "the row's whole events are counted over the take and its remake (Decision B82); the ledger says: remake due",
     "gainDb": 0,
     "take_file": "money.drop.take1.wav",
     "piece": 4,
@@ -11657,7 +11585,7 @@
     "seconds": 0.82,
     "files": {
      "opus": {
-      "file": "public/audio/opus/sfx/money.drop.4.ogg",
+      "file": "public/audio/opus/sfx/money.drop.3.ogg",
       "bytes": 12936,
       "sha256": "bcdafb0f4c2cf734",
       "seconds": 0.82,
@@ -11674,7 +11602,7 @@
       }
      },
      "mp3": {
-      "file": "public/audio/mp3/sfx/money.drop.4.mp3",
+      "file": "public/audio/mp3/sfx/money.drop.3.mp3",
       "bytes": 21332,
       "sha256": "b467314e5333a1d0",
       "seconds": 0.82,
