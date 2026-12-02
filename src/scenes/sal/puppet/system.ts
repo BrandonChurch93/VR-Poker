@@ -9,7 +9,7 @@
 import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { LINE } from "../../../talk/data";
-import { actionOf, LOOK_VARIANTS, runMostSeconds } from "./actions";
+import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { respond, type Response } from "./respond";
@@ -18,6 +18,14 @@ import { tidy3 } from "./vec";
 /** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
 const PLAYER_MOVES_M = 0.02;
 const PLAYER_HOLDS_EYES_SECONDS = 1.5;
+
+/** How long after an action's end his hands and trunk are still on their way back to rest, seconds: his places are written that long into his idling. */
+const PLACES_SETTLE_SECONDS = PLAIN_MOVE * 3;
+/**
+ * The most a place written on his slice is from where it is while he only idles, metres (checked by tests/men.test.ts):
+ * his hands are exact, his head sways with his weight, his mouth goes round with his head as he turns it to look.
+ */
+export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as const;
 
 const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
@@ -206,7 +214,8 @@ export const makeManSystem = (ch: Character): System => {
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
       const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
-      const playerBusy = playerMoved || world.hands.reading.length > 0 || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
+      // (Not hands.reading: a move the reader is in the middle of reading is not replayed by a script of moves.)
+      const playerBusy = playerMoved || world.hands.left.holds !== null || world.hands.right.holds !== null || view?.turn === "You";
       // A man who speaks to the player: the others look at him, or at the player to see how he takes it.
       const toPlayer = speaker ? (LINE.get(speaker.lineId) as unknown as { to?: string } | undefined)?.to === "you" : false;
       const roll = lookStream.next();
@@ -243,7 +252,9 @@ export const makeManSystem = (ch: Character): System => {
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
     }
-    places(s, T, world, ctx);
+    // His places are written while he acts and while he settles after; a man who only idles keeps the ones
+    // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
+    if (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined) places(s, T, world, ctx);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

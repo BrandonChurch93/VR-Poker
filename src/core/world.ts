@@ -227,9 +227,11 @@ export interface ManState {
   playerAt: number[];
   playerMovedAt: number | null;
   /**
-   * Where the middle of his head, his mouth and his two hands are, room space, as of his last puppet step.
-   * Written by his own system for the folders that only need a place (captions, sound, the table);
-   * left out by a stand-in man that has no body. The functions of src/scenes/sal/puppet/api.ts give the same.
+   * Where the middle of his head, his mouth and his two hands are, room space: as of his last puppet step
+   * while he acts, and as he settled while he only idles (his hands exact; his head within 0.1 m, his mouth
+   * within 0.35 m as he turns his head: IDLE_PLACES_WITHIN_M in src/scenes/sal/puppet/system.ts).
+   * Written by his own system for the folders that only need a place (captions, sound, the table); left
+   * out by a stand-in man that has no body. The functions of src/scenes/sal/puppet/api.ts give them exactly.
    */
   head?: Vec3;
   mouth?: Vec3;
