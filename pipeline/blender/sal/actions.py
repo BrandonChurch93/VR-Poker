@@ -662,6 +662,8 @@ def run(G):
     fk_err = 0.0
     where_layers, cachew, worst_through, worst_solid = {}, {}, {}, {}
     for perf in A['performances']:
+        if G['OPT'].get('only') and G['OPT']['only'] not in perf['id']:      # a quick run of one row; never used by make_body.sh
+            continue
         count[perf['id']] = count.get(perf['id'], 0) + 1
         name = f"{perf['id']}.{count[perf['id']]}"
         steps = timeline(perf)
@@ -724,6 +726,14 @@ def run(G):
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
+        # Decision B97: the step at which each dealt card leaves his hand, the seat it goes to and the node it leaves from
+        # the seats carry the engine's names (src/scenes/table/layout.ts SEATS); the cards count from 0 in the order dealt
+        seats = {'left': 'Vince', 'player': 'You', 'right': 'Donnie', 'self': 'Sal'}
+        leaves = [(i, n) for i, n in zip(rec['held'], rec['heldNames']) if n.startswith('deal_') and n.split('_')[-1] in seats]
+        if leaves:
+            rec['dealsToSeats'] = len({n.split('_')[-1] for _, n in leaves})
+            rec['cardLeaves'] = [{'card': k, 'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_R',
+                                  'to': seats[n.split('_')[-1]], 'pose': n} for k, (i, n) in enumerate(leaves)]
         for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
             rec[k] = round(rec[k], 4)
         perfs.append((rec, qs, steps))
@@ -738,8 +748,22 @@ def run(G):
     hold = [o for o in bpy.data.objects if o.name == 'sal_hold_R'][0].matrix_world.translation
     ash = S['places']['@ashtray']
     ash_gap = float(math.hypot(hold.x - ash[0], hold.y - ash[1]))
+    # the cigar in his fingers: where the hold node of the right hand stands when the fingers close on it (pose puff_reach),
+    # against the cigar's middle and its mouth end, both read from the head file at build time
+    Q, info = solve(pose_vec('puff_reach'))
+    apply(G, Q)
+    hold = np.array([o for o in bpy.data.objects if o.name == 'sal_hold_R'][0].matrix_world.translation)
+    cig, mouth = S['places']['@cigar'], S['places']['@mouth']
+    cigar_hold = {'from': S['cigarFrom'],
+                  'holdNodeAt': [round(float(x), 4) for x in hold],
+                  'cigarMiddleAt': [round(float(x), 4) for x in cig],
+                  'cigarMouthEndAt': [round(float(x), 4) for x in mouth],
+                  'holdFromCigarMiddleM': round(float(np.linalg.norm(hold - cig)), 4),
+                  'holdFromMouthEndM': round(float(np.linalg.norm(hold - mouth)), 4),
+                  'holdMinusMouthEnd (x his left, y back, z up)': [round(float(x), 4) for x in hold - mouth]}
     _rest_pose(G)
     S['record'] = {
+        'cigarAtTheHoldNode (pose puff_reach, the frame the fingers close)': cigar_hold,
         'stepHz (config clock.puppetStepHz)': S['hz'],
         'performances': [r for r, _, _ in perfs],
         'count': len(perfs),
@@ -885,7 +909,39 @@ def check_file(glb, hz):
         for c in a['channels']:
             if names[c['target']['node']] in ('neck', 'head'):
                 on_neck_head += 1
-    return {'animations': len(js.get('animations', [])), 'samplers': sum(len(a['samplers']) for a in js.get('animations', [])),
+    # the node the head hangs from: its place and its axes in the file at rest, worked out up the chain of its parents
+    parent = {}
+    for i, n in enumerate(js['nodes']):
+        for c in n.get('children', []):
+            parent[c] = i
+
+    def local(n):
+        m = np.eye(4)
+        if 'matrix' in n:
+            return np.array(n['matrix'], float).reshape(4, 4).T
+        x, y, z, w = n.get('rotation', [0, 0, 0, 1])
+        m[:3, :3] = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+        m[:3, :3] = m[:3, :3] * np.array(n.get('scale', [1, 1, 1]))
+        m[:3, 3] = n.get('translation', [0, 0, 0])
+        return m
+
+    def world(i):
+        m = local(js['nodes'][i])
+        while i in parent:
+            i = parent[i]
+            m = local(js['nodes'][i]) @ m
+        return m
+    mount = {}
+    for nm in ('sal_head_mount', 'sal_hold_L', 'sal_hold_R'):
+        if nm in names:
+            i = names.index(nm)
+            mw = world(i)
+            mount[nm] = {'under': names[parent[i]] if i in parent else None, 'at (file axes: x his left, y up, z the way he faces)': [round(float(v), 4) for v in mw[:3, 3]]}
+            if nm == 'sal_head_mount':
+                mount[nm]['axesOffTheFileAxes (largest number of its turn minus the unit turn)'] = round(float(np.abs(mw[:3, :3] - np.eye(3)).max()), 6)
+    return {'nodes': mount, 'animations': len(js.get('animations', [])), 'samplers': sum(len(a['samplers']) for a in js.get('animations', [])),
             'samplersNotStep': not_step, 'keysOffTheStepGrid': off_grid, 'worstOffGridInSteps': round(worst, 6),
             'channelsOnNeckOrHead': on_neck_head, 'longestSeconds': round(longest, 3),
             'names': [a['name'] for a in js.get('animations', [])]}
