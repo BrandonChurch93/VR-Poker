@@ -74,8 +74,12 @@ def mirrored(ops):
     out = []
     for op in ops:
         o = dict(op)
+        if o["op"] == "crease" and not o.get("mirror"):       # a groove on one side: its line is flipped
+            o["line"] = [[-x, z] for x, z in o["line"]]
+            out.append(o)
+            continue
         if o["op"] != "blob" or o.get("mirror"):
-            raise SystemExit("sculpt: only one-sided blobs can be mirrored")
+            raise SystemExit("sculpt: only one-sided blobs and grooves can be mirrored")
         o["at"] = [-o["at"][0], o["at"][1], o["at"][2]]
         if "move" in o:
             o["move"] = [-o["move"][0], o["move"][1], o["move"][2]]
@@ -150,7 +154,7 @@ def relief_mask(P, spec):
         m = np.zeros(len(P))
         for sx in ((1, -1) if spec.get("mirror") else (1,)):
             d = _seg_dist(P[:, 0] * sx, P[:, 2], spec["line"])
-            m = np.maximum(m, (1 - smooth(spec["halfWidth"] * 0.6, spec["halfWidth"], d)) * (1 - smooth(spec["frontUntilY"], spec["frontUntilY"] + 0.01, P[:, 1])))
+            m = np.maximum(m, (1 - smooth(spec["halfWidth"] * spec.get("edgeShare", 0.6), spec["halfWidth"], d)) * (1 - smooth(spec["frontUntilY"], spec["frontUntilY"] + 0.01, P[:, 1])))
         return m
     if spec["kind"] == "spot":              # a small round patch in space: a nostril
         m = np.zeros(len(P))

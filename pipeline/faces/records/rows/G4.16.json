@@ -1,0 +1,300 @@
+{
+ "id": "G4.16",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.8,
+ "frames": 169,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Get",
+   "sounds": "G EH1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.256
+  },
+  {
+   "word": "down",
+   "sounds": "D AW1 N",
+   "from": "dictionary",
+   "start": 0.315,
+   "end": 0.55
+  },
+  {
+   "word": "Get",
+   "sounds": "G EH1 T",
+   "from": "dictionary",
+   "start": 0.668,
+   "end": 0.845
+  },
+  {
+   "word": "oh",
+   "sounds": "OW1",
+   "from": "dictionary",
+   "start": 1.08,
+   "end": 1.197
+  },
+  {
+   "word": "It's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 1.315,
+   "end": 1.55
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.609,
+   "end": 1.785
+  },
+  {
+   "word": "little",
+   "sounds": "L IH1 T AH0 L",
+   "from": "dictionary",
+   "start": 1.844,
+   "end": 2.197
+  },
+  {
+   "word": "ones",
+   "sounds": "W AH1 N Z",
+   "from": "dictionary",
+   "start": 2.256,
+   "end": 2.491
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.123
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.123,
+   "end": 0.214
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.214,
+   "end": 0.256
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.315,
+   "end": 0.364
+  },
+  {
+   "word": 1,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.364,
+   "end": 0.495
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.495,
+   "end": 0.55
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.668,
+   "end": 0.711
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.711,
+   "end": 0.802
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.802,
+   "end": 0.845
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.08,
+   "end": 1.197
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.315,
+   "end": 1.425
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.425,
+   "end": 1.477
+  },
+  {
+   "word": 4,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.477,
+   "end": 1.55
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.609,
+   "end": 1.695
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.695,
+   "end": 1.785
+  },
+  {
+   "word": 6,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.844,
+   "end": 1.897
+  },
+  {
+   "word": 6,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.897,
+   "end": 2.011
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.011,
+   "end": 2.064
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.064,
+   "end": 2.144
+  },
+  {
+   "word": 6,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.144,
+   "end": 2.197
+  },
+  {
+   "word": 7,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 2.256,
+   "end": 2.292
+  },
+  {
+   "word": 7,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.292,
+   "end": 2.383
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.383,
+   "end": 2.431
+  },
+  {
+   "word": 7,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 2.431,
+   "end": 2.491
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 1,
+ "wordless": [],
+ "leanedOn": [
+  "down",
+  "Get",
+  "oh",
+  "little",
+  "ones"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ],
+  [
+   79,
+   "hurt",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "1 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

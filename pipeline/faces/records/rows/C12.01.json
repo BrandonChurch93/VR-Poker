@@ -1,0 +1,135 @@
+{
+ "id": "C12.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Going",
+   "sounds": "G OW1 IH0 NG",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.352
+  },
+  {
+   "word": "somewhere",
+   "sounds": "S AH1 M W EH2 R",
+   "from": "dictionary",
+   "start": 0.406,
+   "end": 0.896
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.123
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.123,
+   "end": 0.239
+  },
+  {
+   "word": 0,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.239,
+   "end": 0.303
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.303,
+   "end": 0.352
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.406,
+   "end": 0.486
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.486,
+   "end": 0.607
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.607,
+   "end": 0.671
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.671,
+   "end": 0.719
+  },
+  {
+   "word": 1,
+   "sound": "EH2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.719,
+   "end": 0.839
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.839,
+   "end": 0.896
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "somewhere"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

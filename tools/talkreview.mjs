@@ -33,10 +33,11 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, root, at } from "./lib/cli.mjs";
 import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
-import { decode } from "./mix.mjs";
+import { decode } from "./lib/loader.mjs";
+import { heldWords, heldVoicesOf } from "./lib/levels.mjs";
+import { gainDbOf, RULE } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCards, encodeCards } from "./lib/cardvideo.mjs";
-import { twoChannels } from "./sampler.mjs";
+import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 
 export const USAGE = "Usage: node tools/talkreview.mjs [--piece KEY] [--list] [--no-deliver] [--replace]";
 
@@ -160,14 +161,15 @@ export const stretchesOf = (schedule, tickHz, fps, partsOf, own = OWN) => {
 };
 
 /** The words on the loudness reached, for the opening card and the record. Pure. Every number in them is measured. */
-export const levelWords = (stats, mix) => {
+export const levelWords = (stats, mix, heldRows = 0) => {
   if (stats.lufs === null) return "The loudness of this file could not be measured.";
   const short = Math.max(0, mix.programLufs - stats.lufs);
-  return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. Each voice file is set to ${mix.voiceLufs} LUFS, as the game's mix sets a voice; then one gain for the whole file: ${signed(stats.programGainDb)} dB.${stats.heldByPeak ? ` It was held by the peak of its loudest row, so the file is ${short.toFixed(2)} dB under the ${mix.programLufs} LUFS a finished video is brought to.` : ` It reaches the ${mix.programLufs} LUFS a finished video is brought to.`} No limiter and no compressor.`;
+  return `Loudness of this file, MEASURED: ${stats.lufs.toFixed(2)} LUFS, true peak ${stats.truePeakDb.toFixed(2)} dB. Each voice file is set to ${mix.voiceLufs} LUFS, as the game's mix sets a voice, but never with a gain that puts its own peak over ${mix.truePeakMaxDb} dB${heldRows ? ` (${heldRows} ${heldRows === 1 ? "row is" : "rows are"} held so; its card says by how much)` : " (no row here is held so)"}; then one gain for the whole file: ${signed(stats.programGainDb)} dB.${stats.heldByPeak ? ` It was held by the peak of its loudest row, so the file is ${short.toFixed(2)} dB under the ${mix.programLufs} LUFS a finished video is brought to.` : ` It reaches the ${mix.programLufs} LUFS a finished video is brought to.`} No limiter and no compressor.`;
 };
 
 /** The cards of one piece, for tools/lib/cards.py. `spoken(id)` gives a row's words. Pure but for the paths. */
-export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "" }) => {
+export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", heldDb = () => 0 }) => {
+  const held = (id) => (heldDb(id) > 0 ? `  |  ${heldWords(heldDb(id))}` : "");
   const header = `VR Poker  |  Test Talk ${String(piece.nn).padStart(2, "0")}  |  ${piece.name}`;
   const count = piece.rows.length;
   return shown.stretches.map((s, i) => {
@@ -191,24 +193,24 @@ export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "" }) 
         ...(s.line ? [{ style: "speaker", text: s.line.speaker }, { style: "caption", text: s.line.rows.map(([a, b]) => spoken(s.line.id).slice(a, b)).join("\n") }] : []),
         ...(sounds ? [{ style: "dim", text: sounds }] : []),
       ],
-      footer: row ? `row ${row.n}  |  ${row.id}  |  ${row.speaker}  |  starts at ${(row.startTick / tickHz).toFixed(2)} s${s.line.parts > 1 ? `  |  caption part ${s.line.part} of ${s.line.parts}` : ""}` : s.sounds.length ? `row ${s.sounds[0].n}  |  ${s.sounds[0].id}  |  ${s.sounds[0].speaker}  |  a sound without words` : `silence  |  from ${(s.fromFrame / fps).toFixed(2)} s`,
+      footer: row ? `row ${row.n}  |  ${row.id}  |  ${row.speaker}  |  starts at ${(row.startTick / tickHz).toFixed(2)} s${s.line.parts > 1 ? `  |  caption part ${s.line.part} of ${s.line.parts}` : ""}${held(row.id)}` : s.sounds.length ? `row ${s.sounds[0].n}  |  ${s.sounds[0].id}  |  ${s.sounds[0].speaker}  |  a sound without words${held(s.sounds[0].id)}` : `silence  |  from ${(s.fromFrame / fps).toFixed(2)} s`,
     };
   });
 };
 
 /** The dry sound of one piece through the game's own offline mix. `read(file)` gives one channel of a shipped file at RATE. */
-export const soundOf = (schedule, cfg, read) => {
+export const soundOf = (schedule, cfg, read, listed = () => null) => {
   const samples = new Map(schedule.rows.map((r) => [r.id, read(r.file)]));
   // One row of the log for each row, as the game writes a voice (src/sound/system.ts): kind "line", the man's own key.
   const events = schedule.rows.map((r) => ({ tick: r.startTick, id: r.id, kind: "line", take: 0, key: `line:${r.speaker}:${r.id}` }));
-  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false });
+  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false, listed, gainOf: gainDbOf });
   if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} row(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
   const rows = schedule.rows.map((r) => {
     const own = samples.get(r.id);
     const from = Math.round((r.startTick / cfg.clock.tickHz) * RATE);
     const inFile = [mixed.left.slice(from, Math.min(mixed.left.length, from + own.length)), mixed.right.slice(from, Math.min(mixed.right.length, from + own.length))];
     const level = mixed.stats.levels[`line|${r.id}|0`];
-    return { id: r.id, decodedSeconds: num(own.length / RATE, 4), file: { truePeakDb: num(truePeakDb([own])), lufs: num(integratedLufs([own])) }, inFile: { truePeakDb: num(truePeakDb(inFile)), lufs: num(integratedLufs(inFile)) }, classGainDb: level?.gainDb ?? null, classMeasure: level?.measure ?? null };
+    return { id: r.id, decodedSeconds: num(own.length / RATE, 4), file: { truePeakDb: num(truePeakDb([own])), lufs: num(integratedLufs([own])) }, inFile: { truePeakDb: num(truePeakDb(inFile)), lufs: num(integratedLufs(inFile)) }, classGainDb: level?.gainDb ?? null, heldByItsPeakDb: level?.heldByItsPeakDb ?? 0, listed: { lufs: level?.lufsFrom === "listed" ? level.fileLufs : null, peakDb: level?.peakFrom === "listed" ? level.filePeakDb : null }, lufsFrom: level?.lufsFrom ?? null, peakFrom: level?.peakFrom ?? null, classMeasure: level?.measure ?? null };
   });
   return { ...mixed, rows };
 };
@@ -229,26 +231,32 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const work = join(dir, "work", safeName(piece.key));
   const schedule = scheduleOf(piece.rows, cfg.talk, eng.TUNING, tickHz);
   const shownAt = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b));
-  const sound = soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))));
+  const sound = soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))), (row) => manifest.items[row.id]?.pieces?.[0] ?? null);
+  const heldRows = sound.rows.filter((r) => r.heldByItsPeakDb > 0).map((r) => ({ n: schedule.rows.find((x) => x.id === r.id).n, id: r.id, heldDb: r.heldByItsPeakDb, gainDb: r.classGainDb, reason: heldWords(r.heldByItsPeakDb) }));
   // The sound is as long as the frames: the last frame may reach past the last tick.
   const length = Math.round((shownAt.frames / fps) * RATE);
   const fit = (ch) => (ch.length === length ? ch : (() => { const a = new Float32Array(length); a.set(ch.subarray(0, Math.min(length, ch.length))); return a; })());
   const wav = join(work, "sound.wav");
-  const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(sound.stats, cfg.mix) });
+  // The limit is the finished file's: the sound is tried through the coder and the one gain lowered until the peak read back holds.
+  const held = holdPeak({ left: fit(sound.left), right: fit(sound.right), maxDb: cfg.mix.truePeakMaxDb, wav });
+  const handed = { lufs: num(sound.stats.lufs - held.trimDb), truePeakDb: num(sound.stats.truePeakDb - held.trimDb) };
+  const stats = { ...sound.stats, programGainDb: num(sound.stats.programGainDb - held.trimDb), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: sound.stats.heldByPeak || held.trimDb > 0 };
+  const less = (v) => (v === null ? null : num(v - held.trimDb));
+  const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(stats, cfg.mix, heldRows.length), heldDb: (id) => sound.rows.find((r) => r.id === id)?.heldByItsPeakDb ?? 0 });
   const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
-  writeFileSync(wav, wavBytes(fit(sound.left), fit(sound.right)));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: shownAt.stretches[i].frames })), wav, out, width, height, fps });
   const p = video.probe;
   const checks = {
     frames: p.video?.frames === shownAt.frames,
     video: p.video?.codec === "h264" && p.video?.pixFmt === "yuv420p" && p.video?.width === width && p.video?.height === height && p.video?.fps === fps,
     audio: p.audio?.codec === "aac" && p.audio?.rate === RATE && p.audio?.channels === 2,
-    truePeak: sound.stats.truePeakDb !== null && sound.stats.truePeakDb <= cfg.mix.truePeakMaxDb,
-    program: sound.stats.lufs !== null && (Math.abs(sound.stats.lufs - cfg.mix.programLufs) <= 0.5 || sound.stats.heldByPeak),
+    program: stats.lufs !== null && (Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
     everyLineCaptioned: schedule.rows.filter((r) => r.kind === "line").every((r) => shownAt.stretches.some((s) => s.line?.id === r.id)),
   };
   const back = twoChannels(out);
-  const readBack = { truePeakDb: num(truePeakDb(back)), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
+  const backPeak = truePeakDb(back);
+  checks.truePeak = Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb;
+  const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
   const timing = (id) => manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null;
   const record = await recordOf(import.meta.url, {
     what: "test talking, dry", piece: piece.key, pieceName: piece.name, nn: piece.nn, name: `${name}.mp4`,
@@ -257,8 +265,11 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
     talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt },
     waits: "Inside one sequence of the game (script/moments.json, play \"sequence\") the engine's own waits (src/talk/engine.ts); between two rows that are not of one sequence, where the game waits for an action, talk.reviewBetweenCallsSeconds of silence. Each row's `wait` says which.",
     captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied): shared out by characters over the row's length. No voice file's word times are used: none is marked checked (kit/addenda/009, section 4) and the engine does not read them. Positions in the row's words are recorded, never the words.",
-    levels: "Each row through renderMix of tools/lib/mixer.mjs with no place and no room: a voice file is set to mix.voiceLufs; then one gain for the whole file to mix.programLufs, held under mix.truePeakMaxDb.",
-    program: { beforeProgram: sound.stats.beforeProgram, programGainDb: sound.stats.programGainDb, heldByPeak: sound.stats.heldByPeak, lufs: sound.stats.lufs, truePeakDb: sound.stats.truePeakDb, programLufs: cfg.mix.programLufs, shortOfProgramDb: sound.stats.lufs === null ? null : num(Math.max(0, cfg.mix.programLufs - sound.stats.lufs)), measured: "MEASURED on the samples handed to the encoder", words: levelWords(sound.stats, cfg.mix) },
+    levels: "Each row through renderMix of tools/lib/mixer.mjs with no place and no room: a voice file's gain is the smaller of (mix.voiceLufs - its listed lufs) and (mix.truePeakMaxDb - its listed peakDb) (Decision B50), no limiter and no file changed; then one gain for the whole file to mix.programLufs, held under mix.truePeakMaxDb.",
+    levelRule: RULE, heldByItsPeak: { count: heldRows.length, rows: heldRows, note: "A row here is played under mix.voiceLufs by this many decibels, so that its own peak stands at mix.truePeakMaxDb. MEASURED from the list's lufs and peakDb; how it sounds is UNKNOWN." },
+    program: { beforeProgram: sound.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, shortOfProgramDb: stats.lufs === null ? null : num(Math.max(0, cfg.mix.programLufs - stats.lufs)), measured: "MEASURED on the sound read back after the AAC coder (the finished file's sound); `handed` is the same sound as handed to the coder", handed,
+      peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries, note: "The limit is checked on the finished file. Each try: the gain taken off the whole sound, its true peak as handed to the coder, its true peak read back after the coder. MEASURED." },
+      words: levelWords(stats, cfg.mix) },
     readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     rows: schedule.rows.map((r, i) => ({
       n: r.n, id: r.id, speaker: r.speaker, kind: r.kind, lands: r.lands, moment: r.moment,
@@ -267,7 +278,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
       caption: r.kind === "line" ? (shownAt.parts.get(r.id) ?? []).map((c) => ({ from: c.from, to: c.to, rows: c.rows, fromSeconds: num(c.startTick / tickHz, 4), toSeconds: num(c.endTick / tickHz, 4) })) : "none: a sound without words has no caption in the game",
       timing: timing(r.id) ?? "the list of what ships gives no checked timing for this row",
       classGainDb: sound.rows[i].classGainDb, classMeasure: sound.rows[i].classMeasure,
-      measured: { decodedSeconds: sound.rows[i].decodedSeconds, fileTruePeakDb: sound.rows[i].file.truePeakDb, fileLufs: sound.rows[i].file.lufs, inFileTruePeakDb: sound.rows[i].inFile.truePeakDb, inFileLufs: sound.rows[i].inFile.lufs, note: "MEASURED; a loudness of null is a file under 0.4 s, too short for the gated measure" },
+      measured: { decodedSeconds: sound.rows[i].decodedSeconds, fileTruePeakDb: sound.rows[i].file.truePeakDb, fileLufs: sound.rows[i].file.lufs, inFileTruePeakDb: less(sound.rows[i].inFile.truePeakDb), inFileLufs: less(sound.rows[i].inFile.lufs), note: "MEASURED on the sound handed to the coder; a loudness of null is a file under 0.4 s, too short for the gated measure" },
       listLufs: r.listLufs, listPeakDb: r.listPeakDb,
     })),
     output: { path: shown(out), bytes: readFileSync(out).length, sha256: sha256Of(out), probe: p },
@@ -275,7 +286,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   });
   writeJson(`${out}.record.json`, record);
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
-  console.log(`Test Talk ${String(piece.nn).padStart(2, "0")} ${piece.name}: ${shown(out)}, ${piece.rows.length} rows, ${record.format.seconds} s, ${shownAt.frames} frames; ${sound.stats.lufs} LUFS, true peak ${sound.stats.truePeakDb} dB, gain ${sound.stats.programGainDb} dB${sound.stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
+  console.log(`Test Talk ${String(piece.nn).padStart(2, "0")} ${piece.name}: ${shown(out)}, ${piece.rows.length} rows, ${record.format.seconds} s, ${shownAt.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB${held.trimDb ? ` (${held.trimDb.toFixed(2)} dB of it taken off to hold the peak after the coder)` : ""}${stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
   if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
   if (deliver) {
     const fill = { "Piece name": name.split(" - ")[2] };
@@ -317,6 +328,16 @@ const run = async (argv) => {
       continue;
     }
     await make(p, cfg, eng, { dir, manifestFile, manifest, deliver: !o["no-deliver"], replace: !!o.replace });
+  }
+  if (!o.piece) {
+    // Every voice line of the list that its own peak holds (B50), with where it is in the test talking.
+    const where = new Map();
+    for (const p of pieces) for (const r of p.rows) if (!where.has(r.id)) where.set(r.id, []);
+    for (const p of pieces) for (const r of p.rows) where.get(r.id).push({ video: `${nameOf(cfg, p)}.mp4`, row: r.n });
+    const held = heldVoicesOf(manifest.items, cfg.mix).map((h) => ({ ...h, in: where.get(h.id) ?? [] }));
+    const file = join(dir, "held-by-peak.json");
+    writeJson(file, { what: "voice lines held by their own peak (Decision B50)", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, rule: RULE, voiceLufs: cfg.mix.voiceLufs, truePeakMaxDb: cfg.mix.truePeakMaxDb, count: held.length, overOneDb: held.filter((h) => h.heldDb > 1).length, inTheTestTalking: held.filter((h) => h.in.length).length, rows: held, note: "MEASURED from the list's lufs and peakDb of each line. Nobody has heard any of them." });
+    console.log(`Held by its peak: ${held.length} voice lines of the list (${held.filter((h) => h.heldDb > 1).length} by more than 1 dB), ${held.filter((h) => h.in.length).length} of them in the test talking; ${shown(file)}`);
   }
   if (!o.piece) console.log(`The ninth file (${cfg.export.files.reviewTalkInRoom}) is not made by this command: the game cannot yet be scripted to say the rows of "One hand at the table" in a take (see the head of tools/talkreview.mjs).`);
   return notMade ? 1 : 0;

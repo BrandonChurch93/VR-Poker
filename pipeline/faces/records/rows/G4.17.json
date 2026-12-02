@@ -1,0 +1,134 @@
+{
+ "id": "G4.17",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Are",
+   "sounds": "AA1 R",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.254
+  },
+  {
+   "word": "we",
+   "sounds": "W IY1",
+   "from": "dictionary",
+   "start": 0.312,
+   "end": 0.428
+  },
+  {
+   "word": "playing",
+   "sounds": "P L EY1 IH0 NG",
+   "from": "dictionary",
+   "start": 0.486,
+   "end": 0.892
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.199
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.199,
+   "end": 0.254
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.312,
+   "end": 0.345
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.345,
+   "end": 0.428
+  },
+  {
+   "word": 2,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.486,
+   "end": 0.541
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.541,
+   "end": 0.596
+  },
+  {
+   "word": 2,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.596,
+   "end": 0.746
+  },
+  {
+   "word": 2,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.746,
+   "end": 0.829
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.829,
+   "end": 0.892
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "playing"
+ ],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

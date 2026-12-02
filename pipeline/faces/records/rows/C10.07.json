@@ -1,0 +1,253 @@
+{
+ "id": "C10.07",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2,
+ "frames": 121,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Was",
+   "sounds": "W AA1 Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.247
+  },
+  {
+   "word": "that",
+   "sounds": "DH AE1 T",
+   "from": "dictionary",
+   "start": 0.303,
+   "end": 0.525
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 0.581,
+   "end": 0.637
+  },
+  {
+   "word": "fold",
+   "sounds": "F OW1 L D",
+   "from": "dictionary",
+   "start": 0.692,
+   "end": 0.915
+  },
+  {
+   "word": "or",
+   "sounds": "AO1 R",
+   "from": "dictionary",
+   "start": 0.971,
+   "end": 1.082
+  },
+  {
+   "word": "an",
+   "sounds": "AE1 N",
+   "from": "dictionary",
+   "start": 1.138,
+   "end": 1.249
+  },
+  {
+   "word": "assault",
+   "sounds": "AH0 S AO1 L T",
+   "from": "dictionary",
+   "start": 1.305,
+   "end": 1.694
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.112
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.112,
+   "end": 0.193
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.193,
+   "end": 0.247
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.303,
+   "end": 0.372
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.372,
+   "end": 0.477
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.477,
+   "end": 0.525
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.581,
+   "end": 0.637
+  },
+  {
+   "word": 3,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.692,
+   "end": 0.744
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.744,
+   "end": 0.843
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.843,
+   "end": 0.879
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.879,
+   "end": 0.915
+  },
+  {
+   "word": 4,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.971,
+   "end": 1.047
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.047,
+   "end": 1.082
+  },
+  {
+   "word": 5,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.138,
+   "end": 1.21
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.21,
+   "end": 1.249
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.305,
+   "end": 1.387
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.387,
+   "end": 1.466
+  },
+  {
+   "word": 6,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.466,
+   "end": 1.584
+  },
+  {
+   "word": 6,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.584,
+   "end": 1.639
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.639,
+   "end": 1.694
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 4,
+ "wordless": [],
+ "leanedOn": [
+  "fold",
+  "assault"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "4 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

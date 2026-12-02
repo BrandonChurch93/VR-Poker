@@ -1,0 +1,193 @@
+{
+ "id": "A6.43",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.24,
+ "frames": 135,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.43.timing.passed",
+  "file": "public/audio/opus/voice/A6.43.json",
+  "sha": "82eef019603ee625"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 3,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Call",
+   "sounds": "K AO1 L",
+   "from": "dictionary",
+   "start": 0.081,
+   "end": 0.505
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 1.029,
+   "end": 1.079
+  },
+  {
+   "word": "can't",
+   "sounds": "K AE1 N T",
+   "from": "dictionary",
+   "start": 1.17,
+   "end": 1.413
+  },
+  {
+   "word": "help",
+   "sounds": "HH EH1 L P",
+   "from": "dictionary",
+   "start": 1.453,
+   "end": 1.675
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 1.877,
+   "end": 1.998
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.019,
+   "end": 0.183
+  },
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.183,
+   "end": 0.403
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.403,
+   "end": 0.505
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.967,
+   "end": 1.079
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.17,
+   "end": 1.216
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.216,
+   "end": 1.314
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.314,
+   "end": 1.367
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.367,
+   "end": 1.413
+  },
+  {
+   "word": 3,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.453,
+   "end": 1.48
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.48,
+   "end": 1.581
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.581,
+   "end": 1.628
+  },
+  {
+   "word": 3,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 1.628,
+   "end": 1.675
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.815,
+   "end": 1.96
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.96,
+   "end": 1.998
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Call",
+  "can't",
+  "help"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.43.wav"
+}

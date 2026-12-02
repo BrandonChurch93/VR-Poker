@@ -1,0 +1,282 @@
+{
+ "id": "A7.07",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.267,
+ "frames": 137,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Pot",
+   "sounds": "P AA1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.251
+  },
+  {
+   "word": "goes",
+   "sounds": "G OW1 Z",
+   "from": "dictionary",
+   "start": 0.308,
+   "end": 0.536
+  },
+  {
+   "word": "to",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.593,
+   "end": 0.707
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.764,
+   "end": 0.934
+  },
+  {
+   "word": "kid",
+   "sounds": "K IH1 D",
+   "from": "dictionary",
+   "start": 0.991,
+   "end": 1.162
+  },
+  {
+   "word": "Unbelievable",
+   "sounds": "AH2 N B AH0 L IY1 V AH0 B AH0 L",
+   "from": "dictionary",
+   "start": 1.276,
+   "end": 1.96
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.121
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.121,
+   "end": 0.21
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.21,
+   "end": 0.251
+  },
+  {
+   "word": 1,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.308,
+   "end": 0.352
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.352,
+   "end": 0.472
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.472,
+   "end": 0.536
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.593,
+   "end": 0.629
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.629,
+   "end": 0.707
+  },
+  {
+   "word": 3,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.764,
+   "end": 0.847
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.847,
+   "end": 0.934
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.991,
+   "end": 1.033
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.033,
+   "end": 1.121
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.121,
+   "end": 1.162
+  },
+  {
+   "word": 5,
+   "sound": "AH2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.276,
+   "end": 1.372
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.372,
+   "end": 1.422
+  },
+  {
+   "word": 5,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.422,
+   "end": 1.467
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.467,
+   "end": 1.534
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.534,
+   "end": 1.578
+  },
+  {
+   "word": 5,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.578,
+   "end": 1.674
+  },
+  {
+   "word": 5,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.674,
+   "end": 1.737
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.737,
+   "end": 1.804
+  },
+  {
+   "word": 5,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.804,
+   "end": 1.848
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.848,
+   "end": 1.915
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.915,
+   "end": 1.96
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Pot",
+  "goes",
+  "Unbelievable"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ],
+  [
+   46,
+   "stern",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

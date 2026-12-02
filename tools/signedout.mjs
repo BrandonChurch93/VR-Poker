@@ -5,12 +5,17 @@
 //
 //   node tools/signedout.mjs                 the address on the "- Live address:" line of kit/PROGRESS.md
 //   node tools/signedout.mjs --url <address> another address
-//   --wait <ms>   how long to let the page settle (default 9000)
+//   --wait <ms>   the most to wait for a sign from the page (default 120000). It is a ceiling, not a wait:
+//                 the check goes on as soon as the page gives a sign (tools/lib/sign.mjs): the game says it is
+//                 ready (`vrPoker.ready`, src/main.ts) or that it failed (`vrPoker.failed`), or the page has
+//                 loaded with no request under way and no frame holds the game's page (a wall).
 //
-// Exit code 0: the game's page was served. 2: a wall or an error was served. 1: the check itself failed.
+// Exit code 0: the game's page was served and said it is ready. 2: a wall or an error was served.
+// 3: the game's page was served and said it failed, or never said it was ready. 1: the check itself failed.
 import fs from "node:fs";
 import path from "node:path";
 import { launch, browserVersion } from "./lib/browser.mjs";
+import { gameSign, waitForGame } from "./lib/sign.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const arg = (name, fallback) => {
@@ -22,7 +27,11 @@ const feature = config.host.xrCheck;
 const progress = fs.readFileSync(path.join(root, "kit/PROGRESS.md"), "utf8");
 const fromProgress = (progress.match(/^- Live address:\s*(https:\/\/\S+)/m) || [])[1];
 const url = arg("url", fromProgress);
-const waitMs = Number(arg("wait", "9000"));
+const mostMs = Number(arg("wait", "120000"));
+if (!Number.isFinite(mostMs) || mostMs <= 0) {
+  console.error("--wait is the most to wait for a sign, in milliseconds: a number over 0.");
+  process.exit(1);
+}
 if (!url) {
   console.error('No address: none given with --url and none on the "- Live address:" line of kit/PROGRESS.md.');
   process.exit(1);
@@ -53,7 +62,7 @@ const probe = (featureName) => {
     xr: "xr" in navigator,
     secure: window.isSecureContext,
     canvas: canvas ? `${canvas.width}x${canvas.height}` : "none",
-    game: Boolean(document.querySelector("#note")) || Boolean(window.__vrPoker),
+    game: Boolean(document.querySelector("#note")) || Boolean(window.vrPoker),
     text: text.slice(0, 400),
     frames: [...document.querySelectorAll("iframe")].map((f) => ({ src: (f.src || "").slice(0, 160), allow: f.getAttribute("allow") || "", sandbox: f.getAttribute("sandbox") || "" })),
   };
@@ -63,12 +72,15 @@ const { browser, page, consoleLines } = await launch({ width: 1280, height: 720 
 let code = 1;
 try {
   const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForTimeout(waitMs);
+  // No sleep: the check goes on at the page's own sign.
   const status = response ? response.status() : 0;
+  const waited = await waitForGame(page, { mostMs, refused: status >= 400 });
   const seen = [];
   for (const frame of page.frames()) {
     try {
-      seen.push(await frame.evaluate(probe, feature));
+      const one = await frame.evaluate(probe, feature);
+      one.gameSays = await frame.evaluate(gameSign).catch(() => ({ state: "none" }));
+      seen.push(one);
     } catch (e) {
       seen.push({ href: frame.url(), error: e.message.split("\n")[0] });
     }
@@ -89,6 +101,8 @@ try {
     asked: url,
     httpStatus: status,
     landed: page.url(),
+    waitedFor: waited,
+    gameSays: gameFrame ? gameFrame.gameSays : null,
     served: gameFrame ? "the game's page" : wall ? "a wall or an error, not the game" : "a page with no game canvas found",
     gameIsTopPage: gameFrame ? gameFrame.top : null,
     gameFrameAddress: gameFrame ? gameFrame.href : null,
@@ -103,9 +117,11 @@ try {
   console.log(`Signed-out check, ${report.when}, ${report.browser}`);
   console.log(`  asked:  ${url}`);
   console.log(`  landed: ${report.landed} (HTTP ${status})`);
+  console.log(`  waited: ${waited.seconds} s, until ${waited.sign}${waited.timedOut ? " (the ceiling of --wait was reached: no sign came)" : ""}`);
   console.log(`  served: ${report.served}`);
   if (gameFrame) {
     console.log(`  the game is ${gameFrame.top ? "the top page" : "inside a frame"}: ${gameFrame.href}`);
+    console.log(`  the game says: ${gameFrame.gameSays.state}${gameFrame.gameSays.failed ? ` (${gameFrame.gameSays.failed})` : ""}`);
     console.log(`  ${feature} where the game is: ${gameFrame.feature}; navigator.xr present: ${gameFrame.xr}; canvas ${gameFrame.canvas}`);
   } else {
     console.log(`  title: ${JSON.stringify(top.title || "")}`);
@@ -115,7 +131,7 @@ try {
     if (f.frames && f.frames.length) for (const x of f.frames) console.log(`  frame in ${f.top ? "the top page" : "a frame"}: allow="${x.allow}" sandbox="${x.sandbox}" src=${x.src}`);
   }
   console.log(`  still:  ${report.still}`);
-  code = gameFrame ? 0 : 2;
+  code = !gameFrame ? 2 : gameFrame.gameSays.state === "ready" ? 0 : 3;
 } catch (e) {
   console.error(`The check could not run: ${e.message.split("\n")[0]}`);
   code = 1;

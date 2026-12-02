@@ -1,0 +1,229 @@
+{
+ "id": "G5.04",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.933,
+ "frames": 117,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Kid",
+   "sounds": "K IH1 D",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.246
+  },
+  {
+   "word": "you're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0.356,
+   "end": 0.688
+  },
+  {
+   "word": "gonna",
+   "sounds": "G AA1 N AH0",
+   "from": "dictionary",
+   "start": 0.743,
+   "end": 1.02
+  },
+  {
+   "word": "want",
+   "sounds": "W AA1 N T",
+   "from": "dictionary",
+   "start": 1.075,
+   "end": 1.296
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 1.352,
+   "end": 1.407
+  },
+  {
+   "word": "hat",
+   "sounds": "HH AE1 T",
+   "from": "dictionary",
+   "start": 1.462,
+   "end": 1.628
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.12,
+   "end": 0.206
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.206,
+   "end": 0.246
+  },
+  {
+   "word": 1,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.356,
+   "end": 0.428
+  },
+  {
+   "word": 1,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.428,
+   "end": 0.605
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.605,
+   "end": 0.688
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.743,
+   "end": 0.791
+  },
+  {
+   "word": 2,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.791,
+   "end": 0.894
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.894,
+   "end": 0.948
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.948,
+   "end": 1.02
+  },
+  {
+   "word": 3,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.075,
+   "end": 1.112
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.112,
+   "end": 1.204
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.204,
+   "end": 1.253
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.253,
+   "end": 1.296
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.352,
+   "end": 1.407
+  },
+  {
+   "word": 5,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.462,
+   "end": 1.488
+  },
+  {
+   "word": 5,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.488,
+   "end": 1.583
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.583,
+   "end": 1.628
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Kid",
+  "you're",
+  "gonna"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

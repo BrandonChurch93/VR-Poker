@@ -1,0 +1,147 @@
+{
+ "id": "A6.79",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.45,
+ "frames": 208,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.79.timing.passed",
+  "file": "public/audio/opus/voice/A6.79.json",
+  "sha": "0d4d2915fc2b645c"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 4,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Aw",
+   "sounds": "AO1",
+   "from": "dictionary",
+   "start": 1.224,
+   "end": 1.304
+  },
+  {
+   "word": "come",
+   "sounds": "K AH1 M",
+   "from": "dictionary",
+   "start": 1.524,
+   "end": 1.785
+  },
+  {
+   "word": "on",
+   "sounds": "AA1 N",
+   "from": "dictionary",
+   "start": 2.146,
+   "end": 2.247
+  },
+  {
+   "word": "out",
+   "sounds": "AW1 T",
+   "from": "dictionary",
+   "start": 2.828,
+   "end": 3.049
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.162,
+   "end": 1.304
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.462,
+   "end": 1.585
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.585,
+   "end": 1.715
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.715,
+   "end": 1.785
+  },
+  {
+   "word": 2,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.084,
+   "end": 2.212
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.212,
+   "end": 2.247
+  },
+  {
+   "word": 3,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.766,
+   "end": 2.99
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.99,
+   "end": 3.049
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 4,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.75,
+   "from": 1,
+   "to": 70,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [
+  "Aw",
+  "come",
+  "on",
+  "out"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "4 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.79.wav"
+}

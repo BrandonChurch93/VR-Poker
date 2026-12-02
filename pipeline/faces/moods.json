@@ -1,0 +1,25 @@
+{
+  "note": "The small fixed set of moods (kit/14-FACES.md, section 5). Each is a mix built from the four sheet faces of the man (`from`: a share of each named preset of pipeline/blender/<man>/<man>.json; what is left of 1 is his neutral) plus shapes of the 52 (`add`). The jaw, the eyes' direction and the man's own shape are never taken from a preset: the mouth layer owns the jaw, the live layer owns where he looks. `brow` says which way a leaned-on word moves the brows in this mood. Starting numbers by the owner of pipeline/faces (Dec 2, 2026). Not judged by anyone: no one in the build can judge a face by taste.",
+  "neverFromAPreset": ["jawOpen", "eyeLookInLeft", "eyeLookInRight", "eyeLookOutLeft", "eyeLookOutRight", "eyeLookUpLeft", "eyeLookUpRight", "eyeLookDownLeft", "eyeLookDownRight", "eyeBlinkLeft", "eyeBlinkRight"],
+  "presetsWhenAManHasNone": {
+    "note": "Used for a man whose head script is not written yet (no pipeline/blender/<man>/<man>.json). Plain versions of the four sheet faces in the 52 names.",
+    "neutral": {},
+    "open laugh": { "mouthSmileLeft": 0.8, "mouthSmileRight": 0.8, "cheekSquintLeft": 0.7, "cheekSquintRight": 0.7, "browOuterUpLeft": 0.6, "browOuterUpRight": 0.6, "browInnerUp": 0.5, "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2 },
+    "scowl": { "browDownLeft": 1, "browDownRight": 1, "eyeSquintLeft": 0.4, "eyeSquintRight": 0.4, "noseSneerLeft": 0.5, "noseSneerRight": 0.5, "mouthFrownLeft": 0.8, "mouthFrownRight": 0.8, "mouthPressLeft": 0.4, "mouthPressRight": 0.4 },
+    "sceptical side-eye": { "browDownRight": 1, "browOuterUpLeft": 1, "eyeSquintRight": 0.5, "eyeSquintLeft": 0.3, "mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthLeft": 0.3 }
+  },
+  "moods": {
+    "plain": { "what": "nothing but his rest face", "from": {}, "add": {}, "brow": "up" },
+    "warm": { "what": "pleased, friendly, the host", "from": { "open laugh": 0.35 }, "add": {}, "brow": "up" },
+    "amused": { "what": "laughing, teasing, enjoying it", "from": { "open laugh": 0.65 }, "add": {}, "brow": "up" },
+    "sly": { "what": "pleased with himself, hushed, in on it", "from": { "sceptical side-eye": 0.45, "open laugh": 0.2 }, "add": { "eyeSquintLeft": 0.15, "eyeSquintRight": 0.15 }, "brow": "up" },
+    "sceptical": { "what": "doubt, dry, not buying it", "from": { "sceptical side-eye": 0.8 }, "add": {}, "brow": "down" },
+    "stern": { "what": "angry, outraged, a threat, a warning", "from": { "scowl": 0.85 }, "add": {}, "brow": "down" },
+    "grudging": { "what": "sour, reluctant, grumbling, giving in", "from": { "scowl": 0.45 }, "add": { "mouthFrownLeft": 0.15, "mouthFrownRight": 0.15 }, "brow": "down" },
+    "flat": { "what": "flat, deadpan, a plain report, bored", "from": { "sceptical side-eye": 0.15 }, "add": { "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2 }, "brow": "down" },
+    "hurt": { "what": "wounded, pleading, sad, whining", "from": {}, "add": { "browInnerUp": 0.85, "mouthFrownLeft": 0.5, "mouthFrownRight": 0.5, "eyeWideLeft": 0.15, "eyeWideRight": 0.15 }, "brow": "up" },
+    "eager": { "what": "excited, hopeful, fishing, bright", "from": { "open laugh": 0.3 }, "add": { "browInnerUp": 0.35, "eyeWideLeft": 0.3, "eyeWideRight": 0.3 }, "brow": "up" },
+    "alarmed": { "what": "startled, shocked, afraid", "from": {}, "add": { "eyeWideLeft": 0.8, "eyeWideRight": 0.8, "browInnerUp": 0.7, "browOuterUpLeft": 0.6, "browOuterUpRight": 0.6 }, "brow": "up" },
+    "tired": { "what": "weary, resigned, a sigh in it", "from": { "scowl": 0.15 }, "add": { "browInnerUp": 0.3, "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25, "mouthFrownLeft": 0.2, "mouthFrownRight": 0.2 }, "brow": "down" }
+  }
+}

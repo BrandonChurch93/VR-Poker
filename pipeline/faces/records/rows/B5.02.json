@@ -1,0 +1,340 @@
+{
+ "id": "B5.02",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.933,
+ "frames": 177,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Easy",
+   "sounds": "IY1 Z IY0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.317
+  },
+  {
+   "word": "twenty's",
+   "sounds": "T W EH1 N T IY0 Z",
+   "from": "dictionary",
+   "start": 0.435,
+   "end": 0.908
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.967,
+   "end": 1.145
+  },
+  {
+   "word": "bet",
+   "sounds": "B EH1 T",
+   "from": "dictionary",
+   "start": 1.204,
+   "end": 1.382
+  },
+  {
+   "word": "Nobody",
+   "sounds": "N OW1 B AA2 D IY2",
+   "from": "dictionary",
+   "start": 1.5,
+   "end": 1.855
+  },
+  {
+   "word": "needs",
+   "sounds": "N IY1 D Z",
+   "from": "dictionary",
+   "start": 1.914,
+   "end": 2.21
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 2.269,
+   "end": 2.328
+  },
+  {
+   "word": "hero",
+   "sounds": "HH IH1 R OW0",
+   "from": "dictionary",
+   "start": 2.387,
+   "end": 2.624
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.18
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.18,
+   "end": 0.247
+  },
+  {
+   "word": 0,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.247,
+   "end": 0.317
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.435,
+   "end": 0.487
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.487,
+   "end": 0.532
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.532,
+   "end": 0.644
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.644,
+   "end": 0.703
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.703,
+   "end": 0.756
+  },
+  {
+   "word": 1,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.756,
+   "end": 0.834
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.834,
+   "end": 0.908
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.967,
+   "end": 1.054
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.054,
+   "end": 1.145
+  },
+  {
+   "word": 3,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.204,
+   "end": 1.247
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.247,
+   "end": 1.339
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.339,
+   "end": 1.382
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.5,
+   "end": 1.54
+  },
+  {
+   "word": 4,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.54,
+   "end": 1.635
+  },
+  {
+   "word": 4,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.635,
+   "end": 1.67
+  },
+  {
+   "word": 4,
+   "sound": "AA2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.67,
+   "end": 1.745
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.745,
+   "end": 1.78
+  },
+  {
+   "word": 4,
+   "sound": "IY2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.78,
+   "end": 1.855
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.914,
+   "end": 1.973
+  },
+  {
+   "word": 5,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.973,
+   "end": 2.084
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.084,
+   "end": 2.136
+  },
+  {
+   "word": 5,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 2.136,
+   "end": 2.21
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.269,
+   "end": 2.328
+  },
+  {
+   "word": 7,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.387,
+   "end": 2.412
+  },
+  {
+   "word": 7,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.412,
+   "end": 2.502
+  },
+  {
+   "word": 7,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.502,
+   "end": 2.544
+  },
+  {
+   "word": 7,
+   "sound": "OW0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.544,
+   "end": 2.624
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Easy",
+  "twenty's",
+  "Nobody",
+  "needs"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

@@ -1,0 +1,205 @@
+{
+ "id": "A10.18",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.82,
+ "frames": 110,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.18.timing.passed",
+  "file": "public/audio/opus/voice/A10.18.json",
+  "sha": "62eb8ec4bcdc9e9a"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "That",
+   "sounds": "DH AE1 T",
+   "from": "dictionary",
+   "start": 0.06,
+   "end": 0.3
+  },
+  {
+   "word": "pays",
+   "sounds": "P EY1 Z",
+   "from": "dictionary",
+   "start": 0.38,
+   "end": 0.62
+  },
+  {
+   "word": "for",
+   "sounds": "F AO1 R",
+   "from": "dictionary",
+   "start": 0.7,
+   "end": 0.85
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.86,
+   "end": 0.96
+  },
+  {
+   "word": "jacket",
+   "sounds": "JH AE1 K AH0 T",
+   "from": "dictionary",
+   "start": 1.02,
+   "end": 1.5
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0,
+   "end": 0.135
+  },
+  {
+   "word": 0,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.135,
+   "end": 0.248
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.248,
+   "end": 0.3
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.38,
+   "end": 0.427
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.427,
+   "end": 0.553
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.553,
+   "end": 0.62
+  },
+  {
+   "word": 2,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.7,
+   "end": 0.747
+  },
+  {
+   "word": 2,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.747,
+   "end": 0.817
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.817,
+   "end": 0.85
+  },
+  {
+   "word": 3,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.86,
+   "end": 0.909
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.909,
+   "end": 0.96
+  },
+  {
+   "word": 4,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.02,
+   "end": 1.117
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.117,
+   "end": 1.262
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.262,
+   "end": 1.33
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.33,
+   "end": 1.432
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.432,
+   "end": 1.5
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "pays"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.18.wav"
+}

@@ -6905,6 +6905,101 @@
     "firstWordAfterSound": null,
     "words": []
    }
+  },
+  "radio.last_kiss_goodnight": {
+   "kind": "music",
+   "pieces": [
+    {
+     "file": "music/radio.last_kiss_goodnight",
+     "seconds": 186.175,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "radio.last_kiss_goodnight",
+     "take": 1,
+     "source": "audio/music/source/Last Kiss Goodnight.mp3"
+    }
+   ],
+   "title": "Last Kiss Goodnight",
+   "credit": "\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+   "firstLoad": false
+  },
+  "radio.in_your_arms": {
+   "kind": "music",
+   "pieces": [
+    {
+     "file": "music/radio.in_your_arms",
+     "seconds": 168.751,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -4.9,
+     "index": 0,
+     "id": "radio.in_your_arms",
+     "take": 1,
+     "source": "audio/music/source/In Your Arms.mp3"
+    }
+   ],
+   "title": "In Your Arms",
+   "credit": "\"In Your Arms\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+   "firstLoad": false
+  },
+  "radio.apero_hour": {
+   "kind": "music",
+   "pieces": [
+    {
+     "file": "music/radio.apero_hour",
+     "seconds": 283.037,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -2,
+     "index": 0,
+     "id": "radio.apero_hour",
+     "take": 1,
+     "source": "audio/music/source/Apero Hour.mp3"
+    }
+   ],
+   "title": "Apero Hour",
+   "credit": "\"Apero Hour\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+   "firstLoad": false
+  },
+  "radio.niles_blues": {
+   "kind": "music",
+   "pieces": [
+    {
+     "file": "music/radio.niles_blues",
+     "seconds": 153.469,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -6.7,
+     "index": 0,
+     "id": "radio.niles_blues",
+     "take": 1,
+     "source": "audio/music/source/Niles Blues.mp3"
+    }
+   ],
+   "title": "Nile's Blues",
+   "credit": "\"Nile's Blues\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+   "firstLoad": false
+  },
+  "tape.donnie": {
+   "kind": "music",
+   "pieces": [
+    {
+     "file": "music/tape.donnie",
+     "seconds": 192.052,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -6.5,
+     "index": 0,
+     "id": "tape.donnie",
+     "take": 1,
+     "source": "audio/music/source/Two Finger Johnny.mp3"
+    }
+   ],
+   "title": "Two Finger Johnny",
+   "credit": "\"Two Finger Johnny\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+   "firstLoad": false
   }
  },
  "notShipped": [
@@ -6954,6 +7049,82 @@
    "why": [
     "the first take ships: `beer.cap.take1.wav` passed its measured checks and ships; its remake `beer.cap.take1.remake.wav`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)",
     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a bottle.\"; 2: \"Opening a soda can.\" (fails, a); 3: \"Opening a beverage can.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "C6.21",
+   "id": "C6.21",
+   "piece": "peanut",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -1.6 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.6 dB. It plays 7.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Heh.\" starts at 2.17 s, the file sounds from 0.03 s, 2.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.81",
+   "id": "D1.81",
+   "piece": "bottle",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -5.5 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.5 dB. It plays 3.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+    "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.82",
+   "id": "D1.82",
+   "piece": "bottle",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "a voice row held by its peak (Decision B50): the file that ships measures -23.7 LUFS with its loudest sample at -4.5 dB. To reach mix.voiceLufs (-19) it would be turned up 4.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.5 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.r01",
+   "id": "D1.r01",
+   "piece": "debt",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -26.3 LUFS with its loudest sample at -3.4 dB. To reach mix.voiceLufs (-19) it would be turned up 7.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.4 dB. It plays 4.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.r03",
+   "id": "D1.r03",
+   "piece": "mustache",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -23 LUFS with its loudest sample at -3.6 dB. To reach mix.voiceLufs (-19) it would be turned up 4 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.6 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.06",
+   "id": "D2.06",
+   "piece": "weather",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 2.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.75",
+   "id": "D2.75",
+   "piece": "pride",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -22.3 LUFS with its loudest sample at -2.9 dB. To reach mix.voiceLufs (-19) it would be turned up 3.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.9 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.81",
+   "id": "D2.81",
+   "piece": "pride",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -24.3 LUFS with its loudest sample at -4.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.8 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -7176,15 +7347,6 @@
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
-   ]
-  },
-  {
-   "row": "D1.82",
-   "id": "D1.82",
-   "piece": "bottle",
-   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
-   "why": [
-    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
    ]
   },
   {
@@ -8219,16 +8381,6 @@
    ]
   },
   {
-   "row": "C6.21",
-   "id": "C6.21",
-   "piece": "peanut",
-   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
-   "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-    "the first word starts late after the file's first sound (Decision B48): \"Heh.\" starts at 2.17 s, the file sounds from 0.03 s, 2.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
-   ]
-  },
-  {
    "row": "C6.24",
    "id": "C6.24",
    "piece": "peanut",
@@ -8325,15 +8477,6 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Take\" starts at 2.026 s, the file sounds from 0.03 s, 1.996 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
-   ]
-  },
-  {
-   "row": "D1.81",
-   "id": "D1.81",
-   "piece": "bottle",
-   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
-   "why": [
-    "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -25039,6 +25182,7 @@
      }
     },
     "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -1.6 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.6 dB. It plays 7.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
      "the first word starts late after the file's first sound (Decision B48): \"Heh.\" starts at 2.17 s, the file sounds from 0.03 s, 2.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
@@ -26891,6 +27035,7 @@
      }
     },
     "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -5.5 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.5 dB. It plays 3.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
      "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
@@ -26996,7 +27141,8 @@
      }
     },
     "listenFirst": [
-     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "a voice row held by its peak (Decision B50): the file that ships measures -23.7 LUFS with its loudest sample at -4.5 dB. To reach mix.voiceLufs (-19) it would be turned up 4.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.5 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
     ]
    },
    {
@@ -27059,7 +27205,10 @@
       "lufs": -26.8,
       "timing": "public/audio/mp3/voice/D1.r01.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -26.3 LUFS with its loudest sample at -3.4 dB. To reach mix.voiceLufs (-19) it would be turned up 7.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.4 dB. It plays 4.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D1.r03",
@@ -27121,7 +27270,10 @@
       "lufs": -23.4,
       "timing": "public/audio/mp3/voice/D1.r03.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -23 LUFS with its loudest sample at -3.6 dB. To reach mix.voiceLufs (-19) it would be turned up 4 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.6 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D2.01",
@@ -27906,7 +28058,10 @@
       "lufs": -21.7,
       "timing": "public/audio/mp3/voice/D2.06.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 2.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D2.07",
@@ -29306,7 +29461,10 @@
       "lufs": -22.5,
       "timing": "public/audio/mp3/voice/D2.75.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -22.3 LUFS with its loudest sample at -2.9 dB. To reach mix.voiceLufs (-19) it would be turned up 3.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.9 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D2.76",
@@ -29987,7 +30145,10 @@
       "lufs": -24.8,
       "timing": "public/audio/mp3/voice/D2.81.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -24.3 LUFS with its loudest sample at -4.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.8 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D2.82",
@@ -30417,6 +30578,283 @@
       },
       "lufs": -29.3,
       "timing": "public/audio/mp3/voice/D2.r04.json"
+     }
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "radio.last_kiss_goodnight",
+    "use": "radio",
+    "title": "Last Kiss Goodnight",
+    "credit": "\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "source": "audio/music/source/Last Kiss Goodnight.mp3",
+    "sourceSha256": "087e60b07fd1a34c4e51788672b20d8a04831125eed8730b66cf69da016eabbf",
+    "sourceLufs": -15.4,
+    "sourceTruePeakDb": 0.5,
+    "configLufs": -15.4,
+    "matchLufs": -18,
+    "gainDb": -2.6,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/music/radio.last_kiss_goodnight.ogg",
+      "bytes": 3286133,
+      "sha256": "3b59adf44e12c018",
+      "seconds": 186.175,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 186.175 s against 186.2 s in the config",
+        "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -1.8 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 3.286 MB against 10 MB"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/music/radio.last_kiss_goodnight.mp3",
+      "bytes": 4469780,
+      "sha256": "c49737ecbf2ee940",
+      "seconds": 186.175,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18.2,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 186.175 s against 186.2 s in the config",
+        "PASS: its loudness is music.matchLufs: -18.2 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -2.2 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 4.470 MB against 10 MB"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "radio.in_your_arms",
+    "use": "radio",
+    "title": "In Your Arms",
+    "credit": "\"In Your Arms\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "source": "audio/music/source/In Your Arms.mp3",
+    "sourceSha256": "3b2c159f21abb801ef564c66739bdfc3f750ae49885253bc20204dd0feb7bea7",
+    "sourceLufs": -13,
+    "sourceTruePeakDb": 0,
+    "configLufs": -13,
+    "matchLufs": -18,
+    "gainDb": -5,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/music/radio.in_your_arms.ogg",
+      "bytes": 2977277,
+      "sha256": "a9d878407a05d8fd",
+      "seconds": 168.751,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 168.751 s against 168.8 s in the config",
+        "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -4.9 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 2.977 MB against 10 MB"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/music/radio.in_your_arms.mp3",
+      "bytes": 4051604,
+      "sha256": "8c3dcbc20ab32fb4",
+      "seconds": 168.751,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18.3,
+      "peakDb": -5.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 168.751 s against 168.8 s in the config",
+        "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -5.2 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 4.052 MB against 10 MB"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "radio.apero_hour",
+    "use": "radio",
+    "title": "Apero Hour",
+    "credit": "\"Apero Hour\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "source": "audio/music/source/Apero Hour.mp3",
+    "sourceSha256": "248e2bbd81c7f0bc69e4bd1ad95513e640e3eb474872acfd63b8805ed73ea9ea",
+    "sourceLufs": -18.1,
+    "sourceTruePeakDb": -2.5,
+    "configLufs": -18.1,
+    "matchLufs": -18,
+    "gainDb": 0.1,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/music/radio.apero_hour.ogg",
+      "bytes": 4618758,
+      "sha256": "d71765f6597c8c54",
+      "seconds": 283.037,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 283.037 s against 283 s in the config",
+        "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -2 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 4.619 MB against 10 MB"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/music/radio.apero_hour.mp3",
+      "bytes": 6794516,
+      "sha256": "f45a11ff81dcac4f",
+      "seconds": 283.037,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18.3,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 283.037 s against 283 s in the config",
+        "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -2.6 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 6.795 MB against 10 MB"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "radio.niles_blues",
+    "use": "radio",
+    "title": "Nile's Blues",
+    "credit": "\"Nile's Blues\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "source": "audio/music/source/Niles Blues.mp3",
+    "sourceSha256": "11d494331d366514f6a6296a7826083e735e0be793fd18dff2835d1f98d4fd87",
+    "sourceLufs": -10.2,
+    "sourceTruePeakDb": 0.8,
+    "configLufs": -10.2,
+    "matchLufs": -18,
+    "gainDb": -7.8,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/music/radio.niles_blues.ogg",
+      "bytes": 2570283,
+      "sha256": "9e4cb747ca933fc7",
+      "seconds": 153.469,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18,
+      "peakDb": -6.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 153.469 s against 153.5 s in the config",
+        "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -6.7 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 2.570 MB against 10 MB"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/music/radio.niles_blues.mp3",
+      "bytes": 3684692,
+      "sha256": "270626c36b2a705f",
+      "seconds": 153.469,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18.2,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 153.469 s against 153.5 s in the config",
+        "PASS: its loudness is music.matchLufs: -18.2 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -7.3 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 3.685 MB against 10 MB"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "tape.donnie",
+    "use": "tape",
+    "title": "Two Finger Johnny",
+    "credit": "\"Two Finger Johnny\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "source": "audio/music/source/Two Finger Johnny.mp3",
+    "sourceSha256": "0d673da8539cf8fea221593b9d4d1bab63f0f245f4bf43f63ea81a67fb7e61ce",
+    "sourceLufs": -10.4,
+    "sourceTruePeakDb": 0.3,
+    "configLufs": -10.4,
+    "matchLufs": -18,
+    "gainDb": -7.6,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/music/tape.donnie.ogg",
+      "bytes": 4518417,
+      "sha256": "33e4924cd0af2a5b",
+      "seconds": 192.052,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18,
+      "peakDb": -6.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 192.052 s against 192.1 s in the config",
+        "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -6.5 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 4.518 MB against 10 MB"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/music/tape.donnie.mp3",
+      "bytes": 4610900,
+      "sha256": "f4ecf92031c2129f",
+      "seconds": 192.052,
+      "channels": 2,
+      "rate": 48000,
+      "lufs": -18.3,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the file decodes: 2 channel(s) at 48000 Hz",
+        "PASS: its length is the config's: 192.052 s against 192.1 s in the config",
+        "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
+        "PASS: its true peak is at or under mix.truePeakMaxDb: -7.3 dB against -1",
+        "PASS: it is not over budgets.site.largestFileMb: 4.611 MB against 10 MB"
+       ]
+      }
      }
     }
    }
