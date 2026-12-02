@@ -2,8 +2,8 @@
  "about": "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point; it is measured with the cigar in his mouth and with the head 10 degrees below level (forward), as the home pose holds it. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point, so the ball holds the whole skin mesh, with a share of neck that is UNKNOWN (not read). grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
-  "body": "b894bded5ac1842edbd9343aca4b05e56a1ec79819b05f5a89fc63875e61e075",
-  "head": "ccc2e10a57ca9a225e180345ffb04eefc9205c36e56ad9fc23f704841436d74f"
+  "body": "78cb00f3786bfad7fe9c6ce774b85a5abbc9b0cf33929b456b042525cfc044bb",
+  "head": "8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0"
  },
  "eyes": [
   -0.0014,
