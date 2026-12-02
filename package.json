@@ -18,6 +18,7 @@
     "look": "node tools/look.mjs",
     "sal:body": "bash pipeline/blender/sal/make_body.sh",
     "sal:played": "tsx src/scenes/sal/built/played.tool.ts",
+    "sal:places": "tsx src/scenes/sal/built/places.tool.ts",
     "still": "node tools/still.mjs",
     "sheet": "node tools/sheet.mjs",
     "take": "node tools/take.mjs",
