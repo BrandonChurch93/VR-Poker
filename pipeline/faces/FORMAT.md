@@ -141,12 +141,12 @@ A file with no accent has `"accents": []`.
 ## 8. Silent, and the timing
 
 - `silent: true` marks a row made with no voice file. Nothing else differs: same fields, same marks, same steps.
-- `timing.from` and `timing.checked` say which timing the mouth stands on. Until the sound's owner has added the checked timing to the manifest, every voiced file says `"from": "service", "checked": false`. A score made on such files is not final (addendum 009, section 4).
+- `timing.from` and `timing.checked` say which timing the mouth stands on. A voiced file whose row did not pass the sound's check says `"from": "service", "checked": false`; a score made on such a file is not final (addendum 009, section 4). MEASURED on main at 1a000cd, Dec 2, 2026, 5:17 AM MT: 69 voiced lines stand on checked timing, 3 on the service's (A5.07, C6.21, D1.13), 4 are wordless sounds.
 - The index repeats `silent` and `checked` for every row, so a gate can count them without opening 657 files.
 
 ## 9. Size
 
-- MEASURED on the bake of Dec 2, 2026, 5:04 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,769,519 bytes in all (2.77 MB), 4,215 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,568 bytes. 76 rows voiced, 581 silent. Before the host's compression.
+- MEASURED on the bake of Dec 2, 2026, 5:17 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,772,287 bytes in all (2.77 MB), 4,220 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,499 bytes. 76 rows voiced, 581 silent. Before the host's compression.
 - Against `budgets.site` (400 MB in all, 10 MB the largest file, 25 MB the first load): the files are 0.7% of the site's total; the largest is 0.2% of the largest-file cap. The rows are fetched one at a time and are not part of the first load; only `index.json` is.
 
 ## 10. What the player's builder can test against

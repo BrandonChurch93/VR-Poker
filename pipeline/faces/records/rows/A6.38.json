@@ -6,11 +6,11 @@
  "seconds": 1.45,
  "frames": 88,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.38.timing.passed",
   "file": "public/audio/opus/voice/A6.38.json",
-  "sha": "e5f37c0cc4d0b8e7"
+  "sha": "e349e20f669384ba"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,29 +22,29 @@
    "word": "I'll",
    "sounds": "AY1 L",
    "from": "dictionary",
-   "start": 0.16,
-   "end": 0.33
+   "start": 0.141,
+   "end": 0.342
   },
   {
    "word": "pay",
    "sounds": "P EY1",
    "from": "dictionary",
-   "start": 0.41,
-   "end": 0.51
+   "start": 0.383,
+   "end": 0.544
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.57,
-   "end": 0.67
+   "start": 0.604,
+   "end": 0.704
   },
   {
    "word": "look",
    "sounds": "L UH1 K",
    "from": "dictionary",
-   "start": 0.73,
-   "end": 1.05
+   "start": 0.725,
+   "end": 0.926
   }
  ],
  "sounds": [
@@ -53,72 +53,72 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.098,
-   "end": 0.284
+   "start": 0.079,
+   "end": 0.288
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.284,
-   "end": 0.33
+   "start": 0.288,
+   "end": 0.342
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.41,
-   "end": 0.437
+   "start": 0.383,
+   "end": 0.426
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.437,
-   "end": 0.51
+   "start": 0.426,
+   "end": 0.544
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.57,
-   "end": 0.602
+   "start": 0.604,
+   "end": 0.636
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.602,
-   "end": 0.67
+   "start": 0.636,
+   "end": 0.704
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.73,
-   "end": 0.807
+   "start": 0.725,
+   "end": 0.774
   },
   {
    "word": 3,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.807,
-   "end": 0.973
+   "start": 0.774,
+   "end": 0.877
   },
   {
    "word": 3,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.973,
-   "end": 1.05
+   "start": 0.877,
+   "end": 0.926
   }
  ],
  "closures": 1,

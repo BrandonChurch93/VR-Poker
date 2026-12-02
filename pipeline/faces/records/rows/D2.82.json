@@ -6,15 +6,15 @@
  "seconds": 1.47,
  "frames": 89,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.82.timing.passed",
   "file": "public/audio/opus/voice/D2.82.json",
-  "sha": "bf94f3e484fbb6f2"
+  "sha": "c6f861a9c8c8b984"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 0,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0,
-   "end": 0.02
+   "start": 0.121,
+   "end": 0.171
   },
   {
    "word": "was",
    "sounds": "W AA1 Z",
    "from": "dictionary",
-   "start": 0.02,
-   "end": 0.04
+   "start": 0.222,
+   "end": 0.372
   },
   {
    "word": "being",
    "sounds": "B IY1 IH0 NG",
    "from": "dictionary",
-   "start": 0.04,
-   "end": 0.06
+   "start": 0.443,
+   "end": 0.685
   },
   {
    "word": "polite",
    "sounds": "P AH0 L AY1 T",
    "from": "dictionary",
-   "start": 0.06,
-   "end": 0.633
+   "start": 0.805,
+   "end": 1.248
   }
  ],
  "sounds": [
@@ -53,112 +53,112 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0,
-   "end": 0.02
+   "start": 0.059,
+   "end": 0.171
   },
   {
    "word": 1,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.02,
-   "end": 0.024
+   "start": 0.222,
+   "end": 0.251
   },
   {
    "word": 1,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.024,
-   "end": 0.034
+   "start": 0.251,
+   "end": 0.324
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.034,
-   "end": 0.04
+   "start": 0.324,
+   "end": 0.372
   },
   {
    "word": 2,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.04,
-   "end": 0.043
+   "start": 0.443,
+   "end": 0.485
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.043,
-   "end": 0.051
+   "start": 0.485,
+   "end": 0.574
   },
   {
    "word": 2,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.051,
-   "end": 0.056
+   "start": 0.574,
+   "end": 0.637
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.056,
-   "end": 0.06
+   "start": 0.637,
+   "end": 0.685
   },
   {
    "word": 3,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.06,
-   "end": 0.139
+   "start": 0.805,
+   "end": 0.866
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.139,
-   "end": 0.259
+   "start": 0.866,
+   "end": 0.959
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.259,
-   "end": 0.338
+   "start": 0.959,
+   "end": 1.02
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.338,
-   "end": 0.554
+   "start": 1.02,
+   "end": 1.187
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.554,
-   "end": 0.633
+   "start": 1.187,
+   "end": 1.248
   }
  ],
- "closures": 1,
+ "closures": 2,
  "lipToTeeth": 0,
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "polite"
+  "being"
  ],
  "mood": [
   [
@@ -168,7 +168,7 @@
   ]
  ],
  "warnings": [
-  "a word was timed outside the file or its resting tail and was pulled in by up to 0.807 s"
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,

@@ -6,11 +6,11 @@
  "seconds": 3.27,
  "frames": 197,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.14.timing.passed",
   "file": "public/audio/opus/voice/D1.14.json",
-  "sha": "83a7360a3f12fbb4"
+  "sha": "28edec8506f70a09"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,22 +22,22 @@
    "word": "Take",
    "sounds": "T EY1 K",
    "from": "dictionary",
-   "start": 1.83,
-   "end": 1.99
+   "start": 2.026,
+   "end": 2.287
   },
   {
    "word": "eight",
    "sounds": "EY1 T",
    "from": "dictionary",
-   "start": 2.07,
-   "end": 2.23
+   "start": 2.427,
+   "end": 2.568
   },
   {
    "word": "more",
    "sounds": "M AO1 R",
    "from": "dictionary",
-   "start": 2.31,
-   "end": 2.71
+   "start": 2.648,
+   "end": 3.029
   }
  ],
  "sounds": [
@@ -46,64 +46,64 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.768,
-   "end": 1.864
+   "start": 1.964,
+   "end": 2.081
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 1.864,
-   "end": 1.956
+   "start": 2.081,
+   "end": 2.232
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.956,
-   "end": 1.99
+   "start": 2.232,
+   "end": 2.287
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 2.07,
-   "end": 2.187
+   "start": 2.427,
+   "end": 2.53
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.187,
-   "end": 2.23
+   "start": 2.53,
+   "end": 2.568
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 2.31,
-   "end": 2.417
+   "start": 2.648,
+   "end": 2.75
   },
   {
    "word": 2,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 2.417,
-   "end": 2.617
+   "start": 2.75,
+   "end": 2.94
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 2.617,
-   "end": 2.71
+   "start": 2.94,
+   "end": 3.029
   }
  ],
  "closures": 1,
@@ -114,12 +114,12 @@
    "sound": "laugh",
    "size": 0.75,
    "from": 1,
-   "to": 107,
+   "to": 119,
    "pulses": 6
   }
  ],
  "leanedOn": [
-  "eight"
+  "Take"
  ],
  "mood": [
   [

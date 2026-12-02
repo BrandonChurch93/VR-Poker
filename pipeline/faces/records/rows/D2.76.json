@@ -6,15 +6,15 @@
  "seconds": 0.97,
  "frames": 59,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.76.timing.passed",
   "file": "public/audio/opus/voice/D2.76.json",
-  "sha": "f1a5f1ef5a5bf93c"
+  "sha": "3cee43a886a3e869"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 0,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "No",
    "sounds": "N OW1",
    "from": "dictionary",
-   "start": 0,
-   "end": 0.531
+   "start": 0.222,
+   "end": 0.485
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0,
-   "end": 0.157
+   "start": 0.16,
+   "end": 0.3
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.157,
-   "end": 0.531
+   "start": 0.3,
+   "end": 0.485
   }
  ],
  "closures": 0,
@@ -58,9 +58,7 @@
    0.4
   ]
  ],
- "warnings": [
-  "a word was timed outside the file or its resting tail and was pulled in by up to 0.269 s"
- ],
+ "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,
  "sound": "audio/voice/cuts/D2.76.wav"

@@ -6,11 +6,11 @@
  "seconds": 3.54,
  "frames": 213,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.10.timing.passed",
   "file": "public/audio/opus/voice/D2.10.json",
-  "sha": "1c5e2b4020f52762"
+  "sha": "baf9c582807f4d09"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,8 +22,8 @@
    "word": "Allergies",
    "sounds": "AE1 L ER0 JH IY0 Z",
    "from": "dictionary",
-   "start": 2.133,
-   "end": 3.173
+   "start": 2.494,
+   "end": 3.238
   }
  ],
  "sounds": [
@@ -32,48 +32,48 @@
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 2.071,
-   "end": 2.381
+   "start": 2.432,
+   "end": 2.671
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 2.381,
-   "end": 2.496
+   "start": 2.671,
+   "end": 2.754
   },
   {
    "word": 0,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 2.496,
-   "end": 2.67
+   "start": 2.754,
+   "end": 2.878
   },
   {
    "word": 0,
    "sound": "JH",
    "closed": false,
    "teeth": false,
-   "start": 2.67,
-   "end": 2.835
+   "start": 2.878,
+   "end": 2.996
   },
   {
    "word": 0,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 2.835,
-   "end": 3.008
+   "start": 2.996,
+   "end": 3.12
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 3.008,
-   "end": 3.173
+   "start": 3.12,
+   "end": 3.238
   }
  ],
  "closures": 0,
@@ -84,7 +84,7 @@
    "sound": "laugh",
    "size": 0.75,
    "from": 1,
-   "to": 125,
+   "to": 147,
    "pulses": 5
   }
  ],

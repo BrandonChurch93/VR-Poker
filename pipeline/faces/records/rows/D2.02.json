@@ -6,11 +6,11 @@
  "seconds": 3.09,
  "frames": 186,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.02.timing.passed",
   "file": "public/audio/opus/voice/D2.02.json",
-  "sha": "1910e2e4f4b049a0"
+  "sha": "684af971fd8aa999"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,29 +22,29 @@
    "word": "Oh",
    "sounds": "OW1",
    "from": "dictionary",
-   "start": 1.25,
-   "end": 1.57
+   "start": 1.685,
+   "end": 1.766
   },
   {
    "word": "here",
    "sounds": "HH IY1 R",
    "from": "dictionary",
-   "start": 1.81,
-   "end": 2.05
+   "start": 1.986,
+   "end": 2.247
   },
   {
    "word": "we",
    "sounds": "W IY1",
    "from": "dictionary",
-   "start": 2.13,
-   "end": 2.29
+   "start": 2.348,
+   "end": 2.448
   },
   {
    "word": "go",
    "sounds": "G OW1",
    "from": "dictionary",
-   "start": 2.37,
-   "end": 3.01
+   "start": 2.588,
+   "end": 2.95
   }
  ],
  "sounds": [
@@ -53,64 +53,64 @@
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 1.188,
-   "end": 1.57
+   "start": 1.623,
+   "end": 1.766
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 1.748,
-   "end": 1.847
+   "start": 1.924,
+   "end": 2.026
   },
   {
    "word": 1,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.847,
-   "end": 1.985
+   "start": 2.026,
+   "end": 2.177
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.985,
-   "end": 2.05
+   "start": 2.177,
+   "end": 2.247
   },
   {
    "word": 2,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 2.13,
-   "end": 2.176
+   "start": 2.348,
+   "end": 2.377
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 2.176,
-   "end": 2.29
+   "start": 2.377,
+   "end": 2.448
   },
   {
    "word": 3,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 2.37,
-   "end": 2.542
+   "start": 2.588,
+   "end": 2.685
   },
   {
    "word": 3,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 2.542,
-   "end": 3.01
+   "start": 2.685,
+   "end": 2.95
   }
  ],
  "closures": 0,
@@ -121,13 +121,13 @@
    "sound": "groan",
    "size": 0.75,
    "from": 1,
-   "to": 72,
+   "to": 98,
    "pulses": 2
   }
  ],
  "leanedOn": [
   "Oh",
-  "go"
+  "here"
  ],
  "mood": [
   [

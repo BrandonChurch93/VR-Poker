@@ -6,11 +6,11 @@
  "seconds": 2.215,
  "frames": 134,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.12.timing.passed",
   "file": "public/audio/opus/voice/D1.12.json",
-  "sha": "027edac6a2908cd4"
+  "sha": "cf6de2ca3715b857"
  },
  "lead": {
   "seconds": 0.062,

@@ -6,11 +6,11 @@
  "seconds": 0.94,
  "frames": 57,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.C6.24.timing.passed",
   "file": "public/audio/opus/voice/C6.24.json",
-  "sha": "a92d82eee386450b"
+  "sha": "1c5f576ab66aba06"
  },
  "lead": {
   "seconds": 0.062,

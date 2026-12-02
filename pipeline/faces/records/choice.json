@@ -1,13 +1,13 @@
 {
  "note": "MEASURED by the command below: the three candidates of faces.curveSources.candidates on one voiced Sal line, on Sal's head, scored on the mesh with no camera by faces.checks. No number here was judged by eye or ear. A score on timing that did not pass the check of kit/addenda/009, section 4, is not final.",
- "command": "npm run faces -- choice --sound-from out/work/pipeline-sound",
+ "command": "npm run faces -- choice",
  "row": "D1.79",
  "spoken": "This is the good bottle. I save it for company.",
  "piece": "an early piece (faces.earlyPieces)",
  "timing": {
   "from": "checked",
   "checked": true,
-  "readFrom": "out/work/pipeline-sound at 28d0bdd",
+  "readFrom": "this checkout",
   "state": "timed again",
   "by": "the forced aligner"
  },

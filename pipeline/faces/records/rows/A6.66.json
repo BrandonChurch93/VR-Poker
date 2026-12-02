@@ -6,11 +6,11 @@
  "seconds": 2.75,
  "frames": 166,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.66.timing.passed",
   "file": "public/audio/opus/voice/A6.66.json",
-  "sha": "26c7a58cfabbf472"
+  "sha": "5bb149e374dad782"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,15 +22,15 @@
    "word": "Damn",
    "sounds": "D AE1 M",
    "from": "dictionary",
-   "start": 0.91,
-   "end": 1.39
+   "start": 0.923,
+   "end": 1.285
   },
   {
    "word": "fold",
    "sounds": "F OW1 L D",
    "from": "dictionary",
-   "start": 1.87,
-   "end": 2.35
+   "start": 1.867,
+   "end": 2.268
   }
  ],
  "sounds": [
@@ -39,56 +39,56 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.848,
-   "end": 1.022
+   "start": 0.861,
+   "end": 1.007
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.022,
-   "end": 1.262
+   "start": 1.007,
+   "end": 1.188
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.262,
-   "end": 1.39
+   "start": 1.188,
+   "end": 1.285
   },
   {
    "word": 1,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.808,
-   "end": 1.982
+   "start": 1.805,
+   "end": 1.96
   },
   {
    "word": 1,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 1.982,
-   "end": 2.194
+   "start": 1.96,
+   "end": 2.137
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 2.194,
-   "end": 2.272
+   "start": 2.137,
+   "end": 2.203
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 2.272,
-   "end": 2.35
+   "start": 2.203,
+   "end": 2.268
   }
  ],
  "closures": 1,

@@ -6,11 +6,11 @@
  "seconds": 1.11,
  "frames": 68,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.C14.04.timing.passed",
   "file": "public/audio/opus/voice/C14.04.json",
-  "sha": "4da8749e8beb1725"
+  "sha": "ccbf723be7c373ab"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,8 +22,8 @@
    "word": "Florida",
    "sounds": "F L AO1 R AH0 D AH0",
    "from": "dictionary",
-   "start": 0.71,
-   "end": 1.03
+   "start": 0.161,
+   "end": 0.868
   }
  ],
  "sounds": [
@@ -32,56 +32,56 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.648,
-   "end": 0.758
+   "start": 0.099,
+   "end": 0.267
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.758,
-   "end": 0.791
+   "start": 0.267,
+   "end": 0.34
   },
   {
    "word": 0,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.791,
-   "end": 0.863
+   "start": 0.34,
+   "end": 0.499
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.863,
-   "end": 0.896
+   "start": 0.499,
+   "end": 0.573
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.896,
-   "end": 0.946
+   "start": 0.573,
+   "end": 0.683
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.946,
-   "end": 0.98
+   "start": 0.683,
+   "end": 0.757
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.98,
-   "end": 1.03
+   "start": 0.757,
+   "end": 0.868
   }
  ],
  "closures": 0,

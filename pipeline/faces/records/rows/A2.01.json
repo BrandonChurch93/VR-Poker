@@ -6,15 +6,15 @@
  "seconds": 2.36,
  "frames": 143,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A2.01.timing.passed",
   "file": "public/audio/opus/voice/A2.01.json",
-  "sha": "de22b078e33a2425"
+  "sha": "4a56e1feb35819db"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 3,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Five-card",
    "sounds": "F AY1 V K AA1 R D",
    "from": "dictionary, by its parts",
-   "start": 0.267,
-   "end": 0.617
+   "start": 0.061,
+   "end": 0.605
   },
   {
    "word": "draw",
    "sounds": "D R AO1",
    "from": "dictionary",
-   "start": 0.68,
-   "end": 1
+   "start": 0.666,
+   "end": 0.948
   },
   {
    "word": "nothing",
    "sounds": "N AH1 TH IH0 NG",
    "from": "dictionary",
-   "start": 1.32,
-   "end": 1.64
+   "start": 1.351,
+   "end": 1.614
   },
   {
    "word": "wild",
    "sounds": "W AY1 L D",
    "from": "dictionary",
-   "start": 1.84,
-   "end": 2.04
+   "start": 1.694,
+   "end": 1.957
   }
  ],
  "sounds": [
@@ -53,152 +53,152 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.205,
-   "end": 0.314
+   "start": 0,
+   "end": 0.134
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.314,
-   "end": 0.402
+   "start": 0.134,
+   "end": 0.271
   },
   {
    "word": 0,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.402,
-   "end": 0.449
+   "start": 0.271,
+   "end": 0.344
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.449,
-   "end": 0.482
+   "start": 0.344,
+   "end": 0.395
   },
   {
    "word": 0,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.482,
-   "end": 0.552
+   "start": 0.395,
+   "end": 0.503
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.552,
-   "end": 0.584
+   "start": 0.503,
+   "end": 0.554
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.584,
-   "end": 0.617
+   "start": 0.554,
+   "end": 0.605
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.68,
-   "end": 0.757
+   "start": 0.666,
+   "end": 0.734
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.757,
-   "end": 0.834
+   "start": 0.734,
+   "end": 0.802
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.834,
-   "end": 1
+   "start": 0.802,
+   "end": 0.948
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.258,
-   "end": 1.37
+   "start": 1.289,
+   "end": 1.392
   },
   {
    "word": 2,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 1.37,
-   "end": 1.463
+   "start": 1.392,
+   "end": 1.468
   },
   {
    "word": 2,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 1.463,
-   "end": 1.525
+   "start": 1.468,
+   "end": 1.52
   },
   {
    "word": 2,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.525,
-   "end": 1.59
+   "start": 1.52,
+   "end": 1.573
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 1.59,
-   "end": 1.64
+   "start": 1.573,
+   "end": 1.614
   },
   {
    "word": 3,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 1.778,
-   "end": 1.871
+   "start": 1.694,
+   "end": 1.734
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.871,
-   "end": 1.968
+   "start": 1.734,
+   "end": 1.863
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.968,
-   "end": 2.004
+   "start": 1.863,
+   "end": 1.91
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 2.004,
-   "end": 2.04
+   "start": 1.91,
+   "end": 1.957
   }
  ],
  "closures": 0,

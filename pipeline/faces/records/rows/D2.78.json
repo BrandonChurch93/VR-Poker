@@ -6,15 +6,15 @@
  "seconds": 1.95,
  "frames": 118,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.78.timing.passed",
   "file": "public/audio/opus/voice/D2.78.json",
-  "sha": "115d605a532ec54b"
+  "sha": "946bbcb10de79643"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 2,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "The",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.364,
-   "end": 0.464
+   "start": 0.784,
+   "end": 0.885
   },
   {
    "word": "whole",
    "sounds": "HH OW1 L",
    "from": "dictionary",
-   "start": 0.471,
-   "end": 0.711
+   "start": 1.005,
+   "end": 1.266
   },
   {
    "word": "hat",
    "sounds": "HH AE1 T",
    "from": "dictionary",
-   "start": 0.871,
-   "end": 1.511
+   "start": 1.367,
+   "end": 1.669
   }
  ],
  "sounds": [
@@ -46,64 +46,64 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.302,
-   "end": 0.413
+   "start": 0.722,
+   "end": 0.833
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.464
+   "start": 0.833,
+   "end": 0.885
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.471,
-   "end": 0.503
+   "start": 1.005,
+   "end": 1.04
   },
   {
    "word": 1,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.503,
-   "end": 0.655
+   "start": 1.04,
+   "end": 1.205
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.655,
-   "end": 0.711
+   "start": 1.205,
+   "end": 1.266
   },
   {
    "word": 2,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.809,
-   "end": 0.969
+   "start": 1.367,
+   "end": 1.413
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.969,
-   "end": 1.339
+   "start": 1.413,
+   "end": 1.588
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.339,
-   "end": 1.511
+   "start": 1.588,
+   "end": 1.669
   }
  ],
  "closures": 0,
@@ -114,12 +114,12 @@
    "sound": "laugh",
    "size": 0.75,
    "from": 1,
-   "to": 19,
-   "pulses": 1
+   "to": 44,
+   "pulses": 3
   }
  ],
  "leanedOn": [
-  "hat"
+  "whole"
  ],
  "mood": [
   [
