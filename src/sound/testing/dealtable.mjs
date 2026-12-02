@@ -106,17 +106,26 @@ const main = async () => {
   const ticks = Math.floor(Number(seconds) * hz);
   const cards = [];
   const happenings = [];
+  // A preset may start late in a night: the game has then been run to that tick already, with deals of
+  // its own. Only the take's own ticks are counted, so the plan's counts and the log are read from here on.
+  const before = dealCounts(night.engine.world);
+  const firstTick = night.engine.world.tick;
   for (let t = 1; t <= ticks; t++) {
     night.engine.step(1);
     const world = night.engine.world;
+    // A step leaves world.tick one past the tick it ran: the rows and the log carry the tick it ran.
+    const ran = world.tick - 1;
     for (const h of world.things.happened) if (h.what === "dealt") cards.push(JSON.parse(JSON.stringify(h)));
-    for (const e of world.game.happenings) if (["deal_started", "deal_done", "cards_swapped"].includes(e.kind)) happenings.push(`${e.kind} ${world.tick}${e.seat ? ` (${e.seat})` : ""}`);
+    for (const e of world.game.happenings) if (["deal_started", "deal_done", "cards_swapped"].includes(e.kind)) happenings.push(`${e.kind} ${ran}${e.seat ? ` (${e.seat})` : ""}`);
   }
   const world = night.engine.world;
+  const after = dealCounts(world);
+  const plan = { cards: after.cards - before.cards, sounds: after.sounds - before.sounds, shutOut: after.shutOut - before.shutOut, noneLeft: after.noneLeft - before.noneLeft, waiting: after.waiting };
+  const earlier = world.sound.events.filter((e) => e.id === "cards.deal" && e.action === "play" && e.tick < firstTick).length;
   const list = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
-  const t = dealTable({ cards, sound: world.sound.events, hz, markSeconds: TUNING.dealMarkSeconds, pieceSeconds: list.items["cards.deal"].pieces.map((p) => p.seconds) });
+  const t = dealTable({ cards, sound: world.sound.events.filter((e) => e.tick >= firstTick), hz, markSeconds: TUNING.dealMarkSeconds, pieceSeconds: list.items["cards.deal"].pieces.map((p) => p.seconds) });
   const head = `preset ${night.preset}, seed ${night.seed}, ${ticks} ticks from the night's tick ${night.startTick}`;
-  const text = tableText(head, t, dealCounts(world)) + `\nThe game's own happenings in the take: ${happenings.join("; ") || "none"}.\n`;
+  const text = tableText(head, t, plan) + `\nThe game's own happenings in the take: ${happenings.join("; ") || "none"}.\nBefore the take's first tick (${firstTick}) the game had already run from the night's start: ${before.cards} cards read and ${earlier} sounds of cards.deal still in the log there; they are not in the counts above.\n`;
   const out = resolve(flag("out", join(root, "out/work/sound", `dealtable.${night.preset}.s${night.seed}.md`)));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, text);
