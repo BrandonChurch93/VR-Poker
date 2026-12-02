@@ -49,6 +49,7 @@ import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, L
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
+import { writeGate } from "./gate.mjs";
 import { shipSound, shipVoice, shipDecodeTest, listLevels, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
@@ -1517,6 +1518,12 @@ const cmdJudge = () => {
   }
 };
 
-const commands = { events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+/** The Phase 5 gate's table, measured from the files and the records. No call. */
+const cmdGate = () => {
+  const rows = readLedger(P.ledger);
+  console.log(writeGate({ ledger: rows, plan: planNow(rows), notKept: notKeptNow(rows) }));
+};
+
+const commands = { gate: cmdGate, events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();
