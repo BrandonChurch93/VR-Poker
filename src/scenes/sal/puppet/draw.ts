@@ -1,31 +1,61 @@
-// THE STAND-IN SHAPES of a man: plain unlit shapes that say what they are (hips, chest, head, two arms
+// THE STAND-IN SHAPES of a man: plain shapes in the world's materials (kit/REQUESTS.md, row 5) that say what they are (hips, chest, head, two arms
 // with hands, eyes as a direction, a mouth that opens, lids that blink). Loaded only in a browser
 // (system.ts imports it inside build). The shapes are posed from the world alone: pose.ts gives the
 // pose of the world's tick, which changes only on a puppet step, so the men do not blur.
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Stage, World } from "../../../core/world";
 import type { Character } from "./character";
+import { worldMaterial, type MaterialName } from "../../../world";
 import { poseOf } from "./pose";
 import type { V3 } from "./vec";
 
 const UP = new THREE.Vector3(0, 1, 0);
 
 export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: Readonly<World>, frame: FrameInfo): void } => {
-  const flat = (colour: number) => new THREE.MeshBasicMaterial({ color: colour });
+  // What a shape wears (kit/REQUESTS.md, row 5): one of the world's materials, lit by the room's lights and
+  // throwing its shadow. The stand-in's old flat colour picks the nearest of them: skin is the clay, a man's
+  // trunk and arms are his cloth, Sal's cigar is the wood, what else he holds is the plain one. Which cloth is whose is a stand-in choice
+  // of this file (nearest in colour to the flat one), not the kit's word. The small dark marks of the face
+  // (eyes, mouth, brows) stay flat and unlit and throw no shadow: they say where he looks, nothing more.
+  const cloth: Record<string, { trunk: MaterialName; arms: MaterialName }> = {
+    Sal: { trunk: "wool", arms: "wool" },
+    Vince: { trunk: "leather", arms: "leather" },
+    Donnie: { trunk: "leather", arms: "satin" },
+  };
+  const kindOf = (colour: number): MaterialName | null =>
+    colour === ch.colours.head ? "clay" : colour === ch.colours.trunk ? cloth[ch.name].trunk : colour === ch.colours.arms ? cloth[ch.name].arms : colour === ch.colours.mark ? null : "plain";
+  const worn = new Map<string, THREE.Material>();
+  const wear = (colour: number, as?: MaterialName): { material: THREE.Material; lit: boolean } => {
+    const kind = as ?? kindOf(colour);
+    const key = kind ?? `flat.${colour}`;
+    let material = worn.get(key);
+    if (!material) {
+      material = kind ? worldMaterial(kind, stage.tier, { name: `${ch.unit}.${kind}` }) : new THREE.MeshBasicMaterial({ color: colour });
+      worn.set(key, material);
+    }
+    return { material, lit: kind !== null };
+  };
+  const dressed = (geometry: THREE.BufferGeometry, colour: number, as?: MaterialName): THREE.Mesh => {
+    const { material, lit } = wear(colour, as);
+    const m = new THREE.Mesh(geometry, material);
+    m.castShadow = lit;
+    m.receiveShadow = lit;
+    return m;
+  };
   const group = new THREE.Group();
   group.name = `${ch.unit}.body`;
   const rod = (colour: number, radius: number): THREE.Mesh => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 8), flat(colour));
+    const m = dressed(new THREE.CylinderGeometry(radius, radius, 1, 8), colour);
     group.add(m);
     return m;
   };
   const ball = (colour: number, radius: number): THREE.Mesh => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), flat(colour));
+    const m = dressed(new THREE.SphereGeometry(radius, 12, 8), colour);
     group.add(m);
     return m;
   };
-  const block = (colour: number, x: number, y: number, z: number, parent: THREE.Object3D = group): THREE.Mesh => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(x, y, z), flat(colour));
+  const block = (colour: number, x: number, y: number, z: number, parent: THREE.Object3D = group, as?: MaterialName): THREE.Mesh => {
+    const m = dressed(new THREE.BoxGeometry(x, y, z), colour, as);
     parent.add(m);
     return m;
   };
@@ -39,7 +69,7 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
   const neck = rod(col.head, limb * 0.8);
   const head = new THREE.Group();
   group.add(head);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), flat(col.head));
+  const skull = dressed(new THREE.SphereGeometry(1, 14, 10), col.head);
   head.add(skull);
   // The face, in the head's own space: it looks down its own -z... set below by lookAt, which points +z at the target.
   const eyeL = block(col.mark, 0.2, 0.2, 0.06, head);
@@ -52,7 +82,7 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
   mouth.position.set(0, -0.45, 0.88);
   const browL = block(col.mark, 0.3, 0.05, 0.05, head);
   const browR = block(col.mark, 0.3, 0.05, 0.05, head);
-  const thing = block(ch.name === "Sal" ? 0x5a3a22 : 0xd8c9a0, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.7 : 0.5, head);
+  const thing = block(ch.name === "Sal" ? 0x5a3a22 : 0xd8c9a0, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.14 : 0.03, ch.name === "Sal" ? 0.7 : 0.5, head, ch.name === "Sal" ? "wood" : "plain");
   thing.visible = ch.name !== "Donnie";
 
   const upperL = rod(col.arms, limb);

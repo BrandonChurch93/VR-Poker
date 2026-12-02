@@ -137,6 +137,55 @@ shapes those are is UNKNOWN to this folder; none wears a material of `src/world/
 for one flagged material in that view (`src/capture/gamescene.ts`); the look's materials also take the flag themselves
 (`flagged`, `uFlagColour`; `flagMaterial`), tested in `tests/world.flag.test.ts`.
 
+## Round 6 (the room's second owner of the look, Dec 2, 2026, 6:35 to 8:20 AM MT)
+
+What changed, and where it is written in full: `pipeline/blender/room/README.md`, "The lamp's group in parts".
+
+- The lamp's group of the light map is four parts that are mixed (`bake.lamp` in `config/look.json`); a wide light
+  at the bulb lights the walls at head height; the bead curtain stops the lamp at the doorway (`doorCover`).
+  `lightGroups.lamp.baked` 2.8 -> 2.4.
+- The wall's band, MEASURED on V1's copy under the fitted view (not by eye): top edge 1.01 m up on the back wall
+  (rows 643 and 644 of 1530), 1.09 m on the left wall; the wall below reads 0.44 to 0.67 of the wall above. `bandY`
+  0.98 -> 1.05. The band's colour is the wall's colour times V1's own ratio below over above (red 0.488, green 0.522,
+  blue 0.675).
+- Where the band ends (lead, B93: each wall follows the picture that shows it most fully): `bandOff` (right wall,
+  from z -0.5) and `bandOffLeft` (left wall, from z -0.2); `wBandOff` and `wBandOffLeft` in `materials.ts`.
+- The plaster's colour: `colourA` `#c6b08d` -> `#cbad9c`. MEASURED in five wall boxes of V1 and V2 at equal light:
+  the frame was short of blue by 1.15 to 1.65 times (middle 1.28), red 1.05, green 0.96. The new colour has the same
+  luminance to four places (0.4079 with `colourB`), so the bake's grey for the walls did not move.
+- The bulb: `lamp.bulbAboveRim` 0.04 -> 0.08 m (`src/scenes/room/layout.ts`); V1 hides the bulb.
+
+Looks in round 6, the room: 6 of 12. Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
+hand.before-draw, seed 1987):
+
+| View | before (8cbfbbd) | bake1 | mix2 | mix3 | look 5 (bake4) | look 6 (bake5) |
+| --- | --- | --- | --- | --- | --- | --- |
+| V1 | 18.473 | 22.043 | 20.781 | 19.495 | 18.862 | 18.777 |
+| V2 | 20.638 | 16.958 | 17.126 | 16.694 | 16.785 | 16.385 |
+| V3 | 19.559 | 27.904 | 24.990 | 21.266 | 25.197 | 24.298 |
+
+bake1: the four parts, a plain bulb for the wide light, back 1, baked 2.8. mix2: back 0.6, baked 2.4. mix3: the wide
+light even with distance, back 0.5, the band at 1.05 m and off the right wall. Look 5: the door's sheet, the
+plaster's colour, the band off the left wall from z -0.2. V3 went from 21.266 to 25.197 with look 5: the left wall
+lost its band there and is 2 to 3 times as light as V3's picture (0.30 against 0.106), so the band had been hiding
+a wall that is too light. The cause is the wide light on the side walls.
+
+Look 6 (the lead's road (a), 7:51 AM MT): the wide light weaker towards the side walls in the bake (`bake.lamp.sides`:
+left 0.55, right 0.78), and the pull chain's shadow taken out of the wide light's parts (it drew a dotted line up the
+left wall; SEEN gone in `out/work/world/bandend6.left.png`). All three means came down a little. V3's wall patches
+are still 18 to 21 L* lighter than the picture (r1c1 to r1c3: 56 to 59 against 36 to 39), and five of V3's patches
+lie on things the frame does not have (the big crate and the chair of the picture; the men's stand-ins), so the
+wall alone cannot bring V3 to its picture. The four crops at look 6: wall beside the door 0.255, back wall top
+strip 0.078, wall upper right 0.123 (0.136 at look 5; the picture 0.097), door's pink 0.130; the pass line 3.28.
+
+Why V2 had gone further from its picture between c9c370d (18.139) and 8cbfbbd (20.638), by patch (MEASURED, dE to
+the picture before -> after): r2c4 +18.0 and r2c5 +17.4 (the painted band on the right wall, where V2 shows none);
+r3c5 +19.8 (the floor at L 5.0 where the picture has the side table's top at L 34.8); r2c1 +6.9; r1c3 +3.4 (the
+crates); r1c1 +1.3. The right way: r1c4 -10.6, r1c5 -12.7.
+
+Named crops (wall, wood, steel, floor) beside V1 and V2, boxes set by looking at grids laid over the copies and the
+frames: `out/work/world/named.py` made the sheet; its numbers are in the hand-over.
+
 ## Known gaps (said, not hidden)
 
 - The lamp's bounce off the table onto what moves is a STAND-IN (a sky light whose strength follows the lamp), not a bake.
@@ -144,8 +193,8 @@ for one flagged material in that view (`src/capture/gamescene.ts`); the look's m
 - The men, the table, the hands and the loose things are still unlit stand-ins of other folders: they do not wear these materials yet.
 - The headset path applies no gain, lift or saturation; `gradeNumbers()` is the one place to ask (kit/REQUESTS.md row 5).
 - Sal's head file as this branch builds it has its eyeballs inside out (MEASURED: every triangle and normal faces the middle). The bench tests the file and draws an inside-out eyeball's back. The head's builder turned them out at `agent/blender-look` 54bcf06 (its measure: 696 of 696 triangles facing out); that head is not on `main` yet. When it is the one the bench loads, take `insideOut()` out of `bench.ts`.
-- The bulb hangs below the shade's rim in the room's shapes; V1 hides it.
-- The bake lights the ceiling 1.6 times V1's and the wall beside the door 0.42 of V1's (round 5). One gain a group cannot move them apart: a request for the room's bake is written (HANDOVER.md).
+- The bulb: raised in round 6 (`bulbAboveRim` 0.08 m).
+- The bake, round 6: the pass line and the four crops are in `pipeline/blender/room/README.md`. The side walls are lighter than their pictures (numbers there).
 - The smoke's haze under the lamp is not seen as a haze in the first seat's still at round 5; one thread is seen.
 - The eye's highlight from the lamp is not seen from the front at the bench: the lamp is overhead and the lid covers where it falls.
 - The grade and the live lamp were not checked against a grey card.

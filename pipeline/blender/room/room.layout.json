@@ -27,7 +27,7 @@
   "rimY": 1.53,
   "shadeAcross": 0.42,
   "shadeHigh": 0.16,
-  "bulbAboveRim": 0.04,
+  "bulbAboveRim": 0.08,
   "pull": {
    "x": -0.14,
    "z": 0.03,

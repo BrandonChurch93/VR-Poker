@@ -34,6 +34,8 @@ LAYOUT, OUT = argv[0], argv[1]
 SET = argv[argv.index("--set") + 1] if "--set" in argv else "rough"
 FULL = SET == "film"
 # --light <file.png>: bake the light into that picture and give the still objects its UVs (bake_light.py).
+# --light-groups lamp: bake the lamp's group only and keep the others of the picture that is there (bake_light.py).
+# --lamp-lights wide: with --light-groups lamp, bake the wide light's two parts only and keep the cone's (bake_light.py).
 LIGHT = argv[argv.index("--light") + 1] if "--light" in argv else None
 L = json.load(open(LAYOUT))
 PLACES = {p["id"]: p for p in L["places"]}
@@ -855,7 +857,7 @@ if LIGHT:
     import bake_light
 
     CONFIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "config", "showcase.json")))
-    light_record = bake_light.bake(L, SET, os.path.abspath(LIGHT), {"across": CONFIG["seat"]["tableDiameterM"], "high": CONFIG["seat"]["tableHeightM"]}, size=int(argv[argv.index("--light-size") + 1]) if "--light-size" in argv else 2048, samples=int(argv[argv.index("--light-samples") + 1]) if "--light-samples" in argv else 48)
+    light_record = bake_light.bake(L, SET, os.path.abspath(LIGHT), {"across": CONFIG["seat"]["tableDiameterM"], "high": CONFIG["seat"]["tableHeightM"]}, size=int(argv[argv.index("--light-size") + 1]) if "--light-size" in argv else 2048, samples=int(argv[argv.index("--light-samples") + 1]) if "--light-samples" in argv else 48, groups=tuple(argv[argv.index("--light-groups") + 1].split(",")) if "--light-groups" in argv else ("lamp", "neon", "fill"), lamp_lights=tuple(argv[argv.index("--lamp-lights") + 1].split(",")) if "--lamp-lights" in argv else ("cone", "wide"))
     bpy.ops.object.select_all(action="DESELECT")
 
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_apply=False, export_materials="NONE", export_extras=True, export_normals=True, export_texcoords=bool(LIGHT), export_animations=False, export_cameras=False, export_lights=False)

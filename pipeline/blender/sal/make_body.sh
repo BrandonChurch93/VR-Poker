@@ -1,11 +1,12 @@
 #!/bin/bash
 # Sal's body, everything from text, with one command (from the repo's root):
 #
-#   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets
-#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 35 s)
+#   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets (about 5 min 40 s)
+#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 1 min 10 s)
 #
 # Reads config/showcase.json, pipeline/blender/sal/body.json, actions.json, and (read only) sal.json and the head's
 # file. Writes out/work/sal/ (git-ignored). Needs Blender: bash pipeline/blender/install.sh
+# Needs the head's starting file: bash pipeline/blender/look/fetch_templates.sh (step 0 below runs it when it is missing).
 # Needs copies of the approved pictures for the sheets; they are made here, the originals are only read.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -18,8 +19,17 @@ run() { "$BL" --background --factory-startup --python "$HERE/build_body.py" -- c
 
 mkdir -p "$OUT/ref"
 # the head (the head builder's script): built only when its file is missing; the body measures it, never changes it
+# A fresh clone has no starting head: fetch it once with  bash pipeline/blender/look/fetch_templates.sh
+# The script stops here when the head cannot be built, so that a body is never measured on sal.json's numbers unseen.
 if [ ! -f "$HEAD/sal-head.film.glb" ]; then
+  if [ ! -d .tools/templates/ICT-FaceKit ]; then
+    bash pipeline/blender/look/fetch_templates.sh
+  fi
   "$BL" --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit "$HEAD" --export | tail -2
+fi
+if [ ! -f "$HEAD/sal-head.film.glb" ]; then
+  echo "STOP: the head file $HEAD/sal-head.film.glb could not be built. Run: bash pipeline/blender/look/fetch_templates.sh  and read the error above." >&2
+  exit 1
 fi
 # copies of the approved pictures (never the originals)
 python3 - <<'PY'
@@ -52,10 +62,12 @@ run --pose=seated --level=rough --export --actions=$HERE/actions.json
 # the other seat number (0.10, the first try), for the six numbers of the V1 measure: stills only, no file
 run --pose=seated --level=film --stills --hipAboveSeat=0.1 --actions=$HERE/actions.json
 python3 $HERE/outline.py $OUT | head -8
+python3 $HERE/shares.py $OUT > $OUT/shares.txt
 python3 $HERE/eyes_v1.py $OUT > /dev/null
 python3 $HERE/frame_v1.py $OUT > /dev/null
 python3 $HERE/make_sheets.py $OUT body
 python3 $HERE/make_sheets.py $OUT actions
+python3 $HERE/make_sheets.py $OUT seat_p1      # Sal from the seat beside the copy of P1 (for the men's card)
 same
 # the record of what was measured, written from the records of this build
 python3 $HERE/results.py $OUT

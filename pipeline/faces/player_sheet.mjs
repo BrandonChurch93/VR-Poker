@@ -66,7 +66,7 @@ const job = { row: row.id, text: row.text ?? row.line ?? "", man: row.speaker, s
 try {
   for (const mode of ["stepped", "smooth"]) {
     const open = async () => {
-      await page.goto(`http://localhost:${port}/src/faces/viewer.html?man=${row.speaker}&line=${row.id}&stepped=${mode === "stepped" ? 1 : 0}&renderer=page&head=${encodeURIComponent(headUrl)}`);
+      await page.goto(`http://localhost:${port}/src/faces/viewer.html?man=${row.speaker}&line=${row.id}&stepped=${mode === "stepped" ? 1 : 0}&renderer=page&still=1&head=${encodeURIComponent(headUrl)}`);
       await page.waitForFunction(() => window.faceViewer && window.faceBench, null, { timeout: 60000 });
       await page.evaluate(() => window.faceViewer.ready);
     };
