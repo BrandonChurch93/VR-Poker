@@ -1,8 +1,8 @@
 #!/bin/bash
 # Sal's body, everything from text, with one command (from the repo's root):
 #
-#   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets (about 5 min 40 s)
-#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 1 min 10 s)
+#   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets (MEASURED Dec 2: 6 min 47 s with 79 performances; see HANDOVER.md for the last time)
+#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (MEASURED Dec 2: 1 min 18 s)
 #
 # Reads config/showcase.json, pipeline/blender/sal/body.json, actions.json, and (read only) sal.json and the head's
 # file. Writes out/work/sal/ (git-ignored). Needs Blender: bash pipeline/blender/install.sh
