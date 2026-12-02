@@ -24,6 +24,10 @@ export const TUNING = {
    *  force 1, where the caller gives a speed and not a force. By sound id, by the first word of the id,
    *  or the plain value. */
   speedAtFullForce: { plain: 2.0, cards: 1.2, money: 1.0, glass: 1.5, bottle: 1.5, beer: 1.5, peanut: 4.0, dice: 2.5, hit: 3.0, table: 2.0 } as Record<string, number>,
+  /** The force of an event nobody gave a speed or a force for. */
+  plainForce: 0.5,
+  /** The game's happenings (src/sound/system.ts): money pushed counts as force 1 from this many stacks at once. */
+  moneyStacksAtFullForce: 8,
   /** The force of the fan's tick: it is the same small tick on every turn; the seeded spread moves it. */
   fanTickForce: 0.35,
   /** bed.neon: "louder when the lamp is off" (sound/sounds.json). Its gain with the lamp on; off is 1. */
@@ -78,4 +82,6 @@ export const STAND_IN_PLACES: Record<string, Vec3> = {
 };
 /** A man's mouth, while his head is not built: this far out from the middle of the table beyond its
  *  edge, and this far under his eyes. */
+/** A seat's spot on the felt ("seat:Sal"): this far in from the table's edge. */
+export const STAND_IN_SEAT_IN_FROM_RIM_M = 0.2;
 export const STAND_IN_MOUTH = { beyondTableEdgeM: 0.3, underEyesM: 0.07 } as const;

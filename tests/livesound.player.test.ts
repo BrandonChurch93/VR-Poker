@@ -104,6 +104,19 @@ describe("in capture nothing plays", () => {
     expect(contexts).toBe(0);
     expect(site.asked).toEqual([]);
   });
+  it("reads a line's length for a capture from the list alone, the same as live play has it", async () => {
+    const site = madeUpSite({ lineSeconds: 2.25 });
+    let contexts = 0;
+    const capture = createSound({ makeAudio: () => (contexts++, new FakeAudio()), fetchBytes: site.fetchBytes, log: () => {} });
+    expect(capture.lineSeconds("A1.01")).toBeUndefined();
+    await capture.prepareList();
+    expect(capture.lineSeconds("A1.01")).toBe(2.25);
+    expect(capture.lineSeconds("B1.01")).toBeUndefined();
+    expect(contexts).toBe(0);
+    expect(site.asked).toEqual(["audio/manifest.json"]);
+    const { sound } = await page({ lineSeconds: 2.25 });
+    expect(sound.lineSeconds("A1.01")).toBe(2.25);
+  });
   it("leaves the log untouched: the night played live gives the log of the night captured", async () => {
     const lines = [{ tick: 100, speaker: "Sal" as const, lineId: "A1.01", ticks: 90 }];
     const { night } = await page();

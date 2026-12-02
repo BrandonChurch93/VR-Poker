@@ -147,3 +147,13 @@ Small additions to the slices, made while the engine was built. Nothing above ch
 - Storage: one key, `vr-poker.memory`, version 1 (`src/core/storage.ts`). Not read and not written in capture.
 - The address: `src/core/address.ts`, `readAddress(search, known)`; it returns the repaired values and the notes for the console.
 - A take of the game: `src/capture/worldtake.ts`, format `vr-poker-world-take`. `worldAt(take, t)` is the world `t` ticks into the take; drawing reads that and nothing else.
+
+## I. The page and the frame interface as built (Dec 2, 2026, 1:20 AM MT)
+
+- `window.vrPoker` has everything `kit/05-ARCHITECTURE.md` names: `ready`, `info`, `setFormat`, `setTier`, `setDiagnostic`, `setCaptions`, `loadTake`, `frame`, `still`, `setCamera`, `step`, `state`, `events`, `hands`. The Phase 0 extras stay (`png`, `reset`, `makeTake`, `measure`, `stats`), and two are new: `press(name)` gives a press on the next tick, `setAutoplay(on)` switches the made-up player.
+- With a game preset, `state()` is the World of section A, `events()` is `world.sound.events`, `hands(rows)` takes `ScriptRow`s (`src/core/inputs.ts`) whose ticks count from the preset's start, `step(n)` steps the engine, `makeTake()` gives a take of the world. With a `phase0.` preset all of them work on the test scene as before.
+- Presets of the game (`src/capture/presets.ts`, `gamePresets`): `night.first`, `night.later`, `night.later-after-bust`, `hand.ante`, `hand.deal`, `hand.before-draw`, `hand.draw`, `hand.after-draw`, `hand.showdown`, `hand.pot`, `hand.whole`, `keys.offer`, `keys.hand`. A preset that starts later than tick 0 is reached by the made-up player playing the night from tick 0, without drawing; `info().game.startTick` is the night's tick it starts on. Ticks in a take and in `hands()` count from there; `world.tick` is always the night's own tick.
+- With no preset in the address: `capture` opens `phase0.throw` (the helper commands name it), every other mode opens `night.first`.
+- Modes: `live`, `autopilot` (the made-up player plays), `capture`. `probe` and `face` are stubs: `info().stub` says so and the page shows the live game.
+- The drawing of the game is a stand-in (`src/capture/gameview.ts`): plain shapes laid into the Phase 0 test scene, moved to the contract's room space. It reads `world.things.list`, `world.hands` and `world.talk.speaking` only.
+- Live play on stand-ins takes keys in place of hands (`src/main.ts`): A ante or call, B bet or raise, K knock, F fold, 1 to 5 mark cards, D draw, S show, Y stake the keys, L leave, H help. Each is a `move:` press or a watch press.

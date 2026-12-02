@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { candidates, listenerOf, mixTake } from "../tools/mix.mjs";
+import { candidates, listenerOf, mixTake, soundLogOf } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf } from "../tools/clip.mjs";
 
@@ -124,6 +124,24 @@ describe("the mixer", () => {
     const m = renderMix({ events: [{ tick: 0, id: "chip.felt", at: [-0.8, 1.2, 0.9] }], ticks: 60, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], reverb: false });
     expect(rms(m.left, 0, RATE / 4)).toBeGreaterThan(rms(m.right, 0, RATE / 4) * 20);
   });
+  it("hears what is left of a sound that began before tick 0, and never asks for one that had stopped by then", () => {
+    const asked: string[] = [];
+    const bank: Record<string, Float32Array> = { tone: sine(500, 2, -20), old: sine(500, 2, -20), bed: sine(100, 1, -20) };
+    const m = renderMix({
+      events: [{ tick: -60, id: "tone" }, { tick: -600, id: "old", key: "k" }, { tick: -500, action: "stop", id: "old", key: "k" }, { tick: -300, id: "old" }, { tick: -6000, id: "bed", loop: true, key: "bed" }, { tick: 500, id: "tone" }],
+      ticks: 120, tickHz: 60, mix: { ...cfg.mix, programLufs: -60 }, reverb: false,
+      load: (row: { id: string }) => {
+        asked.push(row.id);
+        return bank[row.id];
+      },
+    });
+    // The tone began a second before and is two seconds long: its second half fills the first second.
+    expect(m.played.map((p: { id: string; seconds: number }) => [p.id, p.seconds])).toEqual([["bed", 2], ["tone", 1]]);
+    expect(asked.filter((id) => id === "old")).toHaveLength(1); // the stopped one is never asked for; the one that ran out is
+    expect(m.notes).toHaveLength(1);
+    expect(m.notes[0].note).toContain("after the take's end");
+    expect(rms(m.left, 100, RATE - 2000)).toBeGreaterThan(rms(m.left, RATE + 2000, 2 * RATE - 2000) * 1.3);
+  });
   it("gives silence of the take's length when no sound has a file", () => {
     const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null });
     expect(m.stats).toMatchObject({ silent: true, played: 0, skipped: 2, samples: 2 * RATE });
@@ -149,6 +167,21 @@ describe("mix", () => {
     const t = { ...take([]), ticks: 2, tracks: { head: { width: 6, rows: [0, 1, 2, 0, 0, 0, 3, 4, 5, 0, 0, 0, 6, 7, 8, 0, 0, 0] } } };
     expect(listenerOf(t, cfg)(1)).toEqual([3, 4, 5]);
     expect(listenerOf(take([]), cfg)(0)).toEqual([0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3]);
+  });
+  it("reads a take of the game: the night's rows counted from the take's first tick, the head from world.hands", () => {
+    const world = { format: "vr-poker-world-take", version: 1, preset: "hand.ante", seed: 7, startTick: 100, ticks: 60, clock: take([]).clock, sound: [{ tick: 0, id: "bed.room_tone", loop: true, key: "bed" }, { tick: 130, id: "E1.02", kind: "line" }], slices: { hands: [[0, { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }], [20, { head: { p: [0.1, 1.25, 0.8], q: [0, 0, 0, 1] } }]] } };
+    expect(soundLogOf(world).map((r: { tick: number }) => r.tick)).toEqual([-100, 30]);
+    expect(soundLogOf(take([{ tick: 3, id: "a" }]))).toEqual([{ tick: 3, id: "a" }]);
+    expect(() => soundLogOf({ ...world, format: "something-else" })).toThrow(/format is something-else/);
+    expect(() => soundLogOf({ format: "vr-poker-take" })).toThrow(/Not a take/);
+    const head = listenerOf(world, cfg);
+    expect(head(-5)).toEqual([0, 1.2, 0.9]);
+    expect(head(19)).toEqual([0, 1.2, 0.9]);
+    expect(head(20)).toEqual([0.1, 1.25, 0.8]);
+    expect(head(59)).toEqual([0.1, 1.25, 0.8]);
+    const m = mixTake(world, cfg, { base: join(dir, "no-repo") });
+    expect(m.left).toHaveLength(RATE);
+    expect(m.stats).toMatchObject({ silent: true, skipped: 2 });
   });
   it("mixes a take with one sound there and one missing: the missing one is logged and skipped, exit 0, the same bytes twice", () => {
     const sounds = join(dir, "sounds");

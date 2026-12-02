@@ -119,7 +119,7 @@ export const readAddress = (search: string, known: Known): Address => {
   };
 
   const mode = name("mode", [...known.modes, ...known.stubModes], d.mode) as Mode;
-  if (known.stubModes.includes(mode)) notes.push(`VR Poker: mode=${mode} is a stub in this phase: the page says so and shows the ${d.mode} game's first frame.`);
+  if (known.stubModes.includes(mode)) notes.push(`VR Poker: mode=${mode} is a stub in this phase: the page says so and shows the ${d.mode} game.`);
   const tier = name("tier", known.tiers, d.tier) as Tier;
   const seed = params.has("seed") ? whole("seed", d.seed, 0, SEED_TOP) : null;
   const preset = name("preset", known.presets, d.preset);
@@ -132,7 +132,7 @@ export const readAddress = (search: string, known: Known): Address => {
     const read = readCards(cardsGiven);
     cards = read.cards.slice(0, 5);
     if (read.bad.length || read.cards.length !== 5) {
-      notes.push(`VR Poker: cards=${cardsGiven} should be five different cards such as As,Kd,10h,9c,2s; using ${cards.length ? cards.map((c) => `${c.rank}${c.suit}`).join(",") + " and dealt cards for the rest" : "dealt cards"}.`);
+      notes.push(`VR Poker: cards=${cardsGiven} should be five different cards such as As,Kd,10h,9c,2s; using ${cards.length ? cards.map((c) => `${c.rank > 10 ? "JQKA"[c.rank - 11] : c.rank}${c.suit}`).join(",") + " and dealt cards for the rest" : "dealt cards"}.`);
     }
     if (cards.length === 0) cards = null;
   }

@@ -76,13 +76,13 @@ export const shell = {
   xLeft: -2.0,
   xRight: 2.0,
   /** The back wall, behind Sal, with the doorway; and the outside wall, behind the player. */
-  zBack: -2.2,
+  zBack: -1.8,
   zOutside: 2.0,
   ceiling: 2.6,
   wallThick: 0.2,
   read:
     "READ ROUGHLY. V1: the corner of the left and back walls stands 24 degrees left of straight ahead, the door 16 degrees right, the fan 26 degrees left and 23 up. " +
-    "No single box fits V1, V2 and V3 at once, so the box is the smallest real room that keeps a chair's depth behind each man, the kegs and crates behind Vince and Sal, and the fan clear of every wall: 4.0 m wide, 4.2 m deep, 2.6 m high. " +
+    "No single box fits V1, V2 and V3 at once, so the box is a real room that keeps a chair's depth behind each man, the kegs and crates behind Vince and Sal, and the fan clear of every wall: 4.0 m wide, 3.8 m deep, 2.6 m high. How far the back wall is: two things of a known real size in V1 give it. READ ROUGHLY on the 900 px copy of V1: the door's opening is about 13.3 percent of the picture's width (120 px; 150 px with its frame) and the dartboard 7.2 percent (65 px); a 0.9 m opening and a 0.45 m board look that big 2.7 m and 2.5 m from the eye. The wall is at 2.7 m (z -1.8), which still leaves Sal his chair and the crates and kegs their depth. tests/room.views.test.ts holds the door's share of V1 in the blockout to that (13.4 percent by the camera's arithmetic). " +
     "The wall behind the player is in no picture; it is the outside wall (decided here: it is the one wall with nothing on it).",
 };
 
@@ -96,7 +96,7 @@ export const door = {
   /** The alcove behind the beads is this deep; things thrown through the beads stay in it. */
   alcoveDepth: 0.6,
   read:
-    "READ ROUGHLY. V1: the door's middle is 16 degrees right of straight ahead (x = tan 16 x 3.1 m to the back wall = 0.89). Its size is a real door's (0.9 by 2.05 m opening), STATED; V1 draws it wider and taller than a real door at that distance. " +
+    "READ ROUGHLY. V1: the door's middle is 16 degrees right of straight ahead (x = tan 16 x 2.7 m to the back wall = 0.77; 0.85 keeps the door clear of Sal's chair and the phone beside it). Its size is a real door's (0.9 by 2.05 m opening), STATED; V1 draws it wider and taller than a real door at that distance. " +
     "kit/02: the only way out, nobody goes through it; so behind the beads is a shallow closed alcove with the neon on its back.",
 };
 
@@ -146,6 +146,8 @@ const alcoveRead = "The alcove behind the beads: see `door.read`.";
 // ---- what stands still ----
 const crateSize = 0.56;
 const crateSmall = 0.45;
+/** The two keg stacks behind Vince and Sal stand in front of the crates at the back wall. */
+const kegsBackZ = round(shell.zBack + 0.02 + crateSize + 0.02 + 0.2);
 const keg = { across: 0.4, high: 0.55, read: "A keg is a real half barrel, 0.4 m across and 0.55 m high (STATED size)." };
 
 /** The shelf on the left wall and its six bottles (V1, V3). */
@@ -182,15 +184,15 @@ export const places: Place[] = [
   box("beads", "room.beads", [door.x, door.height / 2, shell.zBack - 0.02], [door.width, door.height, 0.04], "curtain", 0x7a3550, "The beads fill the door's opening (V1). See `door.read`."),
 
   // Behind Vince and Sal, against the back wall (V1): crates in three columns, two stacks of kegs in front, the radio on the lower stack.
-  ...stack("crates.back.1", "room.crates", "box", -1.62, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: crates from 35 to 10 degrees left of straight ahead, their top 13 degrees up at 3 m (about 1.7 to 1.9 m): three crates of 0.56 m.", [0, 0.01, -0.02]),
+  ...stack("crates.back.1", "room.crates", "box", -1.62, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: crates from 35 to 10 degrees left of straight ahead, their top 13 degrees up at 2.6 m (about 1.7 to 1.8 m): three crates of 0.56 m.", [0, 0.01, -0.02]),
   ...stack("crates.back.2", "room.crates", "box", -1.02, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: the middle column with its top crate pushed to the right.", [0, -0.02, 0.06]),
   ...stack("crates.back.3", "room.crates", "box", -0.47, shell.zBack + 0.24, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V1: the lower crate beside Sal, 16 to 9 degrees left; it stays under the dartboard."),
-  ...stack("kegs.back.left", "room.kegs", "cylinder", -1.3, -1.42, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
-  ...stack("kegs.back.right", "room.kegs", "cylinder", -0.82, -1.42, keg.across, keg.high, 3, kegColour, "READ ROUGHLY. V1: the taller keg stack, 19 degrees left, its top 9 degrees up at 2.5 m (1.6 m): three kegs. " + keg.read),
-  box("radio", "room.radio", [-1.3, 2 * keg.high + 0.07, -1.42], [0.26, 0.14, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
-  cylinder("radio.aerial", "room.radio", [-1.38, 2 * keg.high + 0.14 + 0.16, -1.42], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
-  cylinder("dartboard", "room.dartboard", [-0.45, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 3.1 = -0.53, moved to -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
-  box("phone", "room.phone", [1.58, 1.5, shell.zBack + 0.03], [0.14, 0.22, 0.06], null, 0x8a8478, "READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.8, moved in to 1.58 to stay clear of the corner crates. Hung where a hand reaches, 1.5 m (STATED size)."),
+  ...stack("kegs.back.left", "room.kegs", "cylinder", -1.3, kegsBackZ, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
+  ...stack("kegs.back.right", "room.kegs", "cylinder", -0.82, kegsBackZ, keg.across, keg.high, 3, kegColour, "READ ROUGHLY. V1: the taller keg stack, 19 degrees left, its top 9 degrees up at 2.5 m (1.6 m): three kegs. " + keg.read),
+  box("radio", "room.radio", [-1.3, 2 * keg.high + 0.07, kegsBackZ], [0.26, 0.14, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
+  cylinder("radio.aerial", "room.radio", [-1.38, 2 * keg.high + 0.14 + 0.16, kegsBackZ], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
+  cylinder("dartboard", "room.dartboard", [-0.45, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 2.7 = -0.48, set at -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
+  box("phone", "room.phone", [1.58, 1.5, shell.zBack + 0.03], [0.14, 0.22, 0.06], null, 0x8a8478, "READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.6. Hung where a hand reaches, 1.5 m (STATED size)."),
   box("phone.cord", "room.phone", [1.56, 1.2, shell.zBack + 0.015], [0.02, 0.4, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
 
   // On the left wall (V1, V3): the shelf of bottles, the calendar under it.
@@ -203,9 +205,9 @@ export const places: Place[] = [
   box("calendar", "room.calendar", [shell.xLeft + 0.005, 1.2, -0.95], [0.01, 0.5, 0.34], null, 0xd8ceb4, "READ ROUGHLY. V1: the calendar hangs under the shelf, 45 to 50 degrees left of straight ahead, at the eye's height. V3 draws it right of the shelf and higher; V1 was followed."),
 
   // On the right wall, behind Donnie (V1's right edge, V2): a stack of kegs, crates behind it.
-  ...stack("kegs.right", "room.kegs", "cylinder", 1.74, -0.6, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
-  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.2, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head.", [0, -0.03, 0.02]),
-  ...stack("crates.right.2", "room.crates", "box", 1.7, -1.8, crateSize, crateSize, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
+  ...stack("kegs.right", "room.kegs", "cylinder", 1.74, -0.57, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
+  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.06, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head.", [0, -0.03, 0.02]),
+  ...stack("crates.right.2", "room.crates", "box", 1.75, shell.zBack + crateSmall / 2 + 0.005, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
 ];
 
 // ---- what moves ----
@@ -230,7 +232,7 @@ export const lamp = {
 
 /** The ceiling fan. */
 export const fan = {
-  hub: [-0.95, 2.3, -1.25] as Vec3,
+  hub: [-0.95, 2.2, -1.1] as Vec3,
   across: 1.2,
   blades: 4,
   /** Turns a second; one tick sound a turn. */
@@ -238,7 +240,7 @@ export const fan = {
   /** The blade the player can see wobble: this one dips by so many radians. */
   wobble: 0.05,
   read:
-    "READ ROUGHLY. V1: the hub is 26 degrees left of straight ahead and 23 degrees up; under a 2.6 m ceiling on a 0.3 m rod that is 2.35 m away, at x -0.95, z -1.25 (pulled in a little so the blades clear the back wall). Its blades span 300 of 1430 px there: 1.2 m. " +
+    "READ ROUGHLY. V1: the hub is 26 degrees left of straight ahead and 23 degrees up; under a 2.6 m ceiling on a 0.4 m rod that is 2.4 m away, at x -0.95, z -1.1 (the blades clear the back wall by 0.1 m). Its blades span 300 of 1430 px there: 1.2 m. " +
     "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
 };
 

@@ -197,7 +197,7 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
     const across = smoke.across * (0.7 + 0.3 * (i / Math.max(1, smoke.sheets - 1)));
     const geometry = new THREE.CircleGeometry(across / 2, 28);
     geometry.rotateX(-Math.PI / 2);
-    const mesh = shape(geometry, 0xcfc8b8, [0, y, 0], { side: THREE.DoubleSide, opacity: 0.1 });
+    const mesh = shape(geometry, 0xcfc8b8, [0, y, 0], { side: THREE.DoubleSide, opacity: 0.07 });
     mesh.renderOrder = 5;
     still["room.smoke-in-the-room"].add(mesh);
     sheets.push({ mesh, y, i });
@@ -276,7 +276,7 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
       tint.copy(l.base).multiplyScalar(white);
       l.material.color.setRGB(tint.r + l.base.r * neonColour.r * pink, tint.g + l.base.g * neonColour.g * pink, tint.b + l.base.b * neonColour.b * pink);
     }
-    for (const sheet of sheets) (sheet.mesh.material as THREE.MeshBasicMaterial).opacity = flagged ? 0.6 : 0.1;
+    for (const sheet of sheets) (sheet.mesh.material as THREE.MeshBasicMaterial).opacity = flagged ? 0.6 : 0.07;
   };
 
   return { draw, parts: still };
