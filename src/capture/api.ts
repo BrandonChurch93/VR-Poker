@@ -13,10 +13,12 @@ import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
 import { stillInputs, type InputSource, type Inputs, type Mode, type World } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
+import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
+import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
@@ -170,7 +172,11 @@ export const createStage = (o: StageOptions) => {
     }
     return gameBuilding;
   };
-  const grade = () => ({ exposure: look.exposure, gain: look.grade.gain as [number, number, number], lift: look.grade.lift as [number, number, number], saturation: look.grade.saturation, toneCurve: diagnostic === "linear" ? "none" : look.toneCurve });
+  // The grade's numbers come from the one place every folder reads them (src/world, kit/REQUESTS.md row 5).
+  const grade = () => {
+    const g = gradeNumbers();
+    return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
+  };
   const count = (samples: number) => {
     // Reading one pixel back makes the call wait until the frame is really drawn.
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -215,8 +221,8 @@ export const createStage = (o: StageOptions) => {
   /**
    * Draws one frame of a headset session: straight to the headset's two cameras (the renderer swaps them in
    * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
-   * shutter: the tone curve and the exposure are the renderer's own for the session; the grade's gain, lift
-   * and saturation are not applied there. FOR NOW.
+   * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
+   * material for the session (src/core/headsetgrade.ts).
    */
   const drawHeadset = (world: World) => {
     const g = gameScene;
@@ -548,11 +554,14 @@ export const createStage = (o: StageOptions) => {
             o.onHeadsetEnd?.();
           },
         });
-        // FOR NOW: in a session the Sampler's gain, lift, saturation, lens and shutter samples are not applied.
-        // Open item for the Look lock (Phase 3): the look in the headset must be the look of the page before the lock.
-        // The session draws straight to the headset: the look's tone curve and exposure are the renderer's own there.
-        if (look.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = look.exposure;
+        // The session draws straight to the headset, so the grade runs at the end of every material there
+        // (src/core/headsetgrade.ts): the tone curve at the exposure, then gain, lift and saturation, as the
+        // Sampler runs them on the page. The numbers are the world's (src/world, kit/REQUESTS.md row 5).
+        // No lens in a headset (kit/04, section 4). One sample a frame: whether a session wants the shutter's
+        // samples is not said in the kit. FOR NOW for that one point.
+        // Open item for the Look lock (Phase 3): the look in the headset, seen in a headset.
+        const g = gradeNumbers();
+        useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
         return api.headset.state();
