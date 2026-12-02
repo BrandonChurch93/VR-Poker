@@ -5,6 +5,9 @@
   "sal.action.idle-at-the-table.1": 44,
   "sal.action.idle-at-the-table.2": 68,
   "sal.action.idle-at-the-table.3": 53,
+  "sal.action.idle-at-the-table.4": 54,
+  "sal.action.idle-at-the-table.5": 46,
+  "sal.action.idle-at-the-table.6": 58,
   "sal.action.look-at-his-cards.1": 53,
   "sal.action.look-at-his-cards.2": 40,
   "sal.action.look-at-his-cards.3": 53,
@@ -275,11 +278,11 @@
    ],
    "puff his cigar": [
     2.933333,
-    4.533333,
-    3.533333
+    3.6,
+    3.066667
    ],
    "square the deck": [
-    2.933333
+    3.866667
    ],
    "shoot his cuffs": [
     2.933333
@@ -288,9 +291,9 @@
     2.933333
    ],
    "fix his hair": [
-    2.933333,
-    4.533333,
-    3.533333
+    null,
+    null,
+    null
    ],
    "play with his chain": [
     2.933333

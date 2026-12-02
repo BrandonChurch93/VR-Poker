@@ -188,6 +188,106 @@ try {
       }, { from, neck, degrees });
     }
   }
+  // The reading picture that goes with the last shot: every mesh in one flat colour of its own (bench.page.ts, ids).
+  const ids = async (set, name) => {
+    const got = await page.evaluate(() => window.bench.ids());
+    fs.writeFileSync(path.join(out, set, `${name}.ids.png`), Buffer.from(got.picture.split(",")[1], "base64"));
+    return { picture: `${set}/${name}.ids.png`, legend: got.legend };
+  };
+  const last = (set) => job.sets[set][job.sets[set].length - 1];
+  // SKIN: THE CHEEK AND THE BACK OF THE HAND, from the player's eye (bench.colour.py reads the boxes). Two pictures:
+  // at rest (the whole of him; the right hand lies on the table under the lamp) and the step the cigar leaves his
+  // mouth (the right hand is beside his face). With each: the reading picture, and the pixels of both eyes and both hands.
+  if (only.includes("skin")) {
+    const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/cigar.json"), "utf8")).performances;
+    const name = "sal.action.idle-at-the-table.2";
+    const points = () => {
+      const b = window.bench;
+      const e = b.eyesAt();
+      const at = (n) => { const p = b.nodeAt(n); return p ? { m: p, px: b.px(p[0], p[1], p[2]) } : null; };
+      return { eyeL: { m: e.left, px: b.px(...e.left) }, eyeR: { m: e.right, px: b.px(...e.right) }, handL: at("hand_L"), handR: at("hand_R"), holdL: at("sal_hold_L"), holdR: at("sal_hold_R"), forearmR: at("forearm_R"), forearmL: at("forearm_L") };
+    };
+    await page.setViewportSize({ width: 780, height: 1045 });
+    await shot("skin", "rest", () => { const b = window.bench; b.view("body", 38); b.rest(); return { ok: true, picture: b.picture(), numbers: b.numbers() }; }, { view: "body", degrees: 38 });
+    last("skin").points = await page.evaluate(points);
+    last("skin").ids = await ids("skin", "rest");
+    await page.setViewportSize({ width: 780, height: 780 });
+    await shot("skin", "rest.head", () => { const b = window.bench; b.view("head", 16); b.rest(); return { ok: true, picture: b.picture(), numbers: b.numbers() }; }, { view: "head", degrees: 16 });
+    last("skin").points = await page.evaluate(points);
+    last("skin").ids = await ids("skin", "rest.head");
+    const step = steps[name].out;
+    await shot("skin", `take.step${step}`, ({ name, step }) => { const b = window.bench; b.view("head", 16); const ok = b.performance(name, step); return { ok, picture: ok ? b.picture() : "", numbers: b.numbers() }; }, { name, step, view: "head", degrees: 16 });
+    last("skin").points = await page.evaluate(points);
+    last("skin").ids = await ids("skin", `take.step${step}`);
+  }
+  // WHERE THE CIGAR IS (the lead, Dec 2, 2026): chosen steps of the performances that take it out, from the player's
+  // eye and from his right side, each with its reading picture and the cigar's node. --cigarRows name:step,step;name:...
+  if (only.includes("cigar")) {
+    await page.setViewportSize({ width: 390, height: 390 });
+    const rows = String(args.cigarRows || "sal.action.idle-at-the-table.2:4,5,7,12,42,43,44,45,46,48,49").split(";").map((r) => { const [name, list] = r.split(":"); return { name, steps: list.split(",").map(Number) }; });
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
+    const mouth = places.mouth;
+    job.cigarViews = { eye: "the player's eye, aimed between his eyes, 16 degrees high", side: { from: [mouth[0] - 1.3, mouth[1] + 0.05, mouth[2] + 0.12], at: [mouth[0], mouth[1] - 0.02, mouth[2] + 0.05], degrees: 20 } };
+    for (const row of rows) {
+      for (const step of row.steps) {
+        for (const view of ["eye", "side"]) {
+          await shot("cigar", `${row.name}.step${String(step).padStart(2, "0")}.${view}`, ({ name, step, view, side }) => {
+            const b = window.bench;
+            if (view === "eye") b.view("head", 16); else b.viewFrom(side.from, side.at, side.degrees);
+            const ok = b.performance(name, step);
+            return { ok, picture: ok ? b.picture() : "", numbers: b.numbers() };
+          }, { name: row.name, step, view, side: job.cigarViews.side });
+          last("cigar").cigarNode = await page.evaluate(() => window.bench.cigarNode());
+          last("cigar").hold = await page.evaluate(() => { const b = window.bench; const p = b.nodeAt("sal_hold_R"); return p ? { m: p, px: b.px(p[0], p[1], p[2]) } : null; });
+          last("cigar").ids = await ids("cigar", `${row.name}.step${String(step).padStart(2, "0")}.${view}`);
+        }
+      }
+    }
+  }
+  // THE BAND (for the men's second shadow): the built Sal at rest from the player's eye, with a thin level line at each
+  // height of --band (metres, default 1.06,1.53) in the upright plane through the middle of his head; and every mesh's
+  // lowest and highest point in the room.
+  if (only.includes("band")) {
+    await page.setViewportSize({ width: 780, height: 1045 });
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
+    const ys = String(args.band || "1.06,1.53").split(",").map(Number);
+    const z = places.head.centre[2];
+    await shot("band", "rest", ({ ys, z }) => {
+      const b = window.bench;
+      // from the player's eye, aimed level-ish at the plane of his head, 42 degrees high: both lines are in the picture
+      b.viewFrom(b.eye, [0, 1.2, z], 42);
+      b.rest();
+      b.heights(ys.map((y) => ({ y, z, x0: -0.75, x1: 0.75, hex: 0xffff00 })));
+      const picture = b.picture();
+      const rows = ys.map((y) => ({ y, left: b.px(-0.75, y, z), right: b.px(0.75, y, z) }));
+      const meshes = b.meshes();
+      const bones = Object.fromEntries(["head", "neck", "chest", "shoulder_L", "shoulder_R", "upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R", "hand_L", "hand_R"].map((n) => [n, b.nodeAt(n)]));
+      b.heights([]);
+      return { ok: true, picture, numbers: { ...b.numbers(), rows, z, meshes, bones } };
+    }, { ys, z });
+    last("band").ids = await ids("band", "rest");
+  }
+  // THE NECK FROM ABOVE, WITH CHOSEN MESHES IN A PLAIN BRIGHT COLOUR (--bright mesh,mesh): as the set `neck`'s third view.
+  if (only.includes("above")) {
+    await page.setViewportSize({ width: 780, height: 780 });
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
+    const neck = [places.mount[0], places.mount[1] - 0.115, places.mount[2] + 0.02];
+    const from = [0, neck[1] + 0.55, neck[2] + 0.75];
+    const tries = [[], ...String(args.bright || "").split(";").filter(Boolean).map((t) => t.split(","))];
+    for (const names of tries) {
+      const label = names.length ? names.join("+") : "as-drawn";
+      await shot("above", label, ({ from, neck, names }) => {
+        const b = window.bench;
+        b.viewFrom(from, neck, 16);
+        b.rest();
+        const found = b.bright(names, 0xff00ff);
+        const picture = b.picture();
+        b.bright([]);
+        return { ok: true, picture, numbers: { found, names } };
+      }, { from, neck, names });
+      if (!names.length) last("above").ids = await ids("above", label);
+    }
+  }
   if (only.includes("hands")) {
     const t0 = Date.now();
     await page.setViewportSize({ width: 520, height: 520 });

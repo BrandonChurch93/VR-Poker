@@ -5,6 +5,7 @@
 // frame, or a performance and its step; nothing runs on a clock.
 import * as THREE from "three";
 import { config, type Tier } from "../../../core/config";
+import { Sampler } from "../../../core/sampler";
 import { emptyWorld, type FrameInfo, type World } from "../../../core/world";
 import type { Performances } from "../../../faces/store";
 import type { Face } from "../../../faces/types";
@@ -28,9 +29,14 @@ renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
-// Address word `grade=aces`, for a reading: three.js's own ACES curve at the look's exposure. It is NOT the
-// page's own grade (src/core/sampler.ts: its curve, gain, lift and saturation); left out, no tone curve at all.
-if (ask.get("grade") === "aces") {
+// THE GRADE (address word `grade`). Left out or `page`: the picture is made as the page makes it, by the page's
+// own sampler (src/core/sampler.ts) with the tier's samples and the look's own grade (gradeNumbers: exposure, the
+// tone curve, gain, lift, saturation); a pinhole, no shutter blur. `none`: this renderer alone, no tone curve at
+// all (linear light, clipped; what this bench drew until Dec 2, 2026, 12:50 PM MT). `aces`: three.js's own ACES
+// curve at the look's exposure, without the page's gain, lift and saturation.
+const gradeWord = ["page", "none", "aces"].includes(ask.get("grade") ?? "") ? ask.get("grade")! : "page";
+const sampler = gradeWord === "page" ? new Sampler(renderer) : null;
+if (gradeWord === "aces") {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = gradeNumbers().exposure;
 }
@@ -72,6 +78,8 @@ let shown: Shown | null = null;
 let aim: "head" | "body" = "head";
 let free: { from: [number, number, number]; at: [number, number, number] } | null = null;
 let fov = 9;
+const brightKept: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+const heightLines: THREE.Line[] = [];
 
 const frameInfo = (): FrameInfo => ({ tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic: "none", captions: false });
 const pixel = (v: THREE.Vector3): [number, number] => {
@@ -103,7 +111,17 @@ const draw = (): void => {
   }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
-  renderer.render(scene, camera);
+  paint();
+};
+/** The picture of what stands now: the page's own sampler and grade, or this renderer alone (see THE GRADE). */
+const paint = (): void => {
+  if (!sampler) {
+    renderer.render(scene, camera);
+    return;
+  }
+  const size = renderer.getSize(new THREE.Vector2());
+  sampler.setSize(size.x, size.y);
+  sampler.render({ scene, camera, samples: config.tiers[tier].samples, grade: gradeNumbers() });
 };
 
 const quiet = (): void => {
@@ -184,6 +202,107 @@ const bench = {
     const m = (hit.object as THREE.Mesh).material;
     const one = Array.isArray(m) ? m[hit.face?.materialIndex ?? 0]! : m;
     return { mesh: hit.object.name, material: one.name, far: hit.distance };
+  },
+  /** After `picture`: where a point of the room is on the picture, pixels from the top left. */
+  px(x: number, y: number, z: number): [number, number] {
+    return pixel(new THREE.Vector3(x, y, z));
+  },
+  /** After `picture`: where a named node of the man (a bone, a mesh, the head's cigar) is in the room, or null. */
+  nodeAt(name: string): number[] | null {
+    const o = man?.root.getObjectByName(name);
+    return o ? o.getWorldPosition(new THREE.Vector3()).toArray() : null;
+  },
+  /** After `picture`: where each eyeball is in the room, his left first. */
+  eyesAt(): { left: number[]; right: number[] } | null {
+    const h = man?.head;
+    if (!h?.eyes.left || !h.eyes.right) return null;
+    return { left: h.eyes.left.getWorldPosition(new THREE.Vector3()).toArray(), right: h.eyes.right.getWorldPosition(new THREE.Vector3()).toArray() };
+  },
+  /** The cigar: its node's name, the node it hangs under now, whether it and every node above it are set to be drawn, and its meshes' names. */
+  cigarNode(): { name: string; under: string; drawn: boolean; meshes: string[] } | null {
+    const own = man?.head.own;
+    if (!own) return null;
+    let drawn = true;
+    for (let o: THREE.Object3D | null = own.node; o; o = o.parent) if (!o.visible) drawn = false;
+    const meshes: string[] = [];
+    own.node.traverse((o) => void ((o as THREE.Mesh).isMesh && meshes.push(o.name)));
+    return { name: own.node.name, under: own.node.parent?.name ?? "", drawn, meshes };
+  },
+  /**
+   * A READING PICTURE, not a look: the pose and camera of the last `picture`, every mesh of the man in one flat
+   * unlit colour of its own on black. `legend` says which colour is which mesh and which material it wears.
+   * A pixel of the picture that has a legend colour exactly is that mesh, seen first from the camera.
+   */
+  ids(): { picture: string; legend: { mesh: string; material: string; rgb: [number, number, number] }[] } {
+    const legend: { mesh: string; material: string; rgb: [number, number, number] }[] = [];
+    const kept: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+    man!.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const i = legend.length;
+      const rgb: [number, number, number] = [40 + ((i * 97) % 216), 40 + ((i * 151 + 60) % 216), 40 + ((i * 59 + 120) % 216)];
+      const was = mesh.material;
+      const flat = new THREE.MeshBasicMaterial({ toneMapped: false, side: THREE.DoubleSide });
+      flat.color.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, THREE.SRGBColorSpace);
+      kept.push([mesh, was]);
+      legend.push({ mesh: mesh.name, material: (Array.isArray(was) ? was : [was]).map((m) => m.name).join("+"), rgb });
+      mesh.material = flat;
+    });
+    const back = scene.background;
+    scene.background = new THREE.Color(0x000000);
+    renderer.render(scene, camera);
+    const picture = renderer.domElement.toDataURL("image/png");
+    scene.background = back;
+    for (const [mesh, was] of kept) {
+      (mesh.material as THREE.Material).dispose();
+      mesh.material = was;
+    }
+    paint();
+    return { picture, legend };
+  },
+  /** A READING, not a look: these meshes wear one plain unlit colour in every picture from now on; an empty list gives every mesh its own material back. Gives how many meshes were found. */
+  bright(names: string[], hex = 0xff00ff): number {
+    for (const [mesh, was] of brightKept) mesh.material = was;
+    brightKept.length = 0;
+    let n = 0;
+    man?.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || !names.includes(mesh.name)) return;
+      brightKept.push([mesh, mesh.material]);
+      mesh.material = new THREE.MeshBasicMaterial({ color: hex, toneMapped: false, side: THREE.DoubleSide });
+      n += 1;
+    });
+    return n;
+  },
+  /** A READING, not a look: thin level lines in the room, drawn over everything, each from x0 to x1 at one height and one z. An empty list takes them away. */
+  heights(list: { y: number; z: number; x0: number; x1: number; hex: number }[]): void {
+    for (const l of heightLines) scene.remove(l);
+    heightLines.length = 0;
+    for (const h of list) {
+      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(h.x0, h.y, h.z), new THREE.Vector3(h.x1, h.y, h.z)]);
+      const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: h.hex, depthTest: false, toneMapped: false }));
+      line.renderOrder = 999;
+      scene.add(line);
+      heightLines.push(line);
+    }
+  },
+  /** Every mesh of the man: its name, its material's name, its points, and the lowest and highest of them in the room now (metres), after the bones. */
+  meshes(): { mesh: string; material: string; points: number; yMin: number; yMax: number; xMin: number; xMax: number }[] {
+    const out: { mesh: string; material: string; points: number; yMin: number; yMax: number; xMin: number; xMax: number }[] = [];
+    const v = new THREE.Vector3();
+    man?.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const n = mesh.geometry.attributes.position!.count;
+      let yMin = Infinity, yMax = -Infinity, xMin = Infinity, xMax = -Infinity;
+      for (let i = 0; i < n; i++) {
+        mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
+        yMin = Math.min(yMin, v.y); yMax = Math.max(yMax, v.y); xMin = Math.min(xMin, v.x); xMax = Math.max(xMax, v.x);
+      }
+      const m = mesh.material;
+      out.push({ mesh: mesh.name, material: (Array.isArray(m) ? m : [m]).map((x) => x.name).join("+"), points: n, yMin, yMax, xMin, xMax });
+    });
+    return out;
   },
   /** What he wears: null with the files' own materials, else which names were changed and which kept. */
   wear(): unknown {

@@ -17,7 +17,8 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
 import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
-import { performanceAt, type CigarStepsRow, type Now } from "./played";
+import { performanceAt, type CigarStepsRow, type Now, type Shows } from "./played";
+import showsFile from "./shows.json";
 
 /**
  * How far the chest rises at a full breath in, metres. A STARTING NUMBER, not the kit's: the kit and the
@@ -42,6 +43,8 @@ export interface Clip {
 }
 /** Where the cigar is, by the body's record (cigar.json): in his mouth, or in a hand from step `out` up to step `back`. */
 export const CIGAR: Readonly<Record<string, CigarStepsRow>> = cigarSteps.performances as Record<string, CigarStepsRow>;
+/** Which performances show which asked action, by the body's record (shows.json). */
+export const SHOWS: Shows = showsFile.shows as Record<string, string[]>;
 
 /**
  * THE LOOK HELD STILL WHILE A HAND IS AT HIS MOUTH (the lead, Dec 2, 2026, B191). The numbers, in one place.
@@ -71,6 +74,8 @@ export interface JoinOptions {
   lines?: { get(id: string | null | undefined): Performance | null };
   /** The cigar's steps, read from the body's record beside the file (the tests do). Left out: cigar.json, made from the record by `npm run sal:played`. */
   cigar?: Readonly<Record<string, CigarStepsRow>>;
+  /** Which performances show which asked action, read from the body's record beside the file (the tests do). Left out: shows.json. */
+  shows?: Shows;
   /** Face steps (true, and left out) or smooth (false): what a capture sets (kit/14; src/faces/HANDOVER.md, section 8). */
   stepped?: boolean;
 }
@@ -168,6 +173,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const names: ReadonlySet<string> = new Set(clips.keys());
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
+  const shows = options.shows ?? SHOWS;
   mountHead(body, head);
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
@@ -227,7 +233,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Sal;
     const order: string[] = [];
-    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names, shows);
     // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.

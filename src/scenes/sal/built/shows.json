@@ -1,0 +1,23 @@
+{
+  "about": "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The record's key `shows` turned round: for each asked action's word, the performances that show it, in the file's order. src/scenes/sal/built/played.ts draws a business of his from these rows alone; a performance that is in no list here shows no asked action.",
+  "shows": {
+    "puff his cigar": [
+      "sal.action.idle-at-the-table.1",
+      "sal.action.idle-at-the-table.4",
+      "sal.action.idle-at-the-table.5"
+    ],
+    "square the deck": [
+      "sal.action.idle-at-the-table.6"
+    ],
+    "sip": [
+      "sal.action.sip.1",
+      "sal.action.sip.2",
+      "sal.action.sip.3"
+    ],
+    "lean back": [
+      "sal.action.lean-back.1",
+      "sal.action.lean-back.2",
+      "sal.action.lean-back.3"
+    ]
+  }
+}

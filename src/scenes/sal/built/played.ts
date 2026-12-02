@@ -11,6 +11,7 @@
 //   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
+import { SAL } from "../character";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
 
 /** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
@@ -82,8 +83,31 @@ export const countOf = (part: string, names: ReadonlySet<string>): number => {
   return n;
 };
 
-/** Rules 1, 2 and 4 for one puppet action and variant. `names`: every performance name of the body's file. */
-export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
+/**
+ * The body's record says of each performance which asked action it shows (its key `shows`, a list of words as
+ * character.ts `business` and puppet/actions.ts spell them; `[]` where none). This is that key turned round:
+ * for each word, the performances that show it, in the file's order. Made by `npm run sal:played` (shows.json).
+ */
+export type Shows = Readonly<Record<string, readonly string[]>>;
+/** The words of his business, word for word as src/scenes/sal/character.ts has them. */
+export const BUSINESS: readonly string[] = SAL.business.map((b) => b.action);
+
+/**
+ * Which performance one puppet action and variant draws. `names`: every performance name of the body's file.
+ * Rule 0 (the lead, B232, Dec 2, 2026): where rows of the record show the action's word, variant v draws the
+ * v-th of them in the file's order (v modulo their count where the puppet has more variants than the file has
+ * rows). A business of his is drawn ONLY so: with no row that shows its word nothing is drawn, and a row whose
+ * `shows` is empty is never drawn for a business. No number in a performance's name is read for it.
+ * Rules 1, 2 and 4 (the part and its number) stand for every other action, while no row shows its word.
+ */
+export const playedFor = (action: string, variant: number, names: ReadonlySet<string>, shows: Shows = {}): Played => {
+  const showing = (shows[action] ?? []).filter((n) => names.has(n));
+  if (showing.length > 0) {
+    const puppet = ACTIONS[action]?.variants ?? 1;
+    const differ = puppet === showing.length ? "" : `; the counts differ (the puppet has ${puppet}), so variant v draws row v modulo ${showing.length}${showing.length > puppet ? ` and ${showing.length - puppet} of them are never drawn` : ""}`;
+    return { kind: "PLAYS", name: showing[variant % showing.length]!, why: `by the record's \`shows\`: ${showing.length} of the file's performances show "${action}", variant v draws the v-th of them in the file's order${differ}` };
+  }
+  if (BUSINESS.includes(action)) return { kind: "NONE", name: null, why: `a business of his (src/scenes/sal/character.ts) is drawn only from performances whose \`shows\` holds its word (the lead, B232): none of the record shows "${action}". He holds the home pose` };
   const part = PART_OF[action];
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
@@ -129,10 +153,10 @@ export interface Now {
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
  * only on a puppet step. An action that is over (tick >= actionUntil) holds the home pose.
  */
-export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}): Now => {
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
   if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
-  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
+  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names, shows).name;
   if (name === null) return hold;
   return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
 };

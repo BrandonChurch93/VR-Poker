@@ -378,6 +378,39 @@ describe("the built Sal, joined: his body's file, his head's file and the face p
     );
     expect(inHand).toBeLessThan(1e-6);
     expect(live.length).toBeGreaterThan(0);
+    // 4. EVERY ROW of the record that moves the cigar (the key `cigar`): the same numbers, a worse one first.
+    // "the take adds" and "the return adds" are moveOwnThing's own jump in one pose. "the head's own travel" is
+    // what the tip moves between the two steps with the cigar left in his mouth: the performance's move, not a jump.
+    const all: string[] = [];
+    for (const [rowName, row] of Object.entries(man.cigar)) {
+      const mouthTip = (step: number): [number, number, number] => {
+        moveOwnThing(man.body, man.head, "head");
+        man.pose(rowName, step);
+        man.root.updateMatrixWorld(true);
+        return cigarTipNow(man.head, tip);
+      };
+      const travelOut = dist(mouthTip(row.out - 1), mouthTip(row.out));
+      const travelBack = dist(mouthTip(row.back - 1), mouthTip(row.back));
+      man.pose(rowName, row.out);
+      man.root.updateMatrixWorld(true);
+      const t0 = cigarTipNow(man.head, tip);
+      moveOwnThing(man.body, man.head, row.hand);
+      man.root.updateMatrixWorld(true);
+      const takeAdds = dist(cigarTipNow(man.head, tip), t0);
+      man.pose(rowName, row.back);
+      man.root.updateMatrixWorld(true);
+      const t1 = cigarTipNow(man.head, tip);
+      moveOwnThing(man.body, man.head, "head");
+      man.root.updateMatrixWorld(true);
+      const returnAdds = dist(cigarTipNow(man.head, tip), t1);
+      const at = (step: number): [number, number, number] => (man.drawAt(world, 0, { play: { name: rowName, step }, face: still }), cigarTipNow(man.head, tip));
+      const frameOut = dist(at(row.out - 1), at(row.out));
+      const frameBack = dist(at(row.back - 1), at(row.back));
+      all.push({ worst: Math.max(returnAdds, frameBack, frameOut), text: `${rowName} (hand ${row.hand}, out ${row.out}, back ${row.back}): the return adds ${mm(returnAdds)}; frame ${row.back - 1} to ${row.back} ${mm(frameBack)} (the head's own travel there ${mm(travelBack)}); the take adds ${mm(takeAdds)}; frame ${row.out - 1} to ${row.out} ${mm(frameOut)} (the head's own travel there ${mm(travelOut)})` } as never);
+      expect(takeAdds, `${rowName}: moveOwnThing into the hand, in one pose`).toBeLessThan(1e-6);
+    }
+    const sorted = (all as unknown as { worst: number; text: string }[]).sort((x, y) => y.worst - x.worst);
+    console.log(`MEASURED the cigar at each take and return, ${sorted.length} rows, a worse one first: ${sorted.map((r) => r.text).join(" | ")}`);
   });
 
   built("the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm", async () => {

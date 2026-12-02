@@ -2,7 +2,7 @@
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
 import { ACTIONS } from "../puppet/actions";
-import { ACT_OF_LINE, countOf, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow } from "./played";
+import { ACT_OF_LINE, BUSINESS, countOf, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow, type Shows } from "./played";
 
 export interface TableInput {
   /** Every performance name of the body's file, in the file's order, with its steps. */
@@ -13,6 +13,10 @@ export interface TableInput {
   /** One line saying which file was read. */
   from: string;
   cigar: Record<string, CigarStepsRow>;
+  /** The record's `shows` turned round (played.tool.ts, showsOf): word -> the performances that show it, in the file's order. */
+  shows: Shows;
+  /** The performances whose `shows` in the record is an empty list: they show no asked action. */
+  emptyShows: string[];
   stepHz: number;
   /** Lines of the repo the tool found at this run, "file:line" by a short key (played.tool.ts, WHERE); a key not found reads "file: not found". */
   where: Record<string, string>;
@@ -63,7 +67,7 @@ export const gameRows = (input: TableInput): GameRow[] => {
   const w = (key: string): string => input.where[key] ?? `${key}: not found`;
   const rows: GameRow[] = [];
   for (const [action, def] of Object.entries(ACTIONS)) {
-    for (let v = 0; v < def.variants; v++) rows.push({ id: `action ${action} #${v}`, ...playedFor(action, v, names) });
+    for (let v = 0; v < def.variants; v++) rows.push({ id: `action ${action} #${v}`, ...playedFor(action, v, names, input.shows) });
   }
   for (const look of LOOKS.actions) {
     const part = look === "look at the player" ? "sal.action.look-at-the-player" : "sal.action.look-at-another-man";
@@ -119,7 +123,7 @@ export const fileRows = (input: TableInput): FileRow[] => {
     let numberOnePlays = false;
     for (const [action, def] of Object.entries(ACTIONS)) {
       if (PART_OF[action] !== part) continue;
-      const played = playedFor(action, 0, names);
+      const played = playedFor(action, 0, names, input.shows);
       if (played.kind !== "UNKNOWN") continue;
       if (played.name !== null) numberOnePlays = true;
       unknown.push(`action ${action} (${def.variants} in the puppet)`);
@@ -139,6 +143,7 @@ export const tableText = (input: TableInput): string => {
   const state = (k: FileRow["state"]) => files.filter((f) => f.state === k);
   const stepsOf = new Map(input.performances.map((p) => [p.name, p.steps]));
   const whatOf = new Map(input.performances.map((p) => [p.name, p.what ?? ""]));
+  const w = (key: string): string => input.where[key] ?? `${key}: not found`;
   const nameOfRow = (id: string): string => id.replace(/^(action|look|act|answer|tell) /, "").replace(/ #\d+$/, "");
   const out: string[] = [];
   out.push("# What plays what: the game and Sal's body file");
@@ -146,7 +151,13 @@ export const tableText = (input: TableInput): string => {
   out.push("Made by `npm run sal:played` (src/scenes/sal/built/played.tool.ts). Do not edit by hand: run the tool.");
   out.push(`Read: ${input.from}.`);
   out.push("");
-  out.push("The rule (src/scenes/sal/built/played.ts): parts.ts names the part of a puppet action; the file names its");
+  out.push("Rule 0, first (the lead, B232, Dec 2, 2026): the body's record says of each performance which asked action it");
+  out.push("shows (its key `shows`; shows.json is that key turned round). Where performances show an action's word, variant v");
+  out.push("draws the v-th of them in the file's order. A business of his (src/scenes/sal/character.ts) is drawn only so:");
+  out.push("with no performance that shows its word he holds the home pose, and a performance whose `shows` is empty is never");
+  out.push("drawn for a business. No number in a performance's name is read for it.");
+  out.push("");
+  out.push("The rule for every other action (src/scenes/sal/built/played.ts): parts.ts names the part of a puppet action; the file names its");
   out.push("performances `<part>.<number>`; where the puppet has as many variants as the file has performances, variant");
   out.push("v plays number v + 1; an action that began with a line whose act it is plays `sal.act.<line>.1`. Where the");
   out.push("puppet has one of an action and the file has several, it is not ruled which: the row stays UNKNOWN and number 1");
@@ -171,6 +182,24 @@ export const tableText = (input: TableInput): string => {
       `| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${action ? secondsOf(action) : ""} | ${r.name ? cell(whatOf.get(r.name) ?? "") : ""} | ${cell(r.why)} |`,
     );
   }
+  out.push("");
+  out.push("## A2. His business, and where an idle is asked");
+  out.push("");
+  out.push(`His \`business\`, word for word (${w("businessList")}): ${BUSINESS.map((b) => `"${b}"`).join(", ")}. The puppet picks one by weight when his action is idle and his next business is due (${w("businessPick")}).`);
+  out.push("");
+  out.push("| Word | Variants in the puppet | Performances that show it (the record's `shows`), in the file's order |");
+  out.push("| --- | --- | --- |");
+  for (const b of BUSINESS) out.push(`| ${b} | ${ACTIONS[b]?.variants ?? "not an action of the puppet"} | ${(input.shows[b] ?? []).map((n) => `\`${n}\``).join(", ") || "none"} |`);
+  const otherWords = Object.keys(input.shows).filter((k) => !BUSINESS.includes(k));
+  out.push("");
+  out.push(`Words in the record's \`shows\` that are not a business of his: ${otherWords.length ? otherWords.map((k) => `"${k}" (${input.shows[k]!.length})`).join(", ") : "none"}.`);
+  out.push("");
+  out.push(`Where an idle is asked: the puppet starts its action \`idle\` when he sits down (${w("idleFirst")}) and when an action of his is over (${w("idleAfterAction")}). The puppet has one \`idle\` and it has no end. While his action is \`idle\` the built man draws no performance: he holds the home pose, step 0 of \`sal.action.idle-at-the-table.1\` (${w("idleHeld")}), with the face player's breath on top.`);
+  const idles = input.performances.filter((p) => p.name.startsWith("sal.action.idle-at-the-table."));
+  const drawnNames = new Set(rows.filter((r) => r.kind !== "NONE" && r.name).map((r) => r.name));
+  const neverIdles = idles.filter((p) => !drawnNames.has(p.name)).map((p) => p.name);
+  out.push(`So a performance named \`sal.action.idle-at-the-table.<n>\` is drawn only when a business word shows it. Of the file's ${idles.length}: drawn ${idles.length - neverIdles.length}; drawn by nothing today ${neverIdles.length}${neverIdles.length ? ` (${neverIdles.map((n) => `\`${n}\``).join(", ")})` : ""}. Performances whose \`shows\` is an empty list in the record: ${input.emptyShows.length}.`);
+  out.push("NOT RULED: what starts an idle that shows no asked action. No code does today. It needs either a word of its own in `business` (character.ts, not this folder's file) or a rule of the puppet's for its `idle`.");
   out.push("");
   out.push("## B. From the file to the game");
   out.push("");
