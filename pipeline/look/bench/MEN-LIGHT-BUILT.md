@@ -225,6 +225,12 @@ box of this record lies on it.
 
 In V1 with the lamp off the table's stand-in things (the felt, the chips, the cards, the papers) stay light.
 
+Added 11:04 AM, READ in the code, not proven by a still: `src/scenes/table/draw.ts` draws the table's stand-in
+things with `THREE.MeshBasicMaterial` (lines 38 to 42 and 290), and no file under `src/scenes/table/` names
+`worldMaterial`. STATED from three.js's own description: that material takes no light. So the likely cause is
+that these things do not wear the look's material yet (kit/REQUESTS.md row 5 asks it of their owners). It is
+the table's owner's; nothing of it was changed here.
+
 ## Added 10:58 AM: WORSE FIRST, the eyes with the lamp on (pixels at 255)
 
 The tables above count pixels at 255 in the SKIN boxes only (0 in every row). The eye boxes were not counted

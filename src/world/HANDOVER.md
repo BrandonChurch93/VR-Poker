@@ -1,6 +1,6 @@
 # src/world and the room's light: hand-over from the fourth builder of the look
 
-Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:03 AM at the end of this part. Branch `agent/world`. My start
+Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:04 AM at the end of this part. Branch `agent/world`. My start
 was 9:59 AM, my limit 11:59 AM. Read first: `pipeline/look/bench/MEN-LIGHT-BUILT.md` (the whole record of this
 part, every table), then `src/world/README.md` ("Lights", the men's light). Nothing here has been judged: every line
 says what was MEASURED (on my machine: 4 cores, software drawing, no headset), what is STATED, and what is UNKNOWN.
@@ -68,6 +68,11 @@ the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these ro
   through the lead, B169). Not lit for, not hidden, in no box.
 - In V1 with the lamp off the table's stand-in things (the felt, the chips, the cards, the papers) stay light.
   SEEN; cause UNKNOWN; the lead said at 10:27 AM that it is not this folder's to mend.
+  Added 11:04 AM, READ in the code, not proven by a still: `src/scenes/table/draw.ts` draws the table's stand-in
+  things with `THREE.MeshBasicMaterial` (lines 38 to 42 and 290), and no file under `src/scenes/table/` names
+  `worldMaterial`. STATED from three.js's own description: that material takes no light. So the likely cause is
+  that these things do not wear the look's material yet (kit/REQUESTS.md row 5 asks it of their owners). It is
+  the table's owner's; nothing of it was changed here.
 
 ## The third owner's next steps, from step 2 on: what I did
 
@@ -210,7 +215,7 @@ approved file itself: use `--picture` with the copy. The two head files stay in 
 
 ## Last words
 
-Written 11:03 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
+Written 11:04 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
 src/world/HANDOVER.md`. Its mail to the lead says the commit, the whole test count and what is not done. The work
 files of this part (`out/work/world/m46/`, `out/work/world/eye/`, `out/work/world/mixwhy/`, the logs) are local
 and go with this machine; every still that a table rests on has its sheet in `pipeline/look/bench/m46/`, and
