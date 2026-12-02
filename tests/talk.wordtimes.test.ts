@@ -1,0 +1,142 @@
+// Captions by the checked word times (kit/11-TALK.md, section 6: "With a voice file the caption follows the
+// file's own timing data"; kit/addenda/009, section 4). The data is public/audio/manifest.json,
+// items[row].timing. Where timing.passed is true a caption's parts start on their first word's own time;
+// where it is false or absent the parts are shared out by characters as before.
+import { readFileSync } from "node:fs";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { captionParts, silentSeconds, useWordTimes, wordTimesOf } from "../src/talk/captions";
+import { LINE } from "../src/talk/data";
+
+interface Timing {
+  passed: boolean;
+  sound: { from: number; to: number };
+  words: { w: string; start: number; end: number }[];
+}
+const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { items: Record<string, { kind: string; pieces: { seconds: number }[]; timing?: Timing }> };
+const timed = Object.entries(list.items).filter(([, item]) => item.timing);
+const hz = config.clock.tickHz;
+const tickOf = (seconds: number) => Math.round(seconds * hz);
+const lineTicks = (id: string) => tickOf(list.items[id].pieces[0].seconds);
+const lateBy = (t: Timing) => (t.words.length ? t.words[0].start - t.sound.from : 0);
+
+describe("captions by the checked word times", () => {
+  let read = { rows: 0, kept: 0 };
+  beforeAll(() => {
+    read = useWordTimes(list);
+  });
+  afterAll(() => {
+    useWordTimes(null);
+  });
+
+  it("reads the timing of the 76 voice rows and keeps the 69 spoken lines that passed; A5.07, C6.21 and D1.13 are not kept", () => {
+    // 73 rows passed. Four of them are wordless cues with no word to time (and no caption): 69 are kept.
+    const passed = timed.filter(([, item]) => item.timing!.passed);
+    expect(passed.length).toBe(73);
+    expect(passed.filter(([, item]) => item.timing!.words.length === 0).map(([id]) => `${id} ${LINE.get(id)!.kind}`).sort()).toEqual(["D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue"]);
+    expect(read).toEqual({ rows: 76, kept: 69 });
+    expect(timed.filter(([, item]) => !item.timing!.passed).map(([id]) => id).sort()).toEqual(["A5.07", "C6.21", "D1.13"]);
+    for (const id of ["A5.07", "C6.21", "D1.13"]) expect(wordTimesOf(id)).toBeNull();
+    // Every kept row's words are found, in order, in the row's spoken words: none falls back to characters.
+    for (const [id, item] of timed) {
+      if (!item.timing!.passed || item.kind !== "line") continue;
+      let at = 0;
+      for (const word of item.timing!.words) {
+        const i = LINE.get(id)!.spoken.indexOf(word.w, at);
+        expect(i, `${id} ${word.w}`).toBeGreaterThanOrEqual(0);
+        at = i + word.w.length;
+      }
+    }
+    // The first word comes more than 0.1 s after the first sound on 31 of the 76 rows, 30 of them among the 73 that passed.
+    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(31);
+    expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(30);
+  });
+
+  it("three rows with a late first word: the caption starts on the first word's own tick, not with the file", () => {
+    const seen: string[] = [];
+    for (const id of ["D2.10", "C14.02", "A6.79"]) {
+      const t = list.items[id].timing!;
+      expect(t.passed, id).toBe(true);
+      expect(lateBy(t), id).toBeGreaterThan(1);
+      const start = 1000;
+      const end = start + lineTicks(id);
+      const parts = captionParts(id, start, end);
+      expect(parts.length, id).toBe(1);
+      expect(parts[0].startTick, id).toBe(start + tickOf(t.words[0].start));
+      expect(parts[0].endTick, id).toBe(end);
+      // By characters, as it was: the words stand from the file's first tick.
+      const before = captionParts(id, start, end, config, null);
+      expect(before[0].startTick, id).toBe(start);
+      expect(before[0].endTick, id).toBe(end);
+      seen.push(`${id}: first word ${t.words[0].start} s into the file, caption from tick ${parts[0].startTick - start} of ${end - start} (before: 0)`);
+    }
+    console.log(seen.join("\n"));
+  });
+
+  it("the two timed rows shown in two parts change part on the second part's first word", () => {
+    const seen: string[] = [];
+    for (const id of ["D2.03", "D2.79"]) {
+      const t = list.items[id].timing!;
+      const text = LINE.get(id)!.spoken;
+      const start = 500;
+      const end = start + lineTicks(id);
+      const parts = captionParts(id, start, end);
+      const before = captionParts(id, start, end, config, null);
+      expect(parts.length, id).toBe(2);
+      // The same rows and the same words in each part: only the ticks follow the file.
+      expect(parts.map((p) => p.rows), id).toEqual(before.map((p) => p.rows));
+      // The timed word that opens the second part.
+      let at = 0;
+      const places = t.words.map((word) => {
+        const i = text.indexOf(word.w, at);
+        at = i + word.w.length;
+        return i;
+      });
+      const word = t.words[places.findIndex((i) => i >= parts[1].from)];
+      expect(text.slice(parts[1].from).startsWith(word.w), id).toBe(true);
+      expect(parts[0].startTick, id).toBe(start + tickOf(t.words[0].start));
+      expect(parts[0].endTick, id).toBe(start + tickOf(word.start));
+      expect(parts[1].startTick, id).toBe(start + tickOf(word.start));
+      expect(parts[1].endTick, id).toBe(end);
+      seen.push(`${id}: part 2 opens with "${word.w}" at ${word.start} s: tick ${parts[1].startTick - start} of ${end - start} by the word, ${before[1].startTick - start} by characters`);
+    }
+    console.log(seen.join("\n"));
+  });
+
+  it("rows that did not pass, and rows with no timing, are shared out by characters as before", () => {
+    for (const id of ["A5.07", "C6.21", "D1.13", "D1.154", "E1.14", "E2.03"]) {
+      if (LINE.get(id)!.kind !== "line") continue;
+      expect(captionParts(id, 100, 700), id).toEqual(captionParts(id, 100, 700, config, null));
+    }
+    // With no list read (a night with no sound files, and every other test), nothing changes for any row.
+    useWordTimes(null);
+    for (const [id] of timed) if (LINE.get(id)!.kind === "line") expect(captionParts(id, 100, 700), id).toEqual(captionParts(id, 100, 700, config, null));
+    useWordTimes(list);
+  });
+
+  it("a take and a live night hang the caption on the same tick: the first word's", () => {
+    // A row whose first word is late and still inside its silent length (Node has no voice file to time the line by).
+    const id = "D2.71";
+    const first = list.items[id].timing!.words[0].start;
+    expect(first).toBeGreaterThan(0.5);
+    expect(silentSeconds(id)).toBeGreaterThan(first + 0.3);
+    const firstShown = (mode: "capture" | "live") => {
+      const night = startNight({ preset: "night.later", mode, line: id, autoplay: false });
+      for (let t = 0; t < 600; t++) {
+        night.engine.step(1);
+        const caption = night.engine.world.ui.captions.find((c) => c.lineId === id);
+        const line = night.engine.world.talk.speaking.find((l) => l.lineId === id);
+        if (caption && line) return { shown: night.engine.world.tick - 1 - line.startTick, from: caption.fromTick - line.startTick };
+      }
+      return null;
+    };
+    const take = firstShown("capture");
+    const live = firstShown("live");
+    expect(take).not.toBeNull();
+    expect(take!.from).toBe(tickOf(first));
+    expect(take!.shown).toBe(tickOf(first));
+    expect(live).toEqual(take);
+    console.log(`${id}: first word ${first} s into the file; the caption is first shown ${take!.shown} ticks after the line starts, in a take and in a live night alike.`);
+  });
+});

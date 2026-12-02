@@ -47,8 +47,8 @@ import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
-import { shipSound, shipVoice, shipDecodeTest, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
-import { shipMusic, musicPieces } from "./lib/music.mjs";
+import { shipSound, shipVoice, shipDecodeTest, listLevels, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -1038,7 +1038,7 @@ const shipContext = () => {
   const ledger = readLedger(P.ledger);
   // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
   const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
-  return { pieceCuts: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/piece-cuts.json"), "utf8")).rows, byDescription, managerRemake: (id) => managerRemake(id, ledger), firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { measuredFlags: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/measured-flags.json"), "utf8")).pieces, pieceCuts: JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/piece-cuts.json"), "utf8")).rows, byDescription, managerRemake: (id) => managerRemake(id, ledger), firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */
@@ -1276,6 +1276,9 @@ const cmdShip = () => {
   for (const row of rowsToShip) {
     for (const old of m.sfx.filter((e) => e.row === row.id)) for (const set of ctx.sets) fs.rmSync(path.join(root, old.files?.[set.name]?.file ?? "none"), { force: true });
     const { entries, lines, notShipped } = shipSound(row, ctx);
+    // M31: a bed's pieces carry their loudness by the mix's own measure, read on the files that ship.
+    listLevels(row, entries, ctx);
+    if (isBed(row)) for (const e of entries) lines.push(`- \`${e.id}\`: its loudness as the mix measures it (M31; \`levelLufs\` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufs ?? "none"} LUFS (${e.files[x.name]?.measure ?? "not measured"})`).join(", ")}. The row is a bed by the mix's rule (order 1, a loop, or the group beds).`);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
     m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
@@ -1340,11 +1343,19 @@ const cmdShip = () => {
       }
       m.music.push(e);
       readBackOf(e.id, e.files);
-      console.log(`Shipped the music ${e.id} ("${e.title}"): the source measures ${e.sourceLufs} LUFS (the config says ${e.configLufs}), turned by ${e.gainDb} dB to music.matchLufs ${e.matchLufs}; ${ctx.sets.map((s) => `${s.name} ${f(e.files[s.name].bytes / 1e6, 3)} MB, ${e.files[s.name].seconds} s, ${e.files[s.name].lufs} LUFS, true peak ${e.files[s.name].peakDb} dB`).join("; ")}`);
+      console.log(`Shipped the music ${e.id} ("${e.title}"): the source measures ${e.sourceLufs} LUFS (the config says ${e.configLufs}), turned by ${e.gainDb} dB to music.matchLufs ${e.matchLufs}; ${ctx.sets.map((s) => `${s.name} ${f(e.files[s.name].bytes / 1e6, 3)} MB, ${e.files[s.name].seconds} s, ${e.files[s.name].twoChannelLufs} LUFS on both channels, ${e.files[s.name].lufs} LUFS as the mix reads it (one channel), true peak ${e.files[s.name].peakDb} dB`).join("; ")}`);
     }
     const lines = ["# The music that ships", "", `Written by \`npm run sound -- ship --music\` (${mtNow()}). No call was made and nothing was bought: no music is made (\`kit/12-SOUND.md\`, section 7).`, "", `Each file of \`${config.music.sourceDir}/\` was checked against its hash in the config, brought to \`music.matchLufs\` (${config.music.matchLufs} LUFS) before anything else, and encoded into both sets as the effects are (\`audio/FORMAT.json\`, \`game\`). The radio's treatment (one speaker, narrow band) is the game's and is not done here. Every number is MEASURED by ffmpeg on the file that ships; how any of it sounds is UNKNOWN (nobody listened). In the list \`public/audio/manifest.json\` each is an item of kind \`music\`, which the game's loader keeps out of its first load.`, "", "| id | title | source LUFS (config) | gain dB | set | file | MB | seconds | LUFS | true peak dB | read back |", "|---|---|---|---|---|---|---|---|---|---|---|"];
-    for (const e of m.music) for (const s of ctx.sets) lines.push(`| ${e.id} | ${e.title} | ${e.sourceLufs} (${e.configLufs}) | ${e.gainDb} | ${s.name} | \`${e.files[s.name].file}\` | ${f(e.files[s.name].bytes / 1e6, 3)} | ${e.files[s.name].seconds} | ${e.files[s.name].lufs} | ${e.files[s.name].peakDb} | ${e.files[s.name].readBack.pass ? "PASS" : "FAIL"} |`);
+    for (const e of m.music) for (const s of ctx.sets) lines.push(`| ${e.id} | ${e.title} | ${e.sourceLufs} (${e.configLufs}) | ${e.gainDb} | ${s.name} | \`${e.files[s.name].file}\` | ${f(e.files[s.name].bytes / 1e6, 3)} | ${e.files[s.name].seconds} | ${e.files[s.name].twoChannelLufs} | ${e.files[s.name].peakDb} | ${e.files[s.name].readBack.pass ? "PASS" : "FAIL"} |`);
     lines.push("", `Largest file: ${f(Math.max(0, ...m.music.flatMap((e) => Object.values(e.files).map((x) => x.bytes))) / 1e6, 3)} MB, against \`budgets.site.largestFileMb\` ${config.budgets.site.largestFileMb} MB. ${ctx.sets.map((s) => `Set ${s.name}: ${f(m.music.reduce((t, e) => t + e.files[s.name].bytes, 0) / 1e6, 3)} MB`).join(". ")}.`, "", "The credit lines (`music.creditPattern`), as the list carries them:", "", ...m.music.map((e) => `- ${e.id}: ${e.credit}`), "");
+    lines.push(
+      "## How the loudness is measured (M31, Decision B64)",
+      "",
+      `- The match to \`music.matchLufs\`: ffmpeg's ebur128 (integrated, gated, BS.1770) on BOTH channels, on the source to find the gain and on the shipped file to check it, within 0.5 LU. That 0.5 is the sound owner's own number, not the kit's (the lead, Dec 2, 2026, 5:07 AM MT: it stands). The table's "LUFS" column is that reading.`,
+      `- \`levelLufs\` of \`tools/lib/mixer.mjs\` (imported, not copied) on the same shipped file, both channels, agrees with it within ${MIX_AGREE_LU} LU. MEASURED: ${m.music.flatMap((e) => ctx.sets.map((s) => `${e.id} ${s.name} ${e.files[s.name].twoChannelLevelLufs} against ${e.files[s.name].twoChannelLufs}`)).join("; ")}.`,
+      `- The list's \`lufs\` and \`measure\` of a music piece (Decision B64): \`levelLufs\` on the shipped file as the mix decodes it, ONE channel, the mean of the two. The radio is one speaker and the mix sets its level by that reading. MEASURED: ${m.music.flatMap((e) => ctx.sets.map((s) => `${e.id} ${s.name} ${e.files[s.name].lufs} (${e.files[s.name].measure})`)).join("; ")}. It reads lower than the two-channel number because two channels that differ lose level when they are averaged. No file was encoded again for this.`,
+      "",
+    );
     fs.writeFileSync(path.join(P.records, "MUSIC.md"), lines.join("\n"));
   }
 
@@ -1370,6 +1381,29 @@ const cmdShip = () => {
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
       return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };
     });
+  }
+  // Decision B59: every shipped file held to the peak on the file that ships, with its numbers before and after.
+  {
+    const held = [...m.sfx, ...(m.voice ?? [])].filter((e) => e.peakHold);
+    const over = [...m.sfx, ...(m.voice ?? [])].flatMap((e) => Object.entries(e.files ?? {}).filter(([, x]) => typeof x.peakDb === "number" && x.peakDb > config.mix.truePeakMaxDb).map(([set, x]) => `\`${e.id}\` (${set} ${x.peakDb} dB)`));
+    fs.writeFileSync(
+      path.join(P.records, "PEAK-HOLD.md"),
+      [
+        "# Shipped files held to the peak (Decision B59)",
+        "",
+        `Written by \`node pipeline/sound/sound.mjs ship\`, ${mtNow()}. No call, no credits. Every number is MEASURED on the files under \`public/audio/\`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.`,
+        "",
+        `- The rule (the lead, Dec 2, 2026, 5:11 AM MT): a shipped sound or line is held to \`mix.truePeakMaxDb\` (${config.mix.truePeakMaxDb} dB) on the file that ships. Where a set's file reads back over it, the lossless cut is turned down by the overshoot and ${PEAK_MARGIN_DB} dB and both sets are encoded again; that is done again, up to three times, while a file is still over. The list's \`peakDb\` and \`lufs\` are read on the new files.`,
+        `- Never edited (the manager's call M30): ${PEAK_HOLD_NOT.map((x) => `\`${x}\``).join(", ")}.`,
+        `- The music is checked on its own shipped files by its true peak (\`audio/records/MUSIC.md\`). A loop is not held by this rule yet: none reads back over the limit.`,
+        `- Held: ${held.filter((e) => !e.peakHold.left).length} files a set. Left over the limit: ${over.length ? over.join(", ") : "none"}.`,
+        "",
+        "| File | Before (dB) | Turned down (dB) | Steps | After (dB) | The cut's whole gain now (dB) |",
+        "|---|---|---|---|---|---|",
+        ...held.map((e) => `| \`${e.id}\` | ${Object.entries(e.peakHold.before).map(([k, v]) => `${k} ${v}`).join(", ")} | ${e.peakHold.left ? "0: left as it is (M30)" : e.peakHold.turnedDownDb} | ${e.peakHold.steps ?? 0} | ${e.peakHold.after ? Object.entries(e.peakHold.after).map(([k, v]) => `${k} ${v}`).join(", ") : "as before"} | ${e.gainDb} |`),
+        "",
+      ].join("\n"),
+    );
   }
   writeManifest(MANIFEST(), m);
 

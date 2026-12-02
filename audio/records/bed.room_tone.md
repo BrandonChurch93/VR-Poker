@@ -37,7 +37,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 4:02:49 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 5:33:43 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.room_tone`: take 1, a loop of 30.000 s; not turned down or up (true peak -26 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00090; the largest step between neighbours within 0.05 s of the join is 0.00316 (allowed 1 times that); PASS: the loop's two ends: the first second is -38.7 dB and the last -38.4 dB (0.31 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/bed.room_tone.ogg` (443839 bytes, decodes to 31 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 30.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
@@ -45,5 +45,6 @@
   - Set `mp3`: `public/audio/mp3/sfx/bed.room_tone.mp3` (745364 bytes, decodes to 31 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 30.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 1488000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00091; the largest step between neighbours within 0.05 s of the join is 0.00312 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.0 dB and the last -38.7 dB (0.30 dB apart; allowed 1 dB)
 - `bed.room_tone`: its own lossless cut, holding what ships (the loop alone, 30 s, without the 0.5 s the shipped files carry in front and behind; the level): `audio/sfx/cuts/bed.room_tone.piece1.wav` (5760044 bytes, sha256 47ba83528c8a04bf); both sets are encoded from it with no filter added
+- `bed.room_tone`: its loudness as the mix measures it (M31; `levelLufs` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): opus -40.4 LUFS (integrated, gated (BS.1770)), mp3 -40.6 LUFS (integrated, gated (BS.1770)). The row is a bed by the mix's rule (order 1, a loop, or the group beds).
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
