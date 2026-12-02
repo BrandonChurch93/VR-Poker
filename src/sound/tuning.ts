@@ -28,6 +28,17 @@ export const TUNING = {
   plainForce: 0.5,
   /** The game's happenings (src/sound/system.ts): money pushed counts as force 1 from this many stacks at once. */
   moneyStacksAtFullForce: 8,
+  /**
+   * THE DEAL (M49, B174; src/sound/deal.ts). THE MARK of each piece of cards.deal, by piece from 0
+   * (piece 0 is the file sfx/cards.deal.1): the time of its loudest sample, in seconds from the
+   * start of the file. A card's piece starts this long before the card comes to rest. MEASURED on
+   * the shipped files of the first set (opus, decoded by ffmpeg to 48000 Hz, one channel);
+   * tests/livesound.deal.test.ts measures both sets again and fails when a file moves.
+   * What an ear takes as the stop of the card is UNKNOWN: nobody in the build has heard one.
+   */
+  dealMarkSeconds: [0.4938, 0.5393, 0.3966, 0.4371, 0.1877] as readonly number[],
+  /** The other number of the record, used by nothing: the last sample within 20 dB of the loudest, in seconds. */
+  dealLastWithin20DbSeconds: [0.528, 0.559, 0.415, 0.455, 0.203] as readonly number[],
   /** The force of the fan's tick: it is the same small tick on every turn; the seeded spread moves it. */
   fanTickForce: 0.35,
   /** Ticks are counted from seconds with the clock; these are the fades, in seconds. */
@@ -87,13 +98,6 @@ export const TUNING = {
   guardWatchFrames: 4096,
   /** Two samples over the threshold less than this far apart, in seconds, are one hold of the guard. */
   guardHoldJoinSeconds: 0.05,
-  /**
-   * READ BY NOTHING IN src/sound. The live player's send to the room is 1 (decision B84): the room's
-   * level is the function's own gain (mix.roomTailBelowDryDb). This line stands only because
-   * tools/mix.mjs and tests/tools.media.test.ts still read it; it goes in the join in which the
-   * mixer takes `roomEars` (the tools owner's word, 2 December 2026, 6:34 AM MT).
-   */
-  roomSendDb: -14,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
   pannerRefDistanceM: 1.0,
   pannerRolloff: 1.0,

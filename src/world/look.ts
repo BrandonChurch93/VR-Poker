@@ -48,9 +48,13 @@ export const addGroups = (value: { lamp: number; neon: number; fill: number }, l
   neon: levels.neon * gains.neon * value.neon,
   fill: gains.fill * value.fill,
 });
-/** How strong each live light is at these levels: candela for the lamp and the neon, plain strength for the fill and the bounce. */
-export const liveStrengths = (levels: GroupLevels): { lamp: number; neon: number; fill: number; bounce: number } => ({
+/**
+ * How strong each live light is at these levels: candela for the lamp and the neon, plain strength for the fill, the
+ * bounce and the lamp's wide light (the men's light, M46: the lamp's level times its key, out when the lamp is out).
+ */
+export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number; neon: number; fill: number; bounce: number } => ({
   lamp: levels.lamp * look.lightGroups.lamp.baked * look.lightGroups.lamp.candelaPerBaked,
+  wide: levels.lamp * look.lightGroups.lamp.wide.strength,
   neon: levels.neon * look.lightGroups.neon.baked * look.lightGroups.neon.candelaPerBaked,
   fill: look.lightGroups.fill.live,
   bounce: levels.lamp * look.lightGroups.lamp.baked * look.lightGroups.lamp.bounce.strength,
