@@ -47,6 +47,9 @@ export const READING = {
 
 const firstResult = (note) => { const m = note.match(/check not passed: ([^;(]+)|checks passed/); return m ? (m[1] ? m[1].trim() : "pass") : "none"; };
 const isPiece = (r) => /^(piece \d+ of \d+|remake of piece|retry of piece)/.test(r.note);
+// A take bought on a note from Brandon (kit/addenda/012, M56) is held to the manager's pass marks for that one
+// piece, which no row of the shop is held to: it is left out of the history, as a call for a row of the shop is.
+const onANote = (r) => /^on a note, /.test(r.note);
 const band = (row) => (row.kind === "loop" ? (row.seconds < 10 ? "under 10 s" : "10 s and more") : row.kind === "one" ? (row.seconds <= 2 ? "up to 2 s" : row.seconds <= 3 ? "2.5 to 3 s" : "4 s and more") : null);
 const whyRemade = (note) => {
   const m = note.match(/^remake of [^:]+: (?:failed check, )?([^;:(]+)/);
@@ -64,7 +67,7 @@ export const shopRisk = () => {
   // The history is the rows bought before the shop. A call for a row of the shop is left out, so this paper
   // stays what it was when the buying starts: it is the reading made before, not a tally of the buying.
   const shopIds = new Set(list.filter((r) => r.group === "shop").map((r) => r.id));
-  const all = readLedger(path.join(root, "audio/LEDGER.csv")).filter((r) => !shopIds.has(r.row_id));
+  const all = readLedger(path.join(root, "audio/LEDGER.csv")).filter((r) => !shopIds.has(r.row_id) && !onANote(r));
   // The price the buyer's own plan uses: the one measured on the ledger, the stated one where none is measured.
   const measured = measuredPrice(all, "sound");
   const price = measured ?? config.elevenlabs.statedPrices.soundCreditsPerSecond;
@@ -141,7 +144,7 @@ export const shopRiskLines = (when, d = shopRisk()) => {
     "",
     "## What the rows already bought show (MEASURED)",
     "",
-    "The history is the 88 rows bought before the shop; a call for a row of the shop is not counted here, so this paper does not change as the shop is bought. A \"failed\" call is one whose note in the ledger names a check not passed at its first reading. A \"no-cost road\" is a second reading or cut of a take already bought, with no call.",
+    "The history is the 88 rows bought before the shop; a call for a row of the shop is not counted here, so this paper does not change as the shop is bought. A new take bought on a note from Brandon (kit/addenda/012, M56) is not counted either: it is held to pass marks of its own. A \"failed\" call is one whose note in the ledger names a check not passed at its first reading. A \"no-cost road\" is a second reading or cut of a take already bought, with no call.",
     "",
     "| Kind | Bought rows | Calls | Calls that failed a check at first (which) | Rows with a remake (for which check) | Rows with a no-cost road |",
     "| --- | --- | --- | --- | --- | --- |",
