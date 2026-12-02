@@ -6,21 +6,41 @@
 // What this file MEASURES on the built file and its record:
 //   1. THE COLOURS. Each of the 8 materials' `pbrMetallicRoughness.baseColorFactor` is `body.json`'s colour (a screen
 //      value) turned to linear light, to 0.002. glTF reads that field as linear light, so a screen value written
-//      there as it stands draws lighter than `body.json` says.
+//      there as it stands draws lighter than `body.json` says. THE SKIN HAS ONE NUMBER (the lead, Dec 2, 2026):
+//      `body.json` holds no colour for `sal_clay_skin`, only the name of the key the head reads,
+//      `config/look.json` `materials.clay.colourA`, and the file's skin is that key's colour.
 //   2. THE CIGAR'S STEPS. The key `cigar` of the record is in the four performances in which a hand takes the cigar
-//      from his mouth, gives the steps of the hand-over's table, and is in no other performance.
+//      from his mouth, gives the steps of the hand-over's table, and is in no other performance. The take (`close`)
+//      and the return (`back`) are the SECOND step of a held pose, so his head stands still when the cigar changes
+//      hands (the scene's owner, Dec 2, 2026); `away` and `leaves` are the first step of the pose after.
 //   3. WHICH ASKED ACTION A PERFORMANCE SHOWS. The key `shows` is in every row; the words are those of the game's
-//      own list (`src/scenes/sal/character.ts`, `business`); "puff his cigar" has three different moves and
-//      "square the deck" one, and his tell is not one of the puffs.
+//      own lists (`src/scenes/sal/character.ts`, `business`, and the puppet's actions "ante" and "match the keys");
+//      "puff his cigar" has three different moves and "square the deck" one, and his tell is not one of the puffs;
+//      "ante" has three different moves and "match the keys" one, as the game asks them of him.
+//   4. A HAND BEFORE HIS FACE. Every row says how much of the face's box a hand covers from the player's eye and how
+//      far it stands over the line of his mouth; in the rows that take the cigar out the hand at the cigar stays
+//      under 0.25 of the box at every held pose.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SAL } from "../src/scenes/sal/character";
+import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 
 const DIR = process.env.SAL_BODY_DIR ?? "out/work/sal";
 const FILM = `${DIR}/sal-body.film.glb`;
 const ROUGH = `${DIR}/sal-body.rough.glb`;
 const RECORD = `${DIR}/record.seated.film.json`;
 const BODY = "pipeline/blender/sal/body.json";
+const SKIN_KEY = "config/look.json materials.clay.colourA";
+
+/** A colour of body.json as three screen values: its own three numbers, or the key of config/look.json it names. */
+const screenOf = (colour: number[] | string): number[] => {
+  if (typeof colour !== "string") return colour;
+  const [file, key] = colour.split(" ");
+  let v: unknown = JSON.parse(readFileSync(file, "utf8"));
+  for (const k of key.split(".")) v = (v as Record<string, unknown>)[k];
+  expect(v, `${colour} is written as #rrggbb`).toMatch(/^#[0-9a-fA-F]{6}$/);
+  return [1, 3, 5].map((i) => parseInt((v as string).slice(i, i + 2), 16) / 255);
+};
 
 /** The 8 material names (HANDOVER.md, section 0.3; kept as they are, B202) with the meshes that wear them. */
 const NAMES: Record<string, string[]> = {
@@ -59,6 +79,10 @@ interface Row {
   moveSha: string;
   held: number[];
   heldNames: string[];
+  handCoversFaceShare?: { L: number; R: number };
+  handCoversFaceAtHeld?: { L: number[]; R: number[] };
+  handOverMouthLineM?: { L: number; R: number };
+  handOverMouthLineAtHeld?: { L: number[]; R: number[] };
   shows?: string[];
   cigar?: { node: string; close: Mark; away: Mark; back: Mark; leaves: Mark };
 }
@@ -66,7 +90,15 @@ const rowsOf = (): Row[] => (JSON.parse(readFileSync(RECORD, "utf8")) as { actio
 const stepHz = (): number => (JSON.parse(readFileSync("config/showcase.json", "utf8")) as { clock: { puppetStepHz: number } }).clock.puppetStepHz;
 
 describe("Sal's built body: the colours of its 8 materials are body.json's, in linear light", () => {
-  const colours = JSON.parse(readFileSync(BODY, "utf8")).names as Record<string, [string, string, number[]] | string>;
+  const colours = JSON.parse(readFileSync(BODY, "utf8")).names as Record<string, [string, string, number[] | string] | string>;
+  it("the skin has one number: body.json names the head's key of config/look.json and keeps no colour of its own", () => {
+    for (const mesh of NAMES.sal_clay_skin) expect((colours[mesh] as [string, string, number[] | string])[2]).toBe(SKIN_KEY);
+    for (const [mesh, entry] of Object.entries(colours)) {
+      if (mesh === "note" || typeof entry === "string") continue;
+      if (entry[0] !== "sal_clay_skin") expect(Array.isArray(entry[2]), `${mesh} keeps its own three numbers`).toBe(true);
+    }
+    expect(screenOf(SKIN_KEY).length).toBe(3);
+  });
   for (const file of [FILM, ROUGH]) {
     const there = existsSync(file);
     it.skipIf(!there)(`${file}: 8 materials, each named, none with a picture, each mesh wearing its own`, () => {
@@ -84,15 +116,15 @@ describe("Sal's built body: the colours of its 8 materials are body.json's, in l
     it.skipIf(!there)(`${file}: every baseColorFactor is body.json's colour turned to linear light, to 0.002`, () => {
       const doc = docOf(file);
       for (const [slot, meshes] of Object.entries(NAMES)) {
-        const entry = colours[meshes[0]] as [string, string, number[]];
+        const entry = colours[meshes[0]] as [string, string, number[] | string];
         expect(entry[0], `body.json names the slot of ${meshes[0]}`).toBe(slot);
         // every mesh that wears the slot says the same colour in body.json
-        for (const mesh of meshes) expect((colours[mesh] as [string, string, number[]])[2], `${mesh} in body.json`).toEqual(entry[2]);
+        for (const mesh of meshes) expect((colours[mesh] as [string, string, number[] | string])[2], `${mesh} in body.json`).toEqual(entry[2]);
         const material = doc.materials!.find((m) => m.name === slot)!;
         // glTF: with no baseColorFactor in the file the factor is 1, 1, 1, 1
         const factor = material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1, 1];
         expect(material.pbrMetallicRoughness?.baseColorTexture, `${slot} has no picture`).toBeUndefined();
-        entry[2].forEach((screen, k) => {
+        screenOf(entry[2]).forEach((screen, k) => {
           expect(Math.abs(factor[k] - toLinear(screen)), `${slot}, number ${k}: the file ${factor[k]}, body.json ${screen} as linear light ${toLinear(screen).toFixed(4)}`).toBeLessThanOrEqual(0.002);
         });
         expect(factor[3]).toBe(1);
@@ -115,10 +147,10 @@ describe("Sal's built body: the record says when a hand has the cigar, and which
     const hz = stepHz();
     // HANDOVER.md, section 0.3, "THE CIGAR": the fingers close, the hand is away with it, back at the mouth, gone again
     const asked: Record<string, [number, string, number, string, number, string, number, string]> = {
-      "sal.action.idle-at-the-table.2": [5, "puff_reach", 12, "cigar_out", 49, "puff_reach", 58, "home"],
-      "sal.action.sip.1": [9, "glass_grab", 16, "glass_up", 37, "glass_grab", 44, "table"],
-      "sal.action.sip.2": [9, "glass_grab", 14, "glass_swirl_a", 54, "glass_grab", 61, "table"],
-      "sal.action.sip.3": [9, "glass_grab", 14, "glass_up", 24, "glass_grab", 30, "table"],
+      "sal.action.idle-at-the-table.2": [6, "puff_reach", 12, "cigar_out", 50, "puff_reach", 57, "puff_away"],
+      "sal.action.sip.1": [10, "glass_grab", 16, "glass_up", 43, "glass_grab", 49, "table"],
+      "sal.action.sip.2": [10, "glass_grab", 14, "glass_swirl_a", 55, "glass_grab", 61, "table"],
+      "sal.action.sip.3": [10, "glass_grab", 14, "glass_up", 26, "glass_grab", 31, "table"],
     };
     const rows = rowsOf();
     expect(rows.filter((r) => r.cigar !== undefined).map((r) => r.name).sort()).toEqual(Object.keys(asked).sort());
@@ -131,10 +163,14 @@ describe("Sal's built body: the record says when a hand has the cigar, and which
         expect(mark.step, `${name}, mark ${k}`).toBe(a[2 * k]);
         expect(mark.pose, `${name}, mark ${k}`).toBe(a[2 * k + 1]);
         expect(Math.abs(mark.seconds - mark.step / hz), `${name}, mark ${k}: seconds are the step over ${hz}`).toBeLessThanOrEqual(0.00006);
-        // each mark is the first step of a held pose of the row's own list
-        const at = row.held.indexOf(mark.step);
-        expect(at, `${name}, mark ${k} is a held step`).toBeGreaterThanOrEqual(0);
+        // `away` and `leaves` are the first step of a held pose of the row's own list; the take (`close`) and the
+        // return (`back`) are the step AFTER the first, so nothing of him moves when the cigar changes hands, and
+        // the pose after it begins later still (the pose is held at least two steps)
+        const still = k === 0 || k === 2;
+        const at = row.held.indexOf(still ? mark.step - 1 : mark.step);
+        expect(at, `${name}, mark ${k} is ${still ? "the second step of a held pose" : "a held step"}`).toBeGreaterThanOrEqual(0);
         expect(row.heldNames[at]).toBe(mark.pose);
+        if (still) expect(row.held[at + 1], `${name}, mark ${k}: the pose is still held`).toBeGreaterThan(mark.step);
       });
       expect(c.close.step).toBeLessThan(c.away.step);
       expect(c.away.step).toBeLessThan(c.back.step);
@@ -145,10 +181,14 @@ describe("Sal's built body: the record says when a hand has the cigar, and which
 
   it.skipIf(!there)("`shows` is in every row, in the game's own words; three different puffs, one squaring of the deck, the tell not among them", () => {
     const words = SAL.business.map((b) => b.action);
+    // the two actions the game asks of him at `ante_paid` and `keys_matched` (src/scenes/sal/puppet/respond.ts), by
+    // the puppet's own names, with as many different moves as the puppet has variants of each
+    const game = ["ante", "match the keys"];
+    for (const w of game) expect(ACTIONS[w], `the puppet has the action "${w}"`).toBeDefined();
     const rows = rowsOf();
     for (const r of rows) {
       expect(Array.isArray(r.shows), `${r.name} has the key`).toBe(true);
-      for (const w of r.shows!) expect(words, `${r.name} shows "${w}"`).toContain(w);
+      for (const w of r.shows!) expect([...words, ...game], `${r.name} shows "${w}"`).toContain(w);
     }
     const showing = (w: string) => rows.filter((r) => r.shows!.includes(w));
     // every asked action of Sal's own business has a performance that names it
@@ -166,5 +206,34 @@ describe("Sal's built body: the record says when a hand has the cigar, and which
     }
     // a row shows an action of the part it belongs to: the new rows are numbers of the idle part
     for (const r of [...puffs, ...showing("square the deck")]) expect(r.id).toBe("sal.action.idle-at-the-table");
+    for (const w of game) {
+      const got = showing(w);
+      expect(got.length, `"${w}": one row for each variant the game asks`).toBe(ACTIONS[w].variants);
+      expect(new Set(got.map((r) => r.moveSha)).size, `"${w}": different moves`).toBe(got.length);
+      for (const r of got) expect(r.cigar, `${r.name}: the cigar stays in his mouth`).toBeUndefined();
+    }
+    expect(showing("ante").map((r) => r.name)).toEqual(["sal.action.ante.1", "sal.action.ante.2", "sal.action.ante.3"]);
+    expect(showing("match the keys").map((r) => r.name)).toEqual(["sal.action.match-the-keys.1"]);
+  });
+
+  it.skipIf(!there)("every row says what of his face a hand covers from the eye; the hand at the cigar stays under a quarter of it", () => {
+    const rows = rowsOf();
+    for (const r of rows) {
+      for (const sd of ["L", "R"] as const) {
+        expect(r.handCoversFaceShare![sd], `${r.name}, ${sd}`).toBeGreaterThanOrEqual(0);
+        expect(r.handCoversFaceShare![sd], `${r.name}, ${sd}`).toBeLessThanOrEqual(1);
+        expect(r.handOverMouthLineM![sd], `${r.name}, ${sd}`).toBeGreaterThanOrEqual(0);
+        expect(r.handCoversFaceAtHeld![sd].length, `${r.name}, ${sd}: one number for each held pose`).toBe(r.held.length);
+        expect(r.handOverMouthLineAtHeld![sd].length).toBe(r.held.length);
+      }
+    }
+    // the reviewers' A1 and A6: at the take and at the return the right hand comes from under the cigar
+    for (const r of rows.filter((x) => x.cigar !== undefined)) {
+      r.heldNames.forEach((pose, k) => {
+        if (pose !== r.cigar!.close.pose) return;
+        expect(r.handCoversFaceAtHeld!.R[k], `${r.name}, held pose ${k} (${pose}): share of the face's box`).toBeLessThan(0.25);
+        expect(r.handOverMouthLineAtHeld!.R[k], `${r.name}, held pose ${k} (${pose}): over the mouth line`).toBeLessThan(0.06);
+      });
+    }
   });
 });
