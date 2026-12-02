@@ -9,7 +9,7 @@ Every claim is labelled MEASURED, STATED or UNKNOWN. Nobody in this build has he
 
 ---
 
-## Part A. From tools_owner_two (6:00 AM to 7:24 AM MT)
+## Part A. From tools_owner_two (6:00 AM to 7:45 AM MT)
 
 ### A1. What is pushed
 
@@ -75,6 +75,8 @@ STATED, for whoever joins: with M39 in, the mix STOPS on a list that has no `luf
 
 ### A6. Next steps for a fresh owner, in order
 
+Read A8 and A9 first: A8 is the page's column of M40 (b), which came at 7:30 AM MT, after these steps were written; A9 is what M40 (a) does to the whole hand. For M40 (b) the mixer's column is still to measure, row by row, with the same tone and the same head as A8.
+
 The manager's call M40 on B90, word for word as the lead sent it at 7:20 AM MT. Steps 2 and 3 below are this call.
 
 > "your reading stands, the mixer follows the page." "(a) No place: the mixer keeps the file's channels, each at 1, as the page does. If two channels cost more than a few lines there, the fold at 1 a side is allowed: on bed.room_tone it reads 0.15 dB under the page (MEASURED by me, rough), and the record says so." "(b) To the sides it is not only written down. For each fixed place that is heard in a review file (the three mouths, the radio's shelf, the tape's place, the fan, the neon, the street, and the middle of the felt for the table's own sounds) measure on the page with a sound that plays there (a line of that man, the bed itself, a song through its band, a plain sound): both ears together, the page less the mixer, after your straight-ahead figure is in the mixer. Within 1.0 dB: written down, nothing mended. Beyond 1.0 dB: that place gets one trim in the mixer, so that both ears together read the page's within 0.5 dB; the split between the ears stays equal power; the page is not touched. The table of numbers comes to me either way." "Bound: if (b) costs the tools' owner more than an hour, tell me with the numbers measured so far before going on."
@@ -113,6 +115,62 @@ The lead's words on it: (a) and the straight-ahead figure go on agent/tools-m36,
 - My folder is tools/ and tests/tools.*.test.ts, and one line in package.json for each npm script. Everything else is a request to the lead.
 
 ---
+
+### A8. The page's column of M40 (b), as sound_engine_three sent it at 7:30 AM MT (word for word; MEASURED by sound_engine_three, not by me)
+
+THE PAGE'S COLUMN OF M40 (b), MEASURED 7:29 AM MT, 2 December 2026, by sound_engine_three.
+THE DEFINITION, two lines:
+1. The head at rest in the seat: at [0, 1.2, 0.9], facing the table (-z), up +y. DRY: the room's return is shut. The real live player on the browser's own graph (Chromium, the one the tests start), rendered offline at 48 kHz, the guard on.
+2. The sound is a 1000 Hz tone of 1 s at -20 dB of full scale, with the list's numbers set so the level rule gives 0 dB of gain. The dB is each ear's mean level from 0.25 to 0.75 s LESS THE TONE'S OWN mean level (-23.01 dB). "Both" is the sum of the two ears' energies against the tone's own. The same measure as B90.
+
+| place | at | metres from the head | the sound used | left | right | both (dB) |
+|---|---|---|---|---|---|---|
+| 1 Sal's mouth | [0, 0.926, -0.9] | 1.821 | a line of Sal | -1.46 | -1.46 | +1.55 |
+| 2 Donnie's mouth | [0.9, 1.07, 0] | 1.279 | a line of Donnie | -6.04 | +0.50 | +1.37 |
+| 3 Vince's mouth | [-0.9, 1.13, 0] | 1.275 | a line of Vince | +0.50 | -6.04 | +1.37 |
+| 4 the radio's shelf | [-0.99, 0.98, -0.89] | 2.057 | a song through the radio's band [300, 3400] | -0.08 | -4.08 | +1.37 |
+| 5 the tape's place | see below | 2.057 | tape.donnie through the tape's band [90, 9000] | -0.88 | -4.88 | +0.58 |
+| 6 the fan | [-0.8, 2.1, -1.45] | 2.641 | the bed bed.fan_motor | -3.67 | -11.31 | -2.98 |
+| 7 the neon | [1.27, 1.83, -2.77] | 3.934 | the bed bed.neon | -7.11 | -2.53 | -1.23 |
+| 8 the street | [0, 1.2, 2.2] | 1.300 | the bed bed.street | -1.53 | -1.53 | +1.48 |
+| 9 the middle of the felt | [0, 0.74, 0] | 1.011 | a plain sound (money.rake's row) | -0.58 | -0.58 | +2.43 |
+
+Beside the nine:
+- the fan, fan.tick's row (a one-shot of group beds, its loudness listed): -3.67 | -11.31 | -2.98, the same as the bed.
+- the radio's shelf, bed.radio_static through the radio's band: -0.08 | -4.08 | +1.37, the same as the song.
+- the radio's shelf with NO band (a line played there, to tell the band from the place): -0.97 | -4.97 | +0.48. So at 1000 Hz the radio's band adds +0.89 dB and the tape's band +0.10 dB on this page.
+
+WHAT TO KNOW WHEN READING IT AGAINST THE MIXER:
+- Row 5, the tape: the page has NO fixed place for the tape. Its row is placed where the thing "boombox" is, and no boombox is in a world yet. I measured it at the radio's shelf as a stand-in. The live player plays the tape TUNING.tapeAboveRadioDb (8 dB) over the radio's level on purpose (M31's one meant difference); that 8 dB is TAKEN OFF in row 5. With it the page reads +7.12 | +3.12 | +8.58.
+- A voice, a bed and the radio do not fall with distance on the page. A plain sound does, by the panner's rule (1 / distance from 1 m): row 9 holds -0.10 dB of fall at 1.011 m.
+- A bed or a song whose piece has no listed loudness is played at the plain level of its class and DOES fall with distance (player.ts). No row of today's list through a band is such a row; two loops are (pour.stream, lighter.flame).
+- The places are the takes' own (rows of hand.whole seed 1987 and review.hand seed 27, by source).
+- The measure is one tone at 1000 Hz. A real file's level at the ears differs by the head's shape over its whole spectrum; that is UNKNOWN here.
+It is held in a test: tests/livesound.browser.test.ts, "M40 (b)", each number within 0.05 dB. Not pushed yet; it goes with job 4's commit to agent/sound-engine.
+
+What I read in it, for the mixer's owner (mine, 7:31 AM MT):
+- The mixer's column is NOT measured. Not one of the nine rows.
+- The only mixer number beside it is B90's (MEASURED, same tone, same head): a voice at Sal's mouth leaves the mixer at -3.04 dB a side, -0.03 dB both. The page's row 1 reads -1.46 a side, +1.55 both. So straight ahead the page stands 1.58 dB over the mixer, at 1000 Hz. That is the straight-ahead figure as far as one tone tells it. It is not in the mixer.
+- The page's two ears are not equal power: at the two side mouths one ear reads +0.50 dB, over the tone itself. The mixer's split cannot read that, by its rule. M40 (b) asks only that both ears together agree, and that the split stays equal power.
+- For a plain sound the mixer's fall must be read against the page's: B90 gave the mixer's fall at Sal's mouth as 0.5492 at 1.821 m. Read the reference distance the mixer is handed against the page's "1 / distance from 1 m" before any trim.
+
+### A9. M40 (a) on the whole hand, measured in a scratch tree at 7:30 AM MT (MEASURED; not pushed)
+
+The same take (review.hand, seed 27), the tree of agent/tools-m36 with the real list of origin/agent/pipeline-sound (e088cff), mixed twice: as pushed, and with the one line of M40 (a) from the diff. The only row of the take with no place is bed.room_tone.
+
+| | as pushed | with M40 (a) |
+|---|---|---|
+| read back, LUFS | -23.32 | -23.70 |
+| true peak, dB | -1.01 | -1.01 |
+| the one gain, dB | +0.11 | +0.10 |
+| held by its peak | yes | yes |
+| voices over the rest, dB | 13.21 | 12.73 |
+| lines at 10 dB or more over the rest | 23 of 23 | 23 of 23 |
+| the lowest line (A5.33), dB over the rest | 11.54 | 11.18 |
+| blocks of 0.4 s with the voices 10 dB over the rest | 58.4% | 57.2% |
+
+UNKNOWN: why the read-back loudness falls by 0.38 dB when a bed rises. The two mixes took 0.5 min each.
+
 
 ## Part B. The earlier hand-over (from sampler_builder), as written
 
