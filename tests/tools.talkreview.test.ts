@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -367,8 +367,12 @@ describe("a file of test talking made again: its new number and the gain given",
     expect(eleven.thisFile).toBe(peanut);
     expect(ten.rule).toMatch(/GIVEN/);
     expect(ten.rule).toMatch(/No limiter/);
-    expect(oneGainWords(eleven)).toBe("Made again, after Test Talk 07. The files made again share one gain, -1.90 dB: the smaller of the nine's (-1.78 dB, given to this tool) and the new hand in the room's own (-1.90 dB). So a voice is 0.12 dB lower in it than in files 01 to 09.");
-    expect(oneGainWords(ten)).toContain("Made again, after Test Talk 09.");
+    // That case has no sentence (the lead, Dec 2, 2026, 3:34 PM MT): neither of the manager's two (M73) is true of it,
+    // so the tool stops and names the case; it prints no words of before M73 and none of its own.
+    expect(noSentenceFault(eleven)).toBe("The hand in the room's own gain, -1.90 dB, is smaller than the gain given, -1.78 dB, so the one gain would be the hand's own, -1.90 dB, 0.12 dB under Test Talk 01 to 09, with nothing taken off by the peak limit at the gain given. Neither of the two sentences the manager wrote for the card (his call M73) is true of that case, and the tool writes no other: nothing was made.");
+    expect(noSentenceFault(ten)).toBe(noSentenceFault(eleven));
+    expect(() => oneGainWords(eleven)).toThrow(noSentenceFault(eleven));
+    expect(() => oneGainWords(ten)).toThrow(/Neither of the two sentences the manager wrote/);
     // Where the hand's own gain is not smaller than the gain given, the given one holds and a voice is as loud as in the nine.
     const high = givenGainOf(-1.78, own(-1.35, 0.2), peanut, followsOf(pieces, "peanut"));
     expect([high.db, high.underTheNineDb, high.fits]).toEqual([-1.78, 0, true]);
@@ -376,8 +380,11 @@ describe("a file of test talking made again: its new number and the gain given",
     expect(oneGainWords(high)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
     const stats = { lufs: -21.46, truePeakDb: -5.73, programGainDb: -1.78, heldByPeak: false };
     expect(levelWords(stats, cfg.mix, 0, high)).toContain(oneGainWords(high));
-    expect(inRoomLevelWords(stats, cfg.mix, 0, ten)).toContain(oneGainWords(ten));
-    for (const w of [oneGainWords(ten), oneGainWords(high), ten.rule, ten.why]) expect(w).not.toMatch(/sounds? (good|right|clear|natural)|finished/i);
+    const highTen = givenGainOf(-1.78, own(-1.35, 0.2), own(-1.35, 0.2), followsOf(pieces));
+    expect(oneGainWords(highTen)).toBe("Made again, after Test Talk 09. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
+    expect(inRoomLevelWords(stats, cfg.mix, 0, highTen)).toContain(oneGainWords(highTen));
+    expect([noSentenceFault(high), noSentenceFault(highTen)]).toEqual(["", ""]);
+    for (const w of [oneGainWords(highTen), oneGainWords(high), noSentenceFault(ten), ten.rule, ten.why]) expect(w).not.toMatch(/sounds? (good|right|clear|natural)|finished/i);
     // The nine's own sentence is as it was.
     expect(oneGainWords(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toContain("share one gain, -0.28 dB (the smallest of them");
   });
@@ -404,6 +411,9 @@ describe("a file of test talking made again: its new number and the gain given",
     const clean = givenGainOf(-1.78, { ...own(-1.1979, 0.4562), atTheGainGiven: { gainDb: -1.78, trimDb: 0, tries: [] } }, peanut, followsOf(pieces, "peanut"));
     expect([clean.db, clean.underTheNineDb, clean.takenOffAtTheGainGivenDb]).toEqual([-1.78, 0, 0]);
     expect(oneGainWords(clean)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
+    expect([noSentenceFault(ten), noSentenceFault(eleven), noSentenceFault(other), noSentenceFault(clean)]).toEqual(["", "", "", ""]);
+    // The nine have their own sentence and no such case.
+    expect(noSentenceFault(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toBe("");
     // Where the hand's own gain is the smaller, a try at the gain given plays no part.
     const low = givenGainOf(-1.78, { ...own(-1.4172, 0.4847), atTheGainGiven: tried }, peanut, followsOf(pieces, "peanut"));
     expect([low.db, low.takenOffAtTheGainGivenDb, low.atTheGainGiven]).toEqual([-1.9019, 0, null]);

@@ -310,7 +310,8 @@ export const sharedGainOf = (files) => {
  * - Where nothing was taken off and the gain given holds: "Every file made again shares the gain of Test Talk
  *   01 to 09, N dB."
  * - Where the hand's own gain is the smaller of the two (it was not tried at the gain given): neither of his
- *   two sentences is true there, and the words of before M73 stand.
+ *   two sentences is true there. The tool prints no sentence of before M73 and none of its own (the lead's
+ *   ruling of Dec 2, 2026, 3:34 PM MT): it stops and names the case (`noSentenceFault`), and this throws.
  * The nine (M38): one sentence, as it was.
  */
 export const oneGainWords = (shared) => {
@@ -318,8 +319,17 @@ export const oneGainWords = (shared) => {
   const head = `Made again, after Test Talk ${String(shared.follows.follows).padStart(2, "0")}.`;
   if (shared.takenOffAtTheGainGivenDb > 0) return `${head} Every file made again shares one gain, ${signed(shared.db)} dB. That is ${shared.underTheNineDb.toFixed(2)} dB under Test Talk 01 to 09 (${signed(shared.givenDb)} dB), because at ${signed(shared.givenDb)} dB the peak limit took ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB off Test Talk ${String(shared.files[0].nn).padStart(2, "0")}.`;
   if (shared.db === shared.givenDb) return `${head} Every file made again shares the gain of Test Talk 01 to 09, ${signed(shared.givenDb)} dB.`;
-  return `${head} The files made again share one gain, ${signed(shared.db)} dB: the smaller of the nine's (${signed(shared.givenDb)} dB, given to this tool) and the new hand in the room's own (${signed(shared.roomOwnDb)} dB). So a voice is ${shared.underTheNineDb.toFixed(2)} dB lower in it than in files 01 to 09.`;
+  throw new Error(noSentenceFault(shared));
 };
+
+/**
+ * THE CASE WITH NO SENTENCE (the lead's ruling of Dec 2, 2026, 3:34 PM MT): the hand in the room's own gain is
+ * the smaller of the two, so the one gain is the hand's own and the hand was never tried at the gain given.
+ * Neither of the manager's two sentences (M73) is true of it, and the build writes no other. What is wrong, in
+ * plain words with the numbers; "" where one of his sentences holds, and for the nine. Pure.
+ */
+export const noSentenceFault = (shared) => !shared.given || shared.takenOffAtTheGainGivenDb > 0 || shared.db === shared.givenDb ? "" :
+  `The hand in the room's own gain, ${signed(shared.roomOwnDb)} dB, is smaller than the gain given, ${signed(shared.givenDb)} dB, so the one gain would be the hand's own, ${signed(shared.db)} dB, ${shared.underTheNineDb.toFixed(2)} dB under Test Talk 01 to 09, with nothing taken off by the peak limit at the gain given. Neither of the two sentences the manager wrote for the card (his call M73) is true of that case, and the tool writes no other: nothing was made.`;
 
 /** The words on the loudness of the ninth file, for its opening card and the record. Pure. Every number in them is measured or the config's. */
 export const inRoomLevelWords = (stats, mix, heldRows = 0, shared = null) => {
@@ -724,6 +734,7 @@ export const run = async (argv) => {
     writeJson(gainFile, await recordOf(import.meta.url, { what: `the gain of Test Talk ${nn}, a file made again (kit/addenda/012, section 3.5)`, take: { file: shown(takeFile), sha256: sha256Of(takeFile) }, list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, gainDb: shared.db, theNinesGainGivenDb: shared.givenDb, theHandInTheRoomsOwnDb: shared.roomOwnDb, takenOffAtTheGainGivenDb: shared.takenOffAtTheGainGivenDb, underFiles01To09Db: shared.underTheNineDb, floorDb: shared.floorDb, tooFarUnder: shared.tooFarUnder, fits: shared.fits, why: shared.why, follows: `Test Talk ${String(follows.follows).padStart(2, "0")}`, theHandInTheRoom: room, thisFile: own, rule: shared.rule, note: "theNinesGainGivenDb is GIVEN with --one-gain. The rest is MEASURED on this run: in a file's row ownGainDb is the gain the mix worked out for the file alone, trimDb what the peak hold took off it after the AAC coder, effectiveDb the first less the second. gainDb is the smaller of theNinesGainGivenDb and the hand in the room's effectiveDb, less takenOffAtTheGainGivenDb: where the gain given is the smaller, the hand is tried at it through the coder (theHandInTheRoom.atTheGainGiven) and what the peak hold takes off there comes off the gain." }));
     console.log(`Test Talk ${nn}, made again after Test Talk ${String(follows.follows).padStart(2, "0")}: the one gain is ${signed(shared.db)} dB, the smaller of ${signed(shared.givenDb)} dB (given: the nine's) and ${signed(room.effectiveDb)} dB (the hand in the room's own: ${signed(room.ownGainDb)} dB by the mix, ${room.trimDb.toFixed(2)} dB taken off by the peak hold)${shared.takenOffAtTheGainGivenDb > 0 ? `, less ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB that the peak hold took off the hand at the gain given` : ""}${o.piece ? `; this file alone would have ${signed(own.effectiveDb)} dB` : ""}; ${shared.underTheNineDb.toFixed(2)} dB under files 01 to 09; ${shown(gainFile)}`);
     if (shared.tooFarUnder) throw new Error(`Test Talk ${nn}: NOT MADE. The gain the hand in the room holds the peak limit with, ${signed(shared.db)} dB (its own ${signed(room.effectiveDb)} dB), is more than ${AGAIN.mostUnderDb} dB under the gain given, ${signed(shared.givenDb)} dB (the floor is ${signed(shared.floorDb)} dB). Both numbers are in ${shown(gainFile)}.`);
+    if (noSentenceFault(shared)) throw new Error(`Test Talk ${nn}: NOT MADE. ${noSentenceFault(shared)} The numbers are in ${shown(gainFile)}.`);
     if (!shared.fits) throw new Error(`Test Talk ${nn}: NOT MADE. Its own gain, ${signed(own.effectiveDb)} dB, is smaller than the one gain of the files made again, ${signed(shared.db)} dB: made with it its true peak would stand over ${cfg.mix.truePeakMaxDb} dB. The numbers are in ${shown(gainFile)}.`);
     if (o.piece) await make(piece, cfg, eng, { ...opts, shared });
     else await makeInRoom(piece, takeFile, cfg, eng, { ...opts, shared });
