@@ -34,7 +34,7 @@
    "note": "every loop shipped wrapped, because whether another browser honours the LAME tag is UNKNOWN"
   },
   "measurement": "pipeline/format/ (the helper sandbox_tester, branch agent/format at 771113a; run of Dec 2, 2026, 12:16 AM MT in Chrome for Testing 159; its report is printed by `node pipeline/format/measure.mjs`)",
-  "measured": "STATED by the helper, its 10 tests pass on the lead's machine (MEASURED Dec 2, 2026, 12:33 AM MT); the lead has not yet run the measurement again",
+  "measured": "MEASURED twice: by the helper (Dec 2, 2026, 12:19 AM MT, commit 771113a, 4 cores) and again by the lead (Dec 2, 2026, 12:40 AM MT, commit 8ca2674, 2 cores). The two reports are the same line for line but for the header and the machine line. The 10 tests of pipeline/format/ pass.",
   "unknown": "decoding in the Meta Quest browser and in Safari; how any format sounds (nobody listened)",
   "rule": "A loop is proven on the file that ships, not on the source (kit/12-SOUND.md, section 4). The 13 loop rows have no take yet. The source WAV of every kept take stays in the repo."
  }
