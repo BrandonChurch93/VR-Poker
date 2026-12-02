@@ -3,10 +3,12 @@
 // src/core/standins/ behind the same interface. The lead swaps a stand-in for the real one here.
 import sounds from "../../sound/sounds.json";
 import { gameSystem, type GameSetup } from "../game/system";
+import { system as donnie } from "../scenes/donnie";
+import { system as sal } from "../scenes/sal";
+import { system as vince } from "../scenes/vince";
 import { system as sound } from "../sound";
 import { system as ui } from "../ui/system";
 import { handsStandIn } from "./standins/hands";
-import { manStandIn } from "./standins/men";
 import { movesStandIn } from "./standins/moves";
 import { roomStandIn } from "./standins/room";
 import { talkJoin, type TalkJoin } from "./standins/talk";
@@ -32,13 +34,13 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> = {}): SystemSet => {
     thingsStandIn(), //                     src/scenes/table
     movesStandIn(), //                      src/hands (the move reader)
     game, //                                src/game (real)
-    manStandIn("Sal"), //                   src/scenes/sal
-    manStandIn("Vince"), //                 src/scenes/vince
-    manStandIn("Donnie"), //                src/scenes/donnie
+    sal, //                                  src/scenes/sal (real)
+    vince, //                                src/scenes/vince (real)
+    donnie, //                               src/scenes/donnie (real)
     roomStandIn(radioPieces), //            src/scenes/room
     talk.system, //                         src/talk (the real engine; this join is kept in src/core/standins/talk.ts)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: ["hands", "things", "moves", "sal", "vince", "donnie", "room"] };
+  return { systems, talk, game, standIns: ["hands", "things", "moves", "room"] };
 };
