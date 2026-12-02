@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Vec3, type World } from "../src/core/world";
+import type { Pose } from "../src/core/world";
 import {
+  LINE, cardsOf, eyesOf, faceOf, moneyOf, pastTheLine, qAxis, tablePort, fanShownTo,
   FAN_ID, HAND, KNOCK, MEN_SOLIDS, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, grabNear, grabbable, gripPointOf, halfOf, holdPointOf, homeOf,
   insideASolid, kindOf, placeBack, placeOf, radiusOf, system, thingById,
 } from "../src/scenes/table";
@@ -227,5 +229,118 @@ describe("placing a thing back", () => {
     for (let i = 1; i < seen.length; i++) expect(Math.hypot(seen[i][0] - seen[i - 1][0], seen[i][1] - seen[i - 1][1], seen[i][2] - seen[i - 1][2])).toBeLessThan(0.1);
     expect(placeBack(n.things, "no such thing", n.tickNow(), clock)).toBe(false);
     void MEN_SOLIDS; void placeOf;
+  });
+});
+
+describe("the hands unit's own word of what it holds (world.hands.more)", () => {
+  it("puts a held thing exactly where the grip says, and lets it go with the real hand's speed and spin", () => {
+    const n = night();
+    n.step(2);
+    const glass = thingById(n.things, "glass.You")!;
+    const at: Pose = { p: [0.21, TABLE.feltY + 0.31, 0.47], q: qAxis([0, 0, 1], 0.25) };
+    n.world.hands.right.holds = glass.id;
+    n.world.hands.more.right.thing = at;
+    n.step(2);
+    expect(glass.heldBy).toBe("right");
+    expect(glass.p).toEqual(at.p);
+    expect(glass.q).toEqual(at.q);
+    // Let go: the wrist has not moved at all, but the real hand was moving.
+    n.world.hands.right.holds = null;
+    n.world.hands.more.right.thing = null;
+    n.world.hands.more.right.v = [0.5, 1.5, -2];
+    n.step(1);
+    expect(glass.heldBy).toBeNull();
+    expect(glass.v[0]).toBeCloseTo(0.5, 1);
+    expect(glass.v[2]).toBeCloseTo(-2, 1);
+    expect(glass.v[1]).toBeGreaterThan(1.2);
+    for (let i = 0; i < 900 && !glass.asleep; i++) { n.step(1); expect(insideASolid(glass.p, halfOf(glass), radiusOf(glass))).toBeNull(); }
+    expect(glass.asleep).toBe(true);
+  });
+
+  it("takes the fan as the hands' plate (its own y the way the faces look): faces to the player, backs to the men", () => {
+    const n = dealt();
+    n.world.hands.left.holds = FAN_ID;
+    // A plate stood up with its face toward the player (+z) and its cards running up.
+    n.world.hands.more.left.thing = { p: [0, TABLE.feltY + 0.22, 0.42], q: qAxis([1, 0, 0], Math.PI / 2) };
+    n.step(2);
+    const fan = cardsAt(n.things, "fan", "You");
+    expect(fan.length).toBe(5);
+    for (const t of fan) {
+      expect(t.heldBy).toBe("left");
+      expect(faceOf(t)[2]).toBeGreaterThan(0.9);
+      expect(t.p[1]).toBeGreaterThan(TABLE.feltY + 0.22);
+    }
+    expect(fanShownTo(n.things, "You", ["Sal", "Vince", "Donnie"])).toEqual([]);
+    // A single card pinched out with the other hand is posed as the grip says, nothing added.
+    const one = fan[2];
+    const pose: Pose = { p: [0.2, TABLE.feltY + 0.3, 0.4], q: qAxis([1, 0, 0], Math.PI / 2) };
+    n.world.hands.right.holds = one.id;
+    n.world.hands.more.right.thing = pose;
+    n.step(2);
+    expect(one.p).toEqual(pose.p);
+    expect(one.q).toEqual(pose.q);
+    expect(cardsAt(n.things, "fan", "You").length).toBe(4);
+    expect(cardsOf(n.things).length).toBe(52);
+  });
+});
+
+describe("the table behind the hands' port (src/hands/port.ts)", () => {
+  it("gives the layout from the one place: the felt, the table's radius, the line's radius, the men's eyes", () => {
+    const { world } = night();
+    const layout = tablePort.layout(world);
+    expect(layout).toEqual({ feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius, menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") } });
+    const solids = tablePort.solids(world);
+    expect(solids.filter((s) => s.kind === "ball").length).toBe(6);
+    expect(solids.filter((s) => s.kind === "room").length).toBe(1);
+  });
+
+  it("offers the row of five as one fan, and the player's cards with their places", () => {
+    const n = dealt();
+    const row = cardsAt(n.things, "row", "You");
+    const near = tablePort.near(n.world, [row[2].p[0], row[2].p[1] + 0.01, row[2].p[2]], HAND.grabRadiusM, "right");
+    expect(near[0].id).toBe(FAN_ID);
+    expect(near[0].kind).toBe("fan");
+    expect(near[0].flat).toBe(true);
+    expect(tablePort.shape(n.world, FAN_ID)!.p[0]).toBeCloseTo(row[2].p[0], 9);
+    expect(tablePort.shape(n.world, "glass.You")!.radius).toBeCloseTo(kindOf("glass").size[0] / 2, 12);
+    expect(tablePort.shape(n.world, "nothing")).toBeNull();
+    const cards = tablePort.playerCards(n.world);
+    expect(cards.map((c) => c.place)).toEqual([0, 1, 2, 3, 4]);
+    for (const c of cards) expect([c.faceUp, c.inFan, c.onFelt, c.pastLine, c.atRest, c.heldBy]).toEqual([false, true, true, false, true, null]);
+    expect(tablePort.playerThingsBusy(n.world, "cards")).toBe(false);
+    // The fan is offered once among everything a hand can grab, and none of its cards beside it.
+    const all = tablePort.all(n.world);
+    expect(all.filter((s) => s.id === FAN_ID).length).toBe(1);
+    for (const t of row) expect(all.some((s) => s.id === t.id)).toBe(false);
+    expect(all.some((s) => s.id === "glass.You")).toBe(true);
+    // In the left hand: busy; the right hand is offered its single cards, the left hand is not.
+    setHand(n.world, "left", [0, TABLE.feltY + 0.25, 0.42], FAN_ID);
+    n.step(2);
+    expect(tablePort.playerThingsBusy(n.world, "cards")).toBe(true);
+    const fan = cardsAt(n.things, "fan", "You");
+    expect(tablePort.near(n.world, fan[4].p, 0.03, "right").some((s) => s.kind === "card")).toBe(true);
+    expect(tablePort.near(n.world, fan[4].p, 0.03, "left").some((s) => s.kind === "card")).toBe(false);
+    for (const c of tablePort.playerCards(n.world)) expect([c.inFan, c.onFelt, c.heldBy]).toEqual([true, false, "left"]);
+  });
+
+  it("counts the player's money past the line as the table's own count does", () => {
+    const n = night();
+    n.step(2);
+    expect(tablePort.pastTheLine(n.world)).toEqual({ money: [], cards: [], keys: false });
+    const money = tablePort.playerMoney(n.world);
+    expect(money.reduce((sum, m) => sum + m.units, 0)).toBe(config.game.startStacks + (config.game.startRolls * config.game.rollValue) / config.game.stackValue);
+    expect(money.every((m) => !m.pastLine)).toBe(true);
+    const top = moneyOf(n.things, "You").filter((t) => t.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0];
+    setHand(n.world, "right", [top.p[0], top.p[1] + 0.01, top.p[2]], top.id);
+    n.step(3);
+    expect(tablePort.playerThingsBusy(n.world, "money")).toBe(true);
+    setHand(n.world, "right", [0.02, TABLE.feltY + 0.03, 0.08], top.id);
+    n.step(3);
+    setHand(n.world, "right", [0.02, TABLE.feltY + 0.03, 0.08], null);
+    n.step(40);
+    expect(tablePort.playerThingsBusy(n.world, "money")).toBe(false);
+    expect(tablePort.pastTheLine(n.world).money).toEqual([{ id: top.id, units: 1 }]);
+    expect(pastTheLine(n.things, "You").stacks).toBe(1);
+    expect(tablePort.playerMoney(n.world).find((m) => m.id === top.id)!.pastLine).toBe(true);
   });
 });

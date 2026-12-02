@@ -8,10 +8,10 @@ import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
-import { kindOf, qLying, qTurn, yawOf } from "./kinds";
+import { kindOf, qAxis, qLying, qMul, qTurn, yawOf } from "./kinds";
 import { SIM, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
 import { cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastTheLine, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 
 /**
@@ -69,11 +69,12 @@ export interface PastTheLine {
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
 /** What of a seat's lies past its line now. The move reader (src/hands) reads the player's moves from this. */
 export const pastTheLine = (things: ThingsSlice, seat: SeatName = "You"): PastTheLine => {
-  const money = moneyOf(things, seat).filter((t) => lies(t) && isPastTheLine([t.p[0], t.p[2]]));
+  const past = (t: Thing) => lies(t) && isPastLineOf(seat, [t.p[0], t.p[2]]);
+  const money = moneyOf(things, seat).filter(past);
   const cards = cardsOf(things)
-    .filter((t) => t.data.seat === seat && (spotOf(t) === "row" || spotOf(t) === "loose") && lies(t) && isPastTheLine([t.p[0], t.p[2]]))
+    .filter((t) => t.data.seat === seat && (spotOf(t) === "row" || spotOf(t) === "loose") && past(t))
     .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
-  const keys = things.list.filter((t) => t.kind === "keys" && lies(t) && isPastTheLine([t.p[0], t.p[2]]));
+  const keys = things.list.filter((t) => t.kind === "keys" && past(t));
   const all = [...money, ...cards, ...(seat === "You" ? keys : [])];
   return {
     stacks: money.reduce((sum, t) => sum + stacksWorth(t), 0),
@@ -131,7 +132,7 @@ export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND
 const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "fan");
 
 /** A hand takes a thing. The row of cards (FAN_ID) comes up as one fan; a card of the fan held by the other hand is pinched out. */
-export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose): boolean => {
+export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, asHeld = false): boolean => {
   if (id === FAN_ID) {
     for (const t of cardsOf(things)) if (t.data.seat === "You" && spotOf(t) === "row" && !t.data.path) t.data.spot = "fan";
     return poseFan(things, "You", grip, side).length > 0;
@@ -150,17 +151,25 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   wake(t);
-  carry(things, id, side, grip);
+  carry(things, id, side, grip, asHeld);
   return true;
 };
 
+/**
+ * The hands unit says where a held thing is (world.hands.more.<side>.thing): the thing's own pose, as the
+ * grip holds it. For the fan it gives a plate whose own y is the way the faces look and whose own -z runs
+ * up the cards; this folder's fan frame has z the way the faces look and y up the cards. The same fan, turned.
+ */
+export const fanHoldOf = (plate: Pose): Pose => ({ p: plate.p, q: qMul(plate.q, qAxis([1, 0, 0], -Math.PI / 2)) });
+
 /** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, asHeld = false) => {
   if (id === FAN_ID) return void poseFan(things, "You", grip, side);
   const t = thingById(things, id);
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
-  const pose = isCard(t) ? fanCardPose(grip, 0, 1) : grip;
+  // (`asHeld`: the pose is the thing's own, given by the hands unit's grip; nothing is added to it.)
+  const pose = isCard(t) && !asHeld ? fanCardPose(grip, 0, 1) : grip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
   t.p = keepOut(pose.p, half, radiusOf(t));

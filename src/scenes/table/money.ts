@@ -31,15 +31,16 @@ export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) 
 export const isPastTheLine = (at: Flat): boolean => Math.hypot(at[0], at[1]) < LINE.radius;
 
 /**
- * True when a place is across ONE seat's line from that seat: inside the ring, or beyond it (outside the
- * quarter of the felt that lies between that seat and its own arc of the ring). T's discard pile lies
- * beyond the ring from the player, Vince and Donnie, and on Sal's own side (he deals; the pile is by his deck).
+ * True when a place is across ONE seat's line from that seat: inside the ring, or beyond the table's centre
+ * from the seat (the far half of the felt). What lies beside the ring on the seat's own half (his money,
+ * his glass) has not crossed. This is the rule the count of "what crossed the line" uses, and the one the
+ * hands unit's stand-in used for the player. By it T's discard pile lies across the line of the player and
+ * of Vince, and on the own half of Sal (he deals; the pile is by his deck) and of Donnie.
  */
 export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
-  const r = Math.hypot(at[0], at[1]);
-  if (r < LINE.radius) return true;
+  if (Math.hypot(at[0], at[1]) < LINE.radius) return true;
   const f = SEATS[seat].facing;
-  return (-f[0] * at[0] - f[1] * at[1]) / r < Math.cos(LINE.halfAngle);
+  return -f[0] * at[0] - f[1] * at[1] < 0;
 };
 
 const STACK = kindOf("stack");

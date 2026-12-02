@@ -15,7 +15,7 @@ import { config } from "../../core/config";
 import { SIM, stepFreeThings } from "./things";
 import { cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, pickUpRow, spotOf, stepPaths } from "./cards";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanHoldOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release } from "./queries";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 
@@ -27,6 +27,7 @@ export * from "./money";
 export * from "./queries";
 export * from "./setup";
 export * from "./glass";
+export * from "./port";
 
 type Clock = Ctx["clock"];
 
@@ -161,20 +162,26 @@ export const system: System = {
       const hand = world.hands[side];
       const was = things.handWas[side];
       const now = handPoint(world, side);
-      const grip = gripPoseOf(hand.wrist);
-      const v: Vec3 = [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
+      // The hands unit (src/hands) says where the held thing is and how fast the real hand moves. Until it
+      // steps (a stand-in hand, a test that sets a wrist), the stand-in grip point of queries.ts is used.
+      const more = world.hands.more?.[side];
+      const held = hand.holds !== null && more?.thing ? more.thing : null;
+      const byGrip = held !== null;
+      const grip = held ? (hand.holds === FAN_ID ? fanHoldOf(held) : held) : gripPoseOf(hand.wrist);
+      const v: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
+      const w: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
       const speed = Math.hypot(v[0], v[1], v[2]);
       if (speed > SIM.maxSpeed) for (let i = 0; i < 3; i++) v[i] *= SIM.maxSpeed / speed;
       if (was.holds !== hand.holds) {
-        if (was.holds !== null) release(things, was.holds, v);
-        if (hand.holds !== null) hold(things, hand.holds, side, grip);
+        if (was.holds !== null) release(things, was.holds, v, w);
+        if (hand.holds !== null) hold(things, hand.holds, side, grip, byGrip);
       }
-      if (hand.holds !== null) carry(things, hand.holds, side, grip);
+      if (hand.holds !== null) carry(things, hand.holds, side, grip, byGrip);
       else if (was.holds === null) {
         readKnock(things, side, was.p, now, null, clock.tickHz);
         pushWith(things, was.p, now, null, clock.tickHz);
       }
-      things.handWas[side] = { p: now, holds: hand.holds };
+      things.handWas[side] = byGrip ? { p: now, holds: hand.holds, byGrip } : { p: now, holds: hand.holds };
     }
 
     // 3 and 4. Paths, then the free things.
