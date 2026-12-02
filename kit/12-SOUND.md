@@ -6,12 +6,12 @@ What the room sounds like, how each sound is made, and how credits are spent. Th
 
 ## 1. What Brandon said
 
-- Dec 1, 2026, 4:44 PM MT: "that limit should focus on mainly the game world getting all of those sounds put together and then the rest can be spent on some test dialogue I would love to hear how these conversations play with one another and make sure all that sounds good before I agree to spend an entire months worth of tokens on one application."
-- Dec 1, 2026, 4:58 PM MT: "I think V4 uses a a lot of tokens so I may need to up the tokens to 25K to start off with. Update the plan with that that doesn't mean it should burn through all of them. It should just do all of the gameplay sounds that aren't talking and then generate some talking for me to review."
-- Dec 1, 2026, 5:01 PM MT: "I'll leave it to you to specify what the sound should sound like we should definitely go in with something in mind"
-- Dec 1, 2026, 5:01 PM MT: "Remember, this is a very like mature game for older people so it should have like a field to it not like Arcadia, a retro, feel premium and realistic, not silly."
-- Dec 1, 2026, 5:08 PM MT: "It's 25K isn't enough to make all the sounds that don't include talking don't sacrifice the sound quality to make it work. Just let me know"
-- Dec 1, 2026, 5:48 PM MT: "If we make our own music, it's gonna burn a ton of tokens and it's probably not gonna sound good at least in my testing how much rather find royalty free music to play on the radio instead"
+- Dec 1, 2026, about 4:44 PM MT: "that limit should focus on mainly the game world getting all of those sounds put together and then the rest can be spent on some test dialogue I would love to hear how these conversations play with one another and make sure all that sounds good before I agree to spend an entire months worth of tokens on one application."
+- Dec 1, 2026, about 4:58 PM MT: "I think V4 uses a a lot of tokens so I may need to up the tokens to 25K to start off with. Update the plan with that that doesn't mean it should burn through all of them. It should just do all of the gameplay sounds that aren't talking and then generate some talking for me to review."
+- Dec 1, 2026, about 5:01 PM MT: "I'll leave it to you to specify what the sound should sound like we should definitely go in with something in mind"
+- Dec 1, 2026, about 5:01 PM MT: "Remember, this is a very like mature game for older people so it should have like a field to it not like Arcadia, a retro, feel premium and realistic, not silly."
+- Dec 1, 2026, about 5:08 PM MT: "It's 25K isn't enough to make all the sounds that don't include talking don't sacrifice the sound quality to make it work. Just let me know"
+- Dec 1, 2026, about 5:48 PM MT: "If we make our own music, it's gonna burn a ton of tokens and it's probably not gonna sound good at least in my testing how much rather find royalty free music to play on the radio instead"
 
 ## 2. The direction
 

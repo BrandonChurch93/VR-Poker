@@ -6,17 +6,17 @@ What the player can buy, what each thing does, and what happens when he puts his
 
 ## 1. What Brandon said
 
-- Dec 1, 2026, 5:01 PM MT: "One thing I forgot that is a major add-on that I do want to add in is a buy menu."
-- Dec 1, 2026, 5:01 PM MT: "if you break the liquor bottle you can buy a new one for the table and there could be other types of objects that we could like buy and grab and play around with."
-- Dec 1, 2026, 5:11 PM MT: "I think for buy it again, just like the lighter, whiskey, bottle, glass, beer, I don't think you should have to buy cards again that just be annoying. I think the card should always just come back to the player even if he throws them away that would just be good user experience. I don't think you should be able to buy your money again, and the keys who cares"
-- Dec 1, 2026, 5:11 PM MT: "I'm not saying we should build a flamethrower but something like that like some crazy thing that the people could react to like whoa that's super dangerous. What are you doing man"
-- Dec 1, 2026, 5:11 PM MT: "The menu I'm picturing is squares with the price on it. maybe you click on them and get it like expanded view and up top there's category tags like buy it again and then just different categories of stuff to buy."
-- Dec 1, 2026, 5:19 PM MT: "Let's get rid of the leaf blower, chainsaw, and the seltzer bottle. We can already pour drinks in people's faces. We probably want a reaction to that too."
-- Dec 1, 2026, 5:19 PM MT: "We need to think about like all the possibilities that the user could like do stuff to people whether it's like hit them with their hands or whatever"
-- Dec 1, 2026, 5:19 PM MT: "As far as the fire extinguisher, I think that's really cool, but I wouldn't want it to like permanently mess everything up like it shouldn't blow away. The cards are the money and if they do, they should kind of go back to where they're supposed to be just for user experience, and if we frost people up, they should over the course of a few seconds returned."
-- Dec 1, 2026, 5:19 PM MT: "It's your call if you want to keep the fire extinguisher or not I like the idea of everything else especially the hair tonic, which could repair what happens with the electric clippers or in sales case it will actually give him a full head of luxurious hair that would be pretty funny"
+- Dec 1, 2026, about 5:01 PM MT: "One thing I forgot that is a major add-on that I do want to add in is a buy menu."
+- Dec 1, 2026, about 5:01 PM MT: "if you break the liquor bottle you can buy a new one for the table and there could be other types of objects that we could like buy and grab and play around with."
+- Dec 1, 2026, about 5:11 PM MT: "I think for buy it again, just like the lighter, whiskey, bottle, glass, beer, I don't think you should have to buy cards again that just be annoying. I think the card should always just come back to the player even if he throws them away that would just be good user experience. I don't think you should be able to buy your money again, and the keys who cares"
+- Dec 1, 2026, about 5:11 PM MT: "I'm not saying we should build a flamethrower but something like that like some crazy thing that the people could react to like whoa that's super dangerous. What are you doing man"
+- Dec 1, 2026, about 5:11 PM MT: "The menu I'm picturing is squares with the price on it. maybe you click on them and get it like expanded view and up top there's category tags like buy it again and then just different categories of stuff to buy."
+- Dec 1, 2026, about 5:19 PM MT: "Let's get rid of the leaf blower, chainsaw, and the seltzer bottle. We can already pour drinks in people's faces. We probably want a reaction to that too."
+- Dec 1, 2026, about 5:19 PM MT: "We need to think about like all the possibilities that the user could like do stuff to people whether it's like hit them with their hands or whatever"
+- Dec 1, 2026, about 5:19 PM MT: "As far as the fire extinguisher, I think that's really cool, but I wouldn't want it to like permanently mess everything up like it shouldn't blow away. The cards are the money and if they do, they should kind of go back to where they're supposed to be just for user experience, and if we frost people up, they should over the course of a few seconds returned."
+- Dec 1, 2026, about 5:19 PM MT: "It's your call if you want to keep the fire extinguisher or not I like the idea of everything else especially the hair tonic, which could repair what happens with the electric clippers or in sales case it will actually give him a full head of luxurious hair that would be pretty funny"
 
-The list of things below is the planner's list as Brandon answered it on Dec 1, 2026, at 5:19 PM MT: he took out the leaf blower, the chainsaw and the seltzer bottle and liked the rest. The fire extinguisher stays (the planner's call, as he allowed). Dice and peanuts under Buy it again, where the menu lives, and how Sal sells are the planner's picks, told to Brandon in the handoff message, and he can change them.
+The list of things below is the planner's list as Brandon answered it on Dec 1, 2026, at about 5:19 PM MT: he took out the leaf blower, the chainsaw and the seltzer bottle and liked the rest. The fire extinguisher stays (the planner's call, as he allowed). Dice and peanuts under Buy it again, where the menu lives, and how Sal sells are the planner's picks, told to Brandon in the handoff message, and he can change them.
 
 ## 2. Three rules over everything here
 

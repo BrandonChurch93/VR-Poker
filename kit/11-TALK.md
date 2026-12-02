@@ -10,7 +10,7 @@ How the three men's lines are chosen, timed, shown and voiced. The words are fin
 - Nov 30, 2026, 12:24 PM MT: "I wanna keep super raunchy stuff and really bad language out of it but the occasional damn when someone has to fold or lose his money is totally fine."
 - Nov 30, 2026, 2:27 PM MT: "I also want the characters be able to talk amongst themselves so you're feeling like you're actually hanging out with a group of friends"
 - Nov 30, 2026, 2:27 PM MT, on captions: "probably an indication of who's actually talking maybe a little picture of their face". He said it of the films. Recommendations 12 and 14 (liked by Brandon Nov 30, 2026, 2:32 PM MT) put the same captions in the game, so the game can be judged before voices exist.
-- Dec 1, 2026, 4:49 PM MT: "Make sure they're using V4 on the voice model"
+- Dec 1, 2026, about 4:49 PM MT: "Make sure they're using V4 on the voice model"
 
 ## 2. The files
 

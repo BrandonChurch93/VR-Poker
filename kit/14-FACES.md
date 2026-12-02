@@ -6,7 +6,7 @@ How the three men are made to move, talk, laugh and look alive. This is the hard
 
 ## 1. What Brandon said
 
-- Dec 1, 2026, 6:10 PM MT: "I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking. If we need to build this in blender, that's totally OK. I'm gonna let you research and figure out the best way to do this whether we do it with code or blender first"
+- Dec 1, 2026, about 6:10 PM MT: "I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking. If we need to build this in blender, that's totally OK. I'm gonna let you research and figure out the best way to do this whether we do it with code or blender first"
 - Nov 30, 2026, 12:12 PM MT: "The people are done super well. They have good natural movements, a poll to choose from animations for throwing money down for looking at their cards, everyone feels alive."
 - Nov 30, 2026, 12:47 PM MT, on the stop-motion look: "I chose it because it looked like the most doable within VR."
 

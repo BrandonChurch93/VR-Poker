@@ -1,95 +1,85 @@
 # 01 · The brief: what is built and what Brandon receives
 
-Project: <FILL: project name, exactly as Brandon says it>.
-Project type: <FILL: film | game | interactive 3D piece | app or site | interactive 3D piece + film | 3D asset pack + film>.
+Project: VR Poker.
+Project type: game.
 
-This file states what is built, what Brandon receives at the end, and for any film, how it plays, cuts, and sounds. The subject itself is in `kit/02-SUBJECT.md`.
+This file states what is built and what Brandon receives at the end. The subject itself is in `kit/02-SUBJECT.md`.
 
 ## What it is
 
-<FILL: plain summary of what is built, what it does or shows, and what makes it worth watching or using.>
+A poker night in virtual reality. You sit at a round table in the back room of a bar in the 1980s with three puppet men made of clay: Big Sal, Vince and Donnie. You play five-card draw for cash, hand after hand, with your own two hands. The men play, talk among themselves, tell stories, laugh at each other, and notice what you do. Everything on the table can be picked up and used, and a house card lets you buy more things to play around with. When your money is gone the night is over, and you can start again.
 
-<FILL (Brandon's words, with date): Brandon's core direction for the feel, pace, or purpose.>
+This plan builds the game at the highest quality, finished and ready to be filmed. It is the first of three plans (`plan` in the config): the trailer is the second, and a lighter version that people play is the third.
 
-- Every film frame is computed from the same scene the product draws; nothing is a screen recording or made by a video generation model. (films and interactive 3D)
-- Product modes: <FILL: e.g. film only, live interactive app plus showcase film, game, or site>.
+Brandon's words:
+
+- Nov 30, 2026, 12:12 PM MT: "There's no achievements, or progression. It's literally just a vibe. The people are done super well." And: "Most of the work is just in the NCP's and how they react to the player."
+- Nov 30, 2026, 12:24 PM MT: "I think it's loose and funny a lot of cracking up borderline inappropriate jokes I wanna keep super raunchy stuff and really bad language out of it but the occasional damn when someone has to fold or lose his money is totally fine."
+- Nov 30, 2026, 12:55 PM MT: "we're building the unplayable super polished version delivering that as the trailer then we will go back and fix up the project with a secondary version that will show in web browsers when people actually wants to play it"
+- Nov 30, 2026, 12:57 PM MT: "I want this game to feel like a friend slop game."
+- Nov 30, 2026, 2:27 PM MT: "I also want the characters be able to talk amongst themselves so you're feeling like you're actually hanging out with a group of friends."
+- Nov 30, 2026, 2:32 PM MT: "I just wanna make sure what we make is a really awesome Product that will make an extremely awesome cinematic showcase video too demonstrating how alive these people are."
+- Dec 1, 2026, about 5:01 PM MT: "Remember, this is a very like mature game for older people so it should have like a field to it not like Arcadia, a retro, feel premium and realistic, not silly."
+- Dec 1, 2026, about 6:10 PM MT: "I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking."
+
+How these are read: "friend slop" is the feel of the game, a few friends fooling around; no online play is planned or prepared for (recommendation 7, liked by Brandon Nov 30, 2026, 2:32 PM MT). His "premium and realistic, not silly" is about how the game is made and how it sounds; the men are funny, the craft is not a joke.
+
+- Every picture and video of the game is computed from the same scene the game draws; nothing is a screen recording or made by a video generation model.
+- Product modes: a game, played live in a headset or with mouse hands in a desktop browser, and the same game stepped frame by frame for stills, previews and, later, the trailer.
 
 ## The idea
 
-<FILL: the single hook or proof the project must land.>
+Three men who are alive. If a person watching ten seconds of Sal, Vince and Donnie believes they are thinking, listening and enjoying themselves, the project has landed. The poker, the room and the things to play with are there to give them something to be alive about.
 
 ## The viewer
 
-- Primary viewer: <FILL: who watches or uses it, e.g. phone scroll with sound off>, hook window <FILL: hook seconds> seconds.
-- Secondary viewer (if any): <FILL: who else reviews it and what they look for>.
+- Primary viewer: the trailer's camera, and Brandon judging what it will see. His words (Nov 30, 2026, 12:55 PM MT): "the reality is nobody may ever play the game, but people will view the trailer so that's really the final deliverable". So every part is built to hold up in a close-up at film quality, not only from the seat. Hook window: none; this plan makes no film.
+- Secondary viewer: a person in a headset or at a desktop browser who opens the live address and plays a night. They look for whether the men react to them. At the film tier the game may run slowly; the rough tier is the one that must play smoothly (`tiers`).
 
-## Rules for the opening (films only)
+## The camera
 
-- Frame 0 is already a finished picture: <FILL: exact opening composition or camera>. No fade in and no title card.
-- Something visibly moves or changes inside the first `<FILL: hook seconds>` seconds.
-- Prompt opening (`With Prompt` cut): <FILL: yes or no>. If yes, see `kit/03-METHOD.md`, The prompt opening, and `kit/shared/openers.md`, Showcase film. Exact prompt text: <FILL (Brandon's words, with date): exact prompt text>. It cuts hard to frame 0 of the body without re-timing the body.
+- In play, the camera is the player's head, seated. The player never walks, and the game never moves the player's view.
+- In `capture` mode the camera is free: the seat with a scripted head, or any placed camera, including a close-up of a face or a hand at the film tier. `kit/05-ARCHITECTURE.md` gives the interface. The trailer will use it, so it is tested here.
+- Previews: the whole-hand preview is seen from the seat with a gently moving head, with cut-ins only where a gag would otherwise be missed. Clips of a face are close-ups.
 
-## Shot by shot (films only)
+## The soundtrack
 
-| Scene or shot | Span or length | Kind | What happens | Approved key(s) |
-| --- | --- | --- | --- | --- |
-| `<FILL: id>` | `<FILL: span or bars>` | `<FILL: clean or interface>` | `<FILL: action and camera move>` | `<FILL: key id(s) or None>` |
+- See `kit/shared/HOUSE-RULES.md`, Music and sound. The house rule on voiceover captions is for films; this game has its own captions, always on in the room (`kit/11-TALK.md`, section 6; recommendation 14, liked by Brandon Nov 30, 2026, 2:32 PM MT).
+- Music source: no music is generated. Brandon (Dec 1, 2026, about 5:48 PM MT): "If we make our own music, it's gonna burn a ton of tokens and it's probably not gonna sound good at least in my testing how much rather find royalty free music to play on the radio instead". The radio plays the finished recordings listed in `music` in the config (`kit/12-SOUND.md`, section 7). The trailer's music is not part of this plan; Brandon (Nov 30, 2026, 2:27 PM MT): "I will supply the music track before we start riding and planning the trailer."
+- Sound effects and ambience: `sound/sounds.json`, by the direction in `kit/12-SOUND.md`.
+- Voices: three voices Brandon designed and approved, on the model in `elevenlabs.voiceModel` only (`kit/11-TALK.md`, section 7).
+- ElevenLabs credit budget: `elevenlabs.cap` in the config. Brandon (Dec 1, 2026, about 4:58 PM MT): "I may need to up the tokens to 25K to start off with. Update the plan with that that doesn't mean it should burn through all of them. It should just do all of the gameplay sounds that aren't talking and then generate some talking for me to review." And (about 5:08 PM MT): "It's 25K isn't enough to make all the sounds that don't include talking don't sacrifice the sound quality to make it work. Just let me know."
+- Mix: in the room, live, by `mix` in the config; for a video, a deterministic offline mix from the event log by the same numbers (`kit/12-SOUND.md`, section 8). The game reads with the sound off: every spoken line has its caption.
 
-- Shortest shot: `<FILL: min shot length>`. Maximum shots: `<FILL: max shots>`.
-- Continuity rules: <FILL: e.g. side-of-frame lock, cumulative damage, or looping first/last frame>.
+## What Brandon receives
 
-## Timing (films only)
+- See `kit/shared/HOUSE-RULES.md`, File names. Every file is named from `export` in the config.
+- Along the way: statuses with the live address, screenshots and the newest finished preview [HOUSE-RULES 2 to 7, 5a], and the three review stops (`kit/08-BUILD-ORDER.md`).
 
-- Length: `<FILL: min seconds>` to `<FILL: max seconds>`, target `<FILL: target seconds>` at `<FILL: fps>` fps.
-- Before final music is locked, cut to `<FILL: default grid BPM and beats per bar, or supplied track map>`.
-- Once the track is locked, `cut/MAP.json` drives every cut and event. Write `cut/CUTLIST.json` (by frame) and `cut/CUES.md` (in words).
-- Fixed cuts and events: <FILL: list fixed landmarks and what happens on each, or "None">.
-- Cut tolerance: within `<FILL: tolerance>` frames of an accent. Hard cuts only unless listed here: <FILL: exceptions, or "None">.
-- Fitting priorities, highest first: <FILL: ordered list of timing priorities>.
+At the end:
 
-## The camera (films and interactive 3D)
-
-- <FILL: movement feel, allowed moves, and locked-camera rules.>
-- <FILL: interface vs. clean camera rules, if applicable.>
-- The builder writes `cut/SHOTS.md` with lens, move, framing, and focus for every shot. (films only)
-
-## The soundtrack (films and projects with audio)
-
-- See `kit/shared/HOUSE-RULES.md`, Music and sound.
-- See `kit/shared/HOUSE-RULES.md`, Voiceover.
-- Music source: <FILL (Brandon's words, with date): supplied track path and cut rules, generated candidates, or "None">.
-- Sound effects and ambience: <FILL: cue list and loudness targets, or "None">.
-- ElevenLabs credit budget: <FILL (Brandon's words, with date): 0 (no calls) or exact credit cap>.
-- Mix: deterministic offline mix from `cut/CUTLIST.json` at `<FILL: sample rate>`, `<FILL: loudness LUFS>`, true peak under `<FILL: true peak dB>`. Every frame reads with sound off.
-
-## Deliverables
-
-- See `kit/shared/HOUSE-RULES.md`, File names.
-- See `kit/shared/HOUSE-RULES.md`, Resolution and rendering (ask Brandon before final render: 4K only, 1080p only, or both with 1080p for the portfolio; MacBook Pro local render fits in about 150 GB free and deletes render files afterward [HOUSE-RULES.md, 8–9]).
-- See `kit/shared/HOUSE-RULES.md`, Portfolio Live link.
-
-Brandon receives at the end:
-
-1. <FILL: primary deliverable, e.g. hosted interactive app/game/site URL, or final film cuts (`With Prompt` and/or `Without Prompt`)>.
-2. <FILL: public review page URL (all films and interactive 3D + film), or delete if not a film>.
-3. <FILL: portfolio card still and looping video or clip (see The card below)>.
-4. <FILL: any extra project-specific deliverable, or delete>.
-
-## The card (portfolio card)
-
-See `kit/shared/HOUSE-RULES.md`, File names (portfolio files).
-
-- Length and format: `<FILL: seconds>` seconds at `<FILL: fps>` fps, no interface, no text, no sound.
-- Source: <FILL: cut from film frames starting on the chosen key, or seamless loop where the frame after the last matches frame 0>. Starting key (if cut from film): <FILL: key id or N/A>.
-- Framing: subject stays inside `<FILL: required card crop ratios, e.g. centred 4:3 and square>`.
-- Web copy: `<FILL: width>` px wide, max `<FILL: size or bitrate>`, plus frame 0 as the card still.
+1. The game at its live address: a whole night at the table, playable in a desktop browser with mouse hands and in a headset, with every reaction of the script, the buy menu, captions, and the sound that the credit cap has paid for.
+2. A preview video of one whole hand with banter and several gags, and the stills of Sal, Vince, Donnie, the room, the table, the hands and the buy menu, each beside its approved picture where it has one.
+3. The sound: every kept file, the samplers, the eight pieces of test talking, and the ledger of credits.
+4. `FILMING.md`, for the plan that films it: how to run `capture` at the film tier; the camera interface; every event the game can be told to play (a line, a gag, a hand of chosen cards, a thing bought and used); the measured cost of a frame at 1920x1080 and 3840x2160; and what is MEASURED and what is UNKNOWN.
+5. `README.md` and the repo at its final commit.
 
 ## Not in this project
 
-- <FILL: explicit exclusions, e.g. no text/logos in film body, no voiceover, no people, no vertical cut unless Brandon asks, no real brands, no video-generation frames.>
+- The trailer. No final film render, no With Prompt or Without Prompt cut, no public review page and no portfolio package (card loop and screenshot) are made here. They belong to the trailer's plan. The final resolution is asked there; Brandon (Nov 30, 2026, 2:27 PM MT): "For the final resolution asked me before final render".
+- The lighter version for headsets and browsers. Nothing here is cut down to make a headset run faster. Smooth play is asked only of the rough tier, which exists for testing.
+- Online play, other players, accounts, saved progress beyond what `kit/11-TALK.md` section 5 keeps, scores, achievements.
+- Walking or moving the player. The player stays in the seat.
+- A voice or a face for the player.
+- Floating panels, pointers, health bars or any game interface that hangs in the air. The three things that are allowed to show words are the captions, the help on the wrist watch, and the house card held in the hand.
+- Generated music. Real brands, logos, or real people. Anything raunchy, slurs, or hard swearing.
+- Blood, wounds, or a man hurt for real (`kit/13-SHOP.md`, section 2).
+- Any paid sound or voice past the cap, and any voice on a model other than `elevenlabs.voiceModel`.
+- Frames from a video generation model, and generated pictures used as textures of the approved look without a row in `ASSETS.md`.
 
 ## What the Builder may tune
 
-- Open to tuning: <FILL: camera numbers, easing, shot holds, non-fixed cuts, music cut ends within limits, item pick order>.
-- Not open to tuning: <FILL: scene/shot order, opening rules, fixed landmarks, exact prompt text, and anything Brandon specifies in review>.
+- Open to tuning: every number the config marks as a starting number; the timing and easing of every action; how the men's actions vary; how each man plays his cards inside his stated character (`game.men`); where things sit inside the layout of picture T; preview cameras; the choice between measured alternatives the kit asks to be measured.
+- Not open to tuning: the words of the script; who the three men are; the rules and stakes of the game; the approved pictures and the settled points; the things the buy menu sells and what the men do about them; the credit cap, the voice model and the order of spending; the three review stops.
+- Anything that would change what the player sees, hears or does beyond what this kit says goes to the manager first (`AGENTS.md`, The manager). The build does not wait for the answer; it works on something else.
 - Log every tuning decision in `kit/PROGRESS.md`.
