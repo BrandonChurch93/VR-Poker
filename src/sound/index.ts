@@ -115,6 +115,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         return start;
       }
       const context = audio;
+      // Silent until "Sit down": a browser that lets a page's audio run without a press is held all the same.
+      if (context.state === "running") await context.suspend().catch(() => {});
       loader = createLoader(
         {
           fetchBytes: deps.fetchBytes ?? browserFetch,
@@ -180,7 +182,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
-      if (player) void player.standUp();
+      player?.standUp();
     },
     /** Resolves when the button's share of the files is loaded (kit/02-SUBJECT.md, Progressive loading). */
     buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),

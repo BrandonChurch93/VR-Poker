@@ -76,14 +76,30 @@ describe("silent until Sit down", () => {
     expect((sound.parts().player?.master as FakeGain).gain.value).toBe(1);
     expect((sound.parts().player?.master as FakeGain).reaches(audio.destination)).toBe(true);
   });
-  it("is silent again when the player stands up", async () => {
+  it("is silent again when the player stands up, and plays again at the next press", async () => {
     const { audio, sound, night } = await page();
     night(60);
+    const before = audio.starts.length;
     sound.standUp();
-    await settle();
-    expect(audio.state).toBe("suspended");
+    expect((sound.parts().player?.master as FakeGain).gain.value).toBe(0);
     expect(sound.parts().player?.stats().playing).toBe(0);
     expect(audio.starts.every((s) => s.stopped !== null)).toBe(true);
+    night(60);
+    expect(audio.starts.length).toBe(before);
+    sound.sitDown();
+    await settle();
+    night(60);
+    expect(audio.starts.length).toBeGreaterThan(before);
+    expect((sound.parts().player?.master as FakeGain).gain.value).toBe(1);
+  });
+  it("holds a browser's audio that runs without a press until the press", async () => {
+    const site = madeUpSite();
+    const audio = new FakeAudio();
+    audio.state = "running";
+    const sound = createSound({ makeAudio: () => audio, fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true });
+    await sound.prepare();
+    expect(audio.state).toBe("suspended");
+    expect(audio.resumes).toBe(0);
   });
 });
 

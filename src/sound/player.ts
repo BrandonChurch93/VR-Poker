@@ -319,14 +319,16 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     } else l.setOrientation?.(f[0], f[1], f[2], u[0], u[1], u[2]);
   };
 
-  const silence = () => {
+  /** Ends everything that sounds, `after` seconds from now. */
+  const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
       try {
-        v.source.stop();
+        v.source.stop(audio.currentTime + after);
       } catch {
         // It had ended already.
       }
-      for (const n of [v.source, ...v.nodes]) n.disconnect();
+      // Cut at once, a voice is taken out of the graph; faded, it is left to run out under the closed master.
+      if (after <= 0) for (const n of [v.source, ...v.nodes]) n.disconnect();
     }
     keyed.clear();
     loose.clear();
@@ -340,14 +342,15 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
       if (audio.state !== "running") await audio.resume();
       ramp(master.gain, 1, TUNING.bedFadeSeconds);
     },
-    /** The night is over or the player left. */
-    async standUp() {
+    /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
+    standUp() {
       running = false;
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
-      silence();
+      silence(TUNING.stopFadeSeconds);
       events = null;
       cursor = 0;
-      await audio.suspend();
+      if (ducked) ramp(buses.effects.gain, 1, 0);
+      ducked = false;
     },
     /**
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
