@@ -363,17 +363,23 @@ def make(levels):
     Wc = S.raw(cm[None])[0]
     W = np.empty_like(P0)
     W[soft] = S.warp(P0[soft])
-    W[~soft] = Wc + (P0[~soft] - cm) * J
+    # the tooth rows, the gums and the tongue keep their own form; their width may be held below the skin's (a face
+    # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
+    W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
     for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
         if pname != "note":
             W[part == pname] += np.array(mv)
     shapes = {}
     step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
+    stiff = set(MANCFG["sculpt"].get("carriedAsTheJaw", []))
     for k, d in H["shapes"].items():
         nd = np.zeros_like(d)
         rows = np.where((d != 0).any(1))[0]
         rs, rm = rows[soft[rows]], rows[~soft[rows]]
-        nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+        if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
+            nd[rs] = d[rs] * J
+        else:
+            nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
@@ -946,7 +952,8 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
-            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin)
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"],
+                     tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
     if not prefix:

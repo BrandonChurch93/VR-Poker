@@ -10,25 +10,25 @@
   "note": "Sal by numbers. Places are in the common frame of look.json (metres, origin between the eyes, X his left, -Y front, Z up) on an average head before the scale; read off F1 and P1 as shares of the distance between his eyes.",
   "sculpt": {
     "scale": [
-      1.24,
+      1.15,
       1.12,
       1.0
     ],
     "ops": [
       {
         "op": "ramp",
-        "why": "long lower face: the mouth sits lower (F1: mouth 0.95 of the eye distance under the eyes)",
+        "why": "by measure_face.py against F1's rest panel: the nose's underside and the mouth line sit higher on F1 (0.562 and 0.659 of the head's height from the crown; the build had 0.623 and 0.745), and the gap between them is shorter",
         "masks": [
           {
             "axis": "z",
-            "from": -0.04,
-            "to": -0.078
+            "from": -0.02,
+            "to": -0.07
           }
         ],
         "move": [
           0,
           0,
-          -0.004
+          0.012
         ]
       },
       {
@@ -63,7 +63,7 @@
           }
         ],
         "scale": [
-          0.89,
+          0.84,
           1.0,
           1.0
         ],
@@ -96,18 +96,18 @@
       },
       {
         "op": "ramp",
-        "why": "long chin: below the mouth sits lower",
+        "why": "by measure_face.py against F1's rest panel: a third of F1's head lies below the mouth line (the build had a quarter); the chin and all under it go down",
         "masks": [
           {
             "axis": "z",
-            "from": -0.085,
-            "to": -0.12
+            "from": -0.075,
+            "to": -0.125
           }
         ],
         "move": [
           0,
           0,
-          -0.008
+          -0.028
         ]
       },
       {
@@ -244,8 +244,8 @@
         "masks": [
           {
             "axis": "z",
-            "from": -0.085,
-            "to": -0.108
+            "from": -0.09,
+            "to": -0.112
           },
           {
             "axis": "y",
@@ -254,7 +254,7 @@
           }
         ],
         "scale": [
-          1.45,
+          1.52,
           1.0,
           1.0
         ],
@@ -263,6 +263,52 @@
           0.07,
           0
         ]
+      },
+      {
+        "op": "ramp",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.108,
+            "to": -0.128
+          },
+          {
+            "axis": "y",
+            "from": 0.09,
+            "to": 0.06
+          }
+        ],
+        "scale": [
+          1.19,
+          1.0,
+          1.0
+        ],
+        "about": [
+          0,
+          0.07,
+          0
+        ],
+        "why": "by measure_face.py against F1's rest panel: F1 grows wider from 0.75 of the head's height down to the collar (0.656 to 0.713); the build tapered there"
+      },
+      {
+        "op": "blob",
+        "mirror": true,
+        "at": [
+          0.07,
+          0.03,
+          -0.052
+        ],
+        "radius": [
+          0.03,
+          0.05,
+          0.024
+        ],
+        "move": [
+          0.0055,
+          0,
+          0
+        ],
+        "why": "by measure_face.py against F1's rest panel: at 0.60 of the head's height the build was 0.052 narrower than F1 (0.673 against 0.725); the side of the cheek at the mouth's level comes out"
       },
       {
         "op": "blob",
@@ -748,22 +794,22 @@
         "line": [
           [
             0.0155,
-            0.0285
+            0.021
           ],
           [
             0.029,
-            0.0345
+            0.0265
           ],
           [
             0.046,
-            0.0345
+            0.0265
           ],
           [
             0.061,
-            0.0255
+            0.019
           ]
         ],
-        "halfWidth": 0.0095,
+        "halfWidth": 0.0065,
         "frontUntilY": 0.012,
         "heightM": 0.0085,
         "clay": "hair",
@@ -780,8 +826,8 @@
           },
           {
             "axis": "z",
-            "from": 0.058,
-            "to": 0.04
+            "from": 0.042,
+            "to": 0.026
           },
           {
             "axis": "z",
@@ -795,7 +841,7 @@
             "to": 0.076
           }
         ],
-        "heightM": 0.011,
+        "heightM": 0.007,
         "clay": "hair"
       },
       {
@@ -861,7 +907,7 @@
     "dome": {
       "note": "templates differ in how high the skull is above the brows; the top is brought to this height (before the ops) so both give the same man",
       "fromM": 0.045,
-      "topM": 0.113
+      "topM": 0.105
     },
     "lateOps": [
       {
@@ -949,6 +995,16 @@
     ],
     "eyeSetBackM": 0.004,
     "carryStep": 1.0,
+    "mouthPartsWidthShare": 0.85,
+    "mouthPartsWidthNote": "the tooth rows, gums and tongue are 0.85 as wide as the widened jaw would make them: at 1.0 the back teeth stood 5 to 8 mm outside the mouth's inner wall at rest (64 of 280 points of the upper row)",
+    "carriedAsTheJaw": [
+      "jawOpen",
+      "mouthClose",
+      "jawForward",
+      "jawLeft",
+      "jawRight"
+    ],
+    "carriedAsTheJawNote": "these shapes keep the template's own move, scaled as the teeth are scaled, and are not carried through the sculpt: a jaw that swings 25 mm crossed the pushes under the chin and tore (jawOpen p99 4.474 before)",
     "opsByTemplate": {
       "note": "pushes one template needs and the other does not; counted in that candidate's minutes"
     },
