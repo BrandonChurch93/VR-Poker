@@ -21,6 +21,24 @@
   "meta_row": "sil: neutral; (none - silence)",
   "use": "between words where the timing shows a gap, and at the start and end of a line"
  },
+ "stutters": {
+  "added": "Dec 1, 2026, about 10:53 PM MT, after the manager's addendum 001 (kit/addenda/001-shop-lines.md, section 3, point 2)",
+  "form": "one or more single letters joined by hyphens to a word that starts with the same letter, as in 'W-w-what' (row G4.24, Donnie). 't-shirt' and 'x-ray' are not stutters: the word starts with another letter.",
+  "rule": "The mouth makes the word's first sound once for each single letter, then says the word. It never says the name of the letter.",
+  "first_sound": "The first phoneme of the word's main dictionary entry, stress stripped; not the letter. 'what' is W AH1 T, so the sound is W (MEASURED from the dictionary). A word like 'know' gives N and 'phone' gives F (OWN reading of the rule; no such row exists).",
+  "example": {
+   "row": "G4.24",
+   "written": "W-w-what",
+   "sounds": "W | W | W AH1 T",
+   "visemes": "viseme_U | viseme_U | viseme_U viseme_aa viseme_DD",
+   "basis": "W to viseme_U is an OWN row of the table below"
+  },
+  "never": "Never look the single letter up. The dictionary's entry for 'w' is the letter's name, D AH1 B AH0 L Y UW0 (MEASURED), which is what a plain split on hyphens would have used.",
+  "shape_of_each_repeat": "OWN reading, not tried on a head: each repeat reaches the first sound's shape, briefly, then eases part of the way back toward rest before the next one; it does not go all the way to viseme_sil, and the last repeat runs straight into the word.",
+  "checks": "If the first sound has lips_closed (M, B, P) or lip_to_teeth (F, V), every repeat is a closure or a contact of its own: each counts toward the build's checks and each gets a whole step when the curves are stepped (kit/14-FACES.md, section 5).",
+  "timing": "With a voice: each single letter and its hyphen is a span of characters with its own timing, and that span is one repeat. Without a voice: the letters and hyphens count as characters like any others, so the repeats get their share of the line's silent length. How a voice will speak and time a written stutter is UNKNOWN; the addendum says no voice call is made for these rows (STATED, its section 3, point 8).",
+  "rows": "pipeline/faces/records/dict_coverage.json lists every row with a stutter under `stutters` (MEASURED: 1 row, G4.24, in the 657 rows of Dec 1, 2026)"
+ },
  "checks": {
   "lips_closed": [
    "B",

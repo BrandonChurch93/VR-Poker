@@ -24,6 +24,17 @@ WHAT IT DOES
   when the whole is not in the dictionary, as its parts; it counts as found when the whole or every
   part is found. A word is "found" only by an exact entry: no rule is applied here, so the count of
   missing words is the true size of the gap the letters route has to fill.
+
+  One exception, because it is not a word at all: a STUTTER. "W-w-what" (row G4.24) is one or more
+  single letters joined by hyphens to a word that starts with the same letter. The mouth makes the
+  word's first sound once for each single letter and then says the word; it never says the name of
+  the letter ("double-u"). So a stutter is counted as ONE use of its word ("what"), the single
+  letters are not counted as words and are never looked up, and the record lists every row that has
+  one with the sounds the mouth makes. The first sound is read from the word's main dictionary
+  entry, not from the letter: "what" gives W, and a word such as "know" would give N, not K.
+
+  When the script has more rows than the record already on disk, the old record's counts are kept
+  in the new one under `previous_record`, so the two can be read side by side.
 """
 import argparse
 import hashlib
@@ -76,6 +87,25 @@ def words_of(text):
     return out
 
 
+STUTTER = re.compile(r"^((?:[^\W\d_]-)+)([^\W\d_][^\W_']*(?:'[^\W_']*)*(?:-.+)?)$")
+
+
+def stutter_of(tok):
+    """'w-w-what' -> (2, 'what'). None when the token is not a stutter.
+
+    A stutter is one or more single letters, each followed by a hyphen, then a word that starts with
+    that same letter. 't-shirt', 'a-ha' and 'x-ray' are not: the word starts with another letter.
+    """
+    m = STUTTER.match(tok)
+    if not m:
+        return None
+    letters = m.group(1).split("-")[:-1]
+    word = m.group(2)
+    if any(ch != word[0] for ch in letters):
+        return None
+    return len(letters), word
+
+
 def lookup(word, d):
     """Returns (found, how, parts_missing)."""
     if word in d:
@@ -93,6 +123,10 @@ def kind_of_other(word, d, foreign_words):
             "; an English entry with this spelling exists but is the wrong sound" if word in d else "")
     if word.endswith("'s") and word[:-2] in d:
         return "possessive or contraction of a word that is in the dictionary (" + word[:-2] + ")"
+    for i in range(3, len(word) - 2):                     # two words written as one
+        if word[:i] in d and word[i:] in d:
+            return ("no entry; written as one word, and both halves are in the dictionary ("
+                    + word[:i] + " + " + word[i:] + ")")
     return "no entry"
 
 
@@ -129,8 +163,25 @@ def main():
     hyphenated = {}
     foreign_words = defaultdict(list)
     capitalised = defaultdict(set)      # words written with a capital away from a sentence start
+    stutters = []
     for r in spoken_rows:
         for w in words_of(r["spoken"]):
+            st = stutter_of(w)
+            if st:
+                repeats, word = st
+                main = d.get(word, [None])[0]          # the dictionary's main entry for the word
+                first = re.sub(r"\d", "", main[0]) if main else None
+                stutters.append({
+                    "row": r["id"], "speaker": r.get("speaker"), "written": w, "word": word,
+                    "repeats_before_the_word": repeats,
+                    "word_in_dictionary": word in d,
+                    "word_pronunciation": " ".join(main) if main else None,
+                    "first_sound": first,
+                    "sounds_the_mouth_makes": (" | ".join([first] * repeats + [" ".join(main)])
+                                               if main else None),
+                    "spoken": r["spoken"],
+                })
+                w = word                               # counted as one use of the word itself
             total += 1
             count[w] += 1
             if r["id"] not in where[w]:
@@ -173,6 +224,28 @@ def main():
     missing_tokens = sum(count[w] for w in missing)
     rows_touched = sorted({i for w in missing for i in where[w]})
 
+    # keep the counts of an older record made from fewer rows, so both can be read side by side
+    previous = None
+    try:
+        old = json.loads(Path(args.out).read_text(encoding="utf-8"))
+        if old["script"]["rows"] != len(rows):
+            previous = {
+                "measured_at_mountain_time": old.get("measured_at_mountain_time"),
+                "script": old["script"],
+                "counts": {k: v for k, v in old["counts"].items() if k != "note"},
+                "missing_words": sorted(e["word"] for g in old["missing_by_group"].values() for e in g),
+                "note": "the record this one replaced, made by this script before the stutter rule existed; "
+                        "none of those rows has a stutter, so the rule changes none of its numbers",
+            }
+        else:
+            previous = old.get("previous_record")
+    except (OSError, KeyError, ValueError):
+        pass
+    newly_missing = None
+    if previous:
+        before = set(previous["missing_words"])
+        newly_missing = [{"word": w, "rows": where[w]} for w in missing if w not in before]
+
     record = {
         "what": "Phase 0: coverage of the game's spoken words by the CMU Pronouncing Dictionary. "
                 "MEASURED by pipeline/faces/dict_coverage.py; exact entries only, no rules applied.",
@@ -206,7 +279,18 @@ def main():
         },
         "splitting": "lower case; curly apostrophes straightened; dashes and ellipses separate words; apostrophes kept "
                      "inside, at the end and at the start of a word; a hyphenated word is found when the whole or "
-                     "every part has an entry",
+                     "every part has an entry; a stutter (single letters joined by hyphens to a word that starts "
+                     "with the same letter) counts as one use of that word",
+        "stutters": {
+            "rule": "One or more single letters joined by hyphens to a word that starts with the same letter. The "
+                    "mouth makes the word's first sound once for each single letter, then the word; never the "
+                    "name of the letter. The first sound is the first phoneme of the word's main dictionary entry.",
+            "rows_with_a_stutter": len({x["row"] for x in stutters}),
+            "row_ids": sorted({x["row"] for x in stutters}),
+            "found": stutters,
+        },
+        "previous_record": previous,
+        "missing_words_new_since_previous_record": newly_missing,
         "missing_by_group": {g: groups.get(g, []) for g in
                              ("names", "dropped g", "slang", "numbers and money", "other")},
         "missing_group_counts": {g: len(groups.get(g, [])) for g in
@@ -233,6 +317,9 @@ def main():
     print("dropped g found as spelled", dropped_g_found)
     print("capitalised", {w: v["in_dictionary"] for w, v in record["capitalised_words_away_from_a_sentence_start"].items()})
     print("several pronunciations", len(several), len(several_real))
+    print("stutters", [(x["row"], x["written"], x["sounds_the_mouth_makes"]) for x in stutters])
+    print("previous", previous and previous["counts"])
+    print("newly missing", newly_missing)
 
 
 if __name__ == "__main__":

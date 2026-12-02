@@ -2,6 +2,8 @@
 
 Made Dec 1, 2026, between 9:29 PM and about 9:45 PM MT (America/Boise), by the faces helper, on branch `agent/pipeline-faces`. It covers the last two items of `kit/14-FACES.md`, section 8: the speed of the model candidate on this workspace's processor with its licence saved, and the pronouncing dictionary for the letters route with its licence.
 
+**Updated Dec 1, 2026, about 10:53 PM MT**, after the manager's addendum 001 (`kit/addenda/001-shop-lines.md`, section 3, point 2; main at `6ab76ac`). `script/lines.json` grew from 555 rows to 657. The dictionary coverage below was measured again on the 657 rows, and a rule for stutters was added for row G4.24. The earlier coverage numbers, made at 9:37 PM MT from 555 rows, are kept beside the new ones and inside the record under `previous_record`. Job 1, the model, was not run again: nothing in it depends on the script.
+
 Every claim is labelled. **MEASURED**: run here. **STATED**: read somewhere, address given. **UNKNOWN**: not found out.
 
 No paid call was made. Nothing under `script/` or `references/approved/` was touched. The model, the dictionary and the speech are not in the repo; they sit under `.tools/` (git-ignored) and each script's header says how to fetch exactly the same files.
@@ -32,7 +34,8 @@ No paid call was made. Nothing under `script/` or `references/approved/` was tou
 | Model licence | Apache-2.0 on the card; the model repo has **no licence file** | STATED / MEASURED |
 | Dictionary | CMU Pronouncing Dictionary, `cmusphinx/cmudict` at commit `7479086`, 135,166 entries, 3.6 MB | MEASURED |
 | Dictionary licence | Carnegie Mellon's own two-clause BSD-style licence; use "completely unrestricted", credit asked for | MEASURED (text saved) / STATED (README) |
-| Coverage | 498 rows with speech, 2,690 words, 692 distinct, **685 found, 7 missing** (5 rows) | MEASURED |
+| Coverage (657 rows, measured again at 10:52 PM MT) | 598 rows with speech, 3,489 words, 790 distinct, **782 found, 8 missing** (6 rows). Before, from 555 rows: 498 rows with speech, 2,690 words, 692 distinct, 685 found, 7 missing (5 rows) | MEASURED |
+| Stutters | 1 row, G4.24 ("W-w-what"): the sound W twice, then the word | MEASURED |
 
 ## Job 1. The model candidate, wav2arkit_cpu
 
@@ -69,7 +72,7 @@ Unit: seconds of computing for each second of sound. Lower is faster; 1.0 would 
 - The script was run three times in all. Warm medians moved between 0.031 and 0.042 from run to run; the table is the last run, which is the committed record.
 - Peak memory: 1,647 MB for the 30 s clip (after six runs in one process; 1,052 MB after a single run), 561 MB for the 3 s clip. Memory grows with the length of the clip, so long sounds should be cut into lines first, which the game does anyway.
 - The model card says "~45ms per second of audio" and "22× faster than realtime" (STATED, https://huggingface.co/myned-ai/wav2arkit_cpu). Here it was 0.033, about 30 times faster than real time, on 4 threads.
-- Arithmetic, not a measurement: if the 498 spoken rows average 3 s each (UNKNOWN; there are no voices yet), that is about 25 minutes of sound and about 50 seconds of computing.
+- Arithmetic, not a measurement: if the 598 spoken rows (498 before addendum 001) average 3 s each (UNKNOWN; there are no voices yet), that is about 30 minutes of sound and about 60 seconds of computing.
 
 ### What goes in, what comes out
 
@@ -163,19 +166,26 @@ Do not take it from the `cmudict` package on PyPI: that wrapper's own code is GP
 
 ### Coverage of the game's words (all MEASURED, `records/dict_coverage.json`)
 
-| | |
-| --- | --- |
-| Rows in `script/lines.json` | 555 |
-| Rows with speech | 498 (the other 57 are 47 sounds and 10 cues, with `spoken` empty or absent) |
-| Total words | 2,690 |
-| Distinct words | 692 |
-| Distinct words found | 685 (99.0%) |
-| Distinct words missing | 7, each used once, in 5 rows |
-| Share of all word uses found | 99.74% |
+The script grew on Dec 1, 2026 (addendum 001: 100 spoken lines and 2 cues, blocks G1 to G5, H1, H2). "Now" was measured at 10:52 PM MT on the 657 rows. "Before" was measured at 9:37 PM MT on the 555 rows the script had then. The older rows were not changed: counted alone with today's script, they still give 2,690 words and 692 distinct (MEASURED).
 
-How words were split: lower case; dashes and "..." separate words; punctuation stripped; an apostrophe is kept inside a word, at its end, and at its start (`'em`, which the dictionary lists that way). A hyphenated word is looked up whole, then as its parts. A word counts as found only through an exact entry; no rule was applied.
+| | Now: 657 rows | Before: 555 rows |
+| --- | --- | --- |
+| Rows in `script/lines.json` | 657 | 555 |
+| Rows with speech | 598 | 498 |
+| Rows without speech (`spoken` empty or absent) | 59: 47 sounds, 12 cues | 57: 47 sounds, 10 cues |
+| Total words | 3,489 | 2,690 |
+| Distinct words | 790 | 692 |
+| Distinct words found | 782 (99.0%) | 685 (99.0%) |
+| Distinct words missing | 8, each used once, in 6 rows | 7, each used once, in 5 rows |
+| Missing by exact entry alone (counting the Swedish `dig` as found) | 7 | 6 |
+| Share of all word uses found | 99.77% | 99.74% |
+| Rows with a stutter | 1 (G4.24) | 0 |
 
-The seven missing words:
+The 100 new lines hold 799 words and brought 98 new distinct words. One of them is missing: `flamethrower` (G4.06).
+
+How words were split: lower case; dashes and "..." separate words; punctuation stripped; an apostrophe is kept inside a word, at its end, and at its start (`'em`, which the dictionary lists that way). A hyphenated word is looked up whole, then as its parts. A word counts as found only through an exact entry; no rule was applied, with one exception: a stutter (next heading) is counted as one use of its word.
+
+The eight missing words. Seven are the same seven as before; `flamethrower` is new:
 
 | Group | Word | Row | Why |
 | --- | --- | --- | --- |
@@ -185,13 +195,29 @@ The seven missing words:
 | Numbers and money | `'74` | C2.05 | A number written in digits. `seventy` and `four` are both in the dictionary |
 | Other | `felt's` | C2.04 | "The felt's ruined": `felt` is in, the form with `'s` is not |
 | Other | `opener's` | C4.04 | "Opener's on the crate": `opener` is in, the form with `'s` is not |
-| Other | `jag`, `älskar`, `dig` | D1.157 | Vince's line "Jag älskar dig." is Swedish. `jag` and `älskar` have no entry. `dig` has an English entry, which is the wrong sound, so it is counted as missing. By exact entry alone the missing count would be 6 |
+| Other, **new with addendum 001** | `flamethrower` | G4.06 | Sal: "He made a flamethrower." No entry as one word; `flame` and `thrower` are both in the dictionary |
+| Other | `jag`, `älskar`, `dig` | D1.157 | Vince's line "Jag älskar dig." is Swedish. `jag` and `älskar` have no entry. `dig` has an English entry, which is the wrong sound, so it is counted as missing. By exact entry alone the missing count would be 7 (6 before) |
 
 Also worth knowing:
 
 - Three hyphenated words have no entry as a whole but every part has one, so they count as found: `co-signed` (D2.65), `five-card` (A2.01, E1.14), `three-dollar` (C6.20).
-- 135 of the found words have more than one pronunciation in the dictionary; for 122 the sounds differ, not only the stress (`a`, `the`, `and`, `use`, `does`, …). The letters route must pick one. The list is in the record. Taking the first entry is the usual choice. Which is right in each line is UNKNOWN until heard.
+- 148 of the found words have more than one pronunciation in the dictionary; for 135 the sounds differ, not only the stress (before, from 555 rows: 135 and 122) (`a`, `the`, `and`, `use`, `does`, …). The letters route must pick one. The list is in the record. Taking the first entry is the usual choice. Which is right in each line is UNKNOWN until heard.
 - `spoken` holds the words only. Bracketed directions and wordless sounds are in other fields and were not counted.
+
+### Stutters
+
+Row G4.24, Donnie, teeth chattering: "W-w-what did I do? I didn't do anything!"
+
+- **The form.** One or more single letters joined by hyphens to a word that starts with the same letter. `t-shirt` and `x-ray` are not stutters, because the word starts with another letter; `five-card` is not, because its first part is not a single letter.
+- **What the mouth does.** It makes the word's first sound once for each single letter, then says the word. It never says the name of the letter. This is the manager's ruling (STATED, `kit/addenda/001-shop-lines.md`, section 3, point 2).
+- **G4.24.** `what` is `W AH1 T` in the dictionary's main entry, so the mouth makes `W | W | W AH1 T`. In speech shapes by the starting table: `viseme_U`, `viseme_U`, then `viseme_U viseme_aa viseme_DD`. MEASURED from the dictionary; the W row of the table is OWN reading.
+- **Why it needed a rule.** A plain split on hyphens looks up `w`, and the dictionary's entry for `w` is the letter's name, `D AH1 B AH0 L Y UW0` (MEASURED). The script as it stood at 9:37 PM MT would have counted the word as found through its parts and handed the letters route "double-u, double-u, what".
+- **How many.** 1 row has a stutter, G4.24, out of 657 (MEASURED). The 555 older rows have none. The record lists each one under `stutters`, with the row, the word, the number of repeats and the sounds.
+- **How it is counted.** As one use of the word (`what`). The single letters are not counted as words and are never looked up.
+- **The first sound comes from the pronunciation, not the letter.** A stutter on `know` would repeat N, on `phone` F, on `who` HH. OWN reading of the rule; no such row exists.
+- **For the letters route** (also written into `phoneme_to_viseme.json` under `stutters`; OWN reading, not tried on a head): each repeat reaches the first sound's shape briefly and eases part of the way back toward rest, not all the way to `viseme_sil`; the last repeat runs straight into the word.
+- **Closures.** When the first sound is M, B or P, or F or V, every repeat is a closure or a lip-to-teeth contact of its own. Each counts toward `faces.checks` and each gets a whole step when the curves are stepped (`kit/14-FACES.md`, section 5). W is neither.
+- **Timing.** With a voice, each single letter with its hyphen is a span of characters with its own timing, and that span is one repeat. Without a voice, the letters and hyphens are characters like any others and take their share of the line's silent length. How a voice will speak and time a written stutter is UNKNOWN. No voice call is made for the rows of the addendum (STATED, its section 3, point 8).
 
 ### What would fill the gaps
 
@@ -199,19 +225,20 @@ Not built, as asked. Licences are STATED from each project's GitHub licence fiel
 
 | Option | Covers | Licence | Notes |
 | --- | --- | --- | --- |
-| **A hand-written exceptions file** in this repo, checked before the dictionary | All seven, and any later oddity | The repo's own; no outside terms, as long as entries are written by hand and not copied from the dictionary | Seven lines today. The only option that gets the Swedish line right. Recommended as the base |
+| **A hand-written exceptions file** in this repo, checked before the dictionary | All eight, and any later oddity | The repo's own; no outside terms, as long as entries are written by hand and not copied from the dictionary | Eight lines today (seven before addendum 001). The only option that gets the Swedish line right. Recommended as the base |
 | A rule for `'s` | `felt's`, `opener's`, `donnie's` and any future one | Own rule, no licence | Look up the word without `'s`, then add one sound: S after P, T, K, F, TH; IH Z after S, Z, SH, ZH, CH, JH; Z otherwise |
+| A rule for two words written as one | `flamethrower` | Own rule, no licence | When a word has no entry, try each split into two words that both have one (`flame` + `thrower`) and join their sounds. It can guess wrong on other words, so one exceptions line is safer |
 | A rule for a dropped g | None needed today | Own rule, no licence | `talkin'` looked up as `talking`, with the final NG changed to N. Cheap to have ready if lines change |
 | A rule for digits | `'74` | Own rule; or `inflect` (MIT, STATED on PyPI, version 7.6.0) | Simplest is one exceptions line: `'74` as `seventy four` |
 | g2p-en, https://github.com/Kyubyong/g2p | Any English word, guessed | Apache-2.0 | A small neural guesser trained on this same dictionary; gives ARPAbet directly. Needs numpy, nltk, inflect, distance (STATED on PyPI, version 2.1.0). Last pushed Jan 2023 |
-| Phonetisaurus, https://github.com/AdolfVonKleist/Phonetisaurus | Any English word, guessed | BSD-3-Clause | Must be trained on the dictionary first and needs OpenFst. Heavy for seven words |
+| Phonetisaurus, https://github.com/AdolfVonKleist/Phonetisaurus | Any English word, guessed | BSD-3-Clause | Must be trained on the dictionary first and needs OpenFst. Heavy for eight words |
 | Flite, https://github.com/festvox/flite | Any English word, guessed | Carnegie Mellon's own BSD-like licence (STATED in its `COPYING`: free to use and distribute, keep the notice, mark changes) | A small C program with letter-to-sound rules built from this dictionary |
 | eSpeak NG, https://github.com/espeak-ng/espeak-ng | Any word, many languages | GPL-3.0 | Its sound names are its own and need a table to ARPAbet. Copyleft: by `kit/14-FACES.md` section 7 it would stay in `pipeline/` and never ship. Whether its Swedish voice handles D1.157 well is UNKNOWN (not run) |
 | CharsiuG2P, https://github.com/lingjzhu/CharsiuG2P | Many languages, guessed | MIT | A neural model; gives IPA, which needs a table to ARPAbet. Not run |
 | misaki, https://github.com/hexgrad/misaki | English, guessed | Apache-2.0 | Not run; its sound names are not ARPAbet |
 | Not suitable | | | gruut (MIT) is archived. Sequitur G2P is GPL-2.0, phonemizer GPL-3.0. DeepPhonemizer's licence was not confirmed (UNKNOWN) |
 
-Suggested: the exceptions file plus the `'s` rule. With 7 missing words out of 692, a guessing tool adds an install and a licence to track for no gain; it is worth having only if the script grows a lot. Any guessed pronunciation should be written into the exceptions file and read by a person, not trusted at bake time.
+Suggested: the exceptions file plus the `'s` rule. With 8 missing words out of 790 (7 out of 692 before addendum 001), a guessing tool adds an install and a licence to track for no gain; it is worth having only if the script grows a lot. Any guessed pronunciation should be written into the exceptions file and read by a person, not trusted at bake time.
 
 ### The starting table, `phoneme_to_viseme.json`
 
@@ -234,6 +261,7 @@ Suggested: the exceptions file plus the `'s` rule. With 7 missing words out of 6
 | Python 3.14 | Expected to have no onnxruntime wheel; it has one | Noted above. 3.12 was already in use |
 | First split of words | Broke `älskar` at the `ä` and counted `lskar` | Fixed to keep letters of any alphabet; the row is now grouped as foreign |
 | A compiled Python file (`__pycache__`) | Was committed by mistake in one commit on this branch (29 kB) | Removed in the next commit; `pipeline/faces/.gitignore` now keeps them out. History was not rewritten |
+| "W-w-what" (G4.24, added by addendum 001) | The first version of `dict_coverage.py` would have looked up the letter `w` and found its name, "double-u" | Stutter rule added on Dec 1 at about 10:53 PM MT; the row is listed in the record |
 | Jaw against loudness | Low (0.03; 0.23 at best) | Checked a shift of up to 20 frames and a smoothed version (0.09): still low. Recorded as a caution, not a verdict; one clip only |
 
 ## Not done, and UNKNOWN
