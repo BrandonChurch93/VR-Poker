@@ -49,10 +49,25 @@ os.makedirs(OUT, exist_ok=True)
 REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
 SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
-CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+CLAY = {"skin": None, "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
         "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+
+
+def hex_linear(h):
+    """a colour of the config ("#rrggbb", as the eye reads it) as the three linear numbers a point's paint is kept in."""
+    s = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in s)
+
+
+# ONE CLAY (ruling B212): the look's config is the one home of the skin's colour. The skin part's paint is
+# config/look.json materials.clay.colourA; it was a number of this file (0.62, 0.34, 0.27 = #ce9e8e) until 2 December.
+# What is mixed from it point by point moves with it: the lips' tint, the nostrils' shade, the fade into the hair's clay.
+CLAY_FROM = os.path.join(HERE, "..", "..", "..", "config", "look.json")
+CLAY_HEX = json.load(open(CLAY_FROM))["materials"]["clay"]["colourA"]
+CLAY["skin"] = hex_linear(CLAY_HEX)
+REC["clay_skin"] = dict(read_from="config/look.json materials.clay.colourA", colour=CLAY_HEX, linear=[round(x, 4) for x in CLAY["skin"]])
 
 
 def lap(name):
