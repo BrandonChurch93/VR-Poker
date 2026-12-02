@@ -7,7 +7,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
-import { levelLufs, RATE } from "../../../tools/lib/mixer.mjs";
+import { levelLufs, narrowBand, RATE } from "../../../tools/lib/mixer.mjs";
+import { speakerBand } from "../../../tools/mix.mjs";
 import { bedIdsOf, decode as mixDecode } from "../../../tools/lib/loader.mjs";
 import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
@@ -120,11 +121,60 @@ export const mixLevel = (file) => {
   const { lufs, measure } = levelLufs([mixDecode(file)], RATE);
   return Number.isFinite(lufs) ? { lufs: r1(lufs), measure } : { measure };
 };
-/** M31: every piece of a bed (a loop is one) carries `lufs` and `measure`, measured on each shipped file. A one-shot carries none. */
+/**
+ * The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness
+ * after that band." Which row goes through which band is the mixer's own rule, `speakerBand` of tools/mix.mjs: an id
+ * that starts with "tape." takes TUNING.tapeBandHz, a row of kind "music" and `bed.radio_static` take
+ * TUNING.radioBandHz (both numbers are the game's, src/sound/tuning.ts), every other row none. The band is the
+ * mixer's own `narrowBand` of tools/lib/mixer.mjs. Both are imported and not copied, by the lead's word of 6:47 AM MT.
+ */
+export const bandOf = (row) => speakerBand({ id: row.id, kind: row.kind });
+const r2 = (x) => Math.round(x * 100) / 100;
+/**
+ * M39: the loudness of a whole shipped file after its band, by B64's measure (`levelLufs` on the file as the mix
+ * decodes it, one channel). Measured once, at ship, and stored: nothing is measured when the game runs.
+ * Returns { lufsAfterBand, bandHz, lufsBeforeBand, bandChangesDb }, to a hundredth; a silent file has no number.
+ */
+export const levelAfterBand = (file, band) => {
+  const samples = mixDecode(file);
+  const before = levelLufs([samples], RATE).lufs;
+  const after = levelLufs([narrowBand(samples, band)], RATE).lufs;
+  return Number.isFinite(after) && Number.isFinite(before) ? { lufsAfterBand: r2(after), bandHz: [...band], lufsBeforeBand: r2(before), bandChangesDb: r2(after - before) } : { bandHz: [...band] };
+};
+/**
+ * M31: every piece of a bed (a loop is one) carries `lufs` and `measure`, measured on each shipped file. A one-shot
+ * carries none. M39: a row that plays through a band carries `lufsAfterBand` too, measured on the same files.
+ */
 export const listLevels = (row, entries, ctx) => {
-  if (!isBed(row)) return entries;
-  for (const e of entries) for (const set of ctx.sets) if (e.files?.[set.name]?.file) Object.assign(e.files[set.name], mixLevel(path.join(ctx.root, e.files[set.name].file)));
+  const band = bandOf(row);
+  for (const e of entries) for (const set of ctx.sets) if (e.files?.[set.name]?.file) {
+    const file = path.join(ctx.root, e.files[set.name].file);
+    if (isBed(row)) Object.assign(e.files[set.name], mixLevel(file));
+    if (band) Object.assign(e.files[set.name], levelAfterBand(file, band));
+  }
   return entries;
+};
+/** M39: the lines of audio/records/AFTER-BAND.md, from the list's record. Every number is MEASURED at ship. */
+export const afterBandLines = (m, sets, when) => {
+  const rows = [...(m.sfx ?? []), ...(m.music ?? [])].filter((e) => sets.some((s) => Array.isArray(e.files?.[s.name]?.bandHz)));
+  return [
+    "# The loudness after the band (M39)",
+    "",
+    `Written by \`npm run sound -- ship\` (${when}). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.`,
+    "",
+    "- The manager's call M39 (Dec 2, 2026, 6:44 AM MT): \"a piece that plays through a band is levelled by its loudness after that band.\" Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.",
+    "- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.",
+    "- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. \"Before\" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.",
+    "- The list (`public/audio/manifest.json`) carries the number of the first set's file, where it carries `lufs`.",
+    "- How any of it sounds: UNKNOWN. Nobody in the build can hear.",
+    "",
+    "| Row | Set | File | Band (Hz) | Before the band (LUFS) | After the band, `lufsAfterBand` (LUFS) | The band changes it by (dB) |",
+    "|---|---|---|---|---|---|---|",
+    ...rows.flatMap((e) => sets.filter((s) => e.files?.[s.name]?.bandHz).map((s) => { const f = e.files[s.name]; return `| \`${e.id}\` | ${s.name} | \`${f.file}\` | ${f.bandHz.join(" to ")} | ${f.lufsBeforeBand ?? "none"} | ${f.lufsAfterBand ?? "none"} | ${f.bandChangesDb ?? "none"} |`; })),
+    "",
+    `Rows through a band: ${rows.length}. With \`lufsAfterBand\` on every set's file: ${rows.filter((e) => sets.every((s) => typeof e.files?.[s.name]?.lufsAfterBand === "number")).length}.`,
+    "",
+  ];
 };
 
 /**
@@ -748,7 +798,7 @@ export const gameManifest = (m) => {
     const f = e.files[first];
     const L = e.loop?.sets?.[first];
     const item = (items[e.row] ??= { kind: e.loop ? "loop" : "sound", pieces: [] });
-    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), ...(f.measure ? { measure: f.measure } : {}), peakDb: f.peakDb, index: item.pieces.length, id: e.id, take: e.take, source: e.source });
+    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), ...(f.measure ? { measure: f.measure } : {}), ...(typeof f.lufsAfterBand === "number" ? { lufsAfterBand: f.lufsAfterBand } : {}), peakDb: f.peakDb, index: item.pieces.length, id: e.id, take: e.take, source: e.source });
   }
   for (const e of m.voice) {
     const f = e.files[first];
@@ -767,7 +817,7 @@ export const gameManifest = (m) => {
   for (const e of m.music ?? []) {
     const f = e.files[first];
     if (!f) continue;
-    items[e.id] = { kind: "music", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, lufs: f.lufs, ...(f.measure ? { measure: f.measure } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }], title: e.title, credit: e.credit, firstLoad: false };
+    items[e.id] = { kind: "music", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, lufs: f.lufs, ...(f.measure ? { measure: f.measure } : {}), ...(typeof f.lufsAfterBand === "number" ? { lufsAfterBand: f.lufsAfterBand } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }], title: e.title, credit: e.credit, firstLoad: false };
   }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };

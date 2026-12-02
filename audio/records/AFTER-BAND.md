@@ -1,0 +1,26 @@
+# The loudness after the band (M39)
+
+Written by `npm run sound -- ship` (Dec 2, 2026, 6:54:03 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
+
+- The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness after that band." Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.
+- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.
+- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. "Before" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.
+- The list (`public/audio/manifest.json`) carries the number of the first set's file, where it carries `lufs`.
+- How any of it sounds: UNKNOWN. Nobody in the build can hear.
+
+| Row | Set | File | Band (Hz) | Before the band (LUFS) | After the band, `lufsAfterBand` (LUFS) | The band changes it by (dB) |
+|---|---|---|---|---|---|---|
+| `bed.radio_static` | opus | `public/audio/opus/sfx/bed.radio_static.ogg` | 300 to 3400 | -43.21 | -41.87 | 1.34 |
+| `bed.radio_static` | mp3 | `public/audio/mp3/sfx/bed.radio_static.mp3` | 300 to 3400 | -43.53 | -42.19 | 1.34 |
+| `radio.last_kiss_goodnight` | opus | `public/audio/opus/music/radio.last_kiss_goodnight.ogg` | 300 to 3400 | -22.07 | -24.71 | -2.64 |
+| `radio.last_kiss_goodnight` | mp3 | `public/audio/mp3/music/radio.last_kiss_goodnight.mp3` | 300 to 3400 | -22.34 | -24.98 | -2.64 |
+| `radio.in_your_arms` | opus | `public/audio/opus/music/radio.in_your_arms.ogg` | 300 to 3400 | -21.64 | -20.43 | 1.2 |
+| `radio.in_your_arms` | mp3 | `public/audio/mp3/music/radio.in_your_arms.mp3` | 300 to 3400 | -21.91 | -20.71 | 1.2 |
+| `radio.apero_hour` | opus | `public/audio/opus/music/radio.apero_hour.ogg` | 300 to 3400 | -21.98 | -27.59 | -5.61 |
+| `radio.apero_hour` | mp3 | `public/audio/mp3/music/radio.apero_hour.mp3` | 300 to 3400 | -22.24 | -27.85 | -5.62 |
+| `radio.niles_blues` | opus | `public/audio/opus/music/radio.niles_blues.ogg` | 300 to 3400 | -21.29 | -26.52 | -5.23 |
+| `radio.niles_blues` | mp3 | `public/audio/mp3/music/radio.niles_blues.mp3` | 300 to 3400 | -21.56 | -26.79 | -5.24 |
+| `tape.donnie` | opus | `public/audio/opus/music/tape.donnie.ogg` | 90 to 9000 | -23.44 | -22.85 | 0.59 |
+| `tape.donnie` | mp3 | `public/audio/mp3/music/tape.donnie.mp3` | 90 to 9000 | -23.7 | -23.11 | 0.59 |
+
+Rows through a band: 6. With `lufsAfterBand` on every set's file: 6.

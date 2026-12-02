@@ -19,6 +19,18 @@ The kit gives no number for these. Each is logged where it lives. Never read one
 - The 6 dB dip of `bumps` (`lib/secondcut.mjs`): a way to look at a stretch, not a pass mark. Nothing passes or fails on it.
 - Where the aligner gives no score for the first word after a wordless row, the join counts as placed by level alone and both rows are named to listen to first (`lib/joins.mjs`; Decision B68; the lead's word of 6:36 AM MT).
 
+## What is imported from `tools/`, and by whose word
+
+Nothing of `tools/` is copied here, so the list and the offline mix cannot part. This folder imports:
+
+- `levelLufs`, `RATE` (`tools/lib/mixer.mjs`) and `bedIdsOf`, `decode` (`tools/lib/loader.mjs`): the list's `lufs` of a bed and of a music piece (the manager's call M31, Decisions B60 and B64).
+- `narrowBand` (`tools/lib/mixer.mjs`), the mixer's own band function: importing that one function into `pipeline/sound` is allowed by the lead's word (Dec 2, 2026, 6:47 AM MT), for the manager's call M39.
+- `speakerBand` (`tools/mix.mjs`): which row takes which band, with the game's own numbers (`TUNING.radioBandHz`, `TUNING.tapeBandHz` of `src/sound/tuning.ts`). The tools' owner named it as the rule to read (6:50 AM MT), so the rule and the two numbers are not copied. Told to the lead; if he wants it another way, this is the one line to change (`bandOf` in `lib/ship.mjs`).
+
+## The loudness after the band (M39)
+
+"A piece that plays through a band is levelled by its loudness after that band" (the manager, Dec 2, 2026, 6:44 AM MT). At ship, every piece that plays through a band gets `lufsAfterBand` in `public/audio/manifest.json`, beside `lufs`: `levelLufs` of the whole shipped file after `narrowBand`, one channel as the mix decodes it, to a hundredth. It is measured once and stored; nothing is measured when the game runs; no sound file is changed. The rows today: the four radio songs and `bed.radio_static` (the radio's band), `tape.donnie` (the tape's band). The numbers before and after: `audio/records/AFTER-BAND.md`, written at every ship. The test: `tests/sound.band.test.ts`.
+
 ## Files of rules read by the commands
 
 - `whole-events.json`: rows whose pieces are counted as whole events, with the stretches measured not to be one (Decision B82).

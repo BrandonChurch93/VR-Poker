@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { decode, loudness, sha } from "./files.mjs";
-import { mixLevel } from "./ship.mjs";
+import { mixLevel, bandOf, levelAfterBand } from "./ship.mjs";
 import { levelLufs } from "../../../tools/lib/mixer.mjs";
 
 /** The lead, Dec 2, 2026, 5:07 AM MT: a music item keeps ffmpeg's number while `levelLufs` on the same shipped file agrees within this. */
@@ -67,6 +67,10 @@ export const shipMusic = (piece, ctx) => {
     // `twoChannelLufs`, and `levelLufs` on both channels must agree with it within MIX_AGREE_LU.
     const both = levelLufs(d.chans, d.rate);
     const mix = mixLevel(out);
+    // M39: the loudness of the whole piece after its own band (the radio's for a song, the tape's for the tape),
+    // by the same measure, on the same shipped file. Stored in the list as `lufsAfterBand`.
+    const band = bandOf({ id: piece.id, kind: "music" });
+    const after = band ? levelAfterBand(out, band) : {};
     const lines = [
       { pass: true, name: "the file decodes", detail: `${d.channels} channel(s) at ${d.rate} Hz` },
       { pass: Math.abs(d.seconds - piece.seconds) <= 1, name: "its length is the config's", detail: `${r3(d.seconds)} s against ${piece.seconds} s in the config` },
@@ -75,7 +79,7 @@ export const shipMusic = (piece, ctx) => {
       { pass: Math.abs(both.lufs - l.lufs) <= MIX_AGREE_LU, name: "levelLufs of the mix agrees on the same file, both channels", detail: `${both.lufs.toFixed(2)} LUFS (${both.measure}) against ${l.lufs.toFixed(2)} by ffmpeg's ebur128, within ${MIX_AGREE_LU}; as the mix loads it, one channel: ${mix.lufs} LUFS` },
       { pass: bytes <= maxBytes, name: "it is not over budgets.site.largestFileMb", detail: `${(bytes / 1e6).toFixed(3)} MB against ${config.budgets.site.largestFileMb} MB` },
     ];
-    files[set.name] = { file: path.relative(ctx.root, out), bytes, sha256: sha(out).slice(0, 16), seconds: r3(d.seconds), channels: d.channels, rate: d.rate, lufs: mix.lufs, measure: mix.measure, twoChannelLufs: r1(l.lufs), twoChannelLevelLufs: Math.round(both.lufs * 100) / 100, peakDb: r1(l.truePeak), readBack: { pass: lines.every((x) => x.pass), lines: lines.map((x) => `${x.pass ? "PASS" : "FAIL"}: ${x.name}: ${x.detail}`) } };
+    files[set.name] = { file: path.relative(ctx.root, out), bytes, sha256: sha(out).slice(0, 16), seconds: r3(d.seconds), channels: d.channels, rate: d.rate, lufs: mix.lufs, measure: mix.measure, ...after, twoChannelLufs: r1(l.lufs), twoChannelLevelLufs: Math.round(both.lufs * 100) / 100, peakDb: r1(l.truePeak), readBack: { pass: lines.every((x) => x.pass), lines: lines.map((x) => `${x.pass ? "PASS" : "FAIL"}: ${x.name}: ${x.detail}`) } };
   }
   return {
     id: piece.id, use: piece.use, title: piece.title, credit: creditLine(config, piece.title),
