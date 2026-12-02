@@ -7,11 +7,11 @@
 //   2. Every one of the 37 moved numbers is read from the config: changing it changes a face.
 //   3. A config that lacks one of them fails at the first face, with the key's name.
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { ShowcaseConfig } from "../src/core/config";
-import { MEN, faceAt } from "../src/faces";
+import { MEN, faceAt, shippedHeadUrl } from "../src/faces";
 import type { Face } from "../src/faces";
 import { SEAT, row, worldWith } from "./faces.helpers";
 
@@ -183,5 +183,15 @@ describe("the live layer's numbers come from config.faces.live", () => {
       delete live[name];
       expect(() => broad(withLive(live), [1947], 200), name).toThrow(`faces.live.${name}`);
     }
+  });
+});
+
+// Where a man's shipped head lives (kit/14, section 3; ruling B91, Dec 2, 2026, 6:50 AM MT).
+describe("the place of a man's shipped head", () => {
+  it("is <site>assets/men/<man>-head, the man in small letters, for the three men", () => {
+    expect(MEN.map((man) => shippedHeadUrl("/site/", man))).toEqual(["/site/assets/men/sal-head", "/site/assets/men/vince-head", "/site/assets/men/donnie-head"]);
+  });
+  it("the kit names that folder for the men's heads", () => {
+    expect(readFileSync("kit/14-FACES.md", "utf8")).toContain("Exported to `public/assets/men/` as binary glTF, one film head and one rough head per man");
   });
 });

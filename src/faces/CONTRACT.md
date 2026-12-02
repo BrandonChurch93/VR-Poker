@@ -88,12 +88,12 @@ In `build` (browser):
 ```ts
 import { loadHead, applyFace } from "../../faces/head";
 import { loadPerformances } from "../../faces/store";
-const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}models/sal/sal-head` });   // adds ".film.glb" or ".rough.glb"
+const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}assets/men/sal-head` });   // adds ".film.glb" or ".rough.glb"
 neck.add(head.root);                                 // the scene places and sizes head.root
 const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
 
-The shipped head file is to live at `public/models/sal/sal-head.film.glb` and `.rough.glb`, written by the head's one command at the Look lock and not before (STATED by the lead, Dec 2, 5:13 AM MT); the path above is the viewer's default and one argument.
+The shipped head files live at `public/assets/men/<man>-head.film.glb` and `public/assets/men/<man>-head.rough.glb` (sal, vince, donnie), written by the head's one command at the Look lock and not before (kit/14, section 3; ruling B91, the lead, Dec 2, 6:50 AM MT, which withdraws the answer of 5:13 AM, `public/models/sal/`). The path above is the viewer's default (`shippedHeadUrl` in `viewer.ts`) and stays one argument, `headUrl`. `public/models/test/` holds the Phase 0 test heads and is no man's head.
 
 In `draw(world, frame)`:
 
@@ -222,7 +222,7 @@ const viewer = mountFaceViewer({ container, renderer?, config, man, lineId, step
 ```
 
 - `container`: the element the viewer fills. `renderer`: the engine's, if it has one; left out, the viewer makes its own on a canvas inside the container and draws on its own loop. With the engine's renderer the engine calls `viewer.draw()` once a drawn frame and keeps the size of its canvas itself.
-- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>models/<man>/<man>-head.film.glb`.
+- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>assets/men/<man>-head.film.glb` (the rough tier: `.rough.glb`).
 - Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` shows the rough head file; left out, the film one).
 - It gives back `{ ready, setMan, setLine, setStepped, setShape, at, play, stop, face, draw, dispose }`.
 - What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks; whether the eye numbers come from the head file; how far the man's own thing has ridden from its place).
@@ -248,4 +248,4 @@ State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/RE
    - Rule 4 stays: the last step shows the last frame; the bake keeps every `closed` mark a whole step clear of it.
    - Rule 3 stays: a free step shows its middle frame.
    - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
-8. Where the shipped head file lives: ANSWERED by the lead (5:13 AM): `public/models/sal/sal-head.film.glb` and `.rough.glb`, written at the Look lock and not before. That is the viewer's default (`<url>models/<man>/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.
+8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and not before. (The answer of 5:13 AM, `public/models/sal/`, went against kit/14, section 3, and is withdrawn.) That is the viewer's default (`<url>assets/men/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.
