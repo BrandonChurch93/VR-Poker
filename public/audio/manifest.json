@@ -2723,6 +2723,51 @@
     }
    ]
   },
+  "menu.tap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/menu.tap.1",
+     "seconds": 0.12,
+     "loop": null,
+     "peakDb": -6.8,
+     "index": 0,
+     "id": "menu.tap.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.tap.piece1.wav"
+    },
+    {
+     "file": "sfx/menu.tap.2",
+     "seconds": 0.11,
+     "loop": null,
+     "peakDb": -5.3,
+     "index": 1,
+     "id": "menu.tap.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.tap.piece2.wav"
+    },
+    {
+     "file": "sfx/menu.tap.3",
+     "seconds": 0.12,
+     "loop": null,
+     "peakDb": -6.1,
+     "index": 2,
+     "id": "menu.tap.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.tap.piece3.wav"
+    },
+    {
+     "file": "sfx/menu.tap.4",
+     "seconds": 0.11,
+     "loop": null,
+     "peakDb": -6.5,
+     "index": 3,
+     "id": "menu.tap.4",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.tap.piece4.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7078,11 +7123,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "menu.tap",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -23087,6 +23127,254 @@
       }
      }
     }
+   },
+   {
+    "id": "menu.tap.1",
+    "row": "menu.tap",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/menu.tap.piece1.wav",
+    "take_file": "menu.tap.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 3.5,
+    "cut": {
+     "start": 0.1,
+     "end": 0.22
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.09
+    },
+    "seconds": 0.12,
+    "held": 1,
+    "loudDb": -23.6,
+    "brightHz": 348,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.tap.1.ogg",
+      "bytes": 3097,
+      "sha256": "167d37f36ef94fac",
+      "seconds": 0.12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.120 s on disk against 0.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.8 dB against -6.7 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.tap.1.mp3",
+      "bytes": 4052,
+      "sha256": "8220222537ed4884",
+      "seconds": 0.12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.120 s on disk against 0.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.0 dB against -6.7 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "menu.tap.2",
+    "row": "menu.tap",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/menu.tap.piece2.wav",
+    "take_file": "menu.tap.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.9,
+    "cut": {
+     "start": 0,
+     "end": 0.11
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.08
+    },
+    "seconds": 0.11,
+    "held": 1,
+    "loudDb": -16.3,
+    "brightHz": 259,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.tap.2.ogg",
+      "bytes": 2784,
+      "sha256": "389fce5b78707abe",
+      "seconds": 0.11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.110 s on disk against 0.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.8 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.tap.2.mp3",
+      "bytes": 4052,
+      "sha256": "005aceedadc16ae1",
+      "seconds": 0.11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.110 s on disk against 0.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -5.8 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "menu.tap.3",
+    "row": "menu.tap",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/menu.tap.piece3.wav",
+    "take_file": "menu.tap.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.04,
+     "end": 0.16
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.09
+    },
+    "seconds": 0.12,
+    "held": 1,
+    "loudDb": -20.2,
+    "brightHz": 265,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.tap.3.ogg",
+      "bytes": 3227,
+      "sha256": "753fbf6cbc80704c",
+      "seconds": 0.12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.120 s on disk against 0.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.3 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.tap.3.mp3",
+      "bytes": 4052,
+      "sha256": "0f3eb96d5539d147",
+      "seconds": 0.12,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.120 s on disk against 0.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.3 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "menu.tap.4",
+    "row": "menu.tap",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/menu.tap.piece4.wav",
+    "take_file": "menu.tap.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.4,
+    "cut": {
+     "start": 0,
+     "end": 0.11
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.08
+    },
+    "seconds": 0.11,
+    "held": 1,
+    "loudDb": -19.7,
+    "brightHz": 301,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.tap.4.ogg",
+      "bytes": 2509,
+      "sha256": "006e849376659a64",
+      "seconds": 0.11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.110 s on disk against 0.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.8 dB against -6.7 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.tap.4.mp3",
+      "bytes": 4052,
+      "sha256": "8f02838bf6f11ec4",
+      "seconds": 0.11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 5280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.110 s on disk against 0.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.0 dB against -6.7 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -31420,11 +31708,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "menu.tap",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
