@@ -1,0 +1,1003 @@
+{
+  "man": "Sal",
+  "sheets": {
+    "likeness": [
+      "P1",
+      "F1"
+    ],
+    "sizes": "L"
+  },
+  "note": "Sal by numbers. Places are in the common frame of look.json (metres, origin between the eyes, X his left, -Y front, Z up) on an average head before the scale; read off F1 and P1 as shares of the distance between his eyes.",
+  "sculpt": {
+    "scale": [
+      1.3,
+      1.12,
+      1.0
+    ],
+    "ops": [
+      {
+        "op": "ramp",
+        "why": "long lower face: the mouth sits lower (F1: mouth 0.95 of the eye distance under the eyes)",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.04,
+            "to": -0.078
+          }
+        ],
+        "move": [
+          0,
+          0,
+          -0.008
+        ]
+      },
+      {
+        "op": "ramp",
+        "why": "pear shape: the face widens below the eyes",
+        "masks": [
+          {
+            "axis": "z",
+            "from": 0.0,
+            "to": -0.1
+          }
+        ],
+        "scale": [
+          1.3,
+          1.06,
+          1.0
+        ],
+        "about": [
+          0,
+          0.07,
+          0
+        ]
+      },
+      {
+        "op": "ramp",
+        "why": "dome: narrower toward the top",
+        "masks": [
+          {
+            "axis": "z",
+            "from": 0.03,
+            "to": 0.11
+          }
+        ],
+        "scale": [
+          0.89,
+          1.0,
+          1.0
+        ],
+        "about": [
+          0,
+          0.07,
+          0.03
+        ]
+      },
+      {
+        "op": "ramp",
+        "why": "under the jaw comes forward and down",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.1,
+            "to": -0.135
+          },
+          {
+            "axis": "y",
+            "from": 0.06,
+            "to": 0.0
+          }
+        ],
+        "move": [
+          0,
+          -0.012,
+          -0.008
+        ]
+      },
+      {
+        "op": "ramp",
+        "why": "long chin: below the mouth sits lower",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.085,
+            "to": -0.12
+          }
+        ],
+        "move": [
+          0,
+          0,
+          -0.008
+        ]
+      },
+      {
+        "op": "ramp",
+        "why": "wide jaw: the front of the face under the mouth is as wide as the cheeks",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.07,
+            "to": -0.11
+          },
+          {
+            "axis": "y",
+            "from": 0.06,
+            "to": 0.0
+          }
+        ],
+        "scale": [
+          1.1,
+          1.0,
+          1.0
+        ],
+        "about": [
+          0,
+          0.07,
+          0
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "jowls: they hang wider than the cheeks, beside the chin",
+        "mirror": true,
+        "at": [
+          0.05,
+          -0.005,
+          -0.098
+        ],
+        "radius": [
+          0.045,
+          0.05,
+          0.04
+        ],
+        "move": [
+          0.027,
+          -0.008,
+          -0.012
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "double chin: a soft roll under the chin, jowl to jowl (a wide, gentle push: nothing folds)",
+        "at": [
+          0,
+          0.0,
+          -0.136
+        ],
+        "radius": [
+          0.055,
+          0.045,
+          0.026
+        ],
+        "move": [
+          0,
+          -0.022,
+          -0.016
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "full cheeks",
+        "mirror": true,
+        "at": [
+          0.042,
+          -0.025,
+          -0.04
+        ],
+        "radius": [
+          0.03,
+          0.03,
+          0.028
+        ],
+        "move": [
+          0.011,
+          -0.012,
+          -0.002
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "chin: a small round knob",
+        "at": [
+          0,
+          -0.026,
+          -0.112
+        ],
+        "radius": [
+          0.024,
+          0.018,
+          0.016
+        ],
+        "move": [
+          0,
+          -0.008,
+          0.001
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "nose: short, with a big round ball of a tip",
+        "at": [
+          0,
+          -0.042,
+          -0.038
+        ],
+        "radius": [
+          0.019,
+          0.018,
+          0.016
+        ],
+        "move": [
+          0,
+          -0.008,
+          -0.006
+        ],
+        "swell": [
+          0.6,
+          0.3,
+          0.4
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "nose: the wings of the nostrils stand out",
+        "mirror": true,
+        "at": [
+          0.014,
+          -0.03,
+          -0.041
+        ],
+        "radius": [
+          0.008,
+          0.01,
+          0.008
+        ],
+        "move": [
+          0.0045,
+          -0.0025,
+          0.002
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "heavy brow ridge that overhangs the eyes",
+        "mirror": true,
+        "at": [
+          0.03,
+          -0.03,
+          0.021
+        ],
+        "radius": [
+          0.036,
+          0.022,
+          0.011
+        ],
+        "move": [
+          0,
+          -0.007,
+          -0.0015
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "ears: bigger, standing out",
+        "mirror": true,
+        "at": [
+          0.085,
+          0.09,
+          -0.008
+        ],
+        "radius": [
+          0.02,
+          0.03,
+          0.04
+        ],
+        "move": [
+          0.002,
+          0,
+          0.0
+        ],
+        "swell": [
+          0.1,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "mouth corners turn down a little",
+        "mirror": true,
+        "at": [
+          0.027,
+          -0.018,
+          -0.071
+        ],
+        "radius": [
+          0.012,
+          0.02,
+          0.012
+        ],
+        "move": [
+          0,
+          0.001,
+          -0.003
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "full lower lip that pushes out",
+        "at": [
+          0,
+          -0.031,
+          -0.079
+        ],
+        "radius": [
+          0.024,
+          0.012,
+          0.009
+        ],
+        "move": [
+          0,
+          -0.007,
+          -0.002
+        ],
+        "swell": [
+          0,
+          0.3,
+          0.5
+        ]
+      },
+      {
+        "op": "crease",
+        "why": "the fold from nose to mouth corner",
+        "mirror": true,
+        "line": [
+          [
+            0.019,
+            -0.032
+          ],
+          [
+            0.03,
+            -0.052
+          ],
+          [
+            0.037,
+            -0.076
+          ],
+          [
+            0.035,
+            -0.098
+          ]
+        ],
+        "width": 0.0045,
+        "depth": 0.0045,
+        "frontUntilY": 0.0
+      },
+      {
+        "op": "ramp",
+        "why": "the back of the neck is tucked in, under the collar",
+        "masks": [
+          {
+            "axis": "z",
+            "from": -0.075,
+            "to": -0.115
+          },
+          {
+            "axis": "y",
+            "from": 0.03,
+            "to": 0.075
+          }
+        ],
+        "scale": [
+          0.66,
+          0.8,
+          1.0
+        ],
+        "about": [
+          0,
+          0.06,
+          0
+        ]
+      },
+      {
+        "op": "crease",
+        "why": "the fold between the chin and the roll under it",
+        "line": [
+          [
+            -0.05,
+            -0.121
+          ],
+          [
+            0,
+            -0.127
+          ],
+          [
+            0.05,
+            -0.121
+          ]
+        ],
+        "width": 0.005,
+        "depth": 0.006,
+        "frontUntilY": 0.01
+      },
+      {
+        "op": "blob",
+        "why": "full upper lip",
+        "at": [
+          0,
+          -0.03,
+          -0.066
+        ],
+        "radius": [
+          0.022,
+          0.012,
+          0.007
+        ],
+        "move": [
+          0,
+          -0.003,
+          0
+        ],
+        "swell": [
+          0,
+          0.2,
+          0.35
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "nose: the bridge is pinched between the eyes",
+        "mirror": true,
+        "at": [
+          0.012,
+          -0.022,
+          -0.008
+        ],
+        "radius": [
+          0.008,
+          0.012,
+          0.012
+        ],
+        "move": [
+          -0.004,
+          0,
+          0
+        ]
+      }
+    ],
+    "eyeScale": 1.6,
+    "eyeRigid": {
+      "innerRadii": 1.25,
+      "outerRadii": 2.6
+    },
+    "reliefs": [
+      {
+        "name": "brow",
+        "kind": "line",
+        "mirror": true,
+        "line": [
+          [
+            0.0155,
+            0.0285
+          ],
+          [
+            0.029,
+            0.0345
+          ],
+          [
+            0.046,
+            0.0345
+          ],
+          [
+            0.061,
+            0.0255
+          ]
+        ],
+        "halfWidth": 0.0088,
+        "frontUntilY": 0.012,
+        "heightM": 0.0055,
+        "clay": "hair"
+      },
+      {
+        "name": "fringe",
+        "kind": "band",
+        "masks": [
+          {
+            "axis": "y",
+            "from": 0.015,
+            "to": 0.035
+          },
+          {
+            "axis": "z",
+            "from": 0.05,
+            "to": 0.03
+          },
+          {
+            "axis": "z",
+            "from": -0.075,
+            "to": -0.05
+          },
+          {
+            "axis": "x",
+            "abs": true,
+            "from": 0.082,
+            "to": 0.076
+          }
+        ],
+        "heightM": 0.007,
+        "clay": "hair"
+      }
+    ],
+    "thumbMarks": {
+      "seed": 41,
+      "waves": [
+        {
+          "count": 9,
+          "lengthM": 0.05,
+          "heightM": 0.0009
+        },
+        {
+          "count": 14,
+          "lengthM": 0.016,
+          "heightM": 0.0004
+        }
+      ]
+    },
+    "dome": {
+      "note": "templates differ in how high the skull is above the brows; the top is brought to this height (before the ops) so both give the same man",
+      "fromM": 0.045,
+      "topM": 0.121
+    },
+    "lateOps": [
+      {
+        "op": "blob",
+        "why": "hooded upper lids: the skin under the brow hangs over the eye",
+        "mirror": true,
+        "at": [
+          0.034,
+          -0.016,
+          0.013
+        ],
+        "radius": [
+          0.022,
+          0.014,
+          0.006
+        ],
+        "move": [
+          0,
+          -0.005,
+          -0.0028
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "bags under the eyes",
+        "mirror": true,
+        "at": [
+          0.032,
+          -0.014,
+          -0.017
+        ],
+        "radius": [
+          0.018,
+          0.012,
+          0.006
+        ],
+        "move": [
+          0,
+          -0.0065,
+          0.0005
+        ]
+      },
+      {
+        "op": "crease",
+        "why": "the groove under each bag",
+        "mirror": true,
+        "line": [
+          [
+            0.014,
+            -0.021
+          ],
+          [
+            0.03,
+            -0.027
+          ],
+          [
+            0.05,
+            -0.021
+          ]
+        ],
+        "width": 0.003,
+        "depth": 0.0035,
+        "frontUntilY": 0.0
+      }
+    ],
+    "eyeSetBackM": 0.004,
+    "carryStep": 1.0,
+    "opsByTemplate": {
+      "note": "pushes one template needs and the other does not; counted in that candidate's minutes"
+    },
+    "reliefsByTemplate": {
+      "note": "sunk or raised spots one template needs and the other does not (places in that template's own frame before the sculpt); counted in that candidate's minutes",
+      "mpfb2": [
+        {
+          "name": "nostrils",
+          "kind": "spot",
+          "mirror": true,
+          "at": [
+            0.0098,
+            -0.0345,
+            -0.0432
+          ],
+          "radius": [
+            0.0048,
+            0.0048,
+            0.0022
+          ],
+          "heightM": -0.003,
+          "clay": "shade",
+          "shade": 0.38
+        }
+      ]
+    }
+  },
+  "shapeGain": {},
+  "cigar": {
+    "shape": "sal_cigarClench",
+    "side": "Left",
+    "cornerFrom": "mouthSmile",
+    "inFromCornerM": 0.026,
+    "behindLipM": 0.006,
+    "direction": [
+      0.66,
+      -0.74,
+      -0.11
+    ],
+    "radiusM": 0.0145,
+    "lengthM": 0.1,
+    "insideM": 0.03,
+    "reachRadii": 2.8,
+    "lipReachM": 0.016,
+    "clearance": 1.0,
+    "taperRadii": 1.3,
+    "poutM": 0.002,
+    "aboveLipLineM": 0.001
+  },
+  "presets": {
+    "neutral": {
+      "sal_cigarClench": 1,
+      "mouthFrownLeft": 0.15,
+      "mouthFrownRight": 0.15,
+      "mouthShrugLower": 0.6,
+      "browDownLeft": 0,
+      "browDownRight": 0
+    },
+    "open laugh": {
+      "sal_cigarClench": 0.7,
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 0.9,
+      "mouthSmileRight": 0.65,
+      "cheekSquintLeft": 0.8,
+      "cheekSquintRight": 0.8,
+      "eyeSquintLeft": 0.1,
+      "eyeSquintRight": 0.1,
+      "eyeBlinkLeft": 0.0,
+      "eyeBlinkRight": 0.0,
+      "browOuterUpLeft": 1.0,
+      "browOuterUpRight": 1.0,
+      "browInnerUp": 1.0,
+      "mouthUpperUpLeft": 0.2,
+      "mouthUpperUpRight": 0.1,
+      "mouthLowerDownLeft": 0.1,
+      "mouthLowerDownRight": 0.2,
+      "eyeWideLeft": 0.4,
+      "eyeWideRight": 0.4
+    },
+    "scowl": {
+      "sal_cigarClench": 1,
+      "browDownLeft": 1.0,
+      "browDownRight": 1.0,
+      "eyeSquintLeft": 0.4,
+      "eyeSquintRight": 0.4,
+      "noseSneerLeft": 0.5,
+      "noseSneerRight": 0.6,
+      "mouthFrownLeft": 1.0,
+      "mouthFrownRight": 1.0,
+      "mouthShrugLower": 1.0,
+      "mouthPressLeft": 0.5,
+      "mouthPressRight": 0.5,
+      "mouthShrugUpper": 0.3,
+      "browOuterUpLeft": 0.25,
+      "browOuterUpRight": 0.25
+    },
+    "sceptical side-eye": {
+      "sal_cigarClench": 1,
+      "browDownRight": 1.0,
+      "browOuterUpLeft": 1.0,
+      "eyeSquintRight": 0.5,
+      "cheekSquintRight": 0.3,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.5,
+      "mouthUpperUpLeft": 0.4,
+      "jawOpen": 0.1,
+      "mouthLeft": 0.3,
+      "eyeLookOutRight": 0.9,
+      "eyeLookInLeft": 0.9,
+      "eyeSquintLeft": 0.35,
+      "cheekSquintLeft": 0.1
+    }
+  },
+  "frame": {
+    "note": "how F1 frames him, as shares of the panel height: head top and chin bottom",
+    "topShare": 0.116,
+    "chinShare": 0.83,
+    "mouthShare": 0.36,
+    "mouthHeightM": 0.21
+  },
+  "irisHalfAngleDeg": 34,
+  "stand": {
+    "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
+    "neckRadiusM": [
+      0.12,
+      0.11
+    ],
+    "neckBackM": 0.07,
+    "shouldersM": [
+      0.3,
+      0.16,
+      0.13
+    ],
+    "dropM": 0.19,
+    "neckHalfHeightM": 0.1,
+    "neckTopAboveChinM": 0.03
+  },
+  "presetTuning": {
+    "note": "where the same weights give a different mouth on one template, that template's own weights for a preset; counted in that candidate's hours"
+  },
+  "shapeGainByTemplate": {
+    "note": "corrections one template needs and the other does not; counted in that candidate's hours",
+    "ict_facekit": {
+      "eyeBlinkLeft": 1.12,
+      "eyeBlinkRight": 1.12
+    }
+  },
+  "restMix": {
+    "note": "a share of the template's own units laid into the rest face, the same for every template: his eyes are wide open under the hood of the brow",
+    "eyeWideLeft": 0.0,
+    "eyeWideRight": 0.0,
+    "eyeBlinkLeft": 0.1,
+    "eyeBlinkRight": 0.1
+  },
+  "restMixByTemplate": {
+    "note": "what one template's rest face needs and the other does not; counted in that head's minutes"
+  },
+  "teeth": {
+    "note": "the builder's own teeth for every head, fitted to the template's arch",
+    "perJaw": 14,
+    "archDegrees": 78,
+    "archShare": 0.97,
+    "heightM": 0.0078,
+    "thickM": 0.005,
+    "boxy": 0.4,
+    "lowerShare": 0.7,
+    "widthShare": 0.5
+  },
+  "shapeOps": {
+    "note": "Sal's corrections to the template's units, as pushes in the common frame (the same for every template). A name ending in * is made for Left as written and mirrored for Right.",
+    "browOuterUp*": [
+      {
+        "op": "blob",
+        "why": "the whole brow lifts",
+        "at": [
+          0.042,
+          -0.02,
+          0.036
+        ],
+        "radius": [
+          0.03,
+          0.03,
+          0.02
+        ],
+        "move": [
+          0.001,
+          0,
+          0.012
+        ]
+      }
+    ],
+    "browInnerUp": [
+      {
+        "op": "blob",
+        "why": "the inner ends lift",
+        "mirror": true,
+        "at": [
+          0.016,
+          -0.024,
+          0.034
+        ],
+        "radius": [
+          0.016,
+          0.03,
+          0.02
+        ],
+        "move": [
+          0,
+          0,
+          0.011
+        ]
+      }
+    ],
+    "browDown*": [
+      {
+        "op": "blob",
+        "why": "the brow comes down and in",
+        "at": [
+          0.018,
+          -0.024,
+          0.03
+        ],
+        "radius": [
+          0.022,
+          0.03,
+          0.016
+        ],
+        "move": [
+          -0.004,
+          -0.001,
+          -0.0085
+        ]
+      }
+    ],
+    "cheekSquint*": [
+      {
+        "op": "blob",
+        "why": "the cheek lifts",
+        "at": [
+          0.04,
+          -0.015,
+          -0.03
+        ],
+        "radius": [
+          0.028,
+          0.03,
+          0.02
+        ],
+        "move": [
+          0,
+          -0.003,
+          0.008
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "and pushes the lower lid up",
+        "at": [
+          0.032,
+          -0.012,
+          -0.011
+        ],
+        "radius": [
+          0.02,
+          0.012,
+          0.01
+        ],
+        "move": [
+          0,
+          0,
+          0.0045
+        ]
+      }
+    ],
+    "eyeSquint*": [
+      {
+        "op": "blob",
+        "why": "lower lid up",
+        "at": [
+          0.032,
+          -0.012,
+          -0.01
+        ],
+        "radius": [
+          0.018,
+          0.012,
+          0.006
+        ],
+        "move": [
+          0,
+          0,
+          0.0025
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "upper lid down",
+        "at": [
+          0.032,
+          -0.012,
+          0.01
+        ],
+        "radius": [
+          0.018,
+          0.012,
+          0.005
+        ],
+        "move": [
+          0,
+          0,
+          -0.003
+        ]
+      }
+    ],
+    "mouthSmile*": [
+      {
+        "op": "blob",
+        "why": "the cheek rides up with the corner",
+        "at": [
+          0.045,
+          -0.015,
+          -0.045
+        ],
+        "radius": [
+          0.028,
+          0.03,
+          0.025
+        ],
+        "move": [
+          0.003,
+          -0.004,
+          0.007
+        ]
+      }
+    ],
+    "noseSneer*": [
+      {
+        "op": "blob",
+        "why": "the wing of the nose lifts and wrinkles",
+        "at": [
+          0.012,
+          -0.035,
+          -0.035
+        ],
+        "radius": [
+          0.012,
+          0.012,
+          0.012
+        ],
+        "move": [
+          0,
+          0,
+          0.004
+        ]
+      }
+    ],
+    "mouthShrugLower": [
+      {
+        "op": "blob",
+        "why": "the lower lip pushes out",
+        "at": [
+          0,
+          -0.031,
+          -0.08
+        ],
+        "radius": [
+          0.022,
+          0.012,
+          0.009
+        ],
+        "move": [
+          0,
+          -0.004,
+          0.001
+        ]
+      }
+    ]
+  },
+  "tongue": {
+    "note": "for a template without a tongue of its own (the same rule as the mouth bag): size and place of the builder's tongue, from the lower front teeth",
+    "halfWidthM": 0.015,
+    "lengthM": 0.042,
+    "thickM": 0.007,
+    "behindTeethM": 0.004,
+    "belowEdgeM": 0.0015
+  }
+}

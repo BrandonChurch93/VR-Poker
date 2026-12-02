@@ -1,0 +1,1014 @@
+"""Build one man's head from one starting head, by script, with no window.
+
+  .tools/blender/blender --background --factory-startup --python \
+      pipeline/blender/look/build_head.py -- <config/showcase.json> <man> <template id> <out folder> [--stills=presets,speech,stretch] [--export]
+
+Reads: faces.* from the config (shape names, presets' order, budgets), look.json
+(the route's own numbers), speech_from_units.json, and the man's file
+(pipeline/blender/<man>/<man>.json: his sculpt, his shape corrections, what he
+carries, his four presets). Writes into the out folder: record.json (everything
+measured), stills (--stills) and the film and rough .glb (--export).
+Nothing here knows a template by name except templates.py and look.json.
+"""
+import hashlib
+import json
+import math
+import os
+import platform
+import sys
+import time
+
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sculpt as SC      # noqa: E402
+import templates as TP   # noqa: E402
+
+T0 = time.perf_counter()
+ARGV = sys.argv[sys.argv.index("--") + 1:]
+CONFIG_PATH, MAN, TEMPLATE, OUT = ARGV[:4]
+FLAGS = set(ARGV[4:])
+SAMPLES = [int(f.split("=")[1]) for f in FLAGS if f.startswith("--samples=")]          # fewer samples for a quick look
+SPEECH_SET = ([f.split("=")[1] for f in FLAGS if f.startswith("--speech-set=")] or ["units"])[0]   # which set carries the 15 names
+CFG = json.load(open(CONFIG_PATH))
+LOOK = json.load(open(os.path.join(HERE, "look.json")))
+SPEECH = json.load(open(os.path.join(HERE, "speech_from_units.json")))
+MAN_PATH = os.path.join(HERE, "..", MAN.lower(), MAN.lower() + ".json")
+MANCFG = json.load(open(MAN_PATH))
+for _name, _own in MANCFG.get("presetTuning", {}).get(sys.argv[sys.argv.index("--") + 3], {}).items():
+    if _name != "note":
+        MANCFG["presets"][_name].update(_own)      # this template's own weights for a preset
+TOOLS = os.path.join(HERE, "..", "..", "..", ".tools", "templates")
+NAMES = TP.shape_names(CFG, MAN)
+FACES = CFG["faces"]
+os.makedirs(OUT, exist_ok=True)
+REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
+SOFT = ("skin", "mouth_interior")
+MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
+CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+        "gums": (0.55, 0.25, 0.25), "tongue": (0.62, 0.3, 0.3), "teeth_upper": (0.86, 0.82, 0.70),
+        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.10, 0.06, 0.04),
+        "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+
+
+def lap(name):
+    global T0
+    REC["seconds"][name] = round(time.perf_counter() - T0, 2)
+    T0 = time.perf_counter()
+
+
+# ---------------------------------------------------------------- Blender bits
+def new_object(name, verts, polys, uvs=None, mats=None, mat_of_poly=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in verts], [], [tuple(p) for p in polys])
+    if uvs is not None:
+        layer = me.uv_layers.new(name="UVMap")
+        layer.data.foreach_set("uv", np.array([c for u in uvs for c in u], dtype=np.float32).ravel())
+    if mats:
+        for m in mats:
+            me.materials.append(m)
+        me.polygons.foreach_set("material_index", np.array(mat_of_poly, dtype=np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), dtype=bool))
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def read_mesh(me):
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    polys = [tuple(p.vertices) for p in me.polygons]
+    uvs = None
+    if me.uv_layers:
+        d = me.uv_layers[0].data
+        uvs = [tuple((d[i].uv[0], d[i].uv[1]) for i in p.loop_indices) for p in me.polygons]
+    mi = np.empty(len(me.polygons), dtype=np.int32)
+    me.polygons.foreach_get("material_index", mi)
+    return co.reshape(-1, 3).copy(), polys, uvs, mi
+
+
+def clay(name, rgb, vertex_colour=False, rough=0.8):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = rough
+    if vertex_colour:
+        a = m.node_tree.nodes.new("ShaderNodeVertexColor")
+        a.layer_name = "Col"
+        m.node_tree.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def with_modifier(H, parts, kind, **kw):
+    """run a Blender modifier over the head's points; returns (evaluate(coords), cleanup)."""
+    sel = np.where(np.isin(H["part"], parts))[0]
+    remap = -np.ones(len(H["part"]), dtype=np.int64)
+    remap[sel] = np.arange(len(sel))
+    order = sorted(set(H["part"][sel]))
+    pp = [(i, p) for i, p in enumerate(H["polys"]) if remap[p[0]] >= 0]
+    mats = [bpy.data.materials.new("tmp_" + o) for o in order]
+    ob = new_object("tmp", H["verts"][sel], [tuple(remap[list(p)]) for _, p in pp],
+                    [H["uvs"][i] for i, _ in pp] if H["uvs"] else None, mats,
+                    [order.index(H["part"][p[0]]) for _, p in pp])
+    mod = ob.modifiers.new("m", kind)
+    for k, v in kw.items():
+        setattr(mod, k, v)
+
+    def ev(co=None, full=False):
+        if co is not None:
+            ob.data.vertices.foreach_set("co", np.asarray(co[sel], dtype=np.float64).ravel())
+            ob.data.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        dg.update()
+        eo = ob.evaluated_get(dg)
+        me = eo.to_mesh()
+        if full:
+            r = read_mesh(me)
+        else:
+            a = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", a)
+            r = a.reshape(-1, 3).copy()
+        eo.to_mesh_clear()
+        return r
+
+    def done():
+        bpy.data.objects.remove(ob)
+    return ev, done, order, sel
+
+
+def subdivide(H, levels):
+    ev, done, order, sel = with_modifier(H, list(set(H["part"])), "SUBSURF", levels=levels, render_levels=levels)
+    V, polys, uvs, mi = ev(full=True)
+    part = np.empty(len(V), dtype=object)
+    for p, m in zip(polys, mi):
+        for i in p:
+            part[i] = order[m]
+    floor = LOOK["deltaFloorM"]
+    shapes = {}
+    for k, d in H["shapes"].items():
+        dd = ev(H["verts"] + d) - V
+        dd[np.linalg.norm(dd, axis=1) < floor] = 0.0
+        shapes[k] = dd
+    ev(H["verts"])
+    done()
+    return dict(verts=V, polys=polys, uvs=uvs, part=part, shapes=shapes)
+
+
+def reduce(H, budget, keep_names):
+    """fewer points: each part is decimated on its own, then every shape is carried
+    over by where each new point sits on the old surface."""
+    counts = {p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))}
+    want = {p: min(counts[p], LOOK["roughParts"].get(p, counts[p])) for p in counts if p != "skin"}
+    want["skin"] = budget - sum(want.values())
+    Vn, Pn, Un, partn, coln = [], [], [], [], []
+    Sn = {k: [] for k in keep_names}
+    off = 0
+    groups = [[p for p in SOFT if p in counts]] + [[p] for p in counts if p not in SOFT]   # skin and socket are one piece
+    for grp in groups:
+        have, aim = sum(counts[p] for p in grp), sum(want[p] for p in grp)
+        ev, done, order, sel = with_modifier(H, grp, "DECIMATE", ratio=min(1.0, aim / have))
+        V, polys, uvs, mi = ev(full=True)
+        done()
+        old = H["verts"][sel]
+        remap = -np.ones(len(H["part"]), dtype=np.int64)
+        remap[sel] = np.arange(len(sel))
+        tris = []
+        for q in H["polys"]:
+            if remap[q[0]] >= 0:
+                r = remap[list(q)]
+                tris += [(r[0], r[i], r[i + 1]) for i in range(1, len(r) - 1)]
+        tris = np.array(tris)
+        tree = BVHTree.FromPolygons([tuple(v) for v in old], [tuple(t) for t in tris])
+        # normals of the new points, to keep a point of one lip from landing on the other
+        n_new = np.zeros_like(V)
+        for q in polys:
+            a = V[list(q)]
+            n = np.cross(a[1] - a[0], a[2] - a[0])
+            for i in q:
+                n_new[i] += n
+        n_new /= np.maximum(np.linalg.norm(n_new, axis=1), 1e-12)[:, None]
+        tn = np.cross(old[tris[:, 1]] - old[tris[:, 0]], old[tris[:, 2]] - old[tris[:, 0]])
+        tn /= np.maximum(np.linalg.norm(tn, axis=1), 1e-12)[:, None]
+        idx = np.zeros((len(V), 3), dtype=np.int64)
+        wts = np.zeros((len(V), 3))
+        for i, v in enumerate(V):
+            hits = tree.find_nearest_range(Vector(v), 0.002) or [tree.find_nearest(Vector(v))]
+            dmin = min(h[3] for h in hits)
+            best = max((h for h in hits if h[3] <= dmin + 0.0004), key=lambda h: float(tn[h[2]] @ n_new[i]))
+            t = tris[best[2]]
+            a, b, c = old[t]
+            q = np.array(best[0])
+            v0, v1, v2 = b - a, c - a, q - a
+            d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+            den = d00 * d11 - d01 * d01 or 1e-20
+            w1 = (d11 * d20 - d01 * d21) / den
+            w2 = (d00 * d21 - d01 * d20) / den
+            idx[i] = t
+            wts[i] = (1 - w1 - w2, w1, w2)
+        for k in keep_names:
+            d = H["shapes"][k][sel]
+            dd = (d[idx] * wts[:, :, None]).sum(1)
+            dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
+            Sn[k].append(dd)
+        coln.append((H["colour"][sel][idx] * wts[:, :, None]).sum(1))
+        Vn.append(V)
+        Pn += [tuple(int(i) + off for i in q) for q in polys]
+        Un += uvs if uvs else []
+        partn += list(H["part"][sel][idx[np.arange(len(V)), wts.argmax(1)]])
+        off += len(V)
+    return dict(verts=np.vstack(Vn), polys=Pn, uvs=Un if H["uvs"] else None, part=np.array(partn, dtype=object),
+                shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln),
+                eyes=H["eyes"], cigar=H.get("cigar"))
+
+
+def vertex_normals(V, polys):
+    N = np.zeros_like(V)
+    for p in polys:
+        a = V[list(p)]
+        n = np.cross(a[1] - a[0], a[-1] - a[0])
+        for i in p:
+            N[i] += n
+    return N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]
+
+
+# ---------------------------------------------------------------- the head
+def make(levels):
+    """template -> the man's head at one density. Returns H with verts, polys, uvs,
+    part, shapes (every name), colour, eyes and what he carries."""
+    T = TP.load(TEMPLATE, TOOLS, NAMES, LOOK)
+    REC["template_notes"] = T["notes"]
+    REC["template_missing"] = T["missing"]
+    eyes = {}
+    for side in ("L", "R"):
+        c, r, share = SC.fit_sphere(T["verts"][T["part"] == "eye_" + side])
+        eyes[side] = dict(c0=c, r0=r, fitShare=round(share, 3))
+    keep = np.where(~np.isin(T["part"], ("eye_L", "eye_R")))[0]
+    remap = -np.ones(len(T["verts"]), dtype=np.int64)
+    remap[keep] = np.arange(len(keep))
+    kp = [i for i, p in enumerate(T["polys"]) if remap[p[0]] >= 0]
+    H = dict(verts=T["verts"][keep], polys=[tuple(remap[list(T["polys"][i])]) for i in kp],
+             uvs=[T["uvs"][i] for i in kp] if T["uvs"] else None, part=T["part"][keep],
+             shapes={k: d[keep] for k, d in T["shapes"].items()})
+    bag = LOOK["templates"][TEMPLATE].get("mouthBag")
+    if bag and not (H["part"] == "mouth_interior").any():
+        add_bag(H, bag)
+    if levels:
+        H = subdivide(H, levels)
+    if MANCFG.get("teeth"):
+        builder_teeth(H, MANCFG["teeth"])
+    if MANCFG.get("tongue") and not (H["part"] == "tongue").any():
+        builder_tongue(H, MANCFG["tongue"])
+    # the rest face: a share of some of the template's own units is laid into it (heavy lids, a mouth that is not turned down)
+    rest_mix = dict(MANCFG.get("restMix", {}))
+    rest_mix.update({k: v for k, v in MANCFG.get("restMixByTemplate", {}).get(TEMPLATE, {}).items() if k != "note"})
+    rest_mix.pop("note", None)
+    if rest_mix:
+        H["verts"] = H["verts"] + sum(w * H["shapes"][k] for k, w in rest_mix.items())
+        for k, w in rest_mix.items():
+            if w > 0:
+                H["shapes"][k] = H["shapes"][k] * (1 - w)      # its full value still reaches the same place
+    REC["rest_mix"] = rest_mix
+    P0 = H["verts"]
+    part = H["part"]
+    # the man's own corrections to a unit: pushes in the common frame, the same for any template
+    softp = np.isin(part, SOFT)
+    for key, ops in MANCFG.get("shapeOps", {}).items():
+        if key == "note":
+            continue
+        for name, oo in (((key[:-1] + "Left", ops), (key[:-1] + "Right", SC.mirrored(ops))) if key.endswith("*") else ((key, ops),)):
+            d = SC.displace(oo, P0) * softp[:, None]
+            d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"] * 5] = 0.0
+            g = MANCFG.get("templateShare", {}).get(key, 1.0)      # how much of the template's own move is kept under the correction
+            H["shapes"][name] = H["shapes"][name] * g + d
+    S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
+    dm = MANCFG["sculpt"].get("dome")
+    if dm:                      # templates differ in how high the skull is; both are brought to the man's own
+        top0 = float(P0[part == "skin"][:, 2].max())
+        S.dome = (dm["fromM"], (dm["topM"] - dm["fromM"]) / (top0 - dm["fromM"]))
+        REC["dome"] = dict(template_top_m=round(top0, 4), factor=round(S.dome[1], 3))
+    er = MANCFG["sculpt"]["eyeRigid"]
+    back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])      # the eyes sit back in their sockets
+    for e in eyes.values():
+        S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"], back))
+        e["c"] = S.raw(e["c0"][None])[0] + back
+        e["r"] = e["r0"] * MANCFG["sculpt"]["eyeScale"]
+    soft = np.isin(part, SOFT)
+    cm = P0[part == "teeth_upper"].mean(0)
+    J = S.jacobian_diag(cm)
+    Wc = S.raw(cm[None])[0]
+    W = np.empty_like(P0)
+    W[soft] = S.warp(P0[soft])
+    W[~soft] = Wc + (P0[~soft] - cm) * J
+    for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
+        if pname != "note":
+            W[part == pname] += np.array(mv)
+    shapes = {}
+    step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
+    for k, d in H["shapes"].items():
+        nd = np.zeros_like(d)
+        rows = np.where((d != 0).any(1))[0]
+        rs, rm = rows[soft[rows]], rows[~soft[rows]]
+        nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+        nd[rm] = d[rm] * J
+        shapes[k] = nd
+    REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
+    # the clay surface: raised strips (brows, fringe) and thumb marks, along the normal
+    N = vertex_normals(W, H["polys"])
+    skin = part == "skin"
+    lift = np.zeros(len(W))
+    hair = np.zeros(len(W))
+    shade = np.ones(len(W))
+    more = [r for r in MANCFG["sculpt"].get("reliefsByTemplate", {}).get(TEMPLATE, [])]     # what one template lacks (nostrils, say)
+    for r in MANCFG["sculpt"]["reliefs"] + more:
+        m = SC.relief_mask(P0, r) * skin
+        lift += m * r["heightM"]
+        if r.get("clay", "hair") == "hair":
+            hair = np.maximum(hair, m)
+        else:                               # "shade": the skin's own clay, darker (a hollow)
+            shade = np.minimum(shade, 1 - m * (1 - r["shade"]))
+    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin
+    W = W + N * lift[:, None]
+    colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
+    colour = colour * shade[:, None]
+    colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
+    H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0)
+    builder_shapes(H)
+    for k, g in MANCFG.get("shapeGain", {}).items():
+        H["shapes"][k] = H["shapes"][k] * g
+    for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
+        H["shapes"][k] = H["shapes"][k] * g
+    clear_eyes(H)
+    for k in NAMES:
+        if not (H["shapes"][k] != 0).any():
+            raise SystemExit(f"FAIL: shape {k} moves nothing")
+    return H
+
+
+def drop_points(H, gone):
+    keep = np.where(~gone)[0]
+    remap = -np.ones(len(H["verts"]), dtype=np.int64)
+    remap[keep] = np.arange(len(keep))
+    kp = [i for i, p in enumerate(H["polys"]) if all(remap[j] >= 0 for j in p)]
+    H["polys"] = [tuple(int(remap[j]) for j in H["polys"][i]) for i in kp]
+    if H["uvs"] is not None:
+        H["uvs"] = [H["uvs"][i] for i in kp]
+    H["verts"], H["part"] = H["verts"][keep], H["part"][keep]
+    H["shapes"] = {k: d[keep] for k, d in H["shapes"].items()}
+
+
+def add_points(H, V, P, part, deltas):
+    n0 = len(H["verts"])
+    H["verts"] = np.vstack([H["verts"], V])
+    H["polys"] += [tuple(n0 + i for i in q) for q in P]
+    if H["uvs"] is not None:
+        H["uvs"] += [tuple((0.0, 0.0) for _ in q) for q in P]
+    H["part"] = np.concatenate([H["part"], np.array([part] * len(V), dtype=object)])
+    for k in H["shapes"]:
+        H["shapes"][k] = np.vstack([H["shapes"][k], deltas[k]])
+
+
+def builder_teeth(H, spec):
+    """the template's teeth are replaced by the builder's own row of separate teeth, fitted to
+    the template's arch, so that every head has the same teeth (as with the eyeballs). Each
+    tooth moves as the template's teeth did at its place."""
+    rings, seg = 3, 6
+    for jaw, up in (("teeth_upper", True), ("teeth_lower", False)):
+        ii = np.where(H["part"] == jaw)[0]
+        T = H["verts"][ii]
+        xmax = np.abs(T[:, 0]).max()
+        xh = xmax * spec["archShare"] * (1.0 if up else spec.get("lowerShare", 1.0))   # the lower row is the narrower one
+        yf = T[np.abs(T[:, 0]) < 0.004][:, 1].min()
+        yb = T[np.abs(T[:, 0]) > 0.8 * xmax][:, 1].mean()
+        front = T[T[:, 1] < yf + 0.005]
+        edge = front[:, 2].min() if up else front[:, 2].max()
+        n, amax, D = spec["perJaw"], math.radians(spec["archDegrees"]), (yb - yf)
+        pos = lambda a: np.array([xh * math.sin(a * amax), yf + D * (1 - math.cos(a * amax)), 0.0])
+        V, P, src = [], [], []
+        for t in range(n):
+            a0, a1 = t / n * 2 - 1, (t + 1) / n * 2 - 1
+            c, w = (pos(a0) + pos(a1)) / 2, np.linalg.norm(pos(a1) - pos(a0))
+            tan = (pos(a1) - pos(a0)) / w
+            nor = np.array([tan[1], -tan[0], 0.0])
+            h = spec["heightM"] * (1.0 if abs((a0 + a1) / 2) < 0.5 else 0.85)
+            c[2] = edge + (h / 2 if up else -h / 2)
+            base = len(V)
+            pts = [(0, 0, -1.0)] + [(math.cos(ph) * math.cos(lm), math.cos(ph) * math.sin(lm), math.sin(ph))
+                                    for ph in [(-0.5 + (r + 1) / (rings + 1)) * math.pi for r in range(rings)]
+                                    for lm in [2 * math.pi * j / seg for j in range(seg)]] + [(0, 0, 1.0)]
+            for q in pts:
+                b = [math.copysign(abs(v) ** spec["boxy"], v) for v in q]
+                V.append(c + tan * b[0] * w * spec.get("widthShare", 0.47) + nor * b[1] * spec["thickM"] / 2 + np.array([0, 0, b[2] * h / 2]))
+            for j in range(seg):
+                P.append((base, base + 1 + (j + 1) % seg, base + 1 + j))
+                for r in range(rings - 1):
+                    q0 = base + 1 + r * seg
+                    P.append((q0 + j, q0 + (j + 1) % seg, q0 + seg + (j + 1) % seg, q0 + seg + j))
+                top = base + 1 + (rings - 1) * seg
+                P.append((top + j, top + (j + 1) % seg, base + 1 + rings * seg))
+            src += [int(ii[np.argmin(np.linalg.norm(T - c, axis=1))])] * len(pts)
+        deltas = {k: d[src] for k, d in H["shapes"].items()}
+        H["part"][ii] = "gone"
+        add_points(H, np.array(V), P, jaw, deltas)
+    drop_points(H, H["part"] == "gone")
+    REC["notes"].append(f"teeth: the builder's own row of {spec['perJaw']} separate teeth a jaw, fitted to the template's arch; the template's teeth are left out")
+
+
+def builder_tongue(H, spec):
+    """a head whose template has no tongue as a part of its own gets the builder's: a flat rounded
+    slab behind the lower front teeth that rides with the lower jaw (it moves as the lower teeth do)."""
+    lower = np.where(H["part"] == "teeth_lower")[0]
+    T = H["verts"][lower]
+    yf = T[np.abs(T[:, 0]) < 0.004][:, 1].min()
+    edge = T[T[:, 1] < yf + 0.005][:, 2].max()
+    w, L, h = spec["halfWidthM"], spec["lengthM"], spec["thickM"]
+    c = np.array([0.0, yf + spec["behindTeethM"] + L / 2, edge - spec["belowEdgeM"] - h / 2])
+    rows, cols = 8, 12
+    V, P = [], []
+    for i in range(rows + 1):
+        th = math.pi * i / rows                # pole on -Y: the tip
+        for j in range(cols):
+            ph = 2 * math.pi * j / cols
+            V.append(c + np.array([w * math.sin(th) ** 0.7 * math.cos(ph), -L / 2 * math.cos(th), h / 2 * math.sin(th) ** 0.7 * math.sin(ph)]))
+    for i in range(rows):
+        for j in range(cols):
+            P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
+    deltas = {k: np.repeat(d[lower].mean(0)[None], len(V), axis=0) for k, d in H["shapes"].items()}
+    add_points(H, np.array(V), P, "tongue", deltas)
+    REC["notes"].append(f"tongue: the builder's own, {len(V)} points (the template has none as a part of its own); it rides with the lower teeth")
+
+
+def add_bag(H, bag):
+    c, r = np.array(bag["at"]), np.array(bag["radius"])
+    rows, cols = 9, 16
+    V, P = [], []
+    for i in range(rows + 1):
+        th = math.pi * i / rows
+        for j in range(cols):
+            ph = 2 * math.pi * j / cols
+            V.append(c + r * np.array([math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)]))
+    for i in range(rows):
+        for j in range(cols):
+            q = (i * cols + j, i * cols + (j + 1) % cols, (i + 1) * cols + (j + 1) % cols, (i + 1) * cols + j)
+            if all(V[k][1] > bag["frontCutY"] for k in q):
+                P.append(q[::-1])          # faces look inward
+    V = np.array(V)
+    used = sorted({k for q in P for k in q})
+    rm = {k: n for n, k in enumerate(used)}
+    n0 = len(H["verts"])
+    lower = np.where(H["part"] == "teeth_lower")[0]
+    w = SC.smooth(c[2] + 0.004, c[2] - 0.02, V[used][:, 2])
+    for k, d in H["shapes"].items():
+        mv = d[lower].mean(0)
+        H["shapes"][k] = np.vstack([d, w[:, None] * mv[None]])
+    H["verts"] = np.vstack([H["verts"], V[used]])
+    H["polys"] += [tuple(n0 + rm[k] for k in q) for q in P]
+    if H["uvs"] is not None:
+        H["uvs"] += [tuple((0.0, 0.0) for _ in q) for q in P]
+    H["part"] = np.concatenate([H["part"], np.array(["mouth_interior"] * len(used), dtype=object)])
+    REC["notes"].append(f"mouth bag added by the builder: {len(used)} points (the template has no inside of the mouth)")
+
+
+def builder_shapes(H):
+    """names the template does not bring: tongue moves, the speech shapes as mixes, what the man carries."""
+    P0, part, sh = H["rest0"], H["part"], H["shapes"]
+    made = {}
+    tg = SPEECH["tongue"]
+    if (part == "tongue").any():
+        tmask = (part == "tongue").astype(float)
+    else:
+        b = tg["box"]
+        jo = np.linalg.norm(sh["jawOpen"], axis=1) > 0
+        tmask = ((part == "gums") & jo) * (1 - SC.smooth(b["xHalf"] * 0.7, b["xHalf"], np.abs(P0[:, 0]))) \
+            * SC.smooth(b["yFront"], b["yFront"] + b.get("yFrontFade", 0.006), P0[:, 1]) * (1 - SC.smooth(b["yBack"] - 0.01, b["yBack"], P0[:, 1])) \
+            * SC.smooth(b["zLow"], b["zTop"], P0[:, 2])
+        REC["notes"].append(f"tongue found by place in the gums piece: {int((tmask > 0.5).sum())} points")
+    ty = P0[tmask > 0.5][:, 1] if (tmask > 0.5).any() else np.array([0.0, 0.01])
+    front = 1 - SC.smooth(ty.min(), ty.min() + 0.6 * (ty.max() - ty.min()), P0[:, 1])
+    J = np.array(REC["mouth_parts_scale"])
+    # a template whose lower row (and the tongue that rides with it) was set lower by hand lifts the tongue by as much more
+    low = np.array([0, 0, -float(LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).get("teeth_lower", [0, 0, 0])[2])])
+    helpers = {"tongueTip": (tmask * front)[:, None] * (np.array(tg["tipLiftM"]) * J + low),
+               "tongueBack": (tmask * (1 - front))[:, None] * (np.array(tg["backLiftM"]) * J + low)}
+    if "tongueOut" not in sh:
+        out = np.array(tg["outM"], dtype=float) * J
+        W = H["verts"]                      # measured on the sculpted head: the sculpt moves teeth and tongue apart
+        tu, tl = part == "teeth_upper", part == "teeth_lower"
+        tip = (tmask > 0.5) & (front > 0.5)
+        if tu.any() and tl.any() and tip.any():
+            # far enough that the tip passes the front teeth by pastTeethM, whatever the template's tongue length,
+            # and up, so that it lies on the lower front teeth and not behind them
+            teeth_y = min(W[tu][:, 1].min(), W[tl][:, 1].min())
+            edge = W[tl & (W[:, 1] < W[tl][:, 1].min() + 0.004)][:, 2].max()
+            # a template whose lower row was set lower by hand (mouthPartsShiftM) keeps the tongue where the row was:
+            # the tongue rides on the jaw, not on the row's new edge
+            edge -= float(LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).get("teeth_lower", [0, 0, 0])[2])
+            tip_y, tip_z = W[tip][:, 1].min(), np.median(W[tip][:, 2])
+            at = tg.get("reachedAt", 1.0)            # the value of tongueOut at which the tip is there (TH uses less than 1)
+            out[1] = -max(tip_y - (teeth_y - tg.get("pastTeethM", 0.004)), 0.0) / at
+            out[2] = max(edge + tg.get("overTeethM", 0.001) - tip_z, 0.0) / at
+            REC["notes"].append(f"tongueOut made by the builder: tip y {tip_y:.4f} z {tip_z:.4f}, front teeth y {teeth_y:.4f}, lower teeth edge z {edge:.4f}, "
+                                f"upper teeth edge z {W[tu][:, 2].min():.4f}; slide {-out[1]:.4f} m, rise {out[2]:.4f} m")
+        sh["tongueOut"] = (tmask * (0.35 + 0.65 * front))[:, None] * out
+        made["tongueOut"] = "builder: the tongue slid forward until its tip passes the front teeth"
+    # the 15 speech shapes, two sets: "units" is one recipe of mixes of the head's own units, the same for
+    # every template; "template" is what the template brings, where it brings any. --speech-set says which
+    # set carries the 15 names in the files; the other is kept for stills.
+    sets = {"units": {}, "template": {}}
+    for name in FACES["shapes"]["visemes"]:
+        if name in sh:
+            sets["template"][name] = sh[name]
+        d = np.zeros_like(H["verts"])
+        for k, w in SPEECH["mixes"][name].items():
+            d += w * (helpers[k] if k in helpers else sh[k])
+        sets["units"][name] = d
+    use = SPEECH_SET if len(sets[SPEECH_SET]) == len(FACES["shapes"]["visemes"]) else "units"
+    for name in FACES["shapes"]["visemes"]:
+        sh[name] = sets[use][name].copy()
+        if use == "units":
+            made[name] = "builder: mix " + json.dumps(SPEECH["mixes"][name])
+    H["speech_sets"] = {k: v for k, v in sets.items() if len(v) == len(FACES["shapes"]["visemes"])}
+    REC["speech_set_in_files"] = use
+    REC["speech_sets_built"] = sorted(H["speech_sets"])
+    for name in FACES["shapes"]["visemes"]:
+        if not (sh[name] != 0).any():      # silence: glTF needs a target that moves something
+            lip = np.argmax(np.linalg.norm(sh["mouthClose"], axis=1))
+            sh[name][lip] = (0, 0, LOOK["deltaFloorM"] * 5)
+            made[name] = made.get(name, "template: moves nothing") + "; one point moved a hair so the file keeps the name"
+    cg = MANCFG.get("cigar")
+    if cg:
+        side = 1 if cg["side"] == "Left" else -1
+        V = H["verts"]
+        skin = part == "skin"
+        dsm = np.linalg.norm(sh[cg["cornerFrom"] + cg["side"]], axis=1) * skin
+        corner = V[np.argmax(dsm)]
+        a0 = corner + np.array([-side * cg["inFromCornerM"], 0, 0])
+        near = skin & (np.abs(V[:, 0] - a0[0]) < 0.005) & (np.abs(V[:, 2] - corner[2]) < 0.03) & (V[:, 1] < corner[1] + 0.01)
+        # which lip a point belongs to is read from the jaw: what the jaw carries is the lower lip (1), what
+        # it leaves is the upper lip (0); at the corner, where the two join, it is neither and is not parted
+        jo = np.linalg.norm(sh["jawOpen"], axis=1)
+        jref = np.median(jo[near & (jo > 0.6 * jo[near].max())])
+        lower = SC.smooth(0.25, 0.6, jo / jref)
+        frontal = near & (V[:, 1] < V[near][:, 1].min() + 0.008)          # the lips as seen from the front, not their inner sides
+        a0[2] = V[frontal & (lower > 0.5)][:, 2].max() + cg.get("aboveLipLineM", 0.0)
+        lips = near & (np.abs(V[:, 2] - a0[2]) < 0.012)
+        a0[1] = V[lips][:, 1].min() + cg["behindLipM"]
+        ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
+        ax /= np.linalg.norm(ax)
+        hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
+        up = np.cross(hz, ax); up /= np.linalg.norm(up)
+        r = cg["radiusM"]
+        rel = V - a0
+        t, rho, v = rel @ ax, np.abs(rel @ hz), rel @ up
+        # the lips part round it: above and below the cigar they clear its roundness, and beside it the gap
+        # tapers shut before the corner, so no point is pinched where lip meets cigar
+        win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(cg["lipReachM"] * 0.4, cg["lipReachM"], t))
+        # the gap across the lips: the cigar's own roundness, then a straight run (the tangent) that closes
+        # at taperRadii radii from its middle, and always before the corner
+        T = min(cg["taperRadii"], 0.9 * cg["inFromCornerM"] / r)
+        q = rho / r
+        prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
+        taper = T * r
+        gap = r * cg["clearance"] * win * prof
+        fade = 1 - SC.smooth(1.3 * r, cg["reachRadii"] * r, np.abs(v))
+        softp = np.isin(part, SOFT)
+        way = 1 - 2 * lower                                   # +1 the upper lip goes up, -1 the lower lip goes down
+        d = up[None] * ((way * np.sqrt(v ** 2 + gap ** 2) - v) * np.abs(way) * (gap > 0) * fade * softp)[:, None]
+        d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
+        d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"]] = 0.0
+        sh[cg["shape"]] = d
+        made[cg["shape"]] = "builder: lips parted round the thing he holds"
+        ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
+        H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
+    for k in NAMES:
+        if k not in sh:
+            raise SystemExit(f"FAIL: no shape and no recipe for {k}")
+    H["shapes"] = {k: sh[k] for k in NAMES}
+    REC["shapes_from_template"] = [k for k in NAMES if k not in made]
+    REC["shapes_made_by_builder"] = made
+
+
+def clear_eyes(H, gap=0.0003):
+    """skin never sits inside an eyeball, at rest or at any shape's full value."""
+    V, skin = H["verts"], np.isin(H["part"], SOFT)
+    moved = 0
+    for e in H["eyes"].values():
+        def push(P):
+            v = P - e["c"]
+            d = np.linalg.norm(v, axis=1)
+            inside = d < e["r"] + gap
+            out = P.copy()
+            out[inside] = e["c"] + v[inside] / np.maximum(d[inside], 1e-9)[:, None] * (e["r"] + gap)
+            return out, inside
+        near = np.where(skin & (np.linalg.norm(V - e["c"], axis=1) < 3 * e["r"]))[0]
+        newrest, ins = push(V[near])
+        moved += int(ins.sum())
+        for k, d in H["shapes"].items():
+            rows = near[(d[near] != 0).any(1) | ins]
+            tgt, _ = push(V[rows] + d[rows])
+            d[rows] = tgt - push(V[rows])[0]
+        V[near] = newrest
+    REC["eye_clearance_points_moved_at_rest"] = moved
+
+
+def build_objects(H, names, one_material=False, extra=None):
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    for m in list(bpy.data.meshes):            # so that the head's mesh keeps the plain name the game looks for
+        if m.users == 0:
+            bpy.data.meshes.remove(m)
+    order = [p for p in ("skin", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower") if (H["part"] == p).any()]
+    if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
+        order = ["head"]
+        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True)]
+    else:
+        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin")) for p in order]
+    head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
+    col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
+    head.shape_key_add(name="Basis", from_mix=False)
+    for k in names:
+        kb = head.shape_key_add(name=k, from_mix=False)
+        kb.data.foreach_set("co", (H["verts"] + H["shapes"][k]).ravel())
+    for k, d in (extra or {}).items():       # shapes for stills only (the second set of speech shapes); never exported
+        kb = head.shape_key_add(name=k, from_mix=False)
+        kb.data.foreach_set("co", (H["verts"] + d).ravel())
+    objs = {"head": head}
+    em = [clay("clay_eye", CLAY["eye"], rough=0.35), clay("clay_iris", CLAY["iris"], rough=0.3)]
+    for side, e in H["eyes"].items():
+        V, P, M = [], [], []
+        rows, cols = 14, 20
+        iris_rows = max(1, round(MANCFG.get("irisHalfAngleDeg", 26) / (180 / rows)))
+        for i in range(rows + 1):
+            th = math.pi * i / rows            # pole on -Y: the way he looks
+            for j in range(cols):
+                ph = 2 * math.pi * j / cols
+                V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
+        for i in range(rows):
+            for j in range(cols):
+                P.append((i * cols + j, i * cols + (j + 1) % cols, (i + 1) * cols + (j + 1) % cols, (i + 1) * cols + j))
+                M.append(1 if i < iris_rows else 0)
+        ob = new_object("eyeball_" + side, V, P, None, em, M)
+        ob.location = e["c"]
+        ob.parent = head
+        objs["eyeball_" + side] = ob
+    cg = H.get("cigar")
+    if cg:
+        c = MANCFG["cigar"]
+        cm = [clay("clay_cigar", CLAY["cigar"]), clay("clay_band", CLAY["band"]), clay("clay_ember", CLAY["ember"])]
+        V, P, M = [], [], []
+        seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
+        stations = [(-c["insideM"], 0.6), (-c["insideM"] + 0.004, 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
+        z = cg["axis"]
+        x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
+        y = np.cross(z, x)
+        for t, k in stations:
+            for j in range(seg):
+                a = 2 * math.pi * j / seg
+                V.append(z * t + (x * math.cos(a) + y * math.sin(a)) * r * k)
+        for i in range(len(stations) - 1):
+            for j in range(seg):
+                P.append((i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j))
+                M.append(1 if i == 3 else 2 if i >= 7 else 0)
+        P.append(tuple(range(seg))[::-1]); M.append(0)
+        P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
+        ob = new_object("cigar", V, P, None, cm, M)
+        ob.location = cg["a0"]
+        ob.parent = head
+        objs["cigar"] = ob
+    return objs
+
+
+def pose(H, objs, weights, carried=True):
+    kb = objs["head"].data.shape_keys.key_blocks
+    for k in kb:
+        if k.name != "Basis":
+            k.value = float(weights.get(k.name, 0.0))
+    deg = LOOK["eyeTurnDegrees"]
+    w = lambda n: float(weights.get(n, 0.0))
+    for side, name, sx in (("L", "Left", 1), ("R", "Right", -1)):
+        yaw = sx * (deg["out"] * w("eyeLookOut" + name) - deg["in"] * w("eyeLookIn" + name))
+        pitch = deg["down"] * w("eyeLookDown" + name) - deg["up"] * w("eyeLookUp" + name)
+        objs["eyeball_" + side].rotation_euler = (math.radians(pitch), 0, math.radians(yaw))
+    if "cigar" in objs:
+        cg = H["cigar"]
+        objs["cigar"].hide_render = not carried
+        own = MANCFG["cigar"]["shape"]
+        off = sum((w(k) * H["shapes"][k][cg["ring"]].mean(0) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
+        objs["cigar"].location = cg["a0"] + off
+
+
+# ---------------------------------------------------------------- the stretch of the surface
+def stretch_table(H, names):
+    V, skin = H["verts"], H["part"] == "skin"
+    tris = np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] if skin[p[0]] for i in range(1, len(p) - 1)])
+    lim = LOOK["stretch"]
+
+    def metric(P):
+        a, b = P[tris[:, 1]] - P[tris[:, 0]], P[tris[:, 2]] - P[tris[:, 0]]
+        return (a * a).sum(1), (a * b).sum(1), (b * b).sum(1)
+    e0, f0, g0 = metric(V)
+    area = 0.5 * np.sqrt(np.maximum(e0 * g0 - f0 * f0, 1e-30))
+    ok = area > 1e-12
+    rows = []
+    for k in names:
+        d = H["shapes"][k]
+        mv = (d[tris] != 0).any(2).any(1) & ok
+        if not mv.any():
+            rows.append(dict(shape=k, triangles_moved=0)); continue
+        e1, f1, g1 = metric(V + d)
+        A = e0 * g0 - f0 * f0
+        B = -(e0 * g1 + g0 * e1 - 2 * f0 * f1)
+        C = e1 * g1 - f1 * f1
+        disc = np.sqrt(np.maximum(B * B - 4 * A * C, 0))
+        smax = np.sqrt(np.maximum((-B + disc) / (2 * A), 0))[mv]
+        smin = np.sqrt(np.maximum((-B - disc) / (2 * A), 0))[mv]
+        ar = area[mv]
+        worst = np.where(mv)[0][np.argmax(np.where(ar > np.percentile(ar, 20), smax, 0))]
+        rows.append(dict(shape=k, farthest_mm=round(float(np.linalg.norm(d[skin], axis=1).max()) * 1000, 1),
+                         triangles_moved=int(mv.sum()), moved_area_cm2=round(float(ar.sum()) * 1e4, 2),
+                         stretch_max=round(float(smax.max()), 3), stretch_p99=round(float(np.percentile(smax, 99)), 3),
+                         squeeze_min=round(float(smin.min()), 3), squeeze_p01=round(float(np.percentile(smin, 1)), 3),
+                         area_stretched_cm2=round(float(ar[smax > lim["stretchedOver"]].sum()) * 1e4, 2),
+                         area_squeezed_cm2=round(float(ar[smin < lim["squeezedUnder"]].sum()) * 1e4, 2),
+                         worst_at=[round(float(x), 4) for x in (V + d)[tris[worst]].mean(0)],
+                         worst_normal=[round(float(x), 3) for x in np.cross(V[tris[worst, 1]] - V[tris[worst, 0]], V[tris[worst, 2]] - V[tris[worst, 0]])
+                                       / (2 * area[worst])]))
+    return rows
+
+
+# ---------------------------------------------------------------- teeth and tongue through the flesh
+def through_table(H, names):
+    """kit/14, sections 3 and 9: teeth and tongue never pass through lips or cheeks, for every shape alone.
+    A point of the teeth or the tongue is counted as THROUGH when a ray from it straight to the front crosses
+    the soft surface (skin and the inside of the mouth) an odd number of times: it sits inside the flesh of a
+    lip or a cheek. Points that count so at rest are the baseline (where the template's own surface is open
+    or doubled) and are taken off, so a row says what the shape alone adds. Depth is the distance from such a
+    point to the nearest soft surface."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    hard = {n: np.where(part == n)[0] for n in ("teeth_upper", "teeth_lower", "tongue") if (part == n).any()}
+    front = Vector((0, -1, 0))
+
+    def odd(P):
+        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+        res = {}
+        for n, ii in hard.items():
+            flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
+            for a, i in enumerate(ii):
+                o, hits = Vector(tuple(float(x) for x in P[i])), 0
+                while hits < 12:
+                    hit = tree.ray_cast(o, front, 0.2)
+                    if hit[0] is None:
+                        break
+                    hits += 1
+                    o = hit[0] + front * 1e-5
+                if hits % 2:
+                    near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
+                    flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
+            res[n] = (flags, depth)
+        return res
+    rest = odd(V)
+    rows = [dict(shape="(rest)", **{n: dict(points=int(f.sum()), of=int(len(f)), deepest_mm=round(float(d.max()) * 1000, 2)) for n, (f, d) in rest.items()})]
+    for k in names:
+        d = H["shapes"][k]
+        if not np.abs(d).any():
+            continue
+        now = odd(V + d)
+        row = dict(shape=k, points=0, deepest_mm=0.0)
+        for n, (f, dep) in now.items():
+            new = f & ~rest[n][0]
+            row[n] = dict(points=int(new.sum()), of=int(len(f)), deepest_mm=round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
+            row["points"] += row[n]["points"]
+            row["deepest_mm"] = max(row["deepest_mm"], row[n]["deepest_mm"])
+            if new.any():
+                row.setdefault("at", [round(float(x), 4) for x in (V + d)[hard[n][new]][np.argmax(dep[new])]])
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------- stills
+def studio():
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = SAMPLES[0] if SAMPLES else LOOK["render"]["samples"]
+    sc.cycles.use_denoising = True
+    sc.render.threads_mode = "AUTO"
+    sc.view_settings.view_transform = "Standard"
+    w = bpy.data.worlds.new("w")
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
+    bg.inputs[0].default_value = (0.82, 0.82, 0.82, 1)
+    bg.inputs[1].default_value = LOOK["render"]["world"]
+    seen = nt.nodes.new("ShaderNodeBackground")          # what the camera sees behind him: a plain light backdrop
+    k = LOOK["render"]["backdrop"]
+    seen.inputs[0].default_value = (k, k, k, 1)
+    mix, lp = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeLightPath")
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(bg.outputs[0], mix.inputs[1])
+    nt.links.new(seen.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
+    sc.world = w
+    L = bpy.data.lights.new("key", "AREA")
+    L.energy, L.size = LOOK["render"]["keyWatts"], 1.6
+    lo = bpy.data.objects.new("key", L)
+    lo.location = (-0.9, -1.7, 0.8)
+    sc.collection.objects.link(lo)
+    lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+    cam = bpy.data.cameras.new("cam")
+    cam.sensor_fit, cam.sensor_height, cam.lens = "VERTICAL", 24, 90
+    co = bpy.data.objects.new("cam", cam)
+    sc.collection.objects.link(co)
+    sc.camera = co
+    return co
+
+
+def shoot(cam, path, centre, height, size, direction=(0, -1, 0)):
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = size
+    sc.render.resolution_percentage = 100
+    d = Vector(direction).normalized()
+    dist = height * cam.data.lens / cam.data.sensor_height
+    cam.location = Vector(centre) + d * dist
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    sc.render.filepath = path
+    sc.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(write_still=True)
+
+
+def stills(H, objs, table, which, prefix=""):
+    cam = studio()
+    V, skin = H["verts"], H["part"] == "skin"
+    fr = MANCFG["frame"]
+    if prefix:                      # the rough head is framed exactly as the film head was
+        top, chin = REC["frame"]["top_z"], REC["frame"]["chin_z"]
+    else:
+        P0 = H["rest0"]
+        top = V[skin][:, 2].max()
+        mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
+        chin = V[mid][:, 2].min()
+    hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
+    cz = top + fr["topShare"] * hf - hf / 2
+    if not prefix:
+        REC["frame"] = dict(top_z=round(float(top), 4), chin_z=round(float(chin), 4), frame_height_m=round(float(hf), 4))
+    R = LOOK["render"]
+    os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
+    st = MANCFG.get("stand")
+    if st:
+        sm = clay("clay_stand", CLAY["stand"])
+        for nm, loc, sca in (("stand_neck", (0, st["neckBackM"], chin - st["neckHalfHeightM"] + st["neckTopAboveChinM"]), (st["neckRadiusM"][0], st["neckRadiusM"][1], st["neckHalfHeightM"])),
+                             ("stand_shoulders", (0, st["neckBackM"], chin - st["dropM"]), tuple(st["shouldersM"]))):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1, location=loc)
+            o = bpy.context.object
+            o.name, o.scale = nm, sca
+            o.data.materials.append(sm)
+            o.data.polygons.foreach_set("use_smooth", np.ones(len(o.data.polygons), dtype=bool))
+    if "profile" in which:
+        pose(H, objs, MANCFG["presets"][FACES["expressions"]["order"][0]])
+        shoot(cam, os.path.join(OUT, "stills", "profile.png"), (0, 0.06, cz), hf, R["panel"], (1, -0.05, 0))
+    for i, name in enumerate(FACES["expressions"]["order"] if "presets" in which else []):
+        pose(H, objs, MANCFG["presets"][name])
+        shoot(cam, os.path.join(OUT, "stills", f"{prefix}preset_{i + 1}.png"), (0, 0, cz), hf, R["panel"])
+    lap(prefix + "stills_presets")
+    if prefix:
+        return
+    for tag, wts in (LOOK["render"]["eyePoses"].items() if "eyes" in which else []):
+        pose(H, objs, wts, carried=False)
+        shoot(cam, os.path.join(OUT, "stills", f"eyes_{tag}.png"), (0, 0, 0.004), LOOK["render"]["eyeHeightM"], LOOK["render"]["eyes"])
+    lap("stills_eyes")
+    for sname in sorted(H.get("speech_sets", {})) if "speech" in which else []:
+        for name in FACES["shapes"]["visemes"]:
+            pose(H, objs, {f"{sname}:{name}": 1.0}, carried=False)
+            shoot(cam, os.path.join(OUT, "stills", f"speech_{sname}_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
+    lap("stills_speech")
+    worst = sorted([r for r in REC.get("through", [])[1:] if r["points"]], key=lambda r: (-r["deepest_mm"], -r["points"]))[: 4 if "through" in which else 0]
+    for n, r in enumerate(worst):
+        pose(H, objs, {r["shape"]: 1.0}, carried=False)
+        shoot(cam, os.path.join(OUT, "stills", f"through_{n + 1}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
+    REC["through_crops"] = [dict(rank=n + 1, shape=r["shape"], points=r["points"], deepest_mm=r["deepest_mm"]) for n, r in enumerate(worst)]
+    lap("stills_through")
+    rank = sorted([r for r in table if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[: LOOK["stretch"]["worstCrops"] if "stretch" in which else 0]
+    for o in bpy.data.objects:
+        if o.name.startswith("stand_") and rank:
+            o.hide_render = True          # the crops show the head only
+    for n, r in enumerate(rank):
+        nrm = np.array(r["worst_normal"])
+        d = nrm * 0.5 + np.array([0, -1, 0]) * 0.5
+        d[2] = max(min(d[2], 0.3), -0.3)
+        for tag, wts in (("rest", {}), ("full", {r["shape"]: 1.0})):
+            pose(H, objs, wts, carried=False)
+            shoot(cam, os.path.join(OUT, "stills", f"stretch_{n + 1}_{tag}.png"), r["worst_at"], 0.085, R["crop"], d)
+    REC["stretch_crops"] = [dict(rank=n + 1, shape=r["shape"], stretch_p99=r["stretch_p99"], stretch_max=r["stretch_max"]) for n, r in enumerate(rank)]
+    lap("stills_stretch")
+
+
+# ---------------------------------------------------------------- export
+def glb_points(path):
+    import struct
+    with open(path, "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        g = json.loads(f.read(n))
+    out = {}
+    for m in g["meshes"]:
+        out[m["name"]] = sum(g["accessors"][p["attributes"]["POSITION"]]["count"] for p in m["primitives"])
+    return out
+
+
+def export(H, names, path):
+    objs = build_objects(H, names, one_material=True)
+    pose(H, objs, {})
+    t = time.perf_counter()
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,
+                              export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
+                              export_morph=True, export_morph_normal=False, export_morph_tangent=False,
+                              export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
+                              export_skins=False, export_cameras=False, export_lights=False, export_extras=False)
+    pts = glb_points(path)
+    return dict(file=os.path.basename(path), bytes=os.path.getsize(path), mb=round(os.path.getsize(path) / 1e6, 2),
+                points=pts, head_points=pts.get("head"), shapes=len(names), export_seconds=round(time.perf_counter() - t, 2))
+
+
+def main():
+    budgets = FACES["budgets"]
+    film_b, rough_b = budgets["film"]["headPoints"], budgets["rough"]["headPoints"]
+    H0 = make(0)
+    lap("build_native")
+    n0 = len(H0["verts"])
+    # film: the densest form of the layout that fits the budget (one subdivision is about 4 times the points)
+    levels = 1 if n0 * 4.3 <= film_b else 0
+    H = make(levels) if levels else H0
+    lap("build_film")
+    REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
+    REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
+    table = stretch_table(H, NAMES)
+    REC["stretch"] = table
+    # shapes that are only meant to be used together, measured together (look.json, stretch.mixes); kept apart
+    # from the table of single shapes, so that the medians and the five worst stay one shape each
+    REC["stretch_mixes"] = []
+    for mix in LOOK["stretch"].get("mixes", []):
+        H["shapes"]["+mix"] = sum(w * H["shapes"][k] for k, w in mix["weights"].items())
+        row = stretch_table(H, ["+mix"])[0]
+        del H["shapes"]["+mix"]
+        row.update(shape=mix["name"], weights=mix["weights"])
+        REC["stretch_mixes"].append(row)
+    lap("stretch")
+    if "--through" in FLAGS:
+        REC["through"] = through_table(H, NAMES)
+        lap("through")
+    objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
+    lap("objects")
+    WHICH = [f.split("=")[1].split(",") for f in FLAGS if f.startswith("--stills=")]
+    if WHICH:
+        stills(H, objs, table, WHICH[0])
+    if "--export" in FLAGS:
+        base = os.path.join(OUT, f"{MAN.lower()}-head")
+        REC["exports"] = []
+        e = export(H, NAMES, base + ".film.glb")
+        e["budget"] = film_b
+        REC["exports"].append(e)
+        lap("export_film")
+        used = set(FACES["shapes"]["visemes"])
+        for p in MANCFG["presets"].values():
+            used |= set(p)
+        rn = [k for k in NAMES if k in used]
+        HR = H0
+        how = "template layout as it comes"
+        target = rough_b
+        for attempt in range(5):
+            if attempt or n0 * 1.06 > rough_b:
+                HR = reduce(H0, int(target), rn)
+                how = "template layout decimated (collapse), shapes carried over by nearest place on the old surface"
+            e = export(HR, rn, base + ".rough.glb")
+            if e["head_points"] <= rough_b:
+                break
+            target = target * rough_b / e["head_points"] * 0.985
+        e["budget"] = rough_b
+        e["how"] = how
+        e["shape_rule"] = budgets["rough"].get("shapes")
+        REC["exports"].append(e)
+        REC["rough_shape_names"] = rn
+        lap("export_rough")
+        if WHICH and "rough" in WHICH[0]:      # the four presets again on the rough head, to see what the reduction costs
+            stills(HR, build_objects(HR, rn), table, ["presets"], prefix="rough_")
+    REC["blender"] = bpy.app.version_string
+    REC["machine"] = dict(cores=os.cpu_count(), platform=platform.platform())
+    REC["scripts_sha256"] = {os.path.relpath(p, os.path.join(HERE, "..", "..", "..")): hashlib.sha256(open(p, "rb").read()).hexdigest()
+                             for p in [os.path.abspath(__file__), os.path.join(HERE, "sculpt.py"), os.path.join(HERE, "templates.py"),
+                                       os.path.join(HERE, "look.json"), os.path.join(HERE, "speech_from_units.json"), os.path.abspath(MAN_PATH)]}
+    REC["seconds"]["total"] = round(sum(REC["seconds"].values()), 2)
+    json.dump(REC, open(os.path.join(OUT, "record.json"), "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+    print("RECORD", os.path.join(OUT, "record.json"), REC["seconds"])
+
+
+main()
