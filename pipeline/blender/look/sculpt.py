@@ -267,6 +267,10 @@ def relief_mask(P, spec):
     if spec["kind"] == "band":
         m = np.ones(len(P))
         for a in spec["masks"]:
-            m = m * smooth(a["from"], a["to"], _axis(P, a))
+            v = _axis(P, a)
+            if "lean" in a:                 # the fade's line leans: past `at` on a second axis it moves `per` metres for every metre
+                ln = a["lean"]
+                v = v - ln["per"] * np.maximum(P[:, "xyz".index(ln["axis"])] - ln.get("at", 0.0), 0.0)
+            m = m * smooth(a["from"], a["to"], v)
         return m
     raise SystemExit("relief: unknown kind")
