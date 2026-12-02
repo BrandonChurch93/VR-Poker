@@ -1,12 +1,12 @@
 // The Phase 2 gate's lines (tools/lib/gate2.mjs, used by `npm run gate -- --phase 2`): each line passes on
 // a made-up record or a made-up kit/PROGRESS.md that holds its thing, and fails when the thing is missing.
 // The records live in a temp folder; no command of the gate is run here, no network, no wall-time wait.
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
-import { bare, captureLine, determinismLine, emulatorFresh, emulatorLine, hostcheckLine, judgedLine, judgedViews, liveLine, partsLine, sectionOf, statusLine, testsLine } from "../tools/lib/gate2.mjs";
+import { asItWas, bare, captureLine, determinismLine, emulatorFresh, emulatorLine, hostcheckLine, judgedLine, judgedViews, liveLine, partsLine, sectionOf, statusLine, testsLine } from "../tools/lib/gate2.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "vrp-gate-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -317,5 +317,42 @@ describe("k. a status delivered with the blockout", () => {
     expect(ask(`${what} done: the live address and the screenshots went to Brandon with Status 14 |`).ok).toBe(false);
     expect(ask("| 4 | The remaining units | Each unit's screenshots | pending |").ok).toBe(false);
     expect(sectionOf(progressOf(), "Judged list").trim()).toBe("none");
+  });
+});
+
+describe("g. a gate run leaves the tracked emulator record as it found it", () => {
+  it("keeps what the run wrote under another name and puts the tracked file back byte for byte, also when the run fails or the file was not there", () => {
+    const tracked = join(dir, "tracked.emulator_hands.json");
+    const kept = join(dir, "kept", "phase2.emulator_hands.json");
+    const old = JSON.stringify({ commit: "0ld0ld0", hands: [] }) + "\n";
+    writeFileSync(tracked, old);
+    const fresh = JSON.stringify({ commit: head, hands: [{ seed: 2 }] }) + "\n";
+    const gave = asItWas(tracked, kept, () => {
+      writeFileSync(tracked, fresh);
+      return { exit: 0 };
+    });
+    expect(gave).toEqual({ exit: 0 });
+    expect(readFileSync(tracked, "utf8")).toBe(old);
+    expect(readFileSync(kept, "utf8")).toBe(fresh);
+    expect(emulatorFresh(kept, head)).toBe(true);
+    expect(emulatorFresh(tracked, head)).toBe(false);
+    // A run that writes nothing keeps nothing, and an older kept record is not taken for this run's.
+    expect(asItWas(tracked, kept, () => ({ exit: 3 }))).toEqual({ exit: 3 });
+    expect(existsSync(kept)).toBe(false);
+    expect(readFileSync(tracked, "utf8")).toBe(old);
+    // A run that writes and then throws: the tracked file is still put back.
+    expect(() =>
+      asItWas(tracked, kept, () => {
+        writeFileSync(tracked, "half a record");
+        throw new Error("the browser fell over");
+      }),
+    ).toThrow("the browser fell over");
+    expect(readFileSync(tracked, "utf8")).toBe(old);
+    expect(readFileSync(kept, "utf8")).toBe("half a record");
+    // No tracked file before the run: none after it.
+    const absent = join(dir, "never-tracked.json");
+    asItWas(absent, kept, () => writeFileSync(absent, fresh));
+    expect(existsSync(absent)).toBe(false);
+    expect(readFileSync(kept, "utf8")).toBe(fresh);
   });
 });

@@ -12,7 +12,7 @@ import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voic
 // @ts-expect-error plain JavaScript helper command
 import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, roadOf, soundLogOf, whyNot } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { chunksOf, planOf, whereOf, signatureOf, busyClips } from "../tools/clip.mjs";
+import { chunksOf, planOf, whereOf, signatureOf, busyClips, whenOf } from "../tools/clip.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { filesOf, siteHash } from "../tools/lib/frozen.mjs";
 
@@ -386,6 +386,19 @@ describe("mix", () => {
 });
 
 describe("clip", () => {
+  it("--status names the start as the start and the true finish as the finish", () => {
+    // A state as the tool wrote it before: `finished` holds the time the run STARTED.
+    const old = { started: "Dec 2, 2026, 2:54 AM MT", finished: "Dec 2, 2026, 2:54 AM MT" };
+    expect(whenOf(old, "Dec 2, 2026, 3:09 AM MT")).toBe("started at Dec 2, 2026, 2:54 AM MT, finished at Dec 2, 2026, 3:09 AM MT");
+    // Without the clip's file the start is never passed off as the finish.
+    expect(whenOf(old, null)).toBe("started at Dec 2, 2026, 2:54 AM MT, finished, at a time that is not known (the clip's file is not there)");
+    // A state as it is written now holds the finish itself; the file's own time, when it can be read, comes first.
+    const now = { ...old, finishedAt: "Dec 2, 2026, 3:09 AM MT" };
+    expect(whenOf(now, null)).toBe("started at Dec 2, 2026, 2:54 AM MT, finished at Dec 2, 2026, 3:09 AM MT");
+    expect(whenOf(now, "Dec 2, 2026, 3:10 AM MT")).toContain("finished at Dec 2, 2026, 3:10 AM MT");
+    // A state carried on in a second run: the start is the first run's.
+    expect(whenOf({ started: "Dec 2, 2026, 1:00 AM MT", finished: "Dec 2, 2026, 2:00 AM MT" }, "Dec 2, 2026, 2:30 AM MT")).toBe("started at Dec 2, 2026, 1:00 AM MT, finished at Dec 2, 2026, 2:30 AM MT");
+  });
   it("plans a frame count equal to the length times the rate, inside the take, in chunks", () => {
     const p = planOf({ ticks: 240, tickHz: 60, fps: 30, seconds: 3, from: 15, chunk: 40, width: 1280, height: 720 });
     expect(p).toMatchObject({ from: 15, frames: 90, fps: 30, seconds: 3, ticksPerFrame: 2, fromTick: 30, ticks: 180, chunk: 40 });
@@ -475,7 +488,9 @@ describe("clip", () => {
     const third = tool("clip", ...args);
     expect(third.code).toBe(0);
     expect(third.out).toContain("is already made");
-    expect(tool("clip", "--status", name, "--dir", clips).out).toContain("finished");
+    const ended = tool("clip", "--status", name, "--dir", clips).out;
+    expect(ended).toContain("started at ");
+    expect(ended).toContain(", finished at ");
     expect(tool("clip", "--status", name).code).toBe(1); // nothing of that name in out/work/clips
     expect(tool("clip", "--preset", "phase0.still", "--format", "65x36").code).toBe(2);
     expect(tool("clip", "--attached", "--detached").code).toBe(2);
