@@ -746,6 +746,61 @@ def _measure_solid(G, ev):
     return out
 
 
+# ---------------------------------------------------------------- a hand before his face, from the player's eye
+def _face_setup(G):
+    """For the check 'is a hand before his face as the player sees it' (the lead's job 1 of Dec 2, 2026, 8:12 AM MT).
+    The chin and the head's half width are MEASURED on the head builder's file at build time: the chin as eyes_v1.py
+    takes it (the lowest point of the mesh `head` within 6 cm of its front and 2 cm of its middle), the half width
+    over all of the mesh `head`. The player's eye is room.v1's: config seat.eyeHeightM over his seat's place."""
+    B = G['B']
+    eye = np.array(G['EYE'])
+    head = [o for o in G['HEAD_OBJS'] if o.name.split('.')[0] == 'head']
+    S['face'] = None
+    if not head:
+        return
+    root = G['HEAD_ROOTS'][0].matrix_world.translation
+    co = np.array([head[0].matrix_world @ v.co - root for v in head[0].data.vertices])
+    fr = co[(co[:, 1] < co[:, 1].min() + 0.06) & (np.abs(co[:, 0]) < 0.02)]
+    k = int(fr[:, 2].argmin())
+    pick = {}
+    for name in ('sal_body', 'sal_ring'):
+        ob = G['OBJS'][name]
+        gn = [g.name for g in ob.vertex_groups]
+        side = {'L': [], 'R': []}
+        for v in ob.data.vertices:
+            n = gn[max(v.groups, key=lambda g: g.weight).group]
+            if n.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'little') and n[-2:] in ('_L', '_R'):
+                side[n[-1]].append(v.index)
+        pick[name] = {sd: np.array(i, int) for sd, i in side.items() if i}
+    S['face'] = {'chin': eye + fr[k], 'top': eye + np.array([0.0, 0.0, co[:, 2].max()]), 'half': float(np.abs(co[:, 0]).max()), 'pick': pick,
+                 'eye': np.array([0.0, -(B['stills']['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1]), G['C']['seat']['eyeHeightM']])}
+
+
+def _measure_face(v, ev):
+    """For each hand: how far its highest point stands OVER the line of his chin as the player's eye sees it, in metres
+    at the chin's own distance (0 when all of the hand is under the line), and the same for the points of the hand that
+    are also within the head's width (those stand before his face)."""
+    F = S['face']
+    out = {'L': [0.0, 0.0], 'R': [0.0, 0.0]}
+    if F is None:
+        return out
+    E = F['eye']
+    chin = _on_head(F['chin'], *v[0:3], v[HIPS])
+    dc = chin[1] - E[1]
+    for name, sides in F['pick'].items():
+        for sd, i in sides.items():
+            co = ev[name][0][i]
+            t = dc / np.maximum(co[:, 1] - E[1], 1e-6)                 # the sight line through each point, carried to the chin's distance
+            x = E[0] + (co[:, 0] - E[0]) * t
+            z = E[2] + (co[:, 2] - E[2]) * t
+            over = z - chin[2]
+            out[sd][0] = max(out[sd][0], float(over.max()))
+            face = np.abs(x - chin[0]) < F['half']
+            if face.any():
+                out[sd][1] = max(out[sd][1], float(over[face].max()))
+    return out
+
+
 def run(G):
     A = json.load(open(G['OPT']['actions'] if os.path.isabs(G['OPT']['actions']) else os.path.join(G['ROOT'], G['OPT']['actions'])))
     S.update(A=A, vec={}, G=G)
@@ -766,6 +821,7 @@ def run(G):
     _cover_setup(G)
     _solid_setup(G)
     _arm_rings_setup(G)
+    _face_setup(G)
     arm = G['ARMO']
     if G['OPT'].get('poses'):
         # a tool for the one who writes poses:  --poses  prints the checks of every pose on its own, held
@@ -803,7 +859,10 @@ def run(G):
                        'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0, 'wristMovedByTrunkRuleM': 0.0}
         for k in ('inTrunkM', 'inTrunkPoints', 'inThighM', 'inThighPoints'):
             rec[k] = {c: 0 for c in ARM_CLASSES}
-        for v, held in steps:
+        rec['handOverChinLineM'] = {'L': 0.0, 'R': 0.0}          # the highest point of each hand over his chin's line from the player's eye
+        rec['handBeforeFaceM'] = {'L': 0.0, 'R': 0.0}            # the same for the points within his head's width
+        rec['handBeforeFaceSteps'] = {'L': [], 'R': []}          # the steps at which a point of the hand stands before his face
+        for istep, (v, held) in enumerate(steps):
             key = v.tobytes()
             if key not in cache:
                 Q, info = solve(v)
@@ -814,6 +873,7 @@ def run(G):
                 ev = _eval(G)
                 m = _measure(G, ev)
                 m['solid'] = _measure_solid(G, ev)
+                m['face'] = _measure_face(v, ev)
                 cachew[key] = dict(S['where'])
                 cache[key] = (Q, info, m)
             Q, info, m = cache[key]
@@ -854,6 +914,11 @@ def run(G):
                         w[part] = [round(dd, 4), max(nn, w[part][1]), name]
                     elif nn > w[part][1]:
                         w[part][1] = nn
+            for sd, (ov, fc) in m['face'].items():
+                rec['handOverChinLineM'][sd] = round(max(rec['handOverChinLineM'][sd], ov), 4)
+                rec['handBeforeFaceM'][sd] = round(max(rec['handBeforeFaceM'][sd], fc), 4)
+                if fc > 0.002:
+                    rec['handBeforeFaceSteps'][sd].append(istep)
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]

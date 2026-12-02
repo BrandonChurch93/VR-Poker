@@ -180,12 +180,14 @@ if F and F.get('actions'):
     w(f"{f['keysOffTheStepGrid']} keys off the grid of 1/{a['stepHz (config clock.puppetStepHz)']} s (config `clock.puppetStepHz`), {f['channelsOnNeckOrHead']} channels on `neck` or `head`,")
     w(f"longest {f['longestSeconds']} s, {f['keysWritten']} keys. Keys are written only where a pose changes.")
     w('')
-    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) |')
-    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+    w('| Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) | A hand over his chin\'s line before his face, from the player\'s eye: left m, steps; right m, steps |')
+    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
     for p in a['performances']:
         it, ip = p.get('inTrunkM', {}), p.get('inTrunkPoints', {})
+        hf, hs = p.get('handBeforeFaceM', {}), p.get('handBeforeFaceSteps', {})
+        face = '; '.join(f"{hf.get(k, 0):.4f}, {len(hs.get(k, []))}" for k in ('L', 'R'))
         arms = ' | '.join(f"{ip.get(c, 0)}, {it.get(c, 0):.4f}" for c in ('hand', 'lowerSleeve', 'upperSleeve'))
-        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} | {p.get('wristMovedByTrunkRuleM', 0):.4f} | {arms} |")
+        w(f"| `{p['name']}` | {p['what']} | {p['steps']} | {p['seconds']} | {p['layersWorstM']:.4f} | {p.get('throughPoints', 0)}, {p.get('throughWorstM', 0):.4f} | {p['tablePointsIn']}, {p['tableWorstM']:.4f} | {p['reachShortM']:.4f} | {p.get('wristMovedByTrunkRuleM', 0):.4f} | {arms} | {face} |")
     w('')
     ps = a['performances']
     w(f"Counts, MEASURED, of {len(ps)} performances: {sum(1 for p in ps if p['layersWorstM'] < -0.001 or p.get('throughPoints', 0))} with a layer fault; "
@@ -195,6 +197,15 @@ if F and F.get('actions'):
       f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('hand', 0))} with a hand point deeper than 0.002 m in the trunk; "
       f"{sum(1 for p in ps if p.get('inTrunkPoints', {}).get('lowerSleeve', 0))} with a lower-sleeve point deeper than 0.002 m in the trunk; "
       f"{sum(1 for p in ps if p.get('inThighPoints', {}).get('hand', 0) or p.get('inThighPoints', {}).get('lowerSleeve', 0))} with a hand or sleeve point in a thigh.")
+    w('')
+    fc = [p for p in ps if any(p.get('handBeforeFaceSteps', {}).get(k) for k in ('L', 'R'))]
+    w("The last column, MEASURED: from the player's eye (room.v1), the points of a hand that stand before his face (within the")
+    w("head's half width of his middle line) and higher than his chin's line by more than 0.002 m; the number is how far over")
+    w("the line the highest such point stands, and for how many steps. The chin and the head's width are read on the head's file")
+    w(f"at build time. {len(fc)} of {len(ps)} performances have such a step" + (': ' + ', '.join(f"`{p['name']}`" for p in fc) + '.' if fc else '.'))
+    w("Dec 2, 8:43 AM MT: `sal.act.C6.20.1` and `sal.act.E8.06.1` were mended (the right hand stood 0.1822 m and 0.2016 m over the")
+    w("line for 13 and 18 steps; now 0 and 0): their rows in `script/lines.json` ask no hand at his face. The frames before and")
+    w("after are in `job1/sal-job1-before-after.jpg`. The others in the list hold the cigar or the glass at his mouth by their own words.")
     w('')
     built = {}
     for p in a['performances']:
