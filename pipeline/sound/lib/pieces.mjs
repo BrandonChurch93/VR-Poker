@@ -54,6 +54,11 @@ export const BUYERS = {
   // Rows of kind `one` (Decision B22, road i: a row's own hole number is only for an event of more than one sound).
   "dice.floor": "a die bouncing, then rolling off into a corner: the bounces and then the roll's end",
   "beer.cap": "a short hiss and then the cap tinking down: two sounds with air between them",
+  // The manager's call M44 (Dec 2, 2026, 8:55 AM MT): "crackers.string is a row whose sounds_like names an event of
+  // more than one sound: the string, then its last straggler." "The same reading for every such row: tape.load's
+  // 'the door pressed shut' is its last step, not a tick." No word of a row and no check is changed by this.
+  "crackers.string": "the string of cracks, then its last straggler (the manager's call M44)",
+  "tape.load": "the door opened, the cassette dropped in, the door pressed shut: its last step is a sound of its own (the manager's call M44)",
 };
 const TWO = {
   "peanut.land": [
