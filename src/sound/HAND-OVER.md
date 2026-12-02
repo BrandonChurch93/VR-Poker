@@ -236,7 +236,7 @@ three kept nights": ask the lead; UNKNOWN to me. MEASURED so far on hand.whole, 
 - **One test of mine hangs in some runs: tests/livesound.browser.test.ts, "B81: the tail of a click
   placed off the middle..."** MEASURED: in `npx vitest run tests/livesound` it passed at 6:17, at
   6:19 and in the whole run of 6:21 to 6:26; it timed out at 60 s in two runs in a row at 6:30 and
-  6:32 (127 passed, 1 failed, 1 skipped, 1 todo; 79 s instead of 24); it passed again at 6:34 (128 passed, 20 s); run alone
+  6:32 (127 passed, 1 failed, 1 skipped, 1 todo; 79 s instead of 24); it passed again at 6:34 (128 passed, 20 s); it timed out again in the whole run of 6:35 to 6:40. That is 3 hangs in 7 runs of the full set; run alone
   (`npx vitest run tests/livesound.browser`) it passed at 6:31 in 19 s (7 of 7). Between the passing
   and the failing runs only .md files changed (this file, README.md, the kit's addendum 010 from
   main). The machine was idle. The cause is UNKNOWN. It is the only test that renders a PLACED sound
@@ -267,7 +267,7 @@ three kept nights": ask the lead; UNKNOWN to me. MEASURED so far on hand.whole, 
 | `npx tsc --noEmit` | 1 to 20 s | 0 errors |
 | `npx vitest run tests/livesound` | 20 to 24 s when all pass; 79 s when the B81 test hangs | four runs: 128 passed, 1 skipped (M35, no `mixerDuckOf` on this branch), 1 todo (B81) of 130 in 10 files. The run of 6:34: the same 128 passed. THE RUNS OF 6:30 AND 6:32: 127 passed, 1 FAILED (the B81 test timed out at 60 s, see "what is not done"), 1 skipped, 1 todo |
 | `npm run -s determinism -- --preset hand.whole` | 37 s | every check passed |
-| `npx vitest run` (the whole, alone) | 5 min 20 s (6:20:59 to 6:26:19 AM MT, nothing else running) | 1181 tests in 97 files: 1169 passed, 0 failed, 11 skipped, 1 todo |
+| `npx vitest run` (the whole, alone) | 5 min 20 s (6:20:59 to 6:26:19 AM MT, nothing else running); 4 min 58 s (6:35:20 to 6:40:18) | FIRST RUN, on bf75305: 1181 tests in 97 files: 1169 passed, 0 failed, 11 skipped, 1 todo. SECOND RUN, on 688675c (the same code, only .md files differ): 1168 passed, 1 FAILED, 11 skipped, 1 todo; the one failure is the B81 browser test, timed out at 60 s. The whole vitest is therefore NOT green on the pushed tip |
 | `npm run take -- --preset hand.whole` | 10 s | the take in out/work/takes/ |
 | `npm run -s sound:takepeak` (add `--no-guard`, `--no-room`, `--base DIR`) | 10 s | true peak -3.34 dB, under by 2.34 dB |
 | `npx vitest run tests/livesound.browser` | about 21 s | 7 of 7; prints B64, the room, B81 and the guard's numbers |
