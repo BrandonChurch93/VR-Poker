@@ -3721,6 +3721,21 @@
     }
    ]
   },
+  "tonic.grow": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/tonic.grow.1",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -27.3,
+     "index": 0,
+     "id": "tonic.grow.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/tonic.grow.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -29198,6 +29213,58 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.7 dB against -14.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "tonic.grow.1",
+    "row": "tonic.grow",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/tonic.grow.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "tonic.grow.take1.wav",
+    "sounding": {
+     "start": 0.1,
+     "end": 2.94
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/tonic.grow.1.ogg",
+      "bytes": 44450,
+      "sha256": "df272c0e6cb3caa7",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.1 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.9 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/tonic.grow.1.mp3",
+      "bytes": 73172,
+      "sha256": "cde15269239b8600",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.2 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
