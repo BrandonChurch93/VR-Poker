@@ -51,7 +51,7 @@ SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
 CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.045, 0.024, 0.016), "pupil": (0.008, 0.008, 0.008),
+        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
 
 
@@ -363,17 +363,23 @@ def make(levels):
     Wc = S.raw(cm[None])[0]
     W = np.empty_like(P0)
     W[soft] = S.warp(P0[soft])
-    W[~soft] = Wc + (P0[~soft] - cm) * J
+    # the tooth rows, the gums and the tongue keep their own form; their width may be held below the skin's (a face
+    # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
+    W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
     for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
         if pname != "note":
             W[part == pname] += np.array(mv)
     shapes = {}
     step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
+    stiff = set(MANCFG["sculpt"].get("carriedAsTheJaw", []))
     for k, d in H["shapes"].items():
         nd = np.zeros_like(d)
         rows = np.where((d != 0).any(1))[0]
         rs, rm = rows[soft[rows]], rows[~soft[rows]]
-        nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+        if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
+            nd[rs] = d[rs] * J
+        else:
+            nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
@@ -478,6 +484,7 @@ def builder_teeth(H, spec):
             src += [int(ii[np.argmin(np.linalg.norm(T - c, axis=1))])] * len(pts)
         deltas = {k: d[src] for k, d in H["shapes"].items()}
         H["part"][ii] = "gone"
+        P = [q[::-1] for q in P]          # each tooth faces out (check_winding.py found all 28 wound toward their middles)
         add_points(H, np.array(V), P, jaw, deltas)
     drop_points(H, H["part"] == "gone")
     REC["notes"].append(f"teeth: the builder's own row of {spec['perJaw']} separate teeth a jaw, fitted to the template's arch; the template's teeth are left out")
@@ -739,7 +746,12 @@ def build_objects(H, names, one_material=False, extra=None):
                 V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
         for i in range(rows):
             for j in range(cols):
-                P.append((i * cols + j, i * cols + (j + 1) % cols, (i + 1) * cols + (j + 1) % cols, (i + 1) * cols + j))
+                # wound so that every face looks away from the ball's middle (check_winding.py); the other way round the
+                # eye takes no light from the front in a viewer that hides back faces or lights by the stored normals
+                if i == 0:      # the first ring is the pole itself: a triangle, not a four-sided face with one side of no length
+                    P.append((j, cols + j, cols + (j + 1) % cols))
+                else:
+                    P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
                 M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
         ob = new_object("eyeball_" + side, V, P, None, em, M)
         ob.location = e["c"]
@@ -946,7 +958,8 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
-            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin)
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"],
+                     tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
     if not prefix:
@@ -1160,6 +1173,9 @@ def fit_speech(H, tier):
                 P = base + d
                 top = float(P[lower][:, 2].max()) - edge
                 clear = float(P[upper][:, 2].min()) - edge
+                # tried in round 7 and taken out again: adding the lip's distance to the teeth to this score (0.5 and
+                # 0.15 of it) chose more roll, which closed the touch to 0.81 mm but put the lower teeth 4 to 8 mm
+                # inside the lower lip (52 and 101 points through). The touch has to come from the rest shape.
                 score = abs(top) + (0.01 if clear < 0.0016 else 0.0) + 0.0004 * roll
                 if best is None or score < best[0] - 1e-6:
                     best = (score, roll, jaw, float(shrug), top, clear, d)
