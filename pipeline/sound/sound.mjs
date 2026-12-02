@@ -525,7 +525,7 @@ const cmdBuy = () => {
     for (const l of markLines) console.log(`  MARK ${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`);
     if (noteAsk) console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
-    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
+    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : noteAsk && flag("remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }
 };
@@ -899,7 +899,7 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
   for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
   laughSays(laugh, rows);
   console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}`);
-  console.log(passed ? "Every machine check and every mark passed. Commit and push the ledger and the kept files." : 'A check or a mark was missed: the one remake is bought with --remake "<what missed>". Commit and push first.');
+  console.log(passed ? "Every machine check and every mark passed. Commit and push the ledger and the kept files." : stem.endsWith(".remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A check or a mark was missed: the one remake is bought with --remake "<what missed>". Commit and push first.');
   process.exit(passed ? 0 : 3);
 };
 

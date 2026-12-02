@@ -221,3 +221,44 @@
 - Rows that failed a check: none
 - The scene as heard (STATED by a tool, small.en): "That is now a three-dollar whiskey with a free peanut. Heh, heh, heh, heh, heh."
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## On Brandon's note: the rows C6.20 and C6.21 in one call, the remake (bought Dec 2, 2026, 1:46:56 PM MT; measured Dec 2, 2026, 1:47:28 PM MT)
+
+- Why this call: on a note, remake for rows C6.20 and C6.21: mark, laugh: no silence inside (0.41 s) + mark, laugh: length (3.205 s)
+- What is kept of it: only the new cut of C6.21, and only if every check and every mark passes. C6.20 was sent as it stands so that the laugh follows its line in the scene's order; its new cut lies in a work folder and is not kept, and its shipped cut is not touched
+- The new cut of C6.21 as it came, before any levelling (MEASURED): 2.220 s, peak -0.8 dB, -18.7 LUFS
+- The manager's pass marks on that cut (MEASURED): PASSED: laugh: one unbroken run: the longest unbroken run is 0.45 s (at least 0.3 s asked); 3 runs: 0.10 to 0.45 s (0.35 s); 0.98 to 1.17 s (0.19 s); 1.56 to 2.01 s (0.45 s); counted in slices of 10 ms within 25 dB of the loudest slice, dips under 0.15 s joined; MISSED: laugh: no silence inside: the widest silence between the first and the last sound is 0.53 s (under 0.3 s asked); the silences: 0.53, 0.39 s; PASSED: laugh: length: the cut is 2.220 s long (no longer than 3 s asked)
+- NOT KEPT: a check or a mark was missed; `audio/voice/cuts/C6.21.wav` is as it was (sha256 6de8c71f5ba6007c)
+- Tool: ElevenLabs Text to Dialogue with timestamps, `POST /v1/text-to-dialogue/with-timestamps`; settings: none sent (the service's own), output_format pcm_48000
+- Model: sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (6CkAcEbPtVJNEZ0M6jSH, found by the request id) (MEASURED)
+- Text as sent, one input a row:
+  - C6.20 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[slow, dignified, an appraisal] That is now a three-dollar whiskey with a free peanut."
+  - C6.21 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[laughing, caught off guard, quick] [laughs] Heh."
+- Credits: planned 60, charged 59 (the ledger's row of Dec 2, 2026, 1:46:56 PM MT); running total 10895 of 25000
+- Answer headers kept: date: Wed, 02 Dec 2026 20:46:57 GMT; request-id: Cbu289GjoZpmWT6MDsO3; history-item-id: 6CkAcEbPtVJNEZ0M6jSH; character-cost: 59; content-type: application/json; content-length: 1131755
+- Measured after the call, with no second call: the speech-to-text tool did not run as the take came back, so the kept take and its kept timing data were measured by `npm run sound -- scene --piece peanut --note --measure`
+- Scene kept: `audio/voice/source/peanut.note.take1.remake.wav` (844844 bytes, sha256 ceed062cee851e32). Timing data kept: `audio/voice/source/peanut.note.take1.remake.json`
+- Measured: 8.800 s, 48000 Hz, 1 channel; loudest sample -0.6 dB; true peak -0.5 dB; loudness -21.1 LUFS
+- The cuts (seconds in the scene): 
+  - C6.20 Sal: 0.090 to 6.345 (6.255 s), then silence 0.110 s
+  - C6.21 Vince: 6.370 to 8.590 (2.220 s)
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6), and the marks:
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -0.6 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 2 of 2 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - PASS: each cut is placed in silence: 1 of 1 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: none; the shortest silence that was cut in is 0.110 s; a file that starts or ends on sound: none
+  - PASS: no word is clipped: kit/addenda/009, section 3: every cut starts and ends in measured silence and what the cuts leave out is silence; the words heard in each cut file decide the rest, and the service's letters no longer pass or fail a cut. by the timing data every word of 2 of 2 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 42.9 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (none)
+  - PASS: the timing data covers the words that are said: 49 of 49 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a letter or digit timed outside the scene's 8.800 s: none; rows where only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 2 of 2 rows (another voice named: none)
+  - PASS: each boundary lies in a measured silence found by the words heard: 1 of 1 boundaries lie in a measured silence between the last heard word of one row and the first heard word of the next (no measured silence there, a fault of the scene: none); placed without proof by words, both rows to listen to first: after C6.20
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): C6.20 0.12 s against 2.07 s; C6.21 0.96 s against 2.33 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 2 of 2 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-40.6 dB: 40 dB under the scene's peak) where the scene is not (C6.20 -0.6 dB against -0.6 dB; C6.21 -0.8 dB against -0.8 dB); files that do not: none
+  - PASS: the words heard in each cut file are the row's own words (speech-to-text, two hearings): STATED by a tool (faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en); the scene's words were placed by small.en, which heard 11 of the rows' 12 words in order. 2 of 2 cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: none. Not failed, to listen to first: C6.20: the row "That is now a three-dollar whiskey with a free peanut."; small.en heard "That is now a $3 whiskey with a free peanut." (passed); a join of this row was placed without proof by words | C6.21: the row "Heh."; small.en heard "Heh. Heh. Heh." (passed); a join of this row was placed without proof by words.
+  - PASS: mark, laugh: one unbroken run: the longest unbroken run is 0.45 s (at least 0.3 s asked); 3 runs: 0.10 to 0.45 s (0.35 s); 0.98 to 1.17 s (0.19 s); 1.56 to 2.01 s (0.45 s); counted in slices of 10 ms within 25 dB of the loudest slice, dips under 0.15 s joined
+  - FAIL: mark, laugh: no silence inside: the widest silence between the first and the last sound is 0.53 s (under 0.3 s asked); the silences: 0.53, 0.39 s
+  - PASS: mark, laugh: length: the cut is 2.220 s long (no longer than 3 s asked)
+- Rows that failed a check: none
+- The scene as heard (STATED by a tool, small.en): "That is now a three dollar whiskey with a free peanut."
+  - C6.20: the row "That is now a three-dollar whiskey with a free peanut."; small.en heard "That is now a $3 whiskey with a free peanut." (passed); a join of this row was placed without proof by words
+  - C6.21: the row "Heh."; small.en heard "Heh. Heh. Heh." (passed); a join of this row was placed without proof by words
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
