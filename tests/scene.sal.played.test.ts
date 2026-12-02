@@ -21,7 +21,7 @@ const RECORD = `${DIR}/record.seated.film.json`;
 const built = existsSync(BODY);
 const table = readFileSync(TABLE, "utf8");
 const sectionA = table.slice(table.indexOf("## A."), table.indexOf("## B."));
-const sectionB = table.slice(table.indexOf("## B."));
+const sectionB = table.slice(table.indexOf("## B."), table.indexOf("## C."));
 const firstCells = (text: string): string[] =>
   text
     .split("\n")
