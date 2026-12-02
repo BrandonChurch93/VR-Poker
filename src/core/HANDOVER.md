@@ -119,7 +119,10 @@ Pushed on `origin/agent/core`, each commit with the trailer once, `npx tsc --noE
 f18b64e4 the deal (B112, B133, B159, B161, B162, B163); 98b13c8c B158, the one line of src/sound/system.ts, a
 commit of its own (the lead, 11:02 AM MT: at the join the sound engine's side of `soundOfHappening` is kept where
 its deal of one sound a card is in; where it is not, this line stands); b6b0eefb M49's rows; b46de63e the
-one-tick mend; 2cc8aa38 M45; 22a69cbc the merge of main bee133db; and this file's last words after it.
+one-tick mend; 2cc8aa38 M45; 22a69cbc the merge of main bee133db; 99f5ff7e this file; 59dfe0f8 the merge of main
+3e858126 (pushed 11:10 AM MT: 320a385b..59dfe0f8); and this file's last words after it (the stats note's
+measure), pushed about 11:14 AM MT. The whole run was made on 22a69cbc; after it came only this file and main's
+kit/CLOCK.json and kit/PROGRESS.md.
 
 NOT built, NOT run:
 1. THE TELL ON `deal_done`'S TICK (the lead, 11:02 AM MT; step 1 for the next owner). A `tell_shows` that
@@ -129,7 +132,12 @@ NOT built, NOT run:
    `finish_deal`), and src/game/night.ts `waitBefore` (`finish_deal` waits 0; `open_round` after the deal
    waits deal + beforeBetting less one tick). One way: the game holds the tells of the deal back and the night
    has it show them `seconds(paceSeconds.deal) - 1 / tickHz` after `deal_done` (a step of the night's own
-   between `finish_deal` and `open_round`, the two waits adding up to today's one). Then
+   between `finish_deal` and `open_round`, the two waits adding up to today's one). Another way, with no new
+   step and so no new word on the page: an option of the game that the night sets, by which `finish_deal` does
+   not call `updateTells()`, and the night calls it itself on `deal_done`'s tick + `ticksOf(paceSeconds.deal) - 1`
+   (299 ticks later); the tests that use the game without the night then see what they saw. Neither was tried.
+   Either moves the takes again: make determinism hand.whole and the take review.hand anew and send the sha256 to
+   the lead, to the tools' owner and to the sound engine's owner. Then
    tests/game.night.test.ts puts back `deal_done` alone (take the `tell_shows` branch out of the map in "rule:
    nothing else about a night changes"); the three kept sha256s must still hold. Moving the tell to the man's own
    look at his cards is a note, not for now (the lead).
@@ -141,9 +149,17 @@ NOT built, NOT run:
 3. M45, a loss in the middle of a hand: NOT RUN. In tests/page.contextlost.test.ts wait
    `vrPoker.state().game.view.handNumber >= 1` and a pot above 0 before the loss, then the same three reads;
    `npx vitest run tests/page.contextlost.test.ts` (103 s).
-4. The stats note's measure (B153): see below if it was made; else `node out/work/scratch/stats5.mjs` (a scratch
-   script in the clone, not in the repo: it opens `/?seed=2&stats=1` at 1280x720 and 1024x720, sits down, waits
-   for tick 140 and reads the note's rows needed and rows held).
+4. The stats note's measure (B153): MADE, not mended. MEASURED at 11:10 AM MT on the pushed tree (59dfe0f8, so
+   with join 29 and the limiter's words in the sound's line) in the desktop browser, `/?seed=2&stats=1`, after
+   "Sit down", at tick 144; the note's six lines were 59, 98, 22, 238, 55 and 307 characters (the last one, the sound's, was 267 at 9:22 AM MT),
+   the sound's line ending "... playing 5, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (15.49 s not seen), limiter on, the
+   fixed curve behind it". Window 1280x720: 8 rows needed of the 8 held (the note 180 pixels high, its words 180):
+   nothing hidden, no row to spare. Window 1024x720: 9 rows needed of the 8 held (words 201 pixels, note 180): the
+   note scrolls and 1 row is not seen until it is scrolled (at 9:22 AM MT, before the limiter's words, it was 8
+   of 8 there). The script is `out/work/scratch/stats5.mjs` in the clone, not in the repo (`node
+   out/work/scratch/stats5.mjs`, about 60 s).
+   A note on step 1 above: the page's line shows the night's next step by name (`Sal: open round`); a new step
+   of the night would be a new word on the page, which is asked of the lead first (src/copy.ts).
 5. The hands in rows: not begun.
 
 Commands and their minutes, MEASURED today: `npx tsc --noEmit` 2 to 15 s; `npx vitest run` whole, alone, 433 s
