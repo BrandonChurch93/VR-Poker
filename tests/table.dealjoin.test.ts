@@ -165,7 +165,9 @@ describe("the deal, joined: the game's names, Sal's hands, the table's cards", (
       expect(d.roundOpened!).toBeGreaterThanOrEqual(d.looks.Sal?.until ?? deal.until);
       // The game's own pace gives the deal its time after deal_done (src/game/night.ts), so the night did not
       // have to wait on a man: the round opens on the tick the pace says.
-      expect(d.roundOpened! - d.done).toBe(Math.round((paceSeconds.deal + paceSeconds.beforeBetting) * clock.tickHz));
+      // (Less the one tick from deal_started to deal_done: the round opens on the tick it opened on before B162.)
+      expect(d.roundOpened! - d.done).toBe(Math.round((paceSeconds.deal + paceSeconds.beforeBetting) * clock.tickHz) - 1);
+      expect(d.roundOpened! - d.started).toBe(Math.round((paceSeconds.deal + paceSeconds.beforeBetting) * clock.tickHz));
       const first = d.firstTurn!;
       if (first.seat !== "You") expect(first.tick).toBeGreaterThanOrEqual(d.looks[first.seat as ManName]!.until);
     }, 120000);

@@ -194,8 +194,10 @@ export const createNight = (options: NightOptions = {}): Night => {
         // after them, before the round opens. The same number, once a hand, so a hand is as long as it was.
         return 0;
       case "open_round":
-        // After the deal: the twenty cards' time, then the wait before the betting. After the draw: as before.
-        return afterDeal ? seconds(paceSeconds.deal) + seconds(paceSeconds.beforeBetting) : seconds(paceSeconds.beforeBetting);
+        // After the deal: the twenty cards' time, then the wait before the betting, less the one tick that
+        // `finish_deal` itself took (a wait of 0 is still one tick). So the round opens on the very tick it
+        // opened on before B162, and every later tick of the night is the same. After the draw: as before.
+        return afterDeal ? seconds(paceSeconds.deal) + seconds(paceSeconds.beforeBetting) - 1 / n.tickHz : seconds(paceSeconds.beforeBetting);
       case "turn":
         return seconds(paceSeconds.manMove);
       case "open_draw":

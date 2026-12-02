@@ -134,7 +134,30 @@ describe("for the reader of the night on paper: the cards, and why the made-up p
       3: { happenings: 860, chars: 142276, sha256: "901263130b4bcddc5037481a097223b436ae76bc02c01b20fbdc26f4ed93ce36" },
     };
     for (const seed of SEEDS) {
-      const stripped = withoutTheReaders(nightOf(seed).events);
+      // Ruling B162 (Dec 2, 2026): the twenty cards' time (paceSeconds.deal) is waited after `deal_done` and
+      // not before it, so every `deal_done` stands that much earlier and nothing else moved, not by a tick. With each
+      // `deal_done` put back by that time the nights are the nights of 5139c1b, to the letter: the kept
+      // sha256s below are the old ones, unchanged.
+      // (Less one tick: `deal_done` comes one tick after `deal_started`, the least the night can wait.)
+      const back = ticksOf(gameNumbers(), paceSeconds.deal) - 1;
+      expect(back).toBe(paceSeconds.deal * 60 - 1);
+      // A tell that shows on the tick of `deal_done` (a man's face as he gets his cards) stands on that tick
+      // still, so it moved with it: it is put back with it. (Said to the lead: such a tell now shows before
+      // the man's cards lie on the felt.)
+      let dealTick = -1;
+      let tellsMoved = 0;
+      const stripped = withoutTheReaders(nightOf(seed).events).map((e) => {
+        if (e.kind === "deal_done") {
+          dealTick = e.tick;
+          return { ...e, tick: e.tick + back };
+        }
+        if (e.kind === "tell_shows" && e.tick === dealTick) {
+          tellsMoved++;
+          return { ...e, tick: e.tick + back };
+        }
+        return e;
+      });
+      console.log(`The night on paper after B162, MEASURED (seed ${seed}): ${tellsMoved} tells show on the tick of deal_done, ${back} ticks earlier than before B162.`);
       const text = JSON.stringify(stripped);
       expect({ happenings: stripped.length, chars: text.length, sha256: createHash("sha256").update(text).digest("hex") }, `seed ${seed}`).toEqual(at5139c1b[seed]);
       // And something was taken out: the additions are there.
