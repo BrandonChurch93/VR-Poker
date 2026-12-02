@@ -92,9 +92,16 @@ export const movesSystem = (port: TablePort): System => ({
       });
       const busy = atFan || cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
       r.toldCards = r.toldCards.filter((id) => there.some((c) => c.id === id));
+      // The game refused the cards he slid over and they still lie there (a table that does not send them back):
+      // nothing is told again while they lie as they did; once he changes what lies there, all of it is told.
+      if (r.toldCards.length > 0 && world.game.happenings.some((h) => h.kind === "move_refused" && h.tried === "cards_past_line")) {
+        r.refusedCards = seen;
+        r.toldCards = [];
+      }
+      if (r.refusedCards !== "" && seen !== r.refusedCards) r.refusedCards = "";
       if (seen !== r.seenCards || busy || r.cardsSince < 0) r.cardsSince = tick;
       r.seenCards = seen;
-      const fresh = there.filter((c) => !r.toldCards.includes(c.id));
+      const fresh = r.refusedCards !== "" ? [] : there.filter((c) => !r.toldCards.includes(c.id));
       if (fresh.length > 0) {
         const input: PlayerInput = { do: "cards_past_line", cards: fresh.map((c) => c.place).sort((a, b) => a - b) };
         if (!busy && tick - r.cardsSince >= commitTicks) {
@@ -128,7 +135,8 @@ export const movesSystem = (port: TablePort): System => ({
         for (const man of told) r.seenByGiven[man] = true;
       }
       const laid = cards.length > 0 && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
-      const turned = showing && held.length > 0 && held.length === cards.length && seenNow.length >= 1;
+      // every card of his hand is up in his hands (a card lying on its own on his side, taken back from past the line, is not of the fan)
+      const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
       if (!laid && !turned) {
         r.showSince = -1;
         r.showGiven = false;
