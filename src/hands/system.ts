@@ -132,8 +132,9 @@ export const handsSystem = (port: TablePort): System => {
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (wants !== "" && s.id !== wants) return false;
           const from = gripOf(side, s).name === "fist" ? palmAt : pinchAt;
-          const flatReach = s.flat ? Math.hypot(from[0] - s.p[0], from[2] - s.p[2]) - s.radius : Infinity;
-          const reach = s.flat ? Math.max(flatReach, Math.abs(from[1] - s.p[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
+          // a flat thing is reached in its own frame: across its face, and off it
+          const off = rot(qConj(s.q), sub(from, s.p));
+          const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
           return reach <= T.grabReachM;
         });
         const hit = cands[0];
@@ -214,8 +215,10 @@ export const handsSystem = (port: TablePort): System => {
     }
     const height = lowest - HAND.tipRadius - layout.feltY;
     const overTable = Math.hypot(lowestAt[0], lowestAt[2]) <= layout.tableRadius && lowestAt[2] > 0;
-    const speed = (m.heightBefore - height) * hz;
-    if (st.holds === null && !letGo && overTable && height <= 0 && m.heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
+    // The strike is the hand's own, not a finger curling: the same point of the hand, carried by the wrist of the tick before.
+    const heightBefore = toRoom(before, toLocal(m.real, lowestAt))[1] - HAND.tipRadius - layout.feltY;
+    const speed = (heightBefore - height) * hz;
+    if (st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
     }

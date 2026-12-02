@@ -72,14 +72,15 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
     const index = closeOnto((c) => fingerChain(side, 1, c)[3], 0, PINCH.index, held, body);
-    const rest = 0.55;
+    // the other three fingers tuck back out of the way, and stop on the thing if they meet it
+    const rest = [2, 3, 4].map((f) => (depthInThing(fingerChain(side, f, 0.9)[3], held, body) <= 0 ? 0.9 : closeOnto((c) => fingerChain(side, f, c)[3], 0, 0.9, held, body)));
     const tip = thumbChain(side, thumb)[3];
     return {
       name,
       twoStage: shape.flat,
       // a flat thing's face (its own +y) is on the palm's side (the hand's -y): palm down lays it face down
       thingInHand: { p: held, q: shape.flat ? qAxis([0, 0, 1], Math.PI) : [0, 0, 0, 1] },
-      curl: [thumb, index, rest, rest, rest],
+      curl: [thumb, index, rest[0], rest[1], rest[2]],
       pinch: 0,
       thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
     };

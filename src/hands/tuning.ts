@@ -8,7 +8,7 @@ export const handsTuning = {
   grabFist: 0.7,
   releaseFist: 0.45,
   /** How far beyond a thing's surface the grip point may be and still take it, metres. */
-  grabReachM: 0.035,
+  grabReachM: 0.042,
   /** A hand that closed this long ago may still take a thing it now reaches, seconds. */
   closeWindowSeconds: 0.25,
   /** The fastest the clay hand catches up with the real one after it was held back, metres a second. */
@@ -17,11 +17,15 @@ export const handsTuning = {
   knockMetresPerSecond: 0.3,
   knockAgainSeconds: 0.3,
   /** The watch shows when the back of the left wrist faces the eyes this squarely (cosine) and within this distance. */
-  watchFacing: 0.6,
+  watchFacing: 0.85,
   watchWithinM: 0.6,
   /** The watch's button and the help's two items, in the left wrist's frame, and how near a fingertip must be. */
   watchSpots: { watch: [0, 0.022, 0.035], seat: [0.06, 0.025, 0.01], leave: [0.06, 0.025, 0.06] } as Record<string, [number, number, number]>,
   watchTouchM: 0.022,
+  /** A free hand this near a card of the held fan is still choosing cards: the draw is not counted yet. */
+  fanReachM: 0.2,
+  /** And so is a free hand that is coming toward the held fan at least this fast, metres a second. */
+  fanApproachMetresPerSecond: 0.15,
   /** kit/02-SUBJECT.md, Help: "two things to press and hold for a second". */
   watchHoldSeconds: 1,
   /** The fan faces a man when its faces point at his eyes this squarely (cosine). */
