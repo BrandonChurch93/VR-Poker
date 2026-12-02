@@ -27,7 +27,7 @@ import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
 import { checkSound, cutPerf, clipRuns, peak, db } from "../../tools/lib/audiochecks.mjs";
-import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence } from "./lib/scene.mjs";
+import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -550,7 +550,10 @@ const cmdScene = () => {
   if (missing.length) fail(`The piece ${key} names rows that are not in script/lines.json: ${missing.join(", ")}. Nothing was bought.`);
   const inputs = sceneInputs(sceneRows, E.voices);
   const characters = sceneCharacters(inputs);
-  if (characters !== piece.characters) fail(`The piece ${key} is counted at ${piece.characters} characters in ${config.talk.reviewSet}; the texts to send add up to ${characters}. Nothing was bought.`);
+  // The script's own count, plus the ellipsis that follows each cue or wordless sound (the service refuses a bracketed tag alone).
+  const wordless = sceneRows.filter((r) => r.kind !== "line").length;
+  const counted = piece.characters + wordless * wordlessFiller.length;
+  if (characters !== counted) fail(`The piece ${key} is counted at ${piece.characters} characters in ${config.talk.reviewSet}${wordless ? `, ${counted} with the ${wordlessFiller.length} characters that follow each of its ${wordless} wordless rows` : ""}; the texts to send add up to ${characters}. Nothing was bought.`);
   if (characters > E.dialogueMaxCharacters) fail(`The piece ${key} is ${characters} characters, over elevenlabs.dialogueMaxCharacters (${E.dialogueMaxCharacters}). It is cut into scenes first. Nothing was bought.`);
 
   // A second cut of a kept take buys nothing: it comes before every rule of buying.
