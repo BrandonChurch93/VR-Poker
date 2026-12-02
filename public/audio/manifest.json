@@ -214,6 +214,14 @@
      "peakDb": -16.7,
      "id": "pour.short.1",
      "take": 1
+    },
+    {
+     "file": "sfx/pour.short.2",
+     "seconds": 2,
+     "loop": null,
+     "peakDb": -12.7,
+     "id": "pour.short.2",
+     "take": 2
     }
    ]
   },
@@ -1544,6 +1552,57 @@
         "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.2 dB against -16.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "pour.short.2",
+    "row": "pour.short",
+    "kind": "one",
+    "group": "drinks",
+    "take": 2,
+    "source": "audio/sfx/source/pour.short.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.01,
+     "end": 1.73
+    },
+    "seconds": 2,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/pour.short.2.ogg",
+      "bytes": 33792,
+      "sha256": "01a55e75dad02aa9",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.7 dB against -12.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/pour.short.2.mp3",
+      "bytes": 49556,
+      "sha256": "b67e69354daf6a81",
+      "seconds": 2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -12.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 96000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.000 s on disk against 2.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.1 dB against -12.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
