@@ -66,7 +66,7 @@ The head files are not committed (the rule before the Look lock; ruling B91: the
 | `python3 pipeline/blender/look/check_winding.py <film.glb> <rough.glb>` | 1 s | which way the eyeballs, teeth, tongue and cigar face (the one command runs it) |
 | `python3 pipeline/blender/look/cigar_skin.py <film.glb> <rough.glb>` | 5 s a file | the cigar's own mesh points against the skin at `jawOpen` 0 to 1 and three visemes, clench at 1: the least distance and the points in the flesh (step 0 below). Needs numpy and scipy |
 | `npx tsc --noEmit` | under 1 min | types |
-| `npx vitest run` (whole, alone on the machine) | 4 min 54 s | run once on 7b7dcd4 at 7:48 AM, nothing heavy beside it: 100 files passed of 100; 1,199 tests passed of 1,199; none failed, none skipped (the head was built, so `tests/look.winding.test.ts` ran) |
+| `npx vitest run` (whole, alone on the machine) | 4 min 54 s to 6 min 10 s | run once on 7b7dcd4 at 7:48 AM, nothing heavy beside it: 100 files passed of 100; 1,199 tests passed of 1,199; none failed, none skipped (the head was built, so `tests/look.winding.test.ts` ran). Run a second time at 7:56 AM on 7e4cad5 (after the merge of origin/main f7d299f, which brought new test files): 111 files passed of 111; 1,266 tests passed of 1,266; 6 min 10 s |
 
 The copy of F1's rest panel is the first of the four equal columns of `out/work/look/ref/F1.png`. The
 middle row of every sheet is the stills of ad65ac4: `git worktree add ../wt_base ad65ac4`, the one command
