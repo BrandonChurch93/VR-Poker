@@ -56,7 +56,7 @@ deal for 284, 285 and 283 steps in seeds 1987, 2 and 27, MEASURED), tests/table.
 
 ## THE CARD ROWS (M49's engine side, B165, commit b6b0eefb)
 
-One row a card in `world.things.happenings`, written once in `dealCard` (src/scenes/table/cards.ts) on the tick
+One row a card in `world.things.happened`, written once in `dealCard` (src/scenes/table/cards.ts) on the tick
 the card's way is written, in the deal and in the draw: `{ what: "dealt", id: "card.<index>", at, speed: 0, on:
 "felt", seat, slot, leaveTick, restTick, draw }`. `at` is the place the card comes to rest; its height is the
 felt's top, while the card's own "landed" row is up to 0.0012 m higher (left so by the lead's word; said in the
@@ -98,6 +98,64 @@ NOT BUILT: the emulator test with the pump's `expectLoss` / `handOnLost` (`held(
 | The take `review.hand`, seed 27, 9600 ticks, sha256 | 70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186 (181,867,611 characters) | 0ebf0e3ae61b9cecf868fa6fc9e64ebdbb0fc29e5b2d688f645ecdedaa068dc0 (188,492,099 characters) | `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`, 30 s, MEASURED 10:26 AM MT |
 | Determinism `hand.whole`: the take made twice | 6426c51e800b40c74ee5a75d39900257b8d960063e72a2e29467653512ac862f | ab2ff969a09bebe0e74695b8dcd7274207dfd3f72e3b10628c680f539bd945a9, twice the same; every check passed | `npm run -s determinism -- --preset hand.whole`, 42 s, MEASURED 10:23 AM MT |
 | `npx vitest run tests/livesound` | 13 files, 175 passed, 0 skipped, 25.73 s | 13 files, 175 passed, 0 skipped, 26.59 s | MEASURED |
+
+The two rows above are the FIRST BUILD's (before M49's rows and the one-tick mend). On the pushed tree (the
+merge 22a69cbc of main bee133db, with the deal, B158, M49's rows, the mend and M45), MEASURED:
+- The take `review.hand`, seed 27: 9600 ticks, 188,379,801 characters, sha256
+  769fb36b3c9c64acc59c05ffecde83274b3653e10e9256db0cb7542d867ff062 (28 s, 11:08 AM MT).
+- Determinism `hand.whole`: every check passed in 42 s; the take made twice on two fresh loads, 6840 ticks,
+  85,392,440 characters, sha256 2ded72df6b2173fe166b73c83e2c94a5f39033f1b90515d8b726ebe02d293ebd both times.
+- The whole `npx vitest run`, alone on the machine, 10:58 to 11:07 AM MT: 131 files passed, 3 skipped (134);
+  1433 tests passed, 22 skipped, 0 failed (1455); 531.80 s; exit 0. The 22 skipped, by what was not there
+  (MEASURED: `ls` finds none of the four files): 8 in tests/faces.body.sal.test.ts (Sal's built body,
+  out/work/sal/sal-body.film.glb and sal-body.rough.glb, 4 each); 8 in tests/faces.head.test.ts and 4 in
+  tests/look.winding.test.ts (Sal's built head, out/work/look/ict_facekit/sal-head.film.glb and
+  sal-head.rough.glb); 2 in tests/pipeline-faces.test.ts (the pinned dictionary on the machine; Sal's head).
+  The names are in the push mail to the lead.
+
+## WHAT IS PUSHED, WHAT IS NOT (the fifth owner, at the end)
+
+Pushed on `origin/agent/core`, each commit with the trailer once, `npx tsc --noEmit` 0 before the push:
+f18b64e4 the deal (B112, B133, B159, B161, B162, B163); 98b13c8c B158, the one line of src/sound/system.ts, a
+commit of its own (the lead, 11:02 AM MT: at the join the sound engine's side of `soundOfHappening` is kept where
+its deal of one sound a card is in; where it is not, this line stands); b6b0eefb M49's rows; b46de63e the
+one-tick mend; 2cc8aa38 M45; 22a69cbc the merge of main bee133db; and this file's last words after it.
+
+NOT built, NOT run:
+1. THE TELL ON `deal_done`'S TICK (the lead, 11:02 AM MT; step 1 for the next owner). A `tell_shows` that
+   stood on `deal_done`'s tick must keep the tick it had before B162 (deal_started + 300, the tick `deal_done`
+   stood on then), so that a man's face does not answer cards that do not lie yet. Today it shows on
+   deal_started + 1. The place: src/game/game.ts `updateTells()` (it emits `tell_shows` when the game is told
+   `finish_deal`), and src/game/night.ts `waitBefore` (`finish_deal` waits 0; `open_round` after the deal
+   waits deal + beforeBetting less one tick). One way: the game holds the tells of the deal back and the night
+   has it show them `seconds(paceSeconds.deal) - 1 / tickHz` after `deal_done` (a step of the night's own
+   between `finish_deal` and `open_round`, the two waits adding up to today's one). Then
+   tests/game.night.test.ts puts back `deal_done` alone (take the `tell_shows` branch out of the map in "rule:
+   nothing else about a night changes"); the three kept sha256s must still hold. Moving the tell to the man's own
+   look at his cards is a note, not for now (the lead).
+2. M45 in the emulator: NOT RUN. It needs `origin/agent/tools-m36` (c5b0015e) merged (`git merge
+   origin/agent/tools-m36 -m "Merge origin/agent/tools-m36 (the pump's hold) into agent/core" -m "Co-authored-by:
+   Perplexity <noreply@perplexity.ai>"`), then a test after tests/engine.headset.test.ts with
+   `installEmulator({ expectContextLoss: true })`, `loseContext()`, one task, `restoreContext()`, and
+   `pump.held().handedOnFaults` 0; run it with `npx vitest run tests/engine.headset.test.ts`.
+3. M45, a loss in the middle of a hand: NOT RUN. In tests/page.contextlost.test.ts wait
+   `vrPoker.state().game.view.handNumber >= 1` and a pot above 0 before the loss, then the same three reads;
+   `npx vitest run tests/page.contextlost.test.ts` (103 s).
+4. The stats note's measure (B153): see below if it was made; else `node out/work/scratch/stats5.mjs` (a scratch
+   script in the clone, not in the repo: it opens `/?seed=2&stats=1` at 1280x720 and 1024x720, sits down, waits
+   for tick 140 and reads the note's rows needed and rows held).
+5. The hands in rows: not begun.
+
+Commands and their minutes, MEASURED today: `npx tsc --noEmit` 2 to 15 s; `npx vitest run` whole, alone, 433 s
+(run 3) and 532 s (run 4, with main's new tests); tests/men.test.ts 135 s; tests/table.dealjoin.test.ts 52 s;
+the four table and night tests together 56 s; tests/page.contextlost.test.ts with tests/core.contexthold.test.ts
+104 s; `npm run -s determinism -- --preset hand.whole` 42 s; `npm run -s take -- --preset review.hand --out
+out/work/takes/review.hand.s27.take.json` 28 to 30 s; tests/livesound 26 s.
+
+Slips of mine, so that they are not made again: two whole runs side by side for 11 minutes (a job started with a
+plain `&` stayed alive; start a job as `(set -m; sh -c '<command> > log 2>&1; echo "exit=$?" >> log' > /dev/null
+2>&1 &)` and count the `bin/vitest run` processes first); the one tick a hand (above); and the word
+"happenings" for `world.things.happened` in one mail to the sound engine's owner, put right two minutes later.
 
 ---
 
