@@ -99,8 +99,11 @@ TWO MORE LINES THE LEAD ASKED FOR (1:04 PM MT):
    seconds are in puppet/actions.ts (lent), and line 322 of system.ts keeps an idling man's places unwritten:
    both are read before this is built. Every take moves with it.
 2. `seconds.json` MOVED WITH THE BODY 0488fe0a (STATED by the scene's owner: puff 2.93, 3.6, 3.07 s; square the
-   deck 3.87 s). It is not on this branch: here the table is the one of 558cbf8c (puff 2.933, 4.533, 3.533 s;
-   square the deck 2.933 s). WHICH OF THE TAKES READ IT: both takes of the tip, determinism hand.whole seed
+   deck 3.87 s). MEASURED at 1:18 PM MT: the new table is on origin/agent/scene-sal, commit 31ad5ac0 (puff
+   2.933333, 3.6, 3.066667 s; square the deck 3.866667 s; sip 3.666667, 4.8, 2.733333 s as before); the body
+   0488fe0a is on origin/agent/blender-sal only; main 5e51829b has no src/scenes/sal/built/ at all. The new
+   table is not on this branch: here the table is the one of 558cbf8c (puff 2.933, 4.533, 3.533 s; square the
+   deck 2.933 s). It comes here when the lead joins the scene's branch. WHICH OF THE TAKES READ IT: both takes of the tip, determinism hand.whole seed
    1987 (76fe866b…) and review.hand seed 27 (6daa5376…), MEASURED by their sha256 moving when the seconds line
    went in; and every night count of this part made "with the line" (seeds 2, 1987, 3). The takes at b9e4a1ad
    and "without the seconds line" did not read it. With the new table: make both takes and the counts anew.
