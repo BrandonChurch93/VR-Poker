@@ -19,12 +19,12 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { applyBody, bodyOf, mountHead, BODY_PARTS } from "../src/faces/body";
 import { headOf } from "../src/faces/head";
+import { liveOf } from "../src/faces/live";
 import type { Face } from "../src/faces";
 
 const DIR = process.env.FACES_BODY_DIR ?? "out/work/sal";
-/** `faces.live.neckShare` (Decision B96). Until the key is on main the first value of B96 stands in, and the test says so. */
-const shareInConfig = (config.faces.live as unknown as { neckShare?: number }).neckShare;
-const NECK_SHARE = shareInConfig ?? 0.4;
+/** `faces.live.neckShare` of the config (Decision B96), read as the scene reads it: `bodyOf(man, root, { config })`. */
+const NECK_SHARE = liveOf(config).neckShare;
 
 interface FileNode { name?: string; translation?: number[]; rotation?: number[]; scale?: number[]; matrix?: number[]; children?: number[] }
 interface FileDoc { nodes: FileNode[]; scenes: { nodes: number[] }[]; scene?: number; animations?: { name?: string; channels: { target: { node?: number; path: string } }[] }[]; skins?: { joints: number[] }[] }
@@ -106,12 +106,12 @@ for (const tier of ["film", "rough"] as const) {
   describe(`bodyOf on Sal's ${tier} body, as built (${file})`, () => {
     const there = existsSync(file);
     if (!there) console.log(`faces: ${file} is not there; bodyOf was NOT RUN on Sal's ${tier} body. Build it with: bash pipeline/blender/sal/make_body.sh quick`);
-    if (there && shareInConfig === undefined) console.log("faces: config/showcase.json holds no faces.live.neckShare yet; this test used 0.4, the first value of Decision B96");
 
     it.skipIf(!there)("finds neck, head, the mount and the two holds by name; head under neck, the mount under head, the holds under the hands", () => {
       const doc = docOf(file);
       const { root } = treeOf(doc);
-      const body = bodyOf("Sal", root, { neckShare: NECK_SHARE });
+      const body = bodyOf("Sal", root, { config });
+      expect(body.neckShare).toBe(NECK_SHARE);
       expect([body.neck.name, body.head.name, body.mount.name, body.holds.L.name, body.holds.R.name]).toEqual(["neck", "head", "sal_head_mount", "sal_hold_L", "sal_hold_R"]);
       // each name is in the file once, and the loader of three.js keeps it as it is
       for (const name of [BODY_PARTS.neck, BODY_PARTS.head, `sal${BODY_PARTS.mount}`, `sal${BODY_PARTS.holdLeft}`, `sal${BODY_PARTS.holdRight}`]) {
@@ -127,7 +127,7 @@ for (const tier of ["film", "rough"] as const) {
 
     it.skipIf(!there)("at rest the mount sits where the body's own record says, and stands as the man stands (the head file's forward is his forward)", () => {
       const { root } = treeOf(docOf(file));
-      const body = bodyOf("Sal", root, { neckShare: NECK_SHARE });
+      const body = bodyOf("Sal", root, { config });
       const at = worldPlace(body.mount);
       const lean = apart(worldTurn(body.mount), worldTurn(root));
       console.log(`faces: Sal's ${tier} body: the mount at rest is at ${at.toArray().map((v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4)).join(", ")} (metres; y up, z his forward); it leans ${((lean * 180) / Math.PI).toFixed(4)} degrees from the man's own axes`);
@@ -179,7 +179,7 @@ for (const tier of ["film", "rough"] as const) {
       // which way: yaw to his left (+) turns the mount's forward toward his left (+x); pitch down (+) turns it down (-y)
       const forward = (yaw: number, pitch: number): THREE.Vector3 => {
         const { root } = treeOf(docOf(file));
-        const body = bodyOf("Sal", root, { neckShare: NECK_SHARE });
+        const body = bodyOf("Sal", root, { config });
         applyBody(body, faceOf(yaw, pitch, 0));
         return new THREE.Vector3(0, 0, 1).applyQuaternion(worldTurn(body.mount));
       };
@@ -189,7 +189,7 @@ for (const tier of ["film", "rough"] as const) {
       expect(forward(0, 0.3).y).toBeLessThan(-0.2);
       // how far the turn carries the mount: said for knowing, no rule of the kit sets it
       const { root } = treeOf(docOf(file));
-      const body = bodyOf("Sal", root, { neckShare: NECK_SHARE });
+      const body = bodyOf("Sal", root, { config });
       const before = worldPlace(body.mount);
       applyBody(body, faceOf(0.6, 0, 0));
       console.log(`faces: Sal's ${tier} body: a look 0.6 rad to his left with neckShare ${NECK_SHARE} carries the mount ${(worldPlace(body.mount).distanceTo(before) * 1000).toFixed(1)} mm`);

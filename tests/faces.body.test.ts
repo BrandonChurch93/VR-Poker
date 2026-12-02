@@ -6,7 +6,10 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { applyBody, bodyOf, mountHead, moveOwnThing, BODY_PARTS } from "../src/faces/body";
+import { config } from "../src/core/config";
+import type { ShowcaseConfig } from "../src/core/config";
 import { applyFace, headOf } from "../src/faces/head";
+import { liveOf } from "../src/faces/live";
 import type { Face } from "../src/faces";
 
 const q = (x: number, y: number, z: number): THREE.Quaternion => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, "XYZ"));
@@ -97,7 +100,7 @@ const inTheRoom = (root: THREE.Object3D, turn: THREE.Quaternion): THREE.Quaterni
   return m.clone().multiply(turn).multiply(m.clone().invert());
 };
 const turnOf = (yaw: number, pitch: number, roll: number): THREE.Quaternion => new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, roll, "YXZ"));
-const NECK_SHARE = 0.4; // made up for this test: the kit and the config hold no number for it yet
+const NECK_SHARE = liveOf(config).neckShare; // faces.live.neckShare of the config (Decision B96)
 
 describe("finding the body's named things", () => {
   it("finds neck, head, the mount and the two holds by name", () => {
@@ -118,6 +121,21 @@ describe("finding the body's named things", () => {
     expect(() => bodyOf("Sal", madeUpBody("", false).root, { neckShare: NECK_SHARE })).toThrow("does not hang under neck");
     expect(() => bodyOf("Sal", madeUpBody("", true, false).root, { neckShare: NECK_SHARE })).toThrow("sal_head_mount does not hang under the bone head");
     for (const share of [-0.1, 1.1, Number.NaN]) expect(() => bodyOf("Sal", madeUpBody().root, { neckShare: share })).toThrow("neckShare must be 0 to 1");
+  });
+  it("reads neckShare from faces.live of the config it is given; a caller's own number wins; with neither it says what it needs", () => {
+    expect(bodyOf("Sal", madeUpBody().root, { config }).neckShare).toBe((config.faces.live as unknown as { neckShare: number }).neckShare);
+    const other = structuredClone(config) as ShowcaseConfig;
+    (other.faces.live as unknown as { neckShare: number }).neckShare = 0.7;
+    expect(bodyOf("Sal", madeUpBody().root, { config: other }).neckShare).toBe(0.7);
+    expect(bodyOf("Sal", madeUpBody().root, { config: other, neckShare: 0.25 }).neckShare).toBe(0.25);
+    expect(() => bodyOf("Sal", madeUpBody().root, {})).toThrow("bodyOf needs { config }");
+    // a config without the key is refused by name, and a number out of range in the config is refused too
+    const without = structuredClone(config) as ShowcaseConfig;
+    delete (without.faces.live as unknown as { neckShare?: number }).neckShare;
+    expect(() => bodyOf("Sal", madeUpBody().root, { config: without })).toThrow("faces.live.neckShare");
+    const wrong = structuredClone(config) as ShowcaseConfig;
+    (wrong.faces.live as unknown as { neckShare: number }).neckShare = 1.5;
+    expect(() => bodyOf("Sal", madeUpBody().root, { config: wrong })).toThrow("neckShare must be 0 to 1");
   });
 });
 
