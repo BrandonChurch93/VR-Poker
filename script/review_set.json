@@ -1,0 +1,177 @@
+{
+ "note": "The talking made first for Brandon to review. Characters are counted by program from the exact strings sent to the voice model (lines.json, field v4; a wordless sound is its text in square brackets). One credit a character on eleven_v4 (MEASURED Dec 1, 2026: cost multiplier 1.0).",
+ "total_characters": 4136,
+ "pieces": [
+  {
+   "key": "hand",
+   "name": "One hand at the table",
+   "ids": [
+    "A1.02",
+    "A2.01",
+    "A6.27",
+    "A3.07",
+    "A6.38",
+    "A6.48",
+    "A6.43",
+    "A6.34",
+    "A5.01",
+    "A5.16",
+    "A5.27",
+    "A5.07",
+    "A5.20",
+    "A5.33",
+    "A6.11",
+    "A6.22",
+    "A6.66",
+    "A6.79",
+    "A7.01",
+    "A9.16",
+    "A7.09",
+    "A10.18",
+    "A10.41"
+   ],
+   "characters": 997,
+   "by_speaker": {
+    "Sal": 463,
+    "Donnie": 324,
+    "Vince": 210
+   }
+  },
+  {
+   "key": "debt",
+   "name": "The debt",
+   "ids": [
+    "D1.01",
+    "D1.02",
+    "D1.03",
+    "D1.04",
+    "D1.r01"
+   ],
+   "characters": 244,
+   "by_speaker": {
+    "Donnie": 133,
+    "Vince": 79,
+    "Sal": 32
+   }
+  },
+  {
+   "key": "mustache",
+   "name": "The mustache",
+   "ids": [
+    "D1.11",
+    "D1.12",
+    "D1.r03",
+    "D1.13",
+    "D1.14"
+   ],
+   "characters": 253,
+   "by_speaker": {
+    "Donnie": 116,
+    "Vince": 58,
+    "Sal": 79
+   }
+  },
+  {
+   "key": "bottle",
+   "name": "The good bottle",
+   "ids": [
+    "D1.79",
+    "D1.80",
+    "D1.81",
+    "D1.82"
+   ],
+   "characters": 277,
+   "by_speaker": {
+    "Sal": 188,
+    "Vince": 89
+   }
+  },
+  {
+   "key": "pride",
+   "name": "Sal's Pride",
+   "ids": [
+    "D2.70",
+    "D2.71",
+    "D2.72",
+    "D2.73",
+    "D2.74",
+    "D2.75",
+    "D2.76",
+    "D2.77",
+    "D2.78",
+    "D2.r04",
+    "D2.79",
+    "D2.80",
+    "D2.81",
+    "D2.82",
+    "D2.83",
+    "D2.84"
+   ],
+   "characters": 977,
+   "by_speaker": {
+    "Sal": 620,
+    "Donnie": 203,
+    "Vince": 154
+   }
+  },
+  {
+   "key": "weather",
+   "name": "The weather girl",
+   "ids": [
+    "D2.01",
+    "D2.02",
+    "D2.r01",
+    "D2.03",
+    "D2.04",
+    "D2.05",
+    "D2.06",
+    "D2.07",
+    "D2.08",
+    "D2.09",
+    "D2.10",
+    "D2.11",
+    "D2.12"
+   ],
+   "characters": 888,
+   "by_speaker": {
+    "Donnie": 563,
+    "Sal": 184,
+    "Vince": 141
+   }
+  },
+  {
+   "key": "peanut",
+   "name": "The peanut in Sal's glass",
+   "ids": [
+    "C6.19",
+    "C6.20",
+    "C6.21",
+    "C6.22",
+    "C6.23",
+    "C6.24"
+   ],
+   "characters": 318,
+   "by_speaker": {
+    "Donnie": 115,
+    "Sal": 125,
+    "Vince": 78
+   }
+  },
+  {
+   "key": "head",
+   "name": "Touching Sal's head",
+   "ids": [
+    "C14.01",
+    "C14.02",
+    "C14.03",
+    "C14.04"
+   ],
+   "characters": 182,
+   "by_speaker": {
+    "Sal": 80,
+    "Donnie": 67,
+    "Vince": 35
+   }
+  }
+ ]
+}

@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "name": "VR Poker",
+  "slug": "vr-poker",
+  "kind": "game",
+  "plan": "Plan 1 of 3: the full-quality game, finished and ready to be filmed. Plan 2 is the trailer. Plan 3 is the lighter version people play.",
+  "seed": 1987,
+  "repo": {
+    "url": "https://github.com/BrandonChurch93/VR-Poker",
+    "branch": "main",
+    "maxFileMb": 50,
+    "hostedFileMaxMb": 10,
+    "public": true
+  },
+  "quality": {
+    "aim": 9,
+    "minimum": 7,
+    "hours": 36,
+    "pickedOn": "2026-11-30 (recommendation 16, liked by Brandon at 2:32 PM MT) and 2026-12-01 4:44 PM MT (his go for the plan)"
+  },
+  "work": {
+    "tries": 3,
+    "fixAttempts": 3,
+    "overrunFactor": 2,
+    "agentWaitMinutes": 120,
+    "heartbeatMinutes": 20,
+    "retries": 3,
+    "statusMaxGapMinutes": 30,
+    "statusMinGapMinutes": 10,
+    "agentsAtOnce": 10,
+    "renderProcessesPerMachine": 2,
+    "stepMinutes": 8,
+    "freeDiskGb": 10,
+    "takesPerAsset": 4,
+    "studySources": 30,
+    "tuningLooksPerPartPerRound": 12,
+    "gauntletPasses": 2,
+    "statusScreenshots": {
+      "count": 4,
+      "longestEdgePx": 1280
+    }
+  },
+  "units": {
+    "sal": {
+      "lookSample": true,
+      "what": "Sal, the boss and dealer: body, head and full moving face, cigar, clothes, acting. The look sample is Sal at the table under the lamp, so it also carries the light, the smoke and the clay",
+      "keys": [
+        "P1",
+        "F1",
+        "L"
+      ]
+    },
+    "room": {
+      "lookSample": false,
+      "what": "the back room from the seat: walls, floor, lamp, fan, neon and beads, shelves, crates, kegs, smoke, light",
+      "keys": [
+        "V1",
+        "V2",
+        "V3"
+      ]
+    },
+    "table": {
+      "lookSample": false,
+      "what": "the table and everything on it and beside it: felt, rail, cards, money, glasses, bottle, ashtray, lighter, dice, keys, side table, crate",
+      "keys": [
+        "T",
+        "V1",
+        "V2",
+        "V3"
+      ]
+    },
+    "hands": {
+      "lookSample": false,
+      "what": "the player's two clay hands in denim cuffs, their grips and how they move",
+      "keys": [
+        "H3",
+        "H4",
+        "H5"
+      ]
+    },
+    "vince": {
+      "lookSample": false,
+      "what": "Vince: body, head and full moving face, toothpick, clothes, acting",
+      "keys": [
+        "P2",
+        "F2",
+        "L"
+      ]
+    },
+    "donnie": {
+      "lookSample": false,
+      "what": "Donnie: body, head and full moving face, mustache and hair, clothes, acting",
+      "keys": [
+        "P3",
+        "F3",
+        "L"
+      ]
+    },
+    "shop": {
+      "lookSample": false,
+      "what": "the house card with the buy menu, the eighteen things it sells, and what they do to the room and the men",
+      "keys": []
+    }
+  },
+  "keys": {
+    "P1": {
+      "file": "references/approved/VR Poker - R4 P1 - 2400x1792.png",
+      "shows": "Sal, front, side and back"
+    },
+    "P2": {
+      "file": "references/approved/VR Poker - R4 P2 - 2400x1792.png",
+      "shows": "Vince, front, side and back"
+    },
+    "P3": {
+      "file": "references/approved/VR Poker - R4 P3 - 2400x1792.png",
+      "shows": "Donnie, front, side and back"
+    },
+    "F1": {
+      "file": "references/approved/VR Poker - R4 F1 - 2400x1792.png",
+      "shows": "Sal's face, four expressions"
+    },
+    "F2": {
+      "file": "references/approved/VR Poker - R4 F2 - 2400x1792.png",
+      "shows": "Vince's face, four expressions"
+    },
+    "F3": {
+      "file": "references/approved/VR Poker - R4 F3 - 2400x1792.png",
+      "shows": "Donnie's face, four expressions"
+    },
+    "L": {
+      "file": "references/approved/VR Poker - R4 L - 2400x1792.png",
+      "shows": "the three men side by side, for their heights"
+    },
+    "V1": {
+      "file": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
+      "shows": "the room from the seat, straight ahead to Sal"
+    },
+    "V2": {
+      "file": "references/approved/VR Poker - R4 V2 - 2720x1530.png",
+      "shows": "the room from the seat, right, to Donnie and the side table"
+    },
+    "V3": {
+      "file": "references/approved/VR Poker - R4 V3 - 2720x1530.png",
+      "shows": "the room from the seat, left, to Vince, the crate and the shelf"
+    },
+    "T": {
+      "file": "references/approved/VR Poker - R4 T - 2720x1530.png",
+      "shows": "the table and both side spots from above, drawn in code, with a numbered key"
+    },
+    "H3": {
+      "file": "references/approved/VR Poker - R5 H3 - 2752x1536.png",
+      "shows": "the player's hand: open, pinch, card fan, glass, cigar"
+    },
+    "H4": {
+      "file": "references/approved/VR Poker - R5 H4 - 2752x1536.png",
+      "shows": "the player's hand: pushing a stack, roll, lighter, peanut, beer bottle"
+    },
+    "H5": {
+      "file": "references/approved/VR Poker - R5 H5 - 2720x1530.png",
+      "shows": "both hands at the table from the seat"
+    }
+  },
+  "settled": [
+    {
+      "id": "S1",
+      "point": "T wins for where things are and how big the table is. V1, V2 and V3 win for how things look.",
+      "from": "recommendation 3, liked by Brandon Nov 30, 2026, 2:32 PM MT"
+    },
+    {
+      "id": "S2",
+      "point": "The walls are the peeling plaster of V1 to V3, not brick.",
+      "from": "recommendation 2, liked by Brandon Nov 30, 2026, 2:32 PM MT"
+    },
+    {
+      "id": "S3",
+      "point": "The whiskey bottle stands on the player's side of the table (T, item 3), not in front of Sal as V1 shows.",
+      "from": "recommendation 3, liked by Brandon Nov 30, 2026, 2:32 PM MT"
+    },
+    {
+      "id": "S4",
+      "point": "Sal has one cigar, in his mouth. V1 and H5 show a second one in his hand.",
+      "from": "recommendation 3, liked by Brandon Nov 30, 2026, 2:32 PM MT"
+    },
+    {
+      "id": "S5",
+      "point": "The car keys are plain metal 1980s keys on a ring. V1 and V3 show a modern key fob.",
+      "from": "recommendation 3, liked by Brandon Nov 30, 2026, 2:32 PM MT"
+    },
+    {
+      "id": "S6",
+      "point": "The player's hands are the clay hands in denim cuffs of H3 and H4. H5 is a reference for the hands only; its table, cards and money never overrule T or V1 to V3.",
+      "from": "the planner's written fix on the Dec 1, 2026 list; Brandon gave the go at 4:44 PM MT without changing it"
+    },
+    {
+      "id": "S7",
+      "point": "A fan of cards shows faces to the one who holds it and backs to everyone else. H3 mixes backs and faces in one fan.",
+      "from": "the planner's written fix on the Dec 1, 2026 list; Brandon gave the go at 4:44 PM MT without changing it"
+    },
+    {
+      "id": "S8",
+      "point": "A deck holds one of each card. H5 shows the ace of spades twice.",
+      "from": "the planner's written fix on the Dec 1, 2026 list; Brandon gave the go at 4:44 PM MT without changing it"
+    },
+    {
+      "id": "S9",
+      "point": "The player's hands wear no ring. H4 shows one on the lighter hand.",
+      "from": "the planner's written fix on the Dec 1, 2026 list; Brandon gave the go at 4:44 PM MT without changing it"
+    },
+    {
+      "id": "S10",
+      "point": "No bill shows 100. The bills are made-up low notes, so a banded stack can be worth $10 and a roll $50. How thick a stack is follows the pictures, not arithmetic.",
+      "from": "the planner's written fix on the Dec 1, 2026 list; Brandon gave the go at 4:44 PM MT without changing it"
+    }
+  ],
+  "export": {
+    "pattern": "VR Poker - <What it is> - <Resolution>",
+    "files": {
+      "previewWholeHand": "VR Poker - Preview <NN> - One Whole Hand - <Resolution>",
+      "previewOther": "VR Poker - Preview <NN> - <Plain description> - <Resolution>",
+      "lookSampleStill": "VR Poker - Sal Beside His Sheet - <Resolution>",
+      "roomStill": "VR Poker - The Room From The Seat - <Resolution>",
+      "reviewTalk": "VR Poker - Test Talk <NN> - <Piece name> - <Resolution>",
+      "soundSampler": "VR Poker - Sound Sampler <NN> - <Group> - <Resolution>",
+      "radioSampler": "VR Poker - Sound Sampler <NN> - The Radio - <Resolution>"
+    }
+  },
+  "elevenlabs": {
+    "cap": 25000,
+    "capWords": "Brandon, Dec 1, 2026, 4:58 PM MT: \"I may need to up the tokens to 25K to start off with. Update the plan with that that doesn't mean it should burn through all of them. It should just do all of the gameplay sounds that aren't talking and then generate some talking for me to review.\"",
+    "voiceModel": "eleven_v4",
+    "voiceModelWords": "Brandon, Dec 1, 2026, 4:49 PM MT: \"Make sure they're using V4 on the voice model\"",
+    "soundModel": "eleven_text_to_sound_v3",
+    "voices": {
+      "Sal": {
+        "name": "Sal - VR Poker",
+        "id": "KYrdQDcRTyzpYpK3dMOX"
+      },
+      "Vince": {
+        "name": "Vince - VR Poker",
+        "id": "C9irrDLknTy8Zt3d9QPK"
+      },
+      "Donnie": {
+        "name": "Donnie - VR Poker",
+        "id": "WnFy9dfFzwMz87nythQR"
+      }
+    },
+    "order": [
+      "the two early talk pieces (faces.earlyPieces), so Sal's face is built on his real voice",
+      "beds (sounds of order 1)",
+      "key events of the game (order 2, every group but shop)",
+      "secondary sounds of the game (order 3, every group but shop)",
+      "the rest of the review talking (talk.reviewSet)",
+      "stop: Review stop 2. Nothing below is bought until Brandon says what is next",
+      "second takes of the game's sounds",
+      "the buy menu's sounds (group shop)",
+      "the rest of the script"
+    ],
+    "soundFormats": [
+      "pcm_48000",
+      "mp3_44100_192"
+    ],
+    "dialogueMaxCharacters": 2000,
+    "statedPrices": {
+      "soundCreditsPerSecond": 40,
+      "voiceCreditsPerCharacter": 1
+    },
+    "musicGenerated": false,
+    "capNote": "A ceiling, not a target. Quality is never trimmed to fit it: no fewer takes, no shorter versions, no dropped sounds. If the list will not fit, Brandon is told the number before the cap is reached.",
+    "capNoteWords": "Brandon, Dec 1, 2026, 5:08 PM MT: \"It's 25K isn't enough to make all the sounds that don't include talking don't sacrifice the sound quality to make it work. Just let me know. Only reason I put that safeguard there so we don't burn all of our tokens randomly I'm working on a handful of projects that are all used token so I wanna make sure that nothing gets blocked.\"",
+    "directionWords": "Brandon, Dec 1, 2026, 5:01 PM MT: \"I'll leave it to you to specify what the sound should sound like we should definitely go in with something in mind and pass projects. I've let the AI kinda just do whatever they want and they did not do it right. Remember, this is a very like mature game for older people so it should have like a field to it not like Arcadia, a retro, feel premium and realistic, not silly.\"",
+    "takesPerSound": "the Takes column of sound/sounds.json; a second take only after every first take of the game's own sounds exists"
+  },
+  "music": {
+    "generated": false,
+    "words": "Brandon, Dec 1, 2026, 5:48 PM MT: \"If we make our own music, it's gonna burn a ton of tokens and it's probably not gonna sound good at least in my testing how much rather find royalty free music to play on the radio instead\"",
+    "sourceDir": "audio/music/source",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "licence": "Creative Commons: By Attribution 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditPattern": "\"<Title>\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "matchLufs": -18,
+    "radio": [
+      {
+        "id": "radio.last_kiss_goodnight",
+        "title": "Last Kiss Goodnight",
+        "file": "Last Kiss Goodnight.mp3",
+        "isrc": "USUAN1100611",
+        "seconds": 186.2,
+        "measuredLufs": -15.4,
+        "sha256": "087e60b07fd1a34c4e51788672b20d8a04831125eed8730b66cf69da016eabbf",
+        "what": "a slow 1950s slow-dance ballad: guitar, strings, piano",
+        "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100611"
+      },
+      {
+        "id": "radio.in_your_arms",
+        "title": "In Your Arms",
+        "file": "In Your Arms.mp3",
+        "isrc": "USUAN1500042",
+        "seconds": 168.8,
+        "measuredLufs": -13.0,
+        "sha256": "3b2c159f21abb801ef564c66739bdfc3f750ae49885253bc20204dd0feb7bea7",
+        "what": "a 1940s big-band slow dance: brass and saxes",
+        "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500042"
+      },
+      {
+        "id": "radio.apero_hour",
+        "title": "Apero Hour",
+        "file": "Apero Hour.mp3",
+        "isrc": "USUAN1700070",
+        "seconds": 283.0,
+        "measuredLufs": -18.1,
+        "sha256": "248e2bbd81c7f0bc69e4bd1ad95513e640e3eb474872acfd63b8805ed73ea9ea",
+        "what": "an easy organ, guitar, bass and drums lounge number",
+        "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700070"
+      },
+      {
+        "id": "radio.niles_blues",
+        "title": "Nile's Blues",
+        "file": "Niles Blues.mp3",
+        "isrc": "USUAN1100610",
+        "seconds": 153.5,
+        "measuredLufs": -10.2,
+        "sha256": "11d494331d366514f6a6296a7826083e735e0be793fd18dff2835d1f98d4fd87",
+        "what": "a slow blues in 6/8: organ and guitar",
+        "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100610"
+      }
+    ],
+    "tape": {
+      "id": "tape.donnie",
+      "title": "Two Finger Johnny",
+      "file": "Two Finger Johnny.mp3",
+      "isrc": "USUAN1500004",
+      "seconds": 192.1,
+      "measuredLufs": -10.4,
+      "sha256": "0d673da8539cf8fea221593b9d4d1bab63f0f245f4bf43f63ea81a67fb7e61ce",
+      "what": "a home-keyboard tune on auto-accompaniment, eager and clumsy: Donnie's own tape",
+      "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500004"
+    },
+    "swap": "Brandon may swap any track for a file he supplies; a supplied file is treated as cleared. Change the row here and the credit lines; nothing else."
+  },
+  "mix": {
+    "voiceLufs": -19,
+    "programLufs": -18,
+    "truePeakMaxDb": -1.0,
+    "bedsBelowVoiceDb": 24,
+    "radioBelowVoiceDb": 18,
+    "voiceOverRestMinDb": 10,
+    "roomReverbSeconds": 0.5,
+    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2."
+  },
+  "game": {
+    "startMoney": 200,
+    "stackValue": 10,
+    "rollValue": 50,
+    "startRolls": 1,
+    "startStacks": 15,
+    "anteStacks": 1,
+    "betStacksBeforeDraw": 1,
+    "betStacksAfterDraw": 2,
+    "maxRaisesPerRound": 2,
+    "maxSwap": 3,
+    "order": [
+      "Donnie",
+      "You",
+      "Vince",
+      "Sal"
+    ],
+    "dealer": "Sal",
+    "commitSeconds": 1.2,
+    "anteNudgeSeconds": [
+      6,
+      15
+    ],
+    "turnNudgeSeconds": [
+      12,
+      25,
+      45
+    ],
+    "keysHoldSeconds": 20,
+    "stareSeconds": 5,
+    "stareDuringHandSeconds": 10,
+    "phases": {
+      "earlyHands": [
+        1,
+        4
+      ],
+      "middleHands": [
+        5,
+        12
+      ],
+      "lateFromHand": 13
+    },
+    "smallPotUnder": 100,
+    "men": {
+      "Sal": {
+        "looseness": 0.6,
+        "bluff": 0.35,
+        "tell": "he puffs faster when he is bluffing"
+      },
+      "Vince": {
+        "looseness": 0.3,
+        "bluff": 0.05,
+        "tell": "the toothpick stops moving when his hand is good"
+      },
+      "Donnie": {
+        "looseness": 0.9,
+        "bluff": 0.25,
+        "tell": "he cannot stop grinning with good cards and goes quiet when he is bluffing"
+      }
+    },
+    "triggers": {
+      "sipsInAMinute": 4,
+      "foldsInARow": [
+        5,
+        8
+      ],
+      "winsInARow": 3,
+      "lossesInARow": 3,
+      "note": "the counts named in the script's When column; the script and these agree, and a change is made in both"
+    }
+  },
+  "clock": {
+    "tickHz": 60,
+    "physicsSubsteps": 2,
+    "puppetStepHz": 15,
+    "captureFps": 30,
+    "note": "The men's bodies change pose puppetStepHz times a second, like stop-motion puppets shot on twos. Rule checked at startup: tickHz divides evenly by captureFps, and captureFps divides evenly by puppetStepHz and by faces.stepHz, so every pose change lands on a whole drawn frame. The player's hands, loose things, smoke and light are never stepped. The planner's numbers (Dec 1, 2026); the quality team may tune puppetStepHz and faces.stepHz inside the rule until the Look lock, logged."
+  },
+  "talk": {
+    "levels": {
+      "1": "the game itself",
+      "2": "answers to what you do",
+      "3": "the men talking to each other",
+      "4": "filling a quiet moment"
+    },
+    "gapSeconds": {
+      "starts it": null,
+      "cuts in": -0.15,
+      "right away": 0.2,
+      "a beat": 0.75,
+      "long pause": 2.0,
+      "under the line": null
+    },
+    "lookWithinSeconds": 0.5,
+    "betweenCausesSeconds": 1.5,
+    "lockoutSeconds": 150,
+    "storyEveryHands": [
+      4,
+      5
+    ],
+    "silentCharactersPerSecond": 15,
+    "silentMinimumSeconds": 1.2,
+    "reviewSet": "script/review_set.json",
+    "fillerAfterSeconds": 20,
+    "gapNote": "Seconds from the end of the line before (or from the thing that set the line off) to the start of this one. 'cuts in' is negative: the line starts that long before the line before ends. 'starts it' has no gap: it waits for a calm table. 'under the line' is a reaction sound that plays during the line it sits on. script/lines.json carries the same numbers in gap_seconds; a test fails when the two differ, and this file wins. Starting points to tune by ear at Review stop 2."
+  },
+  "captions": {
+    "on": true,
+    "maxLines": 2,
+    "charactersPerLine": 38,
+    "textHeightDegrees": 1.4,
+    "facePicture": true,
+    "captureSwitch": "captions=0",
+    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice."
+  },
+  "faces": {
+    "words": "Brandon, Dec 1, 2026, 6:10 PM MT: \"I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking. If we need to build this in blender, that's totally OK. I'm gonna let you research and figure out the best way to do this whether we do it with code or blender first\"",
+    "method": "kit/14-FACES.md",
+    "shapes": {
+      "arkit": [
+        "eyeBlinkLeft",
+        "eyeLookDownLeft",
+        "eyeLookInLeft",
+        "eyeLookOutLeft",
+        "eyeLookUpLeft",
+        "eyeSquintLeft",
+        "eyeWideLeft",
+        "eyeBlinkRight",
+        "eyeLookDownRight",
+        "eyeLookInRight",
+        "eyeLookOutRight",
+        "eyeLookUpRight",
+        "eyeSquintRight",
+        "eyeWideRight",
+        "jawForward",
+        "jawLeft",
+        "jawRight",
+        "jawOpen",
+        "mouthClose",
+        "mouthFunnel",
+        "mouthPucker",
+        "mouthLeft",
+        "mouthRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthDimpleLeft",
+        "mouthDimpleRight",
+        "mouthStretchLeft",
+        "mouthStretchRight",
+        "mouthRollLower",
+        "mouthRollUpper",
+        "mouthShrugLower",
+        "mouthShrugUpper",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthLowerDownLeft",
+        "mouthLowerDownRight",
+        "mouthUpperUpLeft",
+        "mouthUpperUpRight",
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "cheekPuff",
+        "cheekSquintLeft",
+        "cheekSquintRight",
+        "noseSneerLeft",
+        "noseSneerRight",
+        "tongueOut"
+      ],
+      "visemes": [
+        "viseme_sil",
+        "viseme_PP",
+        "viseme_FF",
+        "viseme_TH",
+        "viseme_DD",
+        "viseme_kk",
+        "viseme_CH",
+        "viseme_SS",
+        "viseme_nn",
+        "viseme_RR",
+        "viseme_aa",
+        "viseme_E",
+        "viseme_I",
+        "viseme_O",
+        "viseme_U"
+      ],
+      "extras": {
+        "Sal": [
+          "sal_cigarClench"
+        ],
+        "Vince": [
+          "vince_toothpickBite"
+        ],
+        "Donnie": []
+      },
+      "parts": [
+        "upper teeth",
+        "lower teeth",
+        "tongue",
+        "two eyeballs that turn",
+        "eyelids"
+      ]
+    },
+    "expressions": {
+      "note": "The four faces drawn on each man's sheet (F1, F2, F3), left to right, top row then bottom row. The rig must reach each one.",
+      "order": [
+        "neutral",
+        "open laugh",
+        "scowl",
+        "sceptical side-eye"
+      ]
+    },
+    "stepHz": 15,
+    "bakeHz": 60,
+    "templates": {
+      "note": "Two starting heads tried on Sal; the better one is used for all three men. A template gives only the layout of points and the set of shapes. Each man's likeness is sculpted to his sheet.",
+      "candidates": [
+        {
+          "id": "mpfb2",
+          "what": "MakeHuman's Blender add-on (MPFB2) base head with its face-unit and viseme shape packs",
+          "licence": "the add-on's code is GPL and stays in pipeline/; its exported models are CC0 (STATED on makehumancommunity.org)",
+          "page": "https://github.com/makehumancommunity/mpfb2/blob/master/docs/services/faceservice.md"
+        },
+        {
+          "id": "ict_facekit",
+          "what": "ICT-FaceKit light head: 26,719 points, 53 expression shapes (STATED in its README)",
+          "licence": "MIT (STATED in its README)",
+          "page": "https://github.com/USC-ICT/ICT-FaceKit"
+        }
+      ],
+      "fallback": "the builder's own head with the 15 speech shapes and the shapes the four drawn expressions need"
+    },
+    "curveSources": {
+      "note": "Three ways to get the mouth's movement for a line, tried on one of Sal's lines; the best by the checks below is used for every line.",
+      "candidates": [
+        {
+          "id": "letters",
+          "what": "rules from the letters and their timings: ElevenLabs character timings, a pronouncing dictionary, speech shapes with the next sound blended in"
+        },
+        {
+          "id": "model",
+          "what": "wav2arkit_cpu, a small model that turns sound into the 52 face movements on a plain processor (Apache-2.0, STATED on its model card)",
+          "page": "https://huggingface.co/myned-ai/wav2arkit_cpu"
+        },
+        {
+          "id": "hybrid",
+          "what": "the model for jaw, cheeks and brows; the letter rules for every lip closure and lip-to-teeth shape"
+        }
+      ]
+    },
+    "checks": {
+      "note": "Starting numbers, set for good at the Look lock. Measured on the mesh, so they need no camera.",
+      "lipsClosedOn": [
+        "M",
+        "B",
+        "P"
+      ],
+      "lipToTeethOn": [
+        "F",
+        "V"
+      ],
+      "closedGapShareOfOpen": 0.05,
+      "closuresHitShareMin": 0.98,
+      "lipToTeethHitShareMin": 0.95,
+      "jawLoudnessCorrelationMin": 0.5,
+      "maxShapeValue": 1.0
+    },
+    "live": {
+      "blinkEverySeconds": [
+        2,
+        6
+      ],
+      "blinkSeconds": 0.15,
+      "eyeDartEverySeconds": [
+        0.8,
+        3.0
+      ],
+      "breathsPerMinute": {
+        "Sal": 16,
+        "Vince": 12,
+        "Donnie": 15
+      },
+      "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time."
+    },
+    "budgets": {
+      "film": {
+        "headPoints": 30000
+      },
+      "rough": {
+        "headPoints": 8000,
+        "shapes": "the 15 speech shapes and the shapes the presets use"
+      },
+      "note": "STATED starting numbers, not measured; Phase 0 measures three morphing heads in the workspace browser."
+    },
+    "earlyPieces": [
+      "bottle",
+      "mustache"
+    ]
+  },
+  "acting": {
+    "words": "Brandon, Nov 30, 2026, 12:12 PM MT: \"The people are done super well. They have good natural movements, a poll to choose from animations for throwing money down for looking at their cards, everyone feels alive.\"",
+    "actionVariantsMin": 3,
+    "frequentActions": [
+      "look at his cards",
+      "push a bet",
+      "call",
+      "raise",
+      "fold",
+      "ask for cards",
+      "pull in the pot",
+      "sip",
+      "lean back",
+      "laugh",
+      "look at the player",
+      "look at another man"
+    ],
+    "note": "Every frequent action has at least actionVariantsMin different performances per man, picked by seed and never the same one twice running. Sal also has the deal. The full list of actions comes from the act fields of script/moments.json and kit/14-FACES.md."
+  },
+  "hands": {
+    "coreGrips": [
+      "card fan",
+      "single card",
+      "banded stack",
+      "roll",
+      "whiskey glass",
+      "whiskey bottle",
+      "beer bottle",
+      "bottle opener",
+      "lighter",
+      "peanut",
+      "dice",
+      "car keys",
+      "lamp chain",
+      "ranking card",
+      "house card",
+      "cigar",
+      "cigar cutter"
+    ],
+    "genericGrips": [
+      "pinch",
+      "fist"
+    ]
+  },
+  "shop": {
+    "categories": [
+      "Buy it again",
+      "Fun and games",
+      "Bad ideas"
+    ],
+    "items": [
+      {
+        "id": "lighter",
+        "name": "Lighter",
+        "category": "Buy it again",
+        "price": 10
+      },
+      {
+        "id": "whiskey_bottle",
+        "name": "Bottle of whiskey",
+        "category": "Buy it again",
+        "price": 20
+      },
+      {
+        "id": "glass",
+        "name": "Glass",
+        "category": "Buy it again",
+        "price": 10
+      },
+      {
+        "id": "beer",
+        "name": "Beer",
+        "category": "Buy it again",
+        "price": 10
+      },
+      {
+        "id": "dice",
+        "name": "Pair of dice",
+        "category": "Buy it again",
+        "price": 10
+      },
+      {
+        "id": "peanuts",
+        "name": "Bowl of peanuts",
+        "category": "Buy it again",
+        "price": 10
+      },
+      {
+        "id": "darts",
+        "name": "Three darts",
+        "category": "Fun and games",
+        "price": 20
+      },
+      {
+        "id": "ball",
+        "name": "Pink rubber ball",
+        "category": "Fun and games",
+        "price": 10
+      },
+      {
+        "id": "quarters",
+        "name": "Roll of quarters",
+        "category": "Fun and games",
+        "price": 10
+      },
+      {
+        "id": "camera",
+        "name": "Instant camera",
+        "category": "Fun and games",
+        "price": 40
+      },
+      {
+        "id": "boombox",
+        "name": "Boombox with Donnie's tape",
+        "category": "Fun and games",
+        "price": 50
+      },
+      {
+        "id": "hairspray",
+        "name": "Can of hairspray",
+        "category": "Bad ideas",
+        "price": 20
+      },
+      {
+        "id": "flare",
+        "name": "Road flare",
+        "category": "Bad ideas",
+        "price": 20
+      },
+      {
+        "id": "firecrackers",
+        "name": "String of firecrackers",
+        "category": "Bad ideas",
+        "price": 20
+      },
+      {
+        "id": "bottle_rocket",
+        "name": "Bottle rocket",
+        "category": "Bad ideas",
+        "price": 30
+      },
+      {
+        "id": "extinguisher",
+        "name": "Fire extinguisher",
+        "category": "Bad ideas",
+        "price": 40
+      },
+      {
+        "id": "clippers",
+        "name": "Electric clippers",
+        "category": "Bad ideas",
+        "price": 30
+      },
+      {
+        "id": "tonic",
+        "name": "Hair tonic",
+        "category": "Bad ideas",
+        "price": 30
+      }
+    ],
+    "alwaysComeBack": [
+      "cards",
+      "money",
+      "ranking card",
+      "car keys",
+      "house card"
+    ],
+    "frostThawSeconds": 5,
+    "tempers": {
+      "steps": 3,
+      "coolAfterHands": 1
+    },
+    "fineStacks": 1,
+    "dartsPerBuy": 3,
+    "maxLooseOfAKind": 9,
+    "printsKept": 6,
+    "returnSeconds": 3,
+    "flareBurnSeconds": 20,
+    "sootFadeSeconds": 8,
+    "dryOffSeconds": 8,
+    "note": "Prices are in dollars of the game's money. frostThawSeconds is Brandon's 'over the course of a few seconds'. The other seconds and counts are starting numbers the builder may tune, each change logged."
+  },
+  "tiers": {
+    "rough": {
+      "samples": 1,
+      "what": "plain materials, no baked light, runs live; for testing the poker and the reactions"
+    },
+    "preview": {
+      "samples": 4,
+      "what": "the film look at low cost, for stills in statuses and preview videos"
+    },
+    "film": {
+      "samples": 16,
+      "what": "the full look; every judged still and clip"
+    }
+  },
+  "budgets": {
+    "rough": {
+      "triangles": 200000,
+      "drawCalls": 100,
+      "textureMb": 256,
+      "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones"
+    },
+    "film": {
+      "note": "no live budget; drawn frame by frame"
+    },
+    "site": {
+      "totalMb": 400,
+      "largestFileMb": 10,
+      "firstLoadMb": 25
+    }
+  }
+}

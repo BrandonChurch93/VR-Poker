@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "quality": {
+    "hours": "<FILL: 12, 24 or 36, Brandon's pick>",
+    "pickedOn": "<FILL: date>",
+    "added": [],
+    "usedHours": 0,
+    "startedAt": null,
+    "running": false,
+    "buildTeamDone": false,
+    "check": "not reached"
+  },
+  "lastTickAt": null,
+  "lastStatusAt": null,
+  "log": []
+}
