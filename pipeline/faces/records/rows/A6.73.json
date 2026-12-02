@@ -1,0 +1,134 @@
+{
+ "id": "A6.73",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Not",
+   "sounds": "N AA1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "this",
+   "sounds": "DH IH1 S",
+   "from": "dictionary",
+   "start": 0.347,
+   "end": 0.613
+  },
+  {
+   "word": "one",
+   "sounds": "W AH1 N",
+   "from": "dictionary",
+   "start": 0.68,
+   "end": 0.88
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.133,
+   "end": 0.233
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.233,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.423
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.423,
+   "end": 0.537
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.537,
+   "end": 0.613
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.68,
+   "end": 0.721
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.721,
+   "end": 0.825
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.825,
+   "end": 0.88
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Not"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

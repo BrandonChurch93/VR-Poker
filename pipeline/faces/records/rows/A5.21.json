@@ -1,0 +1,142 @@
+{
+ "id": "A5.21",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Dealer",
+   "sounds": "D IY1 L ER0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.387
+  },
+  {
+   "word": "takes",
+   "sounds": "T EY1 K S",
+   "from": "dictionary",
+   "start": 0.438,
+   "end": 0.694
+  },
+  {
+   "word": "two",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.745,
+   "end": 0.899
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.134
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.134,
+   "end": 0.251
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.251,
+   "end": 0.305
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.305,
+   "end": 0.387
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.438,
+   "end": 0.48
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.593
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.593,
+   "end": 0.635
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.635,
+   "end": 0.694
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.745,
+   "end": 0.794
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.794,
+   "end": 0.899
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Dealer"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

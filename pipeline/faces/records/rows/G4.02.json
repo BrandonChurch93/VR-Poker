@@ -1,0 +1,127 @@
+{
+ "id": "G4.02",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Not",
+   "sounds": "N AA1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "anymore",
+   "sounds": "EH2 N IY0 M AO1 R",
+   "from": "dictionary",
+   "start": 0.347,
+   "end": 0.813
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.133,
+   "end": 0.233
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.233,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "EH2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.457
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.457,
+   "end": 0.516
+  },
+  {
+   "word": 1,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.516,
+   "end": 0.593
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.593,
+   "end": 0.652
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.652,
+   "end": 0.762
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.762,
+   "end": 0.813
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "anymore"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

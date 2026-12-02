@@ -1,0 +1,150 @@
+{
+ "id": "A7.10",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "New",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.234
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 0.285,
+   "end": 0.438
+  },
+  {
+   "word": "takes",
+   "sounds": "T EY1 K S",
+   "from": "dictionary",
+   "start": 0.489,
+   "end": 0.745
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 0.796,
+   "end": 0.899
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.133,
+   "end": 0.234
+  },
+  {
+   "word": 1,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.285,
+   "end": 0.326
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.326,
+   "end": 0.438
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.489,
+   "end": 0.531
+  },
+  {
+   "word": 2,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.531,
+   "end": 0.644
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.644,
+   "end": 0.686
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.686,
+   "end": 0.745
+  },
+  {
+   "word": 3,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.796,
+   "end": 0.866
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.866,
+   "end": 0.899
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "New",
+  "takes"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

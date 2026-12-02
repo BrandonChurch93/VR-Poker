@@ -1,0 +1,48 @@
+{
+ "id": "D1.r03",
+ "man": "Sal",
+ "route": "pulses",
+ "silent": false,
+ "seconds": 2.28,
+ "frames": 138,
+ "timing": {
+  "from": "pulses",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D1.r03.json",
+  "sha": "4322fecb9ccd2dcc"
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [],
+ "sounds": [],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 8,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 1,
+   "from": 1,
+   "to": 136,
+   "pulses": 6
+  }
+ ],
+ "leanedOn": [],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.7
+  ]
+ ],
+ "warnings": [
+  "8 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.r03.wav"
+}

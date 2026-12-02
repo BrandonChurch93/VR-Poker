@@ -1,0 +1,75 @@
+{
+ "id": "C6.21",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.54,
+ "frames": 153,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C6.21.json",
+  "sha": "58af97efa9a9afd3"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Heh",
+   "sounds": "HH EH1",
+   "from": "dictionary",
+   "start": 2.17,
+   "end": 2.46
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.108,
+   "end": 2.231
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.231,
+   "end": 2.46
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 127,
+   "pulses": 3
+  }
+ ],
+ "leanedOn": [
+  "Heh"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.270 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.21.wav"
+}
