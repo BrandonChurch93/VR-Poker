@@ -140,7 +140,10 @@
     "note": "A triangle is 'stretched' when its longest principal stretch is past the first number, 'squeezed' when its shortest is under the second; reported per shape at value 1.",
     "stretchedOver": 1.25,
     "squeezedUnder": 0.8,
-    "worstCrops": 6
+    "worstCrops": 6,
+    "mixes": [
+      {"name": "jawOpen 1 + mouthClose 1", "why": "mouthClose shuts the lips over an opened jaw and is not meant to be used alone", "weights": {"jawOpen": 1.0, "mouthClose": 1.0}}
+    ]
   },
   "render": {
     "samples": 32,

@@ -889,6 +889,15 @@ def main():
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
     table = stretch_table(H, NAMES)
     REC["stretch"] = table
+    # shapes that are only meant to be used together, measured together (look.json, stretch.mixes); kept apart
+    # from the table of single shapes, so that the medians and the five worst stay one shape each
+    REC["stretch_mixes"] = []
+    for mix in LOOK["stretch"].get("mixes", []):
+        H["shapes"]["+mix"] = sum(w * H["shapes"][k] for k, w in mix["weights"].items())
+        row = stretch_table(H, ["+mix"])[0]
+        del H["shapes"]["+mix"]
+        row.update(shape=mix["name"], weights=mix["weights"])
+        REC["stretch_mixes"].append(row)
     lap("stretch")
     objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
     lap("objects")

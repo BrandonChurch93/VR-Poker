@@ -194,6 +194,11 @@ def main():
         for letter, rec in recs.items():
             rows = sorted((r for r in rec["stretch"] if r.get("triangles_moved")), key=lambda r: -r["stretch_p99"])[:5]
             f.write(f"| {letter} | " + " | ".join(f"{r['shape']} {r['stretch_p99']}" for r in rows) + " |\n")
+        if any(rec.get("stretch_mixes") for rec in recs.values()):
+            f.write("\n## Shapes meant to be used together, measured together (stretch p99, film head)\n\n| head | mix | p99 | largest triangle | farthest mm |\n| --- | --- | ---: | ---: | ---: |\n")
+            for letter, rec in recs.items():
+                for m in rec.get("stretch_mixes", []):
+                    f.write(f"| {letter} | {m['shape']} | {m['stretch_p99']} | {m['stretch_max']} | {m['farthest_mm']} |\n")
         f.write("\nThe 15 speech names in the files and in the tables here are the set called "
                 + ", ".join(sorted({rec.get("speech_set_in_files", "units") for rec in recs.values()})) + " on every head.\n")
         mpath = os.path.join(WORK, "minutes.json")

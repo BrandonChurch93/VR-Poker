@@ -421,7 +421,7 @@
         "frontUntilY": 0.01
       }
     ],
-    "eyeScale": 1.45,
+    "eyeScale": 1.6,
     "eyeRigid": {
       "innerRadii": 1.25,
       "outerRadii": 2.6
@@ -433,25 +433,25 @@
         "mirror": true,
         "line": [
           [
-            0.009,
-            0.0298
+            0.0155,
+            0.0285
           ],
           [
-            0.03,
-            0.0316
+            0.029,
+            0.0345
           ],
           [
-            0.05,
-            0.0298
+            0.046,
+            0.0345
           ],
           [
-            0.063,
-            0.0235
+            0.061,
+            0.0255
           ]
         ],
-        "halfWidth": 0.0068,
+        "halfWidth": 0.0088,
         "frontUntilY": 0.012,
-        "heightM": 0.0045,
+        "heightM": 0.0055,
         "clay": "hair"
       },
       {
@@ -630,22 +630,22 @@
     },
     "open laugh": {
       "sal_cigarClench": 0.7,
-      "jawOpen": 0.45,
-      "mouthSmileLeft": 0.7,
-      "mouthSmileRight": 1.0,
-      "cheekSquintLeft": 0.9,
-      "cheekSquintRight": 0.9,
-      "eyeSquintLeft": 0.6,
-      "eyeSquintRight": 0.6,
-      "eyeBlinkLeft": 0.1,
-      "eyeBlinkRight": 0.1,
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 0.9,
+      "mouthSmileRight": 0.65,
+      "cheekSquintLeft": 0.8,
+      "cheekSquintRight": 0.8,
+      "eyeSquintLeft": 0.1,
+      "eyeSquintRight": 0.1,
+      "eyeBlinkLeft": 0.0,
+      "eyeBlinkRight": 0.0,
       "browOuterUpLeft": 1.0,
       "browOuterUpRight": 1.0,
       "browInnerUp": 1.0,
-      "mouthUpperUpLeft": 0.6,
-      "mouthUpperUpRight": 0.6,
-      "mouthLowerDownLeft": 0.15,
-      "mouthLowerDownRight": 0.15
+      "mouthUpperUpLeft": 0.45,
+      "mouthUpperUpRight": 0.3,
+      "mouthLowerDownLeft": 0.35,
+      "mouthLowerDownRight": 0.2
     },
     "scowl": {
       "sal_cigarClench": 1,
@@ -666,19 +666,19 @@
     },
     "sceptical side-eye": {
       "sal_cigarClench": 1,
-      "eyeLookOutLeft": 0.9,
-      "eyeLookInRight": 0.9,
-      "browDownRight": 0.9,
+      "browDownRight": 1.0,
       "browOuterUpLeft": 1.0,
-      "eyeSquintRight": 0.8,
-      "eyeBlinkRight": 0.3,
-      "cheekSquintRight": 0.6,
+      "eyeSquintRight": 0.5,
+      "cheekSquintRight": 0.3,
       "mouthFrownLeft": 0.4,
       "mouthFrownRight": 0.5,
       "mouthUpperUpLeft": 0.4,
       "jawOpen": 0.1,
       "mouthLeft": 0.3,
-      "eyeWideLeft": 0.2
+      "eyeLookOutRight": 0.9,
+      "eyeLookInLeft": 0.9,
+      "eyeSquintLeft": 0.35,
+      "cheekSquintLeft": 0.1
     }
   },
   "frame": {
@@ -688,7 +688,7 @@
     "mouthShare": 0.36,
     "mouthHeightM": 0.21
   },
-  "irisHalfAngleDeg": 26,
+  "irisHalfAngleDeg": 34,
   "stand": {
     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
     "neckRadiusM": [
@@ -741,7 +741,7 @@
         "at": [
           0.042,
           -0.02,
-          0.022
+          0.036
         ],
         "radius": [
           0.03,
@@ -751,7 +751,7 @@
         "move": [
           0.001,
           0,
-          0.011
+          0.012
         ]
       }
     ],
@@ -763,17 +763,17 @@
         "at": [
           0.016,
           -0.024,
-          0.02
+          0.034
         ],
         "radius": [
-          0.014,
+          0.016,
           0.03,
-          0.018
+          0.02
         ],
         "move": [
           0,
           0,
-          0.009
+          0.011
         ]
       }
     ],
@@ -784,17 +784,17 @@
         "at": [
           0.026,
           -0.024,
-          0.022
+          0.03
         ],
         "radius": [
-          0.026,
+          0.028,
           0.03,
           0.016
         ],
         "move": [
-          -0.003,
+          -0.005,
           -0.001,
-          -0.005
+          -0.0075
         ]
       }
     ],
@@ -827,14 +827,14 @@
           -0.011
         ],
         "radius": [
-          0.018,
+          0.02,
           0.012,
-          0.006
+          0.01
         ],
         "move": [
           0,
           0,
-          0.003
+          0.0045
         ]
       }
     ],

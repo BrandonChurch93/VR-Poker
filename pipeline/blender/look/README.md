@@ -16,12 +16,15 @@ Claims are labelled MEASURED, STATED or UNKNOWN. Everything MEASURED was measure
 | `sculpt.py` | The sculpt as a warp of space (ramps, blobs, creases), kept rigid round each eye; brows and fringe as raised strips; thumb marks |
 | `speech_from_units.json` | The 15 speech shapes as one recipe for every template: mixes of the template's own face units, and the tongue's moves (the set called `units`). What a template brings of its own is kept as a second set (`template`) |
 | `build_head.py` | The Blender script: builds the head, measures the stretch, draws the stills, exports film and rough, writes `record.json` |
+| `rebuild_all.sh` | One command from the root of the clone: installs Blender and fetches the templates if they are missing, copies F1 and P1, builds both heads, runs both checks on all four exports, makes the sheets with a freshly drawn key |
 | `make_sheets.py` | Plain Python and Pillow: the sheets and `numbers.md` from the stills and records. Pictures and file names carry letters only: one letter a head, one letter of its own for every sheet of mouths |
 | `../sal/sal.json` | Sal: the sculpt, the cigar, the four presets, how F1 frames him, and what one template needs that the other does not |
 
 ## Commands
 
 ```bash
+pipeline/blender/look/rebuild_all.sh --not=AB  # everything below in one command (about 6 minutes on 4 cores once Blender and the templates are there)
+
 pipeline/blender/install.sh                    # Blender into .tools/blender (Phase 0)
 pipeline/blender/look/fetch_templates.sh       # both templates into .tools/templates
 
@@ -88,4 +91,6 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 7. A darker band crosses the bridge of the nose between the brows on both heads. Moving the brow strips apart did not move it: it is shadow in the fold the sculpt makes there, not brow clay. Left as it is.
 8. Round 2, tried and left: a nostril dent placed at one height for both heads did nothing on MPFB2 (its nose ends lower); as a crease in the warp of that template alone it cut grooves under the nose whenever the lip moved through it (SEEN in the laugh), so it is now a sunk shaded spot on the rest surface. SEEN: the spot does not show from the front, because the underside of MPFB2's nose faces straight down. A double-chin blob that moved 40 mm with a 16 mm radius folded space (the flat shelf under the jaw in round 1); pushes are now kept under about 0.6 of their radius. The cigar clench in the laugh was tried at 0.5 (SEEN: a dark pit at the mouth corner above the cigar on MPFB2, the upper lip cutting into the cigar), at 1.0 (SEEN: an opening above and below the cigar on MPFB2, lower teeth under the cigar on ICT-FaceKit) and is left at 0.7.
 9. Not done: the look itself (materials, the lamp, the smoke), `config/look.json`, the other two men, the choice of the winner, textures (the exports carry colour per point only), a check on a real headset.
-10. UNKNOWN: whether either head reads as clay under the real light of the scene. The stills here are plain clay under one key.
+10. Round 2, second pass: `look.json` `stretch.mixes` lists shapes that are only meant to be used together; they are measured together and kept apart from the table of single shapes (`record.json` `stretch_mixes`). `jawOpen 1 + mouthClose 1` is the first: `mouthClose` alone is the worst single shape of one head because it shuts the lips over a jaw that is not open.
+11. Round 2, second pass, tried and left: brow pushes centred at the height of the lids (they lifted the lids with the brow and the laugh showed only the white of the eye); they are now centred above the brow strip, so the brow travels about 12 mm and the lid about 2 mm. A brow that comes down 9 mm shut the eye under it; it is 7.5 mm.
+12. UNKNOWN: whether either head reads as clay under the real light of the scene. The stills here are plain clay under one key.
