@@ -313,6 +313,7 @@ const emptyMan = (): ManState => ({
   cutOf: null,
   lineAtStart: null,
   lineSinceAtStart: 0,
+  before: null,
   idlePick: 0,
   cards: "none",
   lineUntil: 0,

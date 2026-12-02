@@ -258,6 +258,15 @@ export interface ManState {
   lineAtStart: string | null;
   lineSinceAtStart: number;
   /**
+   * What he was doing before the action he is doing now, in `cutOf`'s shape, written at EVERY start (an idle's
+   * too), cut or not; null until his first start. `actionSince` is the tick the one before ended or was left.
+   * For a drawer whose own row is longer than the action, or whose idle rows move him: it eases out of the
+   * row it was playing (asked by the scene's third owner, Dec 2, 2026, 2:19 PM MT). `idlePick` moves only when
+   * an idle begins, so at the start that follows an idle it is still that idle's. An action that began and was
+   * followed on one and the same tick was never drawn and is never named here. The stand-in does not read it.
+   */
+  before: { action: string; variant: number; since: number; line: string | null; lineSince: number } | null;
+  /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
    * row `idlePick % rows` from `actionSince`. The stand-in does not read it.
@@ -613,6 +622,7 @@ const stillMan = (): ManState => ({
   cutOf: null,
   lineAtStart: null,
   lineSinceAtStart: 0,
+  before: null,
   idlePick: 0,
   cards: "none",
   lineUntil: 0,

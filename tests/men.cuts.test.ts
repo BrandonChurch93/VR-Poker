@@ -80,6 +80,10 @@ const play = (seed: number, eased: boolean): Read => {
         const said = JSON.stringify({ cut: s.cut, of: s.cutOf ? { action: s.cutOf.action, variant: s.cutOf.variant, since: s.cutOf.since } : null });
         const wanted = JSON.stringify({ cut: wasCut && eased, of: wasCut && eased ? { action: m.action, variant: m.variant, since: m.since } : null });
         if (said !== wanted) o.saidWrong.push(`${man} at tick ${w.tick}: ${said}, not ${wanted}`);
+        // And at every start, cut or not, an idle's too: `before` names what he was doing before.
+        const saidBefore = JSON.stringify(s.before ? { action: s.before.action, variant: s.before.variant, since: s.before.since } : null);
+        const wantedBefore = JSON.stringify({ action: m.action, variant: m.variant, since: m.since });
+        if (m.action !== "" && saidBefore !== wantedBefore) o.saidWrong.push(`${man} at tick ${w.tick}: before is ${saidBefore}, not ${wantedBefore}`);
         if (wasCut) {
           o.cuts++;
           m.cutAt = w.tick;
@@ -169,7 +173,7 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
     console.log(`MEASURED over the three nights: ${held} cuts with a thing in a hand; carried after: ${held}, before: ${held - lost}`);
   }, 900_000);
 
-  it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null", () => {
+  it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start", () => {
     for (const seed of SEEDS) for (const man of MEN) for (const eased of [true, false]) expect(read(seed, eased).men[man].saidWrong, `seed ${seed}, eased ${eased}`).toEqual([]);
   }, 900_000);
 

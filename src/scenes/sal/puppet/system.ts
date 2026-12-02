@@ -35,6 +35,8 @@ export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as co
  * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
  */
 const CARDS_WAIT_AT_MOST_SECONDS = 8;
+/** The actions a man picked himself that a line of his own cuts (a trial, the lead's ruling B231): the sip only. */
+const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip"]);
 
 /**
  * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
@@ -137,8 +139,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
       const pose = poseOf(s, T, world.seed, ch, ctx.config);
       for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
-      if (cut && pose.holdsR !== null) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
-      if (cut && pose.holdsL !== null && !keepsFan) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+      // A thing the cut action's keys put into his hand on this very puppet step was never drawn there: it is
+      // not carried and stays where it was (Sal's cigar in his teeth, seed 3 tick 76952: 603 mm else).
+      const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
+      const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
+      const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
     }
     s.from = fromOf(before);
     s.carried = carried;
@@ -146,6 +153,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // was in from this and `actionSince`, and keeps no history of its own (B237).
     s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
     s.cut = cut;
+    // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
+    // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
+    // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
+    // puppet step): `before` then stays the one before it.
+    if (s.before === null || s.actionSince !== T) s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
     s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
     s.lineSinceAtStart = s.lineSince;
@@ -294,6 +306,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // A TRIAL (the lead's ruling B231): a man does not speak with the glass at his lips. On the puppet step
+    // a line of his own starts while a sip he picked himself still runs, the sip is cut as an action of the
+    // game cuts it (above): what comes in its place, here his rest, starts from where his hands are now. A
+    // puff and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
+    if (s.lineId !== null && s.lineId !== wasSaying && CUT_BY_HIS_OWN_LINE.has(s.action) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
