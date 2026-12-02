@@ -6,6 +6,10 @@ import type { Ctx, System, World } from "../core/world";
 import type { Card, NightHook, NightHookObject, SeatName } from "./events";
 import { createNight, type Night } from "./night";
 import { gameNumbers, type GameNumbers } from "./numbers";
+import { trial116 } from "../scenes/sal/puppet/system";
+
+/** A TRIAL, NEVER FOR agent/core (the lead's item 116). */
+export const trialGame: { wholeTable: boolean; waited: Record<string, number> } = { wholeTable: false, waited: {} };
 
 export interface GameSetup {
   /** The talk (or anything else) that hears each happening, asked for when the night is made. */
@@ -58,7 +62,19 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
               // A man does not move while he is saying a line (the talk), nor in the middle of an action of his body (the men).
               mayMove: (seat: SeatName, tick, v) => {
                 const man = seat === "You" ? null : world.men[seat];
-                if (man && man.busyUntil !== null && tick < man.busyUntil) return false;
+                // THE TRIAL (item 116). `wholeTable`: no step of the table comes while any man is inside an
+                // action the game ordered. What is counted: the ticks a step that was due waited only because
+                // of the built row's longer length, by the action that held it.
+                const today = man !== null && man.busyUntil !== null && tick < (trial116.engineUntil[seat] ?? 0);
+                const holders = (["Sal", "Vince", "Donnie"] as const).filter((m) => (trialGame.wholeTable || m === seat) && world.men[m].busyUntil !== null && tick < (world.men[m].busyUntil as number));
+                if (holders.length > 0) {
+                  if (!today) {
+                    const m = holders.reduce((a, b) => ((world.men[a].busyUntil as number) >= (world.men[b].busyUntil as number) ? a : b));
+                    const key = `${m}|${world.men[m].action}|${world.men[m].variant}|${world.men[m].actionSince}`;
+                    trialGame.waited[key] = (trialGame.waited[key] ?? 0) + 1;
+                  }
+                  return false;
+                }
                 return told?.mayMove ? told.mayMove(seat, tick, v) : true;
               },
             },

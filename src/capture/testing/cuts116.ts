@@ -1,0 +1,20 @@
+import { trialGame } from "../../game/system";
+import { trial116 } from "../../scenes/sal/puppet/system";
+import { handSecondsOf } from "./handseconds";
+const way = process.argv[2];
+trial116.sal = true; trial116.others = way.endsWith("2"); trialGame.wholeTable = way.startsWith("B");
+handSecondsOf(Number(process.argv[3] ?? 2));
+const by: Record<string, any[]> = {};
+for (const s of trial116.starts) (by[s.man] ??= []).push(s);
+const tally: Record<string, number> = {};
+for (const [man, list] of Object.entries(by)) list.forEach((s, i) => {
+  if (s.builtTicks === null) return;
+  const nx = list[i + 1];
+  if (!nx) return;
+  const ran = Math.min(s.until, nx.since) - s.since;
+  if (ran >= s.builtTicks) return;
+  const key = `${man}: ${s.action} cut by ${nx.action}`;
+  tally[key] = (tally[key] ?? 0) + 1;
+  if (man === "Sal") console.log(man, s.action, s.variant, "built", s.builtTicks, "ran", ran, "cut by", nx.action);
+});
+console.log(tally);

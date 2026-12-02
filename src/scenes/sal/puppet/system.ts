@@ -11,7 +11,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -84,6 +84,18 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
  * first move), so that one test can step the same night both ways and hold that the game does not move.
  */
 export const cutsForTest = { eased: true };
+
+/**
+ * A TRIAL, NEVER FOR agent/core (the lead's item 116): an action the game orders lasts the built performance's
+ * own length where that is longer than the engine's seconds. `sal`: for Sal, by his own rows. `others`: for
+ * Vince and Donnie too, by Sal's rows (they have no built body). `starts` is what the trial counted.
+ */
+export const trial116: {
+  sal: boolean;
+  others: boolean;
+  starts: { man: string; action: string; variant: number; since: number; engineTicks: number; builtTicks: number | null; until: number; engineUntil: number }[];
+  engineUntil: Record<string, number>;
+} = { sal: false, others: false, starts: [], engineUntil: {} };
 
 /** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
 export const IDLE_PICKS = 720720;
@@ -197,7 +209,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // An action ends on a puppet step.
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    s.actionUntil = T + engineTicks;
+    if (def.kind === "game") {
+      // THE TRIAL (item 116): the built row's own length, where it is longer.
+      const built = drawnSeconds("sal", name, v);
+      const builtTicks = built === null ? null : Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k);
+      const on = me === "Sal" ? trial116.sal : trial116.others;
+      if (on && builtTicks !== null && builtTicks > engineTicks) s.actionUntil = T + builtTicks;
+      trial116.engineUntil[me] = T + engineTicks;
+      trial116.starts.push({ man: me, action: name, variant: v, since: T, engineTicks, builtTicks, until: s.actionUntil, engineUntil: T + engineTicks });
+    }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
