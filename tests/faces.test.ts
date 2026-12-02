@@ -302,6 +302,45 @@ describe("the files of the bake, when they are there", () => {
     console.log(`faces: ${cuts} cuts at the widest mouth over ${files.length} files`);
     expect(faults).toEqual([]);
   });
+  it.skipIf(files.length === 0)("every file under the top temper, every tell and a grin, a puff and a brow of the body: nothing past the top, and no closure frame is opened", () => {
+    const faults: string[] = [];
+    let faces = 0;
+    let closed = 0;
+    let most = 0;
+    for (const file of files) {
+      const p = readPerformance(JSON.parse(readFileSync(`${dir}/${file}`, "utf8")), () => {});
+      if (!p) continue;
+      const world = worldWith(5, p.man, p, 2);
+      world.men[p.man].temper = config.shop.tempers.steps;
+      world.men[p.man].tells = ["sal_puffs_faster", "vince_toothpick_stops", "donnie_grins", "donnie_goes_quiet"];
+      world.men[p.man].lookPoint = [3, 0.2, 0.5];
+      world.men[p.man].lookSince = 30;
+      const ticks = Math.ceil(((p.frames - 1) * config.clock.tickHz) / p.hz);
+      for (let tick = 0; tick <= 2 + ticks; tick++) {
+        const face = faceAt({ man: p.man, world, tick, config, performance: p, lastPerformance: p, body: { smile: 1, puff: 1, brow: 1 }, seat: SEAT });
+        faces += 1;
+        for (const name in face.shapes) {
+          const v = face.shapes[name]!;
+          if (v > most) most = v;
+          if (!(v >= 0 && v <= TOP)) faults.push(`${p.id} tick ${tick}: ${name} is ${v}`);
+        }
+        if (!face.line.closed) continue;
+        closed += 1;
+        // On a closure the mouth is the file's own, whatever the night adds.
+        for (const name in face.shapes) {
+          if (!isMouthShape(name, p.man, config)) continue;
+          const want = curveAt(p, name, face.line.frame) ?? 0;
+          if (Math.abs(face.shapes[name]! - want) > 1e-9) {
+            faults.push(`${p.id} tick ${tick}: on a closure ${name} is ${face.shapes[name]}, the file says ${want}`);
+            break;
+          }
+        }
+      }
+      if (faults.length > 20) break;
+    }
+    console.log(`faces: ${faces} faces of the bake's files with everything the night can add; ${closed} of them on a closure; largest value ${most}`);
+    expect(faults).toEqual([]);
+  });
   it("says how many files there were", () => {
     console.log(`faces: ${files.length} performance files under ${dir} at the time of this run`);
     expect(phaseOf(5, config.clock.tickHz, STEP_HZ, HZ)).toBe(1);
