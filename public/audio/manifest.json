@@ -456,6 +456,35 @@
     }
    ]
   },
+  "table.slap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/table.slap.1",
+     "seconds": 0.18,
+     "loop": null,
+     "peakDb": -2.8,
+     "id": "table.slap.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/table.slap.2",
+     "seconds": 0.22,
+     "loop": null,
+     "peakDb": -2.8,
+     "id": "table.slap.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/table.slap.3",
+     "seconds": 0.2,
+     "loop": null,
+     "peakDb": -3.2,
+     "id": "table.slap.3",
+     "take": 1
+    }
+   ]
+  },
   "glass.down_felt": {
    "kind": "sound",
    "pieces": [
@@ -1446,11 +1475,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "table.slap",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -4061,6 +4085,189 @@
         "PASS: the shipped file decodes: 42720 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.890 s on disk against 0.890 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -15.5 dB against -15.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.7 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.slap.1",
+    "row": "table.slap",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/table.slap.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.54,
+     "end": 0.72
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.15
+    },
+    "seconds": 0.18,
+    "held": 2,
+    "loudDb": -22,
+    "brightHz": 1379,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.slap.1.ogg",
+      "bytes": 3751,
+      "sha256": "7251e5b7ad9ead74",
+      "seconds": 0.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.1 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.slap.1.mp3",
+      "bytes": 5780,
+      "sha256": "a90e7741c83fbe26",
+      "seconds": 0.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 8640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.1 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.slap.2",
+    "row": "table.slap",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/table.slap.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.5,
+    "cut": {
+     "start": 0.42,
+     "end": 0.64
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.19
+    },
+    "seconds": 0.22,
+    "held": 1,
+    "loudDb": -21.5,
+    "brightHz": 1802,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.slap.2.ogg",
+      "bytes": 4868,
+      "sha256": "444433313c5313ef",
+      "seconds": 0.22,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.220 s on disk against 0.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.3 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.slap.2.mp3",
+      "bytes": 6932,
+      "sha256": "36eb2af59695e3cf",
+      "seconds": 0.22,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.220 s on disk against 0.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.3 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.slap.3",
+    "row": "table.slap",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/table.slap.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 3,
+    "cut": {
+     "start": 0.68,
+     "end": 0.88
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.17
+    },
+    "seconds": 0.2,
+    "held": 2,
+    "loudDb": -25,
+    "brightHz": 1197,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.slap.3.ogg",
+      "bytes": 4229,
+      "sha256": "6314172d9caa75f1",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.3 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.slap.3.mp3",
+      "bytes": 6356,
+      "sha256": "2df922396f9cb382",
+      "seconds": 0.2,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.3 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -9509,11 +9716,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "table.slap",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
