@@ -1,0 +1,404 @@
+// THE ROOM'S ONE DATA FILE: every place, size and timing the room's blockout uses, each with how it was read.
+//
+// Space (src/core/CONTRACT.md, A): metres, room space, origin on the floor under the centre of the table, y up.
+// The player sits at +z and looks toward -z. Sal at -z, Vince at -x (the player's left), Donnie at +x.
+//
+// How the places were read (room_builder, Dec 2, 2026 MT, from copies of the approved pictures in out/work/):
+//  - Picture T is a drawing made in code with a scale bar (50 cm = 148 px in the picture at 1430 px wide,
+//    so 296 px a metre). Places read from T are MEASURED on T: the player's seat centre is 266 px from the
+//    table's centre (0.90 m), which is what stillInputs() of the contract uses for the eyes.
+//  - V1, V2 and V3 are generated pictures, not metric views. A place was read from them as a direction from
+//    the eye: the picture's pixel against the camera of the seat (formats.seatFovDegrees is the upright field
+//    of view, as the Phase 0 scene and the frame interface use it), then pushed out along that direction until
+//    it met a wall, the floor or a real size (a door, a keg, a wall phone at the height a hand reaches).
+//    These are READ ROUGHLY and say so. Where V1 and V2 or V3 disagree, V1 (the view from the seat straight
+//    ahead) was followed for the back of the room; `differences` at the foot of this file lists each case.
+//  - Sizes of everyday things (a door, a keg, a crate, a dartboard) are real sizes (kit/02: "at the size of
+//    real people in a real room"), STATED by the planner's rule, not measured on a picture.
+//  - Timings are the room builder's starting numbers; nothing in the config or the kit sets them.
+// Phase 4 models the room in Blender from V1 to V3; these rows are where that model starts, not its limit.
+import { config } from "../../core/config";
+import { stillInputs, type Vec3 } from "../../core/world";
+
+export type ViewName = "V1" | "V2" | "V3";
+/** The part of parts/PARTS.json a shape stands in for. */
+export type RoomPart =
+  | "room.walls"
+  | "room.floor"
+  | "room.door"
+  | "room.beads"
+  | "room.neon"
+  | "room.fan"
+  | "room.lamp"
+  | "room.shelf"
+  | "room.crates"
+  | "room.kegs"
+  | "room.radio"
+  | "room.phone"
+  | "room.calendar"
+  | "room.dartboard"
+  | "room.smoke";
+/**
+ * What a solid is to a thing or a hand:
+ *   floor, wall, ceiling  the shell of the room: nothing passes
+ *   big                   a big thing standing in the room (a crate, a keg, the shelf): nothing passes, a thing may rest on top
+ *   hanging               the lamp's shade at rest: it gives way (the room swings it), a thing bounces off
+ *   curtain               the beads: a thing passes through and the room sways them; behind them is the alcove
+ */
+export type SolidKind = "floor" | "wall" | "ceiling" | "big" | "hanging" | "curtain";
+
+export interface Place {
+  id: string;
+  part: RoomPart;
+  /** A box, or a cylinder standing along `axis` (size is then across, along, across for axis y). */
+  shape: "box" | "cylinder";
+  axis?: "x" | "y" | "z";
+  /** The centre. */
+  at: Vec3;
+  /** The whole extent along x, y, z. */
+  size: Vec3;
+  solid: SolidKind | null;
+  /** A flat colour for the stand-in, near the picture's. Not a look. */
+  colour: number;
+  /** How the place and size were read. */
+  read: string;
+}
+
+const seat = config.seat;
+const round = (v: number) => Math.round(v * 1e4) / 1e4;
+
+// ---- the shell ----
+/** The inside of the room. */
+export const shell = {
+  /** The left wall (Vince's side) and the right wall (Donnie's side), inner faces. */
+  xLeft: -2.0,
+  xRight: 2.0,
+  /** The back wall, behind Sal, with the doorway; and the outside wall, behind the player. */
+  zBack: -2.2,
+  zOutside: 2.0,
+  ceiling: 2.6,
+  wallThick: 0.2,
+  read:
+    "READ ROUGHLY. V1: the corner of the left and back walls stands 24 degrees left of straight ahead, the door 16 degrees right, the fan 26 degrees left and 23 up. " +
+    "No single box fits V1, V2 and V3 at once, so the box is the smallest real room that keeps a chair's depth behind each man, the kegs and crates behind Vince and Sal, and the fan clear of every wall: 4.0 m wide, 4.2 m deep, 2.6 m high. " +
+    "The wall behind the player is in no picture; it is the outside wall (decided here: it is the one wall with nothing on it).",
+};
+
+/** The doorway behind Sal, in the back wall, and the alcove behind the beads that holds the neon. */
+export const door = {
+  /** The opening: centre, width, height. */
+  x: 0.85,
+  width: 0.9,
+  height: 2.05,
+  frame: 0.08,
+  /** The alcove behind the beads is this deep; things thrown through the beads stay in it. */
+  alcoveDepth: 0.6,
+  read:
+    "READ ROUGHLY. V1: the door's middle is 16 degrees right of straight ahead (x = tan 16 x 3.1 m to the back wall = 0.89). Its size is a real door's (0.9 by 2.05 m opening), STATED; V1 draws it wider and taller than a real door at that distance. " +
+    "kit/02: the only way out, nobody goes through it; so behind the beads is a shallow closed alcove with the neon on its back.",
+};
+
+const doorLeft = door.x - door.width / 2;
+const doorRight = door.x + door.width / 2;
+const t = shell.wallThick;
+const plaster = 0x8f8566;
+const floorColour = 0x3d2d20;
+const woodDark = 0x4a3020;
+const crateColour = 0x6b4a2c;
+const kegColour = 0x8d8f8a;
+
+const box = (id: string, part: RoomPart, at: Vec3, size: Vec3, solid: SolidKind | null, colour: number, read: string): Place => ({
+  id,
+  part,
+  shape: "box",
+  at: at.map(round) as Vec3,
+  size: size.map(round) as Vec3,
+  solid,
+  colour,
+  read,
+});
+const cylinder = (id: string, part: RoomPart, at: Vec3, across: number, along: number, solid: SolidKind | null, colour: number, read: string, axis: "x" | "y" | "z" = "y"): Place => ({
+  id,
+  part,
+  shape: "cylinder",
+  axis,
+  at: at.map(round) as Vec3,
+  size: (axis === "y" ? [across, along, across] : axis === "x" ? [along, across, across] : [across, across, along]).map(round) as Vec3,
+  solid,
+  colour,
+  read,
+});
+/** A stack of equal things standing on the floor, bottom first. `shift` moves each one a little, as stacked by hand. */
+const stack = (id: string, part: RoomPart, shape: "box" | "cylinder", x: number, z: number, across: number, high: number, count: number, colour: number, read: string, shift: readonly number[] = []): Place[] =>
+  Array.from({ length: count }, (_, i) => {
+    const at: Vec3 = [x + (shift[i] ?? 0), high * (i + 0.5), z];
+    return shape === "box" ? box(`${id}.${i + 1}`, part, at, [across, high, across], "big", colour, read) : cylinder(`${id}.${i + 1}`, part, at, across, high, "big", colour, read);
+  });
+
+const midZ = (shell.zBack + shell.zOutside) / 2;
+const deep = shell.zOutside - shell.zBack;
+const wide = shell.xRight - shell.xLeft;
+const shellRead = "The shell: see `shell.read`.";
+const alcoveRead = "The alcove behind the beads: see `door.read`.";
+
+// ---- what stands still ----
+const crateSize = 0.56;
+const crateSmall = 0.45;
+const keg = { across: 0.4, high: 0.55, read: "A keg is a real half barrel, 0.4 m across and 0.55 m high (STATED size)." };
+
+/** The shelf on the left wall and its six bottles (V1, V3). */
+export const shelf = {
+  y: 1.7,
+  z: -1.1,
+  length: 0.9,
+  depth: 0.2,
+  bottles: 6,
+  bottle: { across: 0.075, high: 0.28 },
+  read:
+    "READ ROUGHLY. V1: the shelf runs from 40 to 51 degrees left of straight ahead, 15 degrees up; on the left wall that is z -1.5 to -0.7, 1.7 m up. V3 shows six bottles on it. " +
+    "V3 draws it wider than V1; V1 was followed.",
+};
+
+export const places: Place[] = [
+  box("floor", "room.floor", [0, -t / 2, midZ - door.alcoveDepth / 2 - t / 2], [wide + 2 * t, t, deep + door.alcoveDepth + 3 * t], "floor", floorColour, shellRead + " The floor runs on under the beads into the alcove."),
+  box("ceiling", "room.walls", [0, shell.ceiling + t / 2, midZ], [wide + 2 * t, t, deep + 2 * t], "ceiling", 0x6f6850, shellRead),
+  box("wall.left", "room.walls", [shell.xLeft - t / 2, shell.ceiling / 2, midZ], [t, shell.ceiling, deep + 2 * t], "wall", plaster, shellRead + " V3 is this wall."),
+  box("wall.right", "room.walls", [shell.xRight + t / 2, shell.ceiling / 2, midZ], [t, shell.ceiling, deep + 2 * t], "wall", plaster, shellRead + " V2 is this wall."),
+  box("wall.outside", "room.walls", [0, shell.ceiling / 2, shell.zOutside + t / 2], [wide, shell.ceiling, t], "wall", plaster, shellRead + " The street is heard through it (kit/12, section 8)."),
+  box("wall.back.left", "room.walls", [(shell.xLeft + doorLeft) / 2, shell.ceiling / 2, shell.zBack - t / 2], [doorLeft - shell.xLeft, shell.ceiling, t], "wall", plaster, shellRead),
+  box("wall.back.right", "room.walls", [(doorRight + shell.xRight) / 2, shell.ceiling / 2, shell.zBack - t / 2], [shell.xRight - doorRight, shell.ceiling, t], "wall", plaster, shellRead),
+  box("wall.back.lintel", "room.walls", [door.x, (door.height + shell.ceiling) / 2, shell.zBack - t / 2], [door.width, shell.ceiling - door.height, t], "wall", plaster, shellRead),
+  box("alcove.left", "room.walls", [doorLeft - 0.05, door.height / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.height, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.right", "room.walls", [doorRight + 0.05, door.height / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.height, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.back", "room.walls", [door.x, door.height / 2, shell.zBack - t - door.alcoveDepth - 0.05], [door.width + 0.2, door.height, 0.1], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.ceiling", "room.walls", [door.x, door.height + 0.05, shell.zBack - t - door.alcoveDepth / 2], [door.width + 0.2, 0.1, door.alcoveDepth], "ceiling", 0x4b2a3a, alcoveRead),
+
+  box("door.jamb.left", "room.door", [doorLeft - door.frame / 2, (door.height + door.frame) / 2, shell.zBack + 0.03], [door.frame, door.height + door.frame, 0.06], null, woodDark, door.read),
+  box("door.jamb.right", "room.door", [doorRight + door.frame / 2, (door.height + door.frame) / 2, shell.zBack + 0.03], [door.frame, door.height + door.frame, 0.06], null, woodDark, door.read),
+  box("door.head", "room.door", [door.x, door.height + door.frame / 2, shell.zBack + 0.03], [door.width, door.frame, 0.06], null, woodDark, door.read),
+  // The beads hang in the opening. The strands are drawn from `beads` below; this row is their place and their solid.
+  box("beads", "room.beads", [door.x, door.height / 2, shell.zBack - 0.02], [door.width, door.height, 0.04], "curtain", 0x7a3550, "The beads fill the door's opening (V1). See `door.read`."),
+
+  // Behind Vince and Sal, against the back wall (V1): crates in three columns, two stacks of kegs in front, the radio on the lower stack.
+  ...stack("crates.back.1", "room.crates", "box", -1.62, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: crates from 35 to 10 degrees left of straight ahead, their top 13 degrees up at 3 m (about 1.7 to 1.9 m): three crates of 0.56 m.", [0, 0.01, -0.02]),
+  ...stack("crates.back.2", "room.crates", "box", -1.02, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: the middle column with its top crate pushed to the right.", [0, -0.02, 0.06]),
+  ...stack("crates.back.3", "room.crates", "box", -0.47, shell.zBack + 0.24, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V1: the lower crate beside Sal, 16 to 9 degrees left; it stays under the dartboard."),
+  ...stack("kegs.back.left", "room.kegs", "cylinder", -1.3, -1.42, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
+  ...stack("kegs.back.right", "room.kegs", "cylinder", -0.82, -1.42, keg.across, keg.high, 3, kegColour, "READ ROUGHLY. V1: the taller keg stack, 19 degrees left, its top 9 degrees up at 2.5 m (1.6 m): three kegs. " + keg.read),
+  box("radio", "room.radio", [-1.3, 2 * keg.high + 0.07, -1.42], [0.26, 0.14, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
+  cylinder("radio.aerial", "room.radio", [-1.38, 2 * keg.high + 0.14 + 0.16, -1.42], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
+  cylinder("dartboard", "room.dartboard", [-0.45, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 3.1 = -0.53, moved to -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
+  box("phone", "room.phone", [1.58, 1.5, shell.zBack + 0.03], [0.14, 0.22, 0.06], null, 0x8a8478, "READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.8, moved in to 1.58 to stay clear of the corner crates. Hung where a hand reaches, 1.5 m (STATED size)."),
+  box("phone.cord", "room.phone", [1.56, 1.2, shell.zBack + 0.015], [0.02, 0.4, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
+
+  // On the left wall (V1, V3): the shelf of bottles, the calendar under it.
+  box("shelf.board", "room.shelf", [shell.xLeft + shelf.depth / 2, shelf.y, shelf.z], [shelf.depth, 0.03, shelf.length], "big", woodDark, shelf.read),
+  box("shelf.bracket.1", "room.shelf", [shell.xLeft + 0.07, shelf.y - 0.08, shelf.z - 0.3], [0.14, 0.14, 0.03], null, woodDark, shelf.read),
+  box("shelf.bracket.2", "room.shelf", [shell.xLeft + 0.07, shelf.y - 0.08, shelf.z + 0.3], [0.14, 0.14, 0.03], null, woodDark, shelf.read),
+  ...Array.from({ length: shelf.bottles }, (_, i) =>
+    cylinder(`shelf.bottle.${i + 1}`, "room.shelf", [shell.xLeft + shelf.depth / 2, shelf.y + 0.015 + shelf.bottle.high / 2, shelf.z - shelf.length / 2 + 0.1 + (i * (shelf.length - 0.2)) / (shelf.bottles - 1)], shelf.bottle.across, shelf.bottle.high, null, [0xb8c4b0, 0xc9cfc0, 0x2f7a3a, 0xb06a22, 0xb98a3a, 0x3a5fa8][i % 6], "V1 and V3: six bottles on the shelf, clear, clear, green, amber, amber, blue in V1's order."),
+  ),
+  box("calendar", "room.calendar", [shell.xLeft + 0.005, 1.2, -0.95], [0.01, 0.5, 0.34], null, 0xd8ceb4, "READ ROUGHLY. V1: the calendar hangs under the shelf, 45 to 50 degrees left of straight ahead, at the eye's height. V3 draws it right of the shelf and higher; V1 was followed."),
+
+  // On the right wall, behind Donnie (V1's right edge, V2): a stack of kegs, crates behind it.
+  ...stack("kegs.right", "room.kegs", "cylinder", 1.74, -0.6, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
+  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.2, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head.", [0, -0.03, 0.02]),
+  ...stack("crates.right.2", "room.crates", "box", 1.7, -1.8, crateSize, crateSize, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
+];
+
+// ---- what moves ----
+/** The lamp over the table: a green shade on a chain from the ceiling, a bulb, and the pull chain (T, item 10). */
+export const lamp = {
+  /** Where the chain is fixed to the ceiling: over the table's centre. */
+  pivot: [0, shell.ceiling, 0] as Vec3,
+  /** The shade's rim (its lower edge), at rest. */
+  rimY: 1.6,
+  shadeAcross: 0.45,
+  shadeHigh: 0.16,
+  /** The bulb is this far above the rim. */
+  bulbAboveRim: 0.04,
+  /** The pull chain hangs from here (relative to the table's centre, at rest) and its handle hangs this far below the rim. */
+  pull: { x: -0.14, z: 0.03, below: 0.3, handleHigh: 0.06 },
+  /** From the pivot to the middle of what swings, for the pendulum. */
+  swingLength: 0.95,
+  read:
+    "The lamp hangs over the table's centre (V1; T, item 10 is its chain). READ ROUGHLY from V1: the rim is 24 degrees above the eye's level 0.9 m ahead, so 1.6 m up, 0.86 m above the felt; the shade is 283 of 1430 px wide at that distance, 0.45 m. " +
+    "The pull chain: MEASURED on T, item 10 is 42 px left and 8 px toward the player from the table's centre (x -0.14, z 0.03); V1 agrees (10 degrees left). Its handle hangs 6.5 degrees above the eye's level in V1: 1.3 m up, inside the dashed reach line of T.",
+};
+
+/** The ceiling fan. */
+export const fan = {
+  hub: [-0.95, 2.3, -1.25] as Vec3,
+  across: 1.2,
+  blades: 4,
+  /** Turns a second; one tick sound a turn. */
+  turnsPerSecond: 0.75,
+  /** The blade the player can see wobble: this one dips by so many radians. */
+  wobble: 0.05,
+  read:
+    "READ ROUGHLY. V1: the hub is 26 degrees left of straight ahead and 23 degrees up; under a 2.6 m ceiling on a 0.3 m rod that is 2.35 m away, at x -0.95, z -1.25 (pulled in a little so the blades clear the back wall). Its blades span 300 of 1430 px there: 1.2 m. " +
+    "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
+};
+
+/** The bead curtain's strands, hanging in the door's opening. */
+export const beads = {
+  strands: 30,
+  /** What sways: a strand is this long to its middle. */
+  swingLength: 1.0,
+  read: "V1: a curtain of bead strands fills the opening; about thirty can be counted across it.",
+};
+
+/** The neon behind the beads: a tube bent to a rounded box, pink. */
+export const neon = {
+  at: [1.0, 1.72, shell.zBack - t - door.alcoveDepth + 0.03] as Vec3,
+  size: [0.46, 0.16, 0.03] as Vec3,
+  colour: 0xff4fa8,
+  read: "READ ROUGHLY. V1: the neon is a rounded box of tube in the upper right of the opening, two thirds of the way across it and 1.7 m up, behind the beads.",
+};
+
+/** The stand-in for the smoke: flat sheets under the lamp. The real smoke is src/world's, in Phase 3. */
+export const smoke = {
+  sheets: 3,
+  across: 1.1,
+  fromY: seat.tableHeightM + 0.4,
+  toY: 1.5,
+  read: "V1: smoke hangs under the lamp and rises from Sal's cigar. kit/03, Smoke: a slow layer under the lamp. The sheets only mark where it is.",
+};
+
+// ---- the seat, and marks read from T that other folders own ----
+/** The player's eyes when nobody moves: exactly what the contract's stillInputs gives (seat.eyeHeightM up, at the seat). */
+export const eye: Vec3 = [...stillInputs(0, config).head.p] as Vec3;
+/** The seat: the point on the floor under the eyes. */
+export const seatAt: Vec3 = [eye[0], 0, eye[2]];
+/**
+ * Where the three men sit, MEASURED on T (the middle of each man's shape: Sal 253 px beyond the table's centre,
+ * Vince and Donnie 253 px to each side; 0.855 m). The men's folders own the men; the room uses these only to check
+ * that the lamp's rim hangs above a seated man's eyes and the rail below them, as in V1.
+ */
+export const menSeatsFromT: Record<"Sal" | "Vince" | "Donnie", Vec3> = { Sal: [0, 0, -0.855], Vince: [-0.855, 0, 0], Donnie: [0.855, 0, 0] };
+
+// ---- the three views from the seat, as named cameras for stills ----
+export interface NamedView {
+  name: ViewName;
+  /** The approved picture it sits beside (a key of config.keys). */
+  key: ViewName;
+  from: Vec3;
+  to: Vec3;
+  /** The upright field of view, in degrees, and width over height. */
+  fovDegrees: number;
+  aspect: number;
+  /** The room's things whose centres the picture shows and the view must hold: ids of `places`, or `lamp`, `lamp.pull`, `fan`, `neon`. */
+  holds: string[];
+  read: string;
+}
+const aim = (yawDegrees: number, pitchDegrees: number): Vec3 => {
+  const yaw = (yawDegrees * Math.PI) / 180;
+  const pitch = (pitchDegrees * Math.PI) / 180;
+  // Yaw to the right is toward +x; straight ahead is -z.
+  return [round(eye[0] + Math.sin(yaw) * Math.cos(pitch)), round(eye[1] + Math.sin(pitch)), round(eye[2] - Math.cos(yaw) * Math.cos(pitch))];
+};
+const stillShape = config.formats.seatStill;
+const view = (name: ViewName, yaw: number, pitch: number, holds: string[], read: string): NamedView => ({
+  name,
+  key: name,
+  from: [...eye] as Vec3,
+  to: aim(yaw, pitch),
+  fovDegrees: config.formats.seatFovDegrees,
+  aspect: stillShape.width / stillShape.height,
+  holds,
+  read,
+});
+export const views: Record<ViewName, NamedView> = {
+  V1: view(
+    "V1",
+    0,
+    -5.5,
+    ["lamp", "lamp.pull", "fan", "shelf.board", "calendar", "crates.back.1.3", "crates.back.3.2", "kegs.back.left.2", "kegs.back.right.2", "radio", "dartboard", "door.head", "beads", "neon", "phone", "kegs.right.1"],
+    "Straight ahead from the seat. READ ROUGHLY: the far edge of the rail is 118 of 804 px below the picture's middle, 11.6 degrees under the lens's axis, and it lies 17 degrees under the eye's level, so the view looks 5.5 degrees down.",
+  ),
+  V2: view(
+    "V2",
+    63,
+    -12,
+    ["wall.right", "kegs.right.1", "kegs.right.2", "crates.right.1.2", "crates.right.1.3"],
+    "To the right. T puts Donnie 45 degrees right of straight ahead and the side table 82; a view turned 63 degrees holds both, as V2 does, and looks down at the table's edge and the side table (12 degrees). V2 also shows a corner of the lamp's shade at its upper left edge; its middle is outside the view here, as the lamp hangs straight ahead.",
+  ),
+  V3: view(
+    "V3",
+    -63,
+    -12,
+    ["wall.left", "shelf.board", "shelf.bottle.3", "calendar"],
+    "To the left, the mirror of V2: T puts Vince 45 degrees left and the crate with the beer 83. V3 shows a corner of the lamp's shade at its upper right edge; its middle is outside the view here.",
+  ),
+};
+
+// ---- timing: the room builder's starting numbers, in seconds (ticks are made from clock.tickHz) ----
+export const timing = {
+  lamp: {
+    /** A pull that turns it off: the light dims to nothing over this long. kit/02, Comfort: over at least a few frames. */
+    dimSeconds: 0.6,
+    /** A pull that turns it on: the bulb comes up over this long. */
+    brightenSeconds: 0.3,
+    /** The hand must draw the handle down this far for one pull, and let it rise back under `rearmM` before the next. */
+    pullM: 0.04,
+    rearmM: 0.015,
+    maxPullM: 0.08,
+    /** A pinching hand this near the handle has hold of it (from the wrist; src/hands owns the fingers). */
+    grabM: 0.12,
+    pinchOn: 0.6,
+    pinchOff: 0.4,
+    /** A hand or a thrown thing this near the shade's middle knocks it. */
+    knockM: 0.27,
+    /** How much of a hand's or a thing's sideways speed the lamp takes up each tick it is touched. */
+    handPush: 0.08,
+    thingPush: 0.02,
+    /** How fast a swing dies, per second; the largest swing, in radians; under this it is at rest. */
+    damping: 0.25,
+    maxSwing: 0.6,
+    restSwing: 0.0005,
+    /** The swing a pull's release or a press gives the lamp, radians a second. */
+    pullKick: 0.12,
+  },
+  beads: {
+    damping: 0.9,
+    maxSwing: 0.5,
+    restSwing: 0.0005,
+    /** A thing passing gives the strands this much of its speed through the opening each tick. */
+    thingPush: 0.15,
+    /** A draught stirs them now and then (sound/sounds.json, beads.click): between these many seconds. */
+    stirEverySeconds: [40, 110] as [number, number],
+    stirKick: [0.15, 0.35] as [number, number],
+  },
+  neon: {
+    /** It stutters a few times a night (sound/sounds.json, neon.flicker): between these many seconds apart, for this long. */
+    flickerEverySeconds: [120, 420] as [number, number],
+    flickerSeconds: [0.3, 0.9] as [number, number],
+    /** How far a stutter drops the tube's light. */
+    depth: 0.7,
+    /**
+     * One drop holds this long, and drops come no closer than `dropEverySeconds`: at most three a second, the room's own cap for comfort.
+     * The first drop of a stutter always happens (the sound is never without the light); each later one by the seed, this share of the time.
+     */
+    dropSeconds: 4 / 60,
+    dropEverySeconds: 1 / 3,
+    dropShare: 0.7,
+  },
+  radio: {
+    /** The gap of static between two pieces. */
+    gapSeconds: [1.5, 3.5] as [number, number],
+    /** The night starts with a piece already this far through, as a share of its length. */
+    startShare: [0.1, 0.6] as [number, number],
+    stopFadeSeconds: 0.1,
+  },
+  read: "The room builder's starting numbers (Dec 2, 2026): nothing in config/showcase.json or the kit sets them. The lamp's two times answer kit/02, Comfort (the lamp going out changes the light over at least a few frames): 0.6 s is 18 drawn frames, 0.3 s is 9.",
+};
+
+// ---- where the pictures disagree, and what was done ----
+export const differences = [
+  "The radio: kit/12 says the shelf, kit/02 a crate, V1 shows it on a keg stack behind Vince, V2 shows an aerial behind Donnie. One radio, where V1 has it.",
+  "The calendar: under the shelf in V1, right of the shelf and higher in V3. V1 was followed.",
+  "The shelf: at the left edge in V1, in the middle of V3 and wider. V1 was followed for where; V3 for the six bottles.",
+  "V2's crates stand right of Donnie in a corner; from the seat that corner is left of him. They stand against the right wall behind him, with the kegs V1 shows at its right edge.",
+  "V1 draws the door wider and taller than a real door at the back wall's distance; a real door's size was kept (kit/02: real size).",
+  "The outside wall is in no picture; it is the wall behind the player.",
+];
