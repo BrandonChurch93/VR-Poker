@@ -1,0 +1,36 @@
+{
+  "commit": "5139c1b",
+  "measured": "Dec 1, 2026, 11:54 PM MT",
+  "how": "The two files src/talk/repeats.ts and src/talk/write-repeats.ts were copied, with no other change, into a scratch copy of the repo at that commit and run there with --json, so the count is the same count over that commit's own engine.",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "hands": 240,
+  "nudges": [
+    {
+      "lineId": "A4.03",
+      "moment": "A4.m01",
+      "said": 102,
+      "times": 52,
+      "shortestSeconds": 3
+    },
+    {
+      "lineId": "A4.07",
+      "moment": "A4.m02",
+      "said": 38,
+      "times": 14,
+      "shortestSeconds": 6.7
+    }
+  ]
+}
