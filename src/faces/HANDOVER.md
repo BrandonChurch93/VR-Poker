@@ -1,10 +1,10 @@
 # Hand-over of the faces' code: `src/faces/` and `pipeline/faces/`
 
-One file for both folders. Written by `faces_owner_two` (the second owner), Dec 2, 2026, 7:55 AM MT.
-Branch: `agent/faces` (both folders live on it since join 24; `agent/pipeline-faces` is left as it is).
-Read first: `src/faces/CONTRACT.md` (the law of the face player), `pipeline/faces/FORMAT.md` (the file
-format) and `kit/14-FACES.md` with its addenda. The first owners' own records stay where they were:
-`pipeline/faces/HANDOVER.md` and the git history of this file.
+One file for both folders. Written by `faces_owner_three` (the third owner), Dec 2, 2026, 9:02 AM MT.
+Branch: `agent/faces` (both folders live on it). Read first: `src/faces/CONTRACT.md` (the law of the
+face player), `pipeline/faces/FORMAT.md` (the file format), `pipeline/faces/README.md` (part "The cigar
+in the stills") and `kit/14-FACES.md` with its addenda. The second owner's record of the earlier heads
+and sheets is kept whole in section 12.
 
 Labels: MEASURED (run here today and the number read), STATED (a page or a person says so), UNKNOWN.
 Nobody in this build watched a face move or heard a line. No sentence here says a face or a mouth is
@@ -12,61 +12,352 @@ right. No mouth shape is proven by a talking clip (addendum 009, section 4).
 
 ## 1. What is pushed
 
-Tip of `agent/faces`: the commit that holds this file; under it 1b1d941, the code as tested (origin/main f7d299f, join 26, merged in). After 1b1d941 only this file changed.
+Tip of `agent/faces`: the commit that holds this file. Under it: 00cc082, the code as tested (item 5), on a50f04b, the merge of origin/main c9eda71 (join 27). After 00cc082 only this file changed.
 
 | What | Where | State |
 | --- | --- | --- |
-| The live layer reads its numbers from the config | `src/faces/live.ts`, `tests/faces.config.test.ts` | Step 7 of the old hand-over, done. `LIVE` is gone; the 37 names stay; a missing key throws by name. MEASURED: 3 men, 3,600 ticks, stepped and smooth, 61,807,703 bytes of faces, the same bytes before and after (sha256 1543c946a9ef...); each of the 37 keys changes a face when its number changes |
-| Where the shipped head lives (ruling B91) | `names.ts` (`shippedHeadUrl`), `viewer.ts`, `CONTRACT.md` sections 4, 9, 10 | `<site>assets/men/<man>-head.film.glb` and `.rough.glb`; `headUrl` stays one argument. No head is there until the Look lock (STATED by the lead) |
-| The head on a man's body | `src/faces/body.ts`, `tests/faces.body.test.ts`, `CONTRACT.md` section 11 | New. `bodyOf`, `mountHead`, `applyBody`, `moveOwnThing`. 12 of 12 tests with a made-up body (MEASURED). No real body tried: UNKNOWN |
-| `--look-from` reads the whole look of another checkout | `pipeline/faces/faces.mjs` | Mended: a checkout named by its whole path (`--look-from /tmp/look`) found no head; `at()` now keeps a whole path |
-| Where the check reads the jaw | `pipeline/faces/lib/score.mjs` (an INFO line of `check`) | New line, no check changed: the point, how far under the lip, how far `jawOpen` moves it, which shape lifts it most |
-| Six rows baked again | `public/faces/` A2.01, C6.21, C6.23, C6.24, D1.03, D2.72 | After join 24 the sound changed under them: five name a new sound sha only; C6.21's last word ends 3 frames sooner. MEASURED: `npm run faces -- --all` then gives the same bytes again for all 657 |
-| The player's sheet | `pipeline/faces/player_sheet.mjs`, `player_sheet.py`; `window.faceBench` in `src/faces/viewer.page.ts` | New. The face player in the browser, a row step by step, the lips' gap counted in pixels on each drawn frame (section 4) |
+| Blender's stills move the cigar as the game moves it | `pipeline/faces/sheet_frames.py`, `pipeline/faces/README.md` (part "The cigar in the stills") | The lead's ruling of 8:20 AM MT. The cigar rides by the head file's `extras.rideM` unless a job says `"ride": false`. Every pair of reviewer stills before 8:20 AM MT was drawn with the cigar at rest, which the game never draws (section 4) |
+| Large stills of the mouth, with counts | `pipeline/faces/mouth_stills.py` (Blender), `pipeline/faces/mouth_sheet.py` (`render`, `measure`, `sheets`) | New. Chosen frames of a row on one or two heads, the mouth drawn large, the part of each pixel known, counts of what shows under and over the cigar, sheets with neutral names and a key file (section 4) |
+| A bench clip of a row, stepped beside smooth | `pipeline/faces/player_clip.mjs` | New. The head alone on the bench page, with the row's sound. Not the kit's clip of Review stop 1 (section 8) |
+| A man's four faces beside a copy of his sheet | `pipeline/faces/four_faces.py` | New. Lays the head builder's four stills beside a COPY of F1; refuses a sheet under `references/approved/` |
+| `bodyOf` and `applyBody` on Sal's real body | `tests/faces.body.sal.test.ts` | New. 8 of 8 on the film and the rough body file (section 7). Skipped, and it says so, where no body is built |
+| `faces.live.neckShare` read from the config (Decision B96) | `src/faces/live.ts` (`LIVE_KEYS`, 38 names: the 37 and this one), `src/faces/body.ts`, `tests/faces.config.test.ts`, `tests/faces.body.test.ts`, `CONTRACT.md` sections 10 and 11 | Done after join 27. `bodyOf(man, root, { config })` reads it through `liveOf(config)`; a caller's own `{ neckShare }` still wins; neither given, or a config without the key, is refused by name; changing it changes no face byte (MEASURED) |
+| The records on `main`'s own head | `pipeline/faces/records/bake.json`, `choice.json`, `score.json` | Written on the head built from `main` c9eda71 itself, no `--look-from` (section 3). `score.json` is written only by `npm run faces -- score`; it dated from the first owner's head and was run again |
+| Everything of the second owner | sections 1 of the file before this one (git: 03cdb24) | On `main` since join 26 or on this branch: the live layer on the config, `shippedHeadUrl` (B91), `body.ts`, `--look-from` with a whole path, the jaw's INFO line, the player's sheet |
 
 Nothing outside `src/faces/`, `pipeline/faces/`, `public/faces/`, `tests/faces*` and
-`tests/pipeline-faces*` was edited. No line was added to `package.json` (the player's sheet is run
-with `node`, like `choice.mjs`).
+`tests/pipeline-faces*` was edited. No line was added to `package.json` (the new tools are run with
+`node` and `python3`, like `choice.mjs`). No paid service was called and no credential was used.
+`git status --short references/approved` printed nothing before every commit.
 
 ## 2. What is not pushed, and what is not done
 
-- The records of `check` and `choice` on a head that is not joined (`pipeline/faces/records/choice.json`,
-  `score.json`): not committed. The committed records stand on the head on `main`. When a head is
-  joined: build it from `main`, run `npm run faces -- --all && npm run faces -- check && npm run faces -- choice`
-  and commit the records.
-- The sheets and the reviewer files are under `out/work/faces/` (git-ignored); they went to the lead as
-  attachments (section 4).
-- THE JAW CHECK FAILS on the heads of `origin/agent/blender-look` ad65ac4 and f18dc06 (29 of 30 lines,
-  lowest 0.47, D2.84; the least allowed is 0.5) and PASSES on 2490b8d (30 of 30, lowest 0.596), on
-  1db259f and on a66dac7 (30 of 30, lowest 0.66). The
-  lead ruled at 6:57 AM MT: the check is not changed; a head that fails it is the head's fault.
-  Section 3 has the numbers. Which head `main` (f7d299f, join 26) builds: UNKNOWN to me. MEASURED:
-  its files under `pipeline/blender/look/` and `pipeline/blender/sal/` differ from each head I built
-  (ad65ac4, f18dc06, 2490b8d, 1db259f, b4f8755), and I built no head from `main` today. On a machine
-  where `out/work/look/ict_facekit/` holds a head that fails the jaw (ad65ac4 and f18dc06 do), two
-  tests of `tests/pipeline-faces.test.ts` fail for that reason ("no check fails", and 0.47 against
-  0.5). With the head of 1db259f there they pass. Do not weaken them.
-- THE CHOICE OF THE MOUTH'S WAY: THE LETTERS' WAY STANDS (STATED by the lead, 7:40 AM MT; section 4
-  has the three pairs' counts). No fourth pair is asked on the ways. What the reviewers named on the
-  letters' way is the head's builder's to mend (section 4); none of it is mended on a head I built.
+- Nothing of the order of work is left unpushed. Item 5 is on the branch (00cc082). The branch is
+  not on `main`: the join is the lead's.
+- Everything under `out/work/faces/` is git-ignored and lives on this machine only: the stills, the
+  sheets, the clips, the four faces. All of it went to the lead as attachments. Every one can be made
+  again with the commands of section 9. Scratch worktrees on this machine, gone with it: `/tmp/look_new`
+  (blender-look 7e4cad5), `/tmp/look_old` (1db259f), `/tmp/look_main` (main f7d299f), `/tmp/join27`
+  (scratch/join27, never pushed to). `out/work/look/ict_facekit/` of the clone holds the head built
+  from `main` c9eda71; `out/work/sal/` holds Sal's body built from it.
+- THE HEAD OF JOIN 27 IS THE HEAD OF `origin/agent/blender-look` 7e4cad5 (MEASURED: the same bytes,
+  film sha256 c625a318819a752b). The reviewers of sets K and R named, on that head, an opening over
+  the cigar with teeth seen through it at frames 49, 131 and 178 (STATED by the lead, 8:29 AM MT).
+  The lead chose (B125): the cigar rests on the lower lip at the corner, as F1's laugh shows it; no
+  slit under it at any row; the opening over it is printed, not barred. That is the head's builder's
+  to make. When he sends a changed head, the ten frames drawn the game's way are the check (section
+  10, step 3). Nothing in my folders changes for it.
 - The three rows on the service's timing, A5.07, C6.21 and D1.13, ship as they are (ruling B48, the
-  manager's M33): not failed, not remade, left out of every score, to be named to Brandon at Review
-  stop 2. MEASURED: `check` says "69 checked, 3 on the service's timing".
+  manager's M33): not failed, not remade, left out of every score. MEASURED: `check` says "69 on
+  timing that passed the check; 3 on the service's timing as it came".
 - Vince and Donnie have stand-in rest faces (`pipeline/faces/moods.json`; `rest.ts` gives them all 0)
-  and no head. Left as they are, on purpose. Their 42 voiced lines are baked and not scored on a mesh.
-  `OWN_THING` in `names.ts` names no thing of theirs, so `moveOwnThing` moves nothing for them.
-- `faces.live.neckShare` is Decision B96 (first value 0.4) and is not on `main` yet: the engine's
-  owner adds it. Until then the scene gives the number to `bodyOf` (section 7, step 5).
-- Requests 9 to 11 of `CONTRACT.md`, section 10: with the body's builder (`sal_body_two`) and the
-  head's builder (STATED by the lead, 7:28 AM MT). While the cigar is in a hand the lips keep the
-  clench of the rest face: not handled; asked of the head's builder.
-- `?mode=face` is mounted by the engine's owner in `src/ui/faceview.ts` (STATED by `main`'s code; not
-  opened by me). Whether its default head path is the B91 one: UNKNOWN to me, the engine's owner had
-  the change.
-- No man's scene calls `faceAt`, `applyBody` or `moveOwnThing` yet.
+  and no head. Left as they are, on purpose. `check` prints NOT RUN for their heads. Their 42 voiced
+  lines are baked and not scored on a mesh.
+- No man's scene calls `faceAt`, `applyFace`, `bodyOf`, `applyBody` or `moveOwnThing` yet (MEASURED by
+  search: no file outside `src/faces/` calls them).
+- `?mode=face` on the public page loads no head until the Look lock ships one (section 8).
+- While the cigar is in a hand the lips keep the clench of the rest face: not handled; asked of the
+  head's builder by the second owner (CONTRACT.md, section 10).
 - The numbers of `faces.live` are starting numbers. No reviewer has judged one.
 
-## 3. Sal's head as it stands, MEASURED on my builds today
+## 3. Sal's head as it stands: 7e4cad5, which is join 27's head
+
+Built by me from `origin/agent/blender-look` 7e4cad5 in a scratch worktree with
+`bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit`: 2 min 54 s on 4 cores. Film sha256
+c625a318819a752b (7,402,392 bytes), rough 0fc87c21a1c41e29. The head built from `scratch/join27`
+4e013e0a has the same bytes (MEASURED). The tip of `origin/agent/blender-look` moved to 5700592 after
+it; MEASURED: the two differ in `HANDOVER.md` only.
+
+All MEASURED today, beside 1db259f (the second owner's numbers, section 12a):
+
+| | 1db259f | 7e4cad5 (join 27) |
+| --- | --- | --- |
+| Head gate (`tests/faces.head.test.ts`), nothing loosened | 8 of 8 | 8 of 8 |
+| Check: closures; lip to teeth by height (lips also shut on) | 31 of 31; 25 of 25 (6) | 31 of 31; 25 of 25 (6) |
+| Check: the jaw follows the loudness (least 0.5) | PASS, 30 of 30, lowest 0.66, median 0.782 | PASS, 30 of 30, lowest 0.66 (D2.84), median 0.782 |
+| Where the check reads the jaw | point 966, 37.87 mm under the lower lip | point 966, 37.87 mm under; `jawOpen` moves it 57.82 mm (33.38 down); lifted most by `mouthShrugLower`, 8.46 mm |
+| Choice on D1.79, letters | 3 of 3, 2 of 2, jaw 0.715, passes | 3 of 3, 2 of 2, jaw 0.715, passes |
+| Choice, model | 1 of 3, 2 of 2, 0.229, fails | 1 of 3, 2 of 2, 0.229, fails |
+| Choice, hybrid | 3 of 3, 2 of 2, 0.315, fails | 3 of 3, 2 of 2, 0.315, fails |
+| Rough blink: points of an eyeball that show, open left / right | 126 / 126 | 124 / 128 (WORSE on the left) |
+| The builder's own tool `pipeline/blender/look/cigar_skin.py`, run by me: `viseme_O`, points of the cigar under the skin | 0 | 4, deepest 8.73 mm (WORSE) |
+| The same, `viseme_U`, deepest | 6.27 mm | 12.44 mm (WORSE) |
+| The same, `jawOpen` 1, the cigar's nearest skin | 9.97 mm | 4.70 mm |
+
+The bake against 7e4cad5's look gives the same bytes as `public/faces/` on `main` for all 657 rows
+(MEASURED: the bake reads names and the rest face, never the mesh). 657 of 657 rows have a file; top
+value 1; 654 closures keep a step of their own at all 4 starts; the same input gives the same file.
+
+ON `main` ITSELF (c9eda71, join 27), MEASURED at 8:44 to 8:46 AM MT: the head built from `main` has
+the same bytes (film c625a318819a752b, rough 0fc87c21a1c41e29; about 2 min 40 s). `npm run faces --
+--all && npm run faces -- check && npm run faces -- choice` with no `--look-from`: exit 0, the numbers
+of the right column above, line for line; no row file of `public/faces/` changed. The records are
+committed (00cc082). The lead's own run of join 27: 1,262 tests passed and 14 skipped in 111 files (STATED).
+
+`main` before join 27 (f7d299f, c97dfa9) builds another head: film sha256 04a336883d6ead83. On it the
+jaw check FAILS, 29 of 30, lowest 0.47, median 0.702, read at point 964, 7.59 mm under the lip
+(MEASURED). That is why join 27 carries a new head.
+
+THE FIRST COLLAR HEAD, `origin/agent/blender-look` 1a5d7a5e (the head's fifth builder, pushed 8:50 AM
+MT; not joined). Built here in 2 min 39 s: film sha256 69f9704d497ef8f6 (7,291,176 bytes), rough
+f139ec3aa7fb162c. MEASURED beside 7e4cad5 (= 5700592e = `main`), a worse number first:
+- WORSE: the head gate's print, film, at `jawOpen` 1 the cigar ends 7.4 mm from the 24 skin points
+  nearest it (was 0.0); rough 5.3 mm (was 1.6). The gate's rule passes both; nothing loosened.
+- WORSE: `cigar_skin.py`, film: at `jawOpen` 0.25, 3 of 260 cigar points under the skin, deepest
+  11.26 mm (was 0); at `viseme_U` the nearest outside point 0.56 mm from the skin (was 2.39); at
+  `jawOpen` 1 3.49 mm (was 4.70).
+- Smaller: `viseme_O` 0 points under the skin (was 4, deepest 8.73 mm); `viseme_U` deepest 9.09 (12.44).
+- Head gate 8 of 8. Film blink 128 / 128 then 0 / 0; rough 124 / 128 then 0 / 0: the same.
+- Film cigar rides on 47 shapes (46), longest 24.8 mm at `mouthRight` (24.7 at `jawOpen`); at `jawOpen`
+  1 it moves -0.6, -13.9, -10.7 mm (0, -20.8, -13.3). Rough: 33 shapes, longest 17.5 mm at `jawOpen`.
+- The bake: 0 of 657 row files differ. Check and choice: the same numbers, line for line.
+The ten frames on it are in section 4. The builder pushed c2997c4f after it (the collar fades from 2
+to 14 mm, was 6 to 12; STATED by him, 8:58 AM MT): not built here, no frame drawn on it.
+
+## 4. The cigar in the stills, and what the ten frames show (item 2)
+
+THE FINDING, MEASURED: `pipeline/faces/sheet_frames.py` drew the head's shapes and left the cigar where
+it rests. The face player moves the cigar by the head file's `extras.rideM` at every step. So every
+still of every reviewer pair before 8:20 AM MT shows a cigar the game never draws. The lead ruled at
+8:20: reviewers get the game's way; the tool now does that when nothing is asked; the earlier pairs
+stay in the record only. `pipeline/faces/README.md` says so.
+
+THE TEN FRAMES of D1.79, the letters' way: 49, 52, 63, 68, 87, 131, 167, 170, 174, 178. Drawn at 8
+pixels a millimetre, each still 760 by 520, pasted unscaled into the sheets. The lips' opening is 406
+pixels wide at the narrowest (frame 68) and up to 710. (At 5.5 pixels a millimetre frame 68's opening
+was 280 pixels: too small for the brief's 400.) The sheets are at most 1,568 pixels wide.
+
+MEASURED on the drawn frames, the game's way, pixels of the inside of the mouth that show:
+
+| Frame | Under the cigar, 1db259f | Under, 7e4cad5 | Over the cigar, 1db259f | Over, 7e4cad5 (WORSE on every frame) |
+| --- | --- | --- | --- | --- |
+| 49 | 8,503 | 933 | 907 | 8,709 |
+| 52 | 755 | 45 | 164 | 613 |
+| 63 | 1,608 | 57 | 381 | 1,404 |
+| 68 | 1,093 | 117 | 11 | 249 |
+| 87 | 2,202 | 84 | 302 | 2,067 |
+| 131 | 11,220 | 1,657 | 1,263 | 10,837 |
+| 167 | 123 | 36 | 38 | 161 |
+| 170 | 62 | 24 | 25 | 131 |
+| 174 | 3,021 | 118 | 544 | 2,833 |
+| 178 | 11,380 | 1,621 | 1,160 | 10,814 |
+
+With the cigar left at rest (the old way) the counts under it are the same on the two heads within
+0.5 % (frame 49: 16,631 and 16,606): the old stills could not show the difference between the heads.
+The groove under the lower lip, steepest side: 52: 7.80 to 7.17; 63: 7.53 to 7.13; 87: 7.74 to 7.13;
+174: 7.35 to 6.89; WORSE at 167: 5.56 to 6.40; 170: 3.82 to 5.16; frame 68: 1.38 to 2.54.
+The cigar's move at frame 49: 9.6 mm down and 7.5 mm back on 7e4cad5; 4.4 down, 6.2 back and 2.0
+sideways on 1db259f. Every number: `out/work/faces/mouth8/numbers.txt` and `numbers.json`.
+
+THE SHEETS that went out: sets K and R (the game's way; in K the upper picture of each frame is the
+older head, in R the newer: `key-K-R.json`), and sets D and W (the cigar at rest, record only).
+THE REVIEWERS OF K AND R, STATED by the lead at 8:29 AM MT: asked which head shows "fewer things
+that look broken", of 20 answers: the newer 11, the older 2, no difference 7. Both saw the older
+head's cigar higher and at or through the upper lip. Both saw on the newer head an opening over the
+cigar with teeth seen through it at 49, 131 and 178. Then B125 (section 2).
+STATED by the lead from the head's builder (his tool `pipeline/blender/look/cigar_hold.py`): in the
+294 files of Sal in `public/faces/` `jawOpen` never passes 0.64 while `viseme_aa`, `E`, `I`, `O`, `U`,
+`PP`, `FF`, `RR` reach 1.0. Not measured by me.
+
+THE TEN FRAMES ON THE FIRST COLLAR HEAD (asked by the lead at 8:55, sent 9:00 and 9:02 AM MT).
+1a5d7a5e beside 5700592e (whose stills are those of 7e4cad5: the same head bytes), the game's way.
+Two pairs went to the lead; he names them for two fresh reviewers; which pair goes out is his.
+- Sets G and N, 8 pixels a millimetre, the scale of K and R (`out/work/faces/mouth9/`; in G the upper
+  picture is 5700592e, in N the collar head). At this scale the lips' opening at frame 68 is 388
+  pixels on the collar head (406 on 5700592e): under the brief's 400.
+- Sets H and V, 8.4 pixels a millimetre (`out/work/faces/mouth9b/`; in H the upper picture is
+  5700592e, in V the collar head): frame 68 is 408 and 426 pixels; the widest opening 732 of 760.
+MEASURED at 8 pixels a millimetre, 5700592e to 1a5d7a5e:
+
+| Frame | Under the cigar, before | Under, collar (LARGER on 9 of 10) | Over the cigar, before | Over, collar (smaller on 10 of 10) | Groove, steepest side, before to collar |
+| --- | --- | --- | --- | --- | --- |
+| 49 | 933 | 1,122 | 8,709 | 1,213 | 6.52 to 6.96 (steeper) |
+| 52 | 45 | 76 | 613 | 224 | 7.17 to 7.40 (steeper) |
+| 63 | 57 | 199 | 1,404 | 545 | 7.13 to 6.93 |
+| 68 | 117 | 338 | 249 | 55 | 2.54 to 2.78 (steeper) |
+| 87 | 84 | 218 | 2,067 | 461 | 7.13 to 7.36 (steeper) |
+| 131 | 1,657 | 1,649 | 10,837 | 1,350 | 5.89 to 6.34 (steeper) |
+| 167 | 36 | 69 | 161 | 64 | 6.40 to 6.68 (steeper) |
+| 170 | 24 | 49 | 131 | 49 | 5.16 to 5.30 (steeper) |
+| 174 | 118 | 321 | 2,833 | 760 | 6.89 to 6.68 |
+| 178 | 1,621 | 1,712 | 10,814 | 1,295 | 6.55 to 6.37 |
+
+Pale pixels under the cigar on the collar head: 0 on every frame. The cigar's move at frame 49: 5.9
+mm down, 6.7 back, 2.4 sideways (before: 9.6 down, 7.5 back). At 8.4 pixels a millimetre every frame
+goes the same direction (`mouth9b/numbers.txt`). What the reviewers say of it: not told to me yet.
+
+## 5. The player's sheets on 7e4cad5 (item 3)
+
+`node pipeline/faces/player_sheet.mjs --row <id> --note "head of 7e4cad5"`, 2 min 6 s and 2 min 0 s a
+row. MEASURED: every number is equal to 1db259f's in section 12b. D1.79 stepped: widest 57 px (60),
+smooth 62 (65). D1.14: 60 (63) in the laugh and 57 (65) in a word stepped; 60 (62) and 53 (58)
+smooth. At every closure a drawn step shows 0 pixels. The one page error is `/favicon.ico`, 404.
+Files: `out/work/faces/player-7e4cad5/<row>/`.
+
+## 6. Why tests are skipped where no head is built, and the one line (item 4)
+
+`tests/faces.head.test.ts` (8 tests) uses `it.skipIf(!existsSync(...))` on the head's folder
+(`FACES_HEAD_DIR`, or `out/work/look/ict_facekit`). Two tests of `tests/pipeline-faces.test.ts` use
+`it.runIf(...)` on the pinned dictionary in `.tools/faces/` and, for one, on the head too. The head
+is not in the repo (it is built), and the dictionary is fetched. So on a fresh machine they are
+skipped. A skip is not a pass. The one line that builds what they need and runs them:
+
+    bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit && npm run faces -- fetch && npx vitest run tests/faces.head.test.ts tests/pipeline-faces.test.ts
+
+MEASURED: on `main` f7d299f's own head: 19 passed, 2 failed (the jaw), 0 skipped. On a clean checkout
+of `scratch/join27` 4e013e0a: 21 passed, 0 failed, 0 skipped; 5 min 7 s on 2 cores; the jaw's line
+"30 of 30 lines at or over 0.5 = 1; lowest 0.66, median 0.782". The lead asks for this line in every
+join that changes the head. `tests/faces.body.sal.test.ts` (8 tests) is skipped the same way where
+`out/work/sal/sal-body.film.glb` is not built; `bash pipeline/blender/sal/make_body.sh quick` builds it.
+
+## 7. The head on a man's body (items 5 and 6 of the old hand-over)
+
+`CONTRACT.md`, section 11, is the contract. The scene calls `bodyOf(man, bodyRoot, { config })` once (it
+finds `neck`, `head`, `<man>_head_mount`, `<man>_hold_L`, `<man>_hold_R` by name and fails with the
+name; it reads `faces.live.neckShare`, 0.4 today, through `liveOf(config)`), `mountHead(body, head)`
+once, and `applyBody(body, face)` once a drawn frame after the body's action wrote its pose. "Takes
+the cigar out" is `moveOwnThing(body, head, "R")` and back with `"head"`. Requests 10 and 11 of
+`CONTRACT.md`, section 10, are still with the body's and the head's builders.
+
+SAL'S REAL BODY, MEASURED at 8:46 AM MT on `main` c9eda71 (`tests/faces.body.sal.test.ts`, 8 of 8, film
+and rough; body built with `bash pipeline/blender/sal/make_body.sh quick`, 1 min 19 s with the head in place): 65 nodes; the
+mount `sal_head_mount` hangs under `head`, `head` under `neck`, then `chest`, `spine_2`, `spine_1`,
+`hips`, the root; `sal_hold_L` and `sal_hold_R` hang under `hand_L` and `hand_R`; the mount at rest is
+at 0, 1.3020, 0.1250 m (y up; the body's record says [0, -0.125, 1.302] in Blender's axes) and leans
+0.0000 degrees from the man's axes; 79 performances, 3,239 channels, 0 of them on `neck`, `head` or
+the mount; a look of 0.6 rad with `neckShare` 0.4 carries the mount 45.3 mm. So what the body's owner
+STATES holds on the file. (The body before join 27 held 40 performances and 1,640 channels.)
+One thing that bit: an angle near 0 read with `angleTo` grows 32-bit error past 1e-4 rad; the test
+reads it from the sine of the half angle.
+Still UNKNOWN, to measure in the room: that the head file's +z is the man's forward after `mountHead`
+on the joined man, and that the cigar does not jump at `moveOwnThing` (both hold on the made-up body).
+
+## 8. What Review stop 1 needs from this owner (item 6)
+
+(a) THE CLIP OF SAL TALKING. The kit (kit/08 line 90; kit/14, section 10; `export.files.salTalking` =
+"VR Poker - Preview <NN> - Sal Talking - <Resolution>") asks for Sal at the table in the room. It is
+made by `npm run clip` (`tools/clip.mjs`, not ours) from a take. It cannot be made today. It needs
+from others: the men's scene calling `faceAt`, `applyFace`, `bodyOf`, `applyBody`, `moveOwnThing`;
+Sal's body and head joined and shipped at the Look lock; a stepped or smooth switch the capture can
+set; `keep` to name the file. Which of the two ships is the lead's to name (kit/14 line 13 STATES
+"The stepped, stop-motion movement stays").
+What exists in its place, and is NOT that clip: `node pipeline/faces/player_clip.mjs --row <id> --note
+"<head>"`: the head alone on the bench page, stepped on the left, smooth on the right, the row's sound
+under both. It needs the built head in `out/work/look/ict_facekit/`, the row's file in `public/faces/`,
+the row's `.ogg`, the build's Chromium and ffmpeg. MEASURED on 7e4cad5: D1.79: 1520 by 500, 104
+pictures a side at 30 a second, 3.47 s, the picture changed 51 times stepped and 103 smooth, 6 closed
+pictures a side, 1 min 33 s to make. D1.14 ("Take eight more."): 99 pictures a side, 3.30 s, 49 changes stepped and 98 smooth, 2 closed pictures a side. Files: `out/work/faces/clip/<row>/`. Nobody
+watched or heard them.
+
+(b) HIS FOUR FACES BESIDE A COPY OF F1. `python3 pipeline/faces/four_faces.py --stills <head
+folder>/stills --sheet out/work/faces/review1/F1.copy.png [--tier rough] --says "head of 7e4cad5"`.
+Left: the copy of F1. Right: the head builder's own `preset_1..4.png` (600 by 448), in the config's
+order: neutral, open laugh, scowl, sceptical side-eye. Film and rough, 2412 by 940 PNG and 1568 by 611
+JPEG: `out/work/faces/review1/`. The name of record (`facesStill` = "VR Poker - <Man> Four Faces <NN>
+- <Resolution>") is `keep`'s and the lead's to give.
+
+(c) THE FACE VIEWER'S ADDRESS ON THE PUBLIC PAGE. Today: the live address of kit/PROGRESS.md with
+`?mode=face&man=Sal&line=D1.79&stepped=1`. MEASURED on the dev server of this branch: the mode mounts,
+`vrPoker.ready` resolves, and the panel prints "no head file for Sal at /assets/men/sal-head.film.glb".
+`public/assets/men/` does not exist. So it loads no shipped head until the Look lock writes
+`public/assets/men/sal-head.film.glb` and `.rough.glb` (B91, the head builder's command). `?mode=face`
+takes no `head=`; only the bench page `src/faces/viewer.html?head=` does. The live page itself:
+UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page).
+
+## 9. Every command, with its minutes (MEASURED here: 4 cores, 7 GB, no graphics card)
+
+| Command | What for | Time |
+| --- | --- | --- |
+| `npm ci`; Blender 5.3.0 into `.tools/blender/` (download.blender.org answered 403 here; a mirror gave the same sha256); `npm run faces -- fetch`; the free model of `pipeline/faces/README.md`, Job 1, into `.tools/models/wav2arkit_cpu/` with a Python in `.tools/venv-faces` | setting up a fresh machine | not timed apart: from the clone to two heads built, 9 min |
+| `git worktree add --detach /tmp/look_new <commit>`; link `.tools` and `node_modules` into it; there `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Sal's head of another commit | 2 min 54 s on 4 cores; 4 min 37 s with another build beside it; about 5 min on 2 cores |
+| `FACES_HEAD_DIR=/tmp/look_new/out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts` | the head gate | 1 s |
+| `npm run faces -- --all --look-from /tmp/look_new --out out/work/faces/faces-<commit>`; `npm run faces -- check --look-from /tmp/look_new --dir out/work/faces/faces-<commit>`; `npm run faces -- choice --look-from /tmp/look_new` | bake, check, choice on a head that is not joined (`choice` and `check` write records: put them back with `git checkout pipeline/faces/records`) | 2 s, 2 s, 3 s |
+| `npm run faces -- --all && npm run faces -- check && npm run faces -- choice` (and `npm run faces -- score` for `score.json`) | the same on this checkout's own head, for the records | 5.7 s (and 2 s) |
+| The one line of section 6 | the head tests on a fresh machine | 5 min 7 s on 2 cores |
+| `python3 pipeline/faces/mouth_sheet.py render --frames 49,52,63,68,87,131,167,170,174,178 --px 8 --width 760 --height 520 --drop 14 --head new=<film.glb> --head old=<film.glb> --out out/work/faces/<dir>`, then `... measure --out <dir>`, then `... sheets --out <dir> --ride on --older old --newer new --names <two neutral names> --older-says "head of <commit>" --newer-says "head of <commit>"` | the ten frames on two heads, the counts, the two sheets and the key | 3 min 13 s a head with `--ride both`; 1 min 5 s a head with `--ride on` (the default); measure and sheets under 20 s |
+| `npm run faces -- sheet --row D1.79 --look-from /tmp/look_new` | Blender's stills of the three ways (the cigar now rides) | 3 min 15 s |
+| `cp <head>/sal-head.*.glb out/work/look/ict_facekit/`, then `node pipeline/faces/player_sheet.mjs --row D1.79 --note "head of <commit>"` | the player's sheet of a row | 2 min 6 s a row |
+| `node pipeline/faces/player_clip.mjs --row D1.79 --note "head of <commit>"` | the bench clip | 1 min 33 s |
+| `python3 pipeline/faces/four_faces.py --stills <head>/stills --sheet out/work/faces/review1/F1.copy.png` | the four faces beside a copy of F1 | 2 s |
+| `bash pipeline/blender/sal/make_body.sh quick` | Sal's body for `tests/faces.body.sal.test.ts` (the whole build is about 6 min, STATED) | 1 min 19 s |
+| `npx tsc --noEmit` | types | under 1 min |
+| `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 11 s: 77 of 77 in 7 files, 0 skipped, at 8:46 AM MT on `main` c9eda71 merged in, with the head and the body built from it in `out/work/` |
+| `npx vitest run` | the whole suite, alone on the machine | 6 min 40 s: 114 files, 1,288 tests: 1,287 passed, 1 FAILED, 0 skipped, at 8:47 to 8:54 AM MT on 00cc082 (origin/main c9eda71, join 27, merged in), with the head and the body built from `main` in `out/work/`. The one failure is not in these folders: `tests/sound.ship.test.ts`, "a row of several pieces: one cut a piece ...", "Test timed out in 5000ms" (it took 5,214 ms). Alone right after, that file passes 16 of 16 and the same test takes 2,854 ms. Told to the lead; nothing changed for it. These folders' 7 files: 77 of 77 inside the whole run |
+
+## 10. The exact next steps for a fresh owner
+
+1. `git fetch origin && git merge origin/main`; `npx tsc --noEmit`; `npx vitest run tests/faces tests/pipeline-faces`.
+2. The records stand on `main`'s own head (section 3). When a join changes the head again: build it
+   from `main` (`bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit`), run
+   `npm run faces -- --all && npm run faces -- check && npm run faces -- choice && npm run faces -- score`
+   with no `--look-from`, and commit `pipeline/faces/records/` and `public/faces/` if a byte changed.
+   If the jaw tests of `tests/pipeline-faces.test.ts` fail on that head, the head is at fault (the
+   lead's ruling of 6:57 AM MT); nothing is to be loosened.
+3. WHEN THE HEAD'S BUILDER SENDS ANOTHER CHANGED HEAD (B125; c2997c4f is pushed and not drawn) and
+   the lead asks: build it in a worktree (section 9), then the gate, the bake, the check, the choice,
+   `python3 pipeline/blender/look/cigar_skin.py <film.glb>`; then the ten frames the game's way on it
+   and on the head it is set beside (on a fresh machine build both; one head's ten stills take 1 min 5 s
+   with `--ride on`). Use `--px 8.4` if the brief's 400 pixels must hold on the collar heads at frame 68. Send the table beside section 3's, a worse number first, and the two
+   sheets with neutral names and the key. Say what was measured on the frames and nothing about how
+   it looks. What to read first: the count over the cigar at 49, 131 and 178 (8,709, 10,837, 10,814
+   on 7e4cad5) and the count under it (933, 1,657, 1,621).
+4. In every join that changes the head: the one line of section 6, on a clean checkout of the join.
+5. When the men's scenes call `faceAt`: check that they pass `lastPerformance` and `head: head.numbers`,
+   that a cut line is at rest within one step in a real night, that the action writes `neck` and
+   `head` every frame before `applyBody`; then measure in the room the two UNKNOWNs of section 7.
+6. At the Look lock: once `public/assets/men/sal-head.film.glb` and `.rough.glb` exist, open
+   `?mode=face&man=Sal&line=D1.79&stepped=1` on the dev server and on the public page and read what
+   the panel prints (today: "no head file").
+7. For Review stop 1: the four faces with the lead's file name; the kit's clip when the men's scene
+   and `npm run clip` can make it (section 8); until then the bench clip stands in and says so.
+8. When Vince's and Donnie's heads and sheets exist: their rest faces into `moods.json` and `rest.ts`,
+   their heads into `HEADS` of `faces.mjs`, their own things into `OWN_THING`, the lid test on their heads.
+9. When the sound's owner passes A5.07, C6.21 or D1.13: `npm run faces -- --all` picks the checked
+   timing up by itself; until then they ship as they are.
+10. Before every push: `git status --short references/approved` prints nothing; the trailer line
+    once, on merge commits too (`git commit --amend` before the push).
+
+## 11. Rules that bit, so they do not bite again
+
+- Blender's stills and the game must move the cigar the same way. A still with the cigar at rest
+  shows a mouth the game never draws (section 4).
+- A still must be drawn large enough before it is counted: at 5.5 pixels a millimetre the narrowest
+  mouth of the ten frames was 280 pixels wide.
+- `git merge` makes a commit without the trailer: amend it before the push.
+- Close only the browser and the server you started, by the handle or the process id (rule B130).
+  `player_sheet.mjs` and `player_clip.mjs` do: `browser.close()` and the dev server's own process group.
+- STATED by the lead, 8:41 AM MT, not on `main` yet: `launch({ frameLimit: true })` in
+  `tools/lib/browser.mjs` leaves out the two no-frame-limit flags, so `page.screenshot` comes back on a
+  page that runs its own loop. The tools here do not need it: they open the bench page with `?still=1`.
+- The body's file changes with a join: build it again from `main` before reading a count from it
+  (40 performances before join 27, 79 after).
+- `player_clip.mjs` cut the film at the line's length and lost the last picture of D1.14 (99 taken,
+  98 kept). It now keeps every picture taken (`-frames:v`).
+- Two head builds side by side on 4 cores take 4 min 37 s each instead of 2 min 54 s.
+- Do not save a file under `src/` while a player's sheet runs: the dev server loads the page again.
+  The tool asks a lost step again up to three times, then stops.
+- Do not start a second dev server while a player's sheet runs: the first one loaded its page again
+  and hung for a minute, and the second run failed (ERR_CONNECTION_REFUSED).
+- The player's sheet opens the bench page with `?still=1`: the page then draws only when asked.
+  Without it the build's capture browser draws as fast as it can and a row took 5 to 8 minutes
+  (MEASURED: 0.3 to 0.7 files a second without, about 4.5 a second with).
+- `tests/faces.live.test.ts`, "tick for tick, over a minute", ran out of its 5 s when a head was being
+  built beside it; alone it passes in 3.8 s. Run the tests with nothing heavy beside them.
+- Making a row's player sheet again removes the row's folder first: copy the old sheets away before.
+- The cigar's end hides the lips at the very middle of Sal's mouth: a gap counted there is never 0.
+- A lit picture of the head needs the head's own point colours: the parts' flat colours are put on
+  for one draw and taken off again (`faceBench.parts()` in `viewer.page.ts`).
+- `--look-from` must be given to the bake AND to the check, or the check scores the wrong head.
+- `choice` and `check` write records into `pipeline/faces/records/`: on a head that is not joined,
+  put them back before a commit.
+- Commit before `git merge origin/main`. A background job needs `(set -m; cmd >log 2>&1 &)`.
+- A test with tens of thousands of `expect` calls times out: compare by hand, throw once.
+- The build's capture browser runs its pictures faster than the clock; a measure of real time on a
+  page needs a browser started without `--disable-frame-rate-limit`.
+
+## 12. The second owner's record, kept whole (written 7:55 AM MT)
+
+### 12a. The heads before 7e4cad5, MEASURED by the second owner on his builds
 
 Each built from `origin/agent/blender-look` at the commit named, in a scratch worktree, with `pipeline/blender/look/rebuild_all.sh --only=ict_facekit`.
 The row files of `public/faces/` baked against each head (the five of the table and a66dac7) are the same bytes (0 of 657 differ; a bake into another folder writes no `index.json`):
@@ -124,7 +415,7 @@ reviewers named is gone on it: UNKNOWN. No still, no reviewer set and no player'
 it. It lies in `/tmp/look2/out/work/look/ict_facekit/` (scratch); `out/work/look/ict_facekit/` of
 the clone holds the head of 1db259f.
 
-## 4. Sal talking, for reviewers (kit/14, sections 7 and 9)
+### 12b. Sal talking, for reviewers, before 8:00 AM MT (the second owner's record)
 
 Two kinds of sheets, both stills, both made on the heads of f18dc06 and of 1db259f:
 
@@ -212,93 +503,3 @@ Two kinds of sheets, both stills, both made on the heads of f18dc06 and of 1db25
 What these sheets do not say: how the mouth moves between two steps, whether it sits on the sound, or
 whether any shape is the right one for its sound. Nobody watched it move. Nobody heard it.
 
-## 5. The head on a man's body (step 4)
-
-`CONTRACT.md`, section 11, is the contract. In short: the scene calls `bodyOf(man, bodyRoot, { neckShare })`
-once (it finds `neck`, `head`, `<man>_head_mount`, `<man>_hold_L`, `<man>_hold_R` by name and fails with
-the name), `mountHead(body, head)` once, and `applyBody(body, face)` once a drawn frame after the body's
-action wrote its pose. "Takes the cigar out" is `moveOwnThing(body, head, "R")` and back with `"head"`.
-The test builds a body whose bones lie at odd turns on purpose. Open: requests 9, 10, 11 of section 10.
-
-## 6. Every command, with its time (MEASURED here: 4 cores, no graphics card)
-
-| Command | What for | Time |
-| --- | --- | --- |
-| `npm ci` | the packages | not timed today |
-| `npm run faces -- fetch` | the pinned dictionary into `.tools/faces/` (sha256 checked) | a few seconds |
-| The free model for `choice` (no service, nothing paid): the two files named in `pipeline/faces/README.md`, Job 1, into `.tools/models/wav2arkit_cpu/`, sha256 against `licences/wav2arkit_cpu/NOTICE.md`; a Python in `.tools/venv-faces` with onnxruntime 1.32.0 and numpy 2.5.5 | without it `choice` cannot run the model and the hybrid | not timed (402 MB) |
-| `git worktree add --detach /tmp/look2 <commit of blender-look>`; link `.tools` and `node_modules` into it; there: `pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Sal's head of another branch, into `/tmp/look2/out/work/look/ict_facekit/` | 4 min 3 s the first time, 2 min 34 s to 2 min 47 s after |
-| `FACES_HEAD_DIR=/tmp/look2/out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts` | the head gate, both heads | 1 s |
-| `npm run faces -- --all --look-from /tmp/look2 --out out/work/faces/faces-<commit>` | the bake against that head's look | 2 s |
-| `npm run faces -- check --look-from /tmp/look2 --dir out/work/faces/faces-<commit>` | the checks of kit/14, section 9 | 2 s |
-| `npm run faces -- choice --look-from /tmp/look2` | the three ways on D1.79 (writes `records/choice.json`: put it back with `git checkout` if the head is not joined) | 3 s |
-| `npm run faces -- sheet --row D1.79 --look-from /tmp/look2` | Blender's stills of the three ways | 1 min 43 s to 2 min 3 s |
-| `cp /tmp/look2/out/work/look/ict_facekit/sal-head.*.glb out/work/look/ict_facekit/`, then `node pipeline/faces/player_sheet.mjs --row D1.79 --note "head of <commit>"` | the player's sheet of a row (needs Python 3 with Pillow) | 2 min 2 s a row (D1.79, alone on the machine) |
-| `npm run faces -- --all` | every row's file, the index and the records, on this checkout | 2 s |
-| `npx tsc --noEmit` | types | under 1 min |
-| `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 9.4 s: 65 of 65 (6 files) at 7:44 AM MT with the head of 1db259f in `out/work/look/ict_facekit/`; with `main`'s own head there, 2 fail on the jaw (section 2) |
-| `npx vite --port 5199 --strictPort`, then `/src/faces/viewer.html?man=Sal&line=D1.79&stepped=1&renderer=page&head=/out/work/look/ict_facekit/sal-head` | the bench page | starts in 1 s |
-| `npx vitest run` | the whole suite, alone on the machine | 6 min 11 s: 110 of 110 files, 1,262 of 1,262 tests, at 7:45 to 7:51 AM MT on 1b1d941 (origin/main f7d299f, join 26, merged in), with the head of 1db259f in `out/work/look/ict_facekit/` |
-
-## 7. The exact next steps for a fresh owner
-
-1. `git fetch origin && git merge origin/main`; `npx tsc --noEmit`; `npx vitest run tests/faces tests/pipeline-faces`.
-2. The heads of `origin/agent/blender-look` 2490b8d, 1db259f and a66dac7 pass the jaw check and are not on
-   `main` yet (the join is the lead's). When one is joined: build the head from `main`
-   (`pipeline/blender/look/rebuild_all.sh --only=ict_facekit`), run
-   `npm run faces -- --all && npm run faces -- check && npm run faces -- choice` with no
-   `--look-from`, and commit the records (`pipeline/faces/records/`) and `public/faces/` if a byte
-   changed (MEASURED today: against the look of 1db259f and of a66dac7 no row file changes). If the
-   two jaw tests of `tests/pipeline-faces.test.ts` fail on the head built from `main`, the head is
-   at fault (the lead's ruling); nothing is to be loosened.
-3. When the lead names another head commit: `git -C /tmp/look2 checkout --detach <commit>`,
-   `rm -rf /tmp/look2/out/work/look`, the head's one command there, then the gate, the bake, the check
-   and the choice of section 6. Put the numbers beside the table of section 3. A number that got worse
-   is said first. Read the check's INFO line "where the jaw is read".
-4. The letters' way stands as the choice (section 4). When the head's builder pushes a head that
-   mends what the reviewers named (the hole under the cigar, frame 68, the dent): step 3, then the
-   reviewer files and the player's sheets on it (section 4 and section 6 name the commands), and
-   say to the lead what the reviewers' frames show in numbers. The first thing a fresh owner can do
-   for it, unasked work of about 6 minutes: `npm run faces -- sheet --row D1.79 --look-from /tmp/look2`
-   and `python3 out/work/faces/reviewer_sets.py <out> a66dac7 "<orders>"` on the head of a66dac7
-   (the lead rules the orders), and the two player's sheets on it.
-5. `faces.live.neckShare` is Decision B96 (the lead, 7:28 AM MT): first value 0.4, a look value; the
-   engine's owner adds it to the config and to the required keys. When it is on `main`: add the name
-   to `LIVE_KEYS` in `live.ts` and to the list in `tests/faces.config.test.ts`, let `bodyOf` take it
-   from `liveOf(config)` when the caller gives none, and change the test's made-up 0.4 to the
-   config's number. Until then `bodyOf` takes it from the caller, as built (adding the name before
-   the key is there makes `liveOf` throw by name).
-6. When Sal's body exists: run `bodyOf` on it in a test of its own (the names, `head` under `neck`, the
-   mount under `head`), then measure in the room that the head file's +z is the man's forward after
-   `mountHead`, and that the cigar does not jump at `moveOwnThing` (the made-up test's two measures).
-7. When the men's scenes call `faceAt`: check that they pass `lastPerformance` and `head: head.numbers`,
-   that a cut line is at rest within one step in a real night, and that the action writes `neck` and
-   `head` every frame before `applyBody`.
-8. When Vince's and Donnie's heads and sheets exist: their rest faces into `moods.json` and `rest.ts`,
-   their heads into `HEADS` of `faces.mjs`, their own things into `OWN_THING`, the lid test on their heads.
-9. When the sound's owner passes A5.07, C6.21 or D1.13: `npm run faces -- --all` picks the checked
-   timing up by itself; until then they ship as they are.
-10. Before every push: `git status --short references/approved` prints nothing; the trailer line once.
-
-## 8. Rules that bit, so they do not bite again
-
-- Do not save a file under `src/` while a player's sheet runs: the dev server loads the page again.
-  The tool asks a lost step again up to three times, then stops.
-- Do not start a second dev server while a player's sheet runs: the first one loaded its page again
-  and hung for a minute, and the second run failed (ERR_CONNECTION_REFUSED).
-- The player's sheet opens the bench page with `?still=1`: the page then draws only when asked.
-  Without it the build's capture browser draws as fast as it can and a row took 5 to 8 minutes
-  (MEASURED: 0.3 to 0.7 files a second without, about 4.5 a second with).
-- `tests/faces.live.test.ts`, "tick for tick, over a minute", ran out of its 5 s when a head was being
-  built beside it; alone it passes in 3.8 s. Run the tests with nothing heavy beside them.
-- Making a row's player sheet again removes the row's folder first: copy the old sheets away before.
-- The cigar's end hides the lips at the very middle of Sal's mouth: a gap counted there is never 0.
-- A lit picture of the head needs the head's own point colours: the parts' flat colours are put on
-  for one draw and taken off again (`faceBench.parts()` in `viewer.page.ts`).
-- `--look-from` must be given to the bake AND to the check, or the check scores the wrong head.
-- `choice` and `check` write records into `pipeline/faces/records/`: on a head that is not joined,
-  put them back before a commit.
-- Commit before `git merge origin/main`. A background job needs `(set -m; cmd >log 2>&1 &)`.
-- A test with tens of thousands of `expect` calls times out: compare by hand, throw once.
-- The build's capture browser runs its pictures faster than the clock; a measure of real time on a
-  page needs a browser started without `--disable-frame-rate-limit`.
