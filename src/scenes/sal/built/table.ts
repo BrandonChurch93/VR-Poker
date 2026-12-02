@@ -2,7 +2,7 @@
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
 import { ACTIONS } from "../puppet/actions";
-import { ACT_OF_LINE, BUSINESS, countOf, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow, type Shows } from "./played";
+import { ACT_OF_LINE, BUSINESS, countOf, IDLE_ROWS_DRAWN, idleRows, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow, type Shows } from "./played";
 
 export interface TableInput {
   /** Every performance name of the body's file, in the file's order, with its steps. */
@@ -199,7 +199,8 @@ export const tableText = (input: TableInput): string => {
   const drawnNames = new Set(rows.filter((r) => r.kind !== "NONE" && r.name).map((r) => r.name));
   const neverIdles = idles.filter((p) => !drawnNames.has(p.name)).map((p) => p.name);
   out.push(`So a performance named \`sal.action.idle-at-the-table.<n>\` is drawn only when a business word shows it. Of the file's ${idles.length}: drawn ${idles.length - neverIdles.length}; drawn by nothing today ${neverIdles.length}${neverIdles.length ? ` (${neverIdles.map((n) => `\`${n}\``).join(", ")})` : ""}. Performances whose \`shows\` is an empty list in the record: ${input.emptyShows.length}.`);
-  out.push("NOT RULED: what starts an idle that shows no asked action. No code does today. It needs either a word of its own in `business` (character.ts, not this folder's file) or a rule of the puppet's for its `idle`.");
+  const idleOwn = idleRows(new Set(input.performances.map((p) => p.name)), input.shows);
+  out.push(`THE IDLE'S OWN ROWS (the lead, B237 (3)): the engine draws a number for each idle (\`idlePick\`, src/core/CONTRACT.md, section K), and the row it names is row \`idlePick % ${idleOwn.length}\` of the file's idle performances that show no asked action: ${idleOwn.map((n) => `\`${n}\``).join(", ") || "none"} (played.ts, \`idleRows\`, \`performanceAt\`). ${IDLE_ROWS_DRAWN ? "They are drawn in the game." : "THEY ARE NOT DRAWN IN THE GAME TODAY: `IDLE_ROWS_DRAWN` in played.ts is false, because with them drawn the check of the ease fails (the numbers and the two causes are at `performanceAt`)."} The tell's row is not one of them: a tell is honest (kit/02-SUBJECT.md), and a draw that knows nothing of his cards would show it when he is not bluffing; what starts it is not ruled.`);
   out.push("");
   out.push("## B. From the file to the game");
   out.push("");

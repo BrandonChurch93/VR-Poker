@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
-import { ACT_OF_LINE, BUSINESS, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor, type Shows } from "../src/scenes/sal/built/played";
+import { ACT_OF_LINE, BUSINESS, HOME_PERFORMANCE, IDLE_ROWS_DRAWN, idleAt, idleRows, PART_OF, performanceAt, playedFor, type Shows } from "../src/scenes/sal/built/played";
 import { cigarOf, readInput, showsOf } from "../src/scenes/sal/built/played.tool";
 import { SAL } from "../src/scenes/sal/character";
 import { gameRows, tableText } from "../src/scenes/sal/built/table";
@@ -74,6 +74,32 @@ describe("the table from the game to Sal's body file", () => {
     expect(performanceAt(s, 40, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 0, as: "PLAYS" });
     for (const tick of [60, 61, 62, 63]) expect(performanceAt(s, tick, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 5, as: "PLAYS" });
     expect(performanceAt(s, 64, 4, names).step).toBe(6);
+  });
+
+  it("the idle's own rows: the file's idle performances that show no asked action, in the order of their numbers, never the tell's row; the row the engine's draw names is played whole, once, from the idle's first tick, and only when it is asked for", () => {
+    const shows = (JSON.parse(readFileSync("src/scenes/sal/built/shows.json", "utf8")) as { shows: Shows }).shows;
+    const names = new Set(["sal.action.his-tell.1", "sal.action.sip.1", ...[6, 5, 4, 3, 2, 1].map((n) => `sal.action.idle-at-the-table.${n}`)]);
+    const rows = idleRows(names, shows);
+    expect(rows).toEqual(["sal.action.idle-at-the-table.2", "sal.action.idle-at-the-table.3"]);
+    for (const r of rows) expect(Object.values(shows).flat(), r).not.toContain(r);
+    expect(idleRows(names, {}), "with no `shows` nothing is known of the rows").toEqual([]);
+    const stepsOf = (n: string): number | undefined => (n === rows[0] ? 71 : n === rows[1] ? 53 : undefined);
+    const s = { ...emptyWorld(config, 1).men.Sal, action: "idle", variant: 0, actionSince: 400, actionUntil: Number.POSITIVE_INFINITY, idlePick: 7 };
+    const hold = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+    // not asked for (the game today): the home pose
+    expect(IDLE_ROWS_DRAWN, "the idle's rows are off in the game until the check of the ease holds with them on").toBe(false);
+    expect(performanceAt(s, 420, 4, names, shows, stepsOf)).toEqual(hold);
+    // asked for: row 7 % 2 = 1 from the idle's first tick, a step each puppet step, the home pose after its last step
+    expect(performanceAt(s, 400, 4, names, shows, stepsOf, true)).toEqual({ name: rows[1], step: 0, as: "PLAYS" });
+    for (const tick of [420, 421, 422, 423]) expect(performanceAt(s, tick, 4, names, shows, stepsOf, true)).toEqual({ name: rows[1], step: 5, as: "PLAYS" });
+    expect(performanceAt(s, 400 + 52 * 4 + 3, 4, names, shows, stepsOf, true)).toEqual({ name: rows[1], step: 52, as: "PLAYS" });
+    expect(performanceAt(s, 400 + 53 * 4, 4, names, shows, stepsOf, true)).toEqual(hold);
+    expect(performanceAt({ ...s, idlePick: 720718 }, 404, 4, names, shows, stepsOf, true)).toEqual({ name: rows[0], step: 1, as: "PLAYS" });
+    // nothing is guessed: no steps known, no draw on the slice, or no `shows`: the home pose
+    expect(performanceAt(s, 420, 4, names, shows, undefined, true)).toEqual(hold);
+    expect(performanceAt({ ...s, idlePick: undefined } as unknown as typeof s, 420, 4, names, shows, stepsOf, true)).toEqual(hold);
+    expect(performanceAt(s, 420, 4, names, {}, stepsOf, true)).toEqual(hold);
+    expect(idleAt(7, 400, 399, 4, names, shows, stepsOf)).toBeNull();
   });
 
   it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md, cigar.json, shows.json and seconds.json are what the tool gives for this file`, () => {

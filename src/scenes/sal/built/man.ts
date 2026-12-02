@@ -18,7 +18,7 @@ import { SAL } from "../character";
 import * as puppetPose from "../puppet/pose";
 import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
-import { easeAt, performanceAt, type CigarStepsRow, type Ease, type Now, type Shows } from "./played";
+import { easeAt, IDLE_ROWS_DRAWN, performanceAt, type CigarStepsRow, type Ease, type Now, type Shows } from "./played";
 import showsFile from "./shows.json";
 
 /**
@@ -88,6 +88,8 @@ export interface JoinOptions {
   stepped?: boolean;
   /** For a test that states the move with no ease: false makes none. Left out: the ease is made. */
   ease?: boolean;
+  /** True: while his action is `idle` he plays the idle row the engine's draw names (played.ts, performanceAt). Left out: IDLE_ROWS_DRAWN. */
+  idleRows?: boolean;
   /** For a test on a tree whose puppet exports no length yet: the ease's seconds. Left out: CUT_EASE_SECONDS. */
   cutSeconds?: number;
 }
@@ -255,6 +257,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return now.step >= steps.out && now.step < steps.back ? steps.hand : "head";
   };
 
+  const stepsOf = (n: string): number | undefined => clips.get(n)?.steps;
+  const idles = options.idleRows ?? IDLE_ROWS_DRAWN;
   // THE EASE OUT OF A CUT (played.ts, easeAt). Its steps, from the one number both men read.
   const easeSteps = options.ease === false ? 0 : Math.round((options.cutSeconds ?? CUT_EASE_SECONDS) * clock.puppetStepHz);
   /** The pose he was cut in, bone by bone, kept for this one frame. */
@@ -283,14 +287,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Sal;
     const order: string[] = [];
-    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names, shows);
+    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names, shows, stepsOf, idles);
     // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.
     const own = head.own;
     const want = own ? cigarWanted(now) : "head";
     // The ease out of a cut: the pose he was cut in, and what held the cigar in it.
-    const cut = o.play ? null : easeAt(s, tick, k, names, shows, easeSteps, (n) => clips.get(n)?.steps);
+    const cut = o.play ? null : easeAt(s, tick, k, names, shows, easeSteps, stepsOf, idles);
     const cutClip = cut ? clips.get(cut.from.name) : undefined;
     const from: Now | null = cut ? { ...cut.from, step: Math.min(cut.from.step, (cutClip?.steps ?? 1) - 1) } : null;
     const cigarFrom = own && from ? cigarWanted(from) : "head";

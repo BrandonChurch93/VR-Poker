@@ -154,13 +154,60 @@ export interface Now {
   as: "PLAYS" | "HOLD";
 }
 /**
+ * ARE THE IDLE'S OWN ROWS DRAWN IN THE GAME? (the lead, B237 (3); the engine's `idlePick`.) False today: with them
+ * drawn THE CHECK of the ease fails (performanceAt, below, has the numbers and the two causes). The code and
+ * its tests are in; this one word turns them on.
+ */
+export const IDLE_ROWS_DRAWN: boolean = false;
+/** The engine's draw for an idle, on his slice (src/core/CONTRACT.md, section K): absent on a tree without it. */
+export interface IdleSlice {
+  idlePick?: number;
+}
+const numberOf = (name: string): number => Number(/\.(\d+)$/.exec(name)?.[1] ?? 0);
+/**
+ * THE IDLE'S OWN ROWS (the lead, B237 (3)): the file's performances of the idle's part
+ * (`sal.action.idle-at-the-table.<n>`) that show no asked action, in the order of their numbers. The engine draws
+ * among them by `idlePick`. With no `shows` at all nothing is known of the rows and none is given.
+ * THE TELL'S ROW IS NOT ONE OF THEM, though its `shows` is empty too: the kit says a man's tell is "small and
+ * honest, so a player who watches can learn it" (kit/02-SUBJECT.md), and a row of his tell drawn at an idle, by a
+ * draw that knows nothing of his cards, would show it when he is not bluffing. What starts it is the lead's to rule.
+ */
+export const idleRows = (names: ReadonlySet<string>, shows: Shows): string[] => {
+  if (Object.keys(shows).length === 0) return [];
+  const shown = new Set(Object.values(shows).flat());
+  return [...names].filter((n) => n.startsWith(`${PART_OF.idle}.`) && !shown.has(n)).sort((x, y) => numberOf(x) - numberOf(y));
+};
+/**
+ * The idle row the draw names, at the step it has reached since the idle began: played whole, once; null before
+ * it, after its last step, when there is no draw or no row, or when the row's steps are not known.
+ */
+export const idleAt = (pick: number | undefined, since: number, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, stepsOf?: (name: string) => number | undefined): Now | null => {
+  if (pick === undefined || !Number.isInteger(pick) || pick < 0 || tick < since) return null;
+  const rows = idleRows(names, shows);
+  if (rows.length === 0) return null;
+  const name = rows[pick % rows.length]!;
+  const step = Math.floor((tick - since) / k);
+  const count = stepsOf?.(name);
+  return count !== undefined && step < count ? { name, step, as: "PLAYS" } : null;
+};
+/**
  * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
  * only on a puppet step. An action that is over (tick >= actionUntil) holds the home pose.
+ * While his action is `idle` he holds the home pose, unless `idles` is true: then he plays the idle row the
+ * engine's draw names (`idlePick % rows` of `idleRows`, from `actionSince`), whole and once, and then holds the
+ * home pose. `stepsOf` gives a performance's steps; left out, an idle holds the home pose.
+ * `idles` IS OFF IN THE GAME TODAY (IDLE_ROWS_DRAWN, above; man.ts passes it): MEASURED Dec 2, 2026, 2:42 PM MT with it on, three
+ * nights of 14,400 ticks (seeds 1987, 2, 3; engine c0aeb333): 8 ticks inside an ease put the cigar's tip over the
+ * bound of 227.56 mm, the largest 375.06 mm (seed 1987 tick 7780), and 72 changes of the cigar between his mouth
+ * and a hand moved its tip 2 mm or more. Two causes. An action that starts inside the ease of the start before
+ * is eased from the old row's own pose, not from the pose in between that was drawn: the slice names one start
+ * back and no more. And idle 2 takes the cigar at its step 6, inside the 9 steps of the ease into it.
  */
-export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}): Now => {
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Now => {
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
-  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
+  if (s.action === "idle") return !idles ? hold : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, s.actionSince, tick, k, names, shows, stepsOf) ?? hold;
+  if (tick >= s.actionUntil || tick < s.actionSince) return hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names, shows).name;
   if (name === null) return hold;
   return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
@@ -212,7 +259,7 @@ export interface Ease {
  * ONE LEVEL ONLY: an action that starts while an ease is still going is eased from the old performance's own
  * pose, not from the pose in between that was drawn.
  */
-export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number, stepsOf?: (name: string) => number | undefined): Ease | null => {
+export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Ease | null => {
   const c = s as Readonly<ManState> & CutSlice;
   const cut = c.cut === true;
   const of = c.before ?? (cut ? c.cutOf : null);
@@ -223,7 +270,13 @@ export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: Re
   if (step >= steps) return null;
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
   let from = hold;
-  if (of.action !== "idle") {
+  if (of.action === "idle") {
+    // The idle before: `idlePick` is still that idle's number (it moves only when an idle begins), so it is read
+    // only when the one before is an idle, never when this start is one.
+    const row = !idles || s.action === "idle" ? null : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, of.since, s.actionSince, k, names, shows, stepsOf);
+    // Its last step is where the row ends of itself: nothing is eased out of there unless it is a cut.
+    if (row && (cut || row.step < (stepsOf?.(row.name) ?? 0) - 1)) from = row;
+  } else {
     const act = actFor({ action: of.action, actionSince: of.since, lineId: of.line ?? null, lineSince: of.lineSince ?? Number.NEGATIVE_INFINITY, lastLineId: null }, k, names);
     const name = act ?? playedFor(of.action, of.variant, names, shows).name;
     if (name !== null) {
