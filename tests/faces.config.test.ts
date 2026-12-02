@@ -72,10 +72,13 @@ export const LIVE_OF_DEC_2 = {
   // Not one of the 37: Decision B96's first value, added when the key came to main (join 27). It is read by
   // `bodyOf`, not by `faceAt`, so the bytes of the faces below are the same with it and without it.
   neckShare: 0.4,
+  // Not one of the 37 either: what a body smile takes away from the rest face (the lead's ruling of Dec 2, 2026,
+  // 3:25 PM MT). Empty here, which is the face as it stood before the key: nothing taken away, the bytes below the same.
+  smileTakesAway: {},
 };
 
 /** The 37 names that left `LIVE`. The four before them were the config's already; `neckShare` came after them (Decision B96). */
-const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4).filter((name) => name !== "neckShare");
+const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4).filter((name) => name !== "neckShare" && name !== "smileTakesAway");
 
 const withLive = (live: Record<string, unknown>): ShowcaseConfig => {
   const c = structuredClone(config) as ShowcaseConfig;
@@ -197,7 +200,7 @@ describe("faces.live.neckShare", () => {
     expect(share).toBeGreaterThanOrEqual(0);
     expect(share).toBeLessThanOrEqual(1);
     expect(LIVE_KEYS).toContain("neckShare");
-    expect(LIVE_KEYS.length).toBe(38);
+    expect(LIVE_KEYS.length).toBe(39);
     expect(liveOf(config).neckShare).toBe(share);
   });
   it("a config without it fails at the first face and names the key", () => {
@@ -209,6 +212,22 @@ describe("faces.live.neckShare", () => {
     const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
     live.neckShare = 0.9;
     expect(sha(JSON.stringify(broad(withLive(live), [1947], 600, [false])))).toBe(sha(JSON.stringify(broad(withLive(LIVE_OF_DEC_2), [1947], 600, [false]))));
+  });
+});
+
+// faces.live.smileTakesAway: what a body smile takes away from the rest face, a share for each shape.
+describe("faces.live.smileTakesAway", () => {
+  it("is in the config of today, a share from 0 to 1 for each shape it names, and is one of LIVE_KEYS", () => {
+    const away = (config.faces.live as unknown as { smileTakesAway?: Record<string, number> }).smileTakesAway;
+    expect(away).toEqual({ mouthFrownLeft: 1, mouthFrownRight: 1, mouthShrugLower: 1 });
+    for (const v of Object.values(away!)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+    expect(LIVE_KEYS).toContain("smileTakesAway");
+    expect(liveOf(config).smileTakesAway).toBe(away);
+  });
+  it("a config without it fails at the first face and names the key", () => {
+    const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
+    delete live.smileTakesAway;
+    expect(() => broad(withLive(live), [1947], 200)).toThrow("faces.live.smileTakesAway");
   });
 });
 

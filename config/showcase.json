@@ -963,6 +963,11 @@
         "browDownLeft": 0.7,
         "browDownRight": 0.7
       },
+      "smileTakesAway": {
+        "mouthFrownLeft": 1,
+        "mouthFrownRight": 1,
+        "mouthShrugLower": 1
+      },
       "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time. The keys from blinkCloseShare to browDownMix came from LIVE in src/faces/live.ts on Dec 2, 2026 (kit/REQUESTS.md, row 4; Decision B76), value for value: STATED starting numbers of the face player's builder, none of them measured against a picture and none judged by a reviewer. Each one's unit and reason is under notes.",
       "notes": {
         "blinkCloseShare": "Unit: share of a blink. The lids close faster than they open; the rest of the blink opens.",

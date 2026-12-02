@@ -9,7 +9,8 @@ import { faceAt, restOf, restUnderSmile, smileTakesAwayOf } from "../src/faces";
 
 const AWAY = { mouthFrownLeft: 1, mouthFrownRight: 1, mouthShrugLower: 1 };
 const live = config.faces.live as unknown as Record<string, unknown>;
-const without = { ...config, faces: { ...config.faces, live: Object.fromEntries(Object.entries(live).filter(([k]) => k !== "smileTakesAway")) } } as unknown as typeof config;
+// the face of before the key: a key that names no shape takes nothing away
+const without = { ...config, faces: { ...config.faces, live: { ...live, smileTakesAway: {} } } } as unknown as typeof config;
 const withKey = (away: Record<string, number>) => ({ ...config, faces: { ...config.faces, live: { ...live, smileTakesAway: away } } }) as unknown as typeof config;
 const face = (c: typeof config, man: "Sal" | "Vince", smile: number | undefined) => faceAt({ man, world: emptyWorld(c, 7), tick: 600, config: c, stepped: false, body: smile === undefined ? undefined : { smile } }).shapes;
 const near = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThan(1e-9);
@@ -22,8 +23,12 @@ describe("a body smile and the rest face (faces.live.smileTakesAway)", () => {
     expect([rest.mouthFrownLeft, rest.mouthFrownRight, rest.mouthShrugLower]).toEqual([0.4, 0.4, 0.6]);
   });
 
-  it("a config without the key: the smile is laid on top and the rest face keeps all of its frown and shrug", () => {
-    expect(smileTakesAwayOf(without)).toBe(null);
+  it("the config of today takes the whole frown and the whole shrug away", () => {
+    expect(smileTakesAwayOf(config)).toEqual(AWAY);
+  });
+
+  it("a key that names no shape: the smile is laid on top and the rest face keeps all of its frown and shrug", () => {
+    expect(smileTakesAwayOf(without)).toEqual({});
     for (const s of [0, 0.25, 0.5, 0.75, 1]) {
       const f = face(without, "Sal", s);
       expect([f.mouthFrownLeft, f.mouthFrownRight, f.mouthShrugLower]).toEqual([0.4, 0.4, 0.6]);
