@@ -1,0 +1,166 @@
+{
+ "id": "A5.24",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Dealer",
+   "sounds": "D IY1 L ER0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.37
+  },
+  {
+   "word": "stands",
+   "sounds": "S T AE1 N D Z",
+   "from": "dictionary",
+   "start": 0.418,
+   "end": 0.708
+  },
+  {
+   "word": "pat",
+   "sounds": "P AE1 T",
+   "from": "dictionary",
+   "start": 0.757,
+   "end": 0.902
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.131
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.131,
+   "end": 0.242
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.242,
+   "end": 0.293
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.293,
+   "end": 0.37
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.418,
+   "end": 0.469
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.469,
+   "end": 0.505
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.505,
+   "end": 0.581
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.581,
+   "end": 0.622
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.622,
+   "end": 0.657
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.657,
+   "end": 0.708
+  },
+  {
+   "word": 2,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.757,
+   "end": 0.792
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.792,
+   "end": 0.867
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.867,
+   "end": 0.902
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Dealer"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

@@ -1,0 +1,286 @@
+{
+ "id": "D2.12",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.54,
+ "frames": 153,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.12.timing.passed",
+  "file": "public/audio/opus/voice/D2.12.json",
+  "sha": "ed5cbd8750a681b9"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.242,
+   "end": 0.292
+  },
+  {
+   "word": "got",
+   "sounds": "G AA1 T",
+   "from": "dictionary",
+   "start": 0.383,
+   "end": 0.544
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 0.605,
+   "end": 0.705
+  },
+  {
+   "word": "on",
+   "sounds": "AA1 N",
+   "from": "dictionary",
+   "start": 0.766,
+   "end": 0.866
+  },
+  {
+   "word": "tape",
+   "sounds": "T EY1 P",
+   "from": "dictionary",
+   "start": 0.927,
+   "end": 1.25
+  },
+  {
+   "word": "I'll",
+   "sounds": "AY1 L",
+   "from": "dictionary",
+   "start": 1.552,
+   "end": 1.653
+  },
+  {
+   "word": "bring",
+   "sounds": "B R IH1 NG",
+   "from": "dictionary",
+   "start": 1.673,
+   "end": 1.873
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.895,
+   "end": 1.995
+  },
+  {
+   "word": "tape",
+   "sounds": "T EY1 P",
+   "from": "dictionary",
+   "start": 2.036,
+   "end": 2.359
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.18,
+   "end": 0.292
+  },
+  {
+   "word": 1,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.383,
+   "end": 0.422
+  },
+  {
+   "word": 1,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.422,
+   "end": 0.505
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.505,
+   "end": 0.544
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.605,
+   "end": 0.673
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.673,
+   "end": 0.705
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.766,
+   "end": 0.831
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.831,
+   "end": 0.866
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.927,
+   "end": 0.996
+  },
+  {
+   "word": 4,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.996,
+   "end": 1.181
+  },
+  {
+   "word": 4,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 1.181,
+   "end": 1.25
+  },
+  {
+   "word": 5,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.49,
+   "end": 1.626
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.626,
+   "end": 1.653
+  },
+  {
+   "word": 6,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.673,
+   "end": 1.711
+  },
+  {
+   "word": 6,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.711,
+   "end": 1.749
+  },
+  {
+   "word": 6,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.749,
+   "end": 1.83
+  },
+  {
+   "word": 6,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.83,
+   "end": 1.873
+  },
+  {
+   "word": 7,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.895,
+   "end": 1.944
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.944,
+   "end": 1.995
+  },
+  {
+   "word": 8,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.036,
+   "end": 2.105
+  },
+  {
+   "word": 8,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.105,
+   "end": 2.29
+  },
+  {
+   "word": 8,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 2.29,
+   "end": 2.359
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 0,
+ "pastTop": 52,
+ "wordless": [],
+ "leanedOn": [
+  "got",
+  "tape",
+  "bring",
+  "tape"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "52 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.12.wav"
+}

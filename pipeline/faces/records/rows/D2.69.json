@@ -1,0 +1,213 @@
+{
+ "id": "D2.69",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.8,
+ "frames": 109,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Then",
+   "sounds": "DH EH1 N",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.298
+  },
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 0.352,
+   "end": 0.516
+  },
+  {
+   "word": "dealing",
+   "sounds": "D IY1 L IH0 NG",
+   "from": "dictionary",
+   "start": 0.57,
+   "end": 0.951
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.006,
+   "end": 1.169
+  },
+  {
+   "word": "cards",
+   "sounds": "K AA1 R D Z",
+   "from": "dictionary",
+   "start": 1.223,
+   "end": 1.496
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.146
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.146,
+   "end": 0.245
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.245,
+   "end": 0.298
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.352,
+   "end": 0.467
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.516
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.57,
+   "end": 0.626
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.626,
+   "end": 0.747
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.747,
+   "end": 0.803
+  },
+  {
+   "word": 2,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.803,
+   "end": 0.887
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.887,
+   "end": 0.951
+  },
+  {
+   "word": 3,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.006,
+   "end": 1.085
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.085,
+   "end": 1.169
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.223,
+   "end": 1.265
+  },
+  {
+   "word": 4,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.265,
+   "end": 1.354
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.354,
+   "end": 1.395
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.395,
+   "end": 1.436
+  },
+  {
+   "word": 4,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.436,
+   "end": 1.496
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "dealing",
+  "cards"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

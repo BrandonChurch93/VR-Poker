@@ -236,7 +236,9 @@ describe("the manifest the game reads (the manager's mail of Dec 2, 2026, 1:15 A
     expect(ids.length).toBeGreaterThan(0);
     for (const id of ids) {
       const item = m.items[id];
-      expect(["sound", "loop", "line"]).toContain(item.kind);
+      // "music" since the lead's mail of Dec 2, 2026, 4:53 AM MT: the radio's pieces and the tape ship as items of
+      // that kind (kit/12-SOUND.md, section 7). These four are the kinds the game's reader takes (src/sound/manifest.ts).
+      expect(["sound", "loop", "line", "music"]).toContain(item.kind);
       expect(item.pieces.length).toBeGreaterThan(0);
       for (const p of item.pieces) {
         expect(/\.(ogg|mp3|wav|opus)$/.test(p.file)).toBe(false); // no extension: the set gives it

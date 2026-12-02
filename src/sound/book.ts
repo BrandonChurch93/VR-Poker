@@ -2,6 +2,7 @@
 // (sound/sounds.json, read only) and the music of the config. Nothing here is a number of the build's.
 import soundsRaw from "../../sound/sounds.json";
 import { config, type ShowcaseConfig } from "../core/config";
+import { bedIdsFrom } from "./levels";
 
 export type SoundKind = "loop" | "one" | "perf";
 export interface SoundRow {
@@ -34,6 +35,9 @@ export const SOUND: ReadonlyMap<string, SoundRow> = new Map(
     },
   ]),
 );
+
+/** The ids of the beds: the one rule of src/sound/levels.ts (`isBedRow`) over the planner's list. */
+export const BED_IDS: ReadonlySet<string> = bedIdsFrom(rows);
 
 /** The radio's pieces and Donnie's tape, by id (config.music). */
 export const musicIds = (c: ShowcaseConfig = config): string[] => [...c.music.radio.map((p) => p.id), c.music.tape.id];

@@ -249,7 +249,8 @@ describe("kept inside what the face can do", () => {
 });
 
 describe("the files of the bake, when they are there", () => {
-  const dir = "public/faces";
+  // FACES_DIR names another folder of files, for a bake that is not merged yet. Nothing else changes.
+  const dir = process.env.FACES_DIR ?? "public/faces";
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json") : [];
   it.skipIf(files.length === 0)("every file is read, its digits equal the player's own rule, and every closure has its step", () => {
     const faults: string[] = [];
@@ -267,8 +268,93 @@ describe("the files of the bake, when they are there", () => {
     }
     expect(faults).toEqual([]);
   });
+  it.skipIf(files.length === 0)("every file cut at its widest mouth is on its own last frame at the next step, at all four starts, and that frame is no wider than its first", () => {
+    const faults: string[] = [];
+    let cuts = 0;
+    for (const file of files) {
+      const p = readPerformance(JSON.parse(readFileSync(`${dir}/${file}`, "utf8")), () => {});
+      if (!p) continue;
+      // A shape the file does not list is not moved by the line: 0 here.
+      const at = (name: string, frame: number): number => curveAt(p, name, frame) ?? 0;
+      // The frame where the jaw is widest: the worst place to be frozen.
+      let widest = 0;
+      for (let f = 1; f < p.frames; f++) if (at("jawOpen", f) > at("jawOpen", widest)) widest = f;
+      const last = p.frames - 1;
+      // The file's own end is a resting mouth (FORMAT, section 5): no wider than where the line began.
+      if (at("jawOpen", last) > at("jawOpen", 0) + 1 / 255) faults.push(`${p.id}: the jaw of the last frame (${at("jawOpen", last).toFixed(3)}) is wider than the first (${at("jawOpen", 0).toFixed(3)})`);
+      for (let start = 40; start < 40 + TICKS_PER_STEP; start++) {
+        const world = worldWith(3, p.man, p, start);
+        const cutTick = start + Math.round((widest * config.clock.tickHz) / p.hz);
+        // The scene clears the line on its next step; the face must be at rest on the first grid line at or after that.
+        world.men[p.man].lineId = null;
+        const next = Math.ceil(cutTick / TICKS_PER_STEP) * TICKS_PER_STEP;
+        cuts += 1;
+        for (let tick = next; tick < next + TICKS_PER_STEP; tick++) {
+          const face = faceAt({ man: p.man, world, tick, config, lastPerformance: p });
+          const wrong = Object.keys(p.curves).filter((name) => isMouthShape(name, p.man, config) && Math.abs(face.shapes[name]! - at(name, last)) > 1e-9);
+          if (face.line.frame !== last || wrong.length > 0) {
+            faults.push(`${p.id} start ${start}: cut at frame ${widest}, tick ${tick} shows frame ${face.line.frame} (${face.line.state}), not the last frame ${last}${wrong.length ? `; ${wrong[0]} differs` : ""}`);
+            break;
+          }
+        }
+      }
+    }
+    console.log(`faces: ${cuts} cuts at the widest mouth over ${files.length} files`);
+    expect(faults).toEqual([]);
+  });
+  it.skipIf(files.length === 0)("every file under the top temper, every tell and a grin, a puff and a brow of the body: nothing past the top, and no closure frame is opened", () => {
+    const faults: string[] = [];
+    let faces = 0;
+    let closed = 0;
+    let most = 0;
+    for (const file of files) {
+      const p = readPerformance(JSON.parse(readFileSync(`${dir}/${file}`, "utf8")), () => {});
+      if (!p) continue;
+      const world = worldWith(5, p.man, p, 2);
+      world.men[p.man].temper = config.shop.tempers.steps;
+      world.men[p.man].tells = ["sal_puffs_faster", "vince_toothpick_stops", "donnie_grins", "donnie_goes_quiet"];
+      world.men[p.man].lookPoint = [3, 0.2, 0.5];
+      world.men[p.man].lookSince = 30;
+      const ticks = Math.ceil(((p.frames - 1) * config.clock.tickHz) / p.hz);
+      for (let tick = 0; tick <= 2 + ticks; tick++) {
+        const face = faceAt({ man: p.man, world, tick, config, performance: p, lastPerformance: p, body: { smile: 1, puff: 1, brow: 1 }, seat: SEAT });
+        faces += 1;
+        for (const name in face.shapes) {
+          const v = face.shapes[name]!;
+          if (v > most) most = v;
+          if (!(v >= 0 && v <= TOP)) faults.push(`${p.id} tick ${tick}: ${name} is ${v}`);
+        }
+        if (!face.line.closed) continue;
+        closed += 1;
+        // On a closure the mouth is the file's own, whatever the night adds.
+        for (const name in face.shapes) {
+          if (!isMouthShape(name, p.man, config)) continue;
+          const want = curveAt(p, name, face.line.frame) ?? 0;
+          if (Math.abs(face.shapes[name]! - want) > 1e-9) {
+            faults.push(`${p.id} tick ${tick}: on a closure ${name} is ${face.shapes[name]}, the file says ${want}`);
+            break;
+          }
+        }
+      }
+      if (faults.length > 20) break;
+    }
+    console.log(`faces: ${faces} faces of the bake's files with everything the night can add; ${closed} of them on a closure; largest value ${most}`);
+    expect(faults).toEqual([]);
+  });
   it("says how many files there were", () => {
     console.log(`faces: ${files.length} performance files under ${dir} at the time of this run`);
     expect(phaseOf(5, config.clock.tickHz, STEP_HZ, HZ)).toBe(1);
+  });
+});
+
+describe("the own thing on the lip", () => {
+  it("moves by the head's own numbers for each shape name, and stays put with none", async () => {
+    const { rideOf } = await import("../src/faces");
+    const rest = [0.01, -0.03, 0.09] as const;
+    expect(rideOf(rest, {}, { jawOpen: 1 })).toEqual([0.01, -0.03, 0.09]);
+    const at = rideOf(rest, { jawOpen: [0, -0.02, 0.001], mouthPucker: [0, 0, 0.004], notAShape: [1, 1, 1] }, { jawOpen: 0.5, mouthPucker: 1 });
+    expect(at[0]).toBeCloseTo(0.01, 9);
+    expect(at[1]).toBeCloseTo(-0.04, 9);
+    expect(at[2]).toBeCloseTo(0.0945, 9);
   });
 });

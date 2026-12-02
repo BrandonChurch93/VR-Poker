@@ -1,0 +1,230 @@
+{
+ "id": "D1.04",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.47,
+ "frames": 149,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.04.timing.passed",
+  "file": "public/audio/opus/voice/D1.04.json",
+  "sha": "c7fade4609329cc5"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.161,
+   "end": 0.211
+  },
+  {
+   "word": "know",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.261,
+   "end": 0.502
+  },
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 1.084,
+   "end": 1.185
+  },
+  {
+   "word": "watching",
+   "sounds": "W AA1 CH IH0 NG",
+   "from": "dictionary",
+   "start": 1.265,
+   "end": 1.627
+  },
+  {
+   "word": "you",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 1.687,
+   "end": 1.787
+  },
+  {
+   "word": "lose",
+   "sounds": "L UW1 Z",
+   "from": "dictionary",
+   "start": 1.888,
+   "end": 2.149
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 2.229,
+   "end": 2.35
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.099,
+   "end": 0.211
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.261,
+   "end": 0.332
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.332,
+   "end": 0.502
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.022,
+   "end": 1.155
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.155,
+   "end": 1.185
+  },
+  {
+   "word": 3,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.265,
+   "end": 1.309
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.309,
+   "end": 1.419
+  },
+  {
+   "word": 3,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.419,
+   "end": 1.492
+  },
+  {
+   "word": 3,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.492,
+   "end": 1.568
+  },
+  {
+   "word": 3,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.568,
+   "end": 1.627
+  },
+  {
+   "word": 4,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 1.687,
+   "end": 1.716
+  },
+  {
+   "word": 4,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.716,
+   "end": 1.787
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.888,
+   "end": 1.945
+  },
+  {
+   "word": 5,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.945,
+   "end": 2.067
+  },
+  {
+   "word": 5,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 2.067,
+   "end": 2.149
+  },
+  {
+   "word": 6,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.229,
+   "end": 2.312
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.312,
+   "end": 2.35
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "know",
+  "watching"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.04.wav"
+}

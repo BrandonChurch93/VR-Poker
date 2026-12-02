@@ -1,0 +1,98 @@
+// The radio sampler (kit/12-SOUND.md, section 9; Decision B52): its plan, its rows and its words. Nothing here
+// renders, sleeps or asks the network.
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error plain JavaScript helper command
+import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf } from "../tools/radiosampler.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { SOUND_TUNING, speakerBand } from "../tools/mix.mjs";
+// @ts-expect-error plain JavaScript helper
+import { classOf, plainRow, voicesOf } from "../tools/lib/mixer.mjs";
+// @ts-expect-error plain JavaScript helper
+import { bedIdsOf } from "../tools/lib/loader.mjs";
+import { TUNING } from "../src/sound/tuning";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const cfg = JSON.parse(readFileSync(join(repo, "config", "showcase.json"), "utf8"));
+const tickHz = cfg.clock.tickHz;
+const plan = planRadio(cfg.music, tickHz, TUNING.radioGapSeconds);
+
+describe("the radio sampler", () => {
+  it("plays the four pieces of music.radio in the config's order, 20 s of each from one quarter of its length, 3 s of static alone between two", () => {
+    expect(OWN).toMatchObject({ stretchSeconds: 20, startShare: 0.25 });
+    expect(plan.pieces.map((p: { id: string }) => p.id)).toEqual(cfg.music.radio.map((p: { id: string }) => p.id));
+    expect(plan.pieces).toHaveLength(4);
+    expect(plan.pieces.some((p: { id: string }) => p.id === cfg.music.tape.id)).toBe(false); // Donnie's tape is not the radio
+    plan.pieces.forEach((p: { fromSeconds: number; toSeconds: number; lengthSeconds: number; startTick: number; stopTick: number; offsetTicks: number }, i: number) => {
+      expect(Math.abs(p.fromSeconds - cfg.music.radio[i].seconds / 4)).toBeLessThanOrEqual(1 / tickHz);
+      expect(p.toSeconds - p.fromSeconds).toBeCloseTo(20, 6);
+      expect(p.toSeconds).toBeLessThan(p.lengthSeconds);
+      expect(p.stopTick - p.startTick).toBe(20 * tickHz);
+      expect(p.offsetTicks).toBe(Math.round((cfg.music.radio[i].seconds / 4) * tickHz));
+      if (i > 0) expect(p.startTick - plan.pieces[i - 1].stopTick).toBe(TUNING.radioGapSeconds * tickHz);
+    });
+    expect(plan.gaps).toHaveLength(3);
+    expect(plan.ticks).toBe(Math.round((OWN.openSeconds + 4 * 20 + 3 * TUNING.radioGapSeconds + OWN.endSeconds) * tickHz));
+    // The gap is the game's number, never one of the tool.
+    expect(SOUND_TUNING.radioGapSeconds).toBe(TUNING.radioGapSeconds);
+    expect(readFileSync(join(repo, "tools", "radiosampler.mjs"), "utf8")).not.toMatch(/gapSeconds\s*[:=]\s*\d/);
+    // A piece too short for its stretch is refused, not shortened.
+    expect(() => planRadio({ ...cfg.music, radio: [{ ...cfg.music.radio[0], seconds: 22 }] }, tickHz, 3)).toThrow("does not fit");
+  });
+  it("writes rows in the game's own shape: the static from the first tick under all of it, each piece on the radio's key at the radio's place, stopped with the room's fade", () => {
+    const at = [-0.99, 0.98, -0.89];
+    const rows = rowsOf(plan, { at, key: "radio", source: "radio", stopFadeTicks: 6, staticFadeTicks: 30 });
+    expect(rows).toHaveLength(1 + 2 * 4);
+    expect(rows[0]).toMatchObject({ tick: 0, action: "play", id: STATIC_ID, kind: "sound", loop: true, key: STATIC_ID, at });
+    const plays = rows.filter((r: { kind: string; action: string }) => r.kind === "music" && r.action === "play");
+    expect(plays.map((r: { id: string }) => r.id)).toEqual(cfg.music.radio.map((p: { id: string }) => p.id));
+    for (const r of plays) expect(r).toMatchObject({ key: "radio", at, loop: false, gain: 1 });
+    expect(plays.map((r: { offsetTicks: number }) => r.offsetTicks)).toEqual(plan.pieces.map((p: { offsetTicks: number }) => p.offsetTicks));
+    // As the mix reads them: the music is class radio, the static a bed, both out of the speaker's band; one piece at a time.
+    const beds = bedIdsOf(repo);
+    expect(classOf(plainRow(plays[0]), beds)).toBe("radio");
+    expect(classOf(plainRow(rows[0]), beds)).toBe("bed");
+    expect(speakerBand(plainRow(plays[0]))).toEqual(TUNING.radioBandHz);
+    expect(speakerBand(plainRow(rows[0]))).toEqual(TUNING.radioBandHz);
+    const { voices, notes } = voicesOf(rows, plan.ticks);
+    expect(notes).toHaveLength(0);
+    const music = voices.filter((v: { row: { kind: string } }) => v.row.kind === "music");
+    expect(music).toHaveLength(4);
+    music.forEach((v: { startTick: number; endTick: number }, i: number) => {
+      expect(v.endTick - v.startTick).toBe(20 * tickHz);
+      if (i > 0) expect(v.startTick).toBeGreaterThan(music[i - 1].endTick);
+    });
+    const still = voices.find((v: { row: { id: string } }) => v.row.id === STATIC_ID);
+    expect(still.startTick).toBe(0);
+    expect(still.endTick).toBeNull(); // it plays to the end
+  });
+  it("gives each piece one card with its title, its seconds and its credit line by music.creditPattern, and says the game's level and the gain on the opening card", () => {
+    expect(creditOf(cfg.music, cfg.music.radio[0])).toBe(`"${cfg.music.radio[0].title}" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/`);
+    const words = levelWords({ lufs: -18.07, truePeakDb: -2.18, programGainDb: 19.73, heldByPeak: false }, cfg.mix, [-5.6, 1.1]);
+    expect(words).toContain(`${cfg.mix.voiceLufs - cfg.mix.radioBelowVoiceDb} LUFS`);
+    expect(words).toContain("+19.73 dB");
+    expect(words).toContain("-18.07 LUFS");
+    expect(words).toContain("-5.6 to +1.1 dB");
+    expect(words).not.toMatch(/sacrifice|sounds? (good|right|clear|natural)/i);
+    const fps = cfg.formats.preview.fps;
+    const cards = cardsOf(plan, "/tmp/x", { nn: 8, fps, tickHz, level: words, gapSeconds: TUNING.radioGapSeconds });
+    expect(cards).toHaveLength(1 + 2 * 4);
+    expect(cards.reduce((a: number, c: { frames: number }) => a + c.frames, 0)).toBe(Math.round((plan.ticks / tickHz) * fps));
+    const own = cards.filter((c: { counter: string }) => /^piece \d of 4$/.test(c.counter));
+    expect(own).toHaveLength(4);
+    own.forEach((c: { title: string; frames: number; blocks: { text: string }[] }, i: number) => {
+      const p = plan.pieces[i];
+      expect(c.title).toBe(cfg.music.radio[i].title);
+      expect(c.frames).toBe(20 * fps);
+      expect(c.blocks[0].text).toBe(`seconds ${p.fromSeconds.toFixed(1)} to ${p.toSeconds.toFixed(1)} of ${p.lengthSeconds.toFixed(1)}`);
+      expect(c.blocks[1].text).toBe(creditOf(cfg.music, cfg.music.radio[i]));
+    });
+    expect(cards[0].blocks.map((b: { text: string }) => b.text).join(" ")).toContain("not a take of the game");
+  });
+  it("the beds are the ten rows of group beds and no others (Decision B60)", () => {
+    expect([...bedIdsOf(repo)].sort()).toEqual(["bed.fan_motor", "bed.neon", "bed.radio_static", "bed.room_tone", "bed.street", "fan.tick", "neon.flicker", "street.car_pass", "street.horn_far", "street.siren_pass"]);
+    for (const id of ["pour.stream", "lighter.flame", "tape.hiss", "spray.stream", "flare.burn", "ext.blast", "clip.buzz", "clip.cut"]) expect(classOf(plainRow({ tick: 0, id, loop: true }), bedIdsOf(repo))).toBe("sound");
+  });
+});
