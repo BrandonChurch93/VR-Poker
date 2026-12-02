@@ -292,20 +292,6 @@ export const soundLogOf = (take) => {
 };
 
 /**
- * The band of the one small speaker a row comes out of, or null: the radio's music and the static under it
- * through TUNING.radioBandHz, the tape's hiss through TUNING.tapeBandHz. The numbers are the live player's
- * own (src/sound/tuning.ts, read through tsx), never copied here. A piece of music played from a thing (the
- * tape in the boombox) is told by the row's `source` in src/sound/player.ts; the log this command reads has
- * no such field yet, so such a row gets the radio's band here: STATED, to be mended with the boombox.
- */
-// Decision B173 (the lead, Dec 2, 2026, 10:45 AM MT): the mixer follows the game. A band only where the game's
-// `bandOf` (src/sound/player.ts) gives one: a row on the radio's bus, which is the music, `bed.radio_static` and
-// `tape.hiss`; the tape's band for the tape's among them. `tape.buttons` and `tape.load` are a hand on the machine,
-// in the room, through no speaker: no band. tests/sound.band.test.ts holds this rule to the game's, row by row.
-export const speakerBand = (row) =>
-  row.kind === "music" ? (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : SOUND_TUNING.radioBandHz) : row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : row.id === "tape.hiss" ? SOUND_TUNING.tapeBandHz : null;
-
-/**
  * The tape over the radio (the lead's B107; the mixer follows the page, M40). The live player plays music from
  * a thing (Donnie's tape in the boombox) TUNING.tapeAboveRadioDb over the radio's level: liveLevelOf of
  * src/sound/player.ts. `isTape` is that file's own rule, word for word; the number is read from the page's own
@@ -313,6 +299,18 @@ export const speakerBand = (row) =>
  * against liveLevelOf itself.
  */
 export const isTape = (row) => row.id.startsWith("tape.") || (row.source != null && row.source !== "radio" && String(row.source).startsWith("thing:"));
+/**
+ * The band of the one small speaker a row comes out of, or null. The mixer follows the game (Decision B173, the
+ * lead, Dec 2, 2026, 10:45 AM MT): a band only where the game's `bandOf` (src/sound/player.ts) gives one. That is
+ * a row on the radio's bus: the music, `bed.radio_static` and `tape.hiss`. Among them the tape's rows (`isTape`,
+ * above: an id `tape.*`, or a piece played from a thing, which the log's `source` tells) go through
+ * TUNING.tapeBandHz and the others through TUNING.radioBandHz. `tape.buttons` and `tape.load` are a hand on the
+ * machine, in the room, through no speaker: no band. A line is a voice and has none. The numbers are the live player's own (src/sound/tuning.ts,
+ * read through tsx), never copied here. Held to the game's own function, row by row and source by source, by
+ * tests/tools.mix.test.ts, and for the list by tests/sound.band.test.ts.
+ */
+export const speakerBand = (row) => (row.kind !== "line" && (row.kind === "music" || row.id === "bed.radio_static" || row.id === "tape.hiss") ? (isTape(row) ? SOUND_TUNING.tapeBandHz : SOUND_TUNING.radioBandHz) : null);
+
 /** What a row is played over its class's level, in dB: the tape over the radio, 0 for every other row. */
 export const tapeAboveRadioDbOf = (row, cls) => {
   if (cls !== "radio" || !isTape(row)) return 0;

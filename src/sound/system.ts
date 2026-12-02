@@ -12,10 +12,13 @@
 //   the game        the plain sound of each of world.game.happenings (cards, money, the keys), at the
 //                   seat it happened at. FOR NOW: when the things of the table are real and sound for
 //                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
+//   the cards dealt every `dealt` row of world.things.happened: one piece of cards.deal a card, at
+//                   the place the card comes to rest, timed to its landing (src/sound/deal.ts, M49).
 import type { GameEvent } from "../game/events";
 import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { SOUND } from "./book";
+import { takeDealt } from "./deal";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
@@ -136,8 +139,8 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   switch (e.kind) {
     case "shuffle_started":
       return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
-    case "deal_started":
-      return { id: "cards.deal", source: "seat:Sal", force: TUNING.plainForce };
+    // The deal itself has no sound of its own: every card dealt sounds for itself where it lands
+    // (M49; `takeDealt`, src/sound/deal.ts). One sound a card, so none is added for the deal as a whole.
     case "ante_paid":
       return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
     case "move":
@@ -185,6 +188,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepFan(world, ctx);
     stepRadio(world, ctx, tick);
     if (options.gameSounds !== false) stepGame(world, ctx);
+    // The cards dealt (M49): read on every tick, because the table's row lives one tick.
+    takeDealt(world, ctx);
     stepTalk(world, ctx, tick);
   },
 });

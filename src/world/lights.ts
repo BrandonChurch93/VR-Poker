@@ -1,6 +1,9 @@
 // The live lights that match the room's three baked groups, for everything that moves (the men, the hands, loose
 // things): the lamp as a spot with a shadow, the neon as a point, the fill as a sky-and-ground light, and a stand-in
 // for the lamp's bounce (kit/03-METHOD.md stores bounce per group; that bake is the pipeline's and is not made yet).
+// The lamp has a second light at the same place, the wide one (the manager's word M46, the men's light): the lamp's
+// own spot ends about where the men's foreheads sit, so a face got its light from below. The wide light reaches the
+// faces from the bulb, dims and goes out with the lamp, and throws NO shadow: the room has one live shadow, the lamp's.
 // Every number is config/look.json's. Nothing random: where the bulb is drawn inside the shutter comes from the frame.
 import * as THREE from "three";
 import { look } from "../core/config";
@@ -15,6 +18,8 @@ export interface LightsNow extends GroupLevels {
 export interface WorldLights {
   group: THREE.Group;
   lamp: THREE.SpotLight;
+  /** The lamp's wide light for faces: at the lamp's place, no shadow, out when the lamp is out. */
+  wide: THREE.SpotLight;
   neon: THREE.PointLight;
   set(now: LightsNow, frame: FrameInfo): void;
 }
@@ -33,6 +38,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   lamp.shadow.radius = g.lamp.shadowRadius;
   lamp.shadow.camera.near = 0.05;
   lamp.shadow.camera.far = g.lamp.reachM;
+  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+  wide.name = "world.light.lamp-wide";
+  wide.castShadow = false;
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
@@ -40,7 +48,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   fill.name = "world.light.fill";
   const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
   bounce.name = "world.light.lamp-bounce";
-  group.add(lamp, lamp.target, neon, fill, bounce);
+  group.add(lamp, lamp.target, wide, wide.target, neon, fill, bounce);
   parent.add(group);
   const down = new THREE.Vector3();
   const side = new THREE.Vector3();
@@ -58,9 +66,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     lamp.target.position.copy(lamp.position).add(down);
     lamp.intensity = live.lamp;
     lamp.castShadow = live.lamp > 0;
+    wide.position.copy(lamp.position);
+    wide.target.position.copy(lamp.target.position);
+    wide.intensity = live.wide;
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
   };
-  return { group, lamp, neon, set };
+  return { group, lamp, wide, neon, set };
 };

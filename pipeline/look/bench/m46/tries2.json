@@ -1,0 +1,5 @@
+[
+ {"name":"d0-2.6-b25","wide":{"strength":2.6,"decay":0},"bounce":0.25},
+ {"name":"up05-d0-2.3-b25","wide":{"strength":2.3,"decay":0,"up":0.5},"bounce":0.25},
+ {"name":"up05-d0-3.0-b25","wide":{"strength":3.0,"decay":0,"up":0.5},"bounce":0.25}
+]
