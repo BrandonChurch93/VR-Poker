@@ -67,9 +67,10 @@ const server = await createServer({
   root,
   logLevel: "error",
   clearScreen: false,
-  server: { host: "127.0.0.1", port, strictPort: true },
-  // Pre-bundle both before the page loads: a dependency Vite first meets at the dynamic import makes it
-  // re-bundle and reload the page in the middle of a test.
+  // No file watching and no hot reload: a file saved under the repo while a test runs must not reload the page.
+  server: { host: "127.0.0.1", port, strictPort: true, hmr: false, watch: null },
+  // Pre-bundle both before the page loads, so the first dynamic import of the emulator does not wait for
+  // Vite to bundle it (and can never trigger Vite's reload after finding a new dependency).
   optimizeDeps: { include: ["three", "iwer"] },
 });
 await server.listen();
@@ -80,6 +81,9 @@ const cases = [
   { id: "emulator.film", mode: "emulator", points: film, width: W, height: H, still: "left", input: true },
   { id: "emulator.rough", mode: "emulator", points: rough, width: W, height: H, still: "none" },
 ];
+// Controls: the same heads built with no shapes at all, to show what carrying 69 shapes costs by itself.
+cases.push({ id: "plain.film.noShapes", mode: "plain", points: film, width: W, height: H, still: "none", targets: 0 });
+cases.push({ id: "emulator.film.noShapes", mode: "emulator", points: film, width: W, height: H, still: "none", targets: 0 });
 if (big) cases.push({ id: "emulator.film.bigWindow", mode: "emulator", points: film, width: 3360, height: 1760, still: "none", note: "window size chosen by this script (1680x1760 an eye), not a size the emulator gives" });
 
 const results = [];
@@ -91,7 +95,7 @@ for (const c of cases) {
   // A fresh browser for every case, so one case's memory never slows the next.
   const { browser, page, consoleLines } = await launch({ width: c.width, height: c.height });
   try {
-    const url = `http://127.0.0.1:${port}/tools/emulator/index.html?points=${c.points}&w=${c.width}&h=${c.height}${c.mode === "emulator" ? "&xr=emulator" : ""}`;
+    const url = `http://127.0.0.1:${port}/tools/emulator/index.html?points=${c.points}&w=${c.width}&h=${c.height}${c.mode === "emulator" ? "&xr=emulator" : ""}${c.targets !== undefined ? `&targets=${c.targets}` : ""}`;
     await page.goto(url, { waitUntil: "load" });
     await page.waitForFunction(() => window.emuHarness, null, { timeout: 180000 });
     await page.evaluate(() => window.emuHarness.ready);
@@ -108,7 +112,7 @@ for (const c of cases) {
     }
     // How the cost grows with the number of shapes in use: the same frame number, n shapes a head.
     const growth = [];
-    for (const n of [0, 1, 10, 35, 69]) {
+    for (const n of c.targets === 0 ? [] : [0, 1, 10, 35, 69]) {
       const g = await page.evaluate(async (count) => {
         const h = window.emuHarness;
         h.setActive(count);
@@ -128,6 +132,16 @@ for (const c of cases) {
       }, n);
       growth.push({ activeShapesPerHead: n, firstFrameDrawMs: round(g[0].drawMs), drawMs: stats(g.map((f) => f.drawMs)), stepMs: stats(g.map((f) => f.stepMs)), readBack: g[0].active });
     }
+    // The room, table and lamp alone: what is left is what the three heads cost.
+    const empty = await page.evaluate(async () => {
+      const h = window.emuHarness;
+      h.setHeadsVisible(false);
+      await h.run(3);
+      const frames = await h.run(9);
+      h.setHeadsVisible(true);
+      await h.run(1);
+      return frames.map((f) => ({ drawMs: f.drawMs, calls: f.calls, triangles: f.triangles }));
+    });
     const info = await page.evaluate(() => {
       const i = window.emuHarness.info();
       delete i.shapeNames;
@@ -216,6 +230,8 @@ for (const c of cases) {
       triangles: last.triangles,
       lastPixel: last.pixel,
       growth,
+      withoutHeads: { drawMs: stats(empty.map((f) => f.drawMs)), drawCalls: empty[0].calls, triangles: empty[0].triangles },
+      emulatorOwnMs: c.mode === "emulator" ? stats(run.map((f) => f.stepMs - f.drawMs)) : null,
       geometryBuildMs: info.buildMs,
       morphFloatMbPerHead: info.heads[0].morphFloatMb,
       emulator: info.emulator,
@@ -225,6 +241,7 @@ for (const c of cases) {
     };
     results.push(result);
     console.log(`${c.id}: draw ${result.drawMs.median} ms median (p10 ${result.drawMs.p10}, p90 ${result.drawMs.p90}), whole step ${result.stepMs.median} ms, ${result.drawCalls} draw calls, ${result.triangles} triangles, canvas ${info.canvas.width}x${info.canvas.height}, ${result.wallSeconds} s`);
+    console.log(`   heads hidden: draw ${result.withoutHeads.drawMs.median} ms median, ${result.withoutHeads.drawCalls} draw calls`);
     for (const g of growth) console.log(`   ${g.activeShapesPerHead} shapes a head: draw ${g.drawMs.median} ms median`);
   } catch (e) {
     exitCode = 1;
@@ -272,6 +289,8 @@ const out = {
     framesTimed: frames,
     warmupFrames: warmup,
     growth: "9 draws of frame 1000 with exactly n shapes in use on each head, after 3 settling frames",
+    withoutHeads: "9 draws with the three heads hidden, after 3 settling frames: the room box, the table disc and the lamp's shadow pass alone",
+    emulatorOwnMs: "stepMs minus drawMs of the same frame",
   },
   cases: results,
   inputProof,

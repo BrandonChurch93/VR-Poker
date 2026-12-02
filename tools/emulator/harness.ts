@@ -8,6 +8,7 @@
 //
 // The emulator module is reached only by the dynamic import below, behind the address parameter.
 // The emulator is not a headset: what a real Quest 3 does stays UNKNOWN.
+/// <reference types="vite/client" />
 import * as THREE from "three";
 import config from "../../config/showcase.json";
 import type { Emulator } from "./xr-emulator";
@@ -22,11 +23,13 @@ let width = Number(params.get("w") ?? config.formats.preview.width);
 let height = Number(params.get("h") ?? config.formats.preview.height);
 
 // Every face shape named in faces.shapes: 52 ARKit names, 15 visemes and the extras of every man.
-const shapeNames: string[] = [
+// ?targets=0 builds the heads with no shapes at all: the control that shows what the shapes cost.
+const allShapeNames: string[] = [
   ...config.faces.shapes.arkit,
   ...config.faces.shapes.visemes,
   ...Object.values(config.faces.shapes.extras as Record<string, string[]>).flat(),
 ];
+const shapeNames = allShapeNames.slice(0, Number(params.get("targets") ?? allShapeNames.length));
 
 // ---- seeded numbers (never Math.random) ----
 const mulberry32 = (a: number) => () => {
@@ -229,9 +232,11 @@ const buildHead = (headSeed: number, count: number): HeadBuild => {
     morphNormals.push(na);
     morphBytes += dp.byteLength + dn.byteLength;
   });
-  geometry.morphAttributes.position = morphPositions;
-  geometry.morphAttributes.normal = morphNormals;
-  geometry.morphTargetsRelative = true;
+  if (targets.length > 0) {
+    geometry.morphAttributes.position = morphPositions;
+    geometry.morphAttributes.normal = morphNormals;
+    geometry.morphTargetsRelative = true;
+  }
   geometry.computeBoundingSphere();
   return { geometry, vertices: n, triangles: index.length / 3, morphBytes };
 };
@@ -326,9 +331,10 @@ const shapeCount = shapeNames.length;
 let fixedActive: number | null = null; // null: 8 to 12 a head, by the formula
 const setInfluences = (frame: number) => {
   heads.forEach((head, h) => {
-    const inf = head.morphTargetInfluences!;
+    const inf = head.morphTargetInfluences;
+    if (!inf || shapeCount === 0) return;
     inf.fill(0);
-    const active = fixedActive ?? 8 + ((frame + h) % 5);
+    const active = Math.min(shapeCount, fixedActive ?? 8 + ((frame + h) % 5));
     const base = (frame * 7 + h * 23) % shapeCount;
     for (let k = 0; k < active; k++) {
       const i = (base + k * 13) % shapeCount; // 13 shares no factor with 69, so the indices are distinct
@@ -375,7 +381,7 @@ const drawOnce = (wantStill: "none" | "full" | "left"): Omit<FrameResult, "stepM
     calls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     pixel: Array.from(pixel),
-    activePerHead: heads.map((h) => h.morphTargetInfluences!.filter((v) => v !== 0).length),
+    activePerHead: heads.map((h) => (h.morphTargetInfluences ?? []).filter((v) => v !== 0).length),
     still,
   };
 };
@@ -399,7 +405,10 @@ const xrLoop = (_time: number, frame?: XRFrame) => {
 };
 
 const startEmulator = async () => {
-  const mod = await import("./xr-emulator"); // the only way to the emulator: tests only
+  // The only way to the emulator. A build made with VITE_XR_EMULATOR=off has no emulator file at all: the
+  // condition is a constant there and the bundler drops the import (MEASURED, README.md).
+  const mod = import.meta.env.VITE_XR_EMULATOR === "off" ? null : await import("./xr-emulator");
+  if (!mod) throw new Error("This build was made without the emulator.");
   emulator = mod.installEmulator();
   const device = emulator.device;
   // Sit the emulated head where the plain camera sits, looking the same way.
@@ -526,8 +535,8 @@ const api = {
         name: h.name,
         vertices: builds[i].vertices,
         triangles: builds[i].triangles,
-        morphTargets: h.morphTargetInfluences!.length,
-        morphNamesMatch: shapeNames.every((n, k) => h.morphTargetDictionary![n] === k),
+        morphTargets: h.morphTargetInfluences?.length ?? 0,
+        morphNamesMatch: shapeNames.every((n, k) => h.morphTargetDictionary?.[n] === k),
         morphFloatMb: Math.round((builds[i].morphBytes / 2 ** 20) * 10) / 10,
       })),
       buildMs: Math.round(buildMs),
@@ -551,6 +560,10 @@ const api = {
   /** null: 8 to 12 shapes a head by the formula. A number: exactly that many a head. */
   setActive: (n: number | null) => {
     fixedActive = n;
+  },
+  /** Hides or shows the three heads, to time the room, table and lamp alone. */
+  setHeadsVisible: (visible: boolean) => {
+    for (const h of heads) h.visible = visible;
   },
   setFrame: (n: number) => {
     frameNumber = n;
