@@ -161,6 +161,7 @@
   "game.triggers.winsInARow",
   "game.triggers.lossesInARow",
   "game.pourTellHands",
+  "game.orderedRowsWhole",
   "seat.tableDiameterM",
   "seat.tableHeightM",
   "seat.eyeAboveTableM",

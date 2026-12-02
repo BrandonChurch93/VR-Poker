@@ -1,0 +1,98 @@
+"""Stills of a built head file for a job written by pipeline/faces/strip.ts: one still for each mix and view.
+
+  .tools/blender/blender --background --factory-startup --python pipeline/faces/strip_stills.py -- <job.json>
+
+The head is read from the .glb as the game gets it. The cigar is moved by the file's own rideM (weight times
+the move, summed), as the game moves it; a still with "cigar": "out" does not draw it. The eyes do not turn.
+The light and the backdrop are the head builder's (pipeline/blender/look/look.json, render: read, not written),
+the camera's places are those of its pose_stills.py:
+  player  from the front, 1.2 m away and 8 degrees above (the builder's stand-in for the player's eye, STATED)
+  front   straight from the front
+The picture is centred a little above the place where the cigar crosses the lips, so brows and chin are in it.
+It writes <folder>/<letter>_<view>.png and nothing else, and reads no file under references/approved/.
+"""
+import json, math, os, struct, sys
+import bpy
+from mathutils import Vector
+
+JOB = json.load(open(sys.argv[sys.argv.index("--") + 1]))
+ROOT = os.getcwd()
+R = json.load(open(os.path.join(ROOT, "pipeline/blender/look/look.json")))["render"]
+GLB = JOB["head"]
+W, H = JOB["size"]
+ACROSS = JOB["acrossM"]
+VIEWS = {"front": ((0, -1, 0), None), "player": ((0, -math.cos(math.radians(8)), math.sin(math.radians(8))), 1.2)}
+
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o)
+bpy.ops.import_scene.gltf(filepath=GLB)
+b = open(GLB, "rb").read()
+J = json.loads(b[20:20 + struct.unpack("<I", b[12:16])[0]])
+ride = next(n for n in J["nodes"] if n.get("name") == "cigar")["extras"]["rideM"]
+head, cigar = bpy.data.objects["head"], bpy.data.objects["cigar"]
+home = cigar.location.copy()
+place = cigar.matrix_world.translation.copy()
+sc = bpy.context.scene
+sc.render.engine = "CYCLES"
+sc.cycles.device = "CPU"
+sc.cycles.samples = int(JOB.get("samples", 24))
+sc.cycles.use_denoising = True
+sc.view_settings.view_transform = "Standard"
+w = bpy.data.worlds.new("w")
+w.use_nodes = True
+nt = w.node_tree
+bg = nt.nodes["Background"]
+bg.inputs[0].default_value = (0.82, 0.82, 0.82, 1)
+bg.inputs[1].default_value = R["world"]
+seen = nt.nodes.new("ShaderNodeBackground")
+seen.inputs[0].default_value = (R["backdrop"],) * 3 + (1,)
+mix, lp = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeLightPath")
+nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+nt.links.new(bg.outputs[0], mix.inputs[1])
+nt.links.new(seen.outputs[0], mix.inputs[2])
+nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
+sc.world = w
+L = bpy.data.lights.new("key", "AREA")
+L.energy, L.size = R["keyWatts"], 1.6
+lo = bpy.data.objects.new("key", L)
+lo.location = (-0.9, -1.7, 0.8)
+sc.collection.objects.link(lo)
+lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+cam = bpy.data.cameras.new("cam")
+cam.sensor_fit, cam.sensor_width = "HORIZONTAL", 24
+co = bpy.data.objects.new("cam", cam)
+sc.collection.objects.link(co)
+sc.camera = co
+sc.render.resolution_x, sc.render.resolution_y = W, H
+sc.render.resolution_percentage = 100
+sc.render.image_settings.file_format = "PNG"
+centre = Vector((0.0, place.y + 0.02, place.z + 0.022))
+os.makedirs(JOB["folder"], exist_ok=True)
+kb = head.data.shape_keys.key_blocks
+for s in JOB["stills"]:
+    wts = s["shapes"]
+    missing = [k for k in wts if k not in kb]
+    if missing:
+        raise SystemExit(f"FAIL: the file has no shape {missing}")
+    for k in kb:
+        if k.name != "Basis":
+            k.value = wts.get(k.name, 0.0)
+    mv = Vector((0, 0, 0))
+    for k, x in wts.items():
+        m = ride.get(k)
+        if m:
+            mv += x * Vector((m[0], -m[2], m[1]))  # the file's frame (Y up, +Z front) to Blender's (Z up, -Y front)
+    cigar.location = home + mv
+    cigar.hide_render = s.get("cigar") == "out"
+    for ch in cigar.children_recursive:
+        ch.hide_render = cigar.hide_render
+    for v in JOB["views"]:
+        d, dist = VIEWS[v]
+        d = Vector(d).normalized()
+        far = dist if dist is not None else 1.2
+        cam.lens = far * cam.sensor_width / ACROSS
+        co.location = centre + d * far
+        co.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = os.path.join(ROOT, JOB["folder"], f"{s['letter']}_{v}.png")
+        bpy.ops.render.render(write_still=True)
+        print("STILL", sc.render.filepath, "ride mm", [round(x * 1000, 1) for x in mv])

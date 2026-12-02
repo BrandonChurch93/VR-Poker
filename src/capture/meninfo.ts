@@ -32,6 +32,15 @@ export const manInfoOf = (scene: SceneState, puppet?: PuppetState): ManInfo => {
   return { drawn: "built", why: scene.why, set: set === "rough" || set === "film" ? set : null };
 };
 
+/**
+ * The units of the kit whose built shape the scene in use draws (the note under the picture, M53): today the
+ * men by `info().men`. A man whose files fell back to the stand-in is "stand-in" there and is not in the list.
+ */
+export const builtUnits = (men: Readonly<Record<string, ManInfo>> | null): string[] =>
+  Object.entries(men ?? {})
+    .filter(([, info]) => info.drawn === "built")
+    .map(([man]) => man.toLowerCase());
+
 /** `info().assets`: the set the men in the scene were really loaded from; with no built man in it, the set of the tier, as before. */
 export const assetsOf = (men: Readonly<Record<string, ManInfo>> | null, ofTier: AssetSet): AssetSet => {
   for (const m of Object.values(men ?? {})) if (m.drawn === "built" && m.set) return m.set;

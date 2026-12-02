@@ -260,11 +260,14 @@ export interface TakeAnswer {
  * without the guard. It is needed because two renders of one take are not the same samples in this
  * browser (MEASURED, see the README): only one render can be set against itself bit for bit.
  */
-export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number; tap?: boolean } = {}): Promise<TakeAnswer> => {
+export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number; tap?: boolean; set?: "first" | "second"; rate?: number } = {}): Promise<TakeAnswer> => {
   const take = typeof takeUrl === "string" ? ((await (await fetch(takeUrl)).json()) as Take) : madeUp(takeUrl);
   const { manifest } = readManifest(await (await fetch(manifestUrl)).json()) as { manifest: Manifest };
   const seconds = take.ticks / clock.tickHz + (options.tailSeconds ?? 1);
-  const ctx = new OfflineAudioContext(options.tap ? 4 : 2, Math.round(seconds * RATE), RATE);
+  // `rate`: the render's own rate, for a device that does not run at 48000 Hz (the measure of
+  // src/sound/testing/peakplaces.mjs). `set`: which of the list's two sets of files is decoded.
+  const rate = options.rate ?? RATE;
+  const ctx = new OfflineAudioContext(options.tap ? 4 : 2, Math.round(seconds * rate), rate);
   // With the tap, the player's output is a plain two-channel point that goes to channels 0 and 1.
   let end: AudioNode = ctx.destination;
   let merger: ChannelMergerNode | null = null;
@@ -300,7 +303,7 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
     const key = `${r.id}#${n}`;
     if (asked.has(key)) continue;
     asked.add(key);
-    const url = urlOfFile(manifest, "first", item.pieces[n].file, manifestUrl);
+    const url = urlOfFile(manifest, options.set ?? "first", item.pieces[n].file, manifestUrl);
     jobs.push(
       (async () => {
         const got = url ? await fetch(url) : null;
@@ -369,7 +372,7 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
     }
     return dbOf(own);
   });
-  const peakTick = Math.min(take.ticks, Math.floor((at / RATE) * clock.tickHz));
+  const peakTick = Math.min(take.ticks, Math.floor((at / rate) * clock.tickHz));
   return { preset: take.preset, seed: take.seed, ticks: take.ticks, seconds, frames: out.length, rows: take.sound.length, files: buffers.size, notOnList: [...notOnList].sort(), notFetched, stats: player.stats(), samplePeakDb, peakTick, soundingAtPeak: soundingAt[peakTick] ?? [], overFullScale: over };
 };
 
