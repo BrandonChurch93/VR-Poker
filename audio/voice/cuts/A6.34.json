@@ -2,51 +2,53 @@
  "id": "A6.34",
  "speaker": "Vince",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.34",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.34.take1",
  "model": "eleven_v4",
  "voice_id": "C9irrDLknTy8Zt3d9QPK",
  "text_sent": "[flat, even] Call.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 11.77,
-  "end": 12.055
+  "file": "audio/voice/source/A6.34.take1.wav",
+  "start": 0.1,
+  "end": 0.96
  },
- "seconds": 0.285,
+ "seconds": 0.86,
  "words": {
-  "start": 0.051,
-  "end": 0.237
+  "start": 0.06,
+  "end": 0.86
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.129,
-   "end": 0.051
+   "start": 0.033,
+   "end": 0.06
   },
   {
    "c": "C",
-   "start": 0.051,
-   "end": 0.096
+   "start": 0.06,
+   "end": 0.16
   },
   {
    "c": "a",
-   "start": 0.096,
-   "end": 0.141
+   "start": 0.16,
+   "end": 0.26
   },
   {
    "c": "l",
-   "start": 0.141,
-   "end": 0.186
+   "start": 0.26,
+   "end": 0.36
   },
   {
    "c": "l",
-   "start": 0.186,
-   "end": 0.231
+   "start": 0.36,
+   "end": 0.46
   },
   {
    "c": ".",
-   "start": 0.231,
-   "end": 0.237
+   "start": 0.46,
+   "end": 0.86
   }
  ],
  "matched": "letter for letter",
