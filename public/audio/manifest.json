@@ -235,7 +235,7 @@
       "start": 0.5,
       "end": 8.5
      },
-     "peakDb": -8.9,
+     "peakDb": -18.3,
      "id": "pour.stream",
      "take": 1
     }
@@ -1630,8 +1630,8 @@
     "kind": "loop",
     "group": "drinks",
     "take": 1,
-    "source": "audio/sfx/source/pour.stream.take1.wav",
-    "machineChecks": "not passed: its one remake is due",
+    "source": "audio/sfx/source/pour.stream.take1.remake.wav",
+    "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
     "gainDb": 0,
     "sounding": {
      "start": 0,
@@ -1643,8 +1643,8 @@
      "source": {
       "pass": false,
       "lines": [
-       "PASS: the loop's join: the step from the last sample to the first is 0.00159; the largest step between neighbours within 0.05 s of the join is 0.01668 (allowed 1 times that)",
-       "FAIL: the loop's two ends: the first second is -49.7 dB and the last -47.5 dB (2.24 dB apart; allowed 1 dB)"
+       "PASS: the loop's join: the step from the last sample to the first is 0.00087; the largest step between neighbours within 0.05 s of the join is 0.03487 (allowed 1 times that)",
+       "FAIL: the loop's two ends: the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)"
       ]
      },
      "sets": {
@@ -1659,8 +1659,8 @@
          "pass": false,
          "decodedSamples": 432000,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00132; the largest step between neighbours within 0.05 s of the join is 0.01707 (allowed 1 times that)",
-          "FAIL: the loop's two ends: the first second is -49.7 dB and the last -47.5 dB (2.16 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00014; the largest step between neighbours within 0.05 s of the join is 0.03118 (allowed 1 times that)",
+          "FAIL: the loop's two ends: the first second is -47.2 dB and the last -44.2 dB (2.96 dB apart; allowed 1 dB)"
          ]
         }
        ]
@@ -1676,8 +1676,8 @@
          "pass": false,
          "decodedSamples": 432000,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00075; the largest step between neighbours within 0.05 s of the join is 0.01576 (allowed 1 times that)",
-          "FAIL: the loop's two ends: the first second is -50.0 dB and the last -47.8 dB (2.23 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00002; the largest step between neighbours within 0.05 s of the join is 0.03095 (allowed 1 times that)",
+          "FAIL: the loop's two ends: the first second is -47.5 dB and the last -44.5 dB (2.96 dB apart; allowed 1 dB)"
          ]
         }
        ]
@@ -1687,35 +1687,35 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/pour.stream.ogg",
-      "bytes": 199267,
-      "sha256": "238cff89bd1fdbff",
+      "bytes": 213771,
+      "sha256": "eb3da99a07603a8d",
       "seconds": 9,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -8.9,
+      "peakDb": -18.3,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 432000 samples at 48000 Hz",
         "PASS: the shipped file's length: 9.000 s on disk against 9.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/pour.stream.mp3",
       "bytes": 217172,
-      "sha256": "a34039f27dbdc56a",
+      "sha256": "11ff786fb47bc0c5",
       "seconds": 9,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -9.2,
+      "peakDb": -18.6,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 432000 samples at 48000 Hz",
         "PASS: the shipped file's length: 9.000 s on disk against 9.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.2 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
