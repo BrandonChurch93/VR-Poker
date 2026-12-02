@@ -286,9 +286,30 @@ export const buildPage = (): PageHandle => {
   };
   requestAnimationFrame(loop);
 
+  /**
+   * The engine says a headset session has ended (Page.onSessionEnd): by the headset's own button, by the
+   * browser, or with the night. The page's own frames do not run while a session draws, so this is how
+   * the page hears of it. Back to the state before "seated": the panel shows and "Sit down" can be pressed again.
+   */
+  const sessionEnded = () => {
+    if (state !== "seated" || !page) return;
+    let over = false;
+    try {
+      over = page.world().ui.screen === "over";
+    } catch {
+      over = false;
+    }
+    page.standUp();
+    inHeadset = false;
+    set("first", over ? copy.page.over : "");
+    fit();
+    if (now() === "first") sit.focus();
+  };
+
   return (built = {
     attach(given) {
       page = given;
+      given.onSessionEnd(sessionEnded);
       given.canHeadset().then(
         (can) => void (headset = can),
         () => void (headset = false),

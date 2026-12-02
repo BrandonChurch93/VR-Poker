@@ -1,0 +1,90 @@
+// The headset session, the part that touches the browser (kit/05-ARCHITECTURE.md, Modes; the logic is
+// src/core/headset.ts). On "Sit down" where the browser can: the session is asked for, the renderer is
+// given it, and from then on every frame comes from the session's own loop (renderer.setAnimationLoop),
+// drawn by the headset's two cameras. The room is placed once, on the first frame that has the player's
+// head: an offset space puts the room's origin so the felt is `seat.eyeAboveTableM` below the player's own
+// eyes (config, seat.note), and every pose read afterwards (the head, the hands, the cameras) is in room
+// space with no other arithmetic. "Set my seat again" on the watch places it again.
+//
+// Nothing here has been run on a headset: it is proven in the WebXR emulator only (tools/emulator; the
+// emulator is not a headset). What a real Quest 3 does is UNKNOWN.
+import type * as THREE from "three";
+import type { ShowcaseConfig } from "../core/config";
+import { HEADSET_MODE, HEADSET_SPACE, headsetSessionInit, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
+import { headFromXR } from "../hands/sources/tracked";
+import type { Pose } from "../core/world";
+
+export interface HeadsetSession {
+  /**
+   * The top of every frame of the session: places the seat when it is not placed (or `again` is true), and
+   * reads the head and the hands in room space. False on a frame that must not be stepped or drawn: the
+   * headset gave no head yet, or the seat was placed in this very frame (its cameras still have the old space).
+   */
+  frame(frame: unknown, again?: boolean): boolean;
+  /** The newest frame read, in room space; null before the seat is placed. */
+  latest(): HeadsetFrame | null;
+  /** The room's origin in the headset's floor space; null before the seat is placed. */
+  seat(): Pose | null;
+  /** How many frames the session has given, and how many times the seat was placed. */
+  counts(): { frames: number; seated: number };
+  ended(): boolean;
+  /** Ends the session. Resolves when it has ended (at once if it already has). */
+  end(): Promise<void>;
+}
+
+interface XRLike {
+  requestSession(mode: string, init: unknown): Promise<unknown>;
+}
+
+/** Asks for the session and gives it to the renderer. Must be called from the press itself (a browser asks for that). */
+export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGLRenderer; config: ShowcaseConfig; onEnd: () => void }): Promise<HeadsetSession> => {
+  const { renderer, config } = o;
+  const session = (await o.xr.requestSession(HEADSET_MODE, { requiredFeatures: [...headsetSessionInit.requiredFeatures], optionalFeatures: [...headsetSessionInit.optionalFeatures] })) as XRSession;
+  let ended = false;
+  let whenEnded: () => void = () => {};
+  const hasEnded = new Promise<void>((resolve) => (whenEnded = resolve));
+  session.addEventListener("end", () => {
+    if (ended) return;
+    ended = true;
+    o.onEnd();
+    whenEnded();
+  });
+  renderer.xr.enabled = true;
+  renderer.xr.setReferenceSpaceType(HEADSET_SPACE);
+  await renderer.xr.setSession(session);
+  // The headset's own floor space, as the renderer asked for it. The room's space is an offset of this one.
+  const base = renderer.xr.getReferenceSpace() as XRReferenceSpace;
+  let room: XRReferenceSpace | null = null;
+  let seat: Pose | null = null;
+  let latest: HeadsetFrame | null = null;
+  let frames = 0;
+  let seated = 0;
+
+  return {
+    frame(given, again = false) {
+      const frame = given as XRHeadsetFrameLike;
+      frames++;
+      let fresh = false;
+      if (!room || again) {
+        const head = headFromXR(frame, base);
+        if (!head) return false;
+        seat = seatFromHead(head, config);
+        // The offset is the pose of the new space's origin in the base space: the room's origin, by the seat.
+        room = base.getOffsetReferenceSpace(new XRRigidTransform({ x: seat.p[0], y: seat.p[1], z: seat.p[2] }, { x: seat.q[0], y: seat.q[1], z: seat.q[2], w: seat.q[3] }));
+        renderer.xr.setReferenceSpace(room);
+        seated++;
+        fresh = true;
+      }
+      latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room);
+      return !fresh;
+    },
+    latest: () => latest,
+    seat: () => seat,
+    counts: () => ({ frames, seated }),
+    ended: () => ended,
+    end: async () => {
+      if (!ended) await session.end().catch(() => {});
+      await hasEnded;
+    },
+  };
+};
