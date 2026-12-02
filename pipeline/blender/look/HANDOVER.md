@@ -131,6 +131,26 @@ index de128068..00c836c7 100644
        },
 ```
 
+### The speck at his right mouth corner: one weight raises it (read 2:18 to 2:22 PM, after the hand-over's mail)
+
+- SEEN on close stills of the pushed film head from the player's eye (`pose_stills.py`, `--height=0.2
+  --size=720`, crops enlarged 2 times; read by eye, STATED): a small dark tick at the tip of his right mouth
+  corner (the viewer's left) with mouthSmileRight 1 alone and with mouthSmileRight 0.5 alone; with the
+  laugh as pushed, with face C's weights and with face D's weights. NOT seen: all weights 0; the clench
+  alone (1 and 0.7); mouthFrown 0.4 and 0.4 alone; mouthSmileLeft 1 alone. With the rest preset and with
+  mouthShrugLower 0.6 alone the lip line's end has a short kink and no dark tick. With the rest preset plus
+  today's smile mix (r17's B) the place shows a small pale nick. cheekSquint 0.9 and 0.9 alone: the lip
+  line's end is a little darker; not a tick I can be sure of.
+- So by my reading mouthSmileRight raises it. It is NOT from this builder's pushes: the same tick is seen at
+  the same place on the build in `out/work/h8/base` (made from 5700592e, the game's head; STATED from my
+  notes) with the same three weight sets.
+- What it is in the mesh: UNKNOWN (not looked at: which triangles, the mouth bag or the lip's inner faces).
+  Next: find the points at the corner's tip that mouthSmileRight moves, and look at the faces there from
+  inside. `dot.sh` is replaced by these stills; it was not run.
+- Sheets (every panel labelled on the picture; in `out/work/h8/sheets/`, sent to the lead 2:24 PM):
+  `speck_0221_one_weight.jpg`, `speck_0220_mixes.jpg`, `speck_0222_base_vs_pushed.jpg`, `speck_0219_rest.jpg`.
+  Commands: three runs of `pose_stills.py`, 64 s (6 stills), about 35 s (3), about 40 s (5).
+
 ### The smile, for the faces' owner (B257, point 2). Not built into any file
 
 - Face D's numbers (STATED: the weights of my still `psmile3`): sal_cigarClench 1.0, mouthSmileLeft 1.0,
@@ -157,8 +177,8 @@ index de128068..00c836c7 100644
 - Side hair "saw-toothed, knobbly outline; the brown fades in blotches": the head's (my fringe; paint by
   point).
 - "A small dark speck or tick just outside the corner" (viewer's left): the head's. r17 saw it in all
-  eight, A and B too, so no raised weight of the proposal makes it. Cause UNKNOWN. `out/work/h8/dot.sh`
-  (each raised weight alone on a still) is written and was NOT run.
+  eight, A and B too, so no raised weight of the proposal makes it. Read since: mouthSmileRight raises it
+  (the part above); what it is in the mesh is UNKNOWN.
 - "Dark slit where the right ear meets the head" (front views): the head's (the ears' sculpt). Cause UNKNOWN.
 - The forehead's "thin sharp crease that stops dead at each brow" (A and C): the head's (the two forehead
   wrinkles of the sculpt under browInnerUp and browOuterUp at 1; the brow's lift covers their ends).
@@ -297,7 +317,8 @@ Before every push: the approved folder clean, fetch, merge of origin/main as a c
 - The laugh: face C's weights, commit cefd6234 on the hand-off branch `scratch/laugh-c`, not on this branch:
   the faces' check fails until the faces' owner bakes 92 rows again.
 - The smile: face D's numbers are for the faces' owner. Nothing of it is in any file.
-- The speck at the mouth corner (r17, all eight pictures): cause UNKNOWN; `dot.sh` written, not run.
+- The speck at the mouth corner (r17, all eight pictures): mouthSmileRight raises it, on the game's head
+  too; what it is in the mesh is UNKNOWN. See "The last hour first".
 
 ## The fringe (4ceb752e), all MEASURED unless marked
 
