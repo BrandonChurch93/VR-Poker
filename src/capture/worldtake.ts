@@ -35,7 +35,7 @@ export interface NightOptions {
   /** In place of the preset's memory: what live play read from the browser's storage. */
   memory?: TalkMemory;
   captions?: boolean;
-  /** A row of script/lines.json said at the preset's start (the address's `line`). A stand-in: see src/core/standins/talk.ts, say(). */
+  /** A row of script/lines.json said at the preset's start (the address's `line`). Said through the talk (src/talk, say). */
   line?: string | null;
 }
 
