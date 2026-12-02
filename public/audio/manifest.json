@@ -327,6 +327,35 @@
     }
    ]
   },
+  "money.handle": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/money.handle.1",
+     "seconds": 0.9,
+     "loop": null,
+     "peakDb": -4.9,
+     "id": "money.handle.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/money.handle.2",
+     "seconds": 0.8,
+     "loop": null,
+     "peakDb": -3.7,
+     "id": "money.handle.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/money.handle.3",
+     "seconds": 0.82,
+     "loop": null,
+     "peakDb": -7.1,
+     "id": "money.handle.3",
+     "take": 1
+    }
+   ]
+  },
   "table.knock": {
    "kind": "sound",
    "pieces": [
@@ -1375,11 +1404,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "money.handle",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -3194,6 +3218,189 @@
         "PASS: the shipped file decodes: 36480 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.760 s on disk against 0.760 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.handle.1",
+    "row": "money.handle",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/money.handle.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.05,
+     "end": 0.95
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.87
+    },
+    "seconds": 0.9,
+    "held": 1,
+    "loudDb": -23.9,
+    "brightHz": 4925,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.handle.1.ogg",
+      "bytes": 17173,
+      "sha256": "9ff2bc1c8679117c",
+      "seconds": 0.9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.handle.1.mp3",
+      "bytes": 23060,
+      "sha256": "815a78834bcf22c8",
+      "seconds": 0.9,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.handle.2",
+    "row": "money.handle",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/money.handle.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.9,
+    "cut": {
+     "start": 0.08,
+     "end": 0.88
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.77
+    },
+    "seconds": 0.8,
+    "held": 1,
+    "loudDb": -23,
+    "brightHz": 5726,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.handle.2.ogg",
+      "bytes": 14272,
+      "sha256": "90c70f07bd895ab2",
+      "seconds": 0.8,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.handle.2.mp3",
+      "bytes": 20756,
+      "sha256": "362df3f90b037e44",
+      "seconds": 0.8,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -4.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.handle.3",
+    "row": "money.handle",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/money.handle.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.3,
+    "cut": {
+     "start": 0.02,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.79
+    },
+    "seconds": 0.82,
+    "held": 1,
+    "loudDb": -24.2,
+    "brightHz": 4521,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.handle.3.ogg",
+      "bytes": 14079,
+      "sha256": "7d9aa9e36dbfab4d",
+      "seconds": 0.82,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.1 dB against -8.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.handle.3.mp3",
+      "bytes": 21332,
+      "sha256": "6332e17afc0e7a4d",
+      "seconds": 0.82,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 39360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.820 s on disk against 0.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -9011,11 +9218,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "money.handle",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
