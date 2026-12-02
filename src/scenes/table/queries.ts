@@ -359,7 +359,7 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
 export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
-    if (!alwaysComesBack(t) || !isFree(t) || !t.asleep || t.where !== "floor") continue;
+    if (t.where !== "floor" || !t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
     if (comeBack(things, t, tick, clock)) back.push(t.id);
   }
   return back;
