@@ -1,11 +1,11 @@
 # src/world: hand-over from the look builder
 
-Written 6:19 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` first: it holds the recipes,
+Written 6:26 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` first: it holds the recipes,
 the measured cost and the known gaps. Nothing here has been judged. MEASURED, STATED and UNKNOWN are said on each line.
 
 ## What is pushed
 
-Branch `agent/world`, last commit `the commit that carries this file (the pushed one before it was f5089e4)`, on top of `origin/main` as fetched at 6:19 AM.
+Branch `agent/world`, last commit `the commit that carries this file (the pushed one before it was fbd6883)`, on top of `origin/main` as fetched at 6:19 AM.
 
 - `config/look.json`: every number of the look. `lightGroups` (lamp, neon, fill: colour, baked gain, live strength, shadow,
   glows), `bake`, `materials` (14 recipes, the eye, layer sizes for each tier), `smoke`, `bench`, the grade.
@@ -81,7 +81,7 @@ its crop boxes were set without looking and fall on the wrong things (a tray, a 
 | --- | --- |
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/room tests/world` | 2.5 s (56 tests in 7 files) |
-| `npx vitest run` (alone) | 5 min 43 s: 1,106 passed, 1 failed, 2 skipped (1,109 tests in 89 files), run at 6:10 AM MT; the one failure is not of this folder (see above) |
+| `npx vitest run` (alone) | 6 min 4 s (364 s). Run at 6:20 AM MT on fbd6883 (join 23 merged in): 1,159 passed, 1 failed, 2 skipped (1,162 tests in 96 files, 95 files passed). The one failure is not of this folder (see above). Before the merge, at 6:10: 1,106 passed, 1 failed (the same one), 2 skipped in 89 files, 343 s. |
 | `npm run -s determinism -- --preset hand.whole` | 36 to 43 s |
 | `node tools/still.mjs --view room.v1 --preset hand.before-draw --format 2720x1530 --tier film --out out/work/world/NAME.v1.png` | about 60 s, two at a time |
 | `node tools/measure.mjs patches --frame out/work/world/NAME.v1.png --key V1 --view room.v1` | about 2 s |
