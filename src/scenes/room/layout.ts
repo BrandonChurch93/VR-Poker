@@ -89,15 +89,20 @@ export const shell = {
 /** The doorway behind Sal, in the back wall, and the alcove behind the beads that holds the neon. */
 export const door = {
   /** The opening: centre, width, height. */
-  x: 0.85,
+  x: 0.75,
   width: 0.9,
-  height: 2.05,
-  frame: 0.08,
+  height: 2.2,
+  /** The frame's boards at the sides are this wide; the board over the head is this high and lies across both. */
+  frame: 0.1,
+  headHigh: 0.14,
   /** The alcove behind the beads is this deep; things thrown through the beads stay in it. */
   alcoveDepth: 0.6,
+  /** Behind the wall the alcove is wider than the door to the right by this much, and this high: the neon runs on behind the right of the frame (V1). */
+  alcoveWiderRight: 0.45,
+  alcoveHigh: 2.35,
   read:
-    "READ ROUGHLY. V1: the door's middle is 16 degrees right of straight ahead (x = tan 16 x 2.7 m to the back wall = 0.77; 0.85 keeps the door clear of Sal's chair and the phone beside it). Its size is a real door's (0.9 by 2.05 m opening), STATED; V1 draws it wider and taller than a real door at that distance. " +
-    "kit/02: the only way out, nobody goes through it; so behind the beads is a shallow closed alcove with the neon on its back.",
+    "MEASURED on the copy of V1 (2720 px wide), second job, Dec 2, 2026, with the camera of views.V1: the beads' opening runs from 0.547 to 0.680 of the picture's width (0.9 m at the back wall, 2.7 m away, so its middle is at x 0.75) and its top edge is 0.147 of the height from the top, which is 2.2 m up; the frame's side boards are 0.015 of the width (0.10 m) and the frame's top edge is at 0.10 of the height (the head board 0.14 high). The blockout had a real door's 2.05 m at x 0.85, STATED; the picture wins. " +
+    "kit/02: the only way out, nobody goes through it; so behind the beads is a shallow closed alcove with the neon on its back. V1 shows the neon running on to the right behind the frame, so the alcove is wider than the door on that side.",
 };
 
 const doorLeft = door.x - door.width / 2;
@@ -148,7 +153,9 @@ const crateSize = 0.56;
 const crateSmall = 0.45;
 /** The two keg stacks behind Vince and Sal stand in front of the crates at the back wall. */
 const kegsBackZ = round(shell.zBack + 0.02 + crateSize + 0.02 + 0.2);
-const keg = { across: 0.4, high: 0.55, read: "A keg is a real half barrel, 0.4 m across and 0.55 m high (STATED size)." };
+const kegsTallX = -0.71;
+const kegsLeftX = round(kegsTallX - 0.41);
+const keg = { across: 0.4, high: 0.5, read: "A keg is a real half barrel 0.4 m across (STATED size); V1 draws its kegs about as high as they are wide and the tall stack's top 9 degrees above eye level, so a keg here is 0.5 m high and three of them end at 1.5 m (MEASURED on the copy of V1, second job)." };
 
 /** The shelf on the left wall and its six bottles (V1, V3). */
 export const shelf = {
@@ -172,14 +179,14 @@ export const places: Place[] = [
   box("wall.back.left", "room.walls", [(shell.xLeft + doorLeft) / 2, shell.ceiling / 2, shell.zBack - t / 2], [doorLeft - shell.xLeft, shell.ceiling, t], "wall", plaster, shellRead),
   box("wall.back.right", "room.walls", [(doorRight + shell.xRight) / 2, shell.ceiling / 2, shell.zBack - t / 2], [shell.xRight - doorRight, shell.ceiling, t], "wall", plaster, shellRead),
   box("wall.back.lintel", "room.walls", [door.x, (door.height + shell.ceiling) / 2, shell.zBack - t / 2], [door.width, shell.ceiling - door.height, t], "wall", plaster, shellRead),
-  box("alcove.left", "room.walls", [doorLeft - 0.05, door.height / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.height, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
-  box("alcove.right", "room.walls", [doorRight + 0.05, door.height / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.height, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
-  box("alcove.back", "room.walls", [door.x, door.height / 2, shell.zBack - t - door.alcoveDepth - 0.05], [door.width + 0.2, door.height, 0.1], "wall", 0x4b2a3a, alcoveRead),
-  box("alcove.ceiling", "room.walls", [door.x, door.height + 0.05, shell.zBack - t - door.alcoveDepth / 2], [door.width + 0.2, 0.1, door.alcoveDepth], "ceiling", 0x4b2a3a, alcoveRead),
+  box("alcove.left", "room.walls", [doorLeft - 0.05, door.alcoveHigh / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.alcoveHigh, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.right", "room.walls", [doorRight + door.alcoveWiderRight + 0.05, door.alcoveHigh / 2, shell.zBack - t - door.alcoveDepth / 2], [0.1, door.alcoveHigh, door.alcoveDepth], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.back", "room.walls", [door.x + door.alcoveWiderRight / 2, door.alcoveHigh / 2, shell.zBack - t - door.alcoveDepth - 0.05], [door.width + door.alcoveWiderRight + 0.2, door.alcoveHigh, 0.1], "wall", 0x4b2a3a, alcoveRead),
+  box("alcove.ceiling", "room.walls", [door.x + door.alcoveWiderRight / 2, door.alcoveHigh + 0.05, shell.zBack - t - door.alcoveDepth / 2], [door.width + door.alcoveWiderRight + 0.2, 0.1, door.alcoveDepth], "ceiling", 0x4b2a3a, alcoveRead),
 
-  box("door.jamb.left", "room.door", [doorLeft - door.frame / 2, (door.height + door.frame) / 2, shell.zBack + 0.03], [door.frame, door.height + door.frame, 0.06], null, woodDark, door.read),
-  box("door.jamb.right", "room.door", [doorRight + door.frame / 2, (door.height + door.frame) / 2, shell.zBack + 0.03], [door.frame, door.height + door.frame, 0.06], null, woodDark, door.read),
-  box("door.head", "room.door", [door.x, door.height + door.frame / 2, shell.zBack + 0.03], [door.width, door.frame, 0.06], null, woodDark, door.read),
+  box("door.jamb.left", "room.door", [doorLeft - door.frame / 2, door.height / 2, shell.zBack + 0.03], [door.frame, door.height, 0.06], null, woodDark, door.read),
+  box("door.jamb.right", "room.door", [doorRight + door.frame / 2, door.height / 2, shell.zBack + 0.03], [door.frame, door.height, 0.06], null, woodDark, door.read),
+  box("door.head", "room.door", [door.x, door.height + door.headHigh / 2, shell.zBack + 0.03], [door.width + 2 * door.frame + 0.04, door.headHigh, 0.07], null, woodDark, door.read),
   // The beads hang in the opening. The strands are drawn from `beads` below; this row is their place and their solid.
   box("beads", "room.beads", [door.x, door.height / 2, shell.zBack - 0.02], [door.width, door.height, 0.04], "curtain", 0x7a3550, "The beads fill the door's opening (V1). See `door.read`."),
 
@@ -187,13 +194,13 @@ export const places: Place[] = [
   ...stack("crates.back.1", "room.crates", "box", -1.62, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: crates from 35 to 10 degrees left of straight ahead, their top 13 degrees up at 2.6 m (about 1.7 to 1.8 m): three crates of 0.56 m.", [0, 0.01, -0.02]),
   ...stack("crates.back.2", "room.crates", "box", -1.02, shell.zBack + 0.3, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V1: the middle column with its top crate pushed to the right.", [0, -0.02, 0.06]),
   ...stack("crates.back.3", "room.crates", "box", -0.47, shell.zBack + 0.24, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V1: the lower crate beside Sal, 16 to 9 degrees left; it stays under the dartboard."),
-  ...stack("kegs.back.left", "room.kegs", "cylinder", -1.3, kegsBackZ, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
-  ...stack("kegs.back.right", "room.kegs", "cylinder", -0.82, kegsBackZ, keg.across, keg.high, 3, kegColour, "READ ROUGHLY. V1: the taller keg stack, 19 degrees left, its top 9 degrees up at 2.5 m (1.6 m): three kegs. " + keg.read),
-  box("radio", "room.radio", [-1.3, 2 * keg.high + 0.07, kegsBackZ], [0.26, 0.14, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
+  ...stack("kegs.back.left", "room.kegs", "cylinder", kegsLeftX, kegsBackZ, keg.across, keg.high, 2, kegColour, "MEASURED on the copy of V1, second job: the keg the radio stands on has its middle at 0.297 of the picture's width (27 degrees left) and stands against the tall stack's left side; two kegs of real width cannot stand as close as the picture draws them, so this stack touches the tall one and is 0.03 of the width further left than drawn. Before: READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
+  ...stack("kegs.back.right", "room.kegs", "cylinder", kegsTallX, kegsBackZ, keg.across, keg.high, 3, kegColour, "MEASURED on the copy of V1, second job: the taller keg stack's middle is at 0.349 of the picture's width (20.6 degrees left; at the stack's 1.9 m from the eye x -0.71), its top at 0.315 of the height (9 degrees above eye level; 1.5 m): three kegs. " + keg.read),
+  box("radio", "room.radio", [round(kegsLeftX + 0.05), 2 * keg.high + 0.07, kegsBackZ], [0.26, 0.14, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
   cylinder("radio.aerial", "room.radio", [-1.38, 2 * keg.high + 0.14 + 0.16, kegsBackZ], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
-  cylinder("dartboard", "room.dartboard", [-0.45, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 2.7 = -0.48, set at -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
-  box("phone", "room.phone", [1.58, 1.5, shell.zBack + 0.03], [0.14, 0.22, 0.06], null, 0x8a8478, "READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.6. Hung where a hand reaches, 1.5 m (STATED size)."),
-  box("phone.cord", "room.phone", [1.56, 1.2, shell.zBack + 0.015], [0.02, 0.4, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
+  cylinder("dartboard", "room.dartboard", [-0.45, 1.94, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "MEASURED on the copy of V1, second job: the board's middle is at 0.432 of the width and 0.227 of the height from the top, 15.4 degrees above eye level, which on the back wall is 1.94 m up (a real board hangs at 1.73; the picture wins). Before: READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 2.7 = -0.48, set at -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
+  box("phone", "room.phone", [1.59, 1.73, shell.zBack + 0.035], [0.27, 0.36, 0.07], null, 0x8a8478, "MEASURED on the copy of V1, second job: the phone runs from 0.716 to 0.762 of the width and from 0.235 to 0.335 of the height; on the back wall that is 0.31 m wide and 0.37 m high with its middle at x 1.59, 1.73 m up (far larger than a real wall phone; the picture wins), and its cord hangs to 0.455 of the height (1.11 m). Before: READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.6. Hung where a hand reaches, 1.5 m (STATED size)."),
+  box("phone.cord", "room.phone", [1.53, 1.33, shell.zBack + 0.015], [0.03, 0.44, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
 
   // On the left wall (V1, V3): the shelf of bottles, the calendar under it.
   box("shelf.board", "room.shelf", [shell.xLeft + shelf.depth / 2, shelf.y, shelf.z], [shelf.depth, 0.03, shelf.length], "big", woodDark, shelf.read),
@@ -205,8 +212,8 @@ export const places: Place[] = [
   box("calendar", "room.calendar", [shell.xLeft + 0.005, 1.2, -0.95], [0.01, 0.5, 0.34], null, 0xd8ceb4, "READ ROUGHLY. V1: the calendar hangs under the shelf, 45 to 50 degrees left of straight ahead, at the eye's height. V3 draws it right of the shelf and higher; V1 was followed."),
 
   // On the right wall, behind Donnie (V1's right edge, V2): a stack of kegs, crates behind it.
-  ...stack("kegs.right", "room.kegs", "cylinder", 1.74, -0.57, keg.across, keg.high, 2, kegColour, "READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
-  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.06, crateSize, crateSize, 3, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head.", [0, -0.03, 0.02]),
+  ...stack("kegs.right", "room.kegs", "cylinder", 1.79, -0.42, keg.across, keg.high, 2, kegColour, "MEASURED on the copy of V1, second job: only a sliver of this keg shows, from 0.97 of the width to the right edge, so it stands as far right as the wall lets it and 0.15 m nearer the player than first read. Before: READ ROUGHLY. V1: a keg at the right edge of the picture, 50 degrees right of straight ahead, low; V2 shows two, one on the other, by the wall behind Donnie. " + keg.read),
+  ...stack("crates.right.1", "room.crates", "box", 1.7, -1.06, crateSize, crateSize, 2, crateColour, "READ ROUGHLY. V2: crates stacked behind the kegs against the wall, the top one above Donnie's head. V1 shows bare wall right of Donnie down to 0.47 of the picture's height (MEASURED on the copy, second job), which a third crate here would cover; V1 is the master (Decision B25), so two crates, 1.12 m.", [0, -0.03, 0.02]),
   ...stack("crates.right.2", "room.crates", "box", 1.75, shell.zBack + crateSmall / 2 + 0.005, crateSmall, crateSmall, 2, crateColour, "READ ROUGHLY. V2: the lower crates beside them, in the corner."),
 ];
 
@@ -278,7 +285,7 @@ export const lamp = {
 
 /** The ceiling fan. */
 export const fan = {
-  hub: [-0.95, 2.2, -1.1] as Vec3,
+  hub: [-0.95, 2.28, -1.1] as Vec3,
   across: 1.2,
   blades: 4,
   /** Turns a second; one tick sound a turn. */
@@ -300,10 +307,10 @@ export const beads = {
 
 /** The neon behind the beads: a tube bent to a rounded box, pink. */
 export const neon = {
-  at: [1.0, 1.72, shell.zBack - t - door.alcoveDepth + 0.03] as Vec3,
-  size: [0.46, 0.16, 0.03] as Vec3,
+  at: [1.24, 2.1, shell.zBack - t - door.alcoveDepth + 0.03] as Vec3,
+  size: [0.62, 0.22, 0.03] as Vec3,
   colour: 0xff4fa8,
-  read: "READ ROUGHLY. V1: the neon is a rounded box of tube in the upper right of the opening, two thirds of the way across it and 1.7 m up, behind the beads.",
+  read: "MEASURED on the copy of V1, second job, Dec 2, 2026, with the camera of views.V1: the tube's left end is at 0.61 of the picture's width and it runs right until the frame hides it at 0.68; it lies between 0.218 and 0.268 of the height from the top. On the alcove's back that is a box of tube 0.22 m high whose middle is 2.1 m up and whose left end is at x 0.93; how far it runs behind the frame is not seen, 0.62 m is the room builder's.",
 };
 
 /** The stand-in for the smoke: flat sheets under the lamp. The real smoke is src/world's, in Phase 3. */
@@ -363,14 +370,14 @@ export const views: Record<ViewName, NamedView> = {
     "V1",
     0,
     -5.5,
-    ["lamp", "lamp.pull", "fan", "shelf.board", "calendar", "crates.back.1.3", "crates.back.3.2", "kegs.back.left.2", "kegs.back.right.2", "radio", "dartboard", "door.head", "beads", "neon", "phone", "kegs.right.1"],
+    ["lamp", "lamp.pull", "fan", "shelf.board", "calendar", "crates.back.1.3", "crates.back.3.2", "kegs.back.left.2", "kegs.back.right.2", "radio", "dartboard", "door.head", "beads", "neon", "phone"],
     "Straight ahead from the seat. READ ROUGHLY: the far edge of the rail is 118 of 804 px below the picture's middle, 11.6 degrees under the lens's axis, and it lies 17 degrees under the eye's level, so the view looks 5.5 degrees down.",
   ),
   V2: view(
     "V2",
     63,
     -12,
-    ["wall.right", "kegs.right.1", "kegs.right.2", "crates.right.1.2", "crates.right.1.3"],
+    ["wall.right", "kegs.right.1", "kegs.right.2", "crates.right.1.2"],
     "To the right. T puts Donnie 45 degrees right of straight ahead and the side table 82; a view turned 63 degrees holds both, as V2 does, and looks down at the table's edge and the side table (12 degrees). V2 also shows a corner of the lamp's shade at its upper left edge; its middle is outside the view here, as the lamp hangs straight ahead.",
   ),
   V3: view(

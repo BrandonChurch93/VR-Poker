@@ -263,11 +263,21 @@ def build_walls():
     # The alcove behind the beads: two sides, a back and a top, in the wall's thickness and beyond.
     za, zb = Z0, Z0 - T - DOOR["alcoveDepth"]
     c2 = max(cell, 0.08)
-    wall_sheet("alcove.left", (DOOR_L, 0, 0), (0, 0, 1), (1, 0, 0), zb, za, 0, DOOR["height"], [], c2)
-    wall_sheet("alcove.right", (DOOR_R, 0, 0), (0, 0, 1), (-1, 0, 0), zb, za, 0, DOOR["height"], [], c2)
-    wall_sheet("alcove.back", (0, 0, zb), (1, 0, 0), (0, 0, 1), DOOR_L - 0.03, DOOR_R + 0.03, 0, DOOR["height"], [], c2)
-    t = grid(DOOR["width"] + 0.06, za - zb, 4, 3)
-    at(t, (DOOR["x"], DOOR["height"], (za + zb) / 2), (90, 0, 0))
+    ah, ar, zw = DOOR["alcoveHigh"], DOOR_R + DOOR["alcoveWiderRight"], Z0 - T
+    # The doorway through the wall's thickness: its two sides and its top.
+    wall_sheet("doorway.left", (DOOR_L, 0, 0), (0, 0, 1), (1, 0, 0), zw, za, 0, DOOR["height"], [], c2)
+    wall_sheet("doorway.right", (DOOR_R, 0, 0), (0, 0, 1), (-1, 0, 0), zw, za, 0, DOOR["height"], [], c2)
+    t = grid(DOOR["width"] + 0.04, T, 3, 1)
+    at(t, (DOOR["x"], DOOR["height"], (za + zw) / 2), (90, 0, 0))
+    into("room.walls", t)
+    # Behind the wall: the alcove, wider than the door to the right, a little higher than the door's head.
+    wall_sheet("alcove.left", (DOOR_L, 0, 0), (0, 0, 1), (1, 0, 0), zb, zw, 0, ah, [], c2)
+    wall_sheet("alcove.right", (ar, 0, 0), (0, 0, 1), (-1, 0, 0), zb, zw, 0, ah, [], c2)
+    wall_sheet("alcove.back", (0, 0, zb), (1, 0, 0), (0, 0, 1), DOOR_L - 0.03, ar + 0.03, 0, ah, [], c2)
+    wall_sheet("alcove.front", (0, 0, zw), (1, 0, 0), (0, 0, -1), DOOR_R, ar + 0.03, 0, ah, [], c2)
+    wall_sheet("alcove.over", (0, 0, zw), (1, 0, 0), (0, 0, -1), DOOR_L - 0.03, DOOR_R, DOOR["height"], ah, [], c2)
+    t = grid(ar - DOOR_L + 0.06, zw - zb, 4, 3)
+    at(t, ((DOOR_L + ar) / 2, ah, (zw + zb) / 2), (90, 0, 0))
     into("room.walls", t)
     # The baseboard: lengths of board along the foot of each wall, none quite in line with the next.
     high = RELIEF["baseboardHigh"]
@@ -302,7 +312,7 @@ def build_floor():
         wide = min(r.uniform(*BOARDS["wide"]), X1 + 0.03 - x)
         mid = x + wide / 2
         # A row runs from the outside wall to the back wall, and on into the alcove where the door is.
-        z_end = Z0 - T - DOOR["alcoveDepth"] if DOOR_L - 0.05 < mid < DOOR_R + 0.05 else Z0 - 0.02
+        z_end = Z0 - T - DOOR["alcoveDepth"] if DOOR_L - 0.05 < mid < DOOR_R + DOOR["alcoveWiderRight"] + 0.05 else Z0 - 0.02
         z = Z1 + 0.02
         while z > z_end + 0.02:
             long = min(r.uniform(*BOARDS["long"]), z - z_end)

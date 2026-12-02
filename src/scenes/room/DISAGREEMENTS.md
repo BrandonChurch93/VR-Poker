@@ -1,0 +1,39 @@
+# Where the approved pictures disagree, and what the room does
+
+Decision B25 of the lead (Dec 2, 2026, 2:02 AM MT): V1 is the master of where a thing stands; nothing V1 shows is
+moved to serve V2 or V3; what V1 does not show is placed by V2 and V3. kit/06-ASSETS.md, Settled differences: until
+an answer comes the build stays closest to the approved image.
+
+How the numbers were taken. Copies of the pictures under out/work/room-refs/ (never the files under
+references/approved/). A place in V1 is a fraction of the picture's width and height read off a grid drawn every
+0.02 over the copy, so each reading is good to about 0.01 (0.6 degrees sideways, 0.8 degrees up). Degrees come from
+the camera of `views.V1` in layout.ts: the eye at [0, 1.2, 0.9], 70 degrees high (config.formats.seatFovDegrees),
+16:9, pitched 5.5 degrees down. "Left" and "right" are from straight ahead; "up" is above eye level. MEASURED means
+read that way on Dec 2, 2026, between 2:00 and 2:12 AM MT; READ ROUGHLY means read by eye off the small copy earlier
+that night; UNKNOWN means not read yet. Nothing here says a thing looks right: a fresh reviewer judges the pairs.
+
+## Between V1 and V2 or V3
+
+| The thing | Where V1 has it | Where V2 or V3 has it | What the room does |
+| --- | --- | --- | --- |
+| The keg by the right wall | MEASURED: a sliver from 0.97 of the width to the right edge (49.5 degrees right and beyond), its top 16.6 degrees below eye level | READ ROUGHLY, V2: two kegs, one on the other, by the wall behind Donnie, about 66 degrees right of the seat's straight ahead | Two kegs at x 1.79, z -0.42, as far right as the wall lets them (54 degrees right from the seat). V1 has the place, V2 the count. In the look more of the keg shows than V1's sliver (from 0.94 of the width). |
+| The crates by the right wall | MEASURED: bare wall right of Donnie's head (0.93 to 1.0 of the width) and between the phone and his head, from the top down to 0.47 of the height (3 degrees below eye level) | READ ROUGHLY, V2: crates stacked behind the kegs against the wall, the top one above Donnie's head | Two crates (1.12 m), not three, so that none stands where V1 has bare wall. V2's third crate is left out. |
+| The shelf of six bottles | READ ROUGHLY: 40 to 51 degrees left, 15 degrees up; on the left wall z -1.5 to -0.7, 1.7 m up | READ ROUGHLY, V3: drawn wider and nearer than V1 has it; its place in degrees is UNKNOWN | V1's place and length (0.9 m). |
+| The side table and the seat-height crate | not in V1 | picture T draws them | Not the room's: they are the table's rows `table.side-table` and `table.side-crate` (the lead, 2:02 AM MT). |
+
+## Inside V1 itself (the picture is not one true perspective)
+
+| The thing | What V1 shows | Why it cannot all be true at once | What the room does |
+| --- | --- | --- | --- |
+| The lamp's rim | READ ROUGHLY: the rim is drawn as an ellipse about 0.16 as high as it is wide, which is a ring seen from 9 degrees below; the shade stands at the picture's top edge, 24 degrees or more above eye level | A ring 24 degrees above the eye is seen from 24 degrees below, not 9 | Hangs the lamp where the picture places it (pivot at the ceiling over the table's middle, rim 1.6 m up). In the look the rim is a wider ring than in the picture. |
+| The two keg stacks | MEASURED: the tall stack's middle at 0.349 of the width (20.6 degrees left), 0.058 of the width across, its top at 0.315 of the height (9.0 degrees up); the radio's keg at 0.297 (26.8 degrees left), 0.065 across, its top 5.5 degrees below eye level; the kegs stand in front of the crates and are drawn about as high as wide | 0.058 of the width is a keg 0.39 m across only if it stands at the back wall, 2.7 m from the eye, where the crates are; in front of the crates (1.9 m away) a 0.4 m keg is 0.09 of the width, and two of them cannot stand 0.05 of the width apart | Keeps a real keg's 0.4 m across and the stacks in front of the crates; puts the tall stack's middle and top where V1 has them (x -0.71, three kegs of 0.5 m, 1.5 m); stands the radio's stack against its left side (x -1.12), which is 0.03 of the width further left than drawn. The kegs are wider in the look than in the picture (0.09 against 0.058 of the width). |
+| The dartboard | MEASURED: middle at 0.432 of the width (9.6 degrees left) and 0.227 of the height (15.4 degrees up), 0.073 of the width across | On the back wall that is 1.94 m up, where a real board hangs at 1.73 m | The picture's 1.94 m; a real board's 0.45 m across (0.068 of the width in the look). |
+| The wall phone | MEASURED: 0.716 to 0.762 of the width (middle 30.8 degrees right), 0.235 to 0.335 of the height (middle 11.3 degrees up), its cord down to 0.455 | On the back wall that is 0.31 m wide and 0.37 m high, far larger than a real wall phone | The picture's size and place (0.27 by 0.36 m at x 1.59, 1.73 m up). |
+| The door and the neon | MEASURED: the opening from 0.547 to 0.680 of the width (6.7 to 24.1 degrees right), its top at 0.147 of the height (20.8 degrees up, 2.2 m); the frame's top edge at 0.10; the neon from 0.61 to behind the right of the frame at 0.68, between 0.218 and 0.268 of the height (14.3 degrees up) | A real door is 2.05 m; and the neon runs on behind the frame, so what is behind the beads is wider than the door | A door 2.2 m high at x 0.75; the alcove 0.45 m wider than the door to the right and 2.35 m high, the neon on its back at 2.1 m, 0.62 m long (how far it runs behind the frame is not seen; the length is the room builder's). |
+| The men | MEASURED: Sal's head is 0.075 of the width across, its middle at 0.34 of the height | The men's stand-ins on main (seat places from picture T, head sizes from picture L) draw Sal's head 0.065 of the width across with its middle at 0.40 of the height, and Vince's and Donnie's heads nearer the picture's edges than V1 has them | Nothing: the men are not the room's. Said here because the room's pairs are read against them. |
+
+## Not yet read (UNKNOWN)
+
+The places of things in V2 and V3 in degrees (only read roughly so far); the fan's blades against V1; the crates
+behind the kegs (the top one's upper edge is at 0.22 of the height in V1 and at about 0.265 in the look); the
+calendar; the plaster patches on the back and right walls against V1's patches.

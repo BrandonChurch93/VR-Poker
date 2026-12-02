@@ -224,9 +224,9 @@ describe("the solids", () => {
     // Off the table's edge toward the player's right: it falls to the floor.
     expect(restUnder([0.9, seat.tableHeightM, 0.9])).toEqual({ y: 0, on: "floor" });
     // Thrown onto the crates by the right wall: it rests on the top one.
-    const crate = solidById("crates.right.1.3")!;
+    const crate = solidById("crates.right.1.2")!;
     const over: Vec3 = [(crate.min[0] + crate.max[0]) / 2, crate.max[1] + 0.5, (crate.min[2] + crate.max[2]) / 2];
-    expect(restUnder(over)).toEqual({ y: crate.max[1], on: "crates.right.1.3" });
+    expect(restUnder(over)).toEqual({ y: crate.max[1], on: "crates.right.1.2" });
     // A falling ball, stepped: it comes to rest on the floor and stays (the same place every later step).
     const r = 0.012;
     let p: Vec3 = [1.1, seat.tableHeightM, 1.0];
@@ -257,5 +257,10 @@ describe("the solids", () => {
     expect(neon.at[2]).toBeLessThan(b.min[2]);
     expect(neon.at[2]).toBeGreaterThan(solidById("alcove.back")!.max[2]);
     expect(solidAt([neon.at[0], neon.at[1], neon.at[2]])).toBeNull();
+    // V1: the neon runs on behind the right of the frame, so the alcove is wider than the door there; both ends of the tube are in its air,
+    // and the wall the frame stands on is still a wall.
+    for (const end of [-1, 1]) expect(solidAt([neon.at[0] + (end * neon.size[0]) / 2, neon.at[1], neon.at[2]])).toBeNull();
+    expect(neon.at[0] + neon.size[0] / 2).toBeGreaterThan(door.x + door.width / 2);
+    expect(solidAt([door.x + door.width / 2 + 0.1, 1.0, shell.zBack - shell.wallThick / 2])).not.toBeNull();
   });
 });
