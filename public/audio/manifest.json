@@ -2182,6 +2182,41 @@
     }
    ]
   },
+  "drop.wall": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/drop.wall.1",
+     "seconds": 0.65,
+     "loop": null,
+     "peakDb": -7,
+     "index": 0,
+     "id": "drop.wall.1",
+     "take": 1,
+     "source": "audio/sfx/source/drop.wall.piece1.wav"
+    },
+    {
+     "file": "sfx/drop.wall.2",
+     "seconds": 0.66,
+     "loop": null,
+     "peakDb": -2.1,
+     "index": 1,
+     "id": "drop.wall.2",
+     "take": 1,
+     "source": "audio/sfx/source/drop.wall.piece2.wav"
+    },
+    {
+     "file": "sfx/drop.wall.3",
+     "seconds": 0.7,
+     "loop": null,
+     "peakDb": -1.1,
+     "index": 2,
+     "id": "drop.wall.3",
+     "take": 1,
+     "source": "audio/sfx/source/drop.wall.piece3.wav"
+    }
+   ]
+  },
   "hit.slap": {
    "kind": "sound",
    "pieces": [
@@ -2507,11 +2542,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "drop.wall",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -13441,6 +13471,189 @@
     }
    },
    {
+    "id": "drop.wall.1",
+    "row": "drop.wall",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/drop.wall.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.65
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.62
+    },
+    "seconds": 0.65,
+    "held": 1,
+    "loudDb": -19.9,
+    "brightHz": 1045,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.wall.1.ogg",
+      "bytes": 11790,
+      "sha256": "da7b445e677fcceb",
+      "seconds": 0.65,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.650 s on disk against 0.650 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.1 dB against -8.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.wall.1.mp3",
+      "bytes": 17300,
+      "sha256": "ddc104de00928e4c",
+      "seconds": 0.65,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.650 s on disk against 0.650 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.4 dB against -8.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "drop.wall.2",
+    "row": "drop.wall",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/drop.wall.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 5.5,
+    "cut": {
+     "start": 0,
+     "end": 0.66
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.63
+    },
+    "seconds": 0.66,
+    "held": 1,
+    "loudDb": -25.5,
+    "brightHz": 1447,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.wall.2.ogg",
+      "bytes": 11434,
+      "sha256": "75b02fde7bc369a7",
+      "seconds": 0.66,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.660 s on disk against 0.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.wall.2.mp3",
+      "bytes": 17300,
+      "sha256": "f68bcb0696ccb18d",
+      "seconds": 0.66,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.660 s on disk against 0.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "drop.wall.3",
+    "row": "drop.wall",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/drop.wall.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "cut": {
+     "start": 0,
+     "end": 0.7
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.67
+    },
+    "seconds": 0.7,
+    "held": 1,
+    "loudDb": -19.7,
+    "brightHz": 872,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.wall.3.ogg",
+      "bytes": 12351,
+      "sha256": "a038192590ffd0f6",
+      "seconds": 0.7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.700 s on disk against 0.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.8 dB against -7.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.wall.3.mp3",
+      "bytes": 18452,
+      "sha256": "2908530abe1ae378",
+      "seconds": 0.7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.700 s on disk against 0.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.0 dB against -7.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "hit.slap.1",
     "row": "hit.slap",
     "kind": "perf",
@@ -14656,11 +14869,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "drop.wall",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
