@@ -64,3 +64,59 @@ describe("the list's loudness of beds and loops against the mixer's own measure 
     for (const id of noNumber) expect(beds.has(id.replace(/\.\d+$/, "")) || beds.has(id), `${id} is a bed with no loudness on the list`).toBe(false);
   }, 120_000);
 });
+
+// THE MIXER'S BAND FOLLOWS THE GAME'S (Decision B173, the lead, Dec 2, 2026, 10:45 AM MT; its word of 10:56 AM MT
+// for the row's `source`). The game's rule is `bandOf` of src/sound/player.ts. It is read here, never copied: for
+// every row of sound/sounds.json and every item of the list, as each kind the log can give it and from each
+// source, the mixer's `speakerBand` gives the band the game gives.
+// @ts-expect-error plain JavaScript helper command
+import { speakerBand, isTape } from "../tools/mix.mjs";
+import { bandOf as gameBandOf } from "../src/sound/player";
+import { TUNING as GAME_TUNING } from "../src/sound/tuning";
+
+describe("the mixer's band is the game's, row by row and source by source (B173)", () => {
+  const sounds = JSON.parse(readFileSync(join(repo, "sound", "sounds.json"), "utf8")).sounds as { id: string; kind: string; group: string }[];
+  const list: List = JSON.parse(readFileSync(join(repo, "public", "audio", "manifest.json"), "utf8"));
+  const SOURCES = [null, "radio", "thing:boombox", "thing:radio", "man:sal"];
+  const KINDS = ["sound", "loop", "music", "line"];
+  type Row = Parameters<typeof gameBandOf>[0];
+  const game = (id: string, kind: string, source: string | null) => gameBandOf({ id, kind, source } as Row);
+
+  it("gives the game's answer for every row of sound/sounds.json and every item of the list, from every source", () => {
+    expect(sounds.length).toBeGreaterThan(100);
+    const ids = new Set([...sounds.map((s) => s.id), ...Object.keys(list.items), "radio.made_up", "tape.made_up"]);
+    let asked = 0;
+    let banded = 0;
+    for (const id of ids) {
+      const own = [sounds.find((s) => s.id === id)?.kind, list.items[id]?.kind].filter((k): k is string => typeof k === "string");
+      for (const kind of new Set([...own, ...KINDS])) {
+        for (const source of SOURCES) {
+          const mixers = speakerBand({ id, kind, source });
+          expect(mixers, `${id} as ${kind} from ${source}`).toEqual(game(id, kind, source));
+          asked++;
+          if (mixers) banded++;
+        }
+        // A row of the log with no `source` at all (a log written before the field) is a row with none.
+        expect(speakerBand({ id, kind }), `${id} as ${kind}, no source`).toEqual(game(id, kind, null));
+      }
+    }
+    expect(asked).toBeGreaterThan(ids.size * SOURCES.length * 3);
+    expect(banded).toBeGreaterThan(0);
+  });
+
+  it("the tape's band is for the tape's rows on the radio's bus; a hand on the machine gets none", () => {
+    // Music played from a thing is the tape (Donnie's tape in the boombox): the tape's band, as in the game.
+    const fromAThing = { id: "radio.apero_hour", kind: "music", source: "thing:boombox" };
+    expect(isTape(fromAThing)).toBe(true);
+    expect(speakerBand(fromAThing)).toEqual(GAME_TUNING.tapeBandHz);
+    expect(speakerBand({ ...fromAThing, source: "radio" })).toEqual(GAME_TUNING.radioBandHz);
+    expect(speakerBand({ ...fromAThing, source: null })).toEqual(GAME_TUNING.radioBandHz);
+    expect(speakerBand({ id: "tape.donnie", kind: "music", source: null })).toEqual(GAME_TUNING.tapeBandHz);
+    expect(speakerBand({ id: "tape.hiss", kind: "loop", source: null })).toEqual(GAME_TUNING.tapeBandHz);
+    expect(speakerBand({ id: "bed.radio_static", kind: "loop", source: "radio" })).toEqual(GAME_TUNING.radioBandHz);
+    // What the shop showed: these two are in the room, through no speaker, from any source.
+    for (const id of ["tape.buttons", "tape.load"]) for (const source of SOURCES) expect(speakerBand({ id, kind: "sound", source }), `${id} from ${source}`).toBeNull();
+    // Every row whose id starts `tape.` is of the group `shop`: no sampler of the other seven groups holds one.
+    expect(sounds.filter((s) => s.id.startsWith("tape.")).map((s) => s.group)).toEqual(["shop", "shop", "shop"]);
+  });
+});

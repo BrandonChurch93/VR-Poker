@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, duckOf, lineSpanOf, renderMix, voicesOf } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { TURNED_BY, bedIdsOf, classOf, duckFor, linesOverRestOf, mixerDuckOf, turnedDownUnderVoice } from "../tools/mix.mjs";
+import { TURNED_BY, bedIdsOf, classOf, duckFor, linesOverRestOf, mixerDuckOf, roomArgsOf, turnedDownUnderVoice } from "../tools/mix.mjs";
 import { TUNING } from "../src/sound/tuning";
 import { busOf } from "../src/sound/player";
 
@@ -176,7 +176,7 @@ describe("the turn under a voice in the mix (renderMix)", () => {
   it("turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line", () => {
     // A plain sound a few dB under the voice: not turned, no block reaches the config's number; turned, every block inside the line does.
     const bank = { "A1.01": sine(300, 2, -20), "chips.steady": sine(2000, 6, -24) };
-    const mixOf = (events: unknown[], off: boolean) => renderMix({ ...base, reverb: true, roomSendDb: TUNING.roomSendDb, load: loadOf(bank), events, duck: { ...duck, off } });
+    const mixOf = (events: unknown[], off: boolean) => renderMix({ ...base, reverb: true, ...roomArgsOf(quiet), load: loadOf(bank), events, duck: { ...duck, off } });
     const aloneOn = mixOf([plain, { ...line, id: "A1.silent" }], false);
     expect(aloneOn.stats.skipped).toBe(1); // a line with no file does not sound: nothing is turned for it
     expect(aloneOn.stats.duck.lines).toBe(0);

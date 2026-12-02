@@ -46,7 +46,7 @@ import { decode } from "./lib/loader.mjs";
 import { heldWords, heldVoicesOf } from "./lib/levels.mjs";
 import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 
 export const USAGE = "Usage: node tools/talkreview.mjs --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark \"WORDS\"]   or   --list [--piece KEY]";
 
@@ -344,7 +344,8 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const less = (v) => (v === null ? null : num(v - off));
   const oneGain = shared ? { sharedDb: shared.db, thisFilesOwnDb: num(ownDb, 4), underItsOwnDb: num(-lower, 4), trimAfterDb: held.trimDb, smallest: shared.smallest, files: shared.files, rule: shared.rule, words: oneGainWords(shared) } : null;
   const cards = cardsOf({ ...piece, schedule, betweenCalls: cfg.talk.reviewBetweenCallsSeconds }, shownAt, work, { spoken: (id) => eng.LINE.get(id).spoken, tickHz, fps, level: levelWords(stats, cfg.mix, heldRows.length, shared), heldDb: (id) => sound.rows.find((r) => r.id === id)?.heldByItsPeakDb ?? 0, mark });
-  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
+  // No card is cut (the lead's B145, as on the samplers): a card that could not hold its words fails the check cardsWhole.
+  const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: shownAt.stretches[i].frames })), wav, out, width, height, fps });
   const p = video.probe;
   const checks = {
@@ -359,6 +360,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const back = twoChannels(out);
   const backPeak = truePeakDb(back);
   checks.truePeak = Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb;
+  checks.cardsWhole = cardsWholeOf(drawn);
   const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
   const timing = (id) => manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null;
   const record = await recordOf(import.meta.url, {
@@ -472,7 +474,8 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   const cards = [first, levels, second, ...dry.slice(1).map((c) => ({ ...c, footer: c.footer.replace(/^silence {2}\|/, "no row is said  |") }))];
   const levelFrames = Math.round(OWN.takeLevelsSeconds * fps);
   const framesOf = [openFrames, levelFrames, shownAt.stretches[0].frames - openFrames - levelFrames, ...shownAt.stretches.slice(1).map((x) => x.frames)];
-  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
+  // No card is cut (the lead's B145, as on the samplers): a card that could not hold its words fails the check cardsWhole.
+  const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c, i) => ({ png: c.out, frames: framesOf[i] })), wav, out, width, height, fps });
   const p = video.probe;
   const back = twoChannels(out);
@@ -486,6 +489,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     theTakesRowsAreThePieces: true,
     everyLineCaptioned: rows.every((r) => shownAt.stretches.some((x) => x.line?.id === r.id)),
     nothingSkipped: mixed.skipped.length === 0,
+    cardsWhole: cardsWholeOf(drawn),
   };
   const record = await recordOf(import.meta.url, {
     what: "test talking, in the room, from a take of the game", ...(mark ? { mark } : {}), piece: piece.key, pieceName: piece.name, nn, name: `${name}.mp4`,
