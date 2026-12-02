@@ -28,6 +28,12 @@ export interface BodyFace {
   smile?: number;
   /** Brows up (above 0) or down (below 0), -1 to 1. */
   brow?: number;
+  /**
+   * How far the man's own thing (Sal's cigar) is out of his mouth: 0 in his mouth (left out: 0), 1 in his hand.
+   * His own shapes (`faces.shapes.extras`: `sal_cigarClench`) are scaled by 1 minus it, last of all, in a
+   * line too. The scene knows where the thing is at every tick and sets it; this folder does not guess.
+   */
+  thingOut?: number;
 }
 
 /** Numbers of the head itself (CONTRACT, section 8). Until the head file carries them, the STATED ones. */

@@ -6,7 +6,7 @@ import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
 import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick, restUnderSmile } from "./live";
-import { isBlink, isEyeLook, isMouthShape } from "./names";
+import { isBlink, isEyeLook, isMouthShape, ownShapes } from "./names";
 import { lookMarkedAt } from "./performance";
 import { restOf } from "./rest";
 import type { Face, FaceInput } from "./types";
@@ -69,6 +69,10 @@ export const faceAt = (input: FaceInput): Face => {
     const v = shapes[name]!;
     shapes[name] = v > top ? top : v > 0 ? v : 0;
   }
+  // His own thing out of his mouth (`body.thingOut`, the scene's): the lips let go of it by that share.
+  // Last of all, so it holds at rest, under a puff and over a line; 0 or left out changes nothing.
+  const thingOut = Math.min(1, Math.max(0, input.body?.thingOut ?? 0));
+  if (thingOut > 0) for (const name of ownShapes(man, c)) if (name in shapes) shapes[name] = shapes[name]! * (1 - thingOut);
 
   // The head: where the look aims it, the listening, and the line's nods.
   let pitch = look.head.pitch;
