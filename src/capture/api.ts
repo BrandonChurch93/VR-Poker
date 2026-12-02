@@ -11,7 +11,10 @@ import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/pha
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
-import { stillInputs, type InputSource, type Mode, type World } from "../core/world";
+import { stillInputs, type InputSource, type Inputs, type Mode, type World } from "../core/world";
+import { headsetSource, type HeadsetSource } from "../core/headset";
+import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
+import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { eyesFovDegrees, type ViewNumbers } from "./views";
@@ -46,8 +49,10 @@ export interface StageOptions {
   cards?: Card[] | null;
   /** A row of the script to say at the preset's start (the address's `line`). */
   line?: string | null;
-  /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene). */
-  onDrawn?: (world: World | null) => void;
+  /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
+  onDrawn?: (world: World | null, stampMs: number) => void;
+  /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
+  onHeadsetEnd?: () => void;
   /** Called once, before the page's scene is built (a capture reads the list of sounds here, so a line lasts what it lasts in live play). */
   beforeBuild?: () => Promise<unknown>;
 }
@@ -90,12 +95,35 @@ export const createStage = (o: StageOptions) => {
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
   const engineMode: Mode = stubModeNames.includes(o.mode) ? "live" : o.mode;
+  // ---- the hands of live play (kit/05-ARCHITECTURE.md, Modes) ----
+  // The page's live night is played by hands: the real hands and the real move reader of src/hands are in
+  // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse
+  // hands on a flat screen. The presses by name (press(), the watch's, a move a key names) ride on either.
+  const liveByHands = engineMode === "live";
+  let mouse: MouseHands | null = null;
+  let headset: HeadsetSession | null = null;
+  let headsetHands: HeadsetSource | null = null;
+  /** Asked for once: the picture on the canvas at the end of the next frame of the session (a session's picture is gone after its frame). */
+  let wantStill: ((png: string) => void) | null = null;
+  let seatedAgainAt = -1;
+  const liveSource: InputSource = {
+    get name() {
+      return headset && headsetHands ? headsetHands.name : ("mouse" as const);
+    },
+    at: (tick, world): Inputs => {
+      const from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
+      return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
+    },
+  };
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
     const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
-    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory });
+    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
-    if (engineMode !== "capture") night.setSource(keysSource);
+    // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
+    mouse = liveByHands ? mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, width / height), aspect: width / height }) : null;
+    headsetHands = null;
+    if (engineMode !== "capture") night.setSource(liveByHands ? liveSource : keysSource);
     preset = night.preset;
     seed = night.seed;
     worldTake = null;
@@ -179,6 +207,25 @@ export const createStage = (o: StageOptions) => {
     count(samples);
   };
 
+  /**
+   * Draws one frame of a headset session: straight to the headset's two cameras (the renderer swaps them in
+   * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
+   * shutter: the tone curve and the exposure are the renderer's own for the session; the grade's gain, lift
+   * and saturation are not applied there. FOR NOW.
+   */
+  const drawHeadset = (world: World) => {
+    const g = gameScene;
+    if (!g) return;
+    g.aim(null, world, width / height);
+    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions });
+    const unpaint = g.paint(diagnostic);
+    renderer.info.reset();
+    renderer.render(g.scene, g.camera);
+    unpaint();
+    const r = renderer.info.render;
+    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples: 1, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+  };
+
   /** Draws one frame: the men at the whole tick, everything else spread over the open shutter. */
   const draw = (tick: number, viewName: string | null) => {
     const game = gameAt(tick);
@@ -237,7 +284,21 @@ export const createStage = (o: StageOptions) => {
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
-      const loop = (ms: number) => {
+      // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
+      // from the session's own frames (with the session's frame) while a session runs.
+      const loop = (ms: number, xrFrame?: unknown) => {
+        const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
+        if (session) {
+          // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
+          const world = night?.engine.world;
+          const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
+          if (again) seatedAgainAt = world.tick;
+          // No tick is stepped and nothing is drawn until the room is placed under the player's own eyes.
+          if (!xrFrame || !session.frame(xrFrame, again)) {
+            before = ms;
+            return;
+          }
+        }
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
         if (night) {
           if (!stepped && seated && before !== null) night.engine.follow(ms - before);
@@ -255,11 +316,18 @@ export const createStage = (o: StageOptions) => {
           }
         }
         before = ms;
-        draw(currentTick(), view === "eyes" ? null : view);
-        o.onDrawn?.(gameAt(currentTick())?.world ?? null);
-        requestAnimationFrame(loop);
+        if (session && night) {
+          drawHeadset(night.engine.world);
+          if (wantStill) {
+            wantStill(o.canvas.toDataURL("image/png"));
+            wantStill = null;
+          }
+          // The night is over, or the player left the table: the session ends, and with it the player stands up.
+          if (night.engine.world.ui.screen === "over") void session.end();
+        } else draw(currentTick(), view === "eyes" ? null : view);
+        o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
-      requestAnimationFrame(loop);
+      renderer.setAnimationLoop(loop);
     }
     return true;
   });
@@ -444,6 +512,61 @@ export const createStage = (o: StageOptions) => {
     press: (name: string) => {
       pressed.push(String(name));
       return pressed.length;
+    },
+    /** An event of the mouse or of a key for the mouse hands of live play, at the next tick (src/hands, MouseEvent). False where no mouse hands play. */
+    mouse: (event: MouseEvent) => {
+      if (!mouse || !night || headset) return false;
+      mouse.push(night.engine.world.tick, event);
+      return true;
+    },
+    /** Where a point of the room is in the mouse hands' picture (-1 to 1 each way), or null. For a test that points at a thing. */
+    mouseAt: (point: [number, number, number]) => (mouse ? mouse.screenOf(point) : null),
+    /** The headset session (src/capture/headset.ts). Proven in the emulator only; the emulator is not a headset. */
+    headset: {
+      /** Asks for the session, from the press of "Sit down". Resolves once the renderer has it; rejects where the browser refuses. */
+      start: async (xr: { requestSession(mode: string, init: unknown): Promise<unknown> }) => {
+        if (headset && !headset.ended()) return api.headset.state();
+        if (!liveByHands || !night) throw new Error("A headset session plays the live game only.");
+        await ready;
+        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+        const started = await startHeadsetSession({
+          xr,
+          renderer,
+          config,
+          onEnd: () => {
+            headset = null;
+            headsetHands = null;
+            renderer.toneMapping = tone.mapping;
+            renderer.toneMappingExposure = tone.exposure;
+            // The session's end is the player standing up: the ticks stop (the page is told through onHeadsetEnd).
+            api.stand();
+            o.onHeadsetEnd?.();
+          },
+        });
+        // FOR NOW: in a session the Sampler's gain, lift, saturation, lens and shutter samples are not applied.
+        // Open item for the Look lock (Phase 3): the look in the headset must be the look of the page before the lock.
+        // The session draws straight to the headset: the look's tone curve and exposure are the renderer's own there.
+        if (look.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = look.exposure;
+        headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
+        headset = started;
+        return api.headset.state();
+      },
+      /** Ends the session; the player stands up. */
+      end: async () => {
+        await headset?.end();
+        return api.headset.state();
+      },
+      state: () => ({
+        on: !!headset && !headset.ended(),
+        presenting: renderer.xr.isPresenting,
+        seat: headset?.seat() ?? null,
+        ...(headset?.counts() ?? { frames: 0, seated: 0 }),
+        hands: headsetHands?.kinds() ?? null,
+        head: headset?.latest()?.head ?? null,
+      }),
+      /** The picture on the canvas at the end of the next frame of the session, as a PNG data address. */
+      still: () => new Promise<string>((resolve) => (wantStill = resolve)),
     },
     /** "Sit down" was pressed: live play steps from the next drawn frame. Before it the first view stands still at the night's first tick. */
     sit: () => {

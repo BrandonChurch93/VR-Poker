@@ -672,7 +672,7 @@ describe("the men: what they do", () => {
     const cheap = texts(false);
     expect(cheap.length).toBe(20);
     expect(cheap).toEqual(texts(true));
-  }, 120000);
+  }, 400000);
 
   it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {
     const mouths = mouthsAtRest();

@@ -1,0 +1,459 @@
+{
+ "id": "D2.79",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[aggrieved, still sore about it] The whole hat. I had to buy her a new one. Cost more than that horse made in his life.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 27.985,
+  "end": 33.805
+ },
+ "seconds": 5.82,
+ "words": {
+  "start": 0.018,
+  "end": 5.718
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.014,
+   "end": 0.018
+  },
+  {
+   "c": "T",
+   "start": 0.018,
+   "end": 0.071
+  },
+  {
+   "c": "h",
+   "start": 0.071,
+   "end": 0.125
+  },
+  {
+   "c": "e",
+   "start": 0.125,
+   "end": 0.178
+  },
+  {
+   "c": " ",
+   "start": 0.178,
+   "end": 0.338
+  },
+  {
+   "c": "w",
+   "start": 0.338,
+   "end": 0.418
+  },
+  {
+   "c": "h",
+   "start": 0.418,
+   "end": 0.498
+  },
+  {
+   "c": "o",
+   "start": 0.498,
+   "end": 0.578
+  },
+  {
+   "c": "l",
+   "start": 0.578,
+   "end": 0.658
+  },
+  {
+   "c": "e",
+   "start": 0.658,
+   "end": 0.738
+  },
+  {
+   "c": " ",
+   "start": 0.738,
+   "end": 0.898
+  },
+  {
+   "c": "h",
+   "start": 0.898,
+   "end": 1.031
+  },
+  {
+   "c": "a",
+   "start": 1.031,
+   "end": 1.165
+  },
+  {
+   "c": "t",
+   "start": 1.165,
+   "end": 1.298
+  },
+  {
+   "c": ".",
+   "start": 1.298,
+   "end": 1.498
+  },
+  {
+   "c": " ",
+   "start": 1.498,
+   "end": 1.698
+  },
+  {
+   "c": "I",
+   "start": 1.698,
+   "end": 1.778
+  },
+  {
+   "c": " ",
+   "start": 1.778,
+   "end": 1.818
+  },
+  {
+   "c": "h",
+   "start": 1.818,
+   "end": 1.831
+  },
+  {
+   "c": "a",
+   "start": 1.831,
+   "end": 1.845
+  },
+  {
+   "c": "d",
+   "start": 1.845,
+   "end": 1.858
+  },
+  {
+   "c": " ",
+   "start": 1.858,
+   "end": 1.938
+  },
+  {
+   "c": "t",
+   "start": 1.938,
+   "end": 2.018
+  },
+  {
+   "c": "o",
+   "start": 2.018,
+   "end": 2.098
+  },
+  {
+   "c": " ",
+   "start": 2.098,
+   "end": 2.178
+  },
+  {
+   "c": "b",
+   "start": 2.178,
+   "end": 2.205
+  },
+  {
+   "c": "u",
+   "start": 2.205,
+   "end": 2.231
+  },
+  {
+   "c": "y",
+   "start": 2.231,
+   "end": 2.258
+  },
+  {
+   "c": " ",
+   "start": 2.258,
+   "end": 2.338
+  },
+  {
+   "c": "h",
+   "start": 2.338,
+   "end": 2.365
+  },
+  {
+   "c": "e",
+   "start": 2.365,
+   "end": 2.391
+  },
+  {
+   "c": "r",
+   "start": 2.391,
+   "end": 2.418
+  },
+  {
+   "c": " ",
+   "start": 2.418,
+   "end": 2.458
+  },
+  {
+   "c": "a",
+   "start": 2.458,
+   "end": 2.498
+  },
+  {
+   "c": " ",
+   "start": 2.498,
+   "end": 2.578
+  },
+  {
+   "c": "n",
+   "start": 2.578,
+   "end": 2.631
+  },
+  {
+   "c": "e",
+   "start": 2.631,
+   "end": 2.685
+  },
+  {
+   "c": "w",
+   "start": 2.685,
+   "end": 2.738
+  },
+  {
+   "c": " ",
+   "start": 2.738,
+   "end": 2.818
+  },
+  {
+   "c": "o",
+   "start": 2.818,
+   "end": 2.871
+  },
+  {
+   "c": "n",
+   "start": 2.871,
+   "end": 2.925
+  },
+  {
+   "c": "e",
+   "start": 2.925,
+   "end": 2.978
+  },
+  {
+   "c": ".",
+   "start": 2.978,
+   "end": 3.178
+  },
+  {
+   "c": " ",
+   "start": 3.178,
+   "end": 3.378
+  },
+  {
+   "c": "C",
+   "start": 3.378,
+   "end": 3.438
+  },
+  {
+   "c": "o",
+   "start": 3.438,
+   "end": 3.498
+  },
+  {
+   "c": "s",
+   "start": 3.498,
+   "end": 3.558
+  },
+  {
+   "c": "t",
+   "start": 3.558,
+   "end": 3.618
+  },
+  {
+   "c": " ",
+   "start": 3.618,
+   "end": 3.698
+  },
+  {
+   "c": "m",
+   "start": 3.698,
+   "end": 3.718
+  },
+  {
+   "c": "o",
+   "start": 3.718,
+   "end": 3.738
+  },
+  {
+   "c": "r",
+   "start": 3.738,
+   "end": 3.758
+  },
+  {
+   "c": "e",
+   "start": 3.758,
+   "end": 3.778
+  },
+  {
+   "c": " ",
+   "start": 3.778,
+   "end": 3.858
+  },
+  {
+   "c": "t",
+   "start": 3.858,
+   "end": 3.878
+  },
+  {
+   "c": "h",
+   "start": 3.878,
+   "end": 3.898
+  },
+  {
+   "c": "a",
+   "start": 3.898,
+   "end": 3.918
+  },
+  {
+   "c": "n",
+   "start": 3.918,
+   "end": 3.938
+  },
+  {
+   "c": " ",
+   "start": 3.938,
+   "end": 4.018
+  },
+  {
+   "c": "t",
+   "start": 4.018,
+   "end": 4.038
+  },
+  {
+   "c": "h",
+   "start": 4.038,
+   "end": 4.058
+  },
+  {
+   "c": "a",
+   "start": 4.058,
+   "end": 4.078
+  },
+  {
+   "c": "t",
+   "start": 4.078,
+   "end": 4.098
+  },
+  {
+   "c": " ",
+   "start": 4.098,
+   "end": 4.178
+  },
+  {
+   "c": "h",
+   "start": 4.178,
+   "end": 4.226
+  },
+  {
+   "c": "o",
+   "start": 4.226,
+   "end": 4.274
+  },
+  {
+   "c": "r",
+   "start": 4.274,
+   "end": 4.322
+  },
+  {
+   "c": "s",
+   "start": 4.322,
+   "end": 4.37
+  },
+  {
+   "c": "e",
+   "start": 4.37,
+   "end": 4.418
+  },
+  {
+   "c": " ",
+   "start": 4.418,
+   "end": 4.498
+  },
+  {
+   "c": "m",
+   "start": 4.498,
+   "end": 4.538
+  },
+  {
+   "c": "a",
+   "start": 4.538,
+   "end": 4.578
+  },
+  {
+   "c": "d",
+   "start": 4.578,
+   "end": 4.618
+  },
+  {
+   "c": "e",
+   "start": 4.618,
+   "end": 4.658
+  },
+  {
+   "c": " ",
+   "start": 4.658,
+   "end": 4.698
+  },
+  {
+   "c": "i",
+   "start": 4.698,
+   "end": 4.718
+  },
+  {
+   "c": "n",
+   "start": 4.718,
+   "end": 4.738
+  },
+  {
+   "c": " ",
+   "start": 4.738,
+   "end": 4.818
+  },
+  {
+   "c": "h",
+   "start": 4.818,
+   "end": 4.845
+  },
+  {
+   "c": "i",
+   "start": 4.845,
+   "end": 4.871
+  },
+  {
+   "c": "s",
+   "start": 4.871,
+   "end": 4.898
+  },
+  {
+   "c": " ",
+   "start": 4.898,
+   "end": 5.058
+  },
+  {
+   "c": "l",
+   "start": 5.058,
+   "end": 5.218
+  },
+  {
+   "c": "i",
+   "start": 5.218,
+   "end": 5.378
+  },
+  {
+   "c": "f",
+   "start": 5.378,
+   "end": 5.538
+  },
+  {
+   "c": "e",
+   "start": 5.538,
+   "end": 5.698
+  },
+  {
+   "c": ".",
+   "start": 5.698,
+   "end": 5.718
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

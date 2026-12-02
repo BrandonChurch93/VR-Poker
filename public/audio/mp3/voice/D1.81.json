@@ -1,0 +1,149 @@
+{
+ "id": "D1.81",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "bottle",
+ "take": "bottle.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[pleased with himself, low] And company never knows.",
+ "scene": {
+  "file": "audio/voice/source/bottle.take1.wav",
+  "start": 7.66,
+  "end": 9.95
+ },
+ "seconds": 2.29,
+ "words": {
+  "start": 0.02,
+  "end": 2.06
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.014,
+   "end": 0.02
+  },
+  {
+   "c": "A",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "n",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "c": "d",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": " ",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "c",
+   "start": 0.34,
+   "end": 0.409
+  },
+  {
+   "c": "o",
+   "start": 0.409,
+   "end": 0.477
+  },
+  {
+   "c": "m",
+   "start": 0.477,
+   "end": 0.546
+  },
+  {
+   "c": "p",
+   "start": 0.546,
+   "end": 0.614
+  },
+  {
+   "c": "a",
+   "start": 0.614,
+   "end": 0.683
+  },
+  {
+   "c": "n",
+   "start": 0.683,
+   "end": 0.751
+  },
+  {
+   "c": "y",
+   "start": 0.751,
+   "end": 0.82
+  },
+  {
+   "c": " ",
+   "start": 0.82,
+   "end": 1.06
+  },
+  {
+   "c": "n",
+   "start": 1.06,
+   "end": 1.108
+  },
+  {
+   "c": "e",
+   "start": 1.108,
+   "end": 1.156
+  },
+  {
+   "c": "v",
+   "start": 1.156,
+   "end": 1.204
+  },
+  {
+   "c": "e",
+   "start": 1.204,
+   "end": 1.252
+  },
+  {
+   "c": "r",
+   "start": 1.252,
+   "end": 1.3
+  },
+  {
+   "c": " ",
+   "start": 1.3,
+   "end": 1.38
+  },
+  {
+   "c": "k",
+   "start": 1.38,
+   "end": 1.5
+  },
+  {
+   "c": "n",
+   "start": 1.5,
+   "end": 1.62
+  },
+  {
+   "c": "o",
+   "start": 1.62,
+   "end": 1.74
+  },
+  {
+   "c": "w",
+   "start": 1.74,
+   "end": 1.86
+  },
+  {
+   "c": "s",
+   "start": 1.86,
+   "end": 2.02
+  },
+  {
+   "c": ".",
+   "start": 2.02,
+   "end": 2.06
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

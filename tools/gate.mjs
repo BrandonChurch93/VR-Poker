@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:f
 import { spawnSync } from "node:child_process";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
-import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, liveLine, partsLine, judgedLine, statusLine } from "./lib/gate2.mjs";
+import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, statusLine } from "./lib/gate2.mjs";
 
 const a = args();
 const phase = Number(a.flag("phase", "0"));
@@ -185,9 +185,13 @@ const phase2 = () => {
   const take = quiet("node", ["tools/take.mjs", "--preset", "hand.whole", "--seed", String(cfg.seed), "--out", takeFile]);
   line("a scripted hand plays to its end in capture", captureLine(takeFile, { preset: "hand.whole", seed: cfg.seed, exit: take.exit }));
   // g. The same in the emulator: its record when it is of this commit, a new run otherwise.
-  const emulatorFile = at("tools", "emulator", "records", "emulator_hands.json");
+  // The tracked record is only read. A new run's record goes to out/work/gate/ and the tracked file is
+  // put back as it was, so a gate run leaves the tree as it found it (git status --short stays empty).
+  const trackedRecord = at("tools", "emulator", "records", "emulator_hands.json");
+  const runRecord = `${work}/phase2.emulator_hands.json`;
+  const emulatorFile = emulatorFresh(trackedRecord, head) ? trackedRecord : runRecord;
   const fresh = emulatorFresh(emulatorFile, head);
-  const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? quiet("node", ["tools/emulator/hands-play.mjs"]) : { exit: -1 };
+  const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? asItWas(trackedRecord, runRecord, () => quiet("node", ["tools/emulator/hands-play.mjs"])) : { exit: -1 };
   line("a scripted hand plays to its end in the emulator (emulator, not a headset)", emulatorLine(emulatorFile, { head, ran: !fresh, exit: emulator.exit }));
   // h. The blockout at the deployed address: read from the log, with the commit that was deployed.
   const siteOf = (c) => {

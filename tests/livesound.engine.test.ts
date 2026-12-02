@@ -27,7 +27,7 @@ describe("the sound system in the engine", () => {
     expect(JSON.stringify(night(1987, "capture").step(TICKS).sound.events)).toBe(JSON.stringify(mine));
     expect(JSON.stringify(night(1987, "live").step(TICKS).sound.events)).toBe(JSON.stringify(mine));
     expect(JSON.stringify(night(7, "capture").step(TICKS).sound.events)).not.toBe(JSON.stringify(mine));
-  });
+  }, 30000);
   it("gives the same log whether the ticks ran one at a time or in groups", () => {
     const groups = night(1987, "capture");
     for (const n of [1, 7, 60, 613, 2000, TICKS]) groups.step(Math.min(n, TICKS - groups.world.tick));

@@ -28,9 +28,18 @@ interface Bitmap {
 const bitmaps = new Map<string, Bitmap>();
 const L = ui.lettering;
 
-/** Pixels in one glyph unit, across and up, for a capital capPx pixels high. */
-const scaleY = (capPx: number) => capPx / CAP;
-const scaleX = (capPx: number) => (capPx / CAP) * L.condense;
+/**
+ * Pixels in one glyph unit, across and up, for a capital whose INK is capPx pixels high. A capital's strokes
+ * run from the baseline (0) to CAP glyph units up along their middles, and the round pen adds half a stroke
+ * below and half above: the ink of a capital is CAP + strokeUnits glyph units high, and that is what capPx
+ * measures. (Until Dec 2, 2026 the middles alone were capPx apart, so a drawn capital stood
+ * (CAP + strokeUnits) / CAP = 1.13 times capPx high: MEASURED on drawn frames by the tools' owner.)
+ */
+export const INK_UNITS = CAP + L.strokeUnits;
+const scaleY = (capPx: number) => capPx / INK_UNITS;
+const scaleX = (capPx: number) => (capPx / INK_UNITS) * L.condense;
+/** How far a stroke's middle is lifted so the pen's lower edge, not its middle, rests on the baseline: in glyph units. */
+const PEN_LIFT = L.strokeUnits / 2;
 
 /** One drawing of a letter. variant picks which of the slightly different drawings. */
 const bitmapOf = (ch: string, capPx: number, variant: number): Bitmap => {
@@ -61,7 +70,7 @@ const bitmapOf = (ch: string, capPx: number, variant: number): Bitmap => {
       const dx = at(0, 1) + (at(1, 1) - at(0, 1)) * share;
       const dy = at(0, 2) + (at(1, 2) - at(0, 2)) * share;
       const x = (stroke[p * 2] + dx) * sx;
-      const y = -(stroke[p * 2 + 1] + dy) * sy;
+      const y = -(stroke[p * 2 + 1] + dy + PEN_LIFT) * sy;
       pts.push(x, y);
       if (x < minX) minX = x;
       if (x > maxX) maxX = x;

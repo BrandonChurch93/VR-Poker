@@ -1,0 +1,349 @@
+{
+ "id": "D2.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[offhand, bursting to tell it] Did I ever tell you guys I dated the weather girl? Channel nine.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 0.04,
+  "end": 4.49
+ },
+ "seconds": 4.45,
+ "words": {
+  "start": 0.04,
+  "end": 3.24
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.035,
+   "end": 0.04
+  },
+  {
+   "c": "D",
+   "start": 0.04,
+   "end": 0.067
+  },
+  {
+   "c": "i",
+   "start": 0.067,
+   "end": 0.093
+  },
+  {
+   "c": "d",
+   "start": 0.093,
+   "end": 0.12
+  },
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": "I",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "e",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "c": "v",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "c": "e",
+   "start": 0.32,
+   "end": 0.34
+  },
+  {
+   "c": "r",
+   "start": 0.34,
+   "end": 0.36
+  },
+  {
+   "c": " ",
+   "start": 0.36,
+   "end": 0.44
+  },
+  {
+   "c": "t",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "c": "e",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "l",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": "l",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "c": " ",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": "y",
+   "start": 0.68,
+   "end": 0.707
+  },
+  {
+   "c": "o",
+   "start": 0.707,
+   "end": 0.733
+  },
+  {
+   "c": "u",
+   "start": 0.733,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "c": "g",
+   "start": 0.8,
+   "end": 0.82
+  },
+  {
+   "c": "u",
+   "start": 0.82,
+   "end": 0.84
+  },
+  {
+   "c": "y",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "c": "s",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "c": " ",
+   "start": 0.92,
+   "end": 1
+  },
+  {
+   "c": "I",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "d",
+   "start": 1.16,
+   "end": 1.208
+  },
+  {
+   "c": "a",
+   "start": 1.208,
+   "end": 1.256
+  },
+  {
+   "c": "t",
+   "start": 1.256,
+   "end": 1.304
+  },
+  {
+   "c": "e",
+   "start": 1.304,
+   "end": 1.352
+  },
+  {
+   "c": "d",
+   "start": 1.352,
+   "end": 1.4
+  },
+  {
+   "c": " ",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "c": "t",
+   "start": 1.44,
+   "end": 1.453
+  },
+  {
+   "c": "h",
+   "start": 1.453,
+   "end": 1.467
+  },
+  {
+   "c": "e",
+   "start": 1.467,
+   "end": 1.48
+  },
+  {
+   "c": " ",
+   "start": 1.48,
+   "end": 1.56
+  },
+  {
+   "c": "w",
+   "start": 1.56,
+   "end": 1.594
+  },
+  {
+   "c": "e",
+   "start": 1.594,
+   "end": 1.629
+  },
+  {
+   "c": "a",
+   "start": 1.629,
+   "end": 1.663
+  },
+  {
+   "c": "t",
+   "start": 1.663,
+   "end": 1.697
+  },
+  {
+   "c": "h",
+   "start": 1.697,
+   "end": 1.731
+  },
+  {
+   "c": "e",
+   "start": 1.731,
+   "end": 1.766
+  },
+  {
+   "c": "r",
+   "start": 1.766,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.88
+  },
+  {
+   "c": "g",
+   "start": 1.88,
+   "end": 1.94
+  },
+  {
+   "c": "i",
+   "start": 1.94,
+   "end": 2
+  },
+  {
+   "c": "r",
+   "start": 2,
+   "end": 2.06
+  },
+  {
+   "c": "l",
+   "start": 2.06,
+   "end": 2.12
+  },
+  {
+   "c": "?",
+   "start": 2.12,
+   "end": 2.28
+  },
+  {
+   "c": " ",
+   "start": 2.28,
+   "end": 2.44
+  },
+  {
+   "c": "C",
+   "start": 2.44,
+   "end": 2.474
+  },
+  {
+   "c": "h",
+   "start": 2.474,
+   "end": 2.509
+  },
+  {
+   "c": "a",
+   "start": 2.509,
+   "end": 2.543
+  },
+  {
+   "c": "n",
+   "start": 2.543,
+   "end": 2.577
+  },
+  {
+   "c": "n",
+   "start": 2.577,
+   "end": 2.611
+  },
+  {
+   "c": "e",
+   "start": 2.611,
+   "end": 2.646
+  },
+  {
+   "c": "l",
+   "start": 2.646,
+   "end": 2.68
+  },
+  {
+   "c": " ",
+   "start": 2.68,
+   "end": 2.84
+  },
+  {
+   "c": "n",
+   "start": 2.84,
+   "end": 2.92
+  },
+  {
+   "c": "i",
+   "start": 2.92,
+   "end": 3
+  },
+  {
+   "c": "n",
+   "start": 3,
+   "end": 3.08
+  },
+  {
+   "c": "e",
+   "start": 3.08,
+   "end": 3.16
+  },
+  {
+   "c": ".",
+   "start": 3.16,
+   "end": 3.24
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

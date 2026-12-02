@@ -1,0 +1,22 @@
+[
+ {
+  "id": "D1.r03",
+  "piece": "mustache",
+  "speaker": "Sal",
+  "kind": "cue",
+  "tag": "a real laugh, three or four beats",
+  "sent": "[a real laugh, three or four beats] ...",
+  "heard": "A man laughing loudly",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits, MEASURED by the lead Dec 2, 2026)",
+  "file": "audio/voice/cuts/D1.r03.wav",
+  "scene": {
+   "file": "audio/voice/source/mustache.take1.wav",
+   "start": 5.84,
+   "end": 8.12
+  },
+  "seconds": 2.28,
+  "when": "asked earlier on Dec 2, 2026, between 12:54 and 1:36 AM MT (the minute was not kept); written here 2:23 AM MT",
+  "otherKind": null
+ }
+]

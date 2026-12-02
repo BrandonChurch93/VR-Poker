@@ -638,6 +638,13 @@ export interface Page {
   sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number }>;
   /** The night is over or the player left: back to the page. */
   standUp(): void;
+  /**
+   * The engine tells the page that a headset session has ended: by the headset's own button, because the
+   * browser took it away, or because the night ended in it. The player has stood up and the ticks have
+   * stopped; the page goes back to its state before "seated", with "Sit down" usable again. A page's own
+   * frames do not run while a session draws, so the page cannot see this by itself.
+   */
+  onSessionEnd(listener: () => void): void;
   /** The world now. For reading; the ui writes only world.ui, in its own system. */
   world(): Readonly<World>;
 }
