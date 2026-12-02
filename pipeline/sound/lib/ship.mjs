@@ -338,7 +338,10 @@ export const shipVoice = (rowId, ctx) => {
     const out = path.join(ctx.shipDir, set.name, "voice", `${rowId}.${set.ext}`);
     encode(wav, out, set, set.talk, { filters: g.filters });
     fs.copyFileSync(json, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`));
-    files[set.name] = { ...fileFacts(ctx.root, out, { mono: d.mono, rate: d.rate, gainDb: g.gainDb }, ctx.checks), timing: path.relative(ctx.root, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`)) };
+    // The loudness of the file that ships, measured on it (ffmpeg's ebur128): the game brings a line to
+    // mix.voiceLufs by it. A file too short for the measure (under 0.4 s) has none, and the list gives none.
+    const l = loudness(out).lufs;
+    files[set.name] = { ...fileFacts(ctx.root, out, { mono: d.mono, rate: d.rate, gainDb: g.gainDb }, ctx.checks), ...(Number.isFinite(l) && l > -70 ? { lufs: r1(l) } : {}), timing: path.relative(ctx.root, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`)) };
   }
   return { id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, wav), gainDb: g.gainDb, seconds: timing.seconds, files };
 };
@@ -377,13 +380,18 @@ export const gameManifest = (m) => {
   const setOf = (name) => (name ? { dir: name, ext: m.sets[name].extension, mime: MIME[m.sets[name].extension] ?? "", probe: probeOf(name) } : undefined);
   const inSet = (file) => file.split("/").slice(3).join("/").replace(/\.[^.]+$/, ""); // public/audio/<set>/<path>.<ext>
   const items = {};
+  // Each piece: `index` from 0 among the kept pieces of its item, `source` the kept source file from the repo's
+  // root (a reader reads it and never builds a path), `take` the take's number from 1 (the lead, Dec 2, 2026, 2:06 AM MT).
   for (const e of m.sfx) {
     const f = e.files[first];
     const L = e.loop?.sets?.[first];
     const item = (items[e.row] ??= { kind: e.loop ? "loop" : "sound", pieces: [] });
-    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, peakDb: f.peakDb, id: e.id, take: e.take });
+    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, peakDb: f.peakDb, index: item.pieces.length, id: e.id, take: e.take, source: e.source });
   }
-  for (const e of m.voice) items[e.id] = { kind: "line", pieces: [{ file: inSet(e.files[first].file), seconds: e.files[first].seconds, loop: null, peakDb: e.files[first].peakDb }] };
+  for (const e of m.voice) {
+    const f = e.files[first];
+    items[e.id] = { kind: "line", pieces: [{ file: inSet(f.file), seconds: f.seconds, loop: null, ...(typeof f.lufs === "number" ? { lufs: f.lufs } : {}), peakDb: f.peakDb, index: 0, id: e.id, take: 1, source: e.source }] };
+  }
   return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
 };
 export const writeManifest = (file, m) => {
