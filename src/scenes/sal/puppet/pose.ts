@@ -10,7 +10,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { actionOf, PLAIN_MOVE, type Key, type Reach } from "./actions";
 import type { Character } from "./character";
 import { fromPictureT, NOT_IN_CONFIG, seatPlace, standingM, THING_PX } from "./picture";
-import { add, clamp, cross, dot, len, lerp, lerp3, mul, norm, sub, tidy, tidy3, turn, UP, type V3 } from "./vec";
+import { add, clamp, dot, len, lerp, lerp3, mul, norm, sub, tidy, tidy3, turn, UP, type V3 } from "./vec";
 
 export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 const SEATS: readonly SeatName[] = ["Donnie", "You", "Vince", "Sal"];
@@ -101,7 +101,7 @@ const trunkOf = (fr: Frame, sz: Sizes, lean: number, side: number, twist: number
 };
 
 /** A named place a hand goes to, in room space. */
-export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: Trunk): V3 => {
+export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: Pick<Trunk, "head" | "neckBase" | "chest" | "hips">): V3 => {
   const y = fr.tableY;
   const toward = (d: number, right = 0, up = 0): V3 => add(add(mul(fr.f, -d), mul(fr.r, right)), [0, y + up, 0]);
   const seatCards = (seat: SeatName): V3 => {
@@ -484,7 +484,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
  * (ManState.lookVariant): 0 the eyes go at once and the head follows; 1 head and shoulders go together;
  * 2 the eyes go at once and the head comes late.
  */
-const lookAt = (s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { headPoint: V3; eyePoint: V3; shoulders: number } => {
+function lookAt(s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { headPoint: V3; eyePoint: V3; shoulders: number } {
   const steps = Math.max(0, (t - s.lookSince) / k);
   const v = s.lookVariant;
   const headU = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
@@ -498,6 +498,23 @@ const lookAt = (s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { head
     shoulders = clamp(Math.atan2(dot(way, fr.r), Math.max(0.05, dot(way, fr.f))), -1, 1) * -0.3;
   }
   return { headPoint, eyePoint, shoulders };
+}
+
+/** Where his head aims right now, between the look before and the look he holds. */
+export const headPointNow = (s: ManState, tick: number, k: number): V3 => {
+  const steps = Math.max(0, (Math.floor(tick / k) * k - s.lookSince) / k);
+  const v = s.lookVariant;
+  const u = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
+  return lerp3(s.lookFromPoint, s.lookPoint, settle(clamp(u, 0, 1)));
+};
+/** His trunk sitting plainly: for places on his own body when no pose is at hand. */
+export const trunkAtRest = (ch: Character, c: ShowcaseConfig = config) => trunkOf(frameOf(ch.name, c), sizesOf(ch, c), 0, 0, 0, 0, 0, 0);
+/** The centre of a man's head as he sits plainly, whoever asks. */
+export const seatedHead = (man: ManName, c: ShowcaseConfig = config): V3 => {
+  const fr = frameOf(man, c);
+  const h = standingM(man, c);
+  // The shares of the three builds differ by little; the plain seated head is at about 0.45 of his height above his hips.
+  return [fr.seat[0], NOT_IN_CONFIG.chairSeatM + 0.045 * h + 0.45 * h, fr.seat[2]];
 };
 
 /** A straight-ahead point for a man who looks at nothing: the middle of the table at the height of his eyes. */
@@ -505,4 +522,3 @@ export const aheadOf = (ch: Character, c: ShowcaseConfig = config): V3 => {
   const sz = sizesOf(ch, c);
   return [0, tidy(sz.hipY + sz.trunk + sz.neck - 0.15), 0];
 };
-void cross;

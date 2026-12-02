@@ -198,7 +198,7 @@ export interface ManState {
   /** The tick his next idle business may start. */
   nextBusinessAt: number;
   /** What happened since the last puppet step and has not been answered yet. */
-  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string }[];
+  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
 }
 export type MenSlice = Record<ManName, ManState>;
 
