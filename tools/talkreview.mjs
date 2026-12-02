@@ -299,8 +299,27 @@ export const sharedGainOf = (files) => {
   return { db: smallest.effectiveDb, smallest: { nn: smallest.nn, name: smallest.name }, files, rule: "The manager's call M38: each file's own gain is worked out as before, and all the files are then made with the smallest of them. No limiter." };
 };
 
-/** The one sentence on the shared gain, for every card of the nine (M38). Pure. */
-export const oneGainWords = (shared) => shared.given ? `Made again, after Test Talk ${String(shared.follows.follows).padStart(2, "0")}. The files made again share one gain, ${signed(shared.db)} dB: ${shared.takenOffAtTheGainGivenDb > 0 ? `the nine's (${signed(shared.givenDb)} dB, given to this tool) less ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB the peak limit took off the hand in the room` : `the smaller of the nine's (${signed(shared.givenDb)} dB, given to this tool) and the new hand in the room's own (${signed(shared.roomOwnDb)} dB)`}. So a voice is ${shared.underTheNineDb > 0 ? `${shared.underTheNineDb.toFixed(2)} dB lower in it than` : "as loud in it as"} in files 01 to 09.` : `The ${shared.files.length === 9 ? "nine" : shared.files.length} files of test talking share one gain, ${signed(shared.db)} dB (the smallest of them, file ${String(shared.smallest.nn).padStart(2, "0")}'s), so a voice is as loud in every file as it is against the others in the game.`;
+/**
+ * The words on the shared gain, for the opening card and the record. Pure. Every number in them is the record's.
+ * A FILE MADE AGAIN (the manager's call M73, Dec 2, 2026, 3:19 PM MT): the words are his, the numbers and the
+ * name of the file the limit bit are printed from the record, never written by hand.
+ * - Where the peak limit took something off the hand in the room at the gain given: "Every file made again
+ *   shares one gain, G dB. That is U dB under Test Talk 01 to 09 (N dB), because at N dB the peak limit took
+ *   T dB off Test Talk NN." (G sharedDb, U underFiles01To09Db, N theNinesGainGivenDb, T takenOffAtTheGainGivenDb,
+ *   NN the hand in the room's number, files[0].nn).
+ * - Where nothing was taken off and the gain given holds: "Every file made again shares the gain of Test Talk
+ *   01 to 09, N dB."
+ * - Where the hand's own gain is the smaller of the two (it was not tried at the gain given): neither of his
+ *   two sentences is true there, and the words of before M73 stand.
+ * The nine (M38): one sentence, as it was.
+ */
+export const oneGainWords = (shared) => {
+  if (!shared.given) return `The ${shared.files.length === 9 ? "nine" : shared.files.length} files of test talking share one gain, ${signed(shared.db)} dB (the smallest of them, file ${String(shared.smallest.nn).padStart(2, "0")}'s), so a voice is as loud in every file as it is against the others in the game.`;
+  const head = `Made again, after Test Talk ${String(shared.follows.follows).padStart(2, "0")}.`;
+  if (shared.takenOffAtTheGainGivenDb > 0) return `${head} Every file made again shares one gain, ${signed(shared.db)} dB. That is ${shared.underTheNineDb.toFixed(2)} dB under Test Talk 01 to 09 (${signed(shared.givenDb)} dB), because at ${signed(shared.givenDb)} dB the peak limit took ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB off Test Talk ${String(shared.files[0].nn).padStart(2, "0")}.`;
+  if (shared.db === shared.givenDb) return `${head} Every file made again shares the gain of Test Talk 01 to 09, ${signed(shared.givenDb)} dB.`;
+  return `${head} The files made again share one gain, ${signed(shared.db)} dB: the smaller of the nine's (${signed(shared.givenDb)} dB, given to this tool) and the new hand in the room's own (${signed(shared.roomOwnDb)} dB). So a voice is ${shared.underTheNineDb.toFixed(2)} dB lower in it than in files 01 to 09.`;
+};
 
 /** The words on the loudness of the ninth file, for its opening card and the record. Pure. Every number in them is measured or the config's. */
 export const inRoomLevelWords = (stats, mix, heldRows = 0, shared = null) => {

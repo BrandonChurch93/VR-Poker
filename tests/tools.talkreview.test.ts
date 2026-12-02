@@ -372,8 +372,8 @@ describe("a file of test talking made again: its new number and the gain given",
     // Where the hand's own gain is not smaller than the gain given, the given one holds and a voice is as loud as in the nine.
     const high = givenGainOf(-1.78, own(-1.35, 0.2), peanut, followsOf(pieces, "peanut"));
     expect([high.db, high.underTheNineDb, high.fits]).toEqual([-1.78, 0, true]);
-    expect(oneGainWords(high)).toContain("share one gain, -1.78 dB");
-    expect(oneGainWords(high)).toContain("So a voice is as loud in it as in files 01 to 09.");
+    // The manager's call M73: where nothing was taken off, his second sentence, the number from the record.
+    expect(oneGainWords(high)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
     const stats = { lufs: -21.46, truePeakDb: -5.73, programGainDb: -1.78, heldByPeak: false };
     expect(levelWords(stats, cfg.mix, 0, high)).toContain(oneGainWords(high));
     expect(inRoomLevelWords(stats, cfg.mix, 0, ten)).toContain(oneGainWords(ten));
@@ -394,11 +394,16 @@ describe("a file of test talking made again: its new number and the gain given",
     expect([ten.takenOffAtTheGainGivenDb, ten.givenDb, ten.roomOwnDb, ten.floorDb]).toEqual([0.1335, -1.78, -1.6541, -2.28]);
     expect(ten.atTheGainGiven).toBe(tried);
     expect([ten.fits, eleven.fits, ten.tooFarUnder, eleven.tooFarUnder]).toEqual([true, true, false, false]);
-    expect(oneGainWords(ten)).toBe("Made again, after Test Talk 09. The files made again share one gain, -1.91 dB: the nine's (-1.78 dB, given to this tool) less 0.13 dB the peak limit took off the hand in the room. So a voice is 0.13 dB lower in it than in files 01 to 09.");
+    // The manager's call M73 (Dec 2, 2026, 3:19 PM MT): his words; the three numbers and the file's number are the record's.
+    expect(oneGainWords(ten)).toBe("Made again, after Test Talk 09. Every file made again shares one gain, -1.91 dB. That is 0.13 dB under Test Talk 01 to 09 (-1.78 dB), because at -1.78 dB the peak limit took 0.13 dB off Test Talk 10.");
+    expect(oneGainWords(eleven)).toBe("Made again, after Test Talk 07. Every file made again shares one gain, -1.91 dB. That is 0.13 dB under Test Talk 01 to 09 (-1.78 dB), because at -1.78 dB the peak limit took 0.13 dB off Test Talk 10.");
+    // Other numbers in the record: other numbers on the card, never these by hand.
+    const other = givenGainOf(-1.5, { ...own(-1.1979, 0.1, 12), atTheGainGiven: { gainDb: -1.5, trimDb: 0.2071, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect(oneGainWords(other)).toBe("Made again, after Test Talk 07. Every file made again shares one gain, -1.71 dB. That is 0.21 dB under Test Talk 01 to 09 (-1.50 dB), because at -1.50 dB the peak limit took 0.21 dB off Test Talk 12.");
     // Nothing came off at the gain given: the gain given holds, as before.
     const clean = givenGainOf(-1.78, { ...own(-1.1979, 0.4562), atTheGainGiven: { gainDb: -1.78, trimDb: 0, tries: [] } }, peanut, followsOf(pieces, "peanut"));
     expect([clean.db, clean.underTheNineDb, clean.takenOffAtTheGainGivenDb]).toEqual([-1.78, 0, 0]);
-    expect(oneGainWords(clean)).toContain("So a voice is as loud in it as in files 01 to 09.");
+    expect(oneGainWords(clean)).toBe("Made again, after Test Talk 07. Every file made again shares the gain of Test Talk 01 to 09, -1.78 dB.");
     // Where the hand's own gain is the smaller, a try at the gain given plays no part.
     const low = givenGainOf(-1.78, { ...own(-1.4172, 0.4847), atTheGainGiven: tried }, peanut, followsOf(pieces, "peanut"));
     expect([low.db, low.takenOffAtTheGainGivenDb, low.atTheGainGiven]).toEqual([-1.9019, 0, null]);
