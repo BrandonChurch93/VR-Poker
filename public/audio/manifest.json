@@ -2361,7 +2361,7 @@
   {
    "row": "cloth.satin",
    "take": 1,
-   "why": "2 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -13717,7 +13717,7 @@
    {
     "row": "cloth.satin",
     "take": 1,
-    "why": "2 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
