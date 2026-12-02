@@ -1,3 +1,367 @@
+# HAND-OVER of src/sound (the sound engine's eighth owner, sound_engine_eight)
+
+Written Dec 2, 2026, 4:55 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+I started at 3:33 PM MT from 10e746ab (the seventh owner's last commit on the branch). Nobody in the
+build can hear: nothing here says how anything sounds. Every number is marked MEASURED (I ran it and
+read it), STATED (someone else said it, or it follows from reading code and was not run) or UNKNOWN.
+This part is new and stands on top. The seventh owner's hand-over follows it whole, as he wrote it,
+under its own title, and the sixth owner's after that; where they differ, the upper part is the
+newer. `HANDOVER.md` beside this file is a one-line pointer to this file; leave it.
+
+## What is pushed
+
+Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: only the lead writes
+`main`. Read `git log -1 origin/agent/sound-limiter` for the last hash (this file's commit).
+
+| Commit | What |
+|---|---|
+| 0d7aa977 | THE SIREN'S SOUND SIDE (M69, addendum 014): `soundingSpanOf(id, piece = 0)` in `book.ts`, given out by `index.ts`. `sound:ranked` writes each piece's span (start, end, seconds) into `ranked.json` from `public/audio/manifest.json`: 290 spans of 117 sounds that are not loops, 0 without one (MEASURED). `street.siren_pass`: [0.73, 10.19, 12]. 4 tests in `tests/livesound.ranked.test.ts` hold the spans to the list |
+| b06bdb84 | Merge of `origin/main` 7c7f3f10. PUSHED at 3:40 PM MT |
+| e31e4ed0 | M52, STEP 1, WHOLE: `plannedBook` reads the orders of `ranked.json` (on the page and in a take alike, never through `useBook`); RULE A at the head of `deal.ts` and in `TUNING.dealMarkSeconds` (0.4831, 0.5393, 0.3966, 0.4371, 0.1877 s; ticks 29, 32, 24, 26, 11); new `testing/dealmark.mjs` (`npm run sound:dealmark`, `-- --check`, `-- --json`), which measures the marks on the cuts; tests mended (`livesound.log`, `livesound.ranked`, `livesound.deal`); README; `PLAYED.md` |
+| 7fdad93a | `DEALT.md` and `dealt/*.json` made again on e31e4ed0 |
+| ef6c1b4d | `testing/drawdiff.mjs` (`npm run sound:drawdiff -- --before A --after B`): the plays whose drawn piece, tick or level changes between two takes; `tests/livesound.drawdiff.test.ts` (4 tests). PUSHED at 4:01 PM MT. STEP 1 ALONE ENDS HERE: a join that takes step 1 without step 2 takes this commit |
+| cb4ce944 | M52, STEP 2: a dealt card's force follows the length of its flight. Config group `mix.dealForce` (lent by the lead at 3:55 PM MT) and one sentence in `mix.note`; `dealForceMapOf`, `forceOfFlight` in `deal.ts`; `sound:dealtable` logs the map's ends and each flight's force; 9 new tests and 2 older ones run with the group present and absent, in `tests/livesound.deal.test.ts`; README; `PLAYED.md` |
+| 89ef5797 | `DEALT.md` and `dealt/*.json` made again on cb4ce944. PUSHED at 4:10 PM MT |
+| 95c00853 | Merge of `origin/agent/core` 1242a7fe (the lead's order of 4:32 PM MT: the engine's befores and the M69 door) |
+| f0bec287 | `PLAYED.md` made again after that merge: the row `street.siren_pass` now also names `src/talk/tuning.ts:27`; 193 files read |
+| the last one | This file |
+
+MEASURED before the push of 89ef5797: `npx tsc --noEmit` exit 0; `npx vitest run tests/livesound
+tests/core tests/config tests/game.night.test.ts tests/tools.checks.test.ts` 29 files, 378 tests
+passed, 0 failed, 66 s (run on cb4ce944's tree before its commit; after it the five files I touched
+again: 61 passed); `npm run -s sound:played -- --check`, `sound:ranked -- --check` and
+`sound:dealmark -- --check` exit 0; `git status --short references/approved` printed nothing.
+
+THE WHOLE `npx vitest run`, MEASURED twice, each time alone on the machine:
+
+| Tree | When (PM MT) | Test files | Tests | Time | Exit |
+|---|---|---|---|---|---|
+| 89ef5797 (step 1 and step 2, before the merge of `agent/core`) | 4:22:35 to 4:34:26 | 161: 156 passed, 2 failed, 3 skipped | 1741: 1701 passed, 2 failed, 38 skipped | 710.66 s | 1 |
+| f0bec287 (the same with `agent/core` 1242a7fe merged in; the pushed head before this file) | 4:36:26 to 4:52:12 | 169: 165 passed, 1 failed, 3 skipped | 1779: 1740 passed, 1 failed, 38 skipped | 946.32 s | 1 |
+
+The failed tests, all known to the lead, none the sound engine's, none mended by me:
+- On both trees: `tests/sound.notebuy.test.ts`, "what may be bought on the note > the laugh's
+  string is the script's, and the two rows are in the scene's order".
+- On 89ef5797 only: `tests/pipeline-faces.test.ts`, "the mood of every row is committed data
+  (kit/14, section 5) > row_moods.json is what the script's how and to give today, and names only
+  moods of the table". It passes on f0bec287.
+
+The 38 skipped tests, the same on both trees, by file (each is a `skipIf` or `runIf` on a file
+that is not on this machine; the reasons are the seventh owner's reading, STATED):
+`tests/faces.body.sal.test.ts` 8, `tests/faces.head.test.ts` 8, `tests/look.winding.test.ts` 4,
+`tests/scene.sal.joined.test.ts` 13, `tests/scene.sal.played.test.ts` 1,
+`tests/scene.sal.loading.test.ts` 1, `tests/scene.sal.places.test.ts` 1,
+`tests/pipeline-faces.test.ts` 2.
+No test of `tests/livesound*.test.ts` is skipped or failed on either tree. Nothing of step 1 or of
+step 2 fails.
+
+## What is not pushed, and why
+
+- Nothing of mine is left on the machine only. No work is half done in the tree.
+- NOT BUILT, not mine today: the line that writes the row of `street.siren_pass` (the room's
+  schedule). See THE SIREN below.
+- NOT BUILT, closed: the true peak between samples (M67). The page's limit is -0.1 dB.
+- STEP 2 IS NOT IN THE NEXT JOIN (the lead, 3:55 PM MT): "It goes to the manager by name with its
+  own join and its numbers". Its numbers are below.
+
+## The jobs, as the lead ordered them, and what stands
+
+### JOB 1, set-up. DONE.
+
+Clone, `npm ci`, merge of main, `npx tsc --noEmit` exit 0, `npx vitest run tests/livesound` 23 files
+283 passed, both `--check` exit 0, `references/approved` untouched (all MEASURED at 3:35 PM MT).
+
+### JOB 3, THE SIREN'S SOUND SIDE (M69). DONE, PUSHED (0d7aa977), AGREED WITH THE ENGINE'S OWNER.
+
+- THE ONE CALL, agreed by `/root/engine_owner_eight` at 3:41 PM MT as I wrote it:
+  `soundingSpanOf(id, piece = 0)` from `src/sound` gives `{ start, end, seconds }` in seconds, or
+  null for an id or a piece with no span (a loop, a sound that does not ship). It reads
+  `ranked.json`, written by `sound:ranked` from the list; no number is written by hand. What
+  "sounding" means in the list (the first and last sample over the cutter's floor) is STATED by the
+  list's key and the seventh's reading; I did not measure it on a file.
+- The engine's side (STATED by its owner; its commit 4d96069d on `agent/core`): `src/core/systems.ts`
+  hands `soundingSpanOf` to the talk; the talk reads `.end` only; null is a fault and no siren
+  starts; `TUNING.sirenSeconds` goes.
+- OPEN, NOBODY'S TODAY: who writes the row of `street.siren_pass`. The engine gives the room's
+  schedule two calls from `src/talk`: `sirenDue(world): boolean` and
+  `sirenStartTick(world): number | null`. The row is written on the tick where
+  `sirenStartTick(world) === world.tick`. A sound starts on the tick its row is written
+  (`sounding`, `src/sound/log.ts`). `PLAYED.md` still says the row plays "nothing" today.
+
+### JOB 2, M52 STEP 1. DONE, PUSHED (e31e4ed0, 7fdad93a, ef6c1b4d), TABLES SENT at 4:01 PM MT.
+
+THE MINUTES THE MANAGER ASKED FOR ("Tell me if step 1 alone passes 2 hours."): step 1 took 28
+minutes, 3:33 to 4:01 PM MT, MEASURED by the clock, with the set-up and the siren's side inside
+them. The seventh owner's first part of it (the tool and the file, 950d6fc6) is not in that count.
+
+- RULE A: the mark of a piece is its loudest sample, measured once on the cut
+  (`audio/sfx/cuts/cards.deal.piece<N>.wav`) by `npm run sound:dealmark`. MEASURED: 0.4831, 0.5393,
+  0.3966, 0.4371, 0.1877 s. One number moved: piece 1, 0.4938 to 0.4831 s, tick 30 to 29. A test
+  holds each shipped set's own loudest sample (opus and mp3) within one tick of the mark.
+- THE DRAW: `plannedBook` reads `ranked.json`. `tests/livesound.ranked.test.ts` holds that
+  `book.ts`, `drawdiff.mjs` and `ranked.mjs` are the only readers, and that no line of `src/` or
+  `tools/` calls `useBook(`.
+- WHAT CHANGED IN THE TAKES (MEASURED by `sound:drawdiff`, main 7c7f3f10 against step 1):
+
+| Take | Rows | Plays | Plays whose piece changed | By sound (changed of plays) |
+|---|---|---|---|---|
+| review.hand, seed 27 | 365 | 338 | 86 | cards.deal 45 of 56, money.push 26 of 26, cards.slide 8 of 8, cards.toss 3 of 3, cards.flip 2 of 5, table.knock 2 of 4 |
+| night, seed 2 | 1869 | 1468 | 469 | cards.deal 256 of 337, money.push 132 of 132, cards.slide 39 of 39, cards.flip 16 of 30, table.knock 14 of 21, cards.toss 12 of 18 |
+
+  At plain force `cards.deal` now draws among the files .3, .4 and .5; .1 and .2 are never drawn.
+- `DEALT.md` on step 1: hand.whole seed 2: 27 cards, 27 sounds, worst 4.4 ms, shut-outs 0 (16
+  before), none left 0; review.hand seed 27: 4.4 ms, shut-outs 0 (15 before), none left 0. Worst
+  before: 6.0 ms.
+- A FINDING, told to the lead: the same piece twice running BY THE LOG'S ORDER (the order the
+  pieces start) is 5 and 4 times; before it was 0. By the order the cards REST it is 0 and 0, and
+  the rule (B174) is by rest. Nothing was changed for it.
+- `beer.cap` ships 1 piece where the planner promises 2. `plannedBook` gives it the one order [0].
+  It has 0 plays in both takes.
+
+### JOB 4, M52 STEP 2. DONE, PUSHED (cb4ce944, 89ef5797). NOT IN THE NEXT JOIN.
+
+- THE MAP (starting numbers, mine, logged; the manager: "A starting map, its owner's, logged"):
+  config `mix.dealForce`: `shortFlightSeconds` 0.5, `longFlightSeconds` 0.7, `shortForce` 0.45,
+  `longForce` 0.55. Force 0.45 for a flight of 30 ticks or under, 0.55 for 42 ticks or over, even
+  between. `DEALT.md` prints the map's ends and the force of each flight of each take.
+- GROUP ABSENT = STEP 1 TO THE DIGIT. A test holds it on seeds 2 and 27. MEASURED once on a real
+  take as well: with the group taken out of the config, review.hand seed 27 has step 1's sha256
+  (91bec63a...) and `sound:drawdiff` says "No play differs in piece, tick or level."
+- No line was needed in `src/core/required-keys.json`: the group is optional, and the core and
+  config tests pass with it present (MEASURED, the 378 above).
+- MEASURED, group present, step 2 against step 1's takes:
+
+| Flight, ticks | Force | Level against plain force, dB | Cards, review.hand seed 27 | Cards, night seed 2 |
+|---|---|---|---|---|
+| 30 | 0.45 | -0.90 | 41 | 250 |
+| 38 | 0.516667 | +0.30 | 8 | 48 |
+| 39 | 0.525 | +0.45 | 2 | 12 |
+| 41 | 0.541667 | +0.75 | 5 | 27 |
+
+  The levels were read on the takes' own rows, step 2's level over step 1's, card by card (the
+  seeded spread is the same in both and falls out). Cards whose piece changes: 0 of 56 and 0 of
+  337. Ticks changed: 0. No sound but `cards.deal` differs.
+- `DEALT.md` on step 2: every count as on step 1 (27 of 27, worst 4.4 ms, shut-outs 0, none left
+  0, same piece by rest 0, by the log 5 and 4). Cards whose level lies further from their force's
+  level than the seeded spread: 0 and 0.
+- WHY THESE NUMBERS MOVE NO DRAW (STATED by the arithmetic, and MEASURED above on two takes): the
+  draw aims at `round(force x 4)` among five pieces, and that is 2 from force 0.375 up to 0.625.
+  A map whose ends leave that span WILL change pieces: run `sound:drawdiff` before naming it.
+
+### WHAT THE PAGE WOULD PLAY DIFFERENTLY WITH STEP 2 AGAINST STEP 1, ROW BY ROW (for M36).
+
+Asked by the lead at 4:32 PM MT. MEASURED on the takes' own rows of the sound log, row against row.
+A row is one line of the sound log: a tick, a sound, a piece, a level.
+
+| Take | Rows of the log | Rows that differ | Of them `cards.deal` | Rows of any other sound that differ | Piece changed | Tick changed | Level -0.90 dB (flight 30 ticks) | +0.30 dB (38) | +0.45 dB (39) | +0.75 dB (41) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| review.hand, seed 27 | 365 | 56 | 56 of 56 | 0 | 0 | 0 | 41 | 8 | 2 | 5 |
+| night, seed 2 | 1869 | 337 | 337 of 337 | 0 | 0 | 0 | 250 | 48 | 12 | 27 |
+| night, seed 3 | 2700 | 528 | 528 of 528 | 0 | 0 | 0 | 402 | 72 | 18 | 36 |
+| night, seed 1987 | 3258 | 632 | 632 of 632 | 0 | 0 | 0 | 478 | 92 | 23 | 39 |
+
+- In words: with step 2 every dealt card's sound keeps its tick, its piece and its place, and
+  its level moves by one of four steps. A card with the shortest flight (30 ticks, 0.5 s) plays
+  0.90 dB lower than on step 1; a card with a flight of 38, 39 or 41 ticks plays 0.30, 0.45 or
+  0.75 dB higher. Nothing else in the log differs: no field of a `cards.deal` row but its level,
+  and no row of any other sound.
+- What the guard does with it (the tables below): no hold, no sample count and no deepest change
+  moves on the review hand or on the three nights.
+- HOW THE "STEP 1" TAKES WERE MADE: review hand and night seed 2 on ef6c1b4d itself. Nights 3 and
+  1987 on 89ef5797 with the group `mix.dealForce` taken out of the config for the run (then put
+  back; `git status` clean). That such a take is step 1's to the digit is MEASURED on the review
+  hand (the same sha256) and held by a test on seeds 2 and 27; for nights 3 and 1987 it is STATED.
+- The same on the merged tree (with `agent/core` 1242a7fe): UNKNOWN, not run by me. The lead
+  measures the join's worktree.
+
+Every `cards.deal` row of the review hand (seed 27), in the log's order:
+
+| # | Tick | Piece (file) | Level on step 1 (gain) | Level on step 2 (gain) | Change, dB |
+|---|---|---|---|---|---|
+| 1 | 912 | cards.deal.4 | 0.316050 | 0.284840 | -0.90 |
+| 2 | 940 | cards.deal.3 | 0.297481 | 0.268105 | -0.90 |
+| 3 | 948 | cards.deal.5 | 0.336648 | 0.348520 | +0.30 |
+| 4 | 950 | cards.deal.4 | 0.381057 | 0.343428 | -0.90 |
+| 5 | 965 | cards.deal.3 | 0.417160 | 0.375966 | -0.90 |
+| 6 | 984 | cards.deal.4 | 0.330834 | 0.342501 | +0.30 |
+| 7 | 1001 | cards.deal.4 | 0.298710 | 0.269213 | -0.90 |
+| 8 | 1003 | cards.deal.5 | 0.360108 | 0.324547 | -0.90 |
+| 9 | 1029 | cards.deal.5 | 0.342585 | 0.308755 | -0.90 |
+| 10 | 1035 | cards.deal.4 | 0.366143 | 0.385681 | +0.45 |
+| 11 | 1054 | cards.deal.5 | 0.321243 | 0.289520 | -0.90 |
+| 12 | 1054 | cards.deal.3 | 0.313784 | 0.282798 | -0.90 |
+| 13 | 1079 | cards.deal.5 | 0.305736 | 0.275544 | -0.90 |
+| 14 | 1085 | cards.deal.4 | 0.400297 | 0.414414 | +0.30 |
+| 15 | 1092 | cards.deal.3 | 0.324379 | 0.292346 | -0.90 |
+| 16 | 1115 | cards.deal.4 | 0.308852 | 0.278353 | -0.90 |
+| 17 | 1117 | cards.deal.5 | 0.339999 | 0.306424 | -0.90 |
+| 18 | 1140 | cards.deal.4 | 0.326117 | 0.293913 | -0.90 |
+| 19 | 1151 | cards.deal.5 | 0.402742 | 0.416945 | +0.30 |
+| 20 | 1168 | cards.deal.5 | 0.333477 | 0.300546 | -0.90 |
+| 21 | 2692 | cards.deal.4 | 0.360570 | 0.324964 | -0.90 |
+| 22 | 2700 | cards.deal.3 | 0.405195 | 0.365182 | -0.90 |
+| 23 | 2704 | cards.deal.4 | 0.357842 | 0.322506 | -0.90 |
+| 24 | 4473 | cards.deal.4 | 0.379723 | 0.414091 | +0.75 |
+| 25 | 4481 | cards.deal.3 | 0.406277 | 0.443048 | +0.75 |
+| 26 | 4482 | cards.deal.5 | 0.305662 | 0.333327 | +0.75 |
+| 27 | 4840 | cards.deal.3 | 0.375754 | 0.338649 | -0.90 |
+| 28 | 4847 | cards.deal.5 | 0.354338 | 0.319347 | -0.90 |
+| 29 | 4859 | cards.deal.5 | 0.299105 | 0.269569 | -0.90 |
+| 30 | 9692 | cards.deal.4 | 0.322815 | 0.290937 | -0.90 |
+| 31 | 9715 | cards.deal.3 | 0.322450 | 0.333821 | +0.30 |
+| 32 | 9730 | cards.deal.4 | 0.353529 | 0.318619 | -0.90 |
+| 33 | 9733 | cards.deal.5 | 0.333037 | 0.300150 | -0.90 |
+| 34 | 9758 | cards.deal.5 | 0.416613 | 0.375472 | -0.90 |
+| 35 | 9764 | cards.deal.4 | 0.378257 | 0.391597 | +0.30 |
+| 36 | 9770 | cards.deal.3 | 0.396078 | 0.356966 | -0.90 |
+| 37 | 9794 | cards.deal.4 | 0.324239 | 0.292220 | -0.90 |
+| 38 | 9796 | cards.deal.5 | 0.317544 | 0.286186 | -0.90 |
+| 39 | 9817 | cards.deal.3 | 0.347018 | 0.365535 | +0.45 |
+| 40 | 9834 | cards.deal.5 | 0.365010 | 0.328966 | -0.90 |
+| 41 | 9834 | cards.deal.3 | 0.304833 | 0.274731 | -0.90 |
+| 42 | 9859 | cards.deal.5 | 0.374644 | 0.337648 | -0.90 |
+| 43 | 9867 | cards.deal.3 | 0.342711 | 0.354797 | +0.30 |
+| 44 | 9870 | cards.deal.4 | 0.303344 | 0.273389 | -0.90 |
+| 45 | 9895 | cards.deal.4 | 0.321304 | 0.289576 | -0.90 |
+| 46 | 9897 | cards.deal.5 | 0.303856 | 0.273850 | -0.90 |
+| 47 | 9920 | cards.deal.4 | 0.388118 | 0.349791 | -0.90 |
+| 48 | 9931 | cards.deal.5 | 0.314140 | 0.325219 | +0.30 |
+| 49 | 9948 | cards.deal.5 | 0.392433 | 0.353681 | -0.90 |
+| 50 | 12358 | cards.deal.4 | 0.331353 | 0.298632 | -0.90 |
+| 51 | 12372 | cards.deal.3 | 0.310608 | 0.279936 | -0.90 |
+| 52 | 12379 | cards.deal.5 | 0.313033 | 0.282121 | -0.90 |
+| 53 | 14404 | cards.deal.3 | 0.337428 | 0.367968 | +0.75 |
+| 54 | 14411 | cards.deal.5 | 0.330910 | 0.360860 | +0.75 |
+| 55 | 14574 | cards.deal.5 | 0.402967 | 0.363175 | -0.90 |
+| 56 | 14746 | cards.deal.3 | 0.393597 | 0.354730 | -0.90 |
+
+### THE JOIN'S NUMBERS (M41's measure), step 1 and step 2. No M41 alarm in any of them.
+
+Takes' sha256:
+
+| Take | main 7c7f3f10 | step 1 (ef6c1b4d) | step 2 (89ef5797) |
+|---|---|---|---|
+| review.hand, seed 27 | 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d | 91bec63a1814e122dc0ad08d4a767a2ad1d55bd5b0b75390343f6ed0f7496473 | 9dbb9a2a9e946ebaaeba741f50deec327a5a613229774c43d493c927490b1246 |
+| night, seed 2 | 10d25168509e1535b99d3933b3511e155cd90b6c4b9e40db6d950a314ecc77db | f2b7f81c299521fd77b63c7535e47cb4a32d70972fdd6f53ed960376b47c0f66 | 82b2d4383724590cd0a54f85c8980d326ad269511225db2229cdcb2a8bd1f392 |
+
+The three join commands on the review hand (all exit 0, all MEASURED):
+
+| | step 1 | step 2 |
+|---|---|---|
+| `take -- --preset review.hand --seed 27` | 365 rows | 365 rows |
+| `sound:nightguard -- --take ... --page`: samples over -1 dB before the limiter, after | 664, 0 | 664, 0 |
+| stretches the limiter works in, with no voice | 11, 0 | 11, 0 |
+| holds, samples, time, deepest change | 15, 632, 438 ms, -2.210 dB | 15, 632, 438 ms, -2.210 dB |
+| rows, started | 365, 204 | 365, 204 |
+| samples over the line by a hair (B199, counted, no fault) | 1 | 2 |
+| `sound:takepeak -- --take ...`: true peak, verdict, loudness | -0.82 dB (-0.8153), "No fault", -20.268 LUFS | -0.82 dB (-0.8153), "No fault", -20.268 LUFS |
+
+The nights through `sound:nightguard -- --seeds <n> --page`, one at a time (all exit 0, MEASURED):
+
+| Night | | Holds | Samples | Time | Deepest change | Stretches, with no voice | Rows, started | Hair samples |
+|---|---|---|---|---|---|---|---|---|
+| seed 2 | step 1 | 25 | 920 | 763 ms | -2.916 dB | 22, 0 | 1869, 1562 | 6 |
+| seed 2 | step 2 | 25 | 920 | 763 ms | -2.916 dB | 22, 0 | 1869, 1562 | 5 |
+| seed 3 | step 1 | 23 | 938 | 675 ms | -2.733 dB | 20, 0 | 2700, 2269 | 2 |
+| seed 3 | step 2 | 23 | 938 | 675 ms | -2.733 dB | 20, 0 | 2700, 2269 | 1 |
+| seed 1987 | step 1 | 25 | 1197 | 984 ms | -2.833 dB | 21, 0 | 3258, 2712 | 4 |
+| seed 1987 | step 2 | 25 | 1197 | 984 ms | -2.833 dB | 21, 0 | 3258, 2712 | 5 |
+
+Step 2 moves no hold, no sample count and no deepest change in any of the four. Only the count of
+samples over the line by a hair moves, by one each way.
+
+Before step 1 (the seventh owner's counts, STATED, not run by me): seed 2: 25 holds, 921 samples,
+-2.917 dB; seed 3: 23, 938, -2.733 dB; seed 1987: 25, 1196, -2.834 dB.
+
+### JOB 5, the whole run. DONE TWICE, SENT.
+
+The counts and the names are under "What is pushed" above. The second run was the lead's order of
+4:32 PM MT, after the merge of `origin/agent/core` 1242a7fe and `npm run sound:played`.
+`tests/livesound.played.test.ts` failed 1 of 16 on `agent/core` (STATED by the engine's owner)
+because `PLAYED.md` was stale there; it passes on f0bec287 (MEASURED).
+
+`origin/agent/core` moved on to 980b9402 at about 4:50 PM MT. It is NOT merged here: the lead
+ordered 1242a7fe. After any merge of it, run `npm run -s sound:played -- --check`.
+
+THE LEAD'S WORD ON THE JOIN (4:32 PM MT): join 32 takes step 2 (cb4ce944, 89ef5797) only if this
+whole run and his own on the join's worktree pass; otherwise he joins at ef6c1b4d (step 1).
+
+## Requests in other folders, and what I touched there
+
+- `config/showcase.json`: the group `mix.dealForce` and its one sentence at the end of `mix.note`,
+  both lent by the lead at 3:55 PM MT. Nothing else.
+- `package.json`: two lines, the scripts `sound:dealmark` and `sound:drawdiff`.
+- `tools/`, `pipeline/sound/`, `public/audio/`, `sound/sounds.json`, `src/core/`, `src/game/`,
+  `src/talk/`, `src/scenes/`, `src/main.ts`, `kit/`, `script/`: read only. No paid call, no
+  credential, nothing bought. No browser closed by name.
+- OPEN REQUESTS TO THE LEAD: (1) put `npm run -s sound:ranked -- --check` and
+  `npm run -s sound:dealmark -- --check` into the join's checks (the first is the seventh's
+  request, still open as far as I know: UNKNOWN). (2) Who writes the row of `street.siren_pass`.
+  (3) Step 2's naming to the manager, with the tables above.
+
+## Every command I ran, with its time (MEASURED on this machine: 4 cores)
+
+| Command | Time |
+|---|---|
+| `npm ci` | under 1 min |
+| `npx tsc --noEmit` | 5 to 15 s |
+| `npx vitest run tests/livesound` (25 files) | 43 to 56 s |
+| `npx vitest run tests/livesound tests/core tests/config tests/game.night.test.ts tests/tools.checks.test.ts` (29 files, 378 tests) | 66 s |
+| `npx vitest run tests/game.night.test.ts tests/sound tests/take` | 35 s |
+| `npm run -s sound:played`, `sound:ranked`, `sound:dealmark`, each with or without `-- --check` | about 1 s each |
+| `npm run -s sound:drawdiff -- --before A --after B` | 1 to 7 s |
+| `npm run -s take -- --preset review.hand --seed 27` | 27 s |
+| `npm run -s sound:nightguard -- --take out/work/takes/review.hand.s27.take.json --page` | 33 to 34 s |
+| `npm run -s sound:takepeak -- --take out/work/takes/review.hand.s27.take.json` | 19 to 21 s |
+| `npm run -s sound:nightguard -- --seeds 2 --take-only` (seeds 3 and 1987 alike; writes `out/work/takes/night.first.s<n>.take.json`) | 13 to 14 s |
+| `npm run -s sound:dealtable -- --preset hand.whole --seed 2 --keep` | 35 to 42 s |
+| `npm run -s sound:dealtable -- --preset review.hand --seed 27 --keep` | 5 s |
+| `npm run -s sound:nightguard -- --seeds 2 --page` | 188 to 192 s |
+| `npm run -s sound:nightguard -- --seeds 3 --page` | 269 to 270 s |
+| `npm run -s sound:nightguard -- --seeds 1987 --page` | 309 to 316 s |
+| the whole `npx vitest run`, alone | 711 s (11.8 min) on 89ef5797; 946 s (15.8 min) with `agent/core` merged in |
+
+The whole chain for one step (two tables, one take, the three join commands, the night's take,
+three nights) is about 15 minutes. Long jobs were started with `(set -m; cmd >log 2>&1 &)`. Disk
+free: 16 GB (MEASURED, `df -h`, 4:10 PM MT).
+
+## The next steps for a fresh owner, in order
+
+1. `git fetch origin`, check out `agent/sound-limiter`, `npm ci`, merge `origin/main` with both
+   messages (`git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`).
+   Then `npx tsc --noEmit`, `npx vitest run tests/livesound`, and the three checks:
+   `npm run -s sound:played -- --check`, `npm run -s sound:ranked -- --check`,
+   `npm run -s sound:dealmark -- --check`. If one exits 1, run it without `--check`, read the diff,
+   commit.
+2. If the list (`public/audio/manifest.json`) or a cut of `cards.deal` changes: run `sound:ranked`
+   and `sound:dealmark`. A changed mark changes the takes; a changed order changes the draws. Name
+   both to the lead before the join, with `sound:drawdiff` between a take before and a take after.
+3. If the lead or the manager changes the map of step 2: change the four numbers of
+   `mix.dealForce` only (the lead lends the key each time; ask). Then, in this order: the tests,
+   `sound:dealtable` twice with `--keep`, the take, the three join commands, the three nights one
+   at a time, `sound:drawdiff` against the takes before. M41's alarm (a deepest change over 5 dB in
+   plain play at the seat, or a hold with no voice in it) goes to the lead before anything else.
+4. If a step is joined without the other: step 1 alone is ef6c1b4d. With the group `mix.dealForce`
+   out of the config, the code of step 2 gives step 1's takes to the digit.
+5. The siren: when the room's schedule has an owner, the row of `street.siren_pass` is written on
+   the tick where `sirenStartTick(world) === world.tick` (`src/talk`). Then run `sound:played`: it
+   will say the row plays today.
+6. A dealt row's `speed` is still 0 and never read. A row with no `leaveTick` or `restTick` has
+   plain force.
+7. The same piece twice running by the log's order (5 and 4 in the two takes): only on the lead's
+   word. The rule is by rest, and by rest it is 0.
+8. The seventh owner's steps 5 to 8 below still stand. His steps 2, 3 and 4 are done by this part.
+9. The takes and the nights were not run by me on the merged tree (with `agent/core` in): their
+   sha256 and counts there are UNKNOWN. If the lead asks, it is the 15-minute chain above.
+10. On my machine only, and gone with it: `/tmp/before/` (takes on main), `/tmp/after/` (takes and
+   logs of step 1), `/tmp/step2/` (takes and logs of step 2), `/tmp/rows/` (the nights' takes of
+   seeds 3 and 1987 with and without the group), `/tmp/tools/` (the two run scripts), and the
+   records in `out/work/sound/` and `out/work/takes/`. The row-by-row table above was made by a
+   one-off script on those takes; `npm run -s sound:drawdiff -- --before A --after B` gives the
+   same counts by sound.
+
+---
+
 # HAND-OVER of src/sound (the sound engine's seventh owner, sound_engine_seven)
 
 Written Dec 2, 2026, 3:30 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
