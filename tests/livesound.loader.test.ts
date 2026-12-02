@@ -157,9 +157,10 @@ describe("a file that is not there", () => {
     await loader.idle();
     expect(loader.fileState("A1.02")).toBe("missing");
     expect(loader.isLineLoaded("A1.02")).toBe(false);
-    // The talk may still call it: it plays silent with its caption, timed by its words.
+    // The talk may still call it: it plays silent with its caption, for the length the list gives,
+    // so the night is the same night with or without the file.
     expect(loader.lineReady("A1.02")).toBe(true);
-    expect(loader.lineSeconds("A1.02")).toBeUndefined();
+    expect(loader.lineSeconds("A1.02")).toBe(1.5);
     expect(loader.fileState("cards.deal", 2)).toBe("missing");
     expect(loader.fileState("cards.deal", 1)).toBe("loaded");
     expect(said.filter((t) => t.includes("voice/A1.02")).length).toBe(1);

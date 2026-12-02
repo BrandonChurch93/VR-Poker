@@ -6,15 +6,70 @@
     <title>VR Poker</title>
     <link rel="icon" href="data:," />
     <style>
-      html, body { margin: 0; height: 100%; background: #0d0a08; overflow: hidden; }
+      /* The page's surfaces are never pure black or pure white (kit/02-SUBJECT.md, The page and the seat). */
+      :root { --room: #0d0a08; --wall: #1a130e; --card: #241a12; --edge: #5a4633; --ink: #f3ead8; --quiet: #cdbfa6; --brass: #e0ad4f; --brass-ink: #1d140b; --focus: #ffd98a; color-scheme: dark; }
+      html, body { margin: 0; height: 100%; color: var(--ink); background: var(--room); overflow: hidden; }
+      body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+      [hidden] { display: none !important; }
+
+      /* The bare picture: capture, autopilot and face modes, and the game once the player sits. */
       #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
       #view { max-width: 100%; max-height: 100%; display: block; }
-      #note { position: fixed; left: 12px; bottom: 10px; font: 15px/1.4 system-ui, sans-serif; color: #f3ead8; background: rgba(0, 0, 0, 0.62); padding: 6px 10px; border-radius: 6px; }
+      #note { position: fixed; left: 12px; bottom: 10px; font-size: 15px; line-height: 1.4; color: var(--ink); background: rgba(13, 10, 8, 0.62); padding: 6px 10px; border-radius: 6px; }
+      #still, #stand-in-note, #panel { display: none; }
+
+      /* The page: the picture above, the words and the button under it, so nothing covers the men. */
+      body[data-page]:not([data-page="seated"]) #page { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+      body[data-page]:not([data-page="seated"]) #stage { position: relative; inset: auto; min-height: 0; overflow: hidden; }
+      body[data-page]:not([data-page="seated"]) #still { display: block; position: absolute; inset: 0; }
+      #still svg { width: 100%; height: 100%; display: block; }
+      body[data-page]:not([data-page="seated"])[data-picture="still"] #view { display: none; }
+      body[data-page]:not([data-page="seated"])[data-picture="game"] #still { display: none; }
+      body[data-page]:not([data-page="seated"]) #stand-in-note { display: block; position: absolute; left: 10px; top: 8px; margin: 0; font-size: 13px; color: var(--ink); background: rgba(13, 10, 8, 0.7); padding: 3px 8px; border-radius: 4px; }
+      body[data-page]:not([data-page="seated"]) #panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
+      body[data-page]:not([data-page="seated"]) #note { display: none; }
+      #title { grid-column: 1; margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--quiet); }
+      #controls { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      #say { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 17px; max-width: 46em; justify-self: center; }
+      #say:empty { display: none; }
+      #small { display: flex; gap: 18px; }
+
+      button { font: inherit; color: inherit; cursor: pointer; }
+      #sit { min-width: 220px; padding: 12px 32px; font-size: 22px; font-weight: 650; color: var(--brass-ink); background: var(--brass); border: 2px solid #f1c877; border-radius: 10px; }
+      #sit:hover { background: #ecbd63; }
+      #sit[aria-busy="true"] { background: #b08a48; cursor: progress; }
+      .small, .close, #probe-copy { padding: 4px 10px; font-size: 14px; color: var(--quiet); background: transparent; border: 1px solid transparent; border-radius: 6px; text-decoration: underline; text-underline-offset: 3px; }
+      .small:hover, .close:hover, #probe-copy:hover { color: var(--ink); border-color: var(--edge); }
+      .close, #probe-copy { color: var(--ink); border-color: var(--edge); text-decoration: none; padding: 6px 16px; }
+      /* Every control shows focus. */
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(13, 10, 8, 0.85); }
+
+      dialog { box-sizing: border-box; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 26px; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 12px; }
+      dialog::backdrop { background: rgba(13, 10, 8, 0.72); }
+      dialog h2 { margin: 0 0 10px; font-size: 22px; }
+      dialog h3 { margin: 18px 0 6px; font-size: 16px; color: var(--brass); }
+      dialog p { margin: 0 0 10px; }
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 6px; }
+      dt { font-weight: 600; }
+      dd { margin: 0; color: var(--quiet); }
+      dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+      dialog header h2 { margin: 0; }
+
+      #stats { position: fixed; right: 10px; top: 8px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: rgba(13, 10, 8, 0.7); padding: 3px 8px; border-radius: 4px; }
+      #probe { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); box-sizing: border-box; width: min(720px, calc(100vw - 32px)); padding: 14px 16px; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; }
+      #probe p { margin: 0 0 8px; }
+      #probe-text { box-sizing: border-box; width: 100%; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--wall); border: 1px solid var(--edge); border-radius: 6px; padding: 8px; resize: vertical; }
+      #probe:not([data-done]) #probe-text, #probe:not([data-done]) #probe-copy { display: none; }
+
+      /* A phone or tablet: the title goes above so the sentence has the width. */
+      body[data-page="phone"][data-page] #panel { grid-template-columns: 1fr; text-align: center; padding: 14px 16px 18px; }
+      body[data-page="phone"][data-page] #title { grid-column: 1; justify-self: center; }
     </style>
   </head>
   <body>
     <div id="stage"><canvas id="view"></canvas></div>
     <div id="note"></div>
+    <script type="module" src="/src/ui/boot.ts"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

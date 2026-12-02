@@ -3,7 +3,7 @@
 // room's own: "fan", "neon", "street", "radio". "room" has no place: it is everywhere.
 import type { ShowcaseConfig } from "../core/config";
 import type { Vec3, World } from "../core/world";
-import { STAND_IN_MOUTH, STAND_IN_PLACES } from "./tuning";
+import { STAND_IN_MOUTH, STAND_IN_PLACES, STAND_IN_SEAT_IN_FROM_RIM_M } from "./tuning";
 
 const fixed = new Map<string, Vec3>();
 
@@ -43,6 +43,13 @@ export const placeOf = (source: string | null, world: Readonly<World>, c: Showca
     return [p[0], p[1], p[2]];
   }
   if (source.endsWith(".mouth")) return mouth(source.slice(0, -6), c);
+  if (source === "table") return [0, c.seat.tableHeightM, 0];
+  if (source.startsWith("seat:")) {
+    // src/core/world.ts: the player at +z, Sal at -z, Vince at -x, Donnie at +x.
+    const way = ({ You: [0, 1], Sal: [0, -1], Vince: [-1, 0], Donnie: [1, 0] } as Record<string, [number, number]>)[source.slice(5)];
+    const r = c.seat.tableDiameterM / 2 - STAND_IN_SEAT_IN_FROM_RIM_M;
+    return way ? [way[0] * r, c.seat.tableHeightM, way[1] * r] : null;
+  }
   const standIn = STAND_IN_PLACES[source];
   return standIn ? [standIn[0], standIn[1], standIn[2]] : null;
 };

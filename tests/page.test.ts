@@ -1,0 +1,444 @@
+// The page (kit/05-ARCHITECTURE.md, Tests, "The page"): a keyboard-only run, no WebGL, phone width,
+// the failed starts, the frame-time readout and the probe's text end, in the workspace's own browser.
+// Nothing here waits on wall time: the page's frame callback is a queue the test pumps with its own
+// time stamps, and every check reads the page as it stands after a key or a call.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createServer, type ViteDevServer } from "vite";
+import type { Browser, Page as BrowserPage } from "playwright-core";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { launch } from "../tools/lib/browser.mjs";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { freePort } from "../tools/lib/page.mjs";
+import { config } from "../src/core/config";
+import { copy } from "../src/copy";
+import { probeText, statsLine, summarise } from "../src/ui/page/meter";
+import { stillSvg } from "../src/ui/page/still";
+import { ui } from "../src/ui/tuning";
+
+let server: ViteDevServer;
+let base = "";
+const open: Browser[] = [];
+
+/** Stands in for src/main.ts: hands the page a Page whose calls the test can read. */
+const fakeMain = (ready = "Promise.resolve()") => `
+import { mountPage, showNoSound, showFailedStart, showGameFrame, noteFrame } from "/src/ui/index.ts";
+const calls = [];
+const world = { ui: { screen: "page" } };
+window.fake = { calls, world, showNoSound, showFailedStart, showGameFrame, noteFrame };
+mountPage({
+  mode: "live",
+  ready: ${ready},
+  canHeadset: async () => false,
+  sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return { seed: 1, nightNumber: 1 }; },
+  standUp: () => { calls.push(["standUp"]); world.ui.screen = "page"; },
+  world: () => world,
+});`;
+/** A start that throws before the Page is handed over, marked the way src/main.ts marks it. */
+const brokenMain = `window.vrPoker = { failed: "broken" }; throw new Error("broken");`;
+
+/** Runs before the page's own code: the frame callback becomes a queue, and every sound is counted. */
+const before = () => {
+  const queue: [number, FrameRequestCallback][] = [];
+  let handle = 0;
+  let stamp = 0;
+  // The browser's own next drawn frame, kept for the one check that needs the browser to lay the page out again.
+  (window as unknown as { realFrame(done: () => void): void }).realFrame = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (callback) => {
+    queue.push([++handle, callback]);
+    return handle;
+  };
+  window.cancelAnimationFrame = (h) => {
+    const i = queue.findIndex((entry) => entry[0] === h);
+    if (i >= 0) queue.splice(i, 1);
+  };
+  const w = window as unknown as { pump(frames: number, stepMs: number): void; sounds: number };
+  w.pump = (frames, stepMs) => {
+    for (let n = 0; n < frames; n++) {
+      stamp += stepMs;
+      for (const [, callback] of queue.splice(0)) callback(stamp);
+    }
+  };
+  w.sounds = 0;
+  const count = () => void w.sounds++;
+  for (const name of ["AudioContext", "webkitAudioContext", "Audio"]) {
+    const Real = (window as unknown as Record<string, new (...a: unknown[]) => object>)[name];
+    if (!Real) continue;
+    (window as unknown as Record<string, unknown>)[name] = class extends Real {
+      constructor(...a: unknown[]) {
+        super(...a);
+        count();
+      }
+    };
+  }
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+    count();
+    return play.call(this);
+  };
+};
+const noWebgl = () => {
+  const real = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+    return /webgl/.test(kind) ? null : (real as (...a: unknown[]) => unknown).call(this, kind, ...rest);
+  } as typeof real;
+};
+
+interface Opened {
+  page: BrowserPage;
+  consoleLines: string[];
+}
+const openPage = async (o: { query?: string; width?: number; height?: number; main?: string | null; init?: (() => void)[] } = {}): Promise<Opened> => {
+  const { browser, page, consoleLines } = await launch({ width: o.width ?? config.formats.preview.width, height: o.height ?? config.formats.preview.height });
+  open.push(browser);
+  await page.addInitScript(before);
+  for (const init of o.init ?? []) await page.addInitScript(init);
+  const main = o.main === undefined ? fakeMain() : o.main;
+  if (main !== null) await page.route("**/src/main.ts", (route: { fulfill(r: object): Promise<void> }) => route.fulfill({ contentType: "text/javascript", body: main }));
+  await page.goto(`${base}/${o.query ?? ""}`, { waitUntil: "load" });
+  return { page, consoleLines };
+};
+
+/** What the page shows now, read in one go. */
+const read = (page: BrowserPage) =>
+  page.evaluate(() => {
+    const shown = (e: Element) => {
+      const r = e.getBoundingClientRect();
+      const s = getComputedStyle(e);
+      return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
+    };
+    const box = (e: Element | null) => {
+      if (!e) return null;
+      const r = e.getBoundingClientRect();
+      return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom };
+    };
+    const a = document.activeElement as HTMLElement | null;
+    const focus = a ? getComputedStyle(a) : null;
+    const controls = [...document.querySelectorAll("button, a[href], input, select, textarea, [tabindex]")].filter(shown);
+    const fake = (window as unknown as { fake?: { calls: unknown[] } }).fake;
+    const pure: string[] = [];
+    for (const e of [document.documentElement, ...document.querySelectorAll("body, body *")]) {
+      if (e !== document.documentElement && !shown(e)) continue;
+      // The picture's own container and its colour definitions paint nothing themselves.
+      if (["svg", "defs", "radialGradient", "stop"].includes(e.tagName)) continue;
+      const s = getComputedStyle(e);
+      for (const name of ["color", "backgroundColor", "borderTopColor", "outlineColor", "fill", "stroke"] as const) {
+        const v = s[name];
+        if (/^rgb\((0, 0, 0|255, 255, 255)\)$/.test(v) && !(name.startsWith("border") && s.borderTopWidth === "0px") && !(name === "outlineColor" && s.outlineStyle === "none") && !((name === "fill" || name === "stroke") && !(e instanceof SVGElement)))
+          pure.push(`${e.tagName.toLowerCase()}#${e.id} ${name} ${v}`);
+      }
+    }
+    return {
+      state: document.body.dataset.page ?? null,
+      picture: document.body.dataset.picture ?? null,
+      say: document.getElementById("say")?.textContent ?? null,
+      sayShown: !!document.getElementById("say") && shown(document.getElementById("say")!),
+      active: a?.id || a?.className || a?.tagName || null,
+      activeInDialog: a?.closest("dialog")?.id ?? null,
+      focusRing: focus ? { style: focus.outlineStyle, width: focus.outlineWidth, colour: focus.outlineColor } : null,
+      controls: controls.map((c) => ({ id: c.id || c.className, name: (c.getAttribute("aria-label") ?? c.textContent ?? "").trim(), box: box(c) })),
+      openDialogs: [...document.querySelectorAll("dialog[open]")].map((d) => d.id),
+      stage: box(document.getElementById("stage")),
+      still: { shown: !!document.getElementById("still") && shown(document.getElementById("still")!), standIn: document.getElementById("still")?.getAttribute("data-stand-in") ?? null, name: document.getElementById("still")?.getAttribute("aria-label") ?? null },
+      standInNote: document.getElementById("stand-in-note") && shown(document.getElementById("stand-in-note")!) ? document.getElementById("stand-in-note")!.textContent : null,
+      viewShown: !!document.getElementById("view") && shown(document.getElementById("view")!),
+      noteShown: !!document.getElementById("note") && shown(document.getElementById("note")!),
+      calls: fake ? JSON.parse(JSON.stringify(fake.calls)) : null,
+      sounds: (window as unknown as { sounds: number }).sounds,
+      pure,
+      title: document.title,
+      text: document.body.innerText,
+    };
+  });
+const press = async (page: BrowserPage, ...keys: string[]) => {
+  for (const key of keys) await page.keyboard.press(key);
+};
+const sentences = (text: string) => text.split(/(?<=\.)\s+/).filter((part) => part.trim().length > 0).length;
+
+beforeAll(async () => {
+  const port = await freePort();
+  server = await createServer({ root: process.cwd(), logLevel: "silent", clearScreen: false, server: { host: "127.0.0.1", port, strictPort: true } });
+  await server.listen();
+  base = `http://127.0.0.1:${port}`;
+}, 120000);
+afterAll(async () => {
+  for (const browser of open) await browser.close().catch(() => {});
+  await server?.close();
+});
+
+describe("the page, by keyboard only", () => {
+  it("shows the picture, one main button and two small ones under it, and nothing over the men", async () => {
+    const { page, consoleLines } = await openPage();
+    const p = await read(page);
+    expect(consoleLines.filter((line) => /^(error|pageerror)/.test(line))).toEqual([]);
+    expect(p.state).toBe("first");
+    expect(p.title).toBe(copy.title);
+    expect(p.still.shown).toBe(true);
+    expect(p.still.name).toBe(copy.page.pictureName);
+    // Until the game draws the first view the picture is a stand-in, and says so.
+    expect(p.picture).toBe("still");
+    expect(p.still.standIn).toBe("page.first-view");
+    expect(p.standInNote).toBe(copy.page.standInNote);
+    expect(p.viewShown).toBe(false);
+    expect(p.controls.map((c) => c.id)).toEqual(["sit", "how-open", "credits-open"]);
+    expect(p.controls.map((c) => c.name)).toEqual([copy.page.sitDownName, copy.page.howToPlay, copy.page.credits]);
+    expect(copy.page.sitDownName.startsWith(copy.page.sitDown)).toBe(true);
+    // Nothing covers the men: every control sits under the picture, and the small ones under the main one.
+    for (const c of p.controls) expect(c.box!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
+    expect(p.controls[1].box!.y0).toBeGreaterThanOrEqual(p.controls[0].box!.y1);
+    expect(p.controls[2].box!.y0).toBeGreaterThanOrEqual(p.controls[0].box!.y1);
+    expect(p.controls[0].box!.y1 - p.controls[0].box!.y0).toBeGreaterThan(p.controls[1].box!.y1 - p.controls[1].box!.y0);
+    expect(p.stage!.y1 - p.stage!.y0).toBeGreaterThan(config.formats.preview.height * 0.7);
+    expect(p.pure).toEqual([]);
+    expect(p.sounds).toBe(0);
+    await page.context().browser()!.close();
+  }, 120000);
+
+  it("reaches every control with Tab, shows focus on each, opens and closes How to play and Credits, and sits down", async () => {
+    const { page } = await openPage();
+    const ring = (p: Awaited<ReturnType<typeof read>>) => {
+      expect(p.focusRing!.style).toBe("solid");
+      expect(parseFloat(p.focusRing!.width)).toBeGreaterThanOrEqual(2);
+    };
+    await press(page, "Tab");
+    let p = await read(page);
+    expect(p.active).toBe("sit");
+    ring(p);
+    await press(page, "Tab");
+    p = await read(page);
+    expect(p.active).toBe("how-open");
+    ring(p);
+
+    // How to play: Enter opens it, focus goes inside, the mouse-hand keys are listed, Escape closes it.
+    await press(page, "Enter");
+    p = await read(page);
+    expect(p.openDialogs).toEqual(["how-to"]);
+    expect(p.activeInDialog).toBe("how-to");
+    ring(p);
+    expect(p.pure).toEqual([]);
+    const keys = await page.evaluate(() => [...document.querySelectorAll("#mouse-keys dt")].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent]));
+    expect(keys).toEqual(copy.howTo.mouseKeys.map((row) => [...row]));
+    expect(await page.evaluate(() => document.querySelector("#how-to")!.getAttribute("aria-labelledby") && document.getElementById(document.querySelector("#how-to")!.getAttribute("aria-labelledby")!)!.textContent)).toBe(copy.howTo.title);
+    // Tab stays inside the open card.
+    await press(page, "Tab", "Tab");
+    expect((await read(page)).activeInDialog === "how-to" || (await read(page)).active === "BODY").toBe(true);
+    await press(page, "Escape");
+    p = await read(page);
+    expect(p.openDialogs).toEqual([]);
+    expect(p.active).toBe("how-open");
+
+    // Credits: Space opens it, its Close button closes it with Enter.
+    await press(page, "Tab");
+    p = await read(page);
+    expect(p.active).toBe("credits-open");
+    ring(p);
+    await press(page, "Space");
+    p = await read(page);
+    expect(p.openDialogs).toEqual(["credits-box"]);
+    expect(p.active).toBe("close");
+    for (const line of copy.credits.lines) expect(p.text).toContain(line);
+    await press(page, "Enter");
+    p = await read(page);
+    expect(p.openDialogs).toEqual([]);
+    expect(p.active).toBe("credits-open");
+
+    // Silent until Sit down; then the press itself starts the night.
+    expect(p.sounds).toBe(0);
+    expect(p.calls).toEqual([]);
+    await press(page, "Shift+Tab", "Shift+Tab");
+    expect((await read(page)).active).toBe("sit");
+    await press(page, "Enter");
+    p = await read(page);
+    expect(p.calls).toEqual([["sitDown", { headset: false }]]);
+    expect(p.state).toBe("seated");
+    expect(p.controls).toEqual([]);
+    expect(p.viewShown).toBe(true);
+    expect(p.still.shown).toBe(false);
+    // The page itself made no sound: sound is the sound engine's, after the press.
+    expect(p.sounds).toBe(0);
+
+    // The night ends: back to the page, the chair is offered again, focus on the main button.
+    await page.evaluate(() => {
+      (window as unknown as { fake: { world: { ui: { screen: string } } } }).fake.world.ui.screen = "over";
+      (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16);
+    });
+    p = await read(page);
+    expect(p.calls).toEqual([["sitDown", { headset: false }], ["standUp"]]);
+    expect(p.state).toBe("first");
+    expect(p.say).toBe(copy.page.over);
+    expect(p.active).toBe("sit");
+    await page.context().browser()!.close();
+  }, 120000);
+
+  it("swaps the stand-in still for the game's frame when the game says it has drawn the first view", async () => {
+    const { page } = await openPage();
+    await page.evaluate(() => (window as unknown as { fake: { showGameFrame(): void } }).fake.showGameFrame());
+    const p = await read(page);
+    expect(p.picture).toBe("game");
+    expect(p.viewShown).toBe(true);
+    expect(p.still.shown).toBe(false);
+    expect(p.standInNote).toBe(null);
+    expect(p.still.standIn).toBe(null);
+    for (const c of p.controls) expect(c.box!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
+    await page.context().browser()!.close();
+  }, 120000);
+});
+
+describe("the page where the game cannot be played", () => {
+  const onlyThePictureAndOneSentence = (p: Awaited<ReturnType<typeof read>>, sentence: string) => {
+    expect(p.still.shown).toBe(true);
+    expect(p.say).toBe(sentence);
+    expect(p.sayShown).toBe(true);
+    expect(sentences(sentence)).toBe(1);
+    // Nothing that looks playable: no button, link or field is shown.
+    expect(p.controls).toEqual([]);
+    expect(p.noteShown).toBe(false);
+    expect(p.text.replace(copy.title, "").replace(copy.page.standInNote, "").trim()).toBe(sentence);
+    expect(p.pure).toEqual([]);
+    expect(p.sounds).toBe(0);
+  };
+
+  it("on a phone: the picture and one sentence, and nothing that looks playable", async () => {
+    const { page } = await openPage({ width: 390, height: 844 });
+    let p = await read(page);
+    expect(p.state).toBe("phone");
+    onlyThePictureAndOneSentence(p, copy.page.phone);
+    expect(copy.page.phone).toMatch(/headset/);
+    expect(copy.page.phone).toMatch(/desktop/);
+    await press(page, "Tab", "Enter");
+    p = await read(page);
+    expect(p.state).toBe("phone");
+    expect(p.calls).toEqual([]);
+    // The same page made wide is the first view again; at the width in the tuning it is still a phone's.
+    // The browser tells a page its width changed when it next draws; the check waits for that drawn frame, not for a time.
+    const laidOut = () => page.evaluate(() => new Promise<void>((done) => (window as unknown as { realFrame(f: () => void): void }).realFrame(() => (window as unknown as { realFrame(f: () => void): void }).realFrame(() => done()))));
+    await page.setViewportSize({ width: ui.page.phoneMaxWidthPx, height: 844 });
+    await laidOut();
+    expect((await read(page)).state).toBe("phone");
+    await page.setViewportSize({ width: ui.page.phoneMaxWidthPx + 1, height: 844 });
+    await laidOut();
+    expect((await read(page)).state).toBe("first");
+    await page.context().browser()!.close();
+  }, 120000);
+
+  it("with no WebGL, with the game's own start code: the picture and one sentence", async () => {
+    const { page } = await openPage({ main: null, init: [noWebgl] });
+    const p = await read(page);
+    expect(p.state).toBe("noWebgl");
+    onlyThePictureAndOneSentence(p, copy.page.noWebgl);
+    await page.context().browser()!.close();
+  }, 120000);
+
+  it("after a start that throws, and after a load that fails: the picture and one sentence", async () => {
+    const thrown = await openPage({ main: brokenMain });
+    let p = await read(thrown.page);
+    expect(p.state).toBe("failedStart");
+    onlyThePictureAndOneSentence(p, copy.page.failedStart);
+    await thrown.page.context().browser()!.close();
+
+    const rejected = await openPage({ main: fakeMain(`Promise.reject(new Error("no"))`) });
+    p = await read(rejected.page);
+    expect(p.state).toBe("failedStart");
+    onlyThePictureAndOneSentence(p, copy.page.failedStart);
+    await rejected.page.context().browser()!.close();
+  }, 120000);
+
+  it("when the browser cannot decode the game's sound: the picture and one sentence naming the browsers the game is made for", async () => {
+    const { page } = await openPage();
+    await page.evaluate(() => (window as unknown as { fake: { showNoSound(): void } }).fake.showNoSound());
+    const p = await read(page);
+    expect(p.state).toBe("noSound");
+    onlyThePictureAndOneSentence(p, copy.page.noSound);
+    for (const name of ["Chrome", "Edge", "Meta Quest"]) expect(copy.page.noSound).toContain(name);
+    // Seated when it happens: the player is stood up first.
+    const seated = await openPage();
+    await press(seated.page, "Tab", "Enter");
+    expect((await read(seated.page)).state).toBe("seated");
+    await seated.page.evaluate(() => (window as unknown as { fake: { showNoSound(): void } }).fake.showNoSound());
+    const q = await read(seated.page);
+    expect(q.state).toBe("noSound");
+    expect(q.calls).toEqual([["sitDown", { headset: false }], ["standUp"]]);
+    await page.context().browser()!.close();
+    await seated.page.context().browser()!.close();
+  }, 120000);
+
+  it("in capture mode the page stays the bare picture", async () => {
+    const { page } = await openPage({ query: "?mode=capture" });
+    const p = await read(page);
+    expect(p.state).toBe(null);
+    expect(p.controls).toEqual([]);
+    expect(p.viewShown).toBe(true);
+    expect(await page.evaluate(() => document.getElementById("panel") === null && document.getElementById("still") === null)).toBe(true);
+    await page.context().browser()!.close();
+  }, 120000);
+});
+
+describe("the frame-time readout and the probe", () => {
+  it("?stats=1 writes the frame time from the frames it is given, and is not there without it", async () => {
+    const { page } = await openPage({ query: "?stats=1&tier=rough" });
+    expect(await page.evaluate(() => document.getElementById("stats")!.textContent)).toBe(copy.stats.waiting);
+    await page.evaluate((frames) => (window as unknown as { pump(n: number, ms: number): void }).pump(frames, 12.5), ui.stats.every * 2);
+    expect(await page.evaluate(() => document.getElementById("stats")!.textContent)).toBe(copy.stats.line("12.5", "12.5", "80.0", "rough"));
+    expect(await page.evaluate(() => document.getElementById("stats")!.getAttribute("aria-label"))).toBe(copy.stats.name);
+    const plain = await openPage();
+    expect(await plain.page.evaluate(() => document.getElementById("stats"))).toBe(null);
+    await page.context().browser()!.close();
+    await plain.page.context().browser()!.close();
+  }, 120000);
+
+  it("?mode=probe ends in text to copy, reached by keyboard, and says the emulator is not a headset", async () => {
+    const { page } = await openPage({ query: "?mode=probe&xr=emulator&tier=rough" });
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+    await press(page, "Tab", "Enter");
+    expect((await read(page)).state).toBe("seated");
+    expect(await page.evaluate(() => document.getElementById("probe-say")!.textContent)).toBe(copy.probe.running);
+    expect((await read(page)).controls).toEqual([]);
+    await page.evaluate((frames) => (window as unknown as { pump(n: number, ms: number): void }).pump(frames, 12.5), ui.probe.settle + ui.probe.frames + 1);
+    const text = await page.evaluate(() => (document.getElementById("probe-text") as HTMLTextAreaElement).value);
+    expect(await page.evaluate(() => document.getElementById("probe-say")!.textContent)).toBe(copy.probe.done);
+    expect(text.split("\n")[0]).toBe(copy.probe.title);
+    expect(text).toContain(`${copy.probe.rowWhere}: ${copy.probe.emulator}`);
+    expect(copy.probe.emulator).toMatch(/not a headset/);
+    expect(text).toContain(`${copy.probe.rowFrames}: ${ui.probe.frames}`);
+    expect(text).toContain(`${copy.probe.rowMean}: 12.5 ms (80.0 ${copy.probe.perSecond})`);
+    expect(text).toContain(`${copy.probe.rowTier}: rough`);
+    // The workspace draws in software, and the text says so rather than pass for a graphics card.
+    expect(text).toContain(copy.probe.software);
+    await press(page, "Tab");
+    expect((await read(page)).active).toBe("probe-text");
+    await press(page, "Tab");
+    const p = await read(page);
+    expect(p.active).toBe("probe-copy");
+    expect(p.focusRing!.style).toBe("solid");
+    await press(page, "Enter");
+    await page.evaluate(() => Promise.resolve());
+    const label = await page.evaluate(() => document.getElementById("probe-copy")!.textContent);
+    expect([copy.probe.copied, copy.probe.notCopied]).toContain(label);
+    await page.context().browser()!.close();
+  }, 120000);
+
+  it("the summary and the texts are pure functions of the frame stamps", () => {
+    const stamps = [0, 10, 20, 30, 50];
+    const s = summarise(stamps)!;
+    expect(s.frames).toBe(4);
+    expect(s.meanMs).toBe(12.5);
+    expect(s.worstMs).toBe(20);
+    expect(s.medianMs).toBe(10);
+    expect(summarise([5])).toBe(null);
+    expect(statsLine(null, "rough")).toBe(copy.stats.waiting);
+    const facts = { commit: "abc", tier: "rough", width: 1280, height: 720, renderer: "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device))", userAgent: "test", emulator: false, inHeadset: true, summary: s, settleFrames: 30 };
+    const text = probeText(facts);
+    expect(text).toBe(probeText({ ...facts }));
+    expect(text).toContain(copy.probe.inHeadset);
+    expect(text).toContain(copy.probe.software);
+    expect(probeText({ ...facts, renderer: "ANGLE (NVIDIA, GeForce)", emulator: true })).not.toContain(copy.probe.software);
+    expect(probeText({ ...facts, emulator: true })).toContain(copy.probe.emulator);
+    expect(probeText({ ...facts, summary: null })).toContain(copy.probe.noFrames);
+  });
+
+  it("the stand-in still has no pure black or pure white in it and is the same text every time", () => {
+    const svg = stillSvg();
+    expect(svg).toBe(stillSvg());
+    expect(svg).toContain(`viewBox="0 0 ${config.formats.preview.width} ${config.formats.preview.height}"`);
+    for (const colour of svg.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) expect(["#000", "#000000", "#fff", "#ffffff"]).not.toContain(colour.toLowerCase());
+  });
+});

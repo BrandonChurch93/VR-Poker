@@ -1,0 +1,308 @@
+// Scripted hands: a script of what to do, turned into poses tick by tick by hands.motion.
+// The eyes go first; a reach is an arc that speeds up and slows before the thing; the fingers open
+// on the way; there is a small hold before the grab and a small settle after it; no two reaches
+// are alike (the seeded stream "hands.motion"); nothing moves in a straight line or at a constant
+// speed. The source is stepped once per tick, in order; its whole state is plain data (save, load).
+import type { ShowcaseConfig } from "../../core/config";
+import { standIn } from "../../core/parts";
+import type { Random, StreamState } from "../../core/random";
+import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
+import { gripFor } from "../grips";
+import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import type { TablePort, ThingShape } from "../port";
+import { jointsOf, qFacing } from "../skeleton";
+
+/** One line of a script. Places on the table are [x, z] in room metres. */
+export type ScriptStep =
+  | { do: "wait"; seconds: number }
+  /** Reach for a thing and take it. */
+  | { do: "take"; hand: HandSide; thing: string }
+  /** Carry what the hand holds to a place on the felt and lay it down; `face` "up" turns the palm up first. */
+  | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up" }
+  /** Throw what the hand holds toward a place on the felt. */
+  | { do: "toss"; hand: HandSide; toward: [number, number] }
+  /** Let go at once, wherever the hand is (a fumble). */
+  | { do: "drop"; hand: HandSide }
+  /** Knock on the felt. */
+  | { do: "knock"; hand: HandSide; at?: [number, number] }
+  /** Hold the fan up to look at it; turn it to face the men for some seconds. */
+  | { do: "look"; hand: HandSide }
+  | { do: "show"; hand: HandSide; seconds: number }
+  /** Pinch the card of this place (0 to 4) out of the fan the other hand holds. */
+  | { do: "pull"; hand: HandSide; card: number }
+  | { do: "rest"; hand: HandSide }
+  /** Raise or lower the watch (left wrist); press one of its items with the right index for some seconds. */
+  | { do: "watch"; up: boolean }
+  | { do: "press"; item: "watch" | "seat" | "leave"; seconds: number };
+
+interface Phase {
+  hand: HandSide;
+  ticks: number;
+  to?: HandPose;
+  /** The top of the arc above the straight way, and a bow to the side, metres. */
+  lift?: number;
+  bow?: Vec3;
+  ease?: "both" | "in" | "out";
+  /** Set when the phase begins. */
+  holds?: string | null;
+  gaze?: Vec3;
+}
+interface HandNow extends HandPose {
+  holds: string | null;
+}
+interface State {
+  tick: number;
+  step: number;
+  phases: Phase[];
+  phaseTick: number;
+  from: HandPose | null;
+  left: HandNow;
+  right: HandNow;
+  gaze: Vec3;
+  gazeTo: Vec3;
+  stream: StreamState;
+}
+export interface ScriptedHands extends InputSource {
+  /** Adds lines to the end of the script. */
+  add(steps: readonly ScriptStep[]): void;
+  /** True when every line has been played out. */
+  idle(): boolean;
+  /** Lines that could not be played (the thing was not there), for the report of a run. */
+  skipped: string[];
+  save(): unknown;
+  load(state: unknown): void;
+}
+export interface ScriptedOptions {
+  /** Give no `holds`: only fingers and joints, as a headset's tracked hands would. The hands system then decides by the fingers. */
+  fingersOnly?: boolean;
+}
+
+const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
+const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
+
+export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
+  standIn("hands.scripted-hands");
+  const stream = random.stream("hands.motion");
+  const hz = c.clock.tickHz;
+  const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
+  const feltY = c.seat.tableHeightM;
+  const headAt: Vec3 = [0, c.seat.eyeHeightM, c.seat.tableDiameterM / 2 + 0.3];
+  const steps: ScriptStep[] = [...script];
+  const now = (side: HandSide): HandNow => ({ ...restPose(side, c), holds: null });
+  let s: State = { tick: -1, step: 0, phases: [], phaseTick: 0, from: null, left: now("left"), right: now("right"), gaze: [0, feltY, 0], gazeTo: [0, feltY, 0], stream: stream.save() };
+  const skipped: string[] = [];
+
+  /** A reach from where the hand is to a pose: its time by hands.motion, an arc, a bow of its own. */
+  const reach = (hand: HandSide, from: Vec3, to: HandPose, more: Partial<Phase> = {}): Phase => {
+    const d = dist(from, to.p);
+    const [lo, hi] = c.hands.motion.reachSecondsPerMetre;
+    const side = norm(cross(sub(to.p, from), [0, 1, 0]));
+    return { hand, to, ticks: Math.max(ticks(0.28), ticks(d * stream.range(lo, hi))), lift: 0.02 + d * stream.range(0.1, 0.18), bow: scale(side, d * stream.range(-0.08, 0.08)), ease: "both", ...more };
+  };
+  const pause = (hand: HandSide, seconds: number, more: Partial<Phase> = {}): Phase => ({ hand, ticks: ticks(seconds), ...more });
+  const eyesFirst = (hand: HandSide, gaze: Vec3): Phase => pause(hand, stream.range(0.1, 0.2), { gaze });
+  const heldShape = (world: Readonly<World>, hand: HandSide): ThingShape | null => (s[hand].holds ? port.shape(world, s[hand].holds!) : null);
+
+  /** Turns one line into phases. Reads the world for where things are at this moment. */
+  const expand = (step: ScriptStep, world: Readonly<World>): Phase[] => {
+    switch (step.do) {
+      case "wait":
+        return [pause("right", step.seconds)];
+      case "take": {
+        const shape = port.shape(world, step.thing);
+        if (!shape) return skip(step);
+        return take(step.hand, shape, graspPose(step.hand, c, shape));
+      }
+      case "pull": {
+        const card = port.playerCards(world).find((k) => k.place === step.card);
+        const shape = card ? port.shape(world, card.id) : null;
+        if (!shape) return skip(step);
+        // from above the fan: fingers down, the palm to the card's face, on the card's far edge
+        const face = rot(shape.q, [0, 1, 0]);
+        const edge = add(shape.p, rot(shape.q, [0, 0, -0.022]));
+        const q = qFacing(norm(sub(shape.p, edge)), face);
+        const grip = gripFor(step.hand, shape);
+        return take(step.hand, shape, { p: wristFor(q, grip.thingInHand.p, edge), q, pinch: 0, curl: CURLS.open });
+      }
+      case "put": {
+        const shape = heldShape(world, step.hand);
+        if (!shape) return skip(step);
+        const up = step.face === "up";
+        const at: Vec3 = [step.at[0], feltY + shape.halfHeight + (up ? 0.03 : 0.002), step.at[1]];
+        const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
+        return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, pose), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, pose)];
+      }
+      case "toss": {
+        const shape = heldShape(world, step.hand);
+        if (!shape) return skip(step);
+        // a swing that speeds up to the let-go, the thing landing near `toward`
+        const to: Vec3 = [step.toward[0], feltY, step.toward[1]];
+        const start: Vec3 = [s[step.hand].p[0] * 0.6, feltY + 0.2, 0.5];
+        const dir = norm([to[0] - start[0], 0, to[2] - start[2]]);
+        const far = Math.hypot(to[0] - start[0], to[2] - start[2]);
+        const swing = 0.22;
+        const speed = stream.range(1.15, 1.3);
+        const height = 0.13;
+        // let go `flight` metres before the target, so the throw's own speed carries it there
+        const flight = speed * Math.sqrt((2 * height) / 9.81);
+        const letAt = add(start, scale(dir, Math.max(swing, far - flight)));
+        const q = reachTurn(step.hand, c, to, "down", 0);
+        const grip = gripFor(step.hand, shape);
+        const wind: HandPose = { p: wristFor(q, grip.thingInHand.p, [letAt[0] - dir[0] * swing, feltY + height + 0.03, letAt[2] - dir[2] * swing]), q, ...closedFor(grip) };
+        const out: HandPose = { ...wind, p: wristFor(q, grip.thingInHand.p, [letAt[0], feltY + height, letAt[2]]) };
+        const follow: HandPose = { ...out, p: add(out.p, scale(dir, 0.1)), pinch: 0, curl: CURLS.open };
+        const swingTicks = Math.max(4, Math.round(((2 * swing) / speed) * hz));
+        return [
+          eyesFirst(step.hand, to),
+          reach(step.hand, s[step.hand].p, wind),
+          { hand: step.hand, to: out, ticks: swingTicks, ease: "in", lift: 0.012 },
+          { hand: step.hand, to: follow, ticks: Math.max(4, Math.round(((2 * 0.1) / speed) * hz)), ease: "out", holds: null },
+        ];
+      }
+      case "drop":
+        return [{ hand: step.hand, ticks: ticks(0.1), to: { ...s[step.hand], pinch: 0, curl: CURLS.open }, holds: null }];
+      case "knock": {
+        const at: Vec3 = step.at ? [step.at[0], feltY, step.at[1]] : [step.hand === "left" ? -0.12 : 0.22, feltY, 0.36];
+        const over = knockPose(step.hand, c, at, stream.range(0.05, 0.07));
+        const into = knockPose(step.hand, c, at, -0.006);
+        return [
+          eyesFirst(step.hand, at),
+          reach(step.hand, s[step.hand].p, over),
+          pause(step.hand, stream.range(0.05, 0.12)),
+          { hand: step.hand, to: into, ticks: ticks(stream.range(0.07, 0.09)), ease: "in" },
+          { hand: step.hand, to: over, ticks: ticks(stream.range(0.14, 0.2)), ease: "out", lift: 0.004 },
+        ];
+      }
+      case "look": {
+        const shape = heldShape(world, step.hand);
+        if (!shape) return skip(step);
+        const pose = lookPose(step.hand, c, gripFor(step.hand, shape), headAt);
+        return [eyesFirst(step.hand, pose.p), reach(step.hand, s[step.hand].p, pose)];
+      }
+      case "show": {
+        const shape = heldShape(world, step.hand);
+        if (!shape) return skip(step);
+        const pose = showPose(step.hand, c, gripFor(step.hand, shape));
+        return [eyesFirst(step.hand, [0, feltY + 0.4, -0.85]), reach(step.hand, s[step.hand].p, pose, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, step.seconds)];
+      }
+      case "rest": {
+        const pose = restPose(step.hand, c);
+        return [reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] })];
+      }
+      case "watch": {
+        const pose = step.up ? watchPose(c, headAt) : restPose("left", c);
+        return [eyesFirst("left", step.up ? pose.p : [0, feltY, 0]), reach("left", s.left.p, pose)];
+      }
+      case "press": {
+        const wrist: Pose = { p: s.left.p, q: s.left.q };
+        const over = pressPose(c, wrist, step.item, 0.05);
+        const on = pressPose(c, wrist, step.item, 0);
+        return [
+          eyesFirst("right", on.p),
+          reach("right", s.right.p, over),
+          { hand: "right", to: on, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
+          pause("right", step.seconds),
+          { hand: "right", to: over, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
+        ];
+      }
+    }
+  };
+  const skip = (step: ScriptStep): Phase[] => {
+    skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
+    return [];
+  };
+  const take = (hand: HandSide, shape: ThingShape, pose: HandPose): Phase[] => {
+    const grip = gripFor(hand, shape);
+    const closed = closedFor(grip);
+    const settle = stream.range(0.004, 0.008);
+    const up: Vec3 = [0, 1, 0];
+    return [
+      eyesFirst(hand, shape.p),
+      reach(hand, s[hand].p, pose),
+      pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
+      { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
+      pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
+      // the settle: the hand gives a little under the new weight and comes back
+      { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, settle + 0.012)) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] },
+      { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, 0.012)) }, ease: "both" },
+    ];
+  };
+  const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
+    { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
+    { hand, ticks: ticks(stream.range(0.16, 0.24)), to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, 0.035, 0.03]) }, ease: "both", lift: 0.006 },
+  ];
+
+  const stepOnce = (world: Readonly<World>) => {
+    stream.load(s.stream);
+    while (s.phases.length === 0 && s.step < steps.length) {
+      s.phases = expand(steps[s.step++], world);
+      s.phaseTick = 0;
+      s.from = null;
+    }
+    const ph = s.phases[0];
+    if (ph) {
+      const h = s[ph.hand];
+      if (s.phaseTick === 0) {
+        s.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+        if (ph.holds !== undefined) h.holds = ph.holds;
+        if (ph.gaze) s.gazeTo = ph.gaze;
+      }
+      s.phaseTick++;
+      const u = clamp01(s.phaseTick / ph.ticks);
+      if (ph.to && s.from) {
+        const e = easeOf(ph.ease, u);
+        const arc = Math.sin(Math.PI * e);
+        h.p = tidy3(add(lerp3(s.from.p, ph.to.p, e), add([0, (ph.lift ?? 0) * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))));
+        h.q = tidyQ(qSlerp(s.from.q, ph.to.q, e));
+        // the fingers lead: they are where they are going by two thirds of the way
+        const f = easeBoth(clamp01(u * 1.5));
+        h.pinch = tidy(lerp(s.from.pinch, ph.to.pinch, f));
+        h.curl = s.from.curl.map((v, i) => tidy(lerp(v, ph.to!.curl[i], f))) as FiveFingers;
+      }
+      if (u >= 1) {
+        s.phases = s.phases.slice(1);
+        s.phaseTick = 0;
+        s.from = null;
+      }
+    }
+    // the eyes: they go to what the hand is about to do, quickly at first
+    s.gaze = tidy3(lerp3(s.gaze, s.gazeTo, 0.16));
+    s.stream = stream.save();
+  };
+
+  const input = (side: HandSide): HandInput => {
+    const h = s[side];
+    const wrist: Pose = { p: h.p, q: h.q };
+    const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
+    if (!options.fingersOnly) out.holds = h.holds;
+    return out;
+  };
+  const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headAt)), [0, -1, 0.0001]);
+
+  return {
+    name: "scripted",
+    skipped,
+    at(tick: number, world: Readonly<World>): Inputs {
+      // stepped once per tick, in order; asking again for the same tick gives the same answer
+      while (s.tick < tick) {
+        s.tick++;
+        stepOnce(world);
+      }
+      // the head looks along its own -z with its -y down: the same frame as a hand's wrist
+      const q = headTurn();
+      return { tick, head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+    },
+    add(more) {
+      steps.push(...more);
+    },
+    idle: () => s.phases.length === 0 && s.step >= steps.length,
+    save: () => JSON.parse(JSON.stringify({ s, steps })),
+    load(state) {
+      const loaded = JSON.parse(JSON.stringify(state)) as { s: State; steps: ScriptStep[] };
+      s = loaded.s;
+      steps.length = 0;
+      steps.push(...loaded.steps);
+    },
+  };
+};

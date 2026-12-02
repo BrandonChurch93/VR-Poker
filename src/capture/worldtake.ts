@@ -32,6 +32,8 @@ export interface NightOptions {
   /** In place of the preset's memory: what live play read from the browser's storage. */
   memory?: TalkMemory;
   captions?: boolean;
+  /** A row of script/lines.json said at the preset's start (the address's `line`). A stand-in: see src/core/standins/talk.ts, say(). */
+  line?: string | null;
 }
 
 export interface StartedNight {
@@ -114,6 +116,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   const { engine, set } = made;
   engine.world.hands.autoplay = autoplay;
   const startTick = engine.world.tick;
+  if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
   const script = cleanScript(o.script ?? []);
   // The script counts its ticks from the preset's start.
   engine.setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
@@ -138,6 +141,8 @@ export interface WorldTake {
   clock: ClockNumbers;
   autoplay: boolean;
   cards: Card[] | null;
+  /** The row said at the take's start by the review menu's `line`, or null. */
+  line: string | null;
   captions: boolean;
   /** The inputs, by tick counted from the take's start. */
   script: ScriptRow[];
@@ -200,6 +205,7 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
     clock,
     autoplay: night.autoplay,
     cards: o.cards && o.cards.length ? o.cards.map((c) => ({ rank: c.rank, suit: c.suit })) : null,
+    line: o.line ?? null,
     captions: engine.world.ui.captionsOn,
     script: cleanScript(o.script ?? []),
     slices,
