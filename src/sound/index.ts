@@ -11,6 +11,7 @@
 //                    about it.
 //
 // How the page uses it (src/main.ts and src/core, which this folder does not edit):
+//   0. at load in a capture:   await sound.prepareList();   (the list only: a line's measured length)
 //   1. at load, in every mode but capture:   const start = await sound.prepare();
 //      if (sound.mustFail(start)) the page takes the failed start of kit/02: the picture of the room
 //      and copy's sentence, and no "Sit down" button.
@@ -21,7 +22,8 @@ import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
-import { createLoader, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { lineSecondsFrom, readManifest, type Manifest } from "./manifest";
 import { createPlayer, type Player } from "./player";
 import { radioAt } from "./radio";
 import { createSoundSystem } from "./system";
@@ -68,6 +70,26 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let start: SoundStart | null = null;
   let preparing: Promise<SoundStart> | null = null;
   let sat = false;
+  let list: Manifest | null = null;
+  let listing: Promise<Manifest | null> | null = null;
+
+  /**
+   * For a capture: reads the list of sounds and nothing else, so that a line lasts in a capture what
+   * it lasts in live play. No audio context is made and no sound file is fetched.
+   */
+  const prepareList = (): Promise<Manifest | null> => {
+    if (listing) return listing;
+    listing = (async () => {
+      try {
+        const bytes = await (deps.fetchBytes ?? browserFetch)(options.manifestUrl ?? MANIFEST_URL);
+        list = bytes ? readManifest(JSON.parse(new TextDecoder().decode(bytes))).manifest : null;
+      } catch {
+        list = null;
+      }
+      return list;
+    })();
+    return listing;
+  };
 
   /**
    * True when the page must take the failed start and run no game:
@@ -167,7 +189,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** May the talk engine call this line now. False only while its voice file is still on the way. */
     lineReady: (lineId: string): boolean => loader?.lineReady(lineId) ?? true,
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
-    lineSeconds: (lineId: string): number | undefined => loader?.lineSeconds(lineId),
+    lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
+    prepareList,
     /** A thing was just bought, or is about to sound: its files first. */
     want: (ids: readonly string[]) => loader?.want(ids),
     stats: () => ({ start, loader: loader?.stats() ?? null, player: player?.stats() ?? null, sat }),

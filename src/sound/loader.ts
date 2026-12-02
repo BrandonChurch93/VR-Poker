@@ -19,7 +19,7 @@ import { config as theConfig, type ShowcaseConfig } from "../core/config";
 import { LINE } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
-import { readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
+import { lineSecondsFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
 import { TUNING } from "./tuning";
 
 export type StartState = "ready" | "cannot-decode" | "nothing-shipped";
@@ -323,12 +323,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
      * or whose file is not on the site, plays silent with its caption (kit/11-TALK.md, section 6).
      */
     lineReady: (lineId: string): boolean => fileState(lineId) !== "waiting",
-    /** The measured length of a line's voice file, from the list. Undefined: the line plays silent. */
-    lineSeconds: (lineId: string): number | undefined => {
-      const item = manifest.items[lineId];
-      const s = fileState(lineId);
-      return item && item.kind === "line" && (s === "loaded" || s === "waiting") ? item.pieces[0].seconds : undefined;
-    },
+    /**
+     * The measured length of a line's voice file, from the list alone: the same answer whether the
+     * file has arrived, is on the way, or is not on the site, and so the same in live play as in a
+     * capture. Undefined: the list has no voice for the line, and it lasts its silent length.
+     */
+    lineSeconds: (lineId: string): number | undefined => lineSecondsFrom(manifest)(lineId),
     /** Brings these ids to the front of the order: a thing just bought, the radio's piece. */
     want(ids: readonly string[]) {
       const front = [...shelf, ...queue].filter((j) => ids.includes(j.id));
