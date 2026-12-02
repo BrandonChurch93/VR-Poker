@@ -4,8 +4,8 @@ MADE BY A TOOL, not typed: `npm run sound:dealtable -- --preset P --seed N --kee
 
 | take | tree it ran on | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst, ms | mark to rest, each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| hand.whole, seed 2 | e31e4ed0 | 27 | 27 | yes, one a card | 0, 5 | 0 | 4.4 | -3.4 (7), +3.8 (8), +4.4 (12) | 14 | 4 | 0 | 0 |
-| review.hand, seed 27 | e31e4ed0 | 27 | 27 | yes, one a card | 0, 4 | 0 | 4.4 | -3.4 (8), +3.8 (8), +4.4 (11) | 12 | 3 | 0 | 0 |
+| hand.whole, seed 2 | cb4ce944 | 27 | 27 | yes, one a card | 0, 5 | 0 | 4.4 | -3.4 (7), +3.8 (8), +4.4 (12) | 14 | 4 | 0 | 0 |
+| review.hand, seed 27 | cb4ce944 | 27 | 27 | yes, one a card | 0, 4 | 0 | 4.4 | -3.4 (8), +3.8 (8), +4.4 (11) | 12 | 3 | 0 | 0 |
 
 Rule 3 (B174): a piece whose start would fall before the card leaves the hand is not in that card's draw; a shut-out is a card that had at least one such piece. No piece left: every piece was shut out, the card takes today's draw and starts on its leaving tick.
 
@@ -49,11 +49,12 @@ Sounds that start before the card leaves: 0. The mark furthest from its rest: 4.
 Cards whose piece is longer than the card's flight: 14. The piece is placed by its mark and not by its length; it starts inside the flight and rings on after the rest.
 Cards whose piece still runs when the next card of the same seat starts its own: 4.
 The plan's own counts: 27 cards read, 27 sounds written, 0 cards with a piece shut out of the draw by rule 3 (it would have started before the leaving), 0 cards with no piece left to draw, 0 still in the air at the take's end.
+The force by the flight (the manager's call M52, step 2; config mix.dealForce, starting numbers): force 0.45 for a flight of 0.5 s (30 ticks) or under, 0.55 for 0.7 s (42 ticks) or over, even between; plain force is 0.5. The flights of this take: 30 ticks: force 0.45 (-0.90 dB against plain force), 19 cards; 38 ticks: force 0.516667 (+0.30 dB against plain force), 4 cards; 39 ticks: force 0.525 (+0.45 dB against plain force), 1 cards; 41 ticks: force 0.541667 (+0.75 dB against plain force), 3 cards. Cards whose level in the log lies further from the level of their force than the seeded spread (1.5 dB): 0.
 
 The game's own happenings in the take: deal_started 4232; deal_done 4233; cards_swapped 5917 (Donnie); cards_swapped 6724 (You); cards_swapped 6862 (Sal).
 Before the take's first tick (1865) the game had already run from the night's start: 0 cards read and 0 sounds of cards.deal still in the log there; they are not in the counts above.
 
-Made Dec 2, 2026, 3:44 PM MT on the tree e31e4ed0.
+Made Dec 2, 2026, 4:07 PM MT on the tree cb4ce944.
 
 ## The cards dealt and their sounds: preset review.hand, seed 27, 9600 ticks from the night's tick 8252
 
@@ -95,8 +96,9 @@ Sounds that start before the card leaves: 0. The mark furthest from its rest: 4.
 Cards whose piece is longer than the card's flight: 12. The piece is placed by its mark and not by its length; it starts inside the flight and rings on after the rest.
 Cards whose piece still runs when the next card of the same seat starts its own: 3.
 The plan's own counts: 27 cards read, 27 sounds written, 0 cards with a piece shut out of the draw by rule 3 (it would have started before the leaving), 0 cards with no piece left to draw, 0 still in the air at the take's end.
+The force by the flight (the manager's call M52, step 2; config mix.dealForce, starting numbers): force 0.45 for a flight of 0.5 s (30 ticks) or under, 0.55 for 0.7 s (42 ticks) or over, even between; plain force is 0.5. The flights of this take: 30 ticks: force 0.45 (-0.90 dB against plain force), 20 cards; 38 ticks: force 0.516667 (+0.30 dB against plain force), 4 cards; 39 ticks: force 0.525 (+0.45 dB against plain force), 1 cards; 41 ticks: force 0.541667 (+0.75 dB against plain force), 2 cards. Cards whose level in the log lies further from the level of their force than the seeded spread (1.5 dB): 0.
 
 The game's own happenings in the take: deal_started 9650; deal_done 9651; cards_swapped 12279 (Donnie); cards_swapped 14312 (You); cards_swapped 14492 (Vince); cards_swapped 14677 (Sal).
 Before the take's first tick (8252) the game had already run from the night's start: 29 cards read and 29 sounds of cards.deal still in the log there; they are not in the counts above.
 
-Made Dec 2, 2026, 3:44 PM MT on the tree e31e4ed0.
+Made Dec 2, 2026, 4:07 PM MT on the tree cb4ce944.
