@@ -77,11 +77,13 @@ if (args.row) {
   title = `row ${p.id} (${p.kind}, ${p.silent ? "silent" : "voiced"}, ${p.seconds} s), files from ${dir}, the face player smooth`;
 } else if (args.smile) {
   const rest = args.rest ? JSON.parse(fs.readFileSync(args.rest, "utf8")) : undefined;
+  // --live <file.json>: numbers laid over faces.live for a trial (a key the config does not have yet); the config file is not touched.
+  const trial = args.live ? ({ ...config, faces: { ...config.faces, live: { ...config.faces.live, ...JSON.parse(fs.readFileSync(args.live, "utf8")) } } } as typeof config) : config;
   args.smile.split(",").map(Number).forEach((s, i) => {
-    const face = faceAt({ man: "Sal", world: world(), tick: 600, config, stepped: false, body: { smile: s }, rest });
+    const face = faceAt({ man: "Sal", world: world(), tick: 600, config: trial, stepped: false, body: { smile: s }, rest });
     stills.push({ letter: LETTERS[i]!, what: `at rest, body.smile ${s}`, seconds: null, shapes: shown(face.shapes), cigar: cigarOut ? "out" : "in" });
   });
-  title = "no line, the scene's body.smile, the face player smooth";
+  title = "no line, the scene's body.smile, the face player smooth" + (args.live ? `, faces.live laid over by ${args.live}` : "");
 } else if (args.poses) {
   const j = JSON.parse(fs.readFileSync(args.poses, "utf8"));
   j.stills.forEach((s: any, i: number) => stills.push({ letter: LETTERS[i]!, what: s.what, seconds: s.seconds ?? null, shapes: s.cigar === "out" ? Object.fromEntries(Object.entries(s.shapes as Record<string, number>).filter(([k]) => k !== "sal_cigarClench")) : s.shapes, cigar: s.cigar ?? "in" }));
