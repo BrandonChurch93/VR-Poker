@@ -46,7 +46,13 @@ none
 
 Last tick of `npm run clock`.
 
-none
+- Tick: Dec 1, 2026, 9:09 PM MT (start of a task or a restart: no time added)
+- Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
+- Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
+- Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
+- Quality check: not reached.
+- Build time, a measurement only (no cap): phase 0 0 h 00 min (open).
+- Last status: none delivered yet.
 
 ## Phases
 
@@ -54,7 +60,7 @@ Phases 3, 4 and 5 run at the same time. Phase 6 starts as soon as Phase 2 is don
 
 | Phase | Plain summary (one line) | Brandon receives | Status |
 | --- | --- | --- | --- |
-| 0 | Ground truth: measure the workspace, the faces route and the sound prices; set up the repo's tools | The first status with the contact sheet of his fourteen approved pictures, the test-scene still, and what was measured | pending |
+| 0 | Ground truth: measure the workspace, the faces route and the sound prices; set up the repo's tools | The first status with the contact sheet of his fourteen approved pictures, the test-scene still, and what was measured | in progress |
 | 1 | The game on paper: the poker rules, how each man plays, and the talk, proven with no picture | One night on paper: every hand, who bet what, every line said and why | pending |
 | 2 | Engine and blockout: the whole game playable end to end on plain stand-in shapes | The live address with stand-ins, screenshots, and a short preview of one hand with captions | pending |
 | 3 | The look sample: Sal finished at the table under the lamp, with a moving face and his real voice | Review stop 1: Sal beside his sheet, the room from the seat, a clip of Sal talking (stepped and smooth), his four faces beside F1, the face viewer's address | pending |
@@ -96,15 +102,48 @@ none
 
 ## Workspace record
 
-none
+The lead's machine, MEASURED by the Builder on Dec 1, 2026, between 9:03 and 9:16 PM MT. Trust these over anything carried from earlier builds.
+
+- Machine: cloud workspace `space-sandbox`, Ubuntu 26.04.1, 2 cores (Intel Xeon, 2.90 GHz), 7.8 GB memory, 11 GB of disk free after the packages (`work.freeDiskGb` asks every capture for 10: heavy captures go to helpers' machines).
+- Present: `ffmpeg` 8.0.1 and `ffprobe` (step 4: nothing to install), Node v20.20.2, npm 10.8.2, Python 3.14.8 with Pillow 13.0.0, git 2.53.0, gh 2.103.3.
+- Browser for the driver: present. Google Chrome for Testing 159.0.8154.6 at `~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome` (and its headless shell). No download was needed; `tools/lib/paths.mjs` looks in `.tools/browsers/` first, then there.
+- Blender: not present. To be installed into `.tools/` (git-ignored) in step 6.
+- WebGL2: yes, drawn in software. `npm run caps`, 9:11 PM MT: WebGL 2.0 (OpenGL ES 3.0 Chromium) by ANGLE on SwiftShader (Vulkan 1.3.0, Subzero). Largest texture 8192; 3D texture 2048; array layers 2048; renderbuffer 8192; 4 samples; 64 texture units (32 fragment, 32 vertex); 4096 uniform vectors each; anisotropy 16; float targets yes (half yes, linear filter yes, blend yes); compressed textures ASTC, ETC, ETC1, S3TC; multiview extension yes. No WebXR object in this headless browser (the headset emulator is measured in step 11).
+- Sound the browser says it decodes: Ogg Vorbis, Opus, MP3, AAC `probably`; WAV `maybe`. The format the game loads is chosen by measurement in step 12 (`kit/12-SOUND.md`, section 4).
+- First look, 9:14 PM MT: the plain test page at 1280x720, rough tier, one draw, 0.9 to 1.0 s for the first frame including shader compile. Frame times per tier on the heavy test scene: step 8 (`npm run budget`).
+- Detached jobs: a job started with `&` is killed when its command returns (MEASURED 9:10 PM MT); a job started in its own session (`set -m` inside a subshell) survives (MEASURED 9:10 PM MT, the package install).
+- Delivery test: `deliver/VR Poker - Delivery Test 01 - Approved Pictures - 1280x720.mp4`, made with `ffmpeg` from the contact sheet, 8 s, 240 frames at 30 fps, H.264 with AAC, 886,978 bytes. Whether it reached Brandon with the opening status: see "Latest pictures".
+- Still to measure in Phase 0: the largest file each hand-off way carries (step 5), sandbox agents (step 7), the largest image a reviewer sees unscaled (step 7), frame time per tier (step 8), the faces (step 11), the sound prices (step 12).
 
 ## Tool record
 
-none
+MEASURED by the Builder on Dec 1, 2026, 9:03 to 9:16 PM MT: what this chat can call.
+
+- Agents: start (in this workspace or on a fresh machine of their own, with files attached), message, wait, list, interrupt.
+- Chat and schedule: read another chat and send it a message (the way to the manager); create, pause and resume a repeating wake-up and silence one run's notification.
+- Hosting: private preview deploy, public publish, a local server, a hosted browser to open a page signed out.
+- Sound: Brandon's saved ElevenLabs credential for `api.elevenlabs.io` is listed and usable without asking (never printed); a built-in text-to-speech tool and an audio-describing tool are listed (whether they cost ElevenLabs credits is measured before use, step 12).
+- Files to Brandon: files attached to a delivered message.
+- Skills this project uses, by name: `user:film-sound` (before any generated or mixed audio), `custom-credentials` (the ElevenLabs calls), `website-building` (the hosted game and its publishing rules), `automations` (the wake-up). Not used here: `user:reference-derby`, `user:film-finish`, `user:beat-sync` (`AGENTS.md`, The workspace).
+- Helper commands built so far: `npm run clock`, `npm run caps`, `npm run look`.
 
 ## Pinned versions
 
-none
+Exact versions in `package.json` and `package-lock.json`, installed Dec 1, 2026, 9:10 to 9:13 PM MT (MEASURED from `node_modules`).
+
+| Package | Version | Note |
+| --- | --- | --- |
+| `@iwsdk/core` | 1.1.0 | Meta's Immersive Web SDK |
+| `three` | `npm:super-three@0.185.0` | the three.js build the SDK ships with, under the name `three` so there is one copy |
+| `vite` | 8.4.1 | |
+| `typescript` | 7.0.2 | |
+| `vitest` | 5.1.2 | |
+| `tsx` | 4.23.15 | |
+| `playwright-core` | 1.65.2 | the driver only; it downloads no browser |
+| `@types/node` | 20.19.43 | |
+
+- Browser: Google Chrome for Testing 159.0.8154.6 (Playwright build 1255). Node v20.20.2. `ffmpeg` 8.0.1.
+- The development packages were installed with `--legacy-peer-deps`: npm 10.8.2 failed on the plain install with an error of its own while working out optional peer packages (`Cannot read properties of null (reading 'edgesOut')`). `npm ci` from the lock file is the install every machine uses.
 
 ## Render budget
 
@@ -123,6 +162,7 @@ none
 ## Decisions made by the Builder
 
 - B1 (Dec 1, 2026, 9:07 PM MT). The wake-up delivers its status in this chat every time, and sends a phone or web notification only when that status carries a decision for Brandon, a review stop, a finished phase or a blocker. Why: one notification every 30 minutes would bury the ones that matter. Brandon or the manager can change it in one line.
+- B3 (Dec 1, 2026, 9:16 PM MT). How an agent's newest looks reach the lead (`kit/05-ARCHITECTURE.md`, The helper commands): each agent copies its newest looks, at most `work.tuningLooksPerPartPerRound` a part, into a `looks/` folder on a branch of their own named `agent/<folder>-looks`, with its `looks.csv`, and pushes it with every heartbeat. Nothing from those branches is merged into `main`; the lead copies out what a status shows and deletes the branch when the agent is done (`AGENTS.md`, Git, allows that for a looks branch). Why: looks are working files and would bloat `main`.
 - B2 (Dec 1, 2026, 9:07 PM MT). Brandon's go for the build is taken as given. MEASURED in the manager's chat: his own message of Dec 1, about 4:43 PM MT ("send the instructions to our VR poker chat and get them to work"), and his message in this chat the same day ("you are about to recieve new instructions"). STATED, from the manager chat's own record and the kit: his words of about 4:49, 4:58, 5:01, 5:08, 5:48, 6:10 and 7:09 PM MT; the manager's chat was mid-turn and its export stopped at 4:43 PM, so those could not be read word for word. Nothing in them is disputed.
 
 ## Calls by the manager

@@ -8,3 +8,6 @@ deliver/
 .env
 .env.*
 .vercel/
+
+# tools the build installs for itself (Blender, browsers); never committed
+.tools/
