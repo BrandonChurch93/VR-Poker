@@ -85,6 +85,8 @@ export const copy = {
      * The note when something built is drawn beside stand-ins (the manager's call M53, Dec 2, 2026; B208). The
      * sentence and the names are the manager's own, word for word. `units` holds the kit's units in plain words,
      * in the order they are named; src/capture/pagewords.ts picks the built ones and joins them.
+     * `plural` holds the units whose name is plural by itself: such a name takes "are" also where it stands
+     * alone (the manager's word of Dec 2, 2026, 2:36 PM MT: "Your hands are built but not finished; ...").
      */
     units: [
       ["sal", "Sal"],
@@ -95,6 +97,7 @@ export const copy = {
       ["hands", "your hands"],
       ["shop", "the buy menu"],
     ] as readonly (readonly [string, string])[],
+    plural: ["hands"] as readonly string[],
     and: "and",
     builtNote: (names: string, more: boolean) => `VR Poker, still being built. ${names} ${more ? "are" : "is"} built but not finished; everything else is a plain stand-in shape.`,
     keys: "Mouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.",

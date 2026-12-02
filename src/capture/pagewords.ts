@@ -52,8 +52,11 @@ export const tableLine = (world: World, stackValue: number, marked: readonly num
  */
 export const buildNote = (built: readonly string[], standIns: number): string | null => {
   if (standIns <= 0) return null;
-  const names = words.units.filter(([unit]) => built.includes(unit)).map(([, name]) => name);
+  const named = words.units.filter(([unit]) => built.includes(unit));
+  const names = named.map(([, name]) => name);
   if (!names.length) return words.gameNote;
   const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} ${words.and} ${names[names.length - 1]}`;
-  return words.builtNote(joined[0].toUpperCase() + joined.slice(1), names.length > 1);
+  // "are" for more than one name, and for one name that is plural by itself (M53's plural).
+  const more = names.length > 1 || words.plural.includes(named[0][0]);
+  return words.builtNote(joined[0].toUpperCase() + joined.slice(1), more);
 };
