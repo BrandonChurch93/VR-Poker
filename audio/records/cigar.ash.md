@@ -117,3 +117,31 @@
 - `cigar.ash.3`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/cigar.ash.piece3.wav` (82604 bytes, sha256 ad3b74cfe80a8e7b); both sets are encoded from it with no filter added
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Piece 1 (Dec 2, 2026, 1:24:56 PM MT)
+
+- Why this call: on a note, new take for piece 1: Brandon's note, Dec 2, 2026, about 12:30 PM MT (kit/addenda/012, M56)
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "Dry cigar ash crumbling off the tip of a cigar and sifting softly into a glass ashtray, one short, soft, papery hiss, like a pinch of fine dry sand let fall, very quiet and gentle. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 1, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 12, charged 11 by the API's character-cost header; running total 10699 of 25000. The account read 89627 before and 89627 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 20:24:53 GMT; character-cost: 11; content-type: audio/pcm; content-length: 192000
+- File kept: `audio/sfx/source/cigar.ash.piece1.note.wav` (192044 bytes, sha256 b549c3942031707f); raw 16-bit PCM at 48000 Hz, read as 2 channels (1.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.28 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 1.000 s, 48000 Hz, 2 channels; loudest sample -17.1 dB; true peak -17.1 dB; loudness -40.0 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 1.000 s against the row's 1 s (off by 0.000 s; allowed 0.100 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -17.6 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)
+- One event a call (Decision B19; `kit/addenda/007`, sections 3.3 to 3.6). The row's planned take is 4 s; this call asks for 1 s and one event. The words are the row's own prompt as `sound/sounds.json` has it since kit/addenda/012, sent as written
+- Kind of event: several sounds (one event is more than one sound; the manager's reading (M15), the buyer's too). Nothing is cut at a silence inside the call: only its head and tail are trimmed, and it is checked as a `one` take
+- The piece: starts 0.110 s, length 0.770 s; the call held 1 whole stretch; loudness -35.9 dB (the RMS of its loudest 0.05 s); brightness 3309 Hz (spectral centroid)
+- On a note from Brandon (`kit/addenda/012-his-answer-at-review-stop-2.md`, section 3.2, M56): Brandon's note, Dec 2, 2026, about 12:30 PM MT. The row's words are the addendum's: sounds like "cigar ash let fall into a glass ashtray: one short, soft, dry, papery hiss as the ash crumbles and sifts down"; must not be "a tap, a knock, a thump, a hand on a table, a sizzle in water, a match, a cigarette flick"
+- The prompt is the row's own, sent as written: 265 characters, no word cut and none added (the addendum: "Each prompt is sent as written here; each already asks for one event"). model and prompt_influence are the row's
+- The take's own level before any levelling: loudest sample -17.1 dB, true peak -17.1 dB, -40.0 LUFS; the piece's loudest sample -17.6 dB, its loudness -35.9 dB. A quiet take is turned up at no cost when it ships; it is not remade for being quiet (kit/addenda/007, section 3.1)
+- The pass marks (the manager's starting numbers for checks that need no ears; measured on the piece as the ship step cuts it):
+  - MISS: ash: energy under 500 Hz: 49% of the cut's energy lies under 500 Hz (under 25% asked)
+  - MISS: ash: no spike: the loudest sample stands 27.3 dB over the cut's mean level (no more than 18 dB asked: a hiss is even, a knock is a spike)
+  - PASS: ash: length: the cut is 0.810 s long (0.25 to 1 s asked)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
