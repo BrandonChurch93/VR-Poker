@@ -2052,6 +2052,41 @@
     }
    ]
   },
+  "felt.brush": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/felt.brush.1",
+     "seconds": 0.87,
+     "loop": null,
+     "peakDb": -27.7,
+     "index": 0,
+     "id": "felt.brush.1",
+     "take": 1,
+     "source": "audio/sfx/source/felt.brush.piece1.wav"
+    },
+    {
+     "file": "sfx/felt.brush.2",
+     "seconds": 0.87,
+     "loop": null,
+     "peakDb": -27.6,
+     "index": 1,
+     "id": "felt.brush.2",
+     "take": 1,
+     "source": "audio/sfx/source/felt.brush.piece2.wav"
+    },
+    {
+     "file": "sfx/felt.brush.3",
+     "seconds": 0.87,
+     "loop": null,
+     "peakDb": -28.2,
+     "index": 2,
+     "id": "felt.brush.3",
+     "take": 1,
+     "source": "audio/sfx/source/felt.brush.piece3.wav"
+    }
+   ]
+  },
   "drop.felt": {
    "kind": "sound",
    "pieces": [
@@ -2447,11 +2482,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "felt.brush",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -12710,6 +12740,189 @@
     }
    },
    {
+    "id": "felt.brush.1",
+    "row": "felt.brush",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/felt.brush.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.7,
+    "cut": {
+     "start": 0.13,
+     "end": 1
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.87
+    },
+    "seconds": 0.87,
+    "held": 1,
+    "loudDb": -37.9,
+    "brightHz": 1853,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/felt.brush.1.ogg",
+      "bytes": 13166,
+      "sha256": "d3e599aec36c30e8",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.0 dB against -27.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/felt.brush.1.mp3",
+      "bytes": 22484,
+      "sha256": "7e99580628f02d81",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.1 dB against -27.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "felt.brush.2",
+    "row": "felt.brush",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/felt.brush.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -5.4,
+    "cut": {
+     "start": 0.09,
+     "end": 0.96
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.84
+    },
+    "seconds": 0.87,
+    "held": 1,
+    "loudDb": -31.7,
+    "brightHz": 1471,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/felt.brush.2.ogg",
+      "bytes": 12261,
+      "sha256": "cea1cc6d4f2c7b6c",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.7 dB against -27.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 2.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/felt.brush.2.mp3",
+      "bytes": 22484,
+      "sha256": "170df71933335895",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -27.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -27.9 dB against -27.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "felt.brush.3",
+    "row": "felt.brush",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/felt.brush.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.1,
+     "end": 0.97
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.84
+    },
+    "seconds": 0.87,
+    "held": 1,
+    "loudDb": -37.2,
+    "brightHz": 2229,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/felt.brush.3.ogg",
+      "bytes": 11893,
+      "sha256": "49e48eab40a91f71",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -28.2,
+      "readBack": {
+       "pass": false,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/felt.brush.3.mp3",
+      "bytes": 22484,
+      "sha256": "e0ce71a5b53908a8",
+      "seconds": 0.87,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -28.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.3 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "drop.felt.1",
     "row": "drop.felt",
     "kind": "perf",
@@ -14291,11 +14504,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "felt.brush",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
