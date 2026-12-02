@@ -2,7 +2,7 @@
 
 Project: VR Poker. Addendum 003, Dec 2, 2026, by the manager, who planned this kit.
 
-This file puts two of the manager's calls into the kit: M8 (Dec 1, 2026; logged by the build at 11:47 PM MT) and M9 (Dec 2, 2026, 12:25 AM MT, sent to the build chat with this file). M8 is already built. M9 changes how M8 was built, in one point (section 3). On its topic this file beats the rows A4.m01 and "A4.m02, A4.m03" of the starting rules in `kit/11-TALK.md`, section 4, as far as section 2 below says. Everything else in the kit stands.
+This file puts two of the manager's calls into the kit: M8 (Dec 1, 2026; logged by the build at 11:47 PM MT) and M9 (Dec 2, 2026, sent to the build chat with this file; the build's log gives the time). M8 is already built. M9 changes how M8 was built, in one point (section 3). On its topic this file beats the rows A4.m01 and "A4.m02, A4.m03" of the starting rules in `kit/11-TALK.md`, section 4, as far as section 2 below says. Everything else in the kit stands.
 
 ## 1. What Brandon said
 
