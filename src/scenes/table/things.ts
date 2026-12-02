@@ -80,10 +80,13 @@ export const insideASolid = (p: Vec3, half: number, radius = 0): string | null =
 };
 
 // ---- flat things lie on flat things ----
+/** No flat thing is wider than this from its middle. */
+const FAR = 0.13;
 const footprintHolds = (g: Thing, x: number, z: number): boolean => {
   const kind = kindOf(g.kind);
   const dx = x - g.p[0];
   const dz = z - g.p[2];
+  if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
   if (kind.shape === "disc") return dx * dx + dz * dz <= (kind.size[0] / 2) ** 2;
   const yaw = yawOf(g.q);
   const c = Math.cos(yaw);
@@ -92,11 +95,12 @@ const footprintHolds = (g: Thing, x: number, z: number): boolean => {
   const lz = dx * s + dz * c;
   return Math.abs(lx) <= kind.size[0] / 2 && Math.abs(lz) <= kind.size[2] / 2;
 };
-/** How high the flat things lying at rest under a flat thing's middle are piled. */
+/** How high the flat things lying under a flat thing's middle are piled. */
 export const pileUnder = (list: readonly Thing[], self: Thing): number => {
   let sum = 0;
   for (const g of list) {
-    if (g === self || !g.asleep || g.heldBy !== null || g.data.path || !isFlat(g)) continue;
+    // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
+    if (g === self || g.heldBy !== null || g.data.path || !isFlat(g)) continue;
     if (g.where !== "table" && g.where !== "floor") continue;
     if (g.p[1] >= self.p[1]) continue;
     if (footprintHolds(g, self.p[0], self.p[2])) sum += kindOf(g.kind).size[1];
@@ -403,7 +407,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   const list = things.list;
   // A flat thing whose support has gone (the card under it was taken) wakes and comes down.
   for (const t of list) {
-    if (t.asleep && isFree(t) && isFlat(t) && undersideOf(t) > supportOf(list, t) + 1e-6) wake(t);
+    if (t.asleep && isFree(t) && isFlat(t) && Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
   }
   for (let s = 0; s < clock.physicsSubsteps; s++) {
     for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
@@ -422,6 +426,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
     if (slow && Number(t.data.rest) >= SIM.restTicks) {
       t.v = [0, 0, 0];
       settleTurn(t, kindOf(t.kind));
+      // Laid to rest by rule: on the top under it and on every flat thing lying there, whatever height it slid in at.
+      if (isFlat(t)) t.p[1] = 1e9;
       t.p[1] = supportOf(list, t) + halfOf(t);
       t.asleep = true;
     }

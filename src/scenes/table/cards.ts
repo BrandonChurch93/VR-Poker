@@ -99,11 +99,12 @@ export const startPath = (
   toQ: Quat,
   tick: number,
   clock: ClockNumbers,
-  options: { slideOnly?: boolean; turns?: number; delayTicks?: number } = {},
+  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away" } = {},
 ) => {
   const far = Math.hypot(to[0] - t.p[0], to[1] - t.p[2]);
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * clock.tickHz));
-  const slideOnly = options.slideOnly === true;
+  // A slide is for a thing that lies on the top itself; from the top of a pile or from a hand it is a short flight.
+  const slideOnly = options.slideOnly === true && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(to[0], to[1]).y === groundAt(t.p[0], t.p[2]).y;
   const slideM = slideOnly ? far : Math.min(PATH.slideM, far * 0.4);
   const ux = far > 1e-9 ? (to[0] - t.p[0]) / far : 0;
   const uz = far > 1e-9 ? (to[1] - t.p[2]) / far : 0;
@@ -123,10 +124,13 @@ export const startPath = (
   t.data.toYaw = yawOf(toQ);
   t.data.toFaceUp = qTurn(toQ, [0, 1, 0])[1] >= 0;
   t.data.turns = options.turns ?? 0;
+  t.data.pathThen = options.then ?? "";
   t.heldBy = null;
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
-  t.where = "air";
+  // Until it starts it is where it waits (in a man's hand, or lying where it was); then it is in the air.
+  t.where = options.waitsWith ?? ((options.delayTicks ?? 0) > 0 ? t.where : "air");
+  if (t.where === "hand") t.where = "air";
   wake(t);
 };
 export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
@@ -178,8 +182,10 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);
       if (t.kind === "card") t.data.faceUp = t.data.toFaceUp === true;
-      things.happened.push({ what: "landed", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: String(t.data.on) });
+      if (t.data.pathThen === "away") t.where = "away";
+      else things.happened.push({ what: "landed", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: String(t.data.on) });
     } else {
+      if (tick > Number(t.data.pathT0)) t.where = "air";
       t.p = at.p;
       t.q = at.q;
     }
@@ -250,11 +256,13 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
     t.data.seat = "";
     t.data.slot = n++;
     t.owner = null;
-    if (t.where === "man" || t.where === "away" || t.where === "hand") {
+    // A card that is not on the table comes back through the dealer's hand: never straight up from the floor.
+    const onTable = t.where === "table" && t.heldBy === null;
+    if (!onTable && !t.data.path) {
       const hold = holdPointOf("Sal");
       t.p = [hold[0], hold[1], hold[2]];
     }
-    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: t.where === "table" && t.heldBy === null });
+    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable });
   }
 };
 
