@@ -91,3 +91,53 @@ describe("the table from the game to Sal's body file", () => {
     console.log(`MEASURED ${input.performances.length} performances in the file; ${game.length} rows of the game: ${count("PLAYS")} PLAYS, ${count("UNKNOWN")} UNKNOWN, ${count("NONE")} NONE; ${Object.keys(input.cigar).length} performance(s) move the cigar`);
   });
 });
+
+// THE ACTIONS' SECONDS (the lead, B191): an action he picks on his own takes the seconds of the performance
+// that is drawn for it, read from the committed table seconds.json (never from the built file at run time).
+import { drawnSeconds } from "../src/scenes/sal/puppet/actions";
+import secondsTable from "../src/scenes/sal/built/seconds.json";
+
+describe("the seconds of Sal's actions", () => {
+  const stepsOf = secondsTable.steps as Readonly<Record<string, number>>;
+  const names = new Set(Object.keys(stepsOf));
+  const kinds = (kind: string) => Object.entries(ACTIONS).filter(([, def]) => def.kind === kind);
+
+  it("the table's seconds of each action and variant are the steps of the performance played.ts names for it over the step rate, and null where it names none", () => {
+    const drawn = secondsTable.drawn.sal as Readonly<Record<string, readonly (number | null)[]>>;
+    expect(Object.keys(drawn).sort()).toEqual(Object.keys(ACTIONS).sort());
+    for (const [name, def] of Object.entries(ACTIONS)) {
+      expect(drawn[name]!.length, name).toBe(def.variants);
+      for (let v = 0; v < def.variants; v++) {
+        const performance = playedFor(name, v, names).name;
+        if (performance === null) expect(drawn[name]![v], `${name} #${v}`).toBeNull();
+        else expect(drawn[name]![v], `${name} #${v}`).toBeCloseTo(stepsOf[performance]! / secondsTable.stepHz, 5);
+        expect(drawnSeconds("sal", name, v)).toBe(drawn[name]![v]);
+      }
+    }
+  });
+
+  it("an action he picks on his own takes the performance's seconds when the caller says it is Sal's and which variant; with no such word, and for Vince and for Donnie, it takes the stand-in's seconds as before", () => {
+    const business = kinds("business");
+    expect(business.length).toBeGreaterThan(0);
+    const said: string[] = [];
+    for (const [name, def] of business) {
+      const plain = def.seconds([]);
+      for (let v = 0; v < def.variants; v++) {
+        const performance = playedFor(name, v, names).name;
+        const want = performance === null ? plain : stepsOf[performance]! / secondsTable.stepHz;
+        expect(def.seconds([], { unit: "sal", variant: v }), `${name} #${v}`).toBeCloseTo(want, 5);
+        for (const unit of ["vince", "donnie"]) expect(def.seconds([], { unit, variant: v }), `${unit} ${name} #${v}`).toBe(plain);
+        said.push(`${name} #${v} ${plain.toFixed(2)} s -> ${want.toFixed(2)} s`);
+      }
+    }
+    console.log(`MEASURED the seconds of the ${business.length} actions he picks on his own, the stand-in's and then the drawn performance's: ${said.join("; ")}`);
+  });
+
+  it("an action of the game, a reaction and the rest keep their seconds whatever is said: the game's pace sets them", () => {
+    for (const kind of ["game", "react", "rest"]) {
+      const rows = kinds(kind);
+      expect(rows.length, kind).toBeGreaterThan(0);
+      for (const [name, def] of rows) for (let v = 0; v < def.variants; v++) expect(def.seconds(["You", 2], { unit: "sal", variant: v }), `${name} #${v}`).toBe(def.seconds(["You", 2]));
+    }
+  });
+});
