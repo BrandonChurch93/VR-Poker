@@ -81,10 +81,19 @@ the head of `main`; draw them again when a new head is joined (section 10, E).
 
 ### 0.3 What is not done (the list starts section 10)
 
-- The two `sound_mid` laughs, A11.01 ("laughs" after word 3) and E2.05 ("chuckles" after word 8), are
-  NOT baked: a fault by Brandon's own words (the lead, 2:44 PM MT). MEASURED: both rows are silent
-  (no voice file), and the made-up timing leaves 7 frames (0.117 s) between the two words where the
-  laugh sits. So there is no sound to seek pulses in and no room for them.
+- THE TWO `sound_mid` LAUGHS, A11.01 ("laughs" after word 3) and E2.05 ("chuckles" after word 8): a fault by
+  Brandon's own words (the lead, 2:44 PM MT). HALF DONE. Built (the commit "A laugh inside a line"): for a VOICED
+  row the bake takes the quiet between that word and the next from the voice's own timing, seeks the pulses there
+  and laughs by the sheet (`perform.mjs`, step 5; only a sound that wears a sheet face; a sigh or a scoff is left).
+  MEASURED on a made-up voice (`tests/pipeline-faces.mid.test.ts`, 7 tests; `node out/work/faces/mid_measure.mjs`):
+  3 bursts in the quiet give 3 pulses; at them, against the same line with the laugh taken out of the script:
+  jawOpen 0.302 to 0.412 (size 0.75 times the sheet's 0.55), mouthSmile 0.388 to 0.847, cheekSquint 0.353 to 0.765,
+  mouthFrown 0.243 to 0.063, sal_cigarClench 1 to 0.776; the words keep their closures; half a second away the
+  face is the plain line's. NOT DONE: both rows are SILENT today (no voice is bought), so on the page they still
+  show no laugh: there is no sound to seek in, and the made-up timing leaves 7 frames (0.117 s) between the two
+  words. A silent line's length is the talk's (`src/talk/captions.ts`, `talk.silentCharactersPerSecond`), not the
+  face's to stretch. Their records now say so (`laughInsideTheLineNotBaked`). When their voices are bought,
+  `npm run faces -- --all` laughs them by itself; then measure the real rows and draw a sheet of each.
 - The 12 silent lines of Sal with a laugh lead get no laugh on the face: `perform.mjs` laughs a lead
   only when the row is voiced (`else if (voice && row.sound_lead)`). Their ids: A10.13, B12.09, C15.03, D2.30,
   E3.02, E5.04, H2.03 (chuckles); B12.12, B13.05 (laughs); D2.38 (starts laughing); D2.41, G5.04 (wheezing).
@@ -429,13 +438,11 @@ clip stepped and smooth, side by side, with the build's pick named; the four pre
 
 (fourth owner, about 3:05 PM MT) THE LIST OF TODAY, first things first. The third owner's list follows it and still holds where it does not clash.
 
-A. THE TWO `sound_mid` LAUGHS (A11.01, E2.05): where the voice laughs inside a line the face must
-   laugh. Both rows are silent today and the made-up timing leaves 7 frames between the words. Decide
-   with the lead: (1) the made-up timing of a silent row makes room for a `sound_mid` (it changes the
-   row's length: ask the sound's owner what length the voice will have), (2) `perform.mjs` adds a
-   stretch from the end of word `after_words` to the start of the next word, with the kind of the tag,
-   and for a voiced row seeks the pulses there. Measure before and after: the jaw and the sheet shapes
-   inside that stretch, and the closures of the row.
+A. THE TWO `sound_mid` LAUGHS (A11.01, E2.05): the voiced path is built and tested on a made-up voice
+   (section 0.3). Left: (1) the two rows are silent, so the page shows no laugh in them until their voices are
+   bought; whether a silent row should wear a made-up laugh between two words needs room in the made-up length,
+   which is the talk's and the config's: ask the lead. (2) When the voices exist: bake, measure the jaw and the
+   sheet shapes inside the stretch and the row's closures, draw one sheet a row (`strip.ts --row A11.01`).
 B. THE 12 SILENT LINES OF SAL WITH A LAUGH LEAD: give the lead the list (`sound_lead` set, row silent)
    and ask whether a silent row wears its lead's laugh on made-up pulses (`silentPulses`) before the words.
 C. When `faces.live.smileTakesAway` is on `main`: add it to `LIVE_KEYS` and the config test; draw the
