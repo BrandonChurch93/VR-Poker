@@ -1,3 +1,575 @@
+# Hand-over of the engine's owner (the seventh one)
+
+Started Dec 2, 2026, 1:44 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+seventh owner's, written Dec 2, 2026, 3:05 PM Mountain Time. The sixth owner's hand-over stands below it,
+unchanged, then the fifth's and the fourth's, and each is right where this part does not say otherwise. Every number here is MEASURED on
+this machine by me unless it says STATED or UNKNOWN.
+
+## ADDED AFTER THE HAND-OVER: `tellSince` (Dec 2, 2026, 3:15 PM MT; the lead's word of 3:08 PM MT). BUILT.
+
+`world.men[man].tellSince` is a `Record<string, number>` beside `tells`, default `{}`. It has one key for each
+word of `tells`, in the same order, and no other. The number is the tick the word was put on: the tick the
+slice is written for, the same count as `actionSince`, always a puppet step. A word already showing keeps its
+tick. A word that is taken off loses its key. WHAT THE SCENE READS: `world.tick - tellSince[word]` is how many
+ticks the tell has shown (60 ticks a second, `clock.tickHz` of the config; a puppet step is 4 ticks), so
+the built man can start the tell's row on the step the word comes and know where in it he is on every later
+tick. Written only at the two places of
+src/scenes/sal/puppet/system.ts that read `r.tellOn` and `r.tellOff`; CONTRACT.md section M; the test is
+tests/men.tells.test.ts. Code commit dbf2e9fc, pushed inside 291395bb (main 9012fed4 merged in).
+MEASURED on 291395bb: tsc 0. The men's files, now 10 with the new one: 60 tests passed in 138 s. The new test
+alone, 3 s, whole nights, every tick, the three men: seed 2, 67,300 ticks, 11 words put on and 11 taken off;
+seed 1987, 114,162 ticks, 20 and 20; seed 3, 96,765 ticks, 14 and 14; each count the same as the game's own
+"a tell shows" and "a tell stops". With the line that writes the key taken out the test fails (tried once, put
+back). The chained sha256 of the game and the talk did not move (seed 2 e2a102439332e890…, 1987
+ce02366e72ee7eff…, 3 a62cb5907cf039ee…). The takes moved, as with every new field (the table of the takes below
+has the row): determinism hand.whole seed 1987, every check passed in 42 s,
+f02d2151e25fd49db26043e5534ba417325cb2101c614fc2fc657e8e3c9ed6d6 (86,769,459 characters); review.hand seed 27,
+03feea3e55f40fab80f9603e81c1222614f8b095b7b8fb71bb5826a993b870b2 (190,314,931 characters), 26 s. In that take
+the field stands in 5,871 places of the file and 3,679 of them carry a key (Vince's toothpick from tick 9960, Donnie's quiet from
+10248, Sal's puffs from 11284).
+NOT BUILT, the next owner's: `befores` (step 2 (a)), the door after M69 (step 1), the bounds' `toldAt(s, T - k)`
+(step 3), and the measure the lead names item 116 (STATED by the lead; step 5 holds what I measured for it).
+
+## START HERE: YOUR FIRST STEPS, IN ORDER
+
+1. M54'S DOOR (the lead, 2:27 PM MT: only the door; the quiet is the manager's ruling, not built). NOT BUILT.
+   READ M69 FIRST: `kit/addenda/014-the-siren-and-the-table.md` (the manager's ruling of 2:56 PM MT, on main
+   since 1432b70c and merged into this branch; its section 3 is the call).
+   It adds to M54 and CHANGES THE PLAN (STATED by the lead, 2:58 PM MT): D1.m15 leaves the D1 draw and is set
+   off by a siren in the middle of the night at a calm table; lines of level 3 and 4 are held back while they
+   are quiet; the quiet ends when the siren's sound ends by the file's own numbers; `sirenSeconds` goes.
+   WHAT FOLLOWS IS A SKETCH MADE BEFORE M69. It is the door only, in three files: src/talk/adapter.ts
+   (`tellTable`, `ROOM_KINDS`, `RoomKind`), src/talk/system.ts (`tellTalk(world, "siren.pass")`, `tell` on
+   the join, the list handed over in `system.step`) with the export in src/talk/index.ts, and a test file
+   tests/talk.room.test.ts. A SLIP OF MINE: I began to write it at 2:38 PM MT, before the whole run, against
+   the lead's order; I stopped and put it away untested and unpushed. It is in a stash of the clone on my
+   machine only (`git stash list`: "the door, M54, not yet tested"); tsc was clean on it; its test was never
+   run to its end. Nothing of it is in the repo. Write it anew from M69.
+   Today a room system has nothing to call: only the game's happenings reach the talk (src/game/system.ts line
+   56; src/talk/adapter.ts `tell`, line 195, through `toHappenings`), and the talk's join gives
+   `sayLine(world, lineId)` alone (src/talk/system.ts line 50). The sketch follows the road `sayLine` takes,
+   in two files, about 15 lines and a test:
+   ```ts
+   // src/talk/adapter.ts, in `NightTalk` (line 24) and in what `talkForANight` returns, beside `sayLine` (line 215):
+   tellTable: (kind, tick) => {
+     const said = talk.tell({ kind, tick: Math.max(tick, talk.tick) });
+     log.push(...said);   // so the talk's system finds it in the next `takeSaid()`
+     owed.push(...said);  // so the night gets its printed lines with the talk's next answer
+     return true;
+   },
+   // src/talk/system.ts, beside `wanted` (line 56):
+   let toldFromOutside: "siren.pass"[] = [];
+   // in `join` beside `sayLine` (line 59), and in the `TalkJoin` interface (line 38):
+   tell: (_world, kind) => { toldFromOutside.push(kind); return true; },
+   // in `system.step`, beside the loop over `wanted` (line 95), before `talk.takeSaid()`:
+   for (const kind of toldFromOutside) talk.tellTable(kind, tick);
+   toldFromOutside = [];
+   // beside the exported `sayLine` (line 50), and exported from src/talk/index.ts line 5:
+   export const tellTalk = (world: World, kind: "siren.pass"): boolean => joins.get(world)?.tell(world, kind) ?? false;
+   ```
+   `talk.tell` is src/talk/engine.ts line 1158 (`tell(h: Happening): Said[]`; it throws if the tick is before
+   the talk's own, hence the `Math.max`); `Happening` is src/talk/facts.ts line 94 (`tick` and `kind` are all
+   it needs here). The room calls `tellTalk(world, "siren.pass")` on the tick its seeded schedule starts the
+   siren; the talk hears it inside its own step of that tick if the room steps before the talk, else on the
+   next tick: the same on every machine either way.
+   What it does once told: `sirenUntil = now + 12 s` (engine.ts lines 988 to 989; `TUNING.sirenSeconds`,
+   src/talk/tuning.ts line 18), `siren_passing` is `now <= sirenUntil` (engine.ts line 310;
+   src/talk/conditions.ts line 52), and the only thing that needs it is the moment D1.m15 ("Sirens", lines
+   D1.164 to D1.166, needs phase=middle and siren_passing), one of the D1 exchanges in the pool
+   (src/talk/triggers.ts lines 376 to 377: tried when Sal starts to shuffle and at the start of a turn of the
+   player's, if the table is calm; drawn in engine.ts line 1075). So the siren lets D1.m15 into the draw for
+   12 s; it does not raise it for sure, and NOTHING makes the men go quiet.
+   The test (the fact cannot be read from outside the talk today): a night in node as tests/talk-system.test.ts
+   makes one; without the call D1.164 is never said in a whole night; with the call made every 10 s through
+   the middle phase D1.m15 is in the draw at every try, so name the seed in which it is drawn; and a night
+   without the call keeps today's chained hash of the game and the talk (tests/men.cuts.test.ts prints it).
+   In a night WITH a siren the talk's draws move from that tick on, so the game's and the talk's ticks and
+   every take of such a night move. Open with the lead and the manager: the quiet, whether D1.m15 is said for
+   sure, and one number for the talk's 12 s and the sound's own length.
+
+2. TWO ASKS OF THE SCENE'S THIRD OWNER (/root/sal_scene_three). (a) NOT BUILT. (b) `tellSince` IS BUILT
+   since 3:13 PM MT (the part on top of this list). Both are fields of the man's slice
+   (src/core/world.ts `ManState`, written in src/scenes/sal/puppet/system.ts), so they are the engine's:
+   (a) 2:45 PM MT, its words: "an action that starts inside the ease of the start before. I can ease only
+       from the old row's own pose, because the slice names one start back. ... To ease from it I need every
+       start of the last `CUT_MOVE_MOST_SECONDS`: a list in `before`'s shape, newest first, for example
+       `befores: Before[]` holding each start whose `since` is less than 9 puppet steps before `actionSince`
+       (and the one before those, where the chain ends)." Where: `start` in puppet/system.ts, beside the line
+       that writes `s.before`: push the new `before` in front, drop every entry after the first whose
+       `since` is 9 puppet steps or more before the new `actionSince`. Its measure with idle rows on (STATED
+       by it): 8 ticks over its bound of 227.56 mm, the largest 375.06 mm, seed 1987 tick 7780. Add the field
+       to `stillMan`, to `emptyMan` of tests/men.test.ts and to CONTRACT.md section K, with a test in
+       tests/men.cuts.test.ts beside `before`'s.
+   (b) 2:48 PM MT, by the lead's ruling of 2:46 PM MT (the tell's row is drawn only where the engine says he
+       shows his tell), its words: "A field beside `tells`: `tellSince: Record<string, number>`, default
+       `{}`: for each word in `tells`, the tick it was put on (the tick the slice is written for, as
+       `actionSince` is); the key is removed where the word is taken off." Where: puppet/system.ts, the two
+       places that read `r.tellOn` and `r.tellOff` (lines 261 to 265 before the look's change; search
+       `tellOn`). The chained sha256 of the game and the talk must not move by either (tests/men.cuts.test.ts
+       prints it); the takes' sha256 will, as with every new field.
+
+3. THE THREE BOUNDS THAT ARE CLOSE (the lead, 2:14 PM MT). tests/men.cuts.test.ts: at a cut no hand and no
+   held thing moves further in one puppet step than the same man's largest move of it inside a whole action
+   (the smallest of seeds 2, 1987, 3). At 31267ef4, each traced on its puppet steps (MEASURED; the look's change
+   moved none of these numbers):
+   - Donnie's right hand, seed 2, tick 45344: 629.5 mm of 632.0. "fix his hair" #2 began at 45324 and its
+     hand had just started up (119 mm on step 45340). "ante" #0 cut it at 45344. The 630 mm is the step
+     45340 to 45344: the hand at (815, 1490, -162) is where "fix his hair" itself puts it on tick 45344. The
+     bound is the same move in a whole "fix his hair" #0 (tick 13324).
+   - Donnie's glass, seed 1987, tick 7992: 398.9 mm of 401.7. "sip" #1 (since 7892) held the glass at his
+     mouth; "lean back" #1 cut it at 7992. The 399 mm is the step 7988 to 7992: hand and glass at (417, 903,
+     -133) is where the sip itself puts them on tick 7992, its own first step down. The bound is the same
+     move in a whole "sip" #2 (tick 8416).
+   - Vince's glass, seed 1987, tick 98796: 366.3 mm of 366.3, equal (the test is "no further than"). His sip
+     is cut there by a line of his own; the bound is the same step in his whole "sip" #2 (tick 14588).
+   - Sal's cigar WAS close (seed 3, tick 76952, 602.5 mm of 628) and is not now (458 of 555): see "The cigar
+     of tick 76952" below.
+   SO, FOR ALL THREE: YES, a whole action's own step is the cause. By the code: `start` (puppet/system.ts)
+   takes "where his hands are now" from `toldAt(s, T)`, the cut action's pose ON the cut's tick, not the pose
+   drawn a puppet step before. So the step that ends on the cut's tick is one whole step of the action that
+   was cut (the stand-in's `settle`: 84% of a move in its first step of three), and the eased move begins
+   after it. A cut can therefore reach a whole action's own largest step, and equal it, but the ease adds
+   nothing on top on that step. If the lead wants the cut's own tick to be still, `start` would read
+   `toldAt(s, T - k)`: NOT built, it moves every cut's poses and the bounds' table.
+   The scratch that prints it: out/work/scratch/trace3.ts `<seed> <from> <to> <man>` (not in the repo): a
+   night with `startNight`, then `poseOf(s, tick, seed, ch, config)` on every fourth tick.
+
+4. THE JOIN OF THE SCENE (job 3; the lead's rulings of 1:53 and 2:14 PM MT). Nothing more is mine to build:
+   - `src/scenes/sal/parts.ts` line 71 becomes
+     `action: (name, variant) => void (builtPlays(name, variant) ? undefined : ACTION[name]?.()),` with
+     `import { builtPlays } from "./built";`. The scene's third owner writes it on its branch after it merges
+     this one (told 2:15 PM MT). `Flags.action(name, variant)` already passes the variant (69f58ffc).
+   - The six marks are flagged only when `builtState().drawn` is not "built" (the scene's ask).
+   - `setStepped`: NO call and NO new switch on the frame interface (the lead). `stepped` in
+     src/capture/api.ts line 157 means the clock is stepped by the caller.
+   - The length of an action is the committed `seconds.json` always, never the built file at run time (B191).
+     Only an action he picks himself (kind "business") takes the row's length (system.ts, `start`,
+     `drawnSeconds`). The game's own actions and the reactions keep the stand-in's length: a game action's
+     length is `busyUntil`, the game waits on it, so the row's length there would MOVE THE GAME'S TICKS. The
+     scene's third owner MEASURED (STATED by it, 2:23 PM MT): 118 starts follow a tick on which a row of its
+     was drawn, at 90 the row had steps left (13 with `cut` true, 77 false). It eases out of them with
+     `before` (below). Whether a game action is ever lengthened is the lead's to rule.
+
+5. ONE MEASURE YOU WILL BE ASKED FOR (the lead, 2:58 PM MT): the scene's owner counted that the game shows
+   only part of most built actions; the manager wants the lead's ruling before anything is built, "with the
+   seconds a hand takes before and after on seeds 2, 3 and 1987". Nothing of it is built. What I read:
+   (a) WHAT ENDS A MAN'S ACTION TODAY, all in src/scenes/sal/puppet/system.ts (lines at 58e3bfe0):
+       - Its own length: line 200, `s.actionUntil = T + ...ticks of def.seconds(...)`, floored to a puppet
+         step; line 332 starts his idle when `T >= s.actionUntil`.
+       - An action the game orders (a `must` of src/scenes/sal/puppet/respond.ts): lines 303 to 309. It
+         starts at once over whatever he is doing (a cut). Two on one step are squeezed into the longer
+         one's seconds (lines 305 to 307), the second waits in `s.queue` (lines 311 to 314).
+       - A reaction, or the act of a line of his (`ch.flags.acts`, lines 300 to 301): lines 316 to 317, only
+         when he is `free` (line 302: idle, or his action is over, or his action is NOT of kind "game"). So a
+         reaction cuts his business or another reaction, never an action of the game.
+       - A line of his own: line 331, for the sip, the puff with the hand and the peanut
+         (`cutByHisOwnLine`), into his idle.
+       - His own business starts only from idle (lines 379 to 393), so it cuts nothing.
+       At every cut `start` (lines 143 to 205) writes `cut`, `cutOf`, `before`, `carried`.
+   (b) WHERE THE SECONDS OF AN ACTION THE GAME ORDERS COME FROM: code, not the config.
+       src/scenes/sal/puppet/actions.ts, each action's `seconds: fixed(P.<name> * 0.9)` (lines 140 to 520),
+       with `P` = `paceSeconds` of src/game/gaps.ts lines 14 to 46 (its own head says: the rules builder's
+       stand-ins, "to be replaced by the real lengths of the men's actions once those exist, or moved into
+       the config by the lead"). The game's own waits are the same `paceSeconds`, so a man's action is nine
+       tenths of the gap the game leaves for it. `ACTIONS` (actions.ts lines 723 to 727) gives ONLY kind
+       "business" the built row's seconds (`drawnSeconds`, line 52, from src/scenes/sal/built/seconds.json,
+       `drawn.sal`); kind "game" and "react" keep the stand-in's. MEASURED by
+       `npx tsx out/work/scratch/lengths.ts` (scratch, 2 s; the stand-in's seconds and puppet steps, then
+       Sal's built rows by variant, 15 puppet steps a second):
+
+       | Action | The game plays | Sal's built rows |
+       | --- | --- | --- |
+       | call the ante | 0.45 s, 6 steps | 26 steps |
+       | shuffle | 3.8 s, 57 | 60, 59, 53 |
+       | deal | 4.8 s, 72 | 63, 73, 57 |
+       | deal the draw, dealer draws | 1.35 s, 20 | 62 |
+       | push the pot | 2.3 s, 34 | 37 |
+       | ante, push a bet | 0.9 s, 13 | 39, 35, 52 |
+       | call | 0.9 s, 13 | 36, 42, 39 |
+       | raise | 0.95 s, 14 | 46, 55, 48 |
+       | match the keys | 0.9 s, 13 | 39 |
+       | top up | 0.9 s, 13 | 40 |
+       | look at his cards | 1.35 s, 20 | 53, 40, 53 |
+       | fold | 0.85 s, 12 | 33, 36, 38 |
+       | ask for cards | 0.9 s, 13 | 40, 40, 44 |
+       | pull in the pot | 1.8 s, 27 | 34, 43, 44 |
+       | laugh (a reaction) | 1.6 s, 24 | 43, 49, 39 |
+       | lean back (a reaction) | 1.5 s, 22 | 42, 49, 44 |
+       | lean in (a reaction) | 1.0 s, 15 | 36 |
+
+       No built row: take a fold, call for the cards, read a hand, gather the cards, slide stacks back,
+       break a roll, take stacks back, knock, show his cards, nod, good night, nudge, wave it back, offer the
+       keys hand, take the keys, take the money. The scene's owner counted "call the ante 6 of 33" (STATED by
+       the lead); seconds.json says 26 steps for it: ask the scene's owner which row it counted.
+       A game action's length is also `busyUntil` (line 201): the game does not step that man before it. So
+       to let a game action last its row, both `paceSeconds` (the game's wait) and the action's seconds
+       would have to grow: THE GAME'S TICKS MOVE, and with them the talk's and every take.
+   (c) HOW LONG EACH HAND OF A NIGHT TAKES. In the game itself (every system, the talk joined, a made-up
+       player): `npx tsx out/work/scratch/hands.ts <seed>` (scratch, 15 s a seed; it steps `startNight` of
+       src/capture/worldtake.ts and reads the tick of each `hand_started` in `world.game.happenings`).
+       MEASURED at 58e3bfe0, seconds from a hand's start to the next hand's start:
+       - seed 2: 13 hands, 18.6 min (67059 ticks): 109.4, 109.4, 103.4, 88.1, 79.4, 92.2, 68.8, 72.7, 61.4,
+         98.3, 69.4, 110.1, 24.0 (the last, to the night's end). Mean 83.6.
+       - seed 3: 18 hands, 26.8 min (96524 ticks): 93.4, 65.1, 77.3, 97.5, 77.2, 83.0, 114.0, 102.2, 74.5,
+         99.3, 90.0, 75.7, 90.2, 128.3, 93.1, 53.9, 100.2, 63.0. Mean 87.6.
+       - seed 1987: 23 hands, 31.6 min (113921 ticks): 108.6, 61.0, 112.6, 74.1, 84.8, 40.9, 119.2, 56.2,
+         109.1, 82.8, 85.8, 89.9, 85.0, 107.3, 97.7, 67.6, 75.2, 58.7, 84.9, 64.9, 67.0, 84.2, 50.3. Mean 81.2.
+       The scratch is whole at the end of this part ("The three short scratch files"). The night on paper
+       (`npm run -s night -- --seed 2`, 1 s, prints every happening with its tick) is NOT the same night: it
+       has no talk joined and ends at tick 57533 for seed 2.
+
+6. `kit/PROGRESS.md` (the lead's) and this file's lines 625, 626, 653 and 816 (the sixth owner's part, its
+   lines 80, 81, 108 and 271) hold OLD take hashes. The new ones are in "The takes" below. No test holds a take's hash.
+
+7. Before any hand-over: the whole `npx vitest run` once, alone (count `pgrep -fc "bin/vitest run"` first).
+
+## WHAT IS PUSHED
+
+`origin/agent/core` = the commit that holds this file, on top of 58e3bfe0 (the commit the whole run and the
+takes below were made on). Commits of mine, oldest first:
+- 7c57c62a: merge of main at the start.
+- 69f58ffc (merged as 47f366c7, taken by the lead for join 32): JOB 2, every cut eased; JOB 5, the idle's
+  own draw; JOB 6, the note of what is built; the variant passed to `Flags.action` (job 3).
+- edf3a91d (merged as c0aeb333, taken for join 32): JOB 4, the trial back (`git revert ac13cc63`);
+  `world.men.<man>.before`; a thing taken up on the cut's own step is not carried.
+- d8a3890e (merged as 31267ef4): a line of his own cuts the puff with the hand and the peanut too.
+- 79589ca5: merge of the faces' 8c66b7ad (`lookFromNow`), by the lead's word of 2:30 PM MT.
+- f36a9362: THE LOOK'S THREE FROM-POINTS (world.ts, puppet/system.ts, CONTRACT.md section L).
+- 0c9a7eee: M53'S PLURAL in the note ("Your hands are built ...").
+- b1a67eaa: merge of main fd119af6 (join 31). ac616c4f: merge of the faces' bb73f239 (its test mended).
+- 58e3bfe0: pose.ts, a short-lived alias taken out again.
+- then this file.
+
+WHAT IS NOT PUSHED: nothing of the repo. Local only, never to be pushed: the worktrees
+`/home/user/workspace/trial-scene`, `/home/user/workspace/scene-only`, `/home/user/workspace/core-notrial`
+(detached 47f366c7) and `/home/user/workspace/look-before` (detached 79589ca5); the stash of the door (step
+1); and the scratch files in `out/work/scratch/` (git-ignored: cuts.ts, sipcut.ts, trace.ts, trace2.ts,
+trace3.ts, look.ts, hands.ts, lengths.ts, ctxtime.mts and their logs).
+
+## WHAT WAS BUILT, BY THE CODE
+
+A MAN'S SLICE AT A CUT (src/core/world.ts `ManState`; src/core/CONTRACT.md section K has every field):
+- `cut: boolean` and `cutOf: { action, variant, since, line, lineSince } | null`: the action he is doing was
+  started over one that had not run out, and which one. `line`, `lineSince` are the line as it stood on the
+  cut action's first tick (asked by the scene's second owner).
+- `before: { action, variant, since, line, lineSince } | null`: what he was doing before, written at EVERY
+  start, an idle's too, cut or not (asked by the scene's third owner, the lead's road (b), 2:22 PM MT). An
+  action that began and was followed on one tick (the idle of no length when a pick of his follows the end of
+  an action on the same puppet step) is never named. `idlePick` has still moved on that tick: read it for an
+  idle before only when `before.action` is "idle".
+- `carried: { what, hand, from }[]`: what his hands held at the cut, and where the stand-in had it. It
+  travels to its own place (`homeOf` in puppet/pose.ts) over `CUT_MOVE_MOST_SECONDS` (0.6 s, 36 ticks, 9
+  puppet steps; ONE exported number, puppet/pose.ts), eased in and out (`blendCut`). A thing is carried only
+  if the hand held it on the puppet step before the cut too.
+- `idlePick: number`: 0 to 720719, drawn when an idle begins from the stream `<unit>.idle` and no other.
+  A drawer with idle rows plays row `idlePick % rows`; for 2 to 16 rows never the same row twice running
+  (`idlePickAfter` in puppet/system.ts). An idle draws once, when it begins. An idle row played whole (an idle
+  started anew when a row's time is up) is NOT built: the lead, 2:14 PM MT.
+- `lineAtStart`, `lineSinceAtStart`: kept only to write `cutOf.line` and `before.line`.
+- `cutsForTest.eased` (puppet/system.ts) is a switch for tests/men.cuts.test.ts only: false plays every cut
+  as it was before.
+- An idle is not an action for `cut`: a start over an idle is not a cut.
+
+A LINE OF HIS OWN CUTS (puppet/system.ts, `cutByHisOwnLine`): the sip, "puff his cigar" variants 0 and 2 (the
+hand takes the cigar) and "eat a peanut", for every man, on the puppet step that sees the line. The puff with
+the cigar in his teeth (variant 1) and the deck run on. A man picks no business while he speaks (system.ts,
+`s.lineId === null` in the pick), so none of them starts under his own line.
+
+THE NOTE OF WHAT IS BUILT (job 6): src/copy.ts (`seated.units`, `and`, `builtNote`), src/capture/pagewords.ts
+(`buildNote(built, standIns)`), src/capture/meninfo.ts (`builtUnits`), src/capture/api.ts (`drawn()`),
+src/main.ts. Decisions the lead agreed: with no stand-in drawn the first line only is left out; only men can
+be named today (there is no state for the room, the table, the hands or the shop); "Your hands is built"
+was the rule's until the manager's word of 2:36 PM MT: a name that is plural by itself takes "are" also
+where it stands alone. `copy.seated.plural = ["hands"]`; `buildNote(["hands"], 1)` is "VR Poker, still being
+built. Your hands are built but not finished; everything else is a plain stand-in shape." (0c9a7eee;
+tests/copy.note.test.ts, 9 tests).
+
+THE LOOK'S THREE FROM-POINTS (the lead, 2:30 PM MT; f36a9362; CONTRACT.md section L): `ManState` holds
+`lookFromEyes` and `lookFromShoulders` (`Vec3 | null`, default null: the faces' owner's word, NOT [0, 0, 0])
+beside `lookFromPoint`, which is now where his HEAD aimed when the look began. `look()` in puppet/system.ts
+writes the three from the faces' `lookFromNow(world, me, T, ctx.config)` (src/faces/live.ts) BEFORE
+`lookPoint`, `lookAt` and `lookSince` are written; `init` writes the straight-ahead point into all three. The
+stand-in's own head and eyes (puppet/pose.ts lines 598 to 599) still start from `lookFromPoint`, so from
+where the drawn head is. `headPointNow` (pose.ts) is no longer called by the engine; it stays exported
+because the faces' tests/faces.look.night.test.ts makes its slice of the old kind with it.
+
+## THE MEASURES
+
+THE LOOK, the largest turn in one tick in the game itself (whole nights with `startNight`, every system, the
+faces' `lookAtTick` on every tick; scratch out/work/scratch/look.ts `<seed>`, 15 s a seed), in rad:
+
+| | head yaw before | head yaw after | shoulders before | shoulders after |
+| --- | --- | --- | --- | --- |
+| seed 2: Sal, Vince, Donnie | 0.781, 0.784, 0.783 | 0.0597, 0.0539, 0.0540 | 0.192, 0.156, 0.142 | 0.0117, 0.0112, 0.0114 |
+| seed 1987 | 0.781, 0.798, 0.802 | 0.0597, 0.0539, 0.0540 | 0.192, 0.156, 0.158 | 0.0117, 0.0112, 0.0114 |
+| seed 3 | 0.781, 0.784, 0.802 | 0.0597, 0.0539, 0.0540 | 0.192, 0.152, 0.158 | 0.0117, 0.0112, 0.0114 |
+
+The config's seconds allow 0.1047 rad (head) and 0.0194 rad (shoulders) in one tick (the faces' owner's sum,
+STATED). "Before" is the tree with the faces' commit merged and the engine's two places not yet written. The
+chained sha256 of the game and the talk did not move by it, and no number of the bounds' table below moved.
+The faces' own test of it: tests/faces.look.night.test.ts, 4 tests, 6.5 s.
+
+JOB 2, the largest move in one puppet step at a cut, mm, seeds 2 / 1987 / 3 (tests/men.cuts.test.ts prints
+it). "Before" is with `cutsForTest.eased` false on the same tree; "after" is the tree as it is. At 31267ef4,
+and the same numbers to the millimetre at 58e3bfe0 (the look's change moved none):
+
+| Man (cuts a night) | Thing | Bound | Before | After |
+| --- | --- | --- | --- | --- |
+| Sal (46 / 75 / 74) | left hand | 516 | 382 / 327 / 327 | 327 / 327 / 327 |
+| | right hand | 577 | 590 / 788 / 743 | 470 / 431 / 434 |
+| | glass | 551 | 583 / 579 / 579 | 232 / 279 / 222 |
+| | cigar | 555 | 575 / 595 / 633 | 454 / 458 / 458 |
+| Vince (1 / 5 / 6) | left hand | 324 | 0 / 202 / 202 | 0 / 202 / 202 |
+| | right hand | 470 | 323 / 385 / 323 | 114 / 366 / 323 |
+| | glass | 366 | 543 / 543 / 229 | 124 / 366 / 286 |
+| Donnie (14 / 24 / 25) | left hand | 654 | 209 / 399 / 411 | 209 / 209 / 209 |
+| | right hand | 632 | 630 / 984 / 645 | 630 / 416 / 416 |
+| | glass | 402 | 491 / 491 / 491 | 178 / 399 / 233 |
+
+66 cuts with a thing in a hand over the three nights; carried after: 66; before: 0.
+The chained sha256 of `world.game` and `world.talk` over every tick is the same eased and not, before and
+after `idlePick`, the trial, `before` and the hand at the mouth: seed 2 e2a102439332e890… (last tick 67059),
+seed 1987 ce02366e72ee7eff… (113921), seed 3 a62cb5907cf039ee… (96524). tests/men.cuts.test.ts holds "the
+same both ways"; the hex itself is printed, not held.
+
+THE CIGAR OF TICK 76952 (seed 3; the first run with the trial back failed on it, 602.5 mm against 579.8).
+"puff his cigar" #2 gives his hand the cigar at its key 0.4 (puppet/actions.ts), when the hand is already
+down at his side: the stand-in's cigar goes from his teeth to his hand in ONE step in every whole puff #2
+(632 mm, seed 3 tick 36876; 580 mm, seed 2 tick 18836). At 76952 the key fell on tick 76949 and the cut on
+the very next puppet step, so the cigar was carried from a hand it had never been drawn in. Mended in `start`:
+carried only if held on the puppet step before. The stand-in's own jump inside a whole puff #2 and #0 stays:
+it is the stand-in's key (puppet/actions.ts is lent to the scene's owner) and it is what sets the cigar's
+bound. The built man plays his own rows and does not show it.
+
+JOB 4, lines of his own said with the glass and with the right hand at his mouth (within 50 mm of the pose's
+mouth point, every tick of the line counted). Three trees: A = 47f366c7 (cuts eased, no trial); B = c0aeb333
+(the trial: the sip); C = 31267ef4 (the sip, the puff with the hand, the peanut). "lines, ticks".
+
+| Seed (last tick) | Man (lines) | Glass A / B / C | Right hand A / B / C | His cuts by the game, another, his own line A / B / C |
+| --- | --- | --- | --- | --- |
+| 2 (67059) | Sal (237) | 2, 35 / 1, 7 / 1, 7 | 4, 40 / 5, 52 / 2, 11 | 35, 2, 0 / 33, 2, 6 / 33, 1, 12 |
+| | Vince (54) | 0, 0 / 0, 0 / 0, 0 | 0, 0 / 0, 0 / 0, 0 | 0, 1, 0 / same / same |
+| | Donnie (94) | 0, 0 / 0, 0 / 0, 0 | 0, 0 / 0, 0 / 0, 0 | 8, 2, 0 / 7, 2, 3 / 7, 2, 5 |
+| 1987 (113921) | Sal (409) | 3, 109 / 1, 1 / 1, 1 | 7, 165 / 6, 58 / 3, 15 | 54, 4, 0 / 54, 4, 5 / 50, 4, 21 |
+| | Vince (97) | 1, 4 / 0, 0 / 0, 0 | 1, 4 / 0, 0 / 0, 0 | 1, 2, 0 / 1, 2, 2 / 1, 2, 2 |
+| | Donnie (152) | 0, 0 / 0, 0 / 0, 0 | 1, 56 / 1, 56 / 0, 0 | 13, 6, 0 / 13, 6, 4 / 13, 6, 5 |
+| 3 (96524) | Sal (315) | 2, 12 / 1, 8 / 1, 8 | 6, 59 / 5, 55 / 2, 15 | 52, 7, 0 / 51, 7, 4 / 48, 5, 21 |
+| | Vince (77) | 1, 28 / 1, 4 / 1, 4 | 1, 28 / 1, 4 / 1, 4 (his glass hand) | 4, 0, 0 / 4, 0, 2 / 4, 0, 2 |
+| | Donnie (132) | 0, 0 / 0, 0 / 0, 0 | 0, 0 / 0, 0 / 0, 0 | 15, 6, 0 / 15, 6, 2 / 15, 6, 4 |
+
+What is left at C, every row: the cut action itself, in the ticks until the puppet step sees the line (up to
+4) and the first one or two steps of the eased move away. Seed 2: A3.07 at 23900 over sip #2 (7 ticks), A5.01
+at 34523 over puff #0 (4). Seed 1987: E4.04 at 41786 over sip #1 (1), A3.07 at 76167 over puff #2 (8), A3.07
+at 91285 over puff #2 (6). Seed 3: A3.07 at 39959 over sip #0 (8), A1.10 at 87168 over puff #2 (7); Vince
+A5.09 at 52478 over his sip (4). Nothing else brings a hand within 50 mm of a mouth in a line of his own in
+these three nights. The ease moves 4% of the way in its first step of nine: that is why one or two steps are
+still counted.
+
+WHY THE RIGHT HAND'S TICKS ROSE WITH THE TRIAL IN SEED 2 (the sixth owner's open end (b): 44 to 58 on his
+tree, 40 to 52 on mine). The picked actions are the same tick for tick with and without the trial (283 of
+Sal's, same ticks, same variants). Only the looks differ (684 against 692 changes; the first at tick 5428):
+the sip of 5340 is cut at 5364 by his line A6.04, he idles, his look moves at 5428 where it moved at 5448,
+and every later look is drawn differently. The stand-in's puff takes the hand to a fixed point (-31, 1210,
+-724 mm), the mouth of a head that faces forward; the mouth point turns with his head. At the puff of tick
+9244 (lines D1.r03 at 9244 and D1.14 at 9391): without the trial he looks at Vince, mouth at (-116, 1230,
+-748), the hand 91 mm away, not counted; with it he looks at You, mouth at (-23, 1222, -716), the hand 17 to
+34 mm away, 20 + 20 ticks counted. So: the same puffs, another direction of his head. It no longer matters
+at C: a line of his own cuts those puffs.
+
+THE TAKES (their sha256 moves with every field of the men's slices and with every cut by a line):
+
+| Tree | `npm run -s determinism -- --preset hand.whole` (seed 1987, 6840 ticks) | `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json` (seed 27, 9600 ticks) |
+| --- | --- | --- |
+| the sixth owner's tip 17ae3222 (STATED by him) | 76fe866b0323e9780cd63c3af0dafaee6b0ddeb68fed99d17c546ebf9fd61c60 (85,653,789 characters) | 6daa537614d83d346fa71d87d7d8d9d796ba84b9efaf896bf3accb04b40a6d46 (188,567,183) |
+| 47f366c7 | 718d772d3cf7e0465dc91ecf1397262205d06df0d637428a9bf960499b56dd68 (86,064,526) | e370e0fea38e090c1b4bc8a71fe878a734b54875da8b73821be91208afa3f715 (189,172,662) |
+| 31267ef4 | ab6339b1c4b509a92ba7313dbb071330c3d452f01cf65928d9d233e5f224659c (86,416,817) | 66a67f06f76b5cf612bbaef5c0d6eba353f9b0da86e26db38e73ce4cc3fde592 (189,697,887) |
+| 58e3bfe0 (the look's three from-points in) | b614e1ca4e8d40dec1c9c80e1f160464310fb54273429f689f3887beaacaf057 (86,710,824) | f26d614971e74f351b5526d5abbe79a5ccd79be576b3c99a8d7a24c08b9770f2 (190,131,148) |
+| 291395bb (`tellSince` in) | f02d2151e25fd49db26043e5534ba417325cb2101c614fc2fc657e8e3c9ed6d6 (86,769,459) | 03feea3e55f40fab80f9603e81c1222614f8b095b7b8fb71bb5826a993b870b2 (190,314,931) |
+
+Determinism at 31267ef4 and again at 58e3bfe0: every check passed, the take the same on two fresh loads, 42 s
+and 41 s. The take: 27 s and 26 s.
+
+## THE READINGS
+
+THE PUPPET'S `settle` (the lead, 1:53 PM MT: "covers 84% of a move in its first step of three"; whose is it).
+`settle` is puppet/pose.ts line 194; `settle(1/3)` is 0.837. It is the stand-in's own way, and the built man
+reads three numbers that pass through it:
+- The stand-in: `blendNumber` (line 213) and the hands' blend (line 216) use it for every pose-to-pose move
+  of an action; line 481 for the trunk's shift; lines 598 and 614 for the stand-in's own head's aim of a
+  look (`headPointNow`).
+- The built man (`src/scenes/sal/built/man.ts` line 271 on `agent/scene-sal` 5bdd3c68) calls `poseOf` and
+  reads `told.puff`, `told.smile` and `told.brow` from it. Those three are the keys' face numbers, blended by
+  `along(points, t, blendNumber)` (pose.ts line 315), so they DO pass through `settle`. His body's moves do
+  not: they are his own rows.
+- The faces (src/faces/live.ts lines 228 to 394) read `lookPoint`, `lookFromPoint` and `lookSince` from the
+  slice and ease with their own seconds. Until f36a9362 `lookFromPoint` was written from `headPointNow`, so
+  `settle` reached the drawn head's START of a look through it: the fault the faces' owner measured. Since
+  f36a9362 the three from-points come from the faces' own `lookFromNow`, and `settle` no longer reaches them.
+
+JOB 7, the parts' ids: `npm run parts` (0.5 s): "PASS flags in src: 202 stand-in calls, every id in the
+register". It ends FAIL only because all 1,836 parts are stand-ins. No id added: `src/scenes/sal/parts.ts`
+lines 9 and 11 flag the ante and match the keys as `sal.action.push-a-bet`.
+
+JOB 9, tests/page.contextlost.test.ts, its `beforeAll` (lines 82 to 98) step by step, by a scratch that runs
+the same calls (out/work/scratch/ctxtime.mts; one browser):
+
+| Step | Alone | Beside four node processes (the men's tests; no second browser) |
+| --- | --- | --- |
+| vite's server | 0.1 s | 0.3 s |
+| the browser | 0.8 s | 1.2 s |
+| `goto`, to load | 1.3 s | 2.2 s |
+| line 94, `waitForFunction(vrPoker?.ready)` | 3.2 s | 4.7 s |
+| the `ready` promise | 1.9 s | 4.0 s |
+| `click("#sit")` | 7.5 s | 22.6 s |
+| `waitForFunction(seated)` | 1.0 s | 3.0 s |
+| all | 15.9 s | 37.9 s |
+| frames the page drew in 1 s after it | 2 | 1 |
+
+The cause as far as measured: the page draws in software, and one frame takes about half a second alone and
+a second under load. `waitForFunction` asks once a frame and `click` waits for frames before it clicks. Each
+of those calls has the browser tool's own limit of 30 s; the hook's 120 s is never reached first. Line 94
+took 30 s in the sixth owner's whole run because browser tests ran side by side there; `click("#sit")` came
+within 8 s of the same limit in my loaded run. Which part of a frame is slow (the draw, or shaders made on
+the first frames) is UNKNOWN. No timeout was touched. INSIDE THE WHOLE RUN at 58e3bfe0 the file
+passed, its 3 tests in 310 s together; tests/engine.headset.test.ts passed there in 242 s (6 tests).
+
+## THE WHOLE RUN
+
+`npx vitest run`, once, alone on the machine (no other vitest, no other job), on exactly 58e3bfe0, Dec 2, 2026,
+2:47:01 to 2:59:16 PM MT: 161 test files: 157 passed, 1 failed, 3 skipped; 1706 tests: 1667 passed, 1 failed,
+38 skipped; 735 s; exit 1.
+
+THE ONE FAILED TEST, not the engine's, known to the lead, NOT mended by me (his word): tests/sound.notebuy.test.ts
+line 42, "the laugh's string is the script's, and the two rows are in the scene's order": it expects C6.21's
+`v4` to be "[laughing, caught off guard, quick] [laughs] Heh." and the manager's addendum 013 (main 990e839f)
+changed that direction in script/lines.json. STATED by the lead: mended on `agent/pipeline-sound` as 5a3d0cfe.
+The other test the lead named as failing on main, tests/pipeline-faces.test.ts (the mood row), PASSED here
+(11 passed, 2 skipped): the faces' mend 362e804d came in with the merge of the faces' bb73f239.
+
+THE 38 SKIPPED, by what was not there (the same as in the sixth owner's run):
+- tests/faces.body.sal.test.ts 8, tests/faces.head.test.ts 8, tests/look.winding.test.ts 4 (the three skipped
+  files): no built head or body file on this machine.
+- tests/scene.sal.joined.test.ts 13, tests/scene.sal.loading.test.ts 1, tests/scene.sal.places.test.ts 1,
+  tests/scene.sal.played.test.ts 1: no built file of Sal on this machine.
+- tests/pipeline-faces.test.ts 2: the pinned dictionary and Sal's built head are not on this machine.
+
+Inside it the men's files, on the commit that was then pushed: men.test 27 passed (187 s there), men.cuts 4
+(162 s), men.idle 2, men.rest 5, men.seconds 2, men.sipcut 1, men.asked 2, men.limit 6, copy.note 9.
+
+## COMMANDS AND THEIR MINUTES (this machine, alone unless said)
+
+| Command | Time |
+| --- | --- |
+| `npx tsc --noEmit` | 10 s |
+| `npx vitest run tests/men.test.ts tests/men.cuts.test.ts tests/men.sipcut.test.ts tests/men.idle.test.ts tests/men.rest.test.ts tests/men.seconds.test.ts tests/men.limit.test.ts tests/men.asked.test.ts tests/men.tells.test.ts tests/copy.note.test.ts` (run before every push) | 138 to 158 s; 10 files, 60 tests |
+| `npx vitest run tests/men.cuts.test.ts` | 126 to 138 s |
+| `npx vitest run tests/men.test.ts` | 137 to 156 s |
+| `npx vitest run tests/men.idle.test.ts` | 16 to 21 s |
+| `npx vitest run tests/men.sipcut.test.ts` | 5 to 8 s |
+| `npm run -s determinism -- --preset hand.whole` | 42 s |
+| `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json` | 27 s |
+| `npm run parts` | 0.5 s |
+| `npx vitest run tests/faces.look.night.test.ts` (the faces' own; the look over whole nights) | 6.5 s |
+| `npx tsx out/work/scratch/look.ts <seed>` (scratch: the largest turn in one tick) | 15 s |
+| `npx tsx out/work/scratch/hands.ts <seed>` (scratch: the seconds of each hand) | 15 s |
+| `npx tsx out/work/scratch/lengths.ts` (scratch: the game's seconds beside Sal's rows) | 2 s |
+| `npm run -s night -- --seed 2` (the night on paper, no talk) | 1 s |
+| `npx vitest run` (the whole) | 735 s (161 files); inside it page.contextlost 310 s, engine.headset 242 s, men.test 187 s, men.cuts 162 s |
+
+Start a long job as `(set -m; sh -c '<command> > log 2>&1; echo "exit=$?" >> log' > /dev/null 2>&1 &)` and
+read the log; `sh` here has no `time`, use `date +%s` before and after.
+
+## THE THREE SHORT SCRATCH FILES, WHOLE
+
+They are not in the repo (`out/work/` is git-ignored) and are gone on a fresh machine. Put each into
+`out/work/scratch/` under its name (the imports count three folders up) and run it with `npx tsx`.
+
+`out/work/scratch/hands.ts <seed>`: the seconds of each hand in the game itself (step 5 c).
+
+```ts
+// SCRATCH (not in the repo): how long each hand of a night takes IN THE GAME ITSELF (startNight: every system,
+// the talk joined, a made-up player). npx tsx out/work/scratch/hands.ts <seed>
+import { startNight } from "../../../src/capture/worldtake";
+import { config } from "../../../src/core/config";
+import type { World } from "../../../src/core/world";
+const seed = Number(process.argv[2] ?? 2);
+const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+const world = night.engine.world as World;
+const starts: { hand: number; tick: number }[] = [];
+while (!world.game.over && world.tick < 200000) {
+  night.engine.step(1);
+  for (const e of world.game.happenings) if (e.kind === "hand_started") starts.push({ hand: (e as { hand: number }).hand, tick: e.tick });
+}
+const hz = config.clock.tickHz;
+const secs = starts.map((s, i) => ((starts[i + 1]?.tick ?? world.tick) - s.tick) / hz);
+const r = (v: number) => Math.round(v * 10) / 10;
+console.log(`seed ${seed}: ${starts.length} hands, last tick ${world.tick} (${r(world.tick / hz / 60)} min); seconds a hand, from its start to the next hand's start (the last one to the night's end): ${secs.map(r).join(", ")}; mean ${r(secs.reduce((a, b) => a + b, 0) / secs.length)}, shortest ${r(Math.min(...secs))}, longest ${r(Math.max(...secs))}`);
+```
+
+`out/work/scratch/lengths.ts`: the seconds the game plays beside Sal's built rows (step 5 b).
+
+```ts
+// SCRATCH (not in the repo): for each action the GAME orders (kind "game") and each reaction: the stand-in's
+// seconds and puppet steps (what the game plays), beside the built row's seconds for Sal where seconds.json has one.
+// npx tsx out/work/scratch/lengths.ts
+import { config } from "../../../src/core/config";
+import { ACTIONS, drawnSeconds } from "../../../src/scenes/sal/puppet/actions";
+const hz = config.clock.tickHz, k = hz / config.clock.puppetStepHz;
+const rows: string[] = [];
+for (const [name, def] of Object.entries(ACTIONS)) {
+  if (def.kind !== "game" && def.kind !== "react") continue;
+  const sec = def.seconds([]);
+  const steps = Math.max(1, Math.floor(Math.round(sec * hz) / k));
+  const drawn = Array.from({ length: def.variants }, (_, v) => drawnSeconds("sal", name, v));
+  rows.push(`${def.kind} | ${name} | ${Math.round(sec * 1000) / 1000} s | ${steps} steps | Sal's rows: ${drawn.map((d) => (d === null ? "none" : `${Math.round(d * 1000) / 1000} s = ${Math.round(d * config.clock.puppetStepHz)} steps`)).join("; ")}`);
+}
+console.log(rows.join("\n"));
+```
+
+`out/work/scratch/look.ts <seed>`: the largest turn in one tick of the drawn head and shoulders (the look).
+
+```ts
+// SCRATCH (not in the repo): the largest turn in one tick of each man's drawn head and shoulders (the faces' lookAtTick)
+// over a whole night of the game itself (startNight, every system). npx tsx out/work/scratch/look.ts <seed>
+import { startNight } from "../../../src/capture/worldtake";
+import { config } from "../../../src/core/config";
+import type { Vec3, World } from "../../../src/core/world";
+import { HEAD_NUMBERS_STATED, lookAtTick } from "../../../src/faces";
+import type { Seat } from "../../../src/faces";
+import { frameOf, plainSeatedHead as seatedHead } from "../../../src/scenes/sal/puppet/pose";
+const seed = Number(process.argv[2] ?? 2);
+const MEN3 = ["Sal", "Vince", "Donnie"] as const;
+const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+const world = night.engine.world as World;
+const seatOf = (man: (typeof MEN3)[number]): Seat => ({ eyes: seatedHead(man, config) as Vec3, forward: frameOf(man, config).f as Vec3, up: [0, 1, 0] });
+const last: Record<string, { y: number; p: number; s: number }> = {};
+const most: Record<string, { head: number; headAt: number; pitch: number; shoulders: number; shouldersAt: number; three: number; ticks: number }> = {};
+for (const m of MEN3) most[m] = { head: 0, headAt: 0, pitch: 0, shoulders: 0, shouldersAt: 0, three: 0, ticks: 0 };
+while (!world.game.over && world.tick < 200000) {
+  night.engine.step(1);
+  for (const m of MEN3) {
+    const l = lookAtTick(world as never, m, world.tick, config, seatOf(m), HEAD_NUMBERS_STATED);
+    const o = most[m];
+    const s = world.men[m] as unknown as { lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
+    if (s.lookFromEyes && s.lookFromShoulders) o.three++;
+    o.ticks++;
+    const p = last[m];
+    if (p) {
+      const dy = Math.abs(l.head.yaw - p.y);
+      if (dy > o.head) { o.head = dy; o.headAt = world.tick; }
+      o.pitch = Math.max(o.pitch, Math.abs(l.head.pitch - p.p));
+      const ds = Math.abs(l.shoulders.yaw - p.s);
+      if (ds > o.shoulders) { o.shoulders = ds; o.shouldersAt = world.tick; }
+    }
+    last[m] = { y: l.head.yaw, p: l.head.pitch, s: l.shoulders.yaw };
+  }
+}
+const r = (v: number) => Math.round(v * 10000) / 10000;
+console.log(`seed ${seed} last tick ${world.tick}: ` + MEN3.map((m) => `${m} head yaw ${r(most[m].head)} (tick ${most[m].headAt}) pitch ${r(most[m].pitch)} shoulders ${r(most[m].shoulders)} (tick ${most[m].shouldersAt}) three-point ticks ${most[m].three}/${most[m].ticks}`).join("; "));
+```
+
+---
+
 # Hand-over of the engine's owner (the sixth one)
 
 Started Dec 2, 2026, 11:32 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the

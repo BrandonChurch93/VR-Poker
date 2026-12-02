@@ -286,6 +286,11 @@ export interface ManState {
    */
   lookFromEyes: Vec3 | null;
   lookFromShoulders: Vec3 | null;
+  /**
+   * The tick each word of `tells` was put on (CONTRACT.md section M): the tick the slice was written for,
+   * as `actionSince` is. A word that is taken off loses its key. A word already showing keeps its tick.
+   */
+  tellSince: Record<string, number>;
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
@@ -637,6 +642,7 @@ const stillMan = (): ManState => ({
   lookFromPoint: [0, 0, 0],
   lookFromEyes: null,
   lookFromShoulders: null,
+  tellSince: {},
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,

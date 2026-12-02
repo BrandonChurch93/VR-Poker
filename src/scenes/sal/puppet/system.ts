@@ -277,9 +277,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (r.cards === "none" && s.awaits.length > 0) s.awaits = [];
       if (r.tellOn && !s.tells.includes(r.tellOn)) {
         s.tells = [...s.tells, r.tellOn];
+        // The tick the word was put on (CONTRACT.md section M). A word already showing keeps its tick.
+        s.tellSince = { ...s.tellSince, [r.tellOn]: T };
         ch.flags.tell();
       }
-      if (r.tellOff) s.tells = s.tells.filter((t) => t !== r.tellOff);
+      if (r.tellOff) {
+        const off = r.tellOff;
+        s.tells = s.tells.filter((t) => t !== off);
+        if (off in s.tellSince) s.tellSince = Object.fromEntries(Object.entries(s.tellSince).filter(([word]) => word !== off));
+      }
       if (r.cards) cards = r.cards;
       if (r.action) {
         if (r.must) musts.push(r);

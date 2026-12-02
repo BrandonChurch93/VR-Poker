@@ -15,7 +15,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
 | `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
 | `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses` |
-| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`; at a cut `cut`, `cutOf`, `before`, `carried` (section K) |
+| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince` (section M); at a cut `cut`, `cutOf`, `before`, `carried` (section K) |
 | `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
 | `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
@@ -202,3 +202,18 @@ A new look can begin inside the look before. The drawn head waits and then takes
 - The stand-in's own head and eyes (`puppet/pose.ts`) still start from `lookFromPoint`, so they start from where the drawn head is. `headPointNow` of `pose.ts` is no longer called by the engine.
 - MEASURED in the game itself, whole nights of seeds 2, 1987 and 3, every tick, the faces' `lookAtTick`, the largest turn in one tick: head yaw before 0.781 to 0.802 rad, after 0.054 to 0.060 rad (the config's seconds allow 0.1047); shoulders before 0.142 to 0.192 rad, after 0.0112 to 0.0117 rad (allowed 0.0194). The chained sha256 of `world.game` and `world.talk` did not move, and no bound of `tests/men.cuts.test.ts` moved by a millimetre.
 
+
+## M. The tick each tell was put on (Dec 2, 2026, 3:10 PM MT; the lead's word of 3:08 PM MT, asked by the built man's owner)
+
+`tells` says which tells show now. It does not say since when. A drawer that plays whole performances needs that to know how long a tell has shown.
+
+| Field of `world.men[man]` | What it holds |
+| --- | --- |
+| `tellSince` | `Record<string, number>`. One key for each word of `tells`, in the same order, and no other key. The number is the tick the word was put on. |
+
+- The tick is the tick the slice is written for, the same count as `actionSince`: a puppet step, and `world.tick` as every reader sees it on the step the word first shows. `world.tick - tellSince[word]` is how many ticks the tell has shown (`clock.tickHz` ticks a second).
+- A word already showing keeps its tick: the game saying it again does not move it. A word that is taken off loses its key. Put on again later, it gets the new tick.
+- The default of `stillMan` is `{}`: no tell, no key.
+- Who writes it: the two places of `src/scenes/sal/puppet/system.ts` that read `r.tellOn` and `r.tellOff`, and no one else. It is written as a new object each time, never changed in place.
+- The stand-in does not read it. Nothing of `world.game` or `world.talk` reads it.
+- The test: `tests/men.tells.test.ts`, whole nights of seeds 2, 1987 and 3, every tick, the three men.
