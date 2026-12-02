@@ -113,6 +113,12 @@ export interface Sounding {
   rate?: number;
   offsetTicks?: number;
   fadeTicks?: number;
+  /**
+   * This many decibels under the level the row would have (0 or more; left out: 0). It is laid on
+   * after the level is held at 1, so the row stands exactly this far under a plain row of the same
+   * force. The one caller is `peanutOnHead` (src/sound/peanut.ts, the manager's call M60).
+   */
+  underDb?: number;
   /** The piece, where the caller drew it itself by `pieceOfForce` on an earlier tick (the deal,
    *  src/sound/deal.ts). Left out, as everywhere else: the piece is drawn here. */
   take?: number;
@@ -147,7 +153,9 @@ export const sounding = (world: World, ctx: Ctx, s: Sounding): SoundEvent | null
   const take = s.take !== undefined && ranked.includes(s.take) ? s.take : pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
   const spreadDb = (ctx.random.stream(`sound.level.${s.id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   // The sound's own trim (config mix.trimDb, by id; M58) is laid on here, so every row of the log holds it.
-  const gain = Math.min(1, gainOfForce(force) * Math.pow(10, (spreadDb + trimDbOf(s.id, ctx.config.mix)) / 20));
+  // `underDb` never lifts a row: a number under 0, or no number, is 0.
+  const under = typeof s.underDb === "number" && s.underDb > 0 && Number.isFinite(s.underDb) ? Math.pow(10, -s.underDb / 20) : 1;
+  const gain = Math.min(1, gainOfForce(force) * Math.pow(10, (spreadDb + trimDbOf(s.id, ctx.config.mix)) / 20)) * under;
   const source = s.source ?? null;
   const event = addSound(world, {
     id: s.id,

@@ -23,6 +23,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `radio.ts` | The radio's order for this folder's tests and its fetch ahead. The game's order is the room's queue (B65) |
 | `places.ts` | Where a named source is: the room's own places are read from src/scenes/room; `setPlaces` hands in others (a mouth) |
 | `book.ts` | sound/sounds.json by id |
+| `peanut.ts` | `peanutOnHead` (the manager's call M60, the lead's ruling B267): a peanut on a man's head. Bare scalp: the row `peanut.head`. A head with hair: the row `peanut.leather` at the point of the hit, its piece drawn by that row's own stream, its level `mix.peanutOnHairDb` (-6 dB, a starting number) under a plain `peanut.leather` row of the same force (`underDb` of `sounding`). No row is added. Nothing calls it yet: the caller is the unit that sees the hit, and `npm run sound:played` names it under "wait for a caller" until then (tests/livesound.peanut.test.ts) |
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
