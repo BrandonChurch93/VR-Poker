@@ -1,6 +1,7 @@
 // Donnie's stand-in (kit/02-SUBJECT.md): the kid. Cannot sit still: quick, loose, leans in, talks with
 // his hands. His own things: his hair, his chain, the peanuts. His tells: he cannot stop grinning with
 // good cards, and goes quiet when he is bluffing.
+import { DONNIE_FLAGS } from "./parts";
 import type { Character } from "../sal/puppet/character";
 
 export const DONNIE: Character = {
@@ -20,6 +21,7 @@ export const DONNIE: Character = {
     { action: "sip", weight: 2 },
     { action: "lean back", weight: 1 },
   ],
+  flags: DONNIE_FLAGS,
   watchesPlayer: 0.7,
   colours: { trunk: 0x18181c, head: 0xdcae96, arms: 0xe8dcc0, mark: 0x2a1c12 },
 };

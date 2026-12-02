@@ -9,7 +9,7 @@ import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
-import { placeCaption, seatView, stillGood, turn, type Box, type PlacerInput } from "./placer";
+import { boxOfPlacement, placeCaption, seatView, stillGood, turn, type Box, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -101,6 +101,9 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const eyes = seatView(inputs.head.p, inputs.head.q, c);
     const faces = MEN.map((man) => faceBox(world, man, c));
     const cards = playerCardsBox(world);
+    // Two men may speak at once: a caption that already hangs keeps its place first, then each new
+    // one is hung clear of the faces, the cards and every caption hung before it.
+    const due: { caption: Caption; input: PlacerInput }[] = [];
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
       const row = LINE.get(line.lineId);
@@ -109,15 +112,24 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       if (!part) continue;
       const text = part.rows.map(([from, to]) => row.spoken.slice(from, to)).join("\n");
       const input: PlacerInput = { view: eyes, speaker: faces[MEN.indexOf(line.speaker)], faces, cards, ...captionSize(text.split("\n"), c) };
-      // A caption stays where it hangs in the room. It is hung again only when it would leave the
-      // view or come to lie over a face or the cards, or when its words change.
       const old = before.find((b) => b.lineId === line.lineId && b.fromTick === part.startTick);
-      let place = old && old.place && stillGood(input, old.place) ? old.place : null;
-      if (!place) {
-        const found = placeCaption(input, c);
-        place = found ? { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick } : null;
+      due.push({ caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place: old?.place ?? null }, input });
+    }
+    // A caption stays where it hangs in the room. It is hung again only when it would leave the view
+    // or come to lie over a face, the cards or another caption, or when its words change.
+    const taken: Box[] = [];
+    for (const d of due) {
+      const old = d.caption.place;
+      if (old && stillGood({ ...d.input, taken }, old)) taken.push(boxOfPlacement(old));
+      else d.caption.place = null;
+    }
+    for (const d of due) {
+      if (!d.caption.place) {
+        const found = placeCaption({ ...d.input, taken }, c);
+        d.caption.place = found ? { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick } : null;
+        if (found) taken.push(boxOfPlacement(found));
       }
-      now.push({ lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place });
+      now.push(d.caption);
     }
   }
   u.captions = now;

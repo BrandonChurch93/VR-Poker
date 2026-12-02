@@ -1,6 +1,7 @@
 // Vince's stand-in (kit/02-SUBJECT.md): the slick one. Tall, lean, still: small exact movements, long
 // holds, the eyes do the work. His own things: the toothpick, his cuffs, his jacket. His tell: the
 // toothpick stops moving when his hand is good.
+import { VINCE_FLAGS } from "./parts";
 import type { Character } from "../sal/puppet/character";
 
 export const VINCE: Character = {
@@ -18,6 +19,7 @@ export const VINCE: Character = {
     { action: "sip", weight: 2 },
     { action: "lean back", weight: 1 },
   ],
+  flags: VINCE_FLAGS,
   watchesPlayer: 0.9,
   colours: { trunk: 0x2b2b30, head: 0xd6ab94, arms: 0x1f1f24, mark: 0x1a1512 },
 };

@@ -217,8 +217,8 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
 };
 
 /** Deals five cards to each seat, one at a time round the table, starting left of the dealer as the game orders. */
-export const dealHands = (things: ThingsSlice, hands: Partial<Record<SeatName, readonly Card[]>>, order: readonly SeatName[], tick: number, clock: ClockNumbers): number => {
-  const gap = Math.max(1, Math.round(DEAL_GAP_SECONDS * clock.tickHz));
+export const dealHands = (things: ThingsSlice, hands: Partial<Record<SeatName, readonly Card[]>>, order: readonly SeatName[], tick: number, clock: ClockNumbers, gapSeconds: number = DEAL_GAP_SECONDS): number => {
+  const gap = Math.max(1, Math.round(gapSeconds * clock.tickHz));
   let n = 0;
   let last = tick;
   for (let slot = 0; slot < 5; slot++) {

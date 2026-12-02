@@ -54,6 +54,8 @@ export interface SoundOptions {
   manifestUrl?: string;
   /** Are the buyer's files on main yet (src/sound/tuning.ts, SOUND_IS_SHIPPED). */
   shipped?: boolean;
+  /** How much memory the decoded lines may take; TUNING.decodedLinesMb when not given. */
+  decodedLinesMb?: number;
 }
 
 /**
@@ -115,13 +117,20 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         return start;
       }
       const context = audio;
+      // Silent until "Sit down": a browser that lets a page's audio run without a press is held all the same.
+      if (context.state === "running") await context.suspend().catch(() => {});
       loader = createLoader(
         {
           fetchBytes: deps.fetchBytes ?? browserFetch,
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
         },
-        { manifestUrl: options.manifestUrl },
+        {
+          manifestUrl: options.manifestUrl,
+          decodedLinesMb: options.decodedLinesMb,
+          // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
+          decodedLineBytesPerSecond: context.sampleRate * ((format as { game?: { talk?: { channels?: number } } }).game?.talk?.channels ?? 1) * 4,
+        },
       );
       start = await loader.start();
       if (start.state === "ready") {
@@ -141,6 +150,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     const now = world.room.radio.pieceId;
     const soon = radioAt(world.seed, world.tick + Math.round(TUNING.musicAheadSeconds * clock.tickHz), clock, c).pieceId;
     const wanted = [now, soon].filter((id): id is string => id !== null && loader?.fileState(id) === "waiting");
+    // A line the talk has answered with and that starts on a later tick is decoded before it starts.
+    for (const line of world.talk.coming ?? []) if (loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);
     if (wanted.length) loader.want(wanted);
     player.sync(world);
   };
@@ -180,7 +191,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
-      if (player) void player.standUp();
+      player?.standUp();
     },
     /** Resolves when the button's share of the files is loaded (kit/02-SUBJECT.md, Progressive loading). */
     buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),

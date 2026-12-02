@@ -95,6 +95,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.
   const onWrist = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0)));
   const offset = new THREE.Vector3();
+  const mid = new THREE.Vector3();
+  const sight = new THREE.Vector3();
+  const down = new THREE.Vector3();
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
@@ -141,19 +144,34 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       helpSheet.scale.set(widthM, heightM * open, 1);
     }
 
-    // The name of the hand: directly under the fan, fixed to it, turned to the eyes.
+    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned to the eyes,
+    // and a little nearer than the cards so the fan never hides it.
     handSheet.visible = false;
     const fan = u.handName ? playerCardsBox(world) : null;
     if (u.handName && fan) {
       const { texture, card } = cardOf(`hand|${u.handName}`, () => handNameCard(u.handName as string, capPx));
-      const mid: Vec3 = [(fan.min[0] + fan.max[0]) / 2, fan.min[1], (fan.min[2] + fan.max[2]) / 2];
-      const away = Math.hypot(mid[0] - eye[0], mid[1] - eye[1], mid[2] - eye[2]);
-      const capM = 2 * away * Math.tan((c.captions.textHeightDegrees * Math.PI) / 360);
+      mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
+      sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
+      const away = Math.max(sight.length(), 1e-6);
+      sight.divideScalar(away);
+      // Down as the eyes see it: the room's down, with the part along the line of sight taken out.
+      down.set(0, -1, 0).addScaledVector(sight, sight.y);
+      if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
+      down.normalize();
+      // How far the fan's box reaches down the view and toward the eyes, from its middle.
+      const half = [(fan.max[0] - fan.min[0]) / 2, (fan.max[1] - fan.min[1]) / 2, (fan.max[2] - fan.min[2]) / 2];
+      const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
+      const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
+      const near = Math.max(away - reachNear, away / 2);
+      const capM = 2 * near * Math.tan((c.captions.textHeightDegrees * Math.PI) / 360);
       const heightM = card.heightCaps * capM;
-      mid[1] -= heightM / 2;
+      // Brought nearer along the line of sight, a place keeps its spot in the view when its offset shrinks in step.
+      const drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+      mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
+      const at: Vec3 = [mid.x, mid.y, mid.z];
       show(handSheet, texture);
-      handSheet.position.fromArray(mid);
-      handSheet.quaternion.fromArray(turnedTo(eye, mid));
+      handSheet.position.copy(mid);
+      handSheet.quaternion.fromArray(turnedTo(eye, at));
       handSheet.scale.set(card.widthCaps * capM, heightM, 1);
     }
   };
