@@ -28,6 +28,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, sta
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
+import { git } from "./lib/paths.mjs";
 import { mixTake } from "./mix.mjs";
 import { RATE, wavBytes } from "./lib/mixer.mjs";
 
@@ -50,7 +51,9 @@ export const planOf = ({ ticks, tickHz, fps, from = 0, seconds = null, chunk = n
   const frames = Math.round(exact);
   if (!(length > 0) || Math.abs(exact - frames) > 1e-9 || frames < 1) throw new UsageError(`${length} s at ${fps} frames a second is not a whole number of frames.`);
   if ((from + frames) * ticksPerFrame > ticks) throw new UsageError(`The take is ${ticks / tickHz} s long (${ticks / ticksPerFrame} frames of sound and motion); frames ${from} to ${from + frames - 1} are not all inside it.`);
-  const size = chunk ?? fps * 2;
+  // Half a second of clip to a chunk, unless told: at preview size in software a frame takes seconds, and a
+  // chunk is what is lost when a run is stopped.
+  const size = chunk ?? Math.max(1, Math.round(fps / 2));
   return { from, frames, fps, seconds: frames / fps, ticksPerFrame, fromTick: from * ticksPerFrame, ticks: frames * ticksPerFrame, chunk: size, chunks: chunksOf(from, frames, size) };
 };
 
@@ -103,7 +106,7 @@ const status = (name) => {
     return log ? 0 : 1;
   }
   const done = s.done.length, all = s.plan.chunks.length;
-  const frames = s.done.reduce((a, d) => a + d.frames, 0);
+  const frames = s.done.reduce((a, d) => a + d.frames, 0) + (s.now && !s.finished ? s.now.frames : 0);
   const state = s.finished ? `finished at ${s.finished}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
   console.log(`Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
   if (s.log) console.log(`Log: ${s.log}`);
@@ -186,7 +189,11 @@ const run = async (argv) => {
     const out = join(clipsDir(), `${name}.mp4`);
     const base = await recordOf(import.meta.url, {}, { browser: true });
     const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
-    const signature = signatureOf({ take: takeSha256, view, tier, width: format.width, height: format.height, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, chunk: plan.chunk, commit: base.commit, code: base.code, config: base.configSha256, look: base.lookSha256, browser: base.browser, samples: info.samples });
+    // What a picture is made from: the take, the plan, this command, the config, the look, the browser, and
+    // the game's own code and files (the tree of src and public at the commit, and any change not committed).
+    // A commit that touches none of them leaves the finished chunks good.
+    const drawn = { src: git("rev-parse", "HEAD:src"), public: git("rev-parse", "HEAD:public"), changes: sha256(git("status", "--porcelain", "--", "src", "public", "config", "index.html")) };
+    const signature = signatureOf({ take: takeSha256, view, tier, width: format.width, height: format.height, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, chunk: plan.chunk, drawn, code: base.code, config: base.configSha256, look: base.lookSha256, browser: base.browser, samples: info.samples });
     state = readState(dir);
     if (state && state.signature === signature && state.pid && state.pid !== process.pid && alive(state.pid) && !state.finished) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
     if (!state || state.signature !== signature) {
@@ -195,7 +202,7 @@ const run = async (argv) => {
       for (const f of readdirSync(dir)) if (f !== "clip.log") rmSync(join(dir, f), { recursive: true, force: true });
       rmSync(out, { force: true });
       rmSync(`${out}.record.json`, { force: true });
-      state = { name, signature, plan, done: [], started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
+      state = { name, signature, plan, done: [], now: null, started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
     }
     // A chunk counts as done only while its file is there with every frame.
     state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
@@ -206,7 +213,7 @@ const run = async (argv) => {
     // No more clips at once on one machine than work.renderProcessesPerMachine.
     const others = busyClips(clipsDir(), name);
     if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
-    Object.assign(state, { pid: process.pid, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
+    Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
     writeFileSync(join(dir, "take.json"), made.text);
     save();
     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
@@ -233,6 +240,8 @@ const run = async (argv) => {
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         writeFileSync(join(frames, frameName(k)), await draw(c.from + k));
+        state.now = { chunk: c.index, frames: k + 1, of: c.count };
+        save();
         if (where === null && k === Math.min(1, c.count - 1)) {
           // The second frame drawn says how long the rest will take (the first one also warms the page up).
           frameSeconds = seconds(f0);
@@ -254,6 +263,7 @@ const run = async (argv) => {
       const got = probe(join(dir, file)).video;
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
+      state.now = null;
       state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)) });
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));

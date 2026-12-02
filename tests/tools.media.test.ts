@@ -235,7 +235,7 @@ describe("clip", () => {
     expect(p).toMatchObject({ from: 15, frames: 90, fps: 30, seconds: 3, ticksPerFrame: 2, fromTick: 30, ticks: 180, chunk: 40 });
     expect(p.chunks).toEqual([{ index: 0, from: 15, count: 40 }, { index: 1, from: 55, count: 40 }, { index: 2, from: 95, count: 10 }]);
     // With no length given, the take from that frame to its end.
-    expect(planOf({ ticks: 240, tickHz: 60, fps: 30, width: 64, height: 36 })).toMatchObject({ frames: 120, seconds: 4, chunk: 60 });
+    expect(planOf({ ticks: 240, tickHz: 60, fps: 30, width: 64, height: 36 })).toMatchObject({ frames: 120, seconds: 4, chunk: 15 });
     expect(planOf({ ticks: 240, tickHz: 60, fps: 30, from: 100, width: 64, height: 36 }).frames).toBe(20);
     expect(() => planOf({ ticks: 240, tickHz: 60, fps: 30, seconds: 0.05, width: 64, height: 36 })).toThrow(/not a whole number of frames/);
     expect(() => planOf({ ticks: 240, tickHz: 60, fps: 30, seconds: 4, from: 1, width: 64, height: 36 })).toThrow(/not all inside/);
