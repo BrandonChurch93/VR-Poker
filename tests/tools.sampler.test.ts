@@ -1,0 +1,182 @@
+// The sound samplers (kit/12-SOUND.md, section 9; kit/addenda/009, section 6): what is in each, in which
+// order, under which name. Nothing here sleeps, reads the time or asks the network; no video is made.
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error plain JavaScript helper command
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf } from "../tools/sampler.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { RATE, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const json = (...p: string[]) => JSON.parse(readFileSync(join(repo, ...p), "utf8"));
+const cfg = json("config", "showcase.json");
+const sounds = json("sound", "sounds.json");
+const manifest = json("public", "audio", "manifest.json");
+
+// A small list of its own, so the rules are tested apart from tonight's sounds.
+const tinySounds = {
+  groups: { beds: "Always there", cards: "Cards and money", shop: "The buy menu" },
+  sounds: [
+    { id: "bed.hum", group: "beds", kind: "loop", sounds_like: "a hum" },
+    { id: "cards.deal", group: "cards", kind: "perf", sounds_like: "a card dealt" },
+    { id: "chip.one", group: "cards", kind: "one", sounds_like: "one chip set down" },
+    { id: "cards.lost", group: "cards", kind: "one", sounds_like: "a sound that was not kept" },
+    { id: "shop.bell", group: "shop", kind: "one", sounds_like: "a bell" },
+  ],
+};
+const piece = (id: string, index: number, seconds: number, loop: null | { start: number; end: number } = null) => ({ file: `sfx/${id}`, seconds, loop, peakDb: -6, index, id, take: 1 });
+const tinyManifest = {
+  sets: { first: { dir: "opus", ext: "ogg" }, second: { dir: "mp3", ext: "mp3" } },
+  items: {
+    "bed.hum": { kind: "loop", pieces: [piece("bed.hum", 0, 3, { start: 0.5, end: 2.5 })] },
+    "cards.deal": { kind: "sound", pieces: [piece("cards.deal.2", 1, 0.5), piece("cards.deal.1", 0, 0.4), piece("cards.deal.3", 2, 0.6)] },
+    "chip.one": { kind: "sound", pieces: [piece("chip.one.1", 0, 0.3), piece("chip.one.2", 1, 0.3)] },
+    "A1.02": { kind: "line", pieces: [piece("A1.02", 0, 1.4)] },
+  },
+  listenFirst: [
+    { row: "chip.one", id: "chip.one.2", order: "a piece flagged by a measure", why: ["its length"] },
+    { row: "cards.deal", id: "cards.deal.3", ids: ["cards.deal.3", "cards.deal.1"], order: "one line a row", why: ["cards.deal.3: three", "cards.deal.1: one"] },
+    { row: "bed.hum", id: "bed.hum", order: "one line a row", why: ["all of it"] },
+  ],
+};
+
+describe("the samplers: what is in each and in which order", () => {
+  it("one sampler for each group with a kept sound, numbered in the order of the groups", () => {
+    const plan = planOf(tinySounds, tinyManifest);
+    expect(plan.map((g: any) => [g.nn, g.key, g.name, g.label])).toEqual([[1, "beds", "Beds", "Always there"], [2, "cards", "Cards", "Cards and money"]]);
+  });
+
+  it("those to listen to first come first, in the list's order; then the rest by row and piece", () => {
+    const cards = planOf(tinySounds, tinyManifest).find((g: any) => g.key === "cards");
+    expect(cards.items.map((i: any) => i.id)).toEqual(["chip.one.2", "cards.deal.3", "cards.deal.1", "cards.deal.2", "chip.one.1"]);
+    expect(cards.items.map((i: any) => i.n)).toEqual([1, 2, 3, 4, 5]);
+    expect(cards.items.map((i: any) => i.listenFirst?.place ?? null)).toEqual([1, 2, 2, null, null]);
+    expect(cards.items[0].listenFirst).toEqual({ n: 1, of: 3, place: 1, places: 3, order: "a piece flagged by a measure", why: ["its length"] });
+    // An entry of several pieces: each card carries its own line of the tool's words.
+    expect(cards.items[1].listenFirst.why).toEqual(["three"]);
+    expect(cards.items[2].listenFirst.why).toEqual(["one"]);
+    expect(whyOf({ why: ["x: a", "y: b", "of the row"] }, "z")).toEqual(["x: a", "y: b", "of the row"]);
+  });
+
+  it("the file played is the shipped one of the first set; a loop plays its stretch once", () => {
+    const plan = planOf(tinySounds, tinyManifest);
+    expect(shippedPath(tinyManifest, tinyManifest.items["chip.one"].pieces[0])).toBe("public/audio/opus/sfx/chip.one.1.ogg");
+    expect(plan[0].items[0]).toMatchObject({ id: "bed.hum", file: "public/audio/opus/sfx/bed.hum.ogg", seconds: 2, loop: { start: 0.5, end: 2.5 } });
+    expect(plan[1].items.every((i: any) => i.file === `public/audio/opus/sfx/${i.id}.ogg`)).toBe(true);
+  });
+
+  it("nothing that does not ship is in a sampler: a row without an item, a line, a group with nothing kept", () => {
+    const ids = planOf(tinySounds, tinyManifest).flatMap((g: any) => g.items.map((i: any) => i.id));
+    expect(ids).not.toContain("cards.lost");
+    expect(ids).not.toContain("A1.02");
+    expect(ids.some((id: string) => id.startsWith("shop."))).toBe(false);
+    expect(ids.length).toBe(6);
+  });
+
+  it("the names are those of export.files.soundSampler", () => {
+    const plan = planOf(tinySounds, tinyManifest);
+    expect(cfg.export.files.soundSampler).toBe("VR Poker - Sound Sampler <NN> - <Group> - <Resolution>");
+    expect(nameOf(cfg, plan[0])).toBe(`VR Poker - Sound Sampler 01 - Beds - ${cfg.formats.preview.width}x${cfg.formats.preview.height}`);
+    expect(nameOf(cfg, plan[1])).toBe(`VR Poker - Sound Sampler 02 - Cards - ${cfg.formats.preview.width}x${cfg.formats.preview.height}`);
+  });
+});
+
+describe("the samplers of the sounds that ship today", () => {
+  const plan = planOf(sounds, manifest);
+  const shippedOf = (group: string) => sounds.sounds.filter((s: any) => s.group === group).flatMap((s: any) => (manifest.items[s.id]?.pieces ?? []).map((p: any) => p.id));
+
+  it("every group with a kept sound has one, in the order of sound/sounds.json, and no other", () => {
+    const withKept = Object.keys(sounds.groups).filter((k) => shippedOf(k).length > 0);
+    expect(plan.map((g: any) => g.key)).toEqual(withKept);
+    expect(plan.map((g: any) => g.nn)).toEqual(withKept.map((_, i) => i + 1));
+    for (const g of plan) expect(nameOf(cfg, g)).toMatch(/^VR Poker - Sound Sampler \d\d - [A-Z][a-z]+ - \d+x\d+$/);
+    expect(new Set(plan.map((g: any) => nameOf(cfg, g))).size).toBe(plan.length);
+  });
+
+  it("every shipped sound of a group is in its sampler once, and nothing that is not shipped", () => {
+    for (const g of plan) {
+      const ids = g.items.map((i: any) => i.id);
+      expect([...ids].sort()).toEqual(shippedOf(g.key).sort());
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+    // Every sound of the list that is not a line or music is in one sampler, and in one only.
+    const all = plan.flatMap((g: any) => g.items.map((i: any) => i.id));
+    const listed = Object.values(manifest.items).filter((it: any) => it.kind !== "line" && it.kind !== "music").flatMap((it: any) => it.pieces.map((p: any) => p.id));
+    expect([...all].sort()).toEqual([...listed].sort());
+    for (const g of plan) for (const i of g.items) expect(existsSync(join(repo, ...i.file.split("/"))), i.file).toBe(true);
+  });
+
+  it("those the list names to listen to first are the head of each sampler, in the list's order", () => {
+    const place = new Map<string, number>();
+    manifest.listenFirst.forEach((e: any, n: number) => {
+      for (const id of e.ids ?? [e.id]) if (!place.has(id)) place.set(id, n + 1);
+    });
+    for (const g of plan) {
+      const firsts = g.items.filter((i: any) => i.listenFirst);
+      expect(g.items.slice(0, firsts.length)).toEqual(firsts);
+      expect(g.items.filter((i: any) => place.has(i.id)).length).toBe(firsts.length);
+      const places = firsts.map((i: any) => i.listenFirst.place);
+      expect(places).toEqual(firsts.map((i: any) => place.get(i.id)));
+      expect(places).toEqual([...places].sort((a: number, b: number) => a - b));
+      for (const i of firsts) expect(i.listenFirst.why.length).toBeGreaterThan(0);
+    }
+    // Every sound the list names is on a card somewhere.
+    expect(plan.flatMap((g: any) => g.items).filter((i: any) => i.listenFirst).length).toBe(place.size);
+  });
+});
+
+describe("the samplers: the cards' times and the levels", () => {
+  const plan = planOf(tinySounds, tinyManifest);
+  const fps = cfg.formats.preview.fps;
+
+  it("every card and every start is on a whole frame; no sound runs past its card", () => {
+    const t = timelineOf(plan[1].items, fps);
+    let frame = Math.round(OWN.openSeconds * fps);
+    for (const i of t.items) {
+      expect(i.cardFrame).toBe(frame);
+      expect(i.startFrame).toBe(frame + Math.round(OWN.leadSeconds * fps));
+      expect(i.startSeconds).toBeCloseTo(i.startFrame / fps, 4);
+      expect((i.startFrame - i.cardFrame) / fps + i.seconds).toBeLessThanOrEqual(i.cardFrames / fps);
+      expect(i.cardFrames).toBeGreaterThanOrEqual(Math.round((i.listenFirst ? OWN.listenFirstCardMinSeconds : OWN.cardMinSeconds) * fps));
+      frame += i.cardFrames;
+    }
+    expect(t.frames).toBe(frame);
+    const cards = cardsOf(plan[1], t, "x");
+    expect(cards.length).toBe(plan[1].items.length + 1);
+    expect(cards[1].title).toBe("chip.one.2");
+    expect(cards[1].badge).toBe("LISTEN FIRST  1 of 3");
+    expect(cards[1].blocks[0].text).toBe("one chip set down");
+    expect(cards[1].blocks[1].text).toContain("its length");
+    expect(cards[4].badge).toBe("");
+  });
+
+  it("one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix", () => {
+    const tone = (db: number, seconds: number) => {
+      const x = new Float32Array(Math.round(seconds * RATE));
+      const a = 10 ** (db / 20);
+      for (let n = 0; n < x.length; n++) x[n] = a * Math.sin((2 * Math.PI * 440 * n) / RATE);
+      return x;
+    };
+    const level: Record<string, number> = { "chip.one.2": -30, "cards.deal.3": -20, "cards.deal.1": -26, "cards.deal.2": -40, "chip.one.1": -20 };
+    const longer = plan[1].items.map((i: any) => ({ ...i, seconds: 1 }));
+    const t = timelineOf(longer, fps);
+    const s = soundOf(t, cfg, { fps, bedIds: new Set(), read: (file: string) => tone(level[file.split("/").pop()!.replace(".ogg", "")], 1) });
+    expect(s.left.length).toBe((t.frames / fps) * RATE);
+    const by = Object.fromEntries(s.pieces.map((p: any) => [p.id, p]));
+    for (const p of s.pieces) expect(p.class).toBe("sound");
+    expect(by["cards.deal.3"].inVideo.lufs - by["chip.one.2"].inVideo.lufs).toBeCloseTo(10, 1);
+    expect(by["cards.deal.3"].inVideo.lufs - by["cards.deal.2"].inVideo.lufs).toBeCloseTo(20, 1);
+    expect(by["cards.deal.3"].inVideo.lufs - by["chip.one.1"].inVideo.lufs).toBeCloseTo(0, 1);
+    // No place: the mix gives each channel the sound at equal power, 3.01 dB under the file, then the one gain.
+    expect(by["cards.deal.3"].inVideo.truePeakDb - by["cards.deal.3"].file.truePeakDb).toBeCloseTo(s.stats.programGainDb - 3.01, 1);
+    expect(truePeakDb([s.left, s.right])).toBeLessThanOrEqual(cfg.mix.truePeakMaxDb);
+    if (!s.stats.heldByPeak) expect(integratedLufs([s.left, s.right])).toBeCloseTo(cfg.mix.programLufs, 1);
+    // A bed: the mix sets it mix.bedsBelowVoiceDb under the voices' level before the one gain.
+    const bed = soundOf(timelineOf(plan[0].items, fps), cfg, { fps, bedIds: new Set(["bed.hum"]), read: () => tone(-12, 3) });
+    expect(bed.pieces[0].class).toBe("bed");
+    expect(bed.pieces[0].decodedSeconds).toBe(2);
+    expect(bed.stats.levels["sound|bed.hum|0"].targetLufs).toBe(cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb);
+  });
+});

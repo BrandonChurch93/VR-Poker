@@ -1,0 +1,287 @@
+#!/usr/bin/env node
+// npm run sampler -- [--group KEY] [--list] [--no-deliver] [--replace]
+// Run it as: node tools/sampler.mjs --group cards
+// The sound samplers (kit/12-SOUND.md, section 9): one short video for each group of sound/sounds.json that has
+// kept sounds, named by export.files.soundSampler. Each kept sound plays once (every piece of a row, so both
+// takes of a two-take `one`) while a plain card shows its name and its `sounds_like` line.
+// - What ships is what public/audio/manifest.json names. The file played is the shipped one of the first set
+//   (public/audio/<sets.first.dir>/<piece.file>.<ext>), never a take that was not kept. A loop ships wrapped:
+//   its stretch loop.start to loop.end is played once.
+// - Order: the pieces the list names in `listenFirst` come first, in the list's own order (kit/addenda/009,
+//   section 6), each with the tool's words on its card; then every other piece, by the row's place in
+//   sound/sounds.json and the piece's index.
+// - Levels: the game's own mix does the work (renderMix of tools/lib/mixer.mjs, called, not copied): a bed is
+//   set mix.bedsBelowVoiceDb under mix.voiceLufs, every other sound plays as its file, nothing is placed and
+//   no room is added, and the whole video is brought to mix.programLufs and held under mix.truePeakMaxDb.
+//   One gain for the whole video: the differences between the sounds are kept.
+// - Beside each video a record: which file, in which order, the second each starts, its measured peak and
+//   loudness. And one index of those to listen to first across the groups (listen-first.json).
+// Videos go to out/work/samplers/, with copies in deliver/ made by tools/keep.mjs. Nobody in the build can
+// hear: nothing here says how a sound sounds.
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, ffmpeg, config, root, at } from "./lib/cli.mjs";
+import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
+import { decode, bedIdsOf } from "./mix.mjs";
+import { exportName, keepFile } from "./keep.mjs";
+import { drawCards, encodeCards } from "./lib/cardvideo.mjs";
+
+export const USAGE = "Usage: node tools/sampler.mjs [--group KEY] [--list] [--no-deliver] [--replace]";
+
+// Numbers the kit and the config do not hold; each is this command's own and is written in every record.
+export const OWN = {
+  openSeconds: 3, // the first card: what this video is
+  leadSeconds: 0.5, // a card is up this long before its sound starts
+  tailSeconds: 0.75, // and this long after its sound ends
+  cardMinSeconds: 3, // no card is up for less
+  listenFirstCardMinSeconds: 4.5, // a card with the tool's words is up at least this long
+  endSeconds: 1, // the last card stays this long more
+};
+
+const titled = (key) => key.charAt(0).toUpperCase() + key.slice(1);
+
+/** The shipped file of a piece in the first set, from the repo's root. Pure. */
+export const shippedPath = (manifest, piece) => `public/audio/${manifest.sets.first.dir}/${piece.file}.${manifest.sets.first.ext}`;
+
+/** The tool's words for one piece out of an entry of listenFirst: its own lines, or all of them. Pure. */
+export const whyOf = (entry, id) => {
+  const own = (entry.why ?? []).filter((w) => w.startsWith(`${id}: `));
+  return own.length ? own.map((w) => w.slice(id.length + 2)) : entry.why ?? [];
+};
+
+/**
+ * What every sampler holds and in which order. Pure: `sounds` is sound/sounds.json, `manifest` the list of what
+ * ships. Returns one entry for each group that has kept sounds, numbered from 1 in the order of the groups:
+ * { nn, key, name, label, items: [{ n, id, row, index, take, kind, file, seconds, loop, soundsLike, listPeakDb,
+ * listenFirst: null | { n, of, place, places, order, why } }] }.
+ */
+export const planOf = (sounds, manifest) => {
+  const first = new Map(); // piece id -> its entry of listenFirst and the entry's place in the list
+  (manifest.listenFirst ?? []).forEach((entry, i) => {
+    for (const id of entry.ids ?? [entry.id]) if (!first.has(id)) first.set(id, { entry, place: i + 1 });
+  });
+  const groups = [];
+  for (const key of Object.keys(sounds.groups)) {
+    const pieces = [];
+    for (const row of sounds.sounds.filter((s) => s.group === key)) {
+      const item = manifest.items?.[row.id];
+      if (!item || item.kind === "line" || item.kind === "music") continue;
+      for (const p of [...item.pieces].sort((a, b) => a.index - b.index)) {
+        const loop = p.loop && p.loop.end > p.loop.start ? { start: p.loop.start, end: p.loop.end } : null;
+        pieces.push({ id: p.id, row: row.id, index: p.index, take: p.take, kind: item.kind, file: shippedPath(manifest, p), seconds: Number((loop ? loop.end - loop.start : p.seconds).toFixed(4)), loop, soundsLike: row.sounds_like, listPeakDb: p.peakDb ?? null });
+      }
+    }
+    if (!pieces.length) continue;
+    // Those to listen to first, in the list's order (a stable sort: pieces of one entry keep the order the entry gives).
+    const head = pieces.filter((p) => first.has(p.id));
+    const place = (p) => first.get(p.id).place;
+    const within = (p) => (first.get(p.id).entry.ids ?? [first.get(p.id).entry.id]).indexOf(p.id);
+    head.sort((a, b) => place(a) - place(b) || within(a) - within(b));
+    const rest = pieces.filter((p) => !first.has(p.id));
+    const items = [...head, ...rest].map((p, i) => {
+      const f = first.get(p.id);
+      return { n: i + 1, ...p, listenFirst: f ? { n: i + 1, of: head.length, place: f.place, places: manifest.listenFirst.length, order: f.entry.order, why: whyOf(f.entry, p.id) } : null };
+    });
+    groups.push({ nn: groups.length + 1, key, name: titled(key), label: sounds.groups[key], items });
+  }
+  return groups;
+};
+
+/** The name of a group's video without its ending, by export.files.soundSampler. Pure. */
+export const nameOf = (cfg, group) => exportName(cfg, { key: "soundSampler", nn: group.nn, fill: { group: group.name }, resolution: `${cfg.formats.preview.width}x${cfg.formats.preview.height}` });
+
+/**
+ * When each card is up and each sound starts, in whole frames. Pure.
+ * Returns { frames, open, items: [{ ...item, cardFrame, cardFrames, startFrame, startSeconds }] }.
+ */
+export const timelineOf = (items, fps, own = OWN) => {
+  const f = (seconds) => Math.round(seconds * fps);
+  let frame = f(own.openSeconds);
+  const out = [];
+  for (const item of items) {
+    const need = Math.ceil((own.leadSeconds + item.seconds + own.tailSeconds) * fps - 1e-9);
+    const cardFrames = Math.max(need, f(item.listenFirst ? own.listenFirstCardMinSeconds : own.cardMinSeconds));
+    const startFrame = frame + f(own.leadSeconds);
+    out.push({ ...item, cardFrame: frame, cardFrames, startFrame, startSeconds: Number((startFrame / fps).toFixed(4)) });
+    frame += cardFrames;
+  }
+  const end = f(own.endSeconds);
+  if (out.length) out[out.length - 1].cardFrames += end;
+  return { frames: frame + end, open: f(own.openSeconds), items: out };
+};
+
+const num = (v, places = 2) => (Number.isFinite(v) ? Number(v.toFixed(places)) : null);
+const seconds = (s) => `${s < 10 ? s.toFixed(2) : s.toFixed(1)} s`;
+
+/** The cards of one group, for tools/lib/cards.py. Pure but for the paths it is handed. */
+export const cardsOf = (group, timeline, dir) => {
+  const header = `VR Poker  |  Sound Sampler ${String(group.nn).padStart(2, "0")}  |  ${group.label}`;
+  const firsts = group.items.filter((i) => i.listenFirst).length;
+  const cards = [{
+    out: join(dir, "000.png"), header, counter: `${group.items.length} sounds`, title: group.label,
+    blocks: [
+      { style: "body", text: `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}` },
+      { style: "dim", text: "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
+    ],
+    footer: "Levels: as the game's mix sets them (a bed under the voices' level, every other sound as its file), then one gain for the whole video.",
+  }];
+  for (const item of timeline.items) {
+    const lf = item.listenFirst;
+    cards.push({
+      out: join(dir, `${String(item.n).padStart(3, "0")}.png`), header, counter: `${item.n} of ${group.items.length}`,
+      badge: lf ? `LISTEN FIRST  ${lf.n} of ${lf.of}` : "", title: item.id,
+      blocks: [
+        { style: "body", text: item.soundsLike },
+        ...(lf ? [{ style: "small", accent: true, text: `Why first (a tool's words, not a hearing; place ${lf.place} of ${lf.places} in the list): ${lf.order}.\n${lf.why.join("\n")}` }] : []),
+      ],
+      footer: `${item.file}  |  ${item.loop ? `a loop, its stretch of ${seconds(item.seconds)} played once` : seconds(item.seconds)}  |  starts at ${item.startSeconds.toFixed(2)} s`,
+    });
+  }
+  return cards;
+};
+
+/**
+ * The soundtrack of one group, through the game's own mix. `read(file)` gives one channel of a shipped file at
+ * RATE. Returns { left, right, stats, played, pieces: [{ id, fileSamples... measures }] }.
+ */
+export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
+  const tickHz = cfg.clock.tickHz;
+  if (!Number.isInteger(tickHz / fps)) throw new Error(`clock.tickHz ${tickHz} does not divide evenly by ${fps} frames a second.`);
+  const perFrame = tickHz / fps;
+  const samples = new Map();
+  for (const item of timeline.items) {
+    const all = read(item.file);
+    const stretch = item.loop ? all.slice(Math.round(item.loop.start * RATE), Math.round(item.loop.end * RATE)) : all;
+    samples.set(`${item.row}|${item.index}`, stretch);
+  }
+  // One row of the log for each sound, as the game writes it: the row's id and the piece's index; no place, gain 1.
+  const events = timeline.items.map((item) => ({ tick: item.startFrame * perFrame, id: item.row, kind: "sound", take: item.index }));
+  const mixed = renderMix({ events, ticks: timeline.frames * perFrame, tickHz, mix: cfg.mix, load: (row) => samples.get(`${row.id}|${row.take}`) ?? null, bedIds, reverb: false });
+  if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} sound(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
+  const pieces = timeline.items.map((item) => {
+    const own = samples.get(`${item.row}|${item.index}`);
+    const from = Math.round((item.startFrame / fps) * RATE);
+    const to = Math.min(mixed.left.length, from + own.length);
+    const inVideo = [mixed.left.slice(from, to), mixed.right.slice(from, to)];
+    const level = mixed.stats.levels[`sound|${item.row}|${item.index}`];
+    return {
+      id: item.id, decodedSeconds: num(own.length / RATE, 4),
+      file: { truePeakDb: num(truePeakDb([own])), lufs: num(integratedLufs([own])) },
+      inVideo: { truePeakDb: num(truePeakDb(inVideo)), lufs: num(integratedLufs(inVideo)) },
+      class: level?.class ?? null, classGainDb: level?.gainDb ?? null,
+    };
+  });
+  return { ...mixed, pieces };
+};
+
+/** The two channels of a finished file's sound, at RATE. */
+export const twoChannels = (file) => {
+  const bytes = ffmpeg(["-i", file, "-map", "0:a:0", "-ac", "2", "-ar", String(RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"]);
+  const all = new Float32Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.length / 4));
+  const left = new Float32Array(all.length >> 1);
+  const right = new Float32Array(all.length >> 1);
+  for (let n = 0; n < left.length; n++) {
+    left[n] = all[2 * n];
+    right[n] = all[2 * n + 1];
+  }
+  return [left, right];
+};
+
+/** Makes one group's video and its record. */
+const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace }) => {
+  const { width, height, fps } = cfg.formats.preview;
+  const name = nameOf(cfg, group);
+  const out = join(dir, `${name}.mp4`);
+  const work = join(dir, "work", safeName(group.key));
+  const timeline = timelineOf(group.items, fps);
+  for (const item of timeline.items) if (!existsSync(at(...item.file.split("/")))) throw new Error(`${item.file} is in the list of what ships and is not on disk.`);
+  const sound = soundOf(timeline, cfg, { fps, bedIds, read: (file) => decode(at(...file.split("/"))) });
+  const wav = join(work, "sound.wav");
+  const cards = cardsOf(group, timeline, work);
+  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
+  writeFileSync(wav, wavBytes(sound.left, sound.right));
+  const frames = [{ png: cards[0].out, frames: timeline.open }, ...timeline.items.map((item, i) => ({ png: cards[i + 1].out, frames: item.cardFrames }))];
+  const video = await encodeCards({ cards: frames, wav, out, width, height, fps });
+  const p = video.probe;
+  const checks = {
+    frames: p.video?.frames === timeline.frames,
+    video: p.video?.codec === "h264" && p.video?.pixFmt === "yuv420p" && p.video?.width === width && p.video?.height === height && p.video?.fps === fps,
+    audio: p.audio?.codec === "aac" && p.audio?.rate === RATE && p.audio?.channels === 2,
+    truePeak: sound.stats.truePeakDb !== null && sound.stats.truePeakDb <= cfg.mix.truePeakMaxDb,
+    program: sound.stats.lufs !== null && (Math.abs(sound.stats.lufs - cfg.mix.programLufs) <= 0.5 || sound.stats.heldByPeak),
+  };
+  // What the finished file's own sound measures, read back from the MP4 (after AAC).
+  const back = twoChannels(out);
+  const readBack = { truePeakDb: num(truePeakDb(back)), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
+  const record = await recordOf(import.meta.url, {
+    what: "sound sampler", group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
+    list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
+    format: { width, height, fps, frames: timeline.frames, seconds: num(timeline.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
+    levels: "Each sound through renderMix of tools/lib/mixer.mjs with no place and no room: a bed (class bed) is set to mix.voiceLufs - mix.bedsBelowVoiceDb, every other sound (class sound) plays as its shipped file; then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb.",
+    program: { beforeProgram: sound.stats.beforeProgram, programGainDb: sound.stats.programGainDb, heldByPeak: sound.stats.heldByPeak, lufs: sound.stats.lufs, truePeakDb: sound.stats.truePeakDb, measured: "MEASURED on the samples handed to the encoder" },
+    readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
+    listenFirst: { count: group.items.filter((i) => i.listenFirst).length, note: "They are the first cards of the video, in the order of `listenFirst` in the list of what ships (kit/addenda/009, section 6). The words in `why` are a tool's (STATED by a tool), not a hearing." },
+    order: timeline.items.map((item, i) => ({
+      n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, kind: item.kind,
+      file: item.file, sha256: sha256Of(at(...item.file.split("/"))),
+      startSeconds: item.startSeconds, seconds: item.seconds, loop: item.loop, cardFromSeconds: num(item.cardFrame / fps, 4), cardSeconds: num(item.cardFrames / fps, 4),
+      class: sound.pieces[i].class, classGainDb: sound.pieces[i].classGainDb,
+      measured: { fileTruePeakDb: sound.pieces[i].file.truePeakDb, fileLufs: sound.pieces[i].file.lufs, inVideoTruePeakDb: sound.pieces[i].inVideo.truePeakDb, inVideoLufs: sound.pieces[i].inVideo.lufs, note: "MEASURED; a loudness of null is a sound under 0.4 s, too short for the measure" },
+      listPeakDb: item.listPeakDb, soundsLike: item.soundsLike, listenFirst: item.listenFirst,
+    })),
+    output: { path: shown(out), bytes: readFileSync(out).length, sha256: sha256Of(out), probe: p },
+    heard: "UNKNOWN: nobody in the build can hear (mix.note)",
+  });
+  writeJson(`${out}.record.json`, record);
+  const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+  console.log(`Sampler ${String(group.nn).padStart(2, "0")} ${group.name}: ${shown(out)}, ${group.items.length} sounds (${record.listenFirst.count} to listen to first), ${record.format.seconds} s, ${timeline.frames} frames; ${sound.stats.lufs} LUFS, true peak ${sound.stats.truePeakDb} dB, gain ${sound.stats.programGainDb} dB${sound.stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
+  if (record.cardsShortened.length) console.log(`  ${record.cardsShortened.length} card(s) could not hold all of the tool's words; the whole of them is in the record.`);
+  if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
+  if (deliver) {
+    const target = join(root, "deliver", `${name}.mp4`);
+    if (replace && existsSync(target) && sha256Of(target) !== record.output.sha256) for (const f of [target, `${target}.record.json`]) rmSync(f, { force: true });
+    const kept = await keepFile({ from: out, to: "deliver", key: "soundSampler", nn: group.nn, fill: { group: group.name } });
+    console.log(`  ${kept.already ? "already in" : "copied to"} ${shown(kept.target)}`);
+  }
+  return { group, name, out, record };
+};
+
+const run = async (argv) => {
+  const o = parse(argv, { valued: ["group"], switches: ["list", "no-deliver", "replace"] });
+  if (o._.length) throw new UsageError("Nothing is given without a name.");
+  const cfg = config();
+  const manifestFile = at("public", "audio", "manifest.json");
+  if (!existsSync(manifestFile)) throw new Error("There is no list of what ships (public/audio/manifest.json): nothing can be sampled.");
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+  const sounds = JSON.parse(readFileSync(at("sound", "sounds.json"), "utf8"));
+  const plan = planOf(sounds, manifest);
+  const without = Object.keys(sounds.groups).filter((k) => !plan.some((g) => g.key === k));
+  if (o.group && !plan.some((g) => g.key === o.group)) throw new UsageError(`--group is one of ${plan.map((g) => g.key).join(", ")}${without.includes(o.group) ? ` (${o.group} has no kept sound)` : ""}, not ${o.group}.`);
+  const chosen = plan.filter((g) => !o.group || g.key === o.group);
+  if (o.list) {
+    for (const g of chosen) {
+      console.log(`${nameOf(cfg, g)}.mp4: ${g.items.length} sounds, ${g.items.filter((i) => i.listenFirst).length} to listen to first`);
+      for (const i of g.items) console.log(`  ${String(i.n).padStart(3)}  ${i.id}${i.listenFirst ? `  [listen first, place ${i.listenFirst.place} of the list]` : ""}  ${i.file}`);
+    }
+    if (without.length) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
+    return 0;
+  }
+  needDisk(cfg);
+  const dir = at("out", "work", "samplers");
+  const bedIds = bedIdsOf();
+  const made = [];
+  for (const g of chosen) made.push(await make(g, cfg, { dir, manifestFile, bedIds, deliver: !o["no-deliver"], replace: !!o.replace }));
+  if (without.length) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
+  if (!o.group) {
+    // Those to listen to first, across the groups, in the list's own order: where each is.
+    const where = new Map();
+    for (const m of made) for (const row of m.record.order) if (row.listenFirst) where.set(row.id, { video: m.record.name, n: row.n, startSeconds: row.startSeconds });
+    const index = (manifest.listenFirst ?? []).map((e, i) => ({ place: i + 1, row: e.row, order: e.order, pieces: (e.ids ?? [e.id]).map((id) => ({ id, ...(where.get(id) ?? { video: null }) })) }));
+    const file = join(dir, "listen-first.json");
+    writeJson(file, await recordOf(import.meta.url, { what: "those to listen to first, in the order of the list of what ships, and where each is in the samplers", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, entries: index, heard: "UNKNOWN: nobody in the build can hear (mix.note)" }));
+    console.log(`Those to listen to first: ${index.length} entries of the list, ${where.size} sounds; where each is: ${shown(file)}`);
+  }
+  return 0;
+};
+
+await main(import.meta.url, "Sampler", USAGE, run);
