@@ -1,4 +1,396 @@
-# src/world and the room's light: hand-over from the fourth builder of the look
+# src/world and the room's light: hand-over from the fifth builder of the look
+
+Written 12:58 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 11:28 AM, my limit 1:28 PM.
+Nothing here has been judged: every line says what was MEASURED (on my machine: 4 cores, software drawing, no
+headset), what is STATED, and what is UNKNOWN. The fourth owner's hand-over (11:00 AM), the third's (9:47 AM), the
+second's (8:08 AM) and the first's (6:26 AM) are kept below this one, as written; I only put "(fourth owner)" in
+front of the fourth's first heading. The tables of the men's light are added at the end of
+`pipeline/look/bench/MEN-LIGHT-BUILT.md` ("The fifth builder's rows").
+
+## What is pushed
+
+- `f46f87c6`: the bench's new words. `men.mjs`: a try may say `"ownWide": false` (the game's own wide light is not
+  drawn in that try, so the try's wide light stands in its place), `wide.shadow: true` with `wide.shadowFocus`,
+  `wide.shadowBias`, `wide.shadowNormalBias`, `wide.shadowNearM`; `eyes.py` counts the eyes
+  (`close STILL...`, `v1 STILL...`, `box STILL NAME x,y,w,h...`); 4 tests in `tests/world.bench.test.ts`. They
+  change nothing when a try does not set them.
+- `3205bd14`: the stripe on a mesh that bones move (the lead's word of 11:51 AM). `src/world/materials.ts`: the
+  normal that picks which of a pattern's three faces a point reads is the file's `normal`, not three.js's
+  `objectNormal` (which morphs and bones have turned by then). The place was the rest place already. One shared
+  piece of program, so it holds for every world material. `tests/world.skin.test.ts`, 4 tests. MEASURED: room.v1 at
+  film, 2720x1530, before against after: 0 of 4,161,600 pixels differ. The test of two poses is arithmetic; no
+  skinned mesh was drawn by me (the scene's two sleeve stills are the drawn check: UNKNOWN to me).
+- `53445144`: THE MEN'S LIGHT, THE HEIGHT (the lead's rulings of 12:07 and 12:16 PM, B216).
+  `lightGroups.lamp.wide.upM` 0.5 in `config/look.json`; `src/world/lights.ts` puts the wide light that far over the
+  lamp's place, with the lamp's aim; `tests/world.lights.test.ts` holds the new rule; `src/world/README.md`.
+- `cfc3f8aa`: THE MEN'S LIGHT, THE CUT SHADOW (B216). `lightGroups.lamp.wide.shadow` (bias -0.0005, normalBias
+  0.003, focus 0.9, nearM 0.58, farM 1.05); `lights.ts` gives the wide light a shadow picture of the lamp's size and
+  softness whose box holds the heads' height only; it casts while the lamp is lit and not when it is out; the test's
+  rule: two shadows while the lamp is lit, none when out, the band over the crowns, under the chins, over the felt.
+  Both commits are named to the manager by the lead before they are joined (they change what the page plays).
+- `efdd7c55`: THE CUT SHADOW'S WALK (the lead's ruling B223, 12:35 PM). `src/world/lights.ts`: a thing is walked into
+  the wide light's picture only if its own box meets the picture's box; `tests/world.lights.test.ts` (1 new test);
+  `src/world/README.md`; `src/world/bench/casters.mjs` (prints what is walked into each shadow's picture).
+- Merges of main: `94960470` (c073e4ad), `0bfa5fcf` (b821403e), `14538925` (5613a334), `aed4f7e6` (d93f8f5d), and the merge that carries this file.
+
+## What is not pushed, or not done
+
+- NO LOOK WAS SPENT. 2 of 12 are still left; look 9 is the kept one. The kegs' steel was tried once and put back
+  (below). The lead moved it behind the men's light at 12:01 PM.
+- The trial trees of the men's light (a shadow on the wide light) are in `out/work/world/trial/` on my machine,
+  which is gone when you read this. What they changed is written below, line for line, so they can be made again.
+- The scratch tree of the built Sal (`out/work/saltree`), its stills and its script: never pushed, gone with my
+  machine. Its steps are written under "The band's floor on a built body".
+- NOT MENDED: the step in the shade at the band's floor on Sal's back and right side (below). The lead's ruling.
+- Job 5 of my brief (the third owner's steps 3 and 4, the first owner's 3 and 5 to 9): step 3 of the third owner
+  is answered by the proof below. Nothing else of it was started.
+- The six numbers of "one clay" (the head's skin at `#d9a08e` beside `#ce9e8e`): not made; the lead said they are
+  not owed. The skin's colour is in the head file's points (`COLOR_0`), so it takes a changed head file.
+
+## Set-up on a fresh machine (MEASURED)
+
+- Blender 5.3.0 by `bash pipeline/blender/install.sh`: 68 s. It lands in `.tools/blender/blender`.
+- The kept parts of the room's bake, film set: made by the lamp's bake below, 425 s by the clock (the record says
+  416.4 s: 86.4, 113.5, 90.0, 126.5 for the four parts). `out/work/room-bake/film.parts.npz`, 14.4 MB. The rough
+  set's kept parts were NOT made by me (STATED by the third owner: 524 s).
+- The two head files came from the lead by mail, to `out/work/`: `sal-head.film.glb` (7,402,392 bytes, sha256
+  c625a318819a752b7c2fb2ef7dbad0accb1d696c1e4b943b5a74e07f2acf28d0) and `sal-head.rough.glb` (2,561,376 bytes,
+  sha256 0fc87c21a1c41e290cb29d5bd537012526087ab3d873c2195656c5537fcf039b). Ask the lead for them.
+
+## The proof for step 3 (run as the fourth owner wrote it; all MEASURED)
+
+What it says: A BAKE AND A MIX OF THE SAME KEPT PARTS AT THE SAME WEIGHTS GIVE THE SAME FILE, texel for texel. The
+file in git at look 9 is not what a mix at look 9's weights writes today. So the lead ruled (B197): the "before"
+of every look made by a mix is a mix at today's weights with nothing changed, never the file in git; each table
+says which "before" it is.
+
+- Line 5 (look 8's file against look 9's, both from git): lamp 0 texels differ; neon 952,545 differ (largest step
+  33); held in one only 1,214; in reach 5,060 (4,044 with lamp over 0).
+- COMPARE 1 (my bake at look 8's weights against a mix at look 8's weights): 0 differ in every channel; held equal.
+- COMPARE 2 (my bake at look 8 against a mix at look 9's weights): lamp 7,450 texels differ, largest step 22; neon
+  952,545; held 1,763,365 against 1,760,814; held in one only 2,857 (2,704 and 153); in reach 22,651 (21,710).
+  4,594 of the lamp's differing texels are within reach of a held texel.
+- Beside it: look 8's file in git against my bake: 0 differ. Look 9's file in git against a mix at look 9's
+  weights: lamp 7,450 differ (5,889 by 1 step, 1,100 by 2 to 5, 461 by more than 5; mean 1.73); the mix writes
+  lamp 0 on 1,645 texels where git's file has more, and more than 0 on 115 where git's has 0.
+- WORSE, OPEN: 2,856 OF THE LAMP'S DIFFERING TEXELS ARE NOT WITHIN REACH OF A HELD TEXEL. Their cause is UNKNOWN.
+  The lead's word: written here with the commands, not chased unless a look's patches move because of them. They
+  did not: V1 and V2 of the game read the same to three places with git's file and with the mix (16.053, 15.873);
+  V3 19.145 with both.
+- The commands (the whole list is under "The proof for step 3" in the fourth owner's part): the bake below; then
+  `.tools/blender/blender --background --factory-startup --python pipeline/blender/room/mix_light.py -- OUT.png --set film`
+  (5 s) after setting the weights; the compare is
+  `python3 pipeline/blender/room/same_light.py A.png B.png` (it prints the lines above). To look at the 2,856:
+  take COMPARE 2's two files, list the texels where the lamp's channel differs and no held texel lies within the
+  mix's reach of them, and read which object's island each is on (`room.film.light.json` names the objects).
+
+## The men's light (M46): what was measured, and what the lead ruled
+
+All on the lead's head files stood at the three men's places (`src/world/bench/men.mjs`), close film stills 1280 px
+a side, lamp on, L*; Sal, Vince, Donnie. Lit boxes: forehead, cheek. Shadow boxes: under the brow, the nose, the
+chin. The lead's line for a pick (12:01 PM): every shadow box under every lit box for all three men; no shadow box
+under L* 20; no lit box more than 2 L* under today's; nothing at 255 on skin; of the rows that hold, the lowest.
+
+WORSE FIRST: no row without a shadow holds the line. Donnie's box under the nose stands over his forehead at every
+height. From 0.625 m up Vince's cheek is more than 2 L* under today's.
+
+| the wide light (strength 3, decay 0) | forehead | cheek | under brow | under nose | under chin | shadows under lit | draws a sample |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| today: at the bulb, no shadow | 67.7, 67.5, 68.2 | 72.0, 66.2, 73.3 | 66.2, 65.5, 66.9 | 65.1, 59.4, 70.6 | 34.1, 42.9, 34.5 | yes, yes, NO | 234 |
+| at the bulb, a shadow (trial A) | - | - | 65.4, 64.4, 64.8 | 64.2, 58.8, 70.4 | 25.8, 32.2, 29.7 | yes, yes, NO | 272 |
+| 0.5 m up, no shadow | 68.0, 67.7, 67.9 | 72.4, 64.6, 71.9 | 58.0, 56.0, 58.0 | 62.7, 55.3, 68.0 | 25.8, 31.8, 29.7 | yes, yes, NO | 234 |
+| 0.625 m up, no shadow | 67.7, 67.3, 67.4 | 72.3, 63.8, 71.4 | 55.8, 53.5, 55.7 | 62.3, 54.7, 67.5 | same | yes, yes, NO | 234 |
+| 0.75 m up, no shadow | 67.2, 66.8, 66.9 | 72.1, 63.1, 70.9 | 53.7, 51.0, 53.6 | 62.0, 54.1, 67.2 | same | yes, yes, NO | 234 |
+| 0.875 m up, no shadow | 66.7, 66.4, 66.4 | 71.9, 62.4, 70.4 | 51.8, 48.7, 51.7 | 61.7, 53.7, 66.9 | same | yes, yes, NO | 234 |
+| 1.0 m up, no shadow | 66.3, 65.9, 66.0 | 71.7, 61.7, 70.0 | 50.0, 46.7, 50.0 | 61.4, 53.3, 66.7 | same | yes, yes, NO | 234 |
+| 1.25 m up, no shadow | 65.3, 65.0, 65.1 | 71.2, 60.5, 69.2 | 46.9, 43.3, 47.3 | 61.0, 52.6, 66.3 | same | yes, yes, NO | 234 |
+| 0.5 m up, a shadow cut to the heads' height (trial B) | 68.0, 67.7, 67.9 | 72.4, 64.6, 71.9 | 50.9, 48.7, 51.2 | 51.5, 46.3, 62.8 | 25.8, 31.8, 29.7 | yes, yes, yes | 260 |
+
+- The bulb is 1.61 m up and the ceiling 2.6 m: 1.0 m up is 0.01 m over the ceiling. The wide light has no body, so
+  nothing is seen of that, but say it if a height over 0.99 m is ever asked.
+- The wall boxes do not move in any row (60.8, 28.4, 52.9): the wall's light is baked. 0 pixels at 255 on skin in
+  every row. No shadow box under L* 20 (lowest 25.8). The chin's box does not move with the height.
+- A shadow with the lamp's own bias numbers (-0.002, 0.012) changed no box of a face. The numbers that do:
+  bias -0.0005, normal bias 0.003.
+- kit/03's check "a man's shadow on the table and the wall": with trial A (the room's baked light reads the wide
+  light's shadow too) the head's shadow falls on the wall behind Sal's neck (rows 1065 to 1218 of 1280 in his close
+  still); none on the table.
+
+The frame's cost (`node src/world/bench/cost.mjs`, room.v1 at 1280x720; the preview still by hand with the same
+call, as the lead allowed):
+
+| tree | draws a sample | triangles film / rough | textures | film | preview | rough, first / second |
+| --- | --- | --- | --- | --- | --- | --- |
+| today | 234 | 391,986 / 55,671 | 18 | 13.37 s | 4.54 s | 2.04 / 1.98 s |
+| trial A: a shadow as deep as the lamp's reach | 272 | 394,398 / 58,083 | 20 | 15.09 s | 5.12 s | 2.09 / 2.08 s |
+| trial B: 0.5 m up, the shadow's box 0.58 to 1.05 m | 260 | 393,318 / 57,003 | 20 | 13.51 s | 4.85 s | 2.89 / 2.18 s |
+
+Trial B's 26 more draws are 1,332 triangles: which 26 things they are I did not list (UNKNOWN).
+
+How a light's casters can be cut (reading of `node_modules/three/src/renderers/webgl/WebGLShadowMap.js`): line 511
+tests a caster against the VIEW camera's layers, not the shadow camera's, so layers cannot cut one light's casters.
+Line 515 draws a caster only if it meets the shadow camera's box. So the cut is the shadow camera's own near and
+far: with the light 2.11 m up, near 0.58 m and far 1.05 m keep the band from 1.53 m (the shade's rim) down to
+1.06 m (crowns stand at most 1.48 m up, chins at least 1.12 m, the felt at 0.74 m).
+
+The trial trees, line for line (never pushed):
+- Trial A, `src/world/lights.ts`: in place of `wide.castShadow = false;`: `wide.castShadow = true;`,
+  `wide.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);`, `wide.shadow.bias = -0.0005;`,
+  `wide.shadow.normalBias = 0.003;`, `wide.shadow.focus = 0.9;`, `wide.shadow.radius = g.lamp.shadowRadius;`,
+  `wide.shadow.camera.near = 0.1;`, `wide.shadow.camera.far = g.lamp.reachM;`; and after
+  `wide.intensity = live.wide;`: `wide.castShadow = live.wide > 0;`. In `src/world/materials.ts` the baked
+  material's shade became `min(shade, getShadow(spotShadowMap[1] ...))` so that the walls take the shadow.
+- Trial B: trial A's lines in `lights.ts` with near 0.58 and far 1.05, and `wide.position.y += 0.5;` after
+  `wide.position.copy(lamp.position);`. `materials.ts` not touched.
+
+### What the lead ruled (B216, 12:16 PM), and how each commit comes off alone
+
+Both, as two commits: the height alone (`53445144`), then the cut shadow on top of it (`cfc3f8aa`). MEASURED on the
+tree of each commit with the game's own light (not a try): `53445144` reads the "0.5 m up, no shadow" row and
+`cfc3f8aa` reads trial B's row, each to 0.1 L*.
+
+- The cut shadow off alone: `git revert cfc3f8aa`. What changes back: the wide light keeps its height and loses its
+  shadow; the draws go back to 234 a sample; Donnie's box under the nose stands over his forehead again (68.0
+  against 67.9); the test goes back to "one shadow, the lamp's own".
+- The height off alone, the shadow kept: NOT a plain revert, since the second commit's lines sit on the first's.
+  Set `lightGroups.lamp.wide.upM` to 0 and change the test's `expect(up).toBe(0.5)`. The band's near and far are
+  measured from the light, so they then move by the same 0.5 m (0.08 and 0.55), which puts the lamp's shade in the
+  band: not measured. With a shadow at the bulb Donnie's line did not hold (trial A's row).
+- Both off: `git revert cfc3f8aa 53445144`, in that order. What changes back: the wide light at the bulb with no
+  shadow, the rows of "today" above.
+
+After the two commits a third, `efdd7c55` (B223), changed what is walked into the cut shadow's picture and no
+pixel: see "what is drawn into the cut shadow" below. NOT MENDED and found after: the band's floor is seen as a
+step in the shade on a built body's back (below).
+
+## The eyes (a table; no change)
+
+Pixels at 255 in any channel; the largest spot at 255; the largest spot of L* 90 and more. MEASURED with
+`python3 src/world/bench/eyes.py close STILL...` and `... v1 STILL...`.
+
+| still | eye | at 255 | largest spot at 255 | L* 90 and more | of pixels |
+| --- | --- | --- | --- | --- | --- |
+| close, today | Sal L | 4 | 4 (3x3) | 26 (7x6) | 5,220 |
+| close, today | Sal R | 4 | 2 | 23 (7x6) | 5,220 |
+| close, today | Vince R | 12 | 7 (3x3) | 15 (5x4) | 5,428 |
+| close, today | Vince L | 0 | 0 | 0 | 4,859 |
+| close, today | Donnie L | 13 | 13 (3x5) | 11 | 5,474 |
+| close, today | Donnie R | 5 | 5 (2x3) | 3 | 4,972 |
+| seat (room.v1), today | Sal, each eye | 0 | 0 | 1 | 119 |
+| seat, today | Vince R | 4 | 2 (2x2) | 5 | 455 |
+| seat, today | Donnie L | 5 | 5 (2x3) | 4 | 442 |
+| seat, today | Donnie R | 3 | - | - | 372 |
+| F1's copy, box 463,333,80,34 (his right) | - | 5 | 4 (3x2) | 11 (5x3) | 2,720 |
+| F1's copy, box 652,331,80,34 (his left) | - | 0 | 0 | 11 (5x3); lightest 98.2 | 2,720 |
+| close, 0.5 m up with the cut shadow (trial B) | Sal L / R | 0 / 0 | 0 | 4 (3x3) / 3 (2x3) | 5,220 |
+| close, trial B | Vince R | 5 | 5 (3x2) | 4 (3x2) | 5,428 |
+| close, trial B | Donnie L / R | 16 / 5 | 16 (4x6) / 5 (2x3) | 11 (3x5) / 2 | 5,474 / 4,972 |
+
+## Seen, and not this folder's to mend
+
+- The dark field with a straight hard edge on the side of the built head, behind the brow (the lead and two
+  reviewers saw it): it is paint of the head's file. MEASURED by reading the points of `sal-head.film.glb`, mesh
+  `head`, `COLOR_0`: a band painted linear 0.12, 0.07, 0.05 (skin is 0.62, 0.34, 0.27) on each side, on his left
+  842 of the 2,893 points with x over 0.05 m; from y -0.039 to +0.045 m (0 is between the eyes), from z about
+  -0.01 back to -0.18, the ear left skin; its top edge level, its front edge upright. The lead passed it to the
+  head's builder.
+- One clay (read only, ruled by the lead at 12:01 PM): the head's mesh wears a white material `clay_head`,
+  roughness 0.8, with its paint in `COLOR_0` (skin `#ce9e8e` on 7,949 of 17,777 points); the world's clay is
+  `#d9a08e` / `#a8604c`. The look's config is the one home of the skin's colour; the head's builder and the scene
+  do the rest. `src/world/bench.ts`, `addHead`, already wears the world's clay with the paint kept.
+
+## The kegs' steel (not spent; one try, the tree put back)
+
+- Read on V1 at today's light: the keg's box (884,525,155,97 of 2720x1530) reads L* 24.0, a* 3.8, b* 11.5; on
+  V1's copy the keg's plain steel (884,509,136,50) reads 48.1, 15.9, 12.5. So the copy's keg is twice as light and
+  redder. The third owner's frame numbers (41.5) were from an older light.
+- The "before" (B197): a mix at today's weights, nothing changed. V1 16.053 (largest 29.841, r3c1), V2 15.873
+  (36.249, r3c1), V3 19.145 (40.78, r3c1). `out/work/world/m46/game/mixbefore.*` on my machine.
+- ONE TRY on V1, no bake: `colourA` `#877179`, `colourB` `#554549` (today `#636160`, `#383634`). V1's mean 16.053
+  to 15.720; patch r2c2 12.251 to 7.257; no other patch moved by 0.0005; the keg's box 24.0, 3.8, 11.5 to 32.4,
+  12.7, 12.5. The bake's grey for the kegs is the mean of the two colours' light: 0.0789 today, more with this try,
+  so the lamp's group must be baked again in both sets before it is kept. In V2 the keg is behind Donnie's stand-in.
+- To spend it: the bake (425 s film; rough STATED 524 s), `bash pipeline/look/bench/m46/game.sh after` (2 min
+  40 s), `python3 pipeline/look/bench/m46/patches.py out/work/world/m46/game`, the table and three JPEGs to the
+  lead, and his word.
+
+## The whole run, the first still read three times, and what is drawn into the cut shadow (all MEASURED)
+
+- THE WHOLE RUN, alone on the machine, on `14538925` (holds both commits of the men's light and main 5613a334):
+  `npx vitest run`, 12:19:14 to 12:26:23 PM, 428.72 s. Test files: 129 passed, 3 skipped, 0 failed (132). Tests:
+  1,432 passed, 22 skipped, 0 failed (1,454). Once more on `aed4f7e6` (holds `efdd7c55` and
+  main d93f8f5d), alone: 12:47:09 to 12:56:54 PM, 584.22 s. Test files: 141 passed, 3 skipped, 0 failed (144).
+  Tests: 1,546 passed, 22 skipped, 0 failed (1,568). The worse number: it took 155 s longer than the first, with
+  12 more test files from main; why it is that much longer is UNKNOWN.
+- THE ROUGH TIER'S FIRST STILL, three reads on each tree (`node src/world/bench/cost.mjs`, room.v1 1280x720):
+
+| tree | rough, first still | mean | rough, second still | mean |
+| --- | --- | --- | --- | --- |
+| `14538925` (height + cut shadow), 260 draws | 2.13 s, 1.98 s, 2.35 s | 2.15 s | 1.93 s, 2.33 s, 2.16 s | 2.14 s |
+| today's light (`lights.ts` and `look.json` of `0bfa5fcf` on the same tip), 234 draws | 2.04 s, 1.92 s, 2.21 s | 2.06 s | 1.86 s, 1.94 s, 2.04 s | 1.95 s |
+
+  The cut shadow's means are higher by 0.09 s and 0.19 s. The three reads of one tree spread by 0.29 to 0.40 s, more
+  than either difference: three reads do not tell the two trees apart on this machine. The 2.89 s of my 12:15 mail
+  was one read and did not come again.
+- WHAT IS DRAWN INTO THE CUT SHADOW'S PICTURE (`node src/world/bench/casters.mjs`, 15 s; it walks the scene the way
+  three.js does for a shadow and prints every thing by name, shape and height). On `14538925`: 26 things, 26 draws,
+  1,332 triangles, all of them the three stand-ins: 8 head things (3 head balls of 252 triangles, 3 small boxes on
+  the heads, Sal's cigar, Vince's toothpick), 3 necks, 3 torso boxes (tops at 1.11 to 1.14 m: the top 5 to 8 cm is
+  in the band and casts), 12 arm cylinders (the 6 upper ones top out at 1.09 to 1.11 m; the 6 lower ones at 0.85 to
+  0.92 m, wholly under the band: drawn and clipped away whole). Nothing of the room, the table, the chairs, the lamp
+  or the kegs casts into it. So "cut to the three heads alone" was wrong: what lands in the picture is what stands
+  between 1.06 and 1.53 m: heads, necks, the torsos' top edge and the upper arms' top edge.
+- THE SIX DRAWS FOR NOTHING, MENDED (`efdd7c55`, B223). three.js asks only whether the BALL around a thing meets a
+  shadow's box. The wide light's picture now asks the thing's own BOX too (its geometry's box at the place it is
+  drawn at in this frame). No name and no list is read. MEASURED: draws a sample 260 to 254 on film and on rough
+  (triangles 393,318 to 393,126; 57,003 to 56,811); `casters.mjs` lists 20 things (the six lower arms gone); the
+  three close stills and the seat's still with the heads stood, before (`14538925`) against after, byte for byte
+  the same (`cmp`), four of four. Preview's draws were not read apart: UNKNOWN. Off alone: `git revert efdd7c55`
+  (the draws go back to 260; no pixel changes).
+- WITH A BUILT BODY THE RULE DOES NOTHING (MEASURED on the scratch tree of "The band's floor on a built body"
+  below): Sal's body is 10 skinned meshes, 29,700 triangles, and `src/scenes/sal/built/load.ts` sets every skinned
+  mesh never culled, so three.js walks all 10 into every shadow's picture without asking. Five of them lie wholly
+  under 1.06 m at rest (shoes, trousers, ring, buttons, pocket square: 6,088 triangles). My rule keeps three.js's
+  answer for a skinned mesh, since its geometry's box is its rest pose. The request, sent to the lead for the
+  scene's owner at 12:45 PM: in `load.ts`, give a mesh that can never rise over 1.06 m a bounding ball that holds
+  every pose and leave culling on. Not done; not this folder's.
+
+## Does skin clip? (the lead's mail of 12:40 PM; all MEASURED in the page's own drawing)
+
+The scene's last owner read 93.3% of a cheek's box at 255 in its own bench. In the page: no pixel of skin is at 255
+on any tier under either light.
+
+- Nearest to 255: the built Sal in the page (the scratch tree below, film, the tip's light, the player's eye, 1280
+  px, frame 33): the back of his right hand, box (394,907)-(477,991): mean 250.2, 235.5, 220.3, lightest channel
+  252, 0 of 6,972 px at 255. Cheek (644,405)-(716,501): 242.2, 217.3, 192.7, lightest 245. Nose 239.3, 212.6,
+  187.1, lightest 245. Forehead 227.2, 187.3, 153.1.
+- My bench (`men.mjs`, close stills, the head's file at the three places; rough with the rough file): 0 px at 255
+  in every skin box, every man, film, preview and rough, under main's light (`lights.ts` and `look.json` of
+  `0bfa5fcf`) and under the tip's. Lightest channel on skin 232 (under Donnie's nose). In the whole still the only
+  pixels at 255 are on the eyes' rows, Sal / Vince / Donnie: main's light film 8 / 12 / 18, preview 8 / 10 / 19,
+  rough 4 / 4 / 11; the tip's light film 0 / 5 / 21, preview 1 / 4 / 20, rough 1 / 2 / 15 (of 1,638,400).
+  Commands: `bash out/work/world/clip.sh` was four runs of
+  `node src/world/bench/men.mjs --head HEAD.glb --trials pipeline/look/bench/m46/built.json --lamp 1 --views close --tier TIER --out DIR`
+  (preview 25 s, rough 12 s), then a count of pixels with any channel at 255 in each box of `*.boxes.json`.
+- NOT EXPLAINED: the built Sal's cheek in the scene's tree reads lighter (lightest 245) than the same head's file
+  stood by my bench (222 to 229). The scene dresses the head by `src/scenes/sal/built/wear.ts`; my bench stands the
+  file as it is. UNKNOWN which the game keeps.
+- WHY THE SCENE'S BENCH READ 255 (READ): the page's last step is the sampler's grade (`src/core/sampler.ts` lines
+  64-93 and 223-234: exposure, the ACES curve, gain, lift, saturation; three.js's own tone mapping is off while
+  the samples are drawn, lines 164-165; `src/capture/api.ts` line 71 sets the output's colour space). The scene's
+  bench (`src/scenes/sal/built/bench.page.ts` lines 26-36) has its own renderer with no tone curve at all unless
+  the address says `grade=aces`, and then it still skips the page's gain, lift and saturation. So it reads
+  brighter than the page. No change of the men's light was made for it.
+
+## The band's floor on a built body (the lead's d of 12:16 PM; MEASURED; nothing pushed; the band not moved)
+
+- THE STEP IS THERE. three.js lights every point that lies beyond the far end of a shadow's picture. So the band's
+  floor (1.06 m) cuts not only what casts but also what takes the shade: the head's shade on Sal's own back and
+  shoulders stops level at 1.06 m.
+- From behind him (camera at 0.35, 1.45, -1.75, aimed at 0, 1.08, -0.85, 50 degrees, 1280 px): the shade on the
+  top of his back is 10 to 17 steps of 255 deep; column x 620 reads 24.5 to 24.7 on rows 653 to 673, 27.2 on row
+  677, 33.7 on row 681: 9 steps in 8 rows. With the shadow off the same rows read 37.7 down to 29.5, then 36.4.
+  The floor falls on row 665 at his middle.
+- From his right (1.25, 1.2, -0.85; 40 degrees): on the sleeve under the shoulder, column x 420: 100.6, 103.0,
+  107.7 on rows 706 to 714, 112.5 on row 718 (shadow off: 113.7, 112.4, 111.9, 112.5).
+- From the player's eye (0, 1.2, 0.9; 30 degrees): nothing on his chest (columns x 500 and x 900 show no shade
+  near rows 667 to 685); on his right sleeve (x 330) 5.9 steps ending in 3 rows at row 693.
+- Under rows 697 to 724 no pixel changes in any of the four stills.
+- What would change it (NOT tried): a lower `farM` (the shade reaches further down, hands and arms begin to cast,
+  more draws), or a fade of the shade toward the floor in the shadow's shader. The lead's ruling.
+- To make it again (about 6 minutes; never push the scratch tree):
+  1. `git worktree add --detach out/work/saltree origin/agent/scene-sal`, then in it
+     `git merge --no-ff -m "scratch" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/agent/blender-sal`
+     and the same with `origin/agent/world`; link `node_modules` and `.tools` from the clone.
+  2. Put the head's two files in `out/work/look/ict_facekit/` of that tree; `bash pipeline/blender/sal/make_body.sh quick`
+     (about 2 minutes here; it prints the same sha256 twice).
+  3. Copy `sal-body.film.glb`, `sal-body.rough.glb`, `sal-head.film.glb`, `sal-head.rough.glb` to
+     `public/assets/men/` and set `BUILT_FILES_ON_MAIN = true` in `src/scenes/sal/built/shipped.ts` (scratch only).
+  4. A script like `men.mjs` that opens the page (`openPage`, film, 1280x1280, query `bench=men`, `lamp=1`), loads
+     the take of `hand.before-draw`, and for each camera calls `window.vrPoker.setCamera(place, aim, fov)` and
+     `window.vrPoker.still("room.v1", 33)`: 4 stills 110 s. Mine was `src/world/bench/sald.mjs` in the scratch
+     tree; it is gone with my machine.
+  5. The same again with `wide.castShadow = false` in the scratch tree's `lights.ts`; subtract the two stills.
+
+## Commands, with their minutes (MEASURED on this machine unless said)
+
+| what | command | time |
+| --- | --- | --- |
+| Blender | `bash pipeline/blender/install.sh` | 68 s |
+| the lamp's bake, film | `.tools/blender/blender --background --factory-startup --python pipeline/blender/room/build_room.py -- pipeline/blender/room/room.layout.json public/models/room/room.film.glb --set film --light public/models/room/room.film.light.png --light-groups lamp` | 425 s |
+| a mix | `.tools/blender/blender --background --factory-startup --python pipeline/blender/room/mix_light.py -- public/models/room/room.film.light.png --set film` | 5 s |
+| two light files compared | `python3 pipeline/blender/room/same_light.py A.png B.png` | 2 s |
+| V1 to V3 of the game with patches, then the cost | `bash pipeline/look/bench/m46/game.sh NAME` | 2 min 40 s |
+| one seat still with patches | `node tools/still.mjs --view room.v1 --preset hand.before-draw --format 2720x1530 --tier film --out X.png` then `node tools/measure.mjs patches --frame X.png --picture out/work/world/refs/V1.png --view room.v1` | 48 s |
+| the frame's cost | `node src/world/bench/cost.mjs` | 39 s |
+| the preview still, by hand | `node tools/still.mjs --view room.v1 --preset hand.before-draw --format 1280x720 --tier preview --out X.png` | 13 s |
+| close stills of the heads | `node src/world/bench/men.mjs --head out/work/sal-head.film.glb --trials TRIALS.json --lamp 1 --views close --out DIR` | 15 stills 195 s; 12 stills 172 s; 3 stills 72 s |
+| the seat's still with the heads | the same with `--views v1` | 1 still 103 s; 2 stills 128 s |
+| the boxes' table | `python3 src/world/bench/boxes.py table DIR on TRIAL...` | 2 s |
+| the eyes | `python3 src/world/bench/eyes.py close STILL...` | 1 s |
+| what is walked into each shadow's picture | `node src/world/bench/casters.mjs` | 15 s |
+| Sal's body, the two files | `bash pipeline/blender/sal/make_body.sh quick` (on `origin/agent/blender-sal`, the head's two files in `out/work/look/ict_facekit/`) | about 2 min (STATED by its owner: 1 min 18 s) |
+| the built Sal from four cameras | the scratch script of "The band's floor on a built body" | 4 stills 110 s |
+| close stills at another tier | `men.mjs ... --tier preview` or `--tier rough` with the rough head file | preview 25 s, rough 12 s |
+| the types | `npx tsc --noEmit` | 2 s |
+| my tests | `npx vitest run tests/world tests/room` | 4 s (74 passed in 10 files) |
+| the whole run | `npx vitest run` | 428.72 s (7 min 9 s), alone; on `aed4f7e6` 584.22 s (9 min 44 s) |
+
+One stills job at a time. Do not change `src/` or `config/` while a stills job is loading its page.
+
+## What differed from the brief, and faults of mine (said, not hidden)
+
+- The brief's step "the lamp's bake in both sets" for the kegs was not reached: the lead put the men's light first.
+- My push of `0bfa5fcf` went out while main had moved to c4e55ec7 in the seconds between my merge and my push
+  (records only, in `kit/`). It was merged at the next push.
+- The test of the stripe at two poses is arithmetic, not a drawn sleeve.
+- I wrote "the shadow's casters cut to the three heads alone". It was wrong: 18 of the 26 draws were not heads, and
+  6 of them cast nothing. Listed at 12:28 PM, the six mended in `efdd7c55`.
+- The 2.89 s I sent for the rough tier's first still with the cut shadow was one read. Three reads did not show it.
+- I wrote at 12:15 PM, by reading, that what is under 1.06 m "casts none in this light and takes none", and did not
+  say that this makes a level edge of shade on a body. The step on Sal's back was drawn and measured at 12:47 PM,
+  after both light commits were pushed. It is not mended (the lead's ruling B233).
+- The second whole run was started on `aed4f7e6`, before this file's commit; this file's commit changes two text
+  files only.
+- The first keg numbers I worked with (the third owner's frame L* 41.5) were stale; I read the frame again.
+
+## Next steps for a fresh owner, in order
+
+1. THE STEP AT THE BAND'S FLOOR (the first open piece; the lead's ruling B233, 12:49 PM: no change by the fifth
+   owner; the cut shadow goes into join 31 named with this fault; the page draws the stand-ins today, and the step
+   is mended before the built Sal is on it). My numbers and how to make the four stills again are in "The band's
+   floor on a built body". In this order, none of it tried, none of it measured:
+   - FIRST, before any change: the step from the player's eye on VINCE's and DONNIE's places, where a man is seen
+     partly from his side. No built body of theirs exists yet: stand Sal's built body at their places in a scratch
+     tree, or wait for theirs, and read the rows of pixels with the cut shadow on and off, as I did for Sal.
+   - (a) The band's floor lowered to the height of the table's top (0.74 m: `lightGroups.lamp.wide.shadow.farM`
+     1.37 with `upM` 0.5), so that the level edge falls where the table hides his body from the seat. Measure the
+     draws (`cost.mjs`, `casters.mjs`) and what the arms and hands then cast (close stills, the seat's still, the
+     hands' view), and the men's rows again (`men.mjs --views close`, `boxes.py table`).
+   - (b) The picture reaching lower while only what stands in the band casts: a depth material of its own with a
+     clip plane at the band's floor in the shadow's pass (three.js: `customDepthMaterial` on the casters, or
+     clipping planes in the shadow's pass), so that what takes the shade is not cut where what casts is.
+   - (c) A fade of the shade toward the floor in the shadow's shader.
+   For each: a trial tree, the rows of pixels before and after from the four cameras, the men's rows, the draws,
+   the seat's patches, the lamp-off still (0 pixels may differ). Do not move the band to hide the line without
+   the lead's word.
+2. THE BUILT BODY IN THE CUT SHADOW: 10 skinned meshes a man are walked in whole. The request for the scene's
+   owner is written above; when `load.ts` gives bounds, read `casters.mjs` again with the built Sal.
+3. THE KEGS' STEEL (look 10 of 12, waits behind the men's light by the lead's word): the try is in "The kegs'
+   steel". The lamp's group is baked again in both sets before it is kept (film 425 s; rough STATED 524 s).
+4. THE 2,856 LAMP TEXELS with no known cause: in "The proof for step 3", with the commands. Not chased, by the
+   lead's word B197, unless a look's patches move because of them.
+5. Donnie's and Vince's eyes at 255 (5 to 21 px a close still; "The eyes"): a table, no change made.
+6. The seat's patches with a built body: read V1 again when the three bodies are in the page (today's table is
+   with the head's file stood on the stand-ins).
+7. Draws a sample: 254 against the rough tier's aim of 100 (STATED aim, no gate). Not started.
+8. Job 5 of my brief: the third owner's step 4 and the first owner's steps 3 and 5 to 9, in their hand-overs below.
+9. Before any push: `git fetch origin`, then
+   `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`,
+   `npx tsc --noEmit`, `npx vitest run tests/world tests/room`, `git status --short references/approved` (must print
+   nothing), `git push origin agent/world`.
+
+# (fourth owner) src/world and the room's light: hand-over from the fourth builder of the look
 
 Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:14 AM at the end of this part. Branch `agent/world`. My start
 was 9:59 AM, my limit 11:59 AM. Read first: `pipeline/look/bench/MEN-LIGHT-BUILT.md` (the whole record of this

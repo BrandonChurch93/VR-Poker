@@ -260,3 +260,95 @@ each), the patches the same (16.053, 15.873, 19.145). The cost moved by main's w
 the light: draws a sample 638 -> 234, triangles 391,606 -> 391,986 (film) and 55,291 -> 55,671 (rough), programs
 17 -> 18, geometries 132 -> 107; drawn in: film 12.35 s, rough 2.07 and 1.97 s. The three close stills of the
 built heads are also the same as before the merges, pixel for pixel.
+
+## The fifth builder's rows (Dec 2 2026, 11:42 AM to 12:16 PM MT): the height of the wide light, and a shadow on it
+
+All on the lead's head files stood at the three men's places (`src/world/bench/men.mjs`), close film stills 1280 px
+a side, lamp on, L*; Sal, Vince, Donnie. Lit boxes: forehead, cheek. Shadow boxes: under the brow, the nose, the
+chin. The lead's line for a pick (12:01 PM): every shadow box under every lit box for all three men; no shadow box
+under L* 20; no lit box more than 2 L* under today's; nothing at 255 on skin; of the rows that hold, the lowest.
+
+WORSE FIRST: no row without a shadow holds the line. Donnie's box under the nose stands over his forehead at every
+height. From 0.625 m up Vince's cheek is more than 2 L* under today's.
+
+| the wide light (strength 3, decay 0) | forehead | cheek | under brow | under nose | under chin | shadows under lit | draws a sample |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| today: at the bulb, no shadow | 67.7, 67.5, 68.2 | 72.0, 66.2, 73.3 | 66.2, 65.5, 66.9 | 65.1, 59.4, 70.6 | 34.1, 42.9, 34.5 | yes, yes, NO | 234 |
+| at the bulb, a shadow (trial A) | - | - | 65.4, 64.4, 64.8 | 64.2, 58.8, 70.4 | 25.8, 32.2, 29.7 | yes, yes, NO | 272 |
+| 0.5 m up, no shadow | 68.0, 67.7, 67.9 | 72.4, 64.6, 71.9 | 58.0, 56.0, 58.0 | 62.7, 55.3, 68.0 | 25.8, 31.8, 29.7 | yes, yes, NO | 234 |
+| 0.625 m up, no shadow | 67.7, 67.3, 67.4 | 72.3, 63.8, 71.4 | 55.8, 53.5, 55.7 | 62.3, 54.7, 67.5 | same | yes, yes, NO | 234 |
+| 0.75 m up, no shadow | 67.2, 66.8, 66.9 | 72.1, 63.1, 70.9 | 53.7, 51.0, 53.6 | 62.0, 54.1, 67.2 | same | yes, yes, NO | 234 |
+| 0.875 m up, no shadow | 66.7, 66.4, 66.4 | 71.9, 62.4, 70.4 | 51.8, 48.7, 51.7 | 61.7, 53.7, 66.9 | same | yes, yes, NO | 234 |
+| 1.0 m up, no shadow | 66.3, 65.9, 66.0 | 71.7, 61.7, 70.0 | 50.0, 46.7, 50.0 | 61.4, 53.3, 66.7 | same | yes, yes, NO | 234 |
+| 1.25 m up, no shadow | 65.3, 65.0, 65.1 | 71.2, 60.5, 69.2 | 46.9, 43.3, 47.3 | 61.0, 52.6, 66.3 | same | yes, yes, NO | 234 |
+| 0.5 m up, a shadow cut to the heads' height (trial B) | 68.0, 67.7, 67.9 | 72.4, 64.6, 71.9 | 50.9, 48.7, 51.2 | 51.5, 46.3, 62.8 | 25.8, 31.8, 29.7 | yes, yes, yes | 260 |
+
+- The bulb is 1.61 m up and the ceiling 2.6 m: 1.0 m up is 0.01 m over the ceiling. The wide light has no body, so
+  nothing is seen of that, but say it if a height over 0.99 m is ever asked.
+- The wall boxes do not move in any row (60.8, 28.4, 52.9): the wall's light is baked. 0 pixels at 255 on skin in
+  every row. No shadow box under L* 20 (lowest 25.8). The chin's box does not move with the height.
+- A shadow with the lamp's own bias numbers (-0.002, 0.012) changed no box of a face. The numbers that do:
+  bias -0.0005, normal bias 0.003.
+- kit/03's check "a man's shadow on the table and the wall": with trial A (the room's baked light reads the wide
+  light's shadow too) the head's shadow falls on the wall behind Sal's neck (rows 1065 to 1218 of 1280 in his close
+  still); none on the table.
+
+The frame's cost (`node src/world/bench/cost.mjs`, room.v1 at 1280x720; the preview still by hand with the same
+call, as the lead allowed):
+
+| tree | draws a sample | triangles film / rough | textures | film | preview | rough, first / second |
+| --- | --- | --- | --- | --- | --- | --- |
+| today | 234 | 391,986 / 55,671 | 18 | 13.37 s | 4.54 s | 2.04 / 1.98 s |
+| trial A: a shadow as deep as the lamp's reach | 272 | 394,398 / 58,083 | 20 | 15.09 s | 5.12 s | 2.09 / 2.08 s |
+| trial B: 0.5 m up, the shadow's box 0.58 to 1.05 m | 260 | 393,318 / 57,003 | 20 | 13.51 s | 4.85 s | 2.89 / 2.18 s |
+
+Trial B's 26 more draws are 1,332 triangles: which 26 things they are I did not list (UNKNOWN).
+
+How a light's casters can be cut (reading of `node_modules/three/src/renderers/webgl/WebGLShadowMap.js`): line 511
+tests a caster against the VIEW camera's layers, not the shadow camera's, so layers cannot cut one light's casters.
+Line 515 draws a caster only if it meets the shadow camera's box. So the cut is the shadow camera's own near and
+far: with the light 2.11 m up, near 0.58 m and far 1.05 m keep the band from 1.53 m (the shade's rim) down to
+1.06 m (crowns stand at most 1.48 m up, chins at least 1.12 m, the felt at 0.74 m).
+
+The trial trees, line for line (never pushed):
+- Trial A, `src/world/lights.ts`: in place of `wide.castShadow = false;`: `wide.castShadow = true;`,
+  `wide.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);`, `wide.shadow.bias = -0.0005;`,
+  `wide.shadow.normalBias = 0.003;`, `wide.shadow.focus = 0.9;`, `wide.shadow.radius = g.lamp.shadowRadius;`,
+  `wide.shadow.camera.near = 0.1;`, `wide.shadow.camera.far = g.lamp.reachM;`; and after
+  `wide.intensity = live.wide;`: `wide.castShadow = live.wide > 0;`. In `src/world/materials.ts` the baked
+  material's shade became `min(shade, getShadow(spotShadowMap[1] ...))` so that the walls take the shadow.
+- Trial B: trial A's lines in `lights.ts` with near 0.58 and far 1.05, and `wide.position.y += 0.5;` after
+  `wide.position.copy(lamp.position);`. `materials.ts` not touched.
+
+The seat's still room.v1 with the built heads stood (film, 2720x1530, lamp on), V1's 15 patches against the copy:
+
+| row | mean | r2c5 (at Donnie's place) | r2c1 (at Vince's place) | r1c5 | r2c3 | r3c1 | r3c5 | r1c1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| today | 13.761 | 15.464 | 15.506 | 12.542 | 11.417 | 29.841 | 21.593 | 8.719 |
+| 0.5 m up, no shadow | 13.914 | 17.304 | 16.726 | 14.209 | 10.238 | 29.266 | 21.345 | 8.301 |
+| 0.5 m up, the cut shadow | 14.094 | 19.350 | 17.759 | 14.209 | 10.238 | 29.266 | 21.345 | 7.917 |
+
+WORSE: the mean and the patches r2c5, r2c1 and r1c5 stand farther from the copy with both. In r2c5 the frame's L* is
+21.7, 19.8, 17.6 against the copy's 36.6; in r2c1 26.1, 24.9, 23.8 against 41.5. The men in this still are stand-in
+bodies with built heads.
+
+Lamp off (room.v1 at 1360x765, film): the height alone against today 0 of 1,040,400 pixels differ; trial B against
+today 0 differ. Both go out with the lamp.
+
+Eyes at 255 on the seat's still: Vince R 2 with both (today 4); Donnie L 5 and R 3 (the same as today); Sal 0.
+
+A body that reaches into the band (by reading; not drawn): nothing on the wall (its light is baked and reads the
+lamp's shadow only); a hand lifted to a face shades that man's own face where it stands between the light and the
+face; another man's face only if the hand stands on the line from the light (over the table's middle, 2.11 m up) to
+that face; what is under 1.06 m casts none in this light and takes none.
+
+### After the two commits (the fifth builder, 12:28 to 12:50 PM; all MEASURED)
+
+- What is walked into the cut shadow's picture: 26 things with the three stand-ins, 18 of them not heads, 6 of them
+  (the lower arms) wholly under the band; mended in `efdd7c55` (a thing's own box against the picture's box): 20
+  things, draws a sample 260 to 254, the four stills byte for byte the same.
+- Skin at 255 in the page's own drawing: none, on film, preview and rough, under main's light and the tip's.
+- THE BAND'S FLOOR IS SEEN AS A STEP ON A BUILT BODY: the head's shade on Sal's back ends level at 1.06 m (9 steps
+  of 255 in 8 rows from behind; 9 to 12 steps in 4 to 6 rows from his right; nothing on his chest from the seat).
+  Not mended. The numbers, the cameras and the ways to measure are in `src/world/HANDOVER.md`, the fifth owner's
+  part, "The band's floor on a built body" and step 1 of its last list.
