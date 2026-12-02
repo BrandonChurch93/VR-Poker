@@ -898,6 +898,35 @@
     }
    ]
   },
+  "lamp.chain": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/lamp.chain.1",
+     "seconds": 0.73,
+     "loop": null,
+     "peakDb": -2.6,
+     "id": "lamp.chain.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/lamp.chain.2",
+     "seconds": 0.7,
+     "loop": null,
+     "peakDb": -1.4,
+     "id": "lamp.chain.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/lamp.chain.3",
+     "seconds": 0.84,
+     "loop": null,
+     "peakDb": -4.3,
+     "id": "lamp.chain.3",
+     "take": 1
+    }
+   ]
+  },
   "lamp.swing": {
    "kind": "sound",
    "pieces": [
@@ -1056,11 +1085,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "lamp.chain",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -6138,6 +6162,189 @@
     }
    },
    {
+    "id": "lamp.chain.1",
+    "row": "lamp.chain",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/lamp.chain.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.4,
+    "cut": {
+     "start": 0.11,
+     "end": 0.84
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.7
+    },
+    "seconds": 0.73,
+    "held": 1,
+    "loudDb": -20.6,
+    "brightHz": 4712,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lamp.chain.1.ogg",
+      "bytes": 12222,
+      "sha256": "4d7907dcca13c283",
+      "seconds": 0.73,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lamp.chain.1.mp3",
+      "bytes": 19028,
+      "sha256": "32b8ca106a3a2c92",
+      "seconds": 0.73,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lamp.chain.2",
+    "row": "lamp.chain",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/lamp.chain.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.01,
+     "end": 0.71
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.67
+    },
+    "seconds": 0.7,
+    "held": 1,
+    "loudDb": -23,
+    "brightHz": 4135,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lamp.chain.2.ogg",
+      "bytes": 13079,
+      "sha256": "401f6b2c8716743d",
+      "seconds": 0.7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.700 s on disk against 0.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lamp.chain.2.mp3",
+      "bytes": 18452,
+      "sha256": "3f98e843a7c7a8f3",
+      "seconds": 0.7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 33600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.700 s on disk against 0.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.7 dB against -6.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lamp.chain.3",
+    "row": "lamp.chain",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/lamp.chain.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 1.8,
+    "cut": {
+     "start": 0.09,
+     "end": 0.93
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.81
+    },
+    "seconds": 0.84,
+    "held": 1,
+    "loudDb": -24.8,
+    "brightHz": 6142,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lamp.chain.3.ogg",
+      "bytes": 14749,
+      "sha256": "76aa75ebc4dcdbc6",
+      "seconds": 0.84,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lamp.chain.3.mp3",
+      "bytes": 21332,
+      "sha256": "d72aeeff5c948c6f",
+      "seconds": 0.84,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "lamp.swing",
     "row": "lamp.swing",
     "kind": "one",
@@ -6659,11 +6866,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "lamp.chain",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
