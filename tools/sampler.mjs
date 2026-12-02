@@ -132,8 +132,8 @@ export const levelOf = (stats, pieces, mix) => {
 export const levelWords = (l) => {
   const reached = l.lufs === null ? "The loudness of this video could not be measured." : `Loudness of this video, MEASURED: ${l.lufs.toFixed(2)} LUFS, true peak ${l.truePeakDb.toFixed(2)} dB.`;
   const gain = `One gain for the whole video: ${signed(l.programGainDb)} dB.`;
-  const held = l.heldByPeak ? ` It was held by the peak of its loudest sound, so the video is ${l.shortOfProgramDb.toFixed(2)} dB under the ${l.programLufs} LUFS a finished video is brought to. No limiter and no gain of its own for any sound: each file is heard as it is.` : ` It reaches the ${l.programLufs} LUFS a finished video is brought to.`;
-  const beds = l.beds ? ` The ${l.beds === 1 ? "one bed" : `${l.beds} beds`} in it ${l.beds === 1 ? "plays" : "play"} ${signed(l.bedsAboveGameDb)} dB from the level the game's own mix sets a bed (${l.bedGameLufs} LUFS).` : "";
+  const held = l.heldByPeak ? ` It was held by the peak of its loudest sound, so the video is ${l.shortOfProgramDb.toFixed(2)} dB under the ${l.programLufs} LUFS a finished video is brought to. No limiter and no compressor: nothing is squeezed to get there.` : ` It reaches the ${l.programLufs} LUFS a finished video is brought to.`;
+  const beds = l.beds ? ` The ${l.beds === 1 ? "one bed" : `${l.beds} beds`} in it ${l.beds === 1 ? "plays" : "play"} ${Math.abs(l.bedsAboveGameDb).toFixed(2)} dB ${l.bedsAboveGameDb >= 0 ? "above" : "under"} the level the game's own mix sets a bed (${l.bedGameLufs} LUFS).` : "";
   return `${reached} ${gain}${held}${beds}`;
 };
 

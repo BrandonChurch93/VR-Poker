@@ -189,7 +189,7 @@ describe("the samplers: the cards' times and the levels", () => {
     expect(words).toContain("-32.06 LUFS, true peak -1.01 dB");
     expect(words).toContain("+10.47 dB");
     expect(words).toContain(`held by the peak of its loudest sound, so the video is ${held.shortOfProgramDb.toFixed(2)} dB under the ${cfg.mix.programLufs} LUFS`);
-    expect(words).toContain(`The 2 beds in it play +10.47 dB from the level the game's own mix sets a bed (${held.bedGameLufs} LUFS)`);
+    expect(words).toContain(`The 2 beds in it play 10.47 dB above the level the game's own mix sets a bed (${held.bedGameLufs} LUFS)`);
     const reached = levelOf({ lufs: cfg.mix.programLufs, truePeakDb: -6, programGainDb: 2, heldByPeak: false }, [{ class: "sound" }], cfg.mix);
     expect(reached).toMatchObject({ shortOfProgramDb: 0, beds: 0, bedsAboveGameDb: null });
     expect(levelWords(reached)).toContain(`It reaches the ${cfg.mix.programLufs} LUFS`);
