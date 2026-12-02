@@ -4,13 +4,13 @@
 import sounds from "../../sound/sounds.json";
 import { gameSystem, type GameSetup } from "../game/system";
 import { system as sound } from "../sound";
+import { system as ui } from "../ui/system";
 import { handsStandIn } from "./standins/hands";
 import { manStandIn } from "./standins/men";
 import { movesStandIn } from "./standins/moves";
 import { roomStandIn } from "./standins/room";
 import { talkJoin, type TalkJoin } from "./standins/talk";
 import { thingsStandIn } from "./standins/things";
-import { uiStandIn } from "./standins/ui";
 import type { System } from "./world";
 
 const radioPieces: readonly string[] = (sounds.music.pieces as { id: string }[]).map((p) => p.id).filter((id) => id.startsWith("radio."));
@@ -38,7 +38,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> = {}): SystemSet => {
     roomStandIn(radioPieces), //            src/scenes/room
     talk.system, //                         src/talk (the real engine; this join is kept in src/core/standins/talk.ts)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
-    uiStandIn(), //                         src/ui
+    ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: ["hands", "things", "moves", "sal", "vince", "donnie", "room", "ui"] };
+  return { systems, talk, game, standIns: ["hands", "things", "moves", "sal", "vince", "donnie", "room"] };
 };
