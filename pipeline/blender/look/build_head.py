@@ -819,7 +819,7 @@ def cigar_mesh(c, axis):
     """the cigar's own points (from its place a0), faces and materials."""
     V, P, M = [], [], []
     seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
-    stations = [(-c["insideM"], 0.45), (-c["insideM"] + 0.006, 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
+    stations = [(-c["insideM"], 0.45), (-c["insideM"] + c.get("endTaperM", 0.006), 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
     z = axis
     x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
     y = np.cross(z, x)
