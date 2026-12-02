@@ -26,6 +26,7 @@ import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLik
 import { BED_IDS } from "./book";
 import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
+import type { Manifest } from "./manifest";
 import { placeOf } from "./places";
 import { roomEars } from "./room";
 import { TUNING } from "./tuning";
@@ -116,6 +117,14 @@ export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
 const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
 
 /**
+ * THE BAND A ROW PLAYS THROUGH, in Hz, or null: what goes out of the one small speaker (the radio's
+ * bus) runs through the radio's band, and the tape through its own, wider one. One answer for the
+ * graph and for the level (addendum 011: a piece is levelled by its loudness after this band).
+ */
+export const bandOf = (row: Pick<SoundEvent, "id" | "kind" | "source">): readonly [number, number] | null =>
+  busOf(row) === "radio" ? (isTape(row) ? TUNING.tapeBandHz : TUNING.radioBandHz) : null;
+
+/**
  * THE LEVEL THE LIVE PLAYER GIVES A ROW'S PIECE, in decibels, before the row's own gain: the one
  * rule of src/sound/levels.ts, and for music played from a thing (Donnie's tape in the boombox,
  * kit/12-SOUND.md, section 7: "wider and louder") TUNING.tapeAboveRadioDb over the radio's level.
@@ -123,8 +132,25 @@ const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("ta
  * speaker, until the boombox is built and its level under the tape is set (Phase 6).
  */
 export const liveLevelOf = (row: Pick<SoundEvent, "id" | "kind" | "source">, piece: LevelPiece | null | undefined, mix: MixLevels): LevelAnswer => {
-  const answer = gainDbOf(levelClassOf(row), piece, mix);
+  // Levelled as heard (addendum 011, M39): a row that plays through a band is set by the list's lufsAfterBand.
+  const answer = gainDbOf(levelClassOf(row), piece, mix, { band: bandOf(row), id: row.id });
   return answer.class === "radio" && isTape(row) ? { ...answer, gainDb: answer.gainDb + TUNING.tapeAboveRadioDb, targetLufs: (answer.targetLufs as number) + TUNING.tapeAboveRadioDb } : answer;
+};
+
+/**
+ * THE CHECK AT LOAD (the lead's word, 2 December 2026; M39): every piece of the list that plays
+ * through a band and has a loudness has its loudness after the band too. Else it throws the error
+ * of `gainDbOf`, which names the row and the band, before a night starts and not in the middle of
+ * one. The list tells the band by the item's id and kind alone: what goes out of the small speaker.
+ * A piece with no loudness at all is not this error (M31: the row with no level, named and counted).
+ */
+export const checkBands = (manifest: Manifest, mix: MixLevels): void => {
+  for (const [id, item] of Object.entries(manifest.items)) {
+    if (item.kind === "line") continue;
+    const row = { id, kind: item.kind === "music" ? ("music" as const) : ("sound" as const), source: null };
+    if (bandOf(row) === null) continue;
+    for (const piece of item.pieces) liveLevelOf(row, piece, mix);
+  }
 };
 
 /**
@@ -239,6 +265,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
 
   // ---- the graph that never changes ----
   const master = gainNode(0);
+  // THE MASTER'S LEVEL (the manager's call M41, point 2): mix.pageMasterDb, 0 dB today. It is the one
+  // number by which everything the page plays can be tried lower at Review stop 2. No level is moved by it now.
+  const masterLevel = gainOfDb(config.mix.pageMasterDb);
   // The guard (decision B74): a fixed curve between the master and the output. Under
   // mix.truePeakMaxDb it changes nothing; over it, it holds the sum of many sounds under full scale.
   const shaper = guard ? audio.createWaveShaper() : null;
@@ -393,7 +422,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     let out: NodeLike = gain;
     if (bus === "radio") {
       // One small speaker: one channel and a narrow band. The tape's band is wider.
-      const [low, high] = isTape(row) ? TUNING.tapeBandHz : TUNING.radioBandHz;
+      const [low, high] = bandOf(row) as readonly [number, number];
       gain.channelCount = 1;
       gain.channelCountMode = "explicit";
       gain.channelInterpretation = "speakers";
@@ -558,7 +587,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     async resume() {
       running = true;
       if (audio.state !== "running") await audio.resume();
-      ramp(master.gain, 1, TUNING.bedFadeSeconds);
+      ramp(master.gain, masterLevel, TUNING.bedFadeSeconds);
     },
     /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
     standUp() {
@@ -612,6 +641,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
     master,
+    /** What the master opens to at "Sit down": mix.pageMasterDb as a plain factor. 1 at 0 dB. */
+    masterLevel,
     /** For tests and measures: the room's feeds (taken before the place), the room itself, and its return (at 0 the room is out and the mix is dry). */
     room: { feeds, node: room, back: roomReturn },
     /** For tests and measures: the guard at the master, or null when it was left out. */
