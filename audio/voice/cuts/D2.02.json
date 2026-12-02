@@ -20,6 +20,150 @@
  "characters": [
   {
    "c": " ",
+   "start": 1.685,
+   "end": 1.685
+  },
+  {
+   "c": " ",
+   "start": 1.685,
+   "end": 1.685
+  },
+  {
+   "c": "O",
+   "start": 1.685,
+   "end": 1.746
+  },
+  {
+   "c": "h",
+   "start": 1.746,
+   "end": 1.766
+  },
+  {
+   "c": ",",
+   "start": 1.766,
+   "end": 1.766
+  },
+  {
+   "c": " ",
+   "start": 1.766,
+   "end": 1.986
+  },
+  {
+   "c": "h",
+   "start": 1.986,
+   "end": 2.107
+  },
+  {
+   "c": "e",
+   "start": 2.107,
+   "end": 2.167
+  },
+  {
+   "c": "r",
+   "start": 2.167,
+   "end": 2.227
+  },
+  {
+   "c": "e",
+   "start": 2.227,
+   "end": 2.247
+  },
+  {
+   "c": " ",
+   "start": 2.247,
+   "end": 2.348
+  },
+  {
+   "c": "w",
+   "start": 2.348,
+   "end": 2.428
+  },
+  {
+   "c": "e",
+   "start": 2.428,
+   "end": 2.448
+  },
+  {
+   "c": " ",
+   "start": 2.448,
+   "end": 2.588
+  },
+  {
+   "c": "g",
+   "start": 2.588,
+   "end": 2.849
+  },
+  {
+   "c": "o",
+   "start": 2.849,
+   "end": 2.95
+  },
+  {
+   "c": ".",
+   "start": 2.95,
+   "end": 2.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Oh,",
+   "start": 1.685,
+   "end": 1.766
+  },
+  {
+   "w": "here",
+   "start": 1.986,
+   "end": 2.247
+  },
+  {
+   "w": "we",
+   "start": 2.348,
+   "end": 2.448
+  },
+  {
+   "w": "go.",
+   "start": 2.588,
+   "end": 2.95
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f7301939b31aa58c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.97
+  },
+  "firstWordAfterSound": 1.655,
+  "movedBy": {
+   "start": {
+    "w": "Oh,",
+    "by": 0.435,
+    "timing": 1.25,
+    "tool": 1.685
+   },
+   "end": {
+    "w": "here",
+    "by": 0.197,
+    "timing": 2.05,
+    "tool": 2.247
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "go."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.804,
    "end": 0.827
   },
@@ -103,7 +247,5 @@
    "start": 3.01,
    "end": 3.09
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }
