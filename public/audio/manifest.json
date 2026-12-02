@@ -2065,7 +2065,7 @@
      "file": "sfx/watch.button.1",
      "seconds": 0.25,
      "loop": null,
-     "peakDb": -5.3,
+     "peakDb": -19.2,
      "index": 0,
      "id": "watch.button.1",
      "take": 1,
@@ -2075,7 +2075,7 @@
      "file": "sfx/watch.button.2",
      "seconds": 0.19,
      "loop": null,
-     "peakDb": -6.4,
+     "peakDb": -20.4,
      "index": 1,
      "id": "watch.button.2",
      "take": 1,
@@ -2085,7 +2085,7 @@
      "file": "sfx/watch.button.3",
      "seconds": 0.25,
      "loop": null,
-     "peakDb": -5.8,
+     "peakDb": -19.6,
      "index": 2,
      "id": "watch.button.3",
      "take": 1,
@@ -20488,7 +20488,7 @@
     "source": "audio/sfx/cuts/watch.button.piece1.wav",
     "take_file": "watch.button.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": 1,
+    "gainDb": -13,
     "cut": {
      "start": 0,
      "end": 0.25
@@ -20504,35 +20504,35 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.1.ogg",
-      "bytes": 6344,
-      "sha256": "6d66fcba6adf7eb1",
+      "bytes": 6308,
+      "sha256": "b31b5ac026a5ca8a",
       "seconds": 0.25,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.3,
+      "peakDb": -19.2,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.4 dB against -20.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.1.mp3",
       "bytes": 7508,
-      "sha256": "69db73f917729880",
+      "sha256": "740409791c87ccdb",
       "seconds": 0.25,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.4,
+      "peakDb": -19.3,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.8 dB against -20.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
@@ -20553,7 +20553,7 @@
     "source": "audio/sfx/cuts/watch.button.piece2.wav",
     "take_file": "watch.button.piece2.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": -14,
     "cut": {
      "start": 0.01,
      "end": 0.2
@@ -20569,35 +20569,35 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.2.ogg",
-      "bytes": 4717,
-      "sha256": "c33210639b378355",
+      "bytes": 4364,
+      "sha256": "cb8d9b478a3c1660",
       "seconds": 0.19,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -6.4,
+      "peakDb": -20.4,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.0 dB against -10.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.1 dB against -24.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.2.mp3",
       "bytes": 5780,
-      "sha256": "f7cd2fdb6b85bfea",
+      "sha256": "7e5aabfa8bee955d",
       "seconds": 0.19,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -7.2,
+      "peakDb": -21.2,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.4 dB against -10.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.4 dB against -24.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
        ]
       }
      }
@@ -20618,7 +20618,7 @@
     "source": "audio/sfx/cuts/watch.button.piece3.wav",
     "take_file": "watch.button.piece3.wav",
     "machineChecks": "passed",
-    "gainDb": -1.3,
+    "gainDb": -15.3,
     "cut": {
      "start": 0,
      "end": 0.25
@@ -20634,35 +20634,35 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.3.ogg",
-      "bytes": 5934,
-      "sha256": "881a47d3749c9079",
+      "bytes": 5916,
+      "sha256": "5ac977d0a1609056",
       "seconds": 0.25,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.8,
+      "peakDb": -19.6,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.1 dB against -8.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -21.9 dB against -22.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.3.mp3",
       "bytes": 7508,
-      "sha256": "6942fab9ab98cc45",
+      "sha256": "5acb74963663aa6a",
       "seconds": 0.25,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.7,
+      "peakDb": -19.7,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.0 dB against -8.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.4 dB against -22.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }

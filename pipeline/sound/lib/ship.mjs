@@ -16,7 +16,7 @@ import { checksFor } from "./shape.mjs";
 import { timeCuts } from "../timing.mjs";
 import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
 import { TIMING } from "./retime.mjs";
-import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
+import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEVEL, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
@@ -418,9 +418,12 @@ const shipPieces = (row, ctx) => {
     return { entries, lines, notShipped };
   }
   // One loudness: the middle piece's, and lower where a peak would pass the ceiling (1 dB kept under it for the encoder).
-  const level = levelGains(found, ctx.truePeakMaxDb - 1);
+  // A row of ROW_LEVEL (kit/addenda/012, (2)) is brought to its own fixed loudness and held under its own peak instead.
+  const rowLevel = ROW_LEVEL[row.id] ?? null;
+  const level = rowLevel ? rowLevelGains(found, rowLevel) : levelGains(found, ctx.truePeakMaxDb - 1);
   const far = farFromOthers(found);
-  lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB), so they are within ${LEVEL_WITHIN_DB} dB of each other`);
+  if (rowLevel) lines.push(`- THE ROW'S LEVEL IS THE MANAGER'S NUMBER (${rowLevel.by}: "in the game a piece plays 14 dB lower than the pieces do now (a shipped peak of about -20 dBFS)"): every piece is brought to ${rowLevel.loudDb} dB by the measure of the next line, which is ${rowLevel.wasDb} dB (the loudness the row's pieces shipped at before, MEASURED) less ${rowLevel.downDb} dB, and no piece's loudest sample in its cut is above ${rowLevel.peakMaxDb} dB. The number is fixed: a piece bought later is brought to the same number, and shipping again turns nothing down twice. The game and the offline mixer play the file as loud as it is.`);
+  lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (${rowLevel ? `the row's own number, the line above; a piece whose peak would pass ${rowLevel.peakMaxDb} dB comes down alone by the rest` : `the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB`}), so they are within ${LEVEL_WITHIN_DB} dB of each other${rowLevel ? " where no peak is held" : ""}`);
   found.forEach((p, i) => {
     const gainDb = level.gains[i];
     const start = p.k.two ? p.k.two.start : Math.max(0, p.k.start - PIECE.lead);
