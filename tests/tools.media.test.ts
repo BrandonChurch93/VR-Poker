@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
+import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, roadOf, soundLogOf, whyNot } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -149,6 +149,37 @@ describe("the mixer", () => {
     const bytes = wavBytes(m.left, m.right);
     expect(bytes.length).toBe(44 + 2 * RATE * 2 * 2);
     expect(bytes.toString("latin1", 0, 4)).toBe("RIFF");
+  });
+
+  it("sets a bed shorter than one 0.4 s block by its class like a long one: its loudness is of the whole file, with no gate", () => {
+    // kit/12-SOUND.md, section 8: beds mix.bedsBelowVoiceDb under the voices. A 0.19 s bed beside a 30 s bed, the same tone.
+    const short = sine(997, 0.19, -12);
+    const long = sine(997, 30, -12);
+    expect(integratedLufs([short])).toBe(-Infinity); // no block to gate: the old rule left it at its file's level
+    const a = levelLufs([short]);
+    const b = levelLufs([long]);
+    expect(a.measure).toBe(MEASURES.whole);
+    expect(b.measure).toBe(MEASURES.gated);
+    expect(b.lufs).toBe(integratedLufs([long]));
+    expect(Math.abs(a.lufs - b.lufs)).toBeLessThan(0.5);
+    expect(levelLufs([new Float32Array(Math.round(0.19 * RATE))]).lufs).toBe(-Infinity);
+    const m = renderMix({
+      events: [{ tick: 0, id: "bed.long", loop: true, key: "bed.long" }, { tick: 60, id: "bed.tick" }, { tick: 120, id: "bed.none" }, { tick: 180, id: "tap" }, { tick: 240, id: "word", kind: "line" }],
+      ticks: 600, tickHz: 60, mix: cfg.mix, bedIds: new Set(["bed.long", "bed.tick", "bed.none"]), reverb: false,
+      load: (row: { id: string }) => (row.id === "bed.long" ? long : row.id === "bed.none" ? new Float32Array(Math.round(0.19 * RATE)) : short),
+    });
+    const target = cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb;
+    const L = m.stats.levels;
+    expect(L["sound|bed.long|0"]).toMatchObject({ class: "bed", measure: MEASURES.gated, targetLufs: target });
+    expect(L["sound|bed.tick|0"]).toMatchObject({ class: "bed", measure: MEASURES.whole, targetLufs: target });
+    expect(L["sound|bed.tick|0"].gainDb).toBeCloseTo(target - a.lufs, 1);
+    expect(Math.abs(L["sound|bed.tick|0"].gainDb - L["sound|bed.long|0"].gainDb)).toBeLessThan(0.5);
+    expect(L["sound|bed.tick|0"].gainDb).toBeLessThan(-20); // turned down with its class, not left at 0 dB
+    // Silence still gives no gain; a plain sound is not measured; a short voice is set by the voices' level.
+    expect(L["sound|bed.none|0"]).toMatchObject({ class: "bed", fileLufs: null, gainDb: 0 });
+    expect(L["sound|tap|0"]).toMatchObject({ class: "sound", fileLufs: null, measure: null, targetLufs: null, gainDb: 0 });
+    expect(L["line|word|0"]).toMatchObject({ class: "voice", measure: MEASURES.whole, targetLufs: cfg.mix.voiceLufs });
+    expect(L["line|word|0"].gainDb).toBeCloseTo(cfg.mix.voiceLufs - a.lufs, 1);
   });
 });
 

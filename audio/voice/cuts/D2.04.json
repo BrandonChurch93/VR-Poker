@@ -20,6 +20,161 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "A",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.243
+  },
+  {
+   "c": "s",
+   "start": 0.243,
+   "end": 0.344
+  },
+  {
+   "c": "i",
+   "start": 0.344,
+   "end": 0.384
+  },
+  {
+   "c": "g",
+   "start": 0.384,
+   "end": 0.445
+  },
+  {
+   "c": "n",
+   "start": 0.445,
+   "end": 0.486
+  },
+  {
+   "c": "a",
+   "start": 0.486,
+   "end": 0.526
+  },
+  {
+   "c": "l",
+   "start": 0.526,
+   "end": 0.567
+  },
+  {
+   "c": " ",
+   "start": 0.567,
+   "end": 0.647
+  },
+  {
+   "c": "f",
+   "start": 0.647,
+   "end": 0.708
+  },
+  {
+   "c": "o",
+   "start": 0.708,
+   "end": 0.728
+  },
+  {
+   "c": "r",
+   "start": 0.728,
+   "end": 0.749
+  },
+  {
+   "c": " ",
+   "start": 0.749,
+   "end": 0.87
+  },
+  {
+   "c": "w",
+   "start": 0.87,
+   "end": 0.89
+  },
+  {
+   "c": "h",
+   "start": 0.89,
+   "end": 1.032
+  },
+  {
+   "c": "a",
+   "start": 1.032,
+   "end": 1.072
+  },
+  {
+   "c": "t",
+   "start": 1.072,
+   "end": 1.093
+  },
+  {
+   "c": "?",
+   "start": 1.093,
+   "end": 1.093
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "A",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "w": "signal",
+   "start": 0.243,
+   "end": 0.567
+  },
+  {
+   "w": "for",
+   "start": 0.647,
+   "end": 0.749
+  },
+  {
+   "w": "what?",
+   "start": 0.87,
+   "end": 1.093
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "896b7a71692d5766",
+  "sound": {
+   "from": 0.03,
+   "to": 1.18
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "for",
+    "by": 0.247,
+    "timing": 0.4,
+    "tool": 0.647
+   },
+   "end": {
+    "w": "for",
+    "by": 0.269,
+    "timing": 0.48,
+    "tool": 0.749
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "A",
+   "signal"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.166,
    "end": -0.16
   },
@@ -113,7 +268,5 @@
    "start": 1.2,
    "end": 1.21
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }
