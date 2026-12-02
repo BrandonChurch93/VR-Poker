@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Measure a front picture of a head, so the big shapes are steered by numbers and not by eye.
 
-  measure_face.py NAME=picture.png [NAME=picture.png ...] [--out=overlay.png] [--json=numbers.json]
+  measure_face.py NAME=picture.png[,chin=SHARE] [NAME=picture.png ...] [--out=overlay.png] [--json=numbers.json]
+
+,chin=SHARE sets the chin's row by hand, as a share of the picture's height, for a picture whose clothes
+hide the rule below (F1: 0.83, the number in sal.json's frame).
 
 The first picture is the target (F1's rest panel, a copy). For every picture, on the same rules:
  (a) the width of the head's outline as a share of the head's height, at each twentieth of the height,
@@ -23,10 +26,14 @@ from PIL import Image, ImageDraw
 def masks(a):
     r, g, b = a[..., 0].astype(float), a[..., 1].astype(float), a[..., 2].astype(float)
     mx, mn = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
-    skin = (r > 60) & (r > g * 1.2) & (b < g * 1.12) & (r - b > 24)       # skin in light and in shade; not the cream shirt, not the purple suit or tie
+    back = np.median(a[:12, :12].reshape(-1, 3), axis=0).astype(float)          # the backdrop: the top left corner
+    fore = np.abs(a.astype(float) - back[None, None]).sum(2) > 45
+    purple = b > g * 1.02                                      # suit, tie, the stand
+    cream = (r < g * 1.12) & (b < g * 0.88) & (mx > 140)       # the shirt
+    head = fore & ~purple & ~cream
     dark = (mx < 125) & (r >= g - 4) & (g >= b - 6)           # hair, brows, pupils, mouth line: dark and not purple
     white = (mn > 150) & (mx - mn < 45)                       # eye whites, teeth (and the backdrop)
-    return skin, dark, white
+    return head, dark, white
 
 
 def runs_edge(row, mid, run=6):
@@ -39,13 +46,13 @@ def runs_edge(row, mid, run=6):
     return mid
 
 
-def measure(path):
+def measure(path, chin_share=None):
     im = Image.open(path).convert("RGB")
     im = im.resize((round(im.width * 448 / im.height), 448), Image.LANCZOS)       # every picture at one size
     a = np.asarray(im)
     H, W = a.shape[:2]
     skin, dark, white = masks(a)
-    head = skin | dark
+    head = skin
     cols = np.where(skin[: H // 2].sum(0) > 0)[0]
     rows = np.where(skin.sum(1) > 12)[0]
     top = int(rows[0])
@@ -53,8 +60,15 @@ def measure(path):
     span = max(int((rows[-1] - top) * 0.2), 10)
     mids = []
     for y in range(top + span // 4, top + span):
-        xs = np.where(skin[y])[0]
-        mids.append((xs[0] + xs[-1]) / 2)
+        x0 = runs_edge(skin[y], W - 1)
+        x, miss, x1 = x0, 0, x0
+        while x < W and miss <= 3:                 # to the end of that run: smoke further right is not the head
+            if skin[y][x]:
+                x1, miss = x, 0
+            else:
+                miss += 1
+            x += 1
+        mids.append((x0 + x1) / 2)
     mid = int(round(float(np.median(mids))))
     # the chin: the last row with skin on the middle line (a band 0.03 of the width), gaps of up to 4% allowed
     band = skin[:, mid - max(W // 60, 4): mid + max(W // 60, 4)].any(1)
@@ -65,6 +79,8 @@ def measure(path):
         else:
             miss += 1
         y += 1
+    if chin_share:                 # a hand mark, where the picture's own clothes hide the rule (F1: the collar)
+        chin = int(round(chin_share * H))
     hh = chin - top
     out = dict(picture=path, top_px=top, chin_px=int(chin), middle_px=mid, height_px=int(hh))
     widths = []
@@ -132,7 +148,10 @@ def main():
     res, panels = {}, []
     for item in pics:
         name, path = item.split("=", 1)
-        o, im = measure(path)
+        path, _, mark = path.partition(",chin=")
+        o, im = measure(path, float(mark) if mark else None)
+        if mark:
+            o["chin_set_by_hand_share_of_picture"] = float(mark)
         res[name] = o
         d = ImageDraw.Draw(im)
         p = o.get("_px")
@@ -146,7 +165,7 @@ def main():
         panels.append(im)
         if "mask" in opt:
             sk, dk, _ = masks(np.asarray(Image.open(path).convert("RGB").resize(im.size, Image.LANCZOS)))
-            Image.fromarray(((sk | dk) * 255).astype(np.uint8)).save(opt["mask"] + "_" + name + ".png")
+            Image.fromarray((sk * 255).astype(np.uint8)).save(opt["mask"] + "_" + name + ".png")
     names = list(res)
     t = res[names[0]]
     for n in names[1:]:
