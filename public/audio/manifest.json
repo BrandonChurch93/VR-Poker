@@ -485,6 +485,27 @@
     }
    ]
   },
+  "card.ranking": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/card.ranking.1",
+     "seconds": 1.01,
+     "loop": null,
+     "peakDb": -4.4,
+     "id": "card.ranking.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/card.ranking.2",
+     "seconds": 0.59,
+     "loop": null,
+     "peakDb": -4.8,
+     "id": "card.ranking.2",
+     "take": 1
+    }
+   ]
+  },
   "glass.down_felt": {
    "kind": "sound",
    "pieces": [
@@ -1475,11 +1496,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "card.ranking",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -4273,6 +4289,128 @@
         "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.3 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "card.ranking.1",
+    "row": "card.ranking",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/card.ranking.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.8,
+    "cut": {
+     "start": 0.1,
+     "end": 1.11
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.98
+    },
+    "seconds": 1.01,
+    "held": 2,
+    "loudDb": -22.1,
+    "brightHz": 4129,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/card.ranking.1.ogg",
+      "bytes": 13407,
+      "sha256": "b38b45856b0ed109",
+      "seconds": 1.01,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.010 s on disk against 1.010 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/card.ranking.1.mp3",
+      "bytes": 25940,
+      "sha256": "9c3d9e571849722e",
+      "seconds": 1.01,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.010 s on disk against 1.010 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "card.ranking.2",
+    "row": "card.ranking",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/card.ranking.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.14,
+     "end": 0.73
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.56
+    },
+    "seconds": 0.59,
+    "held": 1,
+    "loudDb": -23.9,
+    "brightHz": 4418,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/card.ranking.2.ogg",
+      "bytes": 8535,
+      "sha256": "6953de9d8c3da85c",
+      "seconds": 0.59,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 28320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.590 s on disk against 0.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.8 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/card.ranking.2.mp3",
+      "bytes": 15572,
+      "sha256": "2866efa22ff7b28d",
+      "seconds": 0.59,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 28320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.590 s on disk against 0.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -9721,11 +9859,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "card.ranking",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
