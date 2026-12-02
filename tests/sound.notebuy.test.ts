@@ -285,3 +285,31 @@ describe("the command, as a dry run that makes no call", () => {
     expect(repoFiles.map((f) => sha(join(root, f))).join(" ")).toBe(repoBefore);
   });
 });
+
+describe("the laugh's call of two rows (scene --piece peanut --note), refusals that make no call", () => {
+  const dryDir = join(root, "out/work/sound/notebuy-voice");
+  const run = (...a: string[]) => {
+    const r = spawnSync("node", ["pipeline/sound/sound.mjs", "scene", ...a, "--dry", join(dryDir, "no-answer.json"), "--dry-dir", dryDir], { cwd: root, encoding: "utf8", timeout: 60000 });
+    return { status: r.status, err: String(r.stderr) };
+  };
+  it("only the piece of the laugh is open on the note, as two rows, never one line of it and never a second cut", () => {
+    for (const a of [["--piece", "debt", "--note"], ["--piece", NOTE_VOICE.piece, "--note", "--line", NOTE_VOICE.keep], ["--piece", NOTE_VOICE.piece, "--note", "--recut", "x"]]) {
+      const r = run(...a);
+      expect(r.status, a.join(" ")).toBe(7);
+      expect(r.err).toContain(`scene --piece ${NOTE_VOICE.piece} --note, the ${VOICE_UNIT}`);
+      expect(r.err).toContain("Nothing was bought.");
+    }
+    expect(existsSync(join(dryDir, "audio/LEDGER.csv"))).toBe(false);
+  });
+  it("the voice unit has one new take, one remake after a missed check or mark, and never a third call", () => {
+    let rows: Row[] = [];
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT }).ok).toBe(true);
+    rows = call(rows, NOTE_VOICE.stem, noteWhy(VOICE_UNIT), 60, 60, "kept peanut.note.take1.wav; check not passed: mark, laugh: one unbroken run", "voice");
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT }).ok).toBe(false);
+    const again = noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT, remake: "mark, laugh: one unbroken run" });
+    expect(again.ok).toBe(true);
+    rows = call(rows, NOTE_VOICE.stem, again.note, 60, 60, "kept peanut.note.take1.remake.wav; check not passed: mark, laugh: one unbroken run", "voice");
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT, remake: "again" }).ok).toBe(false);
+    expect(noteCharged(rows)).toBe(120);
+  });
+});
