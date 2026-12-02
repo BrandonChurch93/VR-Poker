@@ -46,7 +46,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { CLICK, OWN, RATE, classOf as ownClassOf, duckOf, levelOf, lineSpanOf, plainRow, renderMix, roomTailOverDryDb, voicesOf, wavBytes } from "./lib/mixer.mjs";
+import { CLICK, OWN, RATE, classOf as ownClassOf, duckOf, foldOf, levelOf, lineSpanOf, plainRow, renderMix, roomTailOverDryDb, voicesOf, wavBytes } from "./lib/mixer.mjs";
 import * as ownLevels from "./lib/levels.mjs";
 import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
@@ -300,17 +300,87 @@ export const soundLogOf = (take) => {
  */
 export const speakerBand = (row) => (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : row.kind === "music" || row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : null);
 
+// The room (the manager's call M36, kit/addenda/010). The game's own room is src/sound/room.ts. Once that file
+// gives `roomEars` the mix takes the room from it: two ears, fed before the place and before the fall with
+// distance, added at 1, with no send. Until then the mixer's older room stands in, one channel for both ears,
+// fed at the game's TUNING.roomSendDb. Every record says which one a render used (`room.by`).
+const liveRoomFile = join(root, "src", "sound", "room.ts");
+const liveRoom = existsSync(liveRoomFile) ? await fromSrc("sound", "room.ts") : null;
+/** True once the game gives the room of M36. */
+export const LIVE_ROOM = typeof liveRoom?.roomEars === "function";
+export const ROOM_BY = LIVE_ROOM ? `roomEars${typeof liveRoom.roomFold === "function" ? " and roomFold" : ""} of src/sound/room.ts (the game's own, read through tsx)` : "the mixer's own room of before M36 (reverbOf of tools/lib/mixer.mjs) at TUNING.roomSendDb of src/sound/tuning.ts: src/sound/room.ts gives no roomEars yet";
+const tailBelowDry = (mix) => {
+  if (!Number.isFinite(mix.roomTailBelowDryDb)) throw new Error("The room needs mix.roomTailBelowDryDb of config/showcase.json. It is never a number of tools/.");
+  return mix.roomTailBelowDryDb;
+};
+const earsBy = new Map();
+/** What renderMix needs for the room: M36's two ears and the fold once the game gives them, else the old send. */
+export const roomArgsOf = (mix) => {
+  if (!LIVE_ROOM) return { roomSendDb: SOUND_TUNING.roomSendDb };
+  const key = `${mix.roomReverbSeconds}|${tailBelowDry(mix)}`;
+  if (!earsBy.has(key)) earsBy.set(key, liveRoom.roomEars(mix.roomReverbSeconds, RATE, tailBelowDry(mix)));
+  return { room: { ears: earsBy.get(key), fold: typeof liveRoom.roomFold === "function" ? liveRoom.roomFold : foldOf } };
+};
+
 /**
- * The room as this mix builds it, in one number for the record: a test click (CLICK of tools/lib/mixer.mjs)
- * through the room at the game's own send (TUNING.roomSendDb, src/sound/tuning.ts), the energy of the tail
- * against the energy of the dry click, in decibels. The browser's room is another build of the same room;
- * the same number measured there is set beside this one by the sound engine's owner.
+ * The room as this mix builds it, in one number for the record: a test click through the room, the energy of
+ * the tail against the energy of the dry click, in decibels. With M36's room the click, the measure and the
+ * ears are the game's own (ROOM_CLICK, roomTailOverDryDb and roomEars of src/sound/room.ts) and the number is
+ * held against mix.roomTailBelowDryDb within mix.roomTailToleranceDb. Before it: CLICK of tools/lib/mixer.mjs
+ * through the older room at the game's send.
  */
-export const roomOf = (mix) => ({
-  seconds: mix.roomReverbSeconds, sendDb: SOUND_TUNING.roomSendDb, sendFrom: "TUNING.roomSendDb of src/sound/tuning.ts, read through tsx",
-  click: CLICK, tailOverDryDb: Number(roomTailOverDryDb(mix.roomReverbSeconds, SOUND_TUNING.roomSendDb).toFixed(2)),
-  how: "MEASURED: one test click mixed dry and its tail from the room alone; 10 log10 of the tail's energy over the dry click's energy",
-});
+export const roomOf = (mix) => {
+  if (!LIVE_ROOM) return {
+    by: ROOM_BY, seconds: mix.roomReverbSeconds, sendDb: SOUND_TUNING.roomSendDb, sendFrom: "TUNING.roomSendDb of src/sound/tuning.ts, read through tsx",
+    click: CLICK, tailOverDryDb: Number(roomTailOverDryDb(mix.roomReverbSeconds, SOUND_TUNING.roomSendDb).toFixed(2)),
+    how: "MEASURED: one test click mixed dry and its tail from the room alone; 10 log10 of the tail's energy over the dry click's energy",
+  };
+  const { ears } = roomArgsOf(mix).room;
+  const tail = Number(liveRoom.roomTailOverDryDb(ears, mix.roomReverbSeconds, RATE).toFixed(2));
+  const asked = -tailBelowDry(mix);
+  const tolerance = mix.roomTailToleranceDb;
+  return {
+    by: ROOM_BY, seconds: mix.roomReverbSeconds, ears: 2, earSamples: ears.left.length, click: liveRoom.ROOM_CLICK ?? null,
+    tailOverDryDb: tail, askedDb: asked, toleranceDb: tolerance ?? null, holds: Number.isFinite(tolerance) ? Math.abs(tail - asked) <= tolerance : null,
+    feed: "each sound before its place and before its fall with distance (kit/addenda/010, section 3.6); the ears are added at 1, with no send",
+    how: "MEASURED by roomTailOverDryDb of src/sound/room.ts: one test click and the room's answer to it over the same samples; 10 log10 of the two ears' energy together over the dry click's energy",
+  };
+};
+
+/**
+ * A placed test click through the mixer's own room, in numbers (M36; the two-players test asks this). The click
+ * is the game's own (roomClick of src/sound/room.ts), played as one voice at gain 1; `at` and `listener` are
+ * [x, y, z] in metres, `at: null` is a click with no place. The fold is the mixer's own (foldOf), never the
+ * game's roomFold, so this is a second measurement beside the game's.
+ * Returns { click, at, listener, dryDb: { left, right }, tailDb: { left, right }, tailOverDryDb, how }:
+ * dryDb is 10 log10 of the sum of squares of each ear with the room off; tailDb the same of (room on) less
+ * (room off), sample by sample; tailOverDryDb is the two tails' energy together over the energy of the click's
+ * own samples before its place. Null where src/sound/room.ts gives no roomEars.
+ */
+export const mixerRoomOf = ({ mix = config().mix, at: where = null, listener = [0, 0, 0], tickHz = config().clock.tickHz } = {}) => {
+  if (!LIVE_ROOM || typeof liveRoom.roomClick !== "function") return null;
+  const click = Float32Array.from(liveRoom.roomClick(RATE));
+  // Silence before and after the click, so that the mixer's short fades at a sound's two ends fall on silence.
+  const lead = Math.round(0.02 * RATE);
+  const seconds = 0.04 + click.length / RATE + 2 * mix.roomReverbSeconds;
+  const ticks = Math.ceil(seconds * tickHz);
+  const file = new Float32Array(Math.round((ticks / tickHz) * RATE));
+  file.set(click, lead);
+  const row = { tick: 0, id: "room.click", kind: "line", key: "line:room.click", ...(where ? { at: where } : {}) };
+  const base = { events: [row], ticks, tickHz, mix, load: () => file, listener: () => listener, referenceDistanceM, fallsWithDistance, gainOf: () => 0 };
+  const off = renderMix({ ...base, reverb: false });
+  const on = renderMix({ ...base, room: { ears: roomArgsOf(mix).room.ears, fold: foldOf } });
+  const energy = (f) => { let e = 0; for (let n = 0; n < file.length; n++) e += f(n) ** 2; return e; };
+  const db = (e) => Number((10 * Math.log10(e)).toFixed(2));
+  const dry = { left: energy((n) => off.left[n] / off.programGain), right: energy((n) => off.right[n] / off.programGain) };
+  const tail = { left: energy((n) => on.left[n] / on.programGain - off.left[n] / off.programGain), right: energy((n) => on.right[n] / on.programGain - off.right[n] / off.programGain) };
+  return {
+    click: liveRoom.ROOM_CLICK ?? null, at: where, listener,
+    dryDb: { left: db(dry.left), right: db(dry.right) }, tailDb: { left: db(tail.left), right: db(tail.right) },
+    tailOverDryDb: db((tail.left + tail.right) / energy((n) => file[n])),
+    how: "MEASURED by the mixer's own fold: the click as one voice at gain 1, mixed with the room off and on; the tail is the one less the other, sample by sample; 10 log10 of sums of squares",
+  };
+};
 
 /**
  * The gain the mix would play a row at, without mixing anything (M31: the test that the live player and the
@@ -366,7 +436,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {

@@ -193,6 +193,73 @@ export const reverbOf = (x, seconds, rate = RATE) => {
   return out;
 };
 
+// The room of M36 (kit/addenda/010): two ears, given by the game's own roomEars of src/sound/room.ts. A feed
+// of one channel is folded with each ear. The fold below is this file's own, for when the game gives none.
+const fft = (re, im, inverse) => {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const a = re[i]; re[i] = re[j]; re[j] = a;
+      const b = im[i]; im[i] = im[j]; im[j] = b;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = ((inverse ? 2 : -2) * Math.PI) / len;
+    const wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len >> 1; k++) {
+        const x = i + k, y = x + (len >> 1);
+        const tr = re[y] * cr - im[y] * ci, ti = re[y] * ci + im[y] * cr;
+        re[y] = re[x] - tr; im[y] = im[x] - ti;
+        re[x] += tr; im[x] += ti;
+        const nr = cr * wr - ci * wi;
+        ci = cr * wi + ci * wr;
+        cr = nr;
+      }
+    }
+  }
+  if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+};
+
+/** One channel folded with one answer of the room, cut to the feed's length. In blocks, so a long feed costs no more memory than a short one. Pure. */
+export const foldOne = (feed, answer) => {
+  const out = new Float32Array(feed.length);
+  const m = answer.length;
+  if (!m || !feed.length) return out;
+  let size = 1;
+  while (size < 2 * m) size <<= 1;
+  const block = size - m + 1;
+  const ar = new Float64Array(size), ai = new Float64Array(size);
+  ar.set(answer);
+  fft(ar, ai, false);
+  const xr = new Float64Array(size), xi = new Float64Array(size);
+  for (let from = 0; from < feed.length; from += block) {
+    const to = Math.min(feed.length, from + block);
+    let any = false;
+    for (let i = from; i < to && !any; i++) any = feed[i] !== 0;
+    if (!any) continue; // a block of silence gives silence
+    xr.fill(0); xi.fill(0);
+    for (let i = from; i < to; i++) xr[i - from] = feed[i];
+    fft(xr, xi, false);
+    for (let i = 0; i < size; i++) {
+      const r = xr[i] * ar[i] - xi[i] * ai[i];
+      xi[i] = xr[i] * ai[i] + xi[i] * ar[i];
+      xr[i] = r;
+    }
+    fft(xr, xi, true);
+    const end = Math.min(feed.length, from + size);
+    for (let i = from; i < end; i++) out[i] += xr[i - from];
+  }
+  return out;
+};
+
+/** The feed folded with the room's two ears: { left, right }, each of the feed's length (M36). Pure. */
+export const foldOf = (feed, ears) => ({ left: foldOne(feed, ears.left), right: foldOne(feed, ears.right) });
+
 /** Where a placed sound sits between the ears of a listener facing -z, and how far it is. Equal power. */
 export const placeOf = (at, listener, referenceM = null) => {
   if (!at) return { left: Math.SQRT1_2, right: Math.SQRT1_2, distanceM: null, fall: 1 };
@@ -389,8 +456,13 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null }) => {
-  if (reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null }) => {
+  // `room` is the room of M36 (kit/addenda/010, section 3.6): { ears: { left, right }, fold(feed, ears) }, the
+  // game's own roomEars and roomFold of src/sound/room.ts. With it a sound is sent to the room BEFORE it is
+  // placed and before its fall with distance, and the room gives back its two ears, added at 1: no send.
+  // Without it the room is this file's older one, one channel for both ears, fed after the fall at roomSendDb.
+  if (room && (!(room.ears?.left?.length > 0) || room.ears.left.length !== room.ears?.right?.length)) throw new Error("The room of M36 needs its two ears, of one length: roomEars of src/sound/room.ts. They are never made in tools/.");
+  if (!room && reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
   const perTick = RATE / tickHz;
   if (!Number.isInteger(perTick)) throw new Error(`${RATE} samples a second do not divide evenly by ${tickHz} ticks.`);
   const length = ticks * perTick;
@@ -441,7 +513,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     if (cls === "voice") lines.push({ tick: r.tick, id: r.id, ...lineSpanOf(v, samples.length / RATE, tickHz), heard: end > 0 });
     // A row out of the speaker is laid down alone first, so that the band can be put on it before its place.
     const n0 = Math.max(0, start);
-    const alone = band && end > n0 ? { s: new Float64Array(end - n0), left: new Float32Array(end - n0), right: new Float32Array(end - n0) } : null;
+    // M36's room is fed before the fall with distance: only a class that falls has a feed unlike its sound.
+    const beforeFall = room !== null && wet !== null && fallsWithDistance(cls);
+    const alone = band && end > n0 ? { s: new Float64Array(end - n0), fed: beforeFall ? new Float64Array(end - n0) : null, left: new Float32Array(end - n0), right: new Float32Array(end - n0) } : null;
     let change = 0;
     let place = placeOf(v.changes[0].at, listener(v.changes[0].tick), referenceDistanceM);
     let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
@@ -464,15 +538,18 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       let s = (samples[i] * (1 - f) + next * f) * fileGain * level;
       if (n - start < fadeIn) s *= (n - start) / fadeIn;
       if (end - n <= fadeOut) s *= (end - n) / fadeOut;
+      // What goes to the room: with M36's room the sound before its fall with distance, else the sound as placed.
+      const fed = beforeFall ? s / place.fall : s;
       if (alone) {
         alone.s[n - n0] = s;
+        if (alone.fed) alone.fed[n - n0] = fed;
         alone.left[n - n0] = place.left;
         alone.right[n - n0] = place.right;
         continue;
       }
       out[0][n] += s * place.left;
       out[1][n] += s * place.right;
-      if (wet) wet[n] += s;
+      if (wet) wet[n] += fed;
       if (cls === "voice") {
         const a = Math.abs(s) * Math.max(place.left, place.right);
         if (a > ownTop) { ownTop = a; ownTopAt = n; }
@@ -480,10 +557,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     if (alone) {
       const narrow = narrowBand(alone.s, band);
+      const narrowFed = alone.fed ? narrowBand(alone.fed, band) : narrow;
       for (let i = 0; i < narrow.length; i++) {
         out[0][n0 + i] += narrow[i] * alone.left[i];
         out[1][n0 + i] += narrow[i] * alone.right[i];
-        if (wet) wet[n0 + i] += narrow[i];
+        if (wet) wet[n0 + i] += narrowFed[i];
       }
     }
     if (turned) turnedRows++;
@@ -512,7 +590,17 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
   }
   const names = duck ? ["voice", "rest", "plain"] : ["voice", "rest"];
-  if (reverb && mix.roomReverbSeconds > 0) {
+  if (reverb && mix.roomReverbSeconds > 0 && room) {
+    const fold = room.fold ?? foldOf;
+    for (const name of names) {
+      const back = fold(send[name], room.ears);
+      if (back.left.length < length || back.right.length < length) throw new Error("The room gave back less than the feed's length.");
+      for (let n = 0; n < length; n++) {
+        bus[name][0][n] += back.left[n];
+        bus[name][1][n] += back.right[n];
+      }
+    }
+  } else if (reverb && mix.roomReverbSeconds > 0) {
     const g = gainDb(roomSendDb) * Math.SQRT1_2;
     for (const name of names) {
       const room = reverbOf(send[name], mix.roomReverbSeconds);
@@ -652,6 +740,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       lufs: num(lufs),
       truePeakDb: num(peak),
       highest,
+      room: !(reverb && mix.roomReverbSeconds > 0) ? { on: false } : room ? { on: true, kind: "two ears (M36, kit/addenda/010)", earSamples: room.ears.left.length, feed: "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice", back: "the two ears added at 1, the same wherever the sound is; no send" } : { on: true, kind: "one channel for both ears (before M36)", feed: "each sound after its fall with distance", sendDb: roomSendDb },
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,
