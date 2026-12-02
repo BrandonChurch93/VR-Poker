@@ -1,0 +1,13 @@
+{
+  "note": "Words the pinned dictionary lacks, written by hand in the dictionary's own sound names (ARPAbet, a stress digit on vowels). Checked before the dictionary. `rows` holds a word that is said another way in one row only. OWN reading, not heard by anyone: each is the builder's spelling of how the word is said. Phase 0 found the eight missing words (pipeline/faces/README.md).",
+  "words": {
+    "psst": "P S T",
+    "'74": "S EH1 V AH0 N T IY0 F AO1 R",
+    "flamethrower": "F L EY1 M TH R OW2 ER0",
+    "jag": "Y AA1 G",
+    "älskar": "EH1 L S K AA0 R"
+  },
+  "rows": {
+    "D1.157": { "dig": "D EY1" }
+  }
+}

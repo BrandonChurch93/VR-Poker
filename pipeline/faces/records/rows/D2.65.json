@@ -1,0 +1,161 @@
+{
+ "id": "D2.65",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.4,
+ "frames": 85,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "His",
+   "sounds": "HH IH1 Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.233
+  },
+  {
+   "word": "mother",
+   "sounds": "M AH1 DH ER0",
+   "from": "dictionary",
+   "start": 0.284,
+   "end": 0.59
+  },
+  {
+   "word": "co-signed",
+   "sounds": "K OW1 S AY1 N D",
+   "from": "dictionary, by its parts",
+   "start": 0.64,
+   "end": 1.099
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.101
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.101,
+   "end": 0.18
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.18,
+   "end": 0.233
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.284,
+   "end": 0.34
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.34,
+   "end": 0.445
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.445,
+   "end": 0.516
+  },
+  {
+   "word": 1,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.516,
+   "end": 0.59
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.64,
+   "end": 0.686
+  },
+  {
+   "word": 2,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.686,
+   "end": 0.811
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.811,
+   "end": 0.876
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.876,
+   "end": 1.001
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.001,
+   "end": 1.053
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.053,
+   "end": 1.099
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "co-signed"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

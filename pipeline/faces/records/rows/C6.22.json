@@ -1,0 +1,180 @@
+{
+ "id": "C6.22",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.64,
+ "frames": 99,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C6.22.json",
+  "sha": "ef9256da66c7fd5b"
+ },
+ "words": [
+  {
+   "word": "Did",
+   "sounds": "D IH1 D",
+   "from": "dictionary",
+   "start": 0.04,
+   "end": 0.2
+  },
+  {
+   "word": "Vince",
+   "sounds": "V IH1 N S",
+   "from": "dictionary",
+   "start": 0.28,
+   "end": 0.6
+  },
+  {
+   "word": "just",
+   "sounds": "JH AH1 S T",
+   "from": "dictionary",
+   "start": 0.68,
+   "end": 0.92
+  },
+  {
+   "word": "laugh",
+   "sounds": "L AE1 F",
+   "from": "dictionary",
+   "start": 1.08,
+   "end": 1.56
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.04,
+   "end": 0.079
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.079,
+   "end": 0.161
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.161,
+   "end": 0.2
+  },
+  {
+   "word": 1,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.28,
+   "end": 0.354
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.354,
+   "end": 0.466
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.466,
+   "end": 0.526
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.526,
+   "end": 0.6
+  },
+  {
+   "word": 2,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.68,
+   "end": 0.737
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.737,
+   "end": 0.823
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.823,
+   "end": 0.88
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.08,
+   "end": 1.185
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.185,
+   "end": 1.41
+  },
+  {
+   "word": 3,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.41,
+   "end": 1.56
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 2,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Vince",
+  "laugh"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.4
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.160 s"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.22.wav"
+}

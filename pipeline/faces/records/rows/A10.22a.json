@@ -1,0 +1,113 @@
+{
+ "id": "A10.22a",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Now",
+   "sounds": "N AW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "is",
+   "sounds": "IH1 Z",
+   "from": "dictionary",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "word": "good",
+   "sounds": "G UH1 D",
+   "from": "dictionary",
+   "start": 0.547,
+   "end": 0.813
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.139
+  },
+  {
+   "word": 0,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.139,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.427
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.547,
+   "end": 0.611
+  },
+  {
+   "word": 2,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.611,
+   "end": 0.749
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.749,
+   "end": 0.813
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "good"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

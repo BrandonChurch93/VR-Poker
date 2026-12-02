@@ -1,0 +1,59 @@
+{
+ "id": "D2.32",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Why",
+   "sounds": "W AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.128
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.128,
+   "end": 0.28
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Why"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

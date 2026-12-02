@@ -1,0 +1,124 @@
+{
+ "id": "A7.09",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.53,
+ "frames": 153,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A7.09.json",
+  "sha": "6559ce91b8d2926c"
+ },
+ "words": [
+  {
+   "word": "Vince",
+   "sounds": "V IH1 N S",
+   "from": "dictionary",
+   "start": 0.81,
+   "end": 1.33
+  },
+  {
+   "word": "again",
+   "sounds": "AH0 G EH1 N",
+   "from": "dictionary",
+   "start": 1.65,
+   "end": 2.29
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.81,
+   "end": 0.931
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.931,
+   "end": 1.112
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.112,
+   "end": 1.209
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.209,
+   "end": 1.33
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.65,
+   "end": 1.816
+  },
+  {
+   "word": 1,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.816,
+   "end": 1.927
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.927,
+   "end": 2.164
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.164,
+   "end": 2.29
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 46,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [
+  "Vince",
+  "again"
+ ],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A7.09.wav"
+}

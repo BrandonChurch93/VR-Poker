@@ -1,0 +1,91 @@
+{
+ "id": "C2.10",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Obliged",
+   "sounds": "AH0 B L AY1 JH D",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.547
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.161
+  },
+  {
+   "word": 0,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.161,
+   "end": 0.215
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.215,
+   "end": 0.269
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.269,
+   "end": 0.416
+  },
+  {
+   "word": 0,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.416,
+   "end": 0.493
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.493,
+   "end": 0.547
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Obliged"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

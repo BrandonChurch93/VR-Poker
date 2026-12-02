@@ -1,0 +1,75 @@
+{
+ "id": "A6.60",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Again",
+   "sounds": "AH0 G EH1 N",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.413
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.166
+  },
+  {
+   "word": 0,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.166,
+   "end": 0.224
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.224,
+   "end": 0.347
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.413
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Again"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

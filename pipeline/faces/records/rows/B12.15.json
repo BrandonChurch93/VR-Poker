@@ -1,0 +1,451 @@
+{
+ "id": "B12.15",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 4.6,
+ "frames": 277,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Well",
+   "sounds": "W EH1 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.328
+  },
+  {
+   "word": "that's",
+   "sounds": "DH AE1 T S",
+   "from": "dictionary",
+   "start": 0.451,
+   "end": 0.823
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.884,
+   "end": 1.07
+  },
+  {
+   "word": "car",
+   "sounds": "K AA1 R",
+   "from": "dictionary",
+   "start": 1.132,
+   "end": 1.318
+  },
+  {
+   "word": "Long",
+   "sounds": "L AO1 NG",
+   "from": "dictionary",
+   "start": 1.441,
+   "end": 1.689
+  },
+  {
+   "word": "walk",
+   "sounds": "W AO1 K",
+   "from": "dictionary",
+   "start": 1.751,
+   "end": 1.998
+  },
+  {
+   "word": "new",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 2.122,
+   "end": 2.308
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 2.37,
+   "end": 2.555
+  },
+  {
+   "word": "Take",
+   "sounds": "T EY1 K",
+   "from": "dictionary",
+   "start": 2.679,
+   "end": 2.927
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 2.989,
+   "end": 3.05
+  },
+  {
+   "word": "peanut",
+   "sounds": "P IY1 N AH0 T",
+   "from": "dictionary",
+   "start": 3.112,
+   "end": 3.484
+  },
+  {
+   "word": "for",
+   "sounds": "F AO1 R",
+   "from": "dictionary",
+   "start": 3.546,
+   "end": 3.731
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 3.793,
+   "end": 3.979
+  },
+  {
+   "word": "road",
+   "sounds": "R OW1 D",
+   "from": "dictionary",
+   "start": 4.041,
+   "end": 4.288
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.133,
+   "end": 0.266
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.266,
+   "end": 0.328
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.451,
+   "end": 0.54
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.54,
+   "end": 0.672
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.672,
+   "end": 0.734
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.734,
+   "end": 0.823
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.884,
+   "end": 0.975
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.975,
+   "end": 1.07
+  },
+  {
+   "word": 3,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.132,
+   "end": 1.177
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.177,
+   "end": 1.273
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.273,
+   "end": 1.318
+  },
+  {
+   "word": 4,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.441,
+   "end": 1.499
+  },
+  {
+   "word": 4,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.499,
+   "end": 1.623
+  },
+  {
+   "word": 4,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.623,
+   "end": 1.689
+  },
+  {
+   "word": 5,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.751,
+   "end": 1.804
+  },
+  {
+   "word": 5,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.804,
+   "end": 1.937
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.937,
+   "end": 1.998
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.122,
+   "end": 2.187
+  },
+  {
+   "word": 6,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.187,
+   "end": 2.308
+  },
+  {
+   "word": 7,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.37,
+   "end": 2.42
+  },
+  {
+   "word": 7,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.42,
+   "end": 2.555
+  },
+  {
+   "word": 8,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.679,
+   "end": 2.732
+  },
+  {
+   "word": 8,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.732,
+   "end": 2.874
+  },
+  {
+   "word": 8,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.874,
+   "end": 2.927
+  },
+  {
+   "word": 9,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.989,
+   "end": 3.05
+  },
+  {
+   "word": 10,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 3.112,
+   "end": 3.167
+  },
+  {
+   "word": 10,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.167,
+   "end": 3.284
+  },
+  {
+   "word": 10,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 3.284,
+   "end": 3.347
+  },
+  {
+   "word": 10,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.347,
+   "end": 3.429
+  },
+  {
+   "word": 10,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.429,
+   "end": 3.484
+  },
+  {
+   "word": 11,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 3.546,
+   "end": 3.604
+  },
+  {
+   "word": 11,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.604,
+   "end": 3.691
+  },
+  {
+   "word": 11,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 3.691,
+   "end": 3.731
+  },
+  {
+   "word": 12,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 3.793,
+   "end": 3.884
+  },
+  {
+   "word": 12,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.884,
+   "end": 3.979
+  },
+  {
+   "word": 13,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 4.041,
+   "end": 4.093
+  },
+  {
+   "word": 13,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 4.093,
+   "end": 4.236
+  },
+  {
+   "word": 13,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 4.236,
+   "end": 4.288
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Well",
+  "that's",
+  "Long",
+  "new",
+  "Take",
+  "peanut"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

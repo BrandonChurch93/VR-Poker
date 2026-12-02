@@ -1,0 +1,130 @@
+{
+ "id": "C6.24",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.94,
+ "frames": 57,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C6.24.json",
+  "sha": "a92d82eee386450b"
+ },
+ "words": [
+  {
+   "word": "No",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.14,
+   "end": 0.22
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "word": "didn't",
+   "sounds": "D IH1 D AH0 N T",
+   "from": "dictionary",
+   "start": 0.46,
+   "end": 0.78
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.14,
+   "end": 0.164
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.164,
+   "end": 0.22
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.46,
+   "end": 0.501
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.501,
+   "end": 0.589
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.589,
+   "end": 0.63
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.63,
+   "end": 0.692
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.692,
+   "end": 0.739
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.739,
+   "end": 0.78
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "didn't"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.24.wav"
+}

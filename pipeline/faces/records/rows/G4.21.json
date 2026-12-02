@@ -1,0 +1,405 @@
+{
+ "id": "G4.21",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 3.533,
+ "frames": 213,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "The",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.261
+  },
+  {
+   "word": "extinguisher",
+   "sounds": "IH0 K S T IH1 NG G W IH0 SH ER0",
+   "from": "dictionary",
+   "start": 0.322,
+   "end": 1.047
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 1.107,
+   "end": 1.168
+  },
+  {
+   "word": "sell",
+   "sounds": "S EH1 L",
+   "from": "dictionary",
+   "start": 1.228,
+   "end": 1.47
+  },
+  {
+   "word": "at",
+   "sounds": "AE1 T",
+   "from": "dictionary",
+   "start": 1.531,
+   "end": 1.651
+  },
+  {
+   "word": "cost",
+   "sounds": "K AA1 S T",
+   "from": "dictionary",
+   "start": 1.712,
+   "end": 1.954
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 2.075,
+   "end": 2.135
+  },
+  {
+   "word": "call",
+   "sounds": "K AO1 L",
+   "from": "dictionary",
+   "start": 2.195,
+   "end": 2.437
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 2.498,
+   "end": 2.618
+  },
+  {
+   "word": "insurance",
+   "sounds": "IH2 N SH UH1 R AH0 N S",
+   "from": "dictionary",
+   "start": 2.679,
+   "end": 3.223
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.168
+  },
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.168,
+   "end": 0.261
+  },
+  {
+   "word": 1,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.322,
+   "end": 0.397
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.397,
+   "end": 0.447
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.447,
+   "end": 0.518
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.518,
+   "end": 0.568
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.568,
+   "end": 0.675
+  },
+  {
+   "word": 1,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.675,
+   "end": 0.733
+  },
+  {
+   "word": 1,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.733,
+   "end": 0.783
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.783,
+   "end": 0.826
+  },
+  {
+   "word": 1,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.826,
+   "end": 0.901
+  },
+  {
+   "word": 1,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.901,
+   "end": 0.972
+  },
+  {
+   "word": 1,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.972,
+   "end": 1.047
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.107,
+   "end": 1.168
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.228,
+   "end": 1.304
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.304,
+   "end": 1.417
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.417,
+   "end": 1.47
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.531,
+   "end": 1.613
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.613,
+   "end": 1.651
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.712,
+   "end": 1.755
+  },
+  {
+   "word": 5,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.755,
+   "end": 1.848
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.848,
+   "end": 1.91
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.91,
+   "end": 1.954
+  },
+  {
+   "word": 6,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.075,
+   "end": 2.135
+  },
+  {
+   "word": 7,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.195,
+   "end": 2.254
+  },
+  {
+   "word": 7,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.254,
+   "end": 2.379
+  },
+  {
+   "word": 7,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.379,
+   "end": 2.437
+  },
+  {
+   "word": 8,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.498,
+   "end": 2.58
+  },
+  {
+   "word": 8,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.58,
+   "end": 2.618
+  },
+  {
+   "word": 9,
+   "sound": "IH2",
+   "closed": false,
+   "teeth": false,
+   "start": 2.679,
+   "end": 2.777
+  },
+  {
+   "word": 9,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.777,
+   "end": 2.829
+  },
+  {
+   "word": 9,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.829,
+   "end": 2.894
+  },
+  {
+   "word": 9,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.894,
+   "end": 2.992
+  },
+  {
+   "word": 9,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.992,
+   "end": 3.037
+  },
+  {
+   "word": 9,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.037,
+   "end": 3.106
+  },
+  {
+   "word": 9,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 3.106,
+   "end": 3.158
+  },
+  {
+   "word": 9,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 3.158,
+   "end": 3.223
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "extinguisher",
+  "sell",
+  "call",
+  "insurance"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

@@ -1,0 +1,98 @@
+{
+ "id": "B7.03",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Nice",
+   "sounds": "N AY1 S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.347
+  },
+  {
+   "word": "pair",
+   "sounds": "P EH1 R",
+   "from": "dictionary",
+   "start": 0.413,
+   "end": 0.68
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.138
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.138,
+   "end": 0.275
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.275,
+   "end": 0.347
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.413,
+   "end": 0.478
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.478,
+   "end": 0.616
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.616,
+   "end": 0.68
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Nice"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

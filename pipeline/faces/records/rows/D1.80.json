@@ -1,0 +1,381 @@
+{
+ "id": "D1.80",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.846,
+ "frames": 232,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D1.80.json",
+  "sha": "4ee745639bf68d11"
+ },
+ "words": [
+  {
+   "word": "It's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "word": "cheap",
+   "sounds": "CH IY1 P",
+   "from": "dictionary",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "word": "stuff",
+   "sounds": "S T AH1 F",
+   "from": "dictionary",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "word": "You",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "word": "pour",
+   "sounds": "P AO1 R",
+   "from": "dictionary",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "word": "into",
+   "sounds": "IH1 N T UW0",
+   "from": "dictionary",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "word": "good",
+   "sounds": "G UH1 D",
+   "from": "dictionary",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "word": "bottle",
+   "sounds": "B AA1 T AH0 L",
+   "from": "dictionary",
+   "start": 3.12,
+   "end": 3.766
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0,
+   "end": 0.112
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.112,
+   "end": 0.165
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.165,
+   "end": 0.24
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.32,
+   "end": 0.359
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.359,
+   "end": 0.4
+  },
+  {
+   "word": 2,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.555
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.555,
+   "end": 0.668
+  },
+  {
+   "word": 2,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.668,
+   "end": 0.72
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.88,
+   "end": 0.975
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.975,
+   "end": 1.042
+  },
+  {
+   "word": 3,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.042,
+   "end": 1.185
+  },
+  {
+   "word": 3,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.185,
+   "end": 1.28
+  },
+  {
+   "word": 4,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 1.68,
+   "end": 1.726
+  },
+  {
+   "word": 4,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.726,
+   "end": 1.84
+  },
+  {
+   "word": 5,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 1.92,
+   "end": 1.997
+  },
+  {
+   "word": 5,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.997,
+   "end": 2.163
+  },
+  {
+   "word": 5,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.163,
+   "end": 2.24
+  },
+  {
+   "word": 6,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.32,
+   "end": 2.375
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.375,
+   "end": 2.4
+  },
+  {
+   "word": 7,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.48,
+   "end": 2.539
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.539,
+   "end": 2.571
+  },
+  {
+   "word": 7,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.571,
+   "end": 2.599
+  },
+  {
+   "word": 7,
+   "sound": "UW0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.599,
+   "end": 2.64
+  },
+  {
+   "word": 8,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.72,
+   "end": 2.759
+  },
+  {
+   "word": 8,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.759,
+   "end": 2.8
+  },
+  {
+   "word": 9,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.88,
+   "end": 2.919
+  },
+  {
+   "word": 9,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.919,
+   "end": 3.001
+  },
+  {
+   "word": 9,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 3.001,
+   "end": 3.04
+  },
+  {
+   "word": 10,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 3.12,
+   "end": 3.217
+  },
+  {
+   "word": 10,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.217,
+   "end": 3.426
+  },
+  {
+   "word": 10,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.426,
+   "end": 3.523
+  },
+  {
+   "word": 10,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.523,
+   "end": 3.669
+  },
+  {
+   "word": 10,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 3.669,
+   "end": 3.766
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "cheap",
+  "pour"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.4
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.074 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.80.wav"
+}

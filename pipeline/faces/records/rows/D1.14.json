@@ -1,0 +1,130 @@
+{
+ "id": "D1.14",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.27,
+ "frames": 197,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D1.14.json",
+  "sha": "83a7360a3f12fbb4"
+ },
+ "words": [
+  {
+   "word": "Take",
+   "sounds": "T EY1 K",
+   "from": "dictionary",
+   "start": 1.83,
+   "end": 1.99
+  },
+  {
+   "word": "eight",
+   "sounds": "EY1 T",
+   "from": "dictionary",
+   "start": 2.07,
+   "end": 2.23
+  },
+  {
+   "word": "more",
+   "sounds": "M AO1 R",
+   "from": "dictionary",
+   "start": 2.31,
+   "end": 2.71
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.83,
+   "end": 1.864
+  },
+  {
+   "word": 0,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.864,
+   "end": 1.956
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.956,
+   "end": 1.99
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.07,
+   "end": 2.187
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.187,
+   "end": 2.23
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 2.31,
+   "end": 2.417
+  },
+  {
+   "word": 2,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.417,
+   "end": 2.617
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.617,
+   "end": 2.71
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 107,
+   "pulses": 6
+  }
+ ],
+ "leanedOn": [
+  "eight"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.14.wav"
+}

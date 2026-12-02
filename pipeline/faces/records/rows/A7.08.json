@@ -1,0 +1,137 @@
+{
+ "id": "A7.08",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Vince",
+   "sounds": "V IH1 N S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.37
+  },
+  {
+   "word": "takes",
+   "sounds": "T EY1 K S",
+   "from": "dictionary",
+   "start": 0.428,
+   "end": 0.718
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 0.776,
+   "end": 0.892
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.08,
+   "end": 0.147
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.147,
+   "end": 0.249
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.249,
+   "end": 0.303
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.303,
+   "end": 0.37
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.428,
+   "end": 0.475
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.475,
+   "end": 0.603
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.603,
+   "end": 0.651
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.651,
+   "end": 0.718
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.776,
+   "end": 0.855
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.855,
+   "end": 0.892
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Vince"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

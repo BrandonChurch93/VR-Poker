@@ -1,0 +1,286 @@
+{
+ "id": "D1.05",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.4,
+ "frames": 145,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Doctor",
+   "sounds": "D AA1 K T ER0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.425
+  },
+  {
+   "word": "says",
+   "sounds": "S EH1 Z",
+   "from": "dictionary",
+   "start": 0.483,
+   "end": 0.712
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.77,
+   "end": 0.827
+  },
+  {
+   "word": "gotta",
+   "sounds": "G AA1 T AH0",
+   "from": "dictionary",
+   "start": 0.885,
+   "end": 1.172
+  },
+  {
+   "word": "quit",
+   "sounds": "K W IH1 T",
+   "from": "dictionary",
+   "start": 1.23,
+   "end": 1.46
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.518,
+   "end": 1.69
+  },
+  {
+   "word": "cigars",
+   "sounds": "S IH0 G AA1 R Z",
+   "from": "dictionary",
+   "start": 1.748,
+   "end": 2.093
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.132
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.132,
+   "end": 0.243
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.243,
+   "end": 0.295
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.295,
+   "end": 0.347
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.425
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.483,
+   "end": 0.548
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.548,
+   "end": 0.647
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.647,
+   "end": 0.712
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.77,
+   "end": 0.827
+  },
+  {
+   "word": 3,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.885,
+   "end": 0.936
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.936,
+   "end": 1.045
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.045,
+   "end": 1.096
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.096,
+   "end": 1.172
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.23,
+   "end": 1.276
+  },
+  {
+   "word": 4,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.276,
+   "end": 1.315
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.315,
+   "end": 1.414
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.414,
+   "end": 1.46
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.518,
+   "end": 1.602
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.602,
+   "end": 1.69
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.748,
+   "end": 1.805
+  },
+  {
+   "word": 6,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.805,
+   "end": 1.866
+  },
+  {
+   "word": 6,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.866,
+   "end": 1.907
+  },
+  {
+   "word": 6,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.907,
+   "end": 1.994
+  },
+  {
+   "word": 6,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.994,
+   "end": 2.035
+  },
+  {
+   "word": 6,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 2.035,
+   "end": 2.093
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Doctor",
+  "cigars"
+ ],
+ "mood": [
+  [
+   0,
+   "grudging",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

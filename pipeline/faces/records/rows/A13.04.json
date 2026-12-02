@@ -1,0 +1,90 @@
+{
+ "id": "A13.04",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "You",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "did",
+   "sounds": "D IH1 D",
+   "from": "dictionary",
+   "start": 0.347,
+   "end": 0.547
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.137
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.137,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.395
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.395,
+   "end": 0.498
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.498,
+   "end": 0.547
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "did"
+ ],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

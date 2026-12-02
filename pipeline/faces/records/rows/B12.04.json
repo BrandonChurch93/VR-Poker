@@ -1,0 +1,169 @@
+{
+ "id": "B12.04",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.667,
+ "frames": 101,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "That's",
+   "sounds": "DH AE1 T S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.401
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 0.454,
+   "end": 0.561
+  },
+  {
+   "word": "You're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0.668,
+   "end": 0.989
+  },
+  {
+   "word": "tapped",
+   "sounds": "T AE1 P T",
+   "from": "dictionary",
+   "start": 1.042,
+   "end": 1.363
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.156
+  },
+  {
+   "word": 0,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.156,
+   "end": 0.271
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.271,
+   "end": 0.324
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.324,
+   "end": 0.401
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.454,
+   "end": 0.527
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.527,
+   "end": 0.561
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.668,
+   "end": 0.737
+  },
+  {
+   "word": 2,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.737,
+   "end": 0.909
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.909,
+   "end": 0.989
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.042,
+   "end": 1.105
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.105,
+   "end": 1.238
+  },
+  {
+   "word": 3,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 1.238,
+   "end": 1.301
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.301,
+   "end": 1.363
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "That's",
+  "tapped"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

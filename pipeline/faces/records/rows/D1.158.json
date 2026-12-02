@@ -1,0 +1,160 @@
+{
+ "id": "D1.158",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.4,
+ "frames": 85,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "How",
+   "sounds": "HH AW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.233
+  },
+  {
+   "word": "do",
+   "sounds": "D UW1",
+   "from": "dictionary",
+   "start": 0.284,
+   "end": 0.386
+  },
+  {
+   "word": "you",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 0.437,
+   "end": 0.59
+  },
+  {
+   "word": "know",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.64,
+   "end": 0.844
+  },
+  {
+   "word": "that",
+   "sounds": "DH AE1 T",
+   "from": "dictionary",
+   "start": 0.895,
+   "end": 1.099
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.107
+  },
+  {
+   "word": 0,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.107,
+   "end": 0.233
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.284,
+   "end": 0.316
+  },
+  {
+   "word": 1,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.316,
+   "end": 0.386
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.437,
+   "end": 0.48
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.59
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.64,
+   "end": 0.701
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.701,
+   "end": 0.844
+  },
+  {
+   "word": 4,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.895,
+   "end": 0.959
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.959,
+   "end": 1.054
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.054,
+   "end": 1.099
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "How",
+  "know"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

@@ -1,0 +1,67 @@
+{
+ "id": "C11.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "What",
+   "sounds": "W AH1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.347
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.137
+  },
+  {
+   "word": 0,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.137,
+   "end": 0.28
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.28,
+   "end": 0.347
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "What"
+ ],
+ "mood": [
+  [
+   0,
+   "grudging",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

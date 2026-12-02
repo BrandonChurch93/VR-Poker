@@ -1,0 +1,286 @@
+{
+ "id": "A5.32",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.867,
+ "frames": 173,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Three's",
+   "sounds": "TH R IY1 Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.493
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.552,
+   "end": 0.729
+  },
+  {
+   "word": "limit",
+   "sounds": "L IH1 M AH0 T",
+   "from": "dictionary",
+   "start": 0.788,
+   "end": 1.083
+  },
+  {
+   "word": "new",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 1.201,
+   "end": 1.378
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 1.437,
+   "end": 1.614
+  },
+  {
+   "word": "Take",
+   "sounds": "T EY1 K",
+   "from": "dictionary",
+   "start": 1.732,
+   "end": 1.968
+  },
+  {
+   "word": "some",
+   "sounds": "S AH1 M",
+   "from": "dictionary",
+   "start": 2.027,
+   "end": 2.263
+  },
+  {
+   "word": "back",
+   "sounds": "B AE1 K",
+   "from": "dictionary",
+   "start": 2.322,
+   "end": 2.558
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.178
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.178,
+   "end": 0.247
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.247,
+   "end": 0.395
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.395,
+   "end": 0.493
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.552,
+   "end": 0.638
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.638,
+   "end": 0.729
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.788,
+   "end": 0.831
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.831,
+   "end": 0.925
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.925,
+   "end": 0.974
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.974,
+   "end": 1.039
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.039,
+   "end": 1.083
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.201,
+   "end": 1.262
+  },
+  {
+   "word": 3,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.262,
+   "end": 1.378
+  },
+  {
+   "word": 4,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.437,
+   "end": 1.484
+  },
+  {
+   "word": 4,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.484,
+   "end": 1.614
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.732,
+   "end": 1.782
+  },
+  {
+   "word": 5,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.782,
+   "end": 1.918
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.918,
+   "end": 1.968
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.027,
+   "end": 2.098
+  },
+  {
+   "word": 6,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.098,
+   "end": 2.206
+  },
+  {
+   "word": 6,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 2.206,
+   "end": 2.263
+  },
+  {
+   "word": 7,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.322,
+   "end": 2.379
+  },
+  {
+   "word": 7,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.379,
+   "end": 2.501
+  },
+  {
+   "word": 7,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.501,
+   "end": 2.558
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Three's",
+  "new",
+  "Take"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

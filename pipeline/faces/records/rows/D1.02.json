@@ -1,0 +1,94 @@
+{
+ "id": "D1.02",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.84,
+ "frames": 51,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D1.02.json",
+  "sha": "044ada24833b8ae4"
+ },
+ "words": [
+  {
+   "word": "Sixty",
+   "sounds": "S IH1 K S T IY0",
+   "from": "dictionary",
+   "start": 0.467,
+   "end": 0.76
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.516
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.516,
+   "end": 0.59
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.59,
+   "end": 0.625
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.625,
+   "end": 0.674
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.674,
+   "end": 0.708
+  },
+  {
+   "word": 0,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.708,
+   "end": 0.76
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Sixty"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.240 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.02.wav"
+}

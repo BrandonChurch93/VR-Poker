@@ -1,0 +1,107 @@
+{
+ "id": "A4.03",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Kid",
+   "sounds": "K IH1 D",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "today",
+   "sounds": "T AH0 D EY1",
+   "from": "dictionary",
+   "start": 0.413,
+   "end": 0.747
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.128
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.128,
+   "end": 0.232
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.232,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.413,
+   "end": 0.467
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.547
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.547,
+   "end": 0.601
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.601,
+   "end": 0.747
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Kid",
+  "today"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

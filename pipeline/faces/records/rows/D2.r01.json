@@ -1,0 +1,41 @@
+{
+ "id": "D2.r01",
+ "man": "Vince",
+ "route": "pulses",
+ "silent": false,
+ "seconds": 1.7,
+ "frames": 103,
+ "timing": {
+  "from": "pulses",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D2.r01.json",
+  "sha": "2729e424dc71c8be"
+ },
+ "words": [],
+ "sounds": [],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 101,
+   "pulses": 4
+  }
+ ],
+ "leanedOn": [],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.r01.wav"
+}

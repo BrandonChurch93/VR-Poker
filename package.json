@@ -22,6 +22,7 @@
     "night": "node tools/night.mjs",
     "signedout": "node tools/signedout.mjs",
     "sound": "node pipeline/sound/sound.mjs",
+    "faces": "node pipeline/faces/faces.mjs",
     "determinism": "node tools/determinism.mjs",
     "budget": "node tools/budget.mjs",
     "hostcheck": "node tools/hostcheck.mjs",

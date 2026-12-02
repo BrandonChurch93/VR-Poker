@@ -30,7 +30,8 @@ Law: `kit/14-FACES.md`, section 5 and section 9; `kit/addenda/009`, section 4. N
   "marks": [["closed", 79, 84, 81], ["teeth", 146, 150, 148], ["open", 60, 71, 66], ["rest", 104, 127, 115]],
   "steps": { "hz": 15, "per": 4, "picks": ["2110...", "1032...", "0321...", "3210..."] },
   "accents": [["nod", 66, 2.5, 5, 9], ["beat", 30, 0.6, 2, 6]],
-  "mood": [[0, "warm", 0.6], [128, "sly", 0.5]]
+  "mood": [[0, "warm", 0.6], [128, "sly", 0.5]],
+  "looks": []
 }
 ```
 
@@ -55,6 +56,7 @@ Law: `kit/14-FACES.md`, section 5 and section 9; `kit/addenda/009`, section 4. N
 | `steps` | Section 4 |
 | `accents` | Section 6 |
 | `mood` | Section 7 |
+| `looks` | Section 3, "Eyes": `[[first frame, last frame], ...]`, inclusive, sorted, never overlapping. Always there, often empty |
 
 ## 3. The curves
 
@@ -66,7 +68,8 @@ Law: `kit/14-FACES.md`, section 5 and section 9; `kit/addenda/009`, section 4. N
 - A byte `b` stands for the shape value `b / 255`. So values run from 0 to 1, and 255 is `faces.checks.maxShapeValue` (1). Nothing is negative and nothing is past the top.
 - The values are final. Mouth, jaw, laugh pulses, brow and lid accents, the mood and the man's own shape are already added together and kept inside the face's range (kit/14, section 5). The player sets them; it does not add the mood again.
 - The values are absolute, not offsets. Frame 0 and the last frame stand on the man's rest pose for a line: his `neutral` preset (`pipeline/blender/<man>/<man>.json`, `presets.neutral`) with the row's first or last mood on top and a resting mouth.
-- Eyes. The bake never writes `eyeLook*`: where he looks is the live layer's (kit/14, section 6). It may write `eyeBlinkLeft`, `eyeBlinkRight` (a lid that drops in a sigh), `eyeSquint*` and `eyeWide*`. For `eyeBlink*` the player shows the larger of the file's value and the live blink, so a blink always goes through.
+- Eyes. The bake never writes `eyeLook*`: where he looks is the live layer's (kit/14, section 6). It may write `eyeBlinkLeft`, `eyeBlinkRight` (a lid that drops in a sigh), `eyeSquint*` and `eyeWide*`. Outside a look, the player shows for `eyeBlink*` the larger of the file's value and the live blink, so a blink always goes through, and for squint and wide the file's value when the file lists the shape.
+- A look (kit/14, section 6: the live layer owns the eyes and lids "unless a line marks a look"): on the frames of a span of `looks` the file's `eyeBlink*`, `eyeSquint*` and `eyeWide*` win over the live lids. `looks` is its own key and not a mark, so it takes no part in the step picks. The bake writes a look only on a wordless sigh, groan or gasp for now. (Asked for by the player's builder, CONTRACT.md section 10 point 7; decided Dec 2, 2026, 4:46 AM MT.)
 - Smooth play (the film's smooth clip, the viewer's smooth switch): frame `floor(t * hz)`, or a straight blend of the two frames around `t`.
 - Stepped play: section 4.
 
@@ -102,8 +105,8 @@ The rule the bake used (so the player's builder can test against it; every file 
 
 1. Every `closed` mark, in order of time, takes the first step that holds one of its frames and is not yet taken by another `closed` mark. The step shows the mark's frame nearest to `best` inside the step.
 2. Then every `teeth` mark, in order, the same way, among the steps still free. Then `open`, then `rest`.
-3. A step that no mark took shows its middle frame: digit `floor(per / 2)`, cut to the file.
-4. The last step always shows the last frame (the resting mouth).
+3. A step that no mark took shows its middle frame: digit `floor(per / 2)`, cut to the file. (The kit is silent on a free step; this is the bake's own rule and the player follows it.)
+4. The last step always shows the last frame (the resting mouth). Rule 4 wins over rule 1, and the two never meet: the bake keeps every `closed` mark a whole step clear of the last frame (`last frame of the mark <= frames - 1 - per`), and the last step starts at frame `frames - per` or later for every phase, so the last step never holds a frame of a closure. A row where that cannot be done stops the bake.
 
 What the bake checks before it writes a file, for every phase: every `closed` mark has a step of its own whose shown frame lies inside the mark (section 9 of kit/14: "After stepping, every closure still has its step"). A file that fails is not written; the bake stops with the row's id. The same check is a test (`tests/pipeline-faces.test.ts`) and part of `npm run faces -- check`.
 
@@ -143,8 +146,8 @@ A file with no accent has `"accents": []`.
 
 ## 9. Size
 
-- MEASURED on the first bake: see the line the bake prints and `pipeline/faces/records/bake.json` (`bytes` for every row, the sum, the largest). This section is filled with those numbers in the commit that brings the bake.
-- Reckoned before the bake (arithmetic, not a measurement): a line of 3.5 s is 211 frames; a moving curve is 284 characters of base64; about 25 curves move; so about 8 kB a row, about 4 to 5 MB for 657 rows before the host's compression. `budgets.site`: 400 MB in all, 10 MB the largest file, 25 MB the first load. The rows are fetched one at a time and are not part of the first load; only `index.json` is.
+- MEASURED on the bake of Dec 2, 2026, 4:50 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,769,292 bytes in all (2.77 MB), 4,215 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,568 bytes. 76 rows voiced, 581 silent. Before the host's compression.
+- Against `budgets.site` (400 MB in all, 10 MB the largest file, 25 MB the first load): the files are 0.7% of the site's total; the largest is 0.2% of the largest-file cap. The rows are fetched one at a time and are not part of the first load; only `index.json` is.
 
 ## 10. What the player's builder can test against
 

@@ -1,0 +1,84 @@
+{
+ "id": "C10.11",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Why",
+   "sounds": "W AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "word": "me",
+   "sounds": "M IY1",
+   "from": "dictionary",
+   "start": 0.347,
+   "end": 0.48
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.128
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.128,
+   "end": 0.28
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.347,
+   "end": 0.393
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.393,
+   "end": 0.48
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 1,
+ "wordless": [],
+ "leanedOn": [
+  "Why"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "1 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

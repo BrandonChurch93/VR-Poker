@@ -1,0 +1,138 @@
+{
+ "id": "D2.02",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.09,
+ "frames": 186,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D2.02.json",
+  "sha": "1910e2e4f4b049a0"
+ },
+ "words": [
+  {
+   "word": "Oh",
+   "sounds": "OW1",
+   "from": "dictionary",
+   "start": 1.25,
+   "end": 1.57
+  },
+  {
+   "word": "here",
+   "sounds": "HH IY1 R",
+   "from": "dictionary",
+   "start": 1.81,
+   "end": 2.05
+  },
+  {
+   "word": "we",
+   "sounds": "W IY1",
+   "from": "dictionary",
+   "start": 2.13,
+   "end": 2.29
+  },
+  {
+   "word": "go",
+   "sounds": "G OW1",
+   "from": "dictionary",
+   "start": 2.37,
+   "end": 3.01
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.25,
+   "end": 1.57
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.81,
+   "end": 1.847
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.847,
+   "end": 1.985
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.985,
+   "end": 2.05
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 2.13,
+   "end": 2.176
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.176,
+   "end": 2.29
+  },
+  {
+   "word": 3,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.37,
+   "end": 2.542
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.542,
+   "end": 3.01
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.75,
+   "from": 1,
+   "to": 72,
+   "pulses": 2
+  }
+ ],
+ "leanedOn": [
+  "Oh",
+  "go"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.02.wav"
+}

@@ -1,0 +1,289 @@
+{
+ "id": "C6.19",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.82,
+ "frames": 170,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C6.19.json",
+  "sha": "761f9eb920b4191a"
+ },
+ "words": [
+  {
+   "word": "In",
+   "sounds": "IH0 N",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "word": "glass",
+   "sounds": "G L AE1 S",
+   "from": "dictionary",
+   "start": 0.4,
+   "end": 0.96
+  },
+  {
+   "word": "He",
+   "sounds": "HH IY1",
+   "from": "dictionary",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "word": "got",
+   "sounds": "G AA1 T",
+   "from": "dictionary",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "word": "in",
+   "sounds": "IH0 N",
+   "from": "dictionary",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "word": "glass",
+   "sounds": "G L AE1 S",
+   "from": "dictionary",
+   "start": 2,
+   "end": 2.74
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.125
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.125,
+   "end": 0.16
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.24,
+   "end": 0.279
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.279,
+   "end": 0.32
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.4,
+   "end": 0.501
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.501,
+   "end": 0.601
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.601,
+   "end": 0.816
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.816,
+   "end": 0.96
+  },
+  {
+   "word": 3,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.2,
+   "end": 1.234
+  },
+  {
+   "word": 3,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.234,
+   "end": 1.36
+  },
+  {
+   "word": 4,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 1.44,
+   "end": 1.459
+  },
+  {
+   "word": 4,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.459,
+   "end": 1.501
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.501,
+   "end": 1.52
+  },
+  {
+   "word": 5,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.6,
+   "end": 1.655
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.655,
+   "end": 1.68
+  },
+  {
+   "word": 6,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.72,
+   "end": 1.743
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.743,
+   "end": 1.76
+  },
+  {
+   "word": 7,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.84,
+   "end": 1.879
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.879,
+   "end": 1.92
+  },
+  {
+   "word": 8,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2,
+   "end": 2.133
+  },
+  {
+   "word": 8,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.133,
+   "end": 2.266
+  },
+  {
+   "word": 8,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.266,
+   "end": 2.55
+  },
+  {
+   "word": 8,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.55,
+   "end": 2.74
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 42,
+ "wordless": [],
+ "leanedOn": [
+  "glass",
+  "got",
+  "glass"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.220 s",
+  "42 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/C6.19.wav"
+}

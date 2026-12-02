@@ -1,0 +1,146 @@
+{
+ "id": "A5.20",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.5,
+ "frames": 91,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A5.20.json",
+  "sha": "b42c832218251cfd"
+ },
+ "words": [
+  {
+   "word": "Dealer",
+   "sounds": "D IY1 L ER0",
+   "from": "dictionary",
+   "start": 0.358,
+   "end": 0.398
+  },
+  {
+   "word": "takes",
+   "sounds": "T EY1 K S",
+   "from": "dictionary",
+   "start": 0.54,
+   "end": 0.78
+  },
+  {
+   "word": "one",
+   "sounds": "W AH1 N",
+   "from": "dictionary",
+   "start": 0.86,
+   "end": 1.18
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.358,
+   "end": 0.365
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.365,
+   "end": 0.38
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.38,
+   "end": 0.387
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.387,
+   "end": 0.398
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.54,
+   "end": 0.579
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.579,
+   "end": 0.685
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.685,
+   "end": 0.724
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.724,
+   "end": 0.78
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.86,
+   "end": 0.926
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.926,
+   "end": 1.092
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.092,
+   "end": 1.18
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Dealer"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A5.20.wav"
+}

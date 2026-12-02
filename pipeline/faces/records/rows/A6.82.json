@@ -1,0 +1,217 @@
+{
+ "id": "A6.82",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.8,
+ "frames": 109,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Folding",
+   "sounds": "F OW1 L D IH0 NG",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.461
+  },
+  {
+   "word": "mark",
+   "sounds": "M AA1 R K",
+   "from": "dictionary",
+   "start": 0.57,
+   "end": 0.788
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.842,
+   "end": 1.006
+  },
+  {
+   "word": "calendar",
+   "sounds": "K AE1 L AH0 N D ER0",
+   "from": "dictionary",
+   "start": 1.06,
+   "end": 1.496
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.08,
+   "end": 0.142
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.142,
+   "end": 0.26
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.26,
+   "end": 0.303
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.303,
+   "end": 0.346
+  },
+  {
+   "word": 0,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.346,
+   "end": 0.412
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.412,
+   "end": 0.461
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.57,
+   "end": 0.617
+  },
+  {
+   "word": 1,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.617,
+   "end": 0.705
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.705,
+   "end": 0.747
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.747,
+   "end": 0.788
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.842,
+   "end": 0.922
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.922,
+   "end": 1.006
+  },
+  {
+   "word": 3,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.06,
+   "end": 1.107
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.107,
+   "end": 1.207
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.207,
+   "end": 1.254
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.254,
+   "end": 1.325
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.325,
+   "end": 1.378
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.378,
+   "end": 1.425
+  },
+  {
+   "word": 3,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.425,
+   "end": 1.496
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Folding",
+  "calendar"
+ ],
+ "mood": [
+  [
+   0,
+   "eager",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

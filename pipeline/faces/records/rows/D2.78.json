@@ -1,0 +1,130 @@
+{
+ "id": "D2.78",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.95,
+ "frames": 118,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D2.78.json",
+  "sha": "115d605a532ec54b"
+ },
+ "words": [
+  {
+   "word": "The",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.364,
+   "end": 0.404
+  },
+  {
+   "word": "whole",
+   "sounds": "HH OW1 L",
+   "from": "dictionary",
+   "start": 0.471,
+   "end": 0.711
+  },
+  {
+   "word": "hat",
+   "sounds": "HH AE1 T",
+   "from": "dictionary",
+   "start": 0.871,
+   "end": 1.511
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.364,
+   "end": 0.384
+  },
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.384,
+   "end": 0.404
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.471,
+   "end": 0.503
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.503,
+   "end": 0.655
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.655,
+   "end": 0.711
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.871,
+   "end": 0.969
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.969,
+   "end": 1.339
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.339,
+   "end": 1.511
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 19,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [
+  "hat"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.78.wav"
+}

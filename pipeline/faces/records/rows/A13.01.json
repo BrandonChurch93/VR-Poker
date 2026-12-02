@@ -1,0 +1,131 @@
+{
+ "id": "A13.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Who",
+   "sounds": "HH UW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.254
+  },
+  {
+   "word": "dealt",
+   "sounds": "D EH1 L T",
+   "from": "dictionary",
+   "start": 0.312,
+   "end": 0.602
+  },
+  {
+   "word": "this",
+   "sounds": "DH IH1 S",
+   "from": "dictionary",
+   "start": 0.66,
+   "end": 0.892
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.117
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.117,
+   "end": 0.254
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.312,
+   "end": 0.368
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.368,
+   "end": 0.489
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.489,
+   "end": 0.546
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.546,
+   "end": 0.602
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.66,
+   "end": 0.726
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.726,
+   "end": 0.826
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.826,
+   "end": 0.892
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 12,
+ "wordless": [],
+ "leanedOn": [
+  "dealt"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "12 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

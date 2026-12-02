@@ -1,0 +1,504 @@
+{
+ "id": "G5.11",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 5.133,
+ "frames": 309,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "It's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.33
+  },
+  {
+   "word": "back",
+   "sounds": "B AE1 K",
+   "from": "dictionary",
+   "start": 0.392,
+   "end": 0.641
+  },
+  {
+   "word": "It's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 0.766,
+   "end": 1.016
+  },
+  {
+   "word": "back",
+   "sounds": "B AE1 K",
+   "from": "dictionary",
+   "start": 1.078,
+   "end": 1.328
+  },
+  {
+   "word": "and",
+   "sounds": "AH0 N D",
+   "from": "dictionary",
+   "start": 1.452,
+   "end": 1.64
+  },
+  {
+   "word": "it's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 1.702,
+   "end": 1.951
+  },
+  {
+   "word": "better",
+   "sounds": "B EH1 T ER0",
+   "from": "dictionary",
+   "start": 2.014,
+   "end": 2.388
+  },
+  {
+   "word": "than",
+   "sounds": "DH AE1 N",
+   "from": "dictionary",
+   "start": 2.45,
+   "end": 2.7
+  },
+  {
+   "word": "before",
+   "sounds": "B IH0 F AO1 R",
+   "from": "dictionary",
+   "start": 2.762,
+   "end": 3.137
+  },
+  {
+   "word": "Is",
+   "sounds": "IH1 Z",
+   "from": "dictionary",
+   "start": 3.261,
+   "end": 3.386
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 3.449,
+   "end": 3.573
+  },
+  {
+   "word": "better",
+   "sounds": "B EH1 T ER0",
+   "from": "dictionary",
+   "start": 3.636,
+   "end": 4.01
+  },
+  {
+   "word": "It's",
+   "sounds": "IH1 T S",
+   "from": "dictionary",
+   "start": 4.135,
+   "end": 4.384
+  },
+  {
+   "word": "better",
+   "sounds": "B EH1 T ER0",
+   "from": "dictionary",
+   "start": 4.447,
+   "end": 4.821
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.197
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.197,
+   "end": 0.252
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.252,
+   "end": 0.33
+  },
+  {
+   "word": 1,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.392,
+   "end": 0.452
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.452,
+   "end": 0.581
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.581,
+   "end": 0.641
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.766,
+   "end": 0.883
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.883,
+   "end": 0.938
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.938,
+   "end": 1.016
+  },
+  {
+   "word": 3,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.078,
+   "end": 1.138
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.138,
+   "end": 1.267
+  },
+  {
+   "word": 3,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.267,
+   "end": 1.328
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.452,
+   "end": 1.529
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.529,
+   "end": 1.588
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.588,
+   "end": 1.64
+  },
+  {
+   "word": 5,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.702,
+   "end": 1.819
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.819,
+   "end": 1.873
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.873,
+   "end": 1.951
+  },
+  {
+   "word": 6,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.014,
+   "end": 2.08
+  },
+  {
+   "word": 6,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.08,
+   "end": 2.222
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.222,
+   "end": 2.289
+  },
+  {
+   "word": 6,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.289,
+   "end": 2.388
+  },
+  {
+   "word": 7,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.45,
+   "end": 2.526
+  },
+  {
+   "word": 7,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.526,
+   "end": 2.64
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.64,
+   "end": 2.7
+  },
+  {
+   "word": 8,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.762,
+   "end": 2.815
+  },
+  {
+   "word": 8,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.815,
+   "end": 2.895
+  },
+  {
+   "word": 8,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 2.895,
+   "end": 2.97
+  },
+  {
+   "word": 8,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.97,
+   "end": 3.084
+  },
+  {
+   "word": 8,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 3.084,
+   "end": 3.137
+  },
+  {
+   "word": 9,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.261,
+   "end": 3.336
+  },
+  {
+   "word": 9,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 3.336,
+   "end": 3.386
+  },
+  {
+   "word": 10,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.449,
+   "end": 3.534
+  },
+  {
+   "word": 10,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.534,
+   "end": 3.573
+  },
+  {
+   "word": 11,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 3.636,
+   "end": 3.702
+  },
+  {
+   "word": 11,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.702,
+   "end": 3.844
+  },
+  {
+   "word": 11,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.844,
+   "end": 3.911
+  },
+  {
+   "word": 11,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 3.911,
+   "end": 4.01
+  },
+  {
+   "word": 12,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 4.135,
+   "end": 4.252
+  },
+  {
+   "word": 12,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 4.252,
+   "end": 4.306
+  },
+  {
+   "word": 12,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 4.306,
+   "end": 4.384
+  },
+  {
+   "word": 13,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 4.447,
+   "end": 4.513
+  },
+  {
+   "word": 13,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 4.513,
+   "end": 4.655
+  },
+  {
+   "word": 13,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 4.655,
+   "end": 4.721
+  },
+  {
+   "word": 13,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 4.721,
+   "end": 4.821
+  }
+ ],
+ "closures": 6,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "back",
+  "back",
+  "better",
+  "before",
+  "better",
+  "better"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.9
+  ],
+  [
+   147,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

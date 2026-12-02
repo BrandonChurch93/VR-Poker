@@ -1,0 +1,90 @@
+{
+ "id": "D1.09",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "He's",
+   "sounds": "HH IY1 Z",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.347
+  },
+  {
+   "word": "shy",
+   "sounds": "SH AY1",
+   "from": "dictionary",
+   "start": 0.413,
+   "end": 0.613
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.117
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.117,
+   "end": 0.255
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.255,
+   "end": 0.347
+  },
+  {
+   "word": 1,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.413,
+   "end": 0.482
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.482,
+   "end": 0.613
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "He's"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

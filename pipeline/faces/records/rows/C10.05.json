@@ -1,0 +1,160 @@
+{
+ "id": "C10.05",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.267,
+ "frames": 77,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "For",
+   "sounds": "F AO1 R",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.228
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.277,
+   "end": 0.425
+  },
+  {
+   "word": "kid's",
+   "sounds": "K IH1 D Z",
+   "from": "dictionary",
+   "start": 0.474,
+   "end": 0.721
+  },
+  {
+   "word": "debt",
+   "sounds": "D EH1 T",
+   "from": "dictionary",
+   "start": 0.77,
+   "end": 0.967
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.08,
+   "end": 0.126
+  },
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.126,
+   "end": 0.196
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.196,
+   "end": 0.228
+  },
+  {
+   "word": 1,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.277,
+   "end": 0.349
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.349,
+   "end": 0.425
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.474,
+   "end": 0.519
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.519,
+   "end": 0.613
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.613,
+   "end": 0.658
+  },
+  {
+   "word": 2,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.658,
+   "end": 0.721
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.77,
+   "end": 0.818
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.818,
+   "end": 0.92
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.92,
+   "end": 0.967
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "kid's"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

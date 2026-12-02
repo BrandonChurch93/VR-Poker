@@ -1,0 +1,214 @@
+{
+ "id": "B12.10",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.667,
+ "frames": 101,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": "could",
+   "sounds": "K UH1 D",
+   "from": "dictionary",
+   "start": 0.187,
+   "end": 0.454
+  },
+  {
+   "word": "use",
+   "sounds": "Y UW1 S",
+   "from": "dictionary",
+   "start": 0.508,
+   "end": 0.668
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 0.722,
+   "end": 0.775
+  },
+  {
+   "word": "second",
+   "sounds": "S EH1 K AH0 N D",
+   "from": "dictionary",
+   "start": 0.829,
+   "end": 1.149
+  },
+  {
+   "word": "car",
+   "sounds": "K AA1 R",
+   "from": "dictionary",
+   "start": 1.203,
+   "end": 1.363
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.187,
+   "end": 0.251
+  },
+  {
+   "word": 1,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.251,
+   "end": 0.39
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.39,
+   "end": 0.454
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.508,
+   "end": 0.539
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.539,
+   "end": 0.616
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.616,
+   "end": 0.668
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.722,
+   "end": 0.775
+  },
+  {
+   "word": 4,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.829,
+   "end": 0.884
+  },
+  {
+   "word": 4,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.884,
+   "end": 0.968
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.968,
+   "end": 1.007
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.007,
+   "end": 1.066
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.066,
+   "end": 1.11
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.11,
+   "end": 1.149
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.203,
+   "end": 1.242
+  },
+  {
+   "word": 5,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.242,
+   "end": 1.324
+  },
+  {
+   "word": 5,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.324,
+   "end": 1.363
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "second"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

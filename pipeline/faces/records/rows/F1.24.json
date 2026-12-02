@@ -1,0 +1,40 @@
+{
+ "id": "F1.24",
+ "man": "Vince",
+ "route": "pulses",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [],
+ "sounds": [],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.5,
+   "from": 1,
+   "to": 71,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

@@ -1,0 +1,243 @@
+{
+ "id": "C14.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.025,
+ "frames": 183,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C14.01.json",
+  "sha": "28265d55d1f0aece"
+ },
+ "words": [
+  {
+   "word": "Kid",
+   "sounds": "K IH1 D",
+   "from": "dictionary",
+   "start": 0.09,
+   "end": 0.49
+  },
+  {
+   "word": "your",
+   "sounds": "Y AO1 R",
+   "from": "dictionary",
+   "start": 1.21,
+   "end": 1.45
+  },
+  {
+   "word": "friend",
+   "sounds": "F R EH1 N D",
+   "from": "dictionary",
+   "start": 1.65,
+   "end": 1.85
+  },
+  {
+   "word": "touched",
+   "sounds": "T AH1 CH T",
+   "from": "dictionary",
+   "start": 1.93,
+   "end": 2.25
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 2.33,
+   "end": 2.41
+  },
+  {
+   "word": "head",
+   "sounds": "HH EH1 D",
+   "from": "dictionary",
+   "start": 2.49,
+   "end": 2.945
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.09,
+   "end": 0.187
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.187,
+   "end": 0.393
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.393,
+   "end": 0.49
+  },
+  {
+   "word": 1,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 1.21,
+   "end": 1.261
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.261,
+   "end": 1.39
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.39,
+   "end": 1.45
+  },
+  {
+   "word": 2,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.65,
+   "end": 1.693
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.693,
+   "end": 1.722
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.722,
+   "end": 1.786
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.786,
+   "end": 1.82
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.82,
+   "end": 1.85
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.93,
+   "end": 1.987
+  },
+  {
+   "word": 3,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.987,
+   "end": 2.111
+  },
+  {
+   "word": 3,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.111,
+   "end": 2.193
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.193,
+   "end": 2.25
+  },
+  {
+   "word": 4,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.33,
+   "end": 2.369
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.369,
+   "end": 2.41
+  },
+  {
+   "word": 5,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.49,
+   "end": 2.56
+  },
+  {
+   "word": 5,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.56,
+   "end": 2.823
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.823,
+   "end": 2.945
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Kid",
+  "friend",
+  "touched"
+ ],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.105 s"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C14.01.wav"
+}

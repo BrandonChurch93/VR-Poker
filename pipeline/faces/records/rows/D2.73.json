@@ -1,0 +1,145 @@
+{
+ "id": "D2.73",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.535,
+ "frames": 93,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D2.73.json",
+  "sha": "b2e2bb855cc19372"
+ },
+ "words": [
+  {
+   "word": "And",
+   "sounds": "AH0 N D",
+   "from": "dictionary",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "word": "in",
+   "sounds": "IH0 N",
+   "from": "dictionary",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "word": "race",
+   "sounds": "R EY1 S",
+   "from": "dictionary",
+   "start": 0.88,
+   "end": 1.36
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.16,
+   "end": 0.325
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.325,
+   "end": 0.45
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.45,
+   "end": 0.56
+  },
+  {
+   "word": 1,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.64,
+   "end": 0.685
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.685,
+   "end": 0.72
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.76,
+   "end": 0.78
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.78,
+   "end": 0.8
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.88,
+   "end": 0.973
+  },
+  {
+   "word": 3,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.973,
+   "end": 1.227
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.227,
+   "end": 1.36
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "race"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.73.wav"
+}

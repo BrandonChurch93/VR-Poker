@@ -1,0 +1,114 @@
+{
+ "id": "C5.02",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Ohh",
+   "sounds": "OW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.266
+  },
+  {
+   "word": "Man",
+   "sounds": "M AE1 N",
+   "from": "dictionary",
+   "start": 0.391,
+   "end": 0.577
+  },
+  {
+   "word": "down",
+   "sounds": "D AW1 N",
+   "from": "dictionary",
+   "start": 0.639,
+   "end": 0.888
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.266
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.391,
+   "end": 0.439
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.439,
+   "end": 0.529
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.529,
+   "end": 0.577
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.639,
+   "end": 0.69
+  },
+  {
+   "word": 2,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.69,
+   "end": 0.829
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.829,
+   "end": 0.888
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Ohh",
+  "down"
+ ],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.9
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

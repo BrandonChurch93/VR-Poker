@@ -1,0 +1,272 @@
+{
+ "id": "A1.11",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.6,
+ "frames": 157,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "We're",
+   "sounds": "W IY1 R",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.371
+  },
+  {
+   "word": "all",
+   "sounds": "AO1 L",
+   "from": "dictionary",
+   "start": 0.429,
+   "end": 0.604
+  },
+  {
+   "word": "waiting",
+   "sounds": "W EY1 T IH0 NG",
+   "from": "dictionary",
+   "start": 0.662,
+   "end": 1.069
+  },
+  {
+   "word": "on",
+   "sounds": "AA1 N",
+   "from": "dictionary",
+   "start": 1.128,
+   "end": 1.244
+  },
+  {
+   "word": "your",
+   "sounds": "Y AO1 R",
+   "from": "dictionary",
+   "start": 1.302,
+   "end": 1.535
+  },
+  {
+   "word": "ten",
+   "sounds": "T EH1 N",
+   "from": "dictionary",
+   "start": 1.593,
+   "end": 1.768
+  },
+  {
+   "word": "new",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 1.884,
+   "end": 2.059
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 2.117,
+   "end": 2.292
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.142
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.142,
+   "end": 0.298
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.298,
+   "end": 0.371
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.429,
+   "end": 0.548
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.548,
+   "end": 0.604
+  },
+  {
+   "word": 2,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.662,
+   "end": 0.71
+  },
+  {
+   "word": 2,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.71,
+   "end": 0.864
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.864,
+   "end": 0.92
+  },
+  {
+   "word": 2,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.92,
+   "end": 1.005
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.005,
+   "end": 1.069
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.128,
+   "end": 1.204
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.204,
+   "end": 1.244
+  },
+  {
+   "word": 4,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 1.302,
+   "end": 1.352
+  },
+  {
+   "word": 4,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.352,
+   "end": 1.477
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.477,
+   "end": 1.535
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.593,
+   "end": 1.634
+  },
+  {
+   "word": 5,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.634,
+   "end": 1.721
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.721,
+   "end": 1.768
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.884,
+   "end": 1.945
+  },
+  {
+   "word": 6,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.945,
+   "end": 2.059
+  },
+  {
+   "word": 7,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.117,
+   "end": 2.164
+  },
+  {
+   "word": 7,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.164,
+   "end": 2.292
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 8,
+ "wordless": [],
+ "leanedOn": [
+  "We're",
+  "waiting",
+  "new"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "8 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

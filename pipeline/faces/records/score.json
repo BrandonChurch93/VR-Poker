@@ -1,0 +1,1698 @@
+{
+ "note": "MEASURED by `npm run faces -- score` on the mesh, with no camera. A line scored on `service` timing is not final (kit/addenda/009, section 4). Run again when a head changes.",
+ "command": "npm run faces -- score",
+ "rows": [
+  {
+   "man": "Sal",
+   "id": "A1.02",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "P",
+      "word": 1,
+      "frame": 26,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 2,
+      "frame": 50,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.679,
+    "bestWithinAStep": 0.684,
+    "atLagFrames": -1
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A2.01",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "F",
+      "word": 0,
+      "frame": 15,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     },
+     {
+      "sound": "V",
+      "word": 0,
+      "frame": 23,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.749,
+    "bestWithinAStep": 0.749,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A3.07",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.96,
+    "bestWithinAStep": 0.96,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A5.01",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "M",
+      "word": 2,
+      "frame": 51,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.525,
+    "bestWithinAStep": 0.525,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A5.20",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.753,
+    "bestWithinAStep": 0.756,
+    "atLagFrames": 1
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A5.27",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "F",
+      "word": 1,
+      "frame": 12,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.788,
+    "bestWithinAStep": 0.792,
+    "atLagFrames": -1
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A5.33",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "B",
+      "word": 0,
+      "frame": 10,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.766,
+    "bestWithinAStep": 0.798,
+    "atLagFrames": 1
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A6.48",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "M",
+      "word": 2,
+      "frame": 79,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "B",
+      "word": 3,
+      "frame": 106,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.596,
+    "bestWithinAStep": 0.596,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A6.66",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "M",
+      "word": 0,
+      "frame": 77,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "F",
+      "word": 1,
+      "frame": 108,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.899,
+    "bestWithinAStep": 0.899,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A7.01",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "M",
+      "word": 1,
+      "frame": 32,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.959,
+    "bestWithinAStep": 0.959,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "A7.09",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "V",
+      "word": 0,
+      "frame": 45,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.8,
+    "bestWithinAStep": 0.8,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "C6.20",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "P",
+      "word": 9,
+      "frame": 220,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "F",
+      "word": 8,
+      "frame": 196,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.86,
+    "bestWithinAStep": 0.86,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "C6.22",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "V",
+      "word": 1,
+      "frame": 16,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     },
+     {
+      "sound": "F",
+      "word": 3,
+      "frame": 86,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.794,
+    "bestWithinAStep": 0.794,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "C14.01",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "F",
+      "word": 2,
+      "frame": 99,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.693,
+    "bestWithinAStep": 0.693,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "C14.04",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "F",
+      "word": 0,
+      "frame": 40,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.626,
+    "bestWithinAStep": 0.663,
+    "atLagFrames": 3
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D1.14",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "M",
+      "word": 2,
+      "frame": 139,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.796,
+    "bestWithinAStep": 0.796,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D1.79",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 3,
+    "reached": 3,
+    "list": [
+     {
+      "sound": "B",
+      "word": 4,
+      "frame": 78,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 9,
+      "frame": 180,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "P",
+      "word": 9,
+      "frame": 180,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "V",
+      "word": 6,
+      "frame": 149,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     },
+     {
+      "sound": "F",
+      "word": 8,
+      "frame": 159,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.788,
+    "bestWithinAStep": 0.791,
+    "atLagFrames": -1
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D1.81",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "M",
+      "word": 1,
+      "frame": 30,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "P",
+      "word": 1,
+      "frame": 30,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "V",
+      "word": 2,
+      "frame": 72,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.384,
+    "bestWithinAStep": 0.396,
+    "atLagFrames": -2
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D1.82",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.894,
+    "bestWithinAStep": 0.894,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.02",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.803,
+    "bestWithinAStep": 0.803,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.06",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "P",
+      "word": 2,
+      "frame": 56,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "B",
+      "word": 6,
+      "frame": 143,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.747,
+    "bestWithinAStep": 0.747,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.10",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 0,
+    "reached": 0,
+    "lipsAlsoShut": 0,
+    "list": []
+   },
+   "jaw": {
+    "correlation": 0.79,
+    "bestWithinAStep": 0.79,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.70",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 4,
+    "reached": 4,
+    "list": [
+     {
+      "sound": "B",
+      "word": 4,
+      "frame": 47,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 5,
+      "frame": 65,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "P",
+      "word": 8,
+      "frame": 157,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 14,
+      "frame": 281,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "V",
+      "word": 1,
+      "frame": 14,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     },
+     {
+      "sound": "V",
+      "word": 13,
+      "frame": 272,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.817,
+    "bestWithinAStep": 0.817,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.72",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "M",
+      "word": 7,
+      "frame": 137,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "P",
+      "word": 9,
+      "frame": 194,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 2,
+    "list": [
+     {
+      "sound": "F",
+      "word": 0,
+      "frame": 4,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     },
+     {
+      "sound": "V",
+      "word": 3,
+      "frame": 71,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.784,
+    "bestWithinAStep": 0.784,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.74",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 0,
+    "reached": 0,
+    "list": []
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "F",
+      "word": 0,
+      "frame": 0,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     },
+     {
+      "sound": "F",
+      "word": 5,
+      "frame": 76,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.832,
+    "bestWithinAStep": 0.832,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.75",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "B",
+      "word": 8,
+      "frame": 124,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "F",
+      "word": 10,
+      "frame": 182,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.833,
+    "bestWithinAStep": 0.833,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.77",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "P",
+      "word": 1,
+      "frame": 11,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "V",
+      "word": 3,
+      "frame": 79,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.529,
+    "bestWithinAStep": 0.529,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.79",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 3,
+    "reached": 3,
+    "list": [
+     {
+      "sound": "B",
+      "word": 6,
+      "frame": 98,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 12,
+      "frame": 190,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 16,
+      "frame": 239,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 0,
+    "list": [
+     {
+      "sound": "F",
+      "word": 19,
+      "frame": 303,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": false
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.728,
+    "bestWithinAStep": 0.728,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.81",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 1,
+    "reached": 1,
+    "list": [
+     {
+      "sound": "M",
+      "word": 3,
+      "frame": 0,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 1,
+    "reached": 1,
+    "lipsAlsoShut": 1,
+    "list": [
+     {
+      "sound": "V",
+      "word": 1,
+      "frame": 0,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.662,
+    "bestWithinAStep": 0.728,
+    "atLagFrames": 2
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  },
+  {
+   "man": "Sal",
+   "id": "D2.84",
+   "route": "letters",
+   "timing": "service",
+   "timingChecked": false,
+   "openGapMm": 30.76,
+   "toleranceMm": 1.54,
+   "closures": {
+    "wanted": 2,
+    "reached": 2,
+    "list": [
+     {
+      "sound": "B",
+      "word": 1,
+      "frame": 25,
+      "mm": 0,
+      "reached": true
+     },
+     {
+      "sound": "M",
+      "word": 4,
+      "frame": 81,
+      "mm": 0,
+      "reached": true
+     }
+    ]
+   },
+   "lipToTeeth": {
+    "wanted": 2,
+    "reached": 2,
+    "lipsAlsoShut": 2,
+    "list": [
+     {
+      "sound": "V",
+      "word": 0,
+      "frame": 0,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     },
+     {
+      "sound": "V",
+      "word": 1,
+      "frame": 18,
+      "mm": 0,
+      "reached": true,
+      "lipsAlsoShut": true
+     }
+    ]
+   },
+   "jaw": {
+    "correlation": 0.584,
+    "bestWithinAStep": 0.584,
+    "atLagFrames": 0
+   },
+   "topValue": 1,
+   "pastTop": false,
+   "shapesNotOnHead": []
+  }
+ ],
+ "totals": {
+  "lines": 30,
+  "notRun": 42,
+  "closures": {
+   "wanted": 31,
+   "reached": 31,
+   "share": 1,
+   "min": 0.98
+  },
+  "lipToTeeth": {
+   "wanted": 25,
+   "reached": 25,
+   "share": 1,
+   "min": 0.95,
+   "lipsAlsoShut": 14
+  },
+  "jaw": {
+   "lines": 30,
+   "lowest": 0.384,
+   "median": 0.788,
+   "linesAtOrOverMin": 29,
+   "share": 0.967,
+   "min": 0.5
+  },
+  "range": {
+   "topValue": 1,
+   "linesPastTop": 0,
+   "max": 1
+  },
+  "timing": {
+   "service": 30
+  }
+ },
+ "worst": [
+  {
+   "id": "D1.81",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "1/1",
+   "jaw": 0.384,
+   "top": 1
+  },
+  {
+   "id": "A5.01",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "1/1",
+   "lipToTeeth": "0/0",
+   "jaw": 0.525,
+   "top": 1
+  },
+  {
+   "id": "D2.77",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "1/1",
+   "lipToTeeth": "1/1",
+   "jaw": 0.529,
+   "top": 1
+  },
+  {
+   "id": "D2.84",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "2/2",
+   "jaw": 0.584,
+   "top": 1
+  },
+  {
+   "id": "A6.48",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "0/0",
+   "jaw": 0.596,
+   "top": 1
+  },
+  {
+   "id": "C14.04",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "1/1",
+   "jaw": 0.626,
+   "top": 1
+  },
+  {
+   "id": "D2.81",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "1/1",
+   "lipToTeeth": "1/1",
+   "jaw": 0.662,
+   "top": 1
+  },
+  {
+   "id": "A1.02",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "0/0",
+   "jaw": 0.679,
+   "top": 1
+  },
+  {
+   "id": "C14.01",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "1/1",
+   "jaw": 0.693,
+   "top": 1
+  },
+  {
+   "id": "D2.79",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "3/3",
+   "lipToTeeth": "1/1",
+   "jaw": 0.728,
+   "top": 1
+  },
+  {
+   "id": "D2.06",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "0/0",
+   "jaw": 0.747,
+   "top": 1
+  },
+  {
+   "id": "A2.01",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "2/2",
+   "jaw": 0.749,
+   "top": 1
+  },
+  {
+   "id": "A5.20",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "0/0",
+   "jaw": 0.753,
+   "top": 1
+  },
+  {
+   "id": "A5.33",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "1/1",
+   "lipToTeeth": "0/0",
+   "jaw": 0.766,
+   "top": 1
+  },
+  {
+   "id": "D2.72",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "2/2",
+   "lipToTeeth": "2/2",
+   "jaw": 0.784,
+   "top": 1
+  },
+  {
+   "id": "A5.27",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "1/1",
+   "jaw": 0.788,
+   "top": 1
+  },
+  {
+   "id": "D1.79",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "3/3",
+   "lipToTeeth": "2/2",
+   "jaw": 0.788,
+   "top": 1
+  },
+  {
+   "id": "D2.10",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "0/0",
+   "jaw": 0.79,
+   "top": 1
+  },
+  {
+   "id": "C6.22",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "0/0",
+   "lipToTeeth": "2/2",
+   "jaw": 0.794,
+   "top": 1
+  },
+  {
+   "id": "D1.14",
+   "man": "Sal",
+   "timing": "service",
+   "closures": "1/1",
+   "lipToTeeth": "0/0",
+   "jaw": 0.796,
+   "top": 1
+  }
+ ],
+ "notRun": [
+  {
+   "id": "A5.07",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A5.16",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "A6.11",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "A6.22",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A6.27",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "A6.34",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A6.38",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A6.43",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "A6.79",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "A9.16",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A10.18",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "A10.41",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "C6.19",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "C6.21",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "C6.23",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "C6.24",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "C14.02",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "C14.03",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D1.01",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D1.02",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D1.03",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D1.04",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D1.11",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D1.12",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D1.13",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D1.80",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.01",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.03",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.04",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.05",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.07",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.08",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.09",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.11",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.12",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.71",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.73",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.76",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.78",
+   "why": "no head for Donnie"
+  },
+  {
+   "id": "D2.80",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.82",
+   "why": "no head for Vince"
+  },
+  {
+   "id": "D2.83",
+   "why": "no head for Donnie"
+  }
+ ],
+ "heads": {
+  "Sal": {
+   "file": "out/work/look/ict_facekit/sal-head.film.glb",
+   "sha": "95e3b668f3d1fcb6",
+   "openGapMm": 30.757,
+   "found": {
+    "parts": 9,
+    "skin": 13747,
+    "upperLip": 76,
+    "lowerLip": 33,
+    "upperTeeth": 18
+   }
+  }
+ }
+}

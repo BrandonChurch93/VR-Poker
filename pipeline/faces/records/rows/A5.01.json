@@ -1,0 +1,147 @@
+{
+ "id": "A5.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.48,
+ "frames": 90,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A5.01.json",
+  "sha": "306a5f24807778d4"
+ },
+ "words": [
+  {
+   "word": "Cards",
+   "sounds": "K AA1 R D Z",
+   "from": "dictionary",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "word": "how",
+   "sounds": "HH AW1",
+   "from": "dictionary",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "word": "many",
+   "sounds": "M EH1 N IY0",
+   "from": "dictionary",
+   "start": 0.84,
+   "end": 1.16
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.486
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.486,
+   "end": 0.499
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.499,
+   "end": 0.505
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.505,
+   "end": 0.511
+  },
+  {
+   "word": 0,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.511,
+   "end": 0.52
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.68,
+   "end": 0.694
+  },
+  {
+   "word": 1,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.694,
+   "end": 0.76
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.84,
+   "end": 0.902
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.902,
+   "end": 1.017
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.017,
+   "end": 1.079
+  },
+  {
+   "word": 2,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.079,
+   "end": 1.16
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Cards",
+  "many"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A5.01.wav"
+}

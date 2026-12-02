@@ -1,0 +1,145 @@
+{
+ "id": "D1.164",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.6,
+ "frames": 97,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "They're",
+   "sounds": "DH EH1 R",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.45
+  },
+  {
+   "word": "not",
+   "sounds": "N AA1 T",
+   "from": "dictionary",
+   "start": 0.503,
+   "end": 0.662
+  },
+  {
+   "word": "are",
+   "sounds": "AA1 R",
+   "from": "dictionary",
+   "start": 0.874,
+   "end": 1.033
+  },
+  {
+   "word": "they",
+   "sounds": "DH EY1",
+   "from": "dictionary",
+   "start": 1.085,
+   "end": 1.297
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.196
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.196,
+   "end": 0.369
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.369,
+   "end": 0.45
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.503,
+   "end": 0.546
+  },
+  {
+   "word": 1,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.546,
+   "end": 0.625
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.625,
+   "end": 0.662
+  },
+  {
+   "word": 2,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.874,
+   "end": 0.982
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.982,
+   "end": 1.033
+  },
+  {
+   "word": 3,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.085,
+   "end": 1.158
+  },
+  {
+   "word": 3,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.158,
+   "end": 1.297
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "They're",
+  "they"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

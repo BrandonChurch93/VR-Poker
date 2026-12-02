@@ -1,0 +1,270 @@
+{
+ "id": "A10.37",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.067,
+ "frames": 125,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Nobody",
+   "sounds": "N OW1 B AA2 D IY2",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.416
+  },
+  {
+   "word": "talk",
+   "sounds": "T AO1 K",
+   "from": "dictionary",
+   "start": 0.472,
+   "end": 0.696
+  },
+  {
+   "word": "to",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.752,
+   "end": 0.864
+  },
+  {
+   "word": "me",
+   "sounds": "M IY1",
+   "from": "dictionary",
+   "start": 0.92,
+   "end": 1.032
+  },
+  {
+   "word": "for",
+   "sounds": "F AO1 R",
+   "from": "dictionary",
+   "start": 1.088,
+   "end": 1.256
+  },
+  {
+   "word": "one",
+   "sounds": "W AH1 N",
+   "from": "dictionary",
+   "start": 1.312,
+   "end": 1.481
+  },
+  {
+   "word": "hand",
+   "sounds": "HH AE1 N D",
+   "from": "dictionary",
+   "start": 1.537,
+   "end": 1.761
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.118
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.118,
+   "end": 0.208
+  },
+  {
+   "word": 0,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.208,
+   "end": 0.241
+  },
+  {
+   "word": 0,
+   "sound": "AA2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.241,
+   "end": 0.312
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.312,
+   "end": 0.345
+  },
+  {
+   "word": 0,
+   "sound": "IY2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.345,
+   "end": 0.416
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.472,
+   "end": 0.526
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.526,
+   "end": 0.642
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.642,
+   "end": 0.696
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.752,
+   "end": 0.788
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.788,
+   "end": 0.864
+  },
+  {
+   "word": 3,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.92,
+   "end": 0.959
+  },
+  {
+   "word": 3,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.959,
+   "end": 1.032
+  },
+  {
+   "word": 4,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.088,
+   "end": 1.141
+  },
+  {
+   "word": 4,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.141,
+   "end": 1.22
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.22,
+   "end": 1.256
+  },
+  {
+   "word": 5,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.312,
+   "end": 1.347
+  },
+  {
+   "word": 5,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.347,
+   "end": 1.434
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.434,
+   "end": 1.481
+  },
+  {
+   "word": 6,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.537,
+   "end": 1.563
+  },
+  {
+   "word": 6,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.563,
+   "end": 1.662
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.662,
+   "end": 1.715
+  },
+  {
+   "word": 6,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.715,
+   "end": 1.761
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Nobody",
+  "talk"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

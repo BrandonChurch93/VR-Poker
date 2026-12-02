@@ -1,0 +1,231 @@
+{
+ "id": "B2.13",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.2,
+ "frames": 133,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.137
+  },
+  {
+   "word": "taught",
+   "sounds": "T AO1 T",
+   "from": "dictionary",
+   "start": 0.193,
+   "end": 0.533
+  },
+  {
+   "word": "him",
+   "sounds": "HH IH1 M",
+   "from": "dictionary",
+   "start": 0.59,
+   "end": 0.76
+  },
+  {
+   "word": "everything",
+   "sounds": "EH1 V R IY0 TH IH2 NG",
+   "from": "dictionary",
+   "start": 0.817,
+   "end": 1.383
+  },
+  {
+   "word": "he",
+   "sounds": "HH IY1",
+   "from": "dictionary",
+   "start": 1.44,
+   "end": 1.553
+  },
+  {
+   "word": "knows",
+   "sounds": "N OW1 Z",
+   "from": "dictionary",
+   "start": 1.61,
+   "end": 1.893
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.137
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.193,
+   "end": 0.275
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.275,
+   "end": 0.451
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.451,
+   "end": 0.533
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.59,
+   "end": 0.615
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.615,
+   "end": 0.71
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.71,
+   "end": 0.76
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.817,
+   "end": 0.929
+  },
+  {
+   "word": 3,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.929,
+   "end": 1.004
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.004,
+   "end": 1.057
+  },
+  {
+   "word": 3,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.057,
+   "end": 1.136
+  },
+  {
+   "word": 3,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.136,
+   "end": 1.211
+  },
+  {
+   "word": 3,
+   "sound": "IH2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.211,
+   "end": 1.323
+  },
+  {
+   "word": 3,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.323,
+   "end": 1.383
+  },
+  {
+   "word": 4,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.44,
+   "end": 1.464
+  },
+  {
+   "word": 4,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.464,
+   "end": 1.553
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.61,
+   "end": 1.671
+  },
+  {
+   "word": 5,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.671,
+   "end": 1.817
+  },
+  {
+   "word": 5,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.817,
+   "end": 1.893
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "taught",
+  "everything"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

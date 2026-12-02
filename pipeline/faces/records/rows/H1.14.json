@@ -1,0 +1,98 @@
+{
+ "id": "H1.14",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Wrong",
+   "sounds": "R AO1 NG",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.413
+  },
+  {
+   "word": "head",
+   "sounds": "HH EH1 D",
+   "from": "dictionary",
+   "start": 0.48,
+   "end": 0.747
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.158
+  },
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.158,
+   "end": 0.324
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.324,
+   "end": 0.413
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.521
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.521,
+   "end": 0.675
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.675,
+   "end": 0.747
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Wrong"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

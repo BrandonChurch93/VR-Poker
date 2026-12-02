@@ -1,0 +1,140 @@
+{
+ "id": "D2.11",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.02,
+ "frames": 62,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D2.11.json",
+  "sha": "873cd28a45404f66"
+ },
+ "words": [
+  {
+   "word": "You're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0,
+   "end": 0.02
+  },
+  {
+   "word": "an",
+   "sounds": "AE1 N",
+   "from": "dictionary",
+   "start": 0.02,
+   "end": 0.04
+  },
+  {
+   "word": "idiot",
+   "sounds": "IH1 D IY2 AH0 T",
+   "from": "dictionary",
+   "start": 0.053,
+   "end": 0.613
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0,
+   "end": 0.004
+  },
+  {
+   "word": 0,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.004,
+   "end": 0.015
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.015,
+   "end": 0.02
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.02,
+   "end": 0.033
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.033,
+   "end": 0.04
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.053,
+   "end": 0.207
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.207,
+   "end": 0.279
+  },
+  {
+   "word": 2,
+   "sound": "IY2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.279,
+   "end": 0.433
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.433,
+   "end": 0.541
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.541,
+   "end": 0.613
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "idiot"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.4
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.347 s"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.11.wav"
+}

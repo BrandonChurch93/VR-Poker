@@ -1,0 +1,155 @@
+// The letters route: the mouth from the sounds of the words and their times.
+// Each sound has a speech shape to reach (phoneme_to_viseme.json); each shape leans toward the next;
+// a lip closure (M, B, P) is held shut for a whole step so the stepped face can show it, and a
+// lip-to-teeth sound (F, V) is held at the teeth.
+const bare = (s) => s.replace(/[0-9]/g, "");
+const stressOf = (s) => (/[0-9]/.test(s) ? Number(s.slice(-1)) : null);
+
+// How long a sound lasts beside its neighbours in a word (shares, not seconds).
+const LENGTH = { vowel: 1.5, diphthong: 1.9, stop: 0.7, affricate: 1.0, fricative: 1.0, nasal: 0.8, liquid: 0.7, semivowel: 0.6, aspirate: 0.4 };
+const TWO_PART = new Set(["AW", "AY", "EY", "OW", "OY"]);
+
+/** One entry for each sound of each word, with its span in seconds. */
+export function soundSpans(words, times, table) {
+  const row = new Map(table.table.map((t) => [t.phoneme, t]));
+  const out = [];
+  words.forEach((word, wi) => {
+    const span = times[wi];
+    let sounds = word.sounds.map((s) => ({ s, stutter: false }));
+    // a stutter: the first sound once for each single letter, then the word
+    if (word.repeats) sounds = [...Array.from({ length: word.repeats }, () => ({ s: word.first, stutter: true })), ...sounds];
+    const share = sounds.map(({ s, stutter }) => {
+      const t = row.get(bare(s));
+      if (!t) throw new Error(`no speech shape for the sound ${s}`);
+      const kind = TWO_PART.has(bare(s)) ? "diphthong" : t.class;
+      const base = LENGTH[kind] ?? 0.8;
+      const stress = stressOf(s);
+      return (stutter ? 1.6 : 1) * base * (stress === 0 ? 0.7 : 1);
+    });
+    const total = share.reduce((a, b) => a + b, 0);
+    let at = span.start;
+    sounds.forEach(({ s, stutter }, i) => {
+      const t = row.get(bare(s));
+      const length = ((span.end - span.start) * share[i]) / total;
+      out.push({ word: wi, sound: s, name: bare(s), stress: stressOf(s), kind: t.class, shape: t.viseme, glideTo: t.glide_to || null, closed: !!t.lips_closed, teeth: !!t.lip_to_teeth, stutter, start: at, end: at + length });
+      at += length;
+    });
+  });
+  return out;
+}
+
+const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+
+/**
+ * The mouth's curves for a row. Returns the weight of each speech shape on every frame, the
+ * closed and at-the-teeth holds (0 to 1), a talking curve (1 inside phrases, 0 in pauses) and the
+ * marked moments.
+ */
+export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
+  const weights = new Map(shapes.filter((n) => n !== "viseme_sil").map((n) => [n, new Float64Array(frames)]));
+  const last = frames - 1;
+  const frameOf = (t) => Math.max(0, Math.min(last, Math.round(t * hz)));
+  // 1. targets: a time, a shape and how far the shape is reached
+  const targets = [];
+  const rest = (t) => targets.push({ t, shape: null, reach: 0 });
+  const pauses = [];
+  spans.forEach((s, i) => {
+    const prev = spans[i - 1];
+    if (!prev) rest(Math.max(0, s.start - 0.1));
+    else if (s.start - prev.end >= 0.22) { rest(prev.end + 0.09); rest(s.start - 0.09); pauses.push([prev.end + 0.09, s.start - 0.09]); }
+    const length = s.end - s.start;
+    if (s.kind === "aspirate") return; // an H takes the shape of the vowel after it
+    if (s.kind === "vowel") {
+      const reach = s.stress === 0 ? (s.name === "AH" ? 0.55 : 0.7) : s.stress === 2 ? 0.9 : 1;
+      if (s.glideTo) { targets.push({ t: s.start + 0.38 * length, shape: s.shape, reach, vowel: s }); targets.push({ t: s.start + 0.85 * length, shape: s.glideTo, reach: 0.75 * reach }); }
+      else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach, vowel: s });
+    } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s });
+    else if (s.teeth) targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: 1, hold: s });
+    else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: s.stutter ? 0.9 : 0.85 });
+  });
+  const endOfWords = spans.length ? spans[spans.length - 1].end : 0;
+  if (spans.length) rest(Math.min(endOfWords + 0.14, last / hz));
+  targets.sort((a, b) => a.t - b.t);
+  // 2. every frame leans from the target before it to the target after it
+  for (let f = 0; f < frames; f++) {
+    const t = f / hz;
+    let k = -1;
+    while (k + 1 < targets.length && targets[k + 1].t <= t) k++;
+    if (k < 0 || k >= targets.length - 1) continue; // before the first rest or after the last: rest
+    const a = targets[k], b = targets[k + 1];
+    const x = smooth((t - a.t) / Math.max(1e-6, b.t - a.t));
+    if (a.shape) weights.get(a.shape)[f] += a.reach * (1 - x);
+    if (b.shape) weights.get(b.shape)[f] += b.reach * x;
+  }
+  // 3. the holds: a closure stays shut for at least one step, a lip-to-teeth sound for three frames
+  const holds = [];
+  for (const target of targets) {
+    if (!target.hold) continue;
+    const s = target.hold;
+    const want = s.closed ? Math.max(per, Math.min(per + 3, Math.round(0.7 * (s.end - s.start) * hz))) : Math.max(3, Math.min(6, Math.round(0.6 * (s.end - s.start) * hz)));
+    const centre = frameOf(target.t);
+    let first = centre - Math.floor((want - 1) / 2), lastFrame = first + want - 1;
+    // the first frame of a file is rest, and the last step always shows the resting last frame
+    // (FORMAT.md, section 4), so a hold stays two frames clear of the start and a whole step and a frame clear of the end
+    const latest = last - per - 1;
+    if (first < 2) { lastFrame += 2 - first; first = 2; }
+    if (lastFrame > latest) { first -= lastFrame - latest; lastFrame = latest; }
+    holds.push({ kind: s.closed ? "closed" : "teeth", first: Math.max(1, first), last: lastFrame, best: Math.max(first, Math.min(lastFrame, centre)), sounds: [s] });
+  }
+  // two closures in a row with no open sound between them are one closure ("mp" in "company")
+  const merged = [];
+  for (const h of holds) {
+    const p = merged[merged.length - 1];
+    if (p && p.kind === h.kind && h.first <= p.last + 2) { p.last = Math.max(p.last, h.last); p.sounds.push(...h.sounds); p.best = Math.round((p.first + p.last) / 2); }
+    else if (p && h.first <= p.last + 1) { // a closure and a lip-to-teeth sound side by side: each keeps its own frames
+      const cut = Math.round((p.best + h.best) / 2);
+      p.last = Math.min(p.last, cut - 1); h.first = Math.max(h.first, cut);
+      if (p.kind === "closed" && p.last - p.first + 1 < per) p.first = p.last - per + 1;
+      if (h.kind === "closed" && h.last - h.first + 1 < per) h.last = h.first + per - 1;
+      p.best = Math.max(p.first, Math.min(p.last, p.best)); h.best = Math.max(h.first, Math.min(h.last, h.best));
+      merged.push(h);
+    } else merged.push(h);
+  }
+  const closed = new Float64Array(frames), teeth = new Float64Array(frames);
+  const ramp = [1, 0.6, 0.2];
+  for (const h of merged) {
+    const curve = h.kind === "closed" ? closed : teeth;
+    for (let f = h.first; f <= h.last; f++) if (f >= 0 && f <= last) curve[f] = 1;
+    for (let d = 1; d < ramp.length; d++) for (const f of [h.first - d, h.last + d]) if (f >= 0 && f <= last) curve[f] = Math.max(curve[f], ramp[d]);
+  }
+  for (let f = 0; f < frames; f++) {
+    teeth[f] *= 1 - closed[f];
+    for (const [name, w] of weights) {
+      if (name === "viseme_PP") w[f] = Math.max(w[f] * (1 - teeth[f]), closed[f]);
+      else if (name === "viseme_FF") w[f] = Math.max(w[f] * (1 - closed[f]), teeth[f]);
+      else w[f] *= (1 - closed[f]) * (1 - teeth[f]);
+    }
+  }
+  // 4. talking: 1 from a little before the first word to a little after the last, 0 in pauses
+  const talk = new Float64Array(frames);
+  if (spans.length) {
+    const on = (t) => {
+      if (t < spans[0].start - 0.12 || t > endOfWords + 0.12) return 0;
+      for (const [a, b] of pauses) if (t > a && t < b && b - a > 0.12) return 0;
+      return 1;
+    };
+    for (let f = 0; f < frames; f++) talk[f] = on(f / hz);
+    easeInPlace(talk, Math.round(0.1 * hz));
+  }
+  // 5. the marked moments (FORMAT.md, section 4)
+  const marks = merged.map((h) => [h.kind, h.first, h.last, h.best]);
+  for (const target of targets) if (target.vowel && target.vowel.stress !== 0) { const f = frameOf(target.t); if (closed[f] === 0 && teeth[f] === 0) marks.push(["open", Math.max(0, f - 1), Math.min(last, f + 1), f]); }
+  for (const [a, b] of pauses) { const fa = frameOf(a), fb = frameOf(b); if (fb > fa) marks.push(["rest", fa, fb, Math.round((fa + fb) / 2)]); }
+  marks.sort((x, y) => x[1] - y[1] || x[3] - y[3]);
+  return { weights, closed, teeth, talk, marks, holds: merged, pauses };
+}
+
+/** Smooth a 0-or-1 curve so it rises and falls over `n` frames. */
+export function easeInPlace(curve, n) {
+  if (n < 1) return curve;
+  const src = Float64Array.from(curve);
+  const sums = new Float64Array(src.length + 1);
+  for (let i = 0; i < src.length; i++) sums[i + 1] = sums[i] + src[i];
+  for (let i = 0; i < src.length; i++) { const a = Math.max(0, i - n), b = Math.min(src.length, i + n + 1); curve[i] = (sums[b] - sums[a]) / (b - a); }
+  return curve;
+}

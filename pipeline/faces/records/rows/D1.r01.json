@@ -1,0 +1,41 @@
+{
+ "id": "D1.r01",
+ "man": "Sal",
+ "route": "pulses",
+ "silent": false,
+ "seconds": 1.26,
+ "frames": 77,
+ "timing": {
+  "from": "pulses",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/D1.r01.json",
+  "sha": "be5c394f62fe8554"
+ },
+ "words": [],
+ "sounds": [],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.5,
+   "from": 1,
+   "to": 75,
+   "pulses": 3
+  }
+ ],
+ "leanedOn": [],
+ "mood": [
+  [
+   0,
+   "amused",
+   0.7
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.r01.wav"
+}

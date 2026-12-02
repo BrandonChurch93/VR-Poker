@@ -1,0 +1,293 @@
+{
+ "id": "A9.31",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.867,
+ "frames": 173,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Full",
+   "sounds": "F UH1 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.316
+  },
+  {
+   "word": "house",
+   "sounds": "HH AW1 S",
+   "from": "dictionary",
+   "start": 0.375,
+   "end": 0.67
+  },
+  {
+   "word": "this",
+   "sounds": "DH IH1 S",
+   "from": "dictionary",
+   "start": 0.788,
+   "end": 1.024
+  },
+  {
+   "word": "is",
+   "sounds": "IH1 Z",
+   "from": "dictionary",
+   "start": 1.083,
+   "end": 1.201
+  },
+  {
+   "word": "why",
+   "sounds": "W AY1",
+   "from": "dictionary",
+   "start": 1.26,
+   "end": 1.437
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 1.496,
+   "end": 1.555
+  },
+  {
+   "word": "own",
+   "sounds": "OW1 N",
+   "from": "dictionary",
+   "start": 1.614,
+   "end": 1.791
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.85,
+   "end": 2.027
+  },
+  {
+   "word": "building",
+   "sounds": "B IH1 L D IH0 NG",
+   "from": "dictionary",
+   "start": 2.086,
+   "end": 2.558
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.08,
+   "end": 0.154
+  },
+  {
+   "word": 0,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.154,
+   "end": 0.264
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.264,
+   "end": 0.316
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.375,
+   "end": 0.411
+  },
+  {
+   "word": 1,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.411,
+   "end": 0.581
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.581,
+   "end": 0.67
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.788,
+   "end": 0.855
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.855,
+   "end": 0.956
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.956,
+   "end": 1.024
+  },
+  {
+   "word": 3,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.083,
+   "end": 1.154
+  },
+  {
+   "word": 3,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.154,
+   "end": 1.201
+  },
+  {
+   "word": 4,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.26,
+   "end": 1.302
+  },
+  {
+   "word": 4,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.302,
+   "end": 1.437
+  },
+  {
+   "word": 5,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.496,
+   "end": 1.555
+  },
+  {
+   "word": 6,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.614,
+   "end": 1.738
+  },
+  {
+   "word": 6,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.738,
+   "end": 1.791
+  },
+  {
+   "word": 7,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.85,
+   "end": 1.936
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.936,
+   "end": 2.027
+  },
+  {
+   "word": 8,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.086,
+   "end": 2.146
+  },
+  {
+   "word": 8,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.146,
+   "end": 2.276
+  },
+  {
+   "word": 8,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.276,
+   "end": 2.337
+  },
+  {
+   "word": 8,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.337,
+   "end": 2.397
+  },
+  {
+   "word": 8,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.397,
+   "end": 2.488
+  },
+  {
+   "word": 8,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 2.488,
+   "end": 2.558
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "house",
+  "why",
+  "building"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

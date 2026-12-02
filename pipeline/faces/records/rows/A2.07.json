@@ -1,0 +1,294 @@
+{
+ "id": "A2.07",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.6,
+ "frames": 157,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Fresh",
+   "sounds": "F R EH1 SH",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.371
+  },
+  {
+   "word": "hand",
+   "sounds": "HH AE1 N D",
+   "from": "dictionary",
+   "start": 0.429,
+   "end": 0.662
+  },
+  {
+   "word": "fresh",
+   "sounds": "F R EH1 SH",
+   "from": "dictionary",
+   "start": 0.778,
+   "end": 1.069
+  },
+  {
+   "word": "chance",
+   "sounds": "CH AE1 N S",
+   "from": "dictionary",
+   "start": 1.128,
+   "end": 1.477
+  },
+  {
+   "word": "to",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 1.535,
+   "end": 1.652
+  },
+  {
+   "word": "lose",
+   "sounds": "L UW1 Z",
+   "from": "dictionary",
+   "start": 1.71,
+   "end": 1.943
+  },
+  {
+   "word": "to",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 2.001,
+   "end": 2.117
+  },
+  {
+   "word": "me",
+   "sounds": "M IY1",
+   "from": "dictionary",
+   "start": 2.175,
+   "end": 2.292
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.08,
+   "end": 0.149
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.149,
+   "end": 0.198
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.198,
+   "end": 0.302
+  },
+  {
+   "word": 0,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.302,
+   "end": 0.371
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.429,
+   "end": 0.457
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.457,
+   "end": 0.559
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.559,
+   "end": 0.614
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.614,
+   "end": 0.662
+  },
+  {
+   "word": 2,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.778,
+   "end": 0.848
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.848,
+   "end": 0.896
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.896,
+   "end": 1
+  },
+  {
+   "word": 2,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 1,
+   "end": 1.069
+  },
+  {
+   "word": 3,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.128,
+   "end": 1.209
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.209,
+   "end": 1.331
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.331,
+   "end": 1.396
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.396,
+   "end": 1.477
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.535,
+   "end": 1.572
+  },
+  {
+   "word": 4,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.572,
+   "end": 1.652
+  },
+  {
+   "word": 5,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.71,
+   "end": 1.761
+  },
+  {
+   "word": 5,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.761,
+   "end": 1.87
+  },
+  {
+   "word": 5,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.87,
+   "end": 1.943
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.001,
+   "end": 2.038
+  },
+  {
+   "word": 6,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.038,
+   "end": 2.117
+  },
+  {
+   "word": 7,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 2.175,
+   "end": 2.216
+  },
+  {
+   "word": 7,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.216,
+   "end": 2.292
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 2,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Fresh",
+  "fresh",
+  "chance"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

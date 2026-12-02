@@ -1,0 +1,403 @@
+{
+ "id": "D2.57",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 3.933,
+ "frames": 237,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "You",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.263
+  },
+  {
+   "word": "know",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.324,
+   "end": 0.569
+  },
+  {
+   "word": "how",
+   "sounds": "HH AW1",
+   "from": "dictionary",
+   "start": 0.63,
+   "end": 0.813
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.874,
+   "end": 0.935
+  },
+  {
+   "word": "got",
+   "sounds": "G AA1 T",
+   "from": "dictionary",
+   "start": 0.996,
+   "end": 1.179
+  },
+  {
+   "word": "this",
+   "sounds": "DH IH1 S",
+   "from": "dictionary",
+   "start": 1.24,
+   "end": 1.485
+  },
+  {
+   "word": "bar",
+   "sounds": "B AA1 R",
+   "from": "dictionary",
+   "start": 1.546,
+   "end": 1.729
+  },
+  {
+   "word": "new",
+   "sounds": "N UW1",
+   "from": "dictionary",
+   "start": 1.851,
+   "end": 2.034
+  },
+  {
+   "word": "guy",
+   "sounds": "G AY1",
+   "from": "dictionary",
+   "start": 2.095,
+   "end": 2.279
+  },
+  {
+   "word": "Poker",
+   "sounds": "P OW1 K ER0",
+   "from": "dictionary",
+   "start": 2.401,
+   "end": 2.706
+  },
+  {
+   "word": "game",
+   "sounds": "G EY1 M",
+   "from": "dictionary",
+   "start": 2.767,
+   "end": 3.012
+  },
+  {
+   "word": "one",
+   "sounds": "W AH1 N",
+   "from": "dictionary",
+   "start": 3.134,
+   "end": 3.317
+  },
+  {
+   "word": "hand",
+   "sounds": "HH AE1 N D",
+   "from": "dictionary",
+   "start": 3.378,
+   "end": 3.622
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.132
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.132,
+   "end": 0.263
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.324,
+   "end": 0.397
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.397,
+   "end": 0.569
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.63,
+   "end": 0.662
+  },
+  {
+   "word": 2,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.662,
+   "end": 0.813
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.874,
+   "end": 0.935
+  },
+  {
+   "word": 4,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.996,
+   "end": 1.04
+  },
+  {
+   "word": 4,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.04,
+   "end": 1.135
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.135,
+   "end": 1.179
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.24,
+   "end": 1.31
+  },
+  {
+   "word": 5,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.31,
+   "end": 1.415
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.415,
+   "end": 1.485
+  },
+  {
+   "word": 6,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.546,
+   "end": 1.59
+  },
+  {
+   "word": 6,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.59,
+   "end": 1.685
+  },
+  {
+   "word": 6,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.685,
+   "end": 1.729
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.851,
+   "end": 1.915
+  },
+  {
+   "word": 7,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.915,
+   "end": 2.034
+  },
+  {
+   "word": 8,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.095,
+   "end": 2.145
+  },
+  {
+   "word": 8,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.145,
+   "end": 2.279
+  },
+  {
+   "word": 9,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 2.401,
+   "end": 2.45
+  },
+  {
+   "word": 9,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.45,
+   "end": 2.583
+  },
+  {
+   "word": 9,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.583,
+   "end": 2.632
+  },
+  {
+   "word": 9,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.632,
+   "end": 2.706
+  },
+  {
+   "word": 10,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 2.767,
+   "end": 2.818
+  },
+  {
+   "word": 10,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.818,
+   "end": 2.954
+  },
+  {
+   "word": 10,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 2.954,
+   "end": 3.012
+  },
+  {
+   "word": 11,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 3.134,
+   "end": 3.172
+  },
+  {
+   "word": 11,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.172,
+   "end": 3.266
+  },
+  {
+   "word": 11,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 3.266,
+   "end": 3.317
+  },
+  {
+   "word": 12,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 3.378,
+   "end": 3.407
+  },
+  {
+   "word": 12,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.407,
+   "end": 3.514
+  },
+  {
+   "word": 12,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 3.514,
+   "end": 3.572
+  },
+  {
+   "word": 12,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 3.572,
+   "end": 3.622
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "know",
+  "how",
+  "new",
+  "Poker",
+  "hand"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

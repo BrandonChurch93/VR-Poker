@@ -1,0 +1,21 @@
+{
+  "note": "How much each man's face does in a line. Starting numbers by the owner of pipeline/faces (Dec 2, 2026), from kit/14-FACES.md: section 4 (Sal big, Vince still and small, Donnie quick and loose) and section 5 ('One accent a phrase is plenty for Vince; Donnie gets more'). Not judged by anyone yet: nobody in the build can watch them move. jawFromLoudness: how far jawOpen goes on the loudest moment, on top of the speech shapes. accentsAPhrase: the most words leaned on in one phrase. browAccent: how far a brow goes on such a word. nodDegrees: the head's dip on it. lidAccent: the lid's share of it.",
+  "men": {
+    "Sal": { "jawFromLoudness": 0.3, "accentsAPhrase": 2, "browAccent": 0.4, "nodDegrees": 3, "lidAccent": 0.2, "own": { "sal_cigarClench": 1 } },
+    "Vince": { "jawFromLoudness": 0.15, "accentsAPhrase": 1, "browAccent": 0.22, "nodDegrees": 1.5, "lidAccent": 0.12, "own": { "vince_toothpickBite": 1 } },
+    "Donnie": { "jawFromLoudness": 0.34, "accentsAPhrase": 3, "browAccent": 0.5, "nodDegrees": 3.5, "lidAccent": 0.25, "own": {} }
+  },
+  "followTheSound": {
+    "note": "The mouth of a voiced line follows the sound itself, so the jaw goes with the loudness (kit/14, section 5) and a word the timing puts where there is no sound does not move the mouth far. An open speech shape (aa, E, I, O, U) reaches from `openQuiet` of itself in silence to all of itself on the line's loudest moment. Every other speech shape, but a closure and a lip-to-teeth hold, reaches from `otherQuiet` to all of itself once the loudness is at `otherFullAt` of the loudest. A silent row has no sound to follow: its shapes are used as the letters give them.",
+    "openQuiet": 0.3, "otherQuiet": 0.4, "otherFullAt": 0.4
+  },
+  "atAClosure": {
+    "note": "Shapes pushed to nothing while the lips are shut, and for the lip-to-teeth hold, so a grin, a sneer or the jaw never tears a closure open. MEASURED on Sal's head (film .glb of Dec 2, 2026, 4:32 AM MT) with viseme_PP at 1: jawOpen opens the lips by 39.5 mm, mouthFunnel by 13.3 mm, mouthShrugUpper by 2.5 mm; every other shape leaves them shut. The lip lifters and the sneer open viseme_FF by about 5 mm. The list is by NAME and holds for any head; `npm run faces -- score` proves it again on the mesh.",
+    "openers": ["jawOpen", "mouthFunnel", "mouthShrugUpper", "mouthLowerDownLeft", "mouthLowerDownRight", "mouthUpperUpLeft", "mouthUpperUpRight", "noseSneerLeft", "noseSneerRight", "tongueOut"]
+  },
+  "whileTalking": {
+    "note": "Shapes of the rest face and of the mood that press or shut the lips are eased to `keep` of themselves while the man talks, so the mouth can open on its words. MEASURED on Sal's head: his neutral preset's mouthShrugLower 0.6 alone lifts the lower lip 6.2 mm and leaves 0.97 mm between the lips on viseme_nn.",
+    "keep": 0.15,
+    "pressers": ["mouthShrugLower", "mouthShrugUpper", "mouthPressLeft", "mouthPressRight", "mouthRollLower", "mouthRollUpper", "mouthClose", "mouthPucker", "mouthFunnel"]
+  }
+}

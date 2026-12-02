@@ -1,0 +1,301 @@
+{
+ "id": "G3.04",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.733,
+ "frames": 165,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "What",
+   "sounds": "W AH1 T",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.314
+  },
+  {
+   "word": "did",
+   "sounds": "D IH1 D",
+   "from": "dictionary",
+   "start": 0.373,
+   "end": 0.549
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.608,
+   "end": 0.666
+  },
+  {
+   "word": "say",
+   "sounds": "S EY1",
+   "from": "dictionary",
+   "start": 0.725,
+   "end": 0.901
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 1.018,
+   "end": 1.077
+  },
+  {
+   "word": "said",
+   "sounds": "S EH1 D",
+   "from": "dictionary",
+   "start": 1.135,
+   "end": 1.37
+  },
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 1.428,
+   "end": 1.604
+  },
+  {
+   "word": "not",
+   "sounds": "N AA1 T",
+   "from": "dictionary",
+   "start": 1.663,
+   "end": 1.839
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.897,
+   "end": 2.073
+  },
+  {
+   "word": "board",
+   "sounds": "B AO1 R D",
+   "from": "dictionary",
+   "start": 2.132,
+   "end": 2.425
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.13
+  },
+  {
+   "word": 0,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.13,
+   "end": 0.256
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.256,
+   "end": 0.314
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.373,
+   "end": 0.416
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.416,
+   "end": 0.506
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.506,
+   "end": 0.549
+  },
+  {
+   "word": 2,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.608,
+   "end": 0.666
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.725,
+   "end": 0.785
+  },
+  {
+   "word": 3,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.785,
+   "end": 0.901
+  },
+  {
+   "word": 4,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.018,
+   "end": 1.077
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.135,
+   "end": 1.208
+  },
+  {
+   "word": 5,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.208,
+   "end": 1.318
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.318,
+   "end": 1.37
+  },
+  {
+   "word": 6,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.428,
+   "end": 1.552
+  },
+  {
+   "word": 6,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.552,
+   "end": 1.604
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.663,
+   "end": 1.71
+  },
+  {
+   "word": 7,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.71,
+   "end": 1.798
+  },
+  {
+   "word": 7,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.798,
+   "end": 1.839
+  },
+  {
+   "word": 8,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.897,
+   "end": 1.983
+  },
+  {
+   "word": 8,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.983,
+   "end": 2.073
+  },
+  {
+   "word": 9,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.132,
+   "end": 2.189
+  },
+  {
+   "word": 9,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.189,
+   "end": 2.311
+  },
+  {
+   "word": 9,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 2.311,
+   "end": 2.368
+  },
+  {
+   "word": 9,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.368,
+   "end": 2.425
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "What",
+  "did",
+  "said",
+  "board"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.9
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

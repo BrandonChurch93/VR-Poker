@@ -1,0 +1,67 @@
+{
+ "id": "A5.09",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Three",
+   "sounds": "TH R IY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.413
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.184
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.184,
+   "end": 0.257
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.257,
+   "end": 0.413
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Three"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

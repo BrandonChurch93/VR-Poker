@@ -1,0 +1,217 @@
+{
+ "id": "G5.14",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2,
+ "frames": 121,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Uncle",
+   "sounds": "AH1 NG K AH0 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.358
+  },
+  {
+   "word": "Sal",
+   "sounds": "S AE1 L",
+   "from": "dictionary",
+   "start": 0.414,
+   "end": 0.581
+  },
+  {
+   "word": "you're",
+   "sounds": "Y UH1 R",
+   "from": "dictionary",
+   "start": 0.804,
+   "end": 1.138
+  },
+  {
+   "word": "beautiful",
+   "sounds": "B Y UW1 T AH0 F AH0 L",
+   "from": "dictionary",
+   "start": 1.193,
+   "end": 1.694
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.168
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.168,
+   "end": 0.215
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.215,
+   "end": 0.256
+  },
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.256,
+   "end": 0.317
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.317,
+   "end": 0.358
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.414,
+   "end": 0.466
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.466,
+   "end": 0.544
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.544,
+   "end": 0.581
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.804,
+   "end": 0.875
+  },
+  {
+   "word": 2,
+   "sound": "UH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.875,
+   "end": 1.054
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.054,
+   "end": 1.138
+  },
+  {
+   "word": 3,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.193,
+   "end": 1.241
+  },
+  {
+   "word": 3,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 1.241,
+   "end": 1.283
+  },
+  {
+   "word": 3,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.283,
+   "end": 1.385
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.385,
+   "end": 1.434
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.434,
+   "end": 1.506
+  },
+  {
+   "word": 3,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.506,
+   "end": 1.574
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.574,
+   "end": 1.646
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.646,
+   "end": 1.694
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Uncle",
+  "beautiful"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

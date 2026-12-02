@@ -1,0 +1,237 @@
+{
+ "id": "C14.02",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.47,
+ "frames": 209,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C14.02.json",
+  "sha": "0717a0c8a96d0f01"
+ },
+ "words": [
+  {
+   "word": "Nobody",
+   "sounds": "N OW1 B AA2 D IY2",
+   "from": "dictionary",
+   "start": 1.7,
+   "end": 1.94
+  },
+  {
+   "word": "touches",
+   "sounds": "T AH1 CH AH0 Z",
+   "from": "dictionary",
+   "start": 2.02,
+   "end": 2.34
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 2.42,
+   "end": 2.5
+  },
+  {
+   "word": "head",
+   "sounds": "HH EH1 D",
+   "from": "dictionary",
+   "start": 2.58,
+   "end": 2.82
+  },
+  {
+   "word": "pal",
+   "sounds": "P AE1 L",
+   "from": "dictionary",
+   "start": 2.9,
+   "end": 3.39
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.7,
+   "end": 1.727
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.727,
+   "end": 1.791
+  },
+  {
+   "word": 0,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.791,
+   "end": 1.815
+  },
+  {
+   "word": 0,
+   "sound": "AA2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.815,
+   "end": 1.866
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.866,
+   "end": 1.889
+  },
+  {
+   "word": 0,
+   "sound": "IY2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.889,
+   "end": 1.94
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.02,
+   "end": 2.063
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.063,
+   "end": 2.154
+  },
+  {
+   "word": 1,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.154,
+   "end": 2.215
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.215,
+   "end": 2.279
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 2.279,
+   "end": 2.34
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.42,
+   "end": 2.459
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.459,
+   "end": 2.5
+  },
+  {
+   "word": 3,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.58,
+   "end": 2.617
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.617,
+   "end": 2.755
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.755,
+   "end": 2.82
+  },
+  {
+   "word": 4,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 2.9,
+   "end": 3.018
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.018,
+   "end": 3.272
+  },
+  {
+   "word": 4,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 3.272,
+   "end": 3.39
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 251,
+ "wordless": [
+  {
+   "sound": "gasp",
+   "size": 0.75,
+   "from": 1,
+   "to": 99,
+   "pulses": 3
+  }
+ ],
+ "leanedOn": [
+  "touches",
+  "head",
+  "pal"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.310 s",
+  "251 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C14.02.wav"
+}

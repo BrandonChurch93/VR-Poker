@@ -1,0 +1,255 @@
+{
+ "id": "C12.05",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.6,
+ "frames": 157,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "I've",
+   "sounds": "AY1 V",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.313
+  },
+  {
+   "word": "never",
+   "sounds": "N EH1 V ER0",
+   "from": "dictionary",
+   "start": 0.371,
+   "end": 0.662
+  },
+  {
+   "word": "been",
+   "sounds": "B IH1 N",
+   "from": "dictionary",
+   "start": 0.72,
+   "end": 0.953
+  },
+  {
+   "word": "back",
+   "sounds": "B AE1 K",
+   "from": "dictionary",
+   "start": 1.011,
+   "end": 1.244
+  },
+  {
+   "word": "there",
+   "sounds": "DH EH1 R",
+   "from": "dictionary",
+   "start": 1.302,
+   "end": 1.593
+  },
+  {
+   "word": "I've",
+   "sounds": "AY1 V",
+   "from": "dictionary",
+   "start": 1.71,
+   "end": 1.943
+  },
+  {
+   "word": "asked",
+   "sounds": "AE1 S K T",
+   "from": "dictionary",
+   "start": 2.001,
+   "end": 2.292
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.233
+  },
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.233,
+   "end": 0.313
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.371,
+   "end": 0.425
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.425,
+   "end": 0.525
+  },
+  {
+   "word": 1,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.525,
+   "end": 0.592
+  },
+  {
+   "word": 1,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.592,
+   "end": 0.662
+  },
+  {
+   "word": 2,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 0.72,
+   "end": 0.775
+  },
+  {
+   "word": 2,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.775,
+   "end": 0.891
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.891,
+   "end": 0.953
+  },
+  {
+   "word": 3,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.011,
+   "end": 1.067
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.067,
+   "end": 1.188
+  },
+  {
+   "word": 3,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.188,
+   "end": 1.244
+  },
+  {
+   "word": 4,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.302,
+   "end": 1.393
+  },
+  {
+   "word": 4,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.393,
+   "end": 1.53
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.53,
+   "end": 1.593
+  },
+  {
+   "word": 5,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.71,
+   "end": 1.862
+  },
+  {
+   "word": 5,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.862,
+   "end": 1.943
+  },
+  {
+   "word": 6,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.001,
+   "end": 2.113
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.113,
+   "end": 2.187
+  },
+  {
+   "word": 6,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 2.187,
+   "end": 2.24
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.24,
+   "end": 2.292
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 3,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "never",
+  "there",
+  "asked"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

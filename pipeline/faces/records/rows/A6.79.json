@@ -1,0 +1,141 @@
+{
+ "id": "A6.79",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.45,
+ "frames": 208,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A6.79.json",
+  "sha": "2455f806d84a5f5d"
+ },
+ "words": [
+  {
+   "word": "Aw",
+   "sounds": "AO1",
+   "from": "dictionary",
+   "start": 1.05,
+   "end": 1.29
+  },
+  {
+   "word": "come",
+   "sounds": "K AH1 M",
+   "from": "dictionary",
+   "start": 1.53,
+   "end": 1.77
+  },
+  {
+   "word": "on",
+   "sounds": "AA1 N",
+   "from": "dictionary",
+   "start": 1.93,
+   "end": 2.33
+  },
+  {
+   "word": "out",
+   "sounds": "AW1 T",
+   "from": "dictionary",
+   "start": 2.73,
+   "end": 3.21
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.05,
+   "end": 1.29
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.53,
+   "end": 1.586
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.586,
+   "end": 1.706
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.706,
+   "end": 1.77
+  },
+  {
+   "word": 2,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.93,
+   "end": 2.191
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.191,
+   "end": 2.33
+  },
+  {
+   "word": 3,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.73,
+   "end": 3.081
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 3.081,
+   "end": 3.21
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 3,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.75,
+   "from": 1,
+   "to": 60,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [
+  "Aw",
+  "come",
+  "out"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.6
+  ]
+ ],
+ "warnings": [
+  "3 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.79.wav"
+}

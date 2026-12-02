@@ -1,0 +1,83 @@
+{
+ "id": "A7.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.93,
+ "frames": 57,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A7.01.json",
+  "sha": "b084c5be9e456fa7"
+ },
+ "words": [
+  {
+   "word": "Show",
+   "sounds": "SH OW1",
+   "from": "dictionary",
+   "start": 0.13,
+   "end": 0.29
+  },
+  {
+   "word": "'em",
+   "sounds": "AH0 M",
+   "from": "dictionary",
+   "start": 0.45,
+   "end": 0.61
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.13,
+   "end": 0.185
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.185,
+   "end": 0.29
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.45,
+   "end": 0.541
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.541,
+   "end": 0.61
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Show"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A7.01.wav"
+}

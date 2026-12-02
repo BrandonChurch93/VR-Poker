@@ -1,0 +1,187 @@
+{
+ "id": "A5.16",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 3.54,
+ "frames": 213,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A5.16.json",
+  "sha": "417a8b69353fd4e5"
+ },
+ "words": [
+  {
+   "word": "Gimme",
+   "sounds": "G IH1 M IY0",
+   "from": "dictionary",
+   "start": 0.26,
+   "end": 0.5
+  },
+  {
+   "word": "three",
+   "sounds": "TH R IY1",
+   "from": "dictionary",
+   "start": 0.66,
+   "end": 1.22
+  },
+  {
+   "word": "no",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 1.62,
+   "end": 1.78
+  },
+  {
+   "word": "two",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 2.1,
+   "end": 2.5
+  },
+  {
+   "word": "three",
+   "sounds": "TH R IY1",
+   "from": "dictionary",
+   "start": 3.06,
+   "end": 3.3
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.26,
+   "end": 0.301
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.301,
+   "end": 0.39
+  },
+  {
+   "word": 0,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.39,
+   "end": 0.438
+  },
+  {
+   "word": 0,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.438,
+   "end": 0.5
+  },
+  {
+   "word": 1,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.66,
+   "end": 0.835
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.835,
+   "end": 0.957
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.957,
+   "end": 1.22
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.62,
+   "end": 1.667
+  },
+  {
+   "word": 2,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.667,
+   "end": 1.78
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.1,
+   "end": 2.227
+  },
+  {
+   "word": 3,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.227,
+   "end": 2.5
+  },
+  {
+   "word": 4,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 3.06,
+   "end": 3.135
+  },
+  {
+   "word": 4,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 3.135,
+   "end": 3.187
+  },
+  {
+   "word": 4,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 3.187,
+   "end": 3.3
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Gimme",
+  "no",
+  "two",
+  "three"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A5.16.wav"
+}

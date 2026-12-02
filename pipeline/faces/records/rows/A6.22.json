@@ -1,0 +1,138 @@
+{
+ "id": "A6.22",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.49,
+ "frames": 90,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A6.22.json",
+  "sha": "c787cbcdd0e98c3d"
+ },
+ "words": [
+  {
+   "word": "Let's",
+   "sounds": "L EH1 T S",
+   "from": "dictionary",
+   "start": 0.21,
+   "end": 0.45
+  },
+  {
+   "word": "find",
+   "sounds": "F AY1 N D",
+   "from": "dictionary",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "word": "out",
+   "sounds": "AW1 T",
+   "from": "dictionary",
+   "start": 0.85,
+   "end": 1.09
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.21,
+   "end": 0.253
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.253,
+   "end": 0.345
+  },
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.345,
+   "end": 0.388
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.388,
+   "end": 0.45
+  },
+  {
+   "word": 1,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.61,
+   "end": 0.646
+  },
+  {
+   "word": 1,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.646,
+   "end": 0.715
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.715,
+   "end": 0.745
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.745,
+   "end": 0.77
+  },
+  {
+   "word": 2,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.85,
+   "end": 1.025
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.025,
+   "end": 1.09
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "find"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.22.wav"
+}

@@ -1,0 +1,116 @@
+{
+ "id": "A6.66",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.75,
+ "frames": 166,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A6.66.json",
+  "sha": "26c7a58cfabbf472"
+ },
+ "words": [
+  {
+   "word": "Damn",
+   "sounds": "D AE1 M",
+   "from": "dictionary",
+   "start": 0.91,
+   "end": 1.39
+  },
+  {
+   "word": "fold",
+   "sounds": "F OW1 L D",
+   "from": "dictionary",
+   "start": 1.87,
+   "end": 2.35
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.91,
+   "end": 1.022
+  },
+  {
+   "word": 0,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.022,
+   "end": 1.262
+  },
+  {
+   "word": 0,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.262,
+   "end": 1.39
+  },
+  {
+   "word": 1,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 1.87,
+   "end": 1.982
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.982,
+   "end": 2.194
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.194,
+   "end": 2.272
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.272,
+   "end": 2.35
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.75,
+   "from": 1,
+   "to": 52,
+   "pulses": 1
+  }
+ ],
+ "leanedOn": [
+  "Damn",
+  "fold"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.66.wav"
+}

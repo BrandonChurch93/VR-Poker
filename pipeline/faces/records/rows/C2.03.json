@@ -1,0 +1,289 @@
+{
+ "id": "C2.03",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.8,
+ "frames": 169,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "Whoa",
+   "sounds": "W OW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.315
+  },
+  {
+   "word": "whoa",
+   "sounds": "W OW1",
+   "from": "dictionary",
+   "start": 0.433,
+   "end": 0.668
+  },
+  {
+   "word": "That's",
+   "sounds": "DH AE1 T S",
+   "from": "dictionary",
+   "start": 0.786,
+   "end": 1.139
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 1.197,
+   "end": 1.256
+  },
+  {
+   "word": "table",
+   "sounds": "T EY1 B AH0 L",
+   "from": "dictionary",
+   "start": 1.315,
+   "end": 1.609
+  },
+  {
+   "word": "not",
+   "sounds": "N AA1 T",
+   "from": "dictionary",
+   "start": 1.727,
+   "end": 1.903
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 1.962,
+   "end": 2.021
+  },
+  {
+   "word": "bathtub",
+   "sounds": "B AE1 TH T AH0 B",
+   "from": "dictionary",
+   "start": 2.08,
+   "end": 2.491
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.136
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.136,
+   "end": 0.315
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.433,
+   "end": 0.489
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.489,
+   "end": 0.668
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.786,
+   "end": 0.87
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.87,
+   "end": 0.996
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.996,
+   "end": 1.055
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.055,
+   "end": 1.139
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.197,
+   "end": 1.256
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.315,
+   "end": 1.356
+  },
+  {
+   "word": 4,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.356,
+   "end": 1.466
+  },
+  {
+   "word": 4,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.466,
+   "end": 1.507
+  },
+  {
+   "word": 4,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.507,
+   "end": 1.568
+  },
+  {
+   "word": 4,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.568,
+   "end": 1.609
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.727,
+   "end": 1.774
+  },
+  {
+   "word": 5,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.774,
+   "end": 1.862
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.862,
+   "end": 1.903
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.962,
+   "end": 2.021
+  },
+  {
+   "word": 7,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.08,
+   "end": 2.131
+  },
+  {
+   "word": 7,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.131,
+   "end": 2.24
+  },
+  {
+   "word": 7,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.24,
+   "end": 2.313
+  },
+  {
+   "word": 7,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.313,
+   "end": 2.364
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.364,
+   "end": 2.44
+  },
+  {
+   "word": 7,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.44,
+   "end": 2.491
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 0,
+ "pastTop": 8,
+ "wordless": [],
+ "leanedOn": [
+  "Whoa",
+  "whoa",
+  "That's",
+  "bathtub"
+ ],
+ "mood": [
+  [
+   0,
+   "alarmed",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "8 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

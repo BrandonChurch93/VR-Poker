@@ -1,0 +1,68 @@
+{
+ "id": "A6.34",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.86,
+ "frames": 53,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/A6.34.json",
+  "sha": "fdc0a5949b3b73cc"
+ },
+ "words": [
+  {
+   "word": "Call",
+   "sounds": "K AO1 L",
+   "from": "dictionary",
+   "start": 0.06,
+   "end": 0.46
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.06,
+   "end": 0.157
+  },
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.157,
+   "end": 0.363
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.363,
+   "end": 0.46
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Call"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.34.wav"
+}

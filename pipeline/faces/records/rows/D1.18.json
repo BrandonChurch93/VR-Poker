@@ -1,0 +1,270 @@
+{
+ "id": "D1.18",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.267,
+ "frames": 137,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "words": [
+  {
+   "word": "People",
+   "sounds": "P IY1 P AH0 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.422
+  },
+  {
+   "word": "who",
+   "sounds": "HH UW1",
+   "from": "dictionary",
+   "start": 0.479,
+   "end": 0.65
+  },
+  {
+   "word": "ask",
+   "sounds": "AE1 S K",
+   "from": "dictionary",
+   "start": 0.707,
+   "end": 0.877
+  },
+  {
+   "word": "too",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.934,
+   "end": 1.105
+  },
+  {
+   "word": "many",
+   "sounds": "M EH1 N IY0",
+   "from": "dictionary",
+   "start": 1.162,
+   "end": 1.39
+  },
+  {
+   "word": "questions",
+   "sounds": "K W EH1 S CH AH0 N Z",
+   "from": "dictionary",
+   "start": 1.447,
+   "end": 1.96
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.131
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.131,
+   "end": 0.242
+  },
+  {
+   "word": 0,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.242,
+   "end": 0.293
+  },
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.293,
+   "end": 0.37
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.37,
+   "end": 0.422
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.479,
+   "end": 0.515
+  },
+  {
+   "word": 1,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.515,
+   "end": 0.65
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.707,
+   "end": 0.787
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.787,
+   "end": 0.84
+  },
+  {
+   "word": 2,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.84,
+   "end": 0.877
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.934,
+   "end": 0.989
+  },
+  {
+   "word": 3,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.989,
+   "end": 1.105
+  },
+  {
+   "word": 4,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.162,
+   "end": 1.206
+  },
+  {
+   "word": 4,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.206,
+   "end": 1.289
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.289,
+   "end": 1.332
+  },
+  {
+   "word": 4,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.332,
+   "end": 1.39
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.447,
+   "end": 1.494
+  },
+  {
+   "word": 5,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.494,
+   "end": 1.534
+  },
+  {
+   "word": 5,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.534,
+   "end": 1.635
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.635,
+   "end": 1.702
+  },
+  {
+   "word": 5,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.702,
+   "end": 1.769
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.769,
+   "end": 1.839
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.839,
+   "end": 1.893
+  },
+  {
+   "word": 5,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.893,
+   "end": 1.96
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "questions"
+ ],
+ "mood": [
+  [
+   0,
+   "tired",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

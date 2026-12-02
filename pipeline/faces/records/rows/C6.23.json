@@ -1,0 +1,268 @@
+{
+ "id": "C6.23",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.645,
+ "frames": 160,
+ "timing": {
+  "from": "service",
+  "checked": false,
+  "field": null,
+  "file": "public/audio/opus/voice/C6.23.json",
+  "sha": "c45e7967dbd32703"
+ },
+ "words": [
+  {
+   "word": "Vince",
+   "sounds": "V IH1 N S",
+   "from": "dictionary",
+   "start": 0.1,
+   "end": 0.42
+  },
+  {
+   "word": "laughed",
+   "sounds": "L AE1 F T",
+   "from": "dictionary",
+   "start": 0.58,
+   "end": 1.06
+  },
+  {
+   "word": "Somebody",
+   "sounds": "S AH1 M B AA2 D IY0",
+   "from": "dictionary",
+   "start": 1.3,
+   "end": 1.7
+  },
+  {
+   "word": "write",
+   "sounds": "R AY1 T",
+   "from": "dictionary",
+   "start": 1.78,
+   "end": 1.86
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 1.94,
+   "end": 2.02
+  },
+  {
+   "word": "down",
+   "sounds": "D AW1 N",
+   "from": "dictionary",
+   "start": 2.38,
+   "end": 2.565
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.1,
+   "end": 0.174
+  },
+  {
+   "word": 0,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.174,
+   "end": 0.286
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.286,
+   "end": 0.346
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.346,
+   "end": 0.42
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.58,
+   "end": 0.666
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.666,
+   "end": 0.851
+  },
+  {
+   "word": 1,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.851,
+   "end": 0.974
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.974,
+   "end": 1.06
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.3,
+   "end": 1.355
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.355,
+   "end": 1.438
+  },
+  {
+   "word": 2,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.438,
+   "end": 1.482
+  },
+  {
+   "word": 2,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.482,
+   "end": 1.521
+  },
+  {
+   "word": 2,
+   "sound": "AA2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.521,
+   "end": 1.603
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.603,
+   "end": 1.642
+  },
+  {
+   "word": 2,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.642,
+   "end": 1.7
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.78,
+   "end": 1.797
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.797,
+   "end": 1.843
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.843,
+   "end": 1.86
+  },
+  {
+   "word": 4,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.94,
+   "end": 1.995
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.995,
+   "end": 2.02
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 2.38,
+   "end": 2.418
+  },
+  {
+   "word": 5,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.418,
+   "end": 2.521
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 2.521,
+   "end": 2.565
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 2,
+ "pastTop": 48,
+ "wordless": [],
+ "leanedOn": [
+  "Vince",
+  "Somebody",
+  "down"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.175 s",
+  "48 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.23.wav"
+}
