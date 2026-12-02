@@ -212,6 +212,10 @@ const bench = {
     const o = man?.root.getObjectByName(name);
     return o ? o.getWorldPosition(new THREE.Vector3()).toArray() : null;
   },
+  /** The names of his eyeball materials that say the world's word for the bulb's point of light (wear.ts, eyesTakeBulb). */
+  eyesMarked(): string[] {
+    return (man?.root.userData.eyesFromBulb as string[] | undefined) ?? [];
+  },
   /** After `picture`: where each eyeball is in the room, his left first. */
   eyesAt(): { left: number[]; right: number[] } | null {
     const h = man?.head;
@@ -397,7 +401,7 @@ bench.ready = (async () => {
   const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
   lines = await loadPerformances({ url: "/faces", ids });
   // Address word `cloth=file`, for a reading: the files' own materials. Left out: the look's, as the game draws him (wear.ts).
-  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file" });
+  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file", eyesFromBulb: ask.get("eyes") !== "file" });
   seatSal(man, config);
   scene.add(man.root);
   tip = cigarTipOf(man.head);

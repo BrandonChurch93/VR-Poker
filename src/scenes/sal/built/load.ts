@@ -8,7 +8,7 @@ import { loadFaceIndex, loadPerformances } from "../../../faces/store";
 import { cullByBounds, type Bounds } from "./bounds";
 import BOUNDS from "./bounds.json";
 import { joinSal, type BuiltSal } from "./man";
-import { wearWorld } from "./wear";
+import { eyesTakeBulb, wearWorld } from "./wear";
 
 export interface BuiltFiles {
   /** The body's address without ".film.glb" or ".rough.glb" (as the head's: src/faces/head.ts, headFile). */
@@ -24,6 +24,8 @@ export interface LoadOptions {
   stepped?: boolean;
   /** True: the files' own materials, for a bench's reading. Left out: the look's materials by name (wear.ts, B202), as the game draws him. */
   fileMaterials?: boolean;
+  /** True: his eyeballs take the wide light from the bulb's place, as the world's eye does, when the look's key asks it (wear.ts, eyesTakeBulb). Left out: they are left as the file has them. */
+  eyesFromBulb?: boolean;
 }
 
 export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
@@ -39,6 +41,11 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   man.root.userData.set = headSetOf(o.tier);
   // He wears the look's materials (wear.ts): the body's suit and skin are changed for the world's wool and clay by name.
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+  // His eyeballs keep the file's materials, and the wide light as three.js gives it. MEASURED Dec 2, 2026 on a close
+  // still (head 1755c4ee, lamp on): no pixel at 255 in either eye's box with or without the world's word; with it the
+  // white reaches L* 91.8 and no point of light is drawn either way. So nothing is changed until the lead rules:
+  // `eyesFromBulb: true` lays the word on them where the look's key asks it (wear.ts, eyesTakeBulb; M51, B260).
+  man.root.userData.eyesFromBulb = o.eyesFromBulb === true ? eyesTakeBulb(man.root) : [];
   // Every mesh throws and takes shadow as the
   // stand-in's shapes do. A skinned mesh is never culled by its rest box: the bones move it out of it.
   man.root.traverse((x) => {

@@ -185,12 +185,12 @@ export const tableText = (input: TableInput): string => {
   out.push("");
   out.push("## A2. His business, and where an idle is asked");
   out.push("");
-  out.push(`His \`business\`, word for word (${w("businessList")}): ${BUSINESS.map((b) => `"${b}"`).join(", ")}. The puppet picks one by weight when his action is idle and his next business is due (${w("businessPick")}).`);
+  out.push(`His \`business\`, word for word (${w("businessList")}): ${BUSINESS().map((b) => `"${b}"`).join(", ")}. The puppet picks one by weight when his action is idle and his next business is due (${w("businessPick")}).`);
   out.push("");
   out.push("| Word | Variants in the puppet | Performances that show it (the record's `shows`), in the file's order |");
   out.push("| --- | --- | --- |");
-  for (const b of BUSINESS) out.push(`| ${b} | ${ACTIONS[b]?.variants ?? "not an action of the puppet"} | ${(input.shows[b] ?? []).map((n) => `\`${n}\``).join(", ") || "none"} |`);
-  const otherWords = Object.keys(input.shows).filter((k) => !BUSINESS.includes(k));
+  for (const b of BUSINESS()) out.push(`| ${b} | ${ACTIONS[b]?.variants ?? "not an action of the puppet"} | ${(input.shows[b] ?? []).map((n) => `\`${n}\``).join(", ") || "none"} |`);
+  const otherWords = Object.keys(input.shows).filter((k) => !BUSINESS().includes(k));
   out.push("");
   out.push(`Words in the record's \`shows\` that are not a business of his: ${otherWords.length ? otherWords.map((k) => `"${k}" (${input.shows[k]!.length})`).join(", ") : "none"}.`);
   out.push("");

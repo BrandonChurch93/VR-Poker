@@ -5,7 +5,8 @@
 // name of the body's and the head's file on the machine is in one of the two lists. The head's skin wears the
 // world's clay too, with the file's paint on its points (PAINTED).
 import * as THREE from "three";
-import type { Tier } from "../../../core/config";
+import { look, type Tier } from "../../../core/config";
+import * as world from "../../../world";
 import { worldMaterial, type MaterialName } from "../../../world";
 
 /** The body's material name -> the world's material (config/look.json, materials). */
@@ -98,4 +99,37 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map((m) => one(m, mesh)) : one(mesh.material, mesh);
   });
   return out;
+};
+
+/** The eyeballs' materials of the head's file: kept as the file has them (KEPT), so the world's eye is not on them. */
+export const EYES: readonly string[] = ["clay_eye", "clay_iris", "clay_pupil"];
+/**
+ * What a material says to take the wide light from the bulb's place: the world's own word (`EYE_FROM_BULB`,
+ * src/world/lights.ts), read by its name. Undefined on a tree whose world has no such word: nothing is marked there.
+ */
+export const EYE_FROM_BULB: string | undefined = (world as { EYE_FROM_BULB?: string }).EYE_FROM_BULB;
+/** True when the look's config asks it: `lightGroups.lamp.wide.eyesFromBulb` (config/look.json, the look's key). */
+export const eyesFromBulbAsked = (): boolean => (look.lightGroups.lamp as { wide?: { eyesFromBulb?: boolean } }).wide?.eyesFromBulb === true;
+/**
+ * HIS EYES UNDER THE WIDE LIGHT (the manager's M51; the lead, B260). The world's eye material keeps the bulb's
+ * point of light by one word in its `defines`; the built Sal's eyeballs keep the file's own materials, so the word
+ * is laid on them here, under the same key and by the same name. The lines that read the word are the world's
+ * (`buildLights` puts them into three.js's own lines for a spot light, for every material). It gives the names of
+ * the materials it marked: none when the key is off, when the world has no such word, or when `on` is false.
+ */
+export const eyesTakeBulb = (root: THREE.Object3D, on: boolean = eyesFromBulbAsked()): string[] => {
+  const marked: string[] = [];
+  const word = EYE_FROM_BULB;
+  if (!on || word === undefined) return marked;
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.material) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (!EYES.includes(plainName(m.name)) || m.defines?.[word] !== undefined) continue;
+      m.defines = { ...m.defines, [word]: "" };
+      m.needsUpdate = true;
+      marked.push(m.name);
+    }
+  });
+  return marked;
 };

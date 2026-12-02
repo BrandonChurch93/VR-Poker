@@ -167,16 +167,16 @@ describe("the record's keys `cigar` and `shows`", () => {
 
   it("a row whose `shows` is empty is never drawn for a business, and a business with no row that shows it draws nothing (he holds the home pose)", () => {
     const shows = showsOf(record, order);
-    expect(BUSINESS).toEqual(SAL.business.map((b) => b.action));
+    expect(BUSINESS()).toEqual(SAL.business.map((b) => b.action));
     const empty = record.filter((r) => r.shows.length === 0).map((r) => r.name);
     expect(empty).toContain("sal.action.idle-at-the-table.2");
     expect(empty).toContain("sal.action.idle-at-the-table.3");
-    for (const word of BUSINESS) for (let v = 0; v < (ACTIONS[word]?.variants ?? 1); v++) expect(empty, `${word} #${v}`).not.toContain(playedFor(word, v, names, shows).name);
+    for (const word of BUSINESS()) for (let v = 0; v < (ACTIONS[word]?.variants ?? 1); v++) expect(empty, `${word} #${v}`).not.toContain(playedFor(word, v, names, shows).name);
     // "lean back" is a business of his and this made-up record has no row that shows it, though rows named for it could stand in the file
     const withLean = new Set([...names, "sal.action.lean-back.1", "sal.action.lean-back.2", "sal.action.lean-back.3"]);
     for (let v = 0; v < ACTIONS["lean back"]!.variants; v++) expect(playedFor("lean back", v, withLean, shows)).toMatchObject({ kind: "NONE", name: null });
     // with no `shows` at all (an older record) no business is drawn: nothing is picked by a number
-    for (const word of BUSINESS) for (let v = 0; v < (ACTIONS[word]?.variants ?? 1); v++) expect(playedFor(word, v, withLean, {}).name, `${word} #${v}`).toBeNull();
+    for (const word of BUSINESS()) for (let v = 0; v < (ACTIONS[word]?.variants ?? 1); v++) expect(playedFor(word, v, withLean, {}).name, `${word} #${v}`).toBeNull();
     const world = emptyWorld(config, 1);
     const s = { ...world.men.Sal, action: "lean back", variant: 0, actionSince: 40, actionUntil: 400 };
     expect(performanceAt(s, 60, 4, withLean, shows)).toEqual({ name: HOME_PERFORMANCE, step: 0, as: "HOLD" });
@@ -214,7 +214,7 @@ describe("the record's keys `cigar` and `shows`", () => {
     }
     // each business of his: as many rows show it as the puppet has variants, each variant draws a row of its own, and each drawn row shows the word
     const said: string[] = [];
-    for (const word of BUSINESS) {
+    for (const word of BUSINESS()) {
       const variants = ACTIONS[word]!.variants;
       const drawn = Array.from({ length: variants }, (_x, v) => playedFor(word, v, fileNames, input.shows));
       for (const d of drawn) {

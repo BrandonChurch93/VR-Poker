@@ -20,7 +20,7 @@ import { playMenNight } from "../src/scenes/sal/puppet/night";
 
 const there = builtOnDisk("film");
 /** True when the engine's slice carries the fields of a cut and the puppet exports the ease's length. */
-const engineCuts = "cut" in emptyWorld(config, 1).men.Sal && CUT_EASE_SECONDS > 0;
+const engineCuts = "cut" in emptyWorld(config, 1).men.Sal && "before" in emptyWorld(config, 1).men.Sal && CUT_EASE_SECONDS > 0;
 const built = it.skipIf(!there);
 const night = it.skipIf(!there || !engineCuts);
 const K = config.clock.tickHz / config.clock.puppetStepHz;
@@ -32,15 +32,18 @@ type V = [number, number, number];
 const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (m: number): string => `${(m * 1000).toFixed(2)} mm`;
 /**
- * THREE FAULTS THAT STAND, none of them a cut and none of them this folder's to mend. Each is held at the number
- * MEASURED on Dec 2, 2026 (body 6be2518d, head 1755c4ee, engine 47f366c7) as a CEILING, in millimetres: the test
+ * TWO FAULTS THAT STAND, neither of them a cut and neither this folder's to mend. Each is held at the number
+ * MEASURED on Dec 2, 2026 (body 6be2518d, head 1755c4ee, engine c0aeb333) as a CEILING, in millimetres: the test
  * fails if one grows (the lead, 2:22 PM MT). They are not bounds and no bound is loosened for them.
- *  - ranOut: the engine's action ends before the performance drawn for it, with no cut on the slice ("lean back" is
- *    22 steps, sal.action.lean-back.1 is 42): the head's mount in the one tick to the home pose, face live and still.
  *  - look: the face's look turns his head and shoulders in one tick (seed 2 tick 4784): the cigar's tip.
  *  - change: the cigar's tip in the tick it changes between his mouth and a hand inside a performance, face live.
+ * A THIRD IS MENDED AND HAS NO CEILING ANY MORE: the engine's action ends before the performance drawn for it,
+ * with no cut on the slice ("lean back" is 22 steps, sal.action.lean-back.1 is 42). It was 189.03 mm at the
+ * head's mount with the live face and 228.41 mm with the face still on engine 47f366c7. The engine now writes
+ * `before` at every start and he is eased out of the steps that were left (played.ts, easeAt): such a tick is
+ * held at the bound like any other.
  */
-const STANDS = { ranOutLive: 189.03, ranOutStill: 228.41, look: 247.49, change: 9.71 } as const;
+const STANDS = { look: 247.49, change: 6.16 } as const;
 /** True when a move in metres, read to a hundredth of a millimetre, is no more than a ceiling in millimetres. */
 const under = (m: number, ceiling: number): boolean => Math.round(m * 1e5) / 100 <= ceiling;
 
@@ -126,7 +129,7 @@ describe("the built Sal: the ease out of a cut", () => {
     const was = f[i - 1]!.shown.now;
     return f[i]!.since === f[i]!.tick && !f[i]!.cut && was.as === "PLAYS" && was.step < man.clips.get(was.name)!.steps - 1;
   };
-  /** True inside a cut's ease: from the cut's own tick to the first tick after its last step. */
+  /** True inside an ease (out of a cut, or out of a performance left with steps to go): from the start's own tick to the first tick after its last step. */
   const inEase = (f: readonly Frame[], i: number): boolean => f[i]!.shown.ease !== null || f[i - 1]!.shown.ease !== null;
   /** Every tick at which a point moved further than its bound. */
   const over = (f: readonly Frame[]): { i: number; p: number; d: number }[] => {
@@ -213,30 +216,27 @@ describe("the built Sal: the ease out of a cut", () => {
     }
   });
 
-  night(`in the tests' night and two more (seeds ${SEEDS.join(", ")}), at every tick, with a face that moves nothing: the cigar's tip, each wrist and the head's mount move no more than the bound, at a cut, over its ease and everywhere else. A FAULT THAT STANDS, held at its measured ${STANDS.ranOutStill} mm as a ceiling and not at the bound: the head's mount in a tick where the engine's action ran out before the performance it drew (no cut on the slice)`, () => {
+  night(`in the tests' night and two more (seeds ${SEEDS.join(", ")}), at every tick, with a face that moves nothing: the cigar's tip, each wrist and the head's mount move no more than the bound, at a cut, over its ease, where an action ran out before the performance it drew, and everywhere else. No ceiling and no fault that stands in this test`, () => {
     const faults: string[] = [];
-    const stands: string[] = [];
+    let ran = 0;
     for (const seed of SEEDS) {
       const n = nights.get(seed)!;
       const before = largest(n.before);
       const after = largest(n.after);
       const still = largest(n.still);
       const cuts = n.after.filter((f, i) => i > 0 && f.cut && f.since === f.tick).length;
+      for (let i = 1; i < n.still.length; i++) if (ranOut(n.before, i)) ran += 1;
       console.log(`MEASURED seed ${seed}, ${n.after.length} ticks, ${cuts} cuts of Sal. The largest move of each point in one tick:\n` + POINTS.map((p, i) => `  ${p}: the bound ${mm(bounds[i]!.m)}\n    with no ease, the face live: ${mm(before[i]!.m)} (${before[i]!.at})\n    with the ease, the face live: ${mm(after[i]!.m)} (${after[i]!.at})\n    with the ease, the face still: ${mm(still[i]!.m)} (${still[i]!.at})`).join("\n"));
-      for (const o of over(n.still)) {
-        const line = `seed ${seed} tick ${n.still[o.i]!.tick}, ${POINTS[o.p]}: ${mm(o.d)} over the bound ${mm(bounds[o.p]!.m)}: ${say(n.still[o.i - 1]!)} to ${say(n.still[o.i]!)}`;
-        if (ranOut(n.still, o.i) && POINTS[o.p] === "head's mount" && under(o.d, STANDS.ranOutStill)) stands.push(line);
-        else faults.push(line);
-      }
+      for (const o of over(n.still)) faults.push(`seed ${seed} tick ${n.still[o.i]!.tick}, ${POINTS[o.p]}: ${mm(o.d)} over the bound ${mm(bounds[o.p]!.m)}: ${say(n.still[o.i - 1]!)} to ${say(n.still[o.i]!)}`);
     }
-    console.log(stands.length ? `MEASURED, A FAULT THAT STANDS (not a cut; the engine's action is shorter than the performance drawn for it):\n  ${stands.join("\n  ")}` : "MEASURED: no action ran out before its performance with a move over the bound");
+    console.log(`MEASURED over ${SEEDS.length} nights: ${ran} starts with no cut left a performance with steps to go; with the ease and a face that moves nothing ${faults.length} ticks are over the bound`);
+    expect(ran).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   });
 
-  night("in the same nights with the live face: no tick inside a cut's ease is over the bound. TWO FAULTS THAT STAND, each held at its measured number as a ceiling and not at the bound: the head's mount where an action ran out before its performance (189.03 mm), and the cigar's tip where the face's look turns his head in one tick (247.49 mm; the same tick is under the bound with the face still)", () => {
+  night(`in the same nights with the live face: no tick inside an ease is over the bound, and no tick where an action ran out before its performance. ONE FAULT THAT STANDS, held at its measured ${STANDS.look} mm as a ceiling and not at the bound: the cigar's tip where the face's look turns his head and shoulders in one tick (the same tick is under the bound with the face still)`, () => {
     const faults: string[] = [];
     const looks: string[] = [];
-    const ran: string[] = [];
     let eased = 0;
     for (const seed of SEEDS) {
       const n = nights.get(seed)!;
@@ -244,17 +244,17 @@ describe("the built Sal: the ease out of a cut", () => {
       const stillOver = new Set(over(n.still).map((o) => `${o.i} ${o.p}`));
       for (const o of over(n.after)) {
         const line = `seed ${seed} tick ${n.after[o.i]!.tick}, ${POINTS[o.p]}: ${mm(o.d)} over the bound ${mm(bounds[o.p]!.m)}: ${say(n.after[o.i - 1]!)} to ${say(n.after[o.i]!)}`;
-        if (inEase(n.after, o.i)) faults.push(`inside a cut's ease, ${line}`);
-        else if (ranOut(n.after, o.i) && POINTS[o.p] === "head's mount" && under(o.d, STANDS.ranOutLive)) ran.push(line);
+        if (inEase(n.after, o.i)) faults.push(`inside an ease, ${line}`);
+        else if (ranOut(n.before, o.i)) faults.push(`an action ran out before its performance, ${line}`);
         else if (!stillOver.has(`${o.i} ${o.p}`) && POINTS[o.p] === "cigar's tip" && under(o.d, STANDS.look)) looks.push(`${line}; with the face still ${mm(dist(n.still[o.i]!.points[o.p]!, n.still[o.i - 1]!.points[o.p]!))}`);
         else faults.push(line);
       }
     }
-    console.log(`MEASURED over ${SEEDS.length} nights: ${eased} ticks inside a cut's ease, ${faults.filter((f) => f.startsWith("inside")).length} of them over the bound.` + (ran.length ? `\nMEASURED, A FAULT THAT STANDS (not a cut; the engine's action is shorter than the performance drawn for it), the ceiling ${STANDS.ranOutLive} mm:\n  ${ran.join("\n  ")}` : "") + (looks.length ? `\nMEASURED, A FAULT THAT STANDS (not a cut; the face's look turns his head and shoulders in one tick), the ceiling ${STANDS.look} mm:\n  ${looks.join("\n  ")}` : "\nMEASURED: no turn of the look moved a point over the bound"));
+    console.log(`MEASURED over ${SEEDS.length} nights: ${eased} ticks inside an ease, ${faults.filter((f) => f.startsWith("inside")).length} of them over the bound.` + (looks.length ? `\nMEASURED, A FAULT THAT STANDS (not a cut; the face's look turns his head and shoulders in one tick), the ceiling ${STANDS.look} mm:\n  ${looks.join("\n  ")}` : "\nMEASURED: no turn of the look moved a point over the bound"));
     expect(faults).toEqual([]);
   });
 
-  night("in the same nights no held thing leaves a hand or a mouth without a move that carries it: at a cut the cigar is carried over the ease; anywhere else its tip moves under 2 mm in the tick it changes hands with a face that moves nothing. A FAULT THAT STANDS, held at its measured 9.71 mm as a ceiling: the same move with the live face (the place in his hand is the performance's own, the place in his mouth rides the lips)", () => {
+  night("in the same nights no held thing leaves a hand or a mouth without a move that carries it: at a cut the cigar is carried over the ease; anywhere else its tip moves under 2 mm in the tick it changes hands with a face that moves nothing. A FAULT THAT STANDS, held at its measured 6.16 mm as a ceiling: the same move with the live face (the place in his hand is the performance's own, the place in his mouth rides the lips)", () => {
     const faults: string[] = [];
     let changes = 0;
     let carried = 0;

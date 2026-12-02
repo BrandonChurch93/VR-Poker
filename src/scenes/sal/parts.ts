@@ -2,6 +2,7 @@
 // (src/core/CONTRACT.md, F: the parts check reads the source for these calls). When a part is built, its
 // line here goes. An action of the puppet's table that has no part of its own is not in the table below.
 import { standIn } from "../../core/parts";
+import { builtPlays } from "./built";
 import type { Flags } from "./puppet/character";
 
 const ACTION: Record<string, () => string> = {
@@ -68,7 +69,8 @@ export const SAL_FLAGS: Flags = {
     standIn("sal.clothes");
     standIn("sal.face-shapes");
   },
-  action: (name) => void ACTION[name]?.(),
+  // The built man plays this action and variant himself: no stand-in flag is raised for it (the lead, B262).
+  action: (name, variant) => void (builtPlays(name, variant) ? undefined : ACTION[name]?.()),
   look: (at) => void (at === "player" ? standIn("sal.action.look-at-the-player") : standIn("sal.action.look-at-another-man")),
   tell: () => void standIn("sal.action.his-tell"),
 };

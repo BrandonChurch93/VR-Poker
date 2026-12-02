@@ -32,7 +32,7 @@ const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cw
 const stop = () => { try { process.kill(-vite.pid); } catch { /* gone already */ } };
 process.on("exit", stop);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1${args.cloth ? `&cloth=${args.cloth}` : ""}${args.grade ? `&grade=${args.grade}` : ""}`;
+const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1${args.cloth ? `&cloth=${args.cloth}` : ""}${args.grade ? `&grade=${args.grade}` : ""}${args.eyes ? `&eyes=${args.eyes}` : ""}`;
 let up = false;
 for (let i = 0; i < 120 && !up; i++) { try { up = (await fetch(url)).ok; } catch { /* not up yet */ } if (!up) await wait(250); }
 if (!up) { console.error("bench.shots: the dev server did not come up"); process.exit(1); }
@@ -198,6 +198,25 @@ try {
   // SKIN: THE CHEEK AND THE BACK OF THE HAND, from the player's eye (bench.colour.py reads the boxes). Two pictures:
   // at rest (the whole of him; the right hand lies on the table under the lamp) and the step the cigar leaves his
   // mouth (the right hand is beside his face). With each: the reading picture, and the pixels of both eyes and both hands.
+  // HIS EYES UNDER THE WIDE LIGHT (the manager's M51; the lead, B260): one close still of his two eyes at rest, the
+  // lamp on, from the player's eye, 1280 by 1280, the camera's angle set so that 26 mm at his eyes is 116 pixels
+  // (the scale of the look builder's close still: src/world/bench/men.mjs --views close). shots.json holds each
+  // eyeball's place in the picture and its box of 116 by 45 pixels about it, for src/world/bench/eyes.py `box`.
+  // --eyes file leaves his eyeballs as the file has them (no word of the world's on them).
+  if (only.includes("eyes")) {
+    await page.setViewportSize({ width: 1280, height: 1280 });
+    await page.evaluate(() => { const b = window.bench; b.view("head", 16); b.rest(); b.picture(); });
+    const e = await page.evaluate(() => window.bench.eyesAt());
+    const mid = [0, 1, 2].map((i) => (e.left[i] + e.right[i]) / 2);
+    const far = Math.hypot(...mid.map((n, i) => n - job.eye[i]));
+    const pxPerM = 116 / 0.026;
+    const degrees = (2 * Math.atan(640 / (pxPerM * far)) * 180) / Math.PI;
+    await shot("eyes", "close", ({ from, at, degrees }) => { const b = window.bench; b.viewFrom(from, at, degrees); b.rest(); return { ok: true, picture: b.picture(), numbers: b.numbers() }; }, { from: job.eye, at: mid, degrees });
+    const px = await page.evaluate(() => { const b = window.bench; const e = b.eyesAt(); return { left: b.px(...e.left), right: b.px(...e.right) }; });
+    const box = (p) => [Math.round(p[0] - 58), Math.round(p[1] - 22.5), 116, 45];
+    last("eyes").eyes = { metresFromTheEye: far, degrees, m: e, px, boxes: { left: box(px.left), right: box(px.right) }, marked: await page.evaluate(() => window.bench.eyesMarked()) };
+    await page.setViewportSize({ width: 780, height: 780 });
+  }
   if (only.includes("skin")) {
     const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/cigar.json"), "utf8")).performances;
     const name = "sal.action.idle-at-the-table.2";

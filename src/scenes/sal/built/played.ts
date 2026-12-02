@@ -90,7 +90,12 @@ export const countOf = (part: string, names: ReadonlySet<string>): number => {
  */
 export type Shows = Readonly<Record<string, readonly string[]>>;
 /** The words of his business, word for word as src/scenes/sal/character.ts has them. */
-export const BUSINESS: readonly string[] = SAL.business.map((b) => b.action);
+let business: readonly string[] | null = null;
+/**
+ * Read when first asked, not when this file loads: character.ts reads parts.ts, and parts.ts reads this folder
+ * (`builtPlays`), so SAL may not be made yet when this file is reached.
+ */
+export const BUSINESS = (): readonly string[] => (business ??= SAL.business.map((b) => b.action));
 
 /**
  * Which performance one puppet action and variant draws. `names`: every performance name of the body's file.
@@ -107,7 +112,7 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
     const differ = puppet === showing.length ? "" : `; the counts differ (the puppet has ${puppet}), so variant v draws row v modulo ${showing.length}${showing.length > puppet ? ` and ${showing.length - puppet} of them are never drawn` : ""}`;
     return { kind: "PLAYS", name: showing[variant % showing.length]!, why: `by the record's \`shows\`: ${showing.length} of the file's performances show "${action}", variant v draws the v-th of them in the file's order${differ}` };
   }
-  if (BUSINESS.includes(action)) return { kind: "NONE", name: null, why: `a business of his (src/scenes/sal/character.ts) is drawn only from performances whose \`shows\` holds its word (the lead, B232): none of the record shows "${action}". He holds the home pose` };
+  if (BUSINESS().includes(action)) return { kind: "NONE", name: null, why: `a business of his (src/scenes/sal/character.ts) is drawn only from performances whose \`shows\` holds its word (the lead, B232): none of the record shows "${action}". He holds the home pose` };
   const part = PART_OF[action];
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
@@ -167,11 +172,21 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
  * `cut`: his action started over one that had not run out. `cutOf`: that one, with the tick it began and the
  * line as it stood on its first tick. Both are set on the puppet step an action starts and stay until the next.
  */
+/** What the man was doing before, as the engine writes it (src/core/CONTRACT.md, section K). */
+export interface Before {
+  action: string;
+  variant: number;
+  since: number;
+  line?: string | null;
+  lineSince?: number;
+}
 export interface CutSlice {
   cut?: boolean;
-  cutOf?: { action: string; variant: number; since: number; line?: string | null; lineSince?: number } | null;
+  /** The action that was cut; null when `cut` is false. */
+  cutOf?: Before | null;
+  /** What he was doing until this start, written at EVERY start, an idle's too, cut or not; null before his first. */
+  before?: Before | null;
 }
-/** One frame of the ease out of a cut. */
 export interface Ease {
   /** The pose he stood in when he was cut: the old performance and the step it had reached (HOLD: the home pose). */
   from: Now;
@@ -182,26 +197,45 @@ export interface Ease {
   w: number;
 }
 /**
- * THE EASE OUT OF A CUT (the lead, B249 and B259: no part of him and no thing he holds may jump at a cut).
- * For `steps` puppet steps from the tick the new action began he is shown between the pose he stood in when he
- * was cut and the new action's pose at this tick, by 3u² − 2u³ of the steps gone by, as the stand-in eases
- * (src/scenes/sal/puppet/pose.ts). A function of his slice and the tick alone: no history is kept.
- * Null when he was not cut, when the ease is over, or when the slice carries no such field.
+ * THE EASE OUT OF A CUT (the lead, B249 and B259: no part of him and no thing he holds may jump at a cut), AND
+ * OUT OF A PERFORMANCE THAT WAS LEFT WITH STEPS TO GO. For `steps` puppet steps from the tick an action began he
+ * is shown between the pose he stood in the tick before and the new action's pose at this tick, by 3u² − 2u³ of
+ * the steps gone by, as the stand-in eases (src/scenes/sal/puppet/pose.ts). A function of his slice and the tick
+ * alone: no history is kept.
+ * What he was doing before is read from `before` (written at every start, an idle's too) where the slice carries
+ * it, else from `cutOf` at a cut. He is eased when the start is a cut, or when the performance drawn for the
+ * action before had steps left (the engine's action is often shorter than the performance: "lean back" is 22
+ * steps, sal.action.lean-back.1 is 42). A performance that had run to its last step is not eased out of: the next
+ * one plays from its first step as the file has it.
+ * `stepsOf` gives a performance's steps; left out, only a cut is eased.
+ * Null when there is nothing to ease out of, when the ease is over, or when the slice carries no such field.
+ * ONE LEVEL ONLY: an action that starts while an ease is still going is eased from the old performance's own
+ * pose, not from the pose in between that was drawn.
  */
-export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number): Ease | null => {
+export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number, stepsOf?: (name: string) => number | undefined): Ease | null => {
   const c = s as Readonly<ManState> & CutSlice;
-  if (c.cut !== true || !c.cutOf || !(steps > 0)) return null;
-  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return null;
+  const cut = c.cut === true;
+  const of = c.before ?? (cut ? c.cutOf : null);
+  if (!of || !(steps > 0) || tick < s.actionSince) return null;
+  // An action that is over holds the home pose (performanceAt): nothing more is eased toward. An idle has no end.
+  if (s.action !== "idle" && tick >= s.actionUntil) return null;
   const step = Math.floor((tick - s.actionSince) / k);
   if (step >= steps) return null;
-  const of = c.cutOf;
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
   let from = hold;
   if (of.action !== "idle") {
     const act = actFor({ action: of.action, actionSince: of.since, lineId: of.line ?? null, lineSince: of.lineSince ?? Number.NEGATIVE_INFINITY, lastLineId: null }, k, names);
     const name = act ?? playedFor(of.action, of.variant, names, shows).name;
-    if (name !== null) from = { name, step: Math.max(0, Math.floor((s.actionSince - of.since) / k)), as: "PLAYS" };
+    if (name !== null) {
+      const reached = Math.max(0, Math.floor((s.actionSince - of.since) / k));
+      const count = stepsOf?.(name);
+      // Not a cut: he is eased only out of a performance that had steps left.
+      if (!cut && (count === undefined || reached >= count - 1)) return null;
+      from = { name, step: count === undefined ? reached : Math.min(reached, count - 1), as: "PLAYS" };
+    }
   }
+  // Out of the home pose into the home pose there is nothing to ease (a start with no cut over an action he does not play).
+  if (!cut && from.as === "HOLD") return null;
   const u = step / steps;
   return { from, step, steps, w: u * u * (3 - 2 * u) };
 };

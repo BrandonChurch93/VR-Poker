@@ -290,7 +290,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const own = head.own;
     const want = own ? cigarWanted(now) : "head";
     // The ease out of a cut: the pose he was cut in, and what held the cigar in it.
-    const cut = o.play ? null : easeAt(s, tick, k, names, shows, easeSteps);
+    const cut = o.play ? null : easeAt(s, tick, k, names, shows, easeSteps, (n) => clips.get(n)?.steps);
     const cutClip = cut ? clips.get(cut.from.name) : undefined;
     const from: Now | null = cut ? { ...cut.from, step: Math.min(cut.from.step, (cutClip?.steps ?? 1) - 1) } : null;
     const cigarFrom = own && from ? cigarWanted(from) : "head";
