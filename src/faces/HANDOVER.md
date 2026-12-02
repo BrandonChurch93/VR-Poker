@@ -21,6 +21,56 @@ Head for every number and every still of this section: Sal's head built from `ma
 in when it was built), `out/work/look/ict_facekit/sal-head.film.glb`, sha256 2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07.
 NOT the head builder's newer `agent/blender-look` 1470e734 (brows raise less; not on `main` when this was written).
 
+### 0.0 AFTER THE LEAD'S RULINGS OF 3:25 PM MT (written about 3:40 PM MT): this holds over 0.1 to 0.3 and section 10
+
+Nothing here is called done: the laugh and the smile each go to a fresh reviewer again (the lead).
+
+| Commit | What | MEASURED |
+| --- | --- | --- |
+| 036ffa29 | A laugh inside a line (`sound_mid`) is baked for a VOICED row, between the two words (0.3) | made-up voice: 3 bursts, 3 pulses; `tests/pipeline-faces.mid.test.ts` |
+| d6d6a56a | The one long test of `tests/faces.test.ts` has a time limit of 20,000 ms (the lead's yes; 5,000 was the runner's default) | 3.4 s alone; no check changed |
+| f33e8dd0 | JOB 4 WITH THE VOICE'S JAW: on a row WITH words the jaw the voice's loudness gives stays and the pulse's jaw lies on top (kit/14 lines 63, 64, 71 as the manager read them, M72). A row with NO word keeps the pulse's jaw alone. `perform.mjs`, the line `alone`. Test `tests/pipeline-faces.laughjaw.test.ts` (5 tests) | two row files moved: D1.14, D2.10. D1.14's jaw at its six pulses (0.2, 0.417, 0.533, 0.65, 0.9, 1.467 s): before job 4 0.639, 0.639, 0.176, 0.545, 0.298, 0.635; job 4 as pushed 0.412, 0.412, 0.125, 0.329, 0.176, 0.412; now 0.714, 0.714, 0.2, 0.604, 0.333, 0.71. D2.10's biggest: 0.639, 0.412, 0.714. Highest value in any row file: 1 (the closures' `viseme_PP`); highest jawOpen in these two rows 0.714; no value past the top before it is kept in (`pastTop` 0) |
+| bb546b81, 9374d059 | Strip tools: `strip.ts --at <seconds>`; `strip_stills.py` counts the cigar's top half apart; `strip_sheet.py --cols 6 --by view` | sheet12 was made with them |
+| 365c21bf | THE SMILE, request 1 ruled YES: `config/showcase.json` gains `faces.live.smileTakesAway` = `{ "mouthFrownLeft": 1, "mouthFrownRight": 1, "mouthShrugLower": 1 }`, the one key lent by the lead, on this branch; it reaches `main` only in a join the lead names. The key is one of `LIVE_KEYS` (39): a config without it is refused at the first face. `tests/faces.config.test.ts`, `tests/faces.smile.test.ts` | the broad run with the numbers of Dec 2 keeps its bytes; the smile drawn again with the key and no trial file: 8 pictures, 0 pixels differ from trial A's (sheet13) |
+
+JOB 4 IS NOT JOINED AS IT WAS (the lead). The fresh reviewer r20 on sheets 5 to 8, STATED by the lead: D1.r03 laughs 4 yes,
+5 in part, 3 no in both blocks; D1.14 the bake before job 4 nearer F1 on 7 pairs, job 4 on 0; in job 4's block skin
+passes through the cigar's top with a ragged edge. Ruled: way (b) no (no jaw share above 1 for a pulse); way (c) YES
+and built (f33e8dd0); way (a) is the head's owner's; way (d) not now. D1.r01: job 4 brings it nothing (the lead).
+SHEET 12 (sent to the lead, for a fresh reviewer): D1.14 at its six pulses in three blocks (before job 4, job 4 as
+pushed, job 4 with the voice's jaw), player's eye and front, a copy of F1's top right panel beside, key apart.
+
+THE RAGGED EDGE AT THE CIGAR'S TOP, MEASURED with the strip tool (`out/work/faces/strips/jaw/cig.job.json`, head of `main`,
+260 cigar points, 138 in its top half; "under" = points under the whole skin, then the deepest):
+- D1.r03's biggest pulse (0.383 s): before job 4 15 under, 4.30 mm (top half 10, 3.76 mm). Job 4: 17, 4.56 mm (top half 13, 3.48 mm).
+- One change at a time on the bake of before: clench 1 to 0.702 alone 19, 4.98 mm (top half 14). cheekSquint 1 to
+  0.902 alone 15, 4.30 mm (top half 10): no change. Jaw 0.451 to 0.549 alone 14, 4.25 mm (top half 10).
+  Job 4 with the clench back at 1: 14, 4.25 mm (top half 10). So at the pulse it is THE CLENCH.
+- Between two pulses (0.3 s): before 14 under, 5.06 mm (top half 7, 3.88 mm). Job 4: 20, 7.12 mm (top half 13, 4.96 mm).
+  Job 4 with the clench at 1: 13, 4.85 mm (top half 6). Job 4 with the frown and shrug of before back and the
+  clench at 0.702: 23, 7.49 mm. So between pulses it is the clench too; the frown and shrug gone is not the cause.
+- Which clench keeps the skin off: none takes every point out (the cigar stands between the lips: at rest 20 under,
+  5.74 mm). At the pulse: clench 1 14 under (top half 10); 0.9 15 (11); 0.8 15 (11); 0.702 17 (13); 0.5 18 (14);
+  0.3 20 (16); 0 23 (19). Only clench 1 gives the count of before job 4. The sheet's `sal_cigarClench` 0.7 is the
+  head builder's number (FACE C); nothing was mended. D1.14's pulses on the same measure: before 15 under, 4.2 mm;
+  job 4 17, 5.8 mm; with the voice's jaw 14, 3.9 mm at the three big pulses and 17 to 18, about 6 mm at the two small.
+
+THE SMILE (reviewer r21, STATED by the lead): smiles today 0 yes of 10; trial A (request 1) 2 yes, 4 in part, 2 no of 8;
+trial B (request 2) 4 yes, 2 in part, 2 no of 8. Request 1 is in (365c21bf). REQUEST 2 (`faces.live.smileMix` to FACE D)
+is NOT in: it waits for the head's mends of what r21 names at full strength (the tooth row into the cigar's side, a
+black wedge between the corner and the first tooth, sharp folds beside the nose, the iris cut flat by both lids, teeth
+a thin even strip) and then a fresh reviewer again. The quarter strength read as the rest scowl in all three.
+ASKED of the lead for the engine's owner: `src/core/required-keys.json` holds the other 38 names; `faces.live.smileTakesAway`
+is not in it (not this owner's file).
+
+THE RULE FOR A SILENT ROW (the lead, 3:25 PM MT): no made-up length. A silent row gets no laugh, lead or mid, until it
+has a voice; a laughing face with no sound is not built. kit/14: the row "is re-made when the row gets a voice". So
+A11.01, E2.05 and the 12 silent lines with a laugh lead (0.3) are not work owed: `npm run faces -- --all` laughs them
+when their voices exist.
+
+Own tests on this state, alone: `npx vitest run tests/faces tests/pipeline-faces`: 13 files, 114 tests: 106 passed,
+8 skipped (the body file, no body built), 0 failed. The whole suite was NOT run again after e0dbc169.
+
 ### 0.1 What is on `agent/faces` from this afternoon, in order
 
 | Commit | What | MEASURED |
@@ -438,19 +488,14 @@ clip stepped and smooth, side by side, with the build's pick named; the four pre
 
 (fourth owner, about 3:05 PM MT) THE LIST OF TODAY, first things first. The third owner's list follows it and still holds where it does not clash.
 
-A. THE TWO `sound_mid` LAUGHS (A11.01, E2.05): the voiced path is built and tested on a made-up voice
-   (section 0.3). Left: (1) the two rows are silent, so the page shows no laugh in them until their voices are
-   bought; whether a silent row should wear a made-up laugh between two words needs room in the made-up length,
-   which is the talk's and the config's: ask the lead. (2) When the voices exist: bake, measure the jaw and the
-   sheet shapes inside the stretch and the row's closures, draw one sheet a row (`strip.ts --row A11.01`).
-B. THE 12 SILENT LINES OF SAL WITH A LAUGH LEAD: give the lead the list (`sound_lead` set, row silent)
-   and ask whether a silent row wears its lead's laugh on made-up pulses (`silentPulses`) before the words.
-C. When `faces.live.smileTakesAway` is on `main`: add it to `LIVE_KEYS` and the config test; draw the
-   smile stills again without `--live` and send them beside sheet 4 of today.
-D. THE REVIEWER'S ANSWER ON SHEETS 5 TO 10 (the lead sends it): job 4 and job 5 are trials until then. Have
-   section 0.1's four ways ready; change the jaw only on the lead's word; measure D1.r03, D1.r01 and D1.14 before
-   and after and draw sheets 5 to 7 again. If the smile is ruled in, the two config keys go in as one commit on
-   this branch on the lead's yes (`config/` is the lead's: on his word only).
+A, B. THE LAUGHS OF SILENT ROWS (A11.01, E2.05 inside a line; 12 lines with a laugh lead): RULED, section 0.0. Nothing
+   to build. When a row gets its voice: bake, measure the jaw and the sheet shapes at its pulses and the row's
+   closures, draw one sheet a row (`strip.ts --row <id>`).
+C. `faces.live.smileTakesAway`: DONE on this branch (365c21bf), sheet13 drawn. Left: it reaches `main` in a join
+   the lead names; the engine's `required-keys.json` does not hold it yet. Request 2 (`smileMix`) waits (0.0).
+D. THE LAUGH AFTER THE REVIEWER: sheet12 goes to a fresh reviewer (the lead sends the answer). Job 4 is joined only
+   on the lead's word. If the clench is to change, it is the sheet's number (`sal_cigarClench` of "open laugh", the
+   head builder's): the measures of 0.0 say what each clench gives.
 D2. ADDENDUM 013's new cut of C6.21 (section 0.2): bake, one sheet, the pulses' count, times and sizes.
 E. When the head builder's 1470e734 (or a newer head) is on `main`: build it, `npm run faces -- --all`,
    `check`, `choice`, `score`, commit the records if a byte changed, and draw sheets 5 to 10 again.
