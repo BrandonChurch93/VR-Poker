@@ -111,6 +111,26 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(Math.abs(entries[0].files[set.name].seconds - (entries[0].loop!.sets[set.name].wrapped ? 4 : 3))).toBeLessThanOrEqual(0.03);
     }
   });
+  it("a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)", () => {
+    const take = noise(8, 0.1, 11);
+    for (let i = 6 * rate; i < take.length; i++) take[i] *= Math.pow(10, (3 * (i / rate - 6)) / 2 / 20);
+    writeWav(join(ctx.sourceDir, "test.drift.take1.wav"), take, 2);
+    const { entries, lines } = shipSound({ id: "test.drift", kind: "loop", loop: true, group: "test", takes: 1, keep: 1, seconds: 8 }, ctx) as { entries: (Entry & { listenFirst?: string[]; seconds: number; source: string; loop: { seconds: number; source: { pass: boolean } } })[]; lines: string[] };
+    expect(entries).toHaveLength(1);
+    const e = entries[0];
+    expect(e.listenFirst?.[0]).toContain("kit/addenda/008, section 3.3");
+    expect(e.listenFirst?.[0]).toContain("crossfade of 0.25 s");
+    expect(lines.some((l) => l.includes("LISTEN TO FIRST"))).toBe(true);
+    // The kept take is named as the source, the loop is shorter than the take and at least half the row's seconds.
+    expect(e.source.endsWith("test.drift.take1.wav")).toBe(true);
+    expect(e.loop.seconds).toBeLessThan(8);
+    expect(e.loop.seconds).toBeGreaterThanOrEqual(4 - 0.25);
+    expect(e.loop.source.pass).toBe(true);
+    for (const set of ctx.sets) {
+      expect(e.loop.sets[set.name].proven).toBe(true);
+      expect(e.files[set.name].readBack.pass).toBe(true);
+    }
+  });
   it("a voice cut: both sets are read back against the cut", () => {
     writeWav(join(ctx.cutsDir, "T1.01.wav"), noise(0.8, 0.3, 7), 1);
     writeFileSync(join(ctx.cutsDir, "T1.01.json"), JSON.stringify({ id: "T1.01", piece: "test", speaker: "sal", kind: "line", seconds: 0.8 }));

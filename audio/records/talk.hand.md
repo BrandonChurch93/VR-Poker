@@ -121,7 +121,7 @@
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
-## What this take is now (Dec 2, 2026, 2:10 AM MT; no call, no credits)
+## What this take is now (Dec 2, 2026, 2:05 AM MT; no call, no credits)
 
 - `hand` was never a scene (`kit/addenda/004-voice-cuts.md`, section 5: the manager's call M17; the lead's Decision B23). Its 23 rows come from 19 moments of `script/moments.json`, every one of them `pick` or `who`: none is a `sequence`, none has a `reply_to` (MEASURED by the rule in `pipeline/sound/lib/lines.mjs`, which reads the moments and holds no list of ids). The seven other pieces of `script/review_set.json` are each one `sequence` moment and stay scenes.
 - This call was made the wrong way and is not made again. Its 439 credits went to a take not kept: the ledger's count of credits to takes not kept holds them (`npm run sound -- plan`).

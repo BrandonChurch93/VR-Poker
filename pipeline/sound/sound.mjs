@@ -38,7 +38,7 @@ import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directi
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
-import { checksFor } from "./lib/shape.mjs";
+import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept } from "./lib/plan.mjs";
 import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -269,7 +269,9 @@ const orderGuard = (rows, ask) => {
 const noteChecks = (rows, index, lines) => {
   const failed = lines.filter((l) => !l.pass).map((l) => l.name);
   const out = rows.map((r) => ({ ...r }));
-  out[index].note = `${out[index].note}; ${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}`;
+  // A shape check that tried its own cut at no cost and found none says so: the one remake is then due (M16).
+  const ruledOut = lines.some((l) => !l.pass && l.detail.includes(NO_CUT_PASSES));
+  out[index].note = `${out[index].note}; ${failed.length ? `check not passed: ${failed.join(" + ")}${ruledOut ? `; ${NO_CUT_PASSES} (tried by the check itself, at no cost)` : ""}` : "checks passed"}`;
   writeLedger(P.ledger, out);
   return out;
 };

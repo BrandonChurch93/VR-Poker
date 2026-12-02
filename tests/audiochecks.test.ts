@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper shared with the tools
-import { FULL_SCALE, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS, READBACK, cutPerfAll, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, checkOneKept, strayTicks, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
+import { FULL_SCALE, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS, READBACK, cutPerfAll, checkBasics, checkLoop, checkLoopKept, loopCut, crossfadeLoop, crossfadeLevel, CROSSFADE_CHECK, LOOP_FADE_MAX_SECONDS, checkOne, checkPerf, checkReadBack, checkSound, checkOneKept, strayTicks, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checks = JSON.parse(readFileSync(join(root, "config", "showcase.json"), "utf8")).elevenlabs.checks;
@@ -110,6 +110,74 @@ describe("a loop", () => {
     const fade = tone(3, 100);
     for (let i = 0; i < fade.length; i++) fade[i] *= 1 - (0.9 * i) / fade.length;
     expect(passed(checkLoop(fade, rate, checks), "the loop's two ends")).toBe(false);
+  });
+});
+
+describe("a `loop` take that fails only its two ends is cut again at no cost before any remake (kit/addenda/008, section 3.3; Decision B20)", () => {
+  /** Noise whose level follows `gainDb(t)`, the same every run. */
+  const drifting = (seconds: number, gainDb: (t: number) => number) => {
+    const out = silence(seconds);
+    let x = 12345;
+    for (let i = 0; i < out.length; i++) {
+      x = (x * 1103515245 + 12345) & 0x7fffffff;
+      out[i] = 0.1 * (x / 0x3fffffff - 1) * Math.pow(10, gainDb(i / rate) / 20);
+    }
+    return out;
+  };
+  const row = { id: "test.loop", kind: "loop", seconds: 8 };
+  it("a made-up loop whose level drifts 3 dB end to end fails whole and passes on a level stretch; a loop that drifts everywhere finds none", () => {
+    // Level for 6 s, then 3 dB up over the last 2 s.
+    const take = drifting(8, (t) => (t < 6 ? 0 : (3 * (t - 6)) / 2));
+    expect(passed(checkLoop(take, rate, checks), "the loop's two ends")).toBe(false);
+    expect(passed(checkLoop(take, rate, checks), "the loop's join")).toBe(true);
+    const cut = loopCut(take, rate, row, checks);
+    expect(cut.loop).not.toBeNull();
+    // At least half the row's seconds, a crossfade of 0.25 s at most, and both loop checks unchanged on the result.
+    expect(cut.end - cut.start).toBeGreaterThanOrEqual(4);
+    expect(cut.fadeSeconds).toBeLessThanOrEqual(LOOP_FADE_MAX_SECONDS);
+    expect(cut.seconds).toBeCloseTo(cut.end - cut.start - cut.fadeSeconds, 6);
+    expect(checkLoop(cut.loop, rate, checks).every((l: Line) => l.pass)).toBe(true);
+    expect(cut.crossfade.pass).toBe(true);
+    expect(cut.crossfade.db).toBeGreaterThanOrEqual(cut.crossfade.lo);
+    expect(cut.crossfade.db).toBeLessThanOrEqual(cut.crossfade.hi);
+    // The row's checks say the same, with the crossfade's own check beside the two loop checks.
+    const lines = checkLoopKept(take, rate, row, checks) as Line[];
+    expect(lines.map((l) => l.name)).toEqual(["the loop's join", "the loop's two ends", CROSSFADE_CHECK]);
+    expect(lines.every((l) => l.pass)).toBe(true);
+    expect(checkSound(take, rate, row, checks).every((l: Line) => l.pass)).toBe(true);
+    // 6 dB up from end to end, evenly: every stretch of 4 s or longer has ends more than 1 dB apart.
+    const everywhere = drifting(8, (t) => (6 * t) / 8);
+    expect(loopCut(everywhere, rate, row, checks).loop).toBeNull();
+    const failed = checkLoopKept(everywhere, rate, row, checks) as Line[];
+    expect(passed(failed, "the loop's two ends")).toBe(false);
+    // The words the buyer reads to know the one remake is due (pipeline/sound/lib/shape.mjs, NO_CUT_PASSES).
+    expect(failed.find((l) => l.name === "the loop's two ends")!.detail).toContain("no cut of the take passes");
+  });
+  it("a crossfade that stands out fails its check: a dip across it is seen, and the other fade law is tried", () => {
+    // Equal gain on noise dips about 3 dB in the middle of the fade; equal power holds the level.
+    const take = drifting(6, () => 0);
+    const x = Math.round(LOOP_FADE_MAX_SECONDS * rate);
+    const power = crossfadeLevel(crossfadeLoop(take, 0, take.length, x, "equal power"), x);
+    const gain = crossfadeLevel(crossfadeLoop(take, 0, take.length, x, "equal gain"), x);
+    expect(Math.abs(power.db - (power.lo + power.hi) / 2)).toBeLessThan(0.5);
+    expect(gain.pass).toBe(false);
+    expect(gain.db).toBeLessThan(gain.lo - 1);
+    // A steady tone that meets itself in phase: equal power swells across the fade, equal gain does not.
+    const steady = tone(6, 100, 0.3);
+    const swell = crossfadeLevel(crossfadeLoop(steady, 0, steady.length, x, "equal power"), x);
+    const flat = crossfadeLevel(crossfadeLoop(steady, 0, steady.length, x, "equal gain"), x);
+    expect(swell.pass).toBe(false);
+    expect(swell.db).toBeGreaterThan(swell.hi);
+    expect(flat.db - flat.hi).toBeLessThan(0.01);
+  });
+  it("a loop that fails its join, or passes whole, is not cut", () => {
+    const whole = tone(3, 100);
+    expect(checkLoopKept(whole, rate, { ...row, seconds: 3 }, checks).map((l: Line) => l.name)).toEqual(["the loop's join", "the loop's two ends"]);
+    const jump = tone(3, 100);
+    for (let i = 0; i < jump.length; i++) jump[i] = jump[i] * 0.2 + (0.7 * i) / jump.length;
+    const lines = checkLoopKept(jump, rate, { ...row, seconds: 3 }, checks) as Line[];
+    expect(lines.map((l) => l.name)).toEqual(["the loop's join", "the loop's two ends"]);
+    expect(passed(lines, "the loop's join")).toBe(false);
   });
 });
 
