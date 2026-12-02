@@ -1,7 +1,7 @@
 # Hand-over of the engine's owner (the sixth one)
 
 Started Dec 2, 2026, 11:32 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
-sixth owner's, brought up to date at 1:14 PM MT, at the end of his time. The fifth owner's hand-over stands below it,
+sixth owner's, brought up to date at 1:22 PM MT, at the end of his time. The fifth owner's hand-over stands below it,
 unchanged, then the fourth's, and each is right where this part does not say otherwise.
 
 ## START HERE: THE TRIAL B231, TAKEN OUT BY THE LEAD'S RULING B237 (1:04 PM MT)
@@ -83,8 +83,9 @@ The whole `npx vitest run` on the trial's tip 4b48a3a1 (MEASURED, 12:59:02 to 1:
 exit 1): 1 test file failed, 150 passed, 3 skipped (154); 1573 tests passed, 41 skipped, 0 tests failed (1614).
 The failed file is tests/page.contextlost.test.ts: its `beforeAll` waited 30 s at line 94 for `vrPoker.ready`
 and it did not come, so its 3 tests were skipped. Why: UNKNOWN. Alone on the reverted tip ac13cc63 the same file
-passed (3 tests, 168.79 s, MEASURED, 1:11 to 1:14 PM MT). Alone on the trial's tip it was not run: whether the
-trial has a part in it is UNKNOWN.
+passed (3 tests, 168.79 s, MEASURED, 1:11 to 1:14 PM MT). Alone on the trial's tip 4b48a3a1 (the second worktree) it
+passed too (3 tests, 169.29 s, MEASURED, 1:18 to 1:21 PM MT). So the timeout came once, inside a whole run, and
+not alone on either tree. Its cause is UNKNOWN; a whole run on the reverted tip was not made (the lead's word).
 
 TWO MORE LINES THE LEAD ASKED FOR (1:04 PM MT):
 1. THE PUPPET'S IDLE HAS ONE VARIANT AND NO END. src/scenes/sal/puppet/actions.ts line 140: `idle` is
