@@ -129,3 +129,23 @@ the pose check on copies in `out/work/sal_reach/`, builds nothing and moves no t
 
 `python3 pipeline/blender/sal/make_sheets.py out/work/sal seat_p1` draws Sal from the seat beside the copy of P1's front
 figure at the same picture height (`sheets/sal-seat-beside-P1`). `make_body.sh` runs it.
+
+## The reach roads (added Dec 2, 2026, 8:40 AM MT, the third builder; the manager's call M43)
+
+```
+python3 pipeline/blender/sal/reach_measure.py            # REACH.md (a) to (c), about 44 s; it drops (d) to (g)
+python3 pipeline/blender/sal/reach_roads.py              # the six roads, the stills, REACH.md (d) to (g): about 4 min
+python3 pipeline/blender/sal/reach_roads.py nostills     # the measure and the text only: about 1 min 45 s
+python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and the copies again from the last run: seconds
+```
+
+- A pose may carry `"hips": [forward m, up m, pelvis tip degrees]`. The hips bone moves and tips, and `actions.py` `_legs`
+  solves the legs again one of three ways: feet on the floor, knees on the seat's top, feet on the seat's top.
+- It is for PICTURES ONLY. `actions.py` stops the build if a performance holds a pose with a hip move (the lead, B108).
+  The film file is the same with it in the code: MEASURED 8:35 AM MT, `make_body.sh quick`, sha256 3ed10d77... both times,
+  the same as before the change.
+- `build_body.py --reachStills=<list.json>` draws named poses from the player's eye of room.v1 at 1568 wide with flat
+  marks on the table, and a side view of each.
+- The stills and their key are copied to `pipeline/blender/sal/reach/` so they can be read at a commit. The lines that
+  begin SEEN in the key are the builder's words about those pictures (`reach_roads.py` SEEN): write them again when a
+  pose changes.

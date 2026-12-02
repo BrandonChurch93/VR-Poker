@@ -23,7 +23,8 @@ from mathutils import Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
 FINGERS = ['index', 'middle', 'ring', 'little', 'thumb']
-NV = 7 + 2 * 27
+NV = 7 + 2 * 27 + 3      # the last three: the hips' move forward (m), up (m) and the tip of the pelvis forward (degrees)
+HIPS = slice(61, 64)
 S = {}      # the state shared by the calls
 
 
@@ -92,7 +93,7 @@ def _hand_spec(name, side, seen):
 
 def _spine_spec(name):
     P = S['A']['poses'][name]
-    out = _spine_spec(P['base']) if 'base' in P else {'lean': 0, 'side': 0, 'twist': 0, 'shrug': [0, 0], 'fwd': [0, 0]}
+    out = _spine_spec(P['base']) if 'base' in P else {'lean': 0, 'side': 0, 'twist': 0, 'shrug': [0, 0], 'fwd': [0, 0], 'hips': [0, 0, 0]}
     for k in out:
         if k in P:
             out[k] = P[k]
@@ -105,6 +106,7 @@ def pose_vec(name):
     v = np.zeros(NV)
     sp = _spine_spec(name)
     v[0:7] = [sp['lean'], sp['side'], sp['twist'], sp['shrug'][0], sp['shrug'][1], sp['fwd'][0], sp['fwd'][1]]
+    v[HIPS] = sp['hips']
     hd, hp = S['A']['rules']['holdPointM']
     for k, side in enumerate('LR'):
         h = _hand_spec(name, side, set())
@@ -115,7 +117,7 @@ def pose_vec(name):
             t = h['hold']
             t = S['places'][t].copy() if isinstance(t, str) else np.asarray(t, float)
             if isinstance(h['hold'], str) and h['hold'] in ON_THE_HEAD:
-                t = _on_head(t, sp['lean'], sp['side'], sp['twist'])
+                t = _on_head(t, sp['lean'], sp['side'], sp['twist'], sp['hips'])
             if isinstance(h['hold'], str) and side == 'R' and S['A']['poses'][name].get('R') == 'mirror':
                 t[0] = -t[0] if h['hold'] in ('@pot', '@betline') else t[0]
             t = t + np.asarray(h.get('off', [0, 0, 0]), float)
@@ -160,13 +162,22 @@ def _with_rot(M0, R):
     return M
 
 
-def _spine(lean, side, twist):
-    """The turn and the place of the three joints of the spine for one lean, side lean and twist (radians)."""
+def _spine(lean, side, twist, hips=None):
+    """The turn and the place of the three joints of the spine for one lean, side lean and twist (radians).
+    hips: the hips' move, [forward m, up m, tip of the pelvis forward in degrees]. It is for a picture of a pose only
+    (the reach stills for Brandon's choice): no performance may carry it, and nothing of it is written into the file."""
     R = S['A']['rules']
     Q, M = {}, {}
     rest, loc = S['rest'], S['loc']
-    for n in ('root', 'hips'):
-        M[n] = rest[n].copy()
+    M['root'] = rest['root'].copy()
+    M['hips'] = rest['hips'].copy()
+    if hips is not None and any(abs(float(x)) > 1e-9 for x in hips):
+        f, u, tip = (float(x) for x in hips)
+        q = Quaternion((1, 0, 0), math.radians(tip))
+        M['hips'] = Matrix.Translation(Vector((0.0, -f, u))) @ rest['hips'] @ q.to_matrix().to_4x4()
+        Q['hips'] = q
+        Q['@hipsAt'] = rest['hips'].to_3x3().inverted() @ Vector((0.0, -f, u))      # the move in the bone's own frame
+        _legs(Q, M)
     prev = 'hips'
     # the rail holds his belly: when he leans forward the two lower joints of the spine turn no further than the rail
     # lets them (rules.railHoldsBellyDeg), and the chest takes the rest. Leaning back is shared out as before.
@@ -186,13 +197,83 @@ def _spine(lean, side, twist):
     return Q, M
 
 
+def _legs(Q, M):
+    """With the hips moved, each leg is solved again, one of two ways.
+    'floor': from the hip joint to a place of the ankle on the floor (the ankle at its standing height, legs.ankleZ,
+    a little in front of the hip joint), the knee to the front, the foot flat as at rest.
+    'kneel': when the hip is too high for the leg to reach the floor, the knee is put on the seat's top (a thigh's
+    half thickness over it), behind the hip joint, and the shin lies back along the seat.
+    'on-the-seat': when the hip is too high to kneel, the ankles stand over the seat's top under the hip joints.
+    The record says which, and how far the foot is off the floor or the knee off the seat."""
+    rest, loc, G = S['rest'], S['loc'], S['G']
+    az = G['B']['legs']['ankleZ']
+    sols, feet_off = {}, 0.0
+    for sd in ('_L', '_R'):
+        T0 = M['hips'] @ loc['thigh' + sd]
+        Hp = np.array(T0.translation)
+        l1, l2 = S['blen']['thigh' + sd], S['blen']['shin' + sd]
+        far = (l1 + l2) * 0.998
+        dz = Hp[2] - az
+        most = math.sqrt(max(far * far - dz * dz, 0.0))
+        ax = float(rest['foot' + sd].translation.x)
+        dx = ax - Hp[0]
+        fwd = math.sqrt(max((most * 0.9) ** 2 - dx * dx, 0.0))
+        A = np.array([ax, Hp[1] - min(0.12, fwd), az])
+        feet_off = max(feet_off, float(np.linalg.norm(A - Hp)) - far)
+        sols[sd] = (T0, Hp, l1, l2, far, A)
+    kneel = feet_off > 0.004
+    how = 'kneel' if kneel else 'floor'
+    knee_off, knee_y = 0.0, []
+    for sd in ('_L', '_R'):
+        T0, Hp, l1, l2, far, A = sols[sd]
+        kz = G['SEAT_Z'] + G['B']['trousers']['thighR']
+        kx = float(rest['shin' + sd].translation.x)
+        if kneel and math.hypot(Hp[2] - kz, kx - Hp[0]) > l1 + 1e-6:
+            # too high to kneel: he stands on the seat, the ankles over the seat's top under the hip joints
+            how = 'on-the-seat'
+            A = np.array([float(rest['foot' + sd].translation.x), Hp[1] + 0.03, G['SEAT_Z'] + az])
+            knee_y.append(float(A[1]))
+            dist = float(np.linalg.norm(A - Hp))
+            if dist > far:
+                knee_off = max(knee_off, dist - far)
+        if kneel and how == 'kneel':
+            dzk, dxk = Hp[2] - kz, kx - Hp[0]
+            back = math.sqrt(max(l1 * l1 - dzk * dzk - dxk * dxk, 0.0))
+            K = np.array([kx, Hp[1] + back, kz])
+            A = K + np.array([0.0, l2, 0.0])
+            knee_y.append(float(K[1]))
+        else:
+            to = A - Hp
+            dist = float(np.linalg.norm(to))
+            if dist > far:
+                A = Hp + to / dist * far
+                dist = far
+            a = (A - Hp) / dist
+            x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
+            hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
+            h = np.array([0.0, -1.0, 0.25])
+            h = _unit(h - np.dot(h, a) * a)
+            K = Hp + a * x + h * hgt
+        Rt = _swing(T0, K - Hp)
+        Mt = _with_rot(T0, Rt)
+        Q['thigh' + sd] = (T0.to_3x3().normalized().inverted() @ Rt).to_quaternion()
+        S0 = Mt @ loc['shin' + sd]
+        Rs = _swing(S0, A - K)
+        Ms = _with_rot(S0, Rs)
+        Q['shin' + sd] = (S0.to_3x3().normalized().inverted() @ Rs).to_quaternion()
+        F0 = Ms @ loc['foot' + sd]
+        Q['foot' + sd] = (F0.to_3x3().normalized().inverted() @ rest['foot' + sd].to_3x3().normalized()).to_quaternion()
+    Q['@legs'] = {'how': how, 'feetOffFloorM': 0.0 if kneel else max(feet_off, 0.0), 'kneeOffSeatM': knee_off,
+                  'kneeY': min(knee_y) if knee_y else None}
+
+
 # the places that are on his head: a hand sent to one of them goes to where the head is in that pose, not to where it
 # is at no lean (the neck and the head carry no turn of their own, so they ride the chest)
 ON_THE_HEAD = ('@cigar', '@cigarEnd', '@mouth')
 
 
-def _on_head(place, lean, side, twist):
-    _, M = _spine(math.radians(lean), math.radians(side), math.radians(twist))
+def _on_head(place, lean, side, twist, hips=None):
+    _, M = _spine(math.radians(lean), math.radians(side), math.radians(twist), hips)
     return np.array(M['chest'] @ S['rest']['chest'].inverted() @ Vector(place))
 
 
@@ -200,8 +281,8 @@ def solve(v):
     """The numbers of one step -> the turn of every posed bone (in its own rest frame), and what was clamped."""
     R = S['A']['rules']
     rest, loc = S['rest'], S['loc']
-    Q, M = _spine(*(math.radians(x) for x in v[0:3]))
-    info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0]}
+    Q, M = _spine(*(math.radians(x) for x in v[0:3]), v[HIPS])
+    info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0], 'legs': Q.pop('@legs', {'how': 'as built', 'feetOffFloorM': 0.0, 'kneeOffSeatM': 0.0, 'kneeY': None})}
     for k, sd in enumerate(('_L', '_R')):
         sg = 1 if k == 0 else -1
         o = 7 + 27 * k
@@ -354,16 +435,25 @@ def _surface(p):
     return S['top'] if r < S['tableR'] + 0.02 else -10.0
 
 
+LEGS = ['hips'] + [n + sd for sd in ('_L', '_R') for n in ('thigh', 'shin', 'foot')]
+
+
 def apply(G, Q):
     pb = G['ARMO'].pose.bones
+    if '@hipsAt' not in Q:                     # a pose with no move of the hips: the hips and the legs are as built
+        for n in LEGS:
+            pb[n].rotation_quaternion = Quaternion()
+    pb['hips'].location = Q.get('@hipsAt', Vector((0, 0, 0)))
     for n, q in Q.items():
-        pb[n].rotation_quaternion = q
+        if n[0] != '@':
+            pb[n].rotation_quaternion = q
     bpy.context.view_layer.update()
 
 
 def _rest_pose(G):
     for pb in G['ARMO'].pose.bones:
         pb.rotation_quaternion = Quaternion()
+        pb.location = Vector((0, 0, 0))
     bpy.context.view_layer.update()
 
 
@@ -423,6 +513,7 @@ def _cover_setup(G):
                    'leg' if n.split('_')[0] in ('thigh', 'shin', 'foot') else 'trunk'
             reg.append(part + (n[-2:] if part != 'trunk' else ''))
         region[name] = reg
+        S.setdefault('trunkPts', {})[name] = np.array([i for i, r in enumerate(reg) if r == 'trunk'], int)
     for inner, outer in PAIRS:
         ob = G['OBJS'][outer]
         me = ob.data
@@ -455,6 +546,20 @@ def _cover_setup(G):
             gap0.append(dist + 0.0003)
         S['cover'].append({'inner': inner, 'outer': outer, 'rest': co_i[np.array(idx, int)].copy() if idx else np.zeros((0, 3)), 'idx': np.array(idx, int), 'tri': np.array(tri, int).reshape(-1, 3),
                            'bary': np.array(bary).reshape(-1, 3), 'gap0': np.array(gap0)})
+
+
+def _over_table(ev):
+    """How much of his trunk is over the table: the points of the jacket, waistcoat, shirt, tie and trousers that keep
+    to the trunk and stand inside the table's rim and over its top, and the height of the lowest of them over the top."""
+    n, low = 0, 9.0
+    for name in ('sal_jacket', 'sal_waistcoat', 'sal_shirt', 'sal_tie', 'sal_trousers'):
+        co = ev[name][0][S['trunkPts'][name]]
+        r = np.hypot(co[:, 0], co[:, 1] - S['tableY'])
+        over = (r < S['tableR']) & (co[:, 2] > S['top'])
+        if over.any():
+            n += int(over.sum())
+            low = min(low, float((co[over, 2] - S['top']).min()))
+    return n, (low if n else 0.0)
 
 
 def _measure(G, ev):
@@ -675,7 +780,11 @@ def run(G):
                   '| layers %.4f' % min([g for g, n in m['layers'].values()] or [0]), 'through', sum(n for d, n, at in m['through'].values()),
                   '| table %.4f' % max(d for d, n in m['table'].values()),
                   '| hand in trunk %.4f, lower sleeve %.4f, upper %.4f' % (so['hand'][0], so['lowerSleeve'][0], so['upperSleeve'][0]),
-                  '| thigh %.4f' % max(so['hand'][2], so['lowerSleeve'][2]))
+                  '| thigh %.4f' % max(so['hand'][2], so['lowerSleeve'][2]),
+                  '| legs %s, feet off floor %.3f, knee off seat %.3f, knee y %s' % (info['legs']['how'].replace(' ', '-'), info['legs']['feetOffFloorM'], info['legs']['kneeOffSeatM'],
+                                                                                        'none' if info['legs']['kneeY'] is None else '%.3f' % info['legs']['kneeY']),
+                  '| trunk over the table: points %d, lowest %.4f over the top' % _over_table(ev),
+                  '| table by part ' + ' '.join('%s %.4f' % (k[4:], d) for k, (d, n) in m['table'].items() if d > 0.0005))
         _rest_pose(G)
     perfs, count = [], {}
     worst_layers, worst_table = {}, {}
@@ -688,6 +797,8 @@ def run(G):
         count[perf['id']] = count.get(perf['id'], 0) + 1
         name = f"{perf['id']}.{count[perf['id']]}"
         steps = timeline(perf)
+        if any(np.abs(v[HIPS]).max() > 1e-9 for v, _ in steps):
+            raise SystemExit(f"STOP: the performance {name} holds a pose with a move of the hips. That move is for the reach pictures only (the lead, B108).")
         qs, rec = [], {'name': name, 'id': perf['id'], 'what': perf['what'], 'steps': len(steps), 'seconds': round(len(steps) / S['hz'], 3),
                        'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0, 'wristMovedByTrunkRuleM': 0.0}
         for k in ('inTrunkM', 'inTrunkPoints', 'inThighM', 'inThighPoints'):
