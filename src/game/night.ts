@@ -9,7 +9,7 @@
 // The talk joins through a plain hook (src/game/events.ts, NightHook): the night calls it with each
 // happening and prints the lines it answers with. The night knows nothing else about the talk.
 import { clockNumbers, config as showcase } from "../core/config";
-import { createRandom } from "../core/random";
+import { createRandom, type Random } from "../core/random";
 import { TickClock } from "../core/tick";
 import type { GameEvent, HookLine, NightHook, NightHookObject, NudgeDue, ReaderCards, ReaderHand, SeatName, TableView, Why } from "./events";
 import { Game, type PlayerInput, type Step, type StepKind } from "./game";
@@ -27,8 +27,15 @@ export interface NightOptions {
   readonly nightNumber?: number;
   readonly lastNightBust?: boolean;
   readonly numbers?: GameNumbers;
-  /** In place of the seeded made-up player. */
-  readonly player?: NightPlayer;
+  /**
+   * In place of the seeded made-up player. Null: nobody plays for the player here; his moves are handed
+   * to each tick from outside (the engine's move reader), and the night only waits, nudges and times the keys hold.
+   */
+  readonly player?: NightPlayer | null;
+  /** The night's seeded streams, when the caller already has them (the engine). Left out, they are made from the seed. */
+  readonly random?: Random;
+  /** False: the lines for the reader of the night on paper are left out (the engine has no reader). Left out, they are made. */
+  readonly forReader?: boolean;
   /** Things the player does at set points on top of his play (the buy menu's happenings, hands on the men). */
   readonly things?: readonly ScriptedThing[];
   /** For tests and presets only: the deck of a hand in place of a shuffled one. */
@@ -56,15 +63,42 @@ export interface NightResult {
 /** Whose line a step waits on: a dealer's step is Sal's. */
 const DEALER_STEPS: ReadonlySet<StepKind> = new Set(["start_hand", "shuffle", "deal", "finish_deal", "open_round", "open_draw", "call_for_cards", "name_pot", "push_pot", "end_hand", "end_night"]);
 
+/** A night that is stepped one tick at a time by its caller. runNight steps it to the end; the engine steps it with the world. */
+export interface Night {
+  readonly seed: number;
+  readonly game: Game;
+  /** Everything that has happened so far, in order. */
+  readonly events: readonly GameEvent[];
+  /** The tick the night is at. */
+  readonly tick: number;
+  readonly over: boolean;
+  /** What the table waits for now and from whom, and the tick that wait began on. */
+  pending(): Step | null;
+  readonly waitingSince: number;
+  /** A number that goes up each time the thing waited for changes. */
+  readonly stepNumber: number;
+  /** Steps one tick. `given` are the player's moves that commit on this tick (only read when the night has no player of its own). */
+  step(given?: readonly PlayerInput[]): void;
+  result(): NightResult;
+}
+
 /** Plays one whole night and gives out its list. */
 export const runNight = (options: NightOptions = {}): NightResult => {
+  const night = createNight(options);
+  while (!night.over) night.step();
+  return night.result();
+};
+
+/** Sits the night down at tick 0, ready to be stepped. */
+export const createNight = (options: NightOptions = {}): Night => {
   const n = options.numbers ?? gameNumbers();
   const seed = options.seed ?? showcase.seed;
-  const random = createRandom(seed);
+  const random = options.random ?? createRandom(seed);
+  const forReader = options.forReader ?? true;
   const pace = random.stream("pace");
   const clock = new TickClock(clockNumbers());
   const hook: NightHookObject | null = !options.hook ? null : typeof options.hook === "function" ? { tell: options.hook } : options.hook;
-  const player = options.player ?? madeUpNightPlayer(random, n);
+  const player: NightPlayer | null = options.player === null ? null : (options.player ?? madeUpNightPlayer(random, n));
   const referee = new Referee(n);
   const maxTicks = options.maxTicks ?? 12 * 3600 * n.tickHz;
 
@@ -101,6 +135,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
    * referee does not see it, so nothing can react to it.
    */
   const readerCards = (when: ReaderCards["when"], at: GameEvent): void => {
+    if (!forReader) return;
     const view = game.view();
     const hands: ReaderHand[] = [];
     for (const seat of n.order) {
@@ -185,6 +220,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
   let stepCameTick = 0;
   let dueTick = 0;
   let meanwhileAsked = false;
+  let stepNumber = 0;
   // The player's plan for a step of his own.
   let planInput: PlayerInput | "keep_keys" | null = null;
   // His reason for it, for the reader of the night on paper. Null when the plan gave none.
@@ -203,6 +239,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
   };
 
   const planPlayer = () => {
+    if (!player) return;
     const plan = player.plan(step!, game.view(), refusedTries);
     planInput = plan.input;
     planWhy = plan.decidedBy !== undefined ? { code: plan.decidedBy, words: plan.why } : null;
@@ -214,6 +251,7 @@ export const runNight = (options: NightOptions = {}): NightResult => {
     if (now === step) return;
     step = now;
     stepCameTick = clock.tick;
+    stepNumber++;
     meanwhileAsked = false;
     refusedTries = 0;
     nudgesSaid = 0;
@@ -234,7 +272,9 @@ export const runNight = (options: NightOptions = {}): NightResult => {
   game.startNight();
   look();
 
-  while (!game.over) {
+  let closed = false;
+  const tickOnce = (given: readonly PlayerInput[]): void => {
+    if (game.over) return;
     if (clock.tick > maxTicks) throw new Error(`The night with seed ${seed} did not end in ${maxTicks} ticks.`);
     game.tick = clock.tick;
     const view = game.view();
@@ -257,7 +297,15 @@ export const runNight = (options: NightOptions = {}): NightResult => {
           record({ kind: "nudge_due", tick: clock.tick, hand: view.handNumber, about: nudges.about, which: nudgesSaid + 1, seconds: nudges.at[nudgesSaid] });
           nudgesSaid++;
         }
-        if (clock.tick >= dueTick) {
+        if (!player) {
+          // His moves come from outside, on the tick each commits.
+          for (const input of given) if (!game.over) tryInput(input);
+          // He kept the keys for the whole of the hold: the night times it.
+          if (!game.over && stillAt(current) && current.what === "stake_keys" && clock.tick - stepCameTick >= ticksOf(n, n.keysHoldSeconds)) {
+            game.keysHoldRanOut();
+            look();
+          }
+        } else if (clock.tick >= dueTick) {
           if (planInput === "keep_keys") {
             game.keysHoldRanOut();
             look();
@@ -273,6 +321,16 @@ export const runNight = (options: NightOptions = {}): NightResult => {
               if (refusedTries > 20) throw new Error(`The made-up player was refused 20 times in a row at ${current.what} (seed ${seed}, tick ${clock.tick}).`);
               planPlayer();
             }
+          }
+        }
+      } else if (!player) {
+        // What he does while a man's or the dealer's step is waited on (getting up between hands included).
+        for (const input of given) if (!game.over) tryInput(input);
+        if (!game.over && stillAt(current) && clock.tick >= dueTick) {
+          const who: SeatName = DEALER_STEPS.has(current.what) ? n.dealer : current.actor;
+          if (!hook?.mayMove || hook.mayMove(who, clock.tick, game.view())) {
+            game.advance();
+            look();
           }
         }
       } else if (current.what === "start_hand" && view.handNumber > 0 && !view.nightOver && player.leavesNow(view)) {
@@ -302,10 +360,14 @@ export const runNight = (options: NightOptions = {}): NightResult => {
       else i++;
     }
     if (!game.over) clock.advance();
-  }
-  // Lines still waiting when the night ended are printed at its last tick, so that none is lost.
-  for (const line of waiting.splice(0)) say(line);
+    // Lines still waiting when the night ended are printed at its last tick, so that none is lost.
+    if (game.over && !closed) {
+      closed = true;
+      for (const line of waiting.splice(0)) say(line);
+    }
+  };
 
+  const result = (): NightResult => {
   const last = game.view();
   return {
     seed,
@@ -318,5 +380,27 @@ export const runNight = (options: NightOptions = {}): NightResult => {
     playerDollars: last.seats.You.stacks * n.stackValue,
     refereeProblems: referee.problems,
     view: last,
+  };
+  };
+
+  return {
+    seed,
+    game,
+    events,
+    get tick() {
+      return clock.tick;
+    },
+    get over() {
+      return game.over;
+    },
+    pending: () => step,
+    get waitingSince() {
+      return stepCameTick;
+    },
+    get stepNumber() {
+      return stepNumber;
+    },
+    step: (given = []) => tickOnce(given),
+    result,
   };
 };
