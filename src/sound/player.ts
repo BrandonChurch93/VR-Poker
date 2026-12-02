@@ -458,6 +458,8 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
     master,
+    /** For tests and measures: the room's sends, and its return (at 0 the room is out and the mix is dry). */
+    room: { sends, back: roomReturn },
   };
 };
 export type Player = ReturnType<typeof createPlayer>;
