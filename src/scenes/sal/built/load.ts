@@ -5,6 +5,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
+import { cullByBounds, type Bounds } from "./bounds";
+import BOUNDS from "./bounds.json";
 import { joinSal, type BuiltSal } from "./man";
 import { wearWorld } from "./wear";
 
@@ -44,7 +46,10 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
     if (!mesh.isMesh) return;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
   });
+  // Culling: a skinned mesh that no bone at or under the chest moves, and that bounds.json holds a ball for
+  // (every point of it in every step of every performance), is culled by that ball; every other skinned mesh is
+  // never culled, as before (bounds.ts).
+  cullByBounds(man, BOUNDS as unknown as Bounds);
   return man;
 };

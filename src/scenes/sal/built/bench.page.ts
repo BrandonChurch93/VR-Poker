@@ -335,6 +335,17 @@ const bench = {
     play = { name, step };
     return true;
   },
+  /**
+   * A line of his at its frame `frame` WHILE a performance of the body is at `step`: what is drawn when a line
+   * starts in the middle of an action he picked himself and the action goes on (the lead's point 4, Dec 2, 2026).
+   * Returns the line's frames, or 0 when the line or the performance is not there.
+   */
+  lineOver(name: string, step: number, id: string, frame: number): number {
+    if (!bench.line(id, frame, false)) return 0;
+    if (!man!.names.has(name)) return 0;
+    play = { name, step };
+    return lines!.get(id)!.frames;
+  },
   /** After `performance` or `rest`: he looks at this point of the room, and has for long (the live layer turns him). */
   lookAt(x: number, y: number, z: number): void {
     const s = world.men.Sal;

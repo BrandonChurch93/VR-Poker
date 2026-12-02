@@ -17,9 +17,10 @@ import * as THREE from "three";
 import { config } from "../../../core/config";
 import { emptyWorld } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
+import { boundsOf, type Bounds } from "./bounds";
 import { seatSal, type BuiltSal } from "./man";
 import { cigarTipNow, cigarTipOf } from "./measure";
-import { builtPaths, joinFromDisk } from "./testing";
+import { builtOnDisk, builtPaths, joinFromDisk } from "./testing";
 
 type P3 = [number, number, number];
 export interface Places {
@@ -105,6 +106,15 @@ export const placesOnDisk = async (): Promise<Places> => {
   return placesOf(await joinFromDisk("film"), { body: sha256(paths.body), head: sha256(paths.head) });
 };
 export const PLACES_FILE = join(dirname(fileURLToPath(import.meta.url)), "places.json");
+export const BOUNDS_FILE = join(dirname(fileURLToPath(import.meta.url)), "bounds.json");
+/** Each mesh's bounds over all the performances of the film files on this machine (bounds.ts). */
+export const boundsOnDisk = async (): Promise<Bounds> => {
+  const film = boundsOf(await joinFromDisk("film"), config, sha256(builtPaths("film").body));
+  if (!builtOnDisk("rough")) return film;
+  const rough = boundsOf(await joinFromDisk("rough"), config, sha256(builtPaths("rough").body));
+  if (rough.performances !== film.performances || rough.steps !== film.steps) throw new Error("sal:places: the rough body's file has other performances or steps than the film's");
+  return { ...film, rough: rough.meshes };
+};
 
 const NEAR_M = 0.06;
 
@@ -114,6 +124,12 @@ const main = async (): Promise<void> => {
   const { about: _about, ...numbers } = places;
   console.log(`sal:places: wrote ${PLACES_FILE}`);
   console.log(JSON.stringify(numbers));
+  const t0 = Date.now();
+  const bounds = await boundsOnDisk();
+  writeFileSync(BOUNDS_FILE, `${JSON.stringify(bounds, null, 1)}\n`);
+  console.log(`sal:places: wrote ${BOUNDS_FILE} (${bounds.performances} performances, ${bounds.steps} steps, ${((Date.now() - t0) / 1000).toFixed(1)} s). A higher mesh first:`);
+  for (const [name, b] of Object.entries(bounds.meshes).sort((x, y) => y[1].yMaxM - x[1].yMaxM))
+    console.log(`   ${name}: ${b.yMinM} to ${b.yMaxM} m (highest in ${b.highestAt}); ${b.points} points; ${b.ball ? `ball of ${b.ball.radiusM} m, culling on` : b.skinned ? "under the chest: never culled" : "not skinned: three.js's own ball"}`);
   if (!process.argv.includes("--hands")) return;
   const man = await joinFromDisk("film");
   seatSal(man, config);

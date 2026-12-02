@@ -244,6 +244,34 @@ try {
       }
     }
   }
+  // A LINE THAT STARTS IN THE MIDDLE OF AN ACTION HE PICKED HIMSELF (the lead's point 4): the action goes on, the
+  // line's face is drawn over it. From the player's eye. --overRows name:firstStep;name:firstStep  --overLine D1.79
+  // The body steps config.clock.puppetStepHz times a second and the line's file has faces.bakeHz frames a second,
+  // so the line's frame at body step s is (s - firstStep) * bakeHz / puppetStepHz.
+  if (only.includes("over")) {
+    await page.setViewportSize({ width: 390, height: 390 });
+    const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config/showcase.json"), "utf8"));
+    const perStep = cfg.faces.bakeHz / cfg.clock.puppetStepHz;
+    const line = String(args.overLine || "D1.79");
+    const rows = String(args.overRows || "sal.action.idle-at-the-table.2:20;sal.action.sip.1:18").split(";").map((r) => { const [name, first] = r.split(":"); return { name, first: Number(first) }; });
+    const every = Number(args.overEvery || 3);
+    const count = Number(args.overCount || 8);
+    job.over = { line, framesPerBodyStep: perStep, rows, every, count };
+    for (const row of rows) {
+      for (let i = 0; i < count; i++) {
+        const step = row.first + i * every;
+        const frame = Math.round(i * every * perStep);
+        await shot("over", `${row.name}.step${String(step).padStart(2, "0")}.line${String(frame).padStart(3, "0")}`, ({ name, step, line, frame }) => {
+          const b = window.bench;
+          b.view("head", 16);
+          const frames = b.lineOver(name, step, line, frame);
+          return { ok: frames > 0 && frame < frames, picture: frames > 0 ? b.picture() : "", numbers: b.numbers(), frames };
+        }, { name: row.name, step, line, frame });
+        last("over").cigarNode = await page.evaluate(() => window.bench.cigarNode());
+        last("over").ids = await ids("over", `${row.name}.step${String(step).padStart(2, "0")}.line${String(frame).padStart(3, "0")}`);
+      }
+    }
+  }
   // THE BAND (for the men's second shadow): the built Sal at rest from the player's eye, with a thin level line at each
   // height of --band (metres, default 1.06,1.53) in the upright plane through the middle of his head; and every mesh's
   // lowest and highest point in the room.
