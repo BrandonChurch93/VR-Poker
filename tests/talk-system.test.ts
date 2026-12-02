@@ -20,6 +20,9 @@ const sec = (s: number) => Math.round(s * hz);
 const text = (v: unknown) => JSON.stringify(v);
 const voices = (said: Said[]) => said.filter((s) => s.what === "line" || s.what === "sound" || s.what === "cue");
 const silentTicks = (id: string) => Math.max(1, sec(silentSeconds(id)));
+/** The limit of the tests that step whole nights through the engine's own list (the real table, men, room,
+ *  sound and ui): MEASURED 8 to 10 s each alone on Dec 2, 2026, against the default 5 s. They wait on nothing. */
+const LONG = 180_000;
 
 /** A night in the engine with the talk's own system in the slot "talk" and its hook in the game. Every other system is the engine's own. */
 const night = (seed: number, options: TalkJoinOptions = {}, mode: Mode = "capture") => {
@@ -82,7 +85,7 @@ describe("the talk's own system (src/talk/system.ts)", () => {
     // The memory for the next night is written when the night is over.
     expect(world.talk.memory.nightsPlayed).toBe(1);
     expect(world.talk.memory).toEqual(join.talk()!.memory());
-  });
+  }, LONG);
 
   test("the same seed gives the same world twice, tick for tick", () => {
     const a = night(3);
@@ -93,7 +96,7 @@ describe("the talk's own system (src/talk/system.ts)", () => {
       expect(text(b.world)).toBe(text(a.world));
     }
     expect(a.world.talk.said).toBeGreaterThan(0);
-  });
+  }, LONG);
 });
 
 describe("what the sound gives: lineSeconds", () => {
@@ -254,7 +257,7 @@ describe("what the sound gives: lineReady (kit/02-SUBJECT.md, Progressive loadin
       expect(text(liveTrue.world.game)).toBe(text(live.world.game));
     }
     expect(askedLive).toBeGreaterThan(0);
-  });
+  }, LONG);
 });
 
 describe("one line on request (the address's `line`, the review menu)", () => {
@@ -462,7 +465,8 @@ describe("one line on request (the address's `line`, the review menu)", () => {
     expect(world.talk.said).toBe(saidBefore + 1);
     expect(world.sound.events.some((e) => e.kind === "line" && e.id === "E2.02" && e.tick === tick)).toBe(true);
     expect(world.ui.captions.some((cap) => cap.lineId === "E2.02" && cap.text.length > 0)).toBe(true);
-    engine.step(2);
+    // The men take a line on a puppet step (src/scenes/sal/puppet/system.ts): one whole puppet step, and a tick.
+    engine.step(config.clock.tickHz / config.clock.puppetStepHz + 1);
     expect(world.men.Sal.lineId).toBe("E2.02");
     expect(world.men.Sal.lineSince).toBe(line.startTick);
     expect(text(join.talk()!.memory())).toBe(memoryBefore);
@@ -475,7 +479,7 @@ describe("one line on request (the address's `line`, the review menu)", () => {
     // The night's own list of lines said holds it too, once.
     const printed = (game.night()!.events.filter((e) => e.kind === "line_said") as unknown as { line: { lineId: string; startTick?: number } }[]).filter((e) => e.line.lineId === "E2.02" && e.line.startTick === tick);
     expect(printed.length).toBe(1);
-  });
+  }, LONG);
 
   test("sayLine(world, id) answers false for a world no talk system was started on", () => {
     const other = { tick: 0 } as unknown as World;
