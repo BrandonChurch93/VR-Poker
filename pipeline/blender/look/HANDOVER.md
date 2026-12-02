@@ -1,3 +1,358 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_nine
+
+FIRST LINE: THREE TRIALS ARE PUSHED TO THIS BRANCH AND NONE IS JOINED (733d4ec4: the brows M1 and M2, the cheeks
+K1). TWO NUMBERS GOT WORSE WITH THE CHEEKS AND STAND OPEN. THE TEETH AND THE SMILE'S CORNERS ARE NOT TOUCHED.
+THE FINER STROKES UNDER THE BROW ARE NOT BUILT. No head is called passed. The game stays on main's head.
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 2:19 PM to about
+4:00 PM. The hand-overs of head_builder_eight, seven, six, five and four are kept whole below this one. Every
+number is marked MEASURED (a command printed it), STATED (set by hand, read by eye, or taken from a message) or
+UNKNOWN. Nothing here says a face is good or finished: the lead gives the sheets to fresh reviewers. The stills
+named here are Blender stills by `pose_stills.py` or drawings from the file's numbers, not the game's frames.
+
+## Worse first (MEASURED, all on the cheek trial K1, 3948d417; they stand open by the lead's word of 3:06 PM)
+
+| what | where | before (M1) | K1 and M2 |
+|---|---|---|---|
+| skin folds sharpened over 90 degrees | face C (the laugh's weights) | 24 | 28 |
+| skin folds sharpened over 40 degrees | face C | 349 | 366 |
+| the sharpest fold | cheekSquint 0.9 + mouthSmile 1 | 172.6 degrees | 175.7 degrees |
+
+The same trial made these better (MEASURED): the mix's box p99 4.327 to 2.877, all skin 2.873 to 2.554,
+squeezed triangles 308 to 31; face C box 4.660 to 3.148, squeezed 270 to 29, its sharpest fold 179.8 to 158.0;
+the lids' gap at the eye's middle with face C 6.1 to 8.0 mm (rest 11.7). The lead ruled: keep the wider gap, do
+not put the lid's blob back up.
+
+One read of the cigar moved toward the flesh on the film head with K1 (row f68, `cigar_hold`, "near: least"):
+0.05 mm to 0.00 mm. It is in the table below.
+
+## What is pushed
+
+Branch tip `733d4ec4` (pushed 3:11 PM). Main `9012fed4` is merged in. In order:
+
+| commit | what | film sha256 | rough sha256 | points film, rough |
+|---|---|---|---|---|
+| 1db0bff1 | the eighth's head (where I began) | 14d06cf9...304f | bee4e703...9a25 | 17,777; 7,899 |
+| a87657c4 (M1) | brows: the hook at the inner end taken off | e9c6025eaf072b35cdbee60a55686284477d4ae1db98b275b9d82796e4f06a41 | dd791b660f4850466637892d1593c2c4f510575ef208ba615d12d2f81214d4ae | 17,777; 7,901 |
+| 3948d417 (K1) | cheeks: the cheek blob of cheekSquint forward more than up, wider; template's share 0.55 | ccc2e10a57ca9a225e180345ffb04eefc9205c36e56ad9fc23f704841436d74f | 4fc51851876bece1a3c067312cbc706182a367c8e06d640a6a9a416ced472517 | 17,777; 7,901 |
+| 28079a79 (M2) | brows: inner ends in, the strip lower, the middle rises most | 8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0 | f1c72820b8a5675d0acfadc36753a663ce135b90db3fa89d76b6538e817eb92d | 17,777; 7,900 |
+
+All four are MEASURED by the one command (`bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit`); the
+quick build gives the same bytes. Film 68 names, rough 53 names. Only `pipeline/blender/sal/sal.json` changed
+(no code, no test, no preset, no size, no place, not the neck's cut, not the eye materials).
+
+RULED by the lead: M1 "mends the hook and is not yet the brow"; K1 and M2 are trials "not joined". The reviewer's
+answer on `cheek_sheet_C` and `brow_sheet_D` had not reached me when this was written.
+
+### The brows, M1 then M2 (sal.json: the relief "brow" near line 759; `shapeOps` `browOuterUp*` line 1494, `browInnerUp` line 1515)
+
+- M2's values: the strip's line [[0.0195,0.023],[0.031,0.0228],[0.046,0.021],[0.06,0.0135],[0.07,0.004]] (the
+  eighth's: [[0.027,0.029],[0.033,0.0275],[0.046,0.0265],[0.072,0.019]]); browInnerUp's blob moves 0.005 (was
+  0.0095); browOuterUp's blob radius x 0.024 (was 0.03).
+- MEASURED on the mesh (1db0bff1 / M1 / M2; the copy R read by eye, STATED): the gap between the brows 0.384 /
+  0.758 / 0.470 of the eyes' distance (copy about 0.45); the middle's lower edge over the eye's middle 26.6 /
+  26.0 / 20.6 mm; inner end's lower edge against the outer's -0.152 / +0.014 / +0.062 (copy +0.09); thickness
+  middle, inner 0.152, 0.255 / 0.095, 0.108 / 0.122, 0.118; with the three raises at 1 the rise inner, middle's
+  lower edge, middle's top, outer: 16.5, 15.9, 20.8, 7.5 / 13.7, 8.8, 13.7, 5.1 / 8.0, 9.2, 11.4, 5.2 mm.
+- Stretch rows p99 (1db0bff1 / M1 / M2): browInnerUp 1.470 / 1.456 / 1.308; browOuterUpLeft 1.605 / 1.577 /
+  1.546; browOuterUpRight 1.604 / 1.550 / 1.521. No stretch row is worse than at K1 or at 1db0bff1. Points
+  through the skin: 802 in 39 rows before K1 (M1), 784 in 37 rows at K1 and M2.
+- Brow points a side 87 (was 61). The farthest move of browInnerUp 7.9 mm (was 12.7), of browOuterUp 13.8 (was
+  14.0). The faces' owner was told before each push.
+
+### The cheeks, K1 (sal.json `shapeOps` `cheekSquint*` line 1637, `templateShare` line 1781)
+
+- The cheek blob's move [0, -0.007, 0.005], radius [0.03, 0.03, 0.028]; `templateShare` `cheekSquint*` 0.55.
+- Two causes, read apart (MEASURED): Sal's own cheek blob made the stretched and squeezed band; the template's
+  move makes the flat fold at the eye's outer corner (x about 60 mm). Rows cheekSquintLeft, Right p99 1.671,
+  1.694 to 1.613, 1.648.
+
+## What is NOT pushed, and what is not done
+
+- THE FINER STROKES UNDER THE BROW (ruled YES at 2:58 PM): NOT BUILT. See job 3 below.
+- THE SPECK: looked at and drawn, NOT mended. See job 4.
+- The iris still with the lamp moved: NOT DONE. The eye materials are not changed.
+- The eighth's open rows (step 6, the side hair, the ears): not touched.
+- NOT MET, as before: stretch p99 jawOpen 3.375, viseme_aa 2.858, sal_cigarClench 2.129, the median 1.698.
+
+## The reads that moved, whole (the four cigar reads of `reads.sh`; every cell that differs in any build)
+
+THE ROUGH HEAD IS THINNED AGAIN WHENEVER A REST POINT MOVES. M1 and M2 moved rest points of the brow only, and
+the rough head's points at the mouth came out in other places (11,800 skin triangles became 11,775): so its
+cigar reads moved though nothing at the mouth was changed. The film head keeps its points; there only row f68
+moved (a face of the faces' sheet; which shapes it mixes I did not look up). Full texts: `out/work/h9/T1/reads.txt` (1db0bff1),
+`M1/`, `K1/`, `M3/` (= M2).
+
+**The film head** (21 cells moved)
+
+| read | column | row | pushed 1db0bff1 | M1 a87657c4 | K1 3948d417 | M2 28079a79 |
+|---|---|---|---|---|---|---|
+| cigar_hold | near: least; in the flesh, deepest | f68 | 0.05; 20, -6.60 | 0.04; 20, -6.60 | 0.00; 19, -6.56 | 0.00; 19, -6.56 |
+| cigar_hold | rays: least; in the flesh, deepest | f68 | 0.07; 14, -21.69 | 0.07; 14, -21.68 | 0.00; 14, -21.55 | 0.00; 14, -21.55 |
+| cigar_hold | ring under: middle (widest) | f68 | -9.45 (-6.37) | -9.45 (-6.36) | -9.40 (-6.31) | -9.40 (-6.31) |
+| cigar_hold | ring over: middle (widest) | f68 | -6.96 (-4.57) | -6.95 (-4.58) | -6.91 (-4.58) | -6.91 (-4.58) |
+| cigar_hold | ring, corner side | f68 | -3.20 | -3.21 | -3.19 | -3.19 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | f68 | 218, -9.88 | 218, -9.88 | 218, -9.84 | 218, -9.84 |
+| cigar_hold | front: all inside seen mm2 | f68 | 164 | 164 | 163 | 163 |
+| held_end | ride x, y, z mm | f68 | [-3.9, -0.5, 8.7] | [-3.9, -0.5, 8.7] | [-4.0, -0.5, 8.9] | [-4.0, -0.5, 8.9] |
+| held_end | skin within 1 mm of the cigar: along from, to mm (points) | f68 | [-4.4, 6.9] (156) | [-4.4, 6.9] (156) | [-4.5, 6.9] (154) | [-4.5, 6.9] (154) |
+| held_end | of those points, left on the cigar if it stopped there | f68 | 156 | 156 | 154 | 154 |
+| held_end | that ride x, y, z mm | f68 | [-2.3, -1.0, 9.7] | [-2.3, -1.1, 9.7] | [-2.4, -1.1, 9.8] | [-2.4, -1.1, 9.8] |
+| held_end | upper lip from the cigar: least, middle mm (with the file's ride) | f68 | [-4.45, -0.9] ([-6.25, -1.99]) | [-4.44, -0.9] ([-6.26, -1.98]) | [-4.55, -0.91] ([-6.26, -1.98]) | [-4.55, -0.91] ([-6.26, -1.98]) |
+| held_end | over | f68 | 44 | 45 | 44 | 44 |
+| held_end | corner side | f68 | 39 | 39 | 40 | 40 |
+| cigar_inside | points inside | f68 | 139 | 140 | 140 | 140 |
+| cigar_inside | deepest mm | f68 | 8.23 | 8.23 | 8.04 | 8.04 |
+| cigar_inside | by angle, eight parts of 45 degrees from 0: points (deepest mm) | f68 | 17 (3.4) 23 (5.8) 43 (6.3) 7 (3.3) 2 (5.8) 16 (8.2) 18 (7.0) 13 (2.5) | 17 (3.4) 23 (5.8) 44 (6.3) 7 (3.3) 2 (5.8) 16 (8.2) 18 (7.0) 13 (2.5) | 17 (3.4) 23 (5.8) 44 (6.3) 7 (3.3) 2 (5.8) 16 (8.0) 18 (7.0) 13 (2.5) | 17 (3.4) 23 (5.8) 44 (6.3) 7 (3.3) 2 (5.8) 16 (8.0) 18 (7.0) 13 (2.5) |
+| cigar_inside | along mm, least to most | f68 | -4.4 to 6.9 | -4.4 to 6.9 | -4.5 to 6.9 | -4.5 to 6.9 |
+| cigar_inside | the 5 deepest: angle, along mm, depth mm | f68 | 234, -3.1, 8.23; 269, -1.1, 7.49; 299, -2.8, 7.03; 276, -3.7, 6.53; 92, -2.2, 6.25 | 234, -3.1, 8.23; 269, -1.1, 7.48; 299, -2.8, 7.02; 276, -3.7, 6.53; 92, -2.2, 6.26 | 235, -3.2, 8.04; 269, -1.2, 7.48; 299, -2.9, 7.02; 276, -3.8, 6.31; 92, -2.2, 6.26 | 235, -3.2, 8.04; 269, -1.2, 7.48; 299, -2.9, 7.02; 276, -3.8, 6.31; 92, -2.2, 6.26 |
+| end_seen | held end seen mm2 | f68 | 52.8 | 52.8 | 53.2 | 53.2 |
+| end_seen | of its own | f68 | 0.9 | 0.9 | 0.91 | 0.91 |
+
+**The rough head** (37 cells moved)
+
+| read | column | row | pushed 1db0bff1 | M1 a87657c4 | K1 3948d417 | M2 28079a79 |
+|---|---|---|---|---|---|---|
+| cigar_hold | near: least; in the flesh, deepest | jawOpen 0 | 0.01; 15, -5.44 | 0.01; 14, -5.44 | 0.01; 14, -5.44 | 0.01; 14, -5.44 |
+| cigar_hold | rays: least; in the flesh, deepest | jawOpen 0 | 0.16; 10, -19.28 | 0.06; 9, -19.28 | 0.06; 9, -19.28 | 0.06; 9, -19.28 |
+| cigar_hold | rays: least; in the flesh, deepest | jawOpen 0.75 | 0.12; 7, -25.50 | 0.12; 7, -25.52 | 0.12; 7, -25.52 | 0.12; 7, -25.50 |
+| cigar_hold | near: least; in the flesh, deepest | jawOpen 1 | 0.11; 10, -5.27 | 0.10; 10, -5.18 | 0.10; 10, -5.18 | 0.10; 10, -5.18 |
+| cigar_hold | rays: least; in the flesh, deepest | jawOpen 1 | 0.86; 10, -28.77 | 0.47; 9, -28.77 | 0.47; 9, -28.77 | 0.47; 9, -28.77 |
+| cigar_hold | ring over: middle (widest) | jawOpen 1 | -7.27 (-3.05) | -7.04 (-3.05) | -7.04 (-3.05) | -7.04 (-3.05) |
+| cigar_hold | ring: starts in the flesh of 360, deepest | jawOpen 1 | 151, -8.49 | 152, -8.49 | 152, -8.49 | 152, -8.49 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_sil 1 | 0.01; 15, -5.44 | 0.01; 14, -5.44 | 0.01; 14, -5.44 | 0.01; 14, -5.44 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_sil 1 | 0.16; 10, -19.28 | 0.06; 9, -19.28 | 0.06; 9, -19.28 | 0.06; 9, -19.28 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_PP 1 | 0.02; 15, -5.50 | 0.02; 14, -5.50 | 0.02; 14, -5.50 | 0.02; 14, -5.50 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_PP 1 | 0.04; 10, -19.14 | 0.04; 9, -19.14 | 0.04; 9, -19.14 | 0.04; 9, -19.14 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_TH 1 | 0.04; 15, -5.02 | 0.05; 15, -5.02 | 0.05; 15, -5.02 | 0.05; 15, -5.02 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_TH 1 | 0.06; 10, -13.00 | 0.08; 10, -13.00 | 0.08; 10, -13.00 | 0.08; 10, -13.00 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_DD 1 | 0.03; 14, -5.15 | 0.02; 14, -5.15 | 0.02; 14, -5.15 | 0.02; 14, -5.15 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_DD 1 | 0.05; 9, -11.87 | 0.03; 9, -11.87 | 0.03; 9, -11.87 | 0.03; 9, -11.87 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_kk 1 | 0.18; 15, -4.91 | 0.15; 15, -4.91 | 0.15; 15, -4.91 | 0.15; 15, -4.91 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_SS 1 | 0.47; 11, -15.78 | 0.47; 11, -15.77 | 0.47; 11, -15.77 | 0.47; 11, -15.78 |
+| cigar_hold | near: least; in the flesh, deepest | viseme_nn 1 | 0.25; 15, -5.20 | 0.01; 14, -5.20 | 0.01; 14, -5.20 | 0.01; 14, -5.20 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_nn 1 | 0.38; 10, -11.19 | 0.02; 9, -11.19 | 0.02; 9, -11.19 | 0.02; 9, -11.19 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | viseme_nn 1 | 213, -6.82 | 212, -6.82 | 212, -6.82 | 212, -6.82 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | viseme_RR 1 | 213, -8.36 | 212, -8.36 | 212, -8.36 | 212, -8.36 |
+| cigar_hold | rays: least; in the flesh, deepest | viseme_aa 1 | 0.44; 6, -25.46 | 0.44; 6, -25.47 | 0.44; 6, -25.47 | 0.44; 6, -25.46 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | viseme_I 1 | 194, -15.62 | 193, -15.62 | 193, -15.62 | 193, -15.62 |
+| cigar_hold | front, under the cigar: tallest mm, mm2 | viseme_O 1 | 8.0, 10.2 | 8.0, 10.5 | 8.0, 10.5 | 8.0, 10.2 |
+| cigar_hold | rays: least; in the flesh, deepest | f49 | 0.13; 7, -16.47 | 0.12; 7, -16.47 | 0.12; 7, -16.47 | 0.12; 7, -16.47 |
+| cigar_hold | near: least; in the flesh, deepest | f68 | 0.02; 18, -6.58 | 0.03; 18, -6.59 | 0.05; 18, -6.53 | 0.05; 18, -6.53 |
+| cigar_hold | rays: least; in the flesh, deepest | f68 | 0.06; 13, -21.71 | 0.07; 13, -21.69 | 0.11; 13, -21.55 | 0.11; 13, -21.55 |
+| cigar_hold | ring under: middle (widest) | f68 | -9.24 (-7.60) | -9.24 (-7.60) | -9.17 (-7.54) | -9.17 (-7.54) |
+| cigar_hold | ring over: middle (widest) | f68 | -7.20 (-5.45) | -7.21 (-5.42) | -7.18 (-5.33) | -7.18 (-5.33) |
+| cigar_hold | ring, corner side | f68 | -6.14 | -6.14 | -6.12 | -6.12 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | f68 | 213, -9.42 | 213, -15.62 | 212, -15.62 | 212, -15.62 |
+| cigar_hold | front: cigar seen mm2 | f68 | 1145 | 1145 | 1146 | 1146 |
+| cigar_hold | near: least; in the flesh, deepest | f131 | 0.12; 12, -4.54 | 0.11; 12, -4.54 | 0.11; 12, -4.54 | 0.11; 12, -4.54 |
+| cigar_hold | rays: least; in the flesh, deepest | f131 | 0.19; 8, -15.27 | 0.19; 7, -15.27 | 0.19; 7, -15.27 | 0.19; 7, -15.27 |
+| cigar_hold | ring, corner side | f131 | -5.12 | -3.57 | -3.57 | -3.57 |
+| cigar_hold | ring: starts in the flesh of 360, deepest | f131 | 176, -15.62 | 176, -8.00 | 176, -8.00 | 176, -8.00 |
+| end_seen | held end seen mm2 | f68 | 53.0 | 53.0 | 53.2 | 53.2 |
+
+Lines outside the tables that moved:
+- cigar_hold rough : 11800 skin triangles / 11775 skin triangles / 11775 skin triangles / 11786 skin triangles
+
+## The exact next steps for a fresh owner, in the lead's order
+
+### 1. THE TEETH (reviewer r19: "one flat level white band" above, "no lower teeth though mouth is open")
+
+What I know (MEASURED unless marked):
+
+- The teeth are not the template's. `builder_teeth` (`build_head.py` line 519) throws the template's teeth out
+  and sets the builder's own row: 14 a jaw, each a rounded box of 3 rings by 6 (20 points), 280 points a jaw.
+  Its numbers are `sal.json` `teeth` (line 1456): perJaw 14, archDegrees 78, archShare 0.97, heightM 0.0078,
+  thickM 0.005, boxy 0.2, lowerShare 0.7, widthShare 0.57, sideHeightShare 1.0. Every tooth of a jaw has the
+  same height (sideHeightShare 1.0) and sits on one level (`c[2] = edge + h/2`, line 542): that is the level
+  band. Each tooth moves as the template's nearest tooth point did (line 557).
+- Parts on the film head (`_PART`): skin 0 = 11,701 points, teeth_upper 1 = 280, teeth_lower 2 = 280, tongue 3 =
+  108, gums 4 = 3,362, mouth_interior 5 = 2,046. On the rough head: 6,165, 280, 280, 108, 415, 652.
+- Posed places, from the lower edge of the upper front teeth: the upper row spans 46.9 mm each way across, the
+  lower row 31.9 mm (lowerShare 0.7). With jawOpen 0.55 the lower row's top is 10.2 mm below the upper row's edge
+  (from 8 degrees above the front).
+- What the player's eye meets first in the open mouth (`out/work/h9/mouth_seen.py`, rays every 0.5 mm over a box
+  of 80 by 60 mm round the mouth, from 8 degrees above the front; the film head of M2):
+
+| mix | skin | gums | upper teeth | lower teeth | tongue | skin's BACK |
+|---|---|---|---|---|---|---|
+| face C (the laugh's weights) | 3,564.8 mm2 | 749.0 mm2, from 12.0 mm below to 3.5 mm above the upper teeth's edge, the whole width | 509.5 mm2, 0.5 to 9.0 mm above | 0 | 6.5 mm2 (one column of rays at the middle) | 40.5 mm2: a strip from 11.0 mm his right to 10.5 mm his left, 8.5 to 10.0 mm above the upper teeth's edge |
+| jawOpen 0.55 alone | 4,213.2 | 606.2, from 16.5 to 0.5 mm below | 0 | 42.8 (his right side only, 21.5 to 31.5 mm across) | 8.0 | 0 |
+
+  So in the laugh no ray meets a lower tooth: the opening under the upper row is filled by the GUMS (the
+  template's, made for its own wider arch), which stand in front of the builder's narrower lower row. And the
+  strip of the skin's back above the upper teeth is where the upper lip's inner side turns to the eye with
+  mouthUpperUp 0.6: a candidate for r19's "straight-edged pink strip on the upper lip" (STATED as a candidate:
+  the place fits; no page still was compared). Which mesh the reviewer's mauve slab is: UNKNOWN beyond this.
+- Where to start: `sal.json` `teeth.lowerShare` and `heightM`; the gums' lower arch (part 4) against the lower
+  row; `teeth_clear_of_the_lip` (line 1175) and `_by_shape` (line 1219) move teeth points out of the lip and
+  will act on any new row. The one command prints its own teeth-and-tongue table: read it before and after.
+
+### 2. THE SMILE'S CORNERS (r19: the mouth is "a level slot"; in F1 the "corners pulled up well above the middle")
+
+- `mouthSmileLeft/Right` on Sal's sculpt (film head, MEASURED): the most moved skin point is the builder's
+  corner point (his right: point 157, rest (-55.6, -79.7, 30.5) mm in the file's frame, x to his left, y up,
+  z to the front; his left: point 2398, rest (55.8, -79.4, 29.8)). At 1 it moves 22.3 mm: 5.8 out, 20.1 up,
+  7.7 back.
+- Sal's own addition is one blob: `sal.json` `shapeOps` `mouthSmile*` (line 1717), "the cheek rides up with the
+  corner": at [0.045, -0.015, -0.045], radius [0.028, 0.03, 0.025], move [0.003, -0.004, 0.007]. It is on the
+  cheek, not on the lips: nothing of Sal's lifts the lips' corner over the lips' middle; the lips' line in the
+  smile is the template's.
+- The cigar reads its corner from this shape (`cigar.cornerFrom: "mouthSmile"`, sal.json line 1319;
+  `build_head.py` lines 693 to 696): a change of the smile's most moved point moves the cigar's place unless
+  `acrossFromMiddleM` (line 1340) holds it, which it does today (0.0241).
+- mouthSmile is a shape the laugh and the smile use: tell /root/faces_owner_four before any push, with what moves.
+- NOT MEASURED by me: how far the lips' line at the middle rises with the smile against the corner (my read of it
+  printed nothing; it needs the lips' line picked by hand). Do that first.
+
+### 3. THE FINER STROKES AND MORE POINTS UNDER THE BROW (ruled YES by r18, about 2,000 points; NOT BUILT)
+
+- Today (MEASURED): the film head has 17,777 points; under the brow the mesh's edges are 3.66 mm at the median,
+  so a stroke cannot be finer than about 7.5 mm (about 6 strokes a brow; the copy has about 17, STATED by eye).
+  A brow has 87 points a side inside the strip (M2).
+- To say before and after, as the lead asked: the film count (17,777 now) and the stretch table's brow rows
+  (now browInnerUp 1.308, browOuterUpLeft 1.546, browOuterUpRight 1.521).
+- More points on the film head move EVERY read (the film head keeps its points only while no point is added):
+  run all of `reads.sh` before and after. The rough head stays under 8,000 (it is 7,900 now).
+- `strokes()` in `sculpt.py` has an option `plane: "front"` that I tried once (trial S1) and did not keep.
+
+### 4. THE SPECK at his right mouth corner (looked at from both sides; NOT mended)
+
+- MEASURED on the film head (M2), `out/work/h9/corner_draw.py` (sheet `out/work/h9/corner_sheet_R.jpg`, `.png`,
+  `.key.json`, sent 3:16 PM): from the player's side the first thing met at the end of the lips' line is, at
+  mouthSmileRight 0.5, 0.42 mm2 and at 1, 0.90 mm2 of skin triangles turned over 90 degrees from their own rest
+  face; at rest 0. From behind the lips 1.37 mm2 at 1, 0 at rest. No ray passes between the lips there from
+  either side.
+- The turned triangles within 20 mm of the corner point: his right 15 (28 points) at 0.5 and 22 (33 points) at
+  1; his left 2 (4 points) and 7 (14 points). Their rest areas are 0.017 to 0.195 mm2.
+- The file carries normals for rest only (the shapes carry POSITION alone: `export_morph_normal=False`,
+  `build_head.py` line 1628), and no line under `src/` makes normals again. With one lamp of mine the least light
+  within 6 mm was 0.405 (rest), 0.383 (0.5), 0.348 (1) of full against a median of 0.60. How dark the page draws
+  them is UNKNOWN (its lamp and shadows are not mine to read).
+- The template brings the tiny triangles (184 under 0.25 mm2 a corner) and turns 10 of them itself on its own
+  rest; Sal's rest makes it 22 on his right and 7 on his left.
+- Did NOT work: averaging the corner's moves with the neighbours' (40 rounds within 20 mm): turned over 60
+  degrees 29 to 57 on his right. The thumb marks off: no change.
+- Did NOT work either, tried on the file's numbers alone (`out/work/h9/speck_mend_toy.py`, no build; I named
+  it to the lead at 3:16 PM as the mend to build, before I had tried it): for mouthSmile alone, each point of
+  a turned triangle takes the move of the nearest skin point that is on no turned triangle, repeated 12 times.
+  His right: turned over 90 degrees at 1: 22 to 10 or 11 (it swings between them), at 0.5: 15 to 7 or 8; but
+  over 60 degrees 30 to 44, and a point's move changes by up to 3.8 mm. His left: 7 to 8 at 1, 2 to 4 at 0.5
+  (WORSE). So the fold is in the moves of whole rows of points, not of a few.
+- Not tried (ideas only, STATED): the corner's tiny triangles joined at rest on the film head (184 under
+  0.25 mm2 a corner; it changes the film head's points, so every read moves); normals written for the shapes
+  (`export_morph_normal`, `build_head.py` line 1628; the file grows and the page's reader must take them: ask
+  the lead); the template's own smile laid on Sal's rest by the triangles' frames instead of point by point.
+- At rest r19 also saw a dark triangle there: at rest nothing is turned; in the drawing the dark place is the
+  end of the lips' line (STATED by eye from panel A). A page still at rest would settle it; I had none.
+
+### 5. K1's two worse numbers (the table at the top), then the eighth's list (step 6 rows, the side hair, the ears).
+
+## Can the thinning hold the mouth's ring and the cigar's neighbours fixed? (by the code; NOT BUILT)
+
+- Where: `reduce()` (`build_head.py` line 178). Skin and socket are thinned as one piece by Blender's Decimate
+  modifier in collapse mode with one ratio (line 190, through `with_modifier`, line 123, which sets any
+  property of the modifier it is given). Then every shape is carried over by where each new point lies on the
+  old surface (lines 202 to 233), and the cigar's ring is found again by distance (lines 241 to 251).
+- The modifier has `vertex_group`, `invert_vertex_group` and `vertex_group_factor` (MEASURED: the property list
+  of this Blender). MEASURED on a toy sheet of 1,681 points, ratio 0.3 (`out/work/h9/decim_toy.py`, 2 s), NOT on
+  the head: with a group of weight 1 on 410 points and `invert_vertex_group = True`, all 410 stayed at their
+  exact places and the sheet came out at 520 points; the factor (1 or 1,000) changed nothing. Without the
+  invert it is the other way round (the points of weight 0 are the ones held). So YES by the toy: a group over
+  the mouth's ring and the cigar's neighbours keeps those points where they are, and a kept point lies on its
+  old place, so the carry-over gives it the film head's own move for every shape. A change elsewhere then
+  cannot move them. `with_modifier` builds its work object without groups: it needs a few lines to make the
+  group from a mask of points and to pass the two properties. NOT MEASURED: the triangles at the group's rim
+  (a held point keeps its place; its neighbours outside the group still change).
+- The cost against the cap of 8,000 (MEASURED on M2's two heads; the rough head has 7,900, of them 6,165 skin):
+
+| what is held at the film head's points | film points | rough points now | more points |
+|---|---|---|---|
+| skin the clench moves over 1 mm | 384 | 157 | 227 |
+| skin the clench moves over 0.1 mm | 571 | 224 | 347 |
+| skin within 15 mm of the cigar's place | 262 | 77 | 185 |
+| skin within 25 mm of the cigar's place (the lips round it) | 748 | 237 | 511 |
+
+  The cap has 100 points free. So the held points are paid by the rest of the skin: holding the 571 leaves
+  5,594 points for the other 11,130 film skin points (0.503 of them, today 0.534); holding the 748 leaves 5,417
+  for 10,953 (0.495). The whole ring of both lips was not counted (the rough head does not carry mouthPucker to
+  mark it by): UNKNOWN, more than the 748.
+- A cheaper way that needs no group: keep the rough head's rest points from the last build (a file of them) and
+  thin again only when a point inside the mouth's region moved. Not built either.
+
+## Where the cigar's ride on the lips at rest is set (asked by the lead at 3:10 PM; nothing of the head changes for it)
+
+- STATED by the scene's owner (3:09 PM): on the body with the head's mount at 1.18 the cigar's tip steps 2.13 mm
+  at each take and return with a still face (1.81 mm at scale 1). The check of 2 mm stands and the scene mends it.
+- MEASURED in both pushed files: the node `cigar` carries `rideM` (film 47 names, rough 33). With the rest
+  face's weights (`sal.json` `presets.neutral`, line 1349: sal_cigarClench 1, mouthFrownLeft 0.4,
+  mouthFrownRight 0.4, mouthShrugLower 0.6) the ride is 0.4 x (1.67, -2.34, -0.42) + 0.4 x (0.15, -0.20, -0.03)
+  + 0.6 x (0.29, 2.93, 2.60) = (0.90, 0.75, 1.38) mm, length 1.81 mm. The clench itself has no ride.
+- Where it is written: `build_head.py` lines 1620 to 1623 (`objs["cigar"]["rideM"]`, every shape but the clench),
+  from `ride_vec` (line 877), which under `cigar.lipsHold` returns the move of the collar's piece (`hold_ride`,
+  set at line 821; read again for the two fitted shapes at lines 1596 to 1598). The stills place the cigar the
+  same way (`pose`, line 988). The cigar's rest place is `a0` (lines 696 to 714 and 748 to 754, kept at line
+  772) from `sal.json` `cigar` (line 1316: inFromCornerM 1320, behindLipM 1321, aboveLipLineM 1337,
+  axisOnTheLipLine 1338, acrossFromMiddleM 1340, lipsHold 1341).
+
+## What the eye meshes are (for the look's next owner; not changed by me)
+
+- Two nodes, `eyeball_L` and `eyeball_R`, children of `head`, at (40.3, -0.2, -8.2) and (-40.3, -0.2, -8.2) mm
+  (MEASURED in both files). Each is one ball in three pieces by material: the white (288 points), the iris (72),
+  the pupil (72); materials `clay_eye`, `clay_iris`, `clay_pupil`, each with roughness 0.03 (`sal.json`
+  `eyeRoughness`, line 1796; iris half angle 25 degrees, line 1419; pupil 10, line 1795).
+- Built at `build_head.py` lines 932 to 959: rings from the pole on the way he looks, 24 round; faces wound
+  outward. There is no cornea, no second shell and no mesh for a point of light: a point of light can come only
+  from a lamp on the 0.03 surface. The eyes turn by the node's rotation (`pose`, lines 978 to 982).
+
+## Every command, with its minutes (MEASURED on this machine, 4 cores)
+
+| command | time |
+|---|---|
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (the one command) | 231 s the first time, 149 s the last |
+| `bash out/work/h9/quick.sh <tag> [presets]` (a build into `out/work/h9/<tag>/`, same bytes) | 19 to 25 s; 31 s with stills |
+| `bash out/work/h8/reads.sh <folder>` (the four cigar reads) | about 1.5 min |
+| `pose_stills.py` (8 stills, two views, four mixes) | about 1 min |
+| the gate: `FACES_HEAD_DIR=out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts tests/look.clay.test.ts` | 1 to 2 s (3 files, 14 tests) |
+| `npm run faces -- check` | about 10 s |
+| `npx tsc --noEmit` | about 20 s |
+| `python3 out/work/h9/corner_draw.py <glb> <stem> R` | 16 s |
+| `python3 out/work/h9/mouth_seen.py <glb> <mix>` | about 25 s |
+| the whole `npx vitest run` | 703 s (11 min 43 s) |
+
+The tools of this turn are in `out/work/h9/` (git-ignored; sent to the lead as a tar): `quick.sh`, `trial.sh`,
+`trial2.sh`, `fold.py`, `lid.py`, `brow_ends.py`, `stage.py`, `corner.py`, `seen.py`, `corner_draw.py`,
+`mouth_seen.py`, `stretch_where.py`, `why.py`, `reads_table.py`, `blind_sheet.py`, `mixes.sh`. `setop.py` is for
+trials only (it breaks the file's layout): make the last edit of `sal.json` by hand.
+
+## What failed in this turn (do not try again as it was)
+
+- The corner's moves averaged with the neighbours' (the speck): more turned triangles, not fewer.
+- The lid's blob raised 3.5 mm on K1: row 1.724, worse.
+- The cheek blob alone, without the template's share: rows 1.736, 1.779, worse.
+- browOuterUp's blob set lower (z 30): 1.633, worse.
+- Strokes on the front plane (S1): not kept.
+- One slip: at 3:07 PM I pushed K1 before merging the new main; the merge followed 21 s later (dd4bb3cb).
+
+## The whole run
+
+`npx vitest run`, once, on 733d4ec4 (M2 with main 9012fed4 merged), started 3:12:16 PM, 703 s (MEASURED):
+**157 files: 154 passed, 2 failed, 1 skipped; 1,688 tests: 1,662 passed, 2 failed, 24 skipped.**
+
+The two that fail are the two the lead named at 2:45 PM as failing on main and not this builder's:
+
+- `tests/pipeline-faces.test.ts`: "row_moods.json is what the script's how and to give today, and names only
+  moods of the table" (the mood row).
+- `tests/sound.notebuy.test.ts`: "the laugh's string is the script's, and the two rows are in the scene's order"
+  (the laugh's string).
+
+I did not run them on main myself: that they fail there is STATED by the lead. The file skipped is
+`tests/faces.body.sal.test.ts` (8 tests). NOT quite alone on the machine: beside the run went short one-core
+python reads of the head files (2 to 60 s each, about ten of them) and one 2 s Blender toy; no build and no
+other test. No test timed out.
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_eight
 
 FIRST LINE: THE FRINGE AND STEP 6 FOR THREE SHAPES ARE PUSHED (1755c4ee). THE LAUGH'S NEW WEIGHTS AND THE
