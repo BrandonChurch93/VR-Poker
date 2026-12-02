@@ -46,9 +46,22 @@ export const musicSeconds = (id: string, c: ShowcaseConfig = config): number | u
   [...c.music.radio, c.music.tape].find((p) => p.id === id)?.seconds;
 
 /**
+ * THE TOOL-WRITTEN FILE (src/sound/ranked.json, `npm run sound:ranked`): read here and nowhere else.
+ * It is in the code, so it is there from the first tick, in every mode, before any fetch.
+ */
+const written = rankedRaw as unknown as { orders: Record<string, number[]>; spans: Record<string, ([number, number, number] | null)[]> };
+
+/**
  * How many pieces a sound has, and in what order they run from the softest to the hardest.
- * With no list of shipped files it is the planner's own count, in the order the pieces were cut.
- * `bookFromManifest` (src/sound/manifest.ts) gives the count and the order of the files that ship.
+ *
+ * `plannedBook` is the one book of the game, on the page and in the takes alike (the manager's call
+ * M52, step 1). For a sound that ships it gives the order written in src/sound/ranked.json: the
+ * pieces that ship, soft to hard by the shipped list's own `peakDb`. The file is in the code, so the
+ * order is the same from tick 0 and no fetch can change a draw; nothing swaps the book after the
+ * page's fetch (`useBook` of src/sound/log.ts is for tests). For a sound that does not ship yet it is
+ * the planner's own count, in the order the pieces are cut.
+ * `bookFromManifest` (src/sound/manifest.ts) reads the same order straight from a list of shipped
+ * files; tests/livesound.ranked.test.ts holds the two to each other for every row of several pieces.
  */
 export interface Book {
   /** The pieces of a sound from soft to hard, as piece numbers from 0. Empty: the id is not on the list. */
@@ -61,18 +74,13 @@ export const plannedBook: Book = {
     let r = plain.get(id);
     if (!r) {
       const row = SOUND.get(id);
-      r = row ? Array.from({ length: row.pieces }, (_, i) => i) : [];
+      const order = Object.prototype.hasOwnProperty.call(written.orders, id) ? written.orders[id] : undefined;
+      r = order ? Object.freeze([...order]) : row ? Array.from({ length: row.pieces }, (_, i) => i) : [];
       plain.set(id, r);
     }
     return r;
   },
 };
-
-/**
- * THE TOOL-WRITTEN FILE (src/sound/ranked.json, `npm run sound:ranked`): read here and nowhere else.
- * It is in the code, so it is there from the first tick, in every mode, before any fetch.
- */
-const written = rankedRaw as unknown as { orders: Record<string, number[]>; spans: Record<string, ([number, number, number] | null)[]> };
 
 /** Where a piece sounds inside its own file, in seconds from the top of the file. */
 export interface SoundingSpan {

@@ -7,7 +7,7 @@ import { emptyWorld } from "../src/core/world";
 import { bedGain } from "../src/scenes/room/index";
 import { SOUND } from "../src/sound/book";
 import { trimGainOf } from "../src/sound/levels";
-import { forceOfSpeed, gainOfForce, indexOf, isSounding, pieceOfForce, quiet, sounding } from "../src/sound/log";
+import { forceOfSpeed, gainOfForce, indexOf, isSounding, pieceOfForce, quiet, rankedOf, sounding } from "../src/sound/log";
 import { radioAt, radioGapSeconds, radioRound } from "../src/sound/radio";
 import { lineKey, RADIO_KEY, STATIC_KEY } from "../src/sound/system";
 import { ctxOf, stepNight } from "../src/sound/testing/night";
@@ -114,7 +114,11 @@ describe("the piece and the level", () => {
     }
     const mean = (v: number[]) => v.reduce((s, x) => s + x, 0) / v.length;
     expect(Math.max(...soft)).toBeLessThan(Math.min(...hard));
-    expect(mean(softPieces)).toBeLessThan(mean(hardPieces));
+    // The piece follows the force by its PLACE in the order from soft to hard, not by its number: the
+    // order is by the listed peak (src/sound/ranked.json; M52, step 1), so piece 4 may be softer than piece 1.
+    const place = (id: string, pieces: number[]) => pieces.map((p) => rankedOf(id).indexOf(p));
+    expect(Math.min(...place("cards.deal", softPieces), ...place("glass.down_felt", hardPieces))).toBeGreaterThanOrEqual(0);
+    expect(mean(place("cards.deal", softPieces))).toBeLessThan(mean(place("glass.down_felt", hardPieces)));
     // Nothing plays at one fixed loudness every time.
     expect(new Set(soft).size).toBeGreaterThan(50);
     // Every piece named is one the list holds.

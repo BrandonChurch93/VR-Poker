@@ -302,7 +302,7 @@ describe("the deal: the draw (B174, point 3)", () => {
   });
 });
 
-describe("the deal: the mark of each piece, measured on the files that ship (B174, point 2)", () => {
+describe("the deal: the mark of each piece, measured once on the cut (RULE A; B174, point 2; M52, step 1)", () => {
   const R = 48000;
   const decode = (file: string) => {
     const b = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-f", "f32le", "-ac", "1", "-ar", String(R), "-"], { maxBuffer: 1 << 26 });
@@ -316,34 +316,72 @@ describe("the deal: the mark of each piece, measured on the files that ship (B17
     for (let i = x.length - 1; i > at; i--) if (Math.abs(x[i]) >= top * Math.pow(10, -20 / 20)) { last = i; break; }
     return { loudest: at / R, lastWithin20Db: last / R, seconds: x.length / R };
   };
-  const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { pieces: { file: string; seconds: number }[] }> };
+  const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { pieces: { file: string; seconds: number; source?: string }[] }> };
   const pieces = list.items[DEAL_ID].pieces;
+  const cutOf = (i: number) => `audio/sfx/cuts/${DEAL_ID}.piece${i + 1}.wav`;
+  const cuts = pieces.map((_, i) => marks(decode(cutOf(i))));
 
-  it("the numbers of src/sound/tuning.ts are those of the first set's files, piece by piece", () => {
+  it("the numbers of src/sound/tuning.ts are the cuts' own loudest samples, piece by piece, to 0.00005 s", () => {
     expect(pieces.map((p) => p.file)).toEqual([1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`));
     expect(TUNING.dealMarkSeconds.length).toBe(pieces.length);
+    pieces.forEach((p, i) => {
+      expect(existsSync(cutOf(i)), cutOf(i)).toBe(true);
+      // The shipped list names the same cut as the piece's source.
+      expect(p.source, p.file).toBe(cutOf(i));
+      // The number is written to four places: it is the cut's, rounded, and nothing else.
+      expect(TUNING.dealMarkSeconds[i], `${cutOf(i)} loudest at ${cuts[i].loudest}`).toBe(Math.round(cuts[i].loudest * 1e4) / 1e4);
+      // The mark lies inside the piece, and the cut is as long as the list says the piece is.
+      expect(cuts[i].loudest).toBeLessThan(p.seconds);
+      expect(Math.abs(cuts[i].seconds - p.seconds)).toBeLessThan(0.02);
+    });
+    // MEASURED Dec 2, 2026: the five marks and their ticks.
+    expect([...TUNING.dealMarkSeconds]).toEqual([0.4831, 0.5393, 0.3966, 0.4371, 0.1877]);
+    expect(pieces.map((_, i) => markTicksOf(i, HZ))).toEqual([29, 32, 24, 26, 11]);
+  });
+
+  it("each shipped set's own loudest sample, opus and mp3, is within one tick of the cut's, for every piece", () => {
+    expect(Object.keys(list.sets).sort()).toEqual(["first", "second"]);
+    expect([list.sets.first.dir, list.sets.second.dir]).toEqual(["opus", "mp3"]);
+    const off: Record<string, number[]> = {};
+    for (const [name, set] of Object.entries(list.sets)) {
+      off[name] = pieces.map((p, i) => {
+        const file = `public/audio/${set.dir}/${p.file}.${set.ext}`;
+        expect(existsSync(file), file).toBe(true);
+        const m = marks(decode(file));
+        expect(Math.abs(m.loudest - cuts[i].loudest), `${file} loudest at ${m.loudest}, the cut's at ${cuts[i].loudest}`).toBeLessThan(1 / HZ);
+        expect(Math.abs(m.seconds - p.seconds), file).toBeLessThan(0.02);
+        return Math.round((m.loudest - cuts[i].loudest) * HZ * 100) / 100;
+      });
+    }
+    // MEASURED Dec 2, 2026, in ticks from the cut: one file stands off, the first set's piece 0.
+    expect(off.first).toEqual([0.64, 0, 0, 0, 0]);
+    expect(off.second).toEqual([0, 0, 0, 0, 0]);
+  });
+
+  it("the other number of the record (used by nothing) is still the first set's: the last sample within 20 dB of the loudest", () => {
     expect(TUNING.dealLastWithin20DbSeconds.length).toBe(pieces.length);
     const set = list.sets.first;
     pieces.forEach((p, i) => {
-      const file = `public/audio/${set.dir}/${p.file}.${set.ext}`;
-      expect(existsSync(file), file).toBe(true);
-      const m = marks(decode(file));
-      expect(Math.abs(m.loudest - TUNING.dealMarkSeconds[i]), `${p.file} loudest at ${m.loudest}`).toBeLessThan(0.0005);
+      const m = marks(decode(`public/audio/${set.dir}/${p.file}.${set.ext}`));
       expect(Math.abs(m.lastWithin20Db - TUNING.dealLastWithin20DbSeconds[i]), `${p.file} last within 20 dB at ${m.lastWithin20Db}`).toBeLessThan(0.001);
-      // The mark lies inside the piece, and the piece is as long as the list says.
-      expect(m.loudest).toBeLessThan(p.seconds);
-      expect(Math.abs(m.seconds - p.seconds)).toBeLessThan(0.02);
     });
   });
 
-  it("the second set's files have the same mark in whole ticks, for every piece that plain force draws", () => {
-    const set = list.sets.second;
-    const own = new Set(poolOfForce(rankedOf(DEAL_ID), TUNING.plainForce, undefined));
-    pieces.forEach((p, i) => {
-      const m = marks(decode(`public/audio/${set.dir}/${p.file}.${set.ext}`));
-      // Every piece within one tick; the pieces that are drawn today, within half a tick of the tuning's tick.
-      expect(Math.abs(m.loudest - TUNING.dealMarkSeconds[i]), `${p.file} loudest at ${m.loudest}`).toBeLessThan(1 / HZ);
-      if (own.has(i)) expect(Math.abs(m.loudest * HZ - markTicksOf(i, HZ)), `${p.file}`).toBeLessThanOrEqual(0.5);
-    });
+  it("the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none", async () => {
+    const t = (await import("../src/sound/testing/dealmark.mjs" as string)) as {
+      dealMarks(): { piece: number; cut: string; seconds: number; tick: number; sets: Record<string, { ticksFromCut: number }> }[];
+      tuningMarks(): number[];
+      markFaults(rows: unknown[], tuning: number[]): string[];
+    };
+    const rows = t.dealMarks();
+    expect(rows.map((r) => r.cut)).toEqual(pieces.map((_, i) => cutOf(i)));
+    expect(rows.map((r) => Math.round(r.seconds * 1e4) / 1e4)).toEqual([...TUNING.dealMarkSeconds]);
+    expect(rows.map((r) => r.tick)).toEqual(pieces.map((_, i) => markTicksOf(i, HZ)));
+    expect(t.tuningMarks()).toEqual([...TUNING.dealMarkSeconds]);
+    expect(t.markFaults(rows, t.tuningMarks())).toEqual([]);
+    // A number that is not the cut's is faulted, and so is a set that stands a tick away.
+    expect(t.markFaults(rows, [0.4938, 0.5393, 0.3966, 0.4371, 0.1877]).length).toBe(1);
+    const moved = rows.map((r, i) => (i === 2 ? { ...r, sets: { ...r.sets, second: { ...r.sets.second, ticksFromCut: 1 } } } : r));
+    expect(t.markFaults(moved, t.tuningMarks()).length).toBe(1);
   });
 });

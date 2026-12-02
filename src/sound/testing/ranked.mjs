@@ -11,8 +11,10 @@
 // the fetch ended, the piece drawn before and after it would differ, and a night's log would not be
 // the same in every mode. A file in the code is there from the first tick.
 //
-// TODAY NOTHING READS THE ORDERS. The page, the takes and the log draw as they did. The step that
-// makes `plannedBook` (src/sound/book.ts) read them is M52's and is written in src/sound/HAND-OVER.md.
+// WHO READS THE ORDERS: `plannedBook` of src/sound/book.ts, and nothing else. It is the one book of
+// the game, on the page and in the takes alike, from tick 0; nothing swaps it after the page's fetch
+// (M52, step 1, whole since Dec 2, 2026). So when the shipped list changes, run this tool: the
+// draws of every sound whose order moves change with it, and the kept takes with them.
 //
 // THE SPANS (the manager's call M69, kit/addenda/014, section 3.5: "The quiet ends when the siren's
 // sound ends, by the file's own numbers"). The same file holds, for every shipped sound that is not
@@ -102,7 +104,7 @@ export const rankedText = (manifest) => {
   const rows = rankedOrders(manifest);
   const c = rankedCounts(rows);
   const head = {
-    what: "The order of every shipped sound's pieces from soft to hard, as piece numbers from 0 (the manager's call M52, step 1). Written by npm run sound:ranked from public/audio/manifest.json: by peakDb where every piece carries one, else in the order they were cut. Never edited by hand. Nothing reads the orders yet (src/sound/HAND-OVER.md). `spans` (the manager's call M69): for every shipped sound that is not a loop, where each piece sounds inside its own file, as [start, end, seconds] in seconds from the top of the file, by piece number from 0; read from the list's own record (record.sfx, `sounding`) and given out by soundingSpanOf (src/sound/book.ts).",
+    what: "The order of every shipped sound's pieces from soft to hard, as piece numbers from 0 (the manager's call M52, step 1). Written by npm run sound:ranked from public/audio/manifest.json: by peakDb where every piece carries one, else in the order they were cut. Never edited by hand. Read by plannedBook of src/sound/book.ts, the one book of the page and of the takes, from tick 0. `spans` (the manager's call M69): for every shipped sound that is not a loop, where each piece sounds inside its own file, as [start, end, seconds] in seconds from the top of the file, by piece number from 0; read from the list's own record (record.sfx, `sounding`) and given out by soundingSpanOf (src/sound/book.ts).",
     list: LIST,
     listVersion: manifest.version ?? null,
     counts: c,

@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { plannedBook, SOUND, soundingSpanOf } from "../src/sound/book";
+import { rankedOf } from "../src/sound/log";
 import { soundingSpanOf as givenOut } from "../src/sound/index";
 import { bookFromManifest, readManifest, type Manifest } from "../src/sound/manifest";
 
@@ -96,20 +97,66 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     expect(f.orders["beer.cap"]).toEqual([0]);
     expect(SOUND.get("beer.cap")!.pieces).toBe(2);
   });
+});
 
-  it("TODAY NOTHING READS THE ORDERS: one file of src/ reads ranked.json (src/sound/book.ts, for the spans), and the planned book still gives the order the pieces were cut", () => {
-    // This test changes on the day M52's step 1 makes plannedBook read the orders (src/sound/HAND-OVER.md).
-    const names: string[] = [];
+describe("plannedBook reads the file: the page and the takes draw from one order, from tick 0 (M52, step 1)", () => {
+  /** The order by the listed peak, worked out here from the raw list and from nothing of src/: soft to hard, the cut order where two peaks are equal. */
+  const byPeak = (pieces: { peakDb?: number }[]): number[] =>
+    pieces.every((p) => typeof p.peakDb === "number")
+      ? pieces.map((p, i) => ({ i, peak: p.peakDb as number })).sort((a, b) => a.peak - b.peak || a.i - b.i).map((x) => x.i)
+      : pieces.map((_, i) => i);
+
+  it("the page's own rank (rankedOf, with no book swapped in) is the order by peakDb in the shipped list, for every row of several pieces", () => {
+    const list = raw() as { items: Record<string, { kind: string; pieces: { peakDb?: number }[] }> };
+    const book = bookFromManifest(shipped());
+    const several = Object.entries(list.items).filter(([, item]) => (item.kind === "sound" || item.kind === "loop") && item.pieces.length > 1);
+    expect(several.length).toBe(98);
+    for (const [id, item] of several) {
+      // Every piece of these rows has a measured peak, so none falls back to the cut order.
+      expect(item.pieces.every((p) => typeof p.peakDb === "number"), id).toBe(true);
+      expect([...rankedOf(id)], id).toEqual(byPeak(item.pieces));
+      expect([...plannedBook.ranked(id)], id).toEqual(byPeak(item.pieces));
+      // The book made from the page's fetched list gives the very same order: a swap would change no draw.
+      expect([...book.ranked(id)], id).toEqual([...rankedOf(id)]);
+    }
+    expect([...rankedOf("cards.deal")]).toEqual([0, 3, 4, 2, 1]);
+  });
+
+  it("every other id keeps what it had: a shipped sound of one piece is [0], an id that does not ship yet keeps the planner's count in the cut order, an unknown id is empty", () => {
+    const orders = file().orders;
+    for (const id of Object.keys(orders)) expect([...plannedBook.ranked(id)], id).toEqual(orders[id]);
+    const notShipped = [...SOUND.keys()].filter((id) => !(id in orders));
+    for (const id of notShipped) expect([...plannedBook.ranked(id)], id).toEqual(Array.from({ length: SOUND.get(id)!.pieces }, (_, i) => i));
+    expect([...plannedBook.ranked("no.such.sound")]).toEqual([]);
+    // Names every object has are not ids of the file.
+    for (const id of ["constructor", "toString", "__proto__", "hasOwnProperty"]) expect([...plannedBook.ranked(id)], id).toEqual([]);
+    // The one sound that ships fewer pieces than the planner promises draws only the piece that ships.
+    expect([...plannedBook.ranked("beer.cap")]).toEqual([0]);
+    // The order given out cannot be changed by the one who reads it.
+    expect(Object.isFrozen(plannedBook.ranked("cards.deal"))).toBe(true);
+  });
+
+  it("ONE FILE OF src/ READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only", () => {
+    const reads: string[] = [];
+    const swaps: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
         const path = join(dir, name);
         if (statSync(path).isDirectory()) walk(path);
-        else if (/\.(ts|mjs|js)$/.test(name) && readFileSync(path, "utf8").includes("ranked.json")) names.push(path);
+        else if (/\.(ts|tsx|mjs|js)$/.test(name)) {
+          const text = readFileSync(path, "utf8");
+          if (text.includes("ranked.json")) reads.push(path);
+          // A call, not the one place it is made (`export const useBook = (`) and not a name in a list.
+          if (/(?<!const )\buseBook\s*\(/.test(text)) swaps.push(path);
+        }
       }
     };
     walk("src");
-    expect(names.sort()).toEqual(["src/sound/book.ts", "src/sound/testing/ranked.mjs"]);
-    expect([...plannedBook.ranked("cards.deal")]).toEqual([0, 1, 2, 3, 4]);
+    walk("tools");
+    // book.ts reads it; ranked.mjs writes it; dealmark.mjs and the rest never name it.
+    expect(reads.sort()).toEqual(["src/sound/book.ts", "src/sound/testing/ranked.mjs"]);
+    expect(swaps).toEqual([]);
+    expect(readFileSync("src/sound/book.ts", "utf8")).toContain('import rankedRaw from "./ranked.json"');
   });
 });
 

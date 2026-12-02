@@ -1,3 +1,13 @@
+// RULE A, THE MARK (the lead, Dec 2, 2026, 3:25 PM MT; the manager's call M52, step 1):
+//   "The mark of a piece is measured once, on the cut itself (`audio/sfx/cuts/<id>.piece<N>.wav`,
+//   its loudest sample), and a test holds each shipped set's own loudest sample (opus and mp3)
+//   within one tick of it."
+//   The numbers are TUNING.dealMarkSeconds (src/sound/tuning.ts), by piece from 0 (piece 0 is the cut
+//   cards.deal.piece1.wav). `npm run sound:dealmark` measures them again on the cuts and on both sets
+//   (`-- --check` fails when a number is not the cut's); tests/livesound.deal.test.ts holds them. A
+//   mark is never read from a shipped file: the two sets are coded differently and need not agree.
+//   When a piece is cut again, run the script, write its number, and run the tests.
+//
 // THE DEAL (the manager's call M49; the lead's B170 and B174): every card dealt, at the deal and at
 // the draw, sounds once, at the place where that card comes to rest.
 //
@@ -11,9 +21,9 @@
 //               plain force, by the seeded stream "sound.piece.cards.deal", never the one before.
 //               "The one before" is the piece of the card that rests before this one. The row's
 //               `speed` is 0 and is never read as a force (B174, point 1).
-//   the start   the rest tick less the piece's MARK in ticks, so the mark falls on the landing. The
-//               mark is the piece's loudest sample (B174, point 2; TUNING.dealMarkSeconds). A tick
-//               is 16.7 ms, so the mark is within half a tick (8.3 ms) of the rest.
+//   the start   the rest tick less the piece's MARK in ticks, so the mark falls on the landing
+//               (B174, point 2). See RULE A below. A tick is 16.7 ms, so the cut's mark is within
+//               half a tick (8.3 ms) of the rest.
 //   the fit     a piece whose start would be before the card leaves the hand is not in the draw
 //               (B174, point 3; B170, point 3: no sound starts before the card leaves). Where no
 //               piece is shut out, the draw is today's very own: the same stream, one read, the same
