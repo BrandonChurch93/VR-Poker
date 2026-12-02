@@ -1512,6 +1512,41 @@
     }
    ]
   },
+  "peanut.leather": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/peanut.leather.1",
+     "seconds": 0.77,
+     "loop": null,
+     "peakDb": -0.6,
+     "index": 0,
+     "id": "peanut.leather.1",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.leather.piece1.wav"
+    },
+    {
+     "file": "sfx/peanut.leather.2",
+     "seconds": 0.65,
+     "loop": null,
+     "peakDb": -2,
+     "index": 1,
+     "id": "peanut.leather.2",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.leather.piece2.wav"
+    },
+    {
+     "file": "sfx/peanut.leather.3",
+     "seconds": 0.6,
+     "loop": null,
+     "peakDb": -2.6,
+     "index": 2,
+     "id": "peanut.leather.3",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.leather.piece3.wav"
+    }
+   ]
+  },
   "peanut.plop": {
    "kind": "sound",
    "pieces": [
@@ -2122,11 +2157,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut.leather",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -9593,6 +9623,189 @@
     }
    },
    {
+    "id": "peanut.leather.1",
+    "row": "peanut.leather",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/peanut.leather.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.77
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.74
+    },
+    "seconds": 0.77,
+    "held": 1,
+    "loudDb": -21.5,
+    "brightHz": 3055,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.leather.1.ogg",
+      "bytes": 11983,
+      "sha256": "8fc91300c66f58db",
+      "seconds": 0.77,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.6,
+      "readBack": {
+       "pass": false,
+       "lines": [
+        "PASS: the shipped file decodes: 36960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.770 s on disk against 0.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.leather.1.mp3",
+      "bytes": 20180,
+      "sha256": "742c480b6c52b94c",
+      "seconds": 0.77,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.770 s on disk against 0.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.leather.2",
+    "row": "peanut.leather",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/peanut.leather.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.6,
+    "cut": {
+     "start": 0.03,
+     "end": 0.68
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.62
+    },
+    "seconds": 0.65,
+    "held": 1,
+    "loudDb": -20.9,
+    "brightHz": 3307,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.leather.2.ogg",
+      "bytes": 11629,
+      "sha256": "1dc898fe324c6685",
+      "seconds": 0.65,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.650 s on disk against 0.650 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.leather.2.mp3",
+      "bytes": 17300,
+      "sha256": "8c1d8946f53d9ee5",
+      "seconds": 0.65,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 31200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.650 s on disk against 0.650 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.leather.3",
+    "row": "peanut.leather",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/peanut.leather.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.7,
+    "cut": {
+     "start": 0.12,
+     "end": 0.72
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.57
+    },
+    "seconds": 0.6,
+    "held": 1,
+    "loudDb": -22.2,
+    "brightHz": 2223,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.leather.3.ogg",
+      "bytes": 10596,
+      "sha256": "82b25782ba2f69c7",
+      "seconds": 0.6,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 28800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.600 s on disk against 0.600 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 4.4 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.leather.3.mp3",
+      "bytes": 15572,
+      "sha256": "a678a4229d295fa4",
+      "seconds": 0.6,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 28800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.600 s on disk against 0.600 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "peanut.plop.1",
     "row": "peanut.plop",
     "kind": "perf",
@@ -12248,11 +12461,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut.leather",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
