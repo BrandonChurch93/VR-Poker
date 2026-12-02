@@ -16,7 +16,7 @@ import { handsTuning } from "./tuning";
 const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean }> = {
   stack: { radius: 0.022, halfHeight: 0.012, flat: false },
   roll: { radius: 0.02, halfHeight: 0.03, flat: false },
-  card: { radius: 0.03, halfHeight: 0.0004, flat: true },
+  card: { radius: 0.032, halfHeight: 0.0004, flat: true },
   fan: { radius: 0.06, halfHeight: 0.002, flat: true },
   keys: { radius: 0.025, halfHeight: 0.008, flat: false },
   glass: { radius: 0.035, halfHeight: 0.045, flat: false },
@@ -110,7 +110,7 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
     }
     fan.data.cards = cards.map((t) => t.data.place).join("");
     cards.forEach((card, i) => {
-      card.p = tidy3(add(fan.p, rot(fan.q, [(i - (cards.length - 1) / 2) * 0.022, 0.0006 * i, 0])));
+      card.p = tidy3(add(fan.p, rot(fan.q, [(i - (cards.length - 1) / 2) * 0.022, 0.0006 * i, -0.05])));
       card.q = fan.q;
       card.heldBy = fan.heldBy;
       card.where = fan.where;
