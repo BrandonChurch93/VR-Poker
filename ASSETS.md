@@ -40,6 +40,7 @@ Three voices designed by Brandon in his own ElevenLabs account on Dec 1, 2026 fr
 | --- | --- | --- |
 | `script/VR Poker - Script.md`, `script/lines.json` | The script: 498 spoken lines, 47 wordless sounds, 10 cues | The planner, with Brandon, Nov 30 and Dec 1, 2026 |
 | `script/moments.json`, `script/make_moments.py`, `script/review_set.json` | How the lines group and play; the eight review pieces | The planner, by program |
+| `script/shop_events.json`, `script/VR Poker - Buy Menu Lines.md` | The buy menu's lines: the 100 lines of parts G and H and their 125 events (`kit/addenda/001-shop-lines.md`) | The planner, Dec 1, 2026; not yet read by Brandon |
 | `sound/sounds.json`, `sound/SOUNDS.md`, `sound/build_sounds.py` | Every sound that is not a voice, with its spec and prompt | The planner, Dec 1, 2026 |
 | `references/drafts/planning/` | The recommendations Brandon liked on Nov 30, 2026, and the lines cut from the script | The planner |
 
