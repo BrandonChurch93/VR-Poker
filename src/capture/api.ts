@@ -616,7 +616,20 @@ export const createStage = (o: StageOptions) => {
       return { text, sha256: await sha256Hex(text), ticks: full.ticks, bytes: text.length };
     },
     /** For `npm run budget` only: hides or shows one part of the test scene to learn what it costs. */
-    measure: { part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false },
+    measure: {
+      part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false,
+      /**
+       * For `npm run draws`: the count of draws by part of the game's scene as it was last drawn (one plain
+       * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+       */
+      draws: () => {
+        const g = gameScene;
+        if (!g || !(night || worldTake)) return null;
+        const rows = g.draws(renderer);
+        draw(currentTick(), view === "eyes" ? null : view);
+        return rows;
+      },
+    },
     /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
     stats: () => ({
       ...last,
