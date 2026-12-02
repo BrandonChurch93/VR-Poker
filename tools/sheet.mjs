@@ -15,7 +15,7 @@ export const USAGE =
 
 // The lettering and the spacing, in pixels of the output. Label text is never smaller than this.
 export const FONT_STACK = '"DejaVu Sans", Arial, sans-serif';
-export const LABEL_PX = 26; // the font size; its capital letters measure 19 px tall in DejaVu Sans
+export const LABEL_PX = 26; // the font size; a capital letter of DejaVu Sans at this size measures 20 px tall in the output (tests/sheet.test.ts)
 export const TITLE_PX = 44;
 export const MAX_PICTURES = 40;
 export const DEFAULT_BG = "141110";
@@ -79,29 +79,35 @@ const layoutFor = ({ sizes, max, columns, upscale, hasTitle, minWidth, minCell }
     };
   });
   const area = drawn.reduce((sum, d) => sum + d.width * d.height, 0);
-  // The sheet shrinks to what it holds: a cell is as large as the largest drawn picture, and wide enough for its label if there is room.
+  // The sheet shrinks to what it holds: a column is as wide as the widest drawn picture (and as its label, if
+  // there is room), and each row is as tall as its tallest drawn picture.
   const cellW = Math.max(...drawn.map((d) => d.width), Math.min(availW, Math.ceil(minCell)));
-  const cellH = Math.max(...drawn.map((d) => d.height));
+  const rowHeights = Array.from({ length: rows }, (_, r) => Math.max(...drawn.slice(r * columns, (r + 1) * columns).map((d) => d.height)));
+  const cellH = Math.max(...rowHeights);
   const gridW = columns * cellW + (columns - 1) * GAP_X;
   const width = Math.max(gridW + 2 * PAD, Math.min(max.width, Math.ceil(minWidth)));
-  const height = 2 * PAD + titleBlock + rows * (cellH + LABEL_GAP + LABEL_LINE) + (rows - 1) * GAP_Y;
+  const height = 2 * PAD + titleBlock + rowHeights.reduce((a, b) => a + b, 0) + rows * (LABEL_GAP + LABEL_LINE) + (rows - 1) * GAP_Y;
   const left = Math.floor((width - gridW) / 2);
+  const rowTops = [];
+  rowHeights.reduce((y, h) => (rowTops.push(y), y + h + LABEL_GAP + LABEL_LINE + GAP_Y), PAD + titleBlock);
   const items = drawn.map((d, i) => {
+    const row = Math.floor(i / columns);
     const cellX = left + (i % columns) * (cellW + GAP_X);
-    const cellY = PAD + titleBlock + Math.floor(i / columns) * (cellH + LABEL_GAP + LABEL_LINE + GAP_Y);
+    const cellY = rowTops[row];
     return {
       x: cellX + Math.floor((cellW - d.width) / 2),
-      y: cellY + (cellH - d.height), // the picture stands on the bottom of its cell, so its label is right under it
+      y: cellY + (rowHeights[row] - d.height), // the picture stands on the bottom of its row, so its label is right under it
       width: d.width,
       height: d.height,
       scale: Math.round(d.scale * 1e6) / 1e6,
-      label: { x: cellX, y: cellY + cellH + LABEL_GAP, width: cellW, height: LABEL_LINE },
+      label: { x: cellX, y: cellY + rowHeights[row] + LABEL_GAP, width: cellW, height: LABEL_LINE },
     };
   });
   return {
     columns,
     rows,
     cell: { width: cellW, height: cellH },
+    rowHeights,
     width,
     height,
     title: hasTitle ? { x: PAD, y: PAD, width: width - 2 * PAD, height: TITLE_LINE } : null,
@@ -379,7 +385,7 @@ const run = async (argv) => {
       drawn: { x: layout.items[i].x, y: layout.items[i].y, width: layout.items[i].width, height: layout.items[i].height, scale: layout.items[i].scale },
       labelBox: layout.items[i].label,
     })),
-    layout: { columns: layout.columns, rows: layout.rows, cell: layout.cell, titleDrawn: drawnTitle, titleBox: layout.title },
+    layout: { columns: layout.columns, rows: layout.rows, cell: layout.cell, rowHeights: layout.rowHeights, titleDrawn: drawnTitle, titleBox: layout.title },
     output: { path: out, width, height, bytes: png.length, sha256: sha256(png) },
   };
   writeFileSync(`${out}.record.json`, JSON.stringify(record, null, 2) + "\n");
