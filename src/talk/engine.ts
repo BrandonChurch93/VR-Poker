@@ -1,0 +1,1012 @@
+// The talk engine (kit/11-TALK.md). It is told what happens at the table, tick by tick, and decides
+// which line is said, by whom, when and why. It has no picture and no sound.
+// Nothing random or clock-based decides anything here: every draw comes from the seeded generator's
+// "talk" stream, and every time is a tick. The same seed and the same happenings give the same talk.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import { createRandom, type Stream } from "../core/random";
+import { LINE, MOMENT, REPLIES, type Entry, type Moment } from "./data";
+import { blankView, firstNightMemory, MEN, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
+import { endOfWordTick, silentSeconds } from "./captions";
+import { conditionTrue, type ConditionFacts } from "./conditions";
+import { ROWS_BY_KIND, RESUME_LINE, LOU_LINES, type Ctx, type Fire, type TriggerRow } from "./triggers";
+import { TUNING } from "./tuning";
+
+export interface TalkOptions {
+  seed: number;
+  /** The read-only facts of the table. Left out, nobody holds cards. */
+  view?: TableView;
+  /** What is remembered from earlier nights. Left out, this is a first night. */
+  memory?: TalkMemory;
+  config?: ShowcaseConfig;
+  /** Seconds a row lasts once it has a voice file. Left out, or undefined for a row: the silent length. */
+  lineSeconds?: (lineId: string) => number | undefined;
+}
+
+/** A note on a moment that was set off and gave no line, with the reason. For the night on paper. */
+export interface TalkNote {
+  tick: number;
+  moment: string;
+  note: string;
+}
+
+interface Planned {
+  entry: Entry;
+  moment: Moment;
+  lineId: string;
+  mode: "starts" | "cuts" | "under" | "gap";
+  gap: number;
+  actOnly: boolean;
+}
+
+interface Play {
+  seq: number;
+  moment: Moment;
+  level: number;
+  cause: number;
+  raised: number;
+  items: Planned[];
+  idx: number;
+  started: boolean;
+  lastStart: number;
+  lastEnd: number;
+  kind: "plain" | "exchange" | "story" | "filler";
+  paused: boolean;
+  pausedHand: number;
+  resumes: number;
+  reason: string;
+  /** Not dropped as stale before this hand is over (for "the same hand or the next"). */
+  keepUntilHand: number;
+  /** Goes ahead of the other waiting moments of its level. */
+  ahead: boolean;
+  /** A paused story whose hand ended: it waits for the next shuffle (D3.m04, then D3.m03). */
+  held: boolean;
+}
+
+interface Voice {
+  lineId: string;
+  speaker: Man;
+  start: number;
+  end: number;
+  level: number;
+  play: Play;
+  under: boolean;
+  cut: boolean;
+  /** The game has already been told to wait for this line (block A4). */
+  nudged: boolean;
+}
+
+interface Timer {
+  at: number;
+  kind: string;
+  man?: Man;
+  count?: number;
+  key: string;
+}
+
+export interface Talk {
+  /** Tell the talk one thing that just happened. Answers with what starts at that tick. */
+  tell(h: Happening): Said[];
+  /** Step the talk to a tick with nothing new. Answers with what started since the last call. */
+  step(tick: number): Said[];
+  /** The plain hook for the night: step to the tick, take in what happened on it, answer with the lines. */
+  hook(tick: number, happenings?: readonly Happening[]): Said[];
+  /** May this seat act now? A man does not move while he is saying a line, and the game's own calls are said first. */
+  mayMove(seat: Seat, isTurn?: boolean): boolean;
+  /** Is the table calm right now (kit/11-TALK.md, section 4, A calm table)? */
+  calm(): boolean;
+  /** The lines being said right now. */
+  saying(): { lineId: string; speaker: Man; startTick: number; endTick: number; level: number }[];
+  /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
+  vinceSawCards(): boolean;
+  /** Is anything of level 1 or 2 waiting or being said? */
+  busy(): boolean;
+  /** What to keep for the next night. */
+  memory(): TalkMemory;
+  /** Moments that were set off and gave no line, and why. Emptied by the call. */
+  takeNotes(): TalkNote[];
+  readonly tick: number;
+}
+
+const shuffled = <T>(items: readonly T[], rng: Stream): T[] => {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = rng.int(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+export const createTalk = (options: TalkOptions): Talk => {
+  const cfg = options.config ?? defaultConfig;
+  const view = options.view ?? blankView;
+  const rng = createRandom(options.seed).stream("talk");
+  const hz = cfg.clock.tickHz;
+  const ticks = (seconds: number) => Math.round(seconds * hz);
+  const T = cfg.talk;
+  const G = cfg.game;
+  const gapSeconds = T.gapSeconds as Record<string, number | null>;
+  const betweenCauses = ticks(T.betweenCausesSeconds);
+  const lockout = ticks(T.lockoutSeconds);
+  const stale = ticks(TUNING.staleSeconds);
+  const fillerAfter = ticks(T.fillerAfterSeconds);
+  const memoryIn = options.memory ?? firstNightMemory();
+  const heardBefore = new Set(memoryIn.heard);
+
+  let now = 0;
+  let causeN = 0;
+  let seqN = 0;
+  let out: Said[] = [];
+  let notes: TalkNote[] = [];
+  const speaking: Voice[] = [];
+  const queue: Play[] = [];
+  let timers: Timer[] = [];
+  const unders: { at: number; play: Play; item: Planned }[] = [];
+
+  // The night's memory (kit/11-TALK.md, section 5). Cleared when a new night starts.
+  let inNight = false;
+  // A talk is made for one night. A second "night.start" is not a new night and changes nothing.
+  let nightStarted = false;
+  let nightNumber = memoryIn.nightsPlayed + 1;
+  let lastNightBust = memoryIn.lastNightBust;
+  let saidTonight = new Set<string>();
+  let reserved = new Set<string>();
+  let saidAt = new Map<string, number>();
+  let counts = new Map<string, number>();
+  let bags = new Map<string, string[]>();
+  let startedTonight = new Set<string>();
+  let heardTonight = new Set<string>();
+  let lastLine: string | null = null;
+  let lastStart: { tick: number; cause: number } | null = null;
+  let quietFrom = 0;
+  let lastFillerMan: Man | null = null;
+  let armed = new Map<string, number>(); // name -> the last hand it holds for
+  let n: Record<string, number> = {};
+  let bust = false;
+  // The hand.
+  let hand = 0;
+  let round: "none" | "before_draw" | "after_draw" = "none";
+  let inHand = false;
+  let showdown = false;
+  let betOnPlayerFirst = false;
+  let playersTurn = false;
+  let tryWindow: "shuffle" | "turn" | null = null;
+  let talkStartedThisHand = false;
+  let shuffleLineThisHand = false;
+  let turnsThisHand = 0;
+  let lastBetBy: Seat | null = null;
+  let callers: Seat[] = [];
+  let shown: Partial<Record<Seat, HandKind>> = {};
+  let vinceSaw = false;
+  let playerFolded = false;
+  let nextStoryHand = 0;
+  let sirenUntil = -1;
+  let sips: number[] = [];
+  let lastCauseOfMan = new Map<string, number>();
+  let lastTriedCalm = -1;
+  let antePaid = false;
+
+  const resetNight = () => {
+    saidTonight = new Set();
+    reserved = new Set();
+    saidAt = new Map();
+    counts = new Map();
+    bags = new Map();
+    startedTonight = new Set();
+    heardTonight = new Set();
+    lastLine = null;
+    lastStart = null;
+    quietFrom = now;
+    lastFillerMan = null;
+    armed = new Map();
+    n = {};
+    bust = false;
+    hand = 0;
+    round = "none";
+    inHand = false;
+    showdown = false;
+    betOnPlayerFirst = false;
+    playersTurn = false;
+    tryWindow = null;
+    talkStartedThisHand = false;
+    shuffleLineThisHand = false;
+    turnsThisHand = 0;
+    lastBetBy = null;
+    callers = [];
+    shown = {};
+    vinceSaw = false;
+    playerFolded = false;
+    sirenUntil = -1;
+    sips = [];
+    lastCauseOfMan = new Map();
+    timers = [];
+    queue.length = 0;
+    unders.length = 0;
+    // The first story may start once the first gap of talk.storyEveryHands has passed.
+    nextStoryHand = T.storyEveryHands[0] + rng.int(T.storyEveryHands[1] - T.storyEveryHands[0] + 1);
+  };
+
+  const phase = (): "early" | "middle" | "late" => (hand >= G.phases.lateFromHand ? "late" : hand >= G.phases.middleHands[0] ? "middle" : "early");
+  const wasSaid = (id: string) => saidTonight.has(id) || reserved.has(id);
+  const story = () => queue.find((p) => p.kind === "story") ?? null;
+  const liveVoices = () => speaking.filter((v) => v.end > now);
+  const mainVoice = (): Voice | null => {
+    let best: Voice | null = null;
+    for (const v of speaking) if (!v.under && v.end > now && (!best || v.end > best.end)) best = v;
+    return best;
+  };
+  const calmNow = () => !mainVoice() && !queue.some((p) => p.level <= 2) && !betOnPlayerFirst && !showdown;
+
+  const lengthTicks = (lineId: string) => Math.max(1, ticks(options.lineSeconds?.(lineId) ?? silentSeconds(lineId, cfg)));
+
+  // ---- conditions -------------------------------------------------------------------------
+  let current: Happening = { tick: 0, kind: "night.end" };
+  const facts = (): ConditionFacts => ({
+    h: current,
+    view,
+    phase: phase(),
+    round,
+    drawState: current.kind === "draw.start" ? "opens" : current.kind === "draw.turn" && current.who === "You" ? "your_turn" : null,
+    vinceHasWon: (n.vinceWins ?? 0) > 0,
+    answersTonight: n.dealtAnswers ?? 0,
+    teller: (story()?.moment.teller as Man | undefined) ?? null,
+    storyTold: (id) => startedTonight.has(id),
+    sirenPassing: now <= sirenUntil,
+    callers,
+  });
+  const needsTrue = (needs: readonly string[]) => needs.every((name) => conditionTrue(name, facts()));
+
+  // ---- choosing ---------------------------------------------------------------------------
+  const modeOf = (lands: string): Planned["mode"] => (lands === "starts it" ? "starts" : lands === "cuts in" ? "cuts" : lands === "under the line" ? "under" : "gap");
+  const planned = (entry: Entry, moment: Moment, lineId = entry.id, actOnly = false): Planned => ({
+    entry,
+    moment,
+    lineId,
+    mode: modeOf(entry.lands),
+    gap: ticks(gapSeconds[entry.lands] ?? 0),
+    actOnly,
+  });
+  /** The row a man says for an entry now: the entry itself, or its `then` once a `once` line has been said. */
+  const lineFor = (e: Entry): string | null => {
+    if (e.repeat !== "once" || !wasSaid(e.id)) return e.id;
+    return e.then && e.then !== lastLine ? e.then : null;
+  };
+  const isRoot = (m: Moment, e: Entry) => !e.after.some((id) => m.entries.some((x) => x.id === id));
+  const followers = (m: Moment, id: string, fire: Fire, into: Planned[]) => {
+    for (const e of m.entries) {
+      if (!e.after.includes(id) || into.some((p) => p.entry === e)) continue;
+      if (!needsTrue(e.needs) || lineFor(e) !== e.id) continue;
+      if (fire.follow && !fire.follow(e)) continue;
+      if (e.chance < 1 && !rng.chance(e.chance)) continue;
+      into.push(planned(e, m));
+      followers(m, e.id, fire, into);
+    }
+  };
+
+  const plan = (m: Moment, fire: Fire, count: number, level: number): Planned[] => {
+    const items: Planned[] = [];
+    if (m.play === "sequence") {
+      const inIt = new Set<string>();
+      for (const e of m.entries) {
+        if (e.nth !== null && e.nth !== count) continue;
+        if (!needsTrue(e.needs) || (fire.only && !fire.only(e))) continue;
+        if (e.after.some((id) => m.entries.some((x) => x.id === id)) && !e.after.some((id) => inIt.has(id))) continue;
+        if (lineFor(e) !== e.id) {
+          if (e.act) items.push(planned(e, m, e.id, true));
+          continue;
+        }
+        if (e.chance < 1 && !rng.chance(e.chance)) continue;
+        inIt.add(e.id);
+        items.push(planned(e, m));
+      }
+      if (fire.some) {
+        // Block E3: one or two of the lines, in the order of the file, never all of them.
+        const lines = items.filter((p) => !p.actOnly);
+        if (lines.length > 1) {
+          const keep = Math.min(lines.length - 1, 1 + rng.int(2));
+          const chosen = new Set(shuffled(lines, rng).slice(0, keep));
+          return items.filter((p) => p.actOnly || chosen.has(p));
+        }
+      }
+      return items;
+    }
+    // "pick" and "who": one entry is said, and what answers it follows.
+    let roots = m.entries.filter((e) => isRoot(m, e) && (!fire.who || e.speaker === fire.who));
+    if (roots.some((e) => e.nth !== null)) {
+      const forThisTime = roots.filter((e) => e.nth === count);
+      roots = forThisTime.length ? forThisTime : roots.filter((e) => e.nth === null);
+    }
+    const fits = (e: Entry) => needsTrue(e.needs) && (!fire.only || fire.only(e));
+    const can = roots.filter((e) => fits(e) && lineFor(e) !== null);
+    const wordless = (): Planned[] => {
+      // Rules 3 and 5: past the last written line, or inside the lockout, the man does it without a word.
+      // The act is given only where the row has one, or where the act itself is the call (Vince, block A6).
+      const e = can[0] ?? roots.find((x) => fits(x) && x.repeat === "once" && wasSaid(x.id));
+      return e && !fire.noAct && (fire.silent || e.act || e.detail) ? [planned(e, m, e.id, true)] : [];
+    };
+    if (fire.silent) return wordless();
+    let allowed = can.filter((e) => {
+      const id = lineFor(e) as string;
+      // A line that is chosen and waiting counts as just said: it is not chosen again behind itself.
+      return id !== lastLine && !reserved.has(id) && !(saidAt.has(id) && now - (saidAt.get(id) as number) < lockout);
+    });
+    // Rule 1 beats rule 4: the game's own call is still said when its only line is locked out,
+    // but never twice back to back.
+    if (!allowed.length && level === 1) allowed = can.filter((e) => lineFor(e) !== lastLine && !reserved.has(lineFor(e) as string));
+    if (!allowed.length) return wordless();
+    const key = `${m.id}|${fire.who ?? ""}`;
+    let bag = bags.get(key) ?? [];
+    let chosen = allowed.find((e) => bag.includes(e.id));
+    if (bag.length) chosen = bag.map((id) => allowed.find((e) => e.id === id)).find((e) => e) ?? undefined;
+    if (!chosen) {
+      bag = (allowed.length > 1 ? shuffled(allowed, rng) : allowed).map((e) => e.id);
+      chosen = allowed.find((e) => e.id === bag[0]) as Entry;
+    }
+    bags.set(key, bag.filter((id) => id !== chosen.id));
+    if (chosen.chance < 1 && !rng.chance(chosen.chance)) return [];
+    items.push(planned(chosen, m, lineFor(chosen) as string));
+    followers(m, chosen.id, fire, items);
+    return items;
+  };
+
+  const note = (moment: string, text: string) => notes.push({ tick: now, moment, note: text });
+
+  /** A moment is set off: choose its lines now and put them in the one queue. */
+  const raise = (row: TriggerRow, fire: Fire, cause: number, why: string): Play | null => {
+    const m = MOMENT.get(row.moment) as Moment;
+    if (!needsTrue(m.needs)) {
+      note(m.id, `not said: its conditions are not true (${m.needs.join(", ")})`);
+      return null;
+    }
+    // One a hand: at most one exchange or story starts in a hand, and none while one is waiting to start.
+    if ((fire.as === "exchange" || fire.as === "story") && (talkStartedThisHand || queue.some((p) => p.kind === "exchange" || p.kind === "story"))) return null;
+    const count = (counts.get(m.id) ?? 0) + 1;
+    counts.set(m.id, count);
+    const level = m.level;
+    const items = plan(m, fire, count, level);
+    // The lines that answer one of these lines in another moment (a reply chain) follow in the same play.
+    for (const p of [...items]) {
+      if (p.actOnly) continue;
+      for (const reply of REPLIES.get(p.lineId) ?? []) {
+        const replyRow = (ROWS_BY_KIND.get("talk.reply") ?? []).find((r) => r.moment === reply.id);
+        const replyFire = replyRow?.when ? replyRow.when(ctx(current)) : {};
+        if (!replyFire) continue;
+        const c = (counts.get(reply.id) ?? 0) + 1;
+        counts.set(reply.id, c);
+        items.push(...plan(reply, { ...(replyFire === true ? {} : replyFire), noAct: true }, c, level));
+      }
+    }
+    if (!items.length) {
+      note(m.id, "set off, and nothing is said: no line is left for this time tonight, or the chance fell the other way");
+      return null;
+    }
+    for (const p of items) if (!p.actOnly) reserved.add(p.lineId);
+    const play: Play = {
+      seq: seqN++,
+      moment: m,
+      level,
+      cause,
+      raised: now,
+      items,
+      idx: 0,
+      started: false,
+      lastStart: now,
+      lastEnd: now,
+      kind: fire.as ?? "plain",
+      paused: false,
+      pausedHand: 0,
+      resumes: 0,
+      reason: why,
+      keepUntilHand: fire.keepUntilHand ?? 0,
+      ahead: !!fire.ahead,
+      held: false,
+    };
+    queue.push(play);
+    return play;
+  };
+
+  const drop = (play: Play, why: string) => {
+    const i = queue.indexOf(play);
+    if (i >= 0) queue.splice(i, 1);
+    for (const p of play.items.slice(play.idx)) reserved.delete(p.lineId);
+    note(play.moment.id, why);
+  };
+
+  // ---- saying -----------------------------------------------------------------------------
+  const emit = (play: Play, item: Planned, what: Said["what"], tick: number, endTick: number) =>
+    out.push({
+      what,
+      lineId: item.lineId,
+      speaker: item.entry.speaker,
+      tick,
+      endTick,
+      moment: item.moment.id,
+      level: play.level,
+      reason: play.reason,
+      cause: play.cause,
+      setOffTick: play.raised,
+      lands: item.entry.lands,
+      act: [item.entry.act, item.entry.detail].filter((s, i, both) => s && both.indexOf(s) === i).join(": "),
+    });
+
+  const afterSaid = (play: Play, item: Planned) => {
+    const id = item.lineId;
+    if (LOU_LINES.includes(id)) armed.set("lou", hand + 1);
+    if (id === "C6.21") n.vinceLaughedHand = hand;
+    if (item.moment.id === "A13.m02") n.dealtAnswers = (n.dealtAnswers ?? 0) + 1;
+    if (item.moment.id === "A13.m03") n.dealtClosed = 1;
+    if (play.kind === "filler" && play.idx === 0) lastFillerMan = item.entry.speaker;
+    const last = play.idx === play.items.length - 1;
+    if (play.kind === "story" && last) {
+      heardTonight.add(play.moment.id);
+      if (play.moment.teller === "Donnie") armed.set("donnie_story_done", hand + 1);
+    }
+  };
+
+  const start = (play: Play, item: Planned, under = false) => {
+    if (item.actOnly) {
+      emit(play, item, "act", now, now);
+      return;
+    }
+    const row = LINE.get(item.lineId);
+    if (!row) throw new Error(`talk: moment ${item.moment.id} names a line that is not in script/lines.json: ${item.lineId}`);
+    if (row.speaker !== item.entry.speaker && item.lineId === item.entry.id) throw new Error(`talk: ${item.lineId} is ${row.speaker}'s line, not ${item.entry.speaker}'s`);
+    const end = now + lengthTicks(item.lineId);
+    speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
+    emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
+    out[out.length - 1].speaker = row.speaker as Man;
+    reserved.delete(item.lineId);
+    saidTonight.add(item.lineId);
+    saidAt.set(item.lineId, now);
+    if (row.kind === "line") lastLine = item.lineId;
+    if (!under) {
+      lastStart = { tick: now, cause: play.cause };
+      play.lastStart = now;
+      play.lastEnd = end;
+    }
+    quietFrom = Math.max(quietFrom, end);
+    if (!play.started) {
+      play.started = true;
+      startedTonight.add(play.moment.id);
+      if (play.kind === "exchange" || play.kind === "story") {
+        talkStartedThisHand = true;
+        if (play.kind === "exchange") heardTonight.add(play.moment.id);
+        // After a story has started, the next may start only after a gap of hands drawn from talk.storyEveryHands.
+        if (play.kind === "story") nextStoryHand = hand + T.storyEveryHands[0] + rng.int(T.storyEveryHands[1] - T.storyEveryHands[0] + 1);
+      }
+    }
+    // The ante nudges count from the end of Sal's ante call. On the first hand of the first night the
+    // call is E1.23 and E2.01 follows it and tells the player how to pay: they count from the end of E2.01.
+    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01")) armAnteNudges(end - now);
+    afterSaid(play, item);
+    // A line of another play has the floor now: an exchange that had started is cut and dropped for
+    // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
+    if (!under)
+      for (const other of [...queue]) {
+        if (other === play || !other.started || other.level < 3 || play.level > 2) continue;
+        if (other.kind === "story") pause(other);
+        else drop(other, "cut by a line of level 1 or 2 and dropped for the night");
+      }
+  };
+
+  const pause = (p: Play) => {
+    if (!p.paused) {
+      p.paused = true;
+      p.pausedHand = hand;
+    }
+  };
+
+  /** The next entry of the play at the head of the queue starts, if its time has come and the floor is free. */
+  const tryStart = () => {
+    for (let guard = 0; guard < 64; guard++) {
+      let head: Play | null = null;
+      const goesFirst = (a: Play, b: Play) => (a.level !== b.level ? a.level < b.level : a.ahead !== b.ahead ? a.ahead : a.seq < b.seq);
+      for (const p of queue) if (!p.held && (!head || goesFirst(p, head))) head = p;
+      if (!head) return;
+      if (head.idx >= head.items.length) {
+        queue.splice(queue.indexOf(head), 1);
+        continue;
+      }
+      const item = head.items[head.idx];
+      let due: number;
+      if (!head.started) due = item.mode === "gap" && !item.actOnly ? head.raised + item.gap : head.raised;
+      else if (item.mode === "gap" || item.mode === "cuts") due = head.lastEnd + item.gap;
+      else due = head.lastEnd;
+      if (lastStart && lastStart.cause !== head.cause && !item.actOnly) due = Math.max(due, lastStart.tick + betweenCauses);
+      if (now < due) return;
+      const main = mainVoice();
+      if (item.actOnly) {
+        if (main && head.started) return;
+        start(head, item);
+        head.idx++;
+        continue;
+      }
+      if (head.level >= 3) {
+        // A "starts it" line of level 3 or 4, and a story going on after a break, wait for a calm table.
+        const needsCalm = !head.started || head.paused || head.kind === "filler";
+        if (needsCalm && !calmNow()) {
+          if (head.kind === "story" && head.started) pause(head);
+          return;
+        }
+        if (head.kind === "story" && (betOnPlayerFirst || showdown)) {
+          pause(head);
+          return;
+        }
+      }
+      if (main) {
+        const ownCutIn = main.play === head && item.mode === "cuts";
+        if (!ownCutIn) {
+          if (main.level >= 3 && head.level <= 2) {
+            if (main.play.kind === "story") {
+              // The one exception: the entry of a story that is being said is finished first.
+              pause(main.play);
+              return;
+            }
+            if (!main.cut) {
+              main.cut = true;
+              main.end = endOfWordTick(main.lineId, main.start, main.end, now);
+              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
+              if (queue.includes(main.play)) drop(main.play, "cut by a line of level 1 or 2 and dropped for the night");
+            }
+            if (now < main.end) return;
+          } else return;
+        }
+      }
+      if (head.kind === "story" && head.paused) {
+        // Back to it after a break: the teller says his line the first time, and goes on without it after that.
+        head.paused = false;
+        head.resumes++;
+        const back = resumeItems(head);
+        if (back.length) {
+          head.items.splice(head.idx, 0, ...back);
+          continue;
+        }
+      }
+      start(head, item);
+      head.idx++;
+      // A reaction sound "under the line" plays beneath the line just started and never stops it.
+      while (head.idx < head.items.length && head.items[head.idx].mode === "under" && !head.items[head.idx].actOnly) {
+        unders.push({ at: now + Math.round((head.lastEnd - now) * TUNING.underLineAt), play: head, item: head.items[head.idx] });
+        head.idx++;
+      }
+      if (head.idx >= head.items.length) queue.splice(queue.indexOf(head), 1);
+    }
+  };
+
+  const resumeItems = (p: Play): Planned[] => {
+    const teller = p.moment.teller as Man;
+    const d3 = (id: string) => MOMENT.get(id) as Moment;
+    if (wasSaid(RESUME_LINE[teller])) return [];
+    if (teller === "Donnie" && !wasSaid("D3.08") && rng.chance(T.chances.sometimes)) {
+      // Block D3: Donnie loses his place, in place of his own line, once a night.
+      counts.set("D3.m02", (counts.get("D3.m02") ?? 0) + 1);
+      const items = d3("D3.m02").entries.map((e) => planned(e, d3("D3.m02")));
+      for (const it of items) reserved.add(it.lineId);
+      return items;
+    }
+    counts.set("D3.m01", (counts.get("D3.m01") ?? 0) + 1);
+    const e = d3("D3.m01").entries.find((x) => x.speaker === teller) as Entry;
+    reserved.add(e.id);
+    return [planned(e, d3("D3.m01"))];
+  };
+
+  // ---- the trigger table at work -------------------------------------------------------------
+  const ctx = (h: Happening): Ctx => ({
+    h,
+    view,
+    game: G,
+    firstNight: nightNumber === 1,
+    nightNumber,
+    lastNightBust,
+    hand,
+    phase: phase(),
+    round,
+    inHand,
+    n,
+    said: wasSaid,
+    times: (id) => counts.get(id) ?? 0,
+    started: (id) => startedTonight.has(id),
+    heardBefore: (id) => heardBefore.has(id),
+    chance: (name) => rng.chance(T.chances[name]),
+    coin: () => rng.chance(0.5),
+    armed: (name) => armed.has(name) && (armed.get(name) as number) >= hand,
+    disarm: (name) => void armed.delete(name),
+    arm: (name, untilHand) => void armed.set(name, untilHand ?? hand),
+    saying: (man) => {
+      const v = liveVoices().find((x) => x.speaker === man && !x.under);
+      return v ? { level: v.level } : null;
+    },
+    story: (() => {
+      const s = story();
+      return s ? { teller: s.moment.teller as Man, paused: s.paused, pausedHand: s.pausedHand, moment: s.moment.id, started: s.started } : null;
+    })(),
+    shown,
+    lastBetBy,
+    callers,
+    talkStartedThisHand,
+    shuffleLineThisHand,
+    storyGapPassed: hand >= nextStoryHand,
+    lastFillerMan,
+  });
+
+  const timer = (key: string, seconds: number, kind: string, extra: Partial<Timer> = {}) => {
+    timers = timers.filter((t) => t.key !== key);
+    timers.push({ at: now + ticks(seconds), kind, key, ...extra });
+  };
+  /** The ante nudges count from the end of the ante call (the last line of the house rules on a first night). */
+  const armAnteNudges = (afterTicks: number) => {
+    G.anteNudgeSeconds.forEach((seconds, i) => timer(`ante.${i}`, seconds + afterTicks / hz, "talk.ante_nudge", { count: i + 1 }));
+  };
+  /** A nudge that is still waiting when the player has done the thing is not said. */
+  const dropWaiting = (moments: string[], why: string) => {
+    for (const p of [...queue]) if (!p.started && moments.includes(p.moment.id)) drop(p, `not said: ${why}`);
+  };
+  const cancel = (prefix: string) => {
+    timers = timers.filter((t) => !t.key.startsWith(prefix));
+  };
+
+  /** What the engine keeps for itself from a happening, before the trigger table is asked. */
+  const before = (h: Happening) => {
+    switch (h.kind) {
+      case "night.start":
+        nightNumber = h.nightNumber ?? memoryIn.nightsPlayed + 1;
+        lastNightBust = h.lastNightBust ?? memoryIn.lastNightBust;
+        resetNight();
+        inNight = true;
+        break;
+      case "night.end":
+        inNight = false;
+        timers = [];
+        break;
+      case "hand.start": {
+        hand = h.hand ?? hand + 1;
+        inHand = true;
+        round = "none";
+        showdown = false;
+        betOnPlayerFirst = false;
+        playersTurn = false;
+        tryWindow = null;
+        shuffleLineThisHand = false;
+        turnsThisHand = 0;
+        lastBetBy = null;
+        callers = [];
+        shown = {};
+        vinceSaw = false;
+        playerFolded = false;
+        const s = story();
+        // A story that could not get back in by the end of the next hand is dropped for the night.
+        if (s && s.paused && hand > s.pausedHand + 1) drop(s, "the story could not go on in the same hand or the next, and is dropped for the night");
+        // A story that goes on from the hand before is this hand's one; so is an exchange still being said.
+        talkStartedThisHand = !!story() || queue.some((p) => p.kind === "exchange" && p.started);
+        antePaid = !!h.keysHand; // the hand for the keys has no ante
+        // The nudges are counted from the end of the ante call, when it has been said (see start()).
+        cancel("ante.");
+        break;
+      }
+      case "ante.paid":
+        antePaid = true;
+        cancel("ante.");
+        dropWaiting(["A1.m02", "A1.m03"], "the player has paid");
+        break;
+      case "shuffle.start": {
+        cancel("ante.");
+        const waiting = story();
+        if (waiting) waiting.held = false;
+        break;
+      }
+      case "use.tonic.shuffle": {
+        // Line G5.15 is said in place of the shuffle line, and the hand counts as one with a shuffle line.
+        shuffleLineThisHand = true;
+        tryWindow = null;
+        const waiting = queue.find((p) => p.moment.id === "A2.m01" && !p.started);
+        if (waiting) drop(waiting, "line G5.15 is said in its place");
+        break;
+      }
+      case "deal.done":
+        if (tryWindow === "shuffle") tryWindow = null;
+        break;
+      case "round.start":
+        round = h.round ?? "before_draw";
+        lastBetBy = null;
+        callers = [];
+        break;
+      case "turn.start":
+        turnsThisHand++;
+        if (tryWindow === "shuffle") tryWindow = null;
+        if (h.who === "You") {
+          playersTurn = true;
+          betOnPlayerFirst = !!h.firstFacingBet;
+          tryWindow = "turn";
+          G.turnNudgeSeconds.forEach((seconds, i) => timer(`turn.${i}`, seconds, "talk.turn_nudge", { count: i + 1 }));
+        }
+        break;
+      case "move":
+        if (h.who === "You") {
+          playersTurn = false;
+          betOnPlayerFirst = false;
+          if (tryWindow === "turn") tryWindow = null;
+          cancel("turn.");
+          dropWaiting(["B6.m01", "B6.m02", "B6.m03"], "the player has moved");
+          if (h.move === "fold") {
+            playerFolded = true;
+            n.foldsInARow = (n.foldsInARow ?? 0) + 1;
+          }
+        }
+        if (h.move === "bet" || h.move === "raise") {
+          lastBetBy = h.who ?? null;
+          callers = [];
+        } else if (h.move === "call" && h.who) callers = [...callers, h.who];
+        break;
+      case "draw.start":
+        round = "none";
+        break;
+      case "showdown.start":
+        showdown = true;
+        cancel("turn.");
+        break;
+      case "hand.shown":
+        if (h.who && h.handKind) shown[h.who] = h.handKind;
+        break;
+      case "pot.end": {
+        cancel("turn.");
+        playersTurn = false;
+        betOnPlayerFirst = false;
+        tryWindow = null;
+        const won = (h.winners ?? []).includes("You");
+        n.winsInARow = won ? (n.winsInARow ?? 0) + 1 : 0;
+        n.lossesInARow = won ? 0 : (n.lossesInARow ?? 0) + 1;
+        if (won) n.playerWins = (n.playerWins ?? 0) + 1;
+        if (!playerFolded) n.foldsInARow = 0;
+        break;
+      }
+      case "pot.pushed":
+        showdown = false;
+        inHand = false;
+        break;
+      case "keys.offer":
+        timer("keys", G.keysHoldSeconds, "talk.keys_hold");
+        break;
+      case "keys.in":
+      case "keys.kept":
+        cancel("keys");
+        break;
+      case "keys.lost":
+      case "player.broke":
+        // The night ends with the player out of money, unless he wins the hand for the keys.
+        bust = true;
+        break;
+      case "keys.won":
+        bust = false;
+        break;
+      case "cards.seen":
+        if ((h.seenBy ?? []).includes("Vince") && (h.seenBy ?? []).length === 1) vinceSaw = true;
+        break;
+      case "stare.start":
+        if (h.man) {
+          timer(`stare.${h.man}`, G.stareSeconds, "talk.stare", { man: h.man });
+          if (h.man === "Donnie") timer("stare.hand.Donnie", G.stareDuringHandSeconds, "talk.stare.hand", { man: h.man });
+        }
+        break;
+      case "stare.end":
+        if (h.man) {
+          cancel(`stare.${h.man}`);
+          cancel(`stare.hand.${h.man}`);
+        }
+        break;
+      case "teller.out_of_view":
+        if (h.man) timer(`away.${h.man}`, G.stareSeconds, "talk.look_away", { man: h.man });
+        break;
+      case "teller.in_view":
+        if (h.man) cancel(`away.${h.man}`);
+        break;
+      case "siren.pass":
+        sirenUntil = now + ticks(TUNING.sirenSeconds);
+        break;
+      case "sip":
+        sips = [...sips.filter((t) => now - t < ticks(TUNING.sipWindowSeconds)), now];
+        n.sips = (n.sips ?? 0) + 1;
+        n.sipsInAMinute = sips.length;
+        break;
+      case "lamp.out":
+        n.lampOuts = (n.lampOuts ?? 0) + 1;
+        break;
+      case "pour.overfill":
+      case "glass.over":
+        n.spilledAt = h.tick + 1;
+        break;
+      case "lean.cards":
+      case "hands.grab.cards.vince":
+      case "hands.grab.cards.donnie":
+        n.leans = (n.leans ?? 0) + 1;
+        break;
+      default:
+        break;
+    }
+  };
+
+  const after = (h: Happening) => {
+    if (h.kind === "pot.end") {
+      if ((h.winners ?? []).includes("Vince")) {
+        n.vinceWins = (n.vinceWins ?? 0) + 1;
+        if (h.by === "fold") n.vinceWonNoCallHand = hand;
+      }
+    }
+    if (h.kind === "pot.pushed") {
+      // A story that is paused when the hand ends waits for the next shuffle.
+      const s = story();
+      if (s && s.started && s.paused) s.held = true;
+    }
+    // An exchange or a story may be tried at this shuffle only on a hand with no shuffle line.
+    if (h.kind === "shuffle.start" && !shuffleLineThisHand) tryWindow = "shuffle";
+    if (h.kind === "turn.start" && h.who && h.who !== "You") waitsFor(h.who);
+  };
+
+  const causeFor = (h: Happening): number => {
+    // The act and the answer of a man who has had enough are one cause (addendum 001, section 5, item 7).
+    const man = h.kind.startsWith("temper.") ? h.kind.split(".")[1] : null;
+    if (man && lastCauseOfMan.has(man)) return lastCauseOfMan.get(man) as number;
+    const cause = ++causeN;
+    const about = h.kind.split(".").pop() as string;
+    if (/^(buy|use|hands)\./.test(h.kind) && ["sal", "vince", "donnie"].includes(about)) lastCauseOfMan.set(about, cause);
+    return cause;
+  };
+
+  const handle = (h: Happening) => {
+    if (h.kind !== "night.start" && !inNight) return;
+    if (h.kind === "night.start") {
+      if (nightStarted) {
+        note("", "a second night.start was told to a talk that is made for one night, and nothing was done");
+        return;
+      }
+      nightStarted = true;
+    }
+    current = h;
+    before(h);
+    const rows = ROWS_BY_KIND.get(h.kind) ?? [];
+    if (rows.length) {
+      const cause = causeFor(h);
+      const c = ctx(h);
+      const pools: { row: TriggerRow; fire: Fire }[] = [];
+      for (const row of rows) {
+        const fired = row.when ? row.when(c) : true;
+        if (!fired) continue;
+        const fire: Fire = fired === true ? {} : fired;
+        if (fire.pool) {
+          pools.push({ row, fire });
+          continue;
+        }
+        const play = raise(row, fire, cause, `${row.moment} (${MOMENT.get(row.moment)?.block_title}: ${MOMENT.get(row.moment)?.when}), set off by ${h.kind}`);
+        if (play && fire.then) fire.then(c);
+        if (play && row.moment === "A2.m01") shuffleLineThisHand = true;
+      }
+      if (pools.length) drawFromPool(pools, cause, h, c);
+    }
+    after(h);
+  };
+
+  /** One exchange or story starts, drawn by the seeded generator; ones heard on an earlier night go last. */
+  const drawFromPool = (pools: { row: TriggerRow; fire: Fire }[], cause: number, h: Happening, c: Ctx) => {
+    pools = pools.filter((p) => needsTrue((MOMENT.get(p.row.moment) as Moment).needs));
+    if (!pools.length) return;
+    const first = pools.find((p) => p.fire.pool === "first");
+    let pick = first;
+    if (!pick) {
+      const stories = pools.filter((p) => p.fire.pool === "story");
+      const from = stories.length ? stories : pools;
+      const fresh = from.filter((p) => !heardBefore.has(p.row.moment));
+      const group = fresh.length ? fresh : from;
+      pick = group[group.length > 1 ? rng.int(group.length) : 0];
+    }
+    const m = MOMENT.get(pick.row.moment) as Moment;
+    const play = raise(pick.row, pick.fire, cause, `${m.id} (${m.block_title}: ${m.when}), started at a calm table by ${h.kind}`);
+    if (play && pick.fire.then) pick.fire.then(c);
+  };
+
+  /** The game wants this man to move. If he is saying a line of level 3 or 4, the others nudge him (block A4). */
+  const waitsFor = (man: Seat) => {
+    const v = liveVoices().find((x) => x.speaker === man && !x.under);
+    if (!v || v.level < 3 || v.nudged) return;
+    v.nudged = true;
+    internal("talk.turn_waits", { man: man as Man });
+    tryStart();
+  };
+
+  function internal(kind: string, extra: Partial<Happening> = {}) {
+    handle({ tick: now, kind: kind as Happening["kind"], ...extra });
+  }
+  const tickWork = () => {
+    for (let i = speaking.length - 1; i >= 0; i--) if (speaking[i].end <= now) speaking.splice(i, 1);
+    if (timers.length) {
+      const due = timers.filter((t) => t.at <= now);
+      if (due.length) {
+        timers = timers.filter((t) => t.at > now);
+        for (const t of due) internal(t.kind, { man: t.man, count: t.count });
+      }
+    }
+    for (let i = 0; i < unders.length; i++)
+      if (unders[i].at <= now) {
+        const u = unders.splice(i--, 1)[0];
+        start(u.play, u.item, true);
+      }
+    if (!inNight) {
+      // The night is over: nothing new is set off, and what was already chosen (the good night) is still said.
+      tryStart();
+      return;
+    }
+    if (queue.length)
+      for (const p of [...queue])
+        if (p.level >= 3 && !p.started && now - p.raised > stale && p.keepUntilHand < hand) drop(p, "waited too long, went stale and was dropped (rule 1)");
+    if (!queue.length && calmNow() && lastTriedCalm !== now) {
+      lastTriedCalm = now;
+      internal("talk.calm");
+      if (!queue.length && tryWindow && !talkStartedThisHand) internal(`talk.try.${tryWindow}`);
+      if (!queue.length && hand > 0 && now - quietFrom >= fillerAfter) {
+        quietFrom = now; // one try for each quiet stretch: silence is allowed (rule 13)
+        internal("talk.quiet");
+      }
+    }
+    tryStart();
+  };
+
+  const advance = (to: number) => {
+    while (now < to) {
+      now++;
+      tickWork();
+    }
+  };
+  const flush = () => {
+    const said = out;
+    out = [];
+    return said;
+  };
+
+  const tell = (h: Happening): Said[] => {
+    if (h.tick < now) throw new Error(`talk: a happening at tick ${h.tick} came after tick ${now}`);
+    advance(h.tick);
+    handle(h);
+    tryStart();
+    return flush();
+  };
+  const step = (tick: number): Said[] => {
+    advance(tick);
+    return flush();
+  };
+
+  return {
+    tell,
+    step,
+    hook: (tick, happenings = []) => {
+      const said = step(tick);
+      for (const h of happenings) said.push(...tell({ ...h, tick }));
+      return said;
+    },
+    mayMove: (seat, isTurn = true) => {
+      if (isTurn && seat !== "You") waitsFor(seat);
+      if (liveVoices().some((v) => v.speaker === seat && !v.under)) return false;
+      if (seat === "You") return true;
+      // The game's own calls are said before the game goes on.
+      if (queue.some((p) => p.level === 1) || liveVoices().some((v) => v.level === 1)) return false;
+      // The first man's turn waits for an exchange that started at the shuffle.
+      if (inHand && turnsThisHand === 0 && queue.some((p) => p.kind === "exchange" && p.started)) return false;
+      return true;
+    },
+    calm: calmNow,
+    saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
+    vinceSawCards: () => vinceSaw,
+    busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
+    memory: () => ({
+      nightsPlayed: Math.max(memoryIn.nightsPlayed, nightNumber),
+      lastNightBust: bust,
+      heard: [...new Set([...memoryIn.heard, ...heardTonight])].sort(),
+    }),
+    takeNotes: () => {
+      const taken = notes;
+      notes = [];
+      return taken;
+    },
+    get tick() {
+      return now;
+    },
+  };
+};
+
+export { MEN };
