@@ -22,6 +22,167 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.242,
+   "end": 0.242
+  },
+  {
+   "c": "B",
+   "start": 0.242,
+   "end": 0.322
+  },
+  {
+   "c": "e",
+   "start": 0.322,
+   "end": 0.403
+  },
+  {
+   "c": "t",
+   "start": 0.403,
+   "end": 0.463
+  },
+  {
+   "c": "s",
+   "start": 0.463,
+   "end": 0.483
+  },
+  {
+   "c": " ",
+   "start": 0.483,
+   "end": 0.584
+  },
+  {
+   "c": "a",
+   "start": 0.584,
+   "end": 0.604
+  },
+  {
+   "c": "r",
+   "start": 0.604,
+   "end": 0.624
+  },
+  {
+   "c": "e",
+   "start": 0.624,
+   "end": 0.644
+  },
+  {
+   "c": " ",
+   "start": 0.644,
+   "end": 0.684
+  },
+  {
+   "c": "t",
+   "start": 0.684,
+   "end": 0.745
+  },
+  {
+   "c": "w",
+   "start": 0.745,
+   "end": 0.845
+  },
+  {
+   "c": "e",
+   "start": 0.845,
+   "end": 0.865
+  },
+  {
+   "c": "n",
+   "start": 0.865,
+   "end": 0.906
+  },
+  {
+   "c": "t",
+   "start": 0.906,
+   "end": 0.966
+  },
+  {
+   "c": "y",
+   "start": 0.966,
+   "end": 0.986
+  },
+  {
+   "c": " ",
+   "start": 0.986,
+   "end": 1.067
+  },
+  {
+   "c": "n",
+   "start": 1.067,
+   "end": 1.208
+  },
+  {
+   "c": "o",
+   "start": 1.208,
+   "end": 1.228
+  },
+  {
+   "c": "w",
+   "start": 1.228,
+   "end": 1.248
+  },
+  {
+   "c": ".",
+   "start": 1.248,
+   "end": 1.248
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Bets",
+   "start": 0.242,
+   "end": 0.483
+  },
+  {
+   "w": "are",
+   "start": 0.584,
+   "end": 0.644
+  },
+  {
+   "w": "twenty",
+   "start": 0.684,
+   "end": 0.986
+  },
+  {
+   "w": "now.",
+   "start": 1.067,
+   "end": 1.248
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1c5896a2472720b1",
+  "sound": {
+   "from": 0.03,
+   "to": 1.35
+  },
+  "firstWordAfterSound": 0.212,
+  "movedBy": {
+   "start": {
+    "w": "twenty",
+    "by": 0.106,
+    "timing": 0.79,
+    "tool": 0.684
+   },
+   "end": {
+    "w": "now.",
+    "by": 0.102,
+    "timing": 1.35,
+    "tool": 1.248
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.215,
    "end": 0.23
   },
@@ -125,7 +286,5 @@
    "start": 1.35,
    "end": 1.59
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

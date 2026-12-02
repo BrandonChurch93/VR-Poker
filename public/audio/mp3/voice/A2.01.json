@@ -22,155 +22,207 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.253,
-   "end": 0.267
+   "start": 0.061,
+   "end": 0.061
   },
   {
    "c": "F",
-   "start": 0.267,
-   "end": 0.27
+   "start": 0.061,
+   "end": 0.182
   },
   {
    "c": "i",
-   "start": 0.27,
-   "end": 0.273
+   "start": 0.182,
+   "end": 0.242
   },
   {
    "c": "v",
-   "start": 0.273,
-   "end": 0.277
+   "start": 0.242,
+   "end": 0.262
   },
   {
    "c": "e",
-   "start": 0.277,
-   "end": 0.28
+   "start": 0.262,
+   "end": 0.363
   },
   {
    "c": "-",
-   "start": 0.28,
-   "end": 0.344
+   "start": 0.363,
+   "end": 0.363
   },
   {
    "c": "c",
-   "start": 0.344,
-   "end": 0.408
+   "start": 0.363,
+   "end": 0.504
   },
   {
    "c": "a",
-   "start": 0.408,
-   "end": 0.472
+   "start": 0.504,
+   "end": 0.545
   },
   {
    "c": "r",
-   "start": 0.472,
-   "end": 0.536
+   "start": 0.545,
+   "end": 0.585
   },
   {
    "c": "d",
-   "start": 0.536,
-   "end": 0.6
+   "start": 0.585,
+   "end": 0.605
   },
   {
    "c": " ",
-   "start": 0.6,
-   "end": 0.68
+   "start": 0.605,
+   "end": 0.666
   },
   {
    "c": "d",
-   "start": 0.68,
-   "end": 0.76
+   "start": 0.666,
+   "end": 0.726
   },
   {
    "c": "r",
-   "start": 0.76,
-   "end": 0.84
+   "start": 0.726,
+   "end": 0.908
   },
   {
    "c": "a",
-   "start": 0.84,
-   "end": 0.92
+   "start": 0.908,
+   "end": 0.928
   },
   {
    "c": "w",
-   "start": 0.92,
-   "end": 1
+   "start": 0.928,
+   "end": 0.948
   },
   {
    "c": ",",
-   "start": 1,
-   "end": 1.16
+   "start": 0.948,
+   "end": 0.948
   },
   {
    "c": " ",
-   "start": 1.16,
-   "end": 1.32
+   "start": 0.948,
+   "end": 1.351
   },
   {
    "c": "n",
-   "start": 1.32,
-   "end": 1.366
+   "start": 1.351,
+   "end": 1.412
   },
   {
    "c": "o",
-   "start": 1.366,
-   "end": 1.411
+   "start": 1.412,
+   "end": 1.472
   },
   {
    "c": "t",
-   "start": 1.411,
-   "end": 1.457
+   "start": 1.472,
+   "end": 1.493
   },
   {
    "c": "h",
-   "start": 1.457,
-   "end": 1.503
+   "start": 1.493,
+   "end": 1.533
   },
   {
    "c": "i",
-   "start": 1.503,
-   "end": 1.549
+   "start": 1.533,
+   "end": 1.553
   },
   {
    "c": "n",
-   "start": 1.549,
+   "start": 1.553,
    "end": 1.594
   },
   {
    "c": "g",
    "start": 1.594,
-   "end": 1.64
+   "end": 1.614
   },
   {
    "c": " ",
-   "start": 1.64,
-   "end": 1.84
+   "start": 1.614,
+   "end": 1.694
   },
   {
    "c": "w",
-   "start": 1.84,
-   "end": 1.89
+   "start": 1.694,
+   "end": 1.836
   },
   {
    "c": "i",
-   "start": 1.89,
-   "end": 1.94
+   "start": 1.836,
+   "end": 1.876
   },
   {
    "c": "l",
-   "start": 1.94,
-   "end": 1.99
+   "start": 1.876,
+   "end": 1.936
   },
   {
    "c": "d",
-   "start": 1.99,
-   "end": 2.04
+   "start": 1.936,
+   "end": 1.957
   },
   {
    "c": ".",
-   "start": 2.04,
-   "end": 2.36
+   "start": 1.957,
+   "end": 1.957
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Five-card",
+   "start": 0.061,
+   "end": 0.605
+  },
+  {
+   "w": "draw,",
+   "start": 0.666,
+   "end": 0.948
+  },
+  {
+   "w": "nothing",
+   "start": 1.351,
+   "end": 1.614
+  },
+  {
+   "w": "wild.",
+   "start": 1.694,
+   "end": 1.957
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "63f2b2f3c4e8b2d8",
+  "sound": {
+   "from": 0.03,
+   "to": 2.06
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Five-card",
+    "by": 0.206,
+    "timing": 0.267,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "wild.",
+    "by": 0.083,
+    "timing": 2.04,
+    "tool": 1.957
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
 }

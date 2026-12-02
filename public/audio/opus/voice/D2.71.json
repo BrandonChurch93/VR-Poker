@@ -20,160 +20,220 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.36,
-   "end": 0.4
+   "start": 0.783,
+   "end": 0.783
   },
   {
    "c": " ",
-   "start": 0.68,
-   "end": 0.8
+   "start": 0.783,
+   "end": 0.783
   },
   {
    "c": "Y",
-   "start": 0.8,
-   "end": 0.853
+   "start": 0.783,
+   "end": 0.823
   },
   {
    "c": "o",
-   "start": 0.853,
-   "end": 0.907
+   "start": 0.823,
+   "end": 0.843
   },
   {
    "c": "u",
-   "start": 0.907,
-   "end": 0.96
+   "start": 0.843,
+   "end": 0.863
   },
   {
    "c": " ",
-   "start": 0.96,
-   "end": 1.04
+   "start": 0.863,
+   "end": 1.024
   },
   {
    "c": "n",
-   "start": 1.04,
-   "end": 1.088
+   "start": 1.024,
+   "end": 1.084
   },
   {
    "c": "a",
-   "start": 1.088,
-   "end": 1.136
+   "start": 1.084,
+   "end": 1.145
   },
   {
    "c": "m",
-   "start": 1.136,
-   "end": 1.184
+   "start": 1.145,
+   "end": 1.185
   },
   {
    "c": "e",
-   "start": 1.184,
-   "end": 1.232
+   "start": 1.185,
+   "end": 1.225
   },
   {
    "c": "d",
-   "start": 1.232,
-   "end": 1.28
+   "start": 1.225,
+   "end": 1.245
   },
   {
    "c": " ",
-   "start": 1.28,
-   "end": 1.32
+   "start": 1.245,
+   "end": 1.305
   },
   {
    "c": "h",
-   "start": 1.32,
-   "end": 1.333
+   "start": 1.305,
+   "end": 1.345
   },
   {
    "c": "i",
-   "start": 1.333,
-   "end": 1.347
+   "start": 1.345,
+   "end": 1.366
   },
   {
    "c": "m",
-   "start": 1.347,
-   "end": 1.36
+   "start": 1.366,
+   "end": 1.386
   },
   {
    "c": " ",
-   "start": 1.36,
-   "end": 1.44
+   "start": 1.386,
+   "end": 1.486
   },
   {
    "c": "a",
-   "start": 1.44,
-   "end": 1.488
+   "start": 1.486,
+   "end": 1.506
   },
   {
    "c": "f",
-   "start": 1.488,
-   "end": 1.536
+   "start": 1.506,
+   "end": 1.566
   },
   {
    "c": "t",
-   "start": 1.536,
-   "end": 1.584
+   "start": 1.566,
+   "end": 1.627
   },
   {
    "c": "e",
-   "start": 1.584,
-   "end": 1.632
+   "start": 1.627,
+   "end": 1.647
   },
   {
    "c": "r",
-   "start": 1.632,
-   "end": 1.68
+   "start": 1.647,
+   "end": 1.667
   },
   {
    "c": " ",
-   "start": 1.68,
-   "end": 1.8
+   "start": 1.667,
+   "end": 1.727
   },
   {
    "c": "y",
-   "start": 1.8,
-   "end": 1.83
+   "start": 1.727,
+   "end": 1.767
   },
   {
    "c": "o",
-   "start": 1.83,
-   "end": 1.86
+   "start": 1.767,
+   "end": 1.787
   },
   {
    "c": "u",
-   "start": 1.86,
-   "end": 1.89
+   "start": 1.787,
+   "end": 1.827
   },
   {
    "c": "r",
-   "start": 1.89,
-   "end": 1.92
+   "start": 1.827,
+   "end": 1.928
   },
   {
    "c": "s",
-   "start": 1.92,
-   "end": 2.08
+   "start": 1.928,
+   "end": 2.109
   },
   {
    "c": "e",
-   "start": 2.08,
-   "end": 2.24
+   "start": 2.109,
+   "end": 2.129
   },
   {
    "c": "l",
-   "start": 2.24,
-   "end": 2.4
+   "start": 2.129,
+   "end": 2.189
   },
   {
    "c": "f",
-   "start": 2.4,
-   "end": 2.56
+   "start": 2.189,
+   "end": 2.209
   },
   {
    "c": "?",
-   "start": 2.56,
-   "end": 2.564
+   "start": 2.209,
+   "end": 2.209
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.783,
+   "end": 0.863
+  },
+  {
+   "w": "named",
+   "start": 1.024,
+   "end": 1.245
+  },
+  {
+   "w": "him",
+   "start": 1.305,
+   "end": 1.386
+  },
+  {
+   "w": "after",
+   "start": 1.486,
+   "end": 1.667
+  },
+  {
+   "w": "yourself?",
+   "start": 1.727,
+   "end": 2.209
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ef309f7c51679601",
+  "sound": {
+   "from": 0.03,
+   "to": 2.41
+  },
+  "firstWordAfterSound": 0.753,
+  "movedBy": {
+   "start": {
+    "w": "yourself?",
+    "by": 0.073,
+    "timing": 1.8,
+    "tool": 1.727
+   },
+   "end": {
+    "w": "yourself?",
+    "by": 0.351,
+    "timing": 2.56,
+    "tool": 2.209
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "yourself?"
+  ]
+ }
 }
