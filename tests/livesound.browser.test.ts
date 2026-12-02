@@ -73,7 +73,8 @@ afterAll(async () => {
 /** A steady tone as a piece of the radio's music with no place: out of the radio's bus and nothing else (the room shut). */
 const tone = (channels: number[]): RowJob => ({
   row: { id: "radio.test", kind: "music", key: "radio", source: "radio" },
-  listed: { lufs: -20, peakDb: -6 },
+  // A 1 kHz tone lies in the middle of the radio's band: its loudness after the band is set to the same number.
+  listed: { lufs: -20, lufsAfterBand: -20, peakDb: -6 },
   shape: { what: "tone", hz: 1000, db: -20, seconds: 2, channels },
   seconds: 2,
   room: false,
@@ -194,6 +195,64 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     // A voice does not fall with its distance; a plain sound does, by the panner's own rule (1 / distance from 1 m).
     expect(read["a voice at Sal's mouth"].together - read["a plain sound at Sal's mouth"].together).toBeCloseTo(20 * Math.log10(1.821), 1);
   }, 60_000);
+
+  // ---- M40 (b): the page's column, place by place ----
+  it("M40 (b): the level at the ears from each fixed place of the room, with a sound that plays there, is measured and held", async () => {
+    // THE DEFINITION. The head at rest in the seat: at [0, 1.2, 0.9], facing the table (-z), up +y; the world this
+    // page makes for a row (world.hands.head). DRY: the room's return is shut. A 1000 Hz tone of 1 s at -20 dB of
+    // full scale stands in for the file, with the list's numbers set so the level rule gives it 0 dB of gain.
+    // The dB is the mean level of each ear from 0.25 to 0.75 s, less the tone's own mean level (-23.01 dB);
+    // "together" is the sum of the two ears' energies against the tone's own. As B90 was measured.
+    const m = config.mix;
+    const line = { lufs: m.voiceLufs, peakDb: -20 };
+    const bed = { lufs: m.voiceLufs - m.bedsBelowVoiceDb, lufsAfterBand: m.voiceLufs - m.bedsBelowVoiceDb, peakDb: -20 };
+    const song = { lufs: m.voiceLufs - m.radioBelowVoiceDb, lufsAfterBand: m.voiceLufs - m.radioBelowVoiceDb, peakDb: -20 };
+    const places = { Sal: [0, 0.926, -0.9], Donnie: [0.9, 1.07, 0], Vince: [-0.9, 1.13, 0], radio: [-0.99, 0.98, -0.89], fan: [-0.8, 2.1, -1.45], neon: [1.27, 1.83, -2.77], street: [0, 1.2, 2.2], felt: [0, 0.74, 0] } as Record<string, [number, number, number]>;
+    const job = (row: RowJob["row"], listed: RowJob["listed"]): RowJob => ({ row, listed, shape: { what: "tone", hz: 1000, db: -20, seconds: 1, channels: [1] }, seconds: 1, room: false, window: [0.25, 0.75] });
+    // [the place, the sound used, the job, the dB that is no part of the place and is taken off]
+    const cases: [string, string, RowJob, number][] = [
+      ["Sal's mouth", "a line of Sal", job({ id: "A1.01", kind: "line", key: "line:Sal", source: "Sal.mouth", at: places.Sal }, line), 0],
+      ["Donnie's mouth", "a line of Donnie", job({ id: "A1.01", kind: "line", key: "line:Donnie", source: "Donnie.mouth", at: places.Donnie }, line), 0],
+      ["Vince's mouth", "a line of Vince", job({ id: "A1.01", kind: "line", key: "line:Vince", source: "Vince.mouth", at: places.Vince }, line), 0],
+      ["the radio's shelf", "a song through the radio's band", job({ id: config.music.radio[0].id, kind: "music", key: "radio", source: "radio", at: places.radio }, song), 0],
+      ["the tape's place", "tape.donnie through the tape's band, at the radio's shelf: the boombox is in no world yet", job({ id: "tape.donnie", kind: "music", key: "tape", source: "thing:boombox", at: places.radio }, song), TUNING.tapeAboveRadioDb],
+      ["the fan", "the bed bed.fan_motor", job({ id: "bed.fan_motor", kind: "sound", loop: true, key: "bed.fan_motor", source: "fan", at: places.fan }, bed), 0],
+      ["the neon", "the bed bed.neon", job({ id: "bed.neon", kind: "sound", loop: true, key: "bed.neon", source: "neon", at: places.neon }, bed), 0],
+      ["the street", "the bed bed.street", job({ id: "bed.street", kind: "sound", loop: true, key: "bed.street", source: "street", at: places.street }, bed), 0],
+      ["the middle of the felt", "a plain sound (money.rake's row)", job({ id: "money.rake", kind: "sound", source: "table", at: places.felt }, {}), 0],
+      // Two more, beside the nine: the other sound of the fan and of the shelf.
+      ["the fan (also)", "fan.tick's row, a one-shot of group beds, with its loudness listed", job({ id: "fan.tick", kind: "sound", source: "fan", at: places.fan }, bed), 0],
+      ["the radio's shelf (no band)", "a line played there, to tell the band from the place", job({ id: "A1.01", kind: "line", key: "line:test", at: places.radio }, line), 0],
+      ["the radio's shelf (also)", "the bed bed.radio_static through the radio's band", job({ id: "bed.radio_static", kind: "sound", loop: true, key: "bed.radio_static", source: "radio", at: places.radio }, bed), 0],
+    ];
+    const own = -20 + 20 * Math.log10(Math.SQRT1_2);
+    const head = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const table: { place: string; sound: string; left: number; right: number; together: number; metres: number }[] = [];
+    for (const [place, sound, j, off] of cases) {
+      const a = await page.evaluate((x) => soundOffline.renderRow(x), j);
+      expect(a.started, place).toBe(1);
+      const [left, right] = [a.rmsDb[0] - own - off, a.rmsDb[1] - own - off];
+      const at = j.row.at as number[];
+      table.push({ place, sound, left, right, together: 10 * Math.log10(Math.pow(10, left / 10) + Math.pow(10, right / 10)), metres: Math.hypot(at[0] - head[0], at[1] - head[1], at[2] - head[2]) });
+    }
+    console.log(`M40 (b), the page's column, MEASURED in the browser (left, right, both ears together, in dB against the sound's own level; dry; the head at rest at [${head.join(", ")}] facing -z):\n${table.map((r) => `  ${r.place} [${(cases.find((c) => c[0] === r.place) as (typeof cases)[number])[2].row.at}], ${r.metres.toFixed(3)} m, ${r.sound}: ${r.left.toFixed(2)}, ${r.right.toFixed(2)}, ${r.together.toFixed(2)}`).join("\n")}`);
+    for (const r of table) for (const v of [r.left, r.right, r.together]) expect(Number.isFinite(v), r.place).toBe(true);
+    // HELD, as measured on 2 December 2026 with the browser these tests start. The mixer's trims of M40 (b) are
+    // set against this column: a number that moves here means the mixer's column is measured again.
+    const held: Record<string, [number, number, number]> = {
+      "Sal's mouth": [-1.46, -1.46, 1.55], "Donnie's mouth": [-6.04, 0.5, 1.37], "Vince's mouth": [0.5, -6.04, 1.37],
+      "the radio's shelf": [-0.08, -4.08, 1.37], "the tape's place": [-0.88, -4.88, 0.58], "the fan": [-3.67, -11.31, -2.98],
+      "the neon": [-7.11, -2.53, -1.23], "the street": [-1.53, -1.53, 1.48], "the middle of the felt": [-0.58, -0.58, 2.43],
+      "the fan (also)": [-3.67, -11.31, -2.98], "the radio's shelf (no band)": [-0.97, -4.97, 0.48], "the radio's shelf (also)": [-0.08, -4.08, 1.37],
+    };
+    expect(table.map((r) => r.place).sort()).toEqual(Object.keys(held).sort());
+    for (const r of table) [r.left, r.right, r.together].forEach((v, i) => expect(Math.abs(v - held[r.place][i]), `${r.place}, ${["left", "right", "together"][i]}: ${v.toFixed(3)} dB`).toBeLessThanOrEqual(0.05));
+    // What the rule says and the column shows: a voice, a bed and the radio keep their level whatever the distance;
+    // the two men to the sides are one another's mirror; the two sounds of the fan stand at one level.
+    expect(table[1].left).toBeCloseTo(table[2].right, 1);
+    expect(table[1].right).toBeCloseTo(table[2].left, 1);
+    expect(table[9].together).toBeCloseTo(table[5].together, 2);
+  }, 120_000);
 
   // ---- the guard at the master (decision B74) ----
   const plainTone = (db: number, guard: boolean, hz = 1000): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] });

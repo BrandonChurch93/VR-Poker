@@ -1,7 +1,8 @@
 // The Phase 5 gate's table, MEASURED from the files and the records (kit/08-BUILD-ORDER.md, Phase 5, "Gate").
-// It reads; it buys nothing, calls nothing and changes no file but its own table, audio/records/PHASE5-GATE.md.
+// It reads; it buys nothing, calls nothing and changes no file but its own table, audio/records/PHASE5-GATE.md
+// (or the file named by `--out <file>`, which a test uses so that it never writes the repo's record).
 // Nothing here says how a sound is heard.
-//   node pipeline/sound/sound.mjs gate
+//   node pipeline/sound/sound.mjs gate [--out <file>]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,9 +11,10 @@ import { callCost } from "./lib/plan.mjs";
 
 /**
  * `ledger`: the ledger rows; `plan`: the buying command's own plan (makePlan); `notKept`: its own count of the
- * credits to takes not kept ({ credits, rows }). Returns the table's text and writes it.
+ * credits to takes not kept ({ credits, rows }); `out`: where the table is written (the repo's record when not
+ * given). Returns the table's text and writes it.
  */
-export const writeGate = ({ ledger, plan, notKept }) => {
+export const writeGate = ({ ledger, plan, notKept, out: outFile = null }) => {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const J = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 const config = J("config/showcase.json");
@@ -166,6 +168,8 @@ const groups = new Map();
 for (const x of lf) groups.set(x.order, [...(groups.get(x.order) ?? []), x]);
 for (const [order, list] of groups) say(`- ${list.length}: ${order}: ${list.map((x) => `\`${x.id}\``).join(", ")}`);
 say();
-fs.writeFileSync(path.join(root, "audio/records/PHASE5-GATE.md"), out.join("\n") + "\n");
+const target = outFile ? path.resolve(outFile) : path.join(root, "audio/records/PHASE5-GATE.md");
+fs.mkdirSync(path.dirname(target), { recursive: true });
+fs.writeFileSync(target, out.join("\n") + "\n");
 return out.join("\n");
 };

@@ -5,10 +5,13 @@ import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 import { config } from "../src/core/config";
 import { BED_IDS } from "../src/sound/book";
-import { liveLevelOf } from "../src/sound/player";
+import { createSound } from "../src/sound/index";
+import { bandOf, checkBands, liveLevelOf } from "../src/sound/player";
+import { FakeAudio } from "../src/sound/testing/fake-audio";
+import { madeUpSite } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 import { readManifest, type Manifest } from "../src/sound/manifest";
-import { bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
+import { SoundListError, bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
 
 const mix = config.mix;
 const rows = (soundsRaw as { sounds: { id: string; group: string; order: number; kind: string }[] }).sounds;
@@ -111,17 +114,17 @@ interface Compared { id: string; piece: number; cls: string; mixerClass: string;
 
 /** The rows this test is about: every piece of every bed and loop on the list, and every music item. */
 const rowsOf = (list: Manifest) => {
-  const out: { id: string; kind: "sound" | "music"; source: string | null; piece: number; lufs: number | undefined; peakDb: number | undefined }[] = [];
+  const out: { id: string; kind: "sound" | "music"; source: string | null; piece: number; lufs: number | undefined; peakDb: number | undefined; lufsAfterBand: number | undefined }[] = [];
   for (const id of [...new Set([...BED_IDS, ...LOOP_IDS])]) {
     const item = list.items[id];
     if (!item) continue;
-    item.pieces.forEach((p, i) => out.push({ id, kind: "sound", source: null, piece: i, lufs: p.lufs, peakDb: p.peakDb }));
+    item.pieces.forEach((p, i) => out.push({ id, kind: "sound", source: null, piece: i, lufs: p.lufs, peakDb: p.peakDb, lufsAfterBand: p.lufsAfterBand }));
   }
   for (const [id, item] of Object.entries(list.items)) {
     if ((item.kind as string) !== "music") continue;
     // The radio's pieces come out of the radio. The tape comes out of a thing (the boombox).
     const source = config.music.tape?.id === id ? "thing:boombox" : "radio";
-    item.pieces.forEach((p, i) => out.push({ id, kind: "music", source, piece: i, lufs: p.lufs, peakDb: p.peakDb }));
+    item.pieces.forEach((p, i) => out.push({ id, kind: "music", source, piece: i, lufs: p.lufs, peakDb: p.peakDb, lufsAfterBand: p.lufsAfterBand }));
   }
   return out;
 };
@@ -139,7 +142,8 @@ const compare = (list: Manifest, mixerGainOf: MixerGainOf, cfg: unknown, base: s
     }
     const row = { tick: 0, action: "play", id: r.id, kind: r.kind, at: null, source: r.source, gain: 1, take: r.piece, rate: 1, loop: false, key: null, offsetTicks: 0, fadeTicks: 0 };
     const mixer = mixerGainOf(row, cfg, { base });
-    const live = liveLevelOf(row, { lufs: r.lufs, peakDb: r.peakDb }, mix);
+    // A row that plays through a band is read by its lufsAfterBand in both players (M39).
+    const live = liveLevelOf(row, { lufs: r.lufs, peakDb: r.peakDb, lufsAfterBand: r.lufsAfterBand }, mix);
     // The one difference that is meant: the tape out of the boombox stands TUNING.tapeAboveRadioDb over
     // the radio in the live player (kit/12-SOUND.md, section 7), and the mixer has no such number yet.
     const pinnedDb = r.kind === "music" && r.source !== "radio" ? TUNING.tapeAboveRadioDb : 0;
@@ -166,14 +170,15 @@ describe("the mixer and the live player set one level (M31)", () => {
       "fan.tick": { kind: "sound", pieces: [{ file: "sfx/fan.tick.1", seconds: 1, lufs: -26.9, peakDb: -11 }, { file: "sfx/fan.tick.2", seconds: 1, lufs: -25.9, peakDb: -8.5 }] },
       "pour.stream": { kind: "loop", pieces: [{ file: "sfx/pour.stream", seconds: 4, lufs: -43.3, peakDb: -19.1 }] },
       "bed.neon": { kind: "loop", pieces: [{ file: "sfx/bed.neon", seconds: 20, peakDb: -28.7 }] },
-      "radio.apero_hour": { kind: "music", pieces: [{ file: "music/radio.apero_hour", seconds: 283, lufs: -18, peakDb: -2 }] },
-      "tape.donnie": { kind: "music", pieces: [{ file: "music/tape.donnie", seconds: 192.1, lufs: -18, peakDb: -6.5 }] },
+      "radio.apero_hour": { kind: "music", pieces: [{ file: "music/radio.apero_hour", seconds: 283, lufs: -18, lufsAfterBand: -23.6, peakDb: -2 }] },
+      "tape.donnie": { kind: "music", pieces: [{ file: "music/tape.donnie", seconds: 192.1, lufs: -18, lufsAfterBand: -17.4, peakDb: -6.5 }] },
     } } as unknown as Manifest;
     const sameRule = (offBy: Record<string, number>): MixerGainOf => (row) => {
       const id = row.id as string;
       const piece = list.items[id].pieces[row.take as number];
       const cls = classOf({ id, kind: row.kind as "sound" | "music" }, BED_IDS);
-      return { class: cls, gainDb: gainDbOf(cls, piece, mix).gainDb + (offBy[`${id}.${row.take}`] ?? 0), lufs: piece.lufs ?? null, peakDb: piece.peakDb ?? null, from: "a stand-in" };
+      const band = bandOf({ id, kind: row.kind as "sound" | "music", source: row.source as string | null });
+      return { class: cls, gainDb: gainDbOf(cls, piece, mix, { band, id }).gainDb + (offBy[`${id}.${row.take}`] ?? 0), lufs: piece.lufs ?? null, peakDb: piece.peakDb ?? null, from: "a stand-in" };
     };
     const level = compare(list, sameRule({}), null, ".");
     expect(level.rows).toBe(7);
@@ -218,12 +223,140 @@ describe("the mixer and the live player set one level (M31)", () => {
     if (music.length) expect(music.filter((r) => !hasLevel(r.lufs)).map((r) => r.id), "music on the list with no lufs").toEqual([]);
     expect(c.over.map(said), "rows over 1.5 dB apart").toEqual([]);
   });
+  it("B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39)", async () => {
+    const mixerGainOf = (await mixerModule()).mixerGainOf as ((row: Record<string, unknown>, cfg: unknown, o: { base: string }) => MixerAnswer & { band?: number[]; beforeBandLufs?: number | null }) | undefined;
+    if (typeof mixerGainOf !== "function") throw new Error(NO_MIXER);
+    const list = shippedList();
+    const cases = [
+      { row: { id: config.music.radio[2].id, kind: "music", source: "radio" }, band: TUNING.radioBandHz },
+      ...config.music.radio.filter((_, i) => i !== 2).map(({ id }) => ({ row: { id, kind: "music" as const, source: "radio" }, band: TUNING.radioBandHz })),
+      { row: { id: "tape.donnie", kind: "music", source: "thing:boombox" }, band: TUNING.tapeBandHz },
+      { row: { id: "bed.radio_static", kind: "sound", source: "radio" }, band: TUNING.radioBandHz },
+    ] as const;
+    const said: string[] = [];
+    for (const c of cases) {
+      const piece = list.items[c.row.id].pieces[0];
+      const live = liveLevelOf(c.row, piece, mix);
+      const mixer = mixerGainOf({ tick: 0, key: null, take: 0, loop: c.row.kind === "sound", stop: false, ...c.row }, shippedConfig(), { base: process.cwd() });
+      said.push(`${c.row.id}: live ${live.gainDb.toFixed(2)} dB, mixer ${mixer.gainDb?.toFixed(2)} dB, the mixer's loudness ${mixer.lufs} (${mixer.from}) through ${JSON.stringify(mixer.band ?? null)}, the list's lufsAfterBand ${piece.lufsAfterBand}, lufs ${piece.lufs}`);
+      expect(bandOf(c.row), c.row.id).toEqual(c.band);
+      // The mixer plays it through the same band, and reads the same number of the list.
+      expect(mixer.band, c.row.id).toEqual([...c.band]);
+      expect(mixer.lufs, c.row.id).toBe(piece.lufsAfterBand);
+      expect(mixer.from, c.row.id).toMatch(/^listed/);
+      // One gain: the tape's one meant difference is on the live side alone and is taken off (M31).
+      const pinned = c.row.id === "tape.donnie" ? TUNING.tapeAboveRadioDb : 0;
+      expect(Math.abs(live.gainDb - pinned - (mixer.gainDb as number)), c.row.id).toBeLessThanOrEqual(0.01);
+      // And it is not the gain the file's own loudness would give, where the two numbers differ.
+      if (Math.abs((piece.lufs as number) - (piece.lufsAfterBand as number)) > 0.1) expect(Math.abs(live.gainDb - pinned - gainDbOf(live.class, piece, mix).gainDb), c.row.id).toBeGreaterThan(0.1);
+    }
+    console.log(`B89, the two players through the band, MEASURED from the list: ${said.join("; ")}.`);
+  });
   it("reads a row's piece by the same number as the mixer: the place in the list is the piece's index", () => {
     // The live player takes pieces[row.take]; the mixer takes the piece whose `index` is row.take.
     const raw = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { items: Record<string, { kind: string; pieces: { index?: number }[] }> };
     const apart = Object.entries(raw.items).filter(([, item]) => item.kind !== "line" && item.kind !== "music" && item.pieces.some((p, i) => p.index !== i)).map(([id]) => id);
     expect(Object.keys(raw.items).length).toBeGreaterThan(100);
     expect(apart).toEqual([]);
+  });
+});
+
+// LEVELLED AS HEARD (addendum 011, the manager's call M39): a piece that plays through a band is
+// levelled by its loudness after that band. The list carries that number as `lufsAfterBand`.
+describe("levelled as heard: a piece that plays through a band (M39)", () => {
+  const radio = TUNING.radioBandHz;
+  const target = mix.voiceLufs - mix.radioBelowVoiceDb;
+  it("keeps the two bands as they are: the radio's [300, 3400] Hz, the tape's [90, 9000] Hz", () => {
+    expect(TUNING.radioBandHz).toEqual([300, 3400]);
+    expect(TUNING.tapeBandHz).toEqual([90, 9000]);
+  });
+  it("reads lufsAfterBand, not lufs, for a piece that plays through a band, and changes nothing else", () => {
+    const piece = { lufs: -22, lufsAfterBand: -27.59, peakDb: -2 };
+    expect(gainDbOf("radio", piece, mix, { band: radio, id: "radio.made_up" })).toEqual({ class: "radio", gainDb: target + 27.59, targetLufs: target, heldByPeakDb: 0, missing: null });
+    // No band: the file's own loudness, as before.
+    expect(gainDbOf("radio", piece, mix).gainDb).toBeCloseTo(target + 22, 12);
+    expect(gainDbOf("radio", piece, mix, { band: null, id: "radio.made_up" }).gainDb).toBeCloseTo(target + 22, 12);
+    // A bed through the radio's band (the static): the same reading.
+    expect(gainDbOf("bed", { lufs: -43.2, lufsAfterBand: -41.87 }, mix, { band: radio, id: "bed.radio_static" }).gainDb).toBeCloseTo(mix.voiceLufs - mix.bedsBelowVoiceDb + 41.87, 12);
+    // A plain sound is set by no loudness: a band changes nothing for it, and it needs no number.
+    expect(gainDbOf("sound", { lufs: -30 }, mix, { band: TUNING.tapeBandHz, id: "tape.hiss" })).toMatchObject({ gainDb: 0, missing: null });
+  });
+  it("stops with an error that names the row where a piece plays through a band and the list gives no lufsAfterBand", () => {
+    expect(() => gainDbOf("radio", { lufs: -22, peakDb: -2 }, mix, { band: radio, id: "radio.made_up" })).toThrow(/radio\.made_up.*300 to 3400 Hz.*lufsAfterBand.*M39/s);
+    expect(() => gainDbOf("bed", { lufs: -43.2 }, mix, { band: radio, id: "bed.radio_static" })).toThrow(/bed\.radio_static.*lufsAfterBand/s);
+    // The error carries a short code, the row and the band, beside its sentence.
+    let caught: unknown = null;
+    try {
+      liveLevelOf({ id: "tape.donnie", kind: "music", source: "thing:boombox" }, { lufs: -23.4 }, mix);
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(SoundListError);
+    expect(caught).toMatchObject({ code: "no-lufs-after-band", row: "tape.donnie", band: [90, 9000] });
+    expect(() => liveLevelOf({ id: "radio.apero_hour", kind: "music", source: "radio" }, { lufs: -22, peakDb: -2 }, mix)).toThrow(/radio\.apero_hour.*lufsAfterBand/s);
+    expect(() => liveLevelOf({ id: "tape.donnie", kind: "music", source: "thing:boombox" }, { lufs: -23.4 }, mix)).toThrow(/tape\.donnie.*90 to 9000 Hz.*lufsAfterBand/s);
+    expect(() => liveLevelOf({ id: "bed.radio_static", kind: "sound", source: "radio" }, { lufs: -43.2 }, mix)).toThrow(/bed\.radio_static/);
+    // A piece with no loudness at all is not this error: it is the row with no level, named and counted as before (M31).
+    expect(liveLevelOf({ id: "radio.apero_hour", kind: "music", source: "radio" }, { peakDb: -2 }, mix)).toMatchObject({ missing: "lufs", gainDb: -mix.radioBelowVoiceDb });
+  });
+  it("says which rows play through a band: the songs and the static through the radio's, the tape through its own, nothing else", () => {
+    expect(bandOf({ id: config.music.radio[0].id, kind: "music", source: "radio" })).toEqual(TUNING.radioBandHz);
+    expect(bandOf({ id: "bed.radio_static", kind: "sound", source: "radio" })).toEqual(TUNING.radioBandHz);
+    expect(bandOf({ id: "tape.donnie", kind: "music", source: "thing:boombox" })).toEqual(TUNING.tapeBandHz);
+    expect(bandOf({ id: "tape.hiss", kind: "sound", source: "thing:boombox" })).toEqual(TUNING.tapeBandHz);
+    for (const row of [{ id: "A1.01", kind: "line", source: "Sal.mouth" }, { id: "bed.room_tone", kind: "sound", source: "room" }, { id: "cards.deal", kind: "sound", source: "seat:Sal" }] as const) expect(bandOf(row), row.id).toBeNull();
+  });
+  it("finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player", () => {
+    const list = shippedList();
+    const through = rowsOf(list).filter((r) => bandOf(r) !== null && classOf(r, BED_IDS) !== "sound");
+    const without = through.filter((r) => typeof r.lufsAfterBand !== "number").map((r) => `${r.id} piece ${r.piece + 1}`);
+    console.log(`M39, the list: ${through.length} pieces play through a band and are set by a loudness (${through.map((r) => `${r.id} ${r.lufs} before, ${r.lufsAfterBand} after`).join("; ")}); without lufsAfterBand: ${without.join(", ") || "none"}.`);
+    expect(through.length).toBeGreaterThanOrEqual(config.music.radio.length + 1);
+    expect(without, "pieces that play through a band with no lufsAfterBand on the list").toEqual([]);
+    for (const r of through) expect(() => liveLevelOf(r, { lufs: r.lufs, peakDb: r.peakDb, lufsAfterBand: r.lufsAfterBand }, mix), r.id).not.toThrow();
+  });
+  it("the check at load: the real list passes; a list with a song, the static or the tape through a band and no lufsAfterBand stops with the error that names the row", () => {
+    expect(() => checkBands(shippedList(), mix)).not.toThrow();
+    const listOf = (id: string, kind: string, piece: Record<string, number>) => ({ version: 2, sets: {}, items: { "cards.deal": { kind: "sound", pieces: [{ file: "sfx/cards.deal", seconds: 1, lufs: -30 }] }, "A1.01": { kind: "line", pieces: [{ file: "voice/A1.01", seconds: 2, lufs: -20, peakDb: -3 }] }, [id]: { kind, pieces: [{ file: `x/${id}`, seconds: 9, ...piece }] } } }) as unknown as Manifest;
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { lufs: -22 }), mix)).toThrow(/radio\.apero_hour.*300 to 3400 Hz.*lufsAfterBand/s);
+    expect(() => checkBands(listOf("bed.radio_static", "loop", { lufs: -43.2 }), mix)).toThrow(/bed\.radio_static.*300 to 3400 Hz.*lufsAfterBand/s);
+    expect(() => checkBands(listOf("tape.donnie", "music", { lufs: -23.4 }), mix)).toThrow(/tape\.donnie.*90 to 9000 Hz.*lufsAfterBand/s);
+    // With the number: no error. With no loudness at all: no error either, it is M31's row with no level.
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { lufs: -22, lufsAfterBand: -27.59 }), mix)).not.toThrow();
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { peakDb: -2 }), mix)).not.toThrow();
+    // A bed that plays through no band needs no such number.
+    expect(() => checkBands(listOf("bed.street", "loop", { lufs: -31.5 }), mix)).not.toThrow();
+  });
+  it("the check at load, in the page's own start: prepare() stops with that error and says it to the log; with the number it is ready", async () => {
+    const song = config.music.radio[0].id;
+    const said: string[] = [];
+    const bad = madeUpSite({ listed: { [song]: [{ lufs: -22, peakDb: -2 }] } });
+    const stopped = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: bad.fetchBytes, log: (t) => said.push(t) }, { shipped: true });
+    await expect(stopped.prepare()).rejects.toThrow(new RegExp(`${song.replace(".", "\\.")}.*300 to 3400 Hz.*lufsAfterBand`, "s"));
+    expect(said.some((t) => t.includes(song) && t.includes("lufsAfterBand"))).toBe(true);
+    // The reason carries a short code and the row's name (the lead's word, 7:49 AM MT): what the page does with it is src/main.ts's.
+    const reason = await stopped.prepare().catch((e: unknown) => e);
+    expect(reason).toBeInstanceOf(SoundListError);
+    expect(reason).toMatchObject({ name: "SoundListError", code: "no-lufs-after-band", row: song, band: [300, 3400] });
+    expect((reason as Error).message).toContain(song);
+    const good = madeUpSite({ listed: { [song]: [{ lufs: -22, lufsAfterBand: -27.59, peakDb: -2 }] } });
+    const ready = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: good.fetchBytes, log: () => {} }, { shipped: true });
+    expect((await ready.prepare()).state).toBe("ready");
+  });
+  it("the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices", () => {
+    const list = shippedList();
+    const songs = config.music.radio.map(({ id }) => {
+      const piece = list.items[id].pieces[0];
+      const live = liveLevelOf({ id, kind: "music", source: "radio" }, piece, mix);
+      return { id, before: piece.lufs as number, after: piece.lufsAfterBand as number, gainDb: live.gainDb, heard: (piece.lufsAfterBand as number) + live.gainDb, byTheOldRule: (piece.lufsAfterBand as number) + (target - (piece.lufs as number)) };
+    });
+    const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
+    console.log(`M39, the four songs, from the list's numbers and the live player's rule: ${songs.map((x) => `${x.id}: ${x.before} LUFS before the band, ${x.after} after, gain ${x.gainDb.toFixed(2)} dB, heard at ${x.heard.toFixed(2)} LUFS`).join("; ")}. Apart: ${spread(songs.map((x) => x.heard)).toFixed(2)} dB. By the rule before M39 they were ${spread(songs.map((x) => x.byTheOldRule)).toFixed(2)} dB apart.`);
+    expect(songs.length).toBe(4);
+    expect(spread(songs.map((x) => x.heard))).toBeLessThanOrEqual(0.5);
+    for (const x of songs) expect(x.heard, x.id).toBeCloseTo(target, 9);
+    // The check can fail: by the rule before M39 the same four are over 0.5 dB apart.
+    expect(spread(songs.map((x) => x.byTheOldRule))).toBeGreaterThan(0.5);
   });
 });
 

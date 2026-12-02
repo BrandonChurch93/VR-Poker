@@ -74,7 +74,8 @@ describe("the radio's four pieces in the log of a night", () => {
 
 const live: FrameInfo = { tick: 0, shutter: 0, next: null, frame: -1, seed: 1987, tier: "rough", diagnostic: "none", captions: true };
 /** The made-up list says a loudness of its own for each of the four, as the shipped list does. */
-const LISTED: Record<string, { lufs: number; peakDb: number }[]> = { [FOUR[0]]: [{ lufs: -18, peakDb: -1.8 }], [FOUR[1]]: [{ lufs: -14.5, peakDb: -1.1 }], [FOUR[2]]: [{ lufs: -21.25, peakDb: -4 }], [FOUR[3]]: [{ lufs: -18, peakDb: -6.7 }] };
+// Each song carries two numbers: its loudness as the file stands, and after the radio's band (M39). They differ on purpose.
+const LISTED: Record<string, { lufs: number; lufsAfterBand: number; peakDb: number }[]> = { [FOUR[0]]: [{ lufs: -18, lufsAfterBand: -20.5, peakDb: -1.8 }], [FOUR[1]]: [{ lufs: -14.5, lufsAfterBand: -13.4, peakDb: -1.1 }], [FOUR[2]]: [{ lufs: -21.25, lufsAfterBand: -26.75, peakDb: -4 }], [FOUR[3]]: [{ lufs: -18, lufsAfterBand: -23, peakDb: -6.7 }] };
 const chain = (source: FakeSource): FakeNode[] => {
   const out: FakeNode[] = [];
   let at: FakeNode = source;
@@ -120,7 +121,7 @@ describe("the radio in the live player", () => {
           const source = playing(seconds)[0];
           const nodes = source ? chain(source) : [];
           const panner = nodes.find((n): n is FakePanner => n instanceof FakePanner);
-          seen.push({ id: row.id, gain: (nodes[0] as FakeGain | undefined)?.gain.value ?? Number.NaN, lufs: LISTED[row.id][0].lufs, nodes, at: panner?.at, rolloff: panner?.rolloffFactor, fed: [...((nodes[2] as FakeNode | undefined)?.outputs ?? [])] as FakeNode[] });
+          seen.push({ id: row.id, gain: (nodes[0] as FakeGain | undefined)?.gain.value ?? Number.NaN, lufs: LISTED[row.id][0].lufsAfterBand, nodes, at: panner?.at, rolloff: panner?.rolloffFactor, fed: [...((nodes[2] as FakeNode | undefined)?.outputs ?? [])] as FakeNode[] });
         }
         // In the middle of a gap: no music sounds, and the static does.
         if (row.action === "stop" && tick === row.tick + Math.round(GAP / 2)) quiet.push({ tick, music: FOUR.reduce((n, id) => n + playing(config.music.radio.find((p) => p.id === id)?.seconds ?? 0).length, 0), hiss: playing(8).filter((s) => chain(s).includes(player?.buses.radio as unknown as FakeNode)).length });
@@ -131,7 +132,9 @@ describe("the radio in the live player", () => {
     const target = config.mix.voiceLufs - config.mix.radioBelowVoiceDb;
     for (const s of seen) {
       // The level: the one rule's answer, and with the piece's own loudness it comes to one number for all four.
-      expect(s.gain, s.id).toBeCloseTo(db(gainDbOf("radio", LISTED[s.id][0], config.mix).gainDb), 12);
+      expect(s.gain, s.id).toBeCloseTo(db(gainDbOf("radio", LISTED[s.id][0], config.mix, { band: TUNING.radioBandHz, id: s.id }).gainDb), 12);
+      // By its loudness after the band (M39), not by the file's own: here `s.lufs` is the list's lufsAfterBand.
+      expect(s.gain, s.id).not.toBeCloseTo(db(gainDbOf("radio", LISTED[s.id][0], config.mix).gainDb), 3);
       expect(20 * Math.log10(s.gain) + s.lufs, s.id).toBeCloseTo(target, 9);
       // One speaker: one channel, the narrow band; from the radio's place; no fall with distance (B61).
       const [gain, highpass, lowpass, panner, bus] = s.nodes;
