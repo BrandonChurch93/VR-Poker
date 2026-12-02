@@ -973,6 +973,13 @@
       "jawRight"
     ],
     "carriedAsTheJawNote": "these shapes keep the template's own move, scaled as the teeth are scaled, and are not carried through the sculpt: a jaw that swings 25 mm crossed the pushes under the chin and tore (jawOpen p99 4.474 before)",
+    "jawSwing": {
+      "note": "how the flesh under the lips is carried by the jaw's shapes (carriedAsTheJaw). Above fromShare of the head's height the move is the template's, scaled as the teeth are, as before. Below toShare it is the jaw's stiff swing (read off the lower teeth) at the place the point has on this man, times the share of that swing the template gave the point. Why: scaled as the teeth, jawOpen moved the fold under his lip (point 964) 47.4 mm and the chin's underside (point 1733) 37.0 mm; a jaw opens most at the chin. MEASURED on the points before a build: the most moved point of the middle column becomes 966, on the chin's underside, 58.0 mm; jawOpen's stretch 3.125 -> 3.132, jawOpen with mouthClose 1.933 -> 2.006. mouthClose has no move of the teeth and is carried as before",
+      "fromShare": 0.72,
+      "toShare": 0.8,
+      "lipShapesBelowAsTheTeeth": true,
+      "lipShapesNote": "below the same band every other shape moves a point as the template does, scaled as the teeth are, and no longer through the sculpt's stretch of the chin. MEASURED before: mouthShrugLower lifted the chin's underside (point 966) 22.6 mm, the template's 8.2 mm; viseme_FF 13.6 mm. The face player reads the jaw at the middle point jawOpen moves most, by how far it drops; a shape that lifts that point lowers its number"
+    },
     "opsByTemplate": {
       "note": "pushes one template needs and the other does not; counted in that candidate's minutes"
     },

@@ -378,8 +378,42 @@ def make(levels):
         rs, rm = rows[soft[rows]], rows[~soft[rows]]
         if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
             nd[rs] = d[rs] * J
+            sw = MANCFG["sculpt"].get("jawSwing")
+            tl = np.where(part == "teeth_lower")[0]
+            if sw and np.linalg.norm(d[tl], axis=1).max() > 0.001:
+                # below the lips the flesh swings with the jaw from where it hangs on THIS man. His chin was sculpted
+                # far down and forward of the template's, out of points that lie under the template's chin, where the
+                # template's move has begun to fade; scaled as the teeth it moved less than the fold under his lip.
+                # A jaw is one stiff thing on a hinge: the further from the hinge, the further it goes. So the row of
+                # lower teeth gives the jaw's stiff move (turn R, shift t), each point keeps the share of that move
+                # the template gave it, and the move is read at the place the point has on this man.
+                Pt, Qt = P0[tl], P0[tl] + d[tl]
+                cp, cq = Pt.mean(0), Qt.mean(0)
+                U, _s, Vt = np.linalg.svd((Pt - cp).T @ (Qt - cq))
+                R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
+                tt = cq - R @ cp
+                r0 = P0[rs] @ R.T + tt - P0[rs]
+                share = np.clip((d[rs] * r0).sum(1) / np.maximum((r0 * r0).sum(1), 1e-12), 0, 1)
+                own = d[rs] - share[:, None] * r0                  # what is not the jaw's stiff move: the lips' own
+                Ps = cm + (W[rs] - Wc) / J                          # his point, seen in the frame the teeth are placed from
+                swing = share[:, None] * (Ps @ R.T + tt - Ps) * J + own * J
+                fr = MANCFG["sculpt"]["formsFrame"]
+                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                nd[rs] = nd[rs] + blend[:, None] * (swing - nd[rs])
+                REC.setdefault("jaw_swing", {})[k] = dict(turn_degrees=round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2),
+                                                          teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
+                                                          points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
         else:
             nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+            sw = MANCFG["sculpt"].get("jawSwing")
+            if sw and sw.get("lipShapesBelowAsTheTeeth"):
+                # below the lips the sculpt drew the chin far down, and a move carried through that stretch came out
+                # up to 2.75 times the template's (mouthShrugLower lifted the chin's underside 22.6 mm, the template's
+                # 8.2 mm). The flesh hangs lower; the muscles do not move it further. Below the band the lips' and the
+                # cheeks' shapes move a point as the template does, scaled as the teeth are.
+                fr = MANCFG["sculpt"]["formsFrame"]
+                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
@@ -423,7 +457,7 @@ def make(levels):
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
-    H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0)
+    H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
@@ -975,6 +1009,8 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
+            np.savez(os.environ["LOOK_DUMP"] + ".shapes.npz", **{k: v.astype(np.float32) for k, v in H["shapes"].items() if not k.startswith("+")})
+            np.savez(os.environ["LOOK_DUMP"] + ".template.npz", **{k: v.astype(np.float32) for k, v in H["shapes0"].items()})
             np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"], close=H["shapes"]["mouthClose"], eyes=np.array([list(e["c"]) + [e["r"]] for e in H["eyes"].values()]),
                      tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
