@@ -10,7 +10,6 @@ import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { sound as pageSound, system as sound } from "../sound";
 import { system as ui } from "../ui/system";
-import { handsStandIn } from "./standins/hands";
 import { movesStandIn } from "./standins/moves";
 import { talkJoin, type TalkJoin } from "../talk";
 import type { System } from "./world";
@@ -32,14 +31,19 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   const { playerByHands, ...rest } = setup;
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
-    // The hands: the real system in a night played by hands. In every other night no hand plays, and the
-    // stand-in copies the tick's inputs: MEASURED Dec 2, 2026, the real hands' step costs about 68
-    // microseconds a tick with both hands still (the whole list about 200), which took the whole-night
-    // tests of tests/men.test.ts past their limit. The real one goes into every night once its step is cheap.
-    playerByHands ? handsSystem(tablePort) : handsStandIn(),
+    // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
+    // (STATED by its owner at f305f04: 5 to 10 microseconds a tick), so a night with no hand playing has it too.
+    handsSystem(tablePort),
     things, //                              src/scenes/table (real: every loose thing of the table)
-    // The moves: read off the hands in a night played by hands (real); named outright, or the made-up
-    // player's by name, in every other night (the stand-in of src/core/standins/moves.ts). Never both.
+    // The moves: read off the hands in a night played by hands (the real reader of src/hands); named outright,
+    // or the made-up player's by name, in every other night (the stand-in of src/core/standins/moves.ts).
+    // Never both: one reader of the presses "move:<json>" in a list.
+    // TRIED Dec 2, 2026, 3:30 AM MT, at the hands' cf0c486: the real reader in the by-name night too (it read
+    // the named presses, the stand-in gave only the made-up player's moves). The second "show" of seed 2 is
+    // gone (tests/engine.test.ts, "plays a hand from moves a script names by tick" passed), but MEASURED in
+    // seed 3: after the made-up player staked the keys by name at tick 93060, the real reader read the keys
+    // the table had put past the line and told "stake_keys" again at tick 93175, which the game refused
+    // (move_refused, not_now), so the night was no longer the night on paper. So it stays out of a by-name night.
     playerByHands ? movesSystem(tablePort) : movesStandIn(),
     game, //                                src/game (real)
     sal, //                                  src/scenes/sal (real)
@@ -50,5 +54,5 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: playerByHands ? [] : ["hands", "moves"] };
+  return { systems, talk, game, standIns: playerByHands ? [] : ["moves"] };
 };
