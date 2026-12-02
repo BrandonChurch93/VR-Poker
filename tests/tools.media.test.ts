@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { CUT_FADE, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, soundLogOf, whyNot } from "../tools/mix.mjs";
+import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, roadOf, soundLogOf, whyNot } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf, busyClips } from "../tools/clip.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -174,6 +174,12 @@ describe("mix", () => {
     put("audio/voice/cuts/L2.02.wav", wav([[0, 0.4, 250, -12]], 0.4));
     put("audio/voice/source/L3.03.take1.wav", wav([[0, 0.4, 250, -12]], 0.4));
     put("outside.wav", wav([[0, 0.2, 500, -12]], 0.2));
+    // A piece's own cut, as the shipping command will write it; a whole take that is as long as its piece but
+    // ships turned up; a file in a cuts folder that is not of the piece's length.
+    put("audio/sfx/cuts/own.x.piece1.wav", wav([[0, 0.3, 700, -12]], 0.3));
+    put("audio/sfx/cuts/loop.x.piece1.wav", wav([[0, 1, 120, -20]], 1));
+    put("audio/sfx/source/same.x.take1.wav", wav([[0, 0.3, 700, -12]], 0.3));
+    put("audio/sfx/cuts/long.x.piece1.wav", wav([[0.2, 0.5, 700, -12]], 0.8));
     const piece = (id: string, index: number, source: string) => ({ file: `sfx/${id}`, seconds: 0.2, loop: null, index, id, take: 1, source });
     put("public/audio/manifest.json", JSON.stringify({
       version: 1,
@@ -182,6 +188,10 @@ describe("mix", () => {
         "tail.x": { kind: "sound", pieces: [piece("tail.x", 0, "audio/sfx/source/tail.x.take1.wav")] },
         "gone.x": { kind: "sound", pieces: [piece("gone.x", 0, "audio/sfx/source/gone.x.take1.wav")] },
         "out.x": { kind: "sound", pieces: [piece("out.x.1", 0, "../outside.wav"), piece("out.x.2", 1, join(base, "outside.wav"))] },
+        "own.x": { kind: "sound", pieces: [{ ...piece("own.x.1", 0, "audio/sfx/cuts/own.x.piece1.wav"), seconds: 0.3 }] },
+        "loop.x": { kind: "loop", pieces: [{ ...piece("loop.x", 0, "audio/sfx/cuts/loop.x.piece1.wav"), seconds: 2, loop: { start: 0.5, end: 1.5 } }] },
+        "same.x": { kind: "sound", pieces: [{ ...piece("same.x", 0, "audio/sfx/source/same.x.take1.wav"), seconds: 0.3 }] },
+        "long.x": { kind: "sound", pieces: [{ ...piece("long.x.1", 0, "audio/sfx/cuts/long.x.piece1.wav"), seconds: 0.3 }] },
         "L1.01": { kind: "line", pieces: [{ file: "voice/L1.01", seconds: 0.5, loop: null, index: 0, id: "L1.01", take: 1, source: "audio/voice/cuts/L1.01.wav" }] },
       },
       record: {
@@ -189,6 +199,10 @@ describe("mix", () => {
           { id: "tick.x.1", gainDb: 0, cut: { start: 0.5, end: 0.7 }, seconds: 0.2 },
           { id: "tick.x.2", gainDb: -6, cut: { start: 1.5, end: 1.8 }, seconds: 0.3 },
           { id: "tail.x", gainDb: 0, seconds: 0.25 },
+          { id: "own.x.1", gainDb: -6, cut: { start: 0.1, end: 0.2 }, seconds: 0.3 },
+          { id: "loop.x", gainDb: -3, seconds: 1, loop: { seconds: 1 } },
+          { id: "same.x", gainDb: -6, seconds: 0.3 },
+          { id: "long.x.1", gainDb: 0, cut: { start: 0.2, end: 0.5 }, seconds: 0.3 },
         ],
         voice: [{ id: "L1.01", gainDb: 0, seconds: 0.5 }],
       },
@@ -201,7 +215,7 @@ describe("mix", () => {
     expect(readManifest(join(dir, "no-repo"))).toBeNull();
     const of = (row: Record<string, unknown>, o: Record<string, unknown> = {}) => candidates(plainRow({ tick: 0, ...row }), cfg, { base, manifest, ...o });
     // The row's `take` is the piece's `index`; the record says which stretch of the source the piece is.
-    expect(of({ id: "tick.x", take: 1 })).toEqual([{ file: join(base, "audio/sfx/source/tick.x.take1.remake.wav"), cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3, by: "the list's source" }]);
+    expect(of({ id: "tick.x", take: 1 })).toEqual([{ file: join(base, "audio/sfx/source/tick.x.take1.remake.wav"), by: "the list's source", piece: { seconds: 0.2, loopSeconds: null }, cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3 }]);
     expect(of({ id: "tick.x" })[0]).toMatchObject({ cut: { start: 0.5, end: 0.7 }, gainDb: 0 });
     // A sound the list does not hold has no file, though one lies under the name the mix used to build.
     expect(existsSync(join(base, "audio/sfx/source/tick.y.take1.wav"))).toBe(true);
@@ -212,11 +226,11 @@ describe("mix", () => {
     expect(of({ id: "out.x" })).toEqual([]);
     expect(of({ id: "out.x", take: 1 })).toEqual([]);
     // A line: the list's source; a line the list does not hold yet: its cut, and never audio/voice/source.
-    expect(of({ id: "L1.01", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L1.01.wav"), cut: null, gainDb: 0, seconds: 0.5, by: "the list's source" }]);
-    expect(of({ id: "L2.02", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L2.02.wav"), cut: null, gainDb: 0, seconds: null, by: "audio/voice/cuts" }]);
+    expect(of({ id: "L1.01", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L1.01.wav"), by: "the list's source", piece: { seconds: 0.5, loopSeconds: null }, cut: null, gainDb: 0, seconds: 0.5 }]);
+    expect(of({ id: "L2.02", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L2.02.wav"), by: "audio/voice/cuts", piece: null, cut: null, gainDb: 0, seconds: null }]);
     expect(of({ id: "L3.03", kind: "line" }).map((c: { file: string }) => c.file)).toEqual([join(base, "audio/voice/cuts/L3.03.wav")]);
     const music = cfg.music.radio[0];
-    expect(of({ id: music.id, kind: "music" })).toEqual([{ file: join(base, cfg.music.sourceDir, music.file), cut: null, gainDb: 0, seconds: null, by: "music in the config" }]);
+    expect(of({ id: music.id, kind: "music" })).toEqual([{ file: join(base, cfg.music.sourceDir, music.file), by: "music in the config", piece: null, cut: null, gainDb: 0, seconds: null }]);
     // --sounds DIR is looked in first.
     expect(of({ id: "tick.x" }, { sounds: "/s" }).map((c: { file: string }) => c.file)).toEqual(["/s/tick.x.take1.wav", "/s/tick.x.wav", join(base, "audio/sfx/source/tick.x.take1.remake.wav")]);
     for (const row of [{ id: "tick.x" }, { id: "L1.01", kind: "line" }, { id: "L2.02", kind: "line" }, { id: music.id, kind: "music" }]) for (const c of of(row)) expect(c.file).not.toContain("public/");
@@ -261,8 +275,47 @@ describe("mix", () => {
     expect(at(1.0, 1.35)).toBeGreaterThan(0.001); // the line, 1.0 to 1.4 s
     expect(at(1.55, 1.7)).toBeGreaterThan(0.001); // tail.x, 1.5 to 1.75 s
     expect(at(1.8, 3.0)).toBe(0);
+    expect(m.used["sound|tick.x|1"]).toMatchObject({ road: "b", sourceSeconds: 2.5 });
+    expect(m.used["line|L2.02|0"]).toMatchObject({ road: "whole" });
     const again = mixTake(take2, cfg, { base, reverb: false });
     expect(sha256(wavBytes(again.left, again.right))).toBe(sha256(wavBytes(m.left, m.right)));
+  }, slow);
+  it("plays a piece's own cut whole, with no gain and no fade added, and names the road each sound took", () => {
+    const base = madeUp();
+    const manifest = readManifest(base);
+    const of = (id: string) => candidates(plainRow({ tick: 0, id }), cfg, { base, manifest })[0];
+    expect(OWN_CUT_WITHIN_SECONDS).toBe(0.03);
+    // Road a: in a folder named cuts and of the piece's length, within 0.03 s; for a loop shipped wrapped, of its loop's stretch.
+    expect(roadOf(of("own.x"), 0.3).road).toBe("a");
+    expect(roadOf(of("own.x"), 0.329).road).toBe("a");
+    expect(roadOf(of("own.x"), 0.34).road).toBe("b");
+    expect(roadOf(of("loop.x"), 1).road).toBe("a");
+    expect(roadOf(of("loop.x"), 1.5).road).toBe("b");
+    // Road b: a whole take as long as its piece, outside a cuts folder, keeps the gain it ships at; a file in a
+    // cuts folder that is not of the piece's length is cut by the record.
+    expect(roadOf(of("same.x"), 0.3)).toMatchObject({ road: "b", why: expect.stringContaining("not in a folder named cuts") });
+    expect(roadOf(of("long.x"), 0.8)).toMatchObject({ road: "b", why: expect.stringContaining("not of the piece's length") });
+    expect(roadOf(of("tick.x"), 2.5).road).toBe("b");
+    expect(roadOf(candidates(plainRow({ tick: 0, id: "L1.01", kind: "line" }), cfg, { base, manifest })[0], 0.5).road).toBe("a");
+    expect(roadOf(candidates(plainRow({ tick: 0, id: "L2.02", kind: "line" }), cfg, { base, manifest })[0], 0.4).road).toBe("whole");
+    const quiet = { ...cfg, mix: { ...cfg.mix, programLufs: -60 } };
+    const one = (id: string, kind = "sound") => mixTake(take([{ tick: 0, id, kind }], 60), quiet, { base, reverb: false });
+    const own = one("own.x"), same = one("same.x"), long = one("long.x"), line = one("L1.01", "line");
+    // The record of the list would cut own.x to 0.1 s and turn it down 6 dB; its own cut is played whole as it is.
+    expect(own.used["sound|own.x|0"]).toMatchObject({ road: "a", cut: null, gainDb: 0, seconds: 0.3, sourceSeconds: 0.3 });
+    expect(own.used["sound|own.x|0"].file).toContain("audio/sfx/cuts/own.x.piece1.wav");
+    expect(same.used["sound|same.x|0"]).toMatchObject({ road: "b", cut: null, gainDb: -6, seconds: 0.3 });
+    expect(long.used["sound|long.x|0"]).toMatchObject({ road: "b", cut: { start: 0.2, end: 0.5 }, gainDb: 0, seconds: 0.3, sourceSeconds: 0.8 });
+    expect(line.used["line|L1.01|0"]).toMatchObject({ road: "a", seconds: 0.5 });
+    // The same tone by the two roads in one mix: the take turned down 6 dB by the record stands 6 dB under the own cut.
+    const both = mixTake(take([{ tick: 0, id: "own.x" }, { tick: 30, id: "same.x" }], 60), quiet, { base, reverb: false });
+    const db = (m: { left: Float32Array }, from: number, to: number) => 20 * Math.log10(rms(m.left, Math.round(from * RATE), Math.round(to * RATE)));
+    expect(db(both, 0.05, 0.25) - db(both, 0.55, 0.75)).toBeCloseTo(6, 1);
+    const level = (m: { left: Float32Array }) => db(m, 0.05, 0.25);
+    // No fade added to an own cut: its last 0.02 s are as loud as its middle, where a stretch cut by the record is faded out.
+    const end = (m: { left: Float32Array }) => db(m, 0.28, 0.3);
+    expect(end(own)).toBeGreaterThan(level(own) - 1);
+    expect(end(long)).toBeLessThan(level(long) - 3);
   }, slow);
   it("hears from the take's head when it has one, else from the seat", () => {
     const t = { ...take([]), ticks: 2, tracks: { head: { width: 6, rows: [0, 1, 2, 0, 0, 0, 3, 4, 5, 0, 0, 0, 6, 7, 8, 0, 0, 0] } } };

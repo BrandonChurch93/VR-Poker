@@ -11,12 +11,20 @@
 //   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb).
 // It reads the WAV sources under audio/, never the files that ship, and it never builds a source's path
 // (Decision B26): public/audio/manifest.json names each kept piece's `source` and its `index`, and a row's
-// `take` is the index of the piece the game chose (src/sound/log.ts). The list's `record.sfx` says which
-// stretch of the source the piece is (`cut`, seconds in the source) and by how much it was turned up or down
-// to ship (`gainDb`): the mix plays that stretch at that level, as the shipped file does, and where the
-// record names a shorter length than the source (a tail trimmed away) it stops there. A line the list does
-// not hold yet is read from audio/voice/cuts/<line id>.wav, where the voice cuts live; music the list does
-// not hold from `music` in the config. --sounds DIR is looked in first, for <id>.take<N>.wav and <id>.wav.
+// `take` is the index of the piece the game chose (src/sound/log.ts). Two roads, the first that fits (the
+// lead, Dec 2, 2026, 2:34 AM MT), and the mix's record names the road each sound took:
+//   (a) the source is a cut of its own: a file in a folder named `cuts` (audio/voice/cuts, audio/sfx/cuts)
+//       whose length is within 0.03 s of the piece's `seconds` (of its loop's stretch, for a loop shipped
+//       wrapped). It is played whole, with no gain and no fade added: the cutting is the shipping command's.
+//   (b) otherwise the list's `record.sfx` says which stretch of the source the piece is (`cut`, seconds in the
+//       source) and by how much it was turned to ship (`gainDb`): the mix plays that stretch at that level with
+//       the shipping command's two fades, and where the record names a shorter length than the source (a tail
+//       trimmed away) it stops there. With nothing in the record the source is played whole.
+// A file of the piece's own length outside a `cuts` folder goes by (b): by length alone a whole take that is
+// as long as its piece would lose the gain it ships at (MEASURED on the buyer's list of 2:26 AM MT: 13 pieces).
+// A line the list does not hold yet is read from audio/voice/cuts/<line id>.wav, where the voice cuts live;
+// music the list does not hold from `music` in the config. --sounds DIR is looked in first, for
+// <id>.take<N>.wav and <id>.wav.
 // A take of the game (vr-poker-world-take) keeps the night's sound rows so far: what began before the take and
 // still sounds at its start is heard from where it then is.
 // With no sound file yet, the row is logged and skipped: a missing file is never a failure. A take with no
@@ -59,14 +67,18 @@ const inside = (base, path) => {
   return rel && !rel.startsWith("..") && !isAbsolute(rel) ? file : null;
 };
 
+/** How far a source's length may be from its piece's and still be the piece's own cut, in seconds. */
+export const OWN_CUT_WITHIN_SECONDS = 0.03;
+
 /**
- * Where a row's sound is, in the order it is looked for. Each is { file, cut, gainDb, seconds, by }:
- * `cut` the stretch of the file that is the piece (seconds, or null for the whole file), `gainDb` what it was
- * turned by to ship, `seconds` the length the list names for it, `by` which road named the file.
+ * Where a row's sound is, in the order it is looked for. Each is { file, by, piece, cut, gainDb, seconds }:
+ * `by` which road named the file; `piece` what the list says of the piece that ships ({ seconds, loopSeconds },
+ * or null); `cut`, `gainDb` and `seconds` what the list's record says of its source (the stretch that is the
+ * piece, what it was turned by to ship, the length it ships at).
  * Pure but for the config and the list handed in: no path of a sound is built here.
  */
 export const candidates = (row, cfg, { sounds = null, base = root, manifest = null } = {}) => {
-  const whole_ = (file, by) => ({ file, cut: null, gainDb: 0, seconds: null, by });
+  const whole_ = (file, by) => ({ file, by, piece: null, cut: null, gainDb: 0, seconds: null });
   const list = [];
   if (sounds) list.push(whole_(join(sounds, `${row.id}.take${row.take + 1}.wav`), "--sounds"), whole_(join(sounds, `${row.id}.wav`), "--sounds"));
   const item = manifest?.items?.[row.id];
@@ -77,7 +89,12 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
   if (file) {
     const fact = manifest.facts?.get(piece.id) ?? null;
     const cut = fact?.cut && typeof fact.cut.start === "number" && typeof fact.cut.end === "number" && fact.cut.end > fact.cut.start && fact.cut.start >= 0 ? { start: fact.cut.start, end: fact.cut.end } : null;
-    list.push({ file, cut, gainDb: typeof fact?.gainDb === "number" ? fact.gainDb : 0, seconds: typeof fact?.seconds === "number" && fact.seconds > 0 && !fact.loop ? fact.seconds : null, by: "the list's source" });
+    const loop = piece.loop && typeof piece.loop.start === "number" && typeof piece.loop.end === "number" && piece.loop.end > piece.loop.start ? piece.loop.end - piece.loop.start : null;
+    list.push({
+      file, by: "the list's source",
+      piece: { seconds: typeof piece.seconds === "number" && piece.seconds > 0 ? piece.seconds : null, loopSeconds: loop },
+      cut, gainDb: typeof fact?.gainDb === "number" ? fact.gainDb : 0, seconds: typeof fact?.seconds === "number" && fact.seconds > 0 && !fact.loop ? fact.seconds : null,
+    });
   }
   if (row.kind === "line" && !file) list.push(whole_(join(base, "audio", "voice", "cuts", `${row.id}.wav`), "audio/voice/cuts"));
   if (row.kind === "music" && !file) {
@@ -85,6 +102,20 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
     if (m) list.push(whole_(join(base, cfg.music.sourceDir, m.file), "music in the config"));
   }
   return list;
+};
+
+/**
+ * The road a source takes, by its own length in seconds: "a" it is the piece's own cut and is played whole;
+ * "b" the list's record says what of it is the piece; "whole" nothing is known of it but its file. Pure.
+ */
+export const roadOf = (c, lengthSeconds) => {
+  if (c.by !== "the list's source") return { road: "whole", why: `named by ${c.by}; played whole` };
+  const near = (want) => want !== null && Math.abs(lengthSeconds - want) <= OWN_CUT_WITHIN_SECONDS;
+  const ownLength = near(c.piece?.seconds ?? null) || near(c.piece?.loopSeconds ?? null);
+  const inCuts = c.file.split(/[\\/]/).slice(0, -1).includes("cuts");
+  if (ownLength && inCuts) return { road: "a", why: "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added" };
+  const what = [c.cut ? `its stretch ${c.cut.start} to ${c.cut.end} s` : c.seconds !== null && c.seconds < lengthSeconds - 1e-6 ? `its first ${c.seconds} s` : "the whole of it", c.gainDb ? `turned by ${c.gainDb} dB` : "not turned up or down"].join(", ");
+  return { road: "b", why: `the source is ${!inCuts ? "not in a folder named cuts" : "not of the piece's length"}; by the list's record: ${what}` };
 };
 
 /** Why a row has no file, in words for the record. */
@@ -184,8 +215,10 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     if (!cache.has(key)) {
       const c = candidates(row, cfg, { sounds, base, manifest }).find((x) => existsSync(x.file));
       if (c && !decoded.has(c.file)) decoded.set(c.file, decode(c.file));
-      cache.set(key, c ? pieceOf(decoded.get(c.file), c) : null);
-      if (c) used[key] = { file: shown(c.file), sha256: sha256Of(c.file), by: c.by, cut: c.cut, gainDb: c.gainDb, seconds: Number((cache.get(key).length / RATE).toFixed(4)) };
+      const source = c ? decoded.get(c.file) : null;
+      const road = c ? roadOf(c, source.length / RATE) : null;
+      cache.set(key, c ? (road.road === "b" ? pieceOf(source, c) : source) : null);
+      if (c) used[key] = { file: shown(c.file), sha256: sha256Of(c.file), by: c.by, road: road.road, why: road.why, cut: road.road === "b" ? c.cut : null, gainDb: road.road === "b" ? c.gainDb : 0, sourceSeconds: Number((source.length / RATE).toFixed(4)), seconds: Number((cache.get(key).length / RATE).toFixed(4)) };
       else missing[key] = whyNot(row, { manifest });
     }
     return cache.get(key);
@@ -244,6 +277,8 @@ const run = async (argv) => {
   for (const k of missing.slice(0, 12)) console.log(`  skipped, no file yet: ${k}`);
   if (missing.length > 12) console.log(`  and ${missing.length - 12} more (all in the record)`);
   for (const n of m.notes.slice(0, 6)) console.log(`  note, tick ${n.tick}, ${n.id}: ${n.note}`);
+  const roads = Object.values(m.used).reduce((a, u) => ({ ...a, [u.road]: (a[u.road] ?? 0) + 1 }), {});
+  if (Object.keys(m.used).length) console.log(`Sources: ${roads.a ?? 0} the piece's own cut played whole (road a), ${roads.b ?? 0} cut and turned by the list's record (road b), ${roads.whole ?? 0} named another way and played whole; each is in the record.`);
   if (s.skipped && !s.silent) console.log("The mix is not whole: the levels below are of the sounds that have a file, brought to the program level without the rest.");
   console.log(s.silent ? "The mix is silence: no sound of this take has a file yet." : `Loudness ${s.lufs === null ? "not measurable (under 0.4 s of sound)" : `${s.lufs} LUFS (mix.programLufs ${cfg.mix.programLufs}${s.heldByPeak ? "; held under it by the peak limit" : ""})`}, true peak ${s.truePeakDb} dB (mix.truePeakMaxDb ${cfg.mix.truePeakMaxDb}), program gain ${s.programGainDb} dB${overRest === null ? "" : `; the voices stand ${overRest} dB over the rest (mix.voiceOverRestMinDb ${cfg.mix.voiceOverRestMinDb}: ${checks.voiceOverRest ? "met" : "NOT met"})`}.`);
   return 0;
