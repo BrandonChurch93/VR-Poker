@@ -76,6 +76,118 @@ byte for byte (sha256 equal for both sets), so the UVs do not move between bakes
 and 64 samples took 156 s in all and gave a 1,112,824-byte picture with about 30 texels to the metre and white specks
 high on the walls; it was not kept.
 
+## The lamp's group in parts (third owner, Dec 2, 2026)
+
+Why: `request.bake.txt` of the room's look. Under the first bake the wall beside the door, at head height, was darker
+than the strip of wall at the top (0.116 against 0.128, MEASURED on the frame of V1, linear light), where V1's copy
+has 0.272 against 0.080. The look's lamp is a cone 72 degrees wide that is soft from 32.4 degrees; the wall beside
+the door is 84 degrees from straight down as the bulb sees it, so the cone never reached it and the wall had only
+what came back off grey 0.5 things. The approved pictures win over a true bulb (kit/04; lead, Dec 2, 6:43 and 7:01
+AM MT), so the lamp's group is now four parts that are mixed:
+
+```
+lamp = cone x coneDirect + wide x wideDirect + back x (cone x coneBack + wide x wideBack)
+```
+
+- `cone`: the look's lamp as before (`lightGroups.lamp.angleDegrees`, `softness`).
+- `wide`: a light at the bulb, full up to `fullToDegrees` (4) above level and gone by `goneByDegrees` (24) above
+  level, a smooth step between. FITTED to a column of V1's copy on the back wall right of the door (x 1.40 to 1.54 m,
+  under the fitted V1), linear light by height: 0.60 m 0.122; 0.81 m 0.139; 1.01 m 0.192; 1.21 m 0.276; 1.41 m 0.267;
+  1.59 m 0.257; 1.78 m 0.251; 1.96 m 0.232; 2.14 m 0.151; 2.31 m 0.120; 2.45 m 0.084. The wall is as light at 1.8 m
+  as at 1.2 m and fades above 1.96 m: 1.96 m is 8 degrees above the bulb as it sees that wall, 2.45 m is 19 degrees.
+  The shade throws no shadow of the lamp's own light in the lamp's passes (a true shade, closed above, would cut
+  the light off 0.84 m up that wall; V1 has it lit to 1.96 m).
+- `evenAtM` (2.5): the wide light does not fall with distance; everywhere it is as strong as a plain bulb's light is
+  2.5 m away. MEASURED on the copies: V3's left wall, 1.3 m from the lamp, reads 0.11 to 0.18; V1's back wall, 2.5 m
+  from it, reads 0.25 to 0.27. With a plain bulb the frame's left wall read 0.48 to 0.52 (the first bake of the
+  parts).
+- direct and back: each light is baked twice, what falls straight on a surface and what comes back off others.
+  `back` weighs what comes back. What comes back is traced on greys read from the look's own colours
+  (`bake.lamp.greys`: the walls 0.41, the floor 0.04, wood 0.12, steel 0.08, the table's slab 0.1, the rest 0.38), not
+  on 0.5 everywhere. A surface's own colour is still not baked in: the app multiplies by it.
+- The neon and the fill are as they were, on grey 0.5: `--light-groups lamp` keeps their channels byte for byte
+  (MEASURED: equal). The UVs of all twelve still objects are the same as before (MEASURED: equal), so the new
+  picture fits the shapes that were there.
+- The bulb: `lamp.bulbAboveRim` 0.04 -> 0.08 m in `src/scenes/room/layout.ts`, so that the bulb's lowest point is
+  above the rim (V1 hides the bulb). Only `room.lamp.bulb` moved in the shapes files.
+
+- `doorCover` (0.9): the bead curtain as the lamp meets it. In the lamp's passes only, a sheet stands across the
+  doorway at the row of the beads (the layout's place `beads`, z -2.02) and stops that share of the lamp's light; the
+  rest goes through. Why: V1's alcove is dark and pink behind a close curtain (the crop `door's pink` reads 0.134 on
+  V1's copy), and with thin strands alone the alcove was as light as the wall (0.331). MEASURED on the parts: the
+  lamp's light on the alcove's floor 0.2408 -> 0.0202; on the wall beside the door 0.1838 -> 0.1836.
+- A fault that was mended on the way (Dec 2, 2026, 7:22 AM MT): the bake's copies of the bead strand hung at the
+  strand's own place, which is the middle of the room with its top at the floor, so under the floor. No bake before
+  this one had a curtain in the doorway. The copies (and the sheet) now hang where the app hangs the strands. The
+  neon's and the fill's groups were NOT baked again (their channels are kept byte for byte), so they are still as
+  they were with no curtain: a new bake of the neon's group (233 s, film set) is a next step.
+
+The four parts are kept as numbers in `out/work/room-bake/<set>.parts.npz` (about 14 MB a set, not in the repo). The
+three weights (`cone`, `wide`, `back`) need no new bake:
+
+```
+.tools/blender/blender --background --factory-startup --python pipeline/blender/room/mix_light.py -- \
+  public/models/room/room.film.light.png --set film          (5.2 s, MEASURED)
+```
+
+The angles, `evenAtM` and the greys need a new bake of the lamp's group (add `--lamp-lights wide` to bake the wide
+light's two parts only and keep the cone's from the parts file):
+
+```
+.tools/blender/blender --background --factory-startup --python pipeline/blender/room/build_room.py -- \
+  pipeline/blender/room/room.layout.json public/models/room/room.film.glb --set film \
+  --light public/models/room/room.film.light.png --light-groups lamp [--lamp-lights wide]
+```
+
+Without the parts file (a fresh clone) `mix_light.py` cannot run: bake the lamp's group once first.
+
+### What was baked and measured (Dec 2, 2026)
+
+The mix in both sets: `cone` 1.0, `wide` 0.5, `back` 0.5; `lightGroups.lamp.baked` 2.4 (was 2.8).
+
+| | film set | rough set |
+|---|---|---|
+| the lamp's group, four parts (MEASURED) | 413.2 s (86.7, 114.4, 88.6, 123.5) | 523.8 s (98.6, 155.7, 115.1, 154.4), with stills being drawn beside it |
+| the whole run with `--light-groups lamp` | 7 min 3 s | 8 min 51 s |
+| the lamp's group before (one part, grey 0.5) | 164.1 s | 215.7 s |
+| the light picture, bytes | 2,103,138 -> 1,968,893 | 2,051,421 -> 1,892,991 |
+| the shapes file, bytes | 6,946,868 -> 6,946,868 | 1,070,256 -> 1,070,256 (the same size; the bulb moved) |
+
+Against `budgets` (config/showcase.json): every file is under `site.largestFileMb` 10; the light picture is 2048 by
+2048 in three channels as before, so what it holds of `rough.textureMb` 256 is unchanged. The neon's and the fill's
+channels are equal byte for byte before and after in both sets (MEASURED).
+
+The four crops of V1, linear light (boxes as parts of the width and height: wall beside the door 0.70,0.30 to
+0.715,0.40; back wall, top strip 0.62,0.01 to 0.75,0.04, which the request called "ceiling": under the fitted V1 it
+is the back wall from 2.38 to 2.56 m up; wall upper right 0.80,0.03 to 0.93,0.12; door's pink 0.56,0.30 to
+0.60,0.40). All MEASURED:
+
+| crop | V1's copy | before (8cbfbbd) | now |
+|---|---|---|---|
+| wall beside the door | 0.272 | 0.116 | 0.262 |
+| back wall, top strip | 0.080 | 0.128 | 0.080 |
+| wall upper right | 0.097 | 0.065 | 0.136 |
+| door's pink | 0.134 | 0.174 | 0.130 |
+| wall beside the door over top strip (the pass line) | 3.39 | 0.91 | 3.27 |
+
+Not fitted, with numbers (MEASURED on the frames of the mix before the door's sheet, "mix3"): the side walls are
+lighter than their pictures. Left wall on V3: 0.30 and 0.21 against the picture's 0.106 and 0.183. Right wall on V2:
+0.33 to 0.34 against 0.25 to 0.27. Back wall, upper right, on V1: 0.136 against 0.097. The wide light is the same
+all round the bulb; the pictures are not (each picture was made on its own). A weight for the wide light by the
+compass direction it shines in (left 0.55, right 0.78, back 1.0 are the ratios above) would fit each wall to its
+picture; it needs a new bake of the wide light's two parts (3 min 42 s, film set). Not built: next step.
+
+Where two approved pictures disagree (written down, nothing built for it):
+
+- The painted band. V1 shows a band on the back wall (top edge 1.01 m up) and on the left wall (1.09 m). V2 shows
+  none on the right wall. V3 shows no sharp band on the left wall. Ruled (lead, B93): each wall follows the picture
+  that shows it most fully. Built: `materials.plaster.bandOff` (ends on the right wall at z -0.5) and `bandOffLeft`
+  (ends on the left wall at z -0.2). The other road, "one room, one paint job", is not built.
+- The side table. T draws it 0.459 by 0.457 m, square to the room (pixels x 1054 to 1310, y 1126 to 1381 at 558
+  pixels a metre); the build has it so (x 0.469 to 0.925, z 0.58 to 1.033 m, top 0.74 m). V2's copy shows a table
+  top at least 1.2 m along its far edge and turned about 45 degrees (far-left corner at u 0.53 v 0.62, far edge
+  leaving the frame at u 1.0 v 0.585, near-left corner at u 0.55 v 1.0). T wins for where things are (kit/00-README).
+
 The room from nothing, one command: `bash pipeline/blender/room/make_room.sh` (Blender if it is missing, the layout
 file, both sets with their light maps, the room's tests): about 17 minutes on 4 cores, 1 more the first time for
 Blender. STATED: the script was written at the end of the second owner's time and was not run end to end; each of
