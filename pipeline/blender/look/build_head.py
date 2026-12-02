@@ -751,6 +751,58 @@ def builder_shapes(H):
         # and the face player's test failed on the rough head. The ride is read by ride_ring() below instead.
         ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
         H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
+        hold = cg.get("lipsHold")
+        if hold:
+            # the lips keep hold of it: in a small collar round the cigar every other shape moves the lips as one piece,
+            # with the cigar. No ride of a stiff cigar can do it alone: the lips part wider than the cigar at most
+            # speech shapes, and a ride only shares that opening out between over and under (cigar_hold.py, 2 December).
+            # The piece's move (the cigar's ride) is half the upper lip's move plus half the lower lip's in the collar.
+            rc = V + d - a0                                    # with the clench on: the lips lie round the cigar
+            tc, hc, vc = rc @ ax, rc @ hz, rc @ up
+            radc = np.hypot(hc, vc)
+            c2 = (hc / np.maximum(radc, 1e-9)) ** 2            # 1 along the lips, 0 straight up or down
+            flen = hold["fadeAcrossM"] * c2 + hold["fadeUpDownM"] * (1 - c2)
+            wc = (1 - SC.smooth(0.0, 1.0, (radc - r - hold["fullWithinM"]) / flen)) * SC.smooth(-hold["fromInsideM"], -hold["fullFromInsideM"], tc) * softp
+            # the middle of the mouth is left as it was: the closures and the F are read there, away from the cigar (kit/14, 5)
+            wc = wc * SC.smooth(hold["middleFreeM"], hold["middleFullM"], side * V[:, 0])
+            wc_all = wc                                        # the collar all the way round: the cigar's ride is still read on it
+            let_go = None
+            if "innerSideFreeDeg" in hold:
+                # the collar lets go on the side of the cigar that faces the middle of the face: held there, the lips
+                # stayed wrapped round the cigar's inner side while the mouth opened beside it (the peak and the crease
+                # of the lower lip, the hook of the upper; held_end.py table 5). Round the cigar 0 is toward the corner,
+                # 90 up, 180 toward the middle of the face: whole up to the first angle, gone from the second, on both lips.
+                f0, f1 = hold["innerSideFreeDeg"]
+                phi = np.degrees(np.arctan2(np.abs(vc), -side * hc))
+                let_go = SC.smooth(f0, f1, phi) * softp
+                wc = wc * (1 - SC.smooth(f0, f1, phi))
+            lo, hi = (wc_all > 0.5) & skin & (lower > 0.6), (wc_all > 0.5) & skin & (lower < 0.25)
+            core = np.where((wc_all > 0.999) & skin)[0]
+            rides, changed, share = {}, 0, hold.get("lowerLipShare", 0.5)
+            if lo.any() and hi.any() and len(core):
+                for k in list(sh):
+                    if k == cg["shape"] or float(np.linalg.norm(sh[k][wc_all > 0], axis=1).max()) < 1e-4:
+                        continue
+                    m = share * sh[k][lo].mean(0) + (1 - share) * sh[k][hi].mean(0)
+                    # only across the cigar: along its own middle line a lip slides on it and opens no gap, so that part
+                    # of each point's move is kept (the whole move, held stiff, pushed the upper lip back onto the teeth)
+                    across = (m[None] - sh[k]) - ((m[None] - sh[k]) @ ax)[:, None] * ax[None]
+                    dk = sh[k] + wc[:, None] * across
+                    if let_go is not None and hold.get("innerSideUnwraps"):
+                        # where the collar has let go, a lip that shape k itself parts from the cigar gives back the clench's
+                        # parting, as far as its own move covers it: left as it was, the freed lip kept the round of the
+                        # cigar's inner side as a dip and a step beside it. It is never nearer the cigar than the clench put it.
+                        dv = d @ up
+                        own = ((sh[k] - m[None]) @ up) * np.sign(dv)
+                        u = np.where(np.abs(dv) > 1e-5, np.clip(own / np.maximum(np.abs(dv), 1e-9), 0.0, 1.0), 0.0)
+                        dk = dk - (let_go * u)[:, None] * d
+                    dk[np.linalg.norm(dk, axis=1) < LOOK["deltaFloorM"]] = 0.0
+                    sh[k], rides[k] = dk, m
+                    changed += 1
+                H["cigar"].update(hold_ride=rides, hold_core=core, hold_n=len(V))
+            REC["cigar_lips_hold"] = dict(points_in_the_collar=int((wc > 0).sum()), points_held_whole=int(len(core)), lower_lip_points=int(lo.sum()),
+                                          upper_lip_points=int(hi.sum()), shapes_changed=changed,
+                                          jawOpen_ride_mm=[round(float(x) * 1000, 1) for x in rides.get("jawOpen", np.zeros(3))])
     for k in NAMES:
         if k not in sh:
             raise SystemExit(f"FAIL: no shape and no recipe for {k}")
@@ -786,7 +838,7 @@ def cigar_mesh(c, axis):
     """the cigar's own points (from its place a0), faces and materials."""
     V, P, M = [], [], []
     seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
-    stations = [(-c["insideM"], 0.45), (-c["insideM"] + 0.006, 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
+    stations = [(-c["insideM"], 0.45), (-c["insideM"] + c.get("endTaperM", 0.006), 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
     z = axis
     x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
     y = np.cross(z, x)
@@ -801,6 +853,15 @@ def cigar_mesh(c, axis):
     P.append(tuple(range(seg))[::-1]); M.append(0)
     P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
     return V, P, M
+
+
+def ride_vec(H, k):
+    """the cigar's move at shape k = 1. Where the lips hold it (cigar.lipsHold) it is the move of the collar's piece;
+    otherwise the mean move of the ride's skin points."""
+    cg = H["cigar"]
+    if "hold_ride" in cg:
+        return cg["hold_ride"].get(k, np.zeros(3))
+    return H["shapes"][k][ride_ring(H)].mean(0)
 
 
 def ride_ring(H):
@@ -904,8 +965,7 @@ def pose(H, objs, weights, carried=True):
         cg = H["cigar"]
         objs["cigar"].hide_render = not carried
         own = MANCFG["cigar"]["shape"]
-        ring = ride_ring(H)
-        off = sum((w(k) * H["shapes"][k][ring].mean(0) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
+        off = sum((w(k) * ride_vec(H, k) for k in weights if k != own and k in H["shapes"]), np.zeros(3))
         objs["cigar"].location = cg["a0"] + off
 
 
@@ -989,9 +1049,10 @@ def through_table(H, names):
         if not np.abs(d).any():
             continue
         now = odd(V + d)
-        row = dict(shape=k, points=0, deepest_mm=0.0)
+        row = dict(shape=k, points=0, deepest_mm=0.0, with_rest_points=0)     # with_rest_points: the same count with the rest's own points left in
         for n, (f, dep) in now.items():
             new = f & ~rest[n][0]
+            row["with_rest_points"] += int(f.sum())
             row[n] = dict(points=int(new.sum()), of=int(len(f)), deepest_mm=round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
             row["points"] += row[n]["points"]
             row["deepest_mm"] = max(row["deepest_mm"], row[n]["deepest_mm"])
@@ -999,6 +1060,50 @@ def through_table(H, names):
                 row.setdefault("at", [round(float(x), 4) for x in (V + d)[hard[n][new]][np.argmax(dep[new])]])
         rows.append(row)
     return rows
+
+
+def teeth_clear_of_the_lip(H, label):
+    """kit/14, section 9 at rest: no point of the teeth stands in the flesh of a lip. The rule is through_table's own
+    (a ray from the point straight to the front crosses the soft surface an odd number of times). A point that counts
+    so at rest is moved straight back into the mouth, a tenth of a millimetre at a time, until it no longer counts and
+    stands gapM clear of the soft surface; never further than mostM, and a point that cannot be cleared in that is left
+    where it was and named in the record. Only the parts named in sal.json (teethClearOfLipAtRest); no skin is moved."""
+    spec = MANCFG.get("teethClearOfLipAtRest")
+    if not spec or H.get("teeth_cleared"):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in V], [p for p in H["polys"] if soft[p[0]]])
+    front = Vector((0, -1, 0))
+
+    def inside(q):
+        o, hits = Vector(q), 0
+        while hits < 12:
+            hit = tree.ray_cast(o, front, 0.2)
+            if hit[0] is None:
+                break
+            hits += 1
+            o = hit[0] + front * 1e-5
+        return hits % 2 == 1
+    moved, left = [], 0
+    for n in spec["parts"]:
+        for i in np.where(part == n)[0]:
+            q0 = tuple(float(x) for x in V[i])
+            if not inside(q0):
+                continue
+            for st in range(1, int(round(spec["mostM"] / 0.0001)) + 1):
+                q = (q0[0], q0[1] + st * 0.0001, q0[2])
+                if not inside(q) and tree.find_nearest(Vector(q))[3] >= spec["gapM"]:
+                    V[i] = q
+                    moved.append(st * 0.1)
+                    break
+            else:
+                left += 1
+    H["teeth_cleared"] = True
+    REC.setdefault("teeth_cleared_of_the_lip_at_rest", {})[label] = dict(points_moved=len(moved), furthest_mm=round(max(moved), 1) if moved else 0.0,
+                                                                        mean_mm=round(float(np.mean(moved)), 2) if moved else 0.0, not_cleared=left)
 
 
 # ---------------------------------------------------------------- stills
@@ -1296,6 +1401,10 @@ def fit_speech(H, tier):
                             lower_lip_to_upper_teeth_mm=round(float(np.sqrt(((a[:, None] - b[None]) ** 2).sum(2)).min()) * 1000, 2),
                             teeth_edge_z_mm=round(edge * 1000, 2))
     REC.setdefault("speech_fit", {})[tier] = out
+    cgd = H.get("cigar")
+    if cgd and "hold_ride" in cgd and cgd.get("hold_n") == len(V):       # the two fitted shapes are mixes of held units: their ride is read again
+        for k in ("viseme_PP", "viseme_FF"):
+            cgd["hold_ride"][k] = sh[k][cgd["hold_core"]].mean(0)
 
 
 PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5}
@@ -1319,8 +1428,7 @@ def export(H, names, path):
     pa.data.foreach_set("value", np.array([PART_NUMBER.get(p, 0) for p in H["part"]], dtype=np.float32))
     if "cigar" in objs:        # the cigar rides on the lips: its place is its rest place plus, for each shape, weight x rideM
         cg, own = H["cigar"], MANCFG["cigar"]["shape"]
-        ring = ride_ring(H)
-        ride = {k: H["shapes"][k][ring].mean(0) for k in names if k != own}
+        ride = {k: ride_vec(H, k) for k in names if k != own}
         objs["cigar"]["rideM"] = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
         objs["cigar"]["ridesOn"] = "head"
     t = time.perf_counter()
@@ -1345,6 +1453,7 @@ def main():
     H = make(levels) if levels else H0
     H["lids"] = fit_blink(H, "film")
     fit_speech(H, "film")
+    teeth_clear_of_the_lip(H, "film")
     lap("build_film")
     REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
@@ -1363,6 +1472,20 @@ def main():
     REC["mouth_checks"] = mouth_checks(H)
     if "--through" in FLAGS:
         REC["through"] = through_table(H, NAMES)
+        rows_ = REC["through"][1:]
+        # the table's own notes (ruling B171): both counts, and why the first can grow when the rest gets clean
+        REC["through_notes"] = dict(
+            how="a row's points and deepest_mm are what the shape alone adds: the points that count at rest are taken off every row. "
+                "with_rest_points is the same count with the rest's points left in. When a point is cleared at rest it is no longer taken "
+                "off, so points can read higher in a row where the lip still comes onto it at the shape's full value, while with_rest_points "
+                "does not grow.",
+            rest_points=sum(v["points"] for v in REC["through"][0].values() if isinstance(v, dict)),
+            sum_rest_taken_off=sum(r["points"] for r in rows_), sum_rest_left_in=sum(r["with_rest_points"] for r in rows_),
+            rows_with_points=sum(1 for r in rows_ if r["points"]), rows=len(rows_),
+            five_worst=[dict(shape=r["shape"], points=r["points"], deepest_mm=r["deepest_mm"]) for r in sorted(rows_, key=lambda r: (-r["points"], -r["deepest_mm"]))[:5]],
+            measured_2026_12_02="before teethClearOfLipAtRest (head 366d12b9): rest 6 of 280 upper teeth at 1.15 mm, sum 742 with the rest taken off, 1,086 left in, "
+                                "39 rows with points. After: rest 0, sum 881 both ways, 41 rows with points, no row has more with the rest left in, 38 rows have fewer. "
+                                "kit/14, section 9, is met at rest for the teeth and is still NOT met for every shape alone.")
         lap("through")
     objs = build_objects(H, NAMES, extra={f"{sn}:{k}": d for sn, ss in H.get("speech_sets", {}).items() for k, d in ss.items()})
     lap("objects")
@@ -1384,6 +1507,7 @@ def main():
         rn = [k for k in NAMES if k in used]
         if H0 is not H:
             fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
+        teeth_clear_of_the_lip(H0, "rough")
         HR = H0
         how = "template layout as it comes"
         target = rough_b

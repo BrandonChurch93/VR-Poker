@@ -12,6 +12,8 @@
 //   node pipeline/sound/sound.mjs check        does the ledger add up, is every kept file in it
 //   node pipeline/sound/sound.mjs plan         the projection: every row of elevenlabs.order, spent, left, the cap, the megabytes that ship
 //   node pipeline/sound/sound.mjs next         the next call the order allows, as one line of JSON
+//   node pipeline/sound/sound.mjs roads --id <sound id> [--take <n>] [--remake]   where a kept `one` take stands on the roads at no cost (no call, writes nothing)
+//   node pipeline/sound/sound.mjs roads --id <sound id> [--take <n>] [--remake] --none "<why>" [--described "<words>"]   writes that no road passes: the one remake comes due (no call)
 //   node pipeline/sound/sound.mjs ship [--id <sound id> | --piece <key>]   encode the kept takes into the two sets under public/audio/ (no call)
 //   node pipeline/sound/buyer.mjs --calls <n>  buys down the order: one call, ship, commit, push, then the next
 //
@@ -42,15 +44,15 @@ import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
 import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD } from "./lib/ship.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
-import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
-import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
+import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS, NAMED_APART } from "./lib/pieces.mjs";
+import { checksFor, NO_CUT_PASSES, ROADS_TRIED, oneRoads, roadsMeasure, mayRuleOut, readOneSilence } from "./lib/shape.mjs";
 import { readWholeEvents, planWholeEvents, countedNote, shortWords } from "./lib/events.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
-import { shipSound, shipVoice, shipDecodeTest, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -248,7 +250,12 @@ const cmdCheck = () => {
   console.log(`Ledger: ${rows.length} rows, ${total} of ${E.cap} credits, ${kept.length} kept files.`);
   for (const x of faults) console.log(`  FAULT: ${x}`);
   console.log(faults.length ? "The ledger does not add up." : "The ledger adds up.");
-  process.exit(faults.length ? 2 : 0);
+  // The list's levels (Decision B152): a band row with `lufs` and no `lufsAfterBand` fails the check, the row named.
+  const listFile = MANIFEST();
+  const listFaults = fs.existsSync(listFile) ? bandLevelFaults(JSON.parse(fs.readFileSync(listFile, "utf8")).items) : [];
+  for (const x of listFaults) console.log(`  FAULT: ${x}`);
+  if (listFaults.length) console.log(`The list's levels do not hold: ${listFaults.length} ${listFaults.length === 1 ? "piece" : "pieces"} through a band with no lufsAfterBand.`);
+  process.exit(faults.length || listFaults.length ? 2 : 0);
 };
 
 /** Closes a row that was planned and never closed (a call that was cut off), by the failed-call rule. */
@@ -1345,7 +1352,7 @@ const cmdShip = () => {
     if (isBed(row)) for (const e of entries) lines.push(`- \`${e.id}\`: its loudness as the mix measures it (M31; \`levelLufs\` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.foldLufs ?? e.files[x.name]?.lufs ?? "none"} LUFS (${e.files[x.name]?.measure ?? "not measured"})`).join(", ")}. The row is a bed by the mix's rule (order 1, a loop, or the group beds).`);
     for (const e of entries) if (ctx.sets.some((x) => e.files[x.name]?.lufsOver)) lines.push(`- \`${e.id}\`: the page plays this row with no place (its row of the sound log has source "${NO_PLACE_ROWS.get(row.id)}" and no \`at\`), each channel as it is. By the manager's call M42 (Dec 2, 2026, 7:53 AM MT) its listed loudness is BS.1770 over BOTH channels of the shipped file (\`levelLufs\` of tools/lib/mixer.mjs given the two channels), not the one-channel number of the line above: ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufsBothChannels ?? "none"} LUFS over both channels (listed as ${e.files[x.name]?.lufs ?? "none"}), ${e.files[x.name]?.foldLufs ?? "none"} as one channel`).join("; ")}. MEASURED. No file was changed.`);
     for (const e of entries) if (e.levelListed) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${e.id}\` ${e.levelListed}`);
-    for (const e of entries) if (ctx.sets.some((x) => e.files[x.name]?.bandHz)) lines.push(`- \`${e.id}\`: its loudness after its band (M39; \`narrowBand\` and \`levelLufs\` of tools/lib/mixer.mjs on the whole shipped file, one channel; the band is ${e.files[ctx.sets[0].name].bandHz.join(" to ")} Hz, by \`speakerBand\` of tools/mix.mjs): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufsAfterBand ?? "none"} LUFS after, ${e.files[x.name]?.lufsBeforeBand ?? "none"} before (the band changes it by ${e.files[x.name]?.bandChangesDb ?? "none"} dB)`).join("; ")}. MEASURED; the list carries \`lufsAfterBand\`. No file was changed.`);
+    for (const e of entries) if (ctx.sets.some((x) => e.files[x.name]?.bandHz)) lines.push(`- \`${e.id}\`: its loudness after its band (M39; the mixer's own \`lufsAfterBand\` of tools/lib/mixer.mjs on the whole shipped file, one channel; the band is ${e.files[ctx.sets[0].name].bandHz.join(" to ")} Hz, by \`speakerBand\` of tools/mix.mjs): ${ctx.sets.map((x) => `${x.name} ${e.files[x.name]?.lufsAfterBand ?? "none"} LUFS after, ${e.files[x.name]?.lufsBeforeBand ?? "none"} before (the band changes it by ${e.files[x.name]?.bandChangesDb ?? "none"} dB)`).join("; ")}. MEASURED; the list carries \`lufsAfterBand\`. No file was changed.`);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
     m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
@@ -1532,6 +1539,103 @@ const cmdGate = () => {
   console.log(writeGate({ ledger: rows, plan: planNow(rows), notKept: notKeptNow(rows), out: typeof out === "string" ? out : null }));
 };
 
-const commands = { gate: cmdGate, events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+/**
+ * The roads at no cost of a kept `one` take (kit/addenda/008, section 3.2; the manager's calls M16, M44 and M47;
+ * the lead's Decisions B22 and B141). No call is made and no check is changed.
+ *
+ *   roads --id <row> [--take <n>] [--remake]
+ *     Measures the take and says where it stands and what the buyer does next. Writes nothing.
+ *   roads --id <row> [--take <n>] [--remake] --none "<why no road passes>" [--described "<the blind descriptions>"]
+ *     Writes on the take's own ledger row that the roads were tried and none passes. A first take's one remake
+ *     then comes due by the order (`next`, the loop, `buy --remake`); a remake so marked leaves its take failed.
+ *     It refuses where a road still stands by the measure (`mayRuleOut`), so a word alone opens no paid call.
+ *
+ * The two cases this closes (B141): a held take (its note says `one sound, no hole` failed) whose roads fail had no
+ * way to its remake; and a take of a row whose words name a late sound (M44, M47) that passed only because that
+ * sound was trimmed away had a ledger that said "checks passed", so no remake was ever due.
+ */
+const cmdRoads = () => {
+  const id = flag("id");
+  const row = sounds().find((x) => x.id === id);
+  if (!row) fail(`No sound row "${id}" in sound/sounds.json. Nothing was written.`);
+  if (row.kind !== "one" || row.loop === true) fail(`"${id}" is of kind ${row.loop === true ? "loop" : row.kind}: these roads are for a \`one\` take (kit/addenda/008, section 3.2). A loop's own check tries its cut by itself (section 3.3). Nothing was written.`);
+  const take = Number(flag("take", 1)) || 1;
+  const isRemake = flag("remake") !== null;
+  const name = `${id}.take${take}${isRemake ? ".remake" : ""}.wav`;
+  const file = path.join(P.source, name);
+  if (!fs.existsSync(file)) fail(`${rel(file)} is not there: no kept take to measure. Nothing was written.`);
+  const rows = readLedger(P.ledger).map((r) => ({ ...r }));
+  let index = -1;
+  rows.forEach((r, i) => {
+    if (r.row_id === id && r.kind === "sound" && r.note.includes(`kept ${name}`) && !BAD_CALL.test(r.note)) index = i;
+  });
+  if (index < 0) fail(`The ledger has no row that kept ${name}. Nothing was written.`);
+  const d = decode(file);
+  const named = Boolean(NAMED_APART[id]);
+  const several = eventKind(row).kind === "several sounds";
+  const data = readOneSilence();
+  const r = oneRoads(d.mono, d.rate, { checks: E.checks, own: checksFor(row, E.checks, name, data), named, several, maxSeconds: data.maxSeconds });
+  const measure = roadsMeasure(r, E.checks);
+  const says = checksSay(rows[index].note);
+  const ruledOut = rows[index].note.includes(NO_CUT_PASSES);
+  const words = named ? `its words name sounds that come apart in time (the manager's call ${NAMED_APART[id]})` : several ? "its event is more than one sound (pipeline/sound/lib/pieces.mjs)" : "its words name one sound";
+  const entry = r.ownSeconds !== null ? `"${id}": { "seconds": ${r.ownSeconds}, "files": { "${name}": { "hole": ${Math.round(r.over[0] * 1000) / 1000}, "heard": ["<each blind description, word for word>"] } }, "reason": "<the call, the hole, where the last sound stands>" }` : null;
+  const todo = [];
+  if (ruledOut) todo.push("The ledger says already that no cut of the take passes. Nothing more is written for it.");
+  else if (r.state === "whole") todo.push("It passes as it came back: nothing is trimmed and nothing is held. Whether every sound the words name is in it is for the blind description (kit/addenda/006); a description fails no take and buys no remake (M25).");
+  else if (r.state === "own number") todo.push(`It passes whole with the row's own oneSilenceMaxSeconds: the first road passed and nothing is trimmed.${says === "passed" ? "" : ` Type: node pipeline/sound/sound.mjs recheck "the row's own oneSilenceMaxSeconds for ${name}", then ship --id ${id}, then gate.`}`);
+  else if (r.state === "trimmed") todo.push(`It passes with ${r.ticks.ticks.length} stray tick${r.ticks.ticks.length === 1 ? "" : "s"} trimmed away with the tail, and the row's words name no late sound: the trim stands (kit/addenda/008, section 3.2). Nothing to do.`);
+  else {
+    if (r.state === "trimmed, named") todo.push(`It passed only with ${r.ticks.ticks.length} late stretch${r.ticks.ticks.length === 1 ? "" : "es"} under 0.05 s trimmed away (${r.ticks.ticks.map((k) => `${f(k.start)} s for ${f(k.seconds, 3)} s`).join(", ")}), and ${words}: that may be a sound the words name, so the take does not ship trimmed (M44, M47). It goes the first road.`);
+    else todo.push(`It fails \`one sound, no hole\` and no trim mends it: the take is held (M16). ${several ? `The row's road is the first one (${words}): its own oneSilenceMaxSeconds.` : `The row's road is the second one (${words}): a cut at the hole, the loudest whole stretch kept and described blind by itself. The lead decides it (a held \`one\` take comes to the lead each time).`}`);
+    if (several && r.mayOwn) todo.push(`THE FIRST ROAD IS OPEN BY THE MEASURE (one hole of ${f(r.over[0])} s, no longer than ${r.maxSeconds} s). Describe the whole take blind (a nameless copy, the one question, three asks at the most). If it misses nothing in sounds_like and names nothing in must_not: write under "rows" of pipeline/sound/one-silence.json: ${entry} ; then: node pipeline/sound/sound.mjs recheck "the row's own oneSilenceMaxSeconds for ${name}" ; node pipeline/sound/sound.mjs ship --id ${id} ; node pipeline/sound/sound.mjs gate. If the description fails: node pipeline/sound/sound.mjs roads --id ${id} --take ${take}${isRemake ? " --remake" : ""} --none "<why>" --described "<each description, word for word>"`);
+    else if (several) todo.push(`THE FIRST ROAD IS CLOSED BY THE MEASURE (${r.hair ? `the hole reads ${r.over[0]} s, a hair over ${r.ownSeconds} s, the number it rounds up to (Decision B22), and the check does not pass with that number; no check and no number is moved here: tell the lead before the remake is bought` : r.over.length === 1 ? `the hole of ${f(r.over[0])} s is longer than ${r.maxSeconds} s` : `${r.over.length} holes over ${E.checks.oneSilenceMaxSeconds} s, not one`}); the take is not cut inside. Type: node pipeline/sound/sound.mjs roads --id ${id} --take ${take}${isRemake ? " --remake" : ""} --none "<why>"`);
+    else todo.push(`When the lead has said that no cut of the take passes, type: node pipeline/sound/sound.mjs roads --id ${id} --take ${take}${isRemake ? " --remake" : ""} --none "<why, with the lead's word>"`);
+  }
+  console.log(`ROADS ${r.state.toUpperCase()}: ${name} (${id}, ${words}). MEASURED with no call: ${measure}. The ledger's last word on its checks: ${says}${ruledOut ? `, ${NO_CUT_PASSES}` : ""}.`);
+  for (const t of todo) console.log(`  ${t}`);
+
+  const none = flag("none");
+  if (none === null) return;
+  if (none === true || !String(none).trim()) fail('roads --none needs its reason: --none "<why no road at no cost passes>". Nothing was written.');
+  if (ruledOut) return;
+  if (failedByDescription(rows[index].note)) fail(`${name} failed two of three blind descriptions (kit/addenda/006): its verdict stands and is not written again. Nothing was written.`);
+  const otherFailed = says === "not passed" ? ([...rows[index].note.matchAll(/check not passed: ([^;]+)/g)].pop()?.[1] ?? "").split(" + ").map((x) => x.trim()).filter((x) => x && x !== "one sound, no hole") : [];
+  if (otherFailed.length) fail(`${name} failed ${otherFailed.join(" + ")}, which is no check of its shape: its remake is due by the kit already (kit/addenda/008, section 3.1). Nothing was written.`);
+  const described = flag("described");
+  const may = mayRuleOut(r, { described: typeof described === "string" ? described : "" });
+  if (!may.ok) fail(`Not written: ${may.why}. Nothing was written and no remake comes due.`);
+  const flat = (x) => String(x).replace(/\s+/g, " ").replace(/;/g, ",").trim();
+  const heard = typeof described === "string" && described.trim() ? `; the blind descriptions (STATED by a tool, not a hearing): ${flat(described)}` : "";
+  const how = r.state === "trimmed, named" ? `it passed only with a late sound trimmed away, and ${words}: it does not ship so` : "it failed and no trim mends it";
+  rows[index].note = `${rows[index].note}; ${ROADS_TRIED} (${mtNow()}: ${flat(none)}): check not passed: one sound, no hole; ${NO_CUT_PASSES} (${flat(measure)}, ${how}${heard})`;
+  writeLedger(P.ledger, rows);
+  fs.mkdirSync(P.records, { recursive: true });
+  const recordFile = path.join(P.records, `${id}.md`);
+  const old = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8") : `# ${id}\n`;
+  const at = old.indexOf(MARK.start);
+  const section = [
+    `## \`${name}\`: the roads at no cost, tried with no call (${mtNow()})`,
+    "",
+    `- The rule: \`kit/addenda/008-no-cost-roads-before-a-remake.md\`, section 3.2; the manager's calls M16${named ? `, M44 and M47 (the row: ${NAMED_APART[id]})` : ""}; the lead's Decisions B22 and B141`,
+    `- The row: ${words}. Sounds like (the spec, not edited): ${row.sounds_like}. Must not: ${row.must_not}`,
+    `- MEASURED: ${measure}. The config's oneSilenceMaxSeconds is ${E.checks.oneSilenceMaxSeconds} s; a row's own number may be ${r.maxSeconds} s at the most`,
+    `  - ${r.whole.pass ? "PASS" : "FAIL"}: one sound, no hole, as the take came back: ${r.whole.detail}`,
+    ...(r.ticks ? [`  - With the late stretches under 0.05 s trimmed away (${r.ticks.ticks.map((k) => `${f(k.start)} s for ${f(k.seconds, 3)} s`).join(", ")}; the main sound ends at ${f(r.ticks.end)} s and ${f(r.ticks.hole)} s of silence follow): ${r.afterTrim.pass ? "PASS" : "FAIL"}: ${r.afterTrim.detail}`] : []),
+    `- The first road (the row's own number): ${!several ? "not this row's road" : r.mayOwn ? "open by the measure; closed by the blind description" : "closed by the measure"}. The take is not cut inside`,
+    ...(heard ? [`- The blind descriptions, word for word (STATED by a tool, not a hearing): ${flat(described)}`] : []),
+    `- Why no road passes: ${flat(none)}`,
+    `- Written on the take's ledger row: check not passed: one sound, no hole; ${NO_CUT_PASSES}. ${isRemake ? "This is the row's one remake: there is no second remake (kit/12-SOUND.md, section 4)" : "Its one remake is due now"}. No call was made and no credits were spent`,
+    "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
+    "",
+  ].join("\n");
+  fs.writeFileSync(recordFile, at >= 0 ? `${old.slice(0, at).trimEnd()}\n\n${section}\n${old.slice(at)}` : `${old.trimEnd()}\n\n${section}`);
+  const st = unitState(rows, id, "sound", take, E.paidRetries);
+  console.log(`WRITTEN on the ledger row of ${name}: check not passed: one sound, no hole; ${NO_CUT_PASSES}. No call was made. The record: ${rel(recordFile)}.`);
+  if (st.state === "remake due") console.log(`  Take ${take} of ${id} is now due its one remake, before anything else in the order. The loop buys it first: SOUND_CREDENTIAL='<handle>' node pipeline/sound/buyer.mjs --calls 1 --kind sound . By hand: pplx credentials run '<handle>' -- node pipeline/sound/sound.mjs buy --id ${id} --take ${take} --remake "failed check, one sound, no hole"`);
+  else console.log(`  Take ${take} of ${id} is now ${st.state}${st.why ? ` (${st.why})` : ""}. ${st.state === "failed" ? "No further call is made for it: send the lead the row and both measures." : ""}`);
+};
+
+const commands = { roads: cmdRoads, gate: cmdGate, events: cmdEvents, judge: cmdJudge, recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();
