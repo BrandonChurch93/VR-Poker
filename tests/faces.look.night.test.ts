@@ -3,9 +3,12 @@
 // lead, the head follows, the shoulders last).
 //
 // The night is the engine's own (src/scenes/sal/puppet/night.ts, every tick stepped). The engine writes a
-// new look's from-points from `lookFromNow` (src/faces/live.ts). Until that is in the engine, this test
-// writes them on the slice itself, at the tick the engine begins a look, exactly as the engine's `look()`
-// is to do: the three points `lookFromNow` gives for the slice as it stood before the new look.
+// new look's from-points from `lookFromNow` (src/faces/live.ts). Where the engine does that (the slice
+// carries `lookFromEyes` from its first tick) this test reads the engine's slice and writes nothing. Where
+// it does not yet, the test writes them on the slice itself, at the tick the engine begins a look, exactly
+// as the engine's `look()` is to do: the three points `lookFromNow` gives for the slice as it stood before
+// the new look. The case of the old kind is always made here: one from-point, from the stand-in's head
+// (`headPointNow`), and the two new fields null, which is what the engine wrote before the mend.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
@@ -13,7 +16,8 @@ import type { ManName } from "../src/game/events";
 import { HEAD_NUMBERS_STATED, liveOf, lookAtTick, lookFromNow, turnTo } from "../src/faces";
 import type { FaceWorld, Seat } from "../src/faces";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
-import { frameOf, seatedHead } from "../src/scenes/sal/puppet/pose";
+import { frameOf, headPointNow, seatedHead } from "../src/scenes/sal/puppet/pose";
+import { tidy3 } from "../src/scenes/sal/puppet/vec";
 
 const MEN3: ManName[] = ["Sal", "Vince", "Donnie"];
 const RAD = Math.PI / 180;
@@ -26,18 +30,20 @@ const shareATick = (seconds: number) => 1.5 / (seconds * hz);
 const HEAD_MOST = 2 * L.headMaxDegrees.yaw * RAD * shareATick(L.headSeconds);
 const SHOULDERS_MOST = 2 * L.shoulderMaxDegrees * RAD * shareATick(L.shoulderSeconds);
 
-type Slice = { lookPoint: Vec3; lookFromPoint: Vec3; lookSince: number; lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
-const copy = (m: Slice): Slice => ({ lookPoint: [...m.lookPoint] as Vec3, lookFromPoint: [...m.lookFromPoint] as Vec3, lookSince: m.lookSince, lookFromEyes: m.lookFromEyes ? ([...m.lookFromEyes] as Vec3) : null, lookFromShoulders: m.lookFromShoulders ? ([...m.lookFromShoulders] as Vec3) : null });
+type Slice = { lookPoint: Vec3; lookFromPoint: Vec3; lookSince: number; lookVariant: number; lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
+const stepTicks = hz / config.clock.puppetStepHz;
+const copy = (m: Slice): Slice => ({ lookPoint: [...m.lookPoint] as Vec3, lookFromPoint: [...m.lookFromPoint] as Vec3, lookSince: m.lookSince, lookVariant: m.lookVariant, lookFromEyes: m.lookFromEyes ? ([...m.lookFromEyes] as Vec3) : null, lookFromShoulders: m.lookFromShoulders ? ([...m.lookFromShoulders] as Vec3) : null });
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const seatOf = (man: ManName): Seat => ({ eyes: seatedHead(man, config) as Vec3, forward: frameOf(man, config).f as Vec3, up: [0, 1, 0] });
 
 interface Most { head: number; headPitch: number; shoulders: number; eyes: number; aimOver: number; looks: number; quick: number; ticks: number }
 
-/** A whole night. `three`: the from-points are written as the engine is to write them. False: the slice of the old kind. */
+/** A whole night. `three`: the three from-points, the engine's own or written as the engine is to write them. False: the slice of the old kind, made here. */
 const night = (seed: number, three: boolean): Record<string, Most> => {
   const before: Partial<Record<ManName, Slice>> = {};
   const last: Partial<Record<ManName, { head: { yaw: number; pitch: number }; shoulders: number; gaze: { yaw: number; pitch: number }; aims: { eyes: Vec3; head: Vec3; shoulders: Vec3 }; chord: { eyes: number; head: number; shoulders: number } }>> = {};
   const most: Record<string, Most> = {};
+  const engineWrites: Partial<Record<ManName, boolean>> = {};
   for (const man of MEN3) most[man] = { head: 0, headPitch: 0, shoulders: 0, eyes: 0, aimOver: 0, looks: 0, quick: 0, ticks: 0 };
   playMenNight({
     seed,
@@ -49,7 +55,13 @@ const night = (seed: number, three: boolean): Record<string, Most> => {
       for (const man of MEN3) {
         const m = world.men[man] as unknown as Slice;
         const was = before[man];
-        if (three) {
+        if (!was) engineWrites[man] = m.lookFromEyes != null && m.lookFromShoulders != null;
+        if (!three) {
+          // The old kind: one from-point, where the stand-in's head was on its own way, as the engine wrote it before the mend.
+          if (was && m.lookSince !== was.lookSince) m.lookFromPoint = tidy3(headPointNow(was as unknown as Parameters<typeof headPointNow>[0], m.lookSince, stepTicks)) as Vec3;
+          m.lookFromEyes = null;
+          m.lookFromShoulders = null;
+        } else if (!engineWrites[man]) {
           if (!was) {
             // The engine's init: the three parts start from the same point.
             m.lookFromEyes = [...m.lookFromPoint] as Vec3;
