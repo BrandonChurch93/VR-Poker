@@ -21,7 +21,8 @@ import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
-import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { MANIFEST_URL, NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
@@ -219,6 +220,21 @@ const makeStage = (): Api => {
   return api;
 };
 
+/**
+ * The checked word times of the voice files (kit/addenda/009, section 4), read from the list of sounds
+ * before a night or a take starts, so a caption's parts change on the words' own times in live play and
+ * in a take alike. The list is the one the sound has just read; the browser hands it over from its store.
+ * Where it cannot be read, captions are shared out by characters.
+ */
+const loadWordTimes = async (): Promise<void> => {
+  try {
+    const answer = await fetch(MANIFEST_URL);
+    useWordTimes(answer.ok ? await answer.json() : null);
+  } catch {
+    useWordTimes(null);
+  }
+};
+
 /** The start. Resolves with the frame interface once the first view can be drawn; rejects when no game may run here. */
 const start = async (): Promise<Api> => {
   // Where the game cannot be drawn nothing of the sound is made: the page says so and stops (kit/02).
@@ -234,6 +250,7 @@ const start = async (): Promise<Api> => {
   } else if (mode === "capture") {
     // A capture plays no sound and makes no audio context; it reads the list so a line lasts what it lasts in live play.
     await sound.prepareList();
+    await loadWordTimes();
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
     const began = await sound.prepare();
@@ -242,6 +259,7 @@ const start = async (): Promise<Api> => {
       else showFailedStart();
       throw new NoSoundError(began);
     }
+    await loadWordTimes();
   }
   let api: Api;
   try {
