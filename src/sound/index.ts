@@ -106,7 +106,6 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
         player = createPlayer({ audio: context, loader, config: c, clock });
         loader.begin();
-        if (sat) void player.resume();
       }
       return start;
     })();
@@ -130,7 +129,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         // No game runs without its sound and without a word about it. A capture needs no sound to run:
         // nothing plays in it, and its log is the same with or without the files.
         if (world.mode === "capture") return;
-        if (preparing && start && mustFail(start)) throw new NoSoundError(start);
+        // A page that never asked for the sound at all (a test of another folder) is let through; its
+        // stats line says "sound: not started".
+        if (preparing && mustFail(start)) throw new NoSoundError(start ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered yet", probes: [] });
       },
     }),
     draw,
@@ -145,10 +146,11 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     started: () => start,
     /**
      * "Sit down" was pressed. Call it from the press itself, before anything is awaited: a browser
-     * lets sound start only from a press. False when no game may run (the failed start).
+     * lets sound start only from a press. False when no game may run: the failed start, or the
+     * start has not answered yet (the page shows the button only after `prepare` has).
      */
     sitDown(): boolean {
-      if (start && mustFail(start)) return false;
+      if (mustFail(start)) return false;
       sat = true;
       if (player) void player.resume();
       return true;
