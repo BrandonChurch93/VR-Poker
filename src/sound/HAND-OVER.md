@@ -32,6 +32,10 @@ passed, 0 failed, 66 s (run on cb4ce944's tree before its commit; after it the f
 again: 61 passed); `npm run -s sound:played -- --check`, `sound:ranked -- --check` and
 `sound:dealmark -- --check` exit 0; `git status --short references/approved` printed nothing.
 
+MEASURED before the push of this file (7a3b22ef, 4:58 PM MT): `npx tsc --noEmit` exit 0;
+`npx vitest run tests/livesound` 24 files, 304 tests passed, 0 failed, 42 s; the three `--check`
+exit 0; `references/approved` untouched; `origin/main` still 7c7f3f10.
+
 THE WHOLE `npx vitest run`, MEASURED twice, each time alone on the machine:
 
 | Tree | When (PM MT) | Test files | Tests | Time | Exit |
@@ -305,7 +309,7 @@ whole run and his own on the join's worktree pass; otherwise he joins at ef6c1b4
 |---|---|
 | `npm ci` | under 1 min |
 | `npx tsc --noEmit` | 5 to 15 s |
-| `npx vitest run tests/livesound` (25 files) | 43 to 56 s |
+| `npx vitest run tests/livesound` (24 files, 304 tests) | 42 to 56 s |
 | `npx vitest run tests/livesound tests/core tests/config tests/game.night.test.ts tests/tools.checks.test.ts` (29 files, 378 tests) | 66 s |
 | `npx vitest run tests/game.night.test.ts tests/sound tests/take` | 35 s |
 | `npm run -s sound:played`, `sound:ranked`, `sound:dealmark`, each with or without `-- --check` | about 1 s each |
