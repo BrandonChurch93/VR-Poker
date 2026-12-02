@@ -456,9 +456,11 @@ def make(levels):
     more = [r for r in MANCFG["sculpt"].get("reliefsByTemplate", {}).get(TEMPLATE, [])]     # what one template lacks (nostrils, say)
     for r in MANCFG["sculpt"]["reliefs"] + more:
         m = SC.relief_mask(P0, r) * skin
-        lift += m * r["heightM"]
+        groove = SC.strokes(P0, r["strokes"]) if "strokes" in r else None      # strokes in the strip: ridges and grooves
+        lift += m * r["heightM"] * (1 - r["strokes"]["depthShare"] * groove if groove is not None else 1.0)
         if r.get("clay", "hair") == "hair":
-            hair = np.maximum(hair, m)
+            # a ridge of a stroke shows some of the skin's clay through the hair's (lightShare); a groove is the hair's clay alone
+            hair = np.maximum(hair, m * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else m)
         elif r["clay"] == "tint":           # the skin's clay mixed with another colour (the lips)
             tints.append((m * r.get("share", 1.0), np.array(r["rgb"])))
         else:                               # "shade": the skin's own clay, darker (a hollow)
