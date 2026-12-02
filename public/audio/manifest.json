@@ -3012,6 +3012,11 @@
    "row": "A5.16",
    "take": 1,
    "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "A5.07",
+   "take": 1,
+   "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -17496,6 +17501,11 @@
     "row": "A5.16",
     "take": 1,
     "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "A5.07",
+    "take": 1,
+    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }
