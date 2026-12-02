@@ -85,7 +85,7 @@ Minutes of the builder on the chosen head alone, from the lead's mail of 4:06 AM
 
 ### What the third pass mended, with the still that shows it (SEEN by the builder; for fresh reviewers to close or keep)
 
-Sheet: `out/work/look/sheets3/chosen_head_before_after.png` and `.jpg` (F1 on top, the head of `ac9e80f` as reviewed at 3:55 AM in the middle, the head now at the bottom; same camera and light). Stills are under `out/work/look/ict_facekit/stills/`.
+Sheet (made by `before_after_sheet.py`, sent to the lead at 4:25 AM; `out/` is not in the repo): `out/work/look/sheets3/chosen_head_before_after.png` and `.jpg` (F1 on top, the head of `ac9e80f` as reviewed at 3:55 AM in the middle, the head now at the bottom; same camera and light). Stills are under `out/work/look/ict_facekit/stills/`.
 
 1. (a) Rest, `preset_1.png`: the upper lid crosses the top of the iris and a bag line sits under the eye (`restMix` eyeBlink 0.1, eyeWide 0; bags and groove in `lateOps`). Before: a round stare with the whole iris.
 2. (a) Side-eye, `preset_4.png`: both eyes open and narrowed, both turned to his right; no eye is shut, so the smeared shut lid is not in the panel (mended in the pass of 3:59 to 4:06, kept).
@@ -112,7 +112,7 @@ Sheet: `out/work/look/sheets3/chosen_head_before_after.png` and `.jpg` (F1 on to
 
 ### Next steps for a fresh faces builder, toward the look sample of Phase 3
 
-1. Run the one command; open `out/work/look/ict_facekit/stills/` and the sheet recipe in `rebuild_all.sh`; read `README.md` in this folder for every option.
+1. Run the one command; open `out/work/look/ict_facekit/stills/`; read `README.md` in this folder for every option. For a before-and-after sheet under F1 (the one sent to the reviewers of this pass) run `before_after_sheet.py`; its first lines say how the earlier head is built from its commit.
 2. Trust the pass-through measure before using it as a gate: render a cut through the mouth at rest (a camera from the side with the near half of the head hidden) and see whether the upper teeth the measure counts at rest are inside the gum. If the template's surface is open there, count against a closed copy (fill the open edge of `mouth_interior`) and then set a limit; add eyeballs against lids with the same ray test along each lid's normal.
 3. FV and `mouthRollLower`: limit the roll where the lip meets the lower row (a `shapeOps` entry for `mouthRollLower`, the way `mouthShrugLower` has one), or move the lower row back with the roll; re-measure until the row adds 0 points.
 4. Speech marks: in `speech_from_units.json` give `tongueTip` a higher lift and less jaw for NL than for TD, light the inside of the mouth enough for the tip to be seen, and have two blind reviewers name all 15 again (first pass: 13 of 15 each).

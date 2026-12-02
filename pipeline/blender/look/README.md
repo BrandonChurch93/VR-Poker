@@ -103,3 +103,4 @@ See `RESULTS.md` in this folder: it is `numbers.md` as `make_sheets.py` wrote it
 - `look.json` `templates.<id>.mouthPartsShiftM`: a part of the mouth (here `teeth_lower`) set lower for one template; the tongue keeps the jaw's height (`tongueOut`, `tongueTip` and `tongueBack` are lifted by as much).
 - `make_sheets.py` prints, for every mix of `stretch.mixes`, the number of the mix beside the number of each of its shapes alone, and one line on how `mouthClose` is meant to be used.
 - `sal.json` is now tuned for the chosen head; the other head as last built is commit `aa3915b`.
+- `before_after_sheet.py`: F1's four panels over the four presets of an earlier build and of the build now; no letters on it.
