@@ -82,6 +82,21 @@ fd119af6), d0eed555 (the laugh's number, laugh 1, `shares.py` by one rule, `rule
 4. SEEN, not judged, on `out/work/sal/sheets/sal-pair-close.png`: at each side of the neck under the jowls a small
    curled cream edge, and a dark gap between the skin and the collar's leaf; the neck's skin in shade between the
    jowl and the jacket's collar. STATED by the lead: it goes to a fresh reviewer with the pair, not mended blind.
+   MEASURED at 3:58 PM MT with `neck_gap.py` (no build, the files of 3cb414af), asked by the lead:
+   - The gap from the shirt collar's rim to the nearest skin (the head or `sal_body`), by 10 degrees round the neck:
+     at home, widest 22.4 mm at his left (40 degrees before his left side) and 22.4 mm at his right (the mirror
+     place); straight at the side 16.7 mm (left) and 16.0 mm (right); least all round 5.4 mm at the throat. The
+     file's rest pose: 22.7 and 22.7 mm. Over all 789 held steps of the 133 rows: 22.4 to 22.7 mm each side; no row
+     is wider (every rim point is weighted 1.0 to `chest`; the head rides the chest). The 4270 steps between held
+     steps were not measured.
+   - The cream edge is the mesh `sal_shirt`, seen from its front faces, not from inside; not the skin's cut edge,
+     not the head's neck ring. Of 86 shirt rays at each side from the player's eye, 50 (his right) and 51 (his
+     left) meet the FACING between the two collars (`shirt.facing`, added today), 3.2 to 21.5 mm over the band's rim
+     top and 109 to 129 mm from the neck's middle; 36 and 35 meet the band or leaf at or under the rim. The curled
+     upper part is the facing where it rises out and up to the jacket's collar.
+   - The dark: lower, the body's neck skin 3.7 to 11.7 mm under the rim's top, seen down the gap between jowl and
+     rim; upper, 4 to 6 px of 860 wide, rays that pass between the jowl and the facing's edge and meet the jacket's
+     far shoulder about 245 mm further from the eye.
 5. The fold of the trunk at a slump over 10 (the shirt through the waistcoat at z 0.883 m before the belly).
 6. His reach: nothing (B108).
 
@@ -143,6 +158,7 @@ they pass on the scene's branch with 3cb414af; its owner was building 8f5a3509 a
 | `head_clear.py` (film file, head file, out json, `rest:0,<row>:<step>`) | about 20 s |
 | `read_built.py ... --mouth` | about 30 s |
 | `shares.py`, `rule_sheet.py`, `results.py` | seconds |
+| `neck_gap.py` (one step with `rays`; the 789 held steps in four runs) | 2 s; 25 s |
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/blender.sal.test.ts` | under 1 s |
 | `npx vitest run` (the whole) | 11 min 55 s (715 s) |
