@@ -26,7 +26,7 @@ export const SOUND = {
   beadsClick: "beads.click",
 } as const;
 /** The key of the radio's music in the sound log: one piece plays at a time under it. */
-export const RADIO_KEY = "radio.music";
+export const RADIO_KEY = "radio";
 /** The named source of the radio (CONTRACT.md, E). */
 export const RADIO_SOURCE = "radio";
 /** What a hand holds when the hands system says it holds the lamp's pull chain (config.hands.coreGrips, "lamp chain"). */

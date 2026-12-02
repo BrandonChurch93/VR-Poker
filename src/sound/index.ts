@@ -11,6 +11,7 @@
 //                    about it.
 //
 // How the page uses it (src/main.ts and src/core, which this folder does not edit):
+//   0. at load in a capture:   await sound.prepareList();   (the list only: a line's measured length)
 //   1. at load, in every mode but capture:   const start = await sound.prepare();
 //      if (sound.mustFail(start)) the page takes the failed start of kit/02: the picture of the room
 //      and copy's sentence, and no "Sit down" button.
@@ -21,7 +22,8 @@ import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
-import { createLoader, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { lineSecondsFrom, readManifest, type Manifest } from "./manifest";
 import { createPlayer, type Player } from "./player";
 import { radioAt } from "./radio";
 import { createSoundSystem } from "./system";
@@ -52,6 +54,8 @@ export interface SoundOptions {
   manifestUrl?: string;
   /** Are the buyer's files on main yet (src/sound/tuning.ts, SOUND_IS_SHIPPED). */
   shipped?: boolean;
+  /** How much memory the decoded lines may take; TUNING.decodedLinesMb when not given. */
+  decodedLinesMb?: number;
 }
 
 /**
@@ -68,6 +72,26 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let start: SoundStart | null = null;
   let preparing: Promise<SoundStart> | null = null;
   let sat = false;
+  let list: Manifest | null = null;
+  let listing: Promise<Manifest | null> | null = null;
+
+  /**
+   * For a capture: reads the list of sounds and nothing else, so that a line lasts in a capture what
+   * it lasts in live play. No audio context is made and no sound file is fetched.
+   */
+  const prepareList = (): Promise<Manifest | null> => {
+    if (listing) return listing;
+    listing = (async () => {
+      try {
+        const bytes = await (deps.fetchBytes ?? browserFetch)(options.manifestUrl ?? MANIFEST_URL);
+        list = bytes ? readManifest(JSON.parse(new TextDecoder().decode(bytes))).manifest : null;
+      } catch {
+        list = null;
+      }
+      return list;
+    })();
+    return listing;
+  };
 
   /**
    * True when the page must take the failed start and run no game:
@@ -93,13 +117,20 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         return start;
       }
       const context = audio;
+      // Silent until "Sit down": a browser that lets a page's audio run without a press is held all the same.
+      if (context.state === "running") await context.suspend().catch(() => {});
       loader = createLoader(
         {
           fetchBytes: deps.fetchBytes ?? browserFetch,
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
         },
-        { manifestUrl: options.manifestUrl },
+        {
+          manifestUrl: options.manifestUrl,
+          decodedLinesMb: options.decodedLinesMb,
+          // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
+          decodedLineBytesPerSecond: context.sampleRate * ((format as { game?: { talk?: { channels?: number } } }).game?.talk?.channels ?? 1) * 4,
+        },
       );
       start = await loader.start();
       if (start.state === "ready") {
@@ -119,6 +150,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     const now = world.room.radio.pieceId;
     const soon = radioAt(world.seed, world.tick + Math.round(TUNING.musicAheadSeconds * clock.tickHz), clock, c).pieceId;
     const wanted = [now, soon].filter((id): id is string => id !== null && loader?.fileState(id) === "waiting");
+    // A line the talk has answered with and that starts on a later tick is decoded before it starts.
+    for (const line of world.talk.coming ?? []) if (loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);
     if (wanted.length) loader.want(wanted);
     player.sync(world);
   };
@@ -158,7 +191,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
-      if (player) void player.standUp();
+      player?.standUp();
     },
     /** Resolves when the button's share of the files is loaded (kit/02-SUBJECT.md, Progressive loading). */
     buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),
@@ -167,7 +200,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** May the talk engine call this line now. False only while its voice file is still on the way. */
     lineReady: (lineId: string): boolean => loader?.lineReady(lineId) ?? true,
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
-    lineSeconds: (lineId: string): number | undefined => loader?.lineSeconds(lineId),
+    lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
+    prepareList,
     /** A thing was just bought, or is about to sound: its files first. */
     want: (ids: readonly string[]) => loader?.want(ids),
     stats: () => ({ start, loader: loader?.stats() ?? null, player: player?.stats() ?? null, sat }),

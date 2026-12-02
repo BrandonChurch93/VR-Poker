@@ -8,6 +8,7 @@ import type { Random } from "./random";
 import type { ClockNumbers } from "./tick";
 import type { GameEvent, ManName, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
+import { emptyHandsMore, type HandsMore } from "../hands/state";
 
 export const WORLD_VERSION = 1;
 
@@ -124,10 +125,25 @@ export interface Thing {
   /** Anything else the kind needs, plain data: a card's rank, suit and faceUp; a glass's fill; a stack's count. */
   data: Record<string, number | string | boolean | null>;
 }
+/** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
+export interface ThingHappening {
+  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back";
+  /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
+  id: string;
+  at: Vec3;
+  /** How hard, in metres a second. */
+  speed: number;
+  /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
+  on: string;
+}
 export interface ThingsSlice {
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;
+  /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
+  happened: ThingHappening[];
+  /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
+  handWas: Record<HandSide, { p: Vec3; holds: string | null }>;
 }
 
 /** A move the move reader has read and the game has not yet been given. */
@@ -164,6 +180,8 @@ export interface HandsSlice {
   presses: string[];
   /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
   autoplay: boolean;
+  /** The hands' own working state (src/hands/state.ts): the real hands, their speed, where each held thing is, the watch, the reader's memory. Added by hands_builder, Dec 2, 2026. */
+  more: HandsMore;
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
@@ -359,13 +377,26 @@ export interface SoundSlice {
   events: SoundEvent[];
 }
 
+/** Where a caption hangs in the room (src/ui/placer.ts): its middle, its turn, its size in metres. */
+export interface CaptionPlace {
+  p: Vec3;
+  q: Quat;
+  widthM: number;
+  heightM: number;
+  /** True when the speaker is out of view and the caption sits at the edge of view on his side. */
+  atEdge: boolean;
+  /** The tick it was hung on: it stays there, in the room, until it would leave the view or cover a face or the cards. */
+  sinceTick: number;
+}
 export interface Caption {
   lineId: string;
   speaker: ManName;
-  /** The words showing now (a long line shows in parts). */
+  /** The words showing now (a long line shows in parts). Rows are parted by a line feed. */
   text: string;
   fromTick: number;
   toTick: number;
+  /** Where it hangs (written by the real ui system); null or absent when the view has no free place for it this tick: then it is not drawn. */
+  place?: CaptionPlace | null;
 }
 /** world.ui, owned by src/ui. */
 export interface UiSlice {
@@ -377,6 +408,10 @@ export interface UiSlice {
   watchUp: boolean;
   /** "page" before Sit down, "seated" in the night, "over" after it. */
   screen: "page" | "seated" | "over";
+  /** The tick the help last opened or closed, so the card folds out and in on the game clock. */
+  helpSince: number;
+  /** The press-and-hold item of the help card under a fingertip now and the tick the hold began; null when none. */
+  hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }
 
 /** world.shop, owned by src/shop (Phase 6; empty until then). */
@@ -532,8 +567,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     mode,
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
-    things: { list: [], made: {} },
-    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
+    things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } } },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
       lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
@@ -547,7 +582,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
-    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page" },
+    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
     shop: { cardOpen: false, bought: [] },
   };
 };
