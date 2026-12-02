@@ -1,21 +1,19 @@
 // THE ONE LIST OF SYSTEMS (src/core/CONTRACT.md, section G). The engine steps what this gives it.
 // Each line is either a folder's real system or, until that folder is merged, a marked stand-in from
 // src/core/standins/ behind the same interface. The lead swaps a stand-in for the real one here.
-import sounds from "../../sound/sounds.json";
 import { gameSystem, type GameSetup } from "../game/system";
 import { system as donnie } from "../scenes/donnie";
+import { system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { system as vince } from "../scenes/vince";
 import { system as sound } from "../sound";
 import { system as ui } from "../ui/system";
 import { handsStandIn } from "./standins/hands";
 import { movesStandIn } from "./standins/moves";
-import { roomStandIn } from "./standins/room";
 import { talkJoin, type TalkJoin } from "./standins/talk";
 import { thingsStandIn } from "./standins/things";
 import type { System } from "./world";
 
-const radioPieces: readonly string[] = (sounds.music.pieces as { id: string }[]).map((p) => p.id).filter((id) => id.startsWith("radio."));
 
 export interface SystemSet {
   systems: System[];
@@ -37,10 +35,10 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> = {}): SystemSet => {
     sal, //                                  src/scenes/sal (real)
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
-    roomStandIn(radioPieces), //            src/scenes/room
+    room, //                                src/scenes/room (real)
     talk.system, //                         src/talk (the real engine; this join is kept in src/core/standins/talk.ts)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: ["hands", "things", "moves", "room"] };
+  return { systems, talk, game, standIns: ["hands", "things", "moves"] };
 };
