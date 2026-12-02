@@ -28,6 +28,8 @@ import {
   stopAtSolids,
   views,
 } from "../src/scenes/room";
+import { FITTED, MEASURED_ON, fitView, landmarks, landsAt, leftOver } from "../src/scenes/room/fit";
+import { eyesFovDegrees } from "../src/capture/views";
 
 const seat = config.seat;
 const tableR = seat.tableDiameterM / 2;
@@ -66,7 +68,8 @@ describe("the room's data file", () => {
       // Clear of the table, of a man's seat with room for his chair, and of the player's.
       const clear = (x: number, z: number) => Math.hypot(Math.max(s.min[0] - x, 0, x - s.max[0]), Math.max(s.min[2] - z, 0, z - s.max[2]));
       expect(clear(0, 0), s.id).toBeGreaterThan(tableR + 0.3);
-      for (const at of [...Object.values(menSeatsFromT), seatAt]) expect(clear(at[0], at[2]), s.id).toBeGreaterThan(0.4);
+      // A thing wholly above a seated man's head (the shelf, 1.47 m up on the left wall, 0.44 m from Vince's seat as V1 has it) is in no chair's way.
+      if (s.min[1] < 1.4) for (const at of [...Object.values(menSeatsFromT), seatAt]) expect(clear(at[0], at[2]), s.id).toBeGreaterThan(0.4);
     }
     for (let i = 0; i < big.length; i++)
       for (let j = i + 1; j < big.length; j++) {
@@ -262,5 +265,56 @@ describe("the solids", () => {
     for (const end of [-1, 1]) expect(solidAt([neon.at[0] + (end * neon.size[0]) / 2, neon.at[1], neon.at[2]])).toBeNull();
     expect(neon.at[0] + neon.size[0] / 2).toBeGreaterThan(door.x + door.width / 2);
     expect(solidAt([door.x + door.width / 2 + 0.1, 1.0, shell.zBack - shell.wallThick / 2])).not.toBeNull();
+  });
+});
+
+describe("the three views fitted to the approved pictures (src/scenes/room/fit.ts)", () => {
+  const fov = eyesFovDegrees(config, MEASURED_ON.width / MEASURED_ON.height);
+  it("use the one angle of the capture camera (decision B29), not a copy of it, and the contract's eye", () => {
+    for (const name of VIEW_NAMES) {
+      expect(views[name].fovDegrees, name).toBe(fov);
+      expect(views[name].from, name).toEqual(eye);
+    }
+  });
+  it("look where the fit says: FITTED is the smallest cost over its landmarks, to a tenth of a degree", () => {
+    for (const name of VIEW_NAMES) {
+      const again = fitView(name, eye, fov);
+      expect(Math.abs(again.yaw - FITTED[name].yaw), `${name} yaw ${again.yaw}`).toBeLessThanOrEqual(0.1 + 1e-9);
+      expect(Math.abs(again.pitch - FITTED[name].pitch), `${name} pitch ${again.pitch}`).toBeLessThanOrEqual(0.1 + 1e-9);
+      // The named view of layout.ts is that direction.
+      const v = views[name];
+      const d = [v.to[0] - v.from[0], v.to[1] - v.from[1], v.to[2] - v.from[2]];
+      const yaw = (Math.atan2(d[0], -d[2]) * 180) / Math.PI;
+      const pitch = (Math.atan2(d[1], Math.hypot(d[0], d[2])) * 180) / Math.PI;
+      expect(Math.abs(yaw - FITTED[name].yaw), name).toBeLessThan(0.02);
+      expect(Math.abs(pitch - FITTED[name].pitch), name).toBeLessThan(0.02);
+    }
+  });
+  it("land every measured landmark within its stated number of pixels of where the picture draws it (2720 by 1530)", () => {
+    for (const name of VIEW_NAMES) {
+      const rows = leftOver(name, eye, fov);
+      expect(rows.length, name).toBeGreaterThanOrEqual(8);
+      rows.forEach((row, i) => {
+        const mark = landmarks[name][i];
+        expect(row.offPx, `${name} ${row.name}: lands at ${row.lands.map(Math.round)} for ${mark.pixel}`).toBeLessThanOrEqual(mark.withinPx);
+        // The stated number is what is left over, not a loose bound: within 15 px of it.
+        expect(mark.withinPx - row.offPx, `${name} ${row.name}`).toBeLessThanOrEqual(15);
+      });
+    }
+    // The stated numbers, by view: the largest left over among the men's eyes and the table's own marks of V1, and the man each side view looks at.
+    const off = (name: "V1" | "V2" | "V3", mark: string) => leftOver(name, eye, fov).find((r) => r.name === mark)!.offPx;
+    for (const mark of ["Sal's eyes", "cards.You middle", "pot", "far rail", "Donnie's eyes"]) expect(off("V1", mark), mark).toBeLessThanOrEqual(120);
+    expect(off("V1", "Vince's eyes")).toBeLessThanOrEqual(200);
+    expect(off("V2", "Donnie's eyes")).toBeLessThanOrEqual(220);
+    expect(off("V3", "Vince's eyes")).toBeLessThanOrEqual(200);
+  });
+  it("agrees with seenIn, the room's own arithmetic of a camera", () => {
+    for (const name of VIEW_NAMES)
+      for (const mark of landmarks[name]) {
+        const seen = seenIn(views[name], mark.at);
+        const p = landsAt(mark.at, eye, fov, FITTED[name].yaw, FITTED[name].pitch);
+        expect(Math.abs(((seen.x + 1) / 2) * MEASURED_ON.width - p[0]), mark.name).toBeLessThan(1.5);
+        expect(Math.abs(((1 - seen.y) / 2) * MEASURED_ON.height - p[1]), mark.name).toBeLessThan(1.5);
+      }
   });
 });

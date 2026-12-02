@@ -92,3 +92,136 @@ to 1.20 became 0.50 to 1.40), and the floor, the lamp and the outer walls stayed
 with it (that 2 mm), since the hand-made unevenness is a noise of the place. Moving a number means writing
 room.layout.json again and running the script again (the rough set took 1.3 s): the two files are built again by the
 script, nothing is shaped again by hand.
+
+## The three views fitted to the pictures (second owner, Dec 2, 2026, 3:10 to 3:20 AM MT)
+
+Asked by the lead after decision B29 (70 is the UPRIGHT angle; reading A above is the one that stands) and the
+settled point S1 (T wins for where things are). The fit lives in `fit.ts`; `views` in layout.ts takes its yaw and
+pitch from `FITTED` there; `tests/room.views.test.ts` runs the fit again and holds every landmark to its number.
+
+The rule (STATED): the eye stays at the contract's [0, 1.2, 0.9] and the angle at 70 upright (`eyesFovDegrees`), since
+neither is the room's to change. Only where the camera looks is fitted: yaw and pitch, no roll, V1's yaw held at 0.
+Each landmark is a thing whose place T gives (the table's layout on main, the men's eyes at seat height over their
+seats), and its pixel was MEASURED on a copy of the picture (2720 by 1530, a 100 px grid drawn over the copy, read to
+about 15 px). The cost is a soft sum of absolute pixel errors (scale 60 px), so that the few marks the picture draws
+from another place cannot drag the view; the minimum was found on a 0.05 degree grid.
+
+MEASURED, the fitted directions: V1 yaw 0, pitch -10.1 (was -5.5); V2 yaw 60.0, pitch -19.5 (was 63, -12); V3 yaw
+-68.9, pitch -27.6 (was -63, -12).
+
+### V1: yaw 0, pitch -10.1
+
+| Landmark | Place by T (m) | Measured on the copy (px) | Lands at (px) | Off (px) | The test's bound (px) |
+| --- | --- | --- | --- | --- | --- |
+| cards.You middle | 0.00, 0.74, 0.42 | 1362, 1444 | 1360, 1490 | 46 | 60 |
+| cards.You leftmost | -0.15, 0.74, 0.42 | 970, 1454 | 1069, 1490 | 105 | 120 |
+| cards.You rightmost | 0.15, 0.74, 0.42 | 1754, 1456 | 1651, 1490 | 108 | 120 |
+| glass.You | 0.24, 0.74, 0.33 | 1970, 1476 | 1764, 1363 | 235 | 240 |
+| whiskey_bottle | 0.33, 0.74, 0.20 | 1756, 1080 | 1825, 1233 | 167 | 180 |
+| ashtray | -0.15, 0.74, 0.19 | 590, 1264 | 1150, 1223 | 562 | 570 |
+| keys | -0.39, 0.74, 0.20 | 700, 1344 | 807, 1234 | 153 | 160 |
+| lighter | 0.43, 0.74, 0.28 | 2186, 1250 | 2034, 1306 | 162 | 170 |
+| pot | 0.00, 0.74, 0.00 | 1380, 1196 | 1360, 1098 | 100 | 110 |
+| far rail | 0.00, 0.75, -0.60 | 1380, 1000 | 1360, 890 | 112 | 120 |
+| Sal's eyes | 0.00, 1.12, -0.86 | 1360, 524 | 1360, 620 | 96 | 110 |
+| Vince's eyes | -0.86, 1.20, 0.00 | 490, 540 | 301, 570 | 192 | 200 |
+| Donnie's eyes | 0.86, 1.18, 0.00 | 2320, 584 | 2412, 599 | 93 | 100 |
+
+### V2: yaw 60, pitch -19.5
+
+| Landmark | Place by T (m) | Measured on the copy (px) | Lands at (px) | Off (px) | The test's bound (px) |
+| --- | --- | --- | --- | --- | --- |
+| Donnie's eyes | 0.86, 1.18, 0.00 | 910, 224 | 1021, 402 | 210 | 220 |
+| glass.Donnie | 0.40, 0.74, -0.14 | 480, 770 | 567, 928 | 180 | 190 |
+| money.Donnie | 0.38, 0.74, 0.02 | 670, 840 | 645, 987 | 149 | 160 |
+| lighter | 0.43, 0.74, 0.28 | 616, 1200 | 914, 1047 | 334 | 340 |
+| whiskey_bottle | 0.33, 0.74, 0.20 | 190, 1120 | 716, 1087 | 527 | 540 |
+| glass.You | 0.24, 0.74, 0.33 | 160, 1400 | 694, 1242 | 557 | 570 |
+| side table, the corner toward the table | 0.47, 0.74, 0.58 | 1436, 950 | 1292, 1154 | 249 | 260 |
+| cigar_box | 0.72, 0.74, 0.70 | 2240, 940 | 1599, 1017 | 645 | 660 |
+| cigar_cutter | 0.56, 0.74, 0.87 | 2050, 1224 | 1796, 1232 | 254 | 260 |
+| matchbook | 0.67, 0.74, 0.94 | 2326, 1200 | 1961, 1166 | 366 | 380 |
+| peanut_bowl | 0.82, 0.76, 0.90 | 2580, 1120 | 1902, 1004 | 688 | 700 |
+
+### V3: yaw -68.9, pitch -27.6
+
+| Landmark | Place by T (m) | Measured on the copy (px) | Lands at (px) | Off (px) | The test's bound (px) |
+| --- | --- | --- | --- | --- | --- |
+| Vince's eyes | -0.86, 1.20, 0.00 | 2130, 236 | 1941, 194 | 194 | 200 |
+| glass.Vince | -0.39, 0.74, -0.11 | 2180, 840 | 2383, 854 | 203 | 210 |
+| money.Vince | -0.36, 0.74, 0.04 | 1980, 1030 | 2292, 918 | 331 | 340 |
+| keys | -0.39, 0.74, 0.20 | 2140, 1270 | 2098, 941 | 332 | 340 |
+| ashtray | -0.15, 0.74, 0.19 | 2600, 1320 | 2542, 1199 | 135 | 140 |
+| beer_case | -0.79, 0.55, 0.79 | 480, 510 | 1164, 1003 | 843 | 850 |
+| bottle_opener | -0.56, 0.45, 0.92 | 850, 620 | 1066, 1343 | 755 | 760 |
+| caps | -0.55, 0.45, 0.73 | 630, 686 | 1312, 1275 | 901 | 910 |
+
+### What is left over, and the other readings (MEASURED unless marked)
+
+- No one direction holds a picture. With T's places, the contract's eye and 70 upright, the marks of each picture ask
+  for different pitches: in V1 Sal's eyes alone ask for -15.0 (then the player's cards land 82 px off and the table's
+  far rail 205 px off), a plain least squares over all marks gives -9.6 (rms 205 px), the soft fit -10.1. The lead read
+  V1 as about 17 degrees down (Sal's eyes a third of the way from the top, the five cards at the bottom edge): under
+  -17 Sal's eyes land 41 px above where the picture has them, the player's cards 130 px above, the pot 238 px and the
+  far rail 243 px above. UNKNOWN which reading
+  the lead wants; -10.1 is in the file because of the room evidence in the next point. One number in `fit.ts` changes
+  it.
+- The room itself asks for about -10 in V1: back-projected under pitch -10.1 with the back wall 2.9 m ahead, V1's door
+  opening comes out 0.90 m wide and 2.04 m high, the dartboard's middle 1.75 m up and the left wall's floor line 0.035 m
+  from the floor, real sizes all at once. Under -15 the same door is 1.74 m high at the distance where it is 0.9 m wide.
+- V2 with Donnie's eyes alone: yaw 63.9, pitch -27.5 (his glass then 33 px off, his money 108 px, the side table's
+  things 200 to 800 px off). V3 with Vince's eyes alone: yaw -76.1, pitch -25.8.
+- In V2 the side table's things (cigar box 645 px, bowl 688 px) and the near table marks (bottle 527 px, the player's
+  glass 557 px) do not land: the picture draws them from an eye further back and higher than the contract's. In V3 the
+  beer case, the opener and the caps are 755 to 901 px off for the same reason. The table's and the things' owners
+  should know; the room moved nothing of theirs.
+- V1's ashtray is 562 px from where T puts it: T and V1 disagree on the ashtray itself (S1 says T wins on where).
+
+### The room under the fitted V1 (decision B25: V1 is master of where a thing stands)
+
+Every place below was MEASURED by sending the picture's pixel back through the fitted V1 onto the wall or floor it
+stands on. The old places of the first owner were read under pitch -5.5 and are superseded; the tables above this
+section are kept as the record of that reading.
+
+| The thing | MEASURED under the fitted V1 | What cannot all be true | What the room does |
+| --- | --- | --- | --- |
+| The back wall | The door is 0.90 m wide and 2.04 m high when the wall is 2.9 m from the eye | none found | zBack -2.0 (was -1.8) |
+| The left wall | The left and back walls meet at pixel 875 of 2720 (0.322 of the width), which is x -1.26 on the back wall | The first owner's shell had it at x -2.0, where V1's corner would be at 0.20 of the width | xLeft -1.3 (was -2.0). The table's stand-in `ROOM` in src/scenes/table/layout.ts still says x0 -2: the table's owner should take the room's shell |
+| The right wall | V1 shows no right corner: the back wall runs to the picture's right edge, which is x 3.6 on that wall | V2 shows a right wall near the table, with kegs and crates against it and a corner | xRight 2.0 kept (V2 places what V1 does not show); in a look of V1 the right corner shows at about 0.80 of the width where the picture has plain wall |
+| The fan | The hub is 23.8 degrees left and 18.8 up; the blades span 570 px | A 1.2 m fan with its hub there cuts into both walls of the corner | Hub at [-0.8, 2.1, -1.45], 1.0 m across |
+| The keg stacks | The radio's stack top at 0.86 m, the tall stack's top at 1.35 m with 0.45 m kegs | The kegs are real sizes only if they stand at the back wall; drawn in front of the crates they come out 0.36 m across | 0.36 across, 0.45 high, in front of the crates; moved 4 to 6 cm from the measured place so that kegs and crates do not cut into each other |
+| The shelf | Its board runs along the left wall 1.47 m up | The board is not level in the picture under any place of the wall | Level, 0.7 m long, at z -0.43; it stands 0.26 m (seen from above) from Vince's seat, 1.47 m up, above his head |
+| The lamp | The rim 1.53 m up, the shade 0.42 across; the pull's handle 1.236 m up at x -0.148 | none found | rimY 1.53; the pull agrees with T within 2 cm |
+| V3's crates and shelf | The crate marks of V3 land 750 to 900 px from where V1's places put them | V3 draws the corner from another eye than V1 does | V1's places (B25); the shelf's board is just above the top edge of the fitted V3 |
+
+Not read again under the fitted view (UNKNOWN): the plaster marks of `wallRelief.marks`, the right-wall kegs and
+crates (V2's, kept where the first owner put them), the calendar's exact size.
+
+## Every thing the three pictures show (second owner, 3:20 AM MT)
+
+"modelled" means a shape built by `build_room.py` from a measured place; "stand-in" means a plain shape at a rough
+place or size; "not yet" means nothing. No thing has its final material (decision B21: none before the Look lock).
+
+| The thing | Seen in | State |
+| --- | --- | --- |
+| Floor (worn boards) | V1, V2, V3, T | modelled (boards as shapes, no material) |
+| Walls, two-tone plaster with peeled patches | V1, V2, V3 | modelled (the dado line and the patches as relief; patches not re-read under the fitted views) |
+| Ceiling | V1 (top edge) | stand-in (a plane) |
+| Doorway, frame and head | V1, V2 | modelled |
+| Alcove behind the door | V1 | stand-in (a box; what is behind the beads is not in any picture) |
+| Bead curtain | V1, V2 | modelled (strands) |
+| Pink neon sign | V1, V2 | stand-in (a tube and a plate; the letters are not shaped) |
+| Green lamp, shade, bulb, chain and pull | V1, T | modelled |
+| Ceiling fan | V1 | modelled (hub and blades; smaller than the picture's, see above) |
+| Shelf, brackets and bottles | V1, V3 | modelled |
+| Calendar | V1, V3 | stand-in (a thin box) |
+| Dartboard | V1 | modelled (no darts) |
+| Wall phone and cord | V1, V2 | modelled |
+| Crates (corner column, back stacks, right wall) | V1, V2, V3 | modelled (slats as shapes) |
+| Kegs (two stacks left, one right) | V1, V2, V3 | modelled |
+| Radio and aerial | V1, V3 | stand-in (a box with an aerial) |
+| Windows | none | none to model: kit/02 says no window shows the outside, and no picture shows one |
+| Smoke in the lamp's light | V1 | not yet (not a shape; the light's and the quality owner's) |
+| Stains and cracks of the plaster, posters or papers on the wall | V1, V2, V3 | not yet |
+| Pipes, wires and switch on the walls | V2 | not yet (not measured) |
+| Table, chairs, side table, seat-height crate, cards, chips, glasses, bottles on the table, the men | all | not the room's; room is left for them (tested: clear of the table by 0.3 m and of each seat by 0.4 m) |
