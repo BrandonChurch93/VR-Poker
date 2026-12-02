@@ -18,6 +18,35 @@
     "hours": 36,
     "pickedOn": "2026-11-30 (recommendation 16, liked by Brandon at 2:32 PM MT) and 2026-12-01 4:44 PM MT (his go for the plan)"
   },
+  "review": {
+    "words": "Recommendation 17, liked by Brandon Nov 30, 2026, 2:32 PM MT (\"I like all your recommendations\"): three stops, with other work continuing while each one waits. Stop 2 was re-set by his words of Dec 1, 2026, about 4:44 PM and 4:58 PM MT on what the first credits are for.",
+    "stops": [
+      {
+        "id": 1,
+        "phase": 3,
+        "shows": "Sal finished at the table beside his sheet, talking, laughing and looking at the player, and a still of the room from the seat",
+        "holds": "the finish of Vince and Donnie"
+      },
+      {
+        "id": 2,
+        "phase": 5,
+        "shows": "every game sound that is not talking, and the eight pieces of test talking",
+        "holds": "every further paid ElevenLabs call"
+      },
+      {
+        "id": 3,
+        "phase": 7,
+        "shows": "a preview video of one whole hand with banter and several gags",
+        "holds": "BUILD COMPLETE"
+      }
+    ],
+    "note": "A stop holds only what it names. Everything else is built while it waits."
+  },
+  "manager": {
+    "name": "VR Poker manager",
+    "chat": "https://www.perplexity.ai/computer/tasks/d2f81d33-51c8-433e-9666-db05d813e308",
+    "words": "Brandon, Dec 1, 2026, about 4:44 PM MT: \"You are the manager of this chat so it's up to you to keep up with anything that comes up troubleshooting making calls in my instead if anything big comes up that changes the application itself and needs my attention. Please ping me, but they should never quit working until the application is finished.\""
+  },
   "work": {
     "tries": 3,
     "fixAttempts": 3,
@@ -221,8 +250,28 @@
       "roomStill": "VR Poker - The Room From The Seat - <Resolution>",
       "reviewTalk": "VR Poker - Test Talk <NN> - <Piece name> - <Resolution>",
       "soundSampler": "VR Poker - Sound Sampler <NN> - <Group> - <Resolution>",
-      "radioSampler": "VR Poker - Sound Sampler <NN> - The Radio - <Resolution>"
+      "radioSampler": "VR Poker - Sound Sampler <NN> - The Radio - <Resolution>",
+      "nightTranscript": "VR Poker - A Night On Paper <NN>",
+      "salTalking": "VR Poker - Preview <NN> - Sal Talking - <Resolution>",
+      "shopSheet": "VR Poker - The Buy Menu And Its Things - <Resolution>"
     }
+  },
+  "formats": {
+    "preview": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30
+    },
+    "seatStill": {
+      "width": 2720,
+      "height": 1530
+    },
+    "sheetStill": {
+      "width": 2400,
+      "height": 1792
+    },
+    "seatFovDegrees": 70,
+    "note": "Preview videos and status clips are made at preview. Judged stills are made at the size of the approved picture they sit beside. No final render is part of this plan: the final resolution is asked before the trailer's final render, in the trailer's plan."
   },
   "elevenlabs": {
     "cap": 25000,
