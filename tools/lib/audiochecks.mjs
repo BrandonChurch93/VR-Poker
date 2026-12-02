@@ -121,6 +121,44 @@ export const checkOne = (samples, rate, checks) => {
   return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
 };
 
+/** What is kept after the main sound when stray ticks are trimmed away with the tail, in seconds. */
+export const STRAY_TAIL_SECONDS = 0.03;
+/**
+ * kit/addenda/008, section 3.2: "A stray tick after the main sound is trimmed away with the tail. It is not a
+ * second sound." A tick is a stretch shorter than PIECE_MIN_SECONDS (M14's number for a blip). Ticks are stray
+ * only where every stretch after a hole longer than oneSilenceMaxSeconds is a tick; a longer stretch there is a
+ * second sound and nothing is trimmed. Returns null when there is nothing to trim, or
+ * { end, ticks, hole }: the end of the main sound, the ticks cut away, and the hole before the first of them.
+ */
+export const strayTicks = (samples, rate, checks) => {
+  let parts = soundingParts(samples, rate, checks);
+  const cut = [];
+  let hole = 0;
+  for (;;) {
+    let at = -1;
+    for (let i = 1; i < parts.length; i++) if (parts[i].start - parts[i - 1].end > checks.oneSilenceMaxSeconds + 1e-9) at = i;
+    if (at < 0) break;
+    const after = parts.slice(at);
+    if (!after.every((p) => p.end - p.start < PIECE_MIN_SECONDS - 1e-9)) break;
+    hole = parts[at].start - parts[at - 1].end;
+    cut.unshift(...after);
+    parts = parts.slice(0, at);
+  }
+  return cut.length ? { end: parts[parts.length - 1].end, hole, ticks: cut.map((p) => ({ start: p.start, end: p.end, seconds: p.end - p.start })) } : null;
+};
+/**
+ * `one`, as kit/addenda/008 has it: the take as it came back first; where it fails only because of stray ticks
+ * after its main sound, the check is run on the take with the ticks trimmed away, and the line says what was cut.
+ */
+export const checkOneKept = (samples, rate, checks) => {
+  const first = checkOne(samples, rate, checks);
+  if (first[0].pass) return first;
+  const t = strayTicks(samples, rate, checks);
+  if (!t) return first;
+  const again = checkOne(samples.subarray(0, Math.min(samples.length, Math.round((t.end + STRAY_TAIL_SECONDS) * rate))), rate, checks);
+  return [line("one sound, no hole", again[0].pass, `${again[0].detail}, with ${t.ticks.length} stray tick${t.ticks.length === 1 ? "" : "s"} after the main sound trimmed away with the tail (${t.ticks.map((k) => `${f(k.start)} s for ${f(k.seconds, 3)} s`).join(", ")}; the main sound ends at ${f(t.end)} s and ${f(t.hole)} s of silence follow; a tick is not a second sound: kit/addenda/008, section 3.2); as the take came back: ${first[0].detail}`)];
+};
+
 /**
  * `perf`: cut at every silence of perfGapMinSeconds or longer; at least `keep` pieces. A stretch shorter than
  * PIECE_MIN_SECONDS is a blip, not a piece (M14): it is not kept and not counted. `gapSeconds` is the row's own
@@ -163,7 +201,7 @@ export const checkSound = (samples, rate, row, checks) => {
   const out = checkBasics(samples, rate, row, checks);
   if (row.loop || row.kind === "loop") out.push(...checkLoop(samples, rate, checks));
   else if (row.kind === "perf") out.push(...checkPerf(samples, rate, row, checks));
-  else if (row.kind === "one") out.push(...checkOne(samples, rate, checks));
+  else if (row.kind === "one") out.push(...checkOneKept(samples, rate, checks));
   return out;
 };
 

@@ -984,7 +984,7 @@ const cmdShip = () => {
   m.note = "The sound files that ship, written by `npm run sound -- ship` (pipeline/sound/lib/ship.mjs). Two sets (kit/addenda/005, road A): the game loads the first and, if its decode test fails at the start, the second. Sources are the WAV files under audio/, which do not ship. Seconds are measured on the shipped file decoded by ffmpeg. A loop's `start` and `end` are the stretch the game repeats; `proven` is the loop check of kit/12-SOUND.md, section 6, on the decoded shipped file.";
   m.sets = Object.fromEntries(ctx.sets.map((s, i) => [s.name, { choice: i === 0 ? "first" : "second", folder: `public/audio/${s.name}`, extension: s.ext, encoder: s.codec[1], sampleRate: s.rate, effectsAndLoops: s.sfx, talk: s.talk, loops: s.wrapLoops ? "always wrapped" : "as they are when the loop check passes on the decoded file; wrapped when it does not" }]));
   const all = sounds();
-  const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`))));
+  const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.piece${t}.wav`))));
   const loopFaults = [];
   const readFaults = [];
   const readBackOf = (id, files) => {

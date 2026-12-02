@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper shared with the tools
-import { FULL_SCALE, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS, READBACK, cutPerfAll, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
+import { FULL_SCALE, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS, READBACK, cutPerfAll, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, checkOneKept, strayTicks, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checks = JSON.parse(readFileSync(join(root, "config", "showcase.json"), "utf8")).elevenlabs.checks;
@@ -204,5 +204,41 @@ describe("a blip is not a piece (kit/addenda/007, the manager's call M14)", () =
     expect(checks.perfGapMinSeconds).toBe(0.3);
     const src = readFileSync(join(root, "tools", "lib", "audiochecks.mjs"), "utf8") + readFileSync(join(root, "pipeline", "sound", "lib", "ship.mjs"), "utf8");
     expect(/SECOND_LINE|secondLine/.test(src)).toBe(false);
+  });
+});
+
+describe("a `one` take with a hole starts no remake before the roads at no cost were tried (kit/addenda/008, sections 3.2 and 5)", () => {
+  /** A take of `seconds` with tones placed at [start, length, level]. */
+  const take = (seconds: number, at: [number, number, number][]) => {
+    const out = new Float32Array(Math.round(seconds * rate));
+    for (const [start, length, level] of at) out.set(tone(length, 440, level), Math.round(start * rate));
+    return out;
+  };
+  const row = { id: "t.one", kind: "one", seconds: 2.5 };
+  it("a stray tick after the main sound is trimmed away with the tail and is not a second sound: the take passes", () => {
+    const t = take(2.5, [[0.1, 0.6, 0.5], [2.0, 0.02, 0.05]]);
+    expect(checkOne(t, rate, checks)[0].pass).toBe(false);
+    const stray = strayTicks(t, rate, checks) as { end: number; ticks: unknown[]; hole: number };
+    expect(stray.ticks.length).toBe(1);
+    expect(stray.end).toBeCloseTo(0.7, 1);
+    expect(stray.hole).toBeGreaterThan(checks.oneSilenceMaxSeconds);
+    const kept = checkOneKept(t, rate, checks);
+    expect(kept[0].pass).toBe(true);
+    expect(kept[0].detail).toContain("kit/addenda/008");
+    const all = checkSound(t, rate, row, checks) as { name: string; pass: boolean }[];
+    expect(all.filter((l) => !l.pass).map((l) => l.name)).toEqual([]);
+  });
+  it("a second sound after the hole is not a tick: nothing is trimmed and the check fails as before", () => {
+    const t = take(2.5, [[0.1, 0.4, 0.5], [1.5, 0.3, 0.5]]);
+    expect(strayTicks(t, rate, checks)).toBe(null);
+    expect(checkOneKept(t, rate, checks)[0].pass).toBe(false);
+    // A tick and then a longer sound after the hole: still a second sound.
+    expect(strayTicks(take(2.5, [[0.1, 0.4, 0.5], [1.5, 0.02, 0.2], [1.8, 0.3, 0.5]]), rate, checks)).toBe(null);
+  });
+  it("a tick inside the allowed silence is left where it is, and a take with no hole is not touched", () => {
+    const t = take(2.5, [[0.1, 0.4, 0.5], [0.9, 0.02, 0.2]]);
+    expect(checkOne(t, rate, checks)[0].pass).toBe(true);
+    expect(strayTicks(t, rate, checks)).toBe(null);
+    expect(checkOneKept(t, rate, checks)[0].detail).toBe(checkOne(t, rate, checks)[0].detail);
   });
 });

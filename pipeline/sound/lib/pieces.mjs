@@ -44,6 +44,9 @@ export const BUYERS = {
   "cloth.leather": "soft creaks: more than one",
   "cloth.wool": "a soft brushing that may break into parts",
   "cloth.satin": "a swish that may break into parts",
+  // Rows of kind `one` (Decision B22, road i: a row's own hole number is only for an event of more than one sound).
+  "dice.floor": "a die bouncing, then rolling off into a corner: the bounces and then the roll's end",
+  "beer.cap": "a short hiss and then the cap tinking down: two sounds with air between them",
 };
 const TWO = {
   "peanut.land": [

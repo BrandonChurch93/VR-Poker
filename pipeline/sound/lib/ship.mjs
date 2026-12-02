@@ -5,8 +5,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { checkLoop, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
+import { checkLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
+import { checksFor } from "./shape.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
@@ -218,11 +219,24 @@ export const shipSound = (row, ctx) => {
     const isLoop = row.loop === true || row.kind === "loop";
     const files = {};
     let loop = null;
+    // kit/addenda/008, section 3.2: stray ticks after the main sound of a `one` take are trimmed away with the tail.
+    const ownChecks = checksFor(row, ctx.checks, path.basename(src));
+    const stray = !isLoop && row.kind === "one" && !checkOne(d.mono, d.rate, ownChecks)[0].pass ? strayTicks(d.mono, d.rate, ownChecks) : null;
+    let shippedSeconds = d.seconds;
+    let strayFlag = [];
     if (!isLoop) {
+      const cutSeconds = stray ? Math.min(d.seconds, stray.end + STRAY_TAIL_SECONDS) : null;
+      const want = cutSeconds === null ? d.mono : d.mono.subarray(0, Math.round(cutSeconds * d.rate));
       for (const set of ctx.sets) {
         const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
-        encode(src, out, set, set.sfx, { filters: g.filters });
-        files[set.name] = fileFacts(ctx.root, out, { mono: d.mono, rate: d.rate, gainDb: g.gainDb }, ctx.checks);
+        if (cutSeconds === null) encode(src, out, set, set.sfx, { filters: g.filters });
+        else encode(src, out, set, set.sfx, { start: 0, seconds: cutSeconds, filters: [...g.filters, `afade=t=out:st=${Math.max(0, cutSeconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`] });
+        files[set.name] = fileFacts(ctx.root, out, { mono: want, rate: d.rate, gainDb: g.gainDb }, ctx.checks);
+      }
+      if (stray) {
+        shippedSeconds = cutSeconds;
+        strayFlag = [`cut again at no cost (kit/addenda/008, section 3.2): ${stray.ticks.length} stray tick${stray.ticks.length === 1 ? "" : "s"} after the main sound trimmed away with the tail (${stray.ticks.map((k) => `${k.start.toFixed(2)} s for ${k.seconds.toFixed(3)} s`).join(", ")}); the main sound ends at ${stray.end.toFixed(2)} s, ${stray.hole.toFixed(2)} s of silence follow, and the file ships as 0 to ${cutSeconds.toFixed(2)} s of the take's ${d.seconds.toFixed(2)} s`];
+        lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${strayFlag[0]}`);
       }
       lines.push(`- \`${id}\`: take ${take}, the whole take (${d.seconds.toFixed(3)} s; its sound runs ${sounding ? `${sounding.start} to ${sounding.end} s` : "nowhere"}); ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
     } else {
@@ -278,7 +292,12 @@ export const shipSound = (row, ctx) => {
       }
       fs.rmSync(wrappedWav, { force: true });
     }
-    entries.push({ id, ...base, sounding, seconds: r3(d.seconds), ...(loop ? { loop } : {}), files });
+    // A take passed by its row's own hole number (Decision B22, road i) is named to be listened to first.
+    const own = ownChecks;
+    const ownFlag = own.oneSilenceMaxSeconds !== ctx.checks.oneSilenceMaxSeconds ? [`passed "one sound, no hole" by the row's own number, ${own.oneSilenceMaxSeconds} s against the kit's ${ctx.checks.oneSilenceMaxSeconds} s (Decision B22; pipeline/sound/one-silence.json)`] : [];
+    if (ownFlag.length) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${ownFlag[0]}; the take is not cut inside`);
+    const flags = [...ownFlag, ...strayFlag];
+    entries.push({ id, ...base, sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files });
   }
   return { entries, lines, notShipped };
 };
@@ -347,7 +366,10 @@ export const gameManifest = (m) => {
 export const writeManifest = (file, m) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const { note, ...record } = m;
-  fs.writeFileSync(file, JSON.stringify({ note, ...gameManifest(m), notShipped: m.notShipped ?? [], record }, null, 1) + "\n");
+  // The rows to listen to first at Review stop 2: every shipped file that carries a flag (a piece far from the
+  // others of its row, a row passed by its own number, a cut again at no cost).
+  const listenFirst = (m.sfx ?? []).filter((e) => e.listenFirst?.length).map((e) => ({ row: e.row, id: e.id, why: e.listenFirst }));
+  fs.writeFileSync(file, JSON.stringify({ note, ...gameManifest(m), notShipped: m.notShipped ?? [], listenFirst, record }, null, 1) + "\n");
 };
 
 /** The megabytes of each set as it stands on disk (1 MB = 1,000,000 bytes). */

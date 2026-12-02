@@ -111,8 +111,9 @@ export const pieceCharacters = (piece, lines) => {
 /**
  * The whole plan: every row of the order with its units, their states, what is spent and what is left.
  * `data`: { config, sounds, pieces, lines, ledger, holds }. `holds` is HOLDS unless a test gives its own.
+ * `oneEventACall` is true in the build; the tests of the order as the kit counted it (whole takes) pass false.
  */
-export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS }) => {
+export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY }) => {
   const E = config.elevenlabs;
   const prices = {
     sound: measuredPrice(ledger, "sound") ?? E.statedPrices.soundCreditsPerSecond,
@@ -143,7 +144,7 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS 
    * once more one event a call; "pieces" for every row not yet bought (Decision B19).
    */
   const roadOf = (s) => {
-    if (s.kind !== "perf" || !(s.keep > 1)) return "whole";
+    if (!oneEventACall || s.kind !== "perf" || !(s.keep > 1)) return "whole";
     const whole = ledger.some((r) => r.row_id === s.id && r.kind === "sound" && /\btake \d+ of\b/.test(r.note));
     if (!whole) return "pieces";
     const st = unitState(ledger, s.id, "sound", 1, E.paidRetries);
@@ -163,7 +164,7 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS 
       if (road === "third" && due) {
         // kit/addenda/007, section 3.4: only after road (a) was tried and the cause is in the row's record; at no
         // more than the row's planned price; all third buys together at or under 500 credits.
-        if (!THIRD_BUY_READY[s.id]) return { ...u, was: st.state, state: "held", why: "its third buy waits until a second cut at no cost was tried and the cause is in the row's record (kit/addenda/007, section 3.4)", decision: "M14" };
+        if (!thirdReady[s.id]) return { ...u, was: st.state, state: "held", why: "its third buy waits until a second cut at no cost was tried and the cause is in the row's record (kit/addenda/007, section 3.4)", decision: "M14" };
         if (rowSpent + cost > rowPlanned) return { ...u, state: "failed", why: `its third buy has cost ${rowSpent} and one more call (${cost}) would pass the row's planned price of ${rowPlanned}: it comes back to the manager and nothing more is bought for it (kit/addenda/007, section 3.4)` };
         if (thirdSpent + cost > THIRD_BUY_CAP) return { ...u, state: "failed", why: `the third buys have cost ${thirdSpent} together and one more call (${cost}) would pass ${THIRD_BUY_CAP} credits: it comes back to the manager and nothing more is bought for it (kit/addenda/007, section 3.4)` };
       }
