@@ -9,10 +9,19 @@ import { Sampler } from "../core/sampler";
 import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
 import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/phase0/scene";
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
-import { defaultPreset, presets } from "./presets";
+import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
+import { browserStore, loadMemory, saveMemory } from "../core/storage";
+import { stillInputs, type InputSource, type Mode, type World } from "../core/world";
+import type { Card } from "../game/events";
+import { createGameView, type GameView } from "./gameview";
+import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
+import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 
-export type Mode = "live" | "capture";
+export type { Mode };
+/** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
+export const modeNames: Mode[] = ["live", "autopilot", "capture"];
+export const stubModeNames: Mode[] = ["probe", "face"];
 export const tierNames: Tier[] = ["rough", "preview", "film"];
 /** The diagnostic views built so far; the full list is kit/04-LOOK.md, section 9. */
 export const diagnostics = ["none", "standins", "normals", "linear"];
@@ -28,6 +37,14 @@ export interface StageOptions {
   view: string;
   captions: boolean;
   diagnostic: string;
+  /** True when the address named a seed. In capture a game preset with a seed of its own uses that one otherwise. */
+  seedNamed?: boolean;
+  /** True when the address named a preset: then the preset decides the memory of earlier nights, not the browser's storage. */
+  presetNamed?: boolean;
+  /** The player's first five cards (the address's `cards`). */
+  cards?: Card[] | null;
+  /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene). */
+  onDrawn?: (world: World | null) => void;
 }
 
 const note = (text: string) => console.warn(`VR Poker: ${text}`);
@@ -51,8 +68,41 @@ export const createStage = (o: StageOptions) => {
   let stage: Phase0Scene | null = null;
   const built = new Map<AssetSet, Phase0Scene>();
   let sim = new Phase0Sim(seed, clock);
-  sim.setScript(presets[preset].hands(clock));
+  if (presets[preset]) sim.setScript(presets[preset].hands(clock));
   let take: Take | null = null;
+
+  // ---- the game (Phase 2): the engine's world, drawn as stand-ins into the test scene ----
+  // A game preset runs the engine; a phase0 preset runs the test scene's own small sim, as before.
+  let night: StartedNight | null = null;
+  let worldTake: WorldTake | null = null;
+  let remembered = false;
+  const gameViews = new Map<Phase0Scene, GameView>();
+  // The test scene's own moving parts (its hands and chip) stay at rest under the game.
+  const restTake = makeTake({ preset: "phase0.still", seed: 0, ticks: 1, hands: [] }, clock);
+  /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
+  const pressed: string[] = [];
+  const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
+  const engineMode: Mode = stubModeNames.includes(o.mode) ? "live" : o.mode;
+  const startGame = (name: string, useSeed: number | null) => {
+    // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
+    const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
+    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, captions, memory });
+    for (const line of night.notes) console.warn(line);
+    if (engineMode !== "capture") night.engine.setSource(keysSource);
+    preset = night.preset;
+    seed = night.seed;
+    worldTake = null;
+    remembered = false;
+    pressed.length = 0;
+  };
+  if (isGamePreset(preset)) startGame(preset, o.seedNamed === false && o.mode === "capture" ? null : seed);
+  /** The world to draw at a tick: read from the loaded take, or the engine's own. Null on the test scene. */
+  const gameAt = (tick: number): { world: World; sceneTick: number } | null => {
+    if (worldTake) return { world: worldAt(worldTake, Math.floor(tick)), sceneTick: worldTake.startTick + tick };
+    if (night && !take) return { world: night.engine.world, sceneTick: night.engine.world.tick };
+    return null;
+  };
+  const framesOf = (ticks: number) => Math.floor(ticks / ticksPerFrame(clock)) + 1;
   let frameIndex = 0;
   let stepped = o.mode === "capture";
   let free: { place: Vec3; aim: Vec3; fieldOfView: number } | null = null;
@@ -68,6 +118,7 @@ export const createStage = (o: StageOptions) => {
       built.set(set, s);
     }
     s.setDiagnostic(diagnostic);
+    if (!gameViews.has(s)) gameViews.set(s, createGameView(s.scene, config));
     stage = s;
     return s;
   };
@@ -76,11 +127,16 @@ export const createStage = (o: StageOptions) => {
   const draw = (tick: number, viewName: string | null) => {
     const s = stage;
     if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
-    const source = take ?? sim.asTake(preset);
-    const useSeed = take ? take.seed : seed;
+    const game = gameAt(tick);
+    const source = game ? restTake : (take ?? sim.asTake(preset));
+    const useSeed = game ? game.world.seed : take ? take.seed : seed;
+    if (game) tick = game.sceneTick;
     const whole = Math.floor(tick);
     s.applyStepped(useSeed, whole);
     s.applyMoving(useSeed, source, tick);
+    const gameView = gameViews.get(s)!;
+    gameView.group.visible = game !== null;
+    if (game) gameView.apply(game.world);
     const camera = s.camera;
     const v = free ? null : viewName && s.views[viewName] ? s.views[viewName] : s.views["eyes"] ?? s.views["room.v1"];
     if (free) {
@@ -115,14 +171,21 @@ export const createStage = (o: StageOptions) => {
     last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
   };
 
-  const currentTick = () => (take ? tickOfFrame(clock, frameIndex) : sim.tick);
+  const currentTick = () => (take || worldTake ? tickOfFrame(clock, frameIndex) : night ? night.engine.world.tick : sim.tick);
 
   const ready = useSet(setOf(tier)).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
       const loop = (ms: number) => {
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
-        if (!stepped) {
+        if (!stepped && night) {
+          if (before !== null) night.engine.follow(ms - before);
+          // The night's end is remembered once, in the browser's storage (never in capture).
+          if (night.engine.world.game.over && !remembered) {
+            remembered = true;
+            saveMemory(engineMode, browserStore(), night.engine.world.talk.memory);
+          }
+        } else if (!stepped) {
           const owed = before === null ? 0 : liveClock.owed(ms - before);
           for (let i = 0; i < owed; i++) sim.step();
           if (sim.tick >= liveLoopTicks) {
@@ -132,6 +195,7 @@ export const createStage = (o: StageOptions) => {
         }
         before = ms;
         draw(currentTick(), view === "eyes" ? null : view);
+        o.onDrawn?.(gameAt(currentTick())?.world ?? null);
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
@@ -143,15 +207,19 @@ export const createStage = (o: StageOptions) => {
     ready,
     info: () => ({
       name: config.name,
-      page: "phase0-test",
+      page: night || worldTake ? "game-stand-ins" : "phase0-test",
       mode: o.mode,
+      modes: modeNames,
+      /** A mode that is named in the plan and not built yet says so here. */
+      stub: stubModeNames.includes(o.mode) ? `mode=${o.mode} is not built yet; the page shows the live game.` : null,
+      game: night && !take ? { startTick: night.startTick, tick: night.engine.world.tick, autoplay: night.engine.world.hands.autoplay, over: night.engine.world.game.over, standInSystems: night.set.standIns } : null,
       tier,
       assets: stage?.set ?? setOf(tier),
       samples: config.tiers[tier].samples,
-      seed: take ? take.seed : seed,
-      preset: take ? take.preset : preset,
-      presets: Object.keys(presets),
-      take: take ? { ticks: take.ticks, frames: Math.floor(take.ticks / ticksPerFrame(clock)) + 1 } : null,
+      seed: worldTake ? worldTake.seed : take ? take.seed : seed,
+      preset: worldTake ? worldTake.preset : take ? take.preset : preset,
+      presets: allPresetNames(),
+      take: worldTake ? { ticks: worldTake.ticks, frames: framesOf(worldTake.ticks), startTick: worldTake.startTick } : take ? { ticks: take.ticks, frames: framesOf(take.ticks) } : null,
       format: { width, height },
       tickHz: clock.tickHz,
       captureFps: clock.captureFps,
@@ -203,20 +271,32 @@ export const createStage = (o: StageOptions) => {
     },
     setCaptions: (on: boolean) => {
       captions = !!on;
+      // The switch of capture (captions.captureSwitch) and of the review menu: it sets the ui's own flag from outside.
+      if (night) night.engine.world.ui.captionsOn = captions;
       return captions;
     },
     /** Loads a take (the object or its text). Everything it needs is loaded before a frame is drawn. */
-    loadTake: async (t: Take | string) => {
-      take = typeof t === "string" ? parseTake(t) : parseTake(JSON.stringify(t));
+    loadTake: async (t: Take | WorldTake | string) => {
+      const given: unknown = typeof t === "string" ? JSON.parse(t) : t;
       frameIndex = 0;
+      if (isWorldTake(given)) {
+        // A take of the game: every frame is read from it and from nothing else.
+        worldTake = parseWorldTake(JSON.stringify(given));
+        take = null;
+        await ready;
+        return { preset: worldTake.preset, seed: worldTake.seed, ticks: worldTake.ticks, frames: framesOf(worldTake.ticks) };
+      }
+      worldTake = null;
+      take = parseTake(JSON.stringify(given));
       await ready;
       return { preset: take.preset, seed: take.seed, ticks: take.ticks, frames: Math.floor(take.ticks / ticksPerFrame(clock)) + 1 };
     },
     /** Draws one clean frame of the loaded take and resolves when it is drawn. */
     frame: async (index: number) => {
       await ready;
-      if (!take) throw new Error("No take is loaded: call loadTake first.");
-      const frames = Math.floor(take.ticks / ticksPerFrame(clock)) + 1;
+      const loaded = worldTake ?? take;
+      if (!loaded) throw new Error("No take is loaded: call loadTake first.");
+      const frames = framesOf(loaded.ticks);
       let i = Math.floor(Number(index));
       if (!Number.isFinite(i) || i < 0 || i >= frames) {
         const fixed = Math.min(Math.max(Number.isFinite(i) ? i : 0, 0), frames - 1);
@@ -231,7 +311,8 @@ export const createStage = (o: StageOptions) => {
     /** Draws a fixed view at the current tick and returns it as a PNG data address. */
     still: (viewName: string, index?: number) => {
       const s = stage;
-      if (take && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(take.ticks / ticksPerFrame(clock)));
+      const loaded = worldTake ?? take;
+      if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
       if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
       let name = viewName;
       if (!s.views[name] && name !== "eyes") {
@@ -253,29 +334,63 @@ export const createStage = (o: StageOptions) => {
     step: (ticks = 1) => {
       stepped = true;
       take = null;
+      worldTake = null;
       const n = Math.max(0, Math.floor(ticks));
+      if (night) return night.engine.step(n);
       for (let i = 0; i < n; i++) sim.step();
       return sim.state();
     },
     /** Starts the game's state again at tick 0, with a seed and a preset if given. */
     reset: (newSeed?: number, newPreset?: string) => {
       if (Number.isInteger(newSeed) && (newSeed as number) >= 0) seed = newSeed as number;
-      if (newPreset && presets[newPreset]) preset = newPreset;
       take = null;
+      worldTake = null;
+      const wanted = newPreset && (presets[newPreset] || isGamePreset(newPreset)) ? newPreset : preset;
+      if (isGamePreset(wanted)) {
+        startGame(wanted, Number.isInteger(newSeed) || !gamePresets[wanted].seed || wanted === preset ? seed : null);
+        return night!.engine.world;
+      }
+      night = null;
+      preset = wanted;
       sim = new Phase0Sim(seed, clock);
       sim.setScript(presets[preset].hands(clock));
       return sim.state();
     },
-    state: () => sim.state(),
-    events: () => (take ? take.events : sim.events),
-    /** Runs a list of scripted hand moves, each at its tick number. */
-    hands: (script: HandMove[]) => {
-      sim.setScript(script);
+    /** The whole state as data: the game's world, or the test scene's small state. */
+    state: () => gameAt(currentTick())?.world ?? sim.state(),
+    /** Every sound event so far, in tick order. */
+    events: () => gameAt(currentTick())?.world.sound.events ?? (take ? take.events : sim.events),
+    /** Runs a list of scripted inputs, each at its tick number counted from the preset's start (the game), or scripted hand moves (the test scene). */
+    hands: (script: HandMove[] | ScriptRow[]) => {
+      if (night) {
+        const rows = cleanScript(script as ScriptRow[]);
+        const from = night.startTick;
+        night.engine.setSource(scriptedSource(rows.map((row) => ({ ...row, tick: row.tick + from })), config));
+        return rows.length;
+      }
+      sim.setScript(script as HandMove[]);
       return script.length;
     },
+    /** A press by name on the next tick ("watch.help", "watch.leave", or "move:" and the JSON of a move). Live play's keys use it. */
+    press: (name: string) => {
+      pressed.push(String(name));
+      return pressed.length;
+    },
+    /** True: the made-up player plays the player's moves from the next tick. */
+    setAutoplay: (on: boolean) => {
+      if (night) night.engine.world.hands.autoplay = !!on;
+      return night ? night.engine.world.hands.autoplay : false;
+    },
     /** Runs a take through once without drawing and returns its text and hash. */
-    makeTake: async (inputs?: Partial<TakeInputs>) => {
-      const name = inputs?.preset && presets[inputs.preset] ? inputs.preset : preset;
+    makeTake: async (inputs?: Partial<TakeInputs> & Partial<TakeOptions>) => {
+      const asked = inputs?.preset ?? preset;
+      if (isGamePreset(asked) || (!presets[asked] && night)) {
+        const gameName = isGamePreset(asked) ? asked : preset;
+        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, captions: inputs?.captions ?? captions });
+        const text = worldTakeText(made);
+        return { text, sha256: await sha256Hex(text), ticks: made.ticks, bytes: text.length };
+      }
+      const name = inputs?.preset && presets[inputs.preset] ? inputs.preset : presets[preset] ? preset : defaultPreset;
       const full: TakeInputs = {
         preset: name,
         seed: inputs?.seed ?? seed,
@@ -298,4 +413,4 @@ export const createStage = (o: StageOptions) => {
 };
 
 export type FrameInterface = ReturnType<typeof createStage>;
-export { defaultPreset };
+export { defaultPreset, defaultGamePreset };
