@@ -12,6 +12,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
+| `limiter.ts` | The limiter in front of the fixed curve (M41): `limiterCore`, one pure function, and `limiterSource`, the same function as the text the sound's thread loads |
 | `levels.ts` | The one rule of levels (M31): the gain of a row from its class, the list's `lufs` and `peakDb`, and config `mix`. Pure. The mixer reads it too |
 | `room.ts` | The one room of both players (M36): its two ears as one pure function, `roomEars`, with `roomClick`, `roomTailOverDryDb` and `roomFold`. The mixer reads it too |
 | `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read: pieces, `firstLoad`, a line's `timing` |
@@ -22,7 +23,9 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
 | `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph, its true peak against `mix.truePeakMaxDb` |
-| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off |
+| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)) |
+| `testing/mouthguard.mjs` | `npm run sound:mouthguard`: one line alone at one mouth through the live player: the limiter's gain over A6.34 (M41, proof (ii)), the head turned and leaned (point 6), and the pair of clips of point 7 |
+| `testing/guardtone.mjs` | `npm run sound:guardtone`: what the fixed curve, the limiter and the two together add to a steady tone driven over the threshold (M41, proof (i)) |
 | `testing/liveplaced.mjs` | `npm run sound:liveplaced`: how long the first placed sound after the press is silent, in a live context |
 | `HAND-OVER.md` | What is done, what is not, every number with MEASURED, STATED or UNKNOWN |
 
@@ -142,15 +145,139 @@ Held by tests, in plain numbers:
 
 What the room sounds like is UNKNOWN. Nobody in the build can hear.
 
-## The guard at the master (decision B74)
+## The guard at the master (decision B74; the manager's call M41, point 4)
 
-Between the master and the output stands one fixed curve (a WaveShaper). Up to
+The guard is two things in a row: THE LIMITER, then THE FIXED CURVE. The graph is
+master -> limiter -> curve -> output. The limiter is below. First the curve, which is as it was.
+
+Between the limiter and the output stands one fixed curve (a WaveShaper). Up to
 `mix.truePeakMaxDb` a sample leaves as it came. Over it, the sample is bent towards
 `TUNING.guardCeilingDb` and never reaches it. So a sum of many sounds cannot clip in the browser.
 The curve is `guardOut` and `guardCurve` of `player.ts`. It reads samples brought down by
 `TUNING.guardReachDb`, so a sum up to that far over full scale is still bent. `guardOversample`
 "4x" makes the browser run the curve between samples too; its filters delay the whole mix by 173
-frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves it out, for measures.
+frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves the whole guard out,
+`guard: "curve"` leaves the limiter out, `guard: "limiter"` leaves the curve out: all three are for
+measures only. The page has both.
+
+THE LIMITER (`limiter.ts`, M41 point 4). B74's sentence "the guard never works on a voice that sounds
+alone" is WITHDRAWN: A6.34 alone at Vince's mouth is over `mix.truePeakMaxDb` (MEASURED, below). In
+its stead: WHEN THE GUARD WORKS IT DOES NOT BEND THE WAVE. The limiter turns the whole sum down for a
+moment, by one gain for both ears, so the fixed curve behind it is left with nothing to bend.
+
+- How it is built. For every frame it asks what gain would hold the louder of the two ears at
+  `mix.truePeakMaxDb`. It looks `TUNING.limiterLookSeconds` ahead (5 ms): the sound is delayed by
+  that long, and the gain starts down that long before the loud sample leaves. The way down is a
+  smooth slope of that same length (the lowest of the frames ahead, then two running means), so the
+  attack is as long as the look-ahead. The way back up has the time constant
+  `TUNING.limiterReleaseSeconds` (100 ms) and aims a hair over 1 (`limiterLandOver`), so it lands on
+  exactly 1 and stays there. The last step is a plain hold at the threshold, for the last bit of a
+  float: no sample leaves over `mix.truePeakMaxDb`.
+- One gain for both ears: the two ears are turned by the same number in every frame, so a sound
+  does not move to one side while it is held.
+- Under `mix.truePeakMaxDb` nothing changes. MEASURED on the browser's graph: a 1 kHz tone at -20 dB
+  and one at -1.01 dB, 0 samples of 192,000 differ from the same render without the limiter, 240
+  frames later (tests/livesound.browser.test.ts).
+- It runs as a small program on the sound's thread (an AudioWorklet), made from the same function
+  the tests run in node. MEASURED: the browser's samples are those of `limiterCore` in node, bit for
+  bit (57,600 frames of a tone 6 dB over that starts and stops).
+- THE DELAY, MEASURED on a click on the browser's graph: the limiter 240 frames (5.000 ms), the
+  fixed curve 173 frames (3.604 ms), the page's guard 413 frames at 48000 Hz (8.604 ms). One tick is
+  16.67 ms, so it is inside one tick. A mouth leads its sound by 62 ms (B63); the delay is taken in
+  by that lead. Nothing was moved for it.
+- WHERE IT CANNOT LOAD (a browser with no `audioWorklet`, or a program that does not load or that
+  fails on the sound's thread): the graph is master -> curve -> output, as before M41, and
+  `sound.statsLine()` says `limiter NOT on (why): the fixed curve alone`. Where it is in, the line
+  says `limiter on, the fixed curve behind it`. `player.stats()` gives `limiter` ("on", "loading",
+  "late", "off") and `limiterWhy`. These words are in the stats line only. Nothing is said on the page.
+- It is joined only while the master is shut. If it loads after "Sit down" (state "late") it is not
+  put in under a sound, because its delay would be a step in that sound; it is put in at the next
+  "Sit down". It loads when the page loads, so this is only a press in the first moments.
+- The guard's count (M37) reads the master itself: BEFORE the limiter, as M41 point 5 asks. It
+  counts what comes over `mix.truePeakMaxDb`, as before.
+- PROOF (i), MEASURED (`npm run sound:guardtone`, and held by tests/livesound.browser.test.ts): tones
+  driven 3.4 dB over `mix.truePeakMaxDb`. All harmonics together, against the tone: the fixed curve
+  alone 110 Hz -17.0 dB, 1 kHz -17.0 dB; the limiter alone 110 Hz -138.2 dB, 1 kHz -149.1 dB; the
+  page's guard 110 Hz -137.3 dB, 1 kHz -136.3 dB. All that is not the tone (harmonics or not): the
+  limiter alone 110 Hz -102.9 dB, 1 kHz nothing; the page's guard 110 Hz -102.9 dB, 1 kHz -126.7 dB.
+  The need was at or under -37.0 dB.
+- PROOF (ii), MEASURED (`npm run sound:mouthguard`; out/work/sound/mouthguard/proof2.md, .json,
+  .path.csv, .plot.svg, .plot.png): A6.34 alone at Vince's mouth, the head at the seat facing Sal,
+  the room on. Highest sample into the limiter +2.36 dB, out of it -1.0000 dB. One stretch: the gain
+  is under 1 for 424.8 ms, 177 samples over -1.0 dB in it. Deepest -3.362 dB. Back at exactly 1,
+  282.8 ms after the last sample over; within 1 dB of 1, 134 ms after the deepest; within 0.1 dB,
+  305 ms after it. Largest step between two samples 1.395e-3 (0.0132 dB). While the voice's own
+  peaks come (about every 5 to 20 ms) the gain comes up between them and goes down again, by 0.37 dB
+  at the most in this line. Whether that can be heard is UNKNOWN.
+- PROOF (iii), MEASURED (`npm run sound:nightguard -- --seeds 2,3,1987 --page`, and the same with
+  `--take` for the two takes; the records are out/work/sound/nightguard.*.json). Each take is
+  rendered once more with the limiter alone, and that ONE render keeps both what goes into the
+  limiter and what leaves it (see "Two renders" below for why). "Where it does not work" is every
+  frame whose gain is exactly 1.
+
+  | take | samples over -1.0 dB before / after the limiter | highest sample before / after, dB | frames it works in, of all | stretches, with no voice | deepest, dB | longest time back, ms | largest step, dB | frames that differ where it does not work | frames that differ from `limiter.ts` |
+  |---|---|---|---|---|---|---|---|---|---|
+  | night.first seed 2 | 1072 / 0 | +2.670 / -1.0000 | 271,944 of 53,825,600 | 23, 0 | -3.670 | 311.2 | 0.0147 | 0 | 0 |
+  | night.first seed 3 | 1120 / 0 | +2.377 / -1.0000 | 309,566 of 77,312,800 | 27, 0 | -3.377 | 300.3 | 0.0159 | 0 | 0 |
+  | night.first seed 1987 | 1422 / 0 | +2.492 / -1.0000 | 322,131 of 91,708,800 | 25, 0 | -3.492 | 307.7 | 0.0165 | 0 | 0 |
+  | review.hand seed 27 | 774 / 0 | +1.866 / -1.0000 | 204,893 of 7,728,000 | 14, 0 | -2.866 | 312.7 | 0.0139 | 0 | 0 |
+  | hand.whole seed 1987 | 0 / 0 | -3.439 / -3.4394 | 0 of 5,520,000 | 0, 0 | 0 | 0 | 0 | 0 | 0 |
+
+  A voice sounds in every stretch. No deepest change is over 5 dB.
+- BEHIND THE FIXED CURVE, MEASURED (the same takes with the page's guard, `--page`): the curve's own
+  4x filters move a sample by a hair. review.hand: 3 samples over -1.0 dB, the highest at
+  -0.9999985 dB. night.first seed 2: 1 sample, -0.9999974 dB. Seed 3: 3 samples, -0.9999997 dB.
+  Seed 1987: 6 samples, -0.9999980 dB. That is over by 0.000003 dB at the most, and 0.9 dB under
+  the page's own limit of -0.1 dB, which they never meet. After the limiter itself: none. True peak (between samples) of review.hand with the
+  page's guard: -0.87 dB (`npm run sound:takepeak`); with the fixed curve alone it was -0.63 dB.
+- TWO RENDERS OF ONE TAKE ARE NOT THE SAME SAMPLES in the build's headless browser. MEASURED, with
+  no guard at all: 51% to 72% of the frames differ, over five takes, by 1.19e-7 at the most (one step of a 32-bit
+  float; -138.5 dB of full scale). It was so before the limiter. The cause is UNKNOWN. So no measure
+  here sets two renders of a take against each other bit for bit: `renderTake(..., { tap: true })`
+  keeps the master's own sound on two more channels of the same render. The limiter itself gives
+  the same samples for the same input, bit for bit, in node and in the browser. A lone tone with no
+  place and no room did come out the same in two renders every time it was tried (12 of 12): two
+  tests of tests/livesound.browser.test.ts rest on that ("M41: under mix.truePeakMaxDb nothing
+  changes" and "M41: the limiter on the browser's graph gives the samples of src/sound/limiter.ts").
+- THE PAGE'S LOUDNESS OVER review.hand, seed 27 (`npm run sound:takepeak -- --take
+  out/work/takes/review.hand.s27.take.json [--guard curve|--no-guard]`), MEASURED: no guard
+  -20.94 LUFS; the fixed curve alone -20.96 LUFS; the limiter and the curve -21.24 LUFS.
+- WHAT THE LIMITER TAKES FROM A LOUD LINE, MEASURED: it turns the whole loud stretch down, where the
+  curve only bends the tops. A6.34 alone at Vince's mouth (3.37 s): no guard -15.39 LUFS; the fixed
+  curve alone -15.63 LUFS (0.24 under); the limiter and the curve -17.52 LUFS (2.13 under). Whether
+  either can be heard is UNKNOWN. The three clips at one loudness are in
+  out/work/sound/mouthguard/ (point 7).
+- POINT 6 (M41), MEASURED, no level moved (`npm run sound:mouthguard`;
+  out/work/sound/mouthguard/point6.md and .json). Read first: the engine does not bound a headset
+  player's head at all (src/core/headset.ts, `readHeadsetFrame` and `intoRoom`: no clamp), and with
+  the mouse or a script the head never leaves [0, 1.2, 0.9] (src/hands/sources/mouse.ts, line 117).
+  Neither the config nor the kit says how far a seated head leans. The leans tried are 0, 0.15,
+  0.30, 0.45 and 0.60 m towards the mouth, level; 0.30 m is this folder's own stand-in and 0.60 m is
+  `seat.reachM`, the hand's reach, as the outer bound (decision B128). THE LEAN CHANGES NOTHING: a
+  voice keeps its level wherever the head is (`fallsWithDistance` of levels.ts; the panner's
+  `rolloffFactor` is 0 for a voice), so every lean gives the same samples' height as no lean. Only
+  the turn moves it. The room on:
+
+  | line, mouth | head | highest sample, left / right, dB | deepest change by the limiter, dB | by the fixed curve alone (M37's count), dB |
+  |---|---|---|---|---|
+  | A6.34, Vince | at the seat, facing Sal | +2.36 / -2.75 | -3.36 | -3.16 |
+  | A6.34, Vince | Vince square to the left ear (turned 45 degrees right), any lean to 0.60 m | +2.65 / -2.92 | -3.65 | -3.45 |
+  | A6.34, Vince | the worst turn of 24, every 15 degrees: 30 degrees right | +2.79 | -3.79 | -3.59 |
+  | A5.16, Donnie | at the seat, facing Sal | -0.94 / +1.53 | -2.53 | -2.33 |
+  | A5.16, Donnie | Donnie square to the right ear (turned 45 degrees left), any lean to 0.60 m | -1.71 / +1.48 | -2.48 | -2.28 |
+  | A5.16, Donnie | the worst turn of 24: 120 degrees right | +2.13 | -3.13 | -2.93 |
+
+  The room off: A6.34 at the seat +2.26 / -2.97 dB, square +2.57 / -3.16 dB; A5.16 at the seat
+  -1.14 / +1.72 dB, square -2.03 / +1.65 dB. The owner before measured A6.34 at +1.61 / -2.88 dB with
+  the room off; why this render gives +2.26 / -2.97 dB is UNKNOWN. Ruled out: the list's numbers of
+  A6.34 and A5.16 (the same at cd749c6 and now), the voice files' bytes (no file under
+  public/audio/*/voice moved), src/sound/places.ts and the seat's numbers in the config (not
+  moved), the head (both [0, 1.2, 0.9] facing -z), and a turn of the head (no turn of the 24 gives
+  +1.61 / -2.88). Not ruled out: how the older number was measured; its command is not written
+  down.
+- Under about 100 Hz the gain follows the wave itself more and adds more: a steady 55 Hz tone 3.4 dB
+  over, harmonics together -54.1 dB; 40 Hz, -45.6 dB (MEASURED in node). That is the price of a
+  5 ms look-ahead. Whether it can be heard is UNKNOWN.
 
 WHOSE LIMIT IS WHOSE (the manager's call M41, point 3). `mix.truePeakMaxDb` (-1.0 dB) is the rule
 for a take and for a finished video (the mixer's hold), and it is the level over which the guard
@@ -181,6 +308,15 @@ MEASURED, 2 December 2026, the room on, the guard off:
 | review.hand seed 27 | 9600 | +1.94 / +1.30 dB | 732 | 19 | 509 ms | -2.74 dB |
 | hand.whole seed 1987 | 6840 | -3.63 / -3.44 dB | 0 | 0 | 0 | none |
 
+- THE SAME TAKES MEASURED AGAIN at 8:25 to 8:45 AM MT for M41 (the records of out/work/sound/) give
+  numbers a little off this table: seed 2 +2.67 dB, 1045 samples, 736 ms, -3.47 dB; seed 3 +2.38 dB,
+  1071 samples, 881 ms, -3.18 dB; seed 1987 the same as here but 971 ms; review.hand +1.87 dB, 745
+  samples, -2.67 dB. The holds are the same 27, 29, 29 and 19. WHY, MEASURED at 8:58 AM MT: one
+  take (review.hand seed 27) through `sound:nightguard --take` on the tree of cd749c6, where this
+  table was written, gives the table's numbers (+1.941 dB, 732 samples, -2.741 dB); on the tree of
+  0751a6e it gives today's (+1.866 dB, 745 samples, -2.666 dB). So the move is in what
+  `agent/sound-m39` holds and cd749c6 does not: M39's level rule (d96f0a7) and the list with
+  `lufsAfterBand`. It is not the limiter's commits. UNKNOWN: which of the two, and by how much each.
 - THE COUNT IS NOT ZERO IN PLAIN PLAY. It was sent to the lead at 7:34 AM MT (M37). No level was
   moved. The ruling is the lead's and the manager's.
 - A voice sounds in every hold. 58 of the 85 holds of the three nights have no one-shot.
@@ -198,8 +334,8 @@ MEASURED, 2 December 2026, the room on, the guard off:
   under -160 dB. With the guard off every harmonic is under -150 dB. This is the number M41's
   limiter has to beat by 20 dB (its proof (i)).
 - M41 (7:49 AM MT): zero is no longer expected in plain play. The count is kept as it is. No voice
-  is turned down for its place (B50 stands). A limiter goes in front of the curve; it is not built
-  yet. See HAND-OVER.md.
+  is turned down for its place (B50 stands). A limiter goes in front of the curve: it is built
+  (above).
 - Lines not on the list are silent in these renders (148, 172 and 212 ids in the three nights).
 
 ## Under a voice (the manager's call M35)
@@ -293,7 +429,14 @@ real one, rendered offline (OfflineAudioContext) in the build's headless browser
   and files; `--no-room` shuts the room; `--no-guard` leaves the guard out. The record goes to
   out/work/sound/.
 - `npm run sound:nightguard -- [--seeds 1987,2,3] [--take FILE.take.json] [--no-room]`: the guard's
-  table (above). About 2 to 6 minutes a night.
+  table (above). About 2 to 6 minutes a night. `--limiter` renders the take once more through the
+  limiter alone (proof (iii)); `--page` does that and once more through the page's guard. With
+  `--page` a night takes 4 to 6 minutes; the three nights together took 13.9 minutes.
+- `npm run sound:mouthguard`: about 20 seconds. Proof (ii), point 6 and the clips of point 7, to
+  out/work/sound/mouthguard/.
+- `npm run sound:guardtone`: about 17 seconds. Proof (i).
+- `npm run sound:takepeak -- --guard curve`: the take through the fixed curve alone, as
+  agent/sound-m39 has it. With no `--guard` the page's guard of this branch is on.
 - `npm run sound:liveplaced -- --runs N [--loops N] [--no-table] [--load-to-press MS]`: in a live
   audio context, how long the first placed sound after the press is silent.
 

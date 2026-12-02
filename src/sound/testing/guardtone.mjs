@@ -2,8 +2,8 @@
 // npm run sound:guardtone -- [--over DB] [--hz 110,1000]
 // What the guard at the master adds to a steady tone that is driven over mix.truePeakMaxDb: the
 // harmonics, read from the browser's own graph (soundOffline.renderRow of src/sound/testing/offline.ts,
-// the real player). It is proof (i) of the manager's call M41 for the FIXED CURVE ALONE: the number
-// a limiter in front of the curve has to beat by 20 dB. Nobody in the build can hear: the answer is
+// the real player). It is proof (i) of the manager's call M41: the fixed curve alone (the number the
+// limiter has to beat by 20 dB), the limiter alone, and the two as the page has them. Nobody in the build can hear: the answer is
 // levels in dB against the tone itself.
 // The tone has no place and no room. One second is read, from 1.0 to 2.0 s: both tones fit it in
 // whole cycles, so each harmonic is one exact sum and no window is needed.
@@ -66,14 +66,14 @@ try {
     const level = mix.truePeakMaxDb + over;
     console.log(`A steady tone with its peak at ${level.toFixed(1)} dB: ${over} dB over mix.truePeakMaxDb (${mix.truePeakMaxDb} dB). No place, no room. One second read. All levels against the tone itself.`);
     for (const hz of tones) {
-      for (const guard of [false, true]) {
+      for (const guard of [false, "curve", "limiter", true]) {
         const job = { row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db: level, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] };
         const a = await page.evaluate((j) => soundOffline.renderRow(j, true), job);
         const x = Float64Array.from(a.samples[0].slice(RATE, 2 * RATE));
         let peak = 0;
         for (const v of x) peak = Math.max(peak, Math.abs(v));
         const r = read(x, hz);
-        console.log(`MEASURED, ${hz} Hz, the guard ${guard ? "ON (the fixed curve alone)" : "off"}: tone ${r.toneDb.toFixed(2)} dB, highest sample ${db(peak).toFixed(2)} dB; strongest harmonic no. ${r.strongest.k} (${r.strongest.hz} Hz) ${r.strongest.db.toFixed(1)} dB; all harmonics together ${r.harmonicsDb.toFixed(1)} dB; all that is not the tone ${r.restDb.toFixed(1)} dB; harmonics 2 to 9: ${r.first.map((h) => h.db.toFixed(1)).join(", ")} dB.`);
+        console.log(`MEASURED, ${hz} Hz, ${guard === false ? "the guard off" : guard === "curve" ? "the fixed curve alone (as before M41)" : guard === "limiter" ? "the limiter alone" : "the guard as the page has it (the limiter, then the fixed curve)"}: tone ${r.toneDb.toFixed(2)} dB, highest sample ${db(peak).toFixed(2)} dB; strongest harmonic no. ${r.strongest.k} (${r.strongest.hz} Hz) ${r.strongest.db.toFixed(1)} dB; all harmonics together ${r.harmonicsDb.toFixed(1)} dB; all that is not the tone ${r.restDb.toFixed(1)} dB; harmonics 2 to 9: ${r.first.map((h) => h.db.toFixed(1)).join(", ")} dB.`);
       }
     }
   } finally {

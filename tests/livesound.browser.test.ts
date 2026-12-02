@@ -16,13 +16,14 @@ import { serveDirs } from "../tools/lib/frozen.mjs";
 import { truePeakDb } from "../tools/lib/mixer.mjs";
 import { config } from "../src/core/config";
 import type { MadeUpTake, RoomOfRow, RowAnswer, RowJob, TakeAnswer } from "../src/sound/testing/offline";
+import { limiterCore } from "../src/sound/limiter";
 import { guardCounter, type GuardCounts } from "../src/sound/player";
 import { ROOM_CLICK } from "../src/sound/room";
 import { TUNING } from "../src/sound/tuning";
 
 interface Offline {
   renderRow(job: RowJob, keep?: boolean): Promise<RowAnswer>;
-  renderTake(take: string | MadeUpTake, manifestUrl: string, options?: { room?: boolean; guard?: boolean; tailSeconds?: number }): Promise<TakeAnswer>;
+  renderTake(take: string | MadeUpTake, manifestUrl: string, options?: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number }): Promise<TakeAnswer>;
   chunk(channel: number, from: number, count: number): string;
   roomOfRow(job: RowJob): Promise<RoomOfRow>;
   loadPlaces(waitMs: number): Promise<number>;
@@ -255,7 +256,7 @@ describe("the live player on the browser's own graph, rendered offline", () => {
   }, 120_000);
 
   // ---- the guard at the master (decision B74) ----
-  const plainTone = (db: number, guard: boolean, hz = 1000): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] });
+  const plainTone = (db: number, guard: boolean | "curve" | "limiter", hz = 1000): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz, db, seconds: 2, channels: [1] }, seconds: 2, room: false, guard, window: [1, 2] });
   const truePeakOf = (a: RowAnswer, fromSeconds = 0.5): number => truePeakDb((a.samples as number[][]).map((x) => Float32Array.from(x.slice(Math.round(fromSeconds * 48000)))));
   const pull = async (a: TakeAnswer): Promise<Float32Array[]> => {
     const channels: Float32Array[] = [];
@@ -365,6 +366,106 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     expect(frames).toBeGreaterThanOrEqual(0);
     expect(frames / 48000).toBeLessThan(1 / config.clock.tickHz);
     expect(Math.abs(withGuard.peakDb - without.peakDb)).toBeLessThan(0.1);
+  }, 60_000);
+
+  // ---- THE LIMITER in front of the fixed curve (the manager's call M41, point 4) ----
+  const RATE = 48000;
+  const threshold = Math.pow(10, config.mix.truePeakMaxDb / 20);
+  const look = Math.round(TUNING.limiterLookSeconds * RATE);
+  const dbOf = (v: number) => (v > 0 ? 20 * Math.log10(v) : -Infinity);
+
+  it("M41: the delay, MEASURED: the limiter's is its look-ahead to the sample, the curve's is its own, the two together are inside one tick", async () => {
+    const one = (guard: RowJob["guard"]): RowJob => ({ row: { id: "test.click", kind: "sound" }, listed: {}, shape: { what: "click", hz: 1000, db: -6, seconds: 0.005, channels: [1] }, seconds: 0.5, room: false, guard, window: [0, 0.5] });
+    const first = async (guard: RowJob["guard"]) => ((await page.evaluate((j) => soundOffline.renderRow(j, true), one(guard))).samples as number[][])[0].findIndex((v) => Math.abs(v) > 1e-4);
+    const off = await first(false);
+    const curve = (await first("curve")) - off;
+    const limiter = (await first("limiter")) - off;
+    const both = (await first(true)) - off;
+    console.log(`The delay, MEASURED on a click, frames at 48000 Hz: the limiter alone ${limiter} (${(limiter / 48).toFixed(3)} ms), the fixed curve alone ${curve} (${(curve / 48).toFixed(3)} ms), the page's guard ${both} (${(both / 48).toFixed(3)} ms). One tick is ${(1000 / config.clock.tickHz).toFixed(2)} ms.`);
+    expect(limiter).toBe(look);
+    expect(both).toBe(limiter + curve);
+    expect(both / RATE).toBeLessThan(1 / config.clock.tickHz);
+    // The number written in src/sound/README.md.
+    expect(both).toBe(413);
+  }, 60_000);
+
+  it("M41: under mix.truePeakMaxDb nothing changes, sample for sample after the delay", async () => {
+    for (const db of [-20, config.mix.truePeakMaxDb - 0.01]) {
+      const through = (await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, "limiter"))).samples as number[][];
+      const plain = (await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, false))).samples as number[][];
+      let differ = 0;
+      let top = 0;
+      for (let ch = 0; ch < 2; ch++) {
+        for (let i = 0; i + look < plain[ch].length; i++) {
+          if (through[ch][i + look] !== plain[ch][i]) differ++;
+          top = Math.max(top, Math.abs(plain[ch][i]));
+        }
+        for (let i = 0; i < look; i++) if (through[ch][i] !== 0) differ++;
+      }
+      console.log(`The limiter under its threshold, MEASURED: a 1 kHz tone at ${db.toFixed(2)} dB (highest sample ${dbOf(top).toFixed(3)} dB): ${differ} samples of ${2 * plain[0].length} differ from the same render without it, ${look} frames later.`);
+      expect(top).toBeGreaterThan(0.09);
+      expect(differ).toBe(0);
+    }
+  }, 60_000);
+
+  it("M41 proof (i): tones at 110 Hz and 1 kHz driven 3.4 dB over: what the limiter adds is at least 20 dB under what the fixed curve adds", async () => {
+    // Everything in one second of the steady tone that is not the tone itself, against the tone.
+    const added = (x: number[], hz: number): number => {
+      const w = (2 * Math.PI * hz) / RATE;
+      let re = 0;
+      let im = 0;
+      let all = 0;
+      for (let i = 0; i < x.length; i++) {
+        re += x[i] * Math.cos(w * i);
+        im += x[i] * Math.sin(w * i);
+        all += x[i] * x[i];
+      }
+      const tone = (2 * Math.hypot(re, im)) / x.length;
+      return dbOf(Math.sqrt(Math.max(0, (2 * all) / x.length - tone * tone)) / tone);
+    };
+    for (const hz of [110, 1000]) {
+      const got: Record<string, number> = {};
+      const tops: Record<string, number> = {};
+      for (const guard of ["curve", "limiter", true] as const) {
+        const a = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(config.mix.truePeakMaxDb + 3.4, guard, hz));
+        const x = (a.samples as number[][])[0].slice(RATE, 2 * RATE);
+        got[String(guard)] = added(x, hz);
+        let top = 0;
+        for (const v of x) top = Math.max(top, Math.abs(v));
+        tops[String(guard)] = dbOf(top);
+      }
+      console.log(`M41 proof (i), MEASURED, ${hz} Hz: the highest sample of that second: the fixed curve alone ${tops.curve.toFixed(5)} dB, the limiter alone ${tops.limiter.toFixed(5)} dB, the page's guard ${tops.true.toFixed(5)} dB.`);
+      // The limiter holds by sample, to the sample.
+      expect(tops.limiter).toBeLessThanOrEqual(config.mix.truePeakMaxDb);
+      console.log(`M41 proof (i), MEASURED, ${hz} Hz driven 3.4 dB over: all that is not the tone, against the tone: the fixed curve alone ${got.curve.toFixed(1)} dB, the limiter alone ${got.limiter.toFixed(1)} dB, the page's guard (the limiter, then the curve) ${got.true.toFixed(1)} dB.`);
+      expect(got.curve).toBeGreaterThan(-18);
+      expect(got.curve).toBeLessThan(-16);
+      for (const mine of [got.limiter, got.true]) {
+        expect(mine).toBeLessThanOrEqual(-37);
+        expect(mine).toBeLessThanOrEqual(got.curve - 20);
+      }
+    }
+  }, 60_000);
+
+  it("M41: the limiter on the browser's graph gives the samples of src/sound/limiter.ts run over the same sound, bit for bit", async () => {
+    // A tone 6 dB over that starts and stops: the gain falls, holds and comes back in the render.
+    const job = (guard: RowJob["guard"]): RowJob => ({ row: { id: "test.tone", kind: "sound" }, listed: {}, shape: { what: "tone", hz: 440, db: config.mix.truePeakMaxDb + 6, seconds: 0.4, channels: [1] }, seconds: 1.2, room: false, guard, window: [0, 1.2] });
+    const plain = ((await page.evaluate((j) => soundOffline.renderRow(j, true), job(false))).samples as number[][]).map((x) => Float32Array.from(x));
+    const through = ((await page.evaluate((j) => soundOffline.renderRow(j, true), job("limiter"))).samples as number[][]).map((x) => Float32Array.from(x));
+    const core = limiterCore(RATE, threshold, TUNING.limiterLookSeconds, TUNING.limiterReleaseSeconds, TUNING.limiterLandOver);
+    const n = plain[0].length;
+    const want = [new Float32Array(n), new Float32Array(n)];
+    const gain = new Float32Array(n);
+    core.run(plain[0], plain[1], want[0], want[1], n, gain);
+    let deepest = 1;
+    for (const g of gain) deepest = Math.min(deepest, g);
+    let top = 0;
+    for (const x of through) for (const v of x) top = Math.max(top, Math.abs(v));
+    console.log(`The limiter in the browser against the same function in node, MEASURED: ${n} frames, deepest gain ${dbOf(deepest).toFixed(3)} dB, highest sample after it ${dbOf(top).toFixed(4)} dB.`);
+    expect(dbOf(deepest)).toBeLessThan(-5.9);
+    expect(top).toBeLessThanOrEqual(threshold);
+    expect(Buffer.from(through[0].buffer).equals(Buffer.from(want[0].buffer))).toBe(true);
+    expect(Buffer.from(through[1].buffer).equals(Buffer.from(want[1].buffer))).toBe(true);
   }, 60_000);
 });
 

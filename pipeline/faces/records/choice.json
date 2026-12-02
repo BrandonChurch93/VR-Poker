@@ -14,17 +14,17 @@
  "final": true,
  "head": {
   "file": "out/work/look/ict_facekit/sal-head.film.glb",
-  "sha": "0c8ca1ecb0e05bbf",
-  "openGapMm": 27.917,
+  "sha": "c625a318819a752b",
+  "openGapMm": 26.81,
   "lipToTeethPointToPointMm": {
-   "rest": 1.54,
-   "visemeFF": 1.23
+   "rest": 1.41,
+   "visemeFF": 0.49
   },
   "found": {
    "parts": 31,
    "skin": 13747,
-   "upperLip": 102,
-   "lowerLip": 58,
+   "upperLip": 99,
+   "lowerLip": 76,
    "upperTeeth": 9
   }
  },
@@ -61,13 +61,13 @@
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.695,
-   "jawBestWithinAStep": 0.71,
+   "jawCorrelation": 0.715,
+   "jawBestWithinAStep": 0.726,
    "jawBestLagFrames": -1,
-   "jawBestWithin20Frames": 0.71,
+   "jawBestWithin20Frames": 0.726,
    "jawBestWithin20LagFrames": -1,
-   "chinDropMaxMm": 39.26,
-   "lipGapMaxMm": 27.23,
+   "chinDropMaxMm": 22.77,
+   "lipGapMaxMm": 26.32,
    "topValue": 1,
    "pass": {
     "closures": true,
@@ -84,18 +84,18 @@
    "timingChecked": true,
    "closures": "1 of 3",
    "closuresShare": 0.333,
-   "widestClosureMm": 5,
+   "widestClosureMm": 4.12,
    "closuresIfLookedEarlier": "3 of 3",
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.21,
-   "jawBestWithinAStep": 0.287,
+   "jawCorrelation": 0.229,
+   "jawBestWithinAStep": 0.294,
    "jawBestLagFrames": -4,
-   "jawBestWithin20Frames": 0.354,
+   "jawBestWithin20Frames": 0.359,
    "jawBestWithin20LagFrames": 11,
-   "chinDropMaxMm": 7.92,
-   "lipGapMaxMm": 9.3,
+   "chinDropMaxMm": 3.73,
+   "lipGapMaxMm": 7.6,
    "topValue": 1,
    "pass": {
     "closures": false,
@@ -117,13 +117,13 @@
    "lipToTeeth": "2 of 2",
    "lipToTeethShare": 1,
    "lipToTeethWithLipsShut": 0,
-   "jawCorrelation": 0.29,
-   "jawBestWithinAStep": 0.415,
+   "jawCorrelation": 0.315,
+   "jawBestWithinAStep": 0.418,
    "jawBestLagFrames": -4,
-   "jawBestWithin20Frames": 0.458,
+   "jawBestWithin20Frames": 0.445,
    "jawBestWithin20LagFrames": -6,
-   "chinDropMaxMm": 7.82,
-   "lipGapMaxMm": 9.3,
+   "chinDropMaxMm": 3.67,
+   "lipGapMaxMm": 7.6,
    "topValue": 1,
    "pass": {
     "closures": true,
@@ -145,7 +145,7 @@
     {
      "sound": "B",
      "word": 4,
-     "frame": 79,
+     "frame": 80,
      "mm": 0,
      "reached": true,
      "reachedIfLookedEarlier": true
@@ -171,19 +171,19 @@
     {
      "sound": "V",
      "word": 6,
-     "frame": 150,
+     "frame": 151,
      "mm": 0,
      "reached": true,
-     "pointDistanceMm": 0.68,
+     "pointDistanceMm": 0.62,
      "lipsAlsoShut": false
     },
     {
      "sound": "F",
      "word": 8,
-     "frame": 158,
+     "frame": 162,
      "mm": 0,
      "reached": true,
-     "pointDistanceMm": 1.73,
+     "pointDistanceMm": 0.62,
      "lipsAlsoShut": false
     }
    ],
@@ -197,7 +197,7 @@
      "sound": "B",
      "word": 4,
      "frame": 77,
-     "mm": 5,
+     "mm": 4.12,
      "reached": false,
      "reachedIfLookedEarlier": true
     },
@@ -205,7 +205,7 @@
      "sound": "M",
      "word": 9,
      "frame": 176,
-     "mm": 0.69,
+     "mm": 0.44,
      "reached": true,
      "reachedIfLookedEarlier": true
     },
@@ -213,7 +213,7 @@
      "sound": "P",
      "word": 9,
      "frame": 179,
-     "mm": 2.37,
+     "mm": 1.93,
      "reached": false,
      "reachedIfLookedEarlier": true
     }
@@ -225,16 +225,16 @@
      "frame": 146,
      "mm": 0,
      "reached": true,
-     "pointDistanceMm": 2.36,
+     "pointDistanceMm": 4.29,
      "lipsAlsoShut": false
     },
     {
      "sound": "F",
      "word": 8,
      "frame": 158,
-     "mm": 0,
+     "mm": 0.2,
      "reached": true,
-     "pointDistanceMm": 3.39,
+     "pointDistanceMm": 5.33,
      "lipsAlsoShut": false
     }
    ],
@@ -247,7 +247,7 @@
     {
      "sound": "B",
      "word": 4,
-     "frame": 80,
+     "frame": 81,
      "mm": 0,
      "reached": true,
      "reachedIfLookedEarlier": true
@@ -255,7 +255,7 @@
     {
      "sound": "M",
      "word": 9,
-     "frame": 178,
+     "frame": 179,
      "mm": 0,
      "reached": true,
      "reachedIfLookedEarlier": true
@@ -276,16 +276,16 @@
      "frame": 146,
      "mm": 0,
      "reached": true,
-     "pointDistanceMm": 2.36,
+     "pointDistanceMm": 4.29,
      "lipsAlsoShut": false
     },
     {
      "sound": "F",
      "word": 8,
-     "frame": 158,
+     "frame": 161,
      "mm": 0,
      "reached": true,
-     "pointDistanceMm": 3.39,
+     "pointDistanceMm": 1.6,
      "lipsAlsoShut": false
     }
    ],
@@ -295,10 +295,10 @@
   }
  },
  "tableAsText": [
-  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.4) | closures if looked for 0.062 s earlier too (for knowing) | lip-to-teeth reached, by height on the mesh (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
+  "| route | closures reached (min 0.98) | widest closure, mm (tolerance 1.34) | closures if looked for 0.062 s earlier too (for knowing) | lip-to-teeth reached, by height on the mesh (min 0.95) | of those with lips also shut | jaw against loudness (min 0.5) | best within a step (lag, frames) | best within 20 frames (lag) | largest chin drop, mm | largest lip gap, mm | top value (max 1) | every check |",
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-  "| letters | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.695 pass | 0.71 (-1) | 0.71 (-1) | 39.26 | 27.23 | 1 pass | pass |",
-  "| model | 1 of 3 = 0.333 FAIL | 5 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.21 FAIL | 0.287 (-4) | 0.354 (11) | 7.92 | 9.3 | 1 pass | FAIL |",
-  "| hybrid | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.29 FAIL | 0.415 (-4) | 0.458 (-6) | 7.82 | 9.3 | 1 pass | FAIL |"
+  "| letters | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.715 pass | 0.726 (-1) | 0.726 (-1) | 22.77 | 26.32 | 1 pass | pass |",
+  "| model | 1 of 3 = 0.333 FAIL | 4.12 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.229 FAIL | 0.294 (-4) | 0.359 (11) | 3.73 | 7.6 | 1 pass | FAIL |",
+  "| hybrid | 3 of 3 = 1 pass | 0 | 3 of 3 | 2 of 2 = 1 pass | 0 | 0.315 FAIL | 0.418 (-4) | 0.445 (-6) | 3.67 | 7.6 | 1 pass | FAIL |"
  ]
 }

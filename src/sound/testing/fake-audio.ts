@@ -41,7 +41,16 @@ export class FakeNode implements NodeLike {
     this.outputs.push(to);
     this.outputOf.push(output);
   }
-  disconnect() {
+  disconnect(from?: NodeLike) {
+    if (from) {
+      // Only the connections to that one node.
+      for (let i = this.outputs.length - 1; i >= 0; i--) {
+        if (this.outputs[i] !== from) continue;
+        this.outputs.splice(i, 1);
+        this.outputOf.splice(i, 1);
+      }
+      return;
+    }
     this.connected = false;
     this.outputs.length = 0;
     this.outputOf.length = 0;
@@ -184,6 +193,9 @@ export class FakeAudio implements AudioLike {
   readonly made: FakeNode[] = [];
   decoded = 0;
   resumes = 0;
+  /** The browser's way to run a program on the sound's thread. A made-up context has none until `giveWorklet` gives it one. */
+  audioWorklet?: { addModule(address: string): Promise<unknown> };
+  createWorkletNode?: (name: string, options: object) => NodeLike;
 
   /** Moves the made-up clock on. Nothing else does. */
   advance(seconds: number) {
@@ -235,6 +247,30 @@ export class FakeAudio implements AudioLike {
     return this.keep(new FakeNode("splitter"));
   }
 }
+
+/**
+ * Gives a made-up context the browser's way to run a program on the sound's thread (the limiter's,
+ * src/sound/limiter.ts). `fails`: the program does not load, with these words. `hold`: it loads only
+ * when this settles. Answers what was loaded and every node that was made.
+ */
+export const giveWorklet = (audio: FakeAudio, how: { fails?: string; hold?: Promise<void> } = {}) => {
+  const loaded: string[] = [];
+  const nodes: { name: string; options: Record<string, unknown>; node: FakeNode }[] = [];
+  audio.audioWorklet = {
+    async addModule(address: string) {
+      loaded.push(address);
+      await how.hold;
+      if (how.fails) throw new Error(how.fails);
+    },
+  };
+  audio.createWorkletNode = (name: string, options: object) => {
+    const node = new FakeNode("worklet");
+    audio.made.push(node);
+    nodes.push({ name, options: options as Record<string, unknown>, node });
+    return node;
+  };
+  return { loaded, nodes };
+};
 
 /** A made-up site: the files it holds by address. A file left out is "not on the site". */
 export const fakeSite = (files: Record<string, ArrayBuffer | string>) => {
