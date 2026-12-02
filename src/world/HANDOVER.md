@@ -1,6 +1,6 @@
 # src/world and the room's light: hand-over from the third builder of the look
 
-Written 9:47 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` ("Looks 7 and 8",
+Written 9:47 AM, last words 9:55 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` ("Looks 7 and 8",
 "Look 9"), `pipeline/blender/room/README.md` and `pipeline/look/bench/MEN-LIGHT.md` first. Nothing here has been
 judged: every line says what was MEASURED, what is STATED, and what is UNKNOWN. The second owner's hand-over (8:08 AM)
 and the first owner's (6:26 AM) are kept below this one, as written.
@@ -44,6 +44,11 @@ fresh owner needs, so that nothing is found twice:
   next owner's to write.
 
 (b) A BUILT HEAD AT EACH MAN'S PLACE: NOT TRIED, and what is missing.
+
+- The lead's answer (9:50 AM): no built head is in the repo (B91: the head files are not committed; the page draws
+  the stand-in puppet). The next owner gets the film and rough `.glb` of 5700592e from the head's builder through
+  the lead, with the origin, the axis and the height, and builds `addHead(bytes, at, turnY)` in
+  `src/world/bench.ts` with the switch in `still.mjs`, as proposed below.
 
 - MEASURED at 9:40 AM: no built head is in the repo. `git ls-tree -r origin/main` (c503bc4f) has under
   `public/models/` only `room/` and `test/` (`test-head.film.glb`, `test-head.rough.glb`: Phase 0's test head, not
@@ -159,7 +164,8 @@ Branch `agent/world`. The last commit is the one that carries this file. Before 
 ## What is not pushed, or not done
 
 - LOOK 10 (the pass line by a mix: wide 0.53, back 0.45) was drawn and counted and NOT KEPT: every mean rose (below).
-- A bench try of the floor's colours (not counted as a look by me; the lead may count it): numbers below. Not pushed.
+- A bench try of the floor's colours: numbers below. Not pushed. The lead's word (9:50 AM): not kept and not a
+  look; no for now: V3 does not pay for V2 without a still that shows why.
 - Nothing of the men's light is in `config/look.json`'s live groups or `src/world/lights.ts`. The manager's word
   (M46) came at 9:28 AM; building it is the next owner's first job (below), at the lead's word.
 - NOT DONE of the order of work: V2's floor, the keg's band and rims, the wood's colour (item 3: numbers and keys
@@ -291,9 +297,9 @@ MEASURED on `c22942d6` (the pushed tip; a clean tree), twice. A worse number fir
   skipped), 399 s.
 - So that test's time sits near its own limit of 5 s on this machine when the whole run is going: it is the sound
   owner's to look at. I changed nothing for it.
-- Both runs were BEFORE this file's words, the README's lines on look 10 and the last merge of `origin/main`
-  (c503bc4f). After that merge I ran only `npx tsc --noEmit` and the look's own 56 tests; the whole run on the
-  merged tip is NOT made.
+- Third run, started 9:47 AM on the merged tip `31b51d7a` (main c503bc4f in it), nothing else running: 0 failed,
+  1,390 passed, 14 skipped (124 files passed, 2 skipped), 397 s. After it only this file's words changed.
+- The lead passed the test near its limit on to the sound files' owner (9:50 AM).
 
 ## Commands, with their minutes (MEASURED on this machine, 4 cores, software drawing)
 
