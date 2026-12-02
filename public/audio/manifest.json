@@ -969,6 +969,43 @@
     }
    ]
   },
+  "chair.creak": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/chair.creak.1",
+     "seconds": 0.79,
+     "loop": null,
+     "peakDb": -4.2,
+     "id": "chair.creak.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/chair.creak.2",
+     "seconds": 0.88,
+     "loop": null,
+     "peakDb": -5.1,
+     "id": "chair.creak.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/chair.creak.3",
+     "seconds": 0.93,
+     "loop": null,
+     "peakDb": -6,
+     "id": "chair.creak.3",
+     "take": 1
+    },
+    {
+     "file": "sfx/chair.creak.4",
+     "seconds": 0.74,
+     "loop": null,
+     "peakDb": -7.2,
+     "id": "chair.creak.4",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -1114,11 +1151,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "chair.creak",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -6611,6 +6643,250 @@
       }
      }
     }
+   },
+   {
+    "id": "chair.creak.1",
+    "row": "chair.creak",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/chair.creak.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 1.7,
+    "cut": {
+     "start": 0.08,
+     "end": 0.87
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.76
+    },
+    "seconds": 0.79,
+    "held": 1,
+    "loudDb": -29,
+    "brightHz": 2577,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.creak.1.ogg",
+      "bytes": 17047,
+      "sha256": "ee13a2e867e53daa",
+      "seconds": 0.79,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.creak.1.mp3",
+      "bytes": 20180,
+      "sha256": "c9434bc907903386",
+      "seconds": 0.79,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "chair.creak.2",
+    "row": "chair.creak",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/chair.creak.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.05,
+     "end": 0.93
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.85
+    },
+    "seconds": 0.88,
+    "held": 1,
+    "loudDb": -27.3,
+    "brightHz": 2522,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.creak.2.ogg",
+      "bytes": 18517,
+      "sha256": "b18844543fb67f93",
+      "seconds": 0.88,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 42240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.880 s on disk against 0.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -9.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.creak.2.mp3",
+      "bytes": 22484,
+      "sha256": "d1409ea2e0fa3d7b",
+      "seconds": 0.88,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 42240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.880 s on disk against 0.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -9.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "chair.creak.3",
+    "row": "chair.creak",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/chair.creak.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.6,
+    "cut": {
+     "start": 0.01,
+     "end": 0.94
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.9
+    },
+    "seconds": 0.93,
+    "held": 1,
+    "loudDb": -24.7,
+    "brightHz": 2758,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.creak.3.ogg",
+      "bytes": 19229,
+      "sha256": "208a322279df786e",
+      "seconds": 0.93,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 44640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.930 s on disk against 0.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.7 dB against -7.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.creak.3.mp3",
+      "bytes": 23636,
+      "sha256": "1c7071164b346d9c",
+      "seconds": 0.93,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 44640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.930 s on disk against 0.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "chair.creak.4",
+    "row": "chair.creak",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/chair.creak.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -4.2,
+    "cut": {
+     "start": 0.02,
+     "end": 0.76
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.71
+    },
+    "seconds": 0.74,
+    "held": 1,
+    "loudDb": -23.1,
+    "brightHz": 2497,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/chair.creak.4.ogg",
+      "bytes": 17853,
+      "sha256": "4a1d3d3c124361c3",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.4 dB against -8.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/chair.creak.4.mp3",
+      "bytes": 19028,
+      "sha256": "cff6a8420717aa58",
+      "seconds": 0.74,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.5 dB against -8.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -7083,11 +7359,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "chair.creak",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
