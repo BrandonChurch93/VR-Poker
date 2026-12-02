@@ -222,9 +222,21 @@ def reduce(H, budget, keep_names):
         Un += uvs if uvs else []
         partn += list(H["part"][sel][idx[np.arange(len(V)), wts.argmax(1)]])
         off += len(V)
-    return dict(verts=np.vstack(Vn), polys=Pn, uvs=Un if H["uvs"] else None, part=np.array(partn, dtype=object),
+    newV, newpart = np.vstack(Vn), np.array(partn, dtype=object)
+    cg = H.get("cigar")
+    if cg is not None:
+        # the lip points the cigar rides on are numbered on the old head: on the new head they are the skin
+        # points that lie within 4 mm of one of them (the nearest twelve if none does)
+        at = H["verts"][cg["ring"]]
+        skin_i = np.where(newpart == "skin")[0]
+        dmin = np.sqrt(((newV[skin_i][:, None] - at[None]) ** 2).sum(2)).min(1)
+        ring = skin_i[dmin < 0.004]
+        if len(ring) < 6:
+            ring = skin_i[np.argsort(dmin)[:12]]
+        cg = dict(cg, ring=ring)
+    return dict(verts=newV, polys=Pn, uvs=Un if H["uvs"] else None, part=newpart,
                 shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln),
-                eyes=H["eyes"], cigar=H.get("cigar"))
+                eyes=H["eyes"], cigar=cg)
 
 
 def vertex_normals(V, polys):
@@ -1243,6 +1255,8 @@ def main():
         for p in MANCFG["presets"].values():
             used |= set(p)
         rn = [k for k in NAMES if k in used]
+        if H0 is not H:
+            fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
         HR = H0
         how = "template layout as it comes"
         target = rough_b
@@ -1252,7 +1266,6 @@ def main():
                 how = "template layout decimated (collapse), shapes carried over by nearest place on the old surface"
             if HR is not H or "lids" not in HR:
                 HR["lids"] = fit_blink(HR, "rough")
-                fit_speech(HR, "rough")
             e = export(HR, rn, base + ".rough.glb")
             if e["head_points"] <= rough_b:
                 break
