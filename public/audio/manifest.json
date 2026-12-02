@@ -396,6 +396,41 @@
     }
    ]
   },
+  "cards.pickup": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cards.pickup.1",
+     "seconds": 1.48,
+     "loop": null,
+     "peakDb": -19.6,
+     "index": 0,
+     "id": "cards.pickup.1",
+     "take": 1,
+     "source": "audio/sfx/source/cards.pickup.piece1.wav"
+    },
+    {
+     "file": "sfx/cards.pickup.2",
+     "seconds": 1.48,
+     "loop": null,
+     "peakDb": -19.3,
+     "index": 1,
+     "id": "cards.pickup.2",
+     "take": 1,
+     "source": "audio/sfx/source/cards.pickup.piece2.wav"
+    },
+    {
+     "file": "sfx/cards.pickup.3",
+     "seconds": 1.48,
+     "loop": null,
+     "peakDb": -17.6,
+     "index": 2,
+     "id": "cards.pickup.3",
+     "take": 1,
+     "source": "audio/sfx/source/cards.pickup.piece3.wav"
+    }
+   ]
+  },
   "cards.floor": {
    "kind": "sound",
    "pieces": [
@@ -2748,11 +2783,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "cards.pickup",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -4793,6 +4823,189 @@
         "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.0 dB against -18.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.pickup.1",
+    "row": "cards.pickup",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cards.pickup.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.5,
+    "cut": {
+     "start": 0,
+     "end": 1.48
+    },
+    "sounding": {
+     "start": 0,
+     "end": 1.48
+    },
+    "seconds": 1.48,
+    "held": 1,
+    "loudDb": -35.1,
+    "brightHz": 2732,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.pickup.1.ogg",
+      "bytes": 19501,
+      "sha256": "bbc519681386f9c3",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.9 dB against -20.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.pickup.1.mp3",
+      "bytes": 36884,
+      "sha256": "02e68d877a01df29",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -20.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.3 dB against -20.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.pickup.2",
+    "row": "cards.pickup",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cards.pickup.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 2.8,
+    "cut": {
+     "start": 0,
+     "end": 1.48
+    },
+    "sounding": {
+     "start": 0,
+     "end": 1.45
+    },
+    "seconds": 1.48,
+    "held": 1,
+    "loudDb": -39.4,
+    "brightHz": 2836,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.pickup.2.ogg",
+      "bytes": 23414,
+      "sha256": "461cedd114bdbedb",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.2 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 1.8 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.pickup.2.mp3",
+      "bytes": 36884,
+      "sha256": "5bff4e01f1d48339",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.3 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.pickup.3",
+    "row": "cards.pickup",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/cards.pickup.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 1.48
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.48
+    },
+    "seconds": 1.48,
+    "held": 1,
+    "loudDb": -36.6,
+    "brightHz": 2985,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.pickup.3.ogg",
+      "bytes": 21948,
+      "sha256": "e4cda20cfbcdc077",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -17.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.7 dB against -17.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 4.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.pickup.3.mp3",
+      "bytes": 36884,
+      "sha256": "874daca5762b764b",
+      "seconds": 1.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -17.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.9 dB against -17.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -16120,11 +16333,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "cards.pickup",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
