@@ -20,6 +20,280 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "I",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "n",
+   "start": 0.121,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.262
+  },
+  {
+   "c": "t",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "h",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": "e",
+   "start": 0.322,
+   "end": 0.342
+  },
+  {
+   "c": " ",
+   "start": 0.342,
+   "end": 0.423
+  },
+  {
+   "c": "g",
+   "start": 0.423,
+   "end": 0.483
+  },
+  {
+   "c": "l",
+   "start": 0.483,
+   "end": 0.745
+  },
+  {
+   "c": "a",
+   "start": 0.745,
+   "end": 0.765
+  },
+  {
+   "c": "s",
+   "start": 0.765,
+   "end": 0.846
+  },
+  {
+   "c": "s",
+   "start": 0.846,
+   "end": 0.886
+  },
+  {
+   "c": "!",
+   "start": 0.886,
+   "end": 0.886
+  },
+  {
+   "c": " ",
+   "start": 0.886,
+   "end": 1.209
+  },
+  {
+   "c": "H",
+   "start": 1.209,
+   "end": 1.249
+  },
+  {
+   "c": "e",
+   "start": 1.249,
+   "end": 1.269
+  },
+  {
+   "c": " ",
+   "start": 1.269,
+   "end": 1.37
+  },
+  {
+   "c": "g",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "c": "o",
+   "start": 1.45,
+   "end": 1.551
+  },
+  {
+   "c": "t",
+   "start": 1.551,
+   "end": 1.571
+  },
+  {
+   "c": " ",
+   "start": 1.571,
+   "end": 1.632
+  },
+  {
+   "c": "i",
+   "start": 1.632,
+   "end": 1.652
+  },
+  {
+   "c": "t",
+   "start": 1.652,
+   "end": 1.692
+  },
+  {
+   "c": " ",
+   "start": 1.692,
+   "end": 1.752
+  },
+  {
+   "c": "i",
+   "start": 1.752,
+   "end": 1.773
+  },
+  {
+   "c": "n",
+   "start": 1.773,
+   "end": 1.793
+  },
+  {
+   "c": " ",
+   "start": 1.793,
+   "end": 1.853
+  },
+  {
+   "c": "t",
+   "start": 1.853,
+   "end": 1.873
+  },
+  {
+   "c": "h",
+   "start": 1.873,
+   "end": 1.893
+  },
+  {
+   "c": "e",
+   "start": 1.893,
+   "end": 1.914
+  },
+  {
+   "c": " ",
+   "start": 1.914,
+   "end": 1.994
+  },
+  {
+   "c": "g",
+   "start": 1.994,
+   "end": 2.055
+  },
+  {
+   "c": "l",
+   "start": 2.055,
+   "end": 2.337
+  },
+  {
+   "c": "a",
+   "start": 2.337,
+   "end": 2.357
+  },
+  {
+   "c": "s",
+   "start": 2.357,
+   "end": 2.457
+  },
+  {
+   "c": "s",
+   "start": 2.457,
+   "end": 2.558
+  },
+  {
+   "c": "!",
+   "start": 2.558,
+   "end": 2.558
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "In",
+   "start": 0.101,
+   "end": 0.161
+  },
+  {
+   "w": "the",
+   "start": 0.262,
+   "end": 0.342
+  },
+  {
+   "w": "glass!",
+   "start": 0.423,
+   "end": 0.886
+  },
+  {
+   "w": "He",
+   "start": 1.209,
+   "end": 1.269
+  },
+  {
+   "w": "got",
+   "start": 1.37,
+   "end": 1.571
+  },
+  {
+   "w": "it",
+   "start": 1.632,
+   "end": 1.692
+  },
+  {
+   "w": "in",
+   "start": 1.752,
+   "end": 1.793
+  },
+  {
+   "w": "the",
+   "start": 1.853,
+   "end": 1.914
+  },
+  {
+   "w": "glass!",
+   "start": 1.994,
+   "end": 2.558
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "753d259a2d5008c2",
+  "sound": {
+   "from": 0.03,
+   "to": 2.7
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "got",
+    "by": 0.07,
+    "timing": 1.44,
+    "tool": 1.37
+   },
+   "end": {
+    "w": "glass!",
+    "by": 0.402,
+    "timing": 2.96,
+    "tool": 2.558
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "glass!"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.072,
    "end": 0.08
   },
@@ -208,7 +482,5 @@
    "start": 2.96,
    "end": 2.969
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

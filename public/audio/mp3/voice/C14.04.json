@@ -20,50 +20,87 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.55,
-   "end": 0.71
+   "start": 0.161,
+   "end": 0.161
   },
   {
    "c": "F",
-   "start": 0.71,
-   "end": 0.733
+   "start": 0.161,
+   "end": 0.222
   },
   {
    "c": "l",
-   "start": 0.733,
-   "end": 0.756
+   "start": 0.222,
+   "end": 0.404
   },
   {
    "c": "o",
-   "start": 0.756,
-   "end": 0.779
+   "start": 0.404,
+   "end": 0.464
   },
   {
    "c": "r",
-   "start": 0.779,
-   "end": 0.801
+   "start": 0.464,
+   "end": 0.565
   },
   {
    "c": "i",
-   "start": 0.801,
-   "end": 0.824
+   "start": 0.565,
+   "end": 0.626
   },
   {
    "c": "d",
-   "start": 0.824,
-   "end": 0.847
+   "start": 0.626,
+   "end": 0.807
   },
   {
    "c": "a",
-   "start": 0.847,
-   "end": 0.87
+   "start": 0.807,
+   "end": 0.868
   },
   {
    "c": ".",
-   "start": 0.87,
-   "end": 1.27
+   "start": 0.868,
+   "end": 0.868
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Florida.",
+   "start": 0.161,
+   "end": 0.868
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "79d41989e351c2cf",
+  "sound": {
+   "from": 0.03,
+   "to": 1.01
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "Florida.",
+    "by": 0.549,
+    "timing": 0.71,
+    "tool": 0.161
+   },
+   "end": {
+    "w": "Florida.",
+    "by": 0.002,
+    "timing": 0.87,
+    "tool": 0.868
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
 }

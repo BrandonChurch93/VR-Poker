@@ -82,5 +82,27 @@
   "tried": [
    "A5.07.take1.remake"
   ]
+ },
+ "wordTimes": [
+  {
+   "w": "One.",
+   "start": 0.23,
+   "end": 0.63
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6a06ebf8975f6dd2",
+  "sound": {
+   "from": 0.15,
+   "to": 0.72
+  },
+  "firstWordAfterSound": 0.08
  }
 }
