@@ -393,6 +393,22 @@
     }
    ]
   },
+  "lighter.flame": {
+   "kind": "loop",
+   "pieces": [
+    {
+     "file": "sfx/lighter.flame",
+     "seconds": 7,
+     "loop": {
+      "start": 0.5,
+      "end": 6.5
+     },
+     "peakDb": -6.8,
+     "id": "lighter.flame",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -2582,6 +2598,103 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.8 dB against -19.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lighter.flame",
+    "row": "lighter.flame",
+    "kind": "loop",
+    "group": "fire",
+    "take": 1,
+    "source": "audio/sfx/source/lighter.flame.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0,
+     "end": 6
+    },
+    "seconds": 6,
+    "loop": {
+     "seconds": 6,
+     "source": {
+      "pass": true,
+      "lines": [
+       "PASS: the loop's join: the step from the last sample to the first is 0.00018; the largest step between neighbours within 0.05 s of the join is 0.00612 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -50.0 dB and the last -49.8 dB (0.22 dB apart; allowed 1 dB)"
+      ]
+     },
+     "sets": {
+      "opus": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 6.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 336000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00049; the largest step between neighbours within 0.05 s of the join is 0.00545 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -50.0 dB and the last -49.7 dB (0.31 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      },
+      "mp3": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 6.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 336000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00031; the largest step between neighbours within 0.05 s of the join is 0.00541 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -50.3 dB and the last -50.0 dB (0.23 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lighter.flame.ogg",
+      "bytes": 81150,
+      "sha256": "b5b5a3e4c93208c4",
+      "seconds": 7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 336000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.000 s on disk against 7.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lighter.flame.mp3",
+      "bytes": 169364,
+      "sha256": "45e4b70455df7b47",
+      "seconds": 7,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 336000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.000 s on disk against 7.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      }
