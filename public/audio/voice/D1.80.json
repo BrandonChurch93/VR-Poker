@@ -9,294 +9,294 @@
  "text_sent": "[flat, not bothering to lower it] It's the cheap stuff. You pour it into the good bottle.",
  "scene": {
   "file": "audio/voice/source/bottle.take1.wav",
-  "start": 3.79,
-  "end": 7.48
+  "start": 3.76,
+  "end": 7.606
  },
- "seconds": 3.69,
+ "seconds": 3.846,
  "words": {
-  "start": -0.03,
-  "end": 3.816
+  "start": 0,
+  "end": 3.846
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.035,
-   "end": -0.03
+   "start": -0.005,
+   "end": 0
   },
   {
    "c": "I",
-   "start": -0.03,
-   "end": 0.05
+   "start": 0,
+   "end": 0.08
   },
   {
    "c": "t",
-   "start": 0.05,
-   "end": 0.13
+   "start": 0.08,
+   "end": 0.16
   },
   {
    "c": "'",
-   "start": 0.13,
-   "end": 0.17
+   "start": 0.16,
+   "end": 0.2
   },
   {
    "c": "s",
-   "start": 0.17,
-   "end": 0.21
+   "start": 0.2,
+   "end": 0.24
   },
   {
    "c": " ",
-   "start": 0.21,
-   "end": 0.29
+   "start": 0.24,
+   "end": 0.32
   },
   {
    "c": "t",
-   "start": 0.29,
-   "end": 0.317
+   "start": 0.32,
+   "end": 0.347
   },
   {
    "c": "h",
-   "start": 0.317,
-   "end": 0.343
+   "start": 0.347,
+   "end": 0.373
   },
   {
    "c": "e",
-   "start": 0.343,
-   "end": 0.37
+   "start": 0.373,
+   "end": 0.4
   },
   {
    "c": " ",
-   "start": 0.37,
-   "end": 0.45
+   "start": 0.4,
+   "end": 0.48
   },
   {
    "c": "c",
-   "start": 0.45,
-   "end": 0.498
+   "start": 0.48,
+   "end": 0.528
   },
   {
    "c": "h",
-   "start": 0.498,
-   "end": 0.546
+   "start": 0.528,
+   "end": 0.576
   },
   {
    "c": "e",
-   "start": 0.546,
-   "end": 0.594
+   "start": 0.576,
+   "end": 0.624
   },
   {
    "c": "a",
-   "start": 0.594,
-   "end": 0.642
+   "start": 0.624,
+   "end": 0.672
   },
   {
    "c": "p",
-   "start": 0.642,
-   "end": 0.69
+   "start": 0.672,
+   "end": 0.72
   },
   {
    "c": " ",
-   "start": 0.69,
-   "end": 0.85
+   "start": 0.72,
+   "end": 0.88
   },
   {
    "c": "s",
-   "start": 0.85,
-   "end": 0.93
+   "start": 0.88,
+   "end": 0.96
   },
   {
    "c": "t",
-   "start": 0.93,
-   "end": 1.01
+   "start": 0.96,
+   "end": 1.04
   },
   {
    "c": "u",
-   "start": 1.01,
-   "end": 1.09
+   "start": 1.04,
+   "end": 1.12
   },
   {
    "c": "f",
-   "start": 1.09,
-   "end": 1.17
+   "start": 1.12,
+   "end": 1.2
   },
   {
    "c": "f",
-   "start": 1.17,
-   "end": 1.25
+   "start": 1.2,
+   "end": 1.28
   },
   {
    "c": ".",
-   "start": 1.25,
-   "end": 1.45
+   "start": 1.28,
+   "end": 1.48
   },
   {
    "c": " ",
-   "start": 1.45,
-   "end": 1.65
+   "start": 1.48,
+   "end": 1.68
   },
   {
    "c": "Y",
-   "start": 1.65,
-   "end": 1.703
+   "start": 1.68,
+   "end": 1.733
   },
   {
    "c": "o",
-   "start": 1.703,
-   "end": 1.757
+   "start": 1.733,
+   "end": 1.787
   },
   {
    "c": "u",
-   "start": 1.757,
-   "end": 1.81
+   "start": 1.787,
+   "end": 1.84
   },
   {
    "c": " ",
-   "start": 1.81,
-   "end": 1.89
+   "start": 1.84,
+   "end": 1.92
   },
   {
    "c": "p",
-   "start": 1.89,
-   "end": 1.97
+   "start": 1.92,
+   "end": 2
   },
   {
    "c": "o",
-   "start": 1.97,
-   "end": 2.05
+   "start": 2,
+   "end": 2.08
   },
   {
    "c": "u",
-   "start": 2.05,
-   "end": 2.13
+   "start": 2.08,
+   "end": 2.16
   },
   {
    "c": "r",
-   "start": 2.13,
-   "end": 2.21
+   "start": 2.16,
+   "end": 2.24
   },
   {
    "c": " ",
-   "start": 2.21,
-   "end": 2.29
+   "start": 2.24,
+   "end": 2.32
   },
   {
    "c": "i",
-   "start": 2.29,
-   "end": 2.33
+   "start": 2.32,
+   "end": 2.36
   },
   {
    "c": "t",
-   "start": 2.33,
-   "end": 2.37
+   "start": 2.36,
+   "end": 2.4
   },
   {
    "c": " ",
-   "start": 2.37,
-   "end": 2.45
+   "start": 2.4,
+   "end": 2.48
   },
   {
    "c": "i",
-   "start": 2.45,
-   "end": 2.49
+   "start": 2.48,
+   "end": 2.52
   },
   {
    "c": "n",
-   "start": 2.49,
-   "end": 2.53
+   "start": 2.52,
+   "end": 2.56
   },
   {
    "c": "t",
-   "start": 2.53,
-   "end": 2.57
+   "start": 2.56,
+   "end": 2.6
   },
   {
    "c": "o",
-   "start": 2.57,
-   "end": 2.61
+   "start": 2.6,
+   "end": 2.64
   },
   {
    "c": " ",
-   "start": 2.61,
-   "end": 2.69
+   "start": 2.64,
+   "end": 2.72
   },
   {
    "c": "t",
-   "start": 2.69,
-   "end": 2.717
+   "start": 2.72,
+   "end": 2.747
   },
   {
    "c": "h",
-   "start": 2.717,
-   "end": 2.743
+   "start": 2.747,
+   "end": 2.773
   },
   {
    "c": "e",
-   "start": 2.743,
-   "end": 2.77
+   "start": 2.773,
+   "end": 2.8
   },
   {
    "c": " ",
-   "start": 2.77,
-   "end": 2.85
+   "start": 2.8,
+   "end": 2.88
   },
   {
    "c": "g",
-   "start": 2.85,
-   "end": 2.89
+   "start": 2.88,
+   "end": 2.92
   },
   {
    "c": "o",
-   "start": 2.89,
-   "end": 2.93
+   "start": 2.92,
+   "end": 2.96
   },
   {
    "c": "o",
-   "start": 2.93,
-   "end": 2.97
+   "start": 2.96,
+   "end": 3
   },
   {
    "c": "d",
-   "start": 2.97,
-   "end": 3.01
+   "start": 3,
+   "end": 3.04
   },
   {
    "c": " ",
-   "start": 3.01,
-   "end": 3.09
+   "start": 3.04,
+   "end": 3.12
   },
   {
    "c": "b",
-   "start": 3.09,
-   "end": 3.17
+   "start": 3.12,
+   "end": 3.2
   },
   {
    "c": "o",
-   "start": 3.17,
-   "end": 3.298
+   "start": 3.2,
+   "end": 3.328
   },
   {
    "c": "t",
-   "start": 3.298,
-   "end": 3.426
+   "start": 3.328,
+   "end": 3.456
   },
   {
    "c": "t",
-   "start": 3.426,
-   "end": 3.554
+   "start": 3.456,
+   "end": 3.584
   },
   {
    "c": "l",
-   "start": 3.554,
-   "end": 3.682
+   "start": 3.584,
+   "end": 3.712
   },
   {
    "c": "e",
-   "start": 3.682,
-   "end": 3.81
+   "start": 3.712,
+   "end": 3.84
   },
   {
    "c": ".",
-   "start": 3.81,
-   "end": 3.816
+   "start": 3.84,
+   "end": 3.846
   }
  ],
  "matched": "letter for letter",

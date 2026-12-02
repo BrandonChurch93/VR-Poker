@@ -27,7 +27,7 @@ import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
 import { checkSound, cutPerf, clipRuns, peak, db } from "../../tools/lib/audiochecks.mjs";
-import { sceneInputs, sceneCharacters, planCuts, checkCuts, directionEvidence } from "./lib/scene.mjs";
+import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -429,8 +429,118 @@ const historyOf = (requestId, sinceUnix, firstText) => {
   return { found: false, why: `the history's last ${json.history.length} items hold none for this call` };
 };
 
+/** Measures a kept scene, plans and checks its cuts, and writes one file a row with its timing data. No call is made. */
+const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
+  const d = decode(kept);
+  const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks);
+  const lines = checkCuts(cuts, d.seconds, E.checks);
+  const top = Math.max(...d.chans.map((c) => peak(c)));
+  const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
+  lines.unshift({ name: "not silent", pass: db(top) > E.checks.peakMinDb, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (must be above ${E.checks.peakMinDb} dB)` });
+  lines.unshift({ name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale` });
+  const evidence = directionEvidence(cuts, config.talk.silentCharactersPerSecond);
+  const aloud = evidence.filter((x) => x.verdict === "read aloud");
+  const cannot = evidence.filter((x) => x.verdict === "cannot be told by timing");
+  lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: aloud.length === 0, detail: `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
+  const clipped = clippedRows(cuts);
+  const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || clipped.includes(c.id) || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)).map((c) => c.id))];
+  const passed = lines.every((l) => l.pass);
+  const loud = loudness(kept);
+
+  // One file a row, each cut in silence, with a 5 ms fade at each end (in the silence, so no word is touched).
+  fs.mkdirSync(P.voiceCuts, { recursive: true });
+  const made = [];
+  for (const c of cuts) {
+    const out = path.join(P.voiceCuts, `${c.id}.wav`);
+    const len = Math.max(0.02, c.cut.end - c.cut.start);
+    const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", kept, "-ss", String(c.cut.start), "-t", String(len), "-af", `afade=t=in:st=0:d=0.005,afade=t=out:st=${Math.max(0, len - 0.005)}:d=0.005`, "-c:a", "pcm_s16le", out]);
+    if (r.status !== 0) fail(`The cut of ${c.id} could not be written: ${String(r.stderr).slice(0, 200)}`, 3);
+    const rel0 = (t) => (Number.isFinite(t) ? Math.round((t - c.cut.start) * 1000) / 1000 : null);
+    const timing = {
+      id: c.id,
+      speaker: c.speaker,
+      kind: c.kind,
+      piece: key,
+      take: stem,
+      model: E.voiceModel,
+      voice_id: c.voice_id,
+      text_sent: c.text,
+      scene: { file: rel(kept), start: Math.round(c.cut.start * 1000) / 1000, end: Math.round(c.cut.end * 1000) / 1000 },
+      seconds: Math.round(len * 1000) / 1000,
+      words: c.words ? { start: rel0(c.words.start), end: rel0(c.words.end) } : null,
+      characters: c.sent.filter((x) => x.kind === "w" || x.kind === " ").map((x) => ({ c: x.c, start: rel0(x.s), end: rel0(x.e) })),
+      matched: c.matched,
+      note: "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+    };
+    fs.writeFileSync(path.join(P.voiceCuts, `${c.id}.json`), JSON.stringify(timing, null, 1) + "\n");
+    made.push({ c, out, len });
+  }
+  return { d, cuts, lines, top, failedRows, passed, loud, made };
+};
+
+/** One row's cut, as the record writes it. */
+const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}`}` : ""}; file \`public/audio/voice/${c.id}.wav\``;
+
+/** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
+const recutScene = ({ key, sceneRows, inputs, reason }) => {
+  const stem = [`${key}.take1.remake`, `${key}.take1`].find((x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`)));
+  if (!stem) fail(`${key} has no kept take to cut again.`);
+  const takeFile = path.join(P.voiceSource, `${stem}.json`);
+  const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
+  const kept = [".wav", ".mp3"].map((e) => path.join(P.voiceSource, stem + e)).find((x) => fs.existsSync(x));
+  if (!kept) fail(`${key}: the kept sound of ${stem} is missing. It is not cut again.`);
+  if (JSON.stringify(take.inputs) !== JSON.stringify(inputs)) fail(`${key}: the texts of the kept take are not the texts of the script as it is now. It is not cut again.`);
+  // The cuts as they stand, read before they are made again (addendum 004: the record gives the times before and after).
+  const before = Object.fromEntries(
+    sceneRows.map((r) => {
+      try {
+        return [r.id, JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${r.id}.json`), "utf8")).scene ?? null];
+      } catch {
+        return [r.id, null];
+      }
+    }),
+  );
+  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows });
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+  const moved = m.made.filter(({ c }) => !before[c.id] || before[c.id].start !== r3(c.cut.start) || before[c.id].end !== r3(c.cut.end));
+  const still = m.made.filter((x) => !moved.includes(x)).map(({ c }) => c.id);
+  const movedLines = moved.map(({ c }) => `  - ${c.id}: ${before[c.id] ? `${f(before[c.id].start, 3)} to ${f(before[c.id].end, 3)}` : "no cut"} before; ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} now${c.words ? ` (its words run ${f(c.words.start, 3)} to ${f(c.words.end, 3)} by the timing data)` : ""}`);
+  take.failedRows = m.failedRows;
+  take.recuts = [...(take.recuts ?? []), { when: mtNow(), reason, moved: moved.map(({ c }) => ({ id: c.id, before: before[c.id], now: { start: r3(c.cut.start), end: r3(c.cut.end) } })) }];
+  fs.writeFileSync(takeFile, JSON.stringify(take, null, 1) + "\n");
+  const recordFile = path.join(P.records, `talk.${key}.md`);
+  const section = [
+    "",
+    `## ${stem.endsWith(".remake") ? "Take 1, the remake" : "Take 1"}, cut again (${mtNow()})`,
+    "",
+    `- Why: ${reason}`,
+    `- No call was made and no credits were spent. The kept scene and its kept timing data were measured and cut again: \`npm run sound -- scene --piece ${key} --recut "<why>"\``,
+    `- Scene: \`${rel(kept)}\` (${fs.statSync(kept).size} bytes, sha256 ${sha(kept).slice(0, 16)}), ${f(m.d.seconds, 3)} s`,
+    `- Rows cut again, with their times before and after (seconds in the scene; \`kit/addenda/004-voice-cuts.md\`): ${moved.length ? "" : "none"}`,
+    ...movedLines,
+    `- Rows whose cut did not move: ${still.length ? still.join(", ") : "none"}`,
+    "- The cuts as they are now (seconds in the scene): ",
+    ...m.made.map(cutLine),
+    "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):",
+    ...m.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
+    `- Rows that failed a check: ${m.failedRows.length ? m.failedRows.join(", ") : "none"}`,
+    "- Wrong words by a speech-to-text check: not run",
+    "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
+    "",
+  ].join("\n");
+  fs.writeFileSync(recordFile, (fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" : "") + section);
+  console.log(`Cut the kept scene ${stem} again. No call, no credits. Why: ${reason}`);
+  for (const { c, len } of m.made) console.log(`  ${c.id} ${c.speaker}: ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.boundaryAfter ? `, then ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silence, 3)} s` : "NO SILENCE"}` : ""}`);
+  for (const l of m.lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
+  console.log(`  rows cut again: ${moved.length ? "" : "none"}`);
+  for (const l of movedLines) console.log(`  ${l}`);
+  console.log(`  record ${rel(recordFile)}`);
+  console.log(m.passed ? "Every machine check passed on the kept take." : "A machine check still fails on the kept take.");
+  process.exit(m.passed ? 0 : 3);
+};
+
 const cmdScene = () => {
-  needWrapper();
+  if (!flag("recut")) needWrapper();
   const key = flag("piece");
   const piece = pieces().find((p) => p.key === key);
   if (!piece) fail(`No piece "${key}" in ${config.talk.reviewSet}. Nothing was bought.`);
@@ -442,6 +552,13 @@ const cmdScene = () => {
   const characters = sceneCharacters(inputs);
   if (characters !== piece.characters) fail(`The piece ${key} is counted at ${piece.characters} characters in ${config.talk.reviewSet}; the texts to send add up to ${characters}. Nothing was bought.`);
   if (characters > E.dialogueMaxCharacters) fail(`The piece ${key} is ${characters} characters, over elevenlabs.dialogueMaxCharacters (${E.dialogueMaxCharacters}). It is cut into scenes first. Nothing was bought.`);
+
+  // A second cut of a kept take buys nothing: it comes before every rule of buying.
+  const recut = flag("recut");
+  if (recut) {
+    if (recut === true) fail('A second cut needs its reason: --recut "<why>".');
+    return recutScene({ key, sceneRows, inputs, reason: recut });
+  }
 
   let rows = closeCutOff(readLedger(P.ledger));
   const bought = (rowId) => rows.some((r) => r.row_id === rowId && num(r.credits_charged) > 0 && !/failed|refused|cut off|thrown away/i.test(r.note));
@@ -591,49 +708,7 @@ const cmdScene = () => {
     writeLedger(P.ledger, rows);
     if (formatNow().voiceMeasured !== true) fs.writeFileSync(P.format, JSON.stringify({ ...formatNow(), voiceFormat: format, voiceMeasured: true, voiceWhen: mtNow(), voiceNote: `The account (tier ${after.tier}) answered a voice scene in ${format}.` }, null, 1) + "\n");
 
-    const d = decode(kept);
-    const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks);
-    const lines = checkCuts(cuts, d.seconds, E.checks);
-    const top = Math.max(...d.chans.map((c) => peak(c)));
-    const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
-    lines.unshift({ name: "not silent", pass: db(top) > E.checks.peakMinDb, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (must be above ${E.checks.peakMinDb} dB)` });
-    lines.unshift({ name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale` });
-    const evidence = directionEvidence(cuts, config.talk.silentCharactersPerSecond);
-    const aloud = evidence.filter((x) => x.verdict === "read aloud");
-    const cannot = evidence.filter((x) => x.verdict === "cannot be told by timing");
-    lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: aloud.length === 0, detail: `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
-    const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)).map((c) => c.id))];
-    const passed = lines.every((l) => l.pass);
-    const loud = loudness(kept);
-
-    // One file a row, each cut in silence, with a 5 ms fade at each end (in the silence, so no word is touched).
-    fs.mkdirSync(P.voiceCuts, { recursive: true });
-    const made = [];
-    for (const c of cuts) {
-      const out = path.join(P.voiceCuts, `${c.id}.wav`);
-      const len = Math.max(0.02, c.cut.end - c.cut.start);
-      const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", kept, "-ss", String(c.cut.start), "-t", String(len), "-af", `afade=t=in:st=0:d=0.005,afade=t=out:st=${Math.max(0, len - 0.005)}:d=0.005`, "-c:a", "pcm_s16le", out]);
-      if (r.status !== 0) fail(`The cut of ${c.id} could not be written: ${String(r.stderr).slice(0, 200)}`, 3);
-      const rel0 = (t) => (Number.isFinite(t) ? Math.round((t - c.cut.start) * 1000) / 1000 : null);
-      const timing = {
-        id: c.id,
-        speaker: c.speaker,
-        kind: c.kind,
-        piece: key,
-        take: stem,
-        model: E.voiceModel,
-        voice_id: c.voice_id,
-        text_sent: c.text,
-        scene: { file: rel(kept), start: Math.round(c.cut.start * 1000) / 1000, end: Math.round(c.cut.end * 1000) / 1000 },
-        seconds: Math.round(len * 1000) / 1000,
-        words: c.words ? { start: rel0(c.words.start), end: rel0(c.words.end) } : null,
-        characters: c.sent.filter((x) => x.kind === "w" || x.kind === " ").map((x) => ({ c: x.c, start: rel0(x.s), end: rel0(x.e) })),
-        matched: c.matched,
-        note: "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
-      };
-      fs.writeFileSync(path.join(P.voiceCuts, `${c.id}.json`), JSON.stringify(timing, null, 1) + "\n");
-      made.push({ c, out, len });
-    }
+    const { d, cuts, lines, top, failedRows, passed, loud, made } = measureScene({ key, stem, kept, answer, inputs, sceneRows });
     const { audio_base64: _sound, ...rest } = answer;
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify({ piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows, answer: rest }, null, 1) + "\n");
 
@@ -658,7 +733,7 @@ const cmdScene = () => {
       `- Measured: ${f(d.seconds, 3)} s, ${d.rate} Hz, ${d.channels} channel${d.channels > 1 ? "s" : ""}; loudest sample ${f(db(top), 1)} dB; true peak ${f(loud.truePeak, 1)} dB; loudness ${f(loud.lufs, 1)} LUFS`,
       `- Rows matched to the timing data by ${cuts[0].how}; each row's characters: ${[...new Set(cuts.map((c) => c.matched))].join("; ")}`,
       "- The cuts (seconds in the scene): ",
-      ...made.map(({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}`}` : ""}; file \`public/audio/voice/${c.id}.wav\``),
+      ...made.map(cutLine),
       "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):",
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       `- Rows that failed a check: ${failedRows.length ? failedRows.join(", ") : "none"}`,

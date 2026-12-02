@@ -1759,5 +1759,37 @@
     "dialogue_input_index": 3
    }
   ]
- }
+ },
+ "recuts": [
+  {
+   "when": "Dec 2, 2026, 12:25:04 AM MT",
+   "reason": "The manager's call M10 (kit/addenda/004-voice-cuts.md). The check 'no word is clipped' failed on D1.80 and D1.82 of take 1: the cuts were placed in silence by level, and by the timing data the words of the two rows ran outside them. A fault of the cut, not of the scene: nothing is missing from the scene. Each row is cut again from the kept scene so that its cut holds its words by the timing data as well as its sound by level, the wider of the two, and stops short of the spoken characters of the rows beside it. No remake was bought.",
+   "moved": [
+    {
+     "id": "D1.80",
+     "before": {
+      "file": "audio/voice/source/bottle.take1.wav",
+      "start": 3.79,
+      "end": 7.48
+     },
+     "now": {
+      "start": 3.76,
+      "end": 7.606
+     }
+    },
+    {
+     "id": "D1.82",
+     "before": {
+      "file": "audio/voice/source/bottle.take1.wav",
+      "start": 10.22,
+      "end": 11.41
+     },
+     "now": {
+      "start": 10.22,
+      "end": 11.44
+     }
+    }
+   ]
+  }
+ ]
 }
