@@ -1,8 +1,8 @@
 // The live lights on what moves (src/world/lights.ts), and the men's light of the manager's word M46: a second, wide
-// light at the bulb that lights faces from above, with no shadow of its own, that dims and goes out with the lamp;
+// light over the bulb (`upM`, the lead's ruling of Dec 2 2026) that lights faces from above, with no shadow of its own, that dims and goes out with the lamp;
 // and the bounce from below, lowered. Checked here without a browser: the new key of config/look.json is read, the
 // wide light throws no shadow while the lamp's own spot keeps its one, it is out when the lamp is out, and it stays
-// at the lamp's place as the lamp swings.
+// `upM` over the lamp's place as the lamp swings.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { look } from "../src/core/config";
@@ -70,14 +70,20 @@ describe("the live lights on what moves", () => {
     expect(on.fill).toBe(look.lightGroups.fill.live);
     expect(look.lightGroups.fill.live).toBe(1.5);
   });
-  it("keep the wide light at the lamp's place and aim as the lamp swings and as the bulb is sampled", () => {
+  it("keep the wide light `upM` over the lamp's place, with the lamp's aim, as the lamp swings and as the bulb is sampled", () => {
     const lights = built();
     const wide = wideOf(lights);
     for (const [bulb, shutter] of [[[0.005, 1.61, -0.007], 0], [[0.21, 1.64, 0.09], 0.37], [[-0.18, 1.63, -0.12], 0.81]] as [[number, number, number], number][]) {
       lights.set(now(1, bulb), frame(shutter));
-      expect(wide.position.toArray()).toEqual(lights.lamp.position.toArray());
+      const up = look.lightGroups.lamp.wide.upM;
+      expect(up).toBe(0.5);
+      expect(wide.position.x).toBe(lights.lamp.position.x);
+      expect(wide.position.z).toBe(lights.lamp.position.z);
+      expect(wide.position.y).toBeCloseTo(lights.lamp.position.y + up, 12);
       expect(wide.target.position.toArray()).toEqual(lights.lamp.target.position.toArray());
-      expect(wide.position.distanceTo(new THREE.Vector3(...bulb))).toBeLessThanOrEqual(look.lightGroups.lamp.sourceRadiusM + 1e-9);
+      expect(wide.position.distanceTo(new THREE.Vector3(bulb[0], bulb[1] + up, bulb[2]))).toBeLessThanOrEqual(look.lightGroups.lamp.sourceRadiusM + 1e-9);
+      // It stands under the ceiling (the lamp's pivot is on it).
+      expect(wide.position.y).toBeLessThan(2.6);
       expect(wide.target.parent).toBe(lights.group);
     }
   });

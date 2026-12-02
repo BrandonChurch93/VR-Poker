@@ -9,7 +9,7 @@ starting numbers read from copies of the approved pictures.
 | File | What |
 | --- | --- |
 | `look.ts` | Reads `config/look.json`. `addGroups` adds the three baked light groups, each with its strength (`lightGroups.<group>.baked`). `liveStrengths` gives the matching live lights' strength. `gradeNumbers` gives exposure, tone curve, gain, lift and saturation in one place. No three.js. |
-| `lights.ts` | The live lights that match the groups, for what moves: the lamp (a spot with a shadow), the lamp's wide light for faces (the men's light, M46: at the bulb, no shadow, out when the lamp is out; `lightGroups.lamp.wide`), the neon (a point), the fill, and a STAND-IN for the lamp's bounce. |
+| `lights.ts` | The live lights that match the groups, for what moves: the lamp (a spot with a shadow), the lamp's wide light for faces (the men's light, M46: `upM` over the bulb, no shadow, out when the lamp is out; `lightGroups.lamp.wide`), the neon (a point), the fill, and a STAND-IN for the lamp's bounce. |
 | `materials.ts` | `worldMaterial(name, tier, options)`: one patched three.js lit material for the clay, the room's plaster, wood, steel and floor, and the cloths. `eyeMaterial()`. `bakedLight()`: the room's baked light for what stands still. |
 | `textures.ts` | `makeLayer(recipe, px)`: a material's surface picture, made in code from a seed. No three.js. |
 | `smoke.ts` | The smoke: a slow layer under the lamp and thin threads, a function of the tick and the seed. |
@@ -228,8 +228,8 @@ lighter than the upper on every ball; lamp off 1.3, 2.1, 1.2. The trials' tables
 
 The men's light, in the game (M46, B157, B167; Dec 2 2026): `config/look.json` has `lightGroups.lamp.wide`
 (strength 3.0, 89 degrees, softness 0.1, no fall with distance) and the bounce from below is 1.0 (was 4.0).
-`lights.ts` builds the wide light `world.light.lamp-wide` at the lamp's place with no shadow; its strength is the
-lamp's level times the key. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
+`lights.ts` builds the wide light `world.light.lamp-wide` `upM` (0.5 m, the lead's ruling of 12:07 PM MT, Dec 2 2026) over
+the lamp's place with no shadow; its strength is the lamp's level times the key. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
 the game's own room (the bench word `men`: no grey card, the stage stays shown; the stand-in heads are hidden for the
 still), tries lights on the page from a JSON list, draws each head close from the seat or the seat's V1, and writes
 boxes beside each still (forehead, cheek, under the brow, the nose and the chin, the eye, the wall behind).

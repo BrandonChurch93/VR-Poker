@@ -3,7 +3,7 @@
 // for the lamp's bounce (kit/03-METHOD.md stores bounce per group; that bake is the pipeline's and is not made yet).
 // The lamp has a second light at the same place, the wide one (the manager's word M46, the men's light): the lamp's
 // own spot ends about where the men's foreheads sit, so a face got its light from below. The wide light reaches the
-// faces from the bulb, dims and goes out with the lamp, and throws NO shadow: the room has one live shadow, the lamp's.
+// faces from `upM` over the bulb (it moves with the bulb), dims and goes out with the lamp, and throws NO shadow: the room has one live shadow, the lamp's.
 // Every number is config/look.json's. Nothing random: where the bulb is drawn inside the shutter comes from the frame.
 import * as THREE from "three";
 import { look } from "../core/config";
@@ -18,7 +18,7 @@ export interface LightsNow extends GroupLevels {
 export interface WorldLights {
   group: THREE.Group;
   lamp: THREE.SpotLight;
-  /** The lamp's wide light for faces: at the lamp's place, no shadow, out when the lamp is out. */
+  /** The lamp's wide light for faces: `lightGroups.lamp.wide.upM` over the lamp's place, no shadow, out when the lamp is out. */
   wide: THREE.SpotLight;
   neon: THREE.PointLight;
   set(now: LightsNow, frame: FrameInfo): void;
@@ -67,6 +67,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     lamp.intensity = live.lamp;
     lamp.castShadow = live.lamp > 0;
     wide.position.copy(lamp.position);
+    wide.position.y += g.lamp.wide.upM;
     wide.target.position.copy(lamp.target.position);
     wide.intensity = live.wide;
     neon.intensity = live.neon;
