@@ -12,6 +12,18 @@
 //      session's): the frame throws, the pump reads the context then, and says the same sentence with the
 //      session's TypeError kept as its cause.
 // This names the fault. It does not mend it, and it does not say why a context was lost in a whole run.
+//
+// AN EXPECTED LOSS (the manager's call M45; the lead's word, Dec 2, 2026, 9:47 AM MT). The five above stand
+// as the default. With the way on (`installEmulator({ expectContextLoss: true })` or `pump.expectLoss()`):
+//   6. a loss forced by WEBGL_lose_context is not thrown: the pump hands no frame on while the context is
+//      lost, looks again at every step, and hands frames on again after `webglcontextrestored`; no step
+//      throws, the emulated session's own frame included; `pump.held()` says how many steps were held back
+//      and for how many seconds;
+//   7. a context that stays lost is held for as long as the pump is stepped, with nothing thrown, so a
+//      clock of the game's own can end the session; the end closes the hold; turned off again, the pump
+//      throws its sentence as before;
+//   8. a context lost before the session's first frame: the frame's TypeError is dropped and kept in the
+//      record, and the frames go on after the restore.
 // The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -25,7 +37,7 @@ import { launch } from "../tools/lib/browser.mjs";
 import { serveDirs } from "../tools/lib/frozen.mjs";
 import type { Emulator } from "../tools/emulator/xr-emulator";
 
-declare const xrEmulator: { installEmulator(): Emulator; LOST_CONTEXT: string };
+declare const xrEmulator: { installEmulator(options?: { expectContextLoss?: boolean }): Emulator; LOST_CONTEXT: string };
 interface Page {
   goto(url: string, o?: object): Promise<unknown>;
   evaluate<T>(f: () => T | Promise<T>): Promise<T>;
@@ -154,5 +166,229 @@ describe("the emulator's frame pump and a lost WebGL context", () => {
     expect(a.message).toMatch(/^The WebGL context is lost: frame 1 of the session, \d+\.\d\d s after it began \(lost while the frame ran\)\./);
     expect(a.cause).toMatch(/Cannot read properties of null \(reading '0'\)/);
     expect(a.frames).toBe(0);
+  }, 60_000);
+});
+
+describe("the emulator's frame pump when a lost WebGL context is expected (M45)", () => {
+  it("holds the frames back with nothing thrown, and hands them on again after the restore; its record says how many and how long", async () => {
+    await page.goto(address, { waitUntil: "load" });
+    const a = await page.evaluate(async () => {
+      type Xr = { requestSession(mode: string): Promise<{ updateRenderState(s: object): void; requestAnimationFrame(f: () => void): number }> };
+      const emulator = xrEmulator.installEmulator({ expectContextLoss: true });
+      const canvas = document.createElement("canvas");
+      document.body.appendChild(canvas);
+      const gl = canvas.getContext("webgl2", { xrCompatible: true }) as WebGL2RenderingContext;
+      const events: string[] = [];
+      // The game's part (M45): preventDefault on the loss, or no restore can happen.
+      canvas.addEventListener("webglcontextlost", (e) => {
+        e.preventDefault();
+        events.push("lost");
+      });
+      const restored = new Promise<void>((done) => canvas.addEventListener("webglcontextrestored", () => {
+        events.push("restored");
+        done();
+      }));
+      const faults: string[] = [];
+      window.addEventListener("error", (e) => faults.push(String(e.message)));
+      const session = await (navigator as unknown as { xr: Xr }).xr.requestSession("immersive-vr");
+      const Layer = (window as unknown as { XRWebGLLayer: new (s: object, g: object) => object }).XRWebGLLayer;
+      session.updateRenderState({ baseLayer: new Layer(session, gl) });
+      let frames = 0;
+      const loop = () => {
+        frames += 1;
+        session.requestAnimationFrame(loop);
+      };
+      session.requestAnimationFrame(loop);
+      // A plain window loop of the page beside the session's: held back too.
+      let plain = 0;
+      const plainLoop = () => {
+        plain += 1;
+        window.requestAnimationFrame(plainLoop);
+      };
+      window.requestAnimationFrame(plainLoop);
+      const thrown: string[] = [];
+      const step = (): number => {
+        try {
+          return emulator.pump.step();
+        } catch (fault) {
+          thrown.push(String((fault as Error).message));
+          return -1;
+        }
+      };
+      for (let i = 0; i < 5; i++) step();
+      const whole = { frames, plain, held: emulator.pump.held() };
+
+      const ext = gl.getExtension("WEBGL_lose_context")!;
+      ext.loseContext();
+      const lostFlag = gl.isContextLost();
+      const ranHeld: number[] = [];
+      for (let i = 0; i < 4; i++) {
+        ranHeld.push(step());
+        await new Promise((done) => setTimeout(done, 30));
+      }
+      const during = { frames, plain, pending: emulator.pump.pending(), held: emulator.pump.held() };
+
+      ext.restoreContext();
+      await Promise.race([restored, new Promise((done) => setTimeout(done, 5_000))]);
+      const backFlag = gl.isContextLost();
+      const ranAfter: number[] = [];
+      for (let i = 0; i < 3; i++) ranAfter.push(step());
+      const after = { frames, plain, held: emulator.pump.held() };
+      return { whole, lostFlag, ranHeld, during, backFlag, ranAfter, after, thrown, faults, events };
+    });
+
+    // whole: frames go, nothing held, the way is on.
+    expect(a.whole.frames).toBeGreaterThanOrEqual(3);
+    expect(a.whole.held).toMatchObject({ expected: true, frames: 0, seconds: 0, losses: 0, restores: 0, holding: false, sinceFrame: null, faults: 0, lastFault: null });
+    // lost: four steps, none ran a callback, none threw; neither loop moved; the callbacks wait.
+    expect(a.lostFlag).toBe(true);
+    expect(a.ranHeld).toEqual([0, 0, 0, 0]);
+    expect(a.during.frames).toBe(a.whole.frames);
+    expect(a.during.plain).toBe(a.whole.plain);
+    expect(a.during.pending).toBeGreaterThanOrEqual(2);
+    expect(a.during.held).toMatchObject({ frames: 4, losses: 1, restores: 0, holding: true, sinceFrame: 6, faults: 0 });
+    expect(a.during.held.seconds).toBeGreaterThanOrEqual(0.09); // three waits of 30 ms between the four held steps
+    // restored: the frames go on, one a step, for both loops; the emulated session's own frame threw nothing.
+    expect(a.events).toEqual(["lost", "restored"]);
+    expect(a.backFlag).toBe(false);
+    for (const n of a.ranAfter) expect(n).toBeGreaterThanOrEqual(2);
+    expect(a.after.frames).toBe(a.whole.frames + 3);
+    expect(a.after.plain).toBe(a.whole.plain + 3);
+    expect(a.after.held).toMatchObject({ frames: 4, losses: 1, restores: 1, holding: false, faults: 0, lastFault: null });
+    expect(a.after.held.seconds).toBeGreaterThanOrEqual(a.during.held.seconds);
+    expect(a.thrown).toEqual([]);
+    expect(a.faults).toEqual([]);
+  }, 60_000);
+
+  it("goes on holding a context that stays lost, throws nothing, lets the session be ended, and throws again once the way is off", async () => {
+    await page.goto(address, { waitUntil: "load" });
+    const a = await page.evaluate(async () => {
+      type Session = { updateRenderState(s: object): void; requestAnimationFrame(f: () => void): number; end(): Promise<void>; addEventListener(t: string, f: () => void): void };
+      type Xr = { requestSession(mode: string): Promise<Session> };
+      const emulator = xrEmulator.installEmulator();
+      const canvas = document.createElement("canvas");
+      document.body.appendChild(canvas);
+      const gl = canvas.getContext("webgl2", { xrCompatible: true }) as WebGL2RenderingContext;
+      canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+      const open = async () => {
+        const session = await (navigator as unknown as { xr: Xr }).xr.requestSession("immersive-vr");
+        const Layer = (window as unknown as { XRWebGLLayer: new (s: object, g: object) => object }).XRWebGLLayer;
+        session.updateRenderState({ baseLayer: new Layer(session, gl) });
+        return session;
+      };
+      const session = await open();
+      let frames = 0;
+      const loop = () => {
+        frames += 1;
+        session.requestAnimationFrame(loop);
+      };
+      session.requestAnimationFrame(loop);
+      const tryStep = (): string | number => {
+        try {
+          return emulator.pump.step();
+        } catch (fault) {
+          return String((fault as Error).message);
+        }
+      };
+      for (let i = 0; i < 5; i++) emulator.pump.step();
+      const framesWhole = frames;
+      // The call a test makes before it forces the loss.
+      emulator.pump.expectLoss();
+      gl.getExtension("WEBGL_lose_context")!.loseContext();
+      const steps: (string | number)[] = [];
+      for (let i = 0; i < 40; i++) {
+        steps.push(tryStep());
+        if (i % 10 === 9) await new Promise((done) => setTimeout(done, 50));
+      }
+      const long = emulator.pump.held();
+      // The way off while the context is still lost: the default's sentence, as before.
+      emulator.pump.expectLoss(false);
+      const off = tryStep();
+      emulator.pump.expectLoss(true);
+      const on = tryStep();
+      // The game's own clock ends the session (here: the test does). The emulated session ends on a lost context.
+      let ended = false;
+      let endFault: string | null = null;
+      session.addEventListener("end", () => {
+        ended = true;
+      });
+      try {
+        await session.end();
+      } catch (fault) {
+        endFault = String((fault as Error).message);
+      }
+      const afterEnd = emulator.pump.held();
+      // No session: a plain frame of the page is handed on again, the context still lost.
+      let plain = 0;
+      window.requestAnimationFrame(() => {
+        plain += 1;
+      });
+      const plainStep = tryStep();
+      return { framesWhole, framesAfter: frames, steps, long, off, on, ended, endFault, afterEnd, plain, plainStep, stillLost: gl.isContextLost() };
+    });
+    expect(a.steps).toEqual(new Array(40).fill(0));
+    expect(a.framesAfter).toBe(a.framesWhole);
+    expect(a.long).toMatchObject({ expected: true, frames: 40, losses: 1, restores: 0, holding: true, sinceFrame: 6, faults: 0 });
+    expect(a.long.seconds).toBeGreaterThanOrEqual(0.19);
+    expect(a.off).toMatch(/^The WebGL context is lost: frame 6 of the session, \d+\.\d\d s after it began \(seen before the frame was handed on\)\./);
+    expect(a.on).toBe(0);
+    expect(a.endFault).toBeNull();
+    expect(a.ended).toBe(true);
+    expect(a.afterEnd).toMatchObject({ frames: 41, losses: 1, restores: 0, holding: false });
+    expect(a.stillLost).toBe(true);
+    expect(a.plain).toBe(1);
+    expect(typeof a.plainStep).toBe("number");
+  }, 60_000);
+
+  it("drops the frame's own fault when the context was lost before the session's first frame, keeps its words, and goes on after the restore", async () => {
+    await page.goto(address, { waitUntil: "load" });
+    const a = await page.evaluate(async () => {
+      type Xr = { requestSession(mode: string): Promise<{ updateRenderState(s: object): void; requestAnimationFrame(f: () => void): number }> };
+      const emulator = xrEmulator.installEmulator({ expectContextLoss: true });
+      const canvas = document.createElement("canvas");
+      document.body.appendChild(canvas);
+      const gl = canvas.getContext("webgl2", { xrCompatible: true }) as WebGL2RenderingContext;
+      canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+      const restored = new Promise<void>((done) => canvas.addEventListener("webglcontextrestored", () => done()));
+      const session = await (navigator as unknown as { xr: Xr }).xr.requestSession("immersive-vr");
+      const Layer = (window as unknown as { XRWebGLLayer: new (s: object, g: object) => object }).XRWebGLLayer;
+      session.updateRenderState({ baseLayer: new Layer(session, gl) });
+      const ext = gl.getExtension("WEBGL_lose_context")!;
+      ext.loseContext();
+      let frames = 0;
+      const loop = () => {
+        frames += 1;
+        session.requestAnimationFrame(loop);
+      };
+      session.requestAnimationFrame(loop);
+      const thrown: string[] = [];
+      const step = (): number => {
+        try {
+          return emulator.pump.step();
+        } catch (fault) {
+          thrown.push(String((fault as Error).message));
+          return -1;
+        }
+      };
+      const first = step();
+      const second = step();
+      const held = emulator.pump.held();
+      const framesHeld = frames;
+      // The loss's event is delivered in a task of its own. A restore asked for before it (before the
+      // page's preventDefault) does not happen: MEASURED here, no `webglcontextrestored` came in 5 s.
+      await new Promise((done) => setTimeout(done, 30));
+      ext.restoreContext();
+      await Promise.race([restored, new Promise((done) => setTimeout(done, 5_000))]);
+      for (let i = 0; i < 3; i++) step();
+      return { first, second, held, framesHeld, frames, after: emulator.pump.held(), thrown };
+    });
+    expect(a.thrown).toEqual([]);
+    expect(a.first).toBe(0);
+    expect(a.second).toBe(0);
+    expect(a.framesHeld).toBe(0);
+    expect(a.held).toMatchObject({ frames: 2, losses: 1, holding: true, sinceFrame: 1, faults: 1 });
+    expect(a.held.lastFault).toMatch(/Cannot read properties of null \(reading '0'\)/);
+    expect(a.frames).toBe(3);
+    expect(a.after).toMatchObject({ frames: 2, losses: 1, restores: 1, holding: false, faults: 1 });
   }, 60_000);
 });

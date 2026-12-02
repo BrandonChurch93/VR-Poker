@@ -300,6 +300,34 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
     kept as its `cause`. This names the fault. It does not mend it. Why a context was once lost in a whole run
     of the tests (Dec 2, 2026, `tests/engine.headset.test.ts`, one run in three) is UNKNOWN.
 
+    **When a test expects the loss (the manager's call M45).** The throw above is the default and stands. A
+    test that forces a loss turns the pump's hold on, either at the start with
+    `installEmulator({ expectContextLoss: true })` or with `pump.expectLoss()` before it forces the loss
+    (`pump.expectLoss(false)` turns it off again). While it is on and the session's context is lost:
+    - `pump.step()` throws nothing and returns 0. It runs no callback at all, neither the session's frame nor
+      a plain `window.requestAnimationFrame` of the page; they wait in the queue.
+    - It looks again at every step. The first step that finds the context whole hands frames on again.
+    - A context that stays lost is held for as long as the pump is stepped. Nothing is thrown.
+    - `pump.held()` is the record: `frames` (steps held back), `seconds` (how long, by the wall's clock,
+      never game time), `losses`, `restores`, `holding`, `sinceFrame`, `faults` and `lastFault` (a frame
+      that threw because the context was lost while it ran; the pump drops the fault and keeps its words).
+    - When the session ends, the hold ends with it; `restores` does not count that.
+
+    MEASURED in `tests/tools.emulator.test.ts` (headless Chromium, `WEBGL_lose_context`): with the hold on,
+    4 steps on a lost context ran 0 callbacks and threw nothing; after `restoreContext()` and the
+    `webglcontextrestored` event 3 steps ran 3 frames of the session and 3 of a plain window loop, and the
+    emulated session's own frame threw nothing, so the hold keeps iwer quiet on this road. 40 steps on a
+    context that stayed lost threw nothing; `session.end()` on the lost context threw nothing and its `end`
+    event came. Three things a test of the game must know:
+    - While the pump holds, no frame reaches the page. A clock that must run on through the loss (the about
+      5 s to the session's end) cannot count frames; it needs a timer of its own.
+    - A restore can only happen if the page called `preventDefault()` on `webglcontextlost`, and that event
+      comes in a task of its own after `loseContext()`. MEASURED: `restoreContext()` called in the same
+      task as `loseContext()` brought no `webglcontextrestored` in 5 s.
+    - A context lost before the session's first frame is seen only when that frame throws; with the hold on
+      that fault is dropped (`faults` 1) and the frames go on after the restore.
+    What a real headset does on a lost context stays UNKNOWN.
+
 ## What stays UNKNOWN
 
 - Anything about a real Quest 3: frame time, whether 3 x 30,000 points x 69 shapes holds its frame rate, the
