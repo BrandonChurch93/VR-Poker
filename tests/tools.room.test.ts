@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, foldOf, renderMix } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { LIVE_ROOM, roomArgsOf, roomOf } from "../tools/mix.mjs";
+import { LIVE_ROOM, mixerRoomOf, roomArgsOf, roomOf } from "../tools/mix.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The game's room, where it is there: before the room join src/sound/room.ts is not, and these tests say so by skipping.
@@ -114,6 +114,23 @@ describe.runIf(withRoom)("M36's room in the mix (renderMix with the game's two e
     const folded = foldOf(feed, args.room.ears);
     expect(widest(none.left, folded.left)).toBeLessThan(1e-5);
     expect(widest(none.right, folded.right)).toBeLessThan(1e-5);
+  });
+  it("says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is", () => {
+    const listener = [0, 1.2, 0.9];
+    const none = mixerRoomOf({ mix: cfg.mix, listener });
+    const ahead = mixerRoomOf({ mix: cfg.mix, at: [0, 1.2, -0.1], listener });
+    const right = mixerRoomOf({ mix: cfg.mix, at: [3, 1.2, 0.9], listener });
+    // The mixer's own measure of the tail against the game's own (roomTailOverDryDb through roomOf).
+    expect(Math.abs(none.tailOverDryDb - roomOf(cfg.mix).tailOverDryDb)).toBeLessThanOrEqual(0.02);
+    expect(Math.abs(none.tailOverDryDb + cfg.mix.roomTailBelowDryDb)).toBeLessThanOrEqual(cfg.mix.roomTailToleranceDb);
+    // The dry click moves to the right; the tail does not move and does not fall.
+    expect(right.dryDb.right).toBeGreaterThan(right.dryDb.left + 3);
+    expect(Math.abs(ahead.dryDb.left - ahead.dryDb.right)).toBeLessThanOrEqual(0.01);
+    for (const m of [ahead, right]) {
+      expect(m.tailDb).toEqual(none.tailDb);
+      expect(m.tailOverDryDb).toBe(none.tailOverDryDb);
+    }
+    expect(none.click).toEqual((live as { ROOM_CLICK: unknown }).ROOM_CLICK);
   });
   it("feeds a voice, and leaves a bed dry", () => {
     const voice = tailOf([{ tick: 0, id: "A1.01", kind: "line", key: "line:sal" }]);
