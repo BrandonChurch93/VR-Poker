@@ -1,0 +1,72 @@
+{
+ "id": "A6.39",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Call",
+   "sounds": "K AO1 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.347
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.144
+  },
+  {
+   "word": 0,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.144,
+   "end": 0.282
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.282,
+   "end": 0.347
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Call"
+ ],
+ "mood": [
+  [
+   0,
+   "plain",
+   0.5
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

@@ -1,0 +1,110 @@
+"""Sal's body: the sheets sent to the lead. Plain Python with Pillow, no Blender.
+
+  python3 pipeline/blender/sal/make_sheets.py out/work/sal body      (P1 and V1 copies beside the built stills)
+  python3 pipeline/blender/sal/make_sheets.py out/work/sal actions   (a strip of each action's poses)
+
+It reads only COPIES of the approved pictures (out/work/sal/ref/), never the files in references/approved/.
+It writes <name>.png (full size) and <name>.jpg (at most 1568 pixels wide) into out/work/sal/sheets/.
+"""
+import glob
+import json
+import os
+import sys
+from PIL import Image, ImageDraw, ImageFont
+
+OUT = sys.argv[1]
+WHAT = sys.argv[2] if len(sys.argv) > 2 else 'body'
+LEVEL = sys.argv[3] if len(sys.argv) > 3 else 'film'
+SH = os.path.join(OUT, 'sheets')
+os.makedirs(SH, exist_ok=True)
+BG = (40, 40, 44)
+
+
+def font(size):
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+
+
+def fit(im, h):
+    return im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
+
+
+def row(items, h, gap=10):
+    """items: (label, image). One row of pictures of the same height with a label over each."""
+    ims = [(lab, fit(im.convert('RGB'), h)) for lab, im in items]
+    w = sum(i.width for _, i in ims) + gap * (len(ims) + 1)
+    r = Image.new('RGB', (w, h + 34), BG)
+    d = ImageDraw.Draw(r)
+    x = gap
+    for lab, im in ims:
+        d.text((x, 6), lab, fill=(235, 235, 235), font=font(18))
+        r.paste(im, (x, 30))
+        x += im.width + gap
+    return r
+
+
+def stack(rows, title, lines):
+    w = max(r.width for r in rows)
+    th = 44 + 22 * len(lines)
+    s = Image.new('RGB', (w, th + sum(r.height + 8 for r in rows)), BG)
+    d = ImageDraw.Draw(s)
+    d.text((10, 8), title, fill=(255, 255, 255), font=font(24))
+    for i, ln in enumerate(lines):
+        d.text((10, 42 + 22 * i), ln, fill=(210, 210, 210), font=font(16))
+    y = th
+    for r in rows:
+        s.paste(r, (0, y))
+        y += r.height + 8
+    return s
+
+
+def save(s, name):
+    s.save(os.path.join(SH, name + '.png'))
+    j = s.copy()
+    if j.width > 1568:
+        j = j.resize((1568, round(j.height * 1568 / j.width)), Image.LANCZOS)
+    j.save(os.path.join(SH, name + '.jpg'), quality=88)
+    print('sheet', os.path.join(SH, name + '.jpg'), j.size, 'full', s.size)
+
+
+def rec(tag):
+    p = os.path.join(OUT, f'record.{tag}.json')
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+if WHAT == 'body':
+    st = os.path.join(OUT, 'stills')
+    p1 = Image.open(os.path.join(OUT, 'ref', 'P1.png'))
+    v1 = Image.open(os.path.join(OUT, 'ref', 'V1.png'))
+    k = v1.width / 1400.0
+    v1c = v1.crop((round(470 * k), round(170 * k), round(930 * k), round(560 * k)))     # Sal, in the middle of V1
+    r1 = row([('COPY of P1 (approved picture)', p1)] +
+             [(f'BUILT standing, {v}', Image.open(f'{st}/standing.{LEVEL}.{v}.png')) for v in ('front', 'side', 'back')], 900)
+    r2 = row([('COPY of V1, the part with Sal', v1c)] +
+             [(f'BUILT seated, {lab}', Image.open(f'{st}/seated.{LEVEL}.{v}.png'))
+              for v, lab in (('seat', "from the player's eye"), ('front', 'front'), ('side', 'side'), ('threeq', 'three-quarter'))], 700)
+    a, b = rec(f'standing.{LEVEL}'), rec(f'seated.{LEVEL}')
+    lines = []
+    if a:
+        z = a['sizes']
+        lines.append(f"MEASURED standing ({LEVEL}): points {a['totals']['points']}, triangles {a['totals']['triangles']}, meshes {a['totals']['meshes']}, "
+                     f"height {z['headTopZ']} m, eyes {z['eyeZ']} m, across the jacket {z['acrossShouldersM']} m, trunk depth {z['trunkDepthM']} m")
+    if b:
+        z = b['sizes']
+        lines.append(f"MEASURED seated ({LEVEL}): bones {b.get('bones', {}).get('count')}, eyes {z['eyeZ']} m, head top {z['headTopZ']} m, lowest point {z['bodyLowestZ']} m. "
+                     f"The table disc and the seat box are plain stand-ins for the stills; they are not exported.")
+    lines.append('Same light in every built view. Plain colours, no look materials (those are put on by name in the browser).')
+    save(stack([r1, r2], "Sal's body: P1 and V1 copies beside the build", lines), f'sal-body.{LEVEL}')
+else:
+    st = os.path.join(OUT, 'stills', 'actions')
+    idx = json.load(open(os.path.join(st, 'index.json')))
+    rows = []
+    for name, shots in idx.items():
+        rows.append(row([(f"{name}  step {s['step']}" if i == 0 else f"step {s['step']}", Image.open(os.path.join(st, s['file']))) for i, s in enumerate(shots)], 300, gap=6))
+    per = 12
+    for n in range(0, len(rows), per):
+        save(stack(rows[n:n + per], f"Sal's actions: the poses of each (sheet {n // per + 1})",
+                   ["Each picture is one held pose of the action, from the player's eye. Head and neck carry no key: where he looks is aimed live."]),
+             f'sal-actions.{n // per + 1}')

@@ -1,0 +1,274 @@
+{
+ "id": "D1.105",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.4,
+ "frames": 145,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.138
+  },
+  {
+   "word": "owned",
+   "sounds": "OW1 N D",
+   "from": "dictionary",
+   "start": 0.195,
+   "end": 0.483
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 0.54,
+   "end": 0.597
+  },
+  {
+   "word": "piece",
+   "sounds": "P IY1 S",
+   "from": "dictionary",
+   "start": 0.655,
+   "end": 0.942
+  },
+  {
+   "word": "of",
+   "sounds": "AH1 V",
+   "from": "dictionary",
+   "start": 1,
+   "end": 1.115
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 1.172,
+   "end": 1.23
+  },
+  {
+   "word": "racehorse",
+   "sounds": "R EY1 S HH AO2 R S",
+   "from": "dictionary",
+   "start": 1.288,
+   "end": 1.805
+  },
+  {
+   "word": "once",
+   "sounds": "W AH1 N S",
+   "from": "dictionary",
+   "start": 1.862,
+   "end": 2.093
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.138
+  },
+  {
+   "word": 1,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.195,
+   "end": 0.356
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.356,
+   "end": 0.423
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.423,
+   "end": 0.482
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.54,
+   "end": 0.597
+  },
+  {
+   "word": 3,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.655,
+   "end": 0.718
+  },
+  {
+   "word": 3,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.718,
+   "end": 0.853
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.853,
+   "end": 0.942
+  },
+  {
+   "word": 4,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1,
+   "end": 1.069
+  },
+  {
+   "word": 4,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.069,
+   "end": 1.115
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.172,
+   "end": 1.23
+  },
+  {
+   "word": 6,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.288,
+   "end": 1.338
+  },
+  {
+   "word": 6,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.338,
+   "end": 1.474
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.474,
+   "end": 1.546
+  },
+  {
+   "word": 6,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.546,
+   "end": 1.575
+  },
+  {
+   "word": 6,
+   "sound": "AO2",
+   "closed": false,
+   "teeth": false,
+   "start": 1.575,
+   "end": 1.683
+  },
+  {
+   "word": 6,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.683,
+   "end": 1.733
+  },
+  {
+   "word": 6,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.733,
+   "end": 1.805
+  },
+  {
+   "word": 7,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.862,
+   "end": 1.898
+  },
+  {
+   "word": 7,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.898,
+   "end": 1.986
+  },
+  {
+   "word": 7,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.986,
+   "end": 2.034
+  },
+  {
+   "word": 7,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.034,
+   "end": 2.092
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "owned",
+  "racehorse"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

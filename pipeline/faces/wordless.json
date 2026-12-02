@@ -1,0 +1,18 @@
+{
+  "note": "The short shapes of a wordless sound (kit/14-FACES.md, section 5: laughs and other wordless sounds). `kinds` are found by the first of `words` that stands in the row's text (a cue or a sound row), in its `sound_lead` or in a `sound_mid` tag. `size` scales the shape. Each pulse of the sound is a beat of `pulse`; `hold` is worn through the whole sound at the size of the biggest pulse so far. For a laugh, `sheet` names the sheet face that is the peak of the biggest pulse, not the start of every one. Starting numbers by the owner of pipeline/faces (Dec 2, 2026); not judged by anyone.",
+  "sizes": [
+    { "words": ["big", "open laugh", "roar", "howl", "real laugh", "bursts", "cackle", "wheez"], "size": 1 },
+    { "words": ["through the nose", "under his breath", "small", "short", "quick", "dry", "soft", "low", "little", "half"], "size": 0.5 }
+  ],
+  "defaultSize": 0.75,
+  "kinds": [
+    { "kind": "laugh", "words": ["laugh", "chuckl", "giggl", "cackl", "snicker", "wheez", "guffaw", "howl", "roar", "titter"], "sheet": "open laugh", "pulse": { "jawOpen": 0.45, "cheekSquintLeft": 0.3, "cheekSquintRight": 0.3 }, "hold": {}, "silentPulses": 4 },
+    { "kind": "scoff", "words": ["scoff", "snort", "huff", "pfft", "tsk", "tut", "sniff", "hmph"], "pulse": { "noseSneerLeft": 0.5, "noseSneerRight": 0.35, "jawOpen": 0.08 }, "hold": { "mouthPressLeft": 0.3, "mouthPressRight": 0.2, "mouthSmileLeft": 0.2 }, "silentPulses": 1 },
+    { "kind": "sigh", "words": ["sigh", "exhale", "breath out", "breathes out", "lets out", "blows"], "pulse": { "jawOpen": 0.14, "mouthFunnel": 0.3 }, "hold": { "eyeBlinkLeft": 0.4, "eyeBlinkRight": 0.4, "browInnerUp": 0.25, "mouthFrownLeft": 0.2, "mouthFrownRight": 0.2 }, "silentPulses": 1, "look": true },
+    { "kind": "groan", "words": ["groan", "grunt", "growl", "grumbl", "moan", "ugh", "mutter", "grr"], "pulse": { "jawOpen": 0.16, "mouthStretchLeft": 0.35, "mouthStretchRight": 0.35 }, "hold": { "browDownLeft": 0.55, "browDownRight": 0.55, "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35 }, "silentPulses": 1, "look": true },
+    { "kind": "gasp", "words": ["gasp", "sharp breath", "breath in", "inhale", "sucks in", "yelp", "shriek", "scream", "startl"], "pulse": { "jawOpen": 0.4 }, "hold": { "eyeWideLeft": 0.7, "eyeWideRight": 0.7, "browInnerUp": 0.6, "browOuterUpLeft": 0.5, "browOuterUpRight": 0.5 }, "silentPulses": 1, "look": true },
+    { "kind": "cough", "words": ["cough", "clears his throat", "throat", "hiccup", "burp", "sneez", "chok", "splutter", "spit"], "pulse": { "jawOpen": 0.3, "eyeSquintLeft": 0.5, "eyeSquintRight": 0.5 }, "hold": {}, "silentPulses": 2 },
+    { "kind": "hum", "words": ["hum", "hmm", "mm", "whistl", "murmur", "purr"], "pulse": { "mouthPucker": 0.2 }, "hold": { "mouthPressLeft": 0.2, "mouthPressRight": 0.2 }, "silentPulses": 1 }
+  ],
+  "fallback": { "kind": "sound", "pulse": { "jawOpen": 0.2 }, "hold": {}, "silentPulses": 1 }
+}

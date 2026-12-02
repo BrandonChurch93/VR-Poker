@@ -1,0 +1,119 @@
+{
+ "id": "A3.07",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.99,
+ "frames": 60,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.A3.07.timing.passed",
+  "file": "public/audio/opus/voice/A3.07.json",
+  "sha": "79fbd82eaf0606ba"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Ten",
+   "sounds": "T EH1 N",
+   "from": "dictionary",
+   "start": 0.03,
+   "end": 0.27
+  },
+  {
+   "word": "to",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.35,
+   "end": 0.45
+  },
+  {
+   "word": "you",
+   "sounds": "Y UW1",
+   "from": "dictionary",
+   "start": 0.51,
+   "end": 0.75
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0,
+   "end": 0.086
+  },
+  {
+   "word": 0,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.086,
+   "end": 0.206
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.206,
+   "end": 0.27
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.35,
+   "end": 0.382
+  },
+  {
+   "word": 1,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.382,
+   "end": 0.45
+  },
+  {
+   "word": 2,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.51,
+   "end": 0.579
+  },
+  {
+   "word": 2,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.579,
+   "end": 0.75
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Ten"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A3.07.wav"
+}

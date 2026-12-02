@@ -47,7 +47,8 @@ import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
-import { shipSound, shipVoice, shipDecodeTest, timingFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipMusic, musicPieces } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -59,7 +60,10 @@ const flag = (name, fallback = null) => {
 };
 const dryFile = flag("dry");
 const dry = Boolean(dryFile);
-const base = dry ? path.join(root, "out/work/sound/dry") : root;
+// `--dry-dir <folder>`: a dry folder of a test's own, so that two tests never write the same one. It is read only
+// beside `--dry`, where no call is made; without `--dry` it does nothing.
+const dryDir = flag("dry-dir");
+const base = dry ? (typeof dryDir === "string" ? path.resolve(dryDir) : path.join(root, "out/work/sound/dry")) : root;
 const P = {
   ledger: path.join(base, "audio/LEDGER.csv"),
   source: path.join(base, "audio/sfx/source"),
@@ -641,7 +645,8 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.
   let words = null;
   if (byWords) {
     const real = path.resolve(cutsDir) === path.resolve(P.voiceCuts);
-    const { rows } = hearCuts({ cutsDir, ids: cuts.map((c) => c.id), data: heardData, record: real });
+    // A dry run reads what was heard before and never writes the repo's record of it.
+    const { rows } = hearCuts({ cutsDir, ids: cuts.map((c) => c.id), data: heardData, record: real && !dry });
     const list = cuts.map((c) => rows.get(c.id)).filter(Boolean);
     const faults = list.filter((r) => r.fault);
     const blind = cuts.flatMap((c, i) => (c.boundaryAfter?.withoutWords ? [c.id, cuts[i + 1].id] : []));
@@ -651,7 +656,7 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.
     lines.push({ name: "the words heard in each cut file are the row's own words (speech-to-text, two hearings)", pass: faults.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}); the scene's words were placed by ${heard.model}, which heard ${heard.found} of the rows' ${heard.of} words in order. ${list.filter((r) => r.pass === true).length} of ${list.length} cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: ${faults.length ? faults.map(said).join(" | ") : "none"}. Not failed, to listen to first: ${listen.length ? listen.map(said).join(" | ") : "none"}.` });
     for (const r of faults) if (!failedRows.includes(r.id)) failedRows.push(r.id);
     words = { model: heard.model, sceneText: heard.text, faults: faults.map((r) => r.id), listen: listen.map((r) => ({ id: r.id, why: said(r) })), remake: list.filter((r) => !r.fault && r.remake).map((r) => r.id), rows: list };
-    if (JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
+    if (!dry && JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
   }
   return { d, cuts, lines, top, failedRows, passed: lines.every((l) => l.pass), loud, made, words };
 };
@@ -835,6 +840,10 @@ const cmdScene = () => {
   const byWordsRemake = Boolean(remake && lineId && heardRow && heardRow.alone && heardRow.remake && !heardRow.fault && heardRow.sha256 === sha(path.join(P.voiceCuts, `${lineId}.wav`)).slice(0, 16));
   if (!byWordsRemake) orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
 
+  // kit/addenda/009, sections 3 and 5: a voice take is heard as it comes back and cut by the words heard. Without
+  // the speech-to-text tool on this machine a new take could not be cut, so none is bought here.
+  if (!dry && !toolThere()) fail(`The speech-to-text tool is not set up on this machine, and a new voice take is heard and cut by it as it comes back (kit/addenda/009, sections 3 and 5). Set it up: ${STT_SETUP}. Nothing was bought.`);
+
   // The model must be one the account lists for voices (costs nothing to ask).
   if (!dry) {
     const { status, json } = getJson("/v1/models");
@@ -958,10 +967,17 @@ const cmdScene = () => {
     writeLedger(P.ledger, rows);
     if (formatNow().voiceMeasured !== true) fs.writeFileSync(P.format, JSON.stringify({ ...formatNow(), voiceFormat: format, voiceMeasured: true, voiceWhen: mtNow(), voiceNote: `The account (tier ${after.tier}) answered a voice scene in ${format}.` }, null, 1) + "\n");
 
-    const { d, cuts, lines, top, failedRows, passed, loud, made } = measureScene({ key, stem, kept, answer, inputs, sceneRows });
-    rows = noteChecks(rows, planned_.index, lines);
+    // The service's timing data is kept before anything is measured: a tool that stops below loses nothing paid for.
     const { audio_base64: _sound, ...rest } = answer;
-    fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify({ piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows, answer: rest }, null, 1) + "\n");
+    const takeRecord = { piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows: null, answer: rest };
+    fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify(takeRecord, null, 1) + "\n");
+    // kit/addenda/009, sections 3 and 5 (M22, M24): the take is heard as it comes back, its cuts are placed by its
+    // measured silences and the words heard, and each cut file is heard by itself, twice where it must be. No hand.
+    const { d, cuts, lines, top, failedRows, passed, loud, made, words } = measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true });
+    rows = noteChecks(rows, planned_.index, lines);
+    fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify({ ...takeRecord, failedRows, cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: words.model, scene: words.sceneText, faults: words.faults, listenFirst: words.listen, remakeOfALineAlone: words.remake } }, null, 1) + "\n");
+    // The list of what was heard, audio/records/WORDS-HEARD.md, is written again from the record (no tool needed: every file is heard by now).
+    if (!dry) spawnSync(process.execPath, [path.join(root, "pipeline/sound/hear.mjs"), "--cuts", "--piece", lineOf || key], { stdio: "ignore" });
 
     const perCharacter = charged / characters;
     fs.mkdirSync(P.records, { recursive: true });
@@ -989,7 +1005,11 @@ const cmdScene = () => {
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       `- Rows that failed a check: ${failedRows.length ? failedRows.join(", ") : "none"}`,
       "- The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence, kept under `audio/voice/cuts/` (they do not ship). `npm run sound -- ship` encodes each into the two sets the game loads (`audio/FORMAT.json`, key `game`)",
-      "- Wrong words by a speech-to-text check: not run",
+      `- How the cuts were placed: by the scene's measured silences, found by the words ${words.model} heard on the scene (\`kit/addenda/009\`, section 3, M22), as the take came back and with no hand. The scene as heard (STATED by a tool): "${words.sceneText.trim()}"`,
+      ...cuts.filter((c) => c.boundaryAfter).map((c) => `  - after ${c.id}: ${c.boundaryAfter.how}; ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silenceAt.from, 3)} to ${f(c.boundaryAfter.silenceAt.to, 3)}` : "NO MEASURED SILENCE"}${c.boundaryAfter.withoutWords ? "; PLACED WITHOUT PROOF BY WORDS, both rows to listen to first" : ""}`),
+      `- Wrong words by a speech-to-text check (\`kit/addenda/009\`, section 5, M24; ${STT_TOOL}; ${STT_MODELS.join(" then ")}; a tool's word, not a hearing): ${words.faults.length ? `a fault by both hearings: ${words.faults.join(", ")}` : "no fault"}; a line voiced alone that both hearings hear with the same other word (its one remake, alone): ${words.remake.length ? words.remake.join(", ") : "none"}; to listen to first: ${words.listen.length ? "" : "none"}`,
+      ...words.listen.map((x) => `  - ${x.why}`),
+      "- The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `npm run sound -- ship --piece <piece>`; `audio/records/TIMING.md`)",
       "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
       "",
     ].join("\n");
@@ -1002,6 +1022,7 @@ const cmdScene = () => {
     for (const { c, len } of made) console.log(`  ${c.id} ${c.speaker}: ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.boundaryAfter ? `, then ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silence, 3)} s` : "NO SILENCE"}` : ""}`);
     for (const l of lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
+    console.log(`  heard by speech-to-text (STATED by a tool, kit/addenda/009, section 5): ${words.faults.length ? `a fault by both hearings: ${words.faults.join(", ")}` : "no fault by both hearings"}; a line's one remake, alone: ${words.remake.join(", ") || "none"}; to listen to first: ${words.listen.map((x) => x.id).join(", ") || "none"}`);
     console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept files before the next call." : 'A machine check failed: the scene is remade at once, once: --remake "<the check that failed>" (kit/11-TALK.md, section 7). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }
@@ -1238,7 +1259,8 @@ const cmdRecheck = () => {
 
 const cmdShip = () => {
   const ctx = shipContext();
-  const only = flag("id");
+  const onlyMusic = flag("music") === true;
+  const only = onlyMusic ? "(the music only)" : flag("id");
   const onlyPiece = flag("piece");
   const m = readManifest(MANIFEST());
   const g = ctx.format.game;
@@ -1303,6 +1325,29 @@ const cmdShip = () => {
     console.log(`Shipped ${wanted.length} voice cuts${onlyPiece ? ` of the scene ${onlyPiece}` : ""}.`);
   }
 
+  // The music (kit/12-SOUND.md, section 7): the radio's four pieces and the tape, on a whole ship or by `--music`.
+  // No call: each file of music.sourceDir is checked against the config's hash, brought to music.matchLufs and encoded.
+  if (onlyMusic || (!only && !onlyPiece)) {
+    m.music = [];
+    for (const piece of musicPieces(config)) {
+      let e = null;
+      try {
+        e = shipMusic(piece, { root, shipDir: P.ship, sets: ctx.sets, config });
+      } catch (err) {
+        readFaults.push(String(err.message));
+        console.log(`MUSIC NOT SHIPPED: ${err.message}`);
+        continue;
+      }
+      m.music.push(e);
+      readBackOf(e.id, e.files);
+      console.log(`Shipped the music ${e.id} ("${e.title}"): the source measures ${e.sourceLufs} LUFS (the config says ${e.configLufs}), turned by ${e.gainDb} dB to music.matchLufs ${e.matchLufs}; ${ctx.sets.map((s) => `${s.name} ${f(e.files[s.name].bytes / 1e6, 3)} MB, ${e.files[s.name].seconds} s, ${e.files[s.name].lufs} LUFS, true peak ${e.files[s.name].peakDb} dB`).join("; ")}`);
+    }
+    const lines = ["# The music that ships", "", `Written by \`npm run sound -- ship --music\` (${mtNow()}). No call was made and nothing was bought: no music is made (\`kit/12-SOUND.md\`, section 7).`, "", `Each file of \`${config.music.sourceDir}/\` was checked against its hash in the config, brought to \`music.matchLufs\` (${config.music.matchLufs} LUFS) before anything else, and encoded into both sets as the effects are (\`audio/FORMAT.json\`, \`game\`). The radio's treatment (one speaker, narrow band) is the game's and is not done here. Every number is MEASURED by ffmpeg on the file that ships; how any of it sounds is UNKNOWN (nobody listened). In the list \`public/audio/manifest.json\` each is an item of kind \`music\`, which the game's loader keeps out of its first load.`, "", "| id | title | source LUFS (config) | gain dB | set | file | MB | seconds | LUFS | true peak dB | read back |", "|---|---|---|---|---|---|---|---|---|---|---|"];
+    for (const e of m.music) for (const s of ctx.sets) lines.push(`| ${e.id} | ${e.title} | ${e.sourceLufs} (${e.configLufs}) | ${e.gainDb} | ${s.name} | \`${e.files[s.name].file}\` | ${f(e.files[s.name].bytes / 1e6, 3)} | ${e.files[s.name].seconds} | ${e.files[s.name].lufs} | ${e.files[s.name].peakDb} | ${e.files[s.name].readBack.pass ? "PASS" : "FAIL"} |`);
+    lines.push("", `Largest file: ${f(Math.max(0, ...m.music.flatMap((e) => Object.values(e.files).map((x) => x.bytes))) / 1e6, 3)} MB, against \`budgets.site.largestFileMb\` ${config.budgets.site.largestFileMb} MB. ${ctx.sets.map((s) => `Set ${s.name}: ${f(m.music.reduce((t, e) => t + e.files[s.name].bytes, 0) / 1e6, 3)} MB`).join(". ")}.`, "", "The credit lines (`music.creditPattern`), as the list carries them:", "", ...m.music.map((e) => `- ${e.id}: ${e.credit}`), "");
+    fs.writeFileSync(path.join(P.records, "MUSIC.md"), lines.join("\n"));
+  }
+
   // The decode test of kit/addenda/005: one short shipped file a set, a copy of the first kept piece of the price test's sound.
   const testOf = m.sfx.find((e) => e.row === E.priceTest.sound) ?? m.sfx.filter((e) => !e.loop).sort((a, b) => a.seconds - b.seconds)[0];
   if (testOf) m.decodeTest = shipDecodeTest(testOf, ctx);
@@ -1320,7 +1365,7 @@ const cmdShip = () => {
     m.voice = m.voice.map((e) => {
       const r = rowsHeard[e.id];
       const { listenFirst: _old, ...rest } = e;
-      const timed = timingFlags(e);
+      const timed = [...peakFlags(e, config.mix, ctx.sets[0].name), ...timingFlags(e)];
       if (!r || !(r.fault || r.remake || r.listenFirst)) return timed.length ? { ...rest, listenFirst: timed } : rest;
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
       return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };
@@ -1337,7 +1382,7 @@ const cmdShip = () => {
   const mb = megabytes(m);
   console.log(`On disk: ${ctx.sets.map((s) => `public/audio/${s.name}/ ${f(mb[s.name].mb, 3)} MB`).join("; ")}; ${m.sfx.length} sound files and ${m.voice.length} voice files a set.`);
   // Every file written by this run was read back from disk (it decodes, has its source's length, sounds where its source does).
-  const written = [...m.sfx.filter((e) => rowsToShip.some((r) => r.id === e.row)), ...m.voice].flatMap((e) => Object.values(e.files ?? {}));
+  const written = [...m.sfx.filter((e) => rowsToShip.some((r) => r.id === e.row)), ...m.voice, ...(m.music ?? [])].flatMap((e) => Object.values(e.files ?? {}));
   console.log(`Read back from disk: ${written.filter((x) => x.readBack?.pass).length} of ${written.length} files written or kept by this run pass${readFaults.length ? "" : " (decodes, length, sounds where its source does)"}.`);
   if (readFaults.length) console.log(`READ BACK NOT PASSED: ${readFaults.join(" || ")}`);
   if (loopFaults.length) console.log(`LOOP NOT PROVEN on the shipped file: ${loopFaults.join("; ")}`);

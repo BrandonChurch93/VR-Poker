@@ -1,0 +1,208 @@
+{
+ "id": "B6.08",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.8,
+ "frames": 109,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I've",
+   "sounds": "AY1 V",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.298
+  },
+  {
+   "word": "had",
+   "sounds": "HH AE1 D",
+   "from": "dictionary",
+   "start": 0.352,
+   "end": 0.516
+  },
+  {
+   "word": "shorter",
+   "sounds": "SH AO1 R T ER0",
+   "from": "dictionary",
+   "start": 0.57,
+   "end": 0.951
+  },
+  {
+   "word": "marriages",
+   "sounds": "M EH1 R IH0 JH IH0 Z",
+   "from": "dictionary",
+   "start": 1.006,
+   "end": 1.496
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.223
+  },
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.223,
+   "end": 0.298
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.352,
+   "end": 0.377
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.377,
+   "end": 0.472
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.472,
+   "end": 0.516
+  },
+  {
+   "word": 2,
+   "sound": "SH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.57,
+   "end": 0.647
+  },
+  {
+   "word": 2,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.647,
+   "end": 0.762
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.762,
+   "end": 0.816
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.816,
+   "end": 0.87
+  },
+  {
+   "word": 2,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.87,
+   "end": 0.951
+  },
+  {
+   "word": 3,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 1.006,
+   "end": 1.061
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.061,
+   "end": 1.164
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.164,
+   "end": 1.213
+  },
+  {
+   "word": 3,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.213,
+   "end": 1.285
+  },
+  {
+   "word": 3,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.285,
+   "end": 1.354
+  },
+  {
+   "word": 3,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.354,
+   "end": 1.427
+  },
+  {
+   "word": 3,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.427,
+   "end": 1.496
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 4,
+ "wordless": [],
+ "leanedOn": [
+  "shorter",
+  "marriages"
+ ],
+ "mood": [
+  [
+   0,
+   "sceptical",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "4 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

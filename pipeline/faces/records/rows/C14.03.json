@@ -1,0 +1,158 @@
+{
+ "id": "C14.03",
+ "man": "Vince",
+ "route": "letters",
+ "silent": false,
+ "seconds": 1.56,
+ "frames": 95,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.C14.03.timing.passed",
+  "file": "public/audio/opus/voice/C14.03.json",
+  "sha": "9c703e26eb3ef73f"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Lou",
+   "sounds": "L UW1",
+   "from": "dictionary",
+   "start": 0.17,
+   "end": 0.41
+  },
+  {
+   "word": "touched",
+   "sounds": "T AH1 CH T",
+   "from": "dictionary",
+   "start": 0.49,
+   "end": 0.81
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 0.89,
+   "end": 0.99
+  },
+  {
+   "word": "head",
+   "sounds": "HH EH1 D",
+   "from": "dictionary",
+   "start": 1.05,
+   "end": 1.29
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.108,
+   "end": 0.246
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.246,
+   "end": 0.41
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.49,
+   "end": 0.547
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.547,
+   "end": 0.671
+  },
+  {
+   "word": 1,
+   "sound": "CH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.671,
+   "end": 0.753
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.753,
+   "end": 0.81
+  },
+  {
+   "word": 2,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.89,
+   "end": 0.939
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.939,
+   "end": 0.99
+  },
+  {
+   "word": 3,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.05,
+   "end": 1.087
+  },
+  {
+   "word": 3,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.087,
+   "end": 1.225
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.225,
+   "end": 1.29
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Lou"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/C14.03.wav"
+}

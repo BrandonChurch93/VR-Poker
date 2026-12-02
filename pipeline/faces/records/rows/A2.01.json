@@ -1,0 +1,223 @@
+{
+ "id": "A2.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.36,
+ "frames": 143,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.A2.01.timing.passed",
+  "file": "public/audio/opus/voice/A2.01.json",
+  "sha": "4a56e1feb35819db"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Five-card",
+   "sounds": "F AY1 V K AA1 R D",
+   "from": "dictionary, by its parts",
+   "start": 0.061,
+   "end": 0.605
+  },
+  {
+   "word": "draw",
+   "sounds": "D R AO1",
+   "from": "dictionary",
+   "start": 0.666,
+   "end": 0.948
+  },
+  {
+   "word": "nothing",
+   "sounds": "N AH1 TH IH0 NG",
+   "from": "dictionary",
+   "start": 1.351,
+   "end": 1.614
+  },
+  {
+   "word": "wild",
+   "sounds": "W AY1 L D",
+   "from": "dictionary",
+   "start": 1.694,
+   "end": 1.957
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0,
+   "end": 0.134
+  },
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.134,
+   "end": 0.271
+  },
+  {
+   "word": 0,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 0.271,
+   "end": 0.344
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.344,
+   "end": 0.395
+  },
+  {
+   "word": 0,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.395,
+   "end": 0.503
+  },
+  {
+   "word": 0,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.503,
+   "end": 0.554
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.554,
+   "end": 0.605
+  },
+  {
+   "word": 1,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.666,
+   "end": 0.734
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.734,
+   "end": 0.802
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.802,
+   "end": 0.948
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.289,
+   "end": 1.392
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.392,
+   "end": 1.468
+  },
+  {
+   "word": 2,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.468,
+   "end": 1.52
+  },
+  {
+   "word": 2,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.52,
+   "end": 1.573
+  },
+  {
+   "word": 2,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 1.573,
+   "end": 1.614
+  },
+  {
+   "word": 3,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.694,
+   "end": 1.734
+  },
+  {
+   "word": 3,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.734,
+   "end": 1.863
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.863,
+   "end": 1.91
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.91,
+   "end": 1.957
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 2,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Five-card",
+  "nothing"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/A2.01.wav"
+}

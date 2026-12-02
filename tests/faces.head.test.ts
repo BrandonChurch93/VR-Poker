@@ -11,7 +11,8 @@ import { HEAD_NUMBERS_STATED, PARTS, blinkFace, restOf } from "../src/faces";
 import { eyeShowing, posed, readGlb } from "../src/faces/glb";
 import { worldWith } from "./faces.helpers";
 
-const DIR = "out/work/look/ict_facekit";
+// FACES_HEAD_DIR names another folder of head files, for a head built from another branch. Nothing else changes.
+const DIR = process.env.FACES_HEAD_DIR ?? "out/work/look/ict_facekit";
 
 for (const tier of ["film", "rough"] as const) {
   const file = `${DIR}/sal-head.${tier}.glb`;
