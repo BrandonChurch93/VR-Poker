@@ -7,24 +7,23 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 76 cut files heard; 68 pass (6 of them by the second hearing only); 1 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 5 not failed and named to listen to first.
+Counts: 76 cut files heard; 69 pass (6 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 6 not failed and named to listen to first.
 
-## A fault by both hearings (1)
+## A fault by both hearings (0)
 
-| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
-| --- | --- | --- | --- | --- | --- |
-| `A5.07` | hand | One. | One. One. | One. One. | a fault of the take: both hearings hear a word said twice |
+None.
 
 ## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (0)
 
 None.
 
-## Not failed, to listen to first, with what was heard (5)
+## Not failed, to listen to first, with what was heard (6)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `D1.82` | bottle | New guy didn't hear that. | Nuke, I didn't hear that. | No guy didn't hear that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.02` | hand | Ante up, gentlemen. | Handy up, gentlemen! | Annie up, gentlemen! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `A5.07` | hand | One. | 1 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.10` | weather | Allergies! | Oooooooh, heh, allergies! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
@@ -36,7 +35,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (68)
+## Passed (69)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -51,6 +50,7 @@ None.
 | `A2.01` | hand | Five-card draw, nothing wild. | Five-card draw, nothing wild. | not needed | passed |
 | `A3.07` | hand | Ten to you. | 10 to you. | not needed | passed |
 | `A5.01` | hand | Cards, how many? | Guards, how many? | Cards! How many? | passed |
+| `A5.07` | hand | One. | 1 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A5.16` | hand | Gimme three — no, two... three. | Gimme three. No, two. Three. | not needed | passed |
 | `A5.20` | hand | Dealer takes one. | Dealer takes one. | not needed | passed |
 | `A5.27` | hand | Two for the new guy. | Two for the new guy. | not needed | passed |

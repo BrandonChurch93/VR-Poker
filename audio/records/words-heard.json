@@ -8724,6 +8724,62 @@
    "model": "small.en",
    "when": "Dec 2, 2026, 4:06 AM MT",
    "file": "audio/voice/cuts/A5.33.wav"
+  },
+  "5ef01d00aab4cfeee1030a2af668191f37a539192c1514ebbcf267dfa3923ede:small.en": {
+   "text": "1",
+   "words": [
+    {
+     "w": "1",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.757
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 4:10 AM MT",
+   "file": "out/work/halves/A5.07.take1.remake.first.wav"
+  },
+  "5ef01d00aab4cfeee1030a2af668191f37a539192c1514ebbcf267dfa3923ede:medium.en": {
+   "text": "One.",
+   "words": [
+    {
+     "w": "One.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.265
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 4:10 AM MT",
+   "file": "out/work/halves/A5.07.take1.remake.first.wav"
+  },
+  "6a06ebf8975f6dd29def94820dbdaccf185723d3bb1916738df2ad620c960268:small.en": {
+   "text": "1",
+   "words": [
+    {
+     "w": "1",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.43
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 2, 2026, 4:10 AM MT",
+   "file": "out/work/halves/A5.07.take1.remake.second.wav"
+  },
+  "6a06ebf8975f6dd29def94820dbdaccf185723d3bb1916738df2ad620c960268:medium.en": {
+   "text": "1.",
+   "words": [
+    {
+     "w": "1.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.582
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 2, 2026, 4:10 AM MT",
+   "file": "out/work/halves/A5.07.take1.remake.second.wav"
   }
  },
  "rows": {
@@ -9048,55 +9104,34 @@
    "spoken": "One.",
    "cut": {
     "file": "audio/voice/source/A5.07.take1.remake.wav",
-    "start": 0.38,
-    "end": 2.24
+    "start": 1.37,
+    "end": 2.22
    },
-   "sha256": "45f96a180f4258e5",
+   "sha256": "6a06ebf8975f6dd2",
    "first": {
     "model": "small.en",
-    "heard": "One. One.",
-    "pass": false,
+    "heard": "1",
+    "pass": true,
     "want": [
      "one"
     ],
     "got": [
-     "one",
      "one"
     ],
     "missing": [],
-    "twice": [
-     "one"
-    ],
+    "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "One. One.",
-    "pass": false,
-    "want": [
-     "one"
-    ],
-    "got": [
-     "one",
-     "one"
-    ],
-    "missing": [],
-    "twice": [
-     "one"
-    ],
-    "neighbour": [],
-    "other": [],
-    "syllablesLeftOut": []
-   },
-   "verdict": "a fault of the take: both hearings hear a word said twice",
-   "pass": false,
-   "fault": true,
-   "remake": true,
-   "listenFirst": false,
-   "by": "both hearings",
-   "when": "Dec 2, 2026, 3:52 AM MT"
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 2, 2026, 4:10 AM MT"
   },
   "A5.16": {
    "id": "A5.16",

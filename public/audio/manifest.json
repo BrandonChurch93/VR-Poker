@@ -2731,6 +2731,22 @@
     }
    ]
   },
+  "A5.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.07",
+     "seconds": 0.85,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A5.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.07.wav"
+    }
+   ]
+  },
   "A5.16": {
    "kind": "line",
    "pieces": [
@@ -2784,10 +2800,10 @@
    "pieces": [
     {
      "file": "voice/A5.33",
-     "seconds": 1.52,
+     "seconds": 1.59,
      "loop": null,
-     "lufs": -18,
-     "peakDb": -1.7,
+     "lufs": -17.5,
+     "peakDb": -3.3,
      "index": 0,
      "id": "A5.33",
      "take": 1,
@@ -3878,11 +3894,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "A5.07",
-   "take": 1,
-   "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -4121,6 +4132,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "A5.07",
+   "id": "A5.07",
+   "piece": "A5.07",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
    ]
   },
   {
@@ -19475,6 +19495,58 @@
     }
    },
    {
+    "id": "A5.07",
+    "piece": "A5.07",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.07.wav",
+    "gainDb": 0,
+    "seconds": 0.85,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.07.ogg",
+      "bytes": 7387,
+      "sha256": "38462945f3f1a1be",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/A5.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.07.mp3",
+      "bytes": 7316,
+      "sha256": "5c55980264c8bec7",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/A5.07.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
+   },
+   {
     "id": "A5.16",
     "piece": "A5.16",
     "speaker": "Donnie",
@@ -19628,44 +19700,44 @@
     "kind": "line",
     "source": "audio/voice/cuts/A5.33.wav",
     "gainDb": 0,
-    "seconds": 1.52,
+    "seconds": 1.59,
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.33.ogg",
-      "bytes": 13664,
-      "sha256": "de38efc889613bcf",
-      "seconds": 1.52,
+      "bytes": 14499,
+      "sha256": "98ca8b645a327836",
+      "seconds": 1.59,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.7,
+      "peakDb": -3.3,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
-        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 76320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.590 s on disk against 1.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18,
+      "lufs": -17.5,
       "timing": "public/audio/opus/voice/A5.33.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/A5.33.mp3",
-      "bytes": 12692,
-      "sha256": "43b8db8ac66a48f9",
-      "seconds": 1.52,
+      "bytes": 13268,
+      "sha256": "095ded0e64ab233c",
+      "seconds": 1.59,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -2.6,
+      "peakDb": -3.8,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
-        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 76320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.590 s on disk against 1.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18.2,
+      "lufs": -17.8,
       "timing": "public/audio/mp3/voice/A5.33.json"
      }
     }
@@ -22982,11 +23054,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "A5.07",
-    "take": 1,
-    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }

@@ -95,6 +95,8 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
     const alone = c.made === "one line alone";
     let v = twoHearings(a, b, { alone });
     if (v.pass && (breathOf(a).length || breathOf(b).length)) v = { ...v, listenFirst: true, tail: true, verdict: `passed: "${[...new Set([...breathOf(a), ...breathOf(b)])].join('", "')}" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first` };
+    // kit/addenda/009, section 6 (M27): a line cut at the silence between two sayings of its words ships named among those to listen to first.
+    if (c.halves && v.pass) v = { ...v, listenFirst: true, verdict: `passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the ${c.halves.kept} stretch kept (kit/addenda/009, M27); named among those to listen to first` };
     const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
     // The verdict of a file that has not changed keeps the time it was first given.
     const was = data.rows[c.id];
