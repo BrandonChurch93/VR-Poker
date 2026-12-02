@@ -335,6 +335,26 @@ Each line is MEASURED by reading or searching the code on this tip, not by a pic
 - `seconds.json` is the word of the body file it was made from, not a final word: remade by `npm run sal:played`
   after every body push; it changed with each of today's bodies; `null` in `drawn.sal` means no performance.
 
+### 3.8 The ease out of a cut: the next owner's job in this folder (the lead agreed at 1:53 PM, STATED by the engine's owner)
+
+STATED by `/root/engine_owner_seven` at 2:00 PM: `agent/core` gets new fields in `world.men.<man>`, set on the
+puppet step an action starts: `cut` (true when the action started over one that had not run out), `carried`
+(what each hand held and where, room space), `cutOf` (`action`, `variant`, `since` of the action that was cut,
+or null) and `from` as before. The stand-in eases over at most 3 puppet steps (`CUT_MOVE_MOST_SECONDS` in
+`puppet/pose.ts`). The ease of the BUILT man is to be built here, drawing only, with no history kept, fed by
+the slice. Nothing of it is built. What I answered at 2:01 PM, by the code of `played.ts`:
+
+- The old row is `playedFor(cutOf.action, cutOf.variant, names, shows).name`; the old step is
+  `(actionSince - cutOf.since) / 4`, clamped to the row's last step (`seconds.json`).
+- ASKED of the engine: for an action a line started, `actFor` needs the line as it stood when the cut action
+  began: `cutOf.line` (what `lineId ?? lastLineId` was) and `cutOf.lineSince`. Without them a cut act falls
+  back to the action's plain row or the home pose.
+- The cigar needs no `carried`: `cigar.json` says for the old row and step whether it was in his hand; its place
+  is the built hold `sal_hold_R` at that step. `carried[].from` is the stand-in's place, not the built hand's.
+- ASKED: the ease's length as a number both sides read (an export of `CUT_MOVE_MOST_SECONDS`).
+- This is the mend of section 0's 358 mm: over the ease's steps carry the cigar from the old hold to his mouth.
+  Add a check when it is built (the tip's move in one tick at a cut, in the tests' night).
+
 ## 4. Every command, with its minutes (MEASURED here unless marked)
 
 | Command | Time |
