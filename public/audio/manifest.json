@@ -351,6 +351,51 @@
     }
    ]
   },
+  "cards.flip": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/cards.flip.1",
+     "seconds": 0.94,
+     "loop": null,
+     "peakDb": -19.1,
+     "index": 0,
+     "id": "cards.flip.1",
+     "take": 1,
+     "source": "audio/sfx/source/cards.flip.piece1.wav"
+    },
+    {
+     "file": "sfx/cards.flip.2",
+     "seconds": 0.68,
+     "loop": null,
+     "peakDb": -15.9,
+     "index": 1,
+     "id": "cards.flip.2",
+     "take": 1,
+     "source": "audio/sfx/source/cards.flip.piece2.wav"
+    },
+    {
+     "file": "sfx/cards.flip.3",
+     "seconds": 0.42,
+     "loop": null,
+     "peakDb": -17.3,
+     "index": 2,
+     "id": "cards.flip.3",
+     "take": 1,
+     "source": "audio/sfx/source/cards.flip.piece3.wav"
+    },
+    {
+     "file": "sfx/cards.flip.4",
+     "seconds": 0.85,
+     "loop": null,
+     "peakDb": -18.5,
+     "index": 3,
+     "id": "cards.flip.4",
+     "take": 1,
+     "source": "audio/sfx/source/cards.flip.piece4.wav"
+    }
+   ]
+  },
   "cards.floor": {
    "kind": "sound",
    "pieces": [
@@ -2708,11 +2753,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "cards.flip",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -4509,6 +4549,250 @@
         "PASS: the shipped file decodes: 62880 samples at 48000 Hz",
         "PASS: the shipped file's length: 1.310 s on disk against 1.310 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -18.8 dB against -18.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.flip.1",
+    "row": "cards.flip",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.flip.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.04,
+     "end": 0.98
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.91
+    },
+    "seconds": 0.94,
+    "held": 1,
+    "loudDb": -35.9,
+    "brightHz": 3171,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.flip.1.ogg",
+      "bytes": 13003,
+      "sha256": "240b971820d2f9f1",
+      "seconds": 0.94,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -18.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.flip.1.mp3",
+      "bytes": 24212,
+      "sha256": "882325506eeeb0d4",
+      "seconds": 0.94,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -18.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.flip.2",
+    "row": "cards.flip",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.flip.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.8,
+    "cut": {
+     "start": 0.22,
+     "end": 0.9
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.65
+    },
+    "seconds": 0.68,
+    "held": 1,
+    "loudDb": -36.7,
+    "brightHz": 3180,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.flip.2.ogg",
+      "bytes": 10135,
+      "sha256": "c15a9b4a652b0700",
+      "seconds": 0.68,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -15.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.680 s on disk against 0.680 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -16.0 dB against -16.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.flip.2.mp3",
+      "bytes": 17876,
+      "sha256": "5d567be84ba1c511",
+      "seconds": 0.68,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -16.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.680 s on disk against 0.680 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -16.4 dB against -16.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.flip.3",
+    "row": "cards.flip",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.flip.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.1,
+    "cut": {
+     "start": 0.17,
+     "end": 0.59
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.39
+    },
+    "seconds": 0.42,
+    "held": 1,
+    "loudDb": -33.8,
+    "brightHz": 2701,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.flip.3.ogg",
+      "bytes": 6250,
+      "sha256": "95c8b0560a281dc7",
+      "seconds": 0.42,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -17.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 20160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.420 s on disk against 0.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.3 dB against -17.3 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.flip.3.mp3",
+      "bytes": 11540,
+      "sha256": "1bd8732bfa79261a",
+      "seconds": 0.42,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -17.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 20160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.420 s on disk against 0.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.6 dB against -17.3 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "cards.flip.4",
+    "row": "cards.flip",
+    "kind": "perf",
+    "group": "cards",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/cards.flip.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.7,
+    "cut": {
+     "start": 0.15,
+     "end": 1
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.85
+    },
+    "seconds": 0.85,
+    "held": 1,
+    "loudDb": -35.2,
+    "brightHz": 3103,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/cards.flip.4.ogg",
+      "bytes": 11259,
+      "sha256": "9206254a01f7aad3",
+      "seconds": 0.85,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -18.7 dB against -18.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/cards.flip.4.mp3",
+      "bytes": 21908,
+      "sha256": "82883b8c9a0baa85",
+      "seconds": 0.85,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -18.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.0 dB against -18.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -15841,11 +16125,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "cards.flip",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
