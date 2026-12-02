@@ -28,7 +28,7 @@
  "presets": {
   "Sal": {
    "from": "pipeline/blender/sal/sal.json",
-   "sha": "69c03ce6dc1dc8fc"
+   "sha": "2af1f1d5cab31de2"
   },
   "Vince": {
    "from": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",

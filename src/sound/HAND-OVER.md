@@ -1,238 +1,279 @@
-# HAND-OVER of src/sound (the sound engine's third owner, sound_engine_three)
+# HAND-OVER of src/sound (the sound engine's fourth owner, sound_engine_four)
 
-Written Dec 2, 2026, 7:42 to 8:12 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 8:48 to 9:02 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 Nobody in the build can hear: nothing here says how anything sounds. Every number is marked
 MEASURED (I ran it and read it), STATED (someone else said it, or it follows from reading code and
-was not run) or UNKNOWN. The second owner's hand-over is this file at commit e1a8676 (`git show
-e1a8676:src/sound/HAND-OVER.md`). README.md holds how each part works.
+was not run) or UNKNOWN. The third owner's hand-over is this file at commit 0751a6e (`git show
+0751a6e:src/sound/HAND-OVER.md`); what it says of M36, M37, M39 and M40 still stands and is not
+written again here. README.md holds how each part works and every number of the proofs.
 
 ## Where the work is
 
 | Branch | Tip | What it holds |
 |---|---|---|
-| `origin/agent/sound-m39` | see "The last commit", below | EVERYTHING of mine: M36, M37, the cover, job 3, job 4, M40 (b), M39 with the check at load, with `agent/pipeline-sound` e088cff and `agent/tools` bcc47c0 merged in. The lead gathers the sound join (B95) from it |
-| `origin/agent/sound-engine` | see below | The same without M39 and without the two merges. No list with `lufsAfterBand` is needed for it |
+| `origin/agent/sound-limiter` | see "The last commit", below | EVERYTHING of mine. Cut from `agent/sound-m39` 0751a6e at the lead's word (8:20 AM MT). The limiter in front of the fixed curve, its three proofs, point 6's measure, point 7's clips, this file |
+| `origin/agent/sound-m39` | 0751a6e | The third owner's work, as it went into the one sound join (join 28, gathered 8:46:34 AM MT). I did not touch it |
 
 Commits of mine, oldest first:
 
 | Commit | What |
 |---|---|
-| d5772f9 | Jobs 1 and 2 (M36): `room.ts` as one pure function with two unlike ears, the feed before the place, the level by one gain. M37: the guard's own count in `player.stats()`. B81's hang mended: `loadPlaces` first |
-| 7f0ea33, 4c6b17b | Job 3: tests/livesound.roomfeed.test.ts. The cover: one panner made and kept at load. B90's test. `npm run sound:liveplaced` |
-| a659533, 0dd10be | Job 4: `npm run sound:nightguard`, `guardTable`. The page's column of M40 (b), held in a test |
-| d96f0a7 | M39's live side (B89), on `agent/sound-m39` only: `gainDbOf` reads `lufsAfterBand` through a band; `bandOf` |
-| ef6517c | The check at load (`checkBands` in `sound.prepare()`), on `agent/sound-m39` only |
-| cd749c6 and the commits of this file | README.md and this file. No code |
-| ee8093d | M41, point 2, on `agent/sound-m39`: `"pageMasterDb": 0.0` in config `mix` (that one line of the config was given to this owner by the lead for this, 7:49 AM MT). The master opens to it. Held by a test in tests/livesound.player.test.ts. No level is moved |
-| ab0c113 | On `agent/sound-m39`: `SoundListError` (what `sound.prepare()` rejects with). M41's sentence in README.md |
-| the last commit | `npm run sound:guardtone` (src/sound/testing/guardtone.mjs, one line of package.json): a measure, read by no test and no page. README.md and this file |
+| 7a870e0 | The limiter (M41, point 4): `limiter.ts`, three numbers in `tuning.ts`, the player's wiring and its words on the stats line, the made-up audio's worklet, `testing/offline.ts` (the tap, the limiter's proof), `testing/nightguard.mjs` (`--limiter`, `--page`), tests/livesound.limiter.test.ts, new tests in tests/livesound.player.test.ts and tests/livesound.browser.test.ts, README |
+| 8b3ea75 | Proofs (ii) and (iii), point 6, point 7: `testing/mouthguard.mjs` (`npm run sound:mouthguard`, one line of package.json), `testing/takepeak.mjs` (`--guard curve|limiter`), README |
+| the last commit | README: the cause of the older table's numbers narrowed, the two UNKNOWNs with what is ruled out. This file |
 
-Only the lead writes `main`. None of this is on main yet: the lead held it until five whole runs
-ended clean (they did, 7:34 AM MT) and gathers it in one sound join.
+Only the lead writes `main`. None of mine is on main. Join 28 (the one sound join) holds `agent/sound-m39` 0751a6e with the fixed curve as the guard. The limiter follows in a join of its own (the lead, 8:55 AM MT, B131).
 
 ## What was asked and what stands
 
-1. JOBS 1 AND 2, M36, the room. DONE. MEASURED: the click's tail -18.0000 dB against the click at
-   48,000 samples a second; the five points a to e met at 48,000 and 44,100; the samples' hashes
-   pinned in tests/livesound.room.test.ts. On the browser's graph: tail -18.00 dB, left -6.15 dB,
-   right -6.29 dB at every place tried; the feeds 0.00 / -10.00 / 0.00 dB under a voice.
-2. M37, the guard's count. DONE. `player.stats()` counts holds, held seconds, the deepest change and
-   what it could not see. A test holds it equal to a count by hand on the same samples.
-3. B81's HANG. MENDED AND PROVED. Cause, MEASURED: an offline render started while the browser's
-   table of head shapes loads may never end (2 of 12 hung beside six busy loops; 0 of 19 with
-   `loadPlaces` first). Five whole `npx vitest run` in a row on one unchanged tree (d5772f9 plus the
-   mended B90 test), MEASURED: each 99 files passed, 0 failed, 1 skipped; 1216 tests passed, 0 failed,
-   10 skipped; 323, 337, 317, 326 and 314 s; one browser started each time; no hang. A run before
-   them is not counted: 1 failed, my own B90 test's rounding, mended. My other work ran on the
-   machine during the five.
-4. B90, a sound with no place. MEASURED live: 0.00 / 0.00 / +3.01 dB (left, right, both) against the
-   sound's own level. RULED by the lead (M40): the page stands, the mixer follows the page.
-5. THE COVER. DONE by the manager's word: one panner of the head's kind made at load and kept.
-   MEASURED: the first placed sound after the press was silent 0.0 ms with and without it, in every
-   run. UNKNOWN: the headset's browser, Safari, Firefox, and the game's whole page.
-6. JOB 3, the room's feed against the mixer. The live side is DONE and passes. TWO TESTS ARE SKIPPED
-   BY NAME until tools/mix.mjs exports `mixerRoomOf`: "the send's level and the feed before the
-   place: the mixer's tail of the click is the live player's, at every place" and "M35 on the send:
-   what a plain sound sends to the room has the same level over time in both players". A skip is not
-   a pass. STATED by the tools' second owner: its `mixerRoomOf` reads -18.00 dB, -6.15 and -6.29 dB,
-   the same as the live player. When it is in the tree, run tests/livesound.roomfeed.test.ts and
-   read that 6 pass and 0 are skipped.
-7. M39's LIVE SIDE (B89). DONE on `agent/sound-m39`. MEASURED from the list of e088cff: the four
-   songs after the band and the gain all at -37.00 LUFS, 0.00 dB apart (limit 0.5; 6.76 dB apart by
-   the rule before). Against the mixer's `mixerGainOf` of bcc47c0: each song, the static and the tape
-   within 0.01 dB once the tape's 8 dB (`TUNING.tapeAboveRadioDb`, M31) is taken off.
-8. M40 (b), the page's column. DONE and sent to the lead, `/root/tools_owner_two` and
-   `/root/tools_owner_three`. The table is in README.md. The mixer's column and any trim are the
-   tools' owner's. The page is not touched.
-9. JOB 4, the guard's table. DONE, and THE COUNT IS NOT ZERO. See the next section.
+JOB 1, THE LIMITER (M41, point 4). BUILT, AND ALL THREE PROOFS PASS. Told to the lead at 8:45 AM MT.
+It is NOT joined: the lead joins it on its own after the one sound join, if at all.
 
-## THE NEXT OWNER'S JOBS, in this order (the manager's call M41, the lead's mail of 7:49 AM MT)
+- What it is: one gain for both ears; it looks 5 ms ahead (240 frames at 48 kHz) and its attack is
+  those same 5 ms; release 100 ms; it holds every sample at or under -1.0 dB (`mix.truePeakMaxDb`).
+  The fixed curve stays behind it unchanged. It runs in an AudioWorklet made from
+  `limiterSource()`; node runs the same function (`limiterCore`).
+- THE DELAY, MEASURED with a click on the browser's graph: the limiter 240 frames (5.000 ms), the
+  curve 173 frames (3.604 ms), the page's guard 413 frames (8.604 ms). One tick is 16.67 ms: inside
+  one tick. A mouth's lead is 62 ms (B63). Nothing was moved for it.
+- Under -1.0 dB nothing changes, MEASURED: tones at -20 dB and -1.01 dB, 0 of 192,000 samples
+  differ, 240 frames later.
+- PROOF (i), MEASURED (`npm run sound:guardtone`): a tone 3.4 dB over. Harmonics together: the curve
+  alone -17.0 dB at 110 Hz and at 1 kHz; the limiter alone -138.2 and -149.1 dB; the two together
+  -137.3 and -136.3 dB. All that is not the tone, limiter alone: -102.9 dB at 110 Hz, nothing at
+  1 kHz. Asked: at or under -37.0 dB. Lower tones add more: 55 Hz -54.1 dB, 40 Hz -45.6 dB (node).
+- PROOF (ii), MEASURED (`npm run sound:mouthguard`): A6.34 at Vince's mouth. In +2.36 dB, out
+  -1.0000 dB. Gain under 1 for 424.8 ms. Deepest -3.362 dB. Back at 1, 282.8 ms after the last
+  sample over. Largest step between two samples 0.0132 dB. Table and plot:
+  out/work/sound/mouthguard/proof2.md and proof2.plot.png.
+- PROOF (iii), MEASURED (`npm run sound:nightguard -- --seeds 2,3,1987 --page`, and `--take`):
+  samples over -1.0 dB before / after the limiter: seed 2 1072 / 0; seed 3 1120 / 0; seed 1987
+  1422 / 0; review.hand seed 27 774 / 0; hand.whole seed 1987 0 / 0. Where it does not work, 0
+  frames differ in all five. Deepest -3.670 dB (seed 2). 75 stretches in the three nights, a voice
+  in every one. The whole table is in README.md.
+- Where it cannot load (no `audioWorklet`, or the module fails): the graph is master -> curve as
+  before, and the stats line says "limiter NOT on (why): the fixed curve alone". Held by a test in
+  tests/livesound.player.test.ts. The stats line shows only with `?stats=1` and `?mode=probe`; its
+  words are in src/sound/index.ts, where its other words were (not in src/copy.ts). No sentence
+  was added to the page itself (the lead's word, 8:20).
+- It joins the graph only while the master is shut (before the press, or at a later start), so
+  the 5 ms never land in the middle of a sound. If it loads late it says "late" and stays out
+  until the next start.
+- B74's sentence "never works on a voice that sounds alone" is withdrawn (M41). The test that
+  carried it is renamed; its numbers are not changed.
 
-None of the three is begun. Nothing in M41 moves a level, and none is moved.
+LEVEL LINES, MEASURED, sent to the lead at 8:45 and by the lead to the manager (8:55). A level
+matter goes to the manager as a measured line and no more:
 
-JOB A. THE LIMITER, in front of the guard's fixed curve.
+- The limiter turns a whole loud stretch down; the curve bends only the tops. A6.34 alone at
+  Vince's mouth: no guard -15.39 LUFS; the curve alone -15.63; the limiter and the curve -17.52.
+  The review hand whole: -20.94; -20.96; -21.24 LUFS.
+- Between the voice's own peaks the limiter's gain comes up and goes down again, by up to 0.37 dB
+  in A6.34. Whether that can be heard is UNKNOWN.
+- Behind the curve 1 to 6 samples a take are over -1.0 dB by 0.000003 dB at the most (the curve's
+  own 4x filters). They are 0.9 dB under the page's own -0.1 dB and never meet it.
 
-- One gain for both ears. It looks ahead as long as its attack and holds the sum at
-  `mix.truePeakMaxDb` (-1.0 dB) by sample.
-- The fixed curve stays behind it, unchanged, as the last stop.
-- Under -1.0 dB nothing changes, sample for sample, after the delay. B74's tests at -20 and -2 dB
-  stand.
-- The gain comes back smoothly. Starting numbers: look-ahead and attack about 5 ms, release about
-  100 ms. Tune them by measure.
-- Its delay is MEASURED. It must be inside one tick (16.67 ms) and taken in by the mouth's lead
-  (B63). If it is not, tell the lead before it is joined.
-- If it cannot load on a device, the page plays with the fixed curve alone and the sound status
-  says so. A sentence for the page that is not in src/copy.ts today is asked of the lead first.
-- B74's sentence "never works on a voice sounding alone" is withdrawn. In its stead: "when the
-  guard works it does not bend the wave". Change it in README.md and in the tests' names.
-- The guard's count (M37) stays as it is and reads BEFORE the limiter. Zero is no longer expected.
-  The table goes to the Phase 5 gate and to Review stop 2 (B83). Tell the lead AT ONCE, and only the
-  lead: a deepest change over 5 dB in plain play at the seat, or a hold with no voice in it.
-- It does not hold the sound join. The join is gathered without it.
+WHAT THE LEAD NEEDS FOR THE LIMITER'S JOIN (the lead's mail of 8:55 AM MT, B131):
 
-Its three proofs:
+- (a) THE DELAY, MEASURED: the limiter 240 samples (5.000 ms); the fixed curve 173 samples
+  (3.604 ms); the page's guard, both together, 413 samples (8.604 ms). One tick is 800 samples
+  (16.67 ms): it is inside one tick. The mouth's lead is 62 ms (B63) and takes it in. Held by
+  tests/livesound.browser.test.ts, "M41: the delay, MEASURED: the limiter's is its look-ahead to
+  the sample, the curve's is its own, the two together are inside one tick", and by
+  tests/livesound.limiter.test.ts, "its numbers are the manager's starting numbers: ... its delay
+  is inside one tick".
+- (b) WHERE IT CANNOT LOAD: the graph is master -> curve as before the limiter, and the stats line
+  says "limiter NOT on (why): the fixed curve alone". Held by four tests of
+  tests/livesound.player.test.ts: "where the browser cannot run it, the graph is master -> curve as
+  before, and the stats line says so" (no `audioWorklet`); "where its program does not load, ...
+  and the stats line says why"; "where its program fails on the sound's thread, it is taken out at
+  once and the curve stands alone"; "where it loads only after \"Sit down\", it is not put in
+  under a sound: the curve alone until the next \"Sit down\"".
+- (c) THE THREE PROOFS' COMMANDS, to run on the joined tree:
+  (i) `npm run sound:guardtone`, 17 s. Also held by tests/livesound.browser.test.ts, "M41 proof
+  (i)".
+  (ii) `npm run sound:mouthguard`, 20 s. It writes out/work/sound/mouthguard/proof2.md,
+  proof2.path.csv and proof2.plot.png (and point 6 and the clips).
+  (iii) `npm run -s sound:nightguard -- --seeds 2,3,1987 --page`, 13.9 min (seed 2 ends after
+  4 min, seed 3 after 8.5). Then `npm run take -- --preset review.hand --seed 27` and `npm run take
+  -- --preset hand.whole --seed 1987` (14 s each), and `npm run -s sound:nightguard -- --take
+  out/work/takes/review.hand.s27.take.json --page` and the same with hand.whole.s1987 (25 to 35 s
+  each). Read the lines that start with the take's name; the lines that start with "  tick" are
+  the holds. What must be read: "after it 0", "0 with no voice", "0 frames differ".
+- (d) THE CARD BOTH WAYS, under out/work/sound/point7/: CARD.md as it stands for join 28 (the
+  fixed curve as shipped, the limiter an extra row and clip), and CARD.limiter-joined.md with the
+  files named `if-joined.*` (the guard as shipped is the limiter in front of the curve; the fixed
+  curve alone is the extra row and clip). Both were sent to the lead as attachments.
 
-1. A steady tone at 110 Hz and one at 1 kHz, driven 3.4 dB over: the harmonics of each. The
-   limiter's are expected at least 20 dB under the fixed curve's. THE FIXED CURVE ALONE, MEASURED
-   (`npm run sound:guardtone`, 8:05 AM MT; peak of the tone +2.4 dB, no place, no room): at 110 Hz
-   the third harmonic is -17.3 dB against the tone, the fifth -32.9, the seventh -33.6, the ninth
-   -43.7, all harmonics together -17.0 dB. At 1000 Hz: -17.2, -32.9, -33.6, -43.7, together -17.0
-   dB. So the limiter's harmonics together are expected at or under -37.0 dB. The script measures
-   whatever the player's guard is, so run it again with the limiter in.
-2. The gain's path over A6.34's hold at Vince's mouth: the deepest, the time to come back, the
-   largest step between two samples.
-3. The takes of B102 again: no sample over -1.0 dB after the limiter, and the take with and without
-   it the same wherever it does not work.
+M37 FROM NOW (M41, point 5). The count is kept as before and is read BEFORE the limiter. MEASURED:
+seed 2: 27 holds, 1045 samples, 736 ms, deepest -3.47 dB; seed 3: 29, 1071, 881 ms, -3.18 dB; seed
+1987: 29, 1399, 971 ms, -3.29 dB; review.hand: 19, 745, 509 ms, -2.67 dB; hand.whole: 0. No level
+was moved. Nothing met the two "at once" bounds: no deepest change over 5 dB in plain play at the
+seat, and no hold with no voice in it.
 
-JOB B. ONE MEASURE, no level moved (M41, point 6). A6.34 at Vince's mouth and A5.16 at Donnie's,
-with the head turned so the man is square to one ear and leaned towards him as far as the seat lets:
-the highest sample and the deepest change. My two takes alone were at the seat's plain head
-([0, 1.2, 0.9], facing -z): A6.34 left +1.61 dB, A5.16 right +1.48 dB (MEASURED).
+DETERMINISM. The limiter gives the same samples for the same input, bit for bit, in node and in
+the browser (MEASURED, five takes and a tone). The game's takes do not move: the take holds the
+sound's rows, not its samples, and I touched no file that writes a row (STATED, by reading);
+`npm run -s determinism -- --preset hand.whole` passed every check (MEASURED, 39 s). BUT: two
+renders of one whole take in the build's headless browser are NOT the same samples, guard or no
+guard: 51% to 72% of the frames differ by 1.19e-7 at the most (-138.5 dB). MEASURED on five takes.
+It was so before the limiter. The cause is UNKNOWN. Told to the lead at 8:32; "taken and logged".
 
-JOB C. THE PAGE'S THINGS FOR THE CARD OF REVIEW STOP 2 (M41, point 7).
+WHICH CHECKS COMPARE THE SAMPLES OF TWO RENDERS (the lead's question of 8:34):
+- tests/livesound.browser.test.ts, "M41: under mix.truePeakMaxDb nothing changes, sample for
+  sample after the delay": two renders of a lone 1 kHz tone, no place, no room; bit for bit.
+- tests/livesound.browser.test.ts, "B74 (a)": two renders of a tone, within 0.1 dB, not bit for bit.
+- "M41: the limiter on the browser's graph gives the samples of src/sound/limiter.ts": ONE render
+  with the tap; it compares the browser with node, not two renders.
+- The first passed 12 of 12 tries in 6 runs in a row, and in every run of tests/livesound today.
+  A lone tone with no place did not differ between renders. If it ever fails by one float step,
+  move it to one render with `tap: true`, as `limiterProof` does. Do not loosen it.
+- No measure of a take compares two renders: `nightguard --limiter` and `mouthguard` keep the
+  limiter's input and output from one render.
+- Outside this folder, pipeline/format/measure.mjs and pipeline/sound/browsercheck.mjs also render
+  in a browser. A search of both for words of a two-render check found none (STATED, by search;
+  not read through).
 
-- The guard's count per night (`npm run sound:nightguard`; my table is in README.md).
-- The page's own loudness for the review hand, the guard on, as the page plays it. Meta's target
-  for the Quest, -16 LUFS, was read by the manager at
-  https://developers.meta.com/vr/documentation/unity/audio-loudness-meter-overview/ and is NOT made
-  a rule.
-- One pair of short clips through the live player, A6.34 at Vince's mouth: turned down to fit with
-  no guard (clean), and through the guard as shipped. Both at one loudness.
-- One line that says the videos' sound is the mixer's.
+JOB 2, POINT 6. MEASURED, no level moved. In README.md and out/work/sound/mouthguard/point6.md.
+- The engine does not bound a headset player's head at all (src/core/headset.ts, `readHeadsetFrame`
+  and `intoRoom`: no clamp). With mouse or script the head never leaves [0, 1.2, 0.9]
+  (src/hands/sources/mouse.ts, line 117). Neither config nor kit says how far a seated head leans.
+- The leans tried: 0, 0.15, 0.30, 0.45, 0.60 m towards the mouth. 0.30 m is my own stand-in;
+  0.60 m is `seat.reachM`, the outer bound. Both are mine (B128).
+- THE LEAN CHANGES NOTHING: a voice keeps its level wherever the head is. Only the turn moves it.
+- A6.34 at Vince's mouth, room on: at the seat +2.36 dB (deepest change -3.36 dB by the limiter,
+  -3.16 dB by the curve alone); Vince square to the left ear +2.65 dB (-3.65 / -3.45); the worst
+  of 24 turns +2.79 dB (-3.79 / -3.59).
+- A5.16 at Donnie's mouth, room on: at the seat +1.53 dB (-2.53 / -2.33); square to the right ear
+  +1.48 dB (-2.48 / -2.28); the worst of 24 turns +2.13 dB (-3.13 / -2.93).
 
-## THE GUARD'S COUNT IS NOT ZERO (M37). RULED by M41. No level was moved
+JOB 3, POINT 7's FILES. MADE and sent to the lead as attachments at 8:45 AM MT. They are under
+out/work/sound/point7/ (not in git: out/work/ is ignored). The guard on the card is THE FIXED
+CURVE ALONE, what ships at the sound join; the limiter is one extra clip and one extra row, marked
+not joined.
+- CARD.md; count-per-night.json; page-loudness.review-hand.s27.fixed-curve.json (-20.96 LUFS,
+  true peak -0.63 dB); 1-A6.34.vince.clean.turned-down.no-guard.wav;
+  2-A6.34.vince.guard-as-shipped.fixed-curve.wav; extra-A6.34.vince.limiter-then-curve.not-joined.wav.
+  The three clips are each at -18.75 LUFS. Nobody has listened to them.
+- IF THE LIMITER IS JOINED before Review stop 2, the card is CARD.limiter-joined.md with the
+  three files named `if-joined.*` beside it; clip 1 (the clean one) and count-per-night.json are
+  the same for both cards.
 
-MEASURED, the guard off, the room on: in three whole nights (night.first, seeds 2, 3 and 1987) the
-sum goes over `mix.truePeakMaxDb` in 27, 29 and 29 holds (1040, 1061 and 1399 samples; 0.74, 0.83
-and 0.98 s a night; highest sample +2.60, +2.35 and +2.49 dB; deepest change 3.40, 3.15 and 3.29
-dB). review.hand seed 27: 19 holds, 732 samples, highest +1.94 dB. hand.whole seed 1987: none
-(highest -3.63 dB). The table is in README.md and was sent to the lead at 7:34 AM MT.
+THE TWO SKIPPED TESTS of tests/livesound.roomfeed.test.ts. NOT DONE YET, because join 28 was
+not on main when this was written (9:02 AM MT). They skip themselves when tools/mix.mjs has no
+`mixerRoomOf`. See the scratch merge below: with the mixer's branch in the tree they RUN and pass
+with no edit. What is left is in "The next steps".
 
-THE CAUSE, MEASURED on one line alone: the voice rule (B50) holds a line's own peak under -1.0 dB
-before the line is placed. The head's shape then lifts the ear nearer to a man at the side by about
-3 dB. A6.34 alone at Vince's mouth, the room off: left +1.61 dB. A5.16 alone at Donnie's mouth:
-right +1.48 dB. It is not a sum of many sounds: a voice sounds in every hold, 58 of 85 have no
-one-shot.
+M42 (`bed.room_tone`: `lufs` -37.2 over two channels, `lufsChannels: 2`, `foldLufs: -40.4`).
+No test and no rule of mine takes a piece's `lufs` as the fold's number. The player plays the bed
+as its file is, two channels, and reads `lufs` (src/sound/levels.ts). MEASURED on a scratch merge
+of the sound branches (below): the live gain of `bed.room_tone` is -5.80 dB and the mixer's
+(`mixerGainOf`) is -5.80 dB, both from -37.2. One made-up list in tests/livesound.levels.test.ts
+(line 169) has -40.4 for a row named `bed.room_tone`; it is a stand-in in the check of the check,
+both sides by one rule, and reads nothing from the shipped list.
 
-WITH THE GUARD ON, MEASURED (review.hand seed 27, `npm run sound:takepeak`): true peak -0.63 dB.
-
-THE RULING (M41, 7:49 AM MT), STATED by the lead:
-
-- No voice is turned down for its place. B50 stands.
-- No trim on everything. The master has one number, `mix.pageMasterDb`, 0 dB, so a trim can be
-  tried at Review stop 2 by that one number (built, ee8093d).
-- `mix.truePeakMaxDb` (-1.0 dB) is the rule for a take (kit/12, section 6) and for a finished video
-  (the mixer's hold), and it is the level over which the guard starts to work. The page's own limit
-  is the guard's: true peak at or under -0.1 dB (B74). So -0.63 dB with the guard on is no fault and
-  nothing is relaxed.
-- A limiter goes in front of the fixed curve: Job A, above.
-
-NOT IN THOSE NUMBERS: lines that are not on main's list are silent in the renders (148, 172 and 212
-ids in the three nights). The player of the nights is autoplay's made-up one.
+A SCRATCH MERGE, 8:46 AM MT, local only, thrown away after: `agent/tools-m36` 808c53d +
+`agent/pipeline-sound` 5007229 + `agent/sound-m39` 0751a6e + main c9eda71: `npx vitest run
+tests/livesound` 13 files, 175 passed, 0 skipped: the two roomfeed tests RAN there and passed
+(they skip only when tools/mix.mjs has no `mixerRoomOf`). With `agent/sound-limiter` 50298b8 on
+top: tsc clean; 14 files, 191 passed, 0 skipped, 41 s.
 
 ## Other things that are open
 
-- `sound.prepare()` REJECTS when a piece through a band has `lufs` and no `lufsAfterBand`
-  (`agent/sound-m39`). RULED by the lead at 7:49: it rejects with a reason that carries a short code
-  and the row. Built (ab0c113): a `SoundListError` with `code` "no-lufs-after-band", `row` and `band`.
-  The shape went to `/root/engine_owner_three` at 7:57. What the page does with it is src/main.ts's.
-  Neither owner writes a new sentence for the page: one that is not in src/copy.ts is asked of the
-  lead first. UNKNOWN: what the page shows today on a rejection. It was not run.
-- The tape has no fixed place: it plays where the thing "boombox" is, and no boombox is in a world.
-  Row 5 of the page's column is measured at the radio's shelf as a stand-in.
-- The page's column is one tone at 1000 Hz. A file's level at the ears over its whole spectrum is
-  UNKNOWN.
-- What the room sounds like is UNKNOWN until Review stop 2.
+- UNKNOWN: why A6.34 alone at Vince's mouth, room off, is +2.26 / -2.97 dB (left / right) in my
+  render and was +1.61 / -2.88 dB in the third owner's. RULED OUT: the list's numbers of the line
+  (the same at cd749c6 and now), the voice file's bytes, src/sound/places.ts and the seat's numbers
+  in the config (none moved), the head (both [0, 1.2, 0.9] facing -z), a turn of the head (none of
+  24 turns gives +1.61 / -2.88). NOT ruled out: how the older number was measured; its command is
+  not written down.
+- UNKNOWN: which change moved the M37 counts a little off the README's older table (seed 2: 1040
+  samples then, 1045 now; review.hand 732 then, 745 now; the holds the same). RULED OUT, MEASURED
+  at 8:58: the limiter's commits, the take, the machine and the browser. One take (review.hand seed
+  27) on the tree of cd749c6, where the table was written, gives the table's numbers (+1.941 dB,
+  732, -2.741 dB); on the tree of 0751a6e it gives today's (+1.866 dB, 745, -2.666 dB). So it is in
+  what `agent/sound-m39` holds and cd749c6 does not: M39's level rule (d96f0a7) and the list with
+  `lufsAfterBand`. Which of the two, and by how much each, is not measured.
+- Whether the limiter is joined is the lead's and Brandon's. Until then the page plays with the
+  fixed curve alone.
+- The limiter on a real headset or phone was not run. UNKNOWN: whether its worklet loads there.
+  If it does not, the page says so on the stats line and plays as today.
+- Everything "open" in the third owner's file still stands.
 
 ## What I decided without an answer
 
-- A piece through a band with no loudness at all is not M39's error. It stays the row with no level
-  (M31). The lead agreed at 7:30.
-- The M39 error is thrown at load AND when such a row is started.
-- Four made-up lists in my tests got `lufsAfterBand`. No expected number was loosened.
-- `agent/sound-m39` also holds a merge of `agent/sound-engine`, so the join needs one branch of mine.
+- `limiterLandOver` 0.01 in tuning.ts: the gain's way back aims 1% over 1 and stops at 1, so the
+  gain gets back to exactly 1 and the samples leave bit for bit again. Asked of nobody; "how it is
+  built is its owner's" (M41).
+- The limiter joins only while the master is shut (see above).
+- A check of my own that the curve alone tops under -0.8 dB was dropped: it tops at -0.79997 dB.
+  It was my own number, not the kit's. No test of the kit's numbers was loosened.
+- Point 6's leans (taken by the lead at 8:34, B128).
 
 ## Requests in other folders
 
-None of mine is waiting. I changed nothing outside `src/sound/`, `tests/livesound*.test.ts`, the
-lines of package.json for `sound:liveplaced` and `sound:nightguard` (`sound:takepeak` was there),
-and one line of config/showcase.json (`mix.pageMasterDb`, given by the lead for M41). package.json
-also has the line for `sound:guardtone`.
+None. I changed nothing outside `src/sound/`, `tests/livesound*.test.ts`, and one line of
+package.json (`sound:mouthguard`). I made no paid call and used no credential.
 
 ## How to work here
 
-- Before every push: `git fetch`; merge `origin/main` (never rebase, never force); `npx tsc --noEmit`
-  (20 s); `npx vitest run tests/livesound` (26 to 37 s); `npm run -s determinism -- --preset
-  hand.whole` (35 to 45 s); `git status --short references/approved` prints nothing.
-- The whole `npx vitest run` takes about 5.5 minutes. Run it alone on the machine.
+Every command I ran, with its time (MEASURED on this machine, 4 cores, 7.8 GB):
+
+| Command | Time |
+|---|---|
+| `npx tsc --noEmit` | 2 to 20 s |
+| `npx vitest run tests/livesound` | 27 to 42 s |
+| `npx vitest run` (whole, alone) | 6.8 min (407 s) |
+| `npm run -s determinism -- --preset hand.whole` | 39 s |
+| `npm run take -- --preset review.hand --seed 27` (and `hand.whole --seed 1987`) | 14 s each |
+| `npm run sound:guardtone` (proof (i)) | 17 s |
+| `npm run sound:mouthguard` (proof (ii), point 6, the clips) | 20 s |
+| `npm run -s sound:takepeak -- --take FILE [--guard curve] [--no-guard]` | 20 s |
+| `npm run -s sound:nightguard -- --take FILE --page` | 25 to 35 s |
+| `npm run -s sound:nightguard -- --seeds 2,3,1987 --page` | 13.9 min |
+| `npx vitest run tests/livesound.browser -t M41`, six times in a row | 1 min |
+
+- Before every push: `git fetch origin`; `git merge origin/main` (never rebase, never force);
+  `npx tsc --noEmit`; `npx vitest run tests/livesound`; `git status --short references/approved`
+  prints nothing. Add files by path, never `git add -A`.
 - A measure on the browser's graph must call `soundOffline.loadPlaces` before its first render.
-  Else it may hang.
-- `npm run sound:nightguard -- --seeds 2,3,1987`: 2 to 6 minutes a night, three nights in about 11.
-  `npm run take -- --preset hand.whole` first for `sound:takepeak` and `--take`.
-- The engine runs in node through tsx: `startNight({ preset: "night.first", seed, mode: "capture",
-  autoplay: true })` of src/capture/worldtake.ts. The player reads only the head and the sound rows.
-- A long command that starts background jobs may stop them when it ends. Start a long job with
-  `(set -m; cmd >log 2>&1 &)`.
-- I worked in three trees of one clone: /home/user/workspace/VR-Poker (the tree of the five whole
-  runs), VR-Poker-w2 (`agent/sound-engine`) and VR-Poker-m39 (`agent/sound-m39`). In the last two
-  `node_modules` is a link and shows as untracked: add files by path, never `git add -A`.
+- Start a long job with `(set -m; cmd >log 2>&1 &)`.
+- Never call `Math.max(...array)` on a whole render: it overflows the stack. Loop.
 - Every commit message ends once with `Co-authored-by: Perplexity <noreply@perplexity.ai>`.
+
+## The next steps for a fresh owner, in order
+
+1. WHEN THE LEAD SAYS JOIN 28 IS ON MAIN: on `agent/sound-limiter`, `git fetch origin`, `git merge
+   origin/main`. In tests/livesound.roomfeed.test.ts take the two skips off: in both tests replace
+   the `if (typeof ... !== "function") { console.log(...); ctx.skip(); return; }` with
+   `expect(typeof mixerRoomOf, NO_ROOM).toBe("function")` (and the same for `mixerDuckOf`), so that
+   a missing export fails. Change the words of `NO_ROOM` and of the file's head (lines 11 to 13)
+   to say so. Run `npx vitest run tests/livesound.roomfeed`: expect 6 passed, 0 skipped. Then
+   `npx tsc --noEmit`, `npx vitest run tests/livesound` (expect 14 files, 191 passed, 0 skipped),
+   push, and tell the lead the counts. If the lead wants it apart from the limiter, make the same
+   edit on `agent/sound-m39` after merging main there, and push that branch too.
+2. Run the three proofs once more on the tree with join 28 in it (the commands under (c) above,
+   about 16 minutes together) and send the lead any number that moved.
+3. If the limiter is joined: the card of Review stop 2 is CARD.limiter-joined.md. If Brandon or
+   the manager asks for other numbers of the limiter, they are three lines of `tuning.ts`
+   (`limiterLookSeconds`, `limiterReleaseSeconds`, `limiterLandOver`); run the three proofs and
+   tests/livesound again after any change. Move no level without the manager's word (M41).
+4. Not asked, and not done: the limiter on a real device.
 
 ## The last commit and the whole run
 
-THE TIP of `origin/agent/sound-m39` is the commit that holds this text: read it with `git log -1
-origin/agent/sound-m39`. Under it: ab0c113 (the last commit that changes what the page or a test
-runs), ee8093d, and a merge of main 5a2cb44 (records only: kit/CLOCK.json, kit/PROGRESS.md, three
-pictures under out/host). `origin/agent/sound-engine` is at 0dd10be and is behind: the join needs
-`agent/sound-m39` alone.
+THE TIP of `origin/agent/sound-limiter` is the commit that holds this text: read it with `git log
+-1 origin/agent/sound-limiter`. Under it: 50298b8 (a merge of main c9eda71 into 8b3ea75).
 
-MEASURED on ab0c113: `npx tsc --noEmit` 0 errors. `npx vitest run tests/livesound`: 13 files passed;
-173 tests passed, 0 failed, 2 skipped (the two of job 3 that wait for `mixerRoomOf`). `npm run -s
-determinism -- --preset hand.whole`: every check passed, 38 s. `git status --short
-references/approved`: nothing.
+MEASURED on 50298b8: `npx tsc --noEmit` 0 errors. `npx vitest run tests/livesound`: 14 files
+passed; 189 tests passed, 0 failed, 2 skipped (the two that wait for `mixerRoomOf`), 42 s.
+`git status --short references/approved`: nothing.
 
-THE WHOLE `npx vitest run`, ALONE ON THE MACHINE, ON ab0c113, 7:56:44 to 8:02:01 AM MT, MEASURED:
-113 files passed, 1 FAILED, 1 skipped (115); 1311 tests passed, 1 FAILED, 12 skipped (1324); 317 s.
-THE ONE FAILURE IS NOT IN MY FOLDER: tests/engine.headset.test.ts, "starts a session from Sit down,
-places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends
-cleanly", after 241 ms: `TypeError: Cannot read properties of null (reading '0')` in iwer.js
-`onDeviceFrame`, called from tools/emulator/xr-emulator.ts:36 and src/capture/emulated.ts:72. That
-file run alone twice on the same commit, 8:02 to 8:05, MEASURED: 5 passed, 0 failed, both times
-(76 and 75 s). It was in the tree of my two whole runs before (d04439a and 7c17f0c) and passed in
-both. So: 1 failure in 3 whole runs and 0 in 2 runs alone. UNKNOWN: its cause. I did not look into
-it; it is the engine's owner's file. The lead was told at 8:09. It is a failure, not a pass.
-The same three checks on the tip itself (tsc, tests/livesound, determinism), 8:07 AM MT: the same
-counts, all passed.
-
-A SECOND WHOLE RUN on the tip was started after the push. Its count is in my last mail to the
-lead. It is not in this file.
-
-Whole runs before, MEASURED: on d04439a (this branch before main's join 26), 7:41:29 to 7:46:26:
-106 files passed, 1 skipped; 1280 passed, 0 failed, 12 skipped; 296 s. On 7c17f0c
-(`agent/sound-engine` with main merged, local only), 7:47:24 to 7:53:33: 113 files passed, 1
-skipped; 1295 passed, 0 failed, 12 skipped; 368 s.
-
-NOT DONE by me: the limiter and its proofs (only the fixed curve's number of proof (i) is
-measured); point 6; point 7. They are the jobs above. B74's sentence "never works on a voice that
-sounds alone" is still the name of a test (tests/livesound.player.test.ts, line 501). M41 withdraws
-the sentence, not the test's numbers. The limiter's owner renames it with the limiter.
+THE WHOLE `npx vitest run`, ALONE ON THE MACHINE, ON 50298b8, 8:47:51 to 8:54:39 AM MT, MEASURED:
+116 files passed, 1 FAILED, 2 skipped (119); 1337 tests passed, 1 FAILED, 16 skipped (1354); 407 s.
+THE ONE FAILURE IS NOT IN MY FOLDER: tests/sound.ship.test.ts, "each piece's own lossless cut ... >
+a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of
+its piece's length": `Error: Test timed out in 5000ms.` (5095 ms). That file run alone right
+after: 16 passed, 0 failed, 15 s; the same test took 2670 ms. Its cause is UNKNOWN. It is a
+failure, not a pass. The lead was told at 8:59. tests/engine.headset.test.ts passed in this run
+(5 tests, 157 s). The 16 skipped: 2 of mine (roomfeed), 2 of pipeline-faces, 4 of look.winding, 8
+of faces.head.
