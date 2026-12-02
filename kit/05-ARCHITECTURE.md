@@ -110,7 +110,7 @@ Set by `?mode=`:
 
 Mouse hands, for a desktop: the mouse aims a hand at what it points to, a press grabs with the thing's authored grip, moving carries it over the table, the wheel lifts and tilts, and a release puts down or throws. Keys switch hands, knock, and bring the watch up. Dragging on empty space looks around from the seat. Every move in `kit/02-SUBJECT.md` and every use in `kit/13-SHOP.md` can be done this way, through the same grab and use code as a headset. The exact keys are the builder's, listed in How to play.
 
-The review menu is a set of address parameters, never shown on the page: `tier`, `seed`, `preset`, `cards`, `line`, `gag`, `captions` (`captions.captureSwitch`), `stats` and `view` (a diagnostic view, `standins` among them). `README.md` lists them with one example each.
+The review menu is a set of address parameters, never shown on the page: `tier`, `seed`, `preset`, `cards`, `line`, `gag`, `captions` (`captions.captureSwitch`), `stats` and `view` (a diagnostic view; the list is `kit/04-LOOK.md`, section 9). `README.md` lists them with one example each.
 
 ## The helper commands
 

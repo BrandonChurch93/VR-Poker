@@ -27,7 +27,7 @@ Brandon, on that test (Nov 30, 2026, 1:37 PM MT): "The grip looks great! It can 
 
 - Match the approved images first in design, colour, light, scale, and mood. Where words and an approved image disagree, the image wins except on settled differences (`kit/06-ASSETS.md`).
 - Real 3D and real motion: near things pass far things, surfaces react to light, and every judged frame has visible motion even with the camera still. Never slide a flat image in place of a 3D object except at the last resort of the fallback chain.
-- Pure function of state: the game is stepped on a fixed clock from a seed and a list of inputs. The same seed and inputs give the same state at every tick and the same pixels on any machine, in any order, on any day. Nothing that reaches a pixel or a decision reads a wall clock.
+- Pure function of state: the game is stepped on a fixed clock from a seed and a list of inputs. The same seed and inputs give the same state at every tick, and a drawn frame depends only on its take, in any order, on any day (`kit/05-ARCHITECTURE.md`, Determinism). Nothing that reaches a pixel or a decision reads a wall clock.
 - Portable rendering: WebGL2 core and only the extensions verified portable in Phase 0, so software rendering in the cloud matches a real graphics card.
 - Stable at the size it is judged: no shimmer, crawl or flicker across frames, checked on frames at the size of the approved picture.
 - One game, three tiers (`tiers`). A tier changes how a thing is drawn, never what it is, where it is, or what it does.
@@ -70,7 +70,7 @@ A part finished via fallback is marked `fallback` with what was tried, logged as
 
 ### The clay and the cloth
 
-- Planned: one shared set of materials, built on Sal and reused. Clay: matte, slightly soft at the edges of shadow, with thumbprints, tool marks and small seams as real surface detail (sculpted where it is large, a height and normal layer where it is fine), never a noise pattern laid evenly over everything. Cloth: real weave at the right size for each cloth (pinstripe wool, leather, satin with its sheen, ribbed knit, denim), seams and edges as geometry, no cloth painted onto clay. Hair, brows and mustache: sculpted clay with comb marks, as on the sheets. Eyes: glossy, with a painted iris and a highlight from the lamp. Skin colour, cloth colour and the size of every mark are read from P1 to P3 and F1 to F3.
+- Planned: one shared set of materials, built on Sal and reused. Clay: matte, slightly soft at the edges of shadow, with a fine stipple, small dents, tool marks and soft seams as real surface detail at the size the sheets show (sculpted where it is large, a height and normal layer where it is fine), never a noise pattern laid evenly over everything. Cloth: real weave at the right size for each cloth (pinstripe wool, leather, satin with its sheen, ribbed knit, denim), seams and edges as geometry, no cloth painted onto clay. Hair, brows and mustache: sculpted clay with comb marks, as on the sheets. Eyes: glossy, with a painted iris and a highlight from the lamp. Skin colour, cloth colour and the size of every mark are read from P1 to P3 and F1 to F3.
 - Verification test: a still of each material on a test ball and on Sal beside the matching crop of the sheet, at the sheet's size, judged by fresh reviewers; a close-up at the film tier that still reads as hand-made at a face-filling distance.
 - Named fallback: generated colour, roughness and height maps from the sheets on the same geometry, lit by the scene.
 
