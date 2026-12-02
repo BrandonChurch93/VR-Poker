@@ -245,7 +245,9 @@ describe("kept inside what the face can do", () => {
     expect(faces).toBeGreaterThan(100000);
     expect(most).toBeLessThanOrEqual(TOP);
     expect(Object.keys(faceAt({ man: "Sal", world: worldWith(1, "Sal", null), tick: 0, config }).shapes)).toEqual(shapeNames("Sal", config));
-  });
+    // The time limit: 20,000 ms, ruled by the lead on 2 December 2026. The 5,000 ms it had was the runner's default, not a
+    // number of the kit. MEASURED: 3,393 ms alone, 5,188 ms in the whole suite beside 159 other files. No check above changed.
+  }, 20000);
 });
 
 describe("the files of the bake, when they are there", () => {
