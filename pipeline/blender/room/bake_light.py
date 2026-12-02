@@ -26,6 +26,9 @@ import numpy as np
 
 # The grain the path tracer leaves is smoothed over this many texels (a bell curve), inside the pieces only.
 SMOOTH_TEXELS = 2.0
+# The lamp of the bake, in Blender's watts. A three.js light of 1 candela is 4 pi of these (STATED, from the two
+# programs' rules for a plain surface; not measured against a drawn frame).
+LAMP_WATTS = 100.0
 STILL = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]
 
 
@@ -101,9 +104,18 @@ def bake(L, set_name, out_png, table, size=2048, samples=48):
 
     lamp = L["lamp"]
     bulb = (lamp["pivot"][0], lamp["rimY"] + lamp["bulbAboveRim"], lamp["pivot"][2])
-    ld = bpy.data.lights.new("bake.lamp", "POINT")
-    ld.energy = 100.0
+    # The lamp is the look's lamp (config/look.json, lightGroups.lamp): a cone straight down from the bulb, its half
+    # angle `angleDegrees` and its soft edge `softness` as the app's live lamp has them (a three.js spot light: full
+    # strength inside angle x (1 - softness), none outside angle, a smooth step in the cosine between). Blender's
+    # blend is a share of (1 - cos angle), so it is set to give the same inner cone.
+    look_lamp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "config", "look.json")))["lightGroups"]["lamp"]
+    half = math.radians(min(89.0, float(look_lamp["angleDegrees"])))
+    inner = half * (1.0 - float(look_lamp["softness"]))
+    ld = bpy.data.lights.new("bake.lamp", "SPOT")
+    ld.energy = LAMP_WATTS
     ld.shadow_soft_size = 0.03
+    ld.spot_size = 2.0 * half
+    ld.spot_blend = max(0.0, min(1.0, (math.cos(inner) - math.cos(half)) / (1.0 - math.cos(half))))
     lo = bpy.data.objects.new("bake.lamp", ld)
     lo.location = (bulb[0], -bulb[2], bulb[1])
     scene.collection.objects.link(lo)
@@ -148,7 +160,7 @@ def bake(L, set_name, out_png, table, size=2048, samples=48):
             z += w * np.roll(y, i - r, axis=1)
         return z
 
-    record = {"set": set_name, "size": size, "samples": samples, "smoothTexels": SMOOTH_TEXELS, "unwrapSeconds": round(unwrap_seconds, 1), "channels": {"lamp": "r", "neon": "g", "fill": "b"}, "encoding": "channel = sqrt(value / top)", "objects": STILL, "uv": "TEXCOORD_0", "groups": {}}
+    record = {"set": set_name, "size": size, "samples": samples, "smoothTexels": SMOOTH_TEXELS, "lamp": {"watts": LAMP_WATTS, "halfAngleDegrees": round(math.degrees(half), 2), "blend": round(ld.spot_blend, 4), "grey": 0.5}, "unwrapSeconds": round(unwrap_seconds, 1), "channels": {"lamp": "r", "neon": "g", "fill": "b"}, "encoding": "channel = sqrt(value / top)", "objects": STILL, "uv": "TEXCOORD_0", "groups": {}}
     kinds = ("lamp", "neon", "fill")
     raw = {}
     for kind in kinds:
