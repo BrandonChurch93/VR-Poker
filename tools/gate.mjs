@@ -3,7 +3,7 @@
 // A phase's pass or fail lines (kit/08-BUILD-ORDER.md gives each phase's gate). The gate decides nothing:
 // it runs the checks that can be run and looks in kit/PROGRESS.md for what must be logged.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { args } from "./lib/page.mjs";
 import { root, at, git } from "./lib/paths.mjs";
@@ -81,7 +81,63 @@ const phase0 = () => {
   run("the typecheck", "npx", ["tsc", "--noEmit"]);
 };
 
+// Phase 1, the game on paper (kit/08-BUILD-ORDER.md): the rule tests, the talk tests, three nights kept, a status.
+const phase1 = () => {
+  approved();
+  const out = at("out", "work", "gate-phase1.json");
+  mkdirSync(at("out", "work"), { recursive: true });
+  const r = spawnSync("npx", ["vitest", "run", "--reporter=json", `--outputFile=${out}`], { cwd: root, encoding: "utf8", maxBuffer: 64 * 2 ** 20 });
+  let report = null;
+  try {
+    report = JSON.parse(readFileSync(out, "utf8"));
+  } catch {
+    report = null;
+  }
+  const tests = report ? report.testResults.flatMap((f) => f.assertionResults.map((t) => ({ file: f.name.replace(root + "/", ""), name: t.fullName || t.title, ok: t.status === "passed" }))) : [];
+  const of = (pattern) => tests.filter((t) => pattern.test(t.file));
+  const group = (what, pattern) => {
+    const mine = of(pattern);
+    const red = mine.filter((t) => !t.ok);
+    say(mine.length > 0 && !red.length, what, mine.length ? `${mine.length - red.length} of ${mine.length} tests passed${red.length ? `; failed: ${short(red.map((t) => t.name).join("; "), 200)}` : ""}` : "no test was found");
+  };
+  const named = (what, pattern) => {
+    const mine = tests.filter((t) => pattern.test(t.name));
+    say(mine.length > 0 && mine.every((t) => t.ok), what, mine.length ? `${mine.filter((t) => t.ok).length} of ${mine.length} passed: ${short(mine.map((t) => t.name).join("; "), 170)}` : "no test of that name was found");
+  };
+  group("the rule tests", /^tests\/game\./);
+  named("every kind of hand counted over every possible five cards", /count of every kind of hand over all 2,598,960 hands equals the known table/);
+  named("money is never made or lost except where the rules say", /money is never made or lost except where the rules say/);
+  named("10,000 simulated hands with legal and illegal moves", /plays at least 10,000 hands to the end|no illegal move is ever accepted, and no hand fails to finish/);
+  group("the talk tests (kit/11-TALK.md, section 9)", /^tests\/talk-/);
+  say(r.status === 0 && !!report && report.numFailedTests === 0, "every test of the repo", report ? `${report.numPassedTests} of ${report.numTotalTests} passed in ${report.testResults.length} files` : `vitest gave no report (exit ${r.status})`);
+  run("the typecheck", "npx", ["tsc", "--noEmit"]);
+  run("make_moments.py --check", "python3", ["script/make_moments.py", "--check"]);
+  // Three nights kept, each as nights.json says it is.
+  const dir = at("out", "night");
+  let nights = [];
+  try {
+    nights = JSON.parse(readFileSync(`${dir}/nights.json`, "utf8")).nights || [];
+  } catch {
+    nights = [];
+  }
+  const faults = [];
+  for (const n of nights) {
+    const file = `${dir}/${n.file}`;
+    if (!n.file || !existsSync(file)) {
+      faults.push(`${n.file || "a night with no file"} is missing`);
+      continue;
+    }
+    const text = readFileSync(file, "utf8");
+    if (n.sha256 && createHash("sha256").update(text).digest("hex") !== n.sha256) faults.push(`${n.file} is not the text nights.json names`);
+    if (n.refereeProblems !== 0) faults.push(`${n.file}: the referee found ${n.refereeProblems} things against the rules`);
+    if (n.sameTwice !== true) faults.push(`${n.file} was not the same text when played a second time`);
+  }
+  say(nights.length >= 3 && !faults.length, "three nights kept in out/night/", nights.length ? (faults.length ? faults.join("; ") : `${nights.length} nights, each the text out/night/nights.json names, each played twice to the same text with a clean referee: seeds ${nights.map((n) => n.seed).join(", ")}`) : "out/night/nights.json names no night");
+  logged("a status delivered with the night on paper", "Phases", /^\| 1 \|.*night 01 went to Brandon with Status \d+.*$/m, "the Phase 1 row does not say which status carried the night on paper");
+};
+
 if (phase === 0) phase0();
+else if (phase === 1) phase1();
 else {
   approved();
   say(false, `phase ${phase}`, "this phase's gate is added to tools/gate.mjs when the phase is reached");

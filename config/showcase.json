@@ -334,9 +334,9 @@
       "key events of the game (order 2, every group but shop)",
       "secondary sounds of the game (order 3, every group but shop)",
       "the rest of the review talking (talk.reviewSet)",
+      "the buy menu's sounds (group shop)",
       "stop: Review stop 2. Nothing below is bought until Brandon says what is next",
       "extra takes of the game's sounds, where Brandon asks for them",
-      "the buy menu's sounds (group shop)",
       "the rest of the script"
     ],
     "soundFormats": [
