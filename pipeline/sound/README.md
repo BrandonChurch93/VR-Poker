@@ -38,6 +38,10 @@ Nothing of `tools/` is copied here, so the list and the offline mix cannot part.
 
 Such a row is also listed for its level ("his ear settles the levels at Review stop 2 as before, and it is listed for him", M42; the lead's word, Dec 2, 2026, 8:20 AM MT). It has one line of its own on the list of things to listen to first, at the head of the beds, under the order "a bed listed for its level". The line says in plain words what the list had (the one-channel number), what it has now (over both channels) and what the page then plays. The page's level is worked out from the list's own numbers and the kit's level for a bed, read from the game's config (`BED_LUFS` in `lib/noplace.mjs`); the two numbers somebody else measured on the page are in `PAGE_PLAYS_STATED` there and are labelled STATED in the line. The words are made by `levelListedWords` in `lib/ship.mjs` and kept on the row's entry of the record as `levelListed`. Whatever else named the row (a blind description, say) stays in the same line, behind the level. `sound/sounds.json` is not touched and no level is moved by it.
 
+## The buy menu's rows on paper
+
+`node pipeline/sound/shop-risk.mjs [--out <file>]` writes `audio/records/SHOP-RISK.md`: the 44 rows of the buy menu, the worse risk first, each beside the bought rows of its kind (how many calls, how many failed which check at first, which rows had a remake or a no-cost road) and the credits a remake would add. It makes no call and changes nothing in the list. The counts and the costs are MEASURED from the ledger, the records and the buyer's own plan. The columns "Risk" and "Why" are a reading of the row's words by the sound owner (`READING` in the script), by rules written in the record: not a measure. Run it again after any call, so the history holds the new rows; `tests/sound.shoprisk.test.ts` fails while the record is stale.
+
 ## Files of rules read by the commands
 
 - `whole-events.json`: rows whose pieces are counted as whole events, with the stretches measured not to be one (Decision B82).
