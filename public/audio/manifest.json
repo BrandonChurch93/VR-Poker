@@ -9756,6 +9756,16 @@
       "bandChangesDb": 1.34
      }
     },
+    "sourceAfterBand": {
+     "file": "audio/sfx/cuts/bed.radio_static.piece1.wav",
+     "lufsAfterBand": -41.91,
+     "bandHz": [
+      300,
+      3400
+     ],
+     "lufsBeforeBand": -43.25,
+     "bandChangesDb": 1.34
+    },
     "listenFirst": [
      "blind description (STATED by a tool, not a hearing): not failed at the first ask; the two asks beyond the rule both fail: 1: \"Static.\"; 2: \"Geiger counter clicking.\" (fails, b); 3: \"White noise.\" (fails, a)"
     ]

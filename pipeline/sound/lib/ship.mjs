@@ -152,6 +152,10 @@ export const listLevels = (row, entries, ctx) => {
     if (isBed(row)) Object.assign(e.files[set.name], mixLevel(file));
     if (band) Object.assign(e.files[set.name], levelAfterBand(file, band));
   }
+  // The offline mix plays a sound row from its source cut, not from a shipped file (STATED by the tools' owner,
+  // Dec 2, 2026, 6:50 AM MT). The same measure on that cut is kept in the record beside the shipped files' numbers,
+  // so the two can be held against each other. The list carries the shipped file's number, as it does for `lufs`.
+  if (band) for (const e of entries) if (e.source && fs.existsSync(path.join(ctx.root, e.source))) e.sourceAfterBand = { file: e.source, ...levelAfterBand(path.join(ctx.root, e.source), band) };
   return entries;
 };
 /** M39: the lines of audio/records/AFTER-BAND.md, from the list's record. Every number is MEASURED at ship. */
@@ -165,13 +169,14 @@ export const afterBandLines = (m, sets, when) => {
     "- The manager's call M39 (Dec 2, 2026, 6:44 AM MT): \"a piece that plays through a band is levelled by its loudness after that band.\" Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.",
     "- Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.",
     "- The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. \"Before\" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.",
-    "- The list (`public/audio/manifest.json`) carries the number of the first set's file, where it carries `lufs`.",
+    "- Which file each number was read on: the shipped file named in its row of the table. The list (`public/audio/manifest.json`) carries the number of the first set's file, the same file its `lufs` is read on (the lead's word, Dec 2, 2026, 6:59 AM MT).",
     "- How any of it sounds: UNKNOWN. Nobody in the build can hear.",
     "",
     "| Row | Set | File | Band (Hz) | Before the band (LUFS) | After the band, `lufsAfterBand` (LUFS) | The band changes it by (dB) |",
     "|---|---|---|---|---|---|---|",
     ...rows.flatMap((e) => sets.filter((s) => e.files?.[s.name]?.bandHz).map((s) => { const f = e.files[s.name]; return `| \`${e.id}\` | ${s.name} | \`${f.file}\` | ${f.bandHz.join(" to ")} | ${f.lufsBeforeBand ?? "none"} | ${f.lufsAfterBand ?? "none"} | ${f.bandChangesDb ?? "none"} |`; })),
     "",
+    ...rows.filter((e) => e.sourceAfterBand).flatMap((e) => [`The offline mix plays \`${e.id}\` from its source cut, not from a shipped file (STATED by the tools' owner, Dec 2, 2026, 6:50 AM MT). The same measure read on that cut, \`${e.sourceAfterBand.file}\`: ${e.sourceAfterBand.lufsBeforeBand ?? "none"} LUFS before the band, ${e.sourceAfterBand.lufsAfterBand ?? "none"} after (the band changes it by ${e.sourceAfterBand.bandChangesDb ?? "none"} dB). MEASURED. Against the first set's shipped file that is ${typeof e.sourceAfterBand.lufsAfterBand === "number" && typeof e.files?.[sets[0].name]?.lufsAfterBand === "number" ? r2(e.sourceAfterBand.lufsAfterBand - e.files[sets[0].name].lufsAfterBand) : "UNKNOWN"} dB apart after the band. The list carries the shipped file's number.`, ""]),
     `Rows through a band: ${rows.length}. With \`lufsAfterBand\` on every set's file: ${rows.filter((e) => sets.every((s) => typeof e.files?.[s.name]?.lufsAfterBand === "number")).length}.`,
     "",
   ];

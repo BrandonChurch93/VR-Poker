@@ -25,7 +25,7 @@ Nothing of `tools/` is copied here, so the list and the offline mix cannot part.
 
 - `levelLufs`, `RATE` (`tools/lib/mixer.mjs`) and `bedIdsOf`, `decode` (`tools/lib/loader.mjs`): the list's `lufs` of a bed and of a music piece (the manager's call M31, Decisions B60 and B64).
 - `narrowBand` (`tools/lib/mixer.mjs`), the mixer's own band function: importing that one function into `pipeline/sound` is allowed by the lead's word (Dec 2, 2026, 6:47 AM MT), for the manager's call M39.
-- `speakerBand` (`tools/mix.mjs`): which row takes which band, with the game's own numbers (`TUNING.radioBandHz`, `TUNING.tapeBandHz` of `src/sound/tuning.ts`). The tools' owner named it as the rule to read (6:50 AM MT), so the rule and the two numbers are not copied. Told to the lead; if he wants it another way, this is the one line to change (`bandOf` in `lib/ship.mjs`).
+- `speakerBand` (`tools/mix.mjs`): which row takes which band, with the game's own numbers (`TUNING.radioBandHz`, `TUNING.tapeBandHz` of `src/sound/tuning.ts`). Allowed by the lead's word (Dec 2, 2026, 6:59 AM MT): "one rule in one place is the point of M39." An older note of this folder said not to import from `tools/mix.mjs` in a shipping command (the sampler builder's mail, Dec 2, 2026, 5:10 AM MT; its reason is UNKNOWN here). The lead's later word stands over it. MEASURED: the import adds 0.3 s to a command's start, and `ship`, `ship --music` and `ship --id` exit 0 with it. If it is ever to go, it is one line (`bandOf` in `lib/ship.mjs`).
 
 ## The loudness after the band (M39)
 

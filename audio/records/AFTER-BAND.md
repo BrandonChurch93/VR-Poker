@@ -1,11 +1,11 @@
 # The loudness after the band (M39)
 
-Written by `npm run sound -- ship` (Dec 2, 2026, 6:54:03 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
+Written by `npm run sound -- ship` (Dec 2, 2026, 7:03:23 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
 
 - The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness after that band." Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.
 - Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number). The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.
 - The measure is B64's: `levelLufs` of `tools/lib/mixer.mjs` on the shipped file as the mix decodes it (one channel at 48 kHz), the whole file. "Before" is the same measure with no band, to a hundredth; the list's `lufs` is that number to a tenth.
-- The list (`public/audio/manifest.json`) carries the number of the first set's file, where it carries `lufs`.
+- Which file each number was read on: the shipped file named in its row of the table. The list (`public/audio/manifest.json`) carries the number of the first set's file, the same file its `lufs` is read on (the lead's word, Dec 2, 2026, 6:59 AM MT).
 - How any of it sounds: UNKNOWN. Nobody in the build can hear.
 
 | Row | Set | File | Band (Hz) | Before the band (LUFS) | After the band, `lufsAfterBand` (LUFS) | The band changes it by (dB) |
@@ -22,5 +22,7 @@ Written by `npm run sound -- ship` (Dec 2, 2026, 6:54:03 AM MT). No call was mad
 | `radio.niles_blues` | mp3 | `public/audio/mp3/music/radio.niles_blues.mp3` | 300 to 3400 | -21.56 | -26.79 | -5.24 |
 | `tape.donnie` | opus | `public/audio/opus/music/tape.donnie.ogg` | 90 to 9000 | -23.44 | -22.85 | 0.59 |
 | `tape.donnie` | mp3 | `public/audio/mp3/music/tape.donnie.mp3` | 90 to 9000 | -23.7 | -23.11 | 0.59 |
+
+The offline mix plays `bed.radio_static` from its source cut, not from a shipped file (STATED by the tools' owner, Dec 2, 2026, 6:50 AM MT). The same measure read on that cut, `audio/sfx/cuts/bed.radio_static.piece1.wav`: -43.25 LUFS before the band, -41.91 after (the band changes it by 1.34 dB). MEASURED. Against the first set's shipped file that is -0.04 dB apart after the band. The list carries the shipped file's number.
 
 Rows through a band: 6. With `lufsAfterBand` on every set's file: 6.
