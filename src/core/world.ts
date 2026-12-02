@@ -127,7 +127,7 @@ export interface Thing {
 }
 /** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
 export interface ThingHappening {
-  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back";
+  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt";
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
   id: string;
   at: Vec3;
@@ -135,6 +135,20 @@ export interface ThingHappening {
   speed: number;
   /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
   on: string;
+  /**
+   * Only on "dealt" (the manager's call M49, ruling B165; the engine's owner, Dec 2, 2026): one row a card
+   * dealt, at the deal and at the draw, written once, on the tick the card's way is written, which is before
+   * it leaves. `id` is the card, `at` the place it comes to rest (on the felt the `at` of its own later "landed" row; in
+   * height the ground's own top, where the "landed" row can be up to a few cards' thickness higher),
+   * `speed` 0, `on` the ground there. `seat` and `slot` say whose row of cards and which place in it;
+   * `leaveTick` is the tick it leaves the hand or the deck, `restTick` the tick it comes to rest (the tick of
+   * its "landed" row); `draw` is false at the deal and true at the draw.
+   */
+  seat?: SeatName;
+  slot?: number;
+  leaveTick?: number;
+  restTick?: number;
+  draw?: boolean;
 }
 export interface ThingsSlice {
   list: Thing[];

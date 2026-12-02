@@ -214,7 +214,7 @@ export const DEAL_GAP_SECONDS = 0.16;
  * Deals one card from the deck to a seat's row: it leaves the deck's place, flies, lands and slides to the
  * slot. `card` names which card (the game decides the cards; the table only moves them).
  */
-export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0, from?: Vec3): Thing => {
+export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0, from?: Vec3, draw = false): Thing => {
   const t = thingById(things, cardIdOf(card));
   if (!t) throw new Error(`There is no card ${card.rank}${card.suit} on the table.`);
   if (spotOf(t) !== "deck") throw new Error(`The ${card.rank}${card.suit} is not in the deck: it is ${spotOf(t)}.`);
@@ -226,6 +226,9 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   // One whole turn in the air for the look of a dealt card; the seed picks which way.
   const turns = valueAt(Number(t.data.index), tick, slot) < 0.5 ? 1 : -1;
   startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, from ? { turns, delayTicks, from } : { turns, delayTicks });
+  // M49 (ruling B165): the row a sound can be timed by, written now, before the card leaves.
+  const ground = groundAt(to[0], to[1]);
+  things.happened.push({ what: "dealt", id: t.id, at: [to[0], ground.y + halfOf(t), to[1]], speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
   return t;
 };
 

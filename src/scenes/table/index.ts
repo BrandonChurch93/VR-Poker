@@ -59,7 +59,7 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
     used.add(slot);
     const t = things.list.find((x) => x.id === cardId(indexOf(card)));
     if (t && spotOf(t) !== "deck") { t.data.spot = "deck"; t.data.seat = ""; }
-    dealCard(things, card, seat, slot, tick, clock, (n++ + 2) * 6);
+    dealCard(things, card, seat, slot, tick, clock, (n++ + 2) * 6, undefined, true);
   }
 };
 
