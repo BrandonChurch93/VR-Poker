@@ -6,6 +6,6 @@ export { faceAt, blinkFace } from "./face";
 export { lineAt } from "./line";
 export { readPerformance, valuesAt, curveAt, closedAt, moodAt, lookMarkedAt, FORMAT_VERSION } from "./performance";
 export { pickSteps, digitsOf, framesOfDigits, shownFrame, phaseOf, stepCount, stepSpan } from "./step";
-export { LIVE, HEAD_NUMBERS_STATED, manSeed, blinkStarts, blinkTicks, blinkShape, blinkAt, lookBlinkStart, dartAt, lookAtTick, turnTo, eyeShapes, listenAt, breathAt, accentAt } from "./live";
+export { liveOf, LIVE_KEYS, HEAD_NUMBERS_STATED, manSeed, blinkStarts, blinkTicks, blinkShape, blinkAt, lookBlinkStart, dartAt, lookAtTick, turnTo, eyeShapes, listenAt, breathAt, accentAt } from "./live";
 export { MEN, PARTS, OWN_THING, ownShapes, isMouthShape, isEyeLook, emptyShapes, rideOf, rideMOf, headNumbersOf } from "./names";
 export { restOf } from "./rest";
