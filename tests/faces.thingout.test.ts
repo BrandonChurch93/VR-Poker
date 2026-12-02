@@ -52,8 +52,12 @@ describe("the man's own thing out of his mouth (body.thingOut)", () => {
       }
       if (whole.sal_cigarClench! < rest.sal_cigarClench! - 0.01) moved++;
     }
-    // the row is a laugh: the line itself lets go of some of the clench at its pulses (the sheet's 0.7)
-    expect(moved).toBeGreaterThan(0);
+    // the row is a laugh: since the lead's ruling of 2 December 2026, 4:50 PM MT the line holds the rest's clench
+    // through its pulses (before it, the line let go of some of it there, the sheet's 0.7, and this line asked
+    // for more than 0). So the scaling above is tested on the whole clench at every tick of the row.
+    expect(p.frames).toBeGreaterThan(100);
+    expect(rest.sal_cigarClench).toBe(1);
+    expect(moved).toBe(0);
   });
 
   it("the other men: only a man's own shapes are scaled (Vince's toothpick bite), and nothing else of his face moves", () => {
