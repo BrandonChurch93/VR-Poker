@@ -6,5 +6,36 @@
  "voiceFormat": "pcm_48000",
  "voiceMeasured": true,
  "voiceWhen": "Dec 2, 2026, 12:16:24 AM MT",
- "voiceNote": "The account (tier creator) answered a voice scene in pcm_48000."
+ "voiceNote": "The account (tier creator) answered a voice scene in pcm_48000.",
+ "game": {
+  "chosen": "Dec 2, 2026, 12:36 AM MT",
+  "by": "lead (Decision B12)",
+  "effectsAndLoops": {
+   "container": "ogg",
+   "codec": "opus",
+   "encoder": "libopus",
+   "channels": 2,
+   "sampleRate": 48000,
+   "bitrateKbps": 128
+  },
+  "talk": {
+   "container": "ogg",
+   "codec": "opus",
+   "encoder": "libopus",
+   "channels": 1,
+   "sampleRate": 48000,
+   "bitrateKbps": 64
+  },
+  "secondChoice": {
+   "codec": "mp3",
+   "encoder": "libmp3lame",
+   "effectsAndLoopsKbps": 192,
+   "talkKbps": 64,
+   "note": "every loop shipped wrapped, because whether another browser honours the LAME tag is UNKNOWN"
+  },
+  "measurement": "pipeline/format/ (the helper sandbox_tester, branch agent/format at 771113a; run of Dec 2, 2026, 12:16 AM MT in Chrome for Testing 159; its report is printed by `node pipeline/format/measure.mjs`)",
+  "measured": "STATED by the helper, its 10 tests pass on the lead's machine (MEASURED Dec 2, 2026, 12:33 AM MT); the lead has not yet run the measurement again",
+  "unknown": "decoding in the Meta Quest browser and in Safari; how any format sounds (nobody listened)",
+  "rule": "A loop is proven on the file that ships, not on the source (kit/12-SOUND.md, section 4). The 13 loop rows have no take yet. The source WAV of every kept take stays in the repo."
+ }
 }

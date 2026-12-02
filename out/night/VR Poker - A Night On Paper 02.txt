@@ -843,215 +843,215 @@ The talk is joined through the hook in src/talk/hook.ts.
 [14:43.60 tick  53016] Sal's turn: $20 to call.
 [14:43.80 tick  53028] Sal says: "New guy pays to see it." [line B1.09, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
 [14:45.33 tick  53120] Sal says: "First race, he's out in front, ten lengths." [line D2.74, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[14:49.40 tick  53364] Sal raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
-[14:49.40 tick  53364] Donnie's turn: $20 to call.
-[14:49.70 tick  53382] Sal says: "Raise." [line A6.45, moment A6.m04] Why: A6.m04 (Their moves: Raise), set off by move.
-[14:51.20 tick  53472] Sal says: "Then he sees a lady in the stands. Big hat, flowers on it." [line D2.75, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[14:51.88 tick  53513] Donnie calls $20. Why: he holds one pair and calls.
-[14:51.88 tick  53513] The player's turn: $20 to call.
-[14:55.07 tick  53704] Donnie says: "Call." [line A6.39, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
-[14:56.35 tick  53781] The player calls $20. Why: he holds a pair of nines and calls with it: a fixed rule of the made-up player's play.
-[14:56.35 tick  53781] The betting after the draw is over. The pot is $220. Still in: Donnie, the player, Sal.
-[14:56.57 tick  53794] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
-[14:58.07 tick  53884] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
-[14:59.27 tick  53956] The showdown between Donnie, the player, Sal.
-[14:59.57 tick  53974] Sal says: "Moment of truth." [line A7.05, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
-[15:01.27 tick  54076] Donnie shows K♦ J♦ J♥ 6♦ 5♥: pair of jacks.
-[15:01.47 tick  54088] Donnie says: "Pair!" [line A9.11, moment A9.m02] Why: A9.m02 (The men show their hands: Pair), set off by hand.shown.
-[15:03.30 tick  54198] The player shows K♣ Q♣ 9♣ 9♠ 2♥: pair of nines.
-[15:03.50 tick  54210] Sal says: "Pair for the new guy." [line A8.03, moment A8.m02] Why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown.
-[15:05.30 tick  54318] Sal shows A♣ 5♣ 4♣ 3♣ 2♣: straight flush, five high.
-[15:06.05 tick  54363] Sal says: "Look at it, look at it! Somebody frame this." [line A9.34, moment A9.m08] Why: A9.m08 (The men show their hands: Four of a kind or better), set off by hand.shown.
-[15:08.98 tick  54539] The pot of $220 goes to Sal (the best hand, a straight flush). Shares: Sal $220.
-[15:11.48 tick  54689] Sal pushes the pot to Sal.
-[15:13.48 tick  54809] The hand is over. Money: Donnie $220, the player $130, Vince $330, Sal $320.
+[14:48.20 tick  53292] Sal raises, putting in $40 (over Donnie). Why: he holds a strong hand and raises.
+[14:48.20 tick  53292] Donnie's turn: $20 to call.
+[14:48.40 tick  53304] Sal says: "Raise." [line A6.45, moment A6.m04] Why: A6.m04 (Their moves: Raise), set off by move.
+[14:49.90 tick  53394] Sal says: "Then he sees a lady in the stands. Big hat, flowers on it." [line D2.75, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[14:50.68 tick  53441] Donnie calls $20. Why: he holds one pair and calls.
+[14:50.68 tick  53441] The player's turn: $20 to call.
+[14:53.77 tick  53626] Donnie says: "Call." [line A6.39, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
+[14:55.15 tick  53709] The player calls $20. Why: he holds a pair of nines and calls with it: a fixed rule of the made-up player's play.
+[14:55.15 tick  53709] The betting after the draw is over. The pot is $220. Still in: Donnie, the player, Sal.
+[14:55.27 tick  53716] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
+[14:56.77 tick  53806] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
+[14:57.97 tick  53878] The showdown between Donnie, the player, Sal.
+[14:58.27 tick  53896] Sal says: "Moment of truth." [line A7.05, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
+[14:59.97 tick  53998] Donnie shows K♦ J♦ J♥ 6♦ 5♥: pair of jacks.
+[15:00.17 tick  54010] Donnie says: "Pair!" [line A9.11, moment A9.m02] Why: A9.m02 (The men show their hands: Pair), set off by hand.shown.
+[15:02.00 tick  54120] The player shows K♣ Q♣ 9♣ 9♠ 2♥: pair of nines.
+[15:02.20 tick  54132] Sal says: "Pair for the new guy." [line A8.03, moment A8.m02] Why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown.
+[15:04.00 tick  54240] Sal shows A♣ 5♣ 4♣ 3♣ 2♣: straight flush, five high.
+[15:04.75 tick  54285] Sal says: "Look at it, look at it! Somebody frame this." [line A9.34, moment A9.m08] Why: A9.m08 (The men show their hands: Four of a kind or better), set off by hand.shown.
+[15:07.68 tick  54461] The pot of $220 goes to Sal (the best hand, a straight flush). Shares: Sal $220.
+[15:10.18 tick  54611] Sal pushes the pot to Sal.
+[15:12.18 tick  54731] The hand is over. Money: Donnie $220, the player $130, Vince $330, Sal $320.
 
 ---- Hand 11 ----
-[15:15.48 tick  54929] The hand starts (middle in the night).
-[15:15.48 tick  54929] Sal calls for the ante: 1 stack ($10) each.
-[15:15.48 tick  54929] Sal says: "Ante up." [line A1.01, moment A1.m01] Why: A1.m01 (Ante: New hand), set off by hand.start.
-[15:16.68 tick  55001] Donnie antes $10.
-[15:17.18 tick  55031] Vince antes $10.
-[15:17.68 tick  55061] Sal antes $10.
-[15:21.48 tick  55289] The player antes $10.
-[15:22.48 tick  55349] Sal shuffles.
-[15:22.48 tick  55349] Donnie says: "No." [line D2.76, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:24.43 tick  55466] Sal says: "He stops. Walks over. Eats the hat." [line D2.77, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:26.77 tick  55606] Sal deals, one card at a time.
-[15:26.97 tick  55618] Donnie says: "The whole hat?" [line D2.78, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:27.57 tick  55654] Vince says: "(one breath out through the nose)" [line D2.r04, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:28.37 tick  55702] Sal says: "The whole hat. I had to buy her a new one. Cost more than that horse made in his life." [line D2.79, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:34.10 tick  56046] The deal is done: five cards each to Donnie, the player, Vince, Sal.
-[15:34.10 tick  56046] For the reader, the cards: Donnie A♣ K♣ 9♠ 6♦ 2♦ (ace high); the player A♥ Q♣ Q♦ 8♣ 5♠ (pair of queens); Vince J♠ 10♥ 8♥ 5♦ 3♥ (jack high); Sal Q♠ 10♦ 8♦ 7♥ 3♣ (queen high).
-[15:34.85 tick  56091] Vince says: "I had fifty on that horse." [line D2.80, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:35.60 tick  56136] The betting before the draw starts. A bet is 1 stack ($10).
-[15:35.60 tick  56136] Donnie's turn: nothing to call.
-[15:37.33 tick  56240] Sal says: "You never told me that." [line D2.81, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:37.92 tick  56275] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
-[15:37.92 tick  56275] The player's turn: nothing to call.
-[15:38.87 tick  56332] Donnie says: "Check." [line A6.08, moment A6.m01] Why: A6.m01 (Their moves: Check), set off by move.
-[15:40.37 tick  56422] Sal says: "Your move, new guy." [line A3.02, moment A3.m01] Why: A3.m01 (Your turn: No bet yet), set off by turn.start.
-[15:41.87 tick  56512] Vince says: "I was being polite." [line D2.82, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:43.37 tick  56602] The player bets $10. Why: he holds a pair of queens and bets it: the chance madeUpPlayer.betsPairChance (0.5) came up.
-[15:43.37 tick  56602] Vince's turn: $10 to call.
-[15:43.57 tick  56614] Sal says: "Bet from the new guy. Look at him go." [line B1.06, moment B1.m02] Why: B1.m02 (Sal calls your moves: You bet), set off by move.
-[15:46.03 tick  56762] Vince folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
-[15:46.03 tick  56762] Donnie says: "Did he finish the race?" [line D2.83, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:46.03 tick  56762] Sal's turn: $10 to call.
-[15:47.57 tick  56854] Vince says: "Not this one." [line A6.73, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
-[15:48.77 tick  56926] Sal folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
-[15:48.77 tick  56926] Donnie's turn: $10 to call.
-[15:49.07 tick  56944] Sal says: "Fold." [line A6.64, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
-[15:50.27 tick  57016] Donnie raises, putting in $20 (over the player). Why: he holds less than a pair and raises anyway: his bluff came up.
-[15:50.27 tick  57016] Tell: Donnie goes quiet.
-[15:50.27 tick  57016] The player's turn: $10 to call (the bet is on the player for the first time this round).
-[15:50.57 tick  57034] Donnie says: "Raise!" [line A6.54, moment A6.m04] Why: A6.m04 (Their moves: Raise), set off by move.
-[15:52.07 tick  57124] Sal says: "Ten to you." [line A3.07, moment A3.m02] Why: A3.m02 (Your turn: $10 to you), set off by turn.start.
-[15:53.37 tick  57202] The player calls $10. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
-[15:53.37 tick  57202] The betting before the draw is over. The pot is $80. Still in: Donnie, the player.
-[15:53.57 tick  57214] Sal says: "New guy pays to see it." [line B1.09, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
-[15:55.10 tick  57306] Sal says: "Eventually. Everybody had gone home." [line D2.84, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
-[15:57.50 tick  57450] The draw. Each may give up as many as 3 cards; Sal draws last.
-[15:57.50 tick  57450] Donnie's draw.
-[15:57.70 tick  57462] Sal says: "Cards, how many?" [line A5.01, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.start.
-[16:00.15 tick  57609] Donnie swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
-[16:00.15 tick  57609] Tell over: Donnie goes quiet no longer.
-[16:00.15 tick  57609] The player's draw.
-[16:00.35 tick  57621] Donnie says: "Three." [line A5.15, moment A5.m03] Why: A5.m03 (The draw: Donnie answers), set off by draw.swap.
-[16:01.85 tick  57711] Sal says: "New guy, how many?" [line A5.05, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.turn.
-[16:02.88 tick  57773] The player swaps 3 cards. Why: he holds a pair of queens; he keeps the cards that are part of it and gives up 3 cards that are not: a fixed rule of the made-up player's play.
-[16:03.35 tick  57801] Sal says: "Three for the new guy." [line A5.28, moment A5.m05] Why: A5.m05 (The draw: Your cards), set off by draw.swap.
-[16:04.82 tick  57889] For the reader, the cards after the draw: Donnie A♣ K♣ K♥ J♦ 9♥ (pair of kings); the player A♦ Q♣ Q♦ 10♠ 6♣ (pair of queens).
-[16:04.82 tick  57889] The betting after the draw starts. A bet is 2 stacks ($20).
-[16:04.82 tick  57889] Donnie's turn: nothing to call.
-[16:05.57 tick  57934] Sal says: "Bets are twenty now." [line A5.33, moment A5.m07] Why: A5.m07 (The draw: Second round begins), set off by round.start.
-[16:08.12 tick  58087] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
-[16:08.12 tick  58087] The player's turn: $20 to call (the bet is on the player for the first time this round).
-[16:08.32 tick  58099] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
-[16:09.82 tick  58189] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
-[16:11.23 tick  58274] The player calls $20. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
-[16:11.23 tick  58274] The betting after the draw is over. The pot is $120. Still in: Donnie, the player.
-[16:11.43 tick  58286] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
-[16:12.73 tick  58364] The showdown between Donnie, the player.
-[16:12.93 tick  58376] Sal says: "Show 'em." [line A7.01, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
-[16:14.73 tick  58484] Donnie shows A♣ K♣ K♥ J♦ 9♥: pair of kings.
-[16:14.93 tick  58496] Donnie says: "Pair!" [line A9.11, moment A9.m02] Why: A9.m02 (The men show their hands: Pair), set off by hand.shown.
-[16:16.78 tick  58607] The player shows A♦ Q♣ Q♦ 10♠ 6♣: pair of queens.
-[16:16.98 tick  58619] Sal says: "Pair for the new guy." [line A8.03, moment A8.m02] Why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown.
-[16:18.38 tick  58703] The pot of $120 goes to Donnie (the best hand, one pair). Shares: Donnie $120.
-[16:19.13 tick  58748] Sal says: "Kid takes it." [line A7.06, moment A7.m02] Why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end.
-[16:20.38 tick  58823] Vince says: "Well played." [line A10.39, moment A10.m05] Why: A10.m05 (Winning and losing: Loses a big pot), set off by pot.end.
-[16:21.58 tick  58895] Sal pushes the pot to Donnie.
-[16:23.58 tick  59015] The hand is over. Money: Donnie $290, the player $80, Vince $320, Sal $310.
+[15:14.18 tick  54851] The hand starts (middle in the night).
+[15:14.18 tick  54851] Sal calls for the ante: 1 stack ($10) each.
+[15:14.18 tick  54851] Sal says: "Ante up." [line A1.01, moment A1.m01] Why: A1.m01 (Ante: New hand), set off by hand.start.
+[15:15.38 tick  54923] Donnie antes $10.
+[15:15.88 tick  54953] Vince antes $10.
+[15:16.38 tick  54983] Sal antes $10.
+[15:20.18 tick  55211] The player antes $10.
+[15:21.18 tick  55271] Sal shuffles.
+[15:21.18 tick  55271] Donnie says: "No." [line D2.76, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:23.13 tick  55388] Sal says: "He stops. Walks over. Eats the hat." [line D2.77, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:25.47 tick  55528] Sal deals, one card at a time.
+[15:25.67 tick  55540] Donnie says: "The whole hat?" [line D2.78, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:26.27 tick  55576] Vince says: "(one breath out through the nose)" [line D2.r04, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:27.07 tick  55624] Sal says: "The whole hat. I had to buy her a new one. Cost more than that horse made in his life." [line D2.79, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:32.80 tick  55968] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[15:32.80 tick  55968] For the reader, the cards: Donnie A♣ K♣ 9♠ 6♦ 2♦ (ace high); the player A♥ Q♣ Q♦ 8♣ 5♠ (pair of queens); Vince J♠ 10♥ 8♥ 5♦ 3♥ (jack high); Sal Q♠ 10♦ 8♦ 7♥ 3♣ (queen high).
+[15:33.55 tick  56013] Vince says: "I had fifty on that horse." [line D2.80, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:34.30 tick  56058] The betting before the draw starts. A bet is 1 stack ($10).
+[15:34.30 tick  56058] Donnie's turn: nothing to call.
+[15:36.03 tick  56162] Sal says: "You never told me that." [line D2.81, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:36.62 tick  56197] Donnie checks. Why: he holds less than a pair and no bluff came up, so he checks.
+[15:36.62 tick  56197] The player's turn: nothing to call.
+[15:37.57 tick  56254] Donnie says: "Check." [line A6.08, moment A6.m01] Why: A6.m01 (Their moves: Check), set off by move.
+[15:39.07 tick  56344] Sal says: "Your move, new guy." [line A3.02, moment A3.m01] Why: A3.m01 (Your turn: No bet yet), set off by turn.start.
+[15:40.57 tick  56434] Vince says: "I was being polite." [line D2.82, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:42.07 tick  56524] The player bets $10. Why: he holds a pair of queens and bets it: the chance madeUpPlayer.betsPairChance (0.5) came up.
+[15:42.07 tick  56524] Vince's turn: $10 to call.
+[15:42.27 tick  56536] Sal says: "Bet from the new guy. Look at him go." [line B1.06, moment B1.m02] Why: B1.m02 (Sal calls your moves: You bet), set off by move.
+[15:44.73 tick  56684] Vince folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[15:44.73 tick  56684] Donnie says: "Did he finish the race?" [line D2.83, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:44.73 tick  56684] Sal's turn: $10 to call.
+[15:46.27 tick  56776] Vince says: "Not this one." [line A6.73, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
+[15:47.47 tick  56848] Sal folds. Why: he holds less than a pair and this is not one of his loose hands, so he folds.
+[15:47.47 tick  56848] Donnie's turn: $10 to call.
+[15:47.77 tick  56866] Sal says: "Fold." [line A6.64, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
+[15:48.97 tick  56938] Donnie raises, putting in $20 (over the player). Why: he holds less than a pair and raises anyway: his bluff came up.
+[15:48.97 tick  56938] Tell: Donnie goes quiet.
+[15:48.97 tick  56938] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[15:49.27 tick  56956] Donnie says: "Raise!" [line A6.54, moment A6.m04] Why: A6.m04 (Their moves: Raise), set off by move.
+[15:50.77 tick  57046] Sal says: "Ten to you." [line A3.07, moment A3.m02] Why: A3.m02 (Your turn: $10 to you), set off by turn.start.
+[15:52.07 tick  57124] The player calls $10. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
+[15:52.07 tick  57124] The betting before the draw is over. The pot is $80. Still in: Donnie, the player.
+[15:52.27 tick  57136] Sal says: "New guy pays to see it." [line B1.09, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
+[15:53.80 tick  57228] Sal says: "Eventually. Everybody had gone home." [line D2.84, moment D2.m04] Why: D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try.turn.
+[15:56.20 tick  57372] The draw. Each may give up as many as 3 cards; Sal draws last.
+[15:56.20 tick  57372] Donnie's draw.
+[15:56.40 tick  57384] Sal says: "Cards, how many?" [line A5.01, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.start.
+[15:58.85 tick  57531] Donnie swaps 3 cards. Why: he holds less than a pair, keeps his two highest cards and takes three.
+[15:58.85 tick  57531] Tell over: Donnie goes quiet no longer.
+[15:58.85 tick  57531] The player's draw.
+[15:59.05 tick  57543] Donnie says: "Three." [line A5.15, moment A5.m03] Why: A5.m03 (The draw: Donnie answers), set off by draw.swap.
+[16:00.55 tick  57633] Sal says: "New guy, how many?" [line A5.05, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.turn.
+[16:01.58 tick  57695] The player swaps 3 cards. Why: he holds a pair of queens; he keeps the cards that are part of it and gives up 3 cards that are not: a fixed rule of the made-up player's play.
+[16:02.05 tick  57723] Sal says: "Three for the new guy." [line A5.28, moment A5.m05] Why: A5.m05 (The draw: Your cards), set off by draw.swap.
+[16:03.52 tick  57811] For the reader, the cards after the draw: Donnie A♣ K♣ K♥ J♦ 9♥ (pair of kings); the player A♦ Q♣ Q♦ 10♠ 6♣ (pair of queens).
+[16:03.52 tick  57811] The betting after the draw starts. A bet is 2 stacks ($20).
+[16:03.52 tick  57811] Donnie's turn: nothing to call.
+[16:04.27 tick  57856] Sal says: "Bets are twenty now." [line A5.33, moment A5.m07] Why: A5.m07 (The draw: Second round begins), set off by round.start.
+[16:06.82 tick  58009] Donnie bets $20. Why: he holds one pair and bets it: this is one of his loose hands.
+[16:06.82 tick  58009] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[16:07.02 tick  58021] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
+[16:08.52 tick  58111] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
+[16:09.93 tick  58196] The player calls $20. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
+[16:09.93 tick  58196] The betting after the draw is over. The pot is $120. Still in: Donnie, the player.
+[16:10.13 tick  58208] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
+[16:11.43 tick  58286] The showdown between Donnie, the player.
+[16:11.63 tick  58298] Sal says: "Show 'em." [line A7.01, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
+[16:13.43 tick  58406] Donnie shows A♣ K♣ K♥ J♦ 9♥: pair of kings.
+[16:13.63 tick  58418] Donnie says: "Pair!" [line A9.11, moment A9.m02] Why: A9.m02 (The men show their hands: Pair), set off by hand.shown.
+[16:15.48 tick  58529] The player shows A♦ Q♣ Q♦ 10♠ 6♣: pair of queens.
+[16:15.68 tick  58541] Sal says: "Pair for the new guy." [line A8.03, moment A8.m02] Why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown.
+[16:17.08 tick  58625] The pot of $120 goes to Donnie (the best hand, one pair). Shares: Donnie $120.
+[16:17.83 tick  58670] Sal says: "Kid takes it." [line A7.06, moment A7.m02] Why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end.
+[16:19.08 tick  58745] Vince says: "Well played." [line A10.39, moment A10.m05] Why: A10.m05 (Winning and losing: Loses a big pot), set off by pot.end.
+[16:20.28 tick  58817] Sal pushes the pot to Donnie.
+[16:22.28 tick  58937] The hand is over. Money: Donnie $290, the player $80, Vince $320, Sal $310.
 
 ---- Hand 12 ----
-[16:25.58 tick  59135] The hand starts (middle in the night).
-[16:25.58 tick  59135] Sal calls for the ante: 1 stack ($10) each.
-[16:25.58 tick  59135] Sal says: "Ante up, gentlemen." [line A1.02, moment A1.m01] Why: A1.m01 (Ante: New hand), set off by hand.start.
-[16:26.85 tick  59211] Donnie antes $10.
-[16:27.35 tick  59241] Vince antes $10.
-[16:27.85 tick  59271] Sal antes $10.
-[16:32.85 tick  59571] The player antes $10.
-[16:32.85 tick  59571] Sal says: "One stack past the line, new guy." [line A1.10, moment A1.m02] Why: A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge.
-[16:35.05 tick  59703] Sal shuffles.
-[16:35.07 tick  59704] Donnie says: "Are these cards sticky?" [line D1.99, moment D1.m10] Why: D1.m10 (Short exchanges: Sticky cards (any time)), started at a calm table by talk.try.shuffle.
-[16:36.80 tick  59808] Sal says: "They're seasoned." [line D1.100, moment D1.m10] Why: D1.m10 (Short exchanges: Sticky cards (any time)), started at a calm table by talk.try.shuffle.
-[16:39.05 tick  59943] Sal deals, one card at a time.
-[16:44.05 tick  60243] The deal is done: five cards each to Donnie, the player, Vince, Sal.
-[16:44.05 tick  60243] For the reader, the cards: Donnie A♣ 7♣ 7♠ 4♦ 3♠ (pair of sevens); the player K♦ Q♦ Q♠ 9♣ 8♣ (pair of queens); Vince K♠ J♠ 10♣ 10♦ 6♣ (pair of tens); Sal 9♠ 6♥ 4♥ 2♦ 2♠ (pair of twos).
-[16:45.55 tick  60333] The betting before the draw starts. A bet is 1 stack ($10).
-[16:45.55 tick  60333] Donnie's turn: nothing to call.
-[16:48.28 tick  60497] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
-[16:48.28 tick  60497] The player's turn: $10 to call (the bet is on the player for the first time this round).
-[16:48.48 tick  60509] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
-[16:49.98 tick  60599] Sal says: "Ten to you." [line A3.07, moment A3.m02] Why: A3.m02 (Your turn: $10 to you), set off by turn.start.
-[17:00.28 tick  61217] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
-[17:00.28 tick  61217] Sal says: "On you, new guy." [line B6.01, moment B6.m01] Why: B6.m01 (You take your time: About 12 seconds), set off by talk.turn_nudge.
-[17:13.28 tick  61997] The player has taken 25 seconds over his turn: nudge 2 is due. The game does not move for him.
-[17:13.28 tick  61997] Sal says: "Today, new guy." [line B6.04, moment B6.m02] Why: B6.m02 (You take your time: About 25 seconds), set off by talk.turn_nudge.
-[17:13.47 tick  62008] The player calls $10. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
-[17:13.47 tick  62008] Vince's turn: $10 to call.
-[17:14.78 tick  62087] Sal says: "New guy pays to see it." [line B1.09, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
-[17:16.32 tick  62179] Vince calls $10. Why: he holds one pair and calls.
-[17:16.32 tick  62179] Sal's turn: $10 to call.
-[17:19.58 tick  62375] Sal calls $10. Why: he holds one pair and calls.
-[17:19.58 tick  62375] The betting before the draw is over. The pot is $80. Still in: Donnie, the player, Vince, Sal.
-[17:19.78 tick  62387] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
-[17:21.08 tick  62465] The draw. Each may give up as many as 3 cards; Sal draws last.
-[17:21.08 tick  62465] Donnie's draw.
-[17:21.28 tick  62477] Sal says: "Cards, how many?" [line A5.01, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.start.
-[17:24.17 tick  62650] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
-[17:24.17 tick  62650] Tell: Donnie grins.
-[17:24.17 tick  62650] The player's draw.
-[17:24.37 tick  62662] Donnie says: "Three." [line A5.15, moment A5.m03] Why: A5.m03 (The draw: Donnie answers), set off by draw.swap.
-[17:25.87 tick  62752] Sal says: "New guy, how many?" [line A5.05, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.turn.
-[17:30.42 tick  63025] The player swaps 3 cards. Why: he holds a pair of queens; he keeps the cards that are part of it and gives up 3 cards that are not: a fixed rule of the made-up player's play.
-[17:30.42 tick  63025] Vince's draw.
-[17:30.62 tick  63037] Sal says: "Three for the new guy." [line A5.28, moment A5.m05] Why: A5.m05 (The draw: Your cards), set off by draw.swap.
-[17:33.45 tick  63207] Vince swaps 3 cards. Why: he keeps his pair and takes three.
-[17:33.45 tick  63207] Sal's draw.
-[17:34.20 tick  63252] Vince says: "Three." [line A5.09, moment A5.m02] Why: A5.m02 (The draw: Vince answers), set off by draw.swap.
-[17:36.42 tick  63385] Sal swaps 3 cards. Why: he keeps his pair and takes three.
-[17:36.62 tick  63397] Sal says: "Dealer takes three." [line A5.22, moment A5.m04] Why: A5.m04 (The draw: Sal's own cards), set off by draw.swap.
-[17:37.92 tick  63475] For the reader, the cards after the draw: Donnie K♥ Q♣ 7♣ 7♥ 7♠ (three sevens); the player Q♦ Q♠ 5♣ 5♦ 2♥ (two pair, queens and fives); Vince Q♥ J♦ 10♣ 10♦ 3♥ (pair of tens); Sal A♦ A♥ 5♠ 2♦ 2♠ (two pair, aces and twos).
-[17:37.92 tick  63475] The betting after the draw starts. A bet is 2 stacks ($20).
-[17:37.92 tick  63475] Donnie's turn: nothing to call.
-[17:38.67 tick  63520] Sal says: "Bets are twenty now." [line A5.33, moment A5.m07] Why: A5.m07 (The draw: Second round begins), set off by round.start.
-[17:40.75 tick  63645] Donnie bets $20. Why: he holds a strong hand and bets it.
-[17:40.75 tick  63645] The player's turn: $20 to call (the bet is on the player for the first time this round).
-[17:40.95 tick  63657] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
-[17:42.45 tick  63747] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
-[17:44.02 tick  63841] Sal breaks a roll of the player's into stacks (0 rolls left, 6 stacks loose).
-[17:44.02 tick  63841] The player raises, putting in $40 (over Donnie). Why: he holds two pair, queens and fives, two pair or better, and raises: a fixed rule of the made-up player's play.
-[17:44.02 tick  63841] Vince's turn: $40 to call.
-[17:44.22 tick  63853] Sal says: "New guy raises." [line B1.10, moment B1.m04] Why: B1.m04 (Sal calls your moves: You raise), set off by move.
-[17:45.42 tick  63925] Vince folds. Why: he holds one pair, and a bet and a raise at once are too much for it.
-[17:45.42 tick  63925] Sal's turn: $40 to call.
-[17:46.17 tick  63970] Vince says: "Fold." [line A6.70, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
-[17:47.37 tick  64042] Sal calls $40. Why: he holds two pair and calls: the bet has been raised already.
-[17:47.37 tick  64042] Donnie's turn: $20 to call.
-[17:47.67 tick  64060] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
-[17:48.87 tick  64132] Donnie raises, putting in $40 (over the player; that was the last raise the round allows). Why: he holds a strong hand and raises.
-[17:48.87 tick  64132] The player's turn: $20 to call.
-[17:49.17 tick  64150] Donnie says: "Raise it again, I'm not scared. I'm a little scared." [line A6.63, moment A6.m05] Why: A6.m05 (Their moves: Raise again (the limit)), set off by move.
-[17:52.63 tick  64358] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
-[17:54.27 tick  64456] The player calls $20 (he is all in). Why: he holds two pair, queens and fives, two pair or better, and calls because no raise is left in the round: a fixed rule of the made-up player's play.
-[17:54.27 tick  64456] The player is all in (call) for 6 stacks, his first time tonight. No more bets in this hand.
-[17:54.27 tick  64456] Sal's turn: $20 to call.
-[17:54.47 tick  64468] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
-[17:55.67 tick  64540] Donnie says: "Pal, no, pal... okay, pal, yes!" [line B5.07, moment B5.m03] Why: B5.m03 (You bet big: You are in for everything you have left), set off by move.
-[17:56.38 tick  64583] Sal calls $20. Why: he holds two pair and calls: the bet has been raised already.
-[17:56.38 tick  64583] The betting after the draw is over. The pot is $260. Still in: Donnie, the player, Sal.
-[17:57.73 tick  64664] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
-[17:58.93 tick  64736] The showdown between Donnie, the player, Sal.
-[17:59.23 tick  64754] Sal says: "Moment of truth." [line A7.05, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
-[18:00.93 tick  64856] Donnie shows K♥ Q♣ 7♣ 7♥ 7♠: three sevens.
-[18:01.13 tick  64868] Donnie says: "Trips! I got trips, look, trips!" [line A9.24, moment A9.m04] Why: A9.m04 (The men show their hands: Three of a kind), set off by hand.shown.
-[18:03.60 tick  65016] The player shows Q♦ Q♠ 5♣ 5♦ 2♥: two pair, queens and fives.
-[18:03.80 tick  65028] Sal says: "Two pair over here." [line A8.05, moment A8.m03] Why: A8.m03 (Sal reads your hand: Two pair), set off by hand.shown.
-[18:05.60 tick  65136] Sal shows A♦ A♥ 5♠ 2♦ 2♠: two pair, aces and twos.
-[18:05.80 tick  65148] Sal says: "Two pair." [line A9.13, moment A9.m03] Why: A9.m03 (The men show their hands: Two pair), set off by hand.shown.
-[18:07.10 tick  65226] The pot of $260 goes to Donnie (the best hand, three of a kind). Shares: Donnie $260.
-[18:07.85 tick  65271] Sal says: "Kid takes it." [line A7.06, moment A7.m02] Why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end.
-[18:09.05 tick  65343] Sal says: "Who dealt this?" [line A13.01, moment A13.m01] Why: A13.m01 ("Who dealt this?": Sal loses and complains), set off by pot.end.
-[18:10.45 tick  65427] Vince says: "You did." [line A13.04, moment A13.m02] Why: A13.m01 ("Who dealt this?": Sal loses and complains), set off by pot.end.
-[18:11.65 tick  65499] Sal pushes the pot to Donnie.
-[18:13.65 tick  65619] Tell over: Donnie grins no longer.
-[18:13.65 tick  65619] The hand is over. Money: Donnie $470, the player $0, Vince $300, Sal $230.
+[16:24.28 tick  59057] The hand starts (middle in the night).
+[16:24.28 tick  59057] Sal calls for the ante: 1 stack ($10) each.
+[16:24.28 tick  59057] Sal says: "Ante up, gentlemen." [line A1.02, moment A1.m01] Why: A1.m01 (Ante: New hand), set off by hand.start.
+[16:25.55 tick  59133] Donnie antes $10.
+[16:26.05 tick  59163] Vince antes $10.
+[16:26.55 tick  59193] Sal antes $10.
+[16:31.55 tick  59493] The player antes $10.
+[16:31.55 tick  59493] Sal says: "One stack past the line, new guy." [line A1.10, moment A1.m02] Why: A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge.
+[16:33.75 tick  59625] Sal shuffles.
+[16:33.77 tick  59626] Donnie says: "Are these cards sticky?" [line D1.99, moment D1.m10] Why: D1.m10 (Short exchanges: Sticky cards (any time)), started at a calm table by talk.try.shuffle.
+[16:35.50 tick  59730] Sal says: "They're seasoned." [line D1.100, moment D1.m10] Why: D1.m10 (Short exchanges: Sticky cards (any time)), started at a calm table by talk.try.shuffle.
+[16:37.75 tick  59865] Sal deals, one card at a time.
+[16:42.75 tick  60165] The deal is done: five cards each to Donnie, the player, Vince, Sal.
+[16:42.75 tick  60165] For the reader, the cards: Donnie A♣ 7♣ 7♠ 4♦ 3♠ (pair of sevens); the player K♦ Q♦ Q♠ 9♣ 8♣ (pair of queens); Vince K♠ J♠ 10♣ 10♦ 6♣ (pair of tens); Sal 9♠ 6♥ 4♥ 2♦ 2♠ (pair of twos).
+[16:44.25 tick  60255] The betting before the draw starts. A bet is 1 stack ($10).
+[16:44.25 tick  60255] Donnie's turn: nothing to call.
+[16:46.98 tick  60419] Donnie bets $10. Why: he holds one pair and bets it: this is one of his loose hands.
+[16:46.98 tick  60419] The player's turn: $10 to call (the bet is on the player for the first time this round).
+[16:47.18 tick  60431] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
+[16:48.68 tick  60521] Sal says: "Ten to you." [line A3.07, moment A3.m02] Why: A3.m02 (Your turn: $10 to you), set off by turn.start.
+[16:58.98 tick  61139] The player has taken 12 seconds over his turn: nudge 1 is due. The game does not move for him.
+[16:58.98 tick  61139] Sal says: "On you, new guy." [line B6.01, moment B6.m01] Why: B6.m01 (You take your time: About 12 seconds), set off by talk.turn_nudge.
+[17:11.98 tick  61919] The player has taken 25 seconds over his turn: nudge 2 is due. The game does not move for him.
+[17:11.98 tick  61919] Sal says: "Today, new guy." [line B6.04, moment B6.m02] Why: B6.m02 (You take your time: About 25 seconds), set off by talk.turn_nudge.
+[17:12.17 tick  61930] The player calls $10. Why: he holds a pair of queens and calls with it: a fixed rule of the made-up player's play.
+[17:12.17 tick  61930] Vince's turn: $10 to call.
+[17:13.48 tick  62009] Sal says: "New guy pays to see it." [line B1.09, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
+[17:15.02 tick  62101] Vince calls $10. Why: he holds one pair and calls.
+[17:15.02 tick  62101] Sal's turn: $10 to call.
+[17:18.28 tick  62297] Sal calls $10. Why: he holds one pair and calls.
+[17:18.28 tick  62297] The betting before the draw is over. The pot is $80. Still in: Donnie, the player, Vince, Sal.
+[17:18.48 tick  62309] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
+[17:19.78 tick  62387] The draw. Each may give up as many as 3 cards; Sal draws last.
+[17:19.78 tick  62387] Donnie's draw.
+[17:19.98 tick  62399] Sal says: "Cards, how many?" [line A5.01, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.start.
+[17:22.87 tick  62572] Donnie swaps 3 cards. Why: he keeps his pair and takes three.
+[17:22.87 tick  62572] Tell: Donnie grins.
+[17:22.87 tick  62572] The player's draw.
+[17:23.07 tick  62584] Donnie says: "Three." [line A5.15, moment A5.m03] Why: A5.m03 (The draw: Donnie answers), set off by draw.swap.
+[17:24.57 tick  62674] Sal says: "New guy, how many?" [line A5.05, moment A5.m01] Why: A5.m01 (The draw: Sal asks), set off by draw.turn.
+[17:29.12 tick  62947] The player swaps 3 cards. Why: he holds a pair of queens; he keeps the cards that are part of it and gives up 3 cards that are not: a fixed rule of the made-up player's play.
+[17:29.12 tick  62947] Vince's draw.
+[17:29.32 tick  62959] Sal says: "Three for the new guy." [line A5.28, moment A5.m05] Why: A5.m05 (The draw: Your cards), set off by draw.swap.
+[17:32.15 tick  63129] Vince swaps 3 cards. Why: he keeps his pair and takes three.
+[17:32.15 tick  63129] Sal's draw.
+[17:32.90 tick  63174] Vince says: "Three." [line A5.09, moment A5.m02] Why: A5.m02 (The draw: Vince answers), set off by draw.swap.
+[17:35.12 tick  63307] Sal swaps 3 cards. Why: he keeps his pair and takes three.
+[17:35.32 tick  63319] Sal says: "Dealer takes three." [line A5.22, moment A5.m04] Why: A5.m04 (The draw: Sal's own cards), set off by draw.swap.
+[17:36.62 tick  63397] For the reader, the cards after the draw: Donnie K♥ Q♣ 7♣ 7♥ 7♠ (three sevens); the player Q♦ Q♠ 5♣ 5♦ 2♥ (two pair, queens and fives); Vince Q♥ J♦ 10♣ 10♦ 3♥ (pair of tens); Sal A♦ A♥ 5♠ 2♦ 2♠ (two pair, aces and twos).
+[17:36.62 tick  63397] The betting after the draw starts. A bet is 2 stacks ($20).
+[17:36.62 tick  63397] Donnie's turn: nothing to call.
+[17:37.37 tick  63442] Sal says: "Bets are twenty now." [line A5.33, moment A5.m07] Why: A5.m07 (The draw: Second round begins), set off by round.start.
+[17:39.45 tick  63567] Donnie bets $20. Why: he holds a strong hand and bets it.
+[17:39.45 tick  63567] The player's turn: $20 to call (the bet is on the player for the first time this round).
+[17:39.65 tick  63579] Donnie says: "Bet!" [line A6.23, moment A6.m02] Why: A6.m02 (Their moves: Bet), set off by move.
+[17:41.15 tick  63669] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
+[17:42.72 tick  63763] Sal breaks a roll of the player's into stacks (0 rolls left, 6 stacks loose).
+[17:42.72 tick  63763] The player raises, putting in $40 (over Donnie). Why: he holds two pair, queens and fives, two pair or better, and raises: a fixed rule of the made-up player's play.
+[17:42.72 tick  63763] Vince's turn: $40 to call.
+[17:42.92 tick  63775] Sal says: "New guy raises." [line B1.10, moment B1.m04] Why: B1.m04 (Sal calls your moves: You raise), set off by move.
+[17:44.12 tick  63847] Vince folds. Why: he holds one pair, and a bet and a raise at once are too much for it.
+[17:44.12 tick  63847] Sal's turn: $40 to call.
+[17:44.87 tick  63892] Vince says: "Fold." [line A6.70, moment A6.m06] Why: A6.m06 (Their moves: Fold), set off by move.
+[17:46.07 tick  63964] Sal calls $40. Why: he holds two pair and calls: the bet has been raised already.
+[17:46.07 tick  63964] Donnie's turn: $20 to call.
+[17:46.37 tick  63982] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
+[17:47.57 tick  64054] Donnie raises, putting in $40 (over the player; that was the last raise the round allows). Why: he holds a strong hand and raises.
+[17:47.57 tick  64054] The player's turn: $20 to call.
+[17:47.87 tick  64072] Donnie says: "Raise it again, I'm not scared. I'm a little scared." [line A6.63, moment A6.m05] Why: A6.m05 (Their moves: Raise again (the limit)), set off by move.
+[17:51.33 tick  64280] Sal says: "Twenty to you." [line A3.10, moment A3.m03] Why: A3.m03 (Your turn: $20 to you), set off by turn.start.
+[17:52.97 tick  64378] The player calls $20 (he is all in). Why: he holds two pair, queens and fives, two pair or better, and calls because no raise is left in the round: a fixed rule of the made-up player's play.
+[17:52.97 tick  64378] The player is all in (call) for 6 stacks, his first time tonight. No more bets in this hand.
+[17:52.97 tick  64378] Sal's turn: $20 to call.
+[17:53.17 tick  64390] Sal says: "New guy calls." [line B1.07, moment B1.m03] Why: B1.m03 (Sal calls your moves: You call), set off by move.
+[17:54.37 tick  64462] Donnie says: "Pal, no, pal... okay, pal, yes!" [line B5.07, moment B5.m03] Why: B5.m03 (You bet big: You are in for everything you have left), set off by move.
+[17:55.08 tick  64505] Sal calls $20. Why: he holds two pair and calls: the bet has been raised already.
+[17:55.08 tick  64505] The betting after the draw is over. The pot is $260. Still in: Donnie, the player, Sal.
+[17:56.43 tick  64586] Sal says: "Call." [line A6.29, moment A6.m03] Why: A6.m03 (Their moves: Call), set off by move.
+[17:57.63 tick  64658] The showdown between Donnie, the player, Sal.
+[17:57.93 tick  64676] Sal says: "Moment of truth." [line A7.05, moment A7.m01] Why: A7.m01 (Showdown: Cards up), set off by showdown.start.
+[17:59.63 tick  64778] Donnie shows K♥ Q♣ 7♣ 7♥ 7♠: three sevens.
+[17:59.83 tick  64790] Donnie says: "Trips! I got trips, look, trips!" [line A9.24, moment A9.m04] Why: A9.m04 (The men show their hands: Three of a kind), set off by hand.shown.
+[18:02.30 tick  64938] The player shows Q♦ Q♠ 5♣ 5♦ 2♥: two pair, queens and fives.
+[18:02.50 tick  64950] Sal says: "Two pair over here." [line A8.05, moment A8.m03] Why: A8.m03 (Sal reads your hand: Two pair), set off by hand.shown.
+[18:04.30 tick  65058] Sal shows A♦ A♥ 5♠ 2♦ 2♠: two pair, aces and twos.
+[18:04.50 tick  65070] Sal says: "Two pair." [line A9.13, moment A9.m03] Why: A9.m03 (The men show their hands: Two pair), set off by hand.shown.
+[18:05.80 tick  65148] The pot of $260 goes to Donnie (the best hand, three of a kind). Shares: Donnie $260.
+[18:06.55 tick  65193] Sal says: "Kid takes it." [line A7.06, moment A7.m02] Why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end.
+[18:07.75 tick  65265] Sal says: "Who dealt this?" [line A13.01, moment A13.m01] Why: A13.m01 ("Who dealt this?": Sal loses and complains), set off by pot.end.
+[18:09.15 tick  65349] Vince says: "You did." [line A13.04, moment A13.m02] Why: A13.m01 ("Who dealt this?": Sal loses and complains), set off by pot.end.
+[18:10.35 tick  65421] Sal pushes the pot to Donnie.
+[18:12.35 tick  65541] Tell over: Donnie grins no longer.
+[18:12.35 tick  65541] The hand is over. Money: Donnie $470, the player $0, Vince $300, Sal $230.
 
 ---- Hand 13 (the hand for the keys) ----
-[18:15.65 tick  65739] The hand for the keys.
-[18:15.65 tick  65739] The player is out of money.
-[18:15.65 tick  65739] Sal offers one more hand for the car keys. The player has 20 seconds to put them past the line.
-[18:15.85 tick  65751] Sal says: "That's it? You're tapped?" [line B12.04, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
-[18:18.27 tick  65896] Sal says: "Tell you what, those keys — put 'em in the middle, I deal you one more." [line B12.05, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
-[18:23.20 tick  66192] Donnie says: "Pal, don't... do it. No, don't." [line B12.06, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
-[18:26.02 tick  66361] Vince says: "What's he drive?" [line B12.07, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
-[18:27.42 tick  66445] Donnie says: "It's nice! It's... it runs." [line B12.08, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
-[18:35.65 tick  66939] The player keeps his keys for the whole of the hold. Sal says good night.
-[18:35.65 tick  66939] Sal says: "No keys? Then it's good night, new guy." [line B12.19, moment B12.m05] Why: B12.m05 (Running low, the car keys and going bust: You keep the keys for 20 seconds), set off by talk.keys_hold.
+[18:14.35 tick  65661] The hand for the keys.
+[18:14.35 tick  65661] The player is out of money.
+[18:14.35 tick  65661] Sal offers one more hand for the car keys. The player has 20 seconds to put them past the line.
+[18:14.55 tick  65673] Sal says: "That's it? You're tapped?" [line B12.04, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
+[18:16.97 tick  65818] Sal says: "Tell you what, those keys — put 'em in the middle, I deal you one more." [line B12.05, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
+[18:21.90 tick  66114] Donnie says: "Pal, don't... do it. No, don't." [line B12.06, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
+[18:24.72 tick  66283] Vince says: "What's he drive?" [line B12.07, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
+[18:26.12 tick  66367] Donnie says: "It's nice! It's... it runs." [line B12.08, moment B12.m01] Why: B12.m01 (Running low, the car keys and going bust: You are out of money), set off by player.broke.
+[18:34.35 tick  66861] The player keeps his keys for the whole of the hold. Sal says good night.
+[18:34.35 tick  66861] Sal says: "No keys? Then it's good night, new guy." [line B12.19, moment B12.m05] Why: B12.m05 (Running low, the car keys and going bust: You keep the keys for 20 seconds), set off by talk.keys_hold.
 
-[18:39.65 tick  67179] The night is over: the player ran out of money and kept his keys. 12 hands were started. The player has $0.
+[18:38.35 tick  67101] The night is over: the player ran out of money and kept his keys. 12 hands were started. The player has $0.
 
 In all: 996 happenings, 13 hands, 123 moves, 4 tries not counted, 385 lines said; and 24 lines of cards for the reader, which are no happenings.
 The referee (src/game/referee.ts) followed every happening of this night and found nothing against the rules; the money added up after every happening.

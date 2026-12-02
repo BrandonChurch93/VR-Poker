@@ -1,8 +1,8 @@
 {
   "what": "the three kept nights of the Phase 1 gate",
-  "madeAt": "Dec 2, 2026, 12:00 AM MT",
+  "madeAt": "Dec 2, 2026, 12:32 AM MT",
   "by": "lead",
-  "commit": "9435271 with uncommitted changes",
+  "commit": "6c7f11b",
   "talk": "The talk is joined through the hook in src/talk/hook.ts.",
   "nights": [
     {
@@ -10,36 +10,36 @@
       "seed": 1987,
       "hands": 23,
       "happenings": 1736,
-      "ticks": 114689,
+      "ticks": 114455,
       "ended": "left",
       "playerDollars": 840,
       "refereeProblems": 0,
       "sameTwice": true,
-      "sha256": "167fdbb86c8981f2e51b7cfb4bbed23eb71ba8b600d5f3da37c5547a52489b78"
+      "sha256": "6994218c7ff69ae057d48c92eecd7ffd4b360e2370818408ac910c810ad9c0b0"
     },
     {
       "file": "VR Poker - A Night On Paper 02.txt",
       "seed": 2,
       "hands": 13,
       "happenings": 996,
-      "ticks": 67179,
+      "ticks": 67101,
       "ended": "kept_keys",
       "playerDollars": 0,
       "refereeProblems": 0,
       "sameTwice": true,
-      "sha256": "84fe385580a738b8683015825d1251b2e3b33546b3bbdd5601ea723fd31d2e60"
+      "sha256": "0b9f5e63d4d3c1b775b858deaa8b08efe387eb3671681e9814857992d72ab833"
     },
     {
       "file": "VR Poker - A Night On Paper 03.txt",
       "seed": 3,
       "hands": 18,
-      "happenings": 1383,
-      "ticks": 96586,
+      "happenings": 1384,
+      "ticks": 96460,
       "ended": "lost_keys_hand",
       "playerDollars": 0,
       "refereeProblems": 0,
       "sameTwice": true,
-      "sha256": "8fb564edd5ccd7203dc863926e37ff8b0413a3300ed74ab3af1da9a8bcc14349"
+      "sha256": "0aacd5a49052bb3bb6172a1bbd79f394471ce2a7bfedaf790961b1cec0373c95"
     }
   ]
 }
