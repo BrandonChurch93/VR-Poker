@@ -113,7 +113,7 @@ The bench page (A6 step 9's open end): `src/faces/viewer.html?man=Sal&line=A1.01
 ### 4.4 Next steps for a fresh owner, in order
 
 1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then Part 3.6 and A7 (still true).
-2. `/tmp/render28/deliver` (34 files) on my machine is kept until the lead writes "copied" for it. RENDER 2 is copied (the lead's word of 10:14 AM MT). A fresh owner on another machine has neither; ask the lead before any new render.
+2. Both renders are copied by the lead (its words of 10:14 and 10:23 AM MT: the 14 standing mp4 of RENDER 1 and their 14 records, the three mp4 of RENDER 2 and their records, each sha256 read on its side). Both deliver folders on my machine were cleared after that. The lead holds the files; ask the lead before any new render.
 3. A new render only on the lead's word with a commit: a clean worktree (`git worktree add --detach /tmp/NAME COMMIT`, `npm ci` there), then the commands of 4.5 with the mark. Read each record: checks all true, `cardsShortened` empty. If any check is false, send the record and mend nothing in the render.
 4. When the join has taken `roomSendDb` out of src/sound/tuning.ts: merge main, tsc, `npx vitest run tests/tools.` (expect 18 files, 201 pass). Then take the older room road out of tools/lib/mixer.mjs and tools/mix.mjs, with the tests still passing, in a join after Review stop 2's files are settled.
 5. If the engine's owner asks more of the pump: the two ways and `held()` are in tools/emulator/xr-emulator.ts; the default throw and its test stay word for word.
@@ -140,6 +140,13 @@ The bench page (A6 step 9's open end): `src/faces/viewer.html?man=Sal&line=A1.01
 - Never render for Review in the clone. Trial files stay under `out/work/` and never go to `deliver/` or into a mail.
 - A second card of a long sound is silent by the lead's call. Do not make it play again.
 - The pump: a test that wants the context back must call `preventDefault()` on `webglcontextlost` and leave one task before `restoreContext()`.
+
+### 4.7 Four things in one place (the lead's word of 10:23 AM MT)
+
+1. Nothing holds the cards whole in tools/talkreview.mjs and tools/radiosampler.mjs. They draw through `drawCards`, which shortens a note that does not fit, marks the card, and fails nothing; the record lists such cards in `cardsShortened`. Only tools/sampler.mjs draws through `drawCardsWhole` and has the check `cardsWhole`. MEASURED in RENDER 1: `cardsShortened` empty in the nine Test Talk records and the radio's. The lead looked at one frame of each Test Talk file and four of each sampler and wrote that every card it saw is whole (STATED by the lead). The step, if asked: move both to `drawCardsWhole` and give each the check, with a test.
+2. The `roomSendDb` request, for the sound engine's next owner: in src/sound/tuning.ts delete lines 90 to 96 (six comment lines and `roomSendDb: -14,`, as they stand on main 73b5d400). The join that does it must hold agent/tools-m36 at 6e008b6a or later (f43c481f and after hold it); before that commit five calls in the tools' tests read the number and would break. After it: step 4 of 4.4 (the mixer's older room road).
+3. For a bench page's screenshots: open the page with `launch({ frameLimit: true })` of tools/lib/browser.mjs. MEASURED on the face viewer's bench page with the repo's test head: with it, five `page.screenshot` in 585 to 926 ms; without it, two tries both over the 15 s limit (4.2). With Sal's real head: UNKNOWN.
+4. The eighth sampler, group `shop`, is owed after the shop's sounds are bought, in a status of its own. The command that makes it: `node tools/sampler.mjs --group shop --mark "WORDS"` (add `--replace` only to put a newer file over an older one of the same name). MEASURED today: it answers "--group is one of beds, cards, drinks, fire, small, room, hands (shop has no kept sound), not shop", because no shop sound is on the list of what ships (public/audio/manifest.json). READ in the code, not run: a sampler's number is its group's place among the groups with kept sounds (tools/sampler.mjs line 97), so shop becomes "Sound Sampler 08 - Shop"; and the radio sampler's number is that count plus 1 (tools/radiosampler.mjs line 190), so a radio sampler made after the shop is on the list is named 09. The file that stands today is "Sound Sampler 08 - The Radio". Two files would then carry 08. Tell the lead before making either; which number each keeps is the lead's call.
 
 ---
 
