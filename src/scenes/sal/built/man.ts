@@ -292,7 +292,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
    * is worked out once for each performance.
    */
   const inHand = new Map<string, THREE.Matrix4>();
+  /** The mount's scale the kept places were worked out at: a new scale on the node (the mount's test) makes them again. */
+  let inHandAt = "";
   const cigarInHand = (name: string): THREE.Matrix4 => {
+    const scaleNow = `${body.mount.scale.x} ${body.mount.scale.y} ${body.mount.scale.z}`;
+    if (scaleNow !== inHandAt) {
+      inHand.clear();
+      inHandAt = scaleNow;
+    }
     let m = inHand.get(name);
     if (!m) {
       const own = head.own!;
