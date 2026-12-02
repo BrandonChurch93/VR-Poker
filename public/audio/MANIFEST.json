@@ -843,6 +843,46 @@
      "peakDb": -1.7
     }
    }
+  },
+  {
+   "id": "cards.slide.1",
+   "row": "cards.slide",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.slide.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0.22,
+    "end": 4.65
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 4.4
+   },
+   "seconds": 4.43,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.slide.1.ogg",
+     "bytes": 65267,
+     "sha256": "73075ee770af0dad",
+     "seconds": 4.43,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -16.3
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.slide.1.mp3",
+     "bytes": 107732,
+     "sha256": "4aa84dad2015b43d",
+     "seconds": 4.43,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -16.4
+    }
+   }
   }
  ],
  "voice": [
