@@ -23,11 +23,32 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 2 (Dec 2, 2026, 1:33:51 AM MT)
+
+- Why this call: take 2 of 2
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A glassful of liquid thrown onto a person's face and clothes, one wet slap, then dripping. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 2, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 23, charged 22 by the API's character-cost header; running total 3454 of 25000. The account read 96933 before and 96933 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:33:48 GMT; character-cost: 22; content-type: audio/pcm; content-length: 384000
+- File kept: `audio/sfx/source/liquid.thrown.take2.wav` (384044 bytes, sha256 7866ae801f82e3b6); raw 16-bit PCM at 48000 Hz, read as 2 channels (2.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.65 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 2.000 s, 48000 Hz, 2 channels; loudest sample -1.5 dB; true peak -1.5 dB; loudness -23.0 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 2.000 s against the row's 2 s (off by 0.000 s; allowed 0.200 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -1.9 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 9 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:33:45 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:33:53 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `liquid.thrown.1`: take 1, the whole take (2.000 s; its sound runs 0.15 to 1.53 s); not turned down or up (true peak -1.4 dB); `public/audio/opus/sfx/liquid.thrown.1.ogg` (35469 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/liquid.thrown.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `liquid.thrown.2`: take 2, the whole take (2.000 s; its sound runs 0.18 to 1.19 s); not turned down or up (true peak -1.5 dB); `public/audio/opus/sfx/liquid.thrown.2.ogg` (33753 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/liquid.thrown.2.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
