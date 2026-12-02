@@ -136,7 +136,7 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   switch (e.kind) {
     case "shuffle_started":
       return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
-    case "deal_started":
+    case "deal_done":
       return { id: "cards.deal", source: "seat:Sal", force: TUNING.plainForce };
     case "ante_paid":
       return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
