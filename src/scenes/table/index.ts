@@ -15,7 +15,7 @@ import { config } from "../../core/config";
 import { SIM, stepFreeThings } from "./things";
 import { cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, pickUpRow, spotOf, stepPaths } from "./cards";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanHoldOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt } from "./queries";
+import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -29,7 +29,6 @@ export * from "./money";
 export * from "./queries";
 export * from "./setup";
 export * from "./glass";
-export * from "./port";
 
 type Clock = Ctx["clock"];
 
@@ -170,16 +169,16 @@ export const system: System = {
       const held = hand.holds !== null && more?.thing ? more.thing : null;
       const byGrip = held !== null;
       let knockTick = was.knockTick;
-      const grip = held ? (hand.holds === FAN_ID ? fanHoldOf(held) : held) : gripPoseOf(hand.wrist);
+      const grip = held && hand.holds !== null ? heldPoseOf(things, hand.holds, held) : gripPoseOf(hand.wrist);
       const v: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
       const w: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
       const speed = Math.hypot(v[0], v[1], v[2]);
       if (speed > SIM.maxSpeed) for (let i = 0; i < 3; i++) v[i] *= SIM.maxSpeed / speed;
       if (was.holds !== hand.holds) {
         if (was.holds !== null) release(things, was.holds, v, w);
-        if (hand.holds !== null) hold(things, hand.holds, side, grip, byGrip);
+        if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
-      if (hand.holds !== null) carry(things, hand.holds, side, grip, byGrip);
+      if (hand.holds !== null) carry(things, hand.holds, side, grip);
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
