@@ -170,3 +170,8 @@ python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and t
 - `job1/` and `job2/` hold the stills sent to the lead on Dec 2: the frames of C6.20 and E8.06 before and after, G5.04
   at the step its upper sleeve is deepest in the trunk, and the steps of G5.07 and G5.13 at which the trunk rule moved a
   wrist (before those two were given a way up round the outside).
+- The 33 answers (`sal.answer.*`, the rows of `script/shop_events.json`) were added on Dec 2, 2026, 9:21 AM MT, in one
+  pass; no reviewer has seen them. Four small poses carry the flinches: `ans_flinch`, `ans_flinch_big`,
+  `ans_flinch_side`, `ans_duck`. What each row is and which rows share a move: `HANDOVER.md`, section 2, point 1.
+- A hold (a performance whose every beat holds the home pose) is counted and named apart in `RESULTS.md` (the lead,
+  B143). What a hold is in the file: `HANDOVER.md`, section 5.
