@@ -1,6 +1,6 @@
 // The talk, in one place for the rest of the build.
 export { talkForANight, toHappenings, type NightTalk, type NightTalkOptions } from "./adapter";
-export { ASKED_WHY, createTalk, type Talk, type TalkNote, type TalkOptions } from "./engine";
+export { ASKED_WHY, createTalk, type Talk, type TalkNote, type TalkOptions, type TalkPicks } from "./engine";
 export { isLineId, LINE_IDS } from "./ids";
 export { sayLine, talkJoin, type TalkJoin, type TalkJoinOptions } from "./system";
 export { captionParts, endOfWordTick, hasCaption, silentSeconds, type CaptionPart } from "./captions";
