@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { TUNING } from "../src/sound/tuning";
+// @ts-expect-error a plain script of node, with no types of its own
 import { integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 // @ts-expect-error a plain script of node, with no types of its own
 import { gateRead, partOf, takepeakVerdict, truePeakPlaces } from "../src/sound/testing/peaks.mjs";
