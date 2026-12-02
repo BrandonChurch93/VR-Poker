@@ -13,6 +13,8 @@ import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voic
 import { candidates, listenerOf, mixTake, soundLogOf } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf, busyClips } from "../tools/clip.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { filesOf, siteHash } from "../tools/lib/frozen.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const slow = 300_000; // a limit, not a wait
@@ -271,6 +273,18 @@ describe("clip", () => {
     expect(busyClips(clips, "a", living)).toEqual(["b"]);
     expect(busyClips(join(dir, "nowhere"), null, living)).toEqual([]);
   });
+  it("hashes a built site by each file's path and bytes, in the order of the paths", () => {
+    const site = join(dir, "a-site");
+    mkdirSync(join(site, "assets"), { recursive: true });
+    writeFileSync(join(site, "index.html"), "<p>hello</p>");
+    writeFileSync(join(site, "assets", "b.js"), "b");
+    writeFileSync(join(site, "assets", "a.js"), "a");
+    expect(filesOf(site)).toEqual(["assets/a.js", "assets/b.js", "index.html"]);
+    const expected = createHash("sha256").update("assets/a.js\n").update("a").update("assets/b.js\n").update("b").update("index.html\n").update("<p>hello</p>").digest("hex");
+    expect(siteHash(site)).toEqual({ sha256: expected, files: 3, bytes: 14 });
+    writeFileSync(join(site, "assets", "a.js"), "A");
+    expect(siteHash(site).sha256).not.toBe(expected);
+  });
   it("draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted", () => {
     const name = "test.clip";
     const clips = join(dir, "made-clips"); // its own folder: what else this machine is drawing does not count
@@ -279,13 +293,17 @@ describe("clip", () => {
     expect(first.code, first.err).toBe(0);
     expect(first.out).toContain("1 of 2 chunks are done");
     expect(existsSync(join(clips, `${name}.mp4`))).toBe(false);
-    expect(readdirSync(join(clips, name)).sort()).toEqual(["chunk-0000.mp4", "clip.state.json", "take.json"]);
+    expect(readdirSync(join(clips, name)).sort()).toEqual(["chunk-0000.mp4", "clip.state.json", "site", "take.json"]);
+    const begun = JSON.parse(readFileSync(join(clips, name, "clip.state.json"), "utf8"));
+    expect(begun.site.sha256).toBe(siteHash(join(clips, name, "site")).sha256);
+    expect(existsSync(join(clips, name, "site", "index.html"))).toBe(true);
     const status = tool("clip", "--status", name, "--dir", clips);
     expect(status.out).toContain("1 of 2 chunks, 8 of 15 frames");
     const second = tool("clip", ...args);
     expect(second.code, second.err).toBe(0);
     expect(second.out).toContain("15 frames = 0.5 s x 30");
     expect(second.out).toContain("1 chunks used again");
+    expect(second.out).toContain("carrying on, 1 of 2 chunks are done");
     const out = join(clips, `${name}.mp4`);
     const streams = probe(out);
     const video = streams.find((s) => s.codec_type === "video")!;
@@ -295,6 +313,7 @@ describe("clip", () => {
     const rec = JSON.parse(readFileSync(`${out}.record.json`, "utf8"));
     expect(rec).toMatchObject({ what: "clip", frames: 15, fps: 30, seconds: 0.5, frameCountIsLengthTimesRate: true, drawnAlone: true, chunks: 2, chunksUsedAgain: 1, framesDeleted: true, tier: "rough", view: "eyes" });
     expect(rec.format).toMatchObject({ width: 64, height: 36 });
+    expect(rec.site.sha256).toBe(begun.site.sha256); // drawn from the built copy the clip began with
     expect(rec.output.sha256).toBe(sha256(readFileSync(out)));
     expect(rec.code && rec.configSha256 && rec.machine && rec.browser && rec.take.sha256).toBeTruthy();
     expect(readdirSync(join(clips, name)).sort()).toEqual(["clip.state.json", "sound.wav", "take.json"]);
