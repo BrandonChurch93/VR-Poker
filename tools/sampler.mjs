@@ -22,9 +22,10 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf, writeJson, ffmpeg, config, root, at } from "./lib/cli.mjs";
 import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
-import { decode, bedIdsOf } from "./mix.mjs";
+import { decode, bedIdsOf } from "./lib/loader.mjs";
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { heldVoicesOf } from "./lib/levels.mjs";
 
 export { twoChannels };
 
@@ -301,7 +302,7 @@ const run = async (argv) => {
     for (const m of made) for (const row of m.record.order) if (row.listenFirst) where.set(row.id, { video: m.record.name, n: row.n, startSeconds: row.startSeconds });
     const index = (manifest.listenFirst ?? []).map((e, i) => ({ place: i + 1, row: e.row, order: e.order, pieces: (e.ids ?? [e.id]).map((id) => ({ id, ...(where.get(id) ?? { video: null, note: manifest.items?.[id]?.kind === "line" ? "a voice line: it is in the test talking, not in a sound sampler" : "not in a sampler" }) })) }));
     const file = join(dir, "listen-first.json");
-    writeJson(file, await recordOf(import.meta.url, { what: "those to listen to first, in the order of the list of what ships, and where each is in the samplers", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, entries: index, heard: "UNKNOWN: nobody in the build can hear (mix.note)" }));
+    writeJson(file, await recordOf(import.meta.url, { what: "those to listen to first, in the order of the list of what ships, and where each is in the samplers", list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, entries: index, heldByItsPeak: { what: "voice lines that their own peak keeps under the voice level (Decision B50): each is played with the smaller of (mix.voiceLufs - its listed lufs) and (mix.truePeakMaxDb - its listed peakDb), no limiter; they are in the test talking, with the same words at the foot of the card", voiceLufs: cfg.mix.voiceLufs, truePeakMaxDb: cfg.mix.truePeakMaxDb, rows: heldVoicesOf(manifest.items, cfg.mix) }, heard: "UNKNOWN: nobody in the build can hear (mix.note)" }));
     console.log(`Those to listen to first: ${index.length} entries of the list, ${where.size} sounds; where each is: ${shown(file)}`);
   }
   return 0;

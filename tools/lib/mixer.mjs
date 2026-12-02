@@ -3,11 +3,12 @@
 // numbers of `mix` in config/showcase.json. Pure: no file, no clock, no random number; the same log and
 // the same sounds give the same samples. Nobody in the build can hear: everything here is measured.
 
+import { gainDbOf } from "./levels.mjs";
+
 export const RATE = 48000;
 // Numbers the config does not hold; each is a starting number of this command and is written in every record.
 export const OWN = {
   referenceDistanceM: 1, // a placed sound is as loud as its file at this distance, and falls as 1/distance beyond it
-  reverbSendDb: -20, // how much of the voices and the placed sounds feeds the room's reverb
   edgeFadeSeconds: 0.005, // the least fade at a start, a stop and a loop's cut, so that nothing clicks
   endFadeSeconds: 0.01, // the fade at the end of the take
 };
@@ -199,6 +200,66 @@ export const placeOf = (at, listener, referenceM = OWN.referenceDistanceM) => {
   return { left: Math.cos(angle), right: Math.sin(angle), distanceM, fall: Math.min(1, referenceM / Math.max(distanceM, 1e-9)) };
 };
 
+/** The test click the room is measured with: a tone of `hz` for `seconds` at `db` dBFS. A starting choice of this command. */
+export const CLICK = { hz: 1000, seconds: 0.005, db: -6 };
+
+/** The energy of the room's tail against the dry click's, in decibels, for a room of `seconds` fed at `sendDb`. Pure. */
+export const roomTailOverDryDb = (seconds, sendDb, rate = RATE) => {
+  const x = new Float32Array(Math.round((seconds * 3 + 1) * rate));
+  const n = Math.round(CLICK.seconds * rate);
+  const a = 10 ** (CLICK.db / 20);
+  for (let i = 0; i < n; i++) x[i] = a * Math.sin((2 * Math.PI * CLICK.hz * i) / rate);
+  const tail = reverbOf(x, seconds, rate);
+  const g = 10 ** (sendDb / 20);
+  let dry = 0, wet = 0;
+  for (let i = 0; i < x.length; i++) {
+    dry += x[i] * x[i];
+    wet += tail[i] * g * tail[i] * g;
+  }
+  return 10 * Math.log10(wet / dry);
+};
+
+/** Where a number of a row's level came from, for the record. */
+export const FROM = { listed: "listed", measured: "measured, not listed" };
+
+/**
+ * The level of one piece, without mixing anything: its loudness and (for a voice) its peak from the list of
+ * what ships where the list has them (`piece`: { lufs?, peakDb?, measure? }), else measured on the samples
+ * `samplesOf()` gives (asked for only then); and the gain `gainOf(cls, { lufs, peakDb }, mix)` gives.
+ * Returns { class, fileLufs, measure, lufsFrom, filePeakDb, peakFrom, targetLufs, gainDbExact, gain, heldDb }.
+ * `heldDb` is how far under its level a voice is kept by its own peak (0 when it is not).
+ */
+export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf) => {
+  const target = cls === "voice" ? mix.voiceLufs : cls === "bed" ? mix.voiceLufs - mix.bedsBelowVoiceDb : cls === "radio" ? mix.voiceLufs - mix.radioBelowVoiceDb : null;
+  let lufs = null, measure = null, lufsFrom = null, peakDb = null, peakFrom = null;
+  if (cls !== "sound") {
+    if (Number.isFinite(piece?.lufs)) {
+      lufs = piece.lufs;
+      measure = piece.measure ?? null;
+      lufsFrom = FROM.listed;
+    } else {
+      const m = levelLufs([samplesOf()]);
+      lufs = m.lufs;
+      measure = m.measure;
+      lufsFrom = FROM.measured;
+    }
+  }
+  if (cls === "voice") {
+    if (Number.isFinite(piece?.peakDb)) {
+      peakDb = piece.peakDb;
+      peakFrom = FROM.listed;
+    } else {
+      peakDb = truePeakDb([samplesOf()]);
+      peakFrom = FROM.measured;
+    }
+  }
+  // The rule answers with a number (tools/lib/levels.mjs) or with { gainDb, ... } (src/sound/levels.ts): both are read.
+  const answer = gainOf(cls, { lufs: Number.isFinite(lufs) ? lufs : undefined, peakDb: Number.isFinite(peakDb) ? peakDb : undefined }, mix);
+  const db = typeof answer === "number" ? answer : answer.gainDb;
+  const heldDb = cls === "voice" && Number.isFinite(lufs) ? Math.max(0, mix.voiceLufs - lufs - db) : 0;
+  return { class: cls, fileLufs: lufs, measure, lufsFrom, filePeakDb: peakDb, peakFrom, targetLufs: target, gainDbExact: db, gain: gainDb(db), heldDb };
+};
+
 /** Which level rule a row falls under: a voice, a bed, the radio or tape, or a plain sound. */
 export const classOf = (row, bedIds = new Set()) => (row.kind === "line" ? "voice" : row.kind === "music" ? "radio" : bedIds.has(row.id) ? "bed" : "sound");
 
@@ -248,7 +309,8 @@ const gainDb = (dbValue) => 10 ** (dbValue / 20);
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null }) => {
+  if (reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
   const perTick = RATE / tickHz;
   if (!Number.isInteger(perTick)) throw new Error(`${RATE} samples a second do not divide evenly by ${tickHz} ticks.`);
   const length = ticks * perTick;
@@ -271,19 +333,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const cls = classOf(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
     if (!levels.has(levelKey)) {
-      const measured = cls === "sound" ? { lufs: null, measure: null } : levelLufs([samples]);
-      const lufs = measured.lufs;
-      const target = cls === "voice" ? mix.voiceLufs : cls === "bed" ? mix.voiceLufs - mix.bedsBelowVoiceDb : cls === "radio" ? mix.voiceLufs - mix.radioBelowVoiceDb : null;
-      let db = target !== null && Number.isFinite(lufs) ? target - lufs : 0;
-      // A voice is never played with a gain that puts its own peak over mix.truePeakMaxDb: its gain is the
-      // smaller of the two. No limiter, no file changed; what it is held by is written in `levels`.
-      const filePeakDb = cls === "voice" ? truePeakDb([samples]) : null;
-      let heldDb = 0;
-      if (cls === "voice" && Number.isFinite(filePeakDb) && filePeakDb + db > mix.truePeakMaxDb) {
-        heldDb = filePeakDb + db - mix.truePeakMaxDb;
-        db = mix.truePeakMaxDb - filePeakDb;
-      }
-      levels.set(levelKey, { class: cls, fileLufs: lufs, measure: measured.measure, targetLufs: target, filePeakDb, heldDb, gain: gainDb(db) });
+      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf));
     }
     const fileGain = levels.get(levelKey).gain;
     const band = speakerBand(r);
@@ -338,7 +388,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
   }
   if (reverb && mix.roomReverbSeconds > 0) {
-    const g = gainDb(OWN.reverbSendDb) * Math.SQRT1_2;
+    const g = gainDb(roomSendDb) * Math.SQRT1_2;
     for (const name of ["voice", "rest"]) {
       const room = reverbOf(send[name], mix.roomReverbSeconds);
       for (let n = 0; n < length; n++) {
@@ -404,7 +454,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       lufs: num(lufs),
       truePeakDb: num(peak),
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : voiceOverRestDb,
-      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, targetLufs: v.targetLufs, gainDb: num(20 * Math.log10(v.gain)), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), heldByItsPeakDb: num(v.heldDb) } : {}) }])),
+      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
     skipped,

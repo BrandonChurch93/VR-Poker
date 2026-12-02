@@ -8,9 +8,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes, bandFilter, narrowBand } from "../tools/lib/mixer.mjs";
+import { RATE, OWN, MEASURES, plainRow, integratedLufs, levelLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes, bandFilter, narrowBand, levelOf, FROM, CLICK, roomTailOverDryDb } from "../tools/lib/mixer.mjs";
+// @ts-expect-error plain JavaScript helper
+import { gainDbOf, heldVoicesOf, heldWords } from "../tools/lib/levels.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, roadOf, soundLogOf, speakerBand, whyNot } from "../tools/mix.mjs";
+import { CUT_FADE, OWN_CUT_WITHIN_SECONDS, SOUND_TUNING, bedIdsOf, candidates, decode, listenerOf, mixerGainOf, mixTake, roomOf, pieceOf, readManifest, roadOf, soundLogOf, speakerBand, whyNot } from "../tools/mix.mjs";
 import { TUNING as PLAYER_TUNING } from "../src/sound/tuning";
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf, busyClips, whenOf } from "../tools/clip.mjs";
@@ -98,7 +100,7 @@ describe("the mixer", () => {
       { tick: 90, id: "not.made.yet", at: [0.3, 0.75, 0] },
       { tick: 100, id: "radio.9", kind: "music" },
     ];
-    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]) });
+    const once = () => renderMix({ events, ticks: 240, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], bedIds: new Set(["room.tone"]), roomSendDb: PLAYER_TUNING.roomSendDb });
     const a = once();
     expect(a.left).toHaveLength(240 * (RATE / 60));
     expect(a.stats.played).toBe(3);
@@ -191,12 +193,103 @@ describe("the mixer", () => {
     // The room: with the reverb on, the radio is still heard after it stopped (it feeds the room); a bed that is
     // not out of the speaker does not.
     const tail = (events: object[], bedIds: Set<string>) => {
-      const m = renderMix({ ...base, bedIds, events, reverb: true, speakerBand });
+      const m = renderMix({ ...base, bedIds, events, reverb: true, roomSendDb: PLAYER_TUNING.roomSendDb, speakerBand });
       return rms(m.left, Math.round(RATE * 1.1), Math.round(RATE * 1.3)) * Math.pow(10, -m.stats.programGainDb / 20);
     };
     const stop = { tick: 60, action: "stop", id: "radio.mid", key: "radio" };
     expect(tail([{ tick: 0, id: "radio.mid", kind: "music", at, key: "radio" }, stop], new Set())).toBeGreaterThan(1e-7);
     expect(tail([{ tick: 0, id: "radio.mid", at, key: "radio", loop: true }, stop], new Set(["radio.mid"]))).toBeLessThan(1e-9);
+  });
+  it("one rule gives a row's gain, and the list's numbers are read before anything is measured (M31)", () => {
+    const mix = cfg.mix;
+    // The rule, by its signature: gainDbOf(cls, piece, mix).
+    expect(gainDbOf("voice", { lufs: -26.7, peakDb: -1.6 }, mix)).toBeCloseTo(mix.truePeakMaxDb + 1.6, 6); // C6.21 as listed
+    expect(mix.voiceLufs + 26.7 - gainDbOf("voice", { lufs: -26.7, peakDb: -1.6 }, mix)).toBeCloseTo(7.1, 6); // 7.1 dB less than by loudness alone
+    expect(gainDbOf("voice", { lufs: -20, peakDb: -9 }, mix)).toBeCloseTo(mix.voiceLufs + 20, 6);
+    expect(gainDbOf("bed", { lufs: -30 }, mix)).toBeCloseTo(mix.voiceLufs - mix.bedsBelowVoiceDb + 30, 6);
+    expect(gainDbOf("radio", { lufs: -15.4 }, mix)).toBeCloseTo(mix.voiceLufs - mix.radioBelowVoiceDb + 15.4, 6);
+    expect(gainDbOf("sound", { lufs: -30, peakDb: -3 }, mix)).toBe(0);
+    expect(gainDbOf("bed", {}, mix)).toBe(0);
+    // The level of a piece without mixing: listed numbers are used and nothing is decoded; with none, it measures and says so.
+    let asked = 0;
+    const samplesOf = () => (asked++, sine(300, 2, -30));
+    const listed = levelOf("voice", { lufs: -26.7, peakDb: -1.6 }, samplesOf, mix, gainDbOf);
+    expect(asked).toBe(0);
+    expect(listed).toMatchObject({ lufsFrom: FROM.listed, peakFrom: FROM.listed, fileLufs: -26.7, filePeakDb: -1.6 });
+    expect(listed.gainDbExact).toBeCloseTo(0.6, 6);
+    expect(listed.heldDb).toBeCloseTo(7.1, 6);
+    const measured = levelOf("bed", null, samplesOf, mix, gainDbOf);
+    expect(asked).toBe(1);
+    expect(measured.lufsFrom).toBe("measured, not listed");
+    expect(measured.gainDbExact).toBeCloseTo(mix.voiceLufs - mix.bedsBelowVoiceDb - levelLufs([sine(300, 2, -30)]).lufs, 6);
+    // In the mix: the same file is played by the list's number when it has one, and the levels say which.
+    const bank = { hum: sine(300, 2, -30) };
+    const base = { events: [{ tick: 0, id: "hum", loop: true, key: "b" }], ticks: 120, tickHz: 60, mix: { ...mix, programLufs: -60 }, load: load(bank), bedIds: new Set(["hum"]), reverb: false };
+    const a = renderMix(base).stats.levels["sound|hum|0"];
+    const b = renderMix({ ...base, listed: () => ({ lufs: -40, measure: "integrated, gated (BS.1770)" }) }).stats.levels["sound|hum|0"];
+    expect(a.lufsFrom).toBe("measured, not listed");
+    expect(b).toMatchObject({ lufsFrom: "listed", fileLufs: -40 });
+    expect(b.gainDb).toBeCloseTo(mix.voiceLufs - mix.bedsBelowVoiceDb + 40, 2);
+    // The rule can be swapped for the game's own in one place: the mix plays by the function it is given.
+    const other = renderMix({ ...base, gainOf: () => -3 }).stats.levels["sound|hum|0"];
+    expect(other.gainDb).toBe(-3);
+  });
+  it("the room's send is the game's own number, never one of tools/, and the room is said in one number", () => {
+    expect((OWN as Record<string, unknown>).reverbSendDb).toBeUndefined();
+    const bank = { tap: sine(1000, 0.1, -20) };
+    const base = { events: [{ tick: 0, id: "tap" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: load(bank) };
+    expect(() => renderMix(base)).toThrow("roomSendDb");
+    expect(() => renderMix({ ...base, roomSendDb: PLAYER_TUNING.roomSendDb })).not.toThrow();
+    const files = ["mix.mjs", "clip.mjs", "sampler.mjs", "talkreview.mjs", "lib/mixer.mjs", "lib/levels.mjs", "lib/loader.mjs", "lib/cardvideo.mjs"];
+    for (const f of files) expect(readFileSync(join(repo, "tools", f), "utf8"), f).not.toMatch(/send\w*\s*[:=]\s*-\s*(20|14)\b/i);
+    const room = roomOf(cfg.mix);
+    expect(room.sendDb).toBe(PLAYER_TUNING.roomSendDb);
+    expect(room.click).toEqual(CLICK);
+    expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, PLAYER_TUNING.roomSendDb), 1);
+    // 6 dB more send is 6 dB more tail; no room, no tail.
+    expect(roomTailOverDryDb(0.5, -8) - roomTailOverDryDb(0.5, -14)).toBeCloseTo(6, 3);
+    expect(Number.isFinite(room.tailOverDryDb)).toBe(true);
+  });
+  it("reads the rule whether it answers with a number or with { gainDb } (the game's own, src/sound/levels.ts), and lists the voices held by their peak with one wording", () => {
+    const samplesOf = () => { throw new Error("nothing is decoded for a listed row"); };
+    const asNumber = levelOf("voice", { lufs: -26.7, peakDb: -1.6 }, samplesOf, cfg.mix, gainDbOf);
+    const asObject = levelOf("voice", { lufs: -26.7, peakDb: -1.6 }, samplesOf, cfg.mix, (cls: string, piece: { lufs: number; peakDb: number }, mix: unknown) => ({ class: cls, gainDb: gainDbOf(cls, piece, mix), missing: null }));
+    expect(asObject.gainDbExact).toBeCloseTo(asNumber.gainDbExact, 9);
+    expect(asObject.heldDb).toBeCloseTo(asNumber.heldDb, 9);
+    expect(asNumber.gainDbExact).toBeCloseTo(cfg.mix.truePeakMaxDb + 1.6, 9);
+    expect(asNumber.heldDb).toBeCloseTo(cfg.mix.voiceLufs + 26.7 - (cfg.mix.truePeakMaxDb + 1.6), 9);
+    expect(heldWords(7.1)).toBe("held by its peak: 7.1 dB under the voice level");
+    const items = {
+      "A.1": { kind: "line", pieces: [{ lufs: -26.7, peakDb: -1.6 }] }, // held: +0.6 by its peak, not +7.7
+      "A.2": { kind: "line", pieces: [{ lufs: -20, peakDb: -6 }] }, // not held: +1 by loudness, +5 by peak
+      "A.3": { kind: "line", pieces: [{ lufs: -22, peakDb: -3.5 }] }, // held by 0.5
+      "bed.x": { kind: "sound", pieces: [{ lufs: -40, peakDb: -1 }] }, // not a voice
+      "A.4": { kind: "line", pieces: [{}] }, // nothing listed: not in the list of the held
+    };
+    const held = heldVoicesOf(items, cfg.mix);
+    expect(held.map((r: { id: string }) => r.id)).toEqual(["A.1", "A.3"]);
+    expect(held[0]).toMatchObject({ gainDb: 0.6, heldDb: 7.1, reason: "held by its peak: 7.1 dB under the voice level" });
+    expect(held[1]).toMatchObject({ gainDb: 2.5, heldDb: 0.5 });
+    // The card of the test talking and the lists use the one wording, and no tool gives a reason of anyone's for the level.
+    const talk = readFileSync(join(repo, "tools", "talkreview.mjs"), "utf8");
+    expect(talk).toContain("heldWords(");
+    for (const f of ["talkreview.mjs", "sampler.mjs", "radiosampler.mjs", "mix.mjs", "clip.mjs", "lib/levels.mjs"]) expect(readFileSync(join(repo, "tools", f), "utf8")).not.toMatch(/sacrifice/i);
+  });
+  it("holds the finished file's peak in every video the tools finish: the samplers, the test talking, the radio sampler and the clip (Decision B49)", () => {
+    for (const f of ["sampler.mjs", "talkreview.mjs", "radiosampler.mjs", "clip.mjs"]) expect(readFileSync(join(repo, "tools", f), "utf8")).toMatch(/holdPeak\(\{[^}]*maxDb: cfg\.mix\.truePeakMaxDb/);
+  });
+  it("says the gain the mix would play a row at without mixing (mixerGainOf), for a listed line and for a bed of the list", () => {
+    const line = mixerGainOf({ tick: 0, id: "C6.21", kind: "line" }, cfg, { base: repo });
+    if (line.gainDb !== null) {
+      expect(line.class).toBe("voice");
+      expect(line.gainDb).toBeCloseTo(Math.min(cfg.mix.voiceLufs - line.lufs, cfg.mix.truePeakMaxDb - line.peakDb), 1);
+      expect(line.lufsFrom).toBe("listed");
+    }
+    const beds = [...bedIdsOf(repo)];
+    const bed = mixerGainOf({ tick: 0, id: beds[0], loop: true }, cfg, { base: repo });
+    expect(bed.class).toBe("bed");
+    if (bed.gainDb !== null) expect(bed.gainDb).toBeCloseTo(cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb - bed.lufs, 1);
+    expect(mixerGainOf({ tick: 0, id: "no.such.sound" }, cfg, { base: repo })).toMatchObject({ class: "sound", gainDb: null });
   });
   it("puts a placed sound more in the ear it is nearer to", () => {
     const bank = { "chip.felt": sine(2000, 0.5, -20) };
@@ -222,7 +315,7 @@ describe("the mixer", () => {
     expect(rms(m.left, 100, RATE - 2000)).toBeGreaterThan(rms(m.left, RATE + 2000, 2 * RATE - 2000) * 1.3);
   });
   it("gives silence of the take's length when no sound has a file", () => {
-    const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null });
+    const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null, roomSendDb: PLAYER_TUNING.roomSendDb });
     expect(m.stats).toMatchObject({ silent: true, played: 0, skipped: 2, samples: 2 * RATE });
     expect(rms(m.left)).toBe(0);
     const bytes = wavBytes(m.left, m.right);
@@ -325,7 +418,7 @@ describe("mix", () => {
     expect(readManifest(join(dir, "no-repo"))).toBeNull();
     const of = (row: Record<string, unknown>, o: Record<string, unknown> = {}) => candidates(plainRow({ tick: 0, ...row }), cfg, { base, manifest, ...o });
     // The row's `take` is the piece's `index`; the record says which stretch of the source the piece is.
-    expect(of({ id: "tick.x", take: 1 })).toEqual([{ file: join(base, "audio/sfx/source/tick.x.take1.remake.wav"), by: "the list's source", piece: { seconds: 0.2, loopSeconds: null }, cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3 }]);
+    expect(of({ id: "tick.x", take: 1 })).toMatchObject([{ file: join(base, "audio/sfx/source/tick.x.take1.remake.wav"), by: "the list's source", piece: { seconds: 0.2, loopSeconds: null }, cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3 }]);
     expect(of({ id: "tick.x" })[0]).toMatchObject({ cut: { start: 0.5, end: 0.7 }, gainDb: 0 });
     // A sound the list does not hold has no file, though one lies under the name the mix used to build.
     expect(existsSync(join(base, "audio/sfx/source/tick.y.take1.wav"))).toBe(true);
@@ -336,7 +429,7 @@ describe("mix", () => {
     expect(of({ id: "out.x" })).toEqual([]);
     expect(of({ id: "out.x", take: 1 })).toEqual([]);
     // A line: the list's source; a line the list does not hold yet: its cut, and never audio/voice/source.
-    expect(of({ id: "L1.01", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L1.01.wav"), by: "the list's source", piece: { seconds: 0.5, loopSeconds: null }, cut: null, gainDb: 0, seconds: 0.5 }]);
+    expect(of({ id: "L1.01", kind: "line" })).toMatchObject([{ file: join(base, "audio/voice/cuts/L1.01.wav"), by: "the list's source", piece: { seconds: 0.5, loopSeconds: null }, cut: null, gainDb: 0, seconds: 0.5 }]);
     expect(of({ id: "L2.02", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L2.02.wav"), by: "audio/voice/cuts", piece: null, cut: null, gainDb: 0, seconds: null }]);
     expect(of({ id: "L3.03", kind: "line" }).map((c: { file: string }) => c.file)).toEqual([join(base, "audio/voice/cuts/L3.03.wav")]);
     const music = cfg.music.radio[0];

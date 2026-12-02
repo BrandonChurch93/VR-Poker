@@ -56,11 +56,11 @@ export const nextTrimDb = (trimDb, readBackTruePeakDb, maxDb, marginDb = PEAK_MA
  * Returns { left, right, trimDb, marginDb, tries: [{ trimDb, handedTruePeakDb, readBackTruePeakDb }], readBack: { truePeakDb, lufs } }
  * and leaves the sound it settled on in `wav`.
  */
-export const holdPeak = ({ left, right, maxDb, wav, marginDb = PEAK_MARGIN_DB, most = 5, coded = null }) => {
+export const holdPeak = ({ left, right, maxDb, wav, marginDb = PEAK_MARGIN_DB, most = 5, coded = null, kbps = AUDIO.kbps }) => {
   mkdirSync(dirname(wav), { recursive: true });
   const through = coded ?? ((file) => {
     const trial = `${file}.trial.m4a`;
-    ffmpeg(["-i", file, "-map", "0:a:0", ...audioArgs(), trial]);
+    ffmpeg(["-i", file, "-map", "0:a:0", ...audioArgs(kbps), trial]);
     const channels = twoChannels(trial);
     rmSync(trial, { force: true });
     return channels;

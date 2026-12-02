@@ -38,11 +38,21 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { OWN, RATE, classOf, plainRow, renderMix, wavBytes } from "./lib/mixer.mjs";
+import { CLICK, OWN, RATE, classOf, levelOf, plainRow, renderMix, roomTailOverDryDb, wavBytes } from "./lib/mixer.mjs";
+import * as ownLevels from "./lib/levels.mjs";
+import { decode, bedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
+
+export { decode, bedIdsOf };
 
 /** The live player's own numbers (src/sound/tuning.ts): the band of the radio's speaker is read from here. */
 export const SOUND_TUNING = (await fromSrc("sound", "tuning.ts")).TUNING;
+// The one rule of a row's gain (the manager's call M31). The game's own, src/sound/levels.ts, is read through
+// tsx as soon as the file is there; until it is on main the mixer's own function with the same rule stands in
+// (tools/lib/levels.mjs). Every record says which one a render used (`levelRule.by`).
+const liveLevels = existsSync(join(root, "src", "sound", "levels.ts")) ? await fromSrc("sound", "levels.ts") : null;
+export const gainDbOf = liveLevels ? liveLevels.gainDbOf : ownLevels.gainDbOf;
+export const RULE = liveLevels ? "src/sound/levels.ts gainDbOf (the game's own, read through tsx)" : ownLevels.RULE;
 
 export const USAGE = "Usage: node tools/mix.mjs --take FILE.take.json [--sounds DIR] [--out FILE.wav] [--from-tick N] [--ticks N] [--no-reverb]";
 
@@ -102,6 +112,8 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
       file, by: "the list's source",
       piece: { seconds: typeof piece.seconds === "number" && piece.seconds > 0 ? piece.seconds : null, loopSeconds: loop },
       cut, gainDb: typeof fact?.gainDb === "number" ? fact.gainDb : 0, seconds: typeof fact?.seconds === "number" && fact.seconds > 0 && !fact.loop ? fact.seconds : null,
+      // What the list says of the shipped piece's level: the mix reads these before it measures anything (M31).
+      listed: { lufs: typeof piece.lufs === "number" ? piece.lufs : undefined, peakDb: typeof piece.peakDb === "number" ? piece.peakDb : undefined, measure: typeof piece.measure === "string" ? piece.measure : undefined },
     });
   }
   if (row.kind === "line" && !file) list.push(whole_(join(base, "audio", "voice", "cuts", `${row.id}.wav`), "audio/voice/cuts"));
@@ -155,26 +167,6 @@ export const pieceOf = (samples, { cut = null, gainDb = 0, seconds = null } = {}
   return y;
 };
 
-/**
- * One channel of a sound file at 48 kHz, as numbers from -1 to 1. A file of two channels is read as their
- * mean: without -rematrix_maxval ffmpeg adds the two at 0.707 each when it writes floats, and a sound that is
- * the same in both ears comes out 3 dB louder than either (MEASURED, Dec 2, 2026).
- */
-export const decode = (file) => {
-  const bytes = ffmpeg(["-i", file, "-map", "0:a:0", "-rematrix_maxval", "1.0", "-ac", "1", "-ar", String(RATE), "-f", "f32le", "-c:a", "pcm_f32le", "-"]);
-  return new Float32Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.length / 4)).slice();
-};
-
-/** The ids of the beds: order 1 of sound/sounds.json, and every loop. */
-export const bedIdsOf = (base = root) => {
-  try {
-    const data = JSON.parse(readFileSync(join(base, "sound", "sounds.json"), "utf8"));
-    return new Set((data.sounds ?? []).filter((s) => s.order === 1 || s.kind === "loop" || s.group === "beds").map((s) => s.id));
-  } catch {
-    return new Set();
-  }
-};
-
 /** Where the player's head is at a tick: the take's head when it has one, else the seat. */
 export const listenerOf = (take, cfg) => {
   const head = take.tracks?.head;
@@ -218,6 +210,43 @@ export const soundLogOf = (take) => {
  */
 export const speakerBand = (row) => (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : row.kind === "music" || row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : null);
 
+/**
+ * The room as this mix builds it, in one number for the record: a test click (CLICK of tools/lib/mixer.mjs)
+ * through the room at the game's own send (TUNING.roomSendDb, src/sound/tuning.ts), the energy of the tail
+ * against the energy of the dry click, in decibels. The browser's room is another build of the same room;
+ * the same number measured there is set beside this one by the sound engine's owner.
+ */
+export const roomOf = (mix) => ({
+  seconds: mix.roomReverbSeconds, sendDb: SOUND_TUNING.roomSendDb, sendFrom: "TUNING.roomSendDb of src/sound/tuning.ts, read through tsx",
+  click: CLICK, tailOverDryDb: Number(roomTailOverDryDb(mix.roomReverbSeconds, SOUND_TUNING.roomSendDb).toFixed(2)),
+  how: "MEASURED: one test click mixed dry and its tail from the room alone; 10 log10 of the tail's energy over the dry click's energy",
+});
+
+/**
+ * The gain the mix would play a row at, without mixing anything (M31: the test that the live player and the
+ * mix agree asks this). `row` is a row of the sound log; the list is public/audio/manifest.json under `base`.
+ * Returns { class, gainDb, lufs, peakDb, lufsFrom, peakFrom, heldByItsPeakDb, file, rule }: the loudness and
+ * the peak are the list's where it has them ("listed"), else measured on the source as the mix loads it
+ * ("measured, not listed"). gainDb is null, with `why`, for a row that has no file.
+ */
+export const mixerGainOf = (row, cfg, { base = root, sounds = null, manifest = readManifest(base), bedIds = bedIdsOf(base) } = {}) => {
+  const r = plainRow(row);
+  const cls = classOf(r, bedIds);
+  const c = candidates(r, cfg, { sounds, base, manifest }).find((x) => existsSync(x.file));
+  if (!c) return { class: cls, gainDb: null, why: whyNot(r, { manifest }), rule: RULE };
+  let samples = null;
+  const samplesOf = () => {
+    if (!samples) {
+      const source = decode(c.file);
+      samples = roadOf(c, source.length / RATE).road === "b" ? pieceOf(source, c) : source;
+    }
+    return samples;
+  };
+  const l = levelOf(cls, c.listed ?? null, samplesOf, cfg.mix, gainDbOf);
+  const num = (v) => (Number.isFinite(v) ? Number(v.toFixed(2)) : null);
+  return { class: cls, gainDb: num(l.gainDbExact), lufs: num(l.fileLufs), peakDb: num(l.filePeakDb), from: l.lufsFrom, lufsFrom: l.lufsFrom, peakFrom: l.peakFrom, heldByItsPeakDb: num(l.heldDb), file: shown(c.file), rule: RULE };
+};
+
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
 export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true } = {}) => {
   const span = ticks ?? take.ticks - fromTick;
@@ -227,10 +256,12 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   const decoded = new Map();
   const used = {};
   const missing = {};
+  const listedOf = new Map();
   const load = (row) => {
     const key = `${row.kind}|${row.id}|${row.take}`;
     if (!cache.has(key)) {
       const c = candidates(row, cfg, { sounds, base, manifest }).find((x) => existsSync(x.file));
+      listedOf.set(key, c?.listed ?? null);
       if (c && !decoded.has(c.file)) decoded.set(c.file, decode(c.file));
       const source = c ? decoded.get(c.file) : null;
       const road = c ? roadOf(c, source.length / RATE) : null;
@@ -244,7 +275,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, speakerBand });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, roomSendDb: SOUND_TUNING.roomSendDb, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -254,7 +285,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     if (fromTick + span < take.ticks) for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n;
     return y;
   };
-  return { ...all, left: cut(all.left), right: cut(all.right), used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
+  return { ...all, left: cut(all.left), right: cut(all.right), rule: RULE, used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
 };
 
 const run = async (argv) => {
@@ -283,7 +314,7 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, room: roomOf(cfg.mix), levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
