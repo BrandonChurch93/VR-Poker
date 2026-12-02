@@ -1,0 +1,253 @@
+{
+ "id": "A7.13",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.267,
+ "frames": 137,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Dealer",
+   "sounds": "D IY1 L ER0",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.422
+  },
+  {
+   "word": "wins",
+   "sounds": "W IH1 N Z",
+   "from": "dictionary",
+   "start": 0.479,
+   "end": 0.707
+  },
+  {
+   "word": "funny",
+   "sounds": "F AH1 N IY0",
+   "from": "dictionary",
+   "start": 0.82,
+   "end": 1.105
+  },
+  {
+   "word": "how",
+   "sounds": "HH AW1",
+   "from": "dictionary",
+   "start": 1.162,
+   "end": 1.333
+  },
+  {
+   "word": "that",
+   "sounds": "DH AE1 T",
+   "from": "dictionary",
+   "start": 1.39,
+   "end": 1.618
+  },
+  {
+   "word": "works",
+   "sounds": "W ER1 K S",
+   "from": "dictionary",
+   "start": 1.675,
+   "end": 1.96
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.141
+  },
+  {
+   "word": 0,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.141,
+   "end": 0.27
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.27,
+   "end": 0.331
+  },
+  {
+   "word": 0,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.331,
+   "end": 0.422
+  },
+  {
+   "word": 1,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 0.479,
+   "end": 0.514
+  },
+  {
+   "word": 1,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.514,
+   "end": 0.601
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.601,
+   "end": 0.648
+  },
+  {
+   "word": 1,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.648,
+   "end": 0.707
+  },
+  {
+   "word": 2,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.82,
+   "end": 0.886
+  },
+  {
+   "word": 2,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.886,
+   "end": 0.984
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.984,
+   "end": 1.037
+  },
+  {
+   "word": 2,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.037,
+   "end": 1.105
+  },
+  {
+   "word": 3,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.162,
+   "end": 1.192
+  },
+  {
+   "word": 3,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.192,
+   "end": 1.333
+  },
+  {
+   "word": 4,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.39,
+   "end": 1.461
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.461,
+   "end": 1.568
+  },
+  {
+   "word": 4,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.568,
+   "end": 1.618
+  },
+  {
+   "word": 5,
+   "sound": "W",
+   "closed": false,
+   "teeth": false,
+   "start": 1.675,
+   "end": 1.72
+  },
+  {
+   "word": 5,
+   "sound": "ER1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.72,
+   "end": 1.832
+  },
+  {
+   "word": 5,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.832,
+   "end": 1.885
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.885,
+   "end": 1.96
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Dealer",
+  "funny",
+  "works"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}

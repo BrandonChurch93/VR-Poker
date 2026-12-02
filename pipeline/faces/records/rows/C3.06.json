@@ -1,0 +1,225 @@
+{
+ "id": "C3.06",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.067,
+ "frames": 125,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "To",
+   "sounds": "T UW1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.192
+  },
+  {
+   "word": "your",
+   "sounds": "Y AO1 R",
+   "from": "dictionary",
+   "start": 0.248,
+   "end": 0.472
+  },
+  {
+   "word": "health",
+   "sounds": "HH EH1 L TH",
+   "from": "dictionary",
+   "start": 0.528,
+   "end": 0.864
+  },
+  {
+   "word": "You'll",
+   "sounds": "Y UW1 L",
+   "from": "dictionary",
+   "start": 0.976,
+   "end": 1.312
+  },
+  {
+   "word": "need",
+   "sounds": "N IY1 D",
+   "from": "dictionary",
+   "start": 1.368,
+   "end": 1.593
+  },
+  {
+   "word": "it",
+   "sounds": "IH1 T",
+   "from": "dictionary",
+   "start": 1.649,
+   "end": 1.761
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.116
+  },
+  {
+   "word": 0,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.116,
+   "end": 0.192
+  },
+  {
+   "word": 1,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.248,
+   "end": 0.296
+  },
+  {
+   "word": 1,
+   "sound": "AO1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.296,
+   "end": 0.416
+  },
+  {
+   "word": 1,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.416,
+   "end": 0.472
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.528,
+   "end": 0.566
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.566,
+   "end": 0.706
+  },
+  {
+   "word": 2,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.706,
+   "end": 0.771
+  },
+  {
+   "word": 2,
+   "sound": "TH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.771,
+   "end": 0.864
+  },
+  {
+   "word": 3,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.976,
+   "end": 1.048
+  },
+  {
+   "word": 3,
+   "sound": "UW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.048,
+   "end": 1.228
+  },
+  {
+   "word": 3,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 1.228,
+   "end": 1.312
+  },
+  {
+   "word": 4,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.368,
+   "end": 1.428
+  },
+  {
+   "word": 4,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.428,
+   "end": 1.54
+  },
+  {
+   "word": 4,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.54,
+   "end": 1.593
+  },
+  {
+   "word": 5,
+   "sound": "IH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.649,
+   "end": 1.725
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.725,
+   "end": 1.761
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "health",
+  "You'll"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.6
+  ],
+  [
+   59,
+   "sceptical",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

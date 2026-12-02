@@ -8,6 +8,10 @@ import { fileURLToPath } from "node:url";
 import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, MEASURES, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
+// @ts-expect-error plain JavaScript helper
+import { PEAK_MARGIN_DB, nextTrimDb, holdPeak } from "../tools/lib/cardvideo.mjs";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (...p: string[]) => JSON.parse(readFileSync(join(repo, ...p), "utf8"));
@@ -197,5 +201,61 @@ describe("the samplers: the cards' times and the levels", () => {
     const plan1 = planOf(tinySounds, tinyManifest)[1];
     const cards = cardsOf(plan1, timelineOf(plan1.items, fps), "x", held);
     expect(cards[0].blocks.some((b: any) => b.text === words)).toBe(true);
+  });
+});
+
+describe("the peak limit is held on the finished file's sound, not on what is handed to the coder", () => {
+  it("takes nothing off while the peak read back holds, and the overshoot with a margin when it does not", () => {
+    expect(nextTrimDb(0, -1.0, -1)).toBe(0);
+    expect(nextTrimDb(0, -1.3, -1)).toBe(0);
+    expect(nextTrimDb(0, -0.96, -1)).toBeCloseTo(0.04 + PEAK_MARGIN_DB, 9);
+    // A second overshoot is added to what was already taken.
+    expect(nextTrimDb(0.14, -0.99, -1)).toBeCloseTo(0.14 + 0.01 + PEAK_MARGIN_DB, 9);
+  });
+
+  it("lowers the one gain of the whole sound until the peak read back after the coder is at or under the limit", () => {
+    const dir = mkdtempSync(join(tmpdir(), "vrp-peak-"));
+    try {
+      const a = new Float32Array(RATE);
+      const amp = Math.pow(10, -1.01 / 20);
+      for (let i = 0; i < a.length; i++) a[i] = amp * Math.sin((2 * Math.PI * 440 * i) / RATE);
+      const louder = Math.pow(10, 0.05 / 20);
+      let trim = 0;
+      const coded = () => {
+        const g = louder * Math.pow(10, -trim / 20);
+        const c = a.map((v) => v * g);
+        return [c, c.slice()];
+      };
+      // Follow the rule by hand with the same coder: the trim the helper settles on must be this one.
+      const first = truePeakDb(coded());
+      expect(first).toBeGreaterThan(-1);
+      const want = nextTrimDb(0, first, -1);
+      const tries: number[] = [];
+      const held = holdPeak({
+        left: a, right: a.slice(), maxDb: -1, wav: join(dir, "t.wav"),
+        coded: () => {
+          trim = tries.length === 0 ? 0 : want;
+          tries.push(trim);
+          return coded();
+        },
+      });
+      expect(held.tries.length).toBe(2);
+      expect(held.trimDb).toBeCloseTo(want, 3);
+      expect(held.tries[0].readBackTruePeakDb).toBeGreaterThan(-1);
+      expect(held.readBack.truePeakDb).toBeLessThanOrEqual(-1);
+      // Nothing but one gain: the sound it settled on is the sound it was given, times one number.
+      const g = Math.pow(10, -held.trimDb / 20);
+      for (const i of [0, 1000, 20000, 47999]) expect(held.left[i]).toBeCloseTo(a[i] * g, 4);
+      // A sound whose peak holds is left as it is, in one try.
+      const quiet = a.map((v) => v * 0.5);
+      const same = holdPeak({ left: quiet, right: quiet.slice(), maxDb: -1, wav: join(dir, "q.wav"), coded: () => [quiet, quiet] });
+      expect(same.trimDb).toBe(0);
+      expect(same.tries.length).toBe(1);
+      expect(same.left).toBe(quiet);
+      // A coder that never holds is a failure said aloud, not a file.
+      expect(() => holdPeak({ left: a, right: a, maxDb: -1, wav: join(dir, "n.wav"), coded: () => [a.map(() => 1), a.map(() => 1)], most: 3 })).toThrow(/still/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

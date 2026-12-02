@@ -1,0 +1,75 @@
+{
+  "note": "How much each man's face does in a line. Starting numbers by the owner of pipeline/faces (Dec 2, 2026), from kit/14-FACES.md: section 4 (Sal big, Vince still and small, Donnie quick and loose) and section 5 ('One accent a phrase is plenty for Vince; Donnie gets more'). Not judged by anyone yet: nobody in the build can watch them move. jawFromLoudness: how far jawOpen goes on the loudest moment, on top of the speech shapes. accentsAPhrase: the most words leaned on in one phrase. browAccent: how far a brow goes on such a word. nodDegrees: the head's dip on it. lidAccent: the lid's share of it.",
+  "men": {
+    "Sal": {
+      "jawFromLoudness": 0.3,
+      "accentsAPhrase": 2,
+      "browAccent": 0.4,
+      "nodDegrees": 3,
+      "lidAccent": 0.2,
+      "own": {
+        "sal_cigarClench": 1
+      }
+    },
+    "Vince": {
+      "jawFromLoudness": 0.15,
+      "accentsAPhrase": 1,
+      "browAccent": 0.22,
+      "nodDegrees": 1.5,
+      "lidAccent": 0.12,
+      "own": {
+        "vince_toothpickBite": 1
+      }
+    },
+    "Donnie": {
+      "jawFromLoudness": 0.34,
+      "accentsAPhrase": 3,
+      "browAccent": 0.5,
+      "nodDegrees": 3.5,
+      "lidAccent": 0.25,
+      "own": {}
+    }
+  },
+  "mouthLead": {
+    "note": "How far the mouth leads the tool that timed the words, on voiced lines. Reason, MEASURED Dec 2, 2026, 5:04 AM MT by the owner of pipeline/faces on the lossless cuts of the 69 rows whose timing passed the check (origin/agent/pipeline-sound at 28d0bdd; slices of 0.01 s; sounding = within 40 dB of the file's loudest slice): after a quiet of 0.15 s or more inside a line, the next word's start sits a median 0.062 s after the sound returns (29 words; lowest -0.004 s, highest 0.231 s, 6 over 0.1 s), and the word before the quiet ends a median 0.151 s before the sound stops (lowest 0.033 s, highest 0.369 s). The manager's own rough measure on 59 rows gave 0.065 s and 0.148 s. So the tool marks the heart of a word, not its first and last sound. `seconds` is that median: the first sound of the line's first word, and of every word that follows a quiet of `quietSeconds` or more, starts that much before the tool's time. Inside running speech nothing is known of the tool's lateness, so those sounds keep the tool's time. Two things were tried and not kept, MEASURED on Sal's 30 voiced lines on checked timing against faces.checks.jawLoudnessCorrelationMin 0.5: moving every sound of a line 0.062 s early left 29 of 30 lines at or over 0.5 (lowest 0.433; the open sounds leave the loud heart of their word); holding the last sound of a word to where the sound stops (`holdToTheSound` true) left 29 of 30 (lowest 0.489). As kept: 30 of 30, lowest 0.544, median 0.754 (with no lead at all: 30 of 30, lowest 0.554, median 0.753). After the tool's end of a word the jaw still follows the sound through jawFromLoudness. Nobody in the build has heard a line or watched a mouth move: kit/14, section 7 has this judged on Sal by reviewers who can watch with sound. To change it, change the numbers here and run `npm run faces -- --all`.",
+    "seconds": 0.062,
+    "quietSeconds": 0.15,
+    "holdToTheSound": false
+  },
+  "followTheSound": {
+    "note": "The mouth of a voiced line follows the sound itself, so the jaw goes with the loudness (kit/14, section 5) and a word the timing puts where there is no sound does not move the mouth far. An open speech shape (aa, E, I, O, U) reaches from `openQuiet` of itself in silence to all of itself on the line's loudest moment. Every other speech shape, but a closure and a lip-to-teeth hold, reaches from `otherQuiet` to all of itself once the loudness is at `otherFullAt` of the loudest. A silent row has no sound to follow: its shapes are used as the letters give them.",
+    "openQuiet": 0.3,
+    "otherQuiet": 0.4,
+    "otherFullAt": 0.4
+  },
+  "atAClosure": {
+    "note": "Shapes pushed to nothing while the lips are shut, and for the lip-to-teeth hold, so a grin, a sneer or the jaw never tears a closure open. MEASURED on Sal's head (film .glb of Dec 2, 2026, 4:32 AM MT) with viseme_PP at 1: jawOpen opens the lips by 39.5 mm, mouthFunnel by 13.3 mm, mouthShrugUpper by 2.5 mm; every other shape leaves them shut. The lip lifters and the sneer open viseme_FF by about 5 mm. The list is by NAME and holds for any head; `npm run faces -- score` proves it again on the mesh.",
+    "openers": [
+      "jawOpen",
+      "mouthFunnel",
+      "mouthShrugUpper",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "tongueOut"
+    ]
+  },
+  "whileTalking": {
+    "note": "Shapes of the rest face and of the mood that press or shut the lips are eased to `keep` of themselves while the man talks, so the mouth can open on its words. MEASURED on Sal's head: his neutral preset's mouthShrugLower 0.6 alone lifts the lower lip 6.2 mm and leaves 0.97 mm between the lips on viseme_nn.",
+    "keep": 0.15,
+    "pressers": [
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthClose",
+      "mouthPucker",
+      "mouthFunnel"
+    ]
+  }
+}

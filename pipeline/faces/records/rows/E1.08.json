@@ -1,0 +1,119 @@
+{
+ "id": "E1.08",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Uncle",
+   "sounds": "AH1 NG K AH0 L",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.413
+  },
+  {
+   "word": "Sal",
+   "sounds": "S AE1 L",
+   "from": "dictionary",
+   "start": 0.48,
+   "end": 0.68
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.185
+  },
+  {
+   "word": 0,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.185,
+   "end": 0.241
+  },
+  {
+   "word": 0,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.241,
+   "end": 0.291
+  },
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.291,
+   "end": 0.364
+  },
+  {
+   "word": 0,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.364,
+   "end": 0.413
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.48,
+   "end": 0.543
+  },
+  {
+   "word": 1,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.543,
+   "end": 0.636
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.636,
+   "end": 0.68
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "Uncle"
+ ],
+ "mood": [
+  [
+   0,
+   "hurt",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

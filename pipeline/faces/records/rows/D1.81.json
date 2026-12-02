@@ -1,0 +1,207 @@
+{
+ "id": "D1.81",
+ "man": "Sal",
+ "route": "letters",
+ "silent": false,
+ "seconds": 2.29,
+ "frames": 138,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.81.timing.passed",
+  "file": "public/audio/opus/voice/D1.81.json",
+  "sha": "c6949e58a7297e38"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 2,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "And",
+   "sounds": "AH0 N D",
+   "from": "dictionary",
+   "start": 0.141,
+   "end": 0.291
+  },
+  {
+   "word": "company",
+   "sounds": "K AH1 M P AH0 N IY2",
+   "from": "dictionary",
+   "start": 0.402,
+   "end": 0.904
+  },
+  {
+   "word": "never",
+   "sounds": "N EH1 V ER0",
+   "from": "dictionary",
+   "start": 1.105,
+   "end": 1.366
+  },
+  {
+   "word": "knows",
+   "sounds": "N OW1 Z",
+   "from": "dictionary",
+   "start": 1.466,
+   "end": 1.888
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.079,
+   "end": 0.203
+  },
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.203,
+   "end": 0.25
+  },
+  {
+   "word": 0,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.25,
+   "end": 0.291
+  },
+  {
+   "word": 1,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 0.402,
+   "end": 0.452
+  },
+  {
+   "word": 1,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.452,
+   "end": 0.559
+  },
+  {
+   "word": 1,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.559,
+   "end": 0.616
+  },
+  {
+   "word": 1,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.616,
+   "end": 0.665
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.665,
+   "end": 0.74
+  },
+  {
+   "word": 1,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.74,
+   "end": 0.797
+  },
+  {
+   "word": 1,
+   "sound": "IY2",
+   "closed": false,
+   "teeth": false,
+   "start": 0.797,
+   "end": 0.904
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.043,
+   "end": 1.153
+  },
+  {
+   "word": 2,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.153,
+   "end": 1.243
+  },
+  {
+   "word": 2,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.243,
+   "end": 1.303
+  },
+  {
+   "word": 2,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.303,
+   "end": 1.366
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.466,
+   "end": 1.557
+  },
+  {
+   "word": 3,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.557,
+   "end": 1.774
+  },
+  {
+   "word": 3,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 1.774,
+   "end": 1.888
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "company",
+  "never"
+ ],
+ "mood": [
+  [
+   0,
+   "warm",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.81.wav"
+}

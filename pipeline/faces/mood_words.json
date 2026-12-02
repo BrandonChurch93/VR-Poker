@@ -1,0 +1,20 @@
+{
+  "note": "Which mood a row wears, read from the words of its `how` (script/lines.json). Used ONCE by `npm run faces -- moods` to make row_moods.json, which is committed and is what the bake reads; the bake never guesses a mood. A `how` with ', then' in it is cut there and each part gets its own mood. In a part, the first word found in a list below wins; the words of `flat` win only when no other list has a word. No word found: `plain`. `strong` and `soft` words move the strength. `to: himself` makes it smaller. A wordless row (a cue or a sound, which has no `how`) takes the mood of its kind of sound. Starting lists by the owner of pipeline/faces (Dec 2, 2026); nobody has judged them.",
+  "strength": { "usual": 0.6, "strong": 0.9, "soft": 0.4, "toHimselfTimes": 0.7, "plain": 0.5 },
+  "strong": ["very", "big", "loud", "louder", "shouting", "outraged", "overjoyed", "thrilled", "panicked", "horrified", "bursting", "furious", "real", "high"],
+  "soft": ["little", "mild", "mildly", "half", "almost", "barely", "quiet", "small", "under", "low", "lower", "hushed", "whisper", "whispered"],
+  "moods": {
+    "stern": ["outraged", "shouting", "warning", "stern", "angry", "furious", "accusing", "offended", "indignant", "snapping", "disgusted", "sharp", "sharper", "annoyed", "cutting", "ruling", "protective", "serious"],
+    "alarmed": ["surprised", "startled", "panicked", "panic", "alarmed", "alarm", "horrified", "stunned", "amazed", "awed", "shocked", "caught", "thrown", "worried", "nervous", "baffled"],
+    "hurt": ["wounded", "hurt", "pleading", "whining", "sorry", "wistful", "sinking", "regret", "sheepish", "guilty"],
+    "amused": ["laughing", "laugh", "amused", "joking", "grinning", "delighted", "thrilled", "overjoyed", "gleeful", "cracking", "enjoying", "relishing", "triumphant", "bursting", "gloating"],
+    "sceptical": ["dry", "suspicious", "mock", "disbelieving", "needling", "wary", "unkind", "pointed", "testing", "accusing", "obvious"],
+    "sly": ["sly", "smug", "cocky", "innocent", "covering", "boasting", "brag", "hushed", "whisper", "whispered", "stalling", "coaxing"],
+    "grudging": ["gruff", "grudging", "sour", "grumbling", "complaint", "defensive", "bad"],
+    "eager": ["eager", "excited", "hopeful", "bright", "curious", "hooked", "selling", "pitch", "impressed", "admiring", "climbing", "announcing", "barker"],
+    "warm": ["pleased", "proud", "pride", "warm", "happy", "cheerful", "friendly", "fond", "generous", "gentle", "host", "pleasant", "kind", "tender", "content", "courteous", "grand", "vindicated", "helpful", "sympathy", "honest", "sincere", "earnest", "easy", "breezy"],
+    "tired": ["tired", "bored", "patient", "patience", "sigh", "slow", "slower", "resigned"],
+    "flat": ["flat", "plain", "call", "dealer", "fact", "facts", "report", "level", "routine", "offhand", "casual", "unbothered", "calm", "business", "businesslike", "mild", "mildly", "quiet", "final", "firm", "brisk", "prompt", "counting"]
+  },
+  "wordless": { "laugh": ["amused", 0.7], "scoff": ["sceptical", 0.6], "sigh": ["tired", 0.6], "groan": ["grudging", 0.6], "gasp": ["alarmed", 0.7], "cough": ["plain", 0.5], "hum": ["plain", 0.5], "sound": ["plain", 0.5] }
+}
