@@ -333,6 +333,12 @@ describe("the pieces and the loops", () => {
     expect(sound.parts().player?.stats().notLoaded).toBe(deals);
     expect(startsOf(audio, 8).length).toBe(5);
     expect(sound.statsLine()).toContain(`${deals} skipped for a file not loaded`);
+    // The first of them are kept by name, with the tick and the state the file was in.
+    const skipped = sound.parts().player?.stats().skipped ?? [];
+    expect(skipped.length).toBe(Math.min(deals, TUNING.skippedKept));
+    const first = world.sound.events.find((e) => e.id === "cards.deal");
+    expect(skipped[0]).toEqual({ id: "cards.deal", tick: first?.tick, piece: first?.take, file: "missing" });
+    expect(sound.statsLine()).toContain(`cards.deal piece ${(first?.take ?? 0) + 1} at tick ${first?.tick}: its file was missing`);
   });
 });
 

@@ -46,7 +46,7 @@ describe("the gain that brings a piece to music.matchLufs", () => {
 
 describe("the music in the list that ships (public/audio/manifest.json)", () => {
   const pieces = musicPieces(config);
-  const items = Object.entries(list.items as Record<string, { kind: string; pieces: { file: string; seconds: number; lufs: number; peakDb: number; loop: unknown }[]; credit: string; title: string; firstLoad: boolean }>).filter(([, x]) => x.kind === "music");
+  const items = Object.entries(list.items as Record<string, { kind: string; pieces: { file: string; seconds: number; lufs: number; measure?: string; peakDb: number; loop: unknown }[]; credit: string; title: string; firstLoad: boolean }>).filter(([, x]) => x.kind === "music");
 
   it("holds one item of kind music for each piece of the config, and no other", () => {
     expect(items.map(([id]) => id).sort()).toEqual(pieces.map((p: { id: string }) => p.id).sort());
@@ -62,7 +62,13 @@ describe("the music in the list that ships (public/audio/manifest.json)", () => 
       const p = pieces.find((x: { id: string }) => x.id === id);
       expect(item.pieces.length).toBe(1);
       expect(Math.abs(item.pieces[0].seconds - p.seconds)).toBeLessThanOrEqual(1);
-      expect(Math.abs(item.pieces[0].lufs - config.music.matchLufs)).toBeLessThanOrEqual(0.5);
+      // Decision B64: the list's lufs is the mix's own reading of the shipped file (one channel), with its measure.
+      // The match to music.matchLufs is checked on the record's two-channel reading, in the next test.
+      const first = Object.keys(list.record.sets)[0];
+      const rec = list.record.music.find((e: { id: string }) => e.id === id).files[first];
+      expect(item.pieces[0].lufs).toBe(rec.lufs);
+      expect(item.pieces[0].measure).toBe("integrated, gated (BS.1770)");
+      expect(item.pieces[0].lufs).toBeLessThanOrEqual(rec.twoChannelLufs);
       expect(item.pieces[0].peakDb).toBeLessThanOrEqual(config.mix.truePeakMaxDb);
       expect(item.pieces[0].loop).toBe(null);
       expect(item.credit).toBe(creditLine(config, p.title));
@@ -78,7 +84,9 @@ describe("the music in the list that ships (public/audio/manifest.json)", () => 
         expect(statSync(join(root, f.file)).size).toBe(f.bytes);
         expect(f.bytes).toBeLessThanOrEqual(config.budgets.site.largestFileMb * 1e6);
         expect(f.readBack.pass).toBe(true);
-        expect(Math.abs(f.lufs - config.music.matchLufs)).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(f.twoChannelLufs - config.music.matchLufs)).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(f.twoChannelLevelLufs - f.twoChannelLufs)).toBeLessThanOrEqual(0.5);
+        expect(typeof f.lufs).toBe("number");
       }
     }
     for (const name of Object.keys(list.record.sets)) expect(readdirSync(join(root, "public/audio", name, "music")).length).toBe(pieces.length);

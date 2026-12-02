@@ -87,10 +87,16 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   const mode: Mode = o.mode ?? "capture";
   const autoplay = mode === "autopilot" ? true : (o.autoplay ?? preset.autoplay);
   const playedByHands = o.byHands ?? preset.byHands === true;
+  // The stacked decks, the scripted moves and the picked rows of a preset are a take's alone.
+  const forTake = mode === "capture" ? preset : null;
 
   const make = (seed: number) => {
     const cards = o.cards && o.cards.length ? o.cards : null;
-    const set = makeSystems({ stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : undefined, playerByHands: playedByHands });
+    const set = makeSystems({
+      stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : forTake?.decks,
+      playerByHands: playedByHands,
+      picks: forTake?.picks,
+    });
     const memory = o.memory ?? preset.memory;
     const engine = createEngine({
       seed,
@@ -108,7 +114,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     // A night played by hands: while autoplay is on, the made-up player's scripted hands are the inputs;
     // while it is off, whatever source is given (the script's rows, the page's).
     let other: InputSource = scriptedSource([], config);
-    const byHands = playedByHands ? autoplayHands(playerHands(config, tablePort, engine.ctx.random), { name: "scripted", at: (tick, world) => other.at(tick, world) }) : null;
+    const byHands = playedByHands ? autoplayHands(playerHands(config, tablePort, engine.ctx.random, forTake?.moves ? { override: forTake.moves } : {}), { name: "scripted", at: (tick, world) => other.at(tick, world) }) : null;
     if (byHands) engine.setSource(byHands);
     const setSource = (source: InputSource) => {
       if (byHands) other = source;
@@ -122,7 +128,8 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     return { engine, set, reached, setSource };
   };
 
-  let seed = o.seed ?? preset.seed ?? config.seed;
+  let seed = forTake?.ownSeed && preset.seed !== undefined ? preset.seed : (o.seed ?? preset.seed ?? config.seed);
+  if (forTake?.ownSeed && o.seed !== undefined && o.seed !== null && o.seed !== seed) notes.push(`VR Poker: ${name} is made with its own seed ${seed}; seed=${o.seed} is not used.`);
   let made = make(seed);
   if (!made.reached && preset.seed !== undefined && seed !== preset.seed) {
     notes.push(`VR Poker: the night of seed ${seed} never comes to ${name}; using seed ${preset.seed}.`);
@@ -161,6 +168,8 @@ export interface WorldTake {
   /** The row said at the take's start by the review menu's `line`, or null. */
   line: string | null;
   captions: boolean;
+  /** Only in the take of a review piece (the preset review.hand): what the take says about itself. Its `head` is for the file's card. */
+  review?: unknown;
   /** The inputs, by tick counted from the take's start. */
   script: ScriptRow[];
   /** For each part of the world: [ticks into the take, the part as it is from then on], written only when it changed. */
@@ -224,6 +233,7 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
     cards: o.cards && o.cards.length ? o.cards.map((c) => ({ rank: c.rank, suit: c.suit })) : null,
     line: o.line ?? null,
     captions: engine.world.ui.captionsOn,
+    ...(gamePresets[night.preset].record ? { review: gamePresets[night.preset].record!() } : {}),
     script: cleanScript(o.script ?? []),
     slices,
     sound: JSON.parse(JSON.stringify(engine.world.sound.events)) as SoundEvent[],

@@ -3,9 +3,11 @@
 // every phase of a hand and the keys hand. One per gag and per bought thing comes in Phase 6.
 import type { ClockNumbers } from "../core/tick";
 import type { World } from "../core/world";
-import type { GameEvent } from "../game/events";
+import type { Card, GameEvent, TableView } from "../game/events";
+import type { PlayerInput, Step } from "../game/game";
 import { defaultHands } from "../scenes/phase0/sim";
-import type { TalkMemory } from "../talk";
+import type { TalkMemory, TalkPicks } from "../talk";
+import { REVIEW_HAND_NUMBER, REVIEW_HAND_SEED, reviewHandDeck, reviewHandMoves, reviewHandPicks, reviewHandRecord } from "./reviewhand";
 import type { HandMove } from "./take";
 
 export interface Preset {
@@ -38,6 +40,17 @@ export interface GamePreset {
   /** True: the whole night of this preset is played by hands: the real hands and the real move reader of
    *  src/hands are in the list, and the made-up player plays with scripted hands (autoplayHands). */
   byHands?: boolean;
+  /** The four below are read in a take alone (mode "capture"); a live night of the preset has none of them. */
+  /** True: the take is made with the preset's own seed whatever seed is named (the seed is part of the piece). */
+  ownSeed?: boolean;
+  /** The deck of a hand in place of a shuffled one. */
+  decks?: (handNumber: number, deal: number) => Card[] | null;
+  /** The scripted player's own move at a step, in place of the made-up player's; undefined leaves it to him. Needs byHands. */
+  moves?: (step: Step, view: TableView) => PlayerInput | undefined;
+  /** The rows of a review piece said in place of drawn ones (src/talk/engine.ts, TalkPicks). Only review.hand has them. */
+  picks?: TalkPicks;
+  /** What the take writes down about itself (WorldTake.review). */
+  record?: () => unknown;
 }
 
 const happened = (test: (e: GameEvent) => boolean) => (world: World) => world.game.happenings.some(test);
@@ -68,6 +81,25 @@ export const gamePresets: Record<string, GamePreset> = {
   // of the night and hand_ended comes 6,561 ticks into the take (109.35 s), with no move refused. 114 s is
   // 6,840 ticks: the whole hand and 279 ticks (4.65 s) after its end.
   "hand.whole": { what: "One whole hand, played by the made-up player's hands, from the first ante of the night to the hand's end.", seconds: 114, reached: kind("ante_called"), autoplay: true, byHands: true },
+  // The take for the ninth review file (kit/11-TALK.md, section 8). All of it is in src/capture/reviewhand.ts.
+  "review.hand": {
+    what: "The review piece \"One hand at the table\" as it sounds in the room: the second hand of a later night, scripted, saying the piece's 23 rows.",
+    // MEASURED Dec 2, 2026, in the page (npm run take), seed 27: the take starts at tick 8,252 of the night; the last of
+    // the 23 rows ends 9,386 ticks in and hand_ended comes 9,507 ticks in (158.45 s). 160 s is 9,600 ticks: the whole
+    // hand and 93 ticks (1.55 s) after its end, before the ante of the next hand is called.
+    seconds: 160,
+    memory: { nightsPlayed: 3, lastNightBust: false, heard: [] },
+    // The take starts where hand 1 ends, so the ante call of the piece's hand (A1.02) is inside the take.
+    reached: happened((e) => e.kind === "hand_ended" && e.hand === REVIEW_HAND_NUMBER - 1),
+    seed: REVIEW_HAND_SEED,
+    ownSeed: true,
+    autoplay: true,
+    byHands: true,
+    decks: reviewHandDeck,
+    moves: reviewHandMoves,
+    picks: reviewHandPicks,
+    record: reviewHandRecord,
+  },
   "keys.offer": { what: "The keys hand: the player is out of money and Sal offers a hand for the car keys.", seconds: 30, reached: kind("keys_offered"), seed: 3, autoplay: false },
   "keys.hand": { what: "The keys hand, with the keys staked, played by the made-up player.", seconds: 60, reached: kind("keys_staked"), seed: 3, autoplay: true },
 };

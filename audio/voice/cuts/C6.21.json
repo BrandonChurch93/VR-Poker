@@ -41,12 +41,12 @@
   {
    "c": "h",
    "start": 2.25,
-   "end": 2.73
+   "end": 2.42
   },
   {
    "c": ".",
-   "start": 2.73,
-   "end": 2.738
+   "start": 2.42,
+   "end": 2.42
   }
  ],
  "matched": "letter for letter",
@@ -55,7 +55,7 @@
   {
    "w": "Heh.",
    "start": 2.17,
-   "end": 2.73
+   "end": 2.42
   }
  ],
  "timing": {
@@ -74,6 +74,48 @@
   "firstWordAfterSound": 2.14,
   "outsideTheSoundAsItCame": [
    "Heh."
-  ]
- }
+  ],
+  "endMovedToTheSound": {
+   "words": [
+    {
+     "w": "Heh.",
+     "from": 2.73,
+     "to": 2.42
+    }
+   ],
+   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.93,
+   "end": 2.17
+  },
+  {
+   "c": "H",
+   "start": 2.17,
+   "end": 2.21
+  },
+  {
+   "c": "e",
+   "start": 2.21,
+   "end": 2.25
+  },
+  {
+   "c": "h",
+   "start": 2.25,
+   "end": 2.73
+  },
+  {
+   "c": ".",
+   "start": 2.73,
+   "end": 2.738
+  }
+ ]
 }
