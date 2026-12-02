@@ -18,6 +18,7 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
+import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
@@ -171,7 +172,11 @@ export const createStage = (o: StageOptions) => {
     }
     return gameBuilding;
   };
-  const grade = () => ({ exposure: look.exposure, gain: look.grade.gain as [number, number, number], lift: look.grade.lift as [number, number, number], saturation: look.grade.saturation, toneCurve: diagnostic === "linear" ? "none" : look.toneCurve });
+  // The grade's numbers come from the one place every folder reads them (src/world, kit/REQUESTS.md row 5).
+  const grade = () => {
+    const g = gradeNumbers();
+    return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
+  };
   const count = (samples: number) => {
     // Reading one pixel back makes the call wait until the frame is really drawn.
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -551,10 +556,12 @@ export const createStage = (o: StageOptions) => {
         });
         // The session draws straight to the headset, so the grade runs at the end of every material there
         // (src/core/headsetgrade.ts): the tone curve at the exposure, then gain, lift and saturation, as the
-        // Sampler runs them on the page. No lens in a headset (kit/04, section 4). One sample a frame: whether
-        // a session wants the shutter's samples is not said in the kit. FOR NOW for that one point.
+        // Sampler runs them on the page. The numbers are the world's (src/world, kit/REQUESTS.md row 5).
+        // No lens in a headset (kit/04, section 4). One sample a frame: whether a session wants the shutter's
+        // samples is not said in the kit. FOR NOW for that one point.
         // Open item for the Look lock (Phase 3): the look in the headset, seen in a headset.
-        useHeadsetGrade(renderer, { exposure: look.exposure, toneCurve: look.toneCurve, gain: [look.grade.gain[0], look.grade.gain[1], look.grade.gain[2]], lift: [look.grade.lift[0], look.grade.lift[1], look.grade.lift[2]], saturation: look.grade.saturation });
+        const g = gradeNumbers();
+        useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
         return api.headset.state();
