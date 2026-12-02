@@ -309,8 +309,49 @@ export const checkSound = (samples, rate, row, checks) => {
  * - levelDb: a part of the shipped file may sit this far under the same part of its source and no further. A lossy
  *   encoder moves a part's level by a fraction of a dB; the edge fades of a cut piece move an edge part by a few dB.
  * - peakDb: the same for the loudest sample of the whole file.
+ * - fromHz: the level of a part is read from this frequency up, on the source and on the shipped file alike (the
+ *   lead's point 4 of Dec 2, 2026, 5:11 AM MT). MEASURED on the three files that failed (peanut.bowl.2,
+ *   peanut.leather.1, felt.brush.3, set opus): the quiet end of each source holds a slow drift under 10 Hz, 8 to
+ *   25 dB above everything else in that part; the Opus encoder takes the drift out and leaves every band from
+ *   10 Hz up within 1 dB of its source; the MP3 encoder keeps the drift. A read over the whole band saw the lost
+ *   drift as lost sound. No number here was changed for it: the 6 dB and the 3 dB stand, and the level over the
+ *   whole band is still written in the line.
  */
-export const READBACK = { lengthSeconds: 0.03, partSeconds: 0.05, parts: 10, levelDb: 6, peakDb: 3 };
+export const READBACK = { lengthSeconds: 0.03, partSeconds: 0.05, parts: 10, levelDb: 6, peakDb: 3, fromHz: 20 };
+
+/**
+ * The samples with everything under `hz` taken out: a high-pass of the fourth order (two second-order stages,
+ * 24 dB an octave), run once forward. Used by the read-back only; no file that ships goes through it.
+ */
+export const highPass = (samples, rate, hz) => {
+  const w = (2 * Math.PI * hz) / rate;
+  const cos = Math.cos(w);
+  const alpha = Math.sin(w) / Math.SQRT2;
+  const a0 = 1 + alpha;
+  const b0 = (1 + cos) / 2 / a0;
+  const b1 = -(1 + cos) / a0;
+  const a1 = (-2 * cos) / a0;
+  const a2 = (1 - alpha) / a0;
+  let out = Float64Array.from(samples);
+  for (let stage = 0; stage < 2; stage++) {
+    const next = new Float64Array(out.length);
+    let x1 = 0;
+    let x2 = 0;
+    let y1 = 0;
+    let y2 = 0;
+    for (let i = 0; i < out.length; i++) {
+      const x = out[i];
+      const y = b0 * x + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2;
+      x2 = x1;
+      x1 = x;
+      y2 = y1;
+      y1 = y;
+      next[i] = y;
+    }
+    out = next;
+  }
+  return out;
+};
 
 /**
  * A shipped file read back from disk, against the stretch of its source it was made from.
@@ -339,9 +380,17 @@ export const checkReadBack = (source, sourceRate, shipped, shippedRate, checks, 
   const span = Math.min(want, got) / n;
   const lost = [];
   let worst = 0;
+  let worstWhole = 0;
+  // The level of a part is read from READBACK.fromHz up on both sides; the whole band is read too and written.
+  const sourceUp = highPass(source, sourceRate, READBACK.fromHz);
+  const shippedUp = highPass(shipped, shippedRate, READBACK.fromHz);
   for (let i = 0; i < n; i++) {
-    const a = rms(source, Math.round(i * span * sourceRate), Math.min(source.length, Math.round((i + 1) * span * sourceRate))) * gain;
-    const b = rms(shipped, Math.round(i * span * shippedRate), Math.min(shipped.length, Math.round((i + 1) * span * shippedRate)));
+    const from = [Math.round(i * span * sourceRate), Math.min(source.length, Math.round((i + 1) * span * sourceRate))];
+    const to = [Math.round(i * span * shippedRate), Math.min(shipped.length, Math.round((i + 1) * span * shippedRate))];
+    const whole = rms(source, from[0], from[1]) * gain;
+    if (whole > floor) worstWhole = Math.max(worstWhole, db(whole) - db(rms(shipped, to[0], to[1])));
+    const a = rms(sourceUp, from[0], from[1]) * gain;
+    const b = rms(shippedUp, to[0], to[1]);
     if (a <= floor) continue; // the source is silent here: nothing to lose
     const under = db(a) - db(b);
     if (under > worst) worst = under;
@@ -353,7 +402,7 @@ export const checkReadBack = (source, sourceRate, shipped, shippedRate, checks, 
     line(
       "the shipped file sounds where its source does",
       pass,
-      `the loudest sample on disk is ${f(db(topShipped), 1)} dB against ${f(db(top), 1)} dB in the source (allowed ${READBACK.peakDb} dB under); read in ${n} parts, the part that lost most is ${f(worst, 1)} dB under its source (allowed ${READBACK.levelDb} dB)${lost.length ? `; SILENT OR TOO QUIET where the source is not: ${lost.join("; ")}` : ""}`,
+      `the loudest sample on disk is ${f(db(topShipped), 1)} dB against ${f(db(top), 1)} dB in the source (allowed ${READBACK.peakDb} dB under); read in ${n} parts from ${READBACK.fromHz} Hz up, the part that lost most is ${f(worst, 1)} dB under its source (allowed ${READBACK.levelDb} dB; with everything under ${READBACK.fromHz} Hz counted too: ${f(worstWhole, 1)} dB)${lost.length ? `; SILENT OR TOO QUIET where the source is not: ${lost.join("; ")}` : ""}`,
     ),
   );
   return out;

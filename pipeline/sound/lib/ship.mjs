@@ -134,6 +134,8 @@ export const listLevels = (row, entries, ctx) => {
  * with that much more gain, encodes every set and returns { files, ... }. The two files of PEAK_HOLD_NOT are never
  * edited (the manager's call M30): they are left as they are and named.
  */
+/** How a reason to listen first starts when a measure names the piece (the manager's call M32). */
+export const MEASURE_FLAG = "a piece named by a measure";
 export const PEAK_MARGIN_DB = 0.1;
 export const PEAK_HOLD_NOT = ["glass.tip.1", "glass.tip.2"];
 const PEAK_HOLD_TRIES = 3;
@@ -409,6 +411,12 @@ export const shipSound = (row, ctx) => {
         const files = made.files;
         const own = made.own;
         const held = made.peakHold ? { gainDb: r1(g.gainDb + made.extraDb), peakHold: made.peakHold } : {};
+        // A piece a measure names (pipeline/sound/measured-flags.json): it ships as it is and is listened to first.
+        const named = ctx.measuredFlags?.[id];
+        if (named) {
+          held.listenFirst = [`${MEASURE_FLAG} (${named.call}): ${named.words}`];
+          lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${held.listenFirst[0]}`);
+        }
         lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
         if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
         entries.push({ id, ...base, source: path.relative(ctx.root, own), take_file: path.basename(src), piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files, ...held });
