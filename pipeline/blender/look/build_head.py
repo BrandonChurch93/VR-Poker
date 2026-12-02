@@ -383,6 +383,16 @@ def make(levels):
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
+    cgf = MANCFG.get("cigar")
+    if cgf and S.forms:
+        # the cigar sits a set way in from the mouth's corner, and the corner is the point the smile moves most.
+        # A named form (a hanging cheek) changes how far points near it are carried, so the corner is found as it
+        # was before the forms: the same point of the mesh, which the forms then carry with the rest
+        d = H["shapes"][cgf["cornerFrom"] + cgf["side"]]
+        rs = np.where((d != 0).any(1) & (part == "skin"))[0]
+        nd0 = S.warp(P0[rs] + step * d[rs], forms=False) - S.warp(P0[rs], forms=False)
+        H["cigar_corner"] = int(rs[np.argmax(np.linalg.norm(nd0, axis=1))])
+        REC["forms"] = [dict(name=f["name"], readOn=f["readOn"], parts=len(f["parts"])) for f in MANCFG["sculpt"]["forms"]]
     # the clay surface: raised strips (brows, fringe) and thumb marks, along the normal
     N = vertex_normals(W, H["polys"])
     skin = part == "skin"
@@ -617,7 +627,8 @@ def builder_shapes(H):
         V = H["verts"]
         skin = part == "skin"
         dsm = np.linalg.norm(sh[cg["cornerFrom"] + cg["side"]], axis=1) * skin
-        corner = V[np.argmax(dsm)]
+        corner = V[H["cigar_corner"]] if "cigar_corner" in H else V[np.argmax(dsm)]
+        REC["cigar_corner_point"] = int(H.get("cigar_corner", np.argmax(dsm)))
         a0 = corner + np.array([-side * cg["inFromCornerM"], 0, 0])
         near = skin & (np.abs(V[:, 0] - a0[0]) < 0.005) & (np.abs(V[:, 2] - corner[2]) < 0.03) & (V[:, 1] < corner[1] + 0.01)
         # which lip a point belongs to is read from the jaw: what the jaw carries is the lower lip (1), what
@@ -958,7 +969,7 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
-            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"],
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"], close=H["shapes"]["mouthClose"],
                      tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
