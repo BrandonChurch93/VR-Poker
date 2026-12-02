@@ -4,10 +4,12 @@
 // anything is heard is no business of this file.
 //
 // What it derives:
-//   the beds        bed.room_tone, bed.fan_motor, bed.neon, bed.street from tick 0 (kit/12, section 8)
-//   the fan's tick  fan.tick once on every turn of world.room.fan
-//   the neon        bed.neon is louder while the lamp is off
-//   the radio       the piece of world.room.radio, with bed.radio_static under it
+//   the beds        bed.room_tone, bed.fan_motor, bed.neon, bed.street from tick 0 (kit/12, section 8),
+//                   each at its own trim (config mix.trimDb, the manager's call M58)
+//   the fan's tick  fan.tick once on every turn of world.room.fan, at its own trim (M58)
+//   the neon        bed.neon is louder while the lamp is off, from its trimmed level
+//   the radio       the piece of world.room.radio. bed.radio_static sounds only in the gap between two
+//                   pieces, never under a piece (the manager's call M57, kit/addenda/012, section 3.3)
 //   the talk        every row of world.talk.started from the man's mouth; a stop when a line is cut
 //   the game        the plain sound of each of world.game.happenings (cards, money, the keys), at the
 //                   seat it happened at. FOR NOW: when the things of the table are real and sound for
@@ -19,6 +21,7 @@ import { addSound, type Ctx, type Inputs, type System, type World } from "../cor
 import { bedGain } from "../scenes/room/index";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
+import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
@@ -44,26 +47,37 @@ const endsOf = (world: World) => {
   return m;
 };
 
-const startBed = (world: World, ctx: Ctx, id: string, source: string, gain = 1) => {
+/** A gain of the log: six places, as `sounding` writes them. */
+const six = (gain: number) => Math.round(gain * 1e6) / 1e6;
+
+/**
+ * Starts a bed. `gain` is the bed's own level before its trim (1, or the neon's by the lamp); the row holds
+ * that level times the bed's trim of config mix.trimDb (M57, M58), so both players play the trimmed level.
+ */
+const startBed = (world: World, ctx: Ctx, id: string, source: string, gain = 1, fadeSeconds: number = TUNING.bedFadeSeconds) => {
   if (!SOUND.has(id)) return;
-  addSound(world, { id, kind: "sound", source, at: placeOf(source, world, ctx.config), loop: true, key: id, gain, fadeTicks: Math.round(TUNING.bedFadeSeconds * ctx.clock.tickHz) });
+  addSound(world, { id, kind: "sound", source, at: placeOf(source, world, ctx.config), loop: true, key: id, gain: six(gain * trimGainOf(id, ctx.config.mix)), fadeTicks: Math.round(fadeSeconds * ctx.clock.tickHz) });
 };
 
 // The neon's hum comes up when the lamp is out: the level is the room's own rule (src/scenes/room,
 // bedGain), read for where the lamp is going, never repeated here.
-const neonGain = (world: Readonly<World>) => bedGain("bed.neon", { lamp: { ...world.room.lamp, level: world.room.lamp.on ? 1 : 0 } });
+const neonPlain = (world: Readonly<World>) => bedGain("bed.neon", { lamp: { ...world.room.lamp, level: world.room.lamp.on ? 1 : 0 } });
+/** The level the neon's row holds: the room's rule times the neon's trim (M58: it still rises with the lamp off, from its new level). */
+const neonGain = (world: Readonly<World>, ctx: Ctx) => six(neonPlain(world) * trimGainOf("bed.neon", ctx.config.mix));
 
 const stepBeds = (world: World, ctx: Ctx) => {
   const open = indexOf(world).open;
   for (const [id, source] of BEDS) {
     const wanted = id === "bed.fan_motor" ? world.room.fan.on : id === "bed.neon" ? world.room.neon.on : true;
-    if (wanted && !open.has(id)) startBed(world, ctx, id, source, id === "bed.neon" ? neonGain(world) : 1);
+    if (wanted && !open.has(id)) startBed(world, ctx, id, source, id === "bed.neon" ? neonPlain(world) : 1);
     else if (!wanted && open.has(id)) quiet(world, ctx, id, TUNING.bedFadeSeconds);
   }
   // The hum's level follows the lamp, by the room's own rule. Where the room has written the row on a
-  // pull of the chain, the log already holds that level and none is added: it is never set twice.
+  // pull of the chain (only a build with no sound system asks it to: `rows: "all"`), the log already
+  // holds the room's level for this lamp and none is added: it is never set twice. That row of the
+  // room's holds no trim.
   const neon = indexOf(world).open.get("bed.neon");
-  if (neon && neon.gain !== neonGain(world)) resound(world, ctx, "bed.neon", { gain: neonGain(world), source: "neon", fadeSeconds: TUNING.bedFadeSeconds });
+  if (neon && neon.gain !== neonGain(world, ctx) && neon.gain !== neonPlain(world)) resound(world, ctx, "bed.neon", { gain: neonGain(world, ctx), source: "neon", fadeSeconds: TUNING.bedFadeSeconds });
 };
 
 const stepFan = (world: World, ctx: Ctx) => {
@@ -98,13 +112,33 @@ const stepRadio = (world: World, ctx: Ctx, tick: number) => {
     const into = (world.room.radioQueue?.offsetTicks ?? 0) + Math.max(0, tick - world.room.radio.since);
     addSound(world, { id: wanted, kind: "music", source: RADIO_KEY, at: placeOf(RADIO_KEY, world, ctx.config), key: RADIO_KEY, offsetTicks: into });
   }
-  // Static lies under the radio's music, stays through the short gap between two pieces, and stops
-  // when the radio has been off a while.
-  const after = indexOf(world);
-  const on = radioOpen(world, ctx).length > 0;
-  if (on && !after.open.has(STATIC_KEY)) startBed(world, ctx, STATIC_KEY, RADIO_KEY);
-  if (!on && after.open.has(STATIC_KEY) && after.musicStoppedAt >= 0 && tick - after.musicStoppedAt >= Math.round(TUNING.radioStaticAfterSeconds * ctx.clock.tickHz))
-    quiet(world, ctx, STATIC_KEY, TUNING.bedFadeSeconds);
+  stepStatic(world, ctx, tick);
+};
+
+/**
+ * THE RADIO'S STATIC (the manager's call M57; kit/addenda/012, section 3.3). It sounds only in the gap
+ * between two pieces of the radio, never while a piece plays:
+ *   - it comes up as the piece ends: a `play` row on that tick, with a fade in;
+ *   - it is gone before the next piece's first sound: a `stop` row one fade before the tick the room
+ *     has set for the next piece (world.room.radioQueue.nextAt), so the fade ends on that tick;
+ *   - none before the night's first piece, none when no next piece is due (the radio is off), and
+ *     none while music that is not the radio's plays (Donnie's tape).
+ * The fade is config mix.radioStaticFadeSeconds; the level is the static's trim of config mix.trimDb.
+ */
+const stepStatic = (world: World, ctx: Ctx, tick: number) => {
+  const ix = indexOf(world);
+  const fade = Math.max(1, Math.round((ctx.config.mix.radioStaticFadeSeconds ?? TUNING.bedFadeSeconds) * ctx.clock.tickHz));
+  const radioIds = ctx.config.music.radio.map((p) => p.id);
+  const music = [...ix.open.values()].filter((o) => o.kind === "music");
+  const piece = music.some((o) => radioIds.includes(o.id));
+  const tape = music.some((o) => !radioIds.includes(o.id));
+  const nextAt = world.room.radioQueue?.nextAt ?? 0;
+  // In the gap: a piece has stopped, none plays, and the next is due later than one fade from now.
+  const inGap = world.room.radio.pieceId === null && !piece && !tape && ix.musicStoppedAt >= 0 && tick < nextAt - fade;
+  const open = ix.open.has(STATIC_KEY);
+  if (inGap && !open) startBed(world, ctx, STATIC_KEY, RADIO_KEY, 1, fade / ctx.clock.tickHz);
+  // Out of the gap it stops: over the whole fade where the next piece is due, at once where a piece already sounds.
+  else if (!inGap && open) quiet(world, ctx, STATIC_KEY, piece || tape ? TUNING.stopFadeSeconds : Math.min(fade, Math.max(1, nextAt - tick)) / ctx.clock.tickHz);
 };
 
 const stepTalk = (world: World, ctx: Ctx, tick: number) => {

@@ -1,0 +1,828 @@
+{
+ "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
+ "entries": [
+  {
+   "id": "street.car_pass",
+   "thing": "the street beyond the wall",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "room",
+   "phase": 4,
+   "says": "the street beyond the wall",
+   "holds": "walls",
+   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+  },
+  {
+   "id": "street.horn_far",
+   "thing": "the street beyond the wall",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "room",
+   "phase": 4,
+   "says": "the street beyond the wall",
+   "holds": "walls",
+   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+  },
+  {
+   "id": "street.siren_pass",
+   "thing": "the street beyond the wall",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "room",
+   "phase": 4,
+   "says": "the street beyond the wall",
+   "holds": "walls",
+   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
+   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
+  },
+  {
+   "id": "cards.overhand",
+   "thing": "Sal's hands and the deck",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "sal",
+   "phase": 3,
+   "says": "Sal's hands",
+   "holds": "every action",
+   "why": "the row says \"Sal's hands\"; the shuffle is an action of Sal; the deck is the table's"
+  },
+  {
+   "id": "cards.pickup",
+   "thing": "the player's or a man's hand",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "five cards picked up",
+   "holds": "cards",
+   "why": "the row says \"five cards picked up\"; the cards are the table's; the hand that lifts them is the player's or a man's"
+  },
+  {
+   "id": "cards.floor",
+   "thing": "the cards on the floor",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the cards on the floor",
+   "holds": "cards",
+   "why": "the row says \"the cards on the floor\"; the cards are the table's; the floor is the room's"
+  },
+  {
+   "id": "money.drop",
+   "thing": "the pile in the middle",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "stacks dropped or tossed onto the pot",
+   "holds": "money",
+   "why": "the row says \"stacks dropped or tossed onto the pot\""
+  },
+  {
+   "id": "money.roll",
+   "thing": "the roll",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "a roll of bills",
+   "holds": "money",
+   "why": "the row says \"a roll of bills\""
+  },
+  {
+   "id": "money.handle",
+   "thing": "the bills in a hand",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bills in a hand",
+   "holds": "money",
+   "why": "the row says \"the bills in a hand\"; the bills are the table's; the hand is the player's or a man's"
+  },
+  {
+   "id": "money.jacket",
+   "thing": "the man's jacket",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": {
+    "sal": 3,
+    "vince": 4,
+    "donnie": 4
+   },
+   "says": "the man's jacket",
+   "holds": "every action",
+   "why": "the row says \"the man's jacket\" and \"a man pulls more cash from inside his jacket\": an action of a man; the row does not say which man, so all three are named (B215)"
+  },
+  {
+   "id": "keys.handle",
+   "thing": "the car keys",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the car keys",
+   "holds": "keys",
+   "why": "the row says \"the car keys\""
+  },
+  {
+   "id": "table.slap",
+   "thing": "a man's palm on the rail",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "a man's palm on the rail",
+   "holds": "rail",
+   "why": "the row says \"a man's palm on the rail\"; the rail is the table's; the palm is a man's, and the row does not say which man"
+  },
+  {
+   "id": "card.ranking",
+   "thing": "the hand-ranking card",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the hand-ranking card",
+   "holds": "the ranking card",
+   "why": "the row says \"the hand-ranking card\"; the kit's table gives \"the ranking card\" to the table"
+  },
+  {
+   "id": "glass.down_felt",
+   "thing": "the glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\""
+  },
+  {
+   "id": "glass.down_wood",
+   "thing": "the glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\""
+  },
+  {
+   "id": "glass.clink",
+   "thing": "the two glasses",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the two glasses",
+   "holds": "glasses",
+   "why": "the row says \"the two glasses\""
+  },
+  {
+   "id": "pour.short",
+   "thing": "the bottle mouth and the glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth and the glass",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth and the glass\""
+  },
+  {
+   "id": "pour.stream",
+   "thing": "the bottle mouth and the glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth and the glass",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth and the glass\""
+  },
+  {
+   "id": "pour.glug",
+   "thing": "the bottle neck",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle neck",
+   "holds": "bottle",
+   "why": "the row says \"the bottle neck\""
+  },
+  {
+   "id": "pour.end",
+   "thing": "the bottle mouth",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the bottle mouth",
+   "holds": "bottle",
+   "why": "the row says \"the bottle mouth\""
+  },
+  {
+   "id": "pour.overflow",
+   "thing": "the glass and the felt",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass and the felt",
+   "holds": "felt",
+   "why": "the row says \"the glass and the felt\""
+  },
+  {
+   "id": "glass.tip",
+   "thing": "the glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass",
+   "holds": "glasses",
+   "why": "the row says \"the glass\""
+  },
+  {
+   "id": "bottle.down",
+   "thing": "the whiskey bottle",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the whiskey bottle",
+   "holds": "bottle",
+   "why": "the row says \"the whiskey bottle\""
+  },
+  {
+   "id": "beer.cap",
+   "thing": "the beer bottle and the opener",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer bottle and the opener",
+   "holds": "beer",
+   "why": "the row says \"the beer bottle and the opener\"; the kit's table gives \"beer\" and \"opener\" to the table; the shop sells `beer` again"
+  },
+  {
+   "id": "beer.crate",
+   "thing": "the beer case",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer case",
+   "holds": "beer",
+   "why": "the row says \"the beer case\"; the kit's table gives \"beer\" to the table; it names no case (the table's words in config/showcase.json hold \"crate\")",
+   "lead": "`table`."
+  },
+  {
+   "id": "beer.down",
+   "thing": "the beer bottle",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the beer bottle",
+   "holds": "beer",
+   "why": "the row says \"the beer bottle\"; the kit's table gives \"beer\" to the table"
+  },
+  {
+   "id": "bottle.smash",
+   "thing": "where the bottle lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the whiskey bottle breaks",
+   "holds": "bottle",
+   "why": "the row says \"the whiskey bottle breaks\"; the thing that breaks is the table's; where it lands is the room's floor or wall"
+  },
+  {
+   "id": "glass.smash",
+   "thing": "where the glass lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "a tumbler breaks",
+   "holds": "glasses",
+   "why": "the row says \"a tumbler breaks\"; the thing that breaks is the table's; where it lands is not named"
+  },
+  {
+   "id": "beer.smash",
+   "thing": "where the bottle lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "a beer bottle breaks",
+   "holds": "beer",
+   "why": "the row says \"a beer bottle breaks\"; the kit's table gives \"beer\" to the table; where it lands is not named"
+  },
+  {
+   "id": "glass.bounce",
+   "thing": "where the glass lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "a tumbler lands without breaking",
+   "holds": "glasses",
+   "why": "the row says \"a tumbler lands without breaking\""
+  },
+  {
+   "id": "liquid.thrown",
+   "thing": "the man it lands on",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": {
+    "sal": 3,
+    "vince": 4,
+    "donnie": 4
+   },
+   "says": "the man it lands on",
+   "holds": "every action",
+   "why": "the row says \"the man it lands on\": what a man does when a drink hits him is an action of that man; the row does not say which man, so all three are named (B215). Whether this is \"hands on the men\" of Phase 6 is not said: no page of the kit the tool reads names the row"
+  },
+  {
+   "id": "liquid.poured",
+   "thing": "the man it lands on",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": {
+    "sal": 3,
+    "vince": 4,
+    "donnie": 4
+   },
+   "says": "the man it lands on",
+   "holds": "every action",
+   "why": "the row says \"the man it lands on\": what a man does when a drink is poured on him is an action of that man; the row does not say which man, so all three are named (B215). Whether this is \"hands on the men\" of Phase 6 is not said: no page of the kit the tool reads names the row"
+  },
+  {
+   "id": "lighter.open",
+   "thing": "the lighter",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\""
+  },
+  {
+   "id": "lighter.strike",
+   "thing": "the lighter",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\""
+  },
+  {
+   "id": "lighter.miss",
+   "thing": "the lighter",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\""
+  },
+  {
+   "id": "lighter.flame",
+   "thing": "the flame",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "while the lighter burns",
+   "holds": "lighter",
+   "why": "the row says \"while the lighter burns\""
+  },
+  {
+   "id": "lighter.close",
+   "thing": "the lighter",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter",
+   "holds": "lighter",
+   "why": "the row says \"the lighter\""
+  },
+  {
+   "id": "cigar.draw",
+   "thing": "the tip of Sal's cigar",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "sal",
+   "phase": 3,
+   "says": "the tip of Sal's cigar",
+   "holds": "cigar",
+   "why": "the row says \"the tip of Sal's cigar\""
+  },
+  {
+   "id": "cigar.ash",
+   "thing": "the ashtray",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the glass ashtray",
+   "holds": "ashtray",
+   "why": "the row says \"the glass ashtray\"; the ashtray is the table's; the cigar is Sal's"
+  },
+  {
+   "id": "cigar.cut",
+   "thing": "the cutter",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the cutter",
+   "holds": "cutter",
+   "why": "the row says \"the cutter\"; the kit's table gives \"cutter\" and \"cigars\" to the table. The row also says \"the cigar is built last\": which phase \"last\" is, no page the tool reads says; 4 is the table's own",
+   "lead": "`table`, phase 4, and by the rows' own words (\"built last\") the LAST of the table's things in its owner's order."
+  },
+  {
+   "id": "cigar.light",
+   "thing": "the cigar tip",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the player lights a cigar",
+   "holds": "cigars",
+   "why": "the row says \"the player lights a cigar\"; the kit's table gives \"cigars\" to the table (Sal's own cigar is Sal's). The row also says \"built last\": which phase \"last\" is, no page the tool reads says; 4 is the table's own",
+   "lead": "`table`, phase 4, and by the rows' own words (\"built last\") the LAST of the table's things in its owner's order."
+  },
+  {
+   "id": "peanut.crack",
+   "thing": "the peanut in the fingers",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the peanut in the fingers",
+   "holds": "peanuts",
+   "why": "the row says \"the peanut in the fingers\"; the kit's table gives \"peanuts\" to the table; the shop sells `peanuts` again"
+  },
+  {
+   "id": "peanut.bowl",
+   "thing": "the bowl",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the peanut bowl",
+   "holds": "peanuts",
+   "why": "the row says \"the peanut bowl\"; the kit's table gives \"peanuts\" to the table; it names no bowl",
+   "lead": "`table` (kit/13-SHOP.md line 59: the room's bowl stands on the side table at the player's right; \"the two side spots\" are the table's in the kit's table)."
+  },
+  {
+   "id": "peanut.crunch",
+   "thing": "the player's own mouth",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the player eats a peanut",
+   "holds": "peanuts",
+   "why": "the row says \"the player eats a peanut\"; the kit's table gives \"peanuts\" to the table. The row's thing is \"the player's own mouth\": no row of the kit's table and no unit's words name the player's mouth",
+   "lead": "`table`, phase 4, as proposed (the peanut is the table's; the kit's table names no mouth). The hole goes to the manager."
+  },
+  {
+   "id": "peanut.head",
+   "thing": "the man's head",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": {
+    "sal": 3,
+    "vince": 4,
+    "donnie": 4
+   },
+   "says": "the man's head",
+   "holds": "head",
+   "why": "the row says \"the man's head\"; the kit's table gives each man his head. The row says \"a bald head\" and not whose, so all three are named (B215); the row hit.head_pat calls Sal's head bald and the row hair.ruffle gives Donnie and Vince hair: whether that makes this row Sal's alone is the lead's to rule. The peanut is the table's",
+   "lead": "all three men (sal 3, vince 4, donnie 4). The row is for a peanut on bare scalp: Sal's until the tonic has grown his hair; Vince's or Donnie's only where the clippers have bared it (kit/13-SHOP.md line 80). What a peanut on hair plays has no row: a hole of the kit; I name it to the manager; the build fills it with nothing."
+  },
+  {
+   "id": "peanut.leather",
+   "thing": "the man's jacket",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "vince",
+    "donnie"
+   ],
+   "phase": 4,
+   "says": "the man's jacket",
+   "holds": "clothes",
+   "why": "the row says \"the man's jacket\" and \"a leather or satin jacket\"; the row cloth.leather says the leather one is Vince's jacket and the row cloth.satin says the satin one is Donnie's; the kit's table gives each man his clothes. The peanut is the table's"
+  },
+  {
+   "id": "peanut.plop",
+   "thing": "Sal's glass",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "Sal's glass",
+   "holds": "glasses",
+   "why": "the row says \"Sal's glass\"; the glass is the table's, and so is the peanut by the kit's table"
+  },
+  {
+   "id": "peanut.ashtray",
+   "thing": "the ashtray",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the ashtray",
+   "holds": "ashtray",
+   "why": "the row says \"the ashtray\"; the ashtray is the table's, and so is the peanut by the kit's table"
+  },
+  {
+   "id": "peanut.land",
+   "thing": "where it lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 6,
+   "says": "a peanut lands",
+   "holds": "peanuts",
+   "why": "the row says \"a peanut lands\"; the kit's table gives \"peanuts\" to the table. Where it lands is the felt (the table's) or the floor (the room's). Phase 6 and not the table's Phase 4: the kit states it for the row (see the column before)"
+  },
+  {
+   "id": "dice.roll",
+   "thing": "the dice",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the dice",
+   "holds": "dice",
+   "why": "the row says \"the dice\""
+  },
+  {
+   "id": "dice.shake",
+   "thing": "the player's closed hand",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "dice shaken in the hand",
+   "holds": "dice",
+   "why": "the row says \"dice shaken in the hand\"; the dice are the table's; the closed hand is the player's"
+  },
+  {
+   "id": "dice.floor",
+   "thing": "the die on the floor",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the die on the floor",
+   "holds": "dice",
+   "why": "the row says \"the die on the floor\""
+  },
+  {
+   "id": "watch.button",
+   "thing": "the watch on the player's wrist",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the watch on the player's wrist",
+   "holds": "the watch and its help",
+   "why": "the row says \"the watch on the player's wrist\" and \"the help button\"; the kit's table gives \"the watch and its help\" to the table. The fifth owner proposed the hands from the word \"wrist\"; that was against the kit's table (B215)"
+  },
+  {
+   "id": "chair.creak",
+   "thing": "the man's chair",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the man's chair",
+   "holds": "chairs",
+   "why": "the row says \"the man's chair\"; the kit's table gives \"chairs\" to the table; the man who leans back is not named"
+  },
+  {
+   "id": "chair.scrape",
+   "thing": "the chair legs",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the chair legs",
+   "holds": "chairs",
+   "why": "the row says \"the chair legs\"; the kit's table gives \"chairs\" to the table"
+  },
+  {
+   "id": "cloth.leather",
+   "thing": "Vince's jacket",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "vince",
+   "phase": 4,
+   "says": "Vince's jacket",
+   "holds": "clothes",
+   "why": "the row says \"Vince's jacket\""
+  },
+  {
+   "id": "cloth.wool",
+   "thing": "Sal's suit",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "sal",
+   "phase": 3,
+   "says": "Sal's suit",
+   "holds": "clothes",
+   "why": "the row says \"Sal's suit\""
+  },
+  {
+   "id": "cloth.satin",
+   "thing": "Donnie's jacket",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "donnie",
+   "phase": 4,
+   "says": "Donnie's jacket",
+   "holds": "clothes",
+   "why": "the row says \"Donnie's jacket\""
+  },
+  {
+   "id": "felt.brush",
+   "thing": "the player's sleeve on the felt",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "hands",
+   "phase": 4,
+   "says": "the player's sleeve on the felt",
+   "holds": "denim cuffs",
+   "why": "the row says \"the player's sleeve on the felt\"; the sleeve is the hands'; the felt is the table's",
+   "lead": "`hands`."
+  },
+  {
+   "id": "drop.felt",
+   "thing": "where it lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "dropped on the felt",
+   "holds": "felt",
+   "why": "the row says \"dropped on the felt\""
+  },
+  {
+   "id": "drop.metal_floor",
+   "thing": "where it lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "table",
+   "phase": 4,
+   "says": "the lighter, or another small metal thing",
+   "holds": "lighter",
+   "why": "the row says \"the lighter, or another small metal thing\"; the lighter is the table's; the floor is the room's"
+  },
+  {
+   "id": "drop.plastic_floor",
+   "thing": "where it lands",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "shop",
+   "phase": 6,
+   "says": "camera, tape player",
+   "holds": "the eighteen things",
+   "why": "the row says \"camera, tape player\"; the kit's table gives \"the eighteen things\" to the shop; the shop sells `camera` and `boombox` (kit/13-SHOP.md, section 5); the floor is the room's"
+  },
+  {
+   "id": "drop.wall",
+   "thing": "where it hits",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "room",
+   "phase": 4,
+   "says": "the plaster wall",
+   "holds": "walls",
+   "why": "the row says \"the plaster wall\"; the thrown thing is not named"
+  },
+  {
+   "id": "hit.slap",
+   "thing": "the man's cheek",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": 6,
+   "says": "the man's cheek",
+   "holds": "every action",
+   "why": "the row says \"the man's cheek\" and \"the player slaps a man\": a man's answer to a hand on him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
+  },
+  {
+   "id": "hit.pat",
+   "thing": "the man's shoulder or chest",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": 6,
+   "says": "the man's shoulder or chest",
+   "holds": "every action",
+   "why": "the row says \"the man's shoulder or chest\" and \"the player pokes or pats a man\": a man's answer to a hand on him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
+  },
+  {
+   "id": "hit.head_pat",
+   "thing": "Sal's head",
+   "mark": "RULED",
+   "ruling": "B234",
+   "unit": "sal",
+   "phase": 6,
+   "says": "Sal's head",
+   "holds": "head",
+   "why": "the row says \"Sal's head\"; Phase 6 and not Sal's Phase 3: the kit names this row in kit/13-SHOP.md, read first in Phase 6, hands on the men"
+  },
+  {
+   "id": "hit.body",
+   "thing": "the man it hits",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": 6,
+   "says": "the man it hits",
+   "holds": "every action",
+   "why": "the row says \"the man it hits\": what a man does when a thrown thing hits him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
+  },
+  {
+   "id": "hair.ruffle",
+   "thing": "the man's hair",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "vince",
+    "donnie"
+   ],
+   "phase": 6,
+   "says": "Donnie's or Vince's hair",
+   "holds": "every action",
+   "why": "the row says \"Donnie's or Vince's hair\": two men, and each one's answer to the hand is an action of his. The kit's table gives \"hair\" as a shared material to `sal` (line 46), and the hair of these two men is on the men themselves. Phase 6: the kit states it for the row (see the column before)"
+  },
+  {
+   "id": "catch.palm",
+   "thing": "the man's hand",
+   "mark": "RULED",
+   "ruling": "B234",
+   "units": [
+    "sal",
+    "vince",
+    "donnie"
+   ],
+   "phase": 6,
+   "says": "the man's hand",
+   "holds": "every action",
+   "why": "the row says \"the man's hand\" and \"a man catches what was thrown\": an action of a man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
+  }
+ ]
+}

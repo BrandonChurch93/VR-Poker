@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- A bench page of src/scenes/sal/built: the joined Sal alone (his body's file, his head's file, the
+     face player), with the page's own renderer and the world's own live lights. Not part of the game.
+     Open it through the dev server: /src/scenes/sal/built/bench.html?files=out/work
+       files=out/work   the built files are read from out/work/sal/ and out/work/look/ict_facekit/
+                        (left out: the shipped places, public/assets/men/)
+       tier=film        film (and left out), preview or rough
+       still=1          draw only when asked (window.bench.picture()): for a tool that takes stills -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sal, built: bench</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #202326; }
+      #bench { position: fixed; inset: 0; }
+      #bench canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="bench"></div>
+    <script type="module" src="./bench.page.ts"></script>
+  </body>
+</html>
