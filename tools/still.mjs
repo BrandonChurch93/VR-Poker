@@ -7,6 +7,7 @@ import { writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "./lib/page.mjs";
 import { root, config, workDir } from "./lib/paths.mjs";
+import { costWords, shapesWords } from "./lib/words.mjs";
 
 const a = args();
 const cfg = config();
@@ -39,9 +40,8 @@ try {
   writeRecord(out, { what: "still", view, frame, preset, seed, tier, samples: info.samples, format, diagnostic, takeSha256: made.sha256, loadSeconds, drawSeconds, stats, renderer: info.renderer, standIns: info.standIns });
   console.log(`Still: ${relative(root, out)}`);
   console.log(`View ${view}, frame ${frame} of take ${preset} (seed ${seed}, take ${made.sha256.slice(0, 12)}), tier ${tier} (${info.samples} samples), ${format.width}x${format.height}.`);
-  console.log(`Loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s. One sample: ${Math.round(stats.perSample.triangles).toLocaleString("en-US")} triangles in ${Math.round(stats.perSample.calls)} draws. Built: ${stats.built.triangles.toLocaleString("en-US")} triangles, ${stats.built.headPoints.toLocaleString("en-US")} head points in three heads.`);
-  const missing = Object.entries(info.shapes).filter(([, s]) => s.found !== s.wanted);
-  console.log(missing.length ? `Face shapes missing: ${missing.map(([n, s]) => `${n} ${s.missing.join(" ")}`).join("; ")}` : `Face shapes: every name found on every head (${Object.values(info.shapes).map((s) => s.found).join(", ")}).`);
+  console.log(`Loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s. ${costWords(stats)}`);
+  console.log(shapesWords(info.shapes));
   for (const l of consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-8)) console.log("  page " + l);
 } catch (e) {
   code = 1;
