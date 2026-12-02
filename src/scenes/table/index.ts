@@ -7,13 +7,16 @@
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
 //   5. glasses lose what they lean past; strays of shop.alwaysComeBack are put back
-import type { Ctx, FrameInfo, HandSide, Inputs, Stage, System, Vec3, World } from "../../core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Vec3, World } from "../../core/world";
 import { HAND_SIDES } from "../../core/world";
-import type { Card, GameEvent, SeatName } from "../../game/events";
+import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
-import { config } from "../../core/config";
+import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, stepFreeThings } from "./things";
-import { cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, pickUpRow, spotOf, stepPaths } from "./cards";
+import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+// The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
+import { CHARACTERS, marksOf } from "../sal/puppet/api";
+import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -94,13 +97,16 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       break;
     case "deal_started":
     case "hand_ended":
+      things.waitingDeal = null;
       if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock);
       break;
     case "deal_done": {
       if (!view) break;
-      const hands: Partial<Record<SeatName, readonly Card[]>> = {};
-      for (const seat of e.seatsDealt) hands[seat] = view.seats[seat].cards;
-      dealHands(things, hands, view.order.filter((s) => e.seatsDealt.includes(s)), tick, clock);
+      // The cards have their names now (rulings B112 and B133). They do not fly yet: the deal waits in the
+      // world for the dealer's hands (dealWaiting, below), and is dealt in the game's own order.
+      const hands: Partial<Record<SeatName, Card[]>> = {};
+      for (const seat of e.seatsDealt) hands[seat] = view.seats[seat].cards.map((c) => ({ ...c }));
+      things.waitingDeal = { hands, order: view.order.filter((s) => e.seatsDealt.includes(s)), since: tick };
       break;
     }
     case "cards_swapped":
@@ -136,6 +142,52 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
   }
 };
 
+/**
+ * STAND-IN number: how many puppet steps the table waits for the dealer's "deal" to begin before it deals
+ * from the deck's place as it did before B112. His deal begins on the first puppet step after `deal_done`
+ * (one step at most); two steps is the safety for a night whose dealer answers nothing.
+ */
+export const DEAL_WAITS_AT_MOST_STEPS = 2;
+
+/**
+ * The leaves of the dealer's deal (rulings B112 and B133): one a card, in the order dealt. The k-th card
+ * that goes to a seat leaves at the k-th `card:<seat>` mark of his action, from the place of his right
+ * hand at that mark, as the page draws him (the stand-in puppet: poseOf). A card with no mark gets null
+ * and starts at the deck. `tick` is the things' tick the cards are dealt on: a card whose mark is at tick M
+ * lies in the deck while the world's tick is M or less, and is one tick's way from his hand at M + 1.
+ */
+export const dealLeavesOf = (sal: Readonly<ManState>, dealer: ManName, order: readonly SeatName[], hands: Partial<Record<SeatName, readonly Card[]>>, tick: number, seed: number, c: ShowcaseConfig = config): (CardLeave | null)[] => {
+  const seats: SeatName[] = [];
+  for (let slot = 0; slot < 5; slot++) for (const seat of order) if (hands[seat]?.[slot]) seats.push(seat);
+  const rows: DealRecordRow[] = marksOf(sal, dealer)
+    .filter((m) => m.action === "deal" && m.mark.startsWith("card:"))
+    .map((m, card) => ({ card, step: m.tick, node: "handR", to: m.mark.slice("card:".length) }));
+  return leavesOf(rows, seats, (_node, markTick) => poseOf(sal as ManState, markTick, seed, CHARACTERS[dealer], c).handR, 1).map((l) =>
+    l ? { afterTicks: Math.max(0, l.afterTicks - 1 - tick), from: l.from } : null,
+  );
+};
+
+/**
+ * The waiting deal, each tick: dealt when the dealer's hands begin his "deal". With no puppet at the
+ * dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table was told, from the
+ * deck's place, as before.
+ */
+const dealWaiting = (world: World, tick: number, clock: Clock) => {
+  const things = world.things;
+  const w = things.waitingDeal;
+  if (!w) return;
+  const dealer = config.game.dealer as ManName;
+  const sal = world.men[dealer];
+  const puppet = sal.from.length > 0;
+  const k = clock.tickHz / clock.puppetStepHz;
+  if (puppet && sal.action === "deal" && sal.actionSince >= w.since) {
+    dealHands(things, w.hands, w.order, tick, clock, DEAL_GAP_SECONDS, dealLeavesOf(sal, dealer, w.order, w.hands, tick, world.seed));
+  } else if (!puppet || tick - w.since >= DEAL_WAITS_AT_MOST_STEPS * k) {
+    dealHands(things, w.hands, w.order, tick, clock);
+  } else return;
+  things.waitingDeal = null;
+};
+
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 
 export const system: System = {
@@ -157,6 +209,7 @@ export const system: System = {
 
     // 1. The game's happenings of the tick before (the game steps after the things).
     for (const e of world.game.happenings) show(world, e, tick, clock);
+    dealWaiting(world, tick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

@@ -189,9 +189,13 @@ export const createNight = (options: NightOptions = {}): Night => {
       case "deal":
         return seconds(paceSeconds.shuffle);
       case "finish_deal":
-        return seconds(paceSeconds.deal);
+        // Rulings B112 and B133: the cards get their names at `deal_done` and Sal deals them from there. So the
+        // twenty cards' own time (`paceSeconds.deal`) is no longer waited here, before the names; it is waited
+        // after them, before the round opens. The same number, once a hand, so a hand is as long as it was.
+        return 0;
       case "open_round":
-        return seconds(paceSeconds.beforeBetting);
+        // After the deal: the twenty cards' time, then the wait before the betting. After the draw: as before.
+        return afterDeal ? seconds(paceSeconds.deal) + seconds(paceSeconds.beforeBetting) : seconds(paceSeconds.beforeBetting);
       case "turn":
         return seconds(paceSeconds.manMove);
       case "open_draw":
@@ -221,6 +225,8 @@ export const createNight = (options: NightOptions = {}): Night => {
   let dueTick = 0;
   let meanwhileAsked = false;
   let stepNumber = 0;
+  /** True while the step waited on came straight after `finish_deal`. */
+  let afterDeal = false;
   // The player's plan for a step of his own.
   let planInput: PlayerInput | "keep_keys" | null = null;
   // His reason for it, for the reader of the night on paper. Null when the plan gave none.
@@ -249,6 +255,8 @@ export const createNight = (options: NightOptions = {}): Night => {
   const look = () => {
     const now = game.pending();
     if (now === step) return;
+    // The round that opens after `finish_deal` is the one the dealt cards fly before.
+    afterDeal = step?.what === "finish_deal";
     step = now;
     stepCameTick = clock.tick;
     stepNumber++;

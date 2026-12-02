@@ -1,3 +1,54 @@
+# Hand-over of the engine's owner (the fifth one)
+
+Started Dec 2, 2026, 9:47 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+fifth owner's; it is brought up to date at the end of his time. The fourth owner's hand-over stands below it,
+unchanged, and is right where this part does not say otherwise.
+
+Every claim is labelled MEASURED, STATED or UNKNOWN. "The browser" is headless Chromium on the build machine,
+drawing in software: a desktop browser, never a headset. Nobody heard a sound or judged a picture.
+
+## THE DEAL (B112 with B133, B158, B159, B161, B162, B163)
+
+What it is now. The game names the cards at `deal_done`. The table keeps that deal waiting in the world
+(`world.things.waitingDeal`) until Sal's hands begin his "deal" (the first puppet step after, at most one step
+later), and then each card waits in the deck until its own mark of his deal and leaves from the place of his
+right hand as the page draws him. With no puppet at the dealer's seat the cards are dealt on the tick the
+table is told, from the deck, as before. Each man looks at his cards from the tick his own fifth card has
+landed (B159); Sal from the later of his deal's end and his own fifth card's landing (B161). The pace (B162,
+src/game/night.ts `waitBefore`): the wait before `finish_deal` is 0 and `paceSeconds.deal` is waited before
+the `open_round` that comes after the deal; no number changed and a hand is as long as it was. The note under
+the picture names the player's cards only from the tick his fifth card lies still (B163,
+src/capture/pagewords.ts `cardsStillDealt`). The sound row `cards.deal` moved from `deal_started` to
+`deal_done` (B158, src/sound/system.ts `soundOfHappening`, the one line, in a commit of its own): it keeps the
+event's tick; the cards now leave his hand from that tick on, so the row stands at the deal's start.
+
+MEASURED ticks (60 a second). Seed 2 (night.first): deal_started 4066, deal_done 4067, Sal's deal 4068 to
+4356, first card leaves 4098, fifth cards land Donnie 4330, You 4351, Vince 4355, Sal 4368; looks Donnie 4332
+to 4412, Vince 4356 to 4436, Sal 4368 to 4448; round opened 4457 (deal_done + 390); first turn Donnie 4457.
+The review hand (seed 27): deal_started 9651, deal_done 9652, Sal's deal 9656 to 9944, first card leaves 9686,
+fifths land Donnie 9918, You 9939, Vince 9943, Sal 9956; looks Donnie 9920 to 10000, Vince 9944 to 10024, Sal
+9956 to 10036; round opened 10042. Every card leaves within 0.0332 m of his right hand. Over the three kept
+nights (seeds 1987, 2, 3; 23, 12 and 18 deals) no man's look ends after the round opens; the thinnest time is
+6 ticks (Sal), held by a test (tests/table.dealjoin.test.ts, "no man's look at his cards ends after the round
+opens").
+
+Tests that changed with the rulings, old and new words:
+- tests/men.test.ts line 386. OLD `{ action: "deal", from: "deal_started", to: ["deal_done"], seconds: paceSeconds.deal },`
+  NEW `{ action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },`. And `emptyMan` gets `awaits: []`.
+- tests/copy.seated.test.ts, the kept line of tick 2400 of hand.whole. OLD "Hand 1, deal | pot $40 | you $190 | Sal: finish deal".
+  NEW "Hand 1, deal | pot $40 | you $190 | Sal: open round". The other five kept lines are the same.
+New tests: tests/table.dealjoin.test.ts (5 tests), and one in tests/copy.seated.test.ts (B163).
+
+## RESULTS
+
+| What | Before (320a385b) | After the deal (this push) | How |
+| --- | --- | --- | --- |
+| The take `review.hand`, seed 27, 9600 ticks, sha256 | 70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186 (181,867,611 characters) | 0ebf0e3ae61b9cecf868fa6fc9e64ebdbb0fc29e5b2d688f645ecdedaa068dc0 (188,492,099 characters) | `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`, 30 s, MEASURED 10:26 AM MT |
+| Determinism `hand.whole`: the take made twice | 6426c51e800b40c74ee5a75d39900257b8d960063e72a2e29467653512ac862f | ab2ff969a09bebe0e74695b8dcd7274207dfd3f72e3b10628c680f539bd945a9, twice the same; every check passed | `npm run -s determinism -- --preset hand.whole`, 42 s, MEASURED 10:23 AM MT |
+| `npx vitest run tests/livesound` | 13 files, 175 passed, 0 skipped, 25.73 s | 13 files, 175 passed, 0 skipped, 26.59 s | MEASURED |
+
+---
+
 # Hand-over of the engine's owner (the fourth one)
 
 Written Dec 2, 2026, 9:05 AM Mountain Time and brought up to 9:25 AM after join 28 (the sandbox clock; the lead's clock ran about 3 minutes
