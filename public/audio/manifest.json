@@ -26,6 +26,8 @@
       "start": 0.5,
       "end": 30.5
      },
+     "lufs": -40.4,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -26,
      "index": 0,
      "id": "bed.room_tone",
@@ -44,6 +46,8 @@
       "start": 0.5,
       "end": 20.5
      },
+     "lufs": -43.6,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -25.3,
      "index": 0,
      "id": "bed.fan_motor",
@@ -59,6 +63,8 @@
      "file": "sfx/fan.tick.1",
      "seconds": 0.19,
      "loop": null,
+     "lufs": -26.9,
+     "measure": "whole file, under one block",
      "peakDb": -10.8,
      "index": 0,
      "id": "fan.tick.1",
@@ -69,6 +75,8 @@
      "file": "sfx/fan.tick.2",
      "seconds": 0.18,
      "loop": null,
+     "lufs": -25.9,
+     "measure": "whole file, under one block",
      "peakDb": -8.2,
      "index": 1,
      "id": "fan.tick.2",
@@ -79,6 +87,8 @@
      "file": "sfx/fan.tick.3",
      "seconds": 0.63,
      "loop": null,
+     "lufs": -27.7,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -6,
      "index": 2,
      "id": "fan.tick.3",
@@ -97,6 +107,8 @@
       "start": 0.5,
       "end": 15.5
      },
+     "lufs": -40.4,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -28.7,
      "index": 0,
      "id": "bed.neon",
@@ -112,6 +124,8 @@
      "file": "sfx/neon.flicker.1",
      "seconds": 1.39,
      "loop": null,
+     "lufs": -26.7,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -11,
      "index": 0,
      "id": "neon.flicker.1",
@@ -122,6 +136,8 @@
      "file": "sfx/neon.flicker.2",
      "seconds": 1.16,
      "loop": null,
+     "lufs": -30.3,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -11.3,
      "index": 1,
      "id": "neon.flicker.2",
@@ -140,6 +156,8 @@
       "start": 0.5,
       "end": 30.5
      },
+     "lufs": -40.6,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -23.8,
      "index": 0,
      "id": "bed.street",
@@ -155,6 +173,8 @@
      "file": "sfx/street.car_pass.1",
      "seconds": 8,
      "loop": null,
+     "lufs": -40.2,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -23.5,
      "index": 0,
      "id": "street.car_pass.1",
@@ -165,6 +185,8 @@
      "file": "sfx/street.car_pass.2",
      "seconds": 8,
      "loop": null,
+     "lufs": -42.2,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -26.4,
      "index": 1,
      "id": "street.car_pass.2",
@@ -180,6 +202,8 @@
      "file": "sfx/street.horn_far",
      "seconds": 3,
      "loop": null,
+     "lufs": -46.1,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -20.8,
      "index": 0,
      "id": "street.horn_far",
@@ -195,6 +219,8 @@
      "file": "sfx/street.siren_pass",
      "seconds": 12,
      "loop": null,
+     "lufs": -14.9,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -1.5,
      "index": 0,
      "id": "street.siren_pass",
@@ -213,6 +239,8 @@
       "start": 0.5,
       "end": 15.5
      },
+     "lufs": -43.2,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -28,
      "index": 0,
      "id": "bed.radio_static",
@@ -1006,6 +1034,8 @@
       "start": 0.5,
       "end": 7.75
      },
+     "lufs": -43.3,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -18.3,
      "index": 0,
      "id": "pour.stream",
@@ -1469,6 +1499,8 @@
       "start": 0.5,
       "end": 6.5
      },
+     "lufs": -35.1,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -6.8,
      "index": 0,
      "id": "lighter.flame",
@@ -6913,7 +6945,8 @@
      "file": "music/radio.last_kiss_goodnight",
      "seconds": 186.175,
      "loop": null,
-     "lufs": -18,
+     "lufs": -22.1,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -1.8,
      "index": 0,
      "id": "radio.last_kiss_goodnight",
@@ -6932,7 +6965,8 @@
      "file": "music/radio.in_your_arms",
      "seconds": 168.751,
      "loop": null,
-     "lufs": -18,
+     "lufs": -21.6,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -4.9,
      "index": 0,
      "id": "radio.in_your_arms",
@@ -6951,7 +6985,8 @@
      "file": "music/radio.apero_hour",
      "seconds": 283.037,
      "loop": null,
-     "lufs": -18,
+     "lufs": -22,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -2,
      "index": 0,
      "id": "radio.apero_hour",
@@ -6970,7 +7005,8 @@
      "file": "music/radio.niles_blues",
      "seconds": 153.469,
      "loop": null,
-     "lufs": -18,
+     "lufs": -21.3,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -6.7,
      "index": 0,
      "id": "radio.niles_blues",
@@ -6989,7 +7025,8 @@
      "file": "music/tape.donnie",
      "seconds": 192.052,
      "loop": null,
-     "lufs": -18,
+     "lufs": -23.4,
+     "measure": "integrated, gated (BS.1770)",
      "peakDb": -6.5,
      "index": 0,
      "id": "tape.donnie",
@@ -8726,7 +8763,9 @@
         "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.2 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.4,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.room_tone.mp3",
@@ -8743,7 +8782,9 @@
         "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.5 dB against -26.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.6,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -8827,7 +8868,9 @@
         "PASS: the shipped file's length: 21.000 s on disk against 21.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.8 dB against -28.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.6,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.fan_motor.mp3",
@@ -8844,7 +8887,9 @@
         "PASS: the shipped file's length: 21.000 s on disk against 21.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.8 dB against -28.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.9,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -8887,7 +8932,9 @@
         "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -26.9,
+      "measure": "whole file, under one block"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/fan.tick.1.mp3",
@@ -8904,7 +8951,9 @@
         "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.0 dB against -10.8 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -27.3,
+      "measure": "whole file, under one block"
      }
     }
    },
@@ -8944,7 +8993,9 @@
         "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.5 dB against -8.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -25.9,
+      "measure": "whole file, under one block"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/fan.tick.2.mp3",
@@ -8961,7 +9012,9 @@
         "PASS: the shipped file's length: 0.180 s on disk against 0.180 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.6 dB against -8.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -26.3,
+      "measure": "whole file, under one block"
      }
     }
    },
@@ -9001,7 +9054,9 @@
         "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -27.7,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/fan.tick.3.mp3",
@@ -9018,7 +9073,9 @@
         "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -28,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9099,7 +9156,9 @@
         "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -28.7 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.4,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.neon.mp3",
@@ -9116,7 +9175,9 @@
         "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.6 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.7,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9161,7 +9222,9 @@
         "PASS: the shipped file's length: 1.390 s on disk against 1.390 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.1 dB against -11.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -26.7,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/neon.flicker.1.mp3",
@@ -9178,7 +9241,9 @@
         "PASS: the shipped file's length: 1.390 s on disk against 1.390 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.8 dB against -11.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -27,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -9226,7 +9291,9 @@
         "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.5 dB against -11.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -30.3,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/neon.flicker.2.mp3",
@@ -9243,7 +9310,9 @@
         "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.3 dB against -11.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -30.7,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -9327,7 +9396,9 @@
         "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.2 dB against -24.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.6,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.street.mp3",
@@ -9344,7 +9415,9 @@
         "PASS: the shipped file's length: 31.000 s on disk against 31.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.5 dB against -24.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.8,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -9382,7 +9455,9 @@
         "PASS: the shipped file's length: 8.000 s on disk against 8.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.0 dB against -23.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.2,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/street.car_pass.1.mp3",
@@ -9399,7 +9474,9 @@
         "PASS: the shipped file's length: 8.000 s on disk against 8.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.0 dB against -23.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -40.5,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9434,7 +9511,9 @@
         "PASS: the shipped file's length: 8.000 s on disk against 8.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.6 dB against -26.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -42.2,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/street.car_pass.2.mp3",
@@ -9451,7 +9530,9 @@
         "PASS: the shipped file's length: 8.000 s on disk against 8.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -26.8 dB against -26.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -42.5,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9486,7 +9567,9 @@
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.6 dB against -24.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -46.1,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/street.horn_far.mp3",
@@ -9503,7 +9586,9 @@
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.1 dB against -24.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -46.4,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9538,7 +9623,9 @@
         "PASS: the shipped file's length: 12.000 s on disk against 12.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -14.9,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/street.siren_pass.mp3",
@@ -9555,7 +9642,9 @@
         "PASS: the shipped file's length: 12.000 s on disk against 12.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -15.2,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -9636,7 +9725,9 @@
         "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.1 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.2,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/bed.radio_static.mp3",
@@ -9653,7 +9744,9 @@
         "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.2 dB against -29.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.5,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -13926,7 +14019,9 @@
         "PASS: the shipped file's length: 8.250 s on disk against 8.250 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.1 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.3,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/pour.stream.mp3",
@@ -13943,7 +14038,9 @@
         "PASS: the shipped file's length: 8.250 s on disk against 8.250 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -43.6,
+      "measure": "integrated, gated (BS.1770)"
      }
     }
    },
@@ -16264,7 +16361,9 @@
         "PASS: the shipped file's length: 7.000 s on disk against 7.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -35.1,
+      "measure": "integrated, gated (BS.1770)"
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/lighter.flame.mp3",
@@ -16281,7 +16380,9 @@
         "PASS: the shipped file's length: 7.000 s on disk against 7.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
-      }
+      },
+      "lufs": -35.1,
+      "measure": "integrated, gated (BS.1770)"
      }
     },
     "listenFirst": [
@@ -30772,7 +30873,10 @@
       "seconds": 186.175,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18,
+      "lufs": -22.1,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18,
+      "twoChannelLevelLufs": -17.96,
       "peakDb": -1.8,
       "readBack": {
        "pass": true,
@@ -30781,6 +30885,7 @@
         "PASS: its length is the config's: 186.175 s against 186.2 s in the config",
         "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -1.8 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -17.96 LUFS (integrated, gated (BS.1770)) against -18.00 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -22.1 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 3.286 MB against 10 MB"
        ]
       }
@@ -30792,7 +30897,10 @@
       "seconds": 186.175,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18.2,
+      "lufs": -22.3,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18.2,
+      "twoChannelLevelLufs": -18.23,
       "peakDb": -2.2,
       "readBack": {
        "pass": true,
@@ -30801,6 +30909,7 @@
         "PASS: its length is the config's: 186.175 s against 186.2 s in the config",
         "PASS: its loudness is music.matchLufs: -18.2 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -2.2 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.23 LUFS (integrated, gated (BS.1770)) against -18.20 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -22.3 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 4.470 MB against 10 MB"
        ]
       }
@@ -30827,7 +30936,10 @@
       "seconds": 168.751,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18,
+      "lufs": -21.6,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18,
+      "twoChannelLevelLufs": -17.99,
       "peakDb": -4.9,
       "readBack": {
        "pass": true,
@@ -30836,6 +30948,7 @@
         "PASS: its length is the config's: 168.751 s against 168.8 s in the config",
         "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -4.9 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -17.99 LUFS (integrated, gated (BS.1770)) against -18.00 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -21.6 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 2.977 MB against 10 MB"
        ]
       }
@@ -30847,7 +30960,10 @@
       "seconds": 168.751,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18.3,
+      "lufs": -21.9,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18.3,
+      "twoChannelLevelLufs": -18.25,
       "peakDb": -5.2,
       "readBack": {
        "pass": true,
@@ -30856,6 +30972,7 @@
         "PASS: its length is the config's: 168.751 s against 168.8 s in the config",
         "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -5.2 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.25 LUFS (integrated, gated (BS.1770)) against -18.30 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -21.9 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 4.052 MB against 10 MB"
        ]
       }
@@ -30882,7 +30999,10 @@
       "seconds": 283.037,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18,
+      "lufs": -22,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18,
+      "twoChannelLevelLufs": -18,
       "peakDb": -2,
       "readBack": {
        "pass": true,
@@ -30891,6 +31011,7 @@
         "PASS: its length is the config's: 283.037 s against 283 s in the config",
         "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -2 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.00 LUFS (integrated, gated (BS.1770)) against -18.00 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -22 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 4.619 MB against 10 MB"
        ]
       }
@@ -30902,7 +31023,10 @@
       "seconds": 283.037,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18.3,
+      "lufs": -22.2,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18.3,
+      "twoChannelLevelLufs": -18.26,
       "peakDb": -2.6,
       "readBack": {
        "pass": true,
@@ -30911,6 +31035,7 @@
         "PASS: its length is the config's: 283.037 s against 283 s in the config",
         "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -2.6 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.26 LUFS (integrated, gated (BS.1770)) against -18.30 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -22.2 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 6.795 MB against 10 MB"
        ]
       }
@@ -30937,7 +31062,10 @@
       "seconds": 153.469,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18,
+      "lufs": -21.3,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18,
+      "twoChannelLevelLufs": -17.97,
       "peakDb": -6.7,
       "readBack": {
        "pass": true,
@@ -30946,6 +31074,7 @@
         "PASS: its length is the config's: 153.469 s against 153.5 s in the config",
         "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -6.7 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -17.97 LUFS (integrated, gated (BS.1770)) against -18.00 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -21.3 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 2.570 MB against 10 MB"
        ]
       }
@@ -30957,7 +31086,10 @@
       "seconds": 153.469,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18.2,
+      "lufs": -21.6,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18.2,
+      "twoChannelLevelLufs": -18.23,
       "peakDb": -7.3,
       "readBack": {
        "pass": true,
@@ -30966,6 +31098,7 @@
         "PASS: its length is the config's: 153.469 s against 153.5 s in the config",
         "PASS: its loudness is music.matchLufs: -18.2 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -7.3 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.23 LUFS (integrated, gated (BS.1770)) against -18.20 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -21.6 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 3.685 MB against 10 MB"
        ]
       }
@@ -30992,7 +31125,10 @@
       "seconds": 192.052,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18,
+      "lufs": -23.4,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18,
+      "twoChannelLevelLufs": -18.03,
       "peakDb": -6.5,
       "readBack": {
        "pass": true,
@@ -31001,6 +31137,7 @@
         "PASS: its length is the config's: 192.052 s against 192.1 s in the config",
         "PASS: its loudness is music.matchLufs: -18 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -6.5 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.03 LUFS (integrated, gated (BS.1770)) against -18.00 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -23.4 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 4.518 MB against 10 MB"
        ]
       }
@@ -31012,7 +31149,10 @@
       "seconds": 192.052,
       "channels": 2,
       "rate": 48000,
-      "lufs": -18.3,
+      "lufs": -23.7,
+      "measure": "integrated, gated (BS.1770)",
+      "twoChannelLufs": -18.3,
+      "twoChannelLevelLufs": -18.29,
       "peakDb": -7.3,
       "readBack": {
        "pass": true,
@@ -31021,6 +31161,7 @@
         "PASS: its length is the config's: 192.052 s against 192.1 s in the config",
         "PASS: its loudness is music.matchLufs: -18.3 LUFS against -18, within 0.5",
         "PASS: its true peak is at or under mix.truePeakMaxDb: -7.3 dB against -1",
+        "PASS: levelLufs of the mix agrees on the same file, both channels: -18.29 LUFS (integrated, gated (BS.1770)) against -18.30 by ffmpeg's ebur128, within 0.5; as the mix loads it, one channel: -23.7 LUFS",
         "PASS: it is not over budgets.site.largestFileMb: 4.611 MB against 10 MB"
        ]
       }

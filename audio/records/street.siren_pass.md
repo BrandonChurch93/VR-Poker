@@ -36,9 +36,10 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 5:14:11 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 5:21:14 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `street.siren_pass`: take 1, the whole take (12.000 s; its sound runs 0.73 to 10.19 s); not turned down or up (true peak -1.5 dB); `public/audio/opus/sfx/street.siren_pass.ogg` (178776 bytes, decodes to 12 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/street.siren_pass.mp3` (289172 bytes, decodes to 12 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `street.siren_pass`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/street.siren_pass.piece1.wav` (2304044 bytes, sha256 7b97e57db1a33cda); both sets are encoded from it with no filter added
+- `street.siren_pass`: its loudness as the mix measures it (M31; `levelLufs` of tools/lib/mixer.mjs on the shipped file, decoded to one channel at 48 kHz): opus -14.9 LUFS (integrated, gated (BS.1770)), mp3 -15.2 LUFS (integrated, gated (BS.1770)). The row is a bed by the mix's rule (order 1, a loop, or the group beds).
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
