@@ -1,24 +1,27 @@
 // The engine, the takes, the storage and the address (kit/05-ARCHITECTURE.md). Every test steps ticks itself.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
 import { readAddress, nearestName, readCards, type Known } from "../src/core/address";
 import { config } from "../src/core/config";
-import { createEngine, inOrder } from "../src/core/engine";
+import { createEngine, inOrder, stillSource } from "../src/core/engine";
 import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/storage";
 import { makeSystems } from "../src/core/systems";
 import { SYSTEM_ORDER } from "../src/core/world";
 import { runNight } from "../src/game/night";
+import { playerHands, tablePort } from "../src/hands";
+import { autoplayHands } from "../src/hands/player-script";
 import { firstNightMemory, writeMemory } from "../src/talk";
 import { nightHook } from "../src/talk/hook";
 
 const text = (v: unknown) => JSON.stringify(v);
-/** What a man's eyes write of his slice: where he looks, and the places that follow his head. */
-const LOOKS = ["lookAt", "lookPoint", "lookFromPoint", "lookSince", "lookUntil", "lookVariant", "head", "mouth", "handL", "handR"];
 /** A test that steps a whole night, or to a late preset, only counts ticks and waits on nothing. With the real
  *  men, room, sound and ui in the list that is several seconds of stepping (MEASURED 7 to 12 s beside the other
  *  test files on the shared machine, Dec 2, 2026), so these get their own limit, well clear of it. */
 const LONG = 180_000;
+// With the real table in the list as well, a test that steps a few thousand ticks three times over passed
+// 5 s (MEASURED 5.5 s in the whole run): every test of this file gets the limit, none of them waits.
+vi.setConfig({ testTimeout: LONG });
 const night = (seed: number, autoplay = true) => {
   const set = makeSystems();
   return { set, engine: createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay }) };
@@ -80,7 +83,9 @@ describe("the engine", () => {
     // The player's own moves came through the move reader's list, not from inside the game.
     expect(world.sound.events.length).toBeGreaterThan(0);
     expect(world.talk.said).toBeGreaterThan(0);
-    expect(world.things.list.some((t) => t.id === "pot")).toBe(true);
+    // The table laid its things out: the cards of the deck are there, and the hand's pot was pushed to its winner.
+    expect(world.things.list.filter((t) => t.kind === "card").length).toBeGreaterThanOrEqual(52);
+    expect(seen).toContain("pot_pushed");
   });
 
   it("plays a hand from moves a script names by tick, with no made-up player", () => {
@@ -100,19 +105,51 @@ describe("the engine", () => {
     expect(again.autoplay).toBe(false);
     again.engine.step(ended);
     // A night told by named moves has no move reading: world.hands.reading stays empty, because nothing was
-    // read off a hand. The men look at the player while a move is being read (src/scenes/sal/puppet/system.ts),
-    // so in such a night a man's eyes may be elsewhere. Where each man looks, and the places of his head, mouth
-    // and hands that follow his eyes, are left out here. Everything else of each man (what he does, until when,
-    // his temper, his tells, his line) and every other slice of the world must be the same to the byte.
-    const strip = (w: typeof again.engine.world) =>
-      text({
-        ...w,
-        hands: { ...w.hands, autoplay: false, reading: [] },
-        men: Object.fromEntries(Object.entries(w.men).map(([name, man]) => [name, Object.fromEntries(Object.entries(man).filter(([key]) => !LOOKS.includes(key)))])),
-      });
+    // read off a hand. Everything else of the world, every slice of every man with it, is the same to the byte.
+    const strip = (w: typeof again.engine.world) => text({ ...w, hands: { ...w.hands, autoplay: false, reading: [] } });
     expect(strip(again.engine.world)).toBe(strip(first.engine.world));
     // The game itself is the same, happening for happening.
     expect(text(again.set.game.night()!.events)).toBe(text(first.set.game.night()!.events));
+  });
+
+  it("plays one whole hand by the made-up player's hands, read by the real move reader", () => {
+    // A night played by hands: the real hands and the real reader of src/hands are in the list, the two
+    // stand-ins are not; the made-up player moves the stacks and the cards with scripted hands.
+    for (const seed of [2, 4]) {
+      const set = makeSystems({ playerByHands: true });
+      expect(set.standIns).toEqual([]);
+      expect(set.systems.map((sy) => sy.slot).filter((slot) => slot === "moves").length).toBe(1);
+      const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay: true });
+      const hands = playerHands(config, tablePort, engine.ctx.random);
+      engine.setSource(autoplayHands(hands, stillSource(config)));
+      const seen: string[] = [];
+      while (!seen.includes("hand_ended") && engine.world.tick < 40000) {
+        engine.step(1);
+        for (const e of engine.world.game.happenings) seen.push(e.kind);
+      }
+      expect(seen).toContain("hand_ended");
+      expect(seen).not.toContain("move_refused");
+      expect(hands.notScripted).toEqual([]);
+    }
+  });
+
+  it("the preset hand.whole holds one whole hand, played by the real hands, and its end", () => {
+    const run = startNight({ preset: "hand.whole", seed: config.seed });
+    expect(run.set.standIns).toEqual([]);
+    const ticks = gamePresets["hand.whole"].seconds * 60;
+    const seen: string[] = [];
+    let ended = -1;
+    for (let t = 1; t <= ticks; t++) {
+      run.engine.step(1);
+      for (const e of run.engine.world.game.happenings) {
+        seen.push(e.kind);
+        if (e.kind === "hand_ended" && ended < 0) ended = t;
+      }
+    }
+    expect(seen).not.toContain("move_refused");
+    expect(ended).toBeGreaterThan(0);
+    // A short tail after the hand's end is in the take.
+    expect(ticks - ended).toBeGreaterThanOrEqual(120);
   });
 
   it("plays the night on paper, happening for happening, with the real talk joined", () => {

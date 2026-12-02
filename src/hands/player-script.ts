@@ -71,18 +71,28 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
         // the biggest first; of a pile, the one on top
         .sort((a, b) => b.units - a.units || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
       let need = input.stacks;
-      const out: ScriptStep[] = [];
+      const picks: string[] = [];
       for (const m of mine) {
         if (need <= 0) break;
         if (m.units > need) continue;
-        out.push({ do: "take", hand: "left", thing: m.id }, { do: "put", hand: "left", at: spot() });
+        picks.push(m.id);
         need -= m.units;
       }
       // not enough small money for the exact count: the smallest thing that covers the rest (too many are slid back)
       if (need > 0) {
-        const cover = mine.filter((m) => m.units > need).sort((a, b) => a.units - b.units)[0];
-        if (cover) out.push({ do: "take", hand: "left", thing: cover.id }, { do: "put", hand: "left", at: spot() });
+        const cover = mine.filter((m) => m.units > need && !picks.includes(m.id)).sort((a, b) => a.units - b.units)[0];
+        if (cover) picks.push(cover.id);
       }
+      const out: ScriptStep[] = [];
+      // More than one thing: a reach back to his pile for each would take longer than the commit time, and
+      // the first stack would be read as a bet of its own. So he gathers them first in one small pile just
+      // short of the line (nothing is counted there), then slides them over one after the other from there.
+      const gather: [number, number] = [-0.1, layout.lineRadius + 0.075];
+      const staged = picks.slice(0, -1);
+      for (const id of staged) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", at: gather });
+      if (picks.length > 0) out.push({ do: "take", hand: "left", thing: picks[picks.length - 1] }, { do: "put", hand: "left", at: spot() });
+      // the gathered pile, from its top down
+      for (const id of [...staged].reverse()) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", at: spot() });
       return out.length ? [...(newOnes.length > 0 ? lookFirst : []), ...out, { do: "rest", hand: "left" }] : null;
     }
     case "knock":

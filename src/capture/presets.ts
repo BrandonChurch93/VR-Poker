@@ -35,6 +35,9 @@ export interface GamePreset {
   seed?: number;
   /** True: the made-up player goes on playing after the start. False: the hands are the visitor's or the script's. */
   autoplay: boolean;
+  /** True: the whole night of this preset is played by hands: the real hands and the real move reader of
+   *  src/hands are in the list, and the made-up player plays with scripted hands (autoplayHands). */
+  byHands?: boolean;
 }
 
 const happened = (test: (e: GameEvent) => boolean) => (world: World) => world.game.happenings.some(test);
@@ -61,7 +64,10 @@ export const gamePresets: Record<string, GamePreset> = {
   "hand.after-draw": { what: "The betting after the draw, as it opens.", seconds: 12, reached: happened((e) => e.kind === "betting_round_started" && e.round === "after_draw"), autoplay: false },
   "hand.showdown": { what: "The showdown, as it opens.", seconds: 10, reached: kind("showdown_started"), autoplay: false },
   "hand.pot": { what: "The pot is pushed to the winner.", seconds: 6, reached: kind("pot_pushed"), autoplay: false },
-  "hand.whole": { what: "One whole hand, played by the made-up player, from the first ante of the night to the hand's end.", seconds: 90, reached: kind("ante_called"), autoplay: true },
+  // Played by the real hands. MEASURED Dec 2, 2026, seed 1987 (the config's seed): the preset starts at tick 1865
+  // of the night and hand_ended comes 6,561 ticks into the take (109.35 s), with no move refused. 114 s is
+  // 6,840 ticks: the whole hand and 279 ticks (4.65 s) after its end.
+  "hand.whole": { what: "One whole hand, played by the made-up player's hands, from the first ante of the night to the hand's end.", seconds: 114, reached: kind("ante_called"), autoplay: true, byHands: true },
   "keys.offer": { what: "The keys hand: the player is out of money and Sal offers a hand for the car keys.", seconds: 30, reached: kind("keys_offered"), seed: 3, autoplay: false },
   "keys.hand": { what: "The keys hand, with the keys staked, played by the made-up player.", seconds: 60, reached: kind("keys_staked"), seed: 3, autoplay: true },
 };

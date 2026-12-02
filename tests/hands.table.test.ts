@@ -8,6 +8,8 @@ import { config } from "../src/core/config";
 import { stillInputs, type InputSource, type World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
+import { gameNumbers } from "../src/game/numbers";
+import { madeUpNightPlayer } from "../src/game/player";
 import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { autoplayHands, playerHands, type PlayerHands } from "../src/hands/player-script";
 import { trackedHands } from "../src/hands/sources/tracked";
@@ -198,5 +200,63 @@ describe("a whole hand by scripted hands on the real table, against the real gam
       expect(JSON.stringify([a.hands.left, a.hands.right, a.hands.moves])).toBe(JSON.stringify([b.hands.left, b.hands.right, b.hands.moves]));
     }
     expect(withOff.world.hands.left.holds).toBeNull();
+  }, LONG);
+});
+
+describe("moves named by a script beside the reader (a press \"move:...\"), the hands at rest", () => {
+  // The made-up player's moves handed on by name, as the page's keys and a script of move: rows do. The
+  // table turns his cards face up for the game at the show; no hand of his did.
+  const playByName = (seed: number) => {
+    const bench = handsBench({ seed, game: true, real: true });
+    const n = gameNumbers(config);
+    const player = madeUpNightPlayer(bench.engine.ctx.random, n);
+    let step = -1;
+    let sayAt = -1;
+    let say: PlayerInput | null = null;
+    const named: { tick: number; move: PlayerInput }[] = [];
+    bench.engine.setSource({
+      name: "still",
+      at: (tick, world) => {
+        const inputs = stillInputs(tick, config);
+        const game = world.game;
+        if (game.pending && game.view && !game.view.nightOver && game.pending.actor === "You" && game.stepNumber !== step) {
+          step = game.stepNumber;
+          const made = player.plan(game.pending, game.view, 0);
+          say = made.input === "keep_keys" ? null : made.input;
+          sayAt = tick + Math.max(1, Math.round(made.waitSeconds * config.clock.tickHz));
+        }
+        if (say !== null && tick >= sayAt) {
+          named.push({ tick, move: say });
+          const presses = [`move:${JSON.stringify(say)}`];
+          say = null;
+          return { ...inputs, presses };
+        }
+        return inputs;
+      },
+    });
+    const told: { tick: number; move: PlayerInput }[] = [];
+    const refused: { tick: number; reason: string }[] = [];
+    let ended = -1;
+    let shown = -1;
+    // on past the end of the hand, for the commit time and more: a second telling would come then
+    for (let t = 0; t < 60 * 300 && (ended < 0 || bench.world.tick < Math.max(ended, shown) + 4 * 72); t++) {
+      const world = bench.tick();
+      for (const move of world.hands.moves) told.push({ tick: world.tick - 1, move });
+      for (const e of world.game.happenings) {
+        if (e.kind === "move_refused") refused.push({ tick: world.tick - 1, reason: e.reason });
+        if (e.kind === "hand_shown" && e.seat === "You") shown = world.tick - 1;
+        if (e.kind === "hand_ended" && ended < 0) ended = world.tick - 1;
+      }
+    }
+    return { named, told, refused, ended, shown };
+  };
+  it("seed 2: the reader hands each named move on once and tells no show of its own from the cards the table turned", () => {
+    const p = playByName(2);
+    expect(p.ended).toBeGreaterThan(0);
+    expect(p.shown).toBeGreaterThan(0);
+    expect(p.named.filter((m) => m.move.do === "show")).toHaveLength(1);
+    // told: exactly what was named, on the ticks it was named
+    expect(p.told).toEqual(p.named);
+    expect(p.refused).toEqual([]);
   }, LONG);
 });

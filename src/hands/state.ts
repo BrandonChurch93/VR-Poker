@@ -1,6 +1,6 @@
 // What the hands keep in their own slice of the world besides the contract's fields (src/core/world.ts,
 // HandsSlice.more). Plain data only: a take writes it down and state() returns it.
-import type { HandSide, Pose, Vec3 } from "../core/world";
+import type { HandSide, Pose, Vec3, FiveFingers } from "../core/world";
 
 /** One hand's own working state. */
 export interface HandMore {
@@ -36,6 +36,8 @@ export interface HandMore {
   heightBefore: number;
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
+  /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
+  seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
 /** The watch on the left wrist and its help. */
 export interface WatchMore {
@@ -46,6 +48,8 @@ export interface WatchMore {
   touchingSince: number;
   /** A held item has already been given for this touch. */
   given: boolean;
+  /** Whether the help was open at the watch's last whole step. */
+  helpOpen?: boolean;
 }
 /** What the move reader remembers between ticks. */
 export interface ReaderMore {
@@ -66,6 +70,11 @@ export interface ReaderMore {
   /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
   showSince: number;
   showGiven: boolean;
+  /** The last tick a hand of his held a card of his; -1 when none has. */
+  cardsHeldTick: number;
+  /** Since which tick all his cards are face up with none in a hand (-1 when not), and whether a hand of his turned them: one held them within the commit time before. Cards the table turned for the game are no show of his. */
+  upSince: number;
+  upByHand: boolean;
   /** For each man: since which tick the faces of the held cards are turned to him (-1 when not), and whether it was given. */
   seenBySince: Record<string, number>;
   seenByGiven: Record<string, boolean>;
@@ -112,6 +121,9 @@ export const emptyReader = (): ReaderMore => ({
   keysSince: -1,
   showSince: -1,
   showGiven: false,
+  cardsHeldTick: -1,
+  upSince: -1,
+  upByHand: false,
   seenBySince: { Donnie: -1, Vince: -1, Sal: -1 },
   seenByGiven: { Donnie: false, Vince: false, Sal: false },
 });
