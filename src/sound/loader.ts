@@ -9,6 +9,9 @@
 //    game's own sounds while the player reads the button, up to budgets.site.firstLoadMb; then the
 //    radio, the rest of the lines, the stories and the bought things as the night goes on. Music is
 //    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
+//    Decoded sound is many times the size of its file. The decoded lines are kept inside
+//    TUNING.decodedLinesMb: past that a line is fetched and kept as it came, decoded when the talk
+//    comes to it, and the line used longest ago is let go.
 // 3. "Is this line loaded": the talk engine asks before it calls a line, and picks another when it is not.
 // 4. A file that is not on the site, or that does not decode, is logged once and the game goes on
 //    without that sound.
@@ -19,7 +22,7 @@ import { config as theConfig, type ShowcaseConfig } from "../core/config";
 import { LINE } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
-import { readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
+import { lineSecondsFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
 import { TUNING } from "./tuning";
 
 export type StartState = "ready" | "cannot-decode" | "nothing-shipped";
@@ -49,9 +52,18 @@ export interface LoaderOptions {
   /** Where the list lies, from the page. */
   manifestUrl?: string;
   config?: ShowcaseConfig;
+  /** How much memory the decoded lines may take; TUNING.decodedLinesMb when not given. */
+  decodedLinesMb?: number;
+  /** What a second of a line takes decoded, in bytes (rate x channels x 4), to count a line before it is
+   *  decoded. Not given: a line is counted only once it is decoded. */
+  decodedLineBytesPerSecond?: number;
 }
 
-export type FileState = "absent" | "waiting" | "loaded" | "missing" | "undecodable";
+/**
+ * "waiting": not fetched yet. "fetched": a line whose bytes are here and are decoded when it is
+ * wanted (the decoded lines are kept inside TUNING.decodedLinesMb). "loaded": decoded, can start now.
+ */
+export type FileState = "absent" | "waiting" | "fetched" | "loaded" | "missing" | "undecodable";
 export type Stage = "button" | "night";
 export interface LoaderStats {
   state: StartState | "not started";
@@ -62,6 +74,9 @@ export interface LoaderStats {
   missing: number;
   undecodable: number;
   waiting: number;
+  /** Lines fetched and not decoded now: decoded when the talk comes to them. */
+  fetched: number;
+  decodedLineMegabytes: number;
   /** Music not asked for yet: it is fetched when the radio or the tape comes to it. */
   onShelf: number;
   megabytes: number;
@@ -128,6 +143,63 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   let buttonDone: () => void = () => {};
   const buttonReady = new Promise<void>((resolve) => (buttonDone = resolve));
   let idleWaiters: (() => void)[] = [];
+  /** The bytes of every line as they came, kept so that a line can be decoded again after it was let go. */
+  const raw = new Map<string, ArrayBuffer>();
+  /** The decoded lines in the order they were decoded, with the bytes each takes decoded. */
+  const decodedLines = new Map<string, number>();
+  /** The lines that have been played, the one played longest ago first. */
+  const played = new Set<string>();
+  let decodedLineBytes = 0;
+  const decoding = new Map<string, Promise<void>>();
+  const lineBudget = (options.decodedLinesMb ?? TUNING.decodedLinesMb) * 1024 * 1024;
+  /** What the lines being decoded by the loading now are expected to take. */
+  let expected = 0;
+  const sizeOf = (b: BufferLike) => b.length * b.numberOfChannels * 4;
+
+  /**
+   * Lets decoded lines go until they fit the budget again: first the lines that have been played, the
+   * one played longest ago first (a line is seldom said twice in a night); then the lines not played
+   * yet, the last in the order of loading first (the first night's lines are the first in that order).
+   * A line that is let go keeps its bytes and is decoded again when it is wanted.
+   */
+  const trim = (keep: string) => {
+    const order = [...[...played].filter((k) => decodedLines.has(k)), ...[...decodedLines.keys()].filter((k) => !played.has(k)).reverse()];
+    for (const key of order) {
+      if (decodedLineBytes <= lineBudget) return;
+      if (key === keep) continue;
+      decodedLineBytes -= decodedLines.get(key) as number;
+      decodedLines.delete(key);
+      buffers.delete(key);
+      state.set(key, "fetched");
+    }
+  };
+  /** Decodes a fetched line. Asked twice while it runs, it is one decode. */
+  const decodeLine = (key: string, id: string, url: string, makeRoom: boolean): Promise<void> => {
+    const running = decoding.get(key);
+    if (running) return running;
+    const data = raw.get(key);
+    if (!data || state.get(key) === "loaded") return Promise.resolve();
+    const work = (async () => {
+      try {
+        // A browser's decoder takes the bytes it is given away: it gets a copy.
+        const buffer = await deps.decode(data.slice(0));
+        if (!(buffer.length > 0)) throw new Error("empty");
+        buffers.set(key, buffer);
+        state.set(key, "loaded");
+        decodedLines.set(key, sizeOf(buffer));
+        decodedLineBytes += sizeOf(buffer);
+        if (makeRoom) trim(key);
+      } catch {
+        raw.delete(key);
+        state.set(key, "undecodable");
+        log(`${url} does not decode: the game goes on without ${id}`);
+      }
+      decoding.delete(key);
+      settle();
+    })();
+    decoding.set(key, work);
+    return work;
+  };
 
   const start = (): Promise<SoundStart> => {
     if (!started) started = run();
@@ -218,7 +290,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
 
   const settle = () => {
-    if (running === 0 && (!queue.length || !begun)) {
+    if (running === 0 && decoding.size === 0 && (!queue.length || !begun)) {
       const waiters = idleWaiters;
       idleWaiters = [];
       for (const w of waiters) w();
@@ -275,14 +347,27 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         }
       }
     }
-    try {
-      const buffer = await deps.decode(data);
-      if (!(buffer.length > 0)) throw new Error("empty");
-      buffers.set(key, buffer);
-      state.set(key, "loaded");
-    } catch {
-      state.set(key, "undecodable");
-      log(`${url} does not decode: the game goes on without ${job.id}`);
+    if (manifest.items[job.id]?.kind === "line") {
+      raw.set(key, data);
+      state.set(key, "fetched");
+      // Decoded now while the decoded lines fit their budget; after that, when the talk comes to it.
+      // Loading never lets a decoded line go: the lines loaded first are the ones the night needs first.
+      const size = (manifest.items[job.id].pieces[job.piece]?.seconds ?? 0) * (options.decodedLineBytesPerSecond ?? 0);
+      if (decodedLineBytes + expected + size <= lineBudget && decodedLineBytes + expected < lineBudget) {
+        expected += size;
+        await decodeLine(key, job.id, url, false);
+        expected -= size;
+      }
+    } else {
+      try {
+        const buffer = await deps.decode(data);
+        if (!(buffer.length > 0)) throw new Error("empty");
+        buffers.set(key, buffer);
+        state.set(key, "loaded");
+      } catch {
+        state.set(key, "undecodable");
+        log(`${url} does not decode: the game goes on without ${job.id}`);
+      }
     }
     finishButton(job);
   };
@@ -313,24 +398,39 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     },
     manifest: () => manifest,
     fileState,
-    buffer: (id: string, piece = 0): BufferLike | undefined => buffers.get(keyOf(id, piece)),
+    buffer: (id: string, piece = 0): BufferLike | undefined => {
+      const key = keyOf(id, piece);
+      if (decodedLines.has(key)) {
+        // Played now: the last of the played lines to be let go.
+        played.delete(key);
+        played.add(key);
+      }
+      return buffers.get(key);
+    },
     pieces: (id: string): readonly Piece[] => manifest.items[id]?.pieces ?? [],
     /** True only when the line's sound is decoded and can start on this tick. */
     isLineLoaded: (lineId: string): boolean => manifest.items[lineId]?.kind === "line" && fileState(lineId) === "loaded",
     /**
      * May the talk engine call this line now. False only while the line has a voice file that has not
-     * arrived yet: the talk engine then picks another (kit/02-SUBJECT.md). A line with no voice file,
+     * arrived yet (a line that is fetched and not decoded may be called: it is decoded at once): the talk engine then picks another (kit/02-SUBJECT.md). A line with no voice file,
      * or whose file is not on the site, plays silent with its caption (kit/11-TALK.md, section 6).
      */
     lineReady: (lineId: string): boolean => fileState(lineId) !== "waiting",
-    /** The measured length of a line's voice file, from the list. Undefined: the line plays silent. */
-    lineSeconds: (lineId: string): number | undefined => {
-      const item = manifest.items[lineId];
-      const s = fileState(lineId);
-      return item && item.kind === "line" && (s === "loaded" || s === "waiting") ? item.pieces[0].seconds : undefined;
-    },
-    /** Brings these ids to the front of the order: a thing just bought, the radio's piece. */
+    /**
+     * The measured length of a line's voice file, from the list alone: the same answer whether the
+     * file has arrived, is on the way, or is not on the site, and so the same in live play as in a
+     * capture. Undefined: the list has no voice for the line, and it lasts its silent length.
+     */
+    lineSeconds: (lineId: string): number | undefined => lineSecondsFrom(manifest)(lineId),
+    /** Brings these ids to the front of the order (a thing just bought, the radio's piece), and decodes a
+     *  fetched line (one the talk is coming to). */
     want(ids: readonly string[]) {
+      const set = result?.set;
+      if (set)
+        for (const id of ids) {
+          const key = keyOf(id, 0);
+          if (state.get(key) === "fetched") void decodeLine(key, id, urlOfFile(manifest, set, manifest.items[id].pieces[0].file, manifestUrl) as string, true);
+        }
       const front = [...shelf, ...queue].filter((j) => ids.includes(j.id));
       if (!front.length) return;
       shelf = shelf.filter((j) => !ids.includes(j.id));
@@ -363,6 +463,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         missing: count("missing"),
         undecodable: count("undecodable"),
         waiting: count("waiting") - shelf.length,
+        fetched: count("fetched"),
+        decodedLineMegabytes: decodedLineBytes / (1024 * 1024),
         onShelf: shelf.length,
         megabytes: bytes / (1024 * 1024),
         buttonMegabytes: buttonBytes / (1024 * 1024),
@@ -377,5 +479,5 @@ export type Loader = ReturnType<typeof createLoader>;
 export const statsLine = (s: LoaderStats, start: SoundStart | null): string => {
   if (!start) return "sound: not started";
   if (start.state !== "ready") return `sound: NONE (${start.state}): ${start.reason}`;
-  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB`;
+  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.fetched} lines fetched and decoded when said, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB`;
 };

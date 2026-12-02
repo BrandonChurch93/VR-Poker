@@ -171,8 +171,10 @@ export const voicesOf = (events, ticks) => {
   const notes = [];
   const playing = new Map();
   for (const r of rows) {
-    if (r.tick < 0 || r.tick > ticks) {
-      notes.push({ tick: r.tick, id: r.id, note: "outside the take; left out" });
+    // A row before tick 0 began before the stretch being mixed (a take of the game starts inside a night):
+    // it is followed like any other, and what is left of its sound at tick 0 is heard.
+    if (r.tick > ticks) {
+      notes.push({ tick: r.tick, id: r.id, note: "after the take's end; left out" });
       continue;
     }
     if (r.action === "play") {
@@ -218,6 +220,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const levels = new Map();
   for (const v of voices) {
     const r = v.row;
+    // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
+    if (v.endTick !== null && v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) <= 0) continue;
     const samples = load(r);
     if (!samples || !samples.length) {
       skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: samples ? "its file is empty" : "its file is not there" });
@@ -241,7 +245,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     let change = 0;
     let place = placeOf(v.changes[0].at, listener(v.changes[0].tick));
     let level = v.changes[0].gain * (cls === "sound" ? place.fall : 1);
-    for (let n = start; n < end; n++) {
+    if (end <= 0) continue; // it ran out before the stretch began
+    for (let n = Math.max(0, start); n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
         place = placeOf(v.changes[change].at, listener(v.changes[change].tick));
@@ -260,7 +265,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       out[1][n] += s * place.right;
       if (wet) wet[n] += s;
     }
-    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, seconds: Number(((end - start) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)) });
+    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)) });
   }
   if (reverb && mix.roomReverbSeconds > 0) {
     const g = gainDb(OWN.reverbSendDb) * Math.SQRT1_2;

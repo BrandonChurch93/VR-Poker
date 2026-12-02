@@ -3,16 +3,16 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { candidates, listenerOf, mixTake } from "../tools/mix.mjs";
+import { candidates, listenerOf, mixTake, soundLogOf } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { chunksOf, planOf, whereOf, signatureOf } from "../tools/clip.mjs";
+import { chunksOf, planOf, whereOf, signatureOf, busyClips } from "../tools/clip.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const slow = 300_000; // a limit, not a wait
@@ -36,13 +36,11 @@ const rms = (x: Float32Array, from = 0, to = x.length) => {
 const probe = (file: string) => JSON.parse(execFileSync("ffprobe", ["-v", "error", "-count_packets", "-show_entries", "stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,nb_read_packets,sample_rate,channels", "-of", "json", file], { encoding: "utf8" })).streams as Array<Record<string, string | number>>;
 
 let dir = "";
-const made: string[] = [];
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), "vrpoker-media-"));
 });
 afterAll(() => {
   rmSync(dir, { recursive: true, force: true });
-  for (const f of made) rmSync(f, { recursive: true, force: true });
 });
 
 describe("the mixer's meters", () => {
@@ -124,6 +122,24 @@ describe("the mixer", () => {
     const m = renderMix({ events: [{ tick: 0, id: "chip.felt", at: [-0.8, 1.2, 0.9] }], ticks: 60, tickHz: 60, mix: cfg.mix, load: load(bank), listener: () => [0, 1.2, 0.9], reverb: false });
     expect(rms(m.left, 0, RATE / 4)).toBeGreaterThan(rms(m.right, 0, RATE / 4) * 20);
   });
+  it("hears what is left of a sound that began before tick 0, and never asks for one that had stopped by then", () => {
+    const asked: string[] = [];
+    const bank: Record<string, Float32Array> = { tone: sine(500, 2, -20), old: sine(500, 2, -20), bed: sine(100, 1, -20) };
+    const m = renderMix({
+      events: [{ tick: -60, id: "tone" }, { tick: -600, id: "old", key: "k" }, { tick: -500, action: "stop", id: "old", key: "k" }, { tick: -300, id: "old" }, { tick: -6000, id: "bed", loop: true, key: "bed" }, { tick: 500, id: "tone" }],
+      ticks: 120, tickHz: 60, mix: { ...cfg.mix, programLufs: -60 }, reverb: false,
+      load: (row: { id: string }) => {
+        asked.push(row.id);
+        return bank[row.id];
+      },
+    });
+    // The tone began a second before and is two seconds long: its second half fills the first second.
+    expect(m.played.map((p: { id: string; seconds: number }) => [p.id, p.seconds])).toEqual([["bed", 2], ["tone", 1]]);
+    expect(asked.filter((id) => id === "old")).toHaveLength(1); // the stopped one is never asked for; the one that ran out is
+    expect(m.notes).toHaveLength(1);
+    expect(m.notes[0].note).toContain("after the take's end");
+    expect(rms(m.left, 100, RATE - 2000)).toBeGreaterThan(rms(m.left, RATE + 2000, 2 * RATE - 2000) * 1.3);
+  });
   it("gives silence of the take's length when no sound has a file", () => {
     const m = renderMix({ events: [{ tick: 3, id: "a" }, { tick: 9, id: "b" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: () => null });
     expect(m.stats).toMatchObject({ silent: true, played: 0, skipped: 2, samples: 2 * RATE });
@@ -149,6 +165,21 @@ describe("mix", () => {
     const t = { ...take([]), ticks: 2, tracks: { head: { width: 6, rows: [0, 1, 2, 0, 0, 0, 3, 4, 5, 0, 0, 0, 6, 7, 8, 0, 0, 0] } } };
     expect(listenerOf(t, cfg)(1)).toEqual([3, 4, 5]);
     expect(listenerOf(take([]), cfg)(0)).toEqual([0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3]);
+  });
+  it("reads a take of the game: the night's rows counted from the take's first tick, the head from world.hands", () => {
+    const world = { format: "vr-poker-world-take", version: 1, preset: "hand.ante", seed: 7, startTick: 100, ticks: 60, clock: take([]).clock, sound: [{ tick: 0, id: "bed.room_tone", loop: true, key: "bed" }, { tick: 130, id: "E1.02", kind: "line" }], slices: { hands: [[0, { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }], [20, { head: { p: [0.1, 1.25, 0.8], q: [0, 0, 0, 1] } }]] } };
+    expect(soundLogOf(world).map((r: { tick: number }) => r.tick)).toEqual([-100, 30]);
+    expect(soundLogOf(take([{ tick: 3, id: "a" }]))).toEqual([{ tick: 3, id: "a" }]);
+    expect(() => soundLogOf({ ...world, format: "something-else" })).toThrow(/format is something-else/);
+    expect(() => soundLogOf({ format: "vr-poker-take" })).toThrow(/Not a take/);
+    const head = listenerOf(world, cfg);
+    expect(head(-5)).toEqual([0, 1.2, 0.9]);
+    expect(head(19)).toEqual([0, 1.2, 0.9]);
+    expect(head(20)).toEqual([0.1, 1.25, 0.8]);
+    expect(head(59)).toEqual([0.1, 1.25, 0.8]);
+    const m = mixTake(world, cfg, { base: join(dir, "no-repo") });
+    expect(m.left).toHaveLength(RATE);
+    expect(m.stats).toMatchObject({ silent: true, skipped: 2 });
   });
   it("mixes a take with one sound there and one missing: the missing one is logged and skipped, exit 0, the same bytes twice", () => {
     const sounds = join(dir, "sounds");
@@ -223,17 +254,33 @@ describe("clip", () => {
     expect(signatureOf({ take: "a", frames: 30 })).toBe(signatureOf({ take: "a", frames: 30 }));
     expect(signatureOf({ take: "a", frames: 30 })).not.toBe(signatureOf({ take: "a", frames: 31 }));
   });
+  it("counts the clips a living process is drawing, but for the one asked about", () => {
+    const clips = join(dir, "clips");
+    const put = (name: string, state: object) => {
+      mkdirSync(join(clips, name), { recursive: true });
+      writeFileSync(join(clips, name, "clip.state.json"), JSON.stringify(state));
+    };
+    put("a", { pid: 11, finished: null });
+    put("b", { pid: 12, finished: null });
+    put("c", { pid: 13, finished: "Dec 2" });
+    put("d", { pid: null, finished: null });
+    put("e", { pid: 14, finished: null });
+    mkdirSync(join(clips, "no-state"), { recursive: true });
+    const living = (pid: number) => pid !== 14;
+    expect(busyClips(clips, null, living)).toEqual(["a", "b"]);
+    expect(busyClips(clips, "a", living)).toEqual(["b"]);
+    expect(busyClips(join(dir, "nowhere"), null, living)).toEqual([]);
+  });
   it("draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted", () => {
-    const name = `test.clip.${process.pid}`;
-    const clips = join(repo, "out", "work", "clips");
-    made.push(join(clips, name), join(clips, `${name}.mp4`), join(clips, `${name}.mp4.record.json`));
-    const args = ["--preset", "phase0.still", "--seconds", "0.5", "--tier", "rough", "--format", "64x36", "--chunk", "8", "--name", name, "--attached"];
+    const name = "test.clip";
+    const clips = join(dir, "made-clips"); // its own folder: what else this machine is drawing does not count
+    const args = ["--preset", "phase0.still", "--seconds", "0.5", "--tier", "rough", "--format", "64x36", "--chunk", "8", "--name", name, "--dir", clips, "--attached"];
     const first = tool("clip", ...args, "--max-chunks", "1");
     expect(first.code, first.err).toBe(0);
     expect(first.out).toContain("1 of 2 chunks are done");
     expect(existsSync(join(clips, `${name}.mp4`))).toBe(false);
     expect(readdirSync(join(clips, name)).sort()).toEqual(["chunk-0000.mp4", "clip.state.json", "take.json"]);
-    const status = tool("clip", "--status", name);
+    const status = tool("clip", "--status", name, "--dir", clips);
     expect(status.out).toContain("1 of 2 chunks, 8 of 15 frames");
     const second = tool("clip", ...args);
     expect(second.code, second.err).toBe(0);
@@ -255,7 +302,8 @@ describe("clip", () => {
     const third = tool("clip", ...args);
     expect(third.code).toBe(0);
     expect(third.out).toContain("is already made");
-    expect(tool("clip", "--status", name).out).toContain("finished");
+    expect(tool("clip", "--status", name, "--dir", clips).out).toContain("finished");
+    expect(tool("clip", "--status", name).code).toBe(1); // nothing of that name in out/work/clips
     expect(tool("clip", "--preset", "phase0.still", "--format", "65x36").code).toBe(2);
     expect(tool("clip", "--attached", "--detached").code).toBe(2);
   }, slow);

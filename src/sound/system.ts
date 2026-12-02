@@ -9,6 +9,10 @@
 //   the neon        bed.neon is louder while the lamp is off
 //   the radio       the piece of world.room.radio, with bed.radio_static under it
 //   the talk        every row of world.talk.started from the man's mouth; a stop when a line is cut
+//   the game        the plain sound of each of world.game.happenings (cards, money, the keys), at the
+//                   seat it happened at. FOR NOW: when the things of the table are real and sound for
+//                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
+import type { GameEvent } from "../game/events";
 import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
 import { musicIds, SOUND } from "./book";
 import { indexOf, quiet, resound, sounding } from "./log";
@@ -58,9 +62,13 @@ const stepFan = (world: World, ctx: Ctx) => {
   const fan = world.room.fan;
   if (!fan.on || !(fan.speed > 0)) return;
   const turn = Math.PI * 2;
-  // One tick of the clock ago the blade stood here; a turn has ended when the count of whole turns moved on.
-  const before = fan.angle - fan.speed / ctx.clock.tickHz;
-  if (Math.floor(fan.angle / turn) !== Math.floor(before / turn)) sounding(world, ctx, { id: "fan.tick", source: "fan", force: TUNING.fanTickForce });
+  // One tick of the clock ago the blade stood one step back; a turn has ended when the count of whole
+  // turns moved on. Works for an angle that runs on and for one kept inside a turn. Both are read
+  // half a step on, so that an angle a hair short of the whole turn (the remainder of a division)
+  // is not counted a tick late or missed.
+  const step = fan.speed / ctx.clock.tickHz;
+  const turnsAt = (angle: number) => Math.floor((angle + step / 2) / turn);
+  if (turnsAt(fan.angle) !== turnsAt(fan.angle - step)) sounding(world, ctx, { id: "fan.tick", source: "fan", force: TUNING.fanTickForce });
 };
 
 const stepRadio = (world: World, ctx: Ctx, tick: number) => {
@@ -104,7 +112,44 @@ const stepTalk = (world: World, ctx: Ctx, tick: number) => {
   }
 };
 
+/** Which sound a happening of the game makes, at whose place, and how hard (0 to 1) by rule. */
+export const soundOfHappening = (e: GameEvent): { id: string; source: string; force: number } | null => {
+  // Money sounds harder the more stacks move at once.
+  const money = (stacks: number) => Math.min(1, Math.max(0, stacks) / TUNING.moneyStacksAtFullForce);
+  switch (e.kind) {
+    case "shuffle_started":
+      return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
+    case "deal_started":
+      return { id: "cards.deal", source: "seat:Sal", force: TUNING.plainForce };
+    case "ante_paid":
+      return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
+    case "move":
+      if (e.move === "check") return { id: "table.knock", source: `seat:${e.seat}`, force: TUNING.plainForce };
+      if (e.move === "fold") return { id: "cards.toss", source: `seat:${e.seat}`, force: TUNING.plainForce };
+      return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
+    case "cards_swapped":
+      return { id: "cards.slide", source: `seat:${e.seat}`, force: TUNING.plainForce };
+    case "hand_shown":
+      return { id: "cards.flip", source: `seat:${e.seat}`, force: TUNING.plainForce };
+    case "pot_pushed":
+      return { id: "money.rake", source: "table", force: TUNING.plainForce };
+    case "keys_staked":
+      return { id: "keys.drop", source: "seat:You", force: TUNING.plainForce };
+    default:
+      return null;
+  }
+};
+
+const stepGame = (world: World, ctx: Ctx) => {
+  for (const e of world.game.happenings) {
+    const s = soundOfHappening(e);
+    if (s) sounding(world, ctx, s);
+  }
+};
+
 export interface SoundSystemOptions {
+  /** The plain sounds of the game's happenings. On unless turned off: see the head of this file. */
+  gameSounds?: boolean;
   /** Called before a live night is started; throws when the page must take the failed start
    *  (addendum 005: no game runs without its sound). Left out in tests and in capture. */
   guard?: (world: Readonly<World>) => void;
@@ -122,6 +167,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepBeds(world, ctx);
     stepFan(world, ctx);
     stepRadio(world, ctx, tick);
+    if (options.gameSounds !== false) stepGame(world, ctx);
     stepTalk(world, ctx, tick);
   },
 });

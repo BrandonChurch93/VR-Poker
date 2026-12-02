@@ -16,6 +16,16 @@ const unit = (a: Readonly<Vec3>): Vec3 => {
   return [a[0] / l, a[1] / l, a[2] / l];
 };
 
+/**
+ * The same three cameras under the names the frame interface draws a view by (`npm run still -- --view room.v1`):
+ * plain numbers, for whoever keeps the list of views to make its own camera from.
+ */
+export const stillViews: Record<"room.v1" | "room.v2" | "room.v3", Pick<NamedView, "from" | "to" | "fovDegrees" | "aspect">> = {
+  "room.v1": views.V1,
+  "room.v2": views.V2,
+  "room.v3": views.V3,
+};
+
 export interface Seen {
   /** Across the picture from -1 (left edge) to 1 (right edge), and up it from -1 (bottom) to 1 (top). */
   x: number;
