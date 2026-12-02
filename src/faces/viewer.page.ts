@@ -29,6 +29,8 @@ const viewer = mountFaceViewer({
   headUrl: head ? () => head : undefined,
   facesUrl: ask.get("faces") ?? undefined,
   seed: Number(ask.get("seed") ?? 1) || 1,
+  // ?tier=rough shows the rough head; anything else the film head.
+  tier: ask.get("tier") === "rough" ? "rough" : "film",
 });
 // For a tool or a test that drives the page.
 (window as unknown as { faceViewer: typeof viewer }).faceViewer = viewer;

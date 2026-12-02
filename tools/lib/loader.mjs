@@ -19,12 +19,14 @@ export const decode = (file) => {
 /**
  * The ids of the beds: the rows of group `beds` in sound/sounds.json and no others (Decision B60). A loop of
  * something done at the table (a pour, a lighter's flame) is a plain sound at its own level, in both players:
- * kit/12-SOUND.md gives a level to voices, beds and the radio only.
+ * kit/12-SOUND.md gives a level to voices, beds and the radio only. `isBed` is the game's own rule where the
+ * caller has it (isBedRow of src/sound/levels.ts, passed by tools/mix.mjs); the one here is the same rule
+ * for a command that only measures and reads nothing of src/.
  */
-export const bedIdsOf = (base = root) => {
+export const bedIdsOf = (base = root, isBed = (s) => s.group === "beds") => {
   try {
     const data = JSON.parse(readFileSync(join(base, "sound", "sounds.json"), "utf8"));
-    return new Set((data.sounds ?? []).filter((s) => s.group === "beds").map((s) => s.id));
+    return new Set((data.sounds ?? []).filter((s) => isBed(s)).map((s) => s.id));
   } catch {
     return new Set();
   }

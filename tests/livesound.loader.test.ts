@@ -204,7 +204,7 @@ describe("a file that is not there", () => {
     expect(statsLine(stats, loader.started())).toContain("2 not on the site");
   });
   it("is logged once however often it is asked for", async () => {
-    const { loader, said } = make({ music: ["radio.apero_hour"], without: ["audio/opus/sfx/radio.apero_hour.ogg"] });
+    const { loader, said } = make({ music: ["radio.apero_hour"], without: ["audio/opus/music/radio.apero_hour.ogg"] });
     loader.begin();
     await loader.idle();
     for (let i = 0; i < 5; i++) {

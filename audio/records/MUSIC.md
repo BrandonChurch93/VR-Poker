@@ -1,6 +1,6 @@
 # The music that ships
 
-Written by `npm run sound -- ship --music` (Dec 2, 2026, 5:00:43 AM MT). No call was made and nothing was bought: no music is made (`kit/12-SOUND.md`, section 7).
+Written by `npm run sound -- ship --music` (Dec 2, 2026, 5:38:14 AM MT). No call was made and nothing was bought: no music is made (`kit/12-SOUND.md`, section 7).
 
 Each file of `audio/music/source/` was checked against its hash in the config, brought to `music.matchLufs` (-18 LUFS) before anything else, and encoded into both sets as the effects are (`audio/FORMAT.json`, `game`). The radio's treatment (one speaker, narrow band) is the game's and is not done here. Every number is MEASURED by ffmpeg on the file that ships; how any of it sounds is UNKNOWN (nobody listened). In the list `public/audio/manifest.json` each is an item of kind `music`, which the game's loader keeps out of its first load.
 
@@ -26,3 +26,9 @@ The credit lines (`music.creditPattern`), as the list carries them:
 - radio.apero_hour: "Apero Hour" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
 - radio.niles_blues: "Nile's Blues" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
 - tape.donnie: "Two Finger Johnny" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+## How the loudness is measured (M31, Decision B64)
+
+- The match to `music.matchLufs`: ffmpeg's ebur128 (integrated, gated, BS.1770) on BOTH channels, on the source to find the gain and on the shipped file to check it, within 0.5 LU. That 0.5 is the sound owner's own number, not the kit's (the lead, Dec 2, 2026, 5:07 AM MT: it stands). The table's "LUFS" column is that reading.
+- `levelLufs` of `tools/lib/mixer.mjs` (imported, not copied) on the same shipped file, both channels, agrees with it within 0.5 LU. MEASURED: radio.last_kiss_goodnight opus -17.96 against -18; radio.last_kiss_goodnight mp3 -18.23 against -18.2; radio.in_your_arms opus -17.99 against -18; radio.in_your_arms mp3 -18.25 against -18.3; radio.apero_hour opus -18 against -18; radio.apero_hour mp3 -18.26 against -18.3; radio.niles_blues opus -17.97 against -18; radio.niles_blues mp3 -18.23 against -18.2; tape.donnie opus -18.03 against -18; tape.donnie mp3 -18.29 against -18.3.
+- The list's `lufs` and `measure` of a music piece (Decision B64): `levelLufs` on the shipped file as the mix decodes it, ONE channel, the mean of the two. The radio is one speaker and the mix sets its level by that reading. MEASURED: radio.last_kiss_goodnight opus -22.1 (integrated, gated (BS.1770)); radio.last_kiss_goodnight mp3 -22.3 (integrated, gated (BS.1770)); radio.in_your_arms opus -21.6 (integrated, gated (BS.1770)); radio.in_your_arms mp3 -21.9 (integrated, gated (BS.1770)); radio.apero_hour opus -22 (integrated, gated (BS.1770)); radio.apero_hour mp3 -22.2 (integrated, gated (BS.1770)); radio.niles_blues opus -21.3 (integrated, gated (BS.1770)); radio.niles_blues mp3 -21.6 (integrated, gated (BS.1770)); tape.donnie opus -23.4 (integrated, gated (BS.1770)); tape.donnie mp3 -23.7 (integrated, gated (BS.1770)). It reads lower than the two-channel number because two channels that differ lose level when they are averaged. No file was encoded again for this.

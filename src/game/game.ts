@@ -580,6 +580,9 @@ export class Game {
     if (move === "fold") {
       seat.inHand = false;
       seat.folded = true;
+      // kit/02-SUBJECT.md: a man is bluffing "from that move until the hand ends or the draw gives him a pair
+      // or better". A man who folds has no hand left: his hand has ended, so his bluff and its tell end here,
+      // at his fold (the lead's decision B66, Dec 2, 2026). Do not mend this to last until the pot ends.
       seat.bluffing = false;
     }
     const playerAllIn = name === "You" && stacks > 0 && seat.stacks === 0;

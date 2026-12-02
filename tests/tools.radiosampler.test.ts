@@ -7,17 +7,19 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { OWN, STATIC_ID, cardsOf, creditOf, levelWords, planRadio, rowsOf } from "../tools/radiosampler.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { SOUND_TUNING, speakerBand } from "../tools/mix.mjs";
+import { speakerBand } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper
 import { classOf, plainRow, voicesOf } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper
 import { bedIdsOf } from "../tools/lib/loader.mjs";
 import { TUNING } from "../src/sound/tuning";
+import { timing } from "../src/scenes/room/layout";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(join(repo, "config", "showcase.json"), "utf8"));
 const tickHz = cfg.clock.tickHz;
-const plan = planRadio(cfg.music, tickHz, TUNING.radioGapSeconds);
+const GAP = OWN.gapSeconds;
+const plan = planRadio(cfg.music, tickHz, GAP);
 
 describe("the radio sampler", () => {
   it("plays the four pieces of music.radio in the config's order, 20 s of each from one quarter of its length, 3 s of static alone between two", () => {
@@ -31,13 +33,16 @@ describe("the radio sampler", () => {
       expect(p.toSeconds).toBeLessThan(p.lengthSeconds);
       expect(p.stopTick - p.startTick).toBe(20 * tickHz);
       expect(p.offsetTicks).toBe(Math.round((cfg.music.radio[i].seconds / 4) * tickHz));
-      if (i > 0) expect(p.startTick - plan.pieces[i - 1].stopTick).toBe(TUNING.radioGapSeconds * tickHz);
+      if (i > 0) expect(p.startTick - plan.pieces[i - 1].stopTick).toBe(GAP * tickHz);
     });
     expect(plan.gaps).toHaveLength(3);
-    expect(plan.ticks).toBe(Math.round((OWN.openSeconds + 4 * 20 + 3 * TUNING.radioGapSeconds + OWN.endSeconds) * tickHz));
-    // The gap is the game's number, never one of the tool.
-    expect(SOUND_TUNING.radioGapSeconds).toBe(TUNING.radioGapSeconds);
-    expect(readFileSync(join(repo, "tools", "radiosampler.mjs"), "utf8")).not.toMatch(/gapSeconds\s*[:=]\s*\d/);
+    expect(plan.ticks).toBe(Math.round((OWN.openSeconds + 4 * 20 + 3 * GAP + OWN.endSeconds) * tickHz));
+    // The gap is one number of the sampler inside the game's own span (timing.radio.gapSeconds, Decision B65).
+    const [low, high] = timing.radio.gapSeconds;
+    expect(GAP).toBe(3);
+    expect(GAP).toBeGreaterThanOrEqual(low);
+    expect(GAP).toBeLessThanOrEqual(high);
+    expect(readFileSync(join(repo, "tools", "radiosampler.mjs"), "utf8")).not.toContain("radioGapSeconds");
     // A piece too short for its stretch is refused, not shortened.
     expect(() => planRadio({ ...cfg.music, radio: [{ ...cfg.music.radio[0], seconds: 22 }] }, tickHz, 3)).toThrow("does not fit");
   });
@@ -77,7 +82,7 @@ describe("the radio sampler", () => {
     expect(words).toContain("-5.6 to +1.1 dB");
     expect(words).not.toMatch(/sacrifice|sounds? (good|right|clear|natural)/i);
     const fps = cfg.formats.preview.fps;
-    const cards = cardsOf(plan, "/tmp/x", { nn: 8, fps, tickHz, level: words, gapSeconds: TUNING.radioGapSeconds });
+    const cards = cardsOf(plan, "/tmp/x", { nn: 8, fps, tickHz, level: words, gapSeconds: GAP, gameGapSeconds: timing.radio.gapSeconds });
     expect(cards).toHaveLength(1 + 2 * 4);
     expect(cards.reduce((a: number, c: { frames: number }) => a + c.frames, 0)).toBe(Math.round((plan.ticks / tickHz) * fps));
     const own = cards.filter((c: { counter: string }) => /^piece \d of 4$/.test(c.counter));
@@ -89,7 +94,9 @@ describe("the radio sampler", () => {
       expect(c.blocks[0].text).toBe(`seconds ${p.fromSeconds.toFixed(1)} to ${p.toSeconds.toFixed(1)} of ${p.lengthSeconds.toFixed(1)}`);
       expect(c.blocks[1].text).toBe(creditOf(cfg.music, cfg.music.radio[i]));
     });
-    expect(cards[0].blocks.map((b: { text: string }) => b.text).join(" ")).toContain("not a take of the game");
+    const opening = cards[0].blocks.map((b: { text: string }) => b.text).join(" ");
+    expect(opening).toContain("not a take of the game");
+    expect(opening).toContain(`${GAP} s here; in the game ${timing.radio.gapSeconds[0]} to ${timing.radio.gapSeconds[1]} s, drawn by the seed`);
   });
   it("the beds are the ten rows of group beds and no others (Decision B60)", () => {
     expect([...bedIdsOf(repo)].sort()).toEqual(["bed.fan_motor", "bed.neon", "bed.radio_static", "bed.room_tone", "bed.street", "fan.tick", "neon.flicker", "street.car_pass", "street.horn_far", "street.siren_pass"]);

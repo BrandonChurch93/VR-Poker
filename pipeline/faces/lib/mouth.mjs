@@ -90,4 +90,15 @@ export function measurePose(head, mouth, weights) {
   };
 }
 
+/** The smallest distance, point to point, from the lower lip to the upper teeth in a pose (metres), or null with no teeth. Points only: a true touch of two surfaces reads a little over 0. */
+export function lipToTeethDistance(head, mouth, weights) {
+  if (!mouth.upperTeeth.length) return null;
+  const names = Object.keys(weights).filter((n) => weights[n] !== 0 && head.shapes.has(n));
+  const at = (i) => { const p = [head.positions[i * 3], head.positions[i * 3 + 1], head.positions[i * 3 + 2]]; for (const n of names) { const sh = head.shapes.get(n); for (let k = 0; k < 3; k++) p[k] += weights[n] * sh[i * 3 + k]; } return p; };
+  const teeth = mouth.upperTeeth.map(at);
+  let best = Infinity;
+  for (const i of mouth.lower) { const p = at(i); for (const t of teeth) best = Math.min(best, Math.hypot(p[0] - t[0], p[1] - t[1], p[2] - t[2])); }
+  return best;
+}
+
 export { loadHead };

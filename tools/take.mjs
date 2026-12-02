@@ -3,8 +3,8 @@
 // A take from a preset, a seed and the preset's hand script: the game is run through once without
 // drawing and what every drawn thing needs at every tick is written down (kit/05-ARCHITECTURE.md,
 // Determinism). Takes go to out/work/takes/ and are never committed.
-import { writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { args, openPage, now, seconds, writeRecord } from "./lib/page.mjs";
 import { root, config, workDir } from "./lib/paths.mjs";
 
@@ -19,6 +19,7 @@ try {
   const made = await page.evaluate(({ preset, seed }) => window.vrPoker.makeTake({ preset, seed }), { preset, seed });
   const used = JSON.parse(made.text);
   const out = a.flag("out") ? resolve(a.flag("out")) : join(workDir("takes"), `${used.preset}.s${used.seed}.take.json`);
+  mkdirSync(dirname(out), { recursive: true }); // --out may name a folder that is not there yet
   writeFileSync(out, made.text);
   writeRecord(out, { what: "take", preset: used.preset, seed: used.seed, ticks: made.ticks, bytes: made.bytes, takeSha256: made.sha256 });
   console.log(`Take: ${relative(root, out)}`);

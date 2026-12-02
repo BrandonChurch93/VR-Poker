@@ -79,6 +79,8 @@ export interface SiteOptions {
    *  not named here is listed as before: a sound with a peak and no loudness, a line at -23 LUFS
    *  with no peak, music with neither. */
   listed?: Readonly<Record<string, readonly { lufs?: number; peakDb?: number }[]>>;
+  /** Sounds and lines the made-up list marks `firstLoad: false`, as it marks all music. */
+  afterFirstLoad?: readonly string[];
   /** Bytes each made-up file is padded to, to test the first-load budget. */
   padBytes?: number;
 }
@@ -128,9 +130,11 @@ export const madeUpSite = (options: SiteOptions = {}) => {
   }
   for (const id of music) {
     const seconds = config.music.radio.find((p) => p.id === id)?.seconds ?? config.music.tape.seconds;
-    manifest.items[id] = { kind: "music", pieces: [{ file: `sfx/${id}`, seconds, loop: null, ...(options.listed?.[id]?.[0] ?? {}) }] };
-    put(`sfx/${id}`, seconds, 2);
+    // As the list ships it: under music/, and never in the first load.
+    manifest.items[id] = { kind: "music", firstLoad: false, pieces: [{ file: `music/${id}`, seconds, loop: null, ...(options.listed?.[id]?.[0] ?? {}) }] };
+    put(`music/${id}`, seconds, 2);
   }
+  for (const id of options.afterFirstLoad ?? []) if (manifest.items[id]) manifest.items[id].firstLoad = false;
   if (!options.noList) files["audio/manifest.json"] = JSON.stringify(manifest);
   for (const url of options.without ?? []) delete files[url];
   return { ...fakeSite(files), manifest };
