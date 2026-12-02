@@ -43,6 +43,8 @@ export interface StageOptions {
   presetNamed?: boolean;
   /** The player's first five cards (the address's `cards`). */
   cards?: Card[] | null;
+  /** A row of the script to say at the preset's start (the address's `line`). */
+  line?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene). */
   onDrawn?: (world: World | null) => void;
 }
@@ -86,7 +88,7 @@ export const createStage = (o: StageOptions) => {
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
     const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
-    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, captions, memory });
+    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory });
     for (const line of night.notes) console.warn(line);
     if (engineMode !== "capture") night.engine.setSource(keysSource);
     preset = night.preset;
@@ -178,8 +180,8 @@ export const createStage = (o: StageOptions) => {
       let before: number | null = null;
       const loop = (ms: number) => {
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
-        if (!stepped && night) {
-          if (before !== null) night.engine.follow(ms - before);
+        if (night) {
+          if (!stepped && before !== null) night.engine.follow(ms - before);
           // The night's end is remembered once, in the browser's storage (never in capture).
           if (night.engine.world.game.over && !remembered) {
             remembered = true;
@@ -386,7 +388,7 @@ export const createStage = (o: StageOptions) => {
       const asked = inputs?.preset ?? preset;
       if (isGamePreset(asked) || (!presets[asked] && night)) {
         const gameName = isGamePreset(asked) ? asked : preset;
-        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, captions: inputs?.captions ?? captions });
+        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, captions: inputs?.captions ?? captions });
         const text = worldTakeText(made);
         return { text, sha256: await sha256Hex(text), ticks: made.ticks, bytes: text.length };
       }
