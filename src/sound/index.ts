@@ -34,9 +34,10 @@ export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
 export { bookFromManifest, lineSecondsFrom, readManifest, type Manifest } from "./manifest";
 export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
-export { createPlayer, busOf, type Player } from "./player";
+export { createPlayer, busOf, levelClassOf, liveLevelOf, type Player } from "./player";
+export { gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
-export { SOUND, plannedBook } from "./book";
+export { SOUND, BED_IDS, plannedBook } from "./book";
 export { SOUND_IS_SHIPPED } from "./tuning";
 
 export class NoSoundError extends Error {
@@ -214,7 +215,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       const line = loader ? lineOf(loader.stats(), start) : `sound: NONE (${start.state}): ${start.reason}`;
       if (start.state === "nothing-shipped" && !shipped) return `${line} [the game runs silent: the sound files are not on main yet]`;
       const p = player?.stats();
-      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded` : ""}` : line;
+      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded` : ""}${p.noLevel ? `, ${p.noLevel} played with no listed level` : ""}${p.heldByPeak ? `, ${p.heldByPeak} lines held by their peak` : ""}` : line;
     },
     /** For tests. */
     parts: () => ({ audio, loader, player }),
