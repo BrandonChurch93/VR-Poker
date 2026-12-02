@@ -28,7 +28,7 @@ export const sameWords = () => JSON.parse(fs.readFileSync(sameFile, "utf8"));
 const python = () => process.env.SOUND_STT_PYTHON || path.join(root, "out/work/stt/venv/bin/python");
 const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()) + " MT";
-const readData = () => (fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : { note: "", heard: {}, rows: {} });
+export const readData = () => (fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : { note: "", heard: {}, rows: {} });
 
 /** Hears files with one model; what was heard before (same sha256, same model) is not heard again. Returns file -> { text, words }. */
 export const hearFiles = (files, model, data = readData()) => {
@@ -53,6 +53,55 @@ export const hearFiles = (files, model, data = readData()) => {
   return out;
 };
 
+/** Writes the record of what was heard. */
+export const writeData = (data) => fs.writeFileSync(dataFile, JSON.stringify(data, null, 1) + "\n");
+
+/** Whether the tool is set up on this machine (it is a tool of the build; nothing of it ships). */
+export const toolThere = () => fs.existsSync(python());
+export const SETUP = "python3 -m venv out/work/stt/venv && out/work/stt/venv/bin/pip install -r pipeline/sound/stt/requirements.txt (or SOUND_STT_PYTHON=<a python that has them>)";
+
+/**
+ * Hears each cut file of `cutsDir` (all of them, or those of one piece, or the ids named), twice where the first
+ * model does not hear the row's words (kit/addenda/009, section 5, M24). Returns { rows: Map id -> verdict, cuts, again }.
+ * A file heard before (same sha256, same model) is not heard again, so a machine without the tool can still read the verdicts.
+ */
+export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only = null, ids = null, data = readData(), record = true } = {}) => {
+  const lines = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
+  const { same, wordless } = sameWords();
+  const cuts = fs.readdirSync(cutsDir).filter((n) => n.endsWith(".json")).map((n) => JSON.parse(fs.readFileSync(path.join(cutsDir, n), "utf8"))).filter((c) => c && c.id && c.scene && fs.existsSync(path.join(cutsDir, `${c.id}.wav`)) && (!only || only === true || c.piece === only || c.of === only) && (!ids || ids.includes(c.id)));
+  const byTake = new Map();
+  for (const c of cuts) byTake.set(c.take, [...(byTake.get(c.take) ?? []), c]);
+  for (const list of byTake.values()) list.sort((a, b) => a.scene.start - b.scene.start);
+  const fileOf = (c) => path.join(cutsDir, `${c.id}.wav`);
+  const rowOf = (id) => lines.find((l) => l.id === id) ?? {};
+  const one = (c, h) => {
+    const row = rowOf(c.id);
+    const list = byTake.get(c.take);
+    const i = list.indexOf(c);
+    const spoken = c.kind === "line" ? row.spoken ?? row.text ?? "" : "";
+    const asksWordless = c.kind !== "line" || Boolean(row.sound_lead || row.sound_mid || row.tag);
+    return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", direction: row.tag ?? "", same, syllables: wordless.syllables });
+  };
+  const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
+  const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));
+  const again = cuts.filter((c) => !firstOf.get(c.id).pass);
+  const second = hearFiles(again.map(fileOf), MODELS[1], data);
+  const rows = new Map();
+  for (const c of cuts) {
+    const a = firstOf.get(c.id);
+    const b = second.has(fileOf(c)) ? one(c, second.get(fileOf(c))) : null;
+    const alone = c.made === "one line alone";
+    const v = twoHearings(a, b, { alone });
+    const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
+    // The verdict of a file that has not changed keeps the time it was first given.
+    const was = data.rows[c.id];
+    if (was && was.sha256 === row.sha256 && JSON.stringify({ ...was, when: 0 }) === JSON.stringify({ ...row, when: 0 })) row.when = was.when;
+    rows.set(c.id, row);
+    if (record) data.rows[c.id] = row;
+  }
+  return { rows, cuts, again };
+};
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname;
 if (isMain) {
   const args = process.argv.slice(2);
@@ -70,36 +119,9 @@ if (isMain) {
     process.exit(0);
   }
   if (flag("cuts")) {
-    const cutsDir = path.join(root, "audio/voice/cuts");
-    const lines = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
-    const { same, wordless } = sameWords();
     const only = flag("piece");
-    const cuts = fs.readdirSync(cutsDir).filter((n) => n.endsWith(".json")).map((n) => JSON.parse(fs.readFileSync(path.join(cutsDir, n), "utf8"))).filter((c) => fs.existsSync(path.join(cutsDir, `${c.id}.wav`)) && (!only || only === true || c.piece === only || c.of === only));
-    const byTake = new Map();
-    for (const c of cuts) byTake.set(c.take, [...(byTake.get(c.take) ?? []), c]);
-    for (const list of byTake.values()) list.sort((a, b) => a.scene.start - b.scene.start);
-    const fileOf = (c) => path.join(cutsDir, `${c.id}.wav`);
-    const rowOf = (id) => lines.find((l) => l.id === id) ?? {};
-    const one = (c, h) => {
-      const row = rowOf(c.id);
-      const list = byTake.get(c.take);
-      const i = list.indexOf(c);
-      const spoken = c.kind === "line" ? row.spoken ?? row.text ?? "" : "";
-      const asksWordless = c.kind !== "line" || Boolean(row.sound_lead || row.sound_mid || row.tag);
-      return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", direction: row.tag ?? "", same, syllables: wordless.syllables });
-    };
-    const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
-    const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));
-    const again = cuts.filter((c) => !firstOf.get(c.id).pass);
-    const second = hearFiles(again.map(fileOf), MODELS[1], data);
-    for (const c of cuts) {
-      const a = firstOf.get(c.id);
-      const b = second.has(fileOf(c)) ? one(c, second.get(fileOf(c))) : null;
-      const alone = c.made === "one line alone";
-      const v = twoHearings(a, b, { alone });
-      data.rows[c.id] = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
-    }
-    fs.writeFileSync(dataFile, JSON.stringify(data, null, 1) + "\n");
+    const { cuts, again } = hearCuts({ only, data });
+    writeData(data);
     const rows = Object.values(data.rows).sort((x, y) => String(x.piece).localeCompare(String(y.piece)) || x.id.localeCompare(y.id, "en", { numeric: true }));
     const cell = (t) => String(t ?? "").replace(/\|/g, "/");
     const line = (r) => `| \`${r.id}\` | ${r.piece} | ${cell(r.spoken)} | ${cell(r.first.heard) || "(nothing)"} | ${r.second ? cell(r.second.heard) || "(nothing)" : "not needed"} | ${r.verdict} |`;

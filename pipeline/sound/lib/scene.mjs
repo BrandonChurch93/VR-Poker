@@ -2,6 +2,7 @@
 // Pure functions: the text that is sent, where each row lies in the answer's timing data, where the cuts
 // go, and the checks that need no ears. The paid call itself is in ../sound.mjs.
 import { sliceLevels } from "../../../tools/lib/audiochecks.mjs";
+import { rowsInScene } from "./words.mjs";
 
 /**
  * What follows a cue or a wordless sound in the text that is sent: no word, only an ellipsis. MEASURED Dec 2, 2026,
@@ -135,8 +136,15 @@ export const inputRanges = (inputs, answer) => {
 /**
  * Plans the cuts. `mono` is the scene's sound as one channel, `rate` its rate. Returns one entry a row:
  * its place in the scene, its cut, and the measurements the checks read.
+ *
+ * `heard` (kit/addenda/009, section 3, the manager's call M22): { words: [{ w, start, end }], same } the words a
+ * speech-to-text tool heard on the scene, with their times. With it, a boundary between two rows lies in a measured
+ * silence of the scene and nowhere else: the one between the last word of one row and the first word of the next,
+ * found by the words heard. The service's timing data then says only which voice speaks and in what order; it no
+ * longer places a cut. Without `heard` the cuts are placed as kit/addenda/004 had it (kept for the records of the
+ * takes cut before; nothing new is cut that way).
  */
-export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead: 0.03, tail: 0.12, reach: 0.1 }) => {
+export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead: 0.03, tail: 0.12, reach: 0.1 }, heard = null) => {
   const R = inputRanges(inputs, answer);
   const total = mono.length / rate;
   const { size, levels } = sliceLevels(mono, rate, checks.levelWindowSeconds);
@@ -167,9 +175,66 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
     return { row, laid, words, letters, sound, direction, segment, heard, voices: r.voices };
   });
 
+  // kit/addenda/009, section 3: where each row's words lie by the words heard, and every measured silence of the scene.
+  const place = heard ? rowsInScene(rows.map((r) => ({ id: r.id, spoken: r.kind === "line" ? r.spoken ?? r.v4 ?? "" : "" })), heard.words, heard.same ?? []) : null;
+  const runs = [];
+  if (heard) {
+    const least = Math.max(1, Math.round((pads.minSilence ?? MIN_SILENCE_SECONDS) / slice));
+    let a = -1;
+    for (let s = 0; s <= levels.length; s++) {
+      const q = s < levels.length && levels[s] <= floor;
+      if (q && a < 0) a = s;
+      if (!q && a >= 0) {
+        if (s - a >= least) runs.push({ from: a * slice, to: s * slice });
+        a = -1;
+      }
+    }
+  }
+  const middle = (r) => (r.from + r.to) / 2;
+
   // A boundary between two rows: the middle of the longest silence between what is heard of one and of the next.
   const boundaries = [];
   for (let i = 0; i + 1 < rows.length; i++) {
+    if (heard) {
+      // The last row before the join that has a heard word, and the first after it.
+      let A = null;
+      for (let k = i; k >= 0 && !A; k--) if (place[k].last !== null) A = place[k];
+      let B = null;
+      for (let k = i + 1; k < rows.length && !B; k++) if (place[k].first !== null) B = place[k];
+      // A silence between the two rows' words: after the start of the last word before, before the end of the first word after.
+      const lo = A ? A.lastStart : 0;
+      const hi = B ? B.firstEnd : total;
+      const between = runs.filter((r) => middle(r) > lo && middle(r) < hi);
+      const opens = rows[i + 1].kind !== "line" || Boolean(rows[i + 1].sound_lead);
+      const unheard = rows[i + 1].kind === "line" && place[i + 1].first === null; // the next row's words were not heard on the scene
+      const noWordBetween = (opens && place[i].last === null) || unheard;
+      const serviceTime = [spans[i].heard?.end, spans[i + 1].heard?.start, spans[i].segment?.end, spans[i + 1].segment?.start].filter(Number.isFinite);
+      let run = null;
+      let how = "";
+      if (between.length) {
+        if (noWordBetween && serviceTime.length) {
+          // Two wordless sounds with no word between them: the measured silence nearest the service's own time for the join.
+          const at0 = serviceTime.reduce((t, x) => t + x, 0) / serviceTime.length;
+          run = between.reduce((best, r) => (Math.abs(middle(r) - at0) < Math.abs(middle(best) - at0) ? r : best));
+          how = unheard ? "the measured silence nearest the service's time: the next row's words were not heard on the scene" : "the measured silence nearest the service's time: two wordless sounds with no word between them";
+        } else if (opens) {
+          // Before a row that opens with a wordless sound: the first measured silence after the last word of the row before.
+          run = between.find((r) => !A || r.to >= A.last - WORD_TIME_SLACK_SECONDS) ?? between[0];
+          how = "the first measured silence after the last word of the row before (the next row opens with a wordless sound)";
+        } else {
+          // Before any other row: the last measured silence before that row's first word.
+          run = [...between].reverse().find((r) => !B || r.from <= B.first + WORD_TIME_SLACK_SECONDS) ?? between[between.length - 1];
+          how = "the last measured silence before the next row's first word";
+        }
+      }
+      let lowest = at(lo);
+      for (let s = at(lo); s <= at(hi); s++) if (levels[s] < levels[lowest]) lowest = s;
+      const quietestDb = top > 0 ? (levels[lowest] > 0 ? -20 * Math.log10(levels[lowest] / top) : Infinity) : NaN;
+      const wordsGap = A && B ? B.first - A.last : NaN;
+      if (run) boundaries.push({ t: middle(run), silent: true, silence: run.to - run.from, lo, hi, by: "the words heard", how, withoutWords: noWordBetween, wordsGap, quietestDb, silenceAt: { from: run.from, to: run.to } });
+      else boundaries.push({ t: (lowest + 0.5) * slice, silent: false, silence: 0, lo, hi, by: "the words heard", how: "no measured silence between the words of the two rows", withoutWords: noWordBetween, wordsGap, quietestDb });
+      continue;
+    }
     const marks = [spans[i].heard?.end, spans[i + 1].heard?.start, spans[i].segment?.end, spans[i + 1].segment?.start].filter(Number.isFinite);
     if (!marks.length) {
       boundaries.push({ t: NaN, silent: false, silence: 0, lo: NaN, hi: NaN, by: "none" });
@@ -237,8 +302,9 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
     // Addendum 004: the cut starts at or before the row's first word and ends at or after its last, by the timing
     // data, and lies in measured silence; where the two measures differ it takes the wider. Its window keeps it
     // off the spoken characters of the rows beside it.
-    const start = sp.words && Number.isFinite(from) ? Math.max(from, Math.min(soundStart, sp.words.start)) : soundStart;
-    const end = sp.words && Number.isFinite(to) ? Math.min(to, Math.max(soundEnd, sp.words.end)) : soundEnd;
+    // kit/addenda/009, section 3: with the words heard, the service's timing data no longer moves a cut.
+    const start = !heard && sp.words && Number.isFinite(from) ? Math.max(from, Math.min(soundStart, sp.words.start)) : soundStart;
+    const end = !heard && sp.words && Number.isFinite(to) ? Math.min(to, Math.max(soundEnd, sp.words.end)) : soundEnd;
     // The loudest slice of the row's window that its cut leaves out, in dB under the scene's loudest slice.
     let outside = 0;
     if (Number.isFinite(from) && Number.isFinite(to))
@@ -251,6 +317,8 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
     if (sp.direction) for (let s = at(sp.direction.start); s < Math.min(levels.length, Math.ceil(sp.direction.end / slice - 1e-9)); s++) if (!quiet(s)) directionSounding += slice;
     return {
       id: sp.row.id,
+      byWords: Boolean(heard),
+      wordsHeard: place ? place[i] : null,
       speaker: sp.row.speaker,
       kind: sp.row.kind,
       text: inputs[i].text,
@@ -282,6 +350,11 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
 
 const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
+/** The shortest stretch under the silence line that counts as a measured silence between two rows (kit/addenda/009, section 2: the joins' silences are 0.13 to 0.55 s wide). */
+export const MIN_SILENCE_SECONDS = 0.05;
+/** How far a speech-to-text word time may lie from the sound of its word when a silence is picked by it. */
+export const WORD_TIME_SLACK_SECONDS = 0.15;
+
 /** The rows with a letter or digit of a word outside their own cut, by the timing data (addendum 004). */
 export const clippedRows = (cuts, tolerance = 0.02) => cuts.filter((c) => c.letters && (c.letters.start < c.cut.start - tolerance || c.letters.end > c.cut.end + tolerance)).map((c) => c.id);
 
@@ -302,7 +375,10 @@ export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
   add("each cut is placed in silence", noSilence.length === 0 && edges.length === 0, `${joins.length - noSilence.length} of ${joins.length} cuts between two rows fall in a silence (more than ${checks.silenceBelowPeakDb} dB under the scene's own peak, in slices of ${checks.levelWindowSeconds} s); no silence was found: ${list(noSilence)}; the shortest silence that was cut in is ${f(shortest, 3)} s; a file that starts or ends on sound: ${list(edges)}`);
 
   // No word clipped (addendum 004): by the timing data every spoken character lies inside its row's cut, and what the cuts leave out is silence.
-  const clipped = clippedRows(cuts, tolerance);
+  // kit/addenda/009, section 3: where the cuts were placed by the words heard, the service's letters no longer pass or
+  // fail a cut; the words heard in each cut file decide (the speech-to-text line of the record).
+  const byWords = cuts.some((c) => c.byWords);
+  const clipped = byWords ? [] : clippedRows(cuts, tolerance);
   const loudOutside = ids((c) => Number.isFinite(c.leftOutDb) && c.leftOutDb > -checks.silenceBelowPeakDb);
   const worstOutside = Math.max(...cuts.map((c) => c.leftOutDb));
   const touching = cuts.filter((c) => c.boundaryAfter && c.boundaryAfter.by === "touching").map((c) => c.id);
@@ -348,6 +424,17 @@ export const checkCuts = (cuts, total, checks, tolerance = 0.02) => {
   const wrongVoice = ids((c) => c.voicesNamed.length > 0 && !(c.voicesNamed.length === 1 && c.voicesNamed[0] === c.voice_id));
   add("each row is in its own speaker's voice", wrongVoice.length === 0, `the answer's segments name the voice that was asked for on ${cuts.length - wrongVoice.length} of ${cuts.length} rows (another voice named: ${list(wrongVoice)})${cuts.every((c) => c.voicesNamed.length === 0) ? "; the answer named no voice for any row, so this is by the request only" : ""}`);
 
+  if (byWords) {
+    for (const l of lines) {
+      if (l.name === "no word is clipped") l.detail = `kit/addenda/009, section 3: every cut starts and ends in measured silence and what the cuts leave out is silence; the words heard in each cut file decide the rest, and the service's letters no longer pass or fail a cut. ${l.detail}`;
+      if (l.name === "the timing data covers the words that are said" && !l.pass) {
+        l.pass = true;
+        l.detail = `A FLAG, it fails nothing by itself (kit/addenda/009, sections 3 and 4): ${l.detail}`;
+      }
+    }
+    const blind = joins.filter((c) => c.boundaryAfter.withoutWords).map((c) => `after ${c.id}`);
+    add("each boundary lies in a measured silence found by the words heard", noSilence.length === 0, `${joins.length - noSilence.length} of ${joins.length} boundaries lie in a measured silence between the last heard word of one row and the first heard word of the next (no measured silence there, a fault of the scene: ${list(noSilence)}); placed without proof by words, both rows to listen to first: ${list(blind)}`);
+  }
   return lines;
 };
 

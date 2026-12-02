@@ -100,8 +100,8 @@ export const twoHearings = (first, second, { alone = false } = {}) => {
 /**
  * Where each row's words lie in a scene, by the words heard on the scene (kit/addenda/009, section 3). `rows`: each
  * { id, spoken } in order (a cue or a wordless sound has no spoken words); `words`: the scene's heard words, each
- * { w, start, end }. Returns one entry a row: { id, first, last, heard, of } with the start of its first heard word
- * and the end of its last, or nulls where none of its words was heard.
+ * { w, start, end }. Returns one entry a row: { id, first, firstEnd, lastStart, last, heard, of }: the start and end of its first heard
+ * word and of its last, or nulls where none of its words was heard; how many of its words were heard, of how many.
  */
 export const rowsInScene = (rows, words, same = []) => {
   const want = [];
@@ -112,6 +112,6 @@ export const rowsInScene = (rows, words, same = []) => {
   return rows.map((r, k) => {
     const mine = pairs.filter(([i]) => want[i].k === k).map(([, j]) => got[j]);
     const of = want.filter((x) => x.k === k).length;
-    return { id: r.id, first: mine.length ? Math.min(...mine.map((x) => x.start)) : null, last: mine.length ? Math.max(...mine.map((x) => x.end)) : null, heard: mine.length, of };
+    return { id: r.id, first: mine.length ? mine[0].start : null, firstEnd: mine.length ? mine[0].end : null, lastStart: mine.length ? mine[mine.length - 1].start : null, last: mine.length ? mine[mine.length - 1].end : null, heard: mine.length, of };
   });
 };

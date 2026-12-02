@@ -62,10 +62,10 @@ describe("the words heard against the row's words (kit/addenda/009, section 5)",
     ];
     const rows = [{ id: "D1.01", spoken: "Vince, about that forty I owe you." }, { id: "D1.02", spoken: "Sixty." }, { id: "c", spoken: "" }, { id: "D1.03", spoken: "Sixty, right." }];
     expect(rowsInScene(rows, words)).toEqual([
-      { id: "D1.01", first: 0, last: 2.92, heard: 7, of: 7 },
-      { id: "D1.02", first: 3.4, last: 3.56, heard: 1, of: 1 },
-      { id: "c", first: null, last: null, heard: 0, of: 0 },
-      { id: "D1.03", first: 4.2, last: 4.94, heard: 2, of: 2 },
+      { id: "D1.01", first: 0, firstEnd: 0.54, lastStart: 2.54, last: 2.92, heard: 7, of: 7 },
+      { id: "D1.02", first: 3.4, firstEnd: 3.56, lastStart: 3.4, last: 3.56, heard: 1, of: 1 },
+      { id: "c", first: null, firstEnd: null, lastStart: null, last: null, heard: 0, of: 0 },
+      { id: "D1.03", first: 4.2, firstEnd: 4.44, lastStart: 4.7, last: 4.94, heard: 2, of: 2 },
     ]);
   });
 });
