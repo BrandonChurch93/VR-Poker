@@ -191,6 +191,12 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       by = "touching";
     }
     const inside = (t) => Math.min(hi, Math.max(lo, t));
+    // For the record (Decision B23): the gap between the two rows' words by the timing data, and how far under
+    // the scene's loudest slice the quietest slice between them lies.
+    const wordsGap = Number.isFinite(e) && Number.isFinite(st) ? st - e : NaN;
+    let lowest = at(lo);
+    for (let s = at(lo); s <= at(hi); s++) if (levels[s] < levels[lowest]) lowest = s;
+    const quietestDb = top > 0 ? (levels[lowest] > 0 ? -20 * Math.log10(levels[lowest] / top) : Infinity) : NaN;
     let best = null;
     let run = null;
     for (let s = at(lo); s <= at(hi); s++) {
@@ -205,11 +211,11 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       let b = best.to;
       while (a - 1 >= at(reachLo) && quiet(a - 1)) a--;
       while (b + 1 <= at(reachHi) && quiet(b + 1)) b++;
-      boundaries.push({ t: inside(((best.from + best.to + 1) / 2) * slice), silent: true, silence: (b - a + 1) * slice, lo, hi, by });
+      boundaries.push({ t: inside(((best.from + best.to + 1) / 2) * slice), silent: true, silence: (b - a + 1) * slice, lo, hi, by, wordsGap, quietestDb });
     } else {
       let q = at(lo);
       for (let s = at(lo); s <= at(hi); s++) if (levels[s] < levels[q]) q = s;
-      boundaries.push({ t: inside((q + 0.5) * slice), silent: false, silence: 0, lo, hi, by });
+      boundaries.push({ t: inside((q + 0.5) * slice), silent: false, silence: 0, lo, hi, by, wordsGap, quietestDb });
     }
   }
 

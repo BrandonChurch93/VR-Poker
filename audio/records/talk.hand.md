@@ -120,3 +120,25 @@
 - Rows that failed a check: A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## What this take is now (Dec 2, 2026, 2:05 AM MT; no call, no credits)
+
+- `hand` was never a scene (`kit/addenda/004-voice-cuts.md`, section 5: the manager's call M17; the lead's Decision B23). Its 23 rows come from 19 moments of `script/moments.json`, every one of them `pick` or `who`: none is a `sequence`, none has a `reply_to` (MEASURED by the rule in `pipeline/sound/lib/lines.mjs`, which reads the moments and holds no list of ids). The seven other pieces of `script/review_set.json` are each one `sequence` moment and stay scenes.
+- This call was made the wrong way and is not made again. Its 439 credits went to a take not kept: the ledger's count of credits to takes not kept holds them (`npm run sound -- plan`).
+- None of the 23 cuts ships, the rows whose cuts were clean included: a row said inside a run of 23 was performed as an answer to the row before it. The cut files and their shipped copies were removed; `public/audio/manifest.json` names the piece under `notShipped`.
+- Kept as the record: `audio/voice/source/hand.take1.wav` and its timing data `audio/voice/source/hand.take1.json`.
+- Each of the 23 rows is made alone, one call a row (Text to Dialogue with timestamps, one input, the row's `v4` exactly). Their records are `audio/records/talk.<row id>.md`; the ledger row of each names the row id.
+- The 11 joins of this take with no silence (MEASURED, no call; `out/work/sound/handjoins.mjs`, which runs the cut of `pipeline/sound/lib/scene.mjs` on the kept take). The gap is from the end of one row's last letter to the start of the next row's first letter by the timing data (punctuation marks not counted). The level is that of the quietest 0.01 s slice between those two moments, in dB under the scene's loudest slice; silence is 40 dB under it (`elevenlabs.checks.silenceBelowPeakDb`):
+  - A6.27 to A3.07: the gap between the words is 0.080 s; the quietest slice is 36.6 dB under the scene's peak
+  - A6.38 to A6.48: the gap between the words is 0.080 s; the quietest slice is 25.4 dB under the scene's peak
+  - A6.48 to A6.43: the gap between the words is 0.080 s; the quietest slice is 18.5 dB under the scene's peak
+  - A6.34 to A5.01: the gap between the words is 0.080 s; the quietest slice is 5.3 dB under the scene's peak
+  - A5.01 to A5.16: the gap between the words is 0.073 s; the quietest slice is 11.1 dB under the scene's peak
+  - A5.16 to A5.27: the gap between the words is 0.080 s; the quietest slice is 22.3 dB under the scene's peak
+  - A5.07 to A5.20: the gap between the words is 0.080 s; the quietest slice is 11.1 dB under the scene's peak
+  - A5.20 to A5.33: the gap between the words is 0.400 s; the quietest slice is 27.5 dB under the scene's peak
+  - A5.33 to A6.11: the gap between the words is 0.080 s; the quietest slice is 22.8 dB under the scene's peak
+  - A6.11 to A6.22: the gap between the words is 0.080 s; the quietest slice is 36.8 dB under the scene's peak
+  - A10.18 to A10.41: the gap between the words is 0.080 s; the quietest slice is 37.7 dB under the scene's peak
+- Read (MEASURED): ten of the eleven gaps are 0.073 to 0.080 s by the timing data, and in none of them does the level fall 40 dB under the peak; between A6.34 and A5.01 it falls only 5.3 dB. The service ran the rows into each other with no pause. The other eleven joins have a measured silence of 0.030 to 0.390 s.
+- Listening: UNKNOWN (nobody in the build can hear).

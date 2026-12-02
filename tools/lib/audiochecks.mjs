@@ -196,10 +196,106 @@ export const checkLoop = (samples, rate, checks) => {
   ];
 };
 
+/** The longest crossfade that joins the two ends of a loop cut again at no cost (Decision B20). */
+export const LOOP_FADE_MAX_SECONDS = 0.25;
+/** The grid on which the stretches of a take are tried, in seconds. */
+export const LOOP_CUT_STEP_SECONDS = 0.05;
+/** The two fade laws, in the order they are tried: equal power suits noise, equal gain a steady tone. */
+export const FADE_LAWS = ["equal power", "equal gain"];
+/** The name of the check a crossfaded loop gets on top of the two loop checks (kit/addenda/008, section 3.3, change 2). */
+export const CROSSFADE_CHECK = "the crossfade does not stand out";
+
+/**
+ * The stretch [a, b) of a channel made into a loop: its last `x` samples are faded out over its first `x` samples
+ * fading in, and the loop starts after those. The result is b - a - x samples long; its last sample runs into its
+ * first as the take itself runs on, so the join holds no step of its own.
+ */
+export const crossfadeLoop = (samples, a, b, x, law) => {
+  const L = b - a - x;
+  const out = new Float32Array(L);
+  out.set(samples.subarray(a + x, b - x), 0);
+  for (let j = 0; j < x; j++) {
+    const t = (j + 0.5) / x;
+    const up = law === "equal power" ? Math.sin((t * Math.PI) / 2) : t;
+    const down = law === "equal power" ? Math.cos((t * Math.PI) / 2) : 1 - t;
+    out[L - x + j] = samples[b - x + j] * down + samples[a + j] * up;
+  }
+  return out;
+};
+
+/** The level across the crossfade (the loop's last `x` samples) against stretches of the same length elsewhere in the loop. */
+export const crossfadeLevel = (loop, x) => {
+  const L = loop.length;
+  const at = db(rms(loop, L - x, L));
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let s = 0; s + x <= L - x; s += x) {
+    const v = db(rms(loop, s, s + x));
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return { db: at, lo, hi, pass: at >= lo && at <= hi };
+};
+
+/**
+ * A `loop` take cut again at no cost (kit/addenda/008, section 3.3; the Builder's Decision B20): the longest
+ * stretch of the take, at least half of the row's `seconds`, whose first and last second are within
+ * loopEndsLoudnessMaxDb; its ends joined by a crossfade of at most LOOP_FADE_MAX_SECONDS; both loop checks run
+ * unchanged on the result; and the level across the crossfade inside the range of the levels of stretches of the
+ * same length elsewhere in the loop. Equal power is tried first, then equal gain; if neither passes, the next
+ * stretch. Returns null when no stretch passes.
+ */
+export const loopCut = (samples, rate, row, checks) => {
+  const n = samples.length;
+  const step = Math.max(1, Math.round(LOOP_CUT_STEP_SECONDS * rate));
+  const x = Math.round(LOOP_FADE_MAX_SECONDS * rate);
+  const least = Math.max(Math.ceil((row.seconds / 2) * rate), 2 * rate, 3 * x);
+  const sq = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) sq[i + 1] = sq[i] + samples[i] * samples[i];
+  const level = (from, to) => db(Math.sqrt((sq[to] - sq[from]) / (to - from)));
+  let tried = 0;
+  let level1 = 0;
+  for (let len = n - step; len >= least; len -= step) {
+    for (let a = 0; a + len <= n; a += step) {
+      const b = a + len;
+      tried++;
+      if (Math.abs(level(a, a + rate) - level(b - rate, b)) > checks.loopEndsLoudnessMaxDb) continue;
+      level1++;
+      for (const law of FADE_LAWS) {
+        const loop = crossfadeLoop(samples, a, b, x, law);
+        const lines = checkLoop(loop, rate, checks);
+        if (!lines.every((l) => l.pass)) continue;
+        const c = crossfadeLevel(loop, x);
+        if (!c.pass) continue;
+        return { a, b, x, law, start: a / rate, end: b / rate, fadeSeconds: x / rate, seconds: loop.length / rate, loop, lines, crossfade: c, tried, lawsTried: FADE_LAWS.slice(0, FADE_LAWS.indexOf(law) + 1) };
+      }
+    }
+  }
+  return { loop: null, tried, levelStretches: level1 };
+};
+
+/**
+ * The loop checks of a kept take: on the whole take; and, where the whole take fails only its two ends, on the
+ * stretch that `loopCut` finds (the same cut is what ships). A take with no such stretch fails as before.
+ */
+export const checkLoopKept = (samples, rate, row, checks) => {
+  const whole = checkLoop(samples, rate, checks);
+  const failed = whole.filter((l) => !l.pass).map((l) => l.name);
+  if (failed.length !== 1 || failed[0] !== "the loop's two ends") return whole;
+  const cut = loopCut(samples, rate, row, checks);
+  const ends = whole.find((l) => l.name === "the loop's two ends");
+  if (!cut.loop) return whole.map((l) => (l === ends ? line(l.name, false, `${l.detail}; cut again at no cost (kit/addenda/008, section 3.3): no cut of the take passes, no stretch of ${f(Math.max(row.seconds / 2, 2), 1)} s or longer passes (${cut.tried} stretches on a grid of ${LOOP_CUT_STEP_SECONDS} s; ${cut.levelStretches} of them with their first and last second within ${checks.loopEndsLoudnessMaxDb} dB, none of which passes both loop checks and the crossfade's level with either fade law)`) : l));
+  const how = `on the stretch ${f(cut.start)} to ${f(cut.end)} s of the take, its ends joined by a crossfade of ${f(cut.fadeSeconds)} s (${cut.law}), a loop of ${f(cut.seconds)} s: cut again at no cost (kit/addenda/008, section 3.3; Decision B20)`;
+  return [
+    ...cut.lines.map((l) => line(l.name, l.pass, `${how}: ${l.detail}${l.name === ends.name ? `; the whole take: ${ends.detail}` : ""}`)),
+    line(CROSSFADE_CHECK, cut.crossfade.pass, `the level across the crossfade is ${f(cut.crossfade.db, 1)} dB; stretches of the same length elsewhere in the loop run from ${f(cut.crossfade.lo, 1)} to ${f(cut.crossfade.hi, 1)} dB; fade laws tried: ${cut.lawsTried.join(", then ")}; kept: ${cut.law}`),
+  ];
+};
+
 /** Every check a sound row asks for, by its kind. */
 export const checkSound = (samples, rate, row, checks) => {
   const out = checkBasics(samples, rate, row, checks);
-  if (row.loop || row.kind === "loop") out.push(...checkLoop(samples, rate, checks));
+  if (row.loop || row.kind === "loop") out.push(...checkLoopKept(samples, rate, row, checks));
   else if (row.kind === "perf") out.push(...checkPerf(samples, rate, row, checks));
   else if (row.kind === "one") out.push(...checkOneKept(samples, rate, checks));
   return out;

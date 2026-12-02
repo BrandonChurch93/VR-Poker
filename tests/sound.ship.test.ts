@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { shipSound, shipVoice, setsOf } from "../pipeline/sound/lib/ship.mjs";
+import { shipSound, shipVoice, setsOf, gameManifest } from "../pipeline/sound/lib/ship.mjs";
 // @ts-expect-error a plain module with no types
 import { wavHeader, decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error plain JavaScript helper shared with the tools
@@ -111,6 +111,26 @@ describe("every file written under public/audio/ is read back from disk", () => 
       expect(Math.abs(entries[0].files[set.name].seconds - (entries[0].loop!.sets[set.name].wrapped ? 4 : 3))).toBeLessThanOrEqual(0.03);
     }
   });
+  it("a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)", () => {
+    const take = noise(8, 0.1, 11);
+    for (let i = 6 * rate; i < take.length; i++) take[i] *= Math.pow(10, (3 * (i / rate - 6)) / 2 / 20);
+    writeWav(join(ctx.sourceDir, "test.drift.take1.wav"), take, 2);
+    const { entries, lines } = shipSound({ id: "test.drift", kind: "loop", loop: true, group: "test", takes: 1, keep: 1, seconds: 8 }, ctx) as { entries: (Entry & { listenFirst?: string[]; seconds: number; source: string; loop: { seconds: number; source: { pass: boolean } } })[]; lines: string[] };
+    expect(entries).toHaveLength(1);
+    const e = entries[0];
+    expect(e.listenFirst?.[0]).toContain("kit/addenda/008, section 3.3");
+    expect(e.listenFirst?.[0]).toContain("crossfade of 0.25 s");
+    expect(lines.some((l) => l.includes("LISTEN TO FIRST"))).toBe(true);
+    // The kept take is named as the source, the loop is shorter than the take and at least half the row's seconds.
+    expect(e.source.endsWith("test.drift.take1.wav")).toBe(true);
+    expect(e.loop.seconds).toBeLessThan(8);
+    expect(e.loop.seconds).toBeGreaterThanOrEqual(4 - 0.25);
+    expect(e.loop.source.pass).toBe(true);
+    for (const set of ctx.sets) {
+      expect(e.loop.sets[set.name].proven).toBe(true);
+      expect(e.files[set.name].readBack.pass).toBe(true);
+    }
+  });
   it("a voice cut: both sets are read back against the cut", () => {
     writeWav(join(ctx.cutsDir, "T1.01.wav"), noise(0.8, 0.3, 7), 1);
     writeFileSync(join(ctx.cutsDir, "T1.01.json"), JSON.stringify({ id: "T1.01", piece: "test", speaker: "sal", kind: "line", seconds: 0.8 }));
@@ -130,6 +150,24 @@ describe("every file written under public/audio/ is read back from disk", () => 
 
 describe("the manifest the game reads (the manager's mail of Dec 2, 2026, 1:15 AM MT, check a)", () => {
   const dir = join(root, "public", "audio");
+  it("every piece names its index from 0 among the item's kept pieces, its take from 1 and its kept source file; a line gives its loudness (the lead, Dec 2, 2026, 2:06 AM MT)", () => {
+    const m = {
+      sets: { opus: { choice: "first", extension: "ogg" }, mp3: { choice: "second", extension: "mp3" } },
+      decodeTest: null,
+      sfx: [
+        { id: "a.1", row: "a", take: 1, source: "audio/sfx/source/a.take1.wav", files: { opus: { file: "public/audio/opus/sfx/a.1.ogg", seconds: 1, peakDb: -3 } } },
+        { id: "a.2", row: "a", take: 2, source: "audio/sfx/source/a.take2.remake.wav", files: { opus: { file: "public/audio/opus/sfx/a.2.ogg", seconds: 1.2, peakDb: -4 } } },
+      ],
+      voice: [{ id: "T1.01", source: "audio/voice/cuts/T1.01.wav", files: { opus: { file: "public/audio/opus/voice/T1.01.ogg", seconds: 0.8, peakDb: -2, lufs: -18.2 } } }],
+    };
+    const g = gameManifest(m) as { items: Record<string, { pieces: { index: number; take: number; source: string; file: string; lufs?: number }[] }> };
+    expect(g.items.a.pieces.map((p) => [p.index, p.take, p.source, p.file])).toEqual([
+      [0, 1, "audio/sfx/source/a.take1.wav", "sfx/a.1"],
+      [1, 2, "audio/sfx/source/a.take2.remake.wav", "sfx/a.2"],
+    ]);
+    expect(g.items["T1.01"].pieces[0]).toMatchObject({ index: 0, take: 1, source: "audio/voice/cuts/T1.01.wav", lufs: -18.2, file: "voice/T1.01" });
+    expect(g.items.a.pieces[0].lufs).toBeUndefined();
+  });
   it("has one name, lower case: public/audio/manifest.json", () => {
     const names = readdirSync(dir).filter((n) => n.toLowerCase() === "manifest.json");
     expect(names).toEqual(["manifest.json"]);
