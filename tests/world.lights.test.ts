@@ -78,6 +78,49 @@ describe("the live lights on what moves", () => {
     // The felt is at 0.74 m: it and what lies on it are under the box.
     expect(bottom).toBeGreaterThan(0.9);
   });
+
+  it("walk into the cut shadow's picture only a thing whose own box meets the picture's box (B223)", () => {
+    const lights = built();
+    const wide = wideOf(lights);
+    lights.set(now(1), frame());
+    wide.updateMatrixWorld(true);
+    wide.target.updateMatrixWorld(true);
+    wide.shadow.updateMatrices(wide);
+    const picture = wide.shadow.getFrustum();
+    const floor = wide.position.y - look.lightGroups.lamp.wide.shadow.farM;
+    // A long thin thing lying flat: the ball around it is 0.3 m, its own box 0.04 m tall. `topM` is its top.
+    const thing = (topM: number, mesh: THREE.Mesh = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.04))): THREE.Mesh => {
+      mesh.position.set(0, topM - 0.02, 0);
+      mesh.updateMatrixWorld(true);
+      return mesh;
+    };
+    // Three.js's own walk (the ball) draws all of these; so the lamp's own picture, walked as three.js walks it, would.
+    const ball = new THREE.Frustum().copy(picture);
+    for (const topM of [floor - 0.1, floor - 0.01, floor + 0.01, floor + 0.2]) expect(ball.intersectsObject(thing(topM)), `the ball, top at ${topM}`).toBe(true);
+    // Wholly under the floor: not walked. Across the floor or in the band: walked.
+    expect(picture.intersectsObject(thing(floor - 0.1))).toBe(false);
+    expect(picture.intersectsObject(thing(floor - 0.01))).toBe(false);
+    expect(picture.intersectsObject(thing(floor + 0.01))).toBe(true);
+    expect(picture.intersectsObject(thing(floor + 0.2))).toBe(true);
+    // Wholly over the picture's top: not walked.
+    const top = wide.position.y - look.lightGroups.lamp.wide.shadow.nearM;
+    expect(picture.intersectsObject(thing(top + 0.06))).toBe(false);
+    // Far away to the side: the ball's answer, no.
+    const away = thing(floor + 0.2);
+    away.position.x = 40;
+    away.updateMatrixWorld(true);
+    expect(picture.intersectsObject(away)).toBe(false);
+    // A mesh that bones move, and a mesh of many copies: three.js's answer is kept (their box is not their drawn place).
+    const skinned = new THREE.SkinnedMesh(new THREE.BoxGeometry(0.6, 0.04, 0.04));
+    skinned.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 0.31);
+    expect(picture.intersectsObject(thing(floor - 0.1, skinned))).toBe(ball.intersectsObject(skinned));
+    expect(picture.intersectsObject(skinned)).toBe(true);
+    const copies = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.04, 0.04), new THREE.MeshBasicMaterial(), 2);
+    copies.computeBoundingSphere();
+    expect(picture.intersectsObject(thing(floor - 0.1, copies))).toBe(ball.intersectsObject(copies));
+    // The lamp's own picture is walked as three.js walks it.
+    expect(lights.lamp.shadow.getFrustum().intersectsObject).toBe(THREE.Frustum.prototype.intersectsObject);
+  });
   it("put the wide light and the bounce out when the lamp is out, and leave the neon and the fill as they were", () => {
     const lights = built();
     lights.set(now(1), frame());

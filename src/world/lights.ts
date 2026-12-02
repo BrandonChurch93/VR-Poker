@@ -49,6 +49,22 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   // The picture's box holds the heads' height only: what is under it or over it is not drawn into it.
   wide.shadow.camera.near = g.lamp.wide.shadow.nearM;
   wide.shadow.camera.far = g.lamp.wide.shadow.farM;
+  // What is walked into that picture (the lead's ruling B223, Dec 2 2026). three.js draws a thing into a shadow's
+  // picture when the BALL around it meets the picture's box, so a thing that only reaches near the box was drawn and
+  // then clipped away whole (the stand-ins' lower arms: six draws for nothing). Here a thing is drawn only if its own
+  // BOX meets the picture's box too: its geometry's box, at the place it is drawn at in this frame. No name and no
+  // list is read. A mesh that bones move, and a mesh of many copies, keep three.js's answer: their geometry's box is
+  // not where they are drawn. Only this light's picture is walked this way; the lamp's own is as three.js walks it.
+  const picture = wide.shadow.getFrustum();
+  const ball = picture.intersectsObject.bind(picture);
+  const box = new THREE.Box3();
+  picture.intersectsObject = (thing: THREE.Object3D): boolean => {
+    if (!ball(thing)) return false;
+    const mesh = thing as THREE.Mesh;
+    if ((thing as THREE.SkinnedMesh).isSkinnedMesh || (thing as THREE.InstancedMesh).isInstancedMesh || !mesh.geometry) return true;
+    if (mesh.geometry.boundingBox === null) mesh.geometry.computeBoundingBox();
+    return picture.intersectsBox(box.copy(mesh.geometry.boundingBox as THREE.Box3).applyMatrix4(mesh.matrixWorld));
+  };
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);

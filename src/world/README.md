@@ -232,7 +232,12 @@ The men's light, in the game (M46, B157, B167; Dec 2 2026): `config/look.json` h
 the lamp's place; its strength is the lamp's level times the key. It has a shadow picture of its own
 (`lightGroups.lamp.wide.shadow`, the lead's ruling B216): the picture's box runs from `nearM` to `farM` along the light's
 aim, from just over the men's crowns to just under their chins, so only what stands at the heads' height is drawn
-into it (26 draws a sample, MEASURED by `bench/cost.mjs`; 38 uncut). The room's baked light does not read it. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
+into it. A thing is walked into that picture only if its own box meets the picture's box (the lead's ruling B223): three.js
+asks only whether the ball around a thing meets it, which drew the stand-ins' six lower arms and clipped them away
+whole. A mesh that bones move, and a mesh of many copies, keep three.js's answer, since their geometry's box is not
+where they are drawn; the lamp's own picture is walked as three.js walks it. MEASURED: 20 draws a sample with the
+three stand-ins (26 before the box rule, 38 uncut), by `bench/cost.mjs`; `node src/world/bench/casters.mjs` prints
+what is walked into it, thing by thing, with its shape and its height. The room's baked light does not read it. `node src/world/bench/men.mjs` stands a built head's file at the three men's places in
 the game's own room (the bench word `men`: no grey card, the stage stays shown; the stand-in heads are hidden for the
 still), tries lights on the page from a JSON list, draws each head close from the seat or the seat's V1, and writes
 boxes beside each still (forehead, cheek, under the brow, the nose and the chin, the eye, the wall behind).
