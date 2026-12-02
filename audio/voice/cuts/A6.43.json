@@ -2,136 +2,138 @@
  "id": "A6.43",
  "speaker": "Donnie",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.43",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.43.take1",
  "model": "eleven_v4",
  "voice_id": "WnFy9dfFzwMz87nythQR",
  "text_sent": "[helpless, cheerful] Call, I can't help it.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 9.345,
-  "end": 11.7
+  "file": "audio/voice/source/A6.43.take1.wav",
+  "start": 0,
+  "end": 2.24
  },
- "seconds": 2.355,
+ "seconds": 2.24,
  "words": {
-  "start": 0.016,
-  "end": 1.872
+  "start": 0.08,
+  "end": 2.24
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.009,
-   "end": 0.016
+   "start": 0.073,
+   "end": 0.08
   },
   {
    "c": "C",
-   "start": 0.016,
-   "end": 0.096
+   "start": 0.08,
+   "end": 0.2
   },
   {
    "c": "a",
-   "start": 0.096,
-   "end": 0.176
+   "start": 0.2,
+   "end": 0.32
   },
   {
    "c": "l",
-   "start": 0.176,
-   "end": 0.256
+   "start": 0.32,
+   "end": 0.44
   },
   {
    "c": "l",
-   "start": 0.256,
-   "end": 0.336
+   "start": 0.44,
+   "end": 0.56
   },
   {
    "c": ",",
-   "start": 0.336,
-   "end": 0.496
+   "start": 0.56,
+   "end": 0.76
   },
   {
    "c": " ",
-   "start": 0.496,
-   "end": 0.656
+   "start": 0.76,
+   "end": 0.96
   },
   {
    "c": "I",
-   "start": 0.656,
-   "end": 0.736
+   "start": 0.96,
+   "end": 1.12
   },
   {
    "c": " ",
-   "start": 0.736,
-   "end": 0.816
+   "start": 1.12,
+   "end": 1.2
   },
   {
    "c": "c",
-   "start": 0.816,
-   "end": 0.869
+   "start": 1.2,
+   "end": 1.227
   },
   {
    "c": "a",
-   "start": 0.869,
-   "end": 0.923
+   "start": 1.227,
+   "end": 1.253
   },
   {
    "c": "n",
-   "start": 0.923,
-   "end": 0.976
+   "start": 1.253,
+   "end": 1.28
   },
   {
    "c": "'",
-   "start": 0.976,
-   "end": 1.016
+   "start": 1.28,
+   "end": 1.36
   },
   {
    "c": "t",
-   "start": 1.016,
-   "end": 1.056
+   "start": 1.36,
+   "end": 1.44
   },
   {
    "c": " ",
-   "start": 1.056,
-   "end": 1.136
+   "start": 1.44,
+   "end": 1.52
   },
   {
    "c": "h",
-   "start": 1.136,
-   "end": 1.196
+   "start": 1.52,
+   "end": 1.56
   },
   {
    "c": "e",
-   "start": 1.196,
-   "end": 1.256
+   "start": 1.56,
+   "end": 1.6
   },
   {
    "c": "l",
-   "start": 1.256,
-   "end": 1.316
+   "start": 1.6,
+   "end": 1.64
   },
   {
    "c": "p",
-   "start": 1.316,
-   "end": 1.376
+   "start": 1.64,
+   "end": 1.68
   },
   {
    "c": " ",
-   "start": 1.376,
-   "end": 1.456
+   "start": 1.68,
+   "end": 1.76
   },
   {
    "c": "i",
-   "start": 1.456,
-   "end": 1.656
+   "start": 1.76,
+   "end": 1.88
   },
   {
    "c": "t",
-   "start": 1.656,
-   "end": 1.856
+   "start": 1.88,
+   "end": 2
   },
   {
    "c": ".",
-   "start": 1.856,
-   "end": 1.872
+   "start": 2,
+   "end": 2.24
   }
  ],
  "matched": "letter for letter",
