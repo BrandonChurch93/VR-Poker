@@ -285,6 +285,17 @@ def trunk_pt(a, z, off=0.0):
     return np.array([(rx + off) * cs, cy + (ry + off) * sn, z + DZ])
 
 
+def a_side_clear(z, off, a_max):
+    """The armhole: the widest side angle (from the middle of the front, at most a_max) at which a layer under the
+    jacket still keeps clear of the sleeve's buried top. The sleeve's top is set into the shoulder and turns with the
+    arm; a waistcoat or a shirt front that reached into it would be cut by it whenever the arm moved."""
+    clear = TB['armholeClearM']
+    a = a_max
+    while a > 0.2 and np.linalg.norm(trunk_pt(-math.pi / 2 + a, z, off) - S_L) < clear:
+        a -= 0.01
+    return a
+
+
 def a_front(x, z, off=0.0):
     """The angle of the point on the front of the trunk that is x to his left of the middle."""
     rx, ryf, ryb, cy, e = TOR(z)
@@ -459,7 +470,7 @@ def build_trunk_clothes():
                     (z - Wc['vFromZ']) / (Wc['topZ'] - Wc['vFromZ']) * Wc['vHalfTopM']
                 o = off + (0.0012 if sgn > 0 else 0.0) * (1 - s)          # his left panel laps over the right
                 a0 = a_front(xe, z, o) if xe >= 0 else a_front(-xe, z, o) * -1 - math.pi
-                a1 = -math.pi / 2 + a_side
+                a1 = -math.pi / 2 + a_side_clear(z, o, a_side)
                 a = a0 + (a1 - a0) * s
                 q = trunk_pt(a, z, o)
                 row.append(q * [sgn, 1, 1])
@@ -474,7 +485,7 @@ def build_trunk_clothes():
     a_s = math.radians(Sh['sideAngleDeg'])
     rows = np.linspace(Sh['fromZ'], Sh['collarBaseZ'] + 0.012, nz(Sh['fromZ'], Sh['collarBaseZ']) + 1)
     ni = nring(28)
-    P = [[trunk_pt(-math.pi / 2 - a_s + 2 * a_s * i / (ni - 1), z, off) for i in range(ni)] for z in rows]
+    P = [[trunk_pt(-math.pi / 2 + a_side_clear(z, off, a_s) * (2 * i / (ni - 1) - 1), z, off) for i in range(ni)] for z in rows]
     grid(sh_, P, wgrid(P), thick=th, out=(0, -1, 0))
     # ---- collar band round the neck: clear of the head's neck opening, read from the head
     ctop = EYE[2] - Sh['collarBelowEyesM']
@@ -584,7 +595,7 @@ def path(joints, fillet):
     return frame, cum
 
 
-def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05):
+def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05, last_from=None):
     """Weights at a distance s along a chain. bones[i] carries joint i to joint i+1."""
     w = {}
     for i, b in enumerate(bones):
@@ -593,6 +604,15 @@ def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05):
         x = smooth((s - (lo - blend)) / (2 * blend)) * (1 - smooth((s - (hi - blend)) / (2 * blend)))
         if x > 1e-4:
             w[b] = w.get(b, 0) + x
+    if last_from is not None and len(bones) > 1:
+        # the last joint (a wrist) bends past the joint, not round it: everything up to the joint keeps to the bone
+        # before it, so a cuff that ends at the joint and the clay under it move as one and the clay never slides out
+        a, b_ = cum[len(bones) - 1] + last_from[0], cum[len(bones) - 1] + last_from[1]
+        k = smooth((s - a) / (b_ - a))
+        prev, last = bones[-2], bones[-1]
+        both = w.get(prev, 0) + w.get(last, 0)
+        if both > 1e-4:
+            w[prev], w[last] = both * (1 - k), both * k
     if pre:
         k = 1 - smooth((s - (pre_until - pre_blend)) / (2 * pre_blend))
         if k > 1e-4:
@@ -605,13 +625,13 @@ def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05):
 
 
 def tube(p, joints, stations, n, bones, ref, fillet=0.03, blend=0.03, pre=None, pre_until=0.0, pre_blend=0.05, e=2.0,
-         caps=(True, True), mirror=False, thick=0.0):
+         caps=(True, True), mirror=False, thick=0.0, last_from=None):
     """stations: [distance along, half width (along ref), half depth]."""
     frame, cum = path(joints, fillet)
     P, Wt, cen = [], [], []
     for (s, rx, ry) in stations:
         c, t, u, v = frame(s, ref)
-        w = chain_w(s, cum, bones, blend, pre, pre_until, pre_blend)
+        w = chain_w(s, cum, bones, blend, pre, pre_until, pre_blend, last_from)
         P.append([c + u * rx * sup(2 * math.pi * i / n, e)[0] + v * ry * sup(2 * math.pi * i / n, e)[1] for i in range(n)])
         Wt.append([w] * n)
         cen.append(c)
@@ -721,17 +741,18 @@ def build_arms():
     bones = ['upper_arm_L', 'forearm_L', 'hand_L']
     pre = {'shoulder_L': 0.65, 'chest': 0.35}
     hem = l1 + l2 - ARM['sleeveEndsBeforeWristM']
+    wb = ARM['wristBendFromToM']
     # ---- sleeve: a rounded top set into the shoulder, a hem that turns in
     st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.04, r0 * 0.72, r0 * 0.72], [-0.02, r0 * 0.94, r0 * 0.94]]
     st += stations_between(0.0, l1, [r0, r0], [r1, r1], 0.028)
     st += stations_between(l1 + 0.028, hem, [r1 * 0.985] * 2, [r2, r2], 0.028)
     st += [[hem, r2 - 0.004, r2 - 0.004], [hem - 0.035, r2 - 0.006, r2 - 0.006]]
-    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True)
+    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True, last_from=wb)
     # the seam where the sleeve is set into the shoulder, and the seam down the back of the sleeve
     P, Wt = [], []
     n = nring(24)
     c, t, u, v = frame(0.012, ref)
-    w = chain_w(0.012, cum, bones, 0.045, pre, 0.03)
+    w = chain_w(0.012, cum, bones, 0.045, pre, 0.03, last_from=wb)
     for i in range(n + 1):
         a = 2 * math.pi * i / n
         d = u * math.cos(a) + v * math.sin(a)
@@ -744,7 +765,7 @@ def build_arms():
         r = (r0 + (r1 - r0) * s / l1) if s < l1 else (r1 + (r2 - r1) * (s - l1) / (hem - l1))
         back = nrm(-u * 0.9 - v * 0.3)
         sd = np.cross(t, back)
-        w = chain_w(s, cum, bones, 0.045, pre, 0.03)
+        w = chain_w(s, cum, bones, 0.045, pre, 0.03, last_from=wb)
         P.append([c + back * (r + 0.0003) + sd * 0.005, c + back * (r + 0.002), c + back * (r + 0.0003) - sd * 0.005])
         Wt.append([w] * 3)
     grid(jk, P, Wt, out=(0, 1, 0), mirror=True)
@@ -756,7 +777,7 @@ def build_arms():
         d = nrm(back + sd * 0.35)
         for sx in (1, -1):
             at = (c + d * (r2 + 0.001)) * [sx, 1, 1]
-            ww = chain_w(s, cum, bones, 0.045, pre, 0.03)
+            ww = chain_w(s, cum, bones, 0.045, pre, 0.03, last_from=wb)
             ww = ww if sx > 0 else {swap_side(a): x for a, x in ww.items()}
             button(bt, at, d * [sx, 1, 1], 0.0075, 0.0035, lambda q, ww=ww: ww)
     # ---- shirt cuff: shows past the sleeve, its edge turns in
@@ -764,7 +785,7 @@ def build_arms():
     cend = l1 + l2 + B['shirt']['cuffShowsM'] - ARM['sleeveEndsBeforeWristM']
     st = [[hem - 0.05, cr - 0.004, cr - 0.004], [hem - 0.02, cr, cr], [cend - 0.004, cr, cr], [cend, cr - 0.002, cr - 0.002],
           [cend, cr - 0.006, cr - 0.006], [cend - 0.03, cr - 0.008, cr - 0.008]]
-    tube(shirt, joints, st, nring(20), bones, ref, fillet=0.04, blend=0.045, mirror=True)
+    tube(shirt, joints, st, nring(20), bones, ref, fillet=0.04, blend=0.045, mirror=True, last_from=wb)
     # ---- the clay: wrist and palm as one tube, then four fingers and a thumb
     Hd = B['hand']
     d = FD
@@ -779,7 +800,7 @@ def build_arms():
         st += [[l1 + l2 + x[0], x[1], x[2]] for x in stations_between(a[0], b[0], a[1:], b[1:], 0.014)][0 if a is palm[0] else 1:]
     last = st[-1]
     st += [[last[0] + 0.008, last[1] * 0.93, last[2] * 0.8], [last[0] + 0.013, last[1] * 0.75, last[2] * 0.45]]
-    tube(body, joints, st, nring(20), bones, ts, fillet=0.0, blend=0.045, e=2.6, mirror=True)   # the same blend as the cuff and the sleeve over it
+    tube(body, joints, st, nring(20), bones, ts, fillet=0.0, blend=0.045, e=2.6, mirror=True, last_from=wb)   # the same blend as the cuff and the sleeve over it
     # fingers
     names = ['index', 'middle', 'ring', 'little']
     HANDJ['fingers'] = {}
@@ -1138,9 +1159,15 @@ if OPT.get('stills'):
         shot(f'{st}/{tag}.v1cam.png', (0, ey, C['seat']['eyeHeightM']), (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)),
              fov=hfov, size=(1360, round(1360 * fs['height'] / fs['width'])))
         if OPT.get('actions') and OPT.get('strips'):
+            # the stand-in cards ride his left hand through the strips, and are drawn only where that hand holds cards
+            bpy.context.view_layer.update()
+            hold = [o for o in bpy.data.objects if o.name == 'sal_hold_L'][0]
             for o in cards:
-                o.hide_render = True
-            actions.stills(globals(), shot, st)
+                mw = o.matrix_world.copy()
+                o.parent = hold
+                o.matrix_parent_inverse = hold.matrix_world.inverted()
+                o.matrix_world = mw
+            actions.stills(globals(), shot, st, cards=cards)
 
 REC['seconds'] = round(time.time() - T0, 1)
 json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)
