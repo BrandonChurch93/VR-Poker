@@ -1,6 +1,10 @@
 // Every word the page and the cards in the room show lives here (kit/05-ARCHITECTURE.md).
 // No em dashes and no exclamation points. The men's lines are the script's and are not here.
+import { config } from "./core/config";
 import mouseKeys from "./hands/mouse-keys.json";
+
+/** The credit line of each piece of music, by music.creditPattern: the radio's pieces in order, then the tape. */
+export const musicCredits = (): string[] => [...config.music.radio, config.music.tape].map((piece) => config.music.creditPattern.replace("<Title>", piece.title));
 
 export const copy = {
   title: "VR Poker",
@@ -63,7 +67,13 @@ export const copy = {
       "VR Poker is a poker night in the back room of a bar, made like a stop-motion film with clay puppets.",
       "Made by Brandon Church with Perplexity Computer.",
       "Sal, Vince and Donnie are made-up men. Their voices are made with ElevenLabs and imitate no one.",
-      "The music on the radio and on Donnie's tape is supplied by Brandon Church.",
+      /**
+       * THE MUSIC'S CREDITS (kit/12-SOUND.md: "The credit lines, by music.creditPattern, are shown on a
+       * Credits page in the game's help and written in CREDITS.md at the repo root. A build without them
+       * is not shipped."). One line a piece: the four of the radio and Donnie's tape, in the config's
+       * order, each made from the config's own pattern and title, so the page cannot drift from it.
+       */
+      ...musicCredits(),
       "Built on three.js and Meta's Immersive Web SDK.",
     ],
   },
