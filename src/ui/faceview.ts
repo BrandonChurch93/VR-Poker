@@ -20,7 +20,19 @@ export interface FaceViewerAsk {
   stepped: boolean;
   /** The base of the site: the viewer reads `<url>faces/` and `<url>audio/` under it. */
   url: string;
+  /** Where a man's head file is, without ".film.glb". The page gives `headPlace(url)`. */
+  headUrl?: (man: ManName) => string;
 }
+
+/**
+ * Where a man's shipped head file is, without ".film.glb" or ".rough.glb": `<url>assets/men/<man>-head`, all in
+ * small letters. The kit's place (kit/14-FACES.md, section 3: "Exported to public/assets/men/"; ruling B91,
+ * Dec 2, 6:50 AM MT). The file is written by the head's one command at the Look lock and not before.
+ */
+export const headPlace = (url: string): ((man: ManName) => string) => {
+  const base = url.endsWith("/") ? url : `${url}/`;
+  return (man) => `${base}assets/men/${man.toLowerCase()}-head`;
+};
 
 /** What the page uses of the mounted viewer. The viewer gives more (setLine, setMan, at, play ...). */
 export interface MountedFaceViewer {
@@ -74,7 +86,7 @@ export const readFaceAsk = (search: string, lineId: string | null, speakerOf: (l
 /** Mounts the viewer. The answer takes it down again (`dispose()`), on leaving the page. */
 export const mountFace = async (load: FaceViewerLoader, ask: FaceViewerAsk): Promise<MountedFaceViewer> => {
   const { mountFaceViewer } = await load();
-  const viewer = mountFaceViewer({ container: ask.container, config: ask.config, man: ask.man, lineId: ask.lineId, stepped: ask.stepped, url: ask.url });
+  const viewer = mountFaceViewer({ container: ask.container, config: ask.config, man: ask.man, lineId: ask.lineId, stepped: ask.stepped, url: ask.url, headUrl: ask.headUrl ?? headPlace(ask.url) });
   if (viewer.ready) await viewer.ready;
   return viewer;
 };
