@@ -1,0 +1,352 @@
+// The hands system (slot "hands"): from the inputs of a tick to the clay hands of world.hands.
+// The same code serves tracked hands, controllers, mouse hands and scripted hands: all four are
+// Inputs (src/core/world.ts). It decides what each hand holds, moves the fingers into the grip over
+// hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
+// knock and the watch, and says where the held thing is and how fast the real hand moves, so the
+// table can carry it and throw it.
+import { standIn } from "../core/parts";
+import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
+import { HAND_SIDES } from "../core/world";
+import { closeLimits, gripFor, type Grip } from "./grips";
+import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
+import type { Solid, TablePort, ThingShape } from "./port";
+import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
+import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
+import { touchedSpot } from "./watch";
+import { handsTuning as T } from "./tuning";
+
+export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
+const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
+
+/** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
+export const keepOut = (wrist: Vec3, offsets: { d: Vec3; r: number }[], feltY: number, tableRadius: number, solids: Solid[]): { p: Vec3; moved: boolean } => {
+  let p = wrist;
+  let moved = false;
+  for (let pass = 0; pass < 4; pass++) {
+    let push: Vec3 = [0, 0, 0];
+    let deepest = 0;
+    for (const o of offsets) {
+      const c = add(p, o.d);
+      // the table: a round slab under the felt
+      if (Math.hypot(c[0], c[2]) <= tableRadius && c[1] - o.r < feltY && c[1] > feltY - 0.04) {
+        const depth = feltY - (c[1] - o.r);
+        if (depth > deepest) {
+          deepest = depth;
+          push = [0, depth, 0];
+        }
+      }
+      for (const s of solids) {
+        if (s.kind === "ball") {
+          const away = sub(c, s.c);
+          const depth = s.r + o.r - len(away);
+          if (depth > deepest) {
+            deepest = depth;
+            push = scale(len(away) > 1e-9 ? norm(away) : [0, 0, 1], depth);
+          }
+        } else {
+          for (let a = 0; a < 3; a++) {
+            const low = s.min[a] + o.r - c[a];
+            const high = c[a] + o.r - s.max[a];
+            if (low > deepest) {
+              deepest = low;
+              push = [a === 0 ? low : 0, a === 1 ? low : 0, a === 2 ? low : 0];
+            }
+            if (high > deepest) {
+              deepest = high;
+              push = [a === 0 ? -high : 0, a === 1 ? -high : 0, a === 2 ? -high : 0];
+            }
+          }
+        }
+      }
+    }
+    if (deepest <= 1e-9) break;
+    p = add(p, push);
+    moved = true;
+  }
+  return { p, moved };
+};
+
+const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
+const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
+const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
+
+const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+const samePose = (a: Pose, b: Pose) => same3(a.p, b.p) && a.q[0] === b.q[0] && a.q[1] === b.q[1] && a.q[2] === b.q[2] && a.q[3] === b.q[3];
+const still3 = (v: Vec3) => v[0] === 0 && v[1] === 0 && v[2] === 0;
+/** One number for where the solids are: when it is the same as the tick before, none of them has moved. */
+const solidsSum = (solids: Solid[]): number => {
+  let sum = 0;
+  let k = 1;
+  for (const s of solids) {
+    const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
+    for (const x of v) sum += x * (k += 0.61803398875);
+  }
+  return sum;
+};
+export interface HandsOptions {
+  /** False: every hand is stepped whole on every tick (for the test that the skip changes nothing). */
+  skipStill?: boolean;
+  /** Told each time a hand's step is skipped. */
+  onSkip?: (side: HandSide, tick: number) => void;
+}
+
+/** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
+export const handsSystem = (port: TablePort, options: HandsOptions = {}): System => {
+  const skipStill = options.skipStill !== false;
+  /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
+  const grips = new Map<string, Grip>();
+  const gripOf = (side: HandSide, shape: ThingShape): Grip => {
+    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}`;
+    let g = grips.get(key);
+    if (!g) grips.set(key, (g = gripFor(side, shape)));
+    return g;
+  };
+
+  /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
+  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
+    const st: HandState = world.hands[side];
+    const m: HandMore = moreOf(world)[side];
+    const wasTracked = st.tracked;
+    st.tracked = input.tracked;
+    if (!input.tracked) {
+      // The source lost the hand: the last pose stays and nothing is let go.
+      m.v = [0, 0, 0];
+      m.w = [0, 0, 0];
+      return false;
+    }
+    const solids = port.solids(world);
+    const solidsNow = solidsSum(solids);
+    // An empty hand given exactly what its last whole step was given, with no solid moved, when that step
+    // left the hand exactly as it found it (settled: at rest, or held back by the table at the same place):
+    // stepping it again would write the same numbers.
+    const seen = m.seen;
+    if (
+      skipStill &&
+      seen !== undefined &&
+      wasTracked &&
+      st.holds === null &&
+      typeof input.holds !== "string" &&
+      input.holds === seen.holds &&
+      seen.settled &&
+      samePose(input.wrist, m.real) &&
+      input.pinch === seen.pinch &&
+      input.curl.every((c, i) => c === seen.curl[i]) &&
+      solidsNow === seen.solids
+    ) {
+      options.onSkip?.(side, tick);
+      return true;
+    }
+    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt };
+    const hz = ctx.clock.tickHz;
+    const layout = port.layout(world);
+    const before = m.real;
+    m.real = copyPose(input.wrist);
+    const gp = pinchPointLocal(side);
+    m.v = tidy3(scale(sub(toRoom(m.real, gp), toRoom(before, gp)), hz));
+    const turn = qMul(m.real.q, qConj(before.q));
+    const angle = 2 * Math.acos(Math.min(1, Math.abs(turn[3])));
+    const axis = norm([turn[0], turn[1], turn[2]]);
+    m.w = tidy3(scale(axis, (turn[3] < 0 ? -angle : angle) * hz));
+
+    // ---- what the hand holds ----
+    const closed = isClosed(input);
+    if (closed && !m.wasClosed) m.closedAt = tick;
+    const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
+    let letGo = false;
+    if (st.holds !== null) {
+      if (input.holds === null || (input.holds === undefined && isOpen(input)) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
+      else if (!port.shape(world, st.holds)) letGo = true;
+    }
+    if (letGo) {
+      m.lastHeld = st.holds;
+      m.letGoAt = tick;
+      st.holds = null;
+      st.grip = null;
+      st.gripBlend = 0;
+      m.stage = 0;
+      m.stageSince = tick;
+      m.thing = null;
+      m.thingInHand = null;
+      m.thingFrom = null;
+      m.twoStage = false;
+    }
+    if (st.holds === null && !letGo) {
+      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
+      if (wants !== null) {
+        const clay = st.wrist;
+        const pinchAt = toRoom(clay, gp);
+        const palmAt = toRoom(clay, palmPointLocal(side));
+        const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
+          if (wants !== "" && s.id !== wants) return false;
+          const from = gripOf(side, s).name === "fist" ? palmAt : pinchAt;
+          // a flat thing is reached in its own frame: across its face, and off it
+          const off = rot(qConj(s.q), sub(from, s.p));
+          const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
+          return reach <= T.grabReachM;
+        });
+        const hit = cands[0];
+        if (hit) {
+          const grip = gripOf(side, hit);
+          st.holds = hit.id;
+          st.grip = grip.name;
+          st.gripBlend = 0;
+          m.grabbedAt = tick;
+          m.twoStage = grip.twoStage && hit.where === "table";
+          m.stage = m.twoStage ? 1 : 2;
+          m.stageSince = tick;
+          // where the thing is in the hand at the moment of the grab; it then moves into the grip
+          m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), hit.q) };
+          m.thingInHand = copyPose(m.thingFrom);
+        }
+      }
+    }
+
+    // ---- the fingers, and the thing in the grip ----
+    const shown = shownCurls(input.pinch, input.curl);
+    const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
+    if (st.holds !== null && heldShape && m.thingInHand) {
+      const grip = gripOf(side, heldShape);
+      const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
+      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
+      st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
+      if (m.stage === 1 && stageT >= 1) {
+        m.stage = 2;
+        m.stageSince = tick + 1;
+      } else if (m.stage === 2 && stageT >= 1) {
+        m.stage = 0;
+        m.stageSince = tick + 1;
+      }
+      const k = smooth(st.gripBlend);
+      // the thing moves from where it was taken into the grip's own place, turning with it
+      const from = m.thingFrom ?? m.thingInHand;
+      m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : from.q) };
+      // the fingers go from where the real ones are into the grip, and never further than the thing's skin
+      const limit = st.gripBlend < 1 ? closeLimits(side, m.thingInHand.p, heldShape) : grip.curl;
+      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      st.pinch = tidy(lerp(Math.min(input.pinch, grip.pinch), grip.pinch, k));
+    } else {
+      st.curl = shown.map(tidy) as FiveFingers;
+      st.pinch = tidy(input.pinch);
+    }
+    // ---- the clay hand: solid, and catching up ----
+    const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, st.pinch, st.curl);
+    const offsets: { d: Vec3; r: number }[] = [
+      { d: [0, 0, 0], r: HAND.wristRadius },
+      ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
+      ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
+    ];
+    if (st.holds !== null) {
+      if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    }
+    // toward the real hand, no faster than the catch-up speed once it has been held back
+    const gap = sub(m.real.p, st.wrist.p);
+    const most = T.catchUpMetresPerSecond / hz;
+    const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids);
+    st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
+    m.lag = tidy(dist(kept.p, m.real.p));
+    m.blocked = kept.moved;
+    if (st.holds !== null && m.thingInHand) m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
+
+    m.wasClosed = closed;
+
+    // ---- a knock: the real, empty hand meets the felt on the player's side ----
+    const realPoints = handPoints(side, m.real, input.pinch, input.curl);
+    let lowest = Infinity;
+    let lowestAt: Vec3 = m.real.p;
+    for (const p of [...realPoints.tips.slice(1), ...realPoints.knuckles]) {
+      if (p[1] < lowest) {
+        lowest = p[1];
+        lowestAt = p;
+      }
+    }
+    const height = lowest - HAND.tipRadius - layout.feltY;
+    const overTable = Math.hypot(lowestAt[0], lowestAt[2]) <= layout.tableRadius && lowestAt[2] > 0;
+    // The strike is the hand's own, not a finger curling: the same point of the hand, carried by the wrist of the tick before.
+    const heightBefore = toRoom(before, toLocal(m.real, lowestAt))[1] - HAND.tipRadius - layout.feltY;
+    const speed = (heightBefore - height) * hz;
+    if (st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
+      m.knockAt = tick;
+      moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
+    }
+    m.heightBefore = tidy(height);
+    const settled =
+      was.holds === null &&
+      st.holds === null &&
+      !closed &&
+      !was.closed &&
+      still3(m.v) &&
+      still3(m.w) &&
+      samePose(was.real, m.real) &&
+      samePose(was.wrist, st.wrist) &&
+      was.pinch === st.pinch &&
+      was.curl.every((c, i) => c === st.curl[i]) &&
+      was.lag === m.lag &&
+      was.blocked === m.blocked &&
+      was.height === m.heightBefore &&
+      was.knockAt === m.knockAt;
+    m.seen = { pinch: input.pinch, curl: [...input.curl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
+    return false;
+  };
+
+  /** The watch on the left wrist: up when its back faces the eyes; a fingertip of the right hand presses it. */
+  const stepWatch = (world: World, tick: number, ctx: Ctx) => {
+    const more = moreOf(world);
+    const w = more.watch;
+    const left = world.hands.left;
+    const head = world.hands.head;
+    const toEyes = sub(head.p, left.wrist.p);
+    w.up = len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
+    const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
+    let touching: string | null = null;
+    if (w.up) {
+      touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen);
+    }
+    w.helpOpen = world.ui.helpOpen;
+    if (touching !== w.touching) {
+      w.touching = touching;
+      w.touchingSince = tick;
+      w.given = false;
+      // the watch's own button answers at once; the help's two items want a hold
+      if (touching === "watch") {
+        world.hands.presses.push("watch.help");
+        w.given = true;
+      }
+    } else if (touching && touching !== "watch" && !w.given && tick - w.touchingSince >= ticksOf(T.watchHoldSeconds, ctx)) {
+      world.hands.presses.push(`watch.${touching}`);
+      w.given = true;
+    }
+  };
+
+  let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
+  return {
+    name: "hands",
+    slot: "hands",
+    init(world) {
+      standIn("hands.left-hand");
+      standIn("hands.right-hand");
+      world.hands.more = emptyHandsMore(world.hands.left.wrist, world.hands.right.wrist);
+    },
+    step(world, inputs: Inputs, tick, ctx) {
+      const more = moreOf(world);
+      more.knocks = [];
+      world.hands.presses = inputs.presses.filter((name) => !name.startsWith("move:"));
+      const head: Pose = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
+      const headStill = samePose(head, world.hands.head);
+      world.hands.head = head;
+      let allSkipped = true;
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], tick, ctx)) allSkipped = false;
+      // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
+      const w = more.watch;
+      if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, tick, ctx);
+    },
+    // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
+    async build(stage) {
+      const { buildHands } = await import("./draw");
+      drawer = buildHands(stage);
+    },
+    draw(world, frame) {
+      drawer?.(world, frame);
+    },
+  };
+};

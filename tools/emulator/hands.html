@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>VR Poker: a whole hand by emulated tracked hands (WebXR emulator, not a headset)</title>
+    <style>
+      html, body { margin: 0; background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; }
+      #note { padding: 12px; }
+      canvas { width: 64px; height: 64px; }
+    </style>
+  </head>
+  <body>
+    <div id="note">A whole hand played by emulated tracked hands. Stepped by a script; it draws nothing. The emulator is not a headset.</div>
+    <canvas id="c" width="64" height="64"></canvas>
+    <script type="module" src="./hands-run.ts"></script>
+  </body>
+</html>

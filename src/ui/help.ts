@@ -1,0 +1,50 @@
+// Where the help card is on the left wrist, and where its two press-and-hold items are: one place
+// for the drawing (words3d.ts) and for whoever reads a fingertip on them (src/hands), so what is
+// pressed is what is seen. No three.js and no browser in this file.
+import { config, type ShowcaseConfig } from "../core/config";
+import type { Vec3 } from "../core/world";
+import { capPxFor, helpCard } from "./cards";
+import { capMetresFor } from "./placer";
+import { ui } from "./tuning";
+
+export interface HelpOnWrist {
+  /** The open card's size in metres. */
+  widthM: number;
+  heightM: number;
+  /** In the left wrist's own frame: the middle of the card's lower edge (it stays at the watch), and the card's own right, up and facing. */
+  foot: Vec3;
+  right: Vec3;
+  up: Vec3;
+  facing: Vec3;
+  /** The middle of each press-and-hold item, in the left wrist's own frame, and half its size along the card's right and up. */
+  spots: Record<"setSeat" | "leave", { at: Vec3; halfRightM: number; halfUpM: number }>;
+}
+
+let kept: { c: ShowcaseConfig; value: HelpOnWrist } | null = null;
+
+/**
+ * The open help card on the left wrist. Its words run along the forearm toward the fingers (the
+ * wrist's -z), it stands up from the watch across the wrist (the wrist's -x) and it faces out of the
+ * back of the wrist (the wrist's +y), as a watch is read.
+ */
+export const helpOnWrist = (c: ShowcaseConfig = config): HelpOnWrist => {
+  if (kept && kept.c === c) return kept.value;
+  const card = helpCard({ capPx: capPxFor("rough", c), hold: null });
+  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, c.captions.textHeightDegrees);
+  const widthM = card.widthCaps * capM;
+  const heightM = card.heightCaps * capM;
+  const foot: Vec3 = [ui.watch.cardOffsetM[0], ui.watch.cardOffsetM[1], ui.watch.cardOffsetM[2]];
+  const right: Vec3 = [0, 0, -1];
+  const up: Vec3 = [-1, 0, 0];
+  const facing: Vec3 = [0, 1, 0];
+  const spotOf = (id: "setSeat" | "leave") => {
+    const s = card.spots[id];
+    const along = ((s.x0 + s.x1) / 2 - 0.5) * widthM;
+    const above = (1 - (s.y0 + s.y1) / 2) * heightM;
+    const at: Vec3 = [foot[0] + right[0] * along + up[0] * above, foot[1] + right[1] * along + up[1] * above, foot[2] + right[2] * along + up[2] * above];
+    return { at, halfRightM: ((s.x1 - s.x0) * widthM) / 2, halfUpM: ((s.y1 - s.y0) * heightM) / 2 };
+  };
+  const value: HelpOnWrist = { widthM, heightM, foot, right, up, facing, spots: { setSeat: spotOf("setSeat"), leave: spotOf("leave") } };
+  kept = { c, value };
+  return value;
+};

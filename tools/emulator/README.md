@@ -298,3 +298,25 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
   exist, move with the hand and close to 2 mm between thumb tip and index tip on a pinch was measured.
 - `@iwsdk/core`'s own input layer (`@iwsdk/xr-input`) on top of the emulator: this harness uses bare three.js.
 - The emulator with `layers` (the WebXR Layers polyfill, `installRuntime({ polyfillLayers: true })`): not tried.
+
+## A whole hand by emulated tracked hands
+
+`node tools/emulator/hands-play.mjs [--seeds 2,4,5,7,3,8] [--ticks 12000]` plays one whole hand of poker for
+each seed in the emulator and writes `records/emulator_hands.json`. `tests/emulator.hands.test.ts` reads
+that record (and tests the mapping in node).
+
+- Page: `hands.html` with `hands-run.ts`. It draws nothing. `window.emuHands` has `ready`, `start(seed)`,
+  `run(ticks)`, `fit()` and `info()`.
+- Each tick: the scripted player (`src/hands/player-script.ts`) gives both hands and the head; they are set
+  on the emulated Quest 3 device; one XR frame is stepped; the 25 joints of each hand and the viewer pose
+  are read out of the XRFrame with `jointsFromXR` and `headFromXR` and go through the tracked-hand reader
+  into the hands system. One XR frame a tick, no wall clock.
+- The mapping (`hands-map.ts`): the wrist is pinned at the script's wrist with its rotation (`setPin`,
+  anchor `wrist`), the pose is `open`, each finger is blended toward `fist` by its curl (`setFingerPose`),
+  and the pinch is the emulator's pinch value. The emulator's skeleton is its own: `fit` in the record
+  shows what the tracked-hand reader reads off it for a few set hands.
+- The game is the real one (`src/game`). The table is the real one (`src/scenes/table`, read through
+  `src/hands/table-port.ts`); `--table fake` stands the run on `src/hands/fake-table.ts` instead.
+- The record's `gate` block is what the Phase 2 gate reads: `aWholeHandReachedItsEnd`, the seeds, the
+  device profile, the table, the commit, and its line "emulator, not a headset".
+- The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.

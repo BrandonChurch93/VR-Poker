@@ -1,8 +1,11 @@
 // The named presets a take or an address may start from (kit/05-ARCHITECTURE.md, The state).
 // Phase 0 has the two the test scene needs. Phase 2 adds the game's: the first night, a later night,
-// every phase of a hand, the keys hand, and one per gag and per bought thing.
+// every phase of a hand and the keys hand. One per gag and per bought thing comes in Phase 6.
 import type { ClockNumbers } from "../core/tick";
+import type { World } from "../core/world";
+import type { GameEvent } from "../game/events";
 import { defaultHands } from "../scenes/phase0/sim";
+import type { TalkMemory } from "../talk";
 import type { HandMove } from "./take";
 
 export interface Preset {
@@ -11,9 +14,64 @@ export interface Preset {
   hands: (clock: ClockNumbers) => HandMove[];
 }
 
+/** The Phase 0 test scene's presets. The capture tools still use them; they go when the test scene goes. */
 export const presets: Record<string, Preset> = {
   "phase0.throw": { what: "The test scene: the right hand lifts a chip and throws it across the felt.", seconds: 4, hands: defaultHands },
   "phase0.still": { what: "The test scene with the hands at rest.", seconds: 1, hands: () => [] },
 };
 
 export const defaultPreset = "phase0.throw";
+
+/** A preset of the game. The night is played from its tick 0 by the made-up player, without drawing, until `reached`; the take or the page starts there. */
+export interface GamePreset {
+  what: string;
+  /** How long a take of it runs when none is named. */
+  seconds: number;
+  /** What is remembered from earlier nights; left out, a first night. */
+  memory?: TalkMemory;
+  /** The night is run forward to the first tick this is true on; left out, the preset starts at tick 0. */
+  reached?: (world: World) => boolean;
+  /** The seed used when the address or the take names none, or when the named seed's night never gets there. */
+  seed?: number;
+  /** True: the made-up player goes on playing after the start. False: the hands are the visitor's or the script's. */
+  autoplay: boolean;
+  /** True: the whole night of this preset is played by hands: the real hands and the real move reader of
+   *  src/hands are in the list, and the made-up player plays with scripted hands (autoplayHands). */
+  byHands?: boolean;
+}
+
+const happened = (test: (e: GameEvent) => boolean) => (world: World) => world.game.happenings.some(test);
+const kind = (k: GameEvent["kind"]) => happened((e) => e.kind === k);
+
+export const gamePresets: Record<string, GamePreset> = {
+  "night.first": { what: "The first night, from sitting down: the house rules, then the first hand.", seconds: 20, autoplay: false },
+  "night.later": {
+    what: "A later night, from sitting down: the men know you, and the house rules are skipped.",
+    seconds: 20,
+    memory: { nightsPlayed: 3, lastNightBust: false, heard: [] },
+    autoplay: false,
+  },
+  "night.later-after-bust": {
+    what: "A later night, after a night that ended with the player out of money.",
+    seconds: 20,
+    memory: { nightsPlayed: 3, lastNightBust: true, heard: [] },
+    autoplay: false,
+  },
+  "hand.ante": { what: "A hand's ante: Sal calls for it.", seconds: 8, reached: kind("ante_called"), autoplay: false },
+  "hand.deal": { what: "A hand's deal: Sal starts to deal.", seconds: 8, reached: kind("deal_started"), autoplay: false },
+  "hand.before-draw": { what: "The betting before the draw, as it opens.", seconds: 12, reached: happened((e) => e.kind === "betting_round_started" && e.round === "before_draw"), autoplay: false },
+  "hand.draw": { what: "The draw, as it opens.", seconds: 12, reached: kind("draw_started"), autoplay: false },
+  "hand.after-draw": { what: "The betting after the draw, as it opens.", seconds: 12, reached: happened((e) => e.kind === "betting_round_started" && e.round === "after_draw"), autoplay: false },
+  "hand.showdown": { what: "The showdown, as it opens.", seconds: 10, reached: kind("showdown_started"), autoplay: false },
+  "hand.pot": { what: "The pot is pushed to the winner.", seconds: 6, reached: kind("pot_pushed"), autoplay: false },
+  // Played by the real hands. MEASURED Dec 2, 2026, seed 1987 (the config's seed): the preset starts at tick 1865
+  // of the night and hand_ended comes 6,561 ticks into the take (109.35 s), with no move refused. 114 s is
+  // 6,840 ticks: the whole hand and 279 ticks (4.65 s) after its end.
+  "hand.whole": { what: "One whole hand, played by the made-up player's hands, from the first ante of the night to the hand's end.", seconds: 114, reached: kind("ante_called"), autoplay: true, byHands: true },
+  "keys.offer": { what: "The keys hand: the player is out of money and Sal offers a hand for the car keys.", seconds: 30, reached: kind("keys_offered"), seed: 3, autoplay: false },
+  "keys.hand": { what: "The keys hand, with the keys staked, played by the made-up player.", seconds: 60, reached: kind("keys_staked"), seed: 3, autoplay: true },
+};
+
+export const defaultGamePreset = "night.first";
+export const isGamePreset = (name: string): boolean => Object.prototype.hasOwnProperty.call(gamePresets, name);
+export const allPresetNames = (): string[] => [...Object.keys(gamePresets), ...Object.keys(presets)];

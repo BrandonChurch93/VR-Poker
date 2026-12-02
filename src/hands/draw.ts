@@ -1,0 +1,93 @@
+// THE PLAYER'S HANDS DRAWN AS STAND-INS (Phase 2: a blockout). Each hand is 25 plain balls at its joints,
+// a stick for each bone and a slab for the palm, flagged as the stand-in of its part so the `standins`
+// view paints it and the parts check finds it. Only where the hand is and how its fingers are bent is
+// real here; the clay hand of Phase 3 takes this place. Three.js is imported here and nowhere else in
+// this folder: the hands' state and rules load in a test with no browser.
+//
+// Everything is set from the world alone on each draw: nothing of the state lives here.
+import * as THREE from "three";
+import { HAND_SIDES, type FrameInfo, type HandSide, type Stage, type World } from "../core/world";
+import { JOINT_NAMES, jointsOf } from "./skeleton";
+
+const COLOUR = { left: 0xc9a27c, right: 0xd1ab85, watch: 0x2b2b2b } as const;
+export const DRAWN = { jointRadiusM: 0.008, boneRadiusM: 0.006, palmM: [0.075, 0.02, 0.085] as const, palmAtM: [0, -0.012, -0.05] as const, watchM: [0.036, 0.008, 0.036] as const, watchAtM: [0, 0.018, 0.035] as const };
+
+/** The bones: each joint to the one before it on its finger; the five first joints to the wrist. */
+export const BONES: readonly (readonly [number, number])[] = JOINT_NAMES.flatMap((name, i): [number, number][] => {
+  if (i === 0) return [];
+  const first = name === "thumb-metacarpal" || name.endsWith("-finger-metacarpal");
+  return [[first ? 0 : i - 1, i]];
+});
+
+interface DrawnHand {
+  group: THREE.Group;
+  joints: THREE.Mesh[];
+  bones: THREE.Mesh[];
+  palm: THREE.Mesh;
+}
+const UP = new THREE.Vector3(0, 1, 0);
+
+const makeHand = (side: HandSide): DrawnHand => {
+  const group = new THREE.Group();
+  group.name = `hands.${side}-hand`;
+  const material = new THREE.MeshBasicMaterial({ color: COLOUR[side] });
+  const ball = new THREE.SphereGeometry(DRAWN.jointRadiusM, 10, 8);
+  const stick = new THREE.CylinderGeometry(DRAWN.boneRadiusM, DRAWN.boneRadiusM, 1, 8);
+  const joints = JOINT_NAMES.map((name) => {
+    const m = new THREE.Mesh(ball, material);
+    m.name = `${side}.${name}`;
+    group.add(m);
+    return m;
+  });
+  const bones = BONES.map(([a, b]) => {
+    const m = new THREE.Mesh(stick, material);
+    m.name = `${side}.bone.${JOINT_NAMES[a]}.${JOINT_NAMES[b]}`;
+    group.add(m);
+    return m;
+  });
+  const palm = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.palmM[0], DRAWN.palmM[1], DRAWN.palmM[2]), material);
+  palm.name = `${side}.palm`;
+  group.add(palm);
+  if (side === "left") {
+    // the watch, on the back of the left wrist: a child of the palm so it turns with the wrist
+    const watch = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]), new THREE.MeshBasicMaterial({ color: COLOUR.watch }));
+    watch.name = "left.watch";
+    watch.position.set(DRAWN.watchAtM[0] - DRAWN.palmAtM[0], DRAWN.watchAtM[1] - DRAWN.palmAtM[1], DRAWN.watchAtM[2] - DRAWN.palmAtM[2]);
+    palm.add(watch);
+  }
+  return { group, joints, bones, palm };
+};
+
+/** Builds both hands under the stage's root and gives back the function that sets them from a world. */
+export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: FrameInfo) => void) => {
+  const left = makeHand("left");
+  const right = makeHand("right");
+  stage.root.add(left.group, right.group);
+  stage.standIn("hands.left-hand", left.group);
+  stage.standIn("hands.right-hand", right.group);
+  const drawn = { left, right };
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  return (world) => {
+    for (const side of HAND_SIDES) {
+      const hand = world.hands[side];
+      const d = drawn[side];
+      const j = jointsOf(side, hand.wrist, hand.pinch, hand.curl);
+      d.joints.forEach((m, i) => m.position.set(j[i * 7], j[i * 7 + 1], j[i * 7 + 2]));
+      d.bones.forEach((m, i) => {
+        const [from, to] = BONES[i];
+        a.set(j[from * 7], j[from * 7 + 1], j[from * 7 + 2]);
+        b.set(j[to * 7], j[to * 7 + 1], j[to * 7 + 2]);
+        m.position.copy(a).add(b).multiplyScalar(0.5);
+        const length = a.distanceTo(b);
+        m.scale.set(1, Math.max(length, 1e-6), 1);
+        if (length > 1e-9) m.quaternion.setFromUnitVectors(UP, b.sub(a).divideScalar(length));
+      });
+      d.palm.quaternion.set(hand.wrist.q[0], hand.wrist.q[1], hand.wrist.q[2], hand.wrist.q[3]);
+      d.palm.position.set(DRAWN.palmAtM[0], DRAWN.palmAtM[1], DRAWN.palmAtM[2]).applyQuaternion(d.palm.quaternion);
+      d.palm.position.x += hand.wrist.p[0];
+      d.palm.position.y += hand.wrist.p[1];
+      d.palm.position.z += hand.wrist.p[2];
+    }
+  };
+};

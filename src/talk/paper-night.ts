@@ -19,6 +19,9 @@ export interface PaperOptions {
   ending?: "leaves" | "bust" | "keeps_keys";
   /** The player always moves this many seconds into his turn. Left out, the generator draws it. */
   playerThinks?: number;
+  /** What the sound would give the talk (src/talk/engine.ts, TalkOptions). Left out: silent lengths, every line ready. */
+  lineSeconds?: (lineId: string) => number | undefined;
+  lineReady?: (lineId: string) => boolean;
 }
 
 export interface PaperNight {
@@ -57,7 +60,7 @@ export const playPaperNight = (options: PaperOptions): PaperNight => {
     salBald: () => true,
     donnieMustacheWhole: () => true,
   };
-  const talk = createTalk({ seed: options.seed, view, memory: options.memory, config: cfg });
+  const talk = createTalk({ seed: options.seed, view, memory: options.memory, config: cfg, lineSeconds: options.lineSeconds, lineReady: options.lineReady });
   const night: PaperNight = { said: [], happenings: [], notes: [], talk, memory: talk.memory(), gaveUp: 0 };
   let tick = 0;
   let hand = 0;

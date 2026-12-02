@@ -1,0 +1,136 @@
+// What the hands keep in their own slice of the world besides the contract's fields (src/core/world.ts,
+// HandsSlice.more). Plain data only: a take writes it down and state() returns it.
+import type { HandSide, Pose, Vec3, FiveFingers } from "../core/world";
+
+/** One hand's own working state. */
+export interface HandMore {
+  /** The real hand as the source gave it this tick. The clay hand (world.hands.<side>.wrist) is solid and may lag it. */
+  real: Pose;
+  /** The real hand's speed at its grip point, metres a second, and turning speed, radians a second: what a thrown thing leaves with. */
+  v: Vec3;
+  w: Vec3;
+  /** Where the held thing is this tick, as the grip holds it, room space; null with an empty hand. The table puts the thing there. */
+  thing: Pose | null;
+  /** The thing's place in the hand's frame now, and where it was at the moment of the grab: it moves from there into the grip. */
+  thingInHand: Pose | null;
+  thingFrom: Pose | null;
+  /** This hold began on the felt with a flat thing: two stages. */
+  twoStage: boolean;
+  /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
+  closedAt: number;
+  /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */
+  stage: 0 | 1 | 2;
+  /** The tick the present stage began, the tick of the last grab and of the last letting go (-1 before any). */
+  stageSince: number;
+  grabbedAt: number;
+  letGoAt: number;
+  /** The thing let go last, for the reader. */
+  lastHeld: string | null;
+  /** True while the clay hand is held back by the table, a wall or a man. */
+  blocked: boolean;
+  /** How far the clay hand is from the real one, metres. */
+  lag: number;
+  /** The fingers were closed the tick before (so a grab needs a fresh close, not a hand that arrives closed). */
+  wasClosed: boolean;
+  /** The lowest point of the real hand above the felt the tick before, metres (for the knock). */
+  heightBefore: number;
+  /** The tick of this hand's last knock, -1 before any. */
+  knockAt: number;
+  /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
+  seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
+}
+/** The watch on the left wrist and its help. */
+export interface WatchMore {
+  /** The left wrist is raised and turned to the face. */
+  up: boolean;
+  /** What a fingertip of the other hand rests on now: "watch", "seat", "leave" or null; and since which tick. */
+  touching: string | null;
+  touchingSince: number;
+  /** A held item has already been given for this touch. */
+  given: boolean;
+  /** Whether the help was open at the watch's last whole step. */
+  helpOpen?: boolean;
+}
+/** What the move reader remembers between ticks. */
+export interface ReaderMore {
+  /** Stack units of the player's past the line that the game has already been told of. */
+  toldStacks: number;
+  /** Card ids past the line, and the keys, already told. */
+  toldCards: string[];
+  toldKeys: boolean;
+  /** The cards that lay past the line when the game refused them ("" when none): they are not told again until what lies there changes; then all of it is told. */
+  refusedCards: string;
+  /** What lay past the line the tick before, as one string per kind: any change starts the commit wait again. */
+  seenStacks: string;
+  seenCards: string;
+  seenKeys: boolean;
+  stacksSince: number;
+  cardsSince: number;
+  keysSince: number;
+  /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
+  showSince: number;
+  showGiven: boolean;
+  /** The last tick a hand of his held a card of his; -1 when none has. */
+  cardsHeldTick: number;
+  /** Since which tick all his cards are face up with none in a hand (-1 when not), and whether a hand of his turned them: one held them within the commit time before. Cards the table turned for the game are no show of his. */
+  upSince: number;
+  upByHand: boolean;
+  /** For each man: since which tick the faces of the held cards are turned to him (-1 when not), and whether it was given. */
+  seenBySince: Record<string, number>;
+  seenByGiven: Record<string, boolean>;
+}
+export interface HandsMore {
+  left: HandMore;
+  right: HandMore;
+  watch: WatchMore;
+  reader: ReaderMore;
+  /** Knocks that landed THIS tick, for the reader and for the sound. Emptied each tick. */
+  knocks: { side: HandSide; at: Vec3; speed: number }[];
+}
+
+const hand = (wrist: Pose): HandMore => ({
+  real: { p: [wrist.p[0], wrist.p[1], wrist.p[2]], q: [wrist.q[0], wrist.q[1], wrist.q[2], wrist.q[3]] },
+  v: [0, 0, 0],
+  w: [0, 0, 0],
+  thing: null,
+  thingInHand: null,
+  thingFrom: null,
+  twoStage: false,
+  closedAt: -1,
+  stage: 0,
+  stageSince: 0,
+  grabbedAt: -1,
+  letGoAt: -1,
+  lastHeld: null,
+  blocked: false,
+  lag: 0,
+  wasClosed: false,
+  heightBefore: 1,
+  knockAt: -1,
+});
+export const emptyReader = (): ReaderMore => ({
+  toldStacks: 0,
+  toldCards: [],
+  toldKeys: false,
+  refusedCards: "",
+  seenStacks: "",
+  seenCards: "",
+  seenKeys: false,
+  stacksSince: -1,
+  cardsSince: -1,
+  keysSince: -1,
+  showSince: -1,
+  showGiven: false,
+  cardsHeldTick: -1,
+  upSince: -1,
+  upByHand: false,
+  seenBySince: { Donnie: -1, Vince: -1, Sal: -1 },
+  seenByGiven: { Donnie: false, Vince: false, Sal: false },
+});
+export const emptyHandsMore = (left: Pose, right: Pose): HandsMore => ({
+  left: hand(left),
+  right: hand(right),
+  watch: { up: false, touching: null, touchingSince: 0, given: false },
+  reader: emptyReader(),
+  knocks: [],
+});

@@ -4,7 +4,7 @@
 // "talk" stream, and every time is a tick. The same seed and the same happenings give the same talk.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { createRandom, type Stream } from "../core/random";
-import { LINE, MOMENT, REPLIES, type Entry, type Moment } from "./data";
+import { LINE, MOMENT, MOMENT_OF_ENTRY, REPLIES, type Entry, type LineRow, type Moment } from "./data";
 import { blankView, firstNightMemory, MEN, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
 import { endOfWordTick, silentSeconds } from "./captions";
 import { conditionTrue, type ConditionFacts } from "./conditions";
@@ -20,6 +20,15 @@ export interface TalkOptions {
   config?: ShowcaseConfig;
   /** Seconds a row lasts once it has a voice file. Left out, or undefined for a row: the silent length. */
   lineSeconds?: (lineId: string) => number | undefined;
+  /**
+   * May this line be called now? The sound answers false while the line's voice file is still on the way
+   * (kit/02-SUBJECT.md, Progressive loading: "A line is never called before its sound and face are loaded:
+   * the talk engine picks another"). Where it answers false for the line picked, another line of the same
+   * moment is picked by the moment's own rules; when none is ready, the line is said silent with its caption
+   * (kit/11-TALK.md, section 6). Left out, every line is ready: a capture never gives it, so a take never
+   * depends on loading. A function that always answers true changes nothing, draw for draw.
+   */
+  lineReady?: (lineId: string) => boolean;
 }
 
 /** A note on a moment that was set off and gave no line, with the reason. For the night on paper. */
@@ -75,6 +84,13 @@ interface Voice {
   nudged: boolean;
 }
 
+/** A line asked for from outside the game's rules (the address's `line`, the review menu). */
+interface Asked {
+  lineId: string;
+  cause: number;
+  raised: number;
+}
+
 interface Timer {
   at: number;
   kind: string;
@@ -104,6 +120,13 @@ export interface Talk {
   memory(): TalkMemory;
   /** Moments that were set off and gave no line, and why. Emptied by the call. */
   takeNotes(): TalkNote[];
+  /**
+   * One line on request (the address's `line`, the review menu). False for an id that is no row of
+   * script/lines.json said by one of the three men; then nothing is done. Otherwise the line is said by its
+   * own speaker, whole, from this tick; a line being said on this tick is stopped for it.
+   * What it changes and what it does not is written at `startAsked` below. Answers with what started and stopped.
+   */
+  sayLine(lineId: string, tick?: number): { ok: boolean; said: Said[] };
   readonly tick: number;
 }
 
@@ -115,6 +138,10 @@ const shuffled = <T>(items: readonly T[], rng: Stream): T[] => {
   }
   return a;
 };
+
+/** Why a line asked for is said, in the words the night prints. */
+export const ASKED_WHY = "asked for by the address or the review menu, outside the game's own rules";
+const ASKED_MOMENT: Moment = { id: "", block: "", block_title: "", when: "", level: 1, play: "pick", optional: true, needs: [], reply_to: null, speakers: [], entries: [] };
 
 export const createTalk = (options: TalkOptions): Talk => {
   const cfg = options.config ?? defaultConfig;
@@ -134,6 +161,8 @@ export const createTalk = (options: TalkOptions): Talk => {
 
   let now = 0;
   let causeN = 0;
+  // A line that was asked for has a cause of its own that is below zero, so that asking changes no number of the game's own causes.
+  let askedN = 0;
   let seqN = 0;
   let out: Said[] = [];
   let notes: TalkNote[] = [];
@@ -236,7 +265,10 @@ export const createTalk = (options: TalkOptions): Talk => {
   };
   const calmNow = () => !mainVoice() && !queue.some((p) => p.level <= 2) && !betOnPlayerFirst && !showdown;
 
-  const lengthTicks = (lineId: string) => Math.max(1, ticks(options.lineSeconds?.(lineId) ?? silentSeconds(lineId, cfg)));
+  /** Is the line's sound loaded, as far as the sound says? Always true where no `lineReady` was given (a capture). */
+  const ready = (lineId: string) => !options.lineReady || options.lineReady(lineId);
+  /** The one place a line's length is read: the voice file's measured length, or the silent length of kit/11, section 6. */
+  const lengthTicks = (lineId: string, silent = false) => Math.max(1, ticks((silent ? undefined : options.lineSeconds?.(lineId)) ?? silentSeconds(lineId, cfg)));
 
   // ---- conditions -------------------------------------------------------------------------
   let current: Happening = { tick: 0, kind: "night.end" };
@@ -348,6 +380,16 @@ export const createTalk = (options: TalkOptions): Talk => {
       }
     }
     if (!allowed.length) return wordless();
+    // kit/02-SUBJECT.md, Progressive loading: a line whose sound is not loaded yet is passed over for
+    // another line of the moment, by the same rules. When none is loaded the choice is made as always,
+    // and the line is said silent with its caption (start(), below).
+    if (options.lineReady) {
+      const loaded = allowed.filter((e) => ready(lineFor(e) as string));
+      if (loaded.length && loaded.length < allowed.length) {
+        note(m.id, `passed over, not loaded yet: ${allowed.filter((e) => !loaded.includes(e)).map((e) => lineFor(e)).join(", ")}; another line of the moment is picked`);
+        allowed = loaded;
+      }
+    }
     const key = `${m.id}|${fire.who ?? ""}`;
     let bag = bags.get(key) ?? [];
     let chosen = allowed.find((e) => bag.includes(e.id));
@@ -470,10 +512,16 @@ export const createTalk = (options: TalkOptions): Talk => {
     const row = LINE.get(item.lineId);
     if (!row) throw new Error(`talk: moment ${item.moment.id} names a line that is not in script/lines.json: ${item.lineId}`);
     if (row.speaker !== item.entry.speaker && item.lineId === item.entry.id) throw new Error(`talk: ${item.lineId} is ${row.speaker}'s line, not ${item.entry.speaker}'s`);
-    const end = now + lengthTicks(item.lineId);
+    // A line that is called while its sound is not loaded is said silent with its caption, for its silent length.
+    const loaded = ready(item.lineId);
+    const end = now + lengthTicks(item.lineId, !loaded);
     speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
     emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
     out[out.length - 1].speaker = row.speaker as Man;
+    if (!loaded) {
+      out[out.length - 1].notLoaded = true;
+      note(item.moment.id, `${item.lineId} is said silent with its caption: its sound is not loaded and the moment has no other line that is`);
+    }
     reserved.delete(item.lineId);
     saidTonight.add(item.lineId);
     saidAt.set(item.lineId, now);
@@ -506,6 +554,68 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (other.kind === "story") pause(other);
         else drop(other, "cut by a line of level 1 or 2 and dropped for the night");
       }
+  };
+
+  // ---- one line on request ------------------------------------------------------------------
+  // kit/11-TALK.md does not speak of a line said outside the game's own rules (the address's `line` and
+  // the review menu of kit/05-ARCHITECTURE.md, Modes). The choices made here, each the smallest that
+  // still lets a reviewer see the line he asked for on the first frame:
+  //   - It goes down the road of any line: one answer of the same shape (its speaker, its ticks, its
+  //     length from `lineSeconds` or the silent length, its act and Detail), so the caption, world.talk,
+  //     the sound's row and the man's acting follow it as they follow any line.
+  //   - It starts on the tick it is asked for. A line that is being said on that tick is stopped on that
+  //     tick, whatever its level and in the middle of a word: this is the one place a line of level 1 or 2
+  //     is stopped, and the request is the reviewer's own doing. For the stopped line the rule of
+  //     Interruption then holds as it is written: it counts as said, an exchange it was part of is
+  //     dropped for the night, a story pauses. A sound "under the line" is left alone.
+  //   - It is said whole, by the rule of a line of level 1: nothing stops it, and what comes due waits.
+  //   - It changes no memory. It is not counted as said tonight, starts no lockout, is not the "line just
+  //     said" of rule 4, moves no count of a moment, no bag, no exchange or story heard, arms nothing
+  //     (Lou, Vince's laugh, the ante nudges) and draws nothing from the seeded generator.
+  //   - It does hold the floor while it is said, as a fact of the table: the table is not calm, the men
+  //     do not move, the quiet stretch before a filler line counts from its end, and the next line of
+  //     another cause starts talk.betweenCausesSeconds after it at the earliest (rule 7).
+  const startAsked = (a: Asked) => {
+    const row = LINE.get(a.lineId) as LineRow;
+    for (const v of liveVoices()) {
+      if (v.under || v.cut) continue;
+      v.cut = true;
+      v.end = now;
+      out.push({ what: "stop", lineId: v.lineId, speaker: v.speaker, tick: now, endTick: now, moment: v.play.moment.id, level: v.level, reason: `stopped at once for a line that was asked for (${a.lineId})`, cause: v.play.cause, setOffTick: v.play.raised, lands: "", act: "" });
+      if (v.level < 3 || !queue.includes(v.play)) continue;
+      if (v.play.kind === "story") pause(v.play);
+      else drop(v.play, "cut by a line that was asked for, and dropped for the night");
+    }
+    const entry = MOMENT_OF_ENTRY.get(a.lineId)?.entries.find((e) => e.id === a.lineId);
+    const loaded = ready(a.lineId);
+    const end = now + lengthTicks(a.lineId, !loaded);
+    const play: Play = { seq: -1, moment: ASKED_MOMENT, level: 1, cause: a.cause, raised: a.raised, items: [], idx: 0, started: true, lastStart: now, lastEnd: end, kind: "plain", paused: false, pausedHand: 0, resumes: 0, reason: ASKED_WHY, keepUntilHand: 0, ahead: true, held: false };
+    speaking.push({ lineId: a.lineId, speaker: row.speaker as Man, start: now, end, level: 1, play, under: false, cut: false, nudged: false });
+    out.push({
+      what: row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound",
+      lineId: a.lineId,
+      speaker: row.speaker as Man,
+      tick: now,
+      endTick: end,
+      moment: "",
+      level: 1,
+      reason: ASKED_WHY,
+      cause: a.cause,
+      setOffTick: a.raised,
+      lands: "",
+      act: entry ? [entry.act, entry.detail].filter((x, i, both) => x && both.indexOf(x) === i).join(": ") : "",
+      asked: true,
+      ...(loaded ? {} : { notLoaded: true as const }),
+    });
+    lastStart = { tick: now, cause: a.cause };
+    quietFrom = Math.max(quietFrom, end);
+  };
+  const sayLine = (lineId: string, tick = now): { ok: boolean; said: Said[] } => {
+    const row = LINE.get(lineId);
+    if (!row || !(MEN as readonly string[]).includes(row.speaker)) return { ok: false, said: [] };
+    advance(Math.max(tick, now));
+    startAsked({ lineId, cause: --askedN, raised: now });
+    return { ok: true, said: flush() };
   };
 
   const pause = (p: Play) => {
@@ -910,6 +1020,15 @@ export const createTalk = (options: TalkOptions): Talk => {
     const first = pools.find((p) => p.fire.pool === "first");
     let pick = first;
     if (!pick) {
+      // An exchange or story with a line that is not loaded yet is passed over for one that is whole
+      // (kit/02-SUBJECT.md, Progressive loading). When none is whole the draw is made as always.
+      if (options.lineReady) {
+        const whole = pools.filter((p) => (MOMENT.get(p.row.moment) as Moment).entries.every((e) => ready(e.id)));
+        if (whole.length && whole.length < pools.length) {
+          note("", `passed over, not loaded yet: ${pools.filter((p) => !whole.includes(p)).map((p) => p.row.moment).join(", ")}; the exchange or story is drawn from the others`);
+          pools = whole;
+        }
+      }
       const stories = pools.filter((p) => p.fire.pool === "story");
       const from = stories.length ? stories : pools;
       const fresh = from.filter((p) => !heardBefore.has(p.row.moment));
@@ -1023,6 +1142,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       notes = [];
       return taken;
     },
+    sayLine,
     get tick() {
       return now;
     },

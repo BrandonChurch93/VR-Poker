@@ -24,10 +24,13 @@ export interface ConfigFacts {
   reviewSet?: { pieces: readonly { key: string; ids: readonly string[] }[] };
   look?: unknown;
   /** parts/PARTS.json, made in Phase 2. A part that a hand holds names its grip. */
-  parts?: { parts: readonly { id: string; unit?: string; state: string; grip?: string }[] };
+  parts?: { rows: readonly { id: string; unit?: string; state: string; grip?: string }[] };
   /** The grips that have been authored. */
   grips?: readonly string[];
 }
+
+/** The unit names of parts/PARTS.json that stand for the kit's "none": the row belongs to no unit (kit/03-METHOD.md, the parts table; src/core/CONTRACT.md, section F). */
+export const NO_UNIT: readonly string[] = ["code", "sound"];
 
 export class ConfigError extends Error {
   constructor(readonly problems: string[]) {
@@ -137,11 +140,15 @@ export const validateConfig = (cfg: unknown, facts: ConfigFacts = {}): string[] 
     }
   }
   if (facts.parts) {
-    for (const part of facts.parts.parts) if (part.unit !== undefined && !(part.unit in units)) say(`config: part ${part.id} belongs to unit ${part.unit}, which is not in units`);
+    for (const part of facts.parts.rows) {
+      // The register's "code" and "sound" are the kit's "none (code)" and "none (sound)": rows that belong to no unit.
+      if (part.unit === undefined || NO_UNIT.includes(part.unit)) continue;
+      if (!(part.unit in units)) say(`config: part ${part.id} belongs to unit ${part.unit}, which is not in units`);
+    }
     // 8. A core grip whose thing is built must have been authored.
     const core = list(cfg, "hands.coreGrips").map(String);
     const authored = new Set(facts.grips ?? []);
-    for (const part of facts.parts.parts) {
+    for (const part of facts.parts.rows) {
       if (part.state !== "built" || part.grip === undefined) continue;
       if (core.includes(part.grip) && !authored.has(part.grip)) say(`config: grip "${part.grip}" is in hands.coreGrips and its thing (${part.id}) is built, but no grip has been authored for it`);
     }

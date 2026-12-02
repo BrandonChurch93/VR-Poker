@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "emulator:hands": "node tools/emulator/hands-play.mjs",
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "build": "node tools/build.mjs",
     "gate": "node tools/gate.mjs",
@@ -23,6 +24,17 @@
     "sound": "node pipeline/sound/sound.mjs",
     "determinism": "node tools/determinism.mjs",
     "budget": "node tools/budget.mjs",
+    "hostcheck": "node tools/hostcheck.mjs",
+    "crops": "node tools/crops.mjs",
+    "compare": "node tools/compare.mjs",
+    "seq": "node tools/seq.mjs",
+    "keep": "node tools/keep.mjs",
+    "measure": "node tools/measure.mjs",
+    "pack": "node tools/pack.mjs",
+    "parts": "node tools/parts.mjs",
+    "parts:made": "node parts/make-parts.mjs --check",
+    "mix": "node tools/mix.mjs",
+    "clip": "node tools/clip.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
