@@ -1,4 +1,363 @@
-# HAND-OVER of src/sound (the sound engine's sixth owner, sound_engine_six)
+# HAND-OVER of src/sound (the sound engine's seventh owner, sound_engine_seven)
+
+Written Dec 2, 2026, 3:30 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+I started at 2:27 PM MT from 0174f674 (the sixth owner's last commit on the branch). Nobody in the build can hear:
+nothing here says how anything sounds. Every number is marked MEASURED (I ran it and read it),
+STATED (someone else said it, or it follows from reading code and was not run) or UNKNOWN. This part
+is new and stands on top. The sixth owner's hand-over follows it whole, as he wrote it, under its
+own title; where the two differ, this part is the newer. `HANDOVER.md` beside this file is a
+one-line pointer to this file; leave it.
+
+## What is pushed
+
+Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: only the lead writes
+`main`. Read `git log -1 origin/agent/sound-limiter` for the last hash (this file's commit and the
+merge after it).
+
+| Commit | What |
+|---|---|
+| 6877101b | Merge of `origin/main` bf4e5d24 |
+| 4aa4898f | THE TOOL'S EXIT (the lead's ruling of 2:32 PM MT, M41 points 3 and 4, M67): `sound:takepeak` with the page's guard faults by the page's two limits. New: `testing/peaks.mjs`, `testing/peakplaces.mjs` (`npm run sound:peakplaces`), `TUNING.pageTruePeakMaxDb` (-0.1) and `TUNING.pageSampleHairDb` (0.00001), `renderTake` options `set` and `rate`, `sound:nightguard` flags `--take-only` and `--keep-take`, `tests/livesound.peaks.test.ts` (12 tests) |
+| d45499fe | Merge of `origin/main` fd119af6 (join 31, addendum 013) |
+| b4b5af18 | A type fix in the peaks test (tsc). PUSHED at 2:46 PM MT |
+| 5fb887c4 | M60 (the lead's ruling B267): `peanut.ts`, `peanutOnHead`; `underDb` in `sounding`; the config key `mix.peanutOnHairDb` (-6) and one sentence in the `mix` note; `plan.json` (the words of `peanut.head`); `testing/played.mjs` (a function that waits for a caller); `PLAYED.md`; `tests/livesound.peanut.test.ts` (13 tests) |
+| f9d655a8 | Job 6: `tests/livesound.held.test.ts` (3 tests): the two held rows are silent and counted. PUSHED at 2:53 PM MT |
+| 950d6fc6 | M52, step 1, its first part: `npm run sound:ranked`, `src/sound/ranked.json`, `tests/livesound.ranked.test.ts` (6 tests). NOTHING READS THE FILE. README rows |
+| e50fbfb1 | Merge of `origin/main` 9012fed4 (addendum 014, records). PUSHED at 3:17 PM MT. THE WHOLE RUN BELOW IS ON THIS COMMIT |
+| the last ones | This file, and the merge of `origin/main` before its push |
+
+MEASURED on e50fbfb1 before its push: `npx tsc --noEmit` exit 0; `npx vitest run tests/livesound`
+23 files, 283 tests passed, 0 failed, 46 s; `npm run -s sound:played -- --check` exit 0;
+`npm run -s sound:ranked -- --check` exit 0; `git status --short references/approved` printed
+nothing.
+
+THE WHOLE `npx vitest run`, MEASURED once, alone on the machine, on e50fbfb1, 3:17:24 to 3:30:02 PM MT:
+160 test files: 155 passed, 2 failed, 3 skipped. 1720 tests: 1680 passed, 2 failed, 38 skipped.
+757.93 s. Exit 1.
+
+The 2 failed tests, both known to the lead on this main (his mail of 2:43 PM MT), neither the
+sound engine's, neither mended by me:
+- `tests/pipeline-faces.test.ts`, "the mood of every row is committed data (kit/14, section 5) >
+  row_moods.json is what the script's how and to give today, and names only moods of the table".
+- `tests/sound.notebuy.test.ts`, "what may be bought on the note > the laugh's string is the
+  script's, and the two rows are in the scene's order".
+
+The 38 skipped tests, by file, and why (each is a `skipIf` or `runIf` on a file that is not on
+this machine):
+- `tests/faces.body.sal.test.ts`, 8: no built body file of Sal.
+- `tests/faces.head.test.ts`, 8: no built head file.
+- `tests/look.winding.test.ts`, 4: no built head file.
+- `tests/scene.sal.joined.test.ts`, 13: no built files of Sal ("film").
+- `tests/scene.sal.played.test.ts`, 1: no body file.
+- `tests/scene.sal.loading.test.ts`, 1: no built files of Sal.
+- `tests/scene.sal.places.test.ts`, 1: no built files of Sal.
+- `tests/pipeline-faces.test.ts`, 2: no pinned dictionary on the machine, and no built head of Sal.
+No test of `tests/livesound*.test.ts` is skipped or failed.
+
+## What is not pushed, and why
+
+- THE MEND OF THE TRUE PEAK BETWEEN SAMPLES (the brief's job 2 (b) to (d)): CLOSED BY THE MANAGER'S
+  CALL M67 (2:56 PM MT): "No mend that holds the peak between samples is built, switched on or
+  off." I had started it at 2:54 PM MT, after M60 was pushed, as the lead's order of 2:32 PM MT had
+  it (a switch, off). The lead's mail with M67 came at 2:59 PM MT. I stopped, and took every line
+  of it out of my tree (`git checkout` of the seven files). It was never committed and never
+  pushed, and it is on no branch. Do not build it again without a new word of the manager.
+- M52, STEP 1, the part that changes what plays: NOT BUILT, by the lead's word of 3:04 PM MT.
+  `plannedBook` does not read `ranked.json`. Its plan, by file and line, is below.
+- M52, step 2 (the dealt card's force by its flight, the naming, M41's measure): not started.
+- THE SIREN (M69, addendum 014): nothing built, by the lead's word. What I read is below.
+
+## The jobs, as the lead ordered them, and what stands
+
+The brief's order was changed by the lead's mails of 2:32, 2:40, 2:43, 2:59 and 3:04 PM MT.
+
+### THE PAGE'S LIMIT (the brief's job 2, M41 point 3, B268, M67). SETTLED.
+
+The brief's job 2 called a true peak of -0.82 dB on the page a fault (B261). The kit says otherwise
+and the kit wins: M41, point 3, as this README has it under "WHOSE LIMIT IS WHOSE". The lead agreed
+at 2:32 PM MT (B261 withdrawn as B268) and the manager at 2:56 PM MT (M67): "The page's own limit
+is the guard's: true peak at or under -0.1 dB, and no sample over -1.0 dB after the limiter. -1.0
+dB true peak is the rule for a take's file and for a finished video".
+
+THE TOOL (4aa4898f): `npm run sound:takepeak` on a take through the page's guard faults when the
+true peak is over `TUNING.pageTruePeakMaxDb` (-0.1 dB), or when a sample stands over
+`mix.truePeakMaxDb` (-1.0 dB) by more than `TUNING.pageSampleHairDb` (0.00001 dB; B199's hair is
+counted and printed and is no fault). It still prints the true peak beside -1 dB as a number. With
+`--guard curve` or `--no-guard` it is a measure of one guard against `mix.truePeakMaxDb`, as
+before. The rule is `takepeakVerdict` in `testing/peaks.mjs`; `tests/livesound.peaks.test.ts` holds
+it. No number of the kit or of the config was changed. The mixer does not use this tool: its own
+hold at -1 dB is `tools/lib/mixer.mjs` lines 763 to 766 and `tools/mix.mjs` line 494 (READ).
+
+BEFORE AND AFTER, the review hand (seed 27): before, exit 1 on main 02c76266 (STATED by the sixth
+owner, -0.87 dB) and on 8f7401b2 and fd119af6 (MEASURED, -0.82 dB). After, MEASURED on f9d655a8:
+exit 0; "True peak -0.82 dB ... over by 0.18 dB"; "true peak at or under -0.1 dB (point 3): held,
+under by 0.72 dB"; highest sample -0.999999 dB, 2 over by 8.72e-7 dB at the most, a hair; 20.2 s.
+
+THE JOIN'S CHECK LIST, given to the lead at 3:00 PM MT and taken by him (from join 32). On a clean
+tree that holds 4aa4898f, after `npm ci`:
+1. `npm run -s take -- --preset review.hand --seed 27` (27 s). Prints `sha256 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d`
+   while the game's rows are unchanged.
+2. `npm run -s sound:nightguard -- --take out/work/takes/review.hand.s27.take.json --page` (36 s),
+   exit 0. Prints: the limiter on, 664 samples over -1 dB before it and 0 after, 11 stretches, 0
+   with no voice, deepest -2.410 dB, 0 frames differ; "Samples the guard changes: 632 in 15 holds;
+   deepest change -2.210 dB"; the page's guard: highest sample -1.000000 or -0.999999 dB, 0 to 2
+   samples over, each by less than 0.00001 dB. M41's alarm: a deepest change over 5 dB, or a
+   stretch with no voice.
+3. `npm run -s sound:takepeak -- --take out/work/takes/review.hand.s27.take.json` (20 s), exit 0,
+   the lines quoted above, and "No fault".
+
+WHERE THE TRUE PEAK STANDS OVER -1 dB (the brief's job 2 (a)), MEASURED with
+`npm run sound:peakplaces`. Sent to the lead and by him to the manager (his item 112); M67 asks
+nothing more of it. The true peak is the mixer's own measure (`tools/lib/mixer.mjs` lines 172 to
+204): the samples and three points between each pair, by a sinc of 12 samples.
+
+| take, tree | true peak | highest sample | points over -1 dB | places | largest over | loudness, gate / no gate |
+|---|---|---|---|---|---|---|
+| review hand s27, first set (opus), e50fbfb1's sound | -0.8153 dB | -0.999999 dB | 54 (53 between samples) | 14 | 0.185 dB, tick 6856, A6.11 | -20.263 / -22.330 LUFS |
+| the same, second set (mp3) | -0.8876 dB | | | 12 | | -20.581 / -22.626 LUFS |
+| the same, first set at 44100 Hz | -0.8611 dB | | | 12 | | |
+| night of seed 2 (15.6 min), first set | -0.8637 dB | -1.000000 dB | 91 (89 between samples) | 22 | 0.136 dB, tick 17669, A5.16 with cards.slide | -24.658 / -25.019 LUFS |
+
+Every place has a voice. All four are under the page's limit of -0.1 dB by 0.7 dB or more.
+UNKNOWN: what the device's own mixer does after the browser. The records are in `out/work/sound/`
+on my machine (`peakplaces.*.json`); they go with it.
+
+### JOB 1, join 31's measures on main. DONE, SENT.
+
+MEASURED on a clean worktree of main fd119af6 (join 31), 2:43 to 2:59 PM MT, set beside the sixth
+owner's rows of join 31's trial tree (below, "JOIN 31's TREE"):
+
+| take | holds | samples | ms | deepest change | limiter stretches, with no voice | rows, started | samples over -1 dB after the page's guard |
+|---|---|---|---|---|---|---|---|
+| review.hand s27 (sha 1b1cbd67…) | 15 | 632 | 438 | -2.210 dB | 11, 0 | 365, 204 | 2 (8.72e-7 and 2.91e-7 dB over) |
+| night of seed 2 | 25 | 921 | 763 | -2.917 dB | 22, 0 | 1869, 1562 | 1 (the trial tree's row said 2) |
+| night of seed 3 | 23 | 938 | 675 | -2.733 dB | 20, 0 | 2700, 2269 | 0 |
+| night of seed 1987 | 25 | 1196 | 984 | -2.834 dB | 21, 0 | 3258, 2712 | 3 (the trial tree's row said 5) |
+
+Holds, samples, milliseconds, deepest change, stretches and rows equal the trial tree's rows in all
+four. Only the count of hair samples moves from render to render (B199). No hold with no voice and
+no change over 5 dB: no M41 alarm.
+
+### JOB 3, why the review hand got louder. DONE, SENT. The manager: "The gate explains the rise and nothing is louder".
+
+MEASURED, review hand s27 through the page's guard, main 02c76266 against 8f7401b2 (M57 and M58):
+with the standard's gate -21.076 to -20.263 LUFS; with no gate -22.107 to -22.330 LUFS. The gate
+stands 10 LU under the ungated level: it moved from -32.107 to -32.330 LUFS and dropped 362 and
+then 630 of 1607 blocks. Each part alone, no guard, no gate: the voice -22.618 to -22.680; the
+radio -32.643 to -33.289; the beds -34.170 to -37.468; the fan's tick -62.288 to -65.288; the
+one-shots -54.111 to -54.111. The five parts added as energies stand within 0.012 LU of the whole.
+So every part is as loud or lower, the whole with no gate is 0.22 LU lower, and the gated number
+rose because the lower beds put 268 more blocks under the gate. `sound:takepeak` still prints the
+gated number; `sound:peakplaces` prints both, and `--parts` each part.
+
+### JOB 4, B199. CLOSED by the lead (2:59 PM MT): counted, printed, no fault. Nothing changed.
+
+MEASURED today, samples over -1 dB after the page's guard: 0 to 2 a render on the review hand, 1 on
+the night of seed 2, 0 on seed 3, 3 on seed 1987; the largest 8.72e-7 dB over.
+
+### JOB 5, M60, a peanut on a head with hair (B267). DONE, PUSHED (5fb887c4).
+
+`peanutOnHead(world, ctx, { man, at, hair, force?, speed? })` in `src/sound/peanut.ts`. Bare scalp
+(`hair: false`): the row `peanut.head`. A head with hair: the row `peanut.leather` at the point of
+the hit, its piece drawn by `peanut.leather`'s own stream and memory, its level
+`mix.peanutOnHairDb` (-6 dB, "a starting number", the one config key lent) under a plain
+`peanut.leather` row of the same force. That is the new field `underDb` of `sounding`
+(`src/sound/log.ts`), applied after the level's clamp at 1. No row, word or sound is added, nothing
+bought. `plan.json`: the words of `peanut.head` changed under B267. NOTHING CALLS IT YET: the
+caller is the unit that sees the hit (Sal in Phase 3, Vince and Donnie in Phase 4). Until then
+`npm run sound:played` lists the file under "Functions that write a row and wait for a caller" and
+both rows stay planned: 88 rows, 19 played today, 69 planned (RULED), 0 UNKNOWN, 0 faults. The day
+a file of `src/` calls it, the tool counts the rows as played and says the plan's entry may go.
+One test of `tests/livesound.played.test.ts` read "all 69 RULED by B234": it reads 68 by B234 and
+`peanut.head` by B267 now, and holds the lead's sentence word for word. No check was weakened.
+
+### JOB 6, the two held rows, `tape.load` and `rocket.launch`. DONE, PUSHED (f9d655a8).
+
+SILENT AND COUNTED, with no error (READ in the code, then held by a test). `sounding`
+(`src/sound/log.ts` line 144) writes the row as for any id of sounds.json. `bookFromManifest`
+(`src/sound/manifest.ts` line 200) keeps the planner's count for a sound with no shipped file. In
+the live player `pieceOf` (`src/sound/player.ts` line 451) answers "unknown" at line 453 when the
+loader holds no piece; `begin` (lines 481 to 485) then starts nothing and adds one to the count
+`unknown` of `player.stats()`. (My heartbeat of 3:00 PM MT named lines 453 to 455 and 484: those
+were read while two lines of the struck mend stood above them; the numbers here are the tree's.)
+No test held this for the two rows before; `tests/livesound.held.test.ts` (3 tests) does.
+
+### `tape.hiss`, the lead's question of 2:40 PM MT. ANSWERED.
+
+Nothing in `src/sound` holds a number for its length. The loop's marks come from the shipped list
+(`src/sound/manifest.ts` lines 126 to 128) and are played in `src/sound/player.ts` lines 541 to
+544.
+
+### JOB 7, M52. STEP 1 HALF BUILT ON PURPOSE, NOTHING OF IT PLAYS. Plan for the rest, by file and line.
+
+The manager (2:36 PM MT): "it is built in two steps that can each be joined alone. Step 1: the
+mark's rule for cards.deal.1 and the draw by peakDb, on the road its owner read (a small
+tool-written file of the orders in src/sound/, read by plannedBook and held to the manifest by a
+test, so that the log stays fixed). Step 2: the dealt card's force by its flight, the naming and
+M41's measure."
+
+BUILT AND PUSHED (950d6fc6): `npm run sound:ranked` (`src/sound/testing/ranked.mjs`) writes
+`src/sound/ranked.json` from `public/audio/manifest.json`; `-- --check` exits 1 when it is stale;
+`tests/livesound.ranked.test.ts` holds it to the list and to `bookFromManifest`. MEASURED: 130
+sounds, 98 of several pieces, all 98 by peakDb, 73 not in the cut order; `cards.deal` runs 0, 3,
+4, 2, 1; `beer.cap` ships 1 piece where the planner's list promises 2. Nothing reads the file.
+
+THE TWO UNKNOWNS OF THE SIXTH OWNER'S PLAN, MEASURED NOW:
+
+(a) The mark of `cards.deal.1`. Both rules, read on the cut (`audio/sfx/cuts/cards.deal.piece<N>.wav`),
+the opus file and the mp3 file (ffmpeg, one channel, 48000 Hz; a one-off script, not in the repo):
+
+| piece | today (`TUNING.dealMarkSeconds`, tick) | rule A, loudest sample: cut / opus / mp3 | rule B, middle of the loudest 20 ms: cut / opus / mp3 |
+|---|---|---|---|
+| 1 | 0.4938 s, 30 | 0.4831 / 0.4938 / 0.4831 s; ticks 29 / 30 / 29 | 0.4908 / 0.4908 / 0.4908 s; tick 29 |
+| 2 | 0.5393 s, 32 | 0.5393 on all three; tick 32 | 0.5469 on all three; tick 33 |
+| 3 | 0.3966 s, 24 | 0.3966 on all three; tick 24 | 0.3997 / 0.3997 / 0.3998 s; tick 24 |
+| 4 | 0.4371 s, 26 | 0.4371 on all three; tick 26 | 0.4365 on all three; tick 26 |
+| 5 | 0.1877 s, 11 | 0.1877 on all three; tick 11 | 0.1891 on all three; tick 11 |
+
+Rule A (the mark is the cut's loudest sample; each set's own must lie within one tick of it) moves
+one number: piece 1 from 0.4938 to 0.4831 s, tick 30 to 29; the opus file's loudest sample is 0.64
+of a tick later, inside one tick. Rule B gives one tick for both sets in all five pieces and moves
+two: piece 1 to tick 29 and piece 2 to tick 33.
+
+RULED by the lead at 3:25 PM MT: RULE A. His words: "The mark of a piece is measured once, on the
+cut itself (audio/sfx/cuts/<id>.piece<N>.wav, its loudest sample), and the test holds each shipped
+set's own loudest sample within one tick of it. Why: one number from the file that no encoder
+touches, so the mark does not move when a set is encoded again, and the night's log stays the same
+whichever set the page loads." And: "It changes what the page plays by one tick on one piece, so I
+name it to the manager before its join." The rule stands at the top of the eighth owner's first
+job, in the next steps below. I built nothing of it.
+
+(b) What fails when `plannedBook` reads the file. Tried in my tree only (the two lines below), the
+whole `npx vitest run`, then taken out (not committed): 160 files, 4 failed; 1720 tests, 4 failed,
+1678 passed, 38 skipped; 751 s. Of the four, two are the known ones that are not the sound's (see
+the whole run above), one is my own "TODAY NOTHING READS IT" test, and ONE is real:
+`tests/livesound.log.test.ts` line 117, which compares the mean of the piece NUMBERS of soft and
+hard deals. With the order by peakDb a higher number is not a harder piece: compare the pieces'
+places in the order (`rankedOf(id).indexOf(take)`). That keeps the test's meaning.
+
+WHAT IS LEFT OF STEP 1, in order. My guess: about 1 hour for a fresh owner (none of it measured).
+1. RULE A (ruled). Write the rule at the head of `src/sound/deal.ts` (lines 14 to 16 name
+   today's) and in the note over `TUNING.dealMarkSeconds` (`src/sound/tuning.ts` lines 31 to 39,
+   which says today "MEASURED on the shipped files of the first set"). The five numbers rule A
+   gives, MEASURED on the cuts: 0.4831, 0.5393, 0.3966, 0.4371, 0.1877 s (ticks 29, 32, 24, 26,
+   11). One number moves: piece 1, 0.4938 to 0.4831 s, tick 30 to 29. Measure them again on the
+   cuts before writing them (I read them to four places with a one-off script that is not in the
+   repo). The tests that hold the marks: `tests/livesound.deal.test.ts` lines 324 to 334 (the
+   first set, within 0.0005 s) and 339 to 347 (the second set, within one tick). By rule A the
+   first of them reads the cut, and each shipped set's own loudest sample is held within one tick
+   of it (MEASURED today: the opus file of piece 1 is 0.64 of a tick later, the mp3 file is on the
+   cut's sample; pieces 2 to 5 equal on all three). The five cuts of `cards.deal` are in the repo
+   (MEASURED: `git ls-files audio/sfx/cuts`), so the test can read them on any clone. About 20
+   minutes.
+2. In `src/sound/book.ts`, `plannedBook.ranked` (from line 58): import `./ranked.json` and give
+   `orders[id]` where the file has the id, else today's plain run. `bookFromManifest`
+   (`src/sound/manifest.ts` line 200) falls back to `plannedBook` and stays right. Do NOT call
+   `useBook` after the page has fetched its list. Mend `tests/livesound.log.test.ts` line 117 as
+   said, and turn the last test of `tests/livesound.ranked.test.ts` round (the page's order equals
+   the file's for every row). About 15 minutes.
+3. Every take's sha changes that day, since the piece drawn is in the log. So: make `DEALT.md` and
+   `dealt/*.json` again (`sound:dealtable`, two commands, 34 s and 4 s), run the three commands of
+   the join's check list and the three nights again, and give the lead the new rows; the review
+   hand's sha in the check list changes. About 25 minutes, 15 of them the nights.
+4. Whenever the shipped list changes: `npm run sound:ranked`, read the diff, commit. Ask the lead
+   to put `npm run -s sound:ranked -- --check` beside `sound:played -- --check` in the join's
+   checks.
+
+STEP 2 is the sixth owner's PART 3 and the naming, in his section "M52 and M60" below: about 1 to
+1.5 hours by his reading; its numbers want config keys, so ask the lead first. Note for it: at
+`TUNING.plainForce` the order by peakDb does not draw piece 1 of `cards.deal` (it is the softest);
+a lower force will, and then the mark of piece 1 is used.
+
+### THE SIREN (M69, addendum 014), the lead's question of 3:04 PM MT. READ, NOTHING BUILT.
+
+- Where the room's schedule starts `street.siren_pass` today: nowhere. `src/scenes/room/room.ts`
+  line 21 names the id and lines 139 to 142 give its place. No line of `src/` writes its row
+  (`src/sound/PLAYED.md`, the row `street.siren_pass`: plays today "nothing"; planned for the room,
+  Phase 4, RULED B234). No line of `src/` raises the fact `siren.pass` (`src/talk/facts.ts` line
+  87); `src/talk/engine.ts` lines 988 and 989 read it and hold `siren_passing` for
+  `TUNING.sirenSeconds`, 12 (`src/talk/tuning.ts` line 18).
+- Where the span can be read with no number written by hand: `public/audio/manifest.json`,
+  `record.sfx`, the row `street.siren_pass`: `"sounding": { "start": 0.73, "end": 10.19 }` (line
+  10716), `"seconds": 12`. `readManifest` (`src/sound/manifest.ts`) does not keep `record` today.
+  The talk cannot wait for the page's fetch of the list (the log must be the same in every mode),
+  so the road is `ranked.json`'s: `sound:ranked` also writes each sound's `sounding` span into its
+  tool-written file, the test holds it to the list, and `src/sound/index.ts` gives a function such
+  as `soundingSpanOf(id)`. `engine.ts` line 989 then reads 10.19 s from it, and `sirenSeconds`
+  goes. About 30 minutes on the sound's side; the engine's line is the engine's owner's.
+- What the sound's side needs to hold a due siren until the table is calm: nothing new. A sound
+  starts on the tick its row is written (`sounding`, `src/sound/log.ts` line 144); there is no
+  start ahead of time to take back. The engine already says when the table is calm: `calm()`
+  (`src/talk/engine.ts` lines 137, 291 and 1188). Missing is the door between the room and the
+  talk. Either the room asks `calm()` each tick while a siren is due; or the room raises a fact
+  that a siren is due and the engine answers with `siren.pass` at the first calm moment, on which
+  the room writes the row. The second keeps the room free of the talk's state. Which one is the
+  room's and the engine's owners' to pick (addendum 014, section 3.2).
+
+## Requests in other folders, and what I touched there
+
+- `config/showcase.json`: the one key lent for M60, `mix.peanutOnHairDb` (-6), and one sentence at
+  the end of the `mix` note. Nothing else.
+- `package.json`: two lines, the scripts `sound:peakplaces` and `sound:ranked`.
+- `tools/`, `pipeline/sound/`, `public/audio/`, `sound/sounds.json`, `src/core/`, `src/scenes/`,
+  `src/main.ts`, `kit/`: read only. No paid call, no credential, nothing bought.
+- OPEN REQUESTS TO THE LEAD: (1) the mark's rule: ANSWERED at 3:25 PM MT, rule A (above). (2) Put
+  `npm run -s sound:ranked -- --check` into the join's checks. (3) The caller of `peanutOnHead` is
+  the units' owners' (Phase 3 and 4).
+
+## Every command I ran, with its time (MEASURED on this machine: 4 cores, 7.9 GB)
+
+| Command | Time |
+|---|---|
+| `npm ci` | 5 s |
+| `npx tsc --noEmit` | 2 to 20 s |
+| `npm run -s take -- --preset review.hand --seed 27` | 26 to 28 s |
+| `npm run -s sound:nightguard -- --take out/work/takes/review.hand.s27.take.json --page` | 34 to 36 s |
+| `npm run -s sound:takepeak -- --take out/work/takes/review.hand.s27.take.json` | 20 to 26 s |
+| `npm run -s sound:nightguard -- --seeds 2 --page` (then 3, then 1987; one night at a time) | 3.9, 4.7 and 5.4 min, with light work beside |
+| `npm run -s sound:nightguard -- --seeds 2 --take-only` (writes `out/work/takes/night.first.s2.take.json`) | 13 s |
+| `npm run -s sound:peakplaces -- --take out/work/takes/review.hand.s27.take.json` | 20 to 22 s |
+| the same with `--parts` (and `--tree DIR` for another tree) | 102 to 104 s |
+| the same with `--second --rate 44100` | 55 to 59 s |
+| `npm run -s sound:peakplaces -- --take out/work/takes/night.first.s2.take.json` | 105 s |
+| `npm run -s sound:played` and `-- --check` | under 1 s |
+| `npm run -s sound:ranked` and `-- --check` | under 1 s |
+| `npx vitest run tests/livesound` (23 files, 283 tests) | 46 to 61 s |
+| the whole `npx vitest run`, alone | 758 s (12.6 min) |
+
+Long jobs were started with `(set -m; cmd >log 2>&1 &)`. Disk free: 12 GB at 2:53 PM MT and at 3:20 PM MT (MEASURED, `df -h`).
+
+## The next steps for a fresh owner, in order
+
+1. `git fetch origin`, check out `agent/sound-limiter`, `npm ci`, merge `origin/main` with both
+   messages (`git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`).
+   Then `npm run -s sound:played -- --check` and `npm run -s sound:ranked -- --check`; if either
+   exits 1, run it without `--check`, read the diff, commit.
+2. YOUR FIRST JOB, M52's step 1. THE RULE, at its top (RULE A, the lead, 3:25 PM MT): the mark
+   of a piece is measured once, on the cut itself (`audio/sfx/cuts/<id>.piece<N>.wav`, its loudest
+   sample), and the test holds each shipped set's own loudest sample within one tick of it. The
+   five numbers rule A gives for `cards.deal`, pieces 1 to 5 (MEASURED on the cuts): 0.4831,
+   0.5393, 0.3966, 0.4371, 0.1877 s, which are ticks 29, 32, 24, 26, 11. Today's are 0.4938,
+   0.5393, 0.3966, 0.4371, 0.1877 s (ticks 30, 32, 24, 26, 11): one number moves, piece 1. THE
+   ONE TEST TO MEND when `plannedBook` reads `ranked.json`: `tests/livesound.log.test.ts` line
+   117 (compare the pieces' places in the order, not their numbers). Then the four points of
+   "WHAT IS LEFT OF STEP 1" above. Push nothing of it that is half done: the day `plannedBook`
+   reads the file, the takes change, and it changes what the page plays by one tick on one piece,
+   so the lead names it to the manager before its join.
+3. Then M52's step 2, after asking the lead for its config keys.
+4. The siren: only on the lead's word, and only the sound's side (the span in the tool-written
+   file).
+5. When a unit's owner calls `peanutOnHead`, run `npm run sound:played`: it will say the rows play
+   today and that the plan's entry `peanut.head` may go. Take it out and run the tool again.
+6. The true peak between samples: closed (M67). The page's limit is -0.1 dB.
+7. My worktrees `/home/user/workspace/wt-main`, `wt-j31` and `wt-old` and the records in
+   `out/work/` are on my machine only and go with it.
+8. The sixth owner's steps 5, 7, 8, 9 and 11 below still stand. His steps 2, 3, 4 and 6 are done
+   or closed by this part.
+
+---
+
+# THE SIXTH OWNER'S HAND-OVER, as he wrote it (sound_engine_six)
 
 Written Dec 2, 2026, 2:07 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 I started at 12:28 PM MT from 5c83835c. Nobody in the build can hear: nothing here says how
