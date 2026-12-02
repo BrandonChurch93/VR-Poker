@@ -6,6 +6,7 @@ import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
+import { headBox } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
@@ -19,21 +20,10 @@ const HELD: Record<string, "setSeat" | "leave"> = { seat: "setSeat", leave: "lea
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 
 /**
- * The box around a man's face. A man's scene may give his head's place as `head` on his slice of the
- * world; until it does, the face is taken from the seat's numbers, which is a stand-in.
+ * The box no caption may cover: a man's head, his hair and what he has in his mouth, where his pose
+ * puts them at the world's tick (the men's own answer, src/scenes/sal/puppet/api.ts).
  */
-export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => {
-  const t = ui.standInFace;
-  const given = (world.men[man] as unknown as { head?: Vec3 }).head;
-  let mid: Vec3;
-  if (Array.isArray(given) && given.length === 3) mid = given;
-  else {
-    const out = c.seat.tableDiameterM / 2 + t.behindRailM;
-    const y = c.seat.tableHeightM + t.aboveFeltM * c.seat.heightsRelativeToVince[man];
-    mid = man === "Sal" ? [0, y, -out] : man === "Vince" ? [-out, y, 0] : [out, y, 0];
-  }
-  return { min: [mid[0] - t.halfM, mid[1] - t.halfM, mid[2] - t.halfM], max: [mid[0] + t.halfM, mid[1] + t.halfM, mid[2] + t.halfM] };
-};
+export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
