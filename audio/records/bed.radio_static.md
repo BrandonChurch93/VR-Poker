@@ -58,7 +58,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:17:39 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:42:34 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `bed.radio_static`: take 1, a loop of 15.000 s; not turned down or up (true peak -27.7 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00008; the largest step between neighbours within 0.05 s of the join is 0.00612 (allowed 1 times that); PASS: the loop's two ends: the first second is -44.5 dB and the last -45.1 dB (0.60 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/bed.radio_static.ogg` (239178 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)

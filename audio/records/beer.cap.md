@@ -104,10 +104,20 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `beer.cap.take1.remake.wav` described blind by a tool (Dec 2, 2026, 2:42 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Opening a soda can." (FAILS)
+  - 2: "A fart followed by a click." (FAILS)
+  - 3: "Opening a bottle." (does not fail)
+- The row asks for: a crown cap pried off with a steel opener: a short hiss and the cap tinking down. It must not be: a can tab, a champagne cork.
+- The buyer's reading of the texts side by side: FAILED, two of three: description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again). The take's one remake is due (kit/addenda/006; M19)
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:36:29 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:43:17 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `beer.cap.1`: take 1, the whole take (2.000 s; its sound runs 0.03 to 1.51 s); turned down 1.7 dB (true peak 0.7 dB, over -1 dB); `public/audio/opus/sfx/beer.cap.1.ogg` (28657 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/beer.cap.1.mp3` (49556 bytes, decodes to 2 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - Take 2: NOTHING SHIPS: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in

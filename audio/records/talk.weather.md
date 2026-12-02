@@ -90,3 +90,28 @@
 - Rows that failed a check: D2.06, D2.07, D2.10, D2.11, D2.12
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Every join after the second cut (Dec 2, 2026, 2:40 AM MT; the lead's mail of 2:39 AM MT)
+
+- No call was made and no credits were spent. MEASURED on `audio/voice/source/weather.take1.wav` (39.840 s) and its timing data. Silence is 40 dB under the scene's peak. The gap is from the end of the last letter of one row to the start of the first letter of the next by the timing data (punctuation not counted); "no number" where a row is a wordless sound or the tool gave none. The level is the quietest 0.01 s slice between the two rows' words, under the scene's peak.
+
+| Join | Gap by the timing data | Quietest 0.01 s slice | Cut in silence |
+| --- | --- | --- | --- |
+| D2.01 to D2.02 | 1.440 s | 83.0 dB under | yes |
+| D2.02 to D2.r01 | no number | 89.0 dB under | yes |
+| D2.r01 to D2.03 | no number | 83.0 dB under | yes |
+| D2.03 to D2.04 | 0.080 s | 83.0 dB under | yes |
+| D2.04 to D2.05 | 0.150 s | 83.0 dB under | yes |
+| D2.05 to D2.06 | 0.081 s | 83.0 dB under | yes |
+| D2.06 to D2.07 | 0.081 s | 24.6 dB under | NO |
+| D2.07 to D2.08 | 0.160 s | 83.0 dB under | yes |
+| D2.08 to D2.09 | 0.081 s | 83.0 dB under | yes |
+| D2.09 to D2.10 | 2.320 s | 83.0 dB under | yes |
+| D2.10 to D2.11 | 0.080 s | 21.1 dB under | NO |
+| D2.11 to D2.12 | 0.240 s | 22.1 dB under | NO |
+
+- Joins: 12; with no silence: 3.
+- Rows that pass every check (8 of 13): D2.01, D2.02, D2.r01, D2.03, D2.04, D2.05, D2.08, D2.09.
+- Rows that fail a check (5): D2.06, D2.07, D2.10, D2.11, D2.12.
+- None of the scene's cuts ships: a scene that failed a machine check ships nothing. No remake of the scene is bought and the one-request-a-row road is not taken until the lead says (his mail of 2:39 AM MT); the numbers go to the manager first.
+- Listening: UNKNOWN (nobody in the build can hear).

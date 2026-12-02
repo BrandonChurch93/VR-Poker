@@ -69,3 +69,21 @@
 - Rows that failed a check: C6.23, C6.24
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Every join after the second cut (Dec 2, 2026, 2:40 AM MT; the lead's mail of 2:39 AM MT)
+
+- No call was made and no credits were spent. MEASURED on `audio/voice/source/peanut.take1.wav` (15.440 s) and its timing data. Silence is 40 dB under the scene's peak. The gap is from the end of the last letter of one row to the start of the first letter of the next by the timing data (punctuation not counted); "no number" where a row is a wordless sound or the tool gave none. The level is the quietest 0.01 s slice between the two rows' words, under the scene's peak.
+
+| Join | Gap by the timing data | Quietest 0.01 s slice | Cut in silence |
+| --- | --- | --- | --- |
+| C6.19 to C6.20 | 0.160 s | 44.3 dB under | yes |
+| C6.20 to C6.21 | 2.160 s | 83.4 dB under | yes |
+| C6.21 to C6.22 | 0.080 s | 83.4 dB under | yes |
+| C6.22 to C6.23 | 0.080 s | 47.5 dB under | yes |
+| C6.23 to C6.24 | 0.080 s | 39.5 dB under | NO |
+
+- Joins: 5; with no silence: 1.
+- Rows that pass every check (4 of 6): C6.19, C6.20, C6.21, C6.22.
+- Rows that fail a check (2): C6.23, C6.24.
+- None of the scene's cuts ships: a scene that failed a machine check ships nothing. No remake of the scene is bought and the one-request-a-row road is not taken until the lead says (his mail of 2:39 AM MT); the numbers go to the manager first.
+- Listening: UNKNOWN (nobody in the build can hear).

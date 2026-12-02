@@ -23,5 +23,81 @@
   "verdict": "failed: two of three",
   "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
   "when": "Dec 2, 2026, 2:31 AM MT"
+ },
+ {
+  "file": "beer.cap.take1.remake.wav",
+  "row": "beer.cap",
+  "sounds_like": "a crown cap pried off with a steel opener: a short hiss and the cap tinking down",
+  "must_not": "a can tab, a champagne cork",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Opening a soda can.",
+    "fails": true
+   },
+   {
+    "heard": "A fart followed by a click.",
+    "fails": true
+   },
+   {
+    "heard": "Opening a bottle.",
+    "fails": false
+   }
+  ],
+  "why": "description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again)",
+  "verdict": "failed: two of three",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 2:42 AM MT"
+ },
+ {
+  "file": "pour.stream.take1.remake.wav",
+  "row": "pour.stream",
+  "sounds_like": "a steady thin stream of whiskey into a tumbler that already holds some",
+  "must_not": "a tap running, fizz",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Liquid pouring and splashing.",
+    "fails": false
+   }
+  ],
+  "why": "names liquid pouring and nothing the row must not be",
+  "verdict": "not failed",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 2:42 AM MT"
+ },
+ {
+  "file": "dice.floor.take1.remake.wav",
+  "row": "dice.floor",
+  "sounds_like": "one die bouncing on a wood floor and rolling off into a corner",
+  "must_not": "marbles",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Rolling dice",
+    "fails": false
+   }
+  ],
+  "why": "names dice rolling and nothing the row must not be",
+  "verdict": "not failed",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 2:42 AM MT"
+ },
+ {
+  "file": "dice.floor.take2.remake.wav",
+  "row": "dice.floor",
+  "sounds_like": "one die bouncing on a wood floor and rolling off into a corner",
+  "must_not": "marbles",
+  "question": "In a few words, what is heard in this recording? Say only what is heard.",
+  "heard": [
+   {
+    "heard": "Dice rolling",
+    "fails": false
+   }
+  ],
+  "why": "names dice rolling and nothing the row must not be",
+  "verdict": "not failed",
+  "tool": "evaluate_audio (a tool of the workspace; no ElevenLabs credits)",
+  "when": "Dec 2, 2026, 2:42 AM MT"
  }
 ]

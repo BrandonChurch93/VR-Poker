@@ -6,17 +6,22 @@ The blind description of `kit/12-SOUND.md`, section 6 (the manager's calls M18 a
 - The tool gets a copy under `out/work/` with a name that says nothing and a question that names nothing. One description; a failing one is asked twice more; a take fails only if two of three fail (`kit/addenda/006`), and is then remade once.
 - Written by `node pipeline/sound/described.mjs`.
 
-## Failed two of three (1)
+## Failed two of three (2)
 
 | Kept take | The row asks for | Must not be | What the tool says it hears (STATED) | The buyer's reading | Described |
 | --- | --- | --- | --- | --- | --- |
 | `beer.cap.take1.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a bottle.<br>2: Opening a soda can. (FAILS)<br>3: Opening a beverage can. (FAILS) | descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked again one at a time) | Dec 2, 2026, 2:31 AM MT |
+| `beer.cap.take1.remake.wav` | a crown cap pried off with a steel opener: a short hiss and the cap tinking down | a can tab, a champagne cork | 1: Opening a soda can. (FAILS)<br>2: A fart followed by a click. (FAILS)<br>3: Opening a bottle. | description 1 names a can and description 2 misses the cap coming off a bottle (the second ask first came back as broken text and was asked again) | Dec 2, 2026, 2:42 AM MT |
 
-## Not failed (0)
+## Not failed (3)
 
-None.
+| Kept take | The row asks for | Must not be | What the tool says it hears (STATED) | The buyer's reading | Described |
+| --- | --- | --- | --- | --- | --- |
+| `pour.stream.take1.remake.wav` | a steady thin stream of whiskey into a tumbler that already holds some | a tap running, fizz | 1: Liquid pouring and splashing. | names liquid pouring and nothing the row must not be | Dec 2, 2026, 2:42 AM MT |
+| `dice.floor.take1.remake.wav` | one die bouncing on a wood floor and rolling off into a corner | marbles | 1: Rolling dice | names dice rolling and nothing the row must not be | Dec 2, 2026, 2:42 AM MT |
+| `dice.floor.take2.remake.wav` | one die bouncing on a wood floor and rolling off into a corner | marbles | 1: Dice rolling | names dice rolling and nothing the row must not be | Dec 2, 2026, 2:42 AM MT |
 
-## Kept, not described yet (192)
+## Kept, not described yet (212)
 
 - `bed.room_tone.take1.wav`
 - `bed.fan_motor.take1.wav`
@@ -32,7 +37,6 @@ None.
 - `money.rake.take2.wav`
 - `pour.short.take1.wav`
 - `pour.short.take2.wav`
-- `pour.stream.take1.remake.wav`
 - `pour.overflow.take1.wav`
 - `glass.tip.take1.wav`
 - `glass.tip.take2.wav`
@@ -55,8 +59,6 @@ None.
 - `beer.smash.take1.wav`
 - `cigar.light.take1.wav`
 - `dice.floor.take1.wav`
-- `dice.floor.take1.remake.wav`
-- `dice.floor.take2.remake.wav`
 - `lamp.swing.take1.wav`
 - `table.knock.piece1.wav`
 - `table.knock.piece2.wav`
@@ -210,3 +212,26 @@ None.
 - `hair.ruffle.piece2.wav`
 - `catch.palm.piece1.wav`
 - `catch.palm.piece2.wav`
+- `cards.deal.piece1.wav`
+- `cards.deal.piece2.wav`
+- `cards.deal.piece3.wav`
+- `cards.deal.piece4.wav`
+- `cards.deal.piece5.wav`
+- `cards.toss.piece1.wav`
+- `cards.toss.piece2.wav`
+- `cards.toss.piece3.wav`
+- `cards.flip.piece1.wav`
+- `cards.flip.piece2.wav`
+- `cards.flip.piece3.wav`
+- `cards.flip.piece4.wav`
+- `cards.pickup.piece1.wav`
+- `cards.pickup.piece2.wav`
+- `cards.pickup.piece3.wav`
+- `cards.slide.piece1.wav`
+- `cards.slide.piece2.wav`
+- `cards.slide.piece3.wav`
+- `cards.slide.piece4.wav`
+- `money.push.piece1.wav`
+- `money.push.piece2.wav`
+- `money.push.piece3.wav`
+- `money.push.piece4.wav`

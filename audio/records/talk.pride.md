@@ -99,3 +99,31 @@
 - Rows that failed a check: D2.71, D2.72, D2.73, D2.75, D2.76, D2.77, D2.78, D2.r04, D2.79, D2.80, D2.81, D2.83, D2.84
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Every join after the second cut (Dec 2, 2026, 2:40 AM MT; the lead's mail of 2:39 AM MT)
+
+- No call was made and no credits were spent. MEASURED on `audio/voice/source/pride.take1.wav` (44.720 s) and its timing data. Silence is 40 dB under the scene's peak. The gap is from the end of the last letter of one row to the start of the first letter of the next by the timing data (punctuation not counted); "no number" where a row is a wordless sound or the tool gave none. The level is the quietest 0.01 s slice between the two rows' words, under the scene's peak.
+
+| Join | Gap by the timing data | Quietest 0.01 s slice | Cut in silence |
+| --- | --- | --- | --- |
+| D2.70 to D2.71 | 1.040 s | 83.2 dB under | yes |
+| D2.71 to D2.72 | 0.080 s | 32.8 dB under | NO |
+| D2.72 to D2.73 | 0.480 s | 83.2 dB under | yes |
+| D2.73 to D2.74 | 0.081 s | 42.7 dB under | yes |
+| D2.74 to D2.75 | 0.453 s | 71.2 dB under | yes |
+| D2.75 to D2.76 | 0.240 s | 34.5 dB under | NO |
+| D2.76 to D2.77 | 0.148 s | 25.4 dB under | NO |
+| D2.77 to D2.78 | 0.853 s | 83.2 dB under | yes |
+| D2.78 to D2.r04 | no number | 27.9 dB under | NO |
+| D2.r04 to D2.79 | no number | 37.0 dB under | NO |
+| D2.79 to D2.80 | 0.160 s | 34.6 dB under | NO |
+| D2.80 to D2.81 | 0.080 s | 20.7 dB under | NO |
+| D2.81 to D2.82 | 0.160 s | 62.8 dB under | yes |
+| D2.82 to D2.83 | 1.520 s | 83.2 dB under | yes |
+| D2.83 to D2.84 | 0.597 s | 35.8 dB under | NO |
+
+- Joins: 15; with no silence: 8.
+- Rows that pass every check (3 of 16): D2.70, D2.74, D2.82.
+- Rows that fail a check (13): D2.71, D2.72, D2.73, D2.75, D2.76, D2.77, D2.78, D2.r04, D2.79, D2.80, D2.81, D2.83, D2.84.
+- None of the scene's cuts ships: a scene that failed a machine check ships nothing. No remake of the scene is bought and the one-request-a-row road is not taken until the lead says (his mail of 2:39 AM MT); the numbers go to the manager first.
+- Listening: UNKNOWN (nobody in the build can hear).

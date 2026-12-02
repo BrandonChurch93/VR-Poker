@@ -115,10 +115,26 @@
 - `dice.floor.take2.wav` (MEASURED): sound 0.00 to 0.65 s (peak -5 dB), then a hole of 1.43 s, then 2.08 to 2.15 s (peak -39 dB). It was replaced by its remake at 1:35:53 AM MT before kit/addenda/008 was written, so it is a take not kept (28 credits); take 1's first file (28 credits) is the other, replaced by its remake the same way. Both remakes ship, each cut at the end of its main sound (below).
 - Listening: UNKNOWN (nobody in the build can hear).
 
+## `dice.floor.take1.remake.wav` described blind by a tool (Dec 2, 2026, 2:42 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Rolling dice"
+- The row asks for: one die bouncing on a wood floor and rolling off into a corner. It must not be: marbles.
+- The buyer's reading of the texts side by side: not failed: names dice rolling and nothing the row must not be
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `dice.floor.take2.remake.wav` described blind by a tool (Dec 2, 2026, 2:42 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Dice rolling"
+- The row asks for: one die bouncing on a wood floor and rolling off into a corner. It must not be: marbles.
+- The buyer's reading of the texts side by side: not failed: names dice rolling and nothing the row must not be
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:18:31 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:43:53 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - LISTEN TO FIRST at Review stop 2: `dice.floor.1` cut again at no cost (kit/addenda/008, section 3.2): 4 stray ticks after the main sound trimmed away with the tail (1.72 s for 0.010 s, 2.00 s for 0.020 s, 2.08 s for 0.020 s, 2.16 s for 0.020 s); the main sound ends at 0.56 s, 1.16 s of silence follow, and the file ships as 0 to 0.59 s of the take's 2.48 s
 - `dice.floor.1`: take 1, the whole take (2.480 s; its sound runs 0.02 to 2.18 s); not turned down or up (true peak -3.7 dB); `public/audio/opus/sfx/dice.floor.1.ogg` (13146 bytes, decodes to 0.59 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/dice.floor.1.mp3` (15572 bytes, decodes to 0.59 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))

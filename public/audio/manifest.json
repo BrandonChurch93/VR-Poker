@@ -2779,6 +2779,22 @@
     }
    ]
   },
+  "A6.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.11",
+     "seconds": 3.12,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A6.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.11.wav"
+    }
+   ]
+  },
   "A6.27": {
    "kind": "line",
    "pieces": [
@@ -3006,24 +3022,24 @@
  },
  "notShipped": [
   {
+   "row": "beer.cap",
+   "take": 2,
+   "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+  },
+  {
+   "row": "A5.07",
+   "take": 1,
+   "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "A5.16",
+   "take": 1,
+   "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "debt",
-   "take": 1,
-   "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "pride",
-   "take": 1,
-   "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "weather",
-   "take": 1,
-   "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
    "row": "peanut",
@@ -3036,19 +3052,19 @@
    "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
-   "row": "beer.cap",
-   "take": 2,
-   "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+   "row": "debt",
+   "take": 1,
+   "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
-   "row": "A5.16",
+   "row": "weather",
    "take": 1,
-   "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
-   "row": "A5.07",
+   "row": "pride",
    "take": 1,
-   "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -3141,7 +3157,15 @@
    "row": "peanut.bowl",
    "id": "peanut.bowl.2",
    "why": [
-    "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file"
+    "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file",
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks"
+   ]
+  },
+  {
+   "row": "peanut.leather",
+   "id": "peanut.leather.1",
+   "why": [
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks"
    ]
   },
   {
@@ -3163,6 +3187,13 @@
    "id": "dice.floor.2",
    "why": [
     "cut again at no cost (kit/addenda/008, section 3.2): 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s); the main sound ends at 0.76 s, 1.30 s of silence follow, and the file ships as 0 to 0.79 s of the take's 2.48 s"
+   ]
+  },
+  {
+   "row": "felt.brush",
+   "id": "felt.brush.3",
+   "why": [
+    "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks"
    ]
   }
  ],
@@ -11478,7 +11509,8 @@
     "loudDb": -32.8,
     "brightHz": 5430,
     "listenFirst": [
-     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file"
+     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file",
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -21.7 dB against -22.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.60 to 0.70 s: -57.9 dB on disk against -49.5 dB in the source; 0.80 to 0.90 s: -61.0 dB on disk against -54.1 dB in the sou); the take itself passed the kit's machine checks"
     ],
     "files": {
      "opus": {
@@ -11968,6 +12000,9 @@
     "held": 1,
     "loudDb": -21.5,
     "brightHz": 3055,
+    "listenFirst": [
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 8.4 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.54 to 0.62 s: -50.2 dB on disk against -41.9 dB in the source); the take itself passed the kit's machine checks"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/peanut.leather.1.ogg",
@@ -14875,6 +14910,9 @@
     "held": 1,
     "loudDb": -37.2,
     "brightHz": 2229,
+    "listenFirst": [
+     "the read-back of its opus file from disk did not pass (FAIL: the shipped file sounds where its source does: the loudest sample on disk is -28.2 dB against -28.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 6.6 dB under its source (allowed 6 dB); SILENT OR TOO QUIET where the source is not: 0.70 to 0.78 s: -50.8 dB on disk against -44.2 dB in the source); the take itself passed the kit's machine checks"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/felt.brush.3.ogg",
@@ -16905,6 +16943,55 @@
     }
    },
    {
+    "id": "A6.11",
+    "piece": "A6.11",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.11.wav",
+    "gainDb": 0,
+    "seconds": 3.12,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.11.ogg",
+      "bytes": 27118,
+      "sha256": "624499e8138f5502",
+      "seconds": 3.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.120 s on disk against 3.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/A6.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.11.mp3",
+      "bytes": 25364,
+      "sha256": "51e6937003b20f3f",
+      "seconds": 3.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.120 s on disk against 3.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/A6.11.json"
+     }
+    }
+   },
+   {
     "id": "A6.27",
     "piece": "A6.27",
     "speaker": "Donnie",
@@ -17593,24 +17680,24 @@
   ],
   "notShipped": [
    {
+    "row": "beer.cap",
+    "take": 2,
+    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+   },
+   {
+    "row": "A5.07",
+    "take": 1,
+    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "A5.16",
+    "take": 1,
+    "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "debt",
-    "take": 1,
-    "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "pride",
-    "take": 1,
-    "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "weather",
-    "take": 1,
-    "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
     "row": "peanut",
@@ -17623,19 +17710,19 @@
     "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
-    "row": "beer.cap",
-    "take": 2,
-    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+    "row": "debt",
+    "take": 1,
+    "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
-    "row": "A5.16",
+    "row": "weather",
     "take": 1,
-    "why": "the scene `A5.16` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+    "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
-    "row": "A5.07",
+    "row": "pride",
     "take": 1,
-    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+    "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }

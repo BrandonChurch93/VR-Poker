@@ -66,3 +66,20 @@
 - Rows that failed a check: D1.01, D1.02, D1.03
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Every join after the second cut (Dec 2, 2026, 2:40 AM MT; the lead's mail of 2:39 AM MT)
+
+- No call was made and no credits were spent. MEASURED on `audio/voice/source/debt.take1.wav` (10.080 s) and its timing data. Silence is 40 dB under the scene's peak. The gap is from the end of the last letter of one row to the start of the first letter of the next by the timing data (punctuation not counted); "no number" where a row is a wordless sound or the tool gave none. The level is the quietest 0.01 s slice between the two rows' words, under the scene's peak.
+
+| Join | Gap by the timing data | Quietest 0.01 s slice | Cut in silence |
+| --- | --- | --- | --- |
+| D1.01 to D1.02 | 0.427 s | 31.9 dB under | NO |
+| D1.02 to D1.03 | 0.226 s | 21.0 dB under | NO |
+| D1.03 to D1.04 | 0.160 s | 83.4 dB under | yes |
+| D1.04 to D1.r01 | no number | 83.4 dB under | yes |
+
+- Joins: 4; with no silence: 2.
+- Rows that pass every check (2 of 5): D1.04, D1.r01.
+- Rows that fail a check (3): D1.01, D1.02, D1.03.
+- None of the scene's cuts ships: a scene that failed a machine check ships nothing. No remake of the scene is bought and the one-request-a-row road is not taken until the lead says (his mail of 2:39 AM MT); the numbers go to the manager first.
+- Listening: UNKNOWN (nobody in the build can hear).

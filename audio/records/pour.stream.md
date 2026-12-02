@@ -56,10 +56,18 @@
   - PASS: the loop's two ends: on the stretch 0.50 to 8.00 s of the take, its ends joined by a crossfade of 0.25 s (equal power), a loop of 7.25 s: cut again at no cost (kit/addenda/008, section 3.3; Decision B20): the first second is -45.3 dB and the last -45.1 dB (0.24 dB apart; allowed 1 dB); the whole take: the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)
   - PASS: the crossfade does not stand out: the level across the crossfade is -47.9 dB; stretches of the same length elsewhere in the loop run from -51.1 to -37.6 dB; fade laws tried: equal power; kept: equal power
 
+## `pour.stream.take1.remake.wav` described blind by a tool (Dec 2, 2026, 2:42 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Liquid pouring and splashing."
+- The row asks for: a steady thin stream of whiskey into a tumbler that already holds some. It must not be: a tap running, fizz.
+- The buyer's reading of the texts side by side: not failed: names liquid pouring and nothing the row must not be
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:18:03 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 2:43:10 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - LISTEN TO FIRST at Review stop 2: `pour.stream` cut again at no cost (kit/addenda/008, section 3.3; Decision B20): the whole take (`pour.stream.take1.remake.wav`, 8.000 s) failed only its two ends (the first second is -47.2 dB and the last -44.2 dB (2.97 dB apart; allowed 1 dB)); kept is its stretch 0.50 to 8.00 s, the first 0.50 s and the last 0.00 s cut away, the ends joined by a crossfade of 0.25 s (equal power; fade laws tried: equal power), a loop of 7.250 s; the level across the crossfade is -47.9 dB, and stretches of the same length elsewhere in the loop run from -51.1 to -37.6 dB
 - `pour.stream`: take 1, a loop of 7.250 s; not turned down or up (true peak -18.3 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00203; the largest step between neighbours within 0.05 s of the join is 0.00803 (allowed 1 times that); PASS: the loop's two ends: the first second is -45.3 dB and the last -45.1 dB (0.24 dB apart; allowed 1 dB)
