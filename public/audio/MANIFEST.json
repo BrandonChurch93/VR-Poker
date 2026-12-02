@@ -330,6 +330,87 @@
      "peakDb": -6.3
     }
    }
+  },
+  {
+   "id": "bed.neon",
+   "row": "bed.neon",
+   "kind": "loop",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/bed.neon.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0,
+    "end": 15
+   },
+   "seconds": 15,
+   "loop": {
+    "seconds": 15,
+    "source": {
+     "pass": true,
+     "lines": [
+      "PASS: the loop's join: the step from the last sample to the first is 0.00072; the largest step between neighbours within 0.05 s of the join is 0.01047 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -42.1 dB and the last -42.0 dB (0.17 dB apart; allowed 1 dB)"
+     ]
+    },
+    "sets": {
+     "opus": {
+      "wrapped": false,
+      "start": 0,
+      "end": 15,
+      "proven": true,
+      "tried": [
+       {
+        "how": "as it is",
+        "pass": true,
+        "decodedSamples": 720000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00049; the largest step between neighbours within 0.05 s of the join is 0.01053 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -42.1 dB and the last -41.9 dB (0.18 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     },
+     "mp3": {
+      "wrapped": true,
+      "start": 0.5,
+      "end": 15.5,
+      "proven": true,
+      "tried": [
+       {
+        "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+        "pass": true,
+        "decodedSamples": 768000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00106; the largest step between neighbours within 0.05 s of the join is 0.01006 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -42.4 dB and the last -42.2 dB (0.17 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/bed.neon.ogg",
+     "bytes": 211948,
+     "sha256": "679dd6ded3a6e98a",
+     "seconds": 15,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -30.5
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/bed.neon.mp3",
+     "bytes": 385364,
+     "sha256": "8f66fc60ca391ed5",
+     "seconds": 16,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -30.6
+    }
+   }
   }
  ],
  "voice": [
