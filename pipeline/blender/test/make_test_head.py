@@ -60,15 +60,22 @@ def bump(a, b):
     return np.maximum(0.0, 1.0 - a * a - b * b) ** 2
 
 
+def exported_points(nu, nv):
+    """Points the grid has in the glTF file. The exporter gives a point one
+    entry per UV it carries: the seam column is written twice (+nv) and each
+    pole once per column (+nu-1 each)."""
+    return nu * nv + nv + 2 * nu
+
+
 def pick_grid(points):
-    """Columns (even) and rows of the grid whose point count nu*nv+2 is
+    """Columns (even) and rows of the grid whose point count IN THE FILE is
     nearest to `points`, with about two columns per row."""
     best = None
     for nv in range(6, 2000):
         if nv * nv * 1.7 > points * 1.2:
             break
         for nu in range(int(1.8 * nv) // 2 * 2, int(2.2 * nv) + 2, 2):
-            key = (abs(nu * nv + 2 - points), abs(nu / nv - 2.0))
+            key = (abs(exported_points(nu, nv) - points), abs(nu / nv - 2.0))
             if best is None or key < best[0]:
                 best = (key, nu, nv)
     return best[1], best[2]
@@ -111,8 +118,11 @@ def head_regions(P0):
     x, y, z = P0[:, 0], P0[:, 1], P0[:, 2]
     F = S(-y, 0.0, 0.025)
     W = {}
-    W["jaw"] = (S(ZM - z, 0.0, 0.010) * S(-y, -0.030, 0.0)
-                * (1.0 - S(y, -0.045, -0.010) * S(-z, 0.085, 0.105)))
+    # The jaw: below the mouth line, in front of the ears. Between the corners
+    # of the mouth it starts sharply (the lips part); out on the cheeks it
+    # starts gently (the cheek stretches).
+    ramp = 0.003 + 0.030 * S(np.abs(x), 0.022, 0.050)
+    W["jaw"] = S(ZM - z, -0.001, ramp) * S(-y, -0.045, -0.005)
     for tag, sx in (("L", 1.0), ("R", -1.0)):
         ex = sx * EYE_X
         W["lidUp" + tag] = bump((x - ex) / 0.020, (z - EYE_Z - 0.006) / 0.012) * S(z - EYE_Z, -0.001, 0.003) * F
@@ -287,12 +297,25 @@ def grid_sphere(nu, nv, u_warp=0.0, v_warp=0.0):
 
 
 def material(name, rgb, rough=0.8):
+    """A plain coloured material the glTF exporter can read (Principled BSDF)."""
     m = bpy.data.materials.get(name)
-    if m is None:
-        m = bpy.data.materials.new(name)
-        m.diffuse_color = (rgb[0], rgb[1], rgb[2], 1.0)
-        m.roughness = rough
-        m.metallic = 0.0
+    if m is not None:
+        return m
+    m = bpy.data.materials.new(name)
+    m.diffuse_color = (rgb[0], rgb[1], rgb[2], 1.0)
+    try:
+        m.use_nodes = True                  # needed before Blender 5; a no-op after
+    except Exception:
+        pass
+    tree = m.node_tree
+    bsdf = next((n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        bsdf = tree.nodes.new("ShaderNodeBsdfPrincipled")
+        out = next((n for n in tree.nodes if n.type == "OUTPUT_MATERIAL"), None) or tree.nodes.new("ShaderNodeOutputMaterial")
+        tree.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    bsdf.inputs["Base Color"].default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = 0.0
     return m
 
 
@@ -416,6 +439,7 @@ def build(points, names, parts):
     info["grid"] = {"columns": nu, "rows": nv}
     info["objects"]["head"] = {"points": len(P), "faces": len(faces), "shapes": len(shares)}
     info["head_points"] = len(P)
+    info["head_points_in_file"] = exported_points(nu, nv)
     info["shares"] = shares
 
     # --- where the parts sit ------------------------------------------------
@@ -579,8 +603,9 @@ def main():
         info["share_moved"] = {"mean": float(sh.mean()), "median": float(np.median(sh)),
                                "min": float(sh.min()), "max": float(sh.max()),
                                "min_name": names[int(sh.argmin())], "max_name": names[int(sh.argmax())]}
-        print("[head] %s: budget %d points -> head %d points (%d columns x %d rows + 2), built in %.2f s"
-              % (budget, points, info["head_points"], info["grid"]["columns"], info["grid"]["rows"], info["build_seconds"]))
+        print("[head] %s: budget %d points -> head %d points in the file (%d in Blender: %d columns x %d rows + 2), built in %.2f s"
+              % (budget, points, info["head_points_in_file"], info["head_points"], info["grid"]["columns"],
+                 info["grid"]["rows"], info["build_seconds"]))
         print("[head] %s: share of head points one shape moves: mean %.1f%%, median %.1f%%, least %.1f%% (%s), most %.1f%% (%s)"
               % (budget, 100 * sh.mean(), 100 * np.median(sh), 100 * sh.min(), info["share_moved"]["min_name"],
                  100 * sh.max(), info["share_moved"]["max_name"]))
