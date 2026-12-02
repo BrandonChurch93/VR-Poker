@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's fifth owner, sound_engine_five)
 
-Written Dec 2, 2026, 11:05 AM to 11:58 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 11:05 AM to 12:14 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 Nobody in the build can hear: nothing here says how anything sounds. Every number is marked
 MEASURED (I ran it and read it), STATED (someone else said it, or it follows from reading code and
 was not run) or UNKNOWN. The fourth owner's hand-over is this file at commit 60658d12 (`git show
@@ -30,7 +30,9 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 | c7fbc118 | Merge of `origin/main` b821403e. PUSHED at 11:40 AM MT |
 | 98648c53 | `testing/played.mjs`: the last column of PLAYED.md (what the kit and the script state); tests; this file. PUSHED at 11:46 AM MT (`origin/main` was still b821403e) |
 | 2d9cc7a5 | This file: B199 and the 45 ids as the lead ruled them. PUSHED at 11:48 AM MT |
-| the commit after it | B206: `plan.json`, the tool reads and checks it, the plan's column in PLAYED.md, two tests; this file |
+| cb994814 | B206: `plan.json`, the tool reads and checks it, the plan's column in PLAYED.md, two tests; this file. PUSHED at 11:58 AM MT |
+| e7e04b5b | Merge of `origin/main` c4e55ec7 (records only) |
+| the commit after it | This file only: the lead's list of 12:01 PM MT and the second whole run. The last push |
 
 ## What was asked and what stands
 
@@ -141,6 +143,9 @@ The addenda are not read: they speak of how files are bought and cut. READ by me
 tool: kit/08-BUILD-ORDER.md line 108, Phase 5, says "Each sound is placed in the room"; it names no
 row and no unit, so the tool gives no row a phase from it.
 
+READ STEP 1 OF THE NEXT STEPS FIRST (B215, 12:08 PM MT): the kit's own table in kit/03-METHOD.md
+names units this plan does not yet use, and the plan below is as it was before that ruling.
+
 THE PLAN (the lead's ruling B206, 11:51 AM MT). The Phase 5 sentence is NOT read as naming a unit
 or a phase for a row. A row gets them from a plan, and the plan is a file the tool reads:
 `src/sound/plan.json`, one entry for each of the 69 rows nothing plays today. An entry holds the
@@ -189,6 +194,11 @@ run (about 11:31) I edited `src/sound/testing/offline.ts` and `src/sound/testing
 tests/livesound.played.test.ts. The sound's own tests had started before the first edit. THE WHOLE
 RUN WAS NOT MADE AGAIN AFTER THOSE EDITS. After the edit, MEASURED: `npx tsc --noEmit` exit 0 and
 `npx vitest run tests/livesound` (the numbers are in the table of commands).
+
+THE SECOND WHOLE RUN, on the last tip of code, MEASURED: started 12:04:19 PM MT on e7e04b5b, alone
+(load average 0.00 at the start), exit 0; 133 files, 130 passed and 3 skipped; 1484 tests, 1462
+passed and 22 skipped, 0 failed; 427.73 s (7.1 minutes). It holds every edit named above. After it
+only this file changed.
 
 ### Two numbers the lead asked about (11:31 AM MT)
 
@@ -255,7 +265,7 @@ Every command I ran, with its time (MEASURED on this machine):
 | `npx vitest run tests/livesound` | 42 to 45 s (18 files, 228 tests) |
 | `npx vitest run tests/livesound.deal` | 1.2 s |
 | `npx vitest run tests/tools.` (alone) | 51 s (18 files, 201 tests) |
-| `npx vitest run` (whole, alone) | 7.5 min (452 s; 133 files, 1480 tests) |
+| `npx vitest run` (whole, alone) | 7.1 to 7.5 min (452 s on 0c9962cd, 1480 tests; 428 s on e7e04b5b, 1484 tests; 133 files) |
 | `npm run sound:listcheck` (after a build) | 0.65 s |
 | `npm run sound:played` | 0.4 s |
 | `npm run -s sound:dealtable -- --preset hand.whole --seed 2` (add `--keep` to make DEALT.md again) | 35 to 43 s |
@@ -280,36 +290,104 @@ Every command I ran, with its time (MEASURED on this machine):
 
 ## The next steps for a fresh owner, in order
 
-1. THE TABLES ON `main` AFTER JOIN 30. The lead sends main's commit when join 30 has landed (it
-   holds the engine's rows, my side of `system.ts`, and the tell's mend). On a worktree of that
-   commit, or on this branch after `git merge origin/main`, run
-   `npm run -s sound:dealtable -- --preset hand.whole --seed 2 --keep` and
-   `npm run -s sound:dealtable -- --preset review.hand --seed 27 --keep` (exit 0 only when every
-   card has exactly one sound). Commit `src/sound/DEALT.md` and `src/sound/dealt/*.json` as the tool
-   wrote them and send the counts to the lead: those go to the manager. The lines of DEALT.md today
-   name a trial tree. Expect the same 27 and 27; if a number differs, send it as it is.
-2. On that same tree run `npx vitest run tests/livesound.dealhand.test.ts` (37 s): it then counts
-   real cards. If the lead asks for the guard's count on main too, the two takes and
-   `sound:nightguard` are in the table of commands above.
-3. `useBook` is with the manager. Change nothing until the lead says. If it is to be called: the
+Step 1 is the lead's ruling of 12:08 PM MT; steps 2 to 5 are the lead's own list of 12:01 PM MT,
+in the lead's order.
+
+1. B215, RULED BY THE LEAD AT 12:08 PM MT, NOT BUILT BY ME (it came 14 minutes before my
+   hand-over, while the whole run was under way; I did not touch the tool or a mark). A reading
+   the lead and I both missed: kit/03-METHOD.md, lines 44 to 57, is the kit's own table "Part or
+   group | Unit | Method section". It names a unit for nearly every thing the 22 UNKNOWN entries
+   and my weakest proposals turn on (STATED by the lead; the lines READ by me):
+   - line 48, "Sal: body, head, face shapes, clothes, cigar, every action, every line's
+     performance" is `sal`; line 49, "Vince and Donnie, the same" is `vince`, `donnie`
+     (cards.overhand, cigar.draw, the cloth rows; and a man's answer to a hand on him is his
+     action: hit.slap, hit.pat, hit.body, catch.palm, hair.ruffle, money.jacket, liquid.thrown,
+     liquid.poured, peanut.head, peanut.leather are rows of MORE THAN ONE man's unit);
+   - line 50, "Walls, floor, door, beads, fan, lamp, shelf, crates, kegs, radio, phone, calendar,
+     dartboard" is `room`;
+   - line 51, "Table, felt, rail, chairs, the two side spots" is `table` (chair.creak,
+     chair.scrape; table.slap);
+   - line 52, "Cards, money, glasses, bottle, beer, ashtray, lighter, dice, keys, peanuts, cigars,
+     cutter, matchbook, opener, caps" is `table` (beer.cap, beer.crate, beer.down, beer.smash;
+     peanut.crack, peanut.bowl, peanut.crunch, peanut.plop, peanut.ashtray, peanut.land; cigar.cut,
+     cigar.light; drop.metal_floor);
+   - line 53, "The player's hands and every grip in `hands`" is `hands`;
+   - line 55, "Captions, the watch and its help, the ranking card" is `table` (watch.button, which
+     I proposed for `hands`; card.ranking);
+   - line 56, "The house card and the eighteen things" is `shop`;
+   - line 57, "Every sound and voice file, the mix" is "none (sound)": that is why
+     `parts/PARTS.json` gives every sound the unit `sound`.
+   THE RULING: the tool reads that table as it reads kit/08's headings, and a plan entry's `holds`
+   words may stand in that table's row for the unit (the kit's words first, config/showcase.json's
+   `what` second); an entry may name more than one unit where the row's thing is "the man" (the
+   men whose units build it), with the phase the kit states for the row or each unit's own. With
+   that, propose again; what is still UNKNOWN after it stays UNKNOWN with what is missing (the
+   lead expects the three street rows: no row of that table names the street).
+   WHAT TO DO, in `src/sound/testing/played.mjs`: (a) in `readPlan`, read kit/03-METHOD.md and take
+   from each row of that table its first cell and the units in backticks of its second, into
+   `plan.kitWords = { unit: [words of each row] }` (the row "Vince and Donnie, the same" needs the
+   words of Sal's row with it); (b) in `planFaults`, let `holds` stand in one of the unit's
+   `kitWords` first, in `plan.units[unit].what` second, and say in the cell which it was; (c) let
+   an entry carry `units` (a list, each one of the seven) in place of `unit`, with a phase for
+   each or the phase the kit states for the row; print all of them in `planCell`; (d) add tests
+   for (a) to (c) to tests/livesound.played.test.ts, beside the two of B206, and weaken none;
+   (e) only then change the entries of plan.json: every entry stays PROPOSED or UNKNOWN, and a
+   mark is never changed on the lead's behalf; (f) `npm run sound:played`, the tests, push, and
+   send the lead the plan as a table again (the script that made mine is one line of node over
+   plan.json: id, thing, unit, phase, mark, why or missing). Until that is done, plan.json and
+   the last column of PLAYED.md are AS THEY WERE BEFORE B215: 22 entries say UNKNOWN that the
+   kit's table can name a unit for, and watch.button is proposed for `hands` where the kit says
+   `table`.
+2. BOTH M49 TABLES ON `main` AFTER JOIN 30. NOT DONE BY ME: main's commit after join 30 had not
+   come when I handed over (the lead, 12:01 PM MT: its whole run on the lead's machine was still
+   under way). The lead sends that commit; it holds the engine's rows, my side of `system.ts`, and
+   the tell's mend. On a worktree of that commit (see "How to work here"), with nothing else
+   changed in it, run
+   `npm run -s sound:dealtable -- --preset hand.whole --seed 2 --keep` (35 to 43 s) and
+   `npm run -s sound:dealtable -- --preset review.hand --seed 27 --keep` (4.4 s). Each exits 0 only
+   when every card has exactly one sound. Copy `src/sound/DEALT.md` and `src/sound/dealt/*.json` as
+   the tool wrote them into this branch, commit them, and send the counts to the lead: those are
+   the ones that go to the manager. The lines of DEALT.md today name a trial tree (ae3e0d24),
+   without the tell's mend. Expect 27 cards and 27 sounds in both; if a number differs, send it as
+   it is. On that same tree run `npx vitest run tests/livesound.dealhand.test.ts` (37 s): there it
+   counts real cards (on this branch alone it passes with 0 cards, because no row is written).
+3. THE PLAN'S ROWS, AS THE LEAD RULES THEM (B206). `src/sound/plan.json` has 69 entries: 47
+   PROPOSED by me and ruled by nobody, 22 UNKNOWN with what is missing. The lead rules them row by
+   row (STATED: the weakest eight first, then the 22 UNKNOWN; an UNKNOWN unit is a hole in the kit
+   and goes to the manager as a list). DO NOT CHANGE A MARK ON THE LEAD'S BEHALF. When a ruling
+   comes: change that entry in plan.json, add the lead's word for the ruled mark to `MARKS` in
+   `src/sound/testing/played.mjs` (today it holds PROPOSED and UNKNOWN only, and the tool fails on
+   any other), run `npm run sound:played` (0.4 s; exit 2 names each fault of the plan), then
+   `npx vitest run tests/livesound.played.test.ts` (1 s). `npm run sound:played -- --check` exits
+   1 when PLAYED.md is stale. The tool does not read `parts/PARTS.json` or the script's lines: one
+   row (lighter.flame) is a word in three men's parts there, and whether that word means the
+   sound is UNKNOWN.
+4. THE CHANGE AT THE SEAT WHEN THE VOICES GET THEIR PINNED PLACES (B205, STATED by the lead). The
+   engine's commit that gives the voices their pinned places is not joined before the deepest
+   change in plain play at the seat is measured (M41). The engine's owner's table by distance alone
+   reads +0.99 dB for Sal and +1.15 dB for Vince and Donnie: STATED, and not a measure of the mix.
+   I measured nothing of this. The commands that measure a take's deepest change are in the table
+   of commands: make the take (`npm run -s take -- --preset P --seed N`) and run
+   `npm run -s sound:nightguard -- --take out/work/takes/<name>.take.json --page` on a tree without
+   that commit and on a tree with it (a trial merge in a worktree, never pushed), and send both
+   lines. For comparison, MEASURED on trees without it: review.hand seed 27 deepest change -2.657
+   dB, hand.whole seed 2 -1.705 dB. Which take the lead means by "plain play at the seat" is
+   UNKNOWN to me: ask the lead before measuring.
+5. THE WHOLE RUN. MADE AGAIN ON MY LAST TIP OF CODE, MEASURED: `npx vitest run`, alone, started
+   12:04:19 PM MT on e7e04b5b (cb994814 merged with `origin/main` c4e55ec7), ended 12:11:28 PM MT:
+   exit 0; 133 files, 130 passed and 3 skipped; 1484 tests, 1462 passed and 22 skipped, 0 failed;
+   427.73 s. The same three files skip as in the first run. While it ran I edited this file only
+   (text), read files and ran no other test, take, build or browser. The one commit after
+   e7e04b5b changes this file only. Nothing is owed here; a fresh owner makes the whole run again
+   after the next change of code, alone (7 to 7.5 minutes).
+6. `useBook` is with the manager. Change nothing until the lead says. If it is to be called: the
    draw of `cards.deal` becomes .5, .4, .3, both tables are made again, and the README's line on the
    draw is then true as written. If it is not: ask the lead whether the README's line "by peak" is
    to be corrected; I was told to leave it.
-4. The 69 rows of PLAYED.md that say UNKNOWN are with the lead: 7 have a phase stated by the kit
-   (Phase 6), 62 have none, and the code names no unit for any. Each has an entry in
-   `src/sound/plan.json` (B206): 47 PROPOSED and not ruled, 22 UNKNOWN with what is missing. The
-   lead's rulings go into that file, entry by entry, and the tool makes PLAYED.md again. The command is `npm run sound:played` (0.4 s);
-   `npm run sound:played -- --check` exits 1 when PLAYED.md is stale. When a unit and a phase are
-   named for a row, they belong in the code or in a page of the plan, and the tool should read
-   them from there (`readPapers` and `statedOf` are where to add a page), not from a list typed
-   into the tool. The tool does not read `parts/PARTS.json` rows of other units or the script's
-   lines: one row (lighter.flame) is a word in three men's parts there, and whether that word
-   means the sound is UNKNOWN.
-5. If the engine's owner changes when a `dealt` row is written (today: once, on the tick the
+7. If the engine's owner changes when a `dealt` row is written (today: once, on the tick the
    card's way is written, before it leaves), read `deal.ts` at its head first: a row that comes
    after its own start tick is started at once and counted in `noneLeft`.
-6. The one sample over -1 dB after the page's guard (above, "Two numbers"): ruled, B199. Change
+8. The one sample over -1 dB after the page's guard (above, "Two numbers"): ruled, B199. Change
    nothing of the guard for it and keep the line the night guard prints. The command that shows
    it is there; run it up to five times, it does not show in every render.
-7. Three worktrees of mine may still stand in /tmp (`before`, `trial`, `core`). `git worktree list`
-   shows them; I remove them at my hand-over if no rerun is asked before it.
+9. No worktree of mine is left in /tmp: `git worktree list` shows this clone only.
