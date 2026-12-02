@@ -159,7 +159,7 @@ const main = async () => {
   console.log(`Written to ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s.`);
   if (process.argv.includes("--keep")) {
     const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim();
-    const dirty = git("status", "--porcelain", "--", "src", "tests", "public", "sound", "config") !== "";
+    const dirty = git("status", "--porcelain", "--", "src", "tests", "public", "sound", "config", ":(exclude)src/sound/dealt", ":(exclude)src/sound/DEALT.md") !== "";
     const [head, ...parents] = git("log", "-1", "--format=%h %p").split(" ");
     const tree = `${head}${parents.length > 1 ? ` (a merge of ${parents.join(" and ")})` : ""}${dirty ? ", with changes not committed" : ""}`;
     const made = execFileSync("date", ["+%b %-d, %Y, %-I:%M %p MT"], { env: { ...process.env, TZ: "America/Boise" }, encoding: "utf8" }).trim();
