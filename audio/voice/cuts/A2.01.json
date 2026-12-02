@@ -2,171 +2,173 @@
  "id": "A2.01",
  "speaker": "Sal",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A2.01",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A2.01.take1",
  "model": "eleven_v4",
  "voice_id": "KYrdQDcRTyzpYpK3dMOX",
  "text_sent": "[easy, routine, thrown away] Five-card draw, nothing wild.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 1.41,
-  "end": 3.373
+  "file": "audio/voice/source/A2.01.take1.wav",
+  "start": 0.04,
+  "end": 2.4
  },
- "seconds": 1.963,
+ "seconds": 2.36,
  "words": {
-  "start": 0.031,
-  "end": 1.963
+  "start": 0.267,
+  "end": 2.36
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.024,
-   "end": 0.031
+   "start": 0.253,
+   "end": 0.267
   },
   {
    "c": "F",
-   "start": 0.031,
-   "end": 0.071
+   "start": 0.267,
+   "end": 0.27
   },
   {
    "c": "i",
-   "start": 0.071,
-   "end": 0.111
+   "start": 0.27,
+   "end": 0.273
   },
   {
    "c": "v",
-   "start": 0.111,
-   "end": 0.151
+   "start": 0.273,
+   "end": 0.277
   },
   {
    "c": "e",
-   "start": 0.151,
-   "end": 0.191
+   "start": 0.277,
+   "end": 0.28
   },
   {
    "c": "-",
-   "start": 0.191,
-   "end": 0.255
+   "start": 0.28,
+   "end": 0.344
   },
   {
    "c": "c",
-   "start": 0.255,
-   "end": 0.319
+   "start": 0.344,
+   "end": 0.408
   },
   {
    "c": "a",
-   "start": 0.319,
-   "end": 0.383
+   "start": 0.408,
+   "end": 0.472
   },
   {
    "c": "r",
-   "start": 0.383,
-   "end": 0.447
+   "start": 0.472,
+   "end": 0.536
   },
   {
    "c": "d",
-   "start": 0.447,
-   "end": 0.511
+   "start": 0.536,
+   "end": 0.6
   },
   {
    "c": " ",
-   "start": 0.511,
-   "end": 0.591
+   "start": 0.6,
+   "end": 0.68
   },
   {
    "c": "d",
-   "start": 0.591,
-   "end": 0.651
+   "start": 0.68,
+   "end": 0.76
   },
   {
    "c": "r",
-   "start": 0.651,
-   "end": 0.711
+   "start": 0.76,
+   "end": 0.84
   },
   {
    "c": "a",
-   "start": 0.711,
-   "end": 0.771
+   "start": 0.84,
+   "end": 0.92
   },
   {
    "c": "w",
-   "start": 0.771,
-   "end": 0.831
+   "start": 0.92,
+   "end": 1
   },
   {
    "c": ",",
-   "start": 0.831,
-   "end": 0.951
+   "start": 1,
+   "end": 1.16
   },
   {
    "c": " ",
-   "start": 0.951,
-   "end": 1.071
+   "start": 1.16,
+   "end": 1.32
   },
   {
    "c": "n",
-   "start": 1.071,
-   "end": 1.105
+   "start": 1.32,
+   "end": 1.366
   },
   {
    "c": "o",
-   "start": 1.105,
-   "end": 1.14
+   "start": 1.366,
+   "end": 1.411
   },
   {
    "c": "t",
-   "start": 1.14,
-   "end": 1.174
+   "start": 1.411,
+   "end": 1.457
   },
   {
    "c": "h",
-   "start": 1.174,
-   "end": 1.208
+   "start": 1.457,
+   "end": 1.503
   },
   {
    "c": "i",
-   "start": 1.208,
-   "end": 1.242
+   "start": 1.503,
+   "end": 1.549
   },
   {
    "c": "n",
-   "start": 1.242,
-   "end": 1.277
+   "start": 1.549,
+   "end": 1.594
   },
   {
    "c": "g",
-   "start": 1.277,
-   "end": 1.311
+   "start": 1.594,
+   "end": 1.64
   },
   {
    "c": " ",
-   "start": 1.311,
-   "end": 1.391
+   "start": 1.64,
+   "end": 1.84
   },
   {
    "c": "w",
-   "start": 1.391,
-   "end": 1.531
+   "start": 1.84,
+   "end": 1.89
   },
   {
    "c": "i",
-   "start": 1.531,
-   "end": 1.671
+   "start": 1.89,
+   "end": 1.94
   },
   {
    "c": "l",
-   "start": 1.671,
-   "end": 1.811
+   "start": 1.94,
+   "end": 1.99
   },
   {
    "c": "d",
-   "start": 1.811,
-   "end": 1.951
+   "start": 1.99,
+   "end": 2.04
   },
   {
    "c": ".",
-   "start": 1.951,
-   "end": 1.963
+   "start": 2.04,
+   "end": 2.36
   }
  ],
  "matched": "letter for letter",
