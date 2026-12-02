@@ -7,6 +7,7 @@ import { gripFor, type Grip } from "./grips";
 import { add, cross, norm, rot, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
+import { watchSpots, type WatchItem } from "./watch";
 import { handsTuning as T } from "./tuning";
 
 export interface HandPose {
@@ -88,8 +89,8 @@ export const watchPose = (c: ShowcaseConfig, eyes: Vec3): HandPose => {
   return { p, q: qFacing([1, 0, 0], [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.loose };
 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
-export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: keyof typeof T.watchSpots, off: number, ready = false): HandPose => {
-  const spot = T.watchSpots[item];
+export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
+  const spot = watchSpots(c)[item].at;
   const target = add(leftWrist.p, rot(leftWrist.q, [spot[0], spot[1] + 0.01 + off, spot[2]]));
   const back = rot(leftWrist.q, [0, 1, 0]);
   const along = rot(leftWrist.q, [0, 0, -1]);

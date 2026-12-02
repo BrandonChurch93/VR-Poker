@@ -52,6 +52,28 @@ describe("the table drawn as stand-ins", () => {
     for (const id of ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate", "table.thing.liquid", "table.thing.cards"]) expect(standInsSeen()).toContain(id);
   });
 
+  it("lays the page's ranking card picture on the ranking card, whole and unstretched, inside the card's box", async () => {
+    const { root } = await build();
+    const face = meshesOf(root).find((m) => m.name === "ranking_card face")!;
+    expect(face).toBeTruthy();
+    expect(face.parent!.name).toBe("ranking_card");
+    expect(face.userData[STAND_IN_MARK]).toBe("table.words.ranking-card");
+    const material = face.material as THREE.MeshBasicMaterial;
+    expect(material.isMeshBasicMaterial).toBe(true);
+    expect((material.map as THREE.DataTexture).image.width).toBeGreaterThan(100);
+    const { widthM, heightM, shrink } = face.userData.readAt as { widthM: number; heightM: number; shrink: number };
+    const plane = (face.geometry as THREE.PlaneGeometry).parameters;
+    const box = KINDS.ranking_card.size;
+    expect(plane.width).toBeLessThanOrEqual(box[0] + 1e-9);
+    expect(plane.height).toBeLessThanOrEqual(box[2] + 1e-9);
+    expect(plane.width / plane.height).toBeCloseTo(widthM / heightM, 9);
+    // Its upper side, facing up, just over the card. And the open end, written down where it is seen: the
+    // card on the felt is smaller than the size its words are read at.
+    face.updateWorldMatrix(true, false);
+    expect(new THREE.Vector3(0, 0, 1).transformDirection(face.matrixWorld).y).toBeGreaterThan(0.999);
+    expect(shrink).toBeLessThan(1);
+  });
+
   it("draws the line on the ring of LINE.radius, an arc before every seat, just over the felt", async () => {
     const { root } = await build();
     const stitches = meshesOf(root).filter((m) => m.userData[STAND_IN_MARK] === "table.the-line");

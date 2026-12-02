@@ -14,13 +14,13 @@
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
-import { FAN as TABLE_FAN, FAN_ID, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastTheLine, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
-const FAN_OUT_M = 0.05;
+const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
 /** The stand-in size of the fan as the hand grips it: the same numbers the grips were tested with. */
 const FAN_SIZE = { radius: 0.06, halfHeight: 0.002 } as const;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
@@ -112,7 +112,7 @@ export const realTablePort = (): TablePort => {
     heldBy: side(t),
     inFan: spotOf(t) === "fan" || spotOf(t) === "row",
     onFelt: lies(t),
-    pastLine: isPastTheLine(flat(t.p)),
+    pastLine: isPastLineOf("You", flat(t.p)),
     atRest: t.asleep && !t.data.path,
   });
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
@@ -145,16 +145,17 @@ export const realTablePort = (): TablePort => {
         .map((x) => x.s),
     all: (world) => grabbableBy(world, null),
     pastTheLine: (world): PastTheLine => ({
-      money: moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep && isPastTheLine(flat(t.p))).map((t) => ({ id: t.id, units: stacksWorth(t) })),
+      money: moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep && isPastLineOf("You", flat(t.p))).map((t) => ({ id: t.id, units: stacksWorth(t) })),
       cards: playersCards(world).map(cardOf).filter((c) => c.onFelt && c.pastLine && c.atRest && c.heldBy === null),
-      keys: world.things.list.some((t) => t.kind === "keys" && lies(t) && t.asleep && isPastTheLine(flat(t.p))),
+      keys: world.things.list.some((t) => t.kind === "keys" && lies(t) && t.asleep && isPastLineOf("You", flat(t.p))),
     }),
-    playerMoney: (world) => moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep).map((t) => ({ id: t.id, units: stacksWorth(t), pastLine: isPastTheLine(flat(t.p)), p: t.p })),
+    playerMoney: (world) => moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep).map((t) => ({ id: t.id, units: stacksWorth(t), pastLine: isPastLineOf("You", flat(t.p)), p: t.p })),
     playerCards: (world) => playersCards(world).map(cardOf),
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => {
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
-        return is && (t.heldBy === "left" || t.heldBy === "right" || t.where === "air");
+        // in a hand, in the air, on a computed path, or still sliding on the felt
+        return is && (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true || (t.where === "table" && !t.asleep));
       }),
     solids: (): Solid[] => [
       ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {

@@ -12,7 +12,7 @@ import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { autoplayHands, playerHands, type PlayerHands } from "../src/hands/player-script";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { tablePort } from "../src/hands/table-port";
-import { LINE } from "../src/scenes/table";
+import { FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, LINE, TABLE, halfOf, isPastLineOf, moneyOf, stacksWorth } from "../src/scenes/table";
 
 const LONG = 90_000;
 interface Played {
@@ -85,6 +85,55 @@ describe("the port over the real table", () => {
     expect(bench.table.port).toBe(tablePort); // the table's own port (src/scenes/table/port.ts), no fake table
     expect(bench.table.port.playerMoney(bench.world).length).toBeGreaterThan(0);
     expect(bench.table.port.playerMoney(bench.world).every((m) => !m.pastLine)).toBe(true);
+  });
+});
+
+describe("what the table's owner's port answered, now answered here", () => {
+  const settle = (bench: ReturnType<typeof handsBench>, n = 4) => { for (let t = 0; t < n; t++) bench.tick(); };
+  it("the player's line: inside the ring, or beyond the table's centre seen from his seat (isPastLineOf of the table)", () => {
+    const bench = handsBench({ seed: 2, real: true });
+    settle(bench);
+    const port = bench.table.port;
+    const stack = moneyOf(bench.world.things, "You").filter((t) => t.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0];
+    const lay = (x: number, z: number) => { stack.p = [x, TABLE.feltY + halfOf(stack), z]; stack.asleep = true; stack.where = "table"; };
+    const mine = () => port.playerMoney(bench.world).find((m) => m.id === stack.id)!;
+    lay(0, LINE.radius + 0.1); // on his side, outside the ring
+    expect(mine().pastLine).toBe(false);
+    expect(port.pastTheLine(bench.world).money).toEqual([]);
+    lay(0, LINE.radius - 0.05); // inside the ring
+    expect(mine().pastLine).toBe(true);
+    lay(0.05, -(LINE.radius + 0.1)); // over the middle, on the far side of the ring: it has crossed his line too
+    expect(isPastLineOf("You", [0.05, -(LINE.radius + 0.1)])).toBe(true);
+    expect(mine().pastLine).toBe(true);
+    expect(port.pastTheLine(bench.world).money).toEqual([{ id: stack.id, units: stacksWorth(stack) }]);
+  });
+  it("a thing of his still sliding on the felt, or on a path, is busy: nothing is counted until it lies still", () => {
+    const bench = handsBench({ seed: 2, real: true });
+    settle(bench);
+    const port = bench.table.port;
+    expect(port.playerThingsBusy(bench.world, "money")).toBe(false);
+    const stack = moneyOf(bench.world.things, "You")[0];
+    stack.asleep = false;
+    expect(port.playerThingsBusy(bench.world, "money")).toBe(true);
+    expect(port.playerThingsBusy(bench.world, "cards")).toBe(false);
+    stack.asleep = true;
+    stack.data.path = true;
+    expect(port.playerThingsBusy(bench.world, "money")).toBe(true);
+    stack.data.path = false;
+    expect(port.playerThingsBusy(bench.world, "money")).toBe(false);
+  });
+  it("the fan's plate lies below the cards' middles by the table's own number", () => {
+    expect(FAN_PLATE_BELOW_MIDDLES_M).toBeGreaterThan(0);
+    const bench = handsBench({ seed: 4, game: true, real: true });
+    bench.engine.setSource(playerHands(config, bench.table.port, bench.engine.ctx.random));
+    // until the five lie dealt in his row, at rest, before a hand takes them
+    const row = () => tablePort.playerCards(bench.world).filter((k) => k.inFan && k.onFelt && k.atRest && k.heldBy === null);
+    for (let t = 0; t < 3000 && row().length < 5; t++) bench.tick();
+    const cards = row();
+    expect(cards.length).toBe(5);
+    const fan = tablePort.shape(bench.world, FAN_ID)!;
+    const mid = cards.map((k) => tablePort.shape(bench.world, k.id)!.p).reduce((s, p) => [s[0] + p[0] / 5, s[1] + p[1] / 5, s[2] + p[2] / 5], [0, 0, 0]);
+    expect(Math.hypot(fan.p[0] - mid[0], fan.p[1] - mid[1], fan.p[2] - mid[2])).toBeCloseTo(FAN_PLATE_BELOW_MIDDLES_M, 6);
   });
 });
 

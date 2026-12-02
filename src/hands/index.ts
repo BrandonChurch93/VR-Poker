@@ -20,3 +20,4 @@ export { handsBench, clearances, skinDepth, thumbFromSeat, underFelt, type Bench
 export { handsTuning } from "./tuning";
 export { HAND, JOINT, handPoints, jointsOf } from "./skeleton";
 export * from "./table-port";
+export * from "./watch";
