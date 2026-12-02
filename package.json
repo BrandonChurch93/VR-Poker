@@ -14,6 +14,9 @@
     "look": "node tools/look.mjs",
     "still": "node tools/still.mjs",
     "sheet": "node tools/sheet.mjs",
+    "take": "node tools/take.mjs",
+    "determinism": "node tools/determinism.mjs",
+    "budget": "node tools/budget.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

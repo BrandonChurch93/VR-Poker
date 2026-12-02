@@ -285,6 +285,8 @@ export const createStage = (o: StageOptions) => {
       const text = takeText(makeTake(full, clock));
       return { text, sha256: await sha256Hex(text), ticks: full.ticks, bytes: text.length };
     },
+    /** For `npm run budget` only: hides or shows one part of the test scene to learn what it costs. */
+    measure: { part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false },
     /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
     stats: () => ({
       ...last,

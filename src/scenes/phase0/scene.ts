@@ -121,6 +121,8 @@ export interface Phase0Scene {
   /** Puts what is never stepped (hands, the chip, smoke, fan, lamp, the player's eyes) at a tick that may fall between two. */
   applyMoving(seed: number, take: Take, tick: number): void;
   setDiagnostic(name: string): void;
+  /** For `npm run budget`: hides or shows one part (`heads`, `smoke`, `shadows`) to learn what it costs. */
+  setPart(part: string, on: boolean): boolean;
   dispose(): void;
 }
 
@@ -464,6 +466,13 @@ export const buildPhase0Scene = async (set: AssetSet): Promise<Phase0Scene> => {
     setDiagnostic(name) {
       scene.overrideMaterial = name === "standins" ? standInColour : name === "normals" ? normalMaterial : null;
       smoke.visible = name !== "standins" && name !== "normals";
+    },
+    setPart(part, on) {
+      if (part === "heads") for (const p of puppets) p.head.visible = on;
+      else if (part === "smoke") smoke.visible = on;
+      else if (part === "shadows") lamp.castShadow = on;
+      else return false;
+      return true;
     },
     dispose() {
       scene.traverse((o) => {
