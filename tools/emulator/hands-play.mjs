@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// node tools/emulator/hands-play.mjs [--seeds 2,4,5,7,3,8] [--ticks 12000]
+// node tools/emulator/hands-play.mjs [--seeds 2,4,5,7,3,8] [--ticks 12000] [--table real|fake]
 // Plays one whole hand of poker for each seed with EMULATED tracked hands (IWER, Meta Quest 3 profile):
 // starts a Vite server on the repo root, opens tools/emulator/hands.html in the workspace's headless
 // browser, steps every tick itself and writes tools/emulator/records/emulator_hands.json.
-// The table is the fake one of src/hands/fake-table.ts until src/scenes/table is merged.
+// The table is the real one (src/scenes/table through src/hands/table-port.ts); --table fake stands the
+// run on src/hands/fake-table.ts instead.
 // The emulator is not a headset: what a real Quest 3 does stays UNKNOWN.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -32,6 +33,7 @@ const flag = (name, fallback) => {
 };
 const seeds = String(flag("seeds", "2,4,5,7,3,8")).split(",").map(Number);
 const maxTicks = Number(flag("ticks", 12000));
+const table = flag("table", "real") === "fake" ? "fake" : "real";
 const chunk = 600;
 
 const freePort = () =>
@@ -67,7 +69,7 @@ for (const seed of seeds) {
     await page.waitForFunction(() => window.emuHands, null, { timeout: 180000 });
     await page.evaluate(() => window.emuHands.ready);
     if (!fit) fit = await page.evaluate(() => window.emuHands.fit());
-    await page.evaluate((s) => window.emuHands.start(s), seed);
+    await page.evaluate(([s, t]) => window.emuHands.start(s, t), [seed, table]);
     let r = null;
     for (let done = 0; done < maxTicks; done += chunk) {
       r = await page.evaluate((n) => window.emuHands.run(n), chunk);
@@ -108,8 +110,29 @@ for (const seed of seeds) {
 }
 await server.close();
 
+const tableWords = table === "real" ? "the real table of src/scenes/table (read through src/hands/table-port.ts)" : "the FAKE table of src/hands/fake-table.ts";
+const ended = hands.filter((h) => h.handEnded);
 const out = {
-  what: "One whole hand of poker for each seed, played by emulated tracked hands (IWER, Meta Quest 3 profile) against the real game and the FAKE table of src/hands/fake-table.ts. The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  what: `One whole hand of poker for each seed, played by emulated tracked hands (IWER, Meta Quest 3 profile) against the real game and ${tableWords}. The emulator is not a headset: what a real Quest 3 does is UNKNOWN.`,
+  // What the Phase 2 gate reads: a whole hand reached its end by emulated tracked hands, on which commit, with which device profile.
+  gate: {
+    line: "emulator, not a headset",
+    aWholeHandReachedItsEnd: hands.length > 0 && ended.length === hands.length,
+    seedsPlayed: hands.map((h) => h.seed),
+    seedsEnded: ended.map((h) => h.seed),
+    deviceProfile: info?.profile ?? null,
+    emulator: `iwer ${version("iwer")}`,
+    table,
+    game: "real (src/game/system.ts)",
+    commit: commit() + (dirty() ? "+changes" : ""),
+    everyTick: {
+      ticksWithoutJoints: hands.reduce((n, h) => n + (h.everyTick?.ticksWithoutJoints ?? 0), 0),
+      minBetweenHandsM: Math.min(...hands.map((h) => h.everyTick?.minBetweenHandsM ?? Infinity)),
+      minHandToHeadM: Math.min(...hands.map((h) => h.everyTick?.minHandToHeadM ?? Infinity)),
+      maxUnderFeltM: Math.max(...hands.map((h) => h.everyTick?.maxUnderFeltM ?? -Infinity)),
+      skippedSteps: hands.reduce((n, h) => n + (h.skipped?.length ?? 0), 0),
+    },
+  },
   label: "MEASURED on this machine by tools/emulator/hands-play.mjs",
   when: mountainTime(),
   commit: commit() + (dirty() ? "+changes" : ""),
