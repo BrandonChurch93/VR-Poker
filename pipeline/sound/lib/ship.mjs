@@ -135,6 +135,26 @@ export const keptPieceFile = (sourceDir, id, n) => [`${id}.piece${n}.remake.wav`
  * is trimmed to its sound; the pieces are brought to one loudness at no cost; each piece's record gives its
  * start, its length and how bright it is. No row ships with fewer pieces than it keeps.
  */
+/** A gap this long under the silence line parts two events of a piece (M29); a run shorter than PIECE_MIN_SECONDS is no event. */
+export const EVENT_GAP_SECONDS = 0.03;
+/**
+ * The manager's call M29: of a piece that holds more events than the row asks for, which stretch is kept. `parts`
+ * are the sounding parts of the piece at EVENT_GAP_SECONDS. The first `want` events, unless the first begins with
+ * the call's file (no silence of PIECE.lead and its fade before it): then the last `want`. The cut stops in the
+ * silence before the next sound. Null where the piece does not hold more events than asked. Pure.
+ */
+export const eventsToKeep = (parts, want, fileSeconds) => {
+  const events = parts.filter((p) => p.end - p.start >= PIECE_MIN_SECONDS);
+  if (events.length <= want) return null;
+  const firstBeginsWithFile = events[0].start < PIECE.lead + PIECE.fadeIn;
+  const kept = firstBeginsWithFile ? events.slice(-want) : events.slice(0, want);
+  const before = parts.filter((p) => p.end <= kept[0].start).pop();
+  const after = parts.find((p) => p.start >= kept[kept.length - 1].end);
+  const start = Math.max(0, before ? before.end : 0, kept[0].start - PIECE.lead);
+  const end = Math.min(fileSeconds, after ? after.start : fileSeconds, kept[kept.length - 1].end + PIECE.tail);
+  return { events, kept, which: firstBeginsWithFile ? "last" : "first", firstBeginsWithFile, start, end, silenceAfter: after ? { from: kept[kept.length - 1].end, to: after.start } : null, silenceBefore: before ? { from: before.end, to: kept[0].start } : null };
+};
+
 const shipPieces = (row, ctx) => {
   const entries = [];
   const lines = [];
@@ -146,8 +166,12 @@ const shipPieces = (row, ctx) => {
     const state = ctx.pieceState ? ctx.pieceState(row.id, n) : src ? "bought" : "waiting";
     if (!src || state !== "bought") continue;
     const d = decode(src);
-    const k = keptOf(d.mono, d.rate, ctx.checks, ek.kind);
+    let k = keptOf(d.mono, d.rate, ctx.checks, ek.kind);
     if (!k) continue;
+    // M29: a piece named in pipeline/sound/piece-cuts.json that holds more events than the row asks for is cut at a silence, at no cost.
+    const ask = ctx.pieceCuts?.[row.id];
+    const two = ask && ask.pieces.includes(n) ? eventsToKeep(soundingParts(d.mono, d.rate, ctx.checks, EVENT_GAP_SECONDS), ask.events, d.seconds) : null;
+    if (two) k = { ...k, start: two.kept[0].start, end: two.kept[two.kept.length - 1].end, two: { ...two, decision: ask.decision, asked: ask.events } };
     const part = d.mono.subarray(Math.round(k.start * d.rate), Math.round(k.end * d.rate));
     found.push({ n, src, d, k, seconds: k.end - k.start, loudDb: loudDb(part, d.rate), peakDb: db(peak(part)), brightHz: brightHz(part, d.rate) });
   }
@@ -163,10 +187,14 @@ const shipPieces = (row, ctx) => {
   lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB), so they are within ${LEVEL_WITHIN_DB} dB of each other`);
   found.forEach((p, i) => {
     const gainDb = level.gains[i];
-    const start = Math.max(0, p.k.start - PIECE.lead);
-    const end = Math.min(p.d.seconds, p.k.end + PIECE.tail);
+    const start = p.k.two ? p.k.two.start : Math.max(0, p.k.start - PIECE.lead);
+    const end = p.k.two ? p.k.two.end : Math.min(p.d.seconds, p.k.end + PIECE.tail);
     const seconds = end - start;
     const id = `${row.id}.${p.n}`;
+    const t3 = (x) => x.toFixed(3);
+    const twoFlag = p.k.two
+      ? [`the piece held ${p.k.two.events.length} events where the row asks for ${p.k.two.asked} (starts ${p.k.two.events.map((e) => t3(e.start)).join(", ")} s, MEASURED): it was cut at a measured silence to the ${p.k.two.which} ${p.k.two.asked} at no cost (${p.k.two.decision}); the whole piece is kept in audio/sfx/source/`]
+      : [];
     const filters = [...(gainDb ? [`volume=${gainDb}dB`] : []), `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
     const files = {};
     // What the shipped file should hold: the cut with the same two fades the encoder is given. The read-back is
@@ -191,9 +219,10 @@ const shipPieces = (row, ctx) => {
     // A shipped file whose read-back from disk did not pass is named to listen to first; no number is changed for it
     // (the lead, Dec 2, 2026, 2:39 AM MT: MEASURED on peanut.bowl.2.ogg and peanut.leather.1.ogg, a quiet tail the Opus set holds 7 to 8 dB lower).
     const readBackFlag = ctx.sets.filter((set) => files[set.name] && files[set.name].readBack && !files[set.name].readBack.pass).map((set) => `the read-back of its ${set.name} file from disk did not pass (${files[set.name].readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ").slice(0, 400)}); the take itself passed the kit's machine checks`);
-    const listenFirst = [...(far[i] ?? []), ...edgeFlag, ...readBackFlag];
+    const listenFirst = [...twoFlag, ...(far[i] ?? []), ...edgeFlag, ...readBackFlag];
     entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, own), take_file: path.basename(p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
     lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (a number of the piece stands out; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
+    if (p.k.two) lines.push(`- \`${id}\`: ${p.k.two.decision}, cut at a silence at no cost: the call holds ${p.k.two.events.length} events (${p.k.two.events.map((e) => `${t3(e.start)} to ${t3(e.end)}`).join(", ")} s; silence is ${ctx.checks.silenceBelowPeakDb} dB under the piece's own peak, a gap of ${EVENT_GAP_SECONDS} s or longer parts two events), the row asks for ${p.k.two.asked}. Kept: the ${p.k.two.which} ${p.k.two.asked}${p.k.two.firstBeginsWithFile ? ` (the first event begins ${t3(p.k.two.events[0].start)} s into the call's file, with no silence before it)` : ""}; cut ${t3(start)} to ${t3(end)} s${p.k.two.silenceAfter ? `, ending in the silence ${t3(p.k.two.silenceAfter.from)} to ${t3(p.k.two.silenceAfter.to)} s` : ""}${p.k.two.silenceBefore ? `, starting in the silence ${t3(p.k.two.silenceBefore.from)} to ${t3(p.k.two.silenceBefore.to)} s` : ""}. The whole piece is kept for Brandon: \`${path.relative(ctx.root, p.src)}\``);
     lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
   });
   return { entries, lines, notShipped };

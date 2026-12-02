@@ -708,7 +708,7 @@
      "file": "sfx/table.knock.1",
      "seconds": 0.53,
      "loop": null,
-     "peakDb": -5.6,
+     "peakDb": -4.8,
      "index": 0,
      "id": "table.knock.1",
      "take": 1,
@@ -716,9 +716,9 @@
     },
     {
      "file": "sfx/table.knock.2",
-     "seconds": 0.91,
+     "seconds": 0.55,
      "loop": null,
-     "peakDb": -1.9,
+     "peakDb": -3.7,
      "index": 1,
      "id": "table.knock.2",
      "take": 1,
@@ -726,9 +726,9 @@
     },
     {
      "file": "sfx/table.knock.3",
-     "seconds": 0.73,
+     "seconds": 0.46,
      "loop": null,
-     "peakDb": -7.2,
+     "peakDb": -5.9,
      "index": 2,
      "id": "table.knock.3",
      "take": 1,
@@ -736,9 +736,9 @@
     },
     {
      "file": "sfx/table.knock.4",
-     "seconds": 0.72,
+     "seconds": 0.45,
      "loop": null,
-     "peakDb": -2.8,
+     "peakDb": -2.2,
      "index": 3,
      "id": "table.knock.4",
      "take": 1,
@@ -3970,10 +3970,29 @@
   },
   {
    "row": "table.knock",
+   "id": "table.knock.2",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
+   "why": [
+    "the piece held 3 events where the row asks for 2 (starts 0.050, 0.410, 0.790 s, MEASURED): it was cut at a measured silence to the first 2 at no cost (M29); the whole piece is kept in audio/sfx/source/",
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
+    "the manager's answer (M28): no remake; it ships, named with the tool's words"
+   ]
+  },
+  {
+   "row": "table.knock",
    "id": "table.knock.3",
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
-    "its brightness 256 Hz against the row's middle 580 Hz"
+    "the piece held 3 events where the row asks for 2 (starts 0.110, 0.360, 0.640 s, MEASURED): it was cut at a measured silence to the first 2 at no cost (M29); the whole piece is kept in audio/sfx/source/",
+    "its brightness 254 Hz against the row's middle 580 Hz"
+   ]
+  },
+  {
+   "row": "table.knock",
+   "id": "table.knock.4",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
+   "why": [
+    "the piece held 3 events where the row asks for 2 (starts 0.010, 0.280, 0.510 s, MEASURED): it was cut at a measured silence to the last 2 at no cost (M29); the whole piece is kept in audio/sfx/source/"
    ]
   },
   {
@@ -4114,15 +4133,6 @@
    "order": "two of three blind descriptions name something in must_not",
    "why": [
     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a jacket\" (fails, a); 2: \"Rustling.\"; 3: \"A zipper and clothing rustling.\" (fails, a)"
-   ]
-  },
-  {
-   "row": "table.knock",
-   "id": "table.knock.2",
-   "order": "two of three blind descriptions name something in must_not",
-   "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
-    "the manager's answer (M28): no remake; it ships, named with the tool's words"
    ]
   },
   {
@@ -8827,7 +8837,7 @@
     "source": "audio/sfx/cuts/table.knock.piece1.wav",
     "take_file": "table.knock.piece1.wav",
     "machineChecks": "passed",
-    "gainDb": -0.6,
+    "gainDb": 0,
     "cut": {
      "start": 0.13,
      "end": 0.66
@@ -8843,35 +8853,35 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/table.knock.1.ogg",
-      "bytes": 8627,
-      "sha256": "2c18603eb4d65f2a",
+      "bytes": 8457,
+      "sha256": "3de0cebfba1fc5b5",
       "seconds": 0.53,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.6,
+      "peakDb": -4.8,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 25440 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.530 s on disk against 0.530 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/table.knock.1.mp3",
       "bytes": 14420,
-      "sha256": "dfc1c3e2a8e975ad",
+      "sha256": "d5cee3cdfa6a7afa",
       "seconds": 0.53,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.8,
+      "peakDb": -5.2,
       "readBack": {
        "pass": true,
        "lines": [
         "PASS: the shipped file decodes: 25440 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.530 s on disk against 0.530 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.2 dB against -4.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -8892,59 +8902,60 @@
     "source": "audio/sfx/cuts/table.knock.piece2.wav",
     "take_file": "table.knock.piece2.wav",
     "machineChecks": "passed",
-    "gainDb": 5.3,
+    "gainDb": 6.1,
     "cut": {
      "start": 0.04,
-     "end": 0.95
+     "end": 0.59
     },
     "sounding": {
      "start": 0.01,
-     "end": 0.88
+     "end": 0.52
     },
-    "seconds": 0.91,
+    "seconds": 0.55,
     "held": 1,
-    "loudDb": -25.3,
-    "brightHz": 673,
+    "loudDb": -25.5,
+    "brightHz": 653,
+    "listenFirst": [
+     "the piece held 3 events where the row asks for 2 (starts 0.050, 0.410, 0.790 s, MEASURED): it was cut at a measured silence to the first 2 at no cost (M29); the whole piece is kept in audio/sfx/source/",
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
+     "the manager's answer (M28): no remake; it ships, named with the tool's words"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/table.knock.2.ogg",
-      "bytes": 15790,
-      "sha256": "1067ecc703608a6a",
-      "seconds": 0.91,
+      "bytes": 10304,
+      "sha256": "531f9e16d53cbfe9",
+      "seconds": 0.55,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -1.9,
+      "peakDb": -3.7,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 26400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.550 s on disk against 0.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/table.knock.2.mp3",
-      "bytes": 23060,
-      "sha256": "afcc110e7e898da2",
-      "seconds": 0.91,
+      "bytes": 14420,
+      "sha256": "9daea1f9a7146f0d",
+      "seconds": 0.55,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -2.3,
+      "peakDb": -4.1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 26400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.550 s on disk against 0.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
-    },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
-     "the manager's answer (M28): no remake; it ships, named with the tool's words"
-    ]
+    }
    },
    {
     "id": "table.knock.3",
@@ -8958,54 +8969,55 @@
     "source": "audio/sfx/cuts/table.knock.piece3.wav",
     "take_file": "table.knock.piece3.wav",
     "machineChecks": "passed",
-    "gainDb": -3.2,
+    "gainDb": -2.2,
     "cut": {
      "start": 0.1,
-     "end": 0.83
+     "end": 0.56
     },
     "sounding": {
      "start": 0.01,
-     "end": 0.7
+     "end": 0.43
     },
-    "seconds": 0.73,
+    "seconds": 0.46,
     "held": 1,
-    "loudDb": -16.8,
-    "brightHz": 256,
+    "loudDb": -17.2,
+    "brightHz": 254,
     "listenFirst": [
-     "its brightness 256 Hz against the row's middle 580 Hz"
+     "the piece held 3 events where the row asks for 2 (starts 0.110, 0.360, 0.640 s, MEASURED): it was cut at a measured silence to the first 2 at no cost (M29); the whole piece is kept in audio/sfx/source/",
+     "its brightness 254 Hz against the row's middle 580 Hz"
     ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/table.knock.3.ogg",
-      "bytes": 9177,
-      "sha256": "b67b6b7c85b389a4",
-      "seconds": 0.73,
+      "bytes": 6210,
+      "sha256": "75f6c87f32f551a9",
+      "seconds": 0.46,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -7.2,
+      "peakDb": -5.9,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 2.6 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.1 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 1.9 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/table.knock.3.mp3",
-      "bytes": 19028,
-      "sha256": "62f3e94f680204d2",
-      "seconds": 0.73,
+      "bytes": 12692,
+      "sha256": "3166d942436cc537",
+      "seconds": 0.46,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -7.2,
+      "peakDb": -6.2,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 35040 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.730 s on disk against 0.730 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.4 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.1 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -9023,51 +9035,54 @@
     "source": "audio/sfx/cuts/table.knock.piece4.wav",
     "take_file": "table.knock.piece4.wav",
     "machineChecks": "passed",
-    "gainDb": -1.7,
+    "gainDb": -1.2,
     "cut": {
-     "start": 0,
+     "start": 0.27,
      "end": 0.72
     },
     "sounding": {
      "start": 0.01,
-     "end": 0.69
+     "end": 0.42
     },
-    "seconds": 0.72,
+    "seconds": 0.45,
     "held": 1,
     "loudDb": -18.2,
-    "brightHz": 635,
+    "brightHz": 629,
+    "listenFirst": [
+     "the piece held 3 events where the row asks for 2 (starts 0.010, 0.280, 0.510 s, MEASURED): it was cut at a measured silence to the last 2 at no cost (M29); the whole piece is kept in audio/sfx/source/"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/table.knock.4.ogg",
-      "bytes": 10083,
-      "sha256": "31479f4b8347b970",
-      "seconds": 0.72,
+      "bytes": 7155,
+      "sha256": "aeb818808d0fd476",
+      "seconds": 0.45,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -2.8,
+      "peakDb": -2.2,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 2.2 dB under its source (allowed 6 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/table.knock.4.mp3",
-      "bytes": 18452,
-      "sha256": "462636b963e02a28",
-      "seconds": 0.72,
+      "bytes": 12116,
+      "sha256": "336401d8edc35d2e",
+      "seconds": 0.45,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -3,
+      "peakDb": -2.5,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 9 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
