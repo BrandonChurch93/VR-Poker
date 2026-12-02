@@ -72,6 +72,41 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `money.roll.piece3.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A page turning" (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A printer printing." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Someone using a stapler." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:30 AM MT
+- The row asks for: a fat rubber-banded roll of bills landing on felt with a soft heavy thud. It must not be: coins.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1, 2 and 3 name another thing and miss what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `money.roll.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Scissors cutting." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A coin dropping on a hard surface." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A ratchet clicking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:30 AM MT
+- The row asks for: a fat rubber-banded roll of bills landing on felt with a soft heavy thud. It must not be: coins.
+- The buyer's reading of the texts side by side: FAILED, two of three: description 2 names something the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `money.roll.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: no description came back ("No audio was provided."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:31 AM MT
+  - 4: "A zipper zipping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:31 AM MT
+  - 5: "Typing on a manual typewriter." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 6: no description came back ("No audio was provided."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:30 AM MT
+  - 7: no description came back ("Silence. No audio was provided."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:31 AM MT
+  - 8: "Scissors cutting" (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:32 AM MT
+- The row asks for: a fat rubber-banded roll of bills landing on felt with a soft heavy thud. It must not be: coins.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 4, 5 and 8 name another thing and miss what the row asks for; asks 1, 2, 3, 6, 7 came back with no description and are written not run. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

@@ -49,6 +49,27 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `catch.palm.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Hands clapping." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A hand clap." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A clapperboard snapping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:33 AM MT
+- The row asks for: a small object caught in a palm: one soft slap. It must not be: a baseball glove pop.
+- The buyer's reading of the texts side by side: not failed: descriptions 1 and 2 name the row's thing or its kind of sound and nothing the row must not be; description 3 names another thing and misses what the row asks for; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `catch.palm.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A single clap." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A clapperboard snapping." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: no description came back ("Nothing."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, 3:34 AM MT
+  - 4: "A hand clap." (does not fail); asked Dec 2, 2026, 3:35 AM MT
+- The row asks for: a small object caught in a palm: one soft slap. It must not be: a baseball glove pop.
+- The buyer's reading of the texts side by side: not failed: descriptions 1 and 4 name the row's thing or its kind of sound and nothing the row must not be; description 2 names another thing and misses what the row asks for; ask 3 came back with no description and is written not run; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

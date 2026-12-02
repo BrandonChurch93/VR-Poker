@@ -43,6 +43,26 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `pour.short.take2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Liquid pouring" (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Rapid clicking and water splashing." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A dog drinking water." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: whiskey poured into a tumbler for about a second, the bottle neck gulping once. It must not be: soda fizz, ice, water into a sink.
+- The buyer's reading of the texts side by side: not failed: description 1 names the row's thing or its kind of sound and nothing the row must not be; descriptions 2 and 3 name another thing and miss what the row asks for; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `pour.short.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Pouring liquid." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Pouring liquid." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Liquid being poured." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: whiskey poured into a tumbler for about a second, the bottle neck gulping once. It must not be: soda fizz, ice, water into a sink.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

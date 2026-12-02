@@ -72,6 +72,37 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `lighter.close.piece2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A lighter being struck." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Striking a lighter." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A lighter striking." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.close.piece1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A clicking sound." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: no description came back ("Silence."): not run, the tool's fault, neither a pass nor a fail; asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A clicking sound." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+  - 4: "A zipper." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1 and 3 name the row's thing or its kind of sound and nothing the row must not be; description 4 names another thing and misses what the row asks for; ask 2 came back with no description and is written not run; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `lighter.close.piece3.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Lighting a lighter." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A lighter being lit." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A lighter being struck." (does not fail); asked Dec 2, 2026, 3:28 AM MT
+- The row asks for: the lid snapping shut: a short heavy metal clack. It must not be: a plastic click.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

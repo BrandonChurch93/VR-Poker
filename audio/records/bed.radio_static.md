@@ -55,6 +55,26 @@
   - PASS: the loop's join: the step from the last sample to the first is 0.00040; the largest step between neighbours within 0.05 s of the join is 0.00224 (allowed 1 times that)
   - PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.43 dB apart; allowed 1 dB)
 
+## `bed.radio_static.take1.remake.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Static." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Geiger counter clicking." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "White noise." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: the soft hiss and faint crackle of an AM transistor radio between words. It must not be: white noise blast, tuning squeals, digital artefacts.
+- The buyer's reading of the texts side by side: not failed: description 1 names the row's thing or its kind of sound and nothing the row must not be; description 3 names something the row must not be; description 2 names another thing and misses what the row asks for; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `bed.radio_static.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Static and white noise." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A train chugging." (FAILS, (b) misses the thing the row asks for); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "White noise." (FAILS, (a) names something the row must not be); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: the soft hiss and faint crackle of an AM transistor radio between words. It must not be: white noise blast, tuning squeals, digital artefacts.
+- The buyer's reading of the texts side by side: FAILED, two of three: descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for. The mark is HELD by Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT): the ledger row is not marked, no remake is bought on this description, the take stays in the shipped sets and is named to listen to first, until the manager has seen `audio/records/DESCRIBED.md`. The letter of the rule is one command away: `node pipeline/sound/described.mjs --apply-held`
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

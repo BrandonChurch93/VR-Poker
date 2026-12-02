@@ -55,6 +55,26 @@
   - PASS: the loop's join: the step from the last sample to the first is 0.00072; the largest step between neighbours within 0.05 s of the join is 0.01047 (allowed 1 times that)
   - PASS: the loop's two ends: the first second is -42.1 dB and the last -42.0 dB (0.17 dB apart; allowed 1 dB)
 
+## `bed.neon.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A continuous humming sound." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A continuous buzzing sound" (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A steady buzzing sound." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: a neon sign transformer: a steady 60-cycle buzz with a faint glassy edge. It must not be: sci-fi hum, synth tone, crackling arcs.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `bed.neon.take1.remake.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A low, continuous humming sound." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A continuous low humming noise." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A steady, low-frequency hum." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: a neon sign transformer: a steady 60-cycle buzz with a faint glassy edge. It must not be: sci-fi hum, synth tone, crackling arcs.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

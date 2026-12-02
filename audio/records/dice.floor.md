@@ -131,6 +131,16 @@
 - The buyer's reading of the texts side by side: not failed: names dice rolling and nothing the row must not be
 - Listening: UNKNOWN (nobody in the build can hear).
 
+## `dice.floor.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Dice rolling." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Rolling dice." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Rolling dice." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: one die bouncing on a wood floor and rolling off into a corner. It must not be: marbles.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

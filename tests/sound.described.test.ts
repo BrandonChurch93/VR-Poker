@@ -53,3 +53,72 @@ describe("a failed description stays the last word on a take (the lead's ruling 
     expect(failedByDescription(undefined)).toBe(false);
   });
 });
+
+describe("every answer on the record, the mark held (the lead's Decision B34, Dec 2, 2026, 3:22 AM MT)", () => {
+  const ask = (c: "p" | "a" | "b" | "n") => (c === "n" ? { heard: "No audio was provided.", fails: false, notRun: true } : { heard: "x", fails: c !== "p", ...(c === "p" ? {} : { half: c }) });
+  it("an answer that is no description at all is known as one, and a description is not", async () => {
+    // @ts-expect-error a plain module with no types
+    const { isNoDescription } = await import("../pipeline/sound/lib/described.mjs");
+    for (const t of ["Nothing.", "Silence.", "No audio file was provided. Please attach the audio.", "Nothing. (No audio file was provided or attached).", "No audio provided.", ""]) expect(isNoDescription(t)).toBe(true);
+    for (const t of ["Glass breaking.", "Silence followed by a click.", "A clock ticking, nothing else."]) expect(isNoDescription(t)).toBe(false);
+  });
+  it("an ask that was not run counts neither as a pass nor as a fail; the rule of addendum 006 holds on the rest", async () => {
+    // @ts-expect-error a plain module with no types
+    const { takeVerdict } = await import("../pipeline/sound/lib/described.mjs");
+    expect(takeVerdict([ask("p")])).toMatchObject({ verdict: "not failed", failed: false, listenFirst: false });
+    expect(takeVerdict([ask("n"), ask("p"), ask("b"), ask("b")])).toMatchObject({ verdict: "not failed", failed: false, listenFirst: true });
+    expect(takeVerdict([ask("b"), ask("p"), ask("p")])).toMatchObject({ verdict: "not failed: one fail of three", failed: false, listenFirst: true });
+    expect(takeVerdict([ask("b"), ask("n"), ask("p"), ask("b")])).toMatchObject({ verdict: "failed: two of three", failed: true, half: "b" });
+    expect(takeVerdict([ask("b"), ask("a"), ask("p")])).toMatchObject({ verdict: "failed: two of three", failed: true, half: "a" });
+    expect(takeVerdict([ask("n"), ask("n"), ask("n"), ask("n")])).toMatchObject({ verdict: "not run", failed: false });
+    expect(takeVerdict([ask("b"), ask("p"), ask("n"), ask("n"), ask("n"), ask("n")])).toMatchObject({ verdict: "not decided: an ask was not run", failed: false });
+    // A fourth description is never counted: two of the first three decide.
+    expect(takeVerdict([ask("b"), ask("p"), ask("p"), ask("b")])).toMatchObject({ verdict: "not failed: one fail of three" });
+  });
+  it("a held take leaves its ledger row as it is; the letter, applied, marks exactly the held takes and nothing else", async () => {
+    // @ts-expect-error a plain module with no types
+    const { applyHeld, failedByDescription, HELD_BY, DESCRIBED_MARK } = await import("../pipeline/sound/lib/described.mjs");
+    const ledger = [
+      { ...row("take 1 of 1; kept keys.drop.piece1.wav; checks passed"), row_id: "keys.drop" },
+      { ...row("take 1 of 1; kept keys.drop.piece2.wav; checks passed"), row_id: "keys.drop" },
+      row(described),
+    ];
+    const data = [
+      { file: "keys.drop.piece1.wav", row: "keys.drop", verdict: "failed: two of three", held: HELD_BY, why: "descriptions 1 and 2 name another thing; and more", when: "Dec 2, 2026, 3:40 AM MT" },
+      { file: "keys.drop.piece2.wav", row: "keys.drop", verdict: "not failed", why: "", when: "Dec 2, 2026, 3:40 AM MT" },
+      { file: "beer.cap.take1.wav", row: "beer.cap", verdict: "failed: two of three", why: "they name a can", when: "Dec 2, 2026, 2:28 AM MT" },
+    ];
+    // Held: the plan still reads the piece as bought, so the row ships and no remake is due.
+    expect(unitState(ledger, "keys.drop", "sound", 1).state).toBe("bought");
+    const r = applyHeld(data, ledger);
+    expect(r.marked).toEqual(["keys.drop.piece1.wav"]);
+    expect(failedByDescription(r.rows[0].note)).toBe(true);
+    expect(r.rows[0].note.split(DESCRIBED_MARK)).toHaveLength(2);
+    expect(r.rows[0].note).not.toContain("thing; and");
+    expect(r.rows[1]).toEqual(ledger[1]);
+    expect(r.rows[2]).toEqual(ledger[2]);
+    expect(r.data[0].held).toBeUndefined();
+    expect(r.data[0].wasHeldBy).toBe(HELD_BY);
+    // The input is not written into, and a second run marks nothing more.
+    expect(ledger[0].note).toBe("take 1 of 1; kept keys.drop.piece1.wav; checks passed");
+    expect(applyHeld(r.data, r.rows).marked).toEqual([]);
+  });
+  it("a held take is named to listen to first with the tool's words; a flag of an earlier run is taken away", async () => {
+    // @ts-expect-error a plain module with no types
+    const { withDescribedFlags, describedFlags, HELD_BY, DESCRIBED_FLAG } = await import("../pipeline/sound/lib/described.mjs");
+    const data = [
+      { file: "keys.drop.piece1.wav", verdict: "failed: two of three", held: HELD_BY, listenFirst: true, heard: [{ heard: "A lighter being struck.", fails: true, half: "b" }, { heard: "No audio was provided.", fails: false, notRun: true }, { heard: "Keys.", fails: false }, { heard: "A zipper.", fails: true, half: "b" }] },
+      { file: "keys.drop.piece2.wav", verdict: "not failed", heard: [{ heard: "Keys jingling.", fails: false }] },
+    ];
+    expect([...describedFlags(data).keys()]).toEqual(["keys.drop.piece1.wav"]);
+    const plain = { id: "keys.drop.2", take_file: "keys.drop.piece2.wav" };
+    const out = withDescribedFlags([{ id: "keys.drop.1", take_file: "keys.drop.piece1.wav", listenFirst: ["far from the others", `${DESCRIBED_FLAG}: an older flag`] }, plain], data);
+    expect(out[0].listenFirst).toHaveLength(2);
+    expect(out[0].listenFirst[0]).toBe("far from the others");
+    expect(out[0].listenFirst[1]).toContain("STATED by a tool, not a hearing");
+    expect(out[0].listenFirst[1]).toContain("failed two of three, the mark held by Decision B34");
+    expect(out[0].listenFirst[1]).toContain('1: "A lighter being struck." (fails, b); 2: no description came back (not run); 3: "Keys."; 4: "A zipper." (fails, b)');
+    // A take with nothing to say is left exactly as it was.
+    expect(out[1]).toBe(plain);
+  });
+});

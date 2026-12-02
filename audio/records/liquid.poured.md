@@ -23,6 +23,16 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `liquid.poured.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "Pouring liquid into a glass." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Liquid pouring into a glass." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Liquid pouring." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: liquid poured slowly onto a head and running off cloth. It must not be: a shower.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

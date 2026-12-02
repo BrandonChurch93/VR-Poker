@@ -1,0 +1,4960 @@
+{
+ "note": "The kept takes that fail two of three blind descriptions, with the mark held (Decision B34). STATED by a tool, not a hearing. Written by node pipeline/sound/described.mjs; the marks are applied by `node pipeline/sound/described.mjs --apply-held`.",
+ "counts": {
+  "takesDescribed": 217,
+  "notFailedAtTheFirstAsk": 52,
+  "notFailedOneFailOfThree": 4,
+  "failedTwoOfThreeHeld": 159,
+  "failedNamesAMustNot_a": 16,
+  "failedOnlyMissesSoundsLike_b": 143,
+  "failedTwoOfThreeMarked": 2,
+  "notRun": 0,
+  "notDecided": 0,
+  "notDescribedYet": 0,
+  "asksWithNoDescription": 108
+ },
+ "rows": [
+  {
+   "file": "bed.street.take1.wav",
+   "row": "bed.street",
+   "piece": "1",
+   "sounds_like": "a city street at night heard through a wall: a far wash of traffic, nothing close",
+   "must_not": "birds, rain, crowds, anything that sounds like daytime",
+   "asks": [
+    {
+     "heard": "Water flowing and splashing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A street sweeper truck operating.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Rain",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "bed.radio_static.take1.wav",
+   "row": "bed.radio_static",
+   "piece": "1",
+   "sounds_like": "the soft hiss and faint crackle of an AM transistor radio between words",
+   "must_not": "white noise blast, tuning squeals, digital artefacts",
+   "asks": [
+    {
+     "heard": "Static and white noise.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A train chugging.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "White noise.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "bed.room_tone.take1.wav",
+   "row": "bed.room_tone",
+   "piece": "1",
+   "sounds_like": "the quiet of a closed back room late at night: faint air, a low building hum, a refrigerator compressor somewhere beyond the wall",
+   "must_not": "hiss, wind, drones that sound musical, any event you could point at",
+   "asks": [
+    {
+     "heard": "Airplane cabin humming.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "An engine running.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A continuous engine hum.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.drop.take1.wav",
+   "row": "money.drop",
+   "piece": "1",
+   "sounds_like": "a banded stack of bills landing on other bills: a dull papery pat",
+   "must_not": "coins, chips clattering",
+   "asks": [
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Tearing paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.riffle.take2.wav",
+   "row": "cards.riffle",
+   "piece": "2",
+   "sounds_like": "a worn deck riffled on felt, then the bridge falling together, done by a man who has done it ten thousand times",
+   "must_not": "casino machine shuffler, plastic cards slapping, too fast to follow",
+   "asks": [
+    {
+     "heard": "Flipping pages of a book",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Flipping through a book.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Flipping pages.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.rake.take2.wav",
+   "row": "money.rake",
+   "piece": "2",
+   "sounds_like": "a loose pile of stacks and bills dragged in across felt with both forearms",
+   "must_not": "coins, a cash register, chips",
+   "asks": [
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Scissors cutting paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Sniffing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.rake.take1.wav",
+   "row": "money.rake",
+   "piece": "1",
+   "sounds_like": "a loose pile of stacks and bills dragged in across felt with both forearms",
+   "must_not": "coins, a cash register, chips",
+   "asks": [
+    {
+     "heard": "Sweeping a floor.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A broom sweeping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Sweeping with a broom",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.tip.take1.wav",
+   "row": "glass.tip",
+   "piece": "1",
+   "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "A coin spinning, followed by glass breaking.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Coin spinning and glass breaking.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin spinning followed by glass breaking.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1, 2 and 3 name something the row must not be",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.tip.take2.wav",
+   "row": "glass.tip",
+   "piece": "2",
+   "sounds_like": "a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "Liquid bubbling and glass breaking.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Slurping and a glass clinking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Glass being wiped, then shattering.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1 and 3 name something the row must not be; description 2 names another thing and misses what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beer.crate.take2.wav",
+   "row": "beer.crate",
+   "piece": "2",
+   "sounds_like": "full beer bottles shifting and knocking glass on glass inside a wooden crate",
+   "must_not": "empty bottles in a recycling bin",
+   "asks": [
+    {
+     "heard": "A coin spinning and settling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A cup being set down on a table.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping and settling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.overflow.take1.wav",
+   "row": "pour.overflow",
+   "piece": "1",
+   "sounds_like": "whiskey spilling over the rim and pattering onto felt, then dripping",
+   "must_not": "a waterfall, a bucket",
+   "asks": [
+    {
+     "heard": "Winding a clock.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Winding a watch",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ratcheting mechanism turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "liquid.thrown.take1.wav",
+   "row": "liquid.thrown",
+   "piece": "1",
+   "sounds_like": "a glassful of liquid hitting a face and shirt front: one wet slap, then drips",
+   "must_not": "a bucket of water, a wave, a comic splat",
+   "asks": [
+    {
+     "heard": "A clapperboard snapping and glass shattering.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Glass breaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A sharp snap followed by a clatter.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "liquid.thrown.take2.wav",
+   "row": "liquid.thrown",
+   "piece": "2",
+   "sounds_like": "a glassful of liquid hitting a face and shirt front: one wet slap, then drips",
+   "must_not": "a bucket of water, a wave, a comic splat",
+   "asks": [
+    {
+     "heard": "A match being struck and dropping into water.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Lighting a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A click followed by fizzing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beer.crate.take1.wav",
+   "row": "beer.crate",
+   "piece": "1",
+   "sounds_like": "full beer bottles shifting and knocking glass on glass inside a wooden crate",
+   "must_not": "empty bottles in a recycling bin",
+   "asks": [
+    {
+     "heard": "A coin spinning and settling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A pot lid rattling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Small hard objects clinking and rattling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lamp.swing.take1.wav",
+   "row": "lamp.swing",
+   "piece": "1",
+   "sounds_like": "a ball chain ticking against an enamel metal shade as it swings to rest",
+   "must_not": "wind chimes",
+   "asks": [
+    {
+     "heard": "Clock winding",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silverware clinking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Winding a clock.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.floor.take1.wav",
+   "row": "cards.floor",
+   "piece": "1",
+   "sounds_like": "a few cards slapping and skidding onto a wood floor",
+   "must_not": "a whole deck spraying",
+   "asks": [
+    {
+     "heard": "A mechanical ratcheting sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Crumpling and tearing paper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Tearing paper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "keys.drop.piece2.wav",
+   "row": "keys.drop",
+   "piece": "2",
+   "sounds_like": "a small ring of 1980s metal car keys landing on paper money on felt: a short jingle and stop",
+   "must_not": "a big janitor ring, a modern key fob beep",
+   "asks": [
+    {
+     "heard": "A lighter being struck.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Striking a lighter",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Striking a lighter",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "table.knock.piece2.wav",
+   "row": "table.knock",
+   "piece": "2",
+   "sounds_like": "two knuckles rapping twice on a felt-covered wooden table: low and woody",
+   "must_not": "a door knock, hollow box",
+   "asks": [
+    {
+     "heard": "Someone knocking on a door.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1, 2 and 3 name something the row must not be",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "keys.drop.piece1.wav",
+   "row": "keys.drop",
+   "piece": "1",
+   "sounds_like": "a small ring of 1980s metal car keys landing on paper money on felt: a short jingle and stop",
+   "must_not": "a big janitor ring, a modern key fob beep",
+   "asks": [
+    {
+     "heard": "A sharp click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A pen clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    },
+    {
+     "heard": "A coin being flipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.down_felt.piece4.wav",
+   "row": "glass.down_felt",
+   "piece": "4",
+   "sounds_like": "a heavy-bottomed whiskey tumbler set on felt: a soft low thud",
+   "must_not": "a clink on stone, ice",
+   "asks": [
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking on a door",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking on a door",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.clink.piece2.wav",
+   "row": "glass.clink",
+   "piece": "2",
+   "sounds_like": "two thick tumblers touching at the rim: a short low clink",
+   "must_not": "champagne flutes, a bell-like ring",
+   "asks": [
+    {
+     "heard": "Opening a soda can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A dog barking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Opening a beverage can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.clink.piece3.wav",
+   "row": "glass.clink",
+   "piece": "3",
+   "sounds_like": "two thick tumblers touching at the rim: a short low clink",
+   "must_not": "champagne flutes, a bell-like ring",
+   "asks": [
+    {
+     "heard": "A camera shutter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A short electronic beep.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A camera shutter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.down_felt.piece3.wav",
+   "row": "glass.down_felt",
+   "piece": "3",
+   "sounds_like": "a heavy-bottomed whiskey tumbler set on felt: a soft low thud",
+   "must_not": "a clink on stone, ice",
+   "asks": [
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.glug.piece1.wav",
+   "row": "pour.glug",
+   "piece": "1",
+   "sounds_like": "single soft glugs from the neck of a full glass bottle",
+   "must_not": "water cooler bubbles",
+   "asks": [
+    {
+     "heard": "A drop of water.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A single water drop.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Brushing teeth.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "table.knock.piece1.wav",
+   "row": "table.knock",
+   "piece": "1",
+   "sounds_like": "two knuckles rapping twice on a felt-covered wooden table: low and woody",
+   "must_not": "a door knock, hollow box",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A water drop.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A tongue click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.clink.piece1.wav",
+   "row": "glass.clink",
+   "piece": "1",
+   "sounds_like": "two thick tumblers touching at the rim: a short low clink",
+   "must_not": "champagne flutes, a bell-like ring",
+   "asks": [
+    {
+     "heard": "No audio file was provided. Please attach or upload the audio so I can tell you what is heard.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A camera clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lighter.strike.piece1.wav",
+   "row": "lighter.strike",
+   "piece": "1",
+   "sounds_like": "a flint wheel rasping once and a small flame catching",
+   "must_not": "a gas stove igniter, a match",
+   "asks": [
+    {
+     "heard": "A match being struck.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A lighter striking.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Opening a soda can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; description 1 names something the row must not be; description 3 names another thing and misses what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lighter.strike.piece3.wav",
+   "row": "lighter.strike",
+   "piece": "3",
+   "sounds_like": "a flint wheel rasping once and a small flame catching",
+   "must_not": "a gas stove igniter, a match",
+   "asks": [
+    {
+     "heard": "Finger snapping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided for me to listen to.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A man speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "Rhythmic squeaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 5 name another thing and miss what the row asks for; asks 2, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.glug.piece3.wav",
+   "row": "pour.glug",
+   "piece": "3",
+   "sounds_like": "single soft glugs from the neck of a full glass bottle",
+   "must_not": "water cooler bubbles",
+   "asks": [
+    {
+     "heard": "Nothing. (No audio file was provided or attached).",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "Scissors snipping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "A glass clink.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:27 AM MT"
+    },
+    {
+     "heard": "Zipping a zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 4, 5 and 7 name another thing and miss what the row asks for; asks 1, 2, 3, 6 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.draw.piece1.wav",
+   "row": "cigar.draw",
+   "piece": "1",
+   "sounds_like": "tobacco crackling faintly as the ember brightens",
+   "must_not": "a campfire crackle, paper burning",
+   "asks": [
+    {
+     "heard": "A mosquito buzzing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A golf club hitting a ball followed by rapid camera shutter clicks.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "Typing on a typewriter.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.glug.piece4.wav",
+   "row": "pour.glug",
+   "piece": "4",
+   "sounds_like": "single soft glugs from the neck of a full glass bottle",
+   "must_not": "water cooler bubbles",
+   "asks": [
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A wooden block dropping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided. Please attach or play the audio file so I can tell you what is heard.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    },
+    {
+     "heard": "Nothing is heard, as no audio file was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 5 name another thing and miss what the row asks for; asks 3, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.draw.piece2.wav",
+   "row": "cigar.draw",
+   "piece": "2",
+   "sounds_like": "tobacco crackling faintly as the ember brightens",
+   "must_not": "a campfire crackle, paper burning",
+   "asks": [
+    {
+     "heard": "Scissors snipping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.draw.piece3.wav",
+   "row": "cigar.draw",
+   "piece": "3",
+   "sounds_like": "tobacco crackling faintly as the ember brightens",
+   "must_not": "a campfire crackle, paper burning",
+   "asks": [
+    {
+     "heard": "A clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Velcro ripping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.crack.piece1.wav",
+   "row": "peanut.crack",
+   "piece": "1",
+   "sounds_like": "a dry roasted peanut shell cracked between thumb and finger",
+   "must_not": "a walnut, a bone",
+   "asks": [
+    {
+     "heard": "Opening a soda can",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Opening a can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A soda can opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.head.piece2.wav",
+   "row": "peanut.head",
+   "piece": "2",
+   "sounds_like": "an unshelled peanut bouncing off a bald head: one tiny dull tock",
+   "must_not": "a bonk, a coconut, anything comic",
+   "asks": [
+    {
+     "heard": "Clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "` or similar tags. There are none. * Wait, if there are no audio tags, the user didn't attach an audio file. The user just typed \"00:00\\nIn a few words, what is heard in this recording? Say only what is heard.\" * If the user just typed that",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:37 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.crack.piece3.wav",
+   "row": "peanut.crack",
+   "piece": "3",
+   "sounds_like": "a dry roasted peanut shell cracked between thumb and finger",
+   "must_not": "a walnut, a bone",
+   "asks": [
+    {
+     "heard": "Opening a can and pouring liquid.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Opening a soda can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A can opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.crack.piece4.wav",
+   "row": "peanut.crack",
+   "piece": "4",
+   "sounds_like": "a dry roasted peanut shell cracked between thumb and finger",
+   "must_not": "a walnut, a bone",
+   "asks": [
+    {
+     "heard": "Opening a soda can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Opening a beverage can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Opening a beverage can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.plop.piece2.wav",
+   "row": "peanut.plop",
+   "piece": "2",
+   "sounds_like": "a peanut dropping into a tumbler of whiskey: a small plop and a tick on the glass",
+   "must_not": "a stone into a pond",
+   "asks": [
+    {
+     "heard": "Someone using a stapler.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A sharp, metallic click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.crack.piece2.wav",
+   "row": "peanut.crack",
+   "piece": "2",
+   "sounds_like": "a dry roasted peanut shell cracked between thumb and finger",
+   "must_not": "a walnut, a bone",
+   "asks": [
+    {
+     "heard": "Opening a can and pouring liquid.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Opening a soda can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.head.piece3.wav",
+   "row": "peanut.head",
+   "piece": "3",
+   "sounds_like": "an unshelled peanut bouncing off a bald head: one tiny dull tock",
+   "must_not": "a bonk, a coconut, anything comic",
+   "asks": [
+    {
+     "heard": "Sniffing and kissing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "A computer mouse clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.head.piece1.wav",
+   "row": "peanut.head",
+   "piece": "1",
+   "sounds_like": "an unshelled peanut bouncing off a bald head: one tiny dull tock",
+   "must_not": "a bonk, a coconut, anything comic",
+   "asks": [
+    {
+     "heard": "A metallic clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A clicking sound.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nail clippers.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.plop.piece1.wav",
+   "row": "peanut.plop",
+   "piece": "1",
+   "sounds_like": "a peanut dropping into a tumbler of whiskey: a small plop and a tick on the glass",
+   "must_not": "a stone into a pond",
+   "asks": [
+    {
+     "heard": "A click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A computer mouse clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "dice.roll.piece2.wav",
+   "row": "dice.roll",
+   "piece": "2",
+   "sounds_like": "two small plastic dice tumbling a short way on felt and stopping",
+   "must_not": "a craps table crowd, dice in a cup",
+   "asks": [
+    {
+     "heard": "A coin dropping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin spinning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Dice rolling.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lamp.chain.piece2.wav",
+   "row": "lamp.chain",
+   "piece": "2",
+   "sounds_like": "a ball-chain pull switch: the chain rattling, then one firm click",
+   "must_not": "a modern wall switch",
+   "asks": [
+    {
+     "heard": "A door opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A door opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A door unlocking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:28 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lamp.chain.piece3.wav",
+   "row": "lamp.chain",
+   "piece": "3",
+   "sounds_like": "a ball-chain pull switch: the chain rattling, then one firm click",
+   "must_not": "a modern wall switch",
+   "asks": [
+    {
+     "heard": "A knife chopping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Chopping food",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A knife slicing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "watch.button.piece3.wav",
+   "row": "watch.button",
+   "piece": "3",
+   "sounds_like": "the pusher of a metal wristwatch pressed: a tiny mechanical click",
+   "must_not": "a beep, a chime, any interface sound",
+   "asks": [
+    {
+     "heard": "Rolling dice.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided. Please attach or upload the recording so I can tell you what is heard!",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1 and 6 name another thing and miss what the row asks for; asks 2, 3, 4, 5 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.creak.piece3.wav",
+   "row": "chair.creak",
+   "piece": "3",
+   "sounds_like": "an old wooden chair taking a heavy man's weight: a slow creak",
+   "must_not": "a door hinge, a haunted house",
+   "asks": [
+    {
+     "heard": "Winding a clock",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Turning a combination lock",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.creak.piece1.wav",
+   "row": "chair.creak",
+   "piece": "1",
+   "sounds_like": "an old wooden chair taking a heavy man's weight: a slow creak",
+   "must_not": "a door hinge, a haunted house",
+   "asks": [
+    {
+     "heard": "Winding a clock and ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Marker squeaking on a whiteboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ratchet turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "watch.button.piece2.wav",
+   "row": "watch.button",
+   "piece": "2",
+   "sounds_like": "the pusher of a metal wristwatch pressed: a tiny mechanical click",
+   "must_not": "a beep, a chime, any interface sound",
+   "asks": [
+    {
+     "heard": "Zipping a zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A click.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Turning pages of a book.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.creak.piece2.wav",
+   "row": "chair.creak",
+   "piece": "2",
+   "sounds_like": "an old wooden chair taking a heavy man's weight: a slow creak",
+   "must_not": "a door hinge, a haunted house",
+   "asks": [
+    {
+     "heard": "A ratchet wrench clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.felt.piece1.wav",
+   "row": "drop.felt",
+   "piece": "1",
+   "sounds_like": "a small metal object landing on felt with a soft thump",
+   "must_not": "a clang",
+   "asks": [
+    {
+     "heard": "A heart beating.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Wood being chopped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "A knocking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "watch.button.piece1.wav",
+   "row": "watch.button",
+   "piece": "1",
+   "sounds_like": "the pusher of a metal wristwatch pressed: a tiny mechanical click",
+   "must_not": "a beep, a chime, any interface sound",
+   "asks": [
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Coins jingling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "Nothing. (There was no audio file provided in your prompt).",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Bacon frying.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 6 and 9 name another thing and miss what the row asks for; asks 1, 2, 3, 4, 5, 7, 8 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.metal_floor.piece2.wav",
+   "row": "drop.metal_floor",
+   "piece": "2",
+   "sounds_like": "a small brass object hitting a wood floor and skidding",
+   "must_not": "a coin spinning",
+   "asks": [
+    {
+     "heard": "Rolling dice",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Rolling dice.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping and spinning to a stop.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.metal_floor.piece1.wav",
+   "row": "drop.metal_floor",
+   "piece": "1",
+   "sounds_like": "a small brass object hitting a wood floor and skidding",
+   "must_not": "a coin spinning",
+   "asks": [
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin dropping and spinning",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Dice rolling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 2 names something the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lamp.chain.piece1.wav",
+   "row": "lamp.chain",
+   "piece": "1",
+   "sounds_like": "a ball-chain pull switch: the chain rattling, then one firm click",
+   "must_not": "a modern wall switch",
+   "asks": [
+    {
+     "heard": "A door unlocking and opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A door unlocking and opening.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A seatbelt being buckled.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.metal_floor.piece3.wav",
+   "row": "drop.metal_floor",
+   "piece": "3",
+   "sounds_like": "a small brass object hitting a wood floor and skidding",
+   "must_not": "a coin spinning",
+   "asks": [
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.slap.piece3.wav",
+   "row": "hit.slap",
+   "piece": "3",
+   "sounds_like": "a light open-hand slap on a cheek: quick and flat, more insult than injury",
+   "must_not": "a punch, a whip crack, a film fight sound",
+   "asks": [
+    {
+     "heard": "A clapperboard snapping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A clapperboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A clapper board shutting.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.creak.piece4.wav",
+   "row": "chair.creak",
+   "piece": "4",
+   "sounds_like": "an old wooden chair taking a heavy man's weight: a slow creak",
+   "must_not": "a door hinge, a haunted house",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ratchet wrench",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A camera shutter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.felt.piece2.wav",
+   "row": "drop.felt",
+   "piece": "2",
+   "sounds_like": "a small metal object landing on felt with a soft thump",
+   "must_not": "a clang",
+   "asks": [
+    {
+     "heard": "A person sighing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "R2-D2 beeping and Darth Vader breathing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "An engine running.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.slap.piece2.wav",
+   "row": "hit.slap",
+   "piece": "2",
+   "sounds_like": "a light open-hand slap on a cheek: quick and flat, more insult than injury",
+   "must_not": "a punch, a whip crack, a film fight sound",
+   "asks": [
+    {
+     "heard": "A mechanical click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A light switch clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.felt.piece3.wav",
+   "row": "drop.felt",
+   "piece": "3",
+   "sounds_like": "a small metal object landing on felt with a soft thump",
+   "must_not": "a clang",
+   "asks": [
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "No audio is provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "Horse hooves trotting.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1 and 6 name another thing and miss what the row asks for; asks 2, 3, 4, 5 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.slap.piece1.wav",
+   "row": "hit.slap",
+   "piece": "1",
+   "sounds_like": "a light open-hand slap on a cheek: quick and flat, more insult than injury",
+   "must_not": "a punch, a whip crack, a film fight sound",
+   "asks": [
+    {
+     "heard": "Keyboard typing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nothing, as no audio file was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "No audio file was provided. Please attach or upload the recording so I can tell you what is heard.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "A camera shutter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 5 and 6 name another thing and miss what the row asks for; asks 2, 3, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.head_pat.piece1.wav",
+   "row": "hit.head_pat",
+   "piece": "1",
+   "sounds_like": "a palm patting a bald head: small flat smacks",
+   "must_not": "a drum, a bonk",
+   "asks": [
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.body.piece2.wav",
+   "row": "hit.body",
+   "piece": "2",
+   "sounds_like": "a hard object thumping off a clothed chest",
+   "must_not": "a punch, a crunch",
+   "asks": [
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A rapid mechanical ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.pat.piece3.wav",
+   "row": "hit.pat",
+   "piece": "3",
+   "sounds_like": "a hand patting a clothed shoulder: dull and soft",
+   "must_not": "a punch",
+   "asks": [
+    {
+     "heard": "Tapping on a microphone.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Tapping.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Tapping on a microphone.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:29 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.body.piece1.wav",
+   "row": "hit.body",
+   "piece": "1",
+   "sounds_like": "a hard object thumping off a clothed chest",
+   "must_not": "a punch, a crunch",
+   "asks": [
+    {
+     "heard": "Water dripping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A seatbelt clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "A person hitting a snare drum.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.body.piece3.wav",
+   "row": "hit.body",
+   "piece": "3",
+   "sounds_like": "a hard object thumping off a clothed chest",
+   "must_not": "a punch, a crunch",
+   "asks": [
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A mouse clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "A book dropping on a table.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.roll.piece3.wav",
+   "row": "money.roll",
+   "piece": "3",
+   "sounds_like": "a fat rubber-banded roll of bills landing on felt with a soft heavy thud",
+   "must_not": "coins",
+   "asks": [
+    {
+     "heard": "A page turning",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A printer printing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Someone using a stapler.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "neon.flicker.piece2.wav",
+   "row": "neon.flicker",
+   "piece": "2",
+   "sounds_like": "the buzz catching and stuttering for half a second, then steady",
+   "must_not": "zaps, lasers, electric shocks",
+   "asks": [
+    {
+     "heard": "Tape rewinding",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Static crackling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A train moving on tracks.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.roll.piece2.wav",
+   "row": "money.roll",
+   "piece": "2",
+   "sounds_like": "a fat rubber-banded roll of bills landing on felt with a soft heavy thud",
+   "must_not": "coins",
+   "asks": [
+    {
+     "heard": "Scissors cutting.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin dropping on a hard surface.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 2 names something the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "neon.flicker.piece1.wav",
+   "row": "neon.flicker",
+   "piece": "1",
+   "sounds_like": "the buzz catching and stuttering for half a second, then steady",
+   "must_not": "zaps, lasers, electric shocks",
+   "asks": [
+    {
+     "heard": "Zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A train on the railroad tracks.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "An electric spark.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.handle.piece1.wav",
+   "row": "money.handle",
+   "piece": "1",
+   "sounds_like": "paper bills flicked and riffled with a thumb",
+   "must_not": "crisp new-bill snapping that sounds staged",
+   "asks": [
+    {
+     "heard": "Paper tearing",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A page turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A stapler stapling paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hit.head_pat.piece2.wav",
+   "row": "hit.head_pat",
+   "piece": "2",
+   "sounds_like": "a palm patting a bald head: small flat smacks",
+   "must_not": "a drum, a bonk",
+   "asks": [
+    {
+     "heard": "A heartbeat.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A heartbeat.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A heartbeat.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.roll.piece1.wav",
+   "row": "money.roll",
+   "piece": "1",
+   "sounds_like": "a fat rubber-banded roll of bills landing on felt with a soft heavy thud",
+   "must_not": "coins",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "Typing on a manual typewriter.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Silence. No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "Scissors cutting",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 4, 5 and 8 name another thing and miss what the row asks for; asks 1, 2, 3, 6, 7 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.jacket.piece1.wav",
+   "row": "money.jacket",
+   "piece": "1",
+   "sounds_like": "a hand going inside a jacket, cloth and lining moving, paper coming out",
+   "must_not": "zippers, velcro",
+   "asks": [
+    {
+     "heard": "Zipping a jacket",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Rustling.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper and clothing rustling.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name something the row must not be",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.jacket.piece2.wav",
+   "row": "money.jacket",
+   "piece": "2",
+   "sounds_like": "a hand going inside a jacket, cloth and lining moving, paper coming out",
+   "must_not": "zippers, velcro",
+   "asks": [
+    {
+     "heard": "A book closing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Paper rustling.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; description 3 names something the row must not be; description 1 names another thing and misses what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "keys.handle.piece1.wav",
+   "row": "keys.handle",
+   "piece": "1",
+   "sounds_like": "a few keys jingling in a hand",
+   "must_not": "sleigh bells",
+   "asks": [
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A gunshot.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Engine humming.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 5 name another thing and miss what the row asks for; asks 1, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "table.slap.piece2.wav",
+   "row": "table.slap",
+   "piece": "2",
+   "sounds_like": "an open palm on the padded leather rail of a card table",
+   "must_not": "a hard slap on bare wood, a drum",
+   "asks": [
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio file was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    },
+    {
+     "heard": "A clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "No audio file was provided. Please attach a recording so I can tell you what is heard!",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 5 and 9 name another thing and miss what the row asks for; asks 2, 3, 4, 6, 7, 8 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.handle.piece3.wav",
+   "row": "money.handle",
+   "piece": "3",
+   "sounds_like": "paper bills flicked and riffled with a thumb",
+   "must_not": "crisp new-bill snapping that sounds staged",
+   "asks": [
+    {
+     "heard": "No audio provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A squeaking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    },
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    },
+    {
+     "heard": "A camera shutter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 5 and 6 name another thing and miss what the row asks for; asks 1, 3, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "card.ranking.piece1.wav",
+   "row": "card.ranking",
+   "piece": "1",
+   "sounds_like": "a stiff worn laminated card lifted off felt and laid back",
+   "must_not": "paper pages",
+   "asks": [
+    {
+     "heard": "Tearing paper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Velcro tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ripping sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "card.ranking.piece2.wav",
+   "row": "card.ranking",
+   "piece": "2",
+   "sounds_like": "a stiff worn laminated card lifted off felt and laid back",
+   "must_not": "paper pages",
+   "asks": [
+    {
+     "heard": "Striking a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Striking a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A page turning.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.down_wood.piece1.wav",
+   "row": "glass.down_wood",
+   "piece": "1",
+   "sounds_like": "the same glass on bare wood: a short knock",
+   "must_not": "a slam",
+   "asks": [
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.down_wood.piece3.wav",
+   "row": "glass.down_wood",
+   "piece": "3",
+   "sounds_like": "the same glass on bare wood: a short knock",
+   "must_not": "a slam",
+   "asks": [
+    {
+     "heard": "A coin dropping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A glass clink.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A gavel striking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.end.piece1.wav",
+   "row": "pour.end",
+   "piece": "1",
+   "sounds_like": "the last drops into a glass and the bottle tipping upright",
+   "must_not": "a splash",
+   "asks": [
+    {
+     "heard": "Zipping a zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Typing on a keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.handle.piece2.wav",
+   "row": "money.handle",
+   "piece": "2",
+   "sounds_like": "paper bills flicked and riffled with a thumb",
+   "must_not": "crisp new-bill snapping that sounds staged",
+   "asks": [
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Crumpling paper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "keys.handle.piece2.wav",
+   "row": "keys.handle",
+   "piece": "2",
+   "sounds_like": "a few keys jingling in a hand",
+   "must_not": "sleigh bells",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A squeaky wheel turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Coins clinking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Emergency vehicle siren.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "table.slap.piece1.wav",
+   "row": "table.slap",
+   "piece": "1",
+   "sounds_like": "an open palm on the padded leather rail of a card table",
+   "must_not": "a hard slap on bare wood, a drum",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Tapping on a microphone.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Knocking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:30 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "pour.end.piece2.wav",
+   "row": "pour.end",
+   "piece": "2",
+   "sounds_like": "the last drops into a glass and the bottle tipping upright",
+   "must_not": "a splash",
+   "asks": [
+    {
+     "heard": "Coins clinking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Pouring liquid.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Ice clinking in a glass",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "bottle.down.piece3.wav",
+   "row": "bottle.down",
+   "piece": "3",
+   "sounds_like": "a full glass liquor bottle set on felt, liquid shifting inside",
+   "must_not": "an empty bottle ringing",
+   "asks": [
+    {
+     "heard": "A lighter being struck.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A thump followed by a vocalization.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "bottle.down.piece2.wav",
+   "row": "bottle.down",
+   "piece": "2",
+   "sounds_like": "a full glass liquor bottle set on felt, liquid shifting inside",
+   "must_not": "an empty bottle ringing",
+   "asks": [
+    {
+     "heard": "A cup clinking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A glass bottle being placed down.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A hard object being set down.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beer.down.piece1.wav",
+   "row": "beer.down",
+   "piece": "1",
+   "sounds_like": "a glass beer bottle set down on wood and on felt",
+   "must_not": "a can",
+   "asks": [
+    {
+     "heard": "A water drop.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A short squeak.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A glass being set down.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.bounce.piece1.wav",
+   "row": "glass.bounce",
+   "piece": "1",
+   "sounds_like": "a thick tumbler hitting a wood floor and rolling",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A die rolling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Rolling dice.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "lighter.miss.piece1.wav",
+   "row": "lighter.miss",
+   "piece": "1",
+   "sounds_like": "a flint wheel rasping with sparks and no flame",
+   "must_not": "a click",
+   "asks": [
+    {
+     "heard": "A lighter clicking",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Opening a soda can",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter igniting.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; description 1 names something the row must not be; description 2 names another thing and misses what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.ash.piece2.wav",
+   "row": "cigar.ash",
+   "piece": "2",
+   "sounds_like": "a cigar tapped twice on the rim of a heavy glass ashtray",
+   "must_not": "a cigarette flick",
+   "asks": [
+    {
+     "heard": "Pulling adhesive tape.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A single bell ring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    },
+    {
+     "heard": "A computer mouse clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.ash.piece1.wav",
+   "row": "cigar.ash",
+   "piece": "1",
+   "sounds_like": "a cigar tapped twice on the rim of a heavy glass ashtray",
+   "must_not": "a cigarette flick",
+   "asks": [
+    {
+     "heard": "A ping pong ball bouncing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Water dripping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Tongue clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "glass.bounce.piece2.wav",
+   "row": "glass.bounce",
+   "piece": "2",
+   "sounds_like": "a thick tumbler hitting a wood floor and rolling",
+   "must_not": "breaking glass",
+   "asks": [
+    {
+     "heard": "A die rolling on a wooden table.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A die rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin spinning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:31 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.cut.piece1.wav",
+   "row": "cigar.cut",
+   "piece": "1",
+   "sounds_like": "a steel guillotine cutter snipping the cap off a cigar: one crisp crunch",
+   "must_not": "scissors on paper",
+   "asks": [
+    {
+     "heard": "Striking a lighter.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Pen clicking",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A stapler clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.ash.piece3.wav",
+   "row": "cigar.ash",
+   "piece": "3",
+   "sounds_like": "a cigar tapped twice on the rim of a heavy glass ashtray",
+   "must_not": "a cigarette flick",
+   "asks": [
+    {
+     "heard": "A ticking metronome.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Two high-pitched metallic dings.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ticking metronome.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cigar.cut.piece2.wav",
+   "row": "cigar.cut",
+   "piece": "2",
+   "sounds_like": "a steel guillotine cutter snipping the cap off a cigar: one crisp crunch",
+   "must_not": "scissors on paper",
+   "asks": [
+    {
+     "heard": "A metallic click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A lighter igniting.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter being struck.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.bowl.piece1.wav",
+   "row": "peanut.bowl",
+   "piece": "1",
+   "sounds_like": "fingers stirring unshelled peanuts in a small wooden bowl",
+   "must_not": "marbles, gravel",
+   "asks": [
+    {
+     "heard": "A coin dropping and rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A sword being unsheathed.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.crunch.piece1.wav",
+   "row": "peanut.crunch",
+   "piece": "1",
+   "sounds_like": "one peanut crunched between the teeth, heard from inside",
+   "must_not": "loud cartoon chewing, lip smacking",
+   "asks": [
+    {
+     "heard": "Opening a soda can",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Water pouring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Liquid pouring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.bowl.piece3.wav",
+   "row": "peanut.bowl",
+   "piece": "3",
+   "sounds_like": "fingers stirring unshelled peanuts in a small wooden bowl",
+   "must_not": "marbles, gravel",
+   "asks": [
+    {
+     "heard": "A lighter being struck",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Coins jingling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Crumpling paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.bowl.piece2.wav",
+   "row": "peanut.bowl",
+   "piece": "2",
+   "sounds_like": "fingers stirring unshelled peanuts in a small wooden bowl",
+   "must_not": "marbles, gravel",
+   "asks": [
+    {
+     "heard": "Shaking a pill bottle.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Coins jingling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.ashtray.piece2.wav",
+   "row": "peanut.ashtray",
+   "piece": "2",
+   "sounds_like": "a peanut tinking into a heavy glass ashtray",
+   "must_not": "a coin",
+   "asks": [
+    {
+     "heard": "A small bell dinging.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A bell ringing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A stapler being used.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.leather.piece3.wav",
+   "row": "peanut.leather",
+   "piece": "3",
+   "sounds_like": "a peanut tapping off a leather jacket and dropping",
+   "must_not": "a punch",
+   "asks": [
+    {
+     "heard": "A click followed by gas hissing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.land.piece2.wav",
+   "row": "peanut.land",
+   "piece": "2",
+   "sounds_like": "a peanut landing on felt, and one skittering across a wood floor",
+   "must_not": "hail",
+   "asks": [
+    {
+     "heard": "A die rolling",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Knocking on a door.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.land.piece3.wav",
+   "row": "peanut.land",
+   "piece": "3",
+   "sounds_like": "a peanut landing on felt, and one skittering across a wood floor",
+   "must_not": "hail",
+   "asks": [
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A maraca being shaken.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.land.piece1.wav",
+   "row": "peanut.land",
+   "piece": "1",
+   "sounds_like": "a peanut landing on felt, and one skittering across a wood floor",
+   "must_not": "hail",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin spinning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin flipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.leather.piece2.wav",
+   "row": "peanut.leather",
+   "piece": "2",
+   "sounds_like": "a peanut tapping off a leather jacket and dropping",
+   "must_not": "a punch",
+   "asks": [
+    {
+     "heard": "A stapler.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A mechanical click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "peanut.ashtray.piece1.wav",
+   "row": "peanut.ashtray",
+   "piece": "1",
+   "sounds_like": "a peanut tinking into a heavy glass ashtray",
+   "must_not": "a coin",
+   "asks": [
+    {
+     "heard": "A person typing on a keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "description 3 names something the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.leather.piece1.wav",
+   "row": "cloth.leather",
+   "piece": "1",
+   "sounds_like": "an old leather jacket creaking softly at the elbow",
+   "must_not": "a saddle, a squeaky toy",
+   "asks": [
+    {
+     "heard": "Finger snapping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "No audio was provided with your request, so nothing is heard. Please attach or upload the audio file!",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A train engine humming and clanking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 5 name another thing and miss what the row asks for; asks 2, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.scrape.piece1.wav",
+   "row": "chair.scrape",
+   "piece": "1",
+   "sounds_like": "a wooden chair leg scraping a short way across a worn wood floor",
+   "must_not": "a screech",
+   "asks": [
+    {
+     "heard": "Striking a match",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Velcro tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Blowing air.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.leather.piece2.wav",
+   "row": "cloth.leather",
+   "piece": "2",
+   "sounds_like": "an old leather jacket creaking softly at the elbow",
+   "must_not": "a saddle, a squeaky toy",
+   "asks": [
+    {
+     "heard": "A click or tap.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A pig squealing and grunting",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Liquid spraying.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "chair.scrape.piece2.wav",
+   "row": "chair.scrape",
+   "piece": "2",
+   "sounds_like": "a wooden chair leg scraping a short way across a worn wood floor",
+   "must_not": "a screech",
+   "asks": [
+    {
+     "heard": "A clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin dropping and spinning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper opening and closing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.leather.piece3.wav",
+   "row": "cloth.leather",
+   "piece": "3",
+   "sounds_like": "an old leather jacket creaking softly at the elbow",
+   "must_not": "a saddle, a squeaky toy",
+   "asks": [
+    {
+     "heard": "A clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A clicking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A bell ringing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "dice.shake.piece1.wav",
+   "row": "dice.shake",
+   "piece": "1",
+   "sounds_like": "two dice rattling in a closed fist",
+   "must_not": "a maraca",
+   "asks": [
+    {
+     "heard": "Shaking a spray paint can",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Winding a clock.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Shaking a spray paint can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:32 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "dice.shake.piece2.wav",
+   "row": "dice.shake",
+   "piece": "2",
+   "sounds_like": "two dice rattling in a closed fist",
+   "must_not": "a maraca",
+   "asks": [
+    {
+     "heard": "Typing on a computer keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Typing on a keyboard",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Mouse clicks.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.leather.piece4.wav",
+   "row": "cloth.leather",
+   "piece": "4",
+   "sounds_like": "an old leather jacket creaking softly at the elbow",
+   "must_not": "a saddle, a squeaky toy",
+   "asks": [
+    {
+     "heard": "A guiro being played.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A squeaking swing",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Wind blowing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.wool.piece1.wav",
+   "row": "cloth.wool",
+   "piece": "1",
+   "sounds_like": "a heavy wool suit sleeve brushing its own lining",
+   "must_not": "a nylon windbreaker",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Typing on a computer keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Keyboard typing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 5 and 7 name another thing and miss what the row asks for; asks 1, 3, 4, 6 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.satin.piece1.wav",
+   "row": "cloth.satin",
+   "piece": "1",
+   "sounds_like": "a satin bomber jacket swishing",
+   "must_not": "plastic bag crinkle",
+   "asks": [
+    {
+     "heard": "A ticking clock.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin flipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Typing on a computer keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.satin.piece2.wav",
+   "row": "cloth.satin",
+   "piece": "2",
+   "sounds_like": "a satin bomber jacket swishing",
+   "must_not": "plastic bag crinkle",
+   "asks": [
+    {
+     "heard": "Water pouring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Electric hair clippers buzzing",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "A metallic clink.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 6 name another thing and miss what the row asks for; asks 2, 4, 5 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.satin.piece4.wav",
+   "row": "cloth.satin",
+   "piece": "4",
+   "sounds_like": "a satin bomber jacket swishing",
+   "must_not": "plastic bag crinkle",
+   "asks": [
+    {
+     "heard": "A ping pong ball being hit.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A single bell chime.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1 and 8 name another thing and miss what the row asks for; asks 2, 3, 4, 5, 6, 7 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.wool.piece4.wav",
+   "row": "cloth.wool",
+   "piece": "4",
+   "sounds_like": "a heavy wool suit sleeve brushing its own lining",
+   "must_not": "a nylon windbreaker",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A short beep.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper zipping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beads.click.piece2.wav",
+   "row": "beads.click",
+   "piece": "2",
+   "sounds_like": "a few strands of glass beads swinging against each other",
+   "must_not": "wind chimes, a rain stick",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Spraying liquid.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Aerosol spray.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A dog barking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 3, 4 and 6 name another thing and miss what the row asks for; asks 1, 2, 5 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.wool.piece3.wav",
+   "row": "cloth.wool",
+   "piece": "3",
+   "sounds_like": "a heavy wool suit sleeve brushing its own lining",
+   "must_not": "a nylon windbreaker",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A person clearing their throat.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A single bell chime.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beads.click.piece1.wav",
+   "row": "beads.click",
+   "piece": "1",
+   "sounds_like": "a few strands of glass beads swinging against each other",
+   "must_not": "wind chimes, a rain stick",
+   "asks": [
+    {
+     "heard": "A zipper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Striking a match",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "Typing on a typewriter.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beads.click.piece4.wav",
+   "row": "beads.click",
+   "piece": "4",
+   "sounds_like": "a few strands of glass beads swinging against each other",
+   "must_not": "wind chimes, a rain stick",
+   "asks": [
+    {
+     "heard": "A ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A mechanical winding sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "felt.brush.piece1.wav",
+   "row": "felt.brush",
+   "piece": "1",
+   "sounds_like": "a denim sleeve brushing across felt",
+   "must_not": "sandpaper",
+   "asks": [
+    {
+     "heard": "A sneeze.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A grandfather clock ticking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter sparking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "felt.brush.piece3.wav",
+   "row": "felt.brush",
+   "piece": "3",
+   "sounds_like": "a denim sleeve brushing across felt",
+   "must_not": "sandpaper",
+   "asks": [
+    {
+     "heard": "A zipper zipping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Zipping a zipper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Rapid ratcheting clicks.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "beads.click.piece3.wav",
+   "row": "beads.click",
+   "piece": "3",
+   "sounds_like": "a few strands of glass beads swinging against each other",
+   "must_not": "wind chimes, a rain stick",
+   "asks": [
+    {
+     "heard": "A ratchet wrench clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A metallic ratchet clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A socket wrench ratcheting.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.wall.piece2.wav",
+   "row": "drop.wall",
+   "piece": "2",
+   "sounds_like": "a small hard object knocking off an old plaster wall and falling",
+   "must_not": "a gunshot, a hammer",
+   "asks": [
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Rolling dice",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.satin.piece3.wav",
+   "row": "cloth.satin",
+   "piece": "3",
+   "sounds_like": "a satin bomber jacket swishing",
+   "must_not": "plastic bag crinkle",
+   "asks": [
+    {
+     "heard": "Nothing. (No audio was provided or attached to this prompt.)",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Water running from a faucet.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Typing on a typewriter",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A person breathing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 4 and 5 name another thing and miss what the row asks for; asks 1, 3 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hair.ruffle.piece1.wav",
+   "row": "hair.ruffle",
+   "piece": "1",
+   "sounds_like": "fingers pushing through stiff sprayed hair: a dry crackly rustle",
+   "must_not": "straw, leaves",
+   "asks": [
+    {
+     "heard": "Someone snoring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Snoring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person snoring.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "hair.ruffle.piece2.wav",
+   "row": "hair.ruffle",
+   "piece": "2",
+   "sounds_like": "fingers pushing through stiff sprayed hair: a dry crackly rustle",
+   "must_not": "straw, leaves",
+   "asks": [
+    {
+     "heard": "A short burst of aerosol spray.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Striking a match",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Scraping and scratching",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 2 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.wall.piece1.wav",
+   "row": "drop.wall",
+   "piece": "1",
+   "sounds_like": "a small hard object knocking off an old plaster wall and falling",
+   "must_not": "a gunshot, a hammer",
+   "asks": [
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A coin dropping.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Dice rolling.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cloth.wool.piece2.wav",
+   "row": "cloth.wool",
+   "piece": "2",
+   "sounds_like": "a heavy wool suit sleeve brushing its own lining",
+   "must_not": "a nylon windbreaker",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person swallowing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    },
+    {
+     "heard": "A person speaking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A person clearing their throat.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.plastic_floor.piece1.wav",
+   "row": "drop.plastic_floor",
+   "piece": "1",
+   "sounds_like": "a heavy plastic case hitting a wood floor: a hollow knock",
+   "must_not": "breaking",
+   "asks": [
+    {
+     "heard": "A dog barking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "A dart hitting a dartboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "A mousetrap snapping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 4 and 5 name another thing and miss what the row asks for; asks 2, 3 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "drop.plastic_floor.piece2.wav",
+   "row": "drop.plastic_floor",
+   "piece": "2",
+   "sounds_like": "a heavy plastic case hitting a wood floor: a hollow knock",
+   "must_not": "breaking",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A mechanical click.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A book dropping.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A door sliding open.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:33 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 3 names the row's thing or its kind of sound and nothing the row must not be; descriptions 2 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.deal.piece4.wav",
+   "row": "cards.deal",
+   "piece": "4",
+   "sounds_like": "one card at a time skimming a short way across felt and stopping",
+   "must_not": "a whoosh, a snap, cards hitting wood",
+   "asks": [
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A moving train blowing its whistle.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter striking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.deal.piece1.wav",
+   "row": "cards.deal",
+   "piece": "1",
+   "sounds_like": "one card at a time skimming a short way across felt and stopping",
+   "must_not": "a whoosh, a snap, cards hitting wood",
+   "asks": [
+    {
+     "heard": "Striking a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Shuffling a deck of cards.",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Spraying an aerosol can.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.toss.piece2.wav",
+   "row": "cards.toss",
+   "piece": "2",
+   "sounds_like": "five cards tossed loosely onto felt: a soft papery flutter and settle",
+   "must_not": "a slap, a single card",
+   "asks": [
+    {
+     "heard": "A page turning",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Paper turning and a hole punch",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Pages turning and stamping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.deal.piece3.wav",
+   "row": "cards.deal",
+   "piece": "3",
+   "sounds_like": "one card at a time skimming a short way across felt and stopping",
+   "must_not": "a whoosh, a snap, cards hitting wood",
+   "asks": [
+    {
+     "heard": "No audio provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    },
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 3, 4 and 7 name another thing and miss what the row asks for; asks 1, 2, 5, 6 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.flip.piece3.wav",
+   "row": "cards.flip",
+   "piece": "3",
+   "sounds_like": "a card turned over and laid on felt with a small crisp snap",
+   "must_not": "a loud slap on wood",
+   "asks": [
+    {
+     "heard": "Crumpling paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A lighter being struck.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Crumpling paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.flip.piece4.wav",
+   "row": "cards.flip",
+   "piece": "4",
+   "sounds_like": "a card turned over and laid on felt with a small crisp snap",
+   "must_not": "a loud slap on wood",
+   "asks": [
+    {
+     "heard": "Pages flipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Tearing paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Flipping pages of a book.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.pickup.piece1.wav",
+   "row": "cards.pickup",
+   "piece": "1",
+   "sounds_like": "cards gathered off felt, tapped square and fanned in the fingers",
+   "must_not": "shuffling",
+   "asks": [
+    {
+     "heard": "Flipping pages.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Dealing cards",
+     "reading": "does not fail",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Hands clapping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "description 2 names the row's thing or its kind of sound and nothing the row must not be; descriptions 1 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.pickup.piece2.wav",
+   "row": "cards.pickup",
+   "piece": "2",
+   "sounds_like": "cards gathered off felt, tapped square and fanned in the fingers",
+   "must_not": "shuffling",
+   "asks": [
+    {
+     "heard": "Shuffling cards.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Shuffling cards.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Shuffling cards",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1, 2 and 3 name something the row must not be",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.pickup.piece3.wav",
+   "row": "cards.pickup",
+   "piece": "3",
+   "sounds_like": "cards gathered off felt, tapped square and fanned in the fingers",
+   "must_not": "shuffling",
+   "asks": [
+    {
+     "heard": "Shuffling cards.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Shuffling cards.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Shuffling cards.",
+     "reading": "fails (a)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "a",
+   "why": "descriptions 1, 2 and 3 name something the row must not be",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.deal.piece2.wav",
+   "row": "cards.deal",
+   "piece": "2",
+   "sounds_like": "one card at a time skimming a short way across felt and stopping",
+   "must_not": "a whoosh, a snap, cards hitting wood",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A zipper being zipped.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A lighter clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "Striking a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 5 name another thing and miss what the row asks for; asks 1, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.slide.piece3.wav",
+   "row": "cards.slide",
+   "piece": "3",
+   "sounds_like": "one or two cards pushed slowly across felt by fingertips",
+   "must_not": "a fast swipe",
+   "asks": [
+    {
+     "heard": "Tearing paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A single ding.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Paper being torn.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.slide.piece4.wav",
+   "row": "cards.slide",
+   "piece": "4",
+   "sounds_like": "one or two cards pushed slowly across felt by fingertips",
+   "must_not": "a fast swipe",
+   "asks": [
+    {
+     "heard": "A bell dinging in a subway.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Tearing paper.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    },
+    {
+     "heard": "A beep.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.toss.piece3.wav",
+   "row": "cards.toss",
+   "piece": "3",
+   "sounds_like": "five cards tossed loosely onto felt: a soft papery flutter and settle",
+   "must_not": "a slap, a single card",
+   "asks": [
+    {
+     "heard": "Pages turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Flipping pages of a book.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Turning pages of a book.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.slide.piece2.wav",
+   "row": "cards.slide",
+   "piece": "2",
+   "sounds_like": "one or two cards pushed slowly across felt by fingertips",
+   "must_not": "a fast swipe",
+   "asks": [
+    {
+     "heard": "A stapler clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A ripping sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.push.piece1.wav",
+   "row": "money.push",
+   "piece": "1",
+   "sounds_like": "a banded stack of paper bills pushed a short way across felt: soft paper weight dragging",
+   "must_not": "coins, poker chips, plastic",
+   "asks": [
+    {
+     "heard": "A woodpecker pecking on wood.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A mechanical switch clicking.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A rapid ticking sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.push.piece2.wav",
+   "row": "money.push",
+   "piece": "2",
+   "sounds_like": "a banded stack of paper bills pushed a short way across felt: soft paper weight dragging",
+   "must_not": "coins, poker chips, plastic",
+   "asks": [
+    {
+     "heard": "Cards being shuffled.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A train or railroad car.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    },
+    {
+     "heard": "Scissors snipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 4 name another thing and miss what the row asks for; ask 3 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.push.piece3.wav",
+   "row": "money.push",
+   "piece": "3",
+   "sounds_like": "a banded stack of paper bills pushed a short way across felt: soft paper weight dragging",
+   "must_not": "coins, poker chips, plastic",
+   "asks": [
+    {
+     "heard": "Striking a match.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Finger snapping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A zipper zipping.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 3 name another thing and miss what the row asks for",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.slide.piece1.wav",
+   "row": "cards.slide",
+   "piece": "1",
+   "sounds_like": "one or two cards pushed slowly across felt by fingertips",
+   "must_not": "a fast swipe",
+   "asks": [
+    {
+     "heard": "Paper tearing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A tearing sound.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "A stapler.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 3 and 4 name another thing and miss what the row asks for; ask 2 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.flip.piece2.wav",
+   "row": "cards.flip",
+   "piece": "2",
+   "sounds_like": "a card turned over and laid on felt with a small crisp snap",
+   "must_not": "a loud slap on wood",
+   "asks": [
+    {
+     "heard": "Silence.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A coin dropping",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    },
+    {
+     "heard": "A bell ringing.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Typing on a keyboard.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 3, 4 and 5 name another thing and miss what the row asks for; asks 1, 2 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "money.push.piece4.wav",
+   "row": "money.push",
+   "piece": "4",
+   "sounds_like": "a banded stack of paper bills pushed a short way across felt: soft paper weight dragging",
+   "must_not": "coins, poker chips, plastic",
+   "asks": [
+    {
+     "heard": "Hands rubbing together",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A stapler",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "No audio was provided with your request. Please attach or upload the recording so I can tell you what is heard.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:35 AM MT"
+    },
+    {
+     "heard": "No audio was provided.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, 3:36 AM MT"
+    },
+    {
+     "heard": "Crumpling paper",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:36 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 1, 2 and 5 name another thing and miss what the row asks for; asks 3, 4 came back with no description and are written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  },
+  {
+   "file": "cards.flip.piece1.wav",
+   "row": "cards.flip",
+   "piece": "1",
+   "sounds_like": "a card turned over and laid on felt with a small crisp snap",
+   "must_not": "a loud slap on wood",
+   "asks": [
+    {
+     "heard": "Nothing.",
+     "reading": "not run",
+     "when": "Dec 2, 2026, between 3:11 and 3:16 AM MT"
+    },
+    {
+     "heard": "A single chime.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "A page turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, between 3:19 and 3:27 AM MT"
+    },
+    {
+     "heard": "Pages turning.",
+     "reading": "fails (b)",
+     "when": "Dec 2, 2026, 3:34 AM MT"
+    }
+   ],
+   "half": "b",
+   "why": "descriptions 2, 3 and 4 name another thing and miss what the row asks for; ask 1 came back with no description and is written not run",
+   "described": "Dec 2, 2026, 3:37 AM MT",
+   "held": "Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT)"
+  }
+ ]
+}

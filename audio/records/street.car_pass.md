@@ -43,6 +43,26 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `street.car_pass.take2.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A car driving on a wet road" (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "Driving a car" (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "Car driving on a wet road." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: one car passing outside, muffled, left to right. It must not be: engine revs, tyre squeal, modern electric whine.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
+## `street.car_pass.take1.wav` described blind by a tool (Dec 2, 2026, 3:37 AM MT)
+
+- No call was made and no credits were spent. STATED by a tool (`evaluate_audio`), on a copy under `out/work/` whose name says nothing. It is a model's text, not a hearing. Asked, one ask a call: "In a few words, what is heard in this recording? Say only what is heard."
+  - 1: "A vehicle passing by." (does not fail); asked Dec 2, 2026, between 3:11 and 3:16 AM MT
+  - 2: "A car passing by." (does not fail); asked Dec 2, 2026, between 3:19 and 3:27 AM MT
+  - 3: "A motor vehicle passing by." (does not fail); asked Dec 2, 2026, 3:27 AM MT
+- The row asks for: one car passing outside, muffled, left to right. It must not be: engine revs, tyre squeal, modern electric whine.
+- The buyer's reading of the texts side by side: not failed: descriptions 1, 2 and 3 name the row's thing or its kind of sound and nothing the row must not be; the first description passes, which is all the rule asks; the others were asked beyond it and are on the record
+- Listening: UNKNOWN (nobody in the build can hear).
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 

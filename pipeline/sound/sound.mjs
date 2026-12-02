@@ -36,7 +36,7 @@ import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, close
 import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
-import { failedByDescription } from "./lib/described.mjs";
+import { failedByDescription, withDescribedFlags } from "./lib/described.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
@@ -1173,6 +1173,12 @@ const cmdShip = () => {
   const testOf = m.sfx.find((e) => e.row === E.priceTest.sound) ?? m.sfx.filter((e) => !e.loop).sort((a, b) => a.seconds - b.seconds)[0];
   if (testOf) m.decodeTest = shipDecodeTest(testOf, ctx);
   if (m.decodeTest) readBackOf("decode-test", m.decodeTest);
+  // The takes a tool's blind description names to listen to first (Decision B34, point 4; kit/addenda/006), with the
+  // tool's words, on every sound that ships, as audio/records/sounds-heard.json stands now.
+  {
+    const heardFile = path.join(P.records, "sounds-heard.json");
+    m.sfx = withDescribedFlags(m.sfx, fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : []);
+  }
   writeManifest(MANIFEST(), m);
 
   // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).
