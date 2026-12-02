@@ -410,7 +410,13 @@ def make(levels):
             tints.append((m * r.get("share", 1.0), np.array(r["rgb"])))
         else:                               # "shade": the skin's own clay, darker (a hollow)
             shade = np.minimum(shade, 1 - m * (1 - r["shade"]))
-    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin
+    # thumb marks stop at the lids. They move a point along its own normal, and at a lid's edge two rows of points lie
+    # a third of a millimetre apart with normals that differ: the marks set one row onto the other and crushed the
+    # triangles between them (fault 18: a dark tick under one eye). The lids are kept to the ball there anyway.
+    calm = np.ones(len(P0))
+    for c, r_in, r_out, _s, _b in S.eyes:
+        calm = np.minimum(calm, SC.smooth(r_in, r_out, np.linalg.norm(P0 - c, axis=1)))
+    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin * calm
     W = W + N * lift[:, None]
     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
     colour = colour * shade[:, None]
@@ -969,7 +975,7 @@ def stills(H, objs, table, which, prefix=""):
         mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
         chin = V[mid][:, 2].min()
         if os.environ.get("LOOK_DUMP"):     # for the one who places a push: the points before and after the sculpt
-            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"], close=H["shapes"]["mouthClose"],
+            np.savez(os.environ["LOOK_DUMP"], before=P0, after=V, skin=skin, part=np.array(H["part"]), jaw=H["shapes"]["jawOpen"], close=H["shapes"]["mouthClose"], eyes=np.array([list(e["c"]) + [e["r"]] for e in H["eyes"].values()]),
                      tris=np.array([(p[0], p[i], p[i + 1]) for p in H["polys"] for i in range(1, len(p) - 1)]))
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
