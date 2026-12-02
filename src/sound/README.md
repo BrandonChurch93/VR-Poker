@@ -190,6 +190,13 @@ MEASURED, 2 December 2026, the room on, the guard off:
   A5.16 alone at Donnie's mouth: right +1.48 dB.
 - WITH THE GUARD ON (`npm run sound:takepeak`, review.hand seed 27): true peak -0.63 dB. That is
   over `mix.truePeakMaxDb` by 0.37 dB and under the page's own limit of -0.1 dB (M41, above).
+- WHAT THE FIXED CURVE ADDS TO A STEADY TONE, MEASURED (`npm run sound:guardtone`, 8:05 AM MT): a
+  tone with its peak at +2.4 dB (3.4 dB over `mix.truePeakMaxDb`), no place, no room, the guard on.
+  110 Hz: third harmonic -17.3 dB against the tone, fifth -32.9, seventh -33.6, ninth -43.7, all
+  harmonics together -17.0 dB; highest sample -0.80 dB. 1000 Hz: third -17.2 dB, fifth -32.9,
+  seventh -33.6, ninth -43.7, all together -17.0 dB; highest sample -0.79 dB. The even ones are
+  under -160 dB. With the guard off every harmonic is under -150 dB. This is the number M41's
+  limiter has to beat by 20 dB (its proof (i)).
 - M41 (7:49 AM MT): zero is no longer expected in plain play. The count is kept as it is. No voice
   is turned down for its place (B50 stands). A limiter goes in front of the curve; it is not built
   yet. See HAND-OVER.md.
