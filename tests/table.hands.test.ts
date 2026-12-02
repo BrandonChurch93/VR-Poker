@@ -6,8 +6,9 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Vec3, type World } from "../src/core/world";
 import type { Pose } from "../src/core/world";
+import { tablePort } from "../src/hands/table-port";
 import {
-  LINE, cardsOf, eyesOf, faceOf, moneyOf, pastTheLine, qAxis, tablePort, fanShownTo,
+  LINE, cardsOf, eyesOf, faceOf, moneyOf, pastTheLine, qAxis, fanShownTo,
   FAN_ID, HAND, KNOCK, MEN_SOLIDS, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, grabNear, grabbable, gripPointOf, halfOf, holdPointOf, homeOf,
   insideASolid, kindOf, placeBack, placeOf, radiusOf, system, thingById,
 } from "../src/scenes/table";
@@ -271,20 +272,20 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
       expect(t.p[1]).toBeGreaterThan(TABLE.feltY + 0.22);
     }
     expect(fanShownTo(n.things, "You", ["Sal", "Vince", "Donnie"])).toEqual([]);
-    // A single card pinched out with the other hand is posed as the grip says, nothing added.
+    // A single card pinched out with the other hand: its middle where the grip says, its face the plate's own y.
     const one = fan[2];
     const pose: Pose = { p: [0.2, TABLE.feltY + 0.3, 0.4], q: qAxis([1, 0, 0], Math.PI / 2) };
     n.world.hands.right.holds = one.id;
     n.world.hands.more.right.thing = pose;
     n.step(2);
-    expect(one.p).toEqual(pose.p);
-    expect(one.q).toEqual(pose.q);
+    for (let a = 0; a < 3; a++) expect(one.p[a]).toBeCloseTo(pose.p[a], 9);
+    expect(faceOf(one)[2]).toBeGreaterThan(0.999);
     expect(cardsAt(n.things, "fan", "You").length).toBe(4);
     expect(cardsOf(n.things).length).toBe(52);
   });
 });
 
-describe("the table behind the hands' port (src/hands/port.ts)", () => {
+describe("the table behind the hands' port (src/hands/table-port.ts, the one port)", () => {
   it("gives the layout from the one place: the felt, the table's radius, the line's radius, the men's eyes", () => {
     const { world } = night();
     const layout = tablePort.layout(world);
