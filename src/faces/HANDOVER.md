@@ -1,6 +1,7 @@
 # Hand-over of the faces' code: `src/faces/` and `pipeline/faces/`
 
-One file for both folders. Written by `faces_owner_three` (the third owner), Dec 2, 2026, 9:07 AM MT.
+One file for both folders. Brought up to date by `faces_owner_four` (the fourth owner), Dec 2, 2026, about 3:10 PM MT:
+SECTION 0 IS TODAY'S STATE; sections 8 to 11 carry its additions. Under it: the text of `faces_owner_three` (the third owner), 9:07 AM MT.
 Branch: `agent/faces` (both folders live on it). Read first: `src/faces/CONTRACT.md` (the law of the
 face player), `pipeline/faces/FORMAT.md` (the file format), `pipeline/faces/README.md` (part "The cigar
 in the stills") and `kit/14-FACES.md` with its addenda. The second owner's record of the earlier heads
@@ -9,6 +10,92 @@ and sheets is kept whole in section 12.
 Labels: MEASURED (run here today and the number read), STATED (a page or a person says so), UNKNOWN.
 Nobody in this build watched a face move or heard a line. No sentence here says a face or a mouth is
 right. No mouth shape is proven by a talking clip (addendum 009, section 4).
+
+## 0. The fourth owner's afternoon (Dec 2, 2026): read this first
+
+Written by `faces_owner_four`, Dec 2, 2026, about 3:10 PM MT by this machine's clock (the lead stamps the times of record). Everything from section 1 down is
+the third owner's text of 9:07 AM MT, kept, with additions marked "(fourth owner)" in sections 8, 9,
+10 and 11. Where this section and an older one differ, this one holds.
+
+Head for every number and every still of this section: Sal's head built from `main` (fd119af6 merged
+in when it was built), `out/work/look/ict_facekit/sal-head.film.glb`, sha256 2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07.
+NOT the head builder's newer `agent/blender-look` 1470e734 (brows raise less; not on `main` when this was written).
+
+### 0.1 What is on `agent/faces` from this afternoon, in order
+
+| Commit | What | MEASURED |
+| --- | --- | --- |
+| 1c7e0e6d | Preset "open laugh" of `pipeline/blender/sal/sal.json` set to the head builder's FACE C (the one key lent); 92 row files baked again | check: no FAIL |
+| 8c66b7ad, 26a2239c, bb73f239 | The look that turned in one tick: `lookFromNow(world, man, tick, config)` gives three from-points (eyes, head, shoulders); `FaceWorld` has `lookFromEyes`, `lookFromShoulders` (`Vec3` or null). Test `tests/faces.look.night.test.ts` (4 tests) | with the three points: head 0.0539 to 0.0597 rad a tick (allowed 0.1047), shoulders 0.0112 to 0.0117 (allowed 0.0194). The old kind, made by the test itself: head 0.741 to 0.758, shoulders 0.154 to 0.183 |
+| 362e804d | C6.21's mood row baked again after addendum 013 changed its direction (amused 0.6 to 0.9). Ruled right by the lead | `tests/pipeline-faces` row_moods test passes |
+| 03da2667, ecfc46cb, e6f0c6f5 | The strip tools: `pipeline/faces/strip.ts`, `strip_stills.py`, `strip_sheet.py` (section 9) | sheets 1 to 11 of today were made with them (`out/work/faces/sheets/`, git-ignored, all sent to the lead): 1 to 3 three laugh rows before job 4, 4 the body smile today, 5 to 7 the same rows before and after, 8 the peak with the cigar in and out, 9 and 10 the smile trials, 11 the four moods on the preset of before and of now |
+| 60f75c94 | SAL'S LAUGH BY THE SHEET (kit/14 line 64). `pipeline/faces/wordless.json`, laugh kind: `"bySheet": { "hold": 0.45, "holdOfPulseShapes": 0.25 }`; `lib/perform.mjs` (RULES 2); only a man with his own head script (`ownSheet`) | D1.r03 (size 1), biggest pulse at 0.383 s: jawOpen 0.451 to 0.549 (sheet 0.55), sal_cigarClench 1 to 0.702 (sheet 0.7), cheekSquint 1 to 0.902 (sheet 0.9). Between pulses: frown 0.122 to 0, shrug 0.18 to 0. Its six pulses' jaw: 0.498, 0.549, 0.176, 0.498, 0.435, 0.251. Curves moved on 13 rows, all Sal's. check: every count as before; jaw follows loudness 30 of 30, lowest 0.645, median 0.78 |
+| 2e51e1b8 | ADDENDUM 013, the face's part: a line whose timing record has no word gets no words (no mouth shape, no closure mark on a letter time) and wears the laugh its `sound_lead` and direction name over the whole cut. `recordHasNoWord` in `faces.mjs`; `tests/pipeline-faces.noword.test.ts` (6 tests) | made-up cuts of C6.21 of 1.4, 2.54 and 3.9 s. Today's shipped C6.21 has a word in its record: no row file changed |
+| 6a904b32 | THE SMILE: optional `faces.live.smileTakesAway` (shape: share). The rest face's value of a named shape is lowered by body.smile times the share. `smileTakesAwayOf`, `restUnderSmile` in `live.ts`; `tests/faces.smile.test.ts` (6 tests) | key absent on `main`: the face player's output is as before. With `{ mouthFrownLeft: 1, mouthFrownRight: 1, mouthShrugLower: 1 }` (a trial, never committed): frown 0.3, 0.2, 0.1, 0 and shrug 0.45, 0.3, 0.15, 0 at body.smile 0.25, 0.5, 0.75, 1 (0.4 and 0.6 at every step without it) |
+| eaee06af | THE CIGAR IN THE HAND: `BodyFace.thingOut`, optional, 0 to 1, left out 0. The man's own shapes (`sal_cigarClench`) are scaled by 1 minus it, last of all. CONTRACT request 11 answered. `tests/faces.thingout.test.ts` (6 tests) | 0, 0.5, 1 at rest: the whole clench, half, none. At every tick of the baked row D1.r03: the line's own clench times (1 - thingOut), the jaw unmoved. 0 or left out: the face of before |
+| 41c3cdfd | Merge of `main` 1432b70c (addendum 014). The tip that was pushed and tested | tsc clean; `npx vitest run tests/faces tests/pipeline-faces`: 91 passed, 8 skipped, 0 failed, 11 files; check: 0 FAIL |
+
+JOB 4 AND JOB 5 ARE TRIALS (the lead, 3:02 PM MT) until a fresh reviewer has seen sheets 5 to 10 by letter.
+A fresh reviewer (r19) saw sheets 1 to 4, the bake BEFORE job 4, without the key. STATED by the lead, its counts:
+D1.r03, 12 pictures: laughs 0 yes, 4 in part, 8 no. D1.r01, 7 pictures: laughs 0 yes, 2 in part, 5 no. D1.14,
+12 pictures: laughs 4 yes, 1 in part, 7 no. The body smile, 10 pictures: smiles 0 yes, 3 in part, 7 no. Note for the
+ruling to come: job 4 took D1.14's jaw at its pulses from 0.639 to 0.412 (a lead of size 0.75 times the sheet's
+0.55; before, the loudness jaw of the voiced line was added on top) and D1.r03's from 0.451 to 0.549. What the bake
+would need to open further than the sheet's number, smallest first: (a) the sheet's own jawOpen raised by the head's
+builder; (b) a jaw share above 1 in `wordless.json` `bySheet` (against kit/14 line 64 as read here: the lead's or the
+manager's to allow); (c) the loudness jaw left on top of a voiced laugh (take out the rule `alone` in `perform.mjs`);
+(d) a laugh lead of size 1. None was changed.
+WHAT MOVES THE LOWER LID AT A PEAK (the reviewer named the lower lid cutting the iris): MEASURED in the row files at
+the pulses: eyeBlink 0, eyeSquint 0; cheekSquint 0.94 to 1.0 before job 4, 0.902 at D1.r03's biggest pulse now, 0.70
+to 0.77 on D1.14 now. So it is the head's cheekSquint shape at the sheet's 0.9. The number is the sheet's, the shape the head's.
+Faults the reviewer listed that are the head's, not ours: the lip cutting a step into the cigar, a black wedge at his
+right mouth corner, one flat band of upper teeth and no lower teeth, a pale block on each iris.
+
+THE HEAD IS MOVING UNDER THESE NUMBERS (STATED by the head's builder, not on `main`): `agent/blender-look` 1470e734
+(brows raise less) and, local to him at 3:07 PM MT, 3948d417: cheekSquint lifts the cheek less and closes the lids
+less (the gap between the lids at the eye's middle, rest 11.7 mm: 8.0 mm with FACE C's weights, was 6.1; 7.1 mm at
+cheekSquint 0.9 alone, was 5.2). No preset and no weight of ours is touched by either. Every still of today is on
+the head of `main`; draw them again when a new head is joined (section 10, E).
+
+### 0.2 What waits on somebody else
+
+- CONFIG REQUEST 1, sent to the lead (held by the lead until the reviewer's answer on sheets 9 and 10): key `faces.live.smileTakesAway`, old value absent, new value
+  `{ "mouthFrownLeft": 1, "mouthFrownRight": 1, "mouthShrugLower": 1 }`. Until it is on `main` a body
+  smile is laid on top of the frown 0.4 and the shrug 0.6. After it: add the key to `LIVE_KEYS` in
+  `live.ts` and to `tests/faces.config.test.ts`.
+- CONFIG REQUEST 2, sent to the lead as a choice, not asked for by this owner: `faces.live.smileMix`
+  to the head builder's FACE D (mouthSmile 1.0, cheekSquint 0.6, mouthUpperUp 0.3). Drawn on sheet10.
+- The engine's two places for the look (`lookFromEyes`, `lookFromShoulders` written by the engine):
+  the engine owner's, on `agent/core` 79589ca5 (STATED by it). Not checked by me on `main`.
+- Addendum 013's new cut of C6.21 and its timing record: from `/root/sound_buyer_six` (started 2:50 PM MT; it sends
+  the record's path and shape). When they are on its branch: `npm run faces -- --all`, then one sheet of the row's
+  stills at the jaw's turns as sheet 1 was made (`strip.ts --row C6.21`), with the laugh's pulses found in the cut
+  (count, times, sizes: the `beat` accents of the row file). NOT DONE: the cut had not come when this was written.
+- `body.thingOut` and the shoulder beat from `face.breath.beat`: told to `/root/sal_scene_three` and `/root/sal_body_six`;
+  theirs to set and to play.
+- The head's mount at 1.18 (B258, B262): `src/faces/body.ts` was NOT changed this afternoon, so no
+  test for 1 and 1.18 was added. What the code does with it was sent to the lead in the first message
+  (STATED there). `moveOwnThing`'s `atTheHold` must set the cigar's size when the head is larger. The
+  faces' check reads the head FILE at scale 1; its closure tolerance is a share of the open gap, so a
+  larger drawn head does not change a pass or a fail (lips' openings in mm are 1.18 times larger on it).
+
+### 0.3 What is not done (the list starts section 10)
+
+- The two `sound_mid` laughs, A11.01 ("laughs" after word 3) and E2.05 ("chuckles" after word 8), are
+  NOT baked: a fault by Brandon's own words (the lead, 2:44 PM MT). MEASURED: both rows are silent
+  (no voice file), and the made-up timing leaves 7 frames (0.117 s) between the two words where the
+  laugh sits. So there is no sound to seek pulses in and no room for them.
+- The 12 silent lines of Sal with a laugh lead get no laugh on the face: `perform.mjs` laughs a lead
+  only when the row is voiced (`else if (voice && row.sound_lead)`). Their ids: A10.13, B12.09, C15.03, D2.30,
+  E3.02, E5.04, H2.03 (chuckles); B12.12, B13.05 (laughs); D2.38 (starts laughing); D2.41, G5.04 (wheezing).
+  14 more silent lines of Sal carry another lead (sighs, exhales, grunts, groans, inhales sharply, clears throat).
+  What the bake needs: a made-up length for the lead (a number for each kind in `wordless.json`), the words
+  pushed later by it (today the first word starts at frame 5 of 60), the row longer by it, and made-up pulses
+  as a silent wordless row has (4 at 0.2, 0.383, 0.567, 0.75 s). When the voice is bought the real pulses take their place.
+- No still of the lips with the clench at 0 was judged (sheet 8, picture d, has one at a laugh's peak).
+- Vince and Donnie have stand-in rest faces and stand-in presets (no jawOpen in their "open laugh"):
+  left as they are, on purpose. The three rows on the service's timing (A5.07, C6.21, D1.13) ship as they are.
+- Whether teeth show at a laugh's peak: UNKNOWN, no measure of teeth exists here. Nobody judged a still.
 
 ## 1. What is pushed
 
@@ -286,6 +373,19 @@ JPEG: `out/work/faces/review1/`. The name of record (`facesStill` = "VR Poker - 
 takes no `head=`; only the bench page `src/faces/viewer.html?head=` does. The live page itself:
 UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page).
 
+(fourth owner, about 3:05 PM MT) THE LINE OF kit/14-FACES.md, line 136, piece by piece: "Sal finished
+at the table beside his sheet, talking in his real voice, laughing and looking at the player; the same
+clip stepped and smooth, side by side, with the build's pick named; the four presets beside F1."
+
+| Piece | What exists as a file today | Tool that makes it | What it needs from the others |
+| --- | --- | --- | --- |
+| Sal finished at the table, beside his sheet | Nothing of mine. Files outside `src/faces/` that name the face player's calls today (MEASURED by search): `src/scenes/sal/built/man.ts`, `table.ts`, `places.tool.ts`, `played.tool.ts` | the scene's and `npm run clip` (`tools/`), not ours | Sal's body and head joined; the scene drawing him at the table; the capture laying a COPY of F1 beside (never the file under `references/approved/`) |
+| talking in his real voice | `public/faces/<row>.json` for his 30 voiced lines on checked timing (check: closures 31 of 31, jaw follows loudness 30 of 30, lowest 0.645) | `npm run faces -- --all` | the voice files and their timing records (the sound's); the three rows on the service's timing are not final |
+| laughing | 11 wordless rows of Sal and the laugh leads of D1.14 and D2.10, by the sheet (60f75c94). Stills: `out/work/faces/sheets/sheet5` to `sheet8` (before and after, a copy of F1 under) | `npx tsx pipeline/faces/strip.ts`, `strip_stills.py`, `strip_sheet.py` | the body's shoulder beat from `face.breath.beat` (the body's owner); the head's "open laugh" as it stands on `main` |
+| looking at the player | `lookFromNow` and the three from-points; `tests/faces.look.night.test.ts` | the test | the engine writing `lookFromEyes` and `lookFromShoulders` on `main` (engine owner, `agent/core` 79589ca5), the scene passing the world |
+| the same clip stepped and smooth, side by side, the build's pick named | Only the bench clip (the head alone): `out/work/faces/clip/<row>/`, made this morning on an older head, not made again on today's | `node pipeline/faces/player_clip.mjs --row <id> --note "<head>"` (1 min 33 s) | the kit's clip is `npm run clip` on the scene; the pick is the lead's to name (kit/14 line 13 STATES the stepped movement stays) |
+| the four presets beside F1 | `out/work/faces/review1/sal-four-faces.film.2412x940.png` and `.1568x611.jpg`, made again at 3:05 PM MT on today's head (built from `main`, sha256 2a7f5f47...) from the head builder's own `preset_1..4.png` and a COPY of F1. Not judged | `python3 pipeline/faces/four_faces.py --stills out/work/look/ict_facekit/stills --sheet out/work/look/ref/F1.png --says "head of <commit>"` (2 s) | the head builder's stills of the head that ships; the file name of record from `keep` and the lead |
+
 ## 9. Every command, with its minutes (MEASURED here: 4 cores, 7 GB, no graphics card)
 
 | Command | What for | Time |
@@ -306,7 +406,50 @@ UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page)
 | `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 11 s: 77 of 77 in 7 files, 0 skipped, at 8:46 AM MT on `main` c9eda71 merged in, with the head and the body built from it in `out/work/` |
 | `npx vitest run` | the whole suite, alone on the machine | 6 min 40 s: 114 files, 1,288 tests: 1,287 passed, 1 FAILED, 0 skipped, at 8:47 to 8:54 AM MT on 00cc082 (origin/main c9eda71, join 27, merged in), with the head and the body built from `main` in `out/work/`. The one failure is not in these folders: `tests/sound.ship.test.ts`, "a row of several pieces: one cut a piece ...", "Test timed out in 5000ms" (it took 5,214 ms). Alone right after, that file passes 16 of 16 and the same test takes 2,854 ms. Told to the lead; nothing changed for it. These folders' 7 files: 77 of 77 inside the whole run |
 
+
+(fourth owner) Commands of this afternoon, MEASURED on this machine (4 cores, no graphics card):
+
+| Command | What for | Time |
+| --- | --- | --- |
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Sal's head from this checkout | 4 min 51 s |
+| `npm run faces -- --all` | bake every row | about 2 s |
+| `npm run faces -- check` | the faces' check (writes records) | about 10 s |
+| `npm run faces -- choice`; `npm run faces -- moods` | the choice record; the mood rows | 2.7 s; a few seconds |
+| `npx tsx pipeline/faces/strip.ts --row <id> --name s1 --stills 12 --out <dir>` | a job of stills of one row at its jaw's peaks and troughs, and its table of shape values | a few seconds |
+| `npx tsx pipeline/faces/strip.ts --smile 0.25,0.5,0.75,1 --views player,front --name s6 --out <dir> [--live trial.json]` | a job of stills of the rest face under body.smile; `--live` lays trial numbers over `faces.live` (the config file is not touched) | a few seconds |
+| `npx tsx pipeline/faces/strip.ts --poses <file.json> --name s8 --out <dir>` | a job of stills of poses given by shape values | a few seconds |
+| `.tools/blender/blender --background --factory-startup --python pipeline/faces/strip_stills.py -- <dir>/s1.job.json` | draws the job's stills; writes `<dir>/s1/cigar.json` (the cigar's 260 points against the whole skin) | 10 to 15 s a still, alone |
+| `python3 pipeline/faces/strip_sheet.py <job.json> [<job.json>] --beside out/work/look/ref/F1.png --name sheetN --out out/work/faces/sheets` | one sheet: full PNG, JPEG 1568 wide, key file apart | 5 to 20 s |
+| `node out/work/faces/rowdiff.mjs <dir before> <dir after>` (git-ignored, this machine) | which rows' curves moved between two bakes | 2 s |
+| `npx vitest run tests/faces.look.night.test.ts` | the look in a real night | about 11 s |
+| `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 13.4 s: 11 files, 99 tests: 91 passed, 8 skipped (one file, the body test: no body is built on this machine), 0 failed, at 41c3cdfd |
+| `npx vitest run` | the whole suite, alone, on the commit that holds this section | @@WHOLE@@ (this cell is filled by the commit after the run; if it still reads as a mark, the count is in the hand-over mail to the lead) |
+
 ## 10. The exact next steps for a fresh owner
+
+(fourth owner, about 3:05 PM MT) THE LIST OF TODAY, first things first. The third owner's list follows it and still holds where it does not clash.
+
+A. THE TWO `sound_mid` LAUGHS (A11.01, E2.05): where the voice laughs inside a line the face must
+   laugh. Both rows are silent today and the made-up timing leaves 7 frames between the words. Decide
+   with the lead: (1) the made-up timing of a silent row makes room for a `sound_mid` (it changes the
+   row's length: ask the sound's owner what length the voice will have), (2) `perform.mjs` adds a
+   stretch from the end of word `after_words` to the start of the next word, with the kind of the tag,
+   and for a voiced row seeks the pulses there. Measure before and after: the jaw and the sheet shapes
+   inside that stretch, and the closures of the row.
+B. THE 12 SILENT LINES OF SAL WITH A LAUGH LEAD: give the lead the list (`sound_lead` set, row silent)
+   and ask whether a silent row wears its lead's laugh on made-up pulses (`silentPulses`) before the words.
+C. When `faces.live.smileTakesAway` is on `main`: add it to `LIVE_KEYS` and the config test; draw the
+   smile stills again without `--live` and send them beside sheet 4 of today.
+D. THE REVIEWER'S ANSWER ON SHEETS 5 TO 10 (the lead sends it): job 4 and job 5 are trials until then. Have
+   section 0.1's four ways ready; change the jaw only on the lead's word; measure D1.r03, D1.r01 and D1.14 before
+   and after and draw sheets 5 to 7 again. If the smile is ruled in, the two config keys go in as one commit on
+   this branch on the lead's yes (`config/` is the lead's: on his word only).
+D2. ADDENDUM 013's new cut of C6.21 (section 0.2): bake, one sheet, the pulses' count, times and sizes.
+E. When the head builder's 1470e734 (or a newer head) is on `main`: build it, `npm run faces -- --all`,
+   `check`, `choice`, `score`, commit the records if a byte changed, and draw sheets 5 to 10 again.
+F. Job 6 of today's brief (the moods before and after the preset): done and sent (sheet11). Not done: a voiced amused row with more than one closure does not exist for Sal (D1.14 has one, 0 mm before and after).
+G. The head's mount at 1.18: if `src/faces/body.ts` changes, a test that holds for 1 and for 1.18,
+   agreed with the scene's owner.
 
 1. `git fetch origin && git merge origin/main`; `npx tsc --noEmit`; `npx vitest run tests/faces tests/pipeline-faces`.
 2. The records stand on `main`'s own head (section 3). When a join changes the head again: build it
@@ -379,6 +522,21 @@ UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page)
 - A test with tens of thousands of `expect` calls times out: compare by hand, throw once.
 - The build's capture browser runs its pictures faster than the clock; a measure of real time on a
   page needs a browser started without `--disable-frame-rate-limit`.
+
+- (fourth owner) Never chain the push after the tests with `;`. MEASURED fault of mine: the merge
+  4b008f02 was pushed with a broken import (`seatedHead` had become `plainSeatedHead` on `main`),
+  because the push stood after the tests with `;`. Use `&&`, read the result, then push. Mended in bb73f239.
+- (fourth owner) Merge with the trailer in one step: `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`.
+- (fourth owner) A change of the script on `main` (a direction, a `sound_lead`) can change a row's mood
+  row or its bake: after every merge of `main` run `npm run faces -- moods` and `--all` and see whether a byte moved.
+- (fourth owner) A test that shows an old fault must make the old thing itself, not lean on a helper
+  that `main` may rename or mend (the engine owner's ask on the look's night test).
+- (fourth owner) The faces' tests time out beside Blender renders. Run them alone. A long job in the
+  background must be started as `(set -m; cmd >log 2>&1 &)` or the shell stops it.
+- (fourth owner) The key of a sheet names the folder a row was read from, not the commit it was baked
+  at: when a sheet sets a before beside an after, add that line to the key by hand.
+- (fourth owner) Sal's laugh takes its jaw from the RAW sheet face (jawOpen 0.55); the moods still get
+  the cleaned presets (`neverFromAPreset`). Do not "mend" either to match the other.
 
 ## 12. The second owner's record, kept whole (written 7:55 AM MT)
 
