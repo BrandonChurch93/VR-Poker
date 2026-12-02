@@ -67,7 +67,7 @@ export const HEIGHT_PX: Readonly<Record<ManName, number>> = { Vince: 1597, Sal: 
  *   chairSeatM      the height of a chair's seat above the floor. Picture T only says the crate is "seat
  *                   height"; this is an ordinary chair.
  */
-export const NOT_IN_CONFIG = { vinceStandingM: 1.8, chairSeatM: 0.46 } as const;
+export const NOT_IN_CONFIG = { vinceStandingM: 1.8, chairSeatM: 0.45 } as const;
 
 /** How tall a man stands, in metres: Vince's height times seat.heightsRelativeToVince. */
 export const standingM = (man: ManName, c: ShowcaseConfig = config): number => NOT_IN_CONFIG.vinceStandingM * c.seat.heightsRelativeToVince[man];
