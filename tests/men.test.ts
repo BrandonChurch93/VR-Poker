@@ -16,7 +16,7 @@ import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSoli
 import { menSystems, playMenNight } from "../src/scenes/sal/puppet/night";
 import { IDLE_PLACES_WITHIN_M } from "../src/scenes/sal/puppet/system";
 import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
-import { LINE, placeOf, ROWS, SEATS } from "../src/scenes/table/layout";
+import { LINE, placeOf, ROWS, SEATS, SEAT_HEIGHT_M } from "../src/scenes/table/layout";
 import { FAN, holdPointOf } from "../src/scenes/table/cards";
 import { isPastTheLine } from "../src/scenes/table/money";
 import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "../src/scenes/sal/puppet/pose";
@@ -275,7 +275,10 @@ describe("the men: where they sit and how tall they are (pictures T and L)", () 
 
   it("each man's height against Vince's is within seat.heightTolerance of picture L and of the config", () => {
     const vinceM = sizesOf(CHARACTERS.Vince).standing;
-    expect(vinceM).toBeCloseTo(NOT_IN_CONFIG.vinceStandingM, 6);
+    // the two numbers are the config's (kit/REQUESTS.md row 7); the kept names are reads of it
+    expect(vinceM).toBeCloseTo(config.seat.vinceStandingM, 6);
+    expect(NOT_IN_CONFIG).toEqual({ vinceStandingM: config.seat.vinceStandingM, chairSeatM: config.seat.seatHeightM });
+    expect(SEAT_HEIGHT_M).toBe(config.seat.seatHeightM);
     for (const man of MEN) {
       const built = sizesOf(CHARACTERS[man]).standing / vinceM;
       expect(Math.abs(built - HEIGHT_PX[man] / HEIGHT_PX.Vince), `${man} against picture L`).toBeLessThanOrEqual(config.seat.heightTolerance);

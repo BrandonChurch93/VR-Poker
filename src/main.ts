@@ -164,6 +164,9 @@ const makeStage = (): Api => {
   (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
     noteBox.style.whiteSpace = "pre-line";
+    // The note is words only and lies over the lowest 106 of 720 rows of the picture, where the player's own
+    // cards are when the view rests on room.v1's line: a press there goes through it to the picture.
+    noteBox.style.pointerEvents = "none";
     noteBox.textContent = isGamePreset(preset) ? pageWords.gameNote : copy.phase0Note;
     if (isGamePreset(preset)) {
       // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
