@@ -289,6 +289,16 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
     floats a head before three.js packs them into one texture array a head (MEASURED: the arrays' byte length;
     the texture's size on the graphics side is not measured). Three heads built in 1.2 s of
     JavaScript here.
+16. **A lost WebGL context stops the session's frame with a TypeError that does not name it.** The session
+    clears the picture at the start of each frame and reads the clear colour first
+    (`context.getParameter(context.COLOR_CLEAR_VALUE)`); on a lost context that read gives null, and the frame
+    stops with `Cannot read properties of null (reading '0')` (STATED: `node_modules/iwer/lib/session/XRSession.js`,
+    `onDeviceFrame`; MEASURED: `tests/tools.emulator.test.ts` loses a context with `WEBGL_lose_context` and reads
+    that TypeError). The pump now looks first: `pump.step()` throws `The WebGL context is lost: frame N of the
+    session, S s after it began (...)`, hands no frame on and does not try again. A context lost before the
+    session's first frame is seen only when that frame throws; the sentence is the same and the TypeError is
+    kept as its `cause`. This names the fault. It does not mend it. Why a context was once lost in a whole run
+    of the tests (Dec 2, 2026, `tests/engine.headset.test.ts`, one run in three) is UNKNOWN.
 
 ## What stays UNKNOWN
 
