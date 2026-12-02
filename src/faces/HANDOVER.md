@@ -479,6 +479,9 @@ clip stepped and smooth, side by side, with the build's pick named; the four pre
 | `npx tsx pipeline/faces/strip.ts --poses <file.json> --name s8 --out <dir>` | a job of stills of poses given by shape values | a few seconds |
 | `.tools/blender/blender --background --factory-startup --python pipeline/faces/strip_stills.py -- <dir>/s1.job.json` | draws the job's stills; writes `<dir>/s1/cigar.json` (the cigar's 260 points against the whole skin) | 10 to 15 s a still, alone |
 | `python3 pipeline/faces/strip_sheet.py <job.json> [<job.json>] --beside out/work/look/ref/F1.png --name sheetN --out out/work/faces/sheets` | one sheet: full PNG, JPEG 1568 wide, key file apart | 5 to 20 s |
+| `npx tsx pipeline/faces/strip.ts --row D1.14 --faces <folder of row files> --at 0.2,0.417 --views player,front --name b1 --out <dir>` | (after 3:25 PM) one row out of another bake at asked seconds: the same moments out of two or three bakes | a few seconds |
+| `python3 pipeline/faces/strip_sheet.py b1.job.json b2.job.json b3.job.json --cols 6 --by view --beside <copy> --name sheet12 --out out/work/faces/sheets` | (after 3:25 PM) each line one view of one block, the same moment in the same column | 10 s; three jobs of 12 stills drawn side by side took about 6 minutes, and the tests time out while they draw |
+| `node out/work/faces/jaw3.mjs D1.14 D2.10` (git-ignored, this machine) | a row's jaw, clench, cheek and smile at its pulses in three bakes (`/tmp/faces_pre4`, `/tmp/faces_job4`, `public/faces`), and the highest value in any row file | 2 s |
 | `node out/work/faces/rowdiff.mjs <dir before> <dir after>` (git-ignored, this machine) | which rows' curves moved between two bakes | 2 s |
 | `npx vitest run tests/faces.look.night.test.ts` | the look in a real night | about 11 s |
 | `npx vitest run tests/faces tests/pipeline-faces` | both folders' tests | 13.4 s: 11 files, 99 tests: 91 passed, 8 skipped (one file, the body test: no body is built on this machine), 0 failed, at 41c3cdfd |
@@ -496,7 +499,10 @@ C. `faces.live.smileTakesAway`: DONE on this branch (365c21bf), sheet13 drawn. L
 D. THE LAUGH AFTER THE REVIEWER: sheet12 goes to a fresh reviewer (the lead sends the answer). Job 4 is joined only
    on the lead's word. If the clench is to change, it is the sheet's number (`sal_cigarClench` of "open laugh", the
    head builder's): the measures of 0.0 say what each clench gives.
-D2. ADDENDUM 013's new cut of C6.21 (section 0.2): bake, one sheet, the pulses' count, times and sizes.
+D2. ADDENDUM 013's new cut of C6.21: NO CUT CAME. STATED by the sound's commit f6927bf8 on `origin/agent/pipeline-sound`
+   (read at 3:38 PM MT): the new take was 5.230 s with a silence of 0.77 s inside, two marks missed, "not kept, C6.21
+   as it was". So nothing was baked and no sheet was drawn; C6.21 ships on the service's timing as before. The face's
+   part of 013 (2e51e1b8) stands ready: a cut whose record carries no word is laughed over its whole length by the bake alone.
 E. When the head builder's 1470e734 (or a newer head) is on `main`: build it, `npm run faces -- --all`,
    `check`, `choice`, `score`, commit the records if a byte changed, and draw sheets 5 to 10 again.
 F. Job 6 of today's brief (the moods before and after the preset): done and sent (sheet11). Not done: a voiced amused row with more than one closure does not exist for Sal (D1.14 has one, 0 mm before and after).
