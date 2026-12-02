@@ -4,12 +4,14 @@
 //   --bench ball,head,cloths    the test things under the lamp (src/world/bench.ts)
 //   --place x,y,z --aim x,y,z --fov degrees   a free camera
 //   --head FILE.glb             Sal's head, handed to the bench (needs --bench with anything)
+//   --trial JSON       a light tried on the page (trial.mjs); nothing of it is in the config or in src/
 //   --timing 1         also times the making of every surface layer (the clock is here, not in src/)
 // node src/world/bench/still.mjs --view room.v1 --lamp 0 --format 2720x1530 --tier film --out out/work/world/x.png
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "../../../tools/lib/page.mjs";
 import { root, config } from "../../../tools/lib/paths.mjs";
+import { applyTrial } from "./trial.mjs";
 
 const a = args();
 const cfg = config();
@@ -47,6 +49,8 @@ try {
     }, b64);
     console.log(`Head: ${JSON.stringify(got)}`);
   }
+  const tried = a.flag("trial") ? await applyTrial(page, JSON.parse(a.flag("trial"))) : null;
+  if (tried) console.log(`Tried: ${JSON.stringify(tried)}`);
   if (place && aim) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
   const started = now();
   const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), { view, frame });
@@ -73,7 +77,7 @@ try {
     });
   }
   writeFileSync(out, pngOf(dataUrl));
-  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, format, query, place, aim, fov, loadSeconds, firstSeconds, drawSeconds, stats, world, layers });
+  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, format, query, place, aim, fov, tried, loadSeconds, firstSeconds, drawSeconds, stats, world, layers });
   console.log(`Still: ${relative(root, out)} (${format.width}x${format.height}, ${tier}); loaded ${loadSeconds.toFixed(1)} s, first drawing ${firstSeconds.toFixed(1)} s${drawSeconds === null ? "" : `, drawn again ${drawSeconds.toFixed(1)} s`}.`);
   console.log(`Stats: ${JSON.stringify(stats)}`);
   if (world) console.log(`World: ${JSON.stringify(world)}`);

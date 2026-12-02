@@ -35,9 +35,15 @@ if (typeof window !== "undefined") {
     make: (name: string) => makeLayer(recipes[name].layer as never, look.materials.pixels.film).px,
     /** The room's build sets the bench here when the address asked for one. */
     bench: null,
+    /** The room's build sets the live lights here, for the bench's own stills (bench/trial.mjs); play never reads it. */
+    lights: null,
   };
 }
 /** Lets bench/still.mjs reach the bench (to hand Sal's head in). */
 export const showBench = (bench: unknown): void => {
   if (typeof window !== "undefined") (window as unknown as { vrPokerWorld: { bench: unknown } }).vrPokerWorld.bench = bench;
+};
+/** Lets the bench's stills reach the live lights (to try a light on a page, bench/trial.mjs). Changes no light. */
+export const showLights = (lights: unknown): void => {
+  if (typeof window !== "undefined") (window as unknown as { vrPokerWorld: { lights: unknown } }).vrPokerWorld.lights = lights;
 };
