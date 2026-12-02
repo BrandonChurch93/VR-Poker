@@ -124,10 +124,11 @@ const main = async (): Promise<void> => {
   const { about: _about, ...numbers } = places;
   console.log(`sal:places: wrote ${PLACES_FILE}`);
   console.log(JSON.stringify(numbers));
-  const t0 = Date.now();
+  // No clock is read in this folder (tests/men.test.ts holds it for every .ts file of the men): time this tool
+  // from outside, `time npm run sal:places`.
   const bounds = await boundsOnDisk();
   writeFileSync(BOUNDS_FILE, `${JSON.stringify(bounds, null, 1)}\n`);
-  console.log(`sal:places: wrote ${BOUNDS_FILE} (${bounds.performances} performances, ${bounds.steps} steps, ${((Date.now() - t0) / 1000).toFixed(1)} s). A higher mesh first:`);
+  console.log(`sal:places: wrote ${BOUNDS_FILE} (${bounds.performances} performances, ${bounds.steps} steps). A higher mesh first:`);
   for (const [name, b] of Object.entries(bounds.meshes).sort((x, y) => y[1].yMaxM - x[1].yMaxM))
     console.log(`   ${name}: ${b.yMinM} to ${b.yMaxM} m (highest in ${b.highestAt}); ${b.points} points; ${b.ball ? `ball of ${b.ball.radiusM} m, culling on` : b.skinned ? "under the chest: never culled" : "not skinned: three.js's own ball"}`);
   if (!process.argv.includes("--hands")) return;

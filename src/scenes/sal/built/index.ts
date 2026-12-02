@@ -8,7 +8,9 @@ import { shippedHeadUrl } from "../../../faces/names";
 import type { Character } from "../puppet/character";
 import type { BuiltFiles } from "./load";
 import type { BuiltSal } from "./man";
+import { playedFor, type Shows } from "./played";
 import { BUILT_FILES_ON_MAIN } from "./shipped";
+import showsFile from "./shows.json";
 
 export interface Drawer {
   draw(world: Readonly<World>, frame: FrameInfo): void;
@@ -36,6 +38,15 @@ export interface BuiltState {
 }
 const state: BuiltState = { drawn: "not built yet", why: "", man: null };
 export const builtState = (): Readonly<BuiltState> => state;
+
+/**
+ * True when the built man is drawn and has a performance of his own for this action and variant (PLAYED.md says
+ * PLAYS; played.ts, `playedFor`, with the body's `shows`). For src/scenes/sal/parts.ts (the lead, B237): an action
+ * he plays himself is no stand-in, so its flag can stay off. False while the stand-in is drawn, and for an action
+ * PLAYED.md marks NONE or UNKNOWN: there the flag stays.
+ */
+export const builtPlays = (action: string, variant: number): boolean =>
+  state.man !== null && playedFor(action, variant, state.man.names, showsFile.shows as Shows).kind === "PLAYS";
 
 let stepped = true;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */

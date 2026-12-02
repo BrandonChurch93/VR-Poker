@@ -7,7 +7,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import type { Ctx, Stage } from "../src/core/world";
-import { builtSal, builtState, shippedFiles, type Drawer } from "../src/scenes/sal/built";
+import { builtPlays, builtSal, builtState, shippedFiles, type Drawer } from "../src/scenes/sal/built";
+import type { BuiltSal } from "../src/scenes/sal/built/man";
+import { playedFor, type Shows } from "../src/scenes/sal/built/played";
 import { BUILT_FILES, BUILT_FILES_ON_MAIN } from "../src/scenes/sal/built/shipped";
 import { SAL } from "../src/scenes/sal/character";
 import { shippedHeadUrl } from "../src/faces/names";
@@ -71,6 +73,40 @@ describe("loading the built Sal", () => {
     expect(builtState().drawn).toBe("stand-in");
     expect(builtState().why).toContain("404 sal-body.film.glb");
     expect(builtState().man).toBeNull();
+  });
+
+  it("builtPlays: false while the stand-in is drawn; with the built man drawn it is true for exactly the actions and variants playedFor marks PLAYS, and false again when a later build gives the stand-in", async () => {
+    const shows = (JSON.parse(readFileSync("src/scenes/sal/built/shows.json", "utf8")) as { shows: Shows }).shows;
+    // a man of this test's own: no file is read; his performances are the names shows.json holds
+    const names: ReadonlySet<string> = new Set(Object.values(shows).flat());
+    expect(names.size).toBeGreaterThan(0);
+    const root = new THREE.Object3D();
+    const man = { root, names } as unknown as BuiltSal;
+    const asked: [string, number][] = [];
+    for (const [action, rows] of Object.entries(shows)) for (let v = 0; v < rows.length + 1; v++) asked.push([action, v]);
+    asked.push(["fix his hair", 0], ["no such action", 0], ["idle", 0]);
+    // 1. the stand-in is drawn: nothing is the built man's
+    await builtSal({ files: { body: "/a", head: "/b" }, site: "/", standIn: () => drawer, load: () => Promise.reject(new Error("404")) })(SAL, stage, ctx);
+    for (const [action, v] of asked) expect(builtPlays(action, v), `${action} #${v}, the stand-in drawn`).toBe(false);
+    // 2. the built man is drawn
+    const added: unknown[] = [];
+    const open = { tier: "film", root: { add: (x: unknown) => void added.push(x) } } as unknown as Stage;
+    await builtSal({ files: { body: "/a", head: "/b" }, site: "/", standIn: () => drawer, load: () => Promise.resolve(man) })(SAL, open, ctx);
+    expect(builtState().drawn).toBe("built");
+    expect(added).toEqual([root]);
+    let plays = 0;
+    for (const [action, v] of asked) {
+      const kind = playedFor(action, v, names, shows).kind;
+      expect(builtPlays(action, v), `${action} #${v}: playedFor says ${kind}`).toBe(kind === "PLAYS");
+      if (kind === "PLAYS") plays += 1;
+    }
+    expect(plays, "some asked action is his own").toBeGreaterThan(0);
+    for (const action of Object.keys(shows)) expect(builtPlays(action, 0), action).toBe(true);
+    expect(builtPlays("fix his hair", 0), "an action with no performance of his own keeps its flag").toBe(false);
+    expect(builtPlays("no such action", 0)).toBe(false);
+    // 3. a later build that falls back: false again
+    await builtSal({ files: { body: "/a", head: "/b" }, site: "/", standIn: () => drawer, load: () => Promise.reject(new Error("404")) })(SAL, stage, ctx);
+    for (const [action, v] of asked) expect(builtPlays(action, v), `${action} #${v}, the stand-in drawn again`).toBe(false);
   });
 
   it("the puppet's system takes a drawer only when one is given: the option is read in one place and the stand-in's line is as it was", () => {
