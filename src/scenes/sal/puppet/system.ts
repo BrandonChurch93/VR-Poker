@@ -11,7 +11,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { LINE } from "../../../talk/data";
 import { actionOf, LOOK_VARIANTS, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, seatedHead, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
@@ -86,6 +86,15 @@ export const makeManSystem = (ch: Character): System => {
     }
   };
 
+  /** The places other folders read as plain data: where his head, mouth and hands are from this puppet step to the next. */
+  const places = (s: ManState, T: number, world: World, ctx: Ctx): void => {
+    const pose = poseOf(s, T, world.seed, ch, ctx.config);
+    s.head = tidy3(pose.head);
+    s.mouth = tidy3(pose.mouth);
+    s.handL = tidy3(pose.handL);
+    s.handR = tidy3(pose.handR);
+  };
+
   const init = (world: World, ctx: Ctx): void => {
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
@@ -96,6 +105,7 @@ export const makeManSystem = (ch: Character): System => {
     start(s, "idle", [], 0, world, ctx, k);
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
+    places(s, 0, world, ctx);
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -233,6 +243,7 @@ export const makeManSystem = (ch: Character): System => {
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
     }
+    places(s, T, world, ctx);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

@@ -9,7 +9,8 @@ import type { ManState } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { actionOf, PLAIN_MOVE, type Key, type Reach } from "./actions";
 import type { Character } from "./character";
-import { fromPictureT, NOT_IN_CONFIG, seatPlace, standingM, TABLE_STAND_IN, THING_PX } from "./picture";
+import { LINE, placeOf, ROWS } from "../../table/layout";
+import { NOT_IN_CONFIG, seatPlace, standingM } from "./picture";
 import { add, clamp, dot, len, lerp, lerp3, mul, norm, sub, tidy, tidy3, turn, UP, type V3 } from "./vec";
 
 export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
@@ -60,8 +61,9 @@ export const sizesOf = (ch: Character, c: ShowcaseConfig = config): Sizes => {
   };
 };
 
-const onFelt = (px: readonly number[], y: number): V3 => {
-  const [x, z] = fromPictureT(px);
+/** A place of the table helper's layout (src/scenes/table/layout.ts: the one file of where things are on picture T), at a height. */
+const onFelt = (id: string, y: number): V3 => {
+  const [x, z] = placeOf(id).at;
   return [x, y, z];
 };
 
@@ -104,7 +106,7 @@ const trunkOf = (fr: Frame, sz: Sizes, lean: number, side: number, twist: number
 export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: Pick<Trunk, "head" | "neckBase" | "chest" | "hips">): V3 => {
   const y = fr.tableY;
   const toward = (d: number, right = 0, up = 0): V3 => add(add(mul(fr.f, -d), mul(fr.r, right)), [0, y + up, 0]);
-  const seatCards = (seat: SeatName): V3 => [TABLE_STAND_IN.rows[seat][0], y + 0.01, TABLE_STAND_IN.rows[seat][1]];
+  const seatCards = (seat: SeatName): V3 => [ROWS[seat].at[0], y + 0.01, ROWS[seat].at[1]];
   const short = (from: V3, to: V3, d: number): V3 => {
     const way = sub(to, from);
     const l = len(way);
@@ -117,11 +119,11 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
   }
   if (name.startsWith("pile:")) {
     const seat = name.slice(5);
-    return isSeat(seat) ? onFelt(THING_PX.money[seat], y + 0.02) : toward(0.1);
+    return isSeat(seat) ? onFelt(`money.${seat}`, y + 0.02) : toward(0.1);
   }
   if (name.startsWith("toss:")) {
     const what = name.slice(5);
-    if (what === "discards") return add(short(toward(fr.tableR + 0.03, -0.1, 0.17), onFelt(THING_PX.discards, y + 0.05), 0.24), [0, 0, 0]);
+    if (what === "discards") return add(short(toward(fr.tableR + 0.03, -0.1, 0.17), onFelt("discards", y + 0.05), 0.24), [0, 0, 0]);
     const to = isSeat(what) ? seatCards(what) : toward(0.1);
     const p = short(deckhand, to, 0.2);
     return [p[0], y + 0.05, p[2]];
@@ -140,24 +142,24 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
       return toward(fr.tableR + 0.06, -0.06, 0.3);
     case "line":
       // Past his line: inside the ring, a little to the side of the pot's middle.
-      return toward(TABLE_STAND_IN.lineRadiusM - 0.07, 0.04, 0.01);
+      return toward(LINE.radius - 0.07, 0.04, 0.01);
     case "knock":
       // On the felt on his own side of the line.
-      return toward(TABLE_STAND_IN.lineRadiusM + 0.1, 0.06, 0.01);
+      return toward(LINE.radius + 0.1, 0.06, 0.01);
     case "pot":
       return toward(0.07, 0, 0.02);
     case "table":
       return toward(0.3);
     case "deck":
-      return onFelt(THING_PX.deck, y + 0.02);
+      return onFelt("deck", y + 0.02);
     case "deckhand":
       return deckhand;
     case "discards":
-      return onFelt(THING_PX.discards, y + 0.02);
+      return onFelt("discards", y + 0.02);
     case "glass":
-      return onFelt(THING_PX.glass[ch.name], y + 0.06);
+      return onFelt(`glass.${ch.name}`, y + 0.06);
     case "money":
-      return onFelt(THING_PX.money[ch.name], y + 0.02);
+      return onFelt(`money.${ch.name}`, y + 0.02);
     case "mouth":
       return add(tr.head, add(mul(fr.f, sz.head * 0.95), [0, -sz.head * 0.4, 0]));
     case "hair":

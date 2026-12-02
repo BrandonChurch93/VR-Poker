@@ -2,7 +2,7 @@
 // keeps). The men are stepped on every tick as the engine steps them (src/scenes/sal/puppet/night.ts).
 // No test here waits on wall time: the night steps its own tick clock.
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -10,10 +10,12 @@ import type { ManState, World } from "../src/core/world";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
 import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
-import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint } from "../src/scenes/sal/puppet/api";
+import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint, mouthsAtRest } from "../src/scenes/sal/puppet/api";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
-import { fromPictureT, HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T, TABLE_STAND_IN, THING_PX } from "../src/scenes/sal/puppet/picture";
-import { frameOf, poseOf, sizesOf, type ManPose } from "../src/scenes/sal/puppet/pose";
+import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
+import { LINE, placeOf, ROWS, SEATS } from "../src/scenes/table/layout";
+import { isPastTheLine } from "../src/scenes/table/money";
+import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "../src/scenes/sal/puppet/pose";
 import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respond";
 import { system as donnie } from "../src/scenes/donnie";
 import { DONNIE_FLAGGED } from "../src/scenes/donnie/parts";
@@ -198,6 +200,9 @@ const readNight = (seed: number): Read => {
               const d = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1], hand[2] - shoulder[2]);
               if (d > reach + 0.001) r.apiProblems.push(`${man} at ${tick}: a hand is ${d.toFixed(3)} m from its shoulder, the arm is ${reach.toFixed(3)} m`);
             }
+            // The same places as plain data on his slice, for the folders that read only the world.
+            const same = (p: readonly number[] | undefined, q: readonly number[]) => p !== undefined && p.every((v, i) => Math.abs(v - q[i]) < 1e-6);
+            if (!same(s.head, pose.head) || !same(s.mouth, mouth) || !same(s.handL, hands.left) || !same(s.handR, hands.right)) r.apiProblems.push(`${man} at ${tick}: the places on his slice are not the places of his pose`);
             const solids = manSolids(world, man);
             if (solids.length < 8 || solids.some((x) => !(x.radius > 0))) r.apiProblems.push(`${man} at ${tick}: his solid is not whole`);
             if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
@@ -402,7 +407,7 @@ describe("the men: the table they act on, and the parts they stand in for", () =
     for (const night of all()) {
       expect(night.releases.length).toBeGreaterThan(20);
       for (const man of MEN) expect(night.releases.some((x) => x.man === man)).toBe(true);
-      for (const x of night.releases) expect(x.fromCentreM, `${x.man} ${x.action} at tick ${x.tick} of seed ${night.seed}`).toBeLessThan(TABLE_STAND_IN.lineRadiusM);
+      for (const x of night.releases) expect(x.fromCentreM, `${x.man} ${x.action} at tick ${x.tick} of seed ${night.seed}`).toBeLessThan(LINE.radius);
     }
     // A raise is two pushes.
     const raises = all().flatMap((n) => n.started.filter((s) => s.action === "raise").map((s) => n.releases.filter((x) => x.action === "raise" && x.tick >= s.since && x.tick <= s.until).length));
@@ -410,39 +415,27 @@ describe("the men: the table they act on, and the parts they stand in for", () =
     for (const n of raises) expect(n).toBe(2);
   });
 
-  it("the places the men's hands go to are the table helper's own, as soon as its layout is in the repo", async () => {
-    const file = join(__dirname, "..", "src", "scenes", "table", "layout.ts");
-    // Until src/scenes/table is merged there is nothing to hold the men's stand-in numbers against.
-    if (!existsSync(file)) return;
-    const path = "../src/scenes/table/layout";
-    const table = (await import(/* @vite-ignore */ path)) as {
-      LINE: { radius: number };
-      ROWS: Record<SeatName, { at: [number, number] }>;
-      SEATS: Record<SeatName, { at: [number, number] }>;
-      placeOf(id: string): { at: [number, number] };
-    };
+  it("the places the men's hands go to are the table helper's own, and the seats the men read off picture T are its seats", () => {
     const tol = config.seat.layoutToleranceM;
-    expect(TABLE_STAND_IN.lineRadiusM).toBe(table.LINE.radius);
     for (const seat of config.game.order as SeatName[]) {
-      expect(Math.hypot(TABLE_STAND_IN.rows[seat][0] - table.ROWS[seat].at[0], TABLE_STAND_IN.rows[seat][1] - table.ROWS[seat].at[1])).toBeLessThanOrEqual(tol);
       const mine = frameOf(seat).seat;
-      expect(Math.hypot(mine[0] - table.SEATS[seat].at[0], mine[2] - table.SEATS[seat].at[1])).toBeLessThanOrEqual(tol);
+      expect(Math.hypot(mine[0] - SEATS[seat].at[0], mine[2] - SEATS[seat].at[1]), seat).toBeLessThanOrEqual(tol);
     }
-    const near = (px: readonly number[], id: string): void => {
-      let at: [number, number];
-      try {
-        at = table.placeOf(id).at;
-      } catch {
-        return;
-      }
-      const m = fromPictureT(px);
-      expect(Math.hypot(m[0] - at[0], m[1] - at[1]), id).toBeLessThanOrEqual(tol);
-    };
-    near(THING_PX.deck, "deck");
-    near(THING_PX.discards, "discards");
-    for (const seat of config.game.order as SeatName[]) {
-      near(THING_PX.glass[seat], `glass.${seat}`);
-      near(THING_PX.money[seat], `money.${seat}`);
+    for (const man of MEN) {
+      const ch = CHARACTERS[man];
+      const at = (name: string) => pointOf(name, ch, frameOf(man), sizesOf(ch), trunkAtRest(ch));
+      const flat = (p: readonly number[], q: readonly number[]) => Math.hypot(p[0] - q[0], p[2] - q[1]);
+      expect(flat(at("deck"), placeOf("deck").at)).toBeLessThan(1e-9);
+      expect(flat(at("discards"), placeOf("discards").at)).toBeLessThan(1e-9);
+      expect(flat(at("glass"), placeOf(`glass.${man}`).at)).toBeLessThan(1e-9);
+      expect(flat(at("money"), placeOf(`money.${man}`).at)).toBeLessThan(1e-9);
+      expect(flat(at("cards"), ROWS[man].at)).toBeLessThan(1e-9);
+      for (const seat of config.game.order as SeatName[]) expect(flat(at(`seat:${seat}`), ROWS[seat].at)).toBeLessThan(1e-9);
+      // Where he lets go of stacks is past the line as the table helper counts it; where he knocks is not.
+      const line = at("line");
+      const knock = at("knock");
+      expect(isPastTheLine([line[0], line[2]])).toBe(true);
+      expect(isPastTheLine([knock[0], knock[2]])).toBe(false);
     }
   });
 
@@ -614,5 +607,17 @@ describe("the men: what they do", () => {
 
   it("what the other folders read of the men holds on every sampled step", () => {
     for (const night of all()) expect(night.apiProblems.slice(0, 5)).toEqual([]);
+  });
+
+  it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {
+    const mouths = mouthsAtRest();
+    expect(Object.keys(mouths).sort()).toEqual(MEN.map((m) => `${m}.mouth`).sort());
+    for (const man of MEN) {
+      const p = mouths[`${man}.mouth`];
+      const seat = frameOf(man).seat;
+      expect(Math.hypot(p[0] - seat[0], p[2] - seat[2])).toBeLessThan(0.35);
+      expect(p[1]).toBeGreaterThan(config.seat.tableHeightM + 0.25);
+      expect(p[1]).toBeLessThan(config.seat.eyeHeightM + 0.3);
+    }
   });
 });
