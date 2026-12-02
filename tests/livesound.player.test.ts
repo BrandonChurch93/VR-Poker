@@ -8,7 +8,8 @@ import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
 import { roomEars, roomTailOverDryDb } from "../src/sound/room";
 import { createPlayer, guardCounter, guardCurve, guardOut } from "../src/sound/player";
-import { FakeAnalyser, FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
+import { LIMITER_NAME } from "../src/sound/limiter";
+import { FakeAnalyser, FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, giveWorklet, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 
@@ -16,9 +17,11 @@ const live: FrameInfo = { tick: 0, shutter: 0, next: null, frame: -1, seed: 1987
 const db = (v: number) => Math.pow(10, v / 20);
 const hz = config.clock.tickHz;
 
-const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: number) => {
+const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: number, worklet?: Parameters<typeof giveWorklet>[1]) => {
   const site = madeUpSite(options);
   const audio = new FakeAudio();
+  // The limiter's program (M41) is loaded only where a test gives the made-up context the way to.
+  const limiter = worklet ? giveWorklet(audio, worklet) : null;
   let contexts = 0;
   const sound = createSound({ makeAudio: () => (contexts++, audio), fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true, decodedLinesMb });
   await sound.prepare();
@@ -39,7 +42,7 @@ const page = async (options: SiteOptions = {}, sit = true, decodedLinesMb?: numb
         sound.system.draw?.(world, { ...live, tick, frame: mode === "capture" ? Math.floor(tick / 2) : -1 });
       },
     });
-  return { site, audio, sound, night, contexts: () => contexts };
+  return { site, audio, sound, night, limiter, contexts: () => contexts };
 };
 
 /** What a started source runs through on its way out: the kinds of the nodes, in order. */
@@ -498,7 +501,16 @@ describe("the guard at the master (decision B74)", () => {
     // No step at the threshold: just over it the answer is just over it.
     expect(guardOut(threshold + 1e-6, threshold, ceiling) - threshold).toBeCloseTo(1e-6, 8);
   });
-  it("never works on a voice that sounds alone: its threshold is mix.truePeakMaxDb, its ceiling over that and under full scale", () => {
+  // The manager's call M41, point 4: B74's sentence "the guard never works on a voice that sounds
+  // alone" is withdrawn (A6.34 alone at Vince's mouth is over mix.truePeakMaxDb, MEASURED in B102). In
+  // its stead: "when the guard works it does not bend the wave". That is the limiter's doing, held on
+  // samples in tests/livesound.limiter.test.ts and tests/livesound.browser.test.ts. What this test
+  // holds is where the fixed curve starts and stops.
+  it("starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale", () => {
+    const threshold = db(config.mix.truePeakMaxDb);
+    const ceiling = db(TUNING.guardCeilingDb);
+    for (const v of [0, 0.001, 0.25, threshold * 0.999, threshold]) expect(guardOut(v, threshold, ceiling)).toBe(v);
+    expect(guardOut(threshold * 1.01, threshold, ceiling)).toBeLessThan(threshold * 1.01);
     expect(TUNING.guardCeilingDb).toBeGreaterThan(config.mix.truePeakMaxDb);
     expect(TUNING.guardCeilingDb).toBeLessThanOrEqual(-0.1);
     expect(TUNING.guardReachDb).toBeGreaterThan(0);
@@ -532,6 +544,109 @@ describe("the guard at the master (decision B74)", () => {
     // The table holds 32-bit numbers: the ceiling as such a number.
     expect(curve[curve.length - 1]).toBeLessThanOrEqual(Math.fround(db(TUNING.guardCeilingDb)));
     expect(curve[curve.length - 1]).toBeGreaterThan(db(config.mix.truePeakMaxDb));
+  });
+});
+
+describe("the limiter in front of the fixed curve (the manager's call M41, point 4)", () => {
+  const partsOf = (audio: FakeAudio, sound: Awaited<ReturnType<typeof page>>["sound"]) => {
+    const shaper = audio.made.find((n): n is FakeShaper => n instanceof FakeShaper) as FakeShaper;
+    const master = sound.parts().player?.master as FakeGain;
+    const into = master.outputs.filter((o): o is FakeNode => o instanceof FakeNode && o.kind !== "splitter");
+    return { shaper, master, into };
+  };
+
+  it("where the browser cannot run it, the graph is master -> curve as before, and the stats line says so", async () => {
+    const { audio, sound } = await page();
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(audio.made.some((n) => n.kind === "worklet")).toBe(false);
+    // The master's one way to the output is the curve's own way in, then the curve, then the output.
+    expect(into.length).toBe(1);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(shaper.outputs.length).toBe(1);
+    expect((shaper.outputs[0] as FakeNode).reaches(audio.destination)).toBe(true);
+    expect(master.reaches(audio.destination)).toBe(true);
+    const stats = sound.stats().player;
+    expect(stats?.limiter).toBe("off");
+    expect(stats?.limiterWhy).toBe("this browser has no program on the sound's thread (audioWorklet)");
+    expect(sound.statsLine()).toContain("limiter NOT on (this browser has no program on the sound's thread (audioWorklet)): the fixed curve alone");
+    expect(sound.statsLine()).not.toContain("limiter on");
+  });
+
+  it("where it loads before \"Sit down\", the graph is master -> limiter -> curve -> output, with nothing round it", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, {});
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(limiter?.loaded.length).toBe(1);
+    expect(limiter?.nodes.length).toBe(1);
+    const made = limiter?.nodes[0];
+    expect(made?.name).toBe(LIMITER_NAME);
+    // Two channels in and two out, whatever comes: one gain for both ears needs both.
+    expect(made?.options.outputChannelCount).toEqual([2]);
+    expect(made?.options.channelCount).toBe(2);
+    expect(made?.options.channelCountMode).toBe("explicit");
+    // Its numbers are the config's and the tuning's, and no other.
+    expect(made?.options.processorOptions).toEqual({ threshold: db(config.mix.truePeakMaxDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver });
+    const node = made?.node as FakeNode;
+    // The master's one way out is the limiter; the limiter's one way out is the curve's way in.
+    expect(into).toEqual([node]);
+    expect(node.outputs.length).toBe(1);
+    expect((node.outputs[0] as FakeNode).outputs).toEqual([shaper]);
+    expect(master.reaches(audio.destination)).toBe(true);
+    // The count (M37) still reads the master itself: before the limiter.
+    expect(master.outputs.some((o) => o instanceof FakeNode && o.kind === "splitter")).toBe(true);
+    expect(sound.stats().player?.limiter).toBe("on");
+    expect(sound.stats().player?.limiterWhy).toBe(null);
+    expect(sound.statsLine()).toContain("limiter on, the fixed curve behind it");
+  });
+
+  it("where its program does not load, the graph is master -> curve as before, and the stats line says why", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, { fails: "no such file" });
+    const { shaper, into } = partsOf(audio, sound);
+    expect(limiter?.loaded.length).toBe(1);
+    expect(limiter?.nodes.length).toBe(0);
+    expect(into.length).toBe(1);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(sound.stats().player?.limiter).toBe("off");
+    expect(sound.statsLine()).toContain("limiter NOT on (it did not load: no such file): the fixed curve alone");
+  });
+
+  it("where its program fails on the sound's thread, it is taken out at once and the curve stands alone", async () => {
+    const { audio, sound, limiter } = await page({}, true, undefined, {});
+    const node = limiter?.nodes[0].node as FakeNode & { onprocessorerror?: () => void };
+    expect(sound.stats().player?.limiter).toBe("on");
+    node.onprocessorerror?.();
+    const { shaper, master, into } = partsOf(audio, sound);
+    expect(into.length).toBe(1);
+    expect(into[0]).not.toBe(node);
+    expect(into[0].outputs).toEqual([shaper]);
+    expect(node.outputs.length).toBe(0);
+    expect(master.reaches(audio.destination)).toBe(true);
+    expect(sound.stats().player?.limiter).toBe("off");
+    expect(sound.statsLine()).toContain("limiter NOT on (its program failed on the sound's thread): the fixed curve alone");
+  });
+
+  it("where it loads only after \"Sit down\", it is not put in under a sound: the curve alone until the next \"Sit down\"", async () => {
+    let letGo: () => void = () => {};
+    const hold = new Promise<void>((done) => (letGo = done));
+    const { audio, sound, limiter } = await page({}, true, undefined, { hold });
+    expect(sound.stats().player?.limiter).toBe("loading");
+    expect(sound.statsLine()).toContain("limiter loading, the fixed curve alone until it is in");
+    let parts = partsOf(audio, sound);
+    expect(parts.into.length).toBe(1);
+    expect(parts.into[0].outputs).toEqual([parts.shaper]);
+    letGo();
+    await settle();
+    // Loaded, and the night is on: the graph is not touched.
+    expect(limiter?.nodes.length).toBe(1);
+    expect(sound.stats().player?.limiter).toBe("late");
+    parts = partsOf(audio, sound);
+    expect(parts.into.length).toBe(1);
+    expect(parts.into[0].outputs).toEqual([parts.shaper]);
+    // The player stands up and sits down again: now it is in.
+    sound.parts().player?.standUp();
+    await sound.parts().player?.resume();
+    parts = partsOf(audio, sound);
+    expect(parts.into).toEqual([limiter?.nodes[0].node]);
+    expect(sound.stats().player?.limiter).toBe("on");
   });
 });
 

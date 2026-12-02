@@ -12,7 +12,8 @@ export interface ParamLike {
 export interface NodeLike {
   /** `output`: which output of this node, for a node with more than one (a channel splitter). */
   connect(to: NodeLike | ParamLike, output?: number): unknown;
-  disconnect(): void;
+  /** With `from`: only the connection to that node is taken away. Without: all of them. */
+  disconnect(from?: NodeLike): void;
 }
 export interface BufferLike {
   readonly duration: number;
@@ -100,4 +101,11 @@ export interface AudioLike {
   /** Only for the guard's count (M37). A context without them plays the same; the count is then not kept. */
   createAnalyser?(): AnalyserLike;
   createChannelSplitter?(outputs: number): NodeLike;
+  /**
+   * Only for the limiter (M41; src/sound/limiter.ts): the browser's way to run a small program on
+   * the sound's own thread. A context without it plays with the guard's fixed curve alone.
+   */
+  readonly audioWorklet?: { addModule(address: string): Promise<unknown> };
+  /** A context that is not the browser's own (a test's, a measure's) says how such a node is made. */
+  createWorkletNode?(name: string, options: object): NodeLike;
 }

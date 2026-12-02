@@ -1,4 +1,289 @@
-# Hand-over of the engine's owner (the third one)
+# Hand-over of the engine's owner (the fourth one)
+
+Written Dec 2, 2026, 9:05 AM Mountain Time (the sandbox clock; the lead's clock ran about 3 minutes
+ahead of it). Branch `agent/core`. Started 7:59 AM MT.
+
+Every claim is labelled MEASURED (I ran it and read the number), STATED (someone or some page says so) or
+UNKNOWN. "The browser" below is headless Chromium on the build machine, drawing in software: a desktop
+browser, never a headset. The emulator is an emulator, never a headset. Nobody heard a sound or judged a
+picture.
+
+My folders (the lead's brief): `src/core/`, `src/capture/`, `src/game/`, `src/talk/`, `src/hands/`,
+`src/ui/`, `src/main.ts`, `src/copy.ts`, `index.html`, the men's slices in `src/scenes/sal|vince|donnie/`,
+`src/scenes/table/` (ruling B100), each with its tests. Not the engine's: `src/world/`, `config/look.json`,
+`src/scenes/room/`, `src/sound/`, `src/faces/`, `pipeline/`, `tools/`, `config/showcase.json`, `kit/`.
+
+## What is pushed
+
+All on `origin/agent/core`. Every commit and every merge of mine ends with the trailer line once.
+`npx tsc --noEmit` gave 0 before every push (MEASURED).
+
+| Commit | What | Proof |
+| --- | --- | --- |
+| 62a9f13 | The count of draws by part, a command that can be run again (`npm run draws`, src/capture/testing/draws.mjs; the page's `measure.draws`). CUT 1 of the draws (B109, B118): a card is 3 draws and not 6, a seat's stitches of the line are one shape, plain materials that are the same are one. | Eleven pairs of stills before and after, the same bytes (below). The lead compared six of them himself. In join 29 (STATED by the lead, 8:55 AM MT). |
+| a0c66db, 4da721f4, 2883e55f | Merges of origin/main (4da721f4 has join 27, c9eda71f; 2883e55f has the records of 3d905523). A slip of mine: 579b2dd0 was pushed at 8:58 without main's 3d905523 (records only) merged first; it is merged in 2883e55f. | |
+| 579b2dd0 | CUT 2 of the draws (B126): every loose thing of the table but the ranking card is a row of its kind's one shape (src/core/instances.ts, src/scenes/table/draw.ts); the liquids are one shape. Its own commit, so that a join can hold it out. | Twelve pairs and the two tool views, the same bytes (below). tests/table.draw.test.ts (6). ON A HEADSET: UNKNOWN. Instanced drawing in two eyes was never run on one. In the emulator's two eyes tests/engine.headset.test.ts passed 5 of 5 with the cut (MEASURED in the whole run); a pair of two-eye stills before and after was NOT made (two tries ran out of time on this machine). |
+| the commit after | This file. | |
+
+## The draws (job 2), MEASURED
+
+The tool: `npm run -s draws -- [--stills <folder>] [--against <folder>] [--moments rest,turn,aside,flight,cards,show] [--tiers rough,film] [--seed 2]`.
+It prints the draws by part at rest and at the player's turn, makes a still of each moment from the
+player's seat (1280x720) on each tier, and with `--against` compares each still with the one of the same
+name in another folder: "the same bytes", or how many pixels differ and the worst difference in 255ths. It
+ends with exit 1 if a still differs. At the turn on the rough tier it also keeps the `standins` and the
+`normals` view. The record is `out/work/draws/draws.json`. One run of all six moments on both tiers takes
+136 to 150 s alone.
+
+The moments (seed 2): rest (night.first, tick 0); turn (hand.before-draw, tick 4607, the player's turn);
+aside (the same tick, the head turned down and to the left so that part of each kind is outside the
+picture); flight (hand.whole, tick 4545, 2 cards in the air in the deal); cards (hand.whole, tick 8085, 5
+cards in the player's hand, 12 face down and 5 face up on the felt); show (hand.whole, tick 8585, 5 in
+the player's hand, 10 face up and 12 face down on the felt).
+
+Draws by part, rough tier, at rest / at the player's turn:
+
+| Part | a0d4bb8 (before) | 62a9f13 (cut 1) | 579b2dd0 (cut 2) |
+| --- | --- | --- | --- |
+| The whole scene | 639 / 647 | 451 / 459 | 235 / 243 |
+| The table | 438 | 250 | 34 |
+| of it: the cards | 312 | 156 | 3 |
+| of it: the line | 36 | 4 | 4 |
+| of it: the banded stacks | 60 | 60 | 1 |
+| The two hands | 101 | 101 | 101 |
+| The three men | 77 / 83 | 77 / 83 | 77 / 83 |
+| The room | 19 | 19 | 19 |
+| The smoke | 4 | 4 | 4 |
+| The captions | 0 / 2 | 0 / 2 | 0 / 2 |
+| Triangles at rest | 55,220 | 55,220 | 55,600 |
+
+The page at a0d4bb8 has no counter: its column was MEASURED at 8:05 AM MT with 62a9f13's counter and
+a0d4bb8's `draw.ts`. The triangles rose with cut 2 because a thing that is out of the picture is now
+handed to the graphics card with its kind. The aim (`budgets.rough.drawCalls` 100) is a record and not a
+gate (B109): 235 at rest is not 100.
+
+The proof, cut 1 (before = a clean copy of a0d4bb8, after = a clean copy of 62a9f13): eleven pairs, each
+the same bytes (sha256, first 16): rest.rough 4a4d7e66557c753b, turn.rough 76cd2c6f123231a5, cards.rough
+a5a85775fe35cedf, flight.rough 2c726dec4bb60e11, show.rough 96d0b70f5d5dde0a, aside.rough
+8a6c6e51f5c84f02, rest.film 6603581ad05e1a9d, turn.film 0c1fe324df3978e5, cards.film 336b631c49b1c8b2,
+flight.film 76cd560e19959377, show.film 3a572a2f2da976fe.
+
+The proof, cut 2 (before = the same clean a0d4bb8; after = 62a9f13 with the cut's five files, so that
+join 27's new look of the room is not in the comparison), 8:49 to 8:51 AM MT: the same eleven and
+aside.film e9fea9616bd93c11, twelve pairs, each the same bytes; `turn.rough.standins` 94902be94c0937c7
+and `turn.rough.normals` f059a8d35e42f537 the same bytes too. On the merged tree (579b2dd0):
+determinism hand.whole passed (take 6426c51e800b40c7… twice, 46 s) and the take `review.hand` keeps
+sha256 70b31622bd02c65e81951b1186c130da04ab55e82421cb17ffab155686284186.
+
+How cut 2 keeps the bytes (src/core/instances.ts): three.js's own instancing multiplies two matrices on
+the graphics card in 32-bit numbers, and that moved pixels. So each row carries its whole matrix (the
+camera's view times its place), made in 64-bit numbers the way three.js makes it for a shape drawn alone.
+For two eyes each row carries one matrix an eye and the program picks by the eye being drawn. The
+`normals` view needs a matrix for the normals too; a program has room for 16 rows of that kind (MEASURED:
+"Too many attributes" with both eyes' places and the normals), so that view is made for one camera only.
+
+The readers of a thing's own Mesh by its name outside the engine's folders (B126), MEASURED by search
+(`getObjectByName`, `traverse`, `children`, `.name ===` in src, tools, tests, pipeline): none. The stills
+and the takes read `world.things`; the parts check reads the source's `standIn("id"` calls (202, every
+id in the register, MEASURED after the cut); the hands' picking, `src/sound/places.ts`, `tools/look.mjs`
+and the room read `world.things` or the room's own names; the faces read the names inside a head's own
+file. Inside the engine's folders, tests/table.draw.test.ts was the one reader; it is reworded (B126).
+
+The stills are not in the repo: `out/work/draws/proof/before`, `cut1`, `cut2` in my clone.
+
+NOT DONE of the draws: the two hands (101 draws: 25 joints and 24 bones a hand, each its own shape). Rows
+of one ball and one bone would make them about 7. tests/hands.draw.test.ts reads the joints by name and
+must be reworded for it: ask the lead first, with the still before and after (B109). The men (77) and the
+room (19) are next after that.
+
+## The headset test that failed once, and a lost context (the lead, 8:11 to 8:29 AM MT), MEASURED
+
+- tests/engine.headset.test.ts ten times in a row, 8:12 to 8:42 AM MT, in a copy with a listener for
+  `webglcontextlost` and `isContextLost()` read at a fault: 9 runs passed 5 of 5 (223, 255, 330, 285 s
+  beside the whole suite; 111, 128, 131, 199, 145 s beside the stills). 1 run failed after 15 s with
+  `page.evaluate: Target page, context or browser has been closed` (Chromium's exit code 0), in the minute
+  another helper ended a browser by name (STATED by the lead; rule B130 since: a helper closes only the
+  browser it started). The null (`Cannot read properties of null (reading '0')`) did not show in ten runs.
+- The same TypeError comes 20 frames of 20 when the context is lost by force (`WEBGL_lose_context`): iwer
+  reads a parameter of the lost context before the game's frame is called. So the tools' owner's reading
+  is proved for a forced loss. WHY the context was lost in the whole run at about 8:10: NOT FOUND. Ruled
+  out by reading: a frame before the session's state or after its end; the canvas changing size at the
+  first session frame (it stayed 1280x720); iwer's stub put in late.
+- With four browsers at once on this machine (8:37 AM MT), two pages died (`Target crashed`, `browser has
+  been closed`); `/proc/vmstat` counts 0 out-of-memory kills. Run one stills job at a time.
+- What the page does today on a lost context, in the emulator: three.js logs "Context Lost"; the session
+  stays on and presenting; the page says nothing (nothing in the game listens for the loss); the ticks
+  stop in the emulator, because iwer throws before the game's frame is called. On a headset three.js's
+  render returns at once (STATED from its source) and the game's loop has nothing that stops the ticks,
+  so the night would go on unseen if the headset keeps giving frames: UNKNOWN, as is what the player
+  sees. On `restoreContext()`: "Context Restored" is logged, the frames run, the ticks go on, both eyes
+  are drawn again with the room and its textures. Nothing of the game was changed by me. The manager has
+  since called for a mend (M45, 9:00 AM MT): step 3 below.
+
+## What is not pushed, and what is not done
+
+- Nothing of mine is left unpushed. Scratch scripts are not in the repo (`eyes-scratch.mjs`,
+  `lost-scratch.mjs`, `out/work/scratch/`).
+- B112 (the deal): NOT BUILT, by the lead's word (B133, 8:57 AM MT): a half of it would make what is seen
+  worse and move every take. It is the first job below.
+- M45 (a lost context: hold, go on, or end the session after about 5 s): NOT BUILT. The lead's word of
+  9:00 AM MT: not started unless it lands whole with its test before 9:40. I judged it could not (two
+  browser tests in the emulator, the whole vitest again and this file inside 40 minutes, and three things
+  not yet measured). It is the second job below, with what I read in the code.
+- B114 (the test for a sound list with a bad row): NOT BUILT. The sound join (join 28) was not on main
+  when I stopped (at 9:02 AM MT main was 3d905523, records only; the lead said at 8:55 that join 28 was in its checks). Step 4 below.
+- The note with the guard's count at a narrower window (`/?seed=2&stats=1`): NOT DONE, for the same reason.
+- The hands in rows: not done (above).
+
+## Every command, with its minutes (MEASURED on this machine, 4 cores, 8 GB)
+
+| Command | Time |
+| --- | --- |
+| `npx tsc --noEmit` | 2 to 15 s |
+| `npm run -s draws` (two moments, rough and film, the count) | 38 s alone |
+| `npm run -s draws -- --stills <folder> --against <folder>` (six moments, both tiers) | 136 to 150 s alone; 217 to 291 s beside the whole suite |
+| `npm run -s determinism -- --preset hand.whole` | 43 to 46 s |
+| `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json` | 30 s |
+| `npx vitest run tests/table.draw.test.ts tests/table.dealfrom.test.ts` (9 tests) | under 30 s |
+| `npx vitest run tests/engine.headset.test.ts` | 75 s alone; 111 to 330 s beside other jobs |
+| config, engine.headsetgrade, engine.headset, engine.madeup, engine, men, men.asked, page.seatpress (8 files, 87 tests) | 3 min 42 s |
+| `npm run -s parts` | under 1 min |
+| The whole `npx vitest run`, alone | 6.4 min (383 s) |
+
+The whole vitest, alone (MEASURED): at 579b2dd0, 8:51 to 8:58 AM MT: 111 test files passed and 2 skipped (113); 1,263 tests
+passed and 14 skipped (1,277); none failed; 383 s. After it came a merge of main that brings two records
+of the kit (kit/CLOCK.json, kit/PROGRESS.md) and this file; no line of `src/` or `tests/` changed, so the
+whole run was not made again. The eight files of the table were run on the merged tree before the push
+(ten files with the two of the table, 9:03 to 9:07 AM MT: 96 tests passed, none failed, 217 s; MEASURED).
+
+Do not edit `src/` or `tests/` while a browser test or a whole run is going: the page reloads. The tools'
+pages (`npm run draws`, `take`, `determinism`) draw from a copy built when the command starts; `src/` may
+be edited about 15 s after. To compare two commits, use `git worktree add --detach ../<name> <commit>` and
+link `node_modules` into it. A job left running behind a command must be started as
+`(set -m; <command> > log 2>&1 &)`.
+
+## The exact next steps for a fresh owner
+
+1. `git fetch origin && git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`,
+   `npx tsc --noEmit`, the eight test files of the table above. `git status --short references/approved`
+   must print nothing before every commit.
+2. B112, THE DEAL (rulings B112 and B133). Sal's "deal" plays on `deal_done`; the cards have their names
+   when they fly; the night's wait on Sal before `open_round` stands (`world.men.Sal.busyUntil`,
+   src/game/system.ts line 59: checked by reading, STATED). What I read on main at c9eda71f:
+   - The body's rows that exist (pipeline/blender/sal/actions.json; RESULTS.md, "The cards that leave his
+     hand"): `sal.action.deal`, three performances of 49, 58 and 42 steps (3.27, 3.87, 2.80 s), each ONE
+     ROUND OF FOUR CARDS between picking the deck up and putting it down, with 4 leaving steps (for
+     example 17, 24, 31, 38; node `sal_hold_R`; a step is 4 ticks). `sal.action.shuffle`, three (44, 47,
+     42 steps), plays on `shuffle_started`. No row for gathering the cards: so between `deal_started` and
+     `deal_done` nothing of the body plays, and nothing is invented.
+   - The record file `record.seated.film.json` is not in the repo (a build's output). No code can read it
+     at run time.
+   - The Sal the page draws is the stand-in puppet. Its "deal" is one action of 4.8 s with 20 tosses
+     (src/scenes/sal/puppet/actions.ts, `dealKeys`, marks `card:<seat>`).
+   - The game waits 5 s before `finish_deal` (src/game/gaps.ts, `deal: 5`); after the move those 5 s hold
+     only the table's gather.
+   - On `deal_done` every dealt man starts "look at his cards" at once. Two must-actions on one step are
+     squeezed into the seconds of the last (`runMostSeconds`), so Sal's deal must come alone.
+   THE LEAD'S ANSWERS (B133): until the body's file is what plays in the page, the cards leave at the
+   stand-in puppet's own marks, from his right hand's place at each mark, in the game's order
+   (`view.order`: the puppet's order of tosses is made the game's), and the waiting deal lives in the
+   world so that a take is made twice the same. The body's rows take the marks' place the day the body's
+   file plays (`leavesOf` is built for it).
+   THE BODY'S BUILDER'S ANSWER (8:58 AM MT, MEASURED by it on agent/blender-sal e114c8f, STATED to me by
+   the lead; not on main when I stopped, so not read by me): it is the ROUND that repeats five times, not
+   the whole performance. Its build's lengths at 15 steps a second, and the round as [first step, the
+   step it ends before), both in the pose `deck_hold` so that the round can loop:
+
+   | Performance | Steps (seconds) | Deck put down at step | The round | Cards leave at steps | Five rounds |
+   | --- | --- | --- | --- | --- | --- |
+   | deal.1 | 63 (4.2 s) | 49 | 12 to 42 (30 steps, 2.0 s) | 17, 24, 31, 38 | 183 steps, 12.2 s |
+   | deal.2 | 73 (4.867 s) | 58 | 12 to 53 (41 steps, 2.733 s) | 16, 24, 32, 40 | 237 steps, 15.8 s |
+   | deal.3 | 57 (3.8 s) | 43 | 10 to 31 (21 steps, 1.4 s) | 13, 18, 23, 28 | 141 steps, 9.4 s |
+
+   Its next push adds one key beside `cardLeaves`, the shape otherwise unchanged:
+   `round: {firstStep, endStep, steps, seconds, times: 5}`; its build stops if the two poses differ.
+   These lengths differ from the 49, 58 and 42 steps I read on main at c9eda71f: read the file again
+   after the join that brings e114c8f or later. For the day the body's file plays: five rounds last 9.4
+   to 15.8 s where the stand-in puppet's deal lasts 4.8 s, and the night's wait on Sal (`busyUntil`)
+   must carry that; card n of round r (both from 0) leaves at the step `r * round.steps` after the
+   round's own leaving step n, 4 ticks a step.
+   WHAT TO DO, in order:
+   (a) src/scenes/sal/puppet/respond.ts: `deal_started` gives every man the look at the deck;
+       `deal_done` gives the dealer "deal" alone (args: the seats dealt in the game's order; his cards
+       held from it), the others as today.
+   (b) src/scenes/table/index.ts, at `deal_done`: do not deal on the event's tick. Keep the waiting deal
+       in the world (the hands and the order), and deal on the tick Sal's action is "deal":
+       `marksOf(world.men.Sal, "Sal")` (src/scenes/sal/puppet/api.ts) gives the tick of each
+       `card:<seat>` mark; make one `CardLeave` a card (`afterTicks` = the mark's tick less this tick,
+       `from` = his right hand's place at that mark) and hand them to `dealHands`. With no puppet (a
+       stand-in man with no body) deal as today.
+   (c) Tests: tests/table.dealfrom.test.ts holds the table's side; add the join (a card is in the deck
+       until its mark's tick; it starts within one tick's way of his hand; no card flies before
+       `deal_done`; the night opens the round only after his deal ends). The men's tests that expect
+       "deal" on `deal_started` change with the ruling, not to pass.
+   (d) `npm run -s determinism -- --preset hand.whole`; the take `review.hand` again, its new sha256 in
+       RESULTS; one line to the tools' owner so that no review file is rendered from an older take.
+3. M45, A LOST WEBGL CONTEXT (the manager's call of 8:55 AM MT, sent by the lead at 9:00). After B112,
+   not ahead of the joins. His words, in short: the game lets a restore happen; while the context is lost
+   the night's clock, the talk and the hands stand still, no frame throws, nothing new is said or done
+   unseen (a sound already sounding may sound on, the beds play on); on restore the game goes on from
+   where it held; if the picture is not back within about 5 s (a starting number, the owner's to tune by
+   measure) the session is ended by the road a session's end takes today; the same at a desktop with
+   mouse hands; no new sentence; one test in the emulator (loss, hold and restore with the ticks going on
+   and no error; loss with no restore, the session's end and the page's state). What a real headset does
+   stays UNKNOWN and the record says so. Ask the lead for the manager's whole text before you build.
+   What I read in the code (STATED from reading, unless said):
+   - Where to listen: the canvas of `createStage` (src/capture/api.ts, line 66 to 68, `o.canvas`), for
+     `webglcontextlost` and `webglcontextrestored`. three.js listens there already and calls
+     `preventDefault()` itself (node_modules/three/src/renderers/WebGLRenderer.js, `onContextLost`), so a
+     restore is let happen today (MEASURED in the emulator: it came back with both eyes drawn).
+   - What holds the clock, the talk and the hands: ONE place. The live loop of src/capture/api.ts (the
+     `loop` at about line 300, given to `renderer.setAnimationLoop`) is the only caller of
+     `night.engine.follow(ms - before)`, and the talk, the hands and the men move only by the engine's
+     ticks. If the loop returns before `follow` while the context is lost and sets `before = ms` (as it
+     does today while the room is not yet placed), everything stands still, and on restore the first
+     frame owes no ticks. TODAY nothing does this.
+   - Not yet measured, measure first: (i) in the emulator iwer throws inside its own frame on a lost
+     context, before the game's loop is called (20 frames of 20). "No frame throws" in the test may need
+     `renderer.setAnimationLoop(null)` at the loss and `setAnimationLoop(loop)` at the restore; whether
+     iwer then stays quiet is UNKNOWN. (ii) The 5 s must be counted by a timer and not by frames (the
+     frames may stop). (iii) Whether "Sit down" starts a picture again after a context that never came
+     back: UNKNOWN.
+   - The road a session's end takes today: the session's `end` event (src/capture/headset.ts, line 46)
+     calls `onEnd`, which is `onHeadsetEnd` in src/main.ts (line 139): `sound.standUp()`, then every
+     listener of `Page.onSessionEnd`. The page's listener (src/ui/page/page.ts, `sessionEnded`, line
+     294) acts only in the state "seated": `page.standUp()` (the sound stands up, `api.stand()`, the
+     headset session is ended), then the state "first", and the focus goes to "Sit down". For a headset
+     the mend can call `session.end()` (as the loop does when the night is over). At a desktop there is
+     no session: the same listeners must be called by a second road (for example an `onContextGone`
+     beside `onHeadsetEnd` in the stage's options, both ending in the same lines of src/main.ts).
+   - The words the page shows in that state (src/copy.ts, quoted): the title "VR Poker"; the sentence
+     under it is EMPTY when the night is not over (`set("first", over ? copy.page.over : "")`), and
+     "Good night. The chair is still warm if you want another go." when it is; the buttons "Sit down"
+     (read to a screen reader as "Sit down at the table and start the night"), "How to play" and
+     "Credits". Nothing says why the picture went. That is for the manager to weigh; a sentence for it
+     would be Brandon's.
+   - Where the 5 s lives: `config/showcase.json` is not the engine's. Ask the lead for the row, word for
+     word, or keep it as a named number in src/core with his word.
+   - The test: tests/engine.headset.test.ts is the pattern (iwer; 75 s alone). The loss is forced with
+     the `WEBGL_lose_context` extension (`loseContext()`, `restoreContext()`); my scratch
+     `lost-scratch.mjs` (not in the repo) did both and read the ticks before and after.
+4. B114, when the lead says the sound join is on main:
+ one test (a sound list with a bad row makes the
+   note read `copy.loadFailed` followed by the reason's sentence naming the row, and `window.vrPoker.failed`
+   carries it; `SoundListError` from src/sound/index.ts: `name` "SoundListError", `code`
+   "no-lufs-after-band", `row`, `band` [lowHz, highHz], `message`) and one line here. Nothing is built in
+   src/main.ts: the rejection stays on the road a wrong config takes.
+5. Then open `/?seed=2&stats=1` at a narrower window and write the note with the guard's count (the
+   third owner's step 3 below).
+6. The hands in rows (above), with the lead's word on the test first.
+7. A headset, when one is worn: cut 2 in two eyes (UNKNOWN today), and the third owner's step 4 below.
+
+## From the third owner, still standing (STATED by him, not run again by me unless said above)
+
+His file as he left it at a0d4bb8, his headings one step down. Where it and the part above differ, the
+part above is the later one. His steps 1 and 2 are done or replaced by the steps above; his steps 3 to 8
+stand.
 
 Written Dec 2, 2026, 7:57 AM Mountain Time (the sandbox clock). Branch `agent/core`. Started 6:35 AM MT.
 
@@ -12,7 +297,7 @@ My folders (the lead, 6:59 and 7:31 AM MT): `src/core/`, `src/capture/`, `src/ga
 Not the engine's: `src/world/`, `config/look.json`, `src/scenes/room/`, `src/sound/`, `src/faces/`,
 `pipeline/`, `tools/`, `config/showcase.json`, `kit/`.
 
-## What is pushed
+### What is pushed
 
 All on `origin/agent/core`. The last commit is named in the hand-over message to the lead. Every commit and
 every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 before every push (MEASURED).
@@ -29,9 +314,9 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
 | 596a00b | `faces.live.neckShare`, 0.4 (Decision B96), in config/showcase.json and in src/core/required-keys.json. The config is not the engine's file: that one line was the lead's word of 7:28 AM MT. | tests/config.test.ts |
 | 95dcf3d | B100, the table's side only: a dealt card may start at a given point and tick (src/scenes/table/cards.ts: `startPath` option `from`, `dealCard`, `dealHands` with `leaves`, `leavesOf`). With none given, the deck's place and the fixed gap as before. NOT joined to the game (see the first next step). | tests/table.dealfrom.test.ts (3) |
 
-## The numbers (MEASURED by me in the browser or in node, unless said)
+### The numbers (MEASURED by me in the browser or in node, unless said)
 
-### The note under the picture (rulings 2 and B86 amended)
+#### The note under the picture (rulings 2 and B86 amended)
 
 - Window 1280x720: the picture is 1070x602 (pixel rows 0 to 602), the note rows 602 to 720, the player's
   cards rows 560 to 602. Before: the note lay on rows 614 to 710, over the cards on rows 670 to 720.
@@ -42,12 +327,12 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
 - The words of the note before and after the move to src/copy.ts are the same (tests/copy.seated.test.ts).
   The five credit lines of M34 were not touched.
 
-### The rest view (ruling 1)
+#### The rest view (ruling 1)
 
 - The corners of each man's head box inside the frame at rest: Sal 8 of 8, Vince 5 of 8, Donnie 5 of 8. The
   middles across: -0.02, -0.79, 0.82 of the half width. The lead has the stills with the boxes drawn.
 
-### Captions and head boxes (the lead's ruling b of 6:59)
+#### Captions and head boxes (the lead's ruling b of 6:59)
 
 - Captions that lie over a man's head box, counted on the tick that is drawn: `hand.whole` (seed 1987) 6 of
   4,296 before, 0 after; `review.hand` (seed 27) 3 of 2,016 before, 0 after. Counted on the stepped tick: 0
@@ -55,7 +340,7 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
 - Why: the systems run in the order inputs, hands, things, moves, game, men, room, talk, sound, ui, and the
   world that is drawn is one tick on from the tick the ui stepped. The ui now hangs at `tick + 1`.
 
-### The take and determinism
+#### The take and determinism
 
 - `review.hand` sha256: 711ce97d3a9f13289b0bf95265112d8acd87b303e933aeec5fb7048786f725a2 at 8435ded (the
   second owner's number). With the caption mend (479335e):
@@ -64,7 +349,7 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
 - `npm run -s determinism -- --preset hand.whole` after row 5: every check passed, the take
   6426c51e800b40c74ee5a75d39900257b8d960063e72a2e29467653512ac862f twice, the same as before row 5.
 
-### The headset's grade (the "FOR NOW" of src/capture/api.ts)
+#### The headset's grade (the "FOR NOW" of src/capture/api.ts)
 
 - What it does: at a session's start `useHeadsetGrade(renderer, gradeNumbers())` puts the grade at the end of
   every material through three.js's CustomToneMapping: the tone curve at the exposure, then gain, lift,
@@ -78,13 +363,13 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
   shutter's samples in a headset are still FOR NOW: the kit does not say. What the grade looks like in a
   headset: UNKNOWN. Nobody wore one.
 
-### The test that stopped join 25
+#### The test that stopped join 25
 
 - tests/page.seatpress.test.ts alone on 4 cores: 51 s before the mend and 11 s after on main; with the world's
   drawing merged in 155.5 s before and 27 s after. The lead's numbers on 2 cores (STATED): the old test 263 s
   with the world, 87 s without. It is the drawing that is slow, not the test's logic.
 
-## What is not pushed, and what is not done
+### What is not pushed, and what is not done
 
 - Nothing of mine is left unpushed. Scripts and stills under `out/work/e3/` and `/home/user/workspace/stills/`
   are not in the repo.
@@ -107,7 +392,7 @@ every merge of mine ends with the trailer line once. `npx tsc --noEmit` gave 0 b
   (5 of 8 corners each).
 - The merge commits of the second owner's time carry no trailer line (STATED in his hand-over). Mine do.
 
-## Every command, with its minutes (MEASURED on this machine, 4 cores)
+### Every command, with its minutes (MEASURED on this machine, 4 cores)
 
 | Command | Time |
 | --- | --- |
@@ -132,7 +417,7 @@ none failed; 372 s. The commit after 0096bd3 changes this file only.
 
 Do not edit `src/` or `tests/` while a browser test or a whole run is going: the page reloads.
 
-## The exact next steps for a fresh owner
+### The exact next steps for a fresh owner
 
 1. `git fetch origin && git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`,
    `npx tsc --noEmit`, the eight test files of the table above. `git status --short references/approved`
@@ -217,7 +502,7 @@ Do not edit `src/` or `tests/` while a browser test or a whole run is going: the
    instances are the engine's, as an early step after the deal.
 8. Phase 6: the shop's things that bang set `startledAt` themselves (B77). Nothing to build before then.
 
-## From the second owner, still standing (STATED by him, not run again by me)
+### From the second owner, still standing (STATED by him, not run again by me)
 
 - Keys: a live night, seed 2, played to its end by keys alone (tick 22,018, 4 hands); none refused.
 - The view at rest looks 10.10 degrees down (room.v1); a drag of 245 pixels down brings the view to the table.

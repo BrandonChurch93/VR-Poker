@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sound:nightguard -- [--seeds 1987,2,3] [--take FILE.take.json] [--no-room]
+// npm run sound:nightguard -- [--seeds 1987,2,3] [--take FILE.take.json] [--no-room] [--limiter] [--page]
 // THE GUARD'S TABLE (decision B83): over a whole night, how many samples the guard at the master
 // changes, how deep the deepest change is, and which rows sound at each. Nothing is changed for it.
 // A night: the game is run in node from sitting down to its end with the made-up player (startNight
@@ -25,6 +25,10 @@ const flag = (name, otherwise) => {
 const root = resolve(dirname(new URL(import.meta.url).pathname), "../../..");
 const room = !process.argv.includes("--no-room");
 const takeFile = flag("take", null);
+// --limiter: M41's proof (iii): each take again with the limiter alone, set against the render with the guard off.
+// --page: and once more with the guard as the page has it (the limiter, then the fixed curve).
+const withPage = process.argv.includes("--page");
+const withLimiter = withPage || process.argv.includes("--limiter");
 const seeds = takeFile ? [] : String(flag("seeds", "1987,2,3")).split(",").map(Number);
 const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "sound-nightguard-"));
@@ -121,6 +125,36 @@ try {
           return { tick, seconds: Number((h.firstFrame / rate).toFixed(3)), changed: h.changed, lastsMs: Number((((h.lastFrame - h.firstFrame + 1) / rate) * 1000).toFixed(2)), topDb: Number(h.topDb.toFixed(3)), deepestDb: Number(h.deepestDb.toFixed(3)), voice: of("voice"), bed: of("bed"), radio: of("radio"), oneShot: of("one-shot") };
         });
         const answer = { what: "the guard's table over a night, the live player's own graph rendered offline with the guard off", name: job.name, room, ticks: job.take.ticks, seconds: a.seconds, frames: a.frames, rows: a.rows, files: a.files, notOnList: a.notOnList, notFetched: a.notFetched, started: a.stats.started, late: a.stats.late, notLoaded: a.stats.notLoaded, samplePeakDb: a.samplePeakDb, peakTick: a.peakTick, thresholdDb: g.thresholdDb, changed: g.changed, holdCount: g.holdCount, deepestDb: Number(g.deepestDb.toFixed(3)), holds, note: "MEASURED. A sample the guard changes: a frame whose sample on either side is over mix.truePeakMaxDb. The guard's finer steps between two samples are not seen. Nobody in the build can hear." };
+        if (withLimiter) {
+          // M41, proof (iii): the same take again with the limiter alone, set against the render above.
+          // First how far two renders of one take stand apart in this browser, both with the guard off.
+          await page.evaluate(() => soundOffline.keepAsBefore(true));
+          const b = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: "limiter", tap: true }), [`${job.file}.take.json`, room]);
+          await page.evaluate(() => soundOffline.swapTap());
+          const twice = await page.evaluate(() => soundOffline.differLast(0));
+          await page.evaluate(() => soundOffline.swapTap());
+          // Then the one render against itself: what went into the limiter and what left it.
+          await page.evaluate(() => soundOffline.keepAsBefore());
+          const p = await page.evaluate(() => soundOffline.limiterProof(400));
+          await page.evaluate(() => soundOffline.forgetBefore());
+          const stretches = p.stretches.map((s) => {
+            const tick = Math.min(job.take.ticks, Math.floor((Math.max(0, s.firstFrame - p.delay) / rate) * hz));
+            const rows = soundingAt(job.take, hz, tick);
+            const lastTick = Math.min(job.take.ticks, Math.floor((Math.max(0, s.lastFrame - p.delay) / rate) * hz));
+            const voices = new Set();
+            for (let t = tick; t <= lastTick; t++) for (const r of soundingAt(job.take, hz, t)) if (r.kind === "voice") voices.add(r.id);
+            return { tick, seconds: Number((s.firstFrame / rate).toFixed(3)), lastsMs: Number((((s.lastFrame - s.firstFrame + 1) / rate) * 1000).toFixed(2)), deepestDb: Number(s.deepestDb.toFixed(3)), backMs: Number(s.backMs.toFixed(2)), voice: [...voices].sort(), oneShot: [...new Set(rows.filter((r) => r.kind === "one-shot").map((r) => r.id))].sort() };
+          });
+          answer.limiter = { what: "the same take in one more render with the limiter alone (guard \"limiter\"): what goes into the limiter and what leaves it, both kept from that one render; the gain is that of src/sound/limiter.ts run over what went in", limiterState: b.stats.limiter, ...p, stretches, noVoice: stretches.filter((s) => !s.voice.length).length, twoRenders: { what: "the first render (guard off) against what went into the limiter in the second: the same take, the same graph up to the master, two renders in one browser", ...twice } };
+          console.log(`${job.name}, TWO RENDERS OF ONE TAKE in this browser, before any guard: ${twice.differ} frames of ${twice.frames} differ, by ${twice.largest.toExponential(3)} at the most (${twice.largestDb.toFixed(1)} dB of full scale).`);
+          console.log(`${job.name}, THE LIMITER (${b.stats.limiter}): samples over ${p.thresholdDb} dB before it ${p.overBefore}, after it ${p.overAfter}; highest sample before ${p.topBeforeDb.toFixed(3)} dB, after ${p.topAfterDb.toFixed(4)} dB. It works in ${p.turnedFrames} frames of ${p.frames} (${p.stretchCount} stretches, ${answer.limiter.noVoice} with no voice), deepest ${p.deepestDb.toFixed(3)} dB, longest time back ${p.longestBackMs.toFixed(1)} ms, largest step between two samples ${p.largestStep.toExponential(3)} (${p.largestStepDb.toFixed(4)} dB). Where it does not work (${p.plainFrames} frames): ${p.differWherePlain} frames differ from what went in, ${p.delay} frames before. Against the function in src/sound/limiter.ts: ${p.differFromFunction} frames differ. ${secs()} s.`);
+          if (withPage) {
+            const c = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: true }), [`${job.file}.take.json`, room]);
+            const o = await page.evaluate((d) => soundOffline.overLast(d), p.thresholdDb);
+            answer.page = { what: "the same take with the guard as the page has it (the limiter, then the fixed curve)", limiterState: c.stats.limiter, topDb: o.topDb, over: o.over, guardHolds: c.stats.guardHolds, guardHeldSeconds: c.stats.guardHeldSeconds, guardDeepestDb: c.stats.guardDeepestDb };
+            console.log(`${job.name}, THE PAGE'S GUARD (the limiter ${c.stats.limiter}, then the fixed curve): highest sample ${o.topDb.toFixed(6)} dB, ${o.over} samples over ${p.thresholdDb} dB. The count (M37, read before the limiter): ${c.stats.guardHolds} holds, ${(c.stats.guardHeldSeconds * 1000).toFixed(0)} ms, deepest ${c.stats.guardDeepestDb.toFixed(3)} dB. ${secs()} s.`);
+          }
+        }
         mkdirSync(join(root, "out/work/sound"), { recursive: true });
         const out = join(root, "out/work/sound", `nightguard.${job.file}${room ? "" : ".noroom"}.json`);
         writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");

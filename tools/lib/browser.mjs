@@ -31,9 +31,26 @@ export const browserVersion = () => {
   }
 };
 
-export const launch = async ({ width = 1280, height = 720, extraArgs = [] } = {}) => {
+/**
+ * The two flags that take the browser's frame limit away. Capture wants them: it draws each frame when it is
+ * asked, and nothing should wait for a screen's beat. A page that draws in its own requestAnimationFrame loop
+ * does not: MEASURED (Dec 2, 2026, this browser, the software GPU) such a loop then runs some thousands of
+ * frames a second, faster than the software GPU draws them, and `page.screenshot` does not come back (timed
+ * out at 15 s on a page drawing two small quads a frame; 2,176 frames in 0.5 s). Without
+ * --disable-frame-rate-limit the same page ran 32 frames in 0.5 s and the screenshot came back in 77 ms.
+ */
+export const FRAME_LIMIT_OFF = ["--disable-gpu-vsync", "--disable-frame-rate-limit"];
+
+/** The browser's arguments. `frameLimit: true` leaves the frame limit on (see FRAME_LIMIT_OFF). */
+export const argsFor = ({ frameLimit = false, extraArgs = [] } = {}) => [...browserArgs.filter((a) => !frameLimit || !FRAME_LIMIT_OFF.includes(a)), ...extraArgs];
+
+/**
+ * `frameLimit: true` is for a page that runs its own requestAnimationFrame loop and is to be photographed
+ * with `page.screenshot` (a bench page, a signed-out page). Capture and every measure leave it false.
+ */
+export const launch = async ({ width = 1280, height = 720, extraArgs = [], frameLimit = false } = {}) => {
   const executablePath = findBrowser();
-  const browser = await chromium.launch({ executablePath, headless: true, args: [...browserArgs, ...extraArgs] });
+  const browser = await chromium.launch({ executablePath, headless: true, args: argsFor({ frameLimit, extraArgs }) });
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const consoleLines = [];

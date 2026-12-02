@@ -11,6 +11,7 @@ import type { SoundEvent, World } from "../../core/world";
 import type { AudioLike, BufferLike } from "../audio-types";
 import type { Loader } from "../loader";
 import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest";
+import { limiterCore } from "../limiter";
 import { createPlayer, guardOut } from "../player";
 import { fallSeconds } from "./room-measures";
 import { TUNING } from "../tuning";
@@ -19,13 +20,13 @@ const RATE = 48000;
 const clock = clockNumbers(config);
 
 /** The offline context as the player sees a page's context: running from the start. */
-const asAudio = (ctx: OfflineAudioContext): AudioLike =>
+const asAudio = (ctx: OfflineAudioContext, end: AudioNode = ctx.destination): AudioLike =>
   ({
     get currentTime() {
       return ctx.currentTime;
     },
     sampleRate: ctx.sampleRate,
-    destination: ctx.destination,
+    destination: end,
     listener: ctx.listener,
     state: "running",
     resume: async () => {},
@@ -38,6 +39,9 @@ const asAudio = (ctx: OfflineAudioContext): AudioLike =>
     createWaveShaper: () => ctx.createWaveShaper(),
     createAnalyser: () => ctx.createAnalyser(),
     createChannelSplitter: (outputs: number) => ctx.createChannelSplitter(outputs),
+    // The limiter's program runs on the offline context's own thread, as it does on a page's.
+    audioWorklet: ctx.audioWorklet,
+    createWorkletNode: (name: string, options: object) => new AudioWorkletNode(ctx, name, options as AudioWorkletNodeOptions),
     createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
   }) as unknown as AudioLike;
 
@@ -75,8 +79,8 @@ export interface RowJob {
   seconds: number;
   /** false: the room's return is shut, the render is the dry mix alone. */
   room: boolean;
-  /** false: the player is made without the guard at the master. Not given: with it. */
-  guard?: boolean;
+  /** false: the player is made without the guard at the master. Not given, or true: with it, as the page has it (the limiter, then the fixed curve). "curve": the fixed curve alone. "limiter": the limiter alone. */
+  guard?: boolean | "curve" | "limiter";
   /** The stretch whose level is read, in seconds from the start. */
   window: [number, number];
 }
@@ -106,7 +110,9 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
   });
   const piece: Piece = { file: "made-up", seconds: job.seconds, loop: null, ...job.listed };
   const loader = held(new Map([[job.row.id, [piece]]]), new Map([[`${job.row.id}#0`, file as unknown as BufferLike]]));
-  const player = createPlayer({ audio: asAudio(ctx), loader, config, clock, guard: job.guard !== false });
+  const player = createPlayer({ audio: asAudio(ctx), loader, config, clock, guard: job.guard ?? true });
+  // The limiter is in before the first sample, as on a page it is in before "Sit down".
+  await player.limiterReady;
   await player.resume();
   // The master is open from the first sample: the fade of the press is not what is measured.
   player.master.gain.cancelScheduledValues(0);
@@ -204,6 +210,8 @@ const latest = <T>(rows: [number, T][], t: number): T => {
 /** Rows made up for a measure, as a take with nothing in it but a head and a sound log. */
 export interface MadeUpTake {
   ticks: number;
+  /** Where the player's head is, and how it is turned, all take long. Not given: at the seat, facing Sal. */
+  head?: { p: number[]; q: number[] };
   rows: (Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind" | "tick">)[];
 }
 const madeUp = (m: MadeUpTake): Take => {
@@ -214,7 +222,7 @@ const madeUp = (m: MadeUpTake): Take => {
     const n = sound.filter((r) => r.tick < t || t === 0 && r.tick === 0).length;
     if (!soundCount.length || soundCount[soundCount.length - 1][1] !== n) soundCount.push([t, n]);
   }
-  return { startTick: 0, ticks: m.ticks, seed: config.seed, preset: "made-up", slices: { hands: [[0, { head }]], things: [[0, { list: [] }]] }, sound, soundCount };
+  return { startTick: 0, ticks: m.ticks, seed: config.seed, preset: "made-up", slices: { hands: [[0, { head: m.head ?? head }]], things: [[0, { list: [] }]] }, sound, soundCount };
 };
 
 let last: Float32Array[] = [];
@@ -246,11 +254,33 @@ export interface TakeAnswer {
 }
 
 /** A take's sound rows through the real player, tick by tick, on the browser's own graph. */
-export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean; tailSeconds?: number } = {}): Promise<TakeAnswer> => {
+/**
+ * `tap`: the same render also keeps the master's own sound, as it goes into the guard, on two more
+ * channels (`keepAsBefore` and `limiterProof` read them). One render then holds the take with and
+ * without the guard. It is needed because two renders of one take are not the same samples in this
+ * browser (MEASURED, see the README): only one render can be set against itself bit for bit.
+ */
+export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number; tap?: boolean } = {}): Promise<TakeAnswer> => {
   const take = typeof takeUrl === "string" ? ((await (await fetch(takeUrl)).json()) as Take) : madeUp(takeUrl);
   const { manifest } = readManifest(await (await fetch(manifestUrl)).json()) as { manifest: Manifest };
   const seconds = take.ticks / clock.tickHz + (options.tailSeconds ?? 1);
-  const ctx = new OfflineAudioContext(2, Math.round(seconds * RATE), RATE);
+  const ctx = new OfflineAudioContext(options.tap ? 4 : 2, Math.round(seconds * RATE), RATE);
+  // With the tap, the player's output is a plain two-channel point that goes to channels 0 and 1.
+  let end: AudioNode = ctx.destination;
+  let merger: ChannelMergerNode | null = null;
+  if (options.tap) {
+    ctx.destination.channelInterpretation = "discrete";
+    merger = ctx.createChannelMerger(4);
+    merger.connect(ctx.destination);
+    const point = ctx.createGain();
+    point.channelCount = 2;
+    point.channelCountMode = "explicit";
+    const split = ctx.createChannelSplitter(2);
+    point.connect(split);
+    split.connect(merger, 0, 0);
+    split.connect(merger, 1, 1);
+    end = point;
+  }
   // Every file the take's rows name, fetched and decoded by the browser before the render starts.
   const pieces = new Map<string, readonly Piece[]>();
   const buffers = new Map<string, BufferLike>();
@@ -283,7 +313,19 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
     );
   }
   await Promise.all(jobs);
-  const player = createPlayer({ audio: asAudio(ctx), loader: held(pieces, buffers), config, clock, guard: options.guard !== false });
+  const player = createPlayer({ audio: asAudio(ctx, end), loader: held(pieces, buffers), config, clock, guard: options.guard ?? true });
+  await player.limiterReady;
+  if (merger) {
+    // The master's own sound, before the guard, to channels 2 and 3.
+    const own = ctx.createGain();
+    own.channelCount = 2;
+    own.channelCountMode = "explicit";
+    (player.master as unknown as AudioNode).connect(own);
+    const split = ctx.createChannelSplitter(2);
+    own.connect(split);
+    split.connect(merger, 0, 2);
+    split.connect(merger, 1, 3);
+  }
   await player.resume();
   player.master.gain.cancelScheduledValues(0);
   player.master.gain.setValueAtTime(player.masterLevel, 0);
@@ -310,6 +352,7 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   }
   const out = await ctx.startRendering();
   last = [out.getChannelData(0), out.getChannelData(1)];
+  tapped = options.tap ? [out.getChannelData(2), out.getChannelData(3)] : [];
   let top = 0;
   let at = 0;
   let over = 0;
@@ -385,6 +428,177 @@ export const guardTable = (most = 200): GuardTable => {
   const deepestDb = holds.reduce((d, h) => Math.min(d, h.deepestDb), 0);
   const kept = holds.length > most ? [...holds].sort((a, b) => a.deepestDb - b.deepestDb).slice(0, most).sort((a, b) => a.firstFrame - b.firstFrame) : holds;
   return { thresholdDb: config.mix.truePeakMaxDb, frames: n, changed, deepestDb, holds: kept, holdCount: holds.length };
+};
+
+// ---- the limiter over a take, against the same take without it (the manager's call M41, proof (iii)) ----
+let before: Float32Array[] = [];
+/** The master's own sound of the last render, where it was made with `tap`. */
+let tapped: Float32Array[] = [];
+/** What the next measure is set against: the last render's tap (the same render, before its guard), or with `whole` the last render itself, for a second render. */
+export const keepAsBefore = (whole = false): number => {
+  before = whole ? last : tapped;
+  return before[0]?.length ?? 0;
+};
+/** Puts the tap of the last render in the place of its output, and back: so the measures of `last` can read what went into the guard. */
+export const swapTap = (): void => {
+  [last, tapped] = [tapped, last];
+};
+/** Lets the kept render go: a night's render is hundreds of megabytes. */
+export const forgetBefore = (): void => {
+  before = [];
+};
+/** The highest sample of each ear of what is kept (`keepAsBefore`), in dB of full scale. */
+export const beforeTops = (): number[] =>
+  before.map((x) => {
+    let top = 0;
+    for (let i = 0; i < x.length; i++) {
+      const v = Math.abs(x[i]);
+      if (v > top) top = v;
+    }
+    return dbOf(top);
+  });
+/** The last render: its highest sample in dB, and how many samples of it are over `db`. */
+export const overLast = (db: number): { topDb: number; over: number } => {
+  const level = Math.pow(10, db / 20);
+  let top = 0;
+  let over = 0;
+  for (const x of last) {
+    for (let i = 0; i < x.length; i++) {
+      const v = Math.abs(x[i]);
+      if (v > top) top = v;
+      if (v > level) over++;
+    }
+  }
+  return { topDb: dbOf(top), over };
+};
+/** The last render against the kept one, `shift` frames later: how many frames differ, the largest difference, the first and last such frame. */
+export const differLast = (shift: number): { frames: number; differ: number; largest: number; largestDb: number; first: number; lastFrame: number } => {
+  const n = Math.min(before[0].length, last[0].length);
+  let differ = 0;
+  let largest = 0;
+  let first = -1;
+  let lastFrame = -1;
+  for (let i = shift; i < n; i++) {
+    const d = Math.max(Math.abs(last[0][i] - before[0][i - shift]), Math.abs(last[1][i] - before[1][i - shift]));
+    if (d === 0) continue;
+    differ++;
+    if (first < 0) first = i;
+    lastFrame = i;
+    if (d > largest) largest = d;
+  }
+  return { frames: n, differ, largest, largestDb: dbOf(largest), first, lastFrame };
+};
+export interface LimiterStretch {
+  /** The first leaving frame whose gain is under 1, and the last. */
+  firstFrame: number;
+  lastFrame: number;
+  /** The lowest gain in it, in dB. */
+  deepestDb: number;
+  /** From the last sample over the threshold that leaves in it until the gain is 1 again, in ms. */
+  backMs: number;
+}
+export interface LimiterProof {
+  thresholdDb: number;
+  frames: number;
+  /** The limiter's delay in frames. */
+  delay: number;
+  /** Samples over the threshold: in the render without the limiter, and in the render with it. */
+  overBefore: number;
+  overAfter: number;
+  topBeforeDb: number;
+  topAfterDb: number;
+  /** Frames that left with a gain under 1 (the limiter works), and with a gain of exactly 1 (it does not). */
+  turnedFrames: number;
+  plainFrames: number;
+  /** Frames where it does not work whose samples are not, bit for bit, those of the render without it `delay` frames before. */
+  differWherePlain: number;
+  /** Frames whose samples are not, bit for bit, what src/sound/limiter.ts gives for the render without it. */
+  differFromFunction: number;
+  deepestDb: number;
+  /** The largest step of the gain between two samples: as a plain number, and in dB. */
+  largestStep: number;
+  largestStepDb: number;
+  /** Every stretch when there are no more than `most`; else the `most` deepest. `stretchCount` is all of them. */
+  stretches: LimiterStretch[];
+  stretchCount: number;
+  longestBackMs: number;
+}
+/**
+ * `before` is the take as it goes into the limiter, `last` the same render as it leaves it (one
+ * render with `tap`, guard "limiter"). The limiter's own function (src/sound/limiter.ts) is run over `before`: it gives the gain
+ * of every leaving frame, so "where the limiter does not work" is every frame whose gain is exactly
+ * 1. There the two renders must be the same samples, `delay` frames apart.
+ */
+export const limiterProof = (most = 200): LimiterProof => {
+  const thresholdDb = config.mix.truePeakMaxDb;
+  const threshold = Math.pow(10, thresholdDb / 20);
+  const core = limiterCore(RATE, threshold, TUNING.limiterLookSeconds, TUNING.limiterReleaseSeconds, TUNING.limiterLandOver);
+  const delay = core.delay;
+  const [bl, br] = before;
+  const [al, ar] = last;
+  const n = Math.min(bl.length, al.length);
+  const BLOCK = 48000;
+  const pl = new Float32Array(BLOCK);
+  const pr = new Float32Array(BLOCK);
+  const gain = new Float64Array(BLOCK);
+  const answer: LimiterProof = { thresholdDb, frames: n, delay, overBefore: 0, overAfter: 0, topBeforeDb: 0, topAfterDb: 0, turnedFrames: 0, plainFrames: 0, differWherePlain: 0, differFromFunction: 0, deepestDb: 0, largestStep: 0, largestStepDb: 0, stretches: [], stretchCount: 0, longestBackMs: 0 };
+  let topBefore = 0;
+  let topAfter = 0;
+  let lowest = 1;
+  let lastGain = 1;
+  const all: LimiterStretch[] = [];
+  let now: { firstFrame: number; lowest: number; lastOver: number } | null = null;
+  for (let from = 0; from < n; from += BLOCK) {
+    const count = Math.min(BLOCK, n - from);
+    core.run(bl.subarray(from, from + count), br.subarray(from, from + count), pl, pr, count, gain);
+    for (let k = 0; k < count; k++) {
+      const i = from + k;
+      const b0 = Math.abs(bl[i]);
+      const b1 = Math.abs(br[i]);
+      if (b0 > threshold) answer.overBefore++;
+      if (b1 > threshold) answer.overBefore++;
+      if (b0 > topBefore) topBefore = b0;
+      if (b1 > topBefore) topBefore = b1;
+      const a0 = Math.abs(al[i]);
+      const a1 = Math.abs(ar[i]);
+      if (a0 > threshold) answer.overAfter++;
+      if (a1 > threshold) answer.overAfter++;
+      if (a0 > topAfter) topAfter = a0;
+      if (a1 > topAfter) topAfter = a1;
+      if (al[i] !== pl[k] || ar[i] !== pr[k]) answer.differFromFunction++;
+      const g = gain[k];
+      const step = Math.abs(g - lastGain);
+      if (step > answer.largestStep) answer.largestStep = step;
+      const stepDb = Math.abs(dbOf(g / lastGain));
+      if (stepDb > answer.largestStepDb) answer.largestStepDb = stepDb;
+      lastGain = g;
+      // The sample that leaves in frame i came in `delay` frames before.
+      const wasL = i >= delay ? bl[i - delay] : 0;
+      const wasR = i >= delay ? br[i - delay] : 0;
+      if (g < 1) {
+        answer.turnedFrames++;
+        if (g < lowest) lowest = g;
+        if (!now) now = { firstFrame: i, lowest: g, lastOver: i };
+        if (g < now.lowest) now.lowest = g;
+        if (Math.abs(wasL) > threshold || Math.abs(wasR) > threshold) now.lastOver = i;
+      } else {
+        answer.plainFrames++;
+        if (al[i] !== wasL || ar[i] !== wasR) answer.differWherePlain++;
+        if (now) {
+          all.push({ firstFrame: now.firstFrame, lastFrame: i - 1, deepestDb: dbOf(now.lowest), backMs: ((i - now.lastOver) / RATE) * 1000 });
+          now = null;
+        }
+      }
+    }
+  }
+  if (now) all.push({ firstFrame: now.firstFrame, lastFrame: n - 1, deepestDb: dbOf(now.lowest), backMs: ((n - now.lastOver) / RATE) * 1000 });
+  answer.topBeforeDb = dbOf(topBefore);
+  answer.topAfterDb = dbOf(topAfter);
+  answer.deepestDb = lowest < 1 ? dbOf(lowest) : 0;
+  answer.stretchCount = all.length;
+  answer.longestBackMs = all.reduce((m, s) => Math.max(m, s.backMs), 0);
+  answer.stretches = all.length > most ? [...all].sort((a, b) => a.deepestDb - b.deepestDb).slice(0, most).sort((a, b) => a.firstFrame - b.firstFrame) : all;
+  return answer;
 };
 
 // ---- the browser's table of head shapes, loaded before any placed render ----
@@ -507,6 +721,9 @@ export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadTo
     createWaveShaper: () => ctx.createWaveShaper(),
     createAnalyser: () => ctx.createAnalyser(),
     createChannelSplitter: (outputs: number) => ctx.createChannelSplitter(outputs),
+    // The limiter's program runs on the offline context's own thread, as it does on a page's.
+    audioWorklet: ctx.audioWorklet,
+    createWorkletNode: (name: string, options: object) => new AudioWorkletNode(ctx, name, options as AudioWorkletNodeOptions),
     createBuffer: (channels: number, length: number, rate: number) => ctx.createBuffer(channels, length, rate),
   } as unknown as AudioLike;
   const seconds = waitMs / 1000 + 1;
@@ -532,4 +749,4 @@ export const liveFirstPlaced = async (waitMs: number, tableAtLoad = true, loadTo
 };
 
 // `tuning` is handed out so that a measure can try another number before it is written into tuning.ts.
-Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });
+Object.assign(globalThis, { soundOffline: { renderRow, roomOfRow, renderTake, guardTable, keepAsBefore, forgetBefore, swapTap, beforeTops, overLast, differLast, limiterProof, loadPlaces, liveFirstPlaced, chunk, mix: config.mix, tuning: TUNING, tickHz: clock.tickHz } });
