@@ -261,3 +261,30 @@ export const makeWordLoop = (take, def, checks) => {
   }
   return last;
 };
+
+/**
+ * The blind tool's words on a cut, as the manager's call M76 (Dec 2, 2026, 3:38 PM MT) has them. `said` is the cut's
+ * entry in pipeline/sound/word-cut-described.json. Every answer is kept word for word in the order asked; `asks` is
+ * their count; `describesASound` says whether the answer in force describes a sound. A piece is asked again only at
+ * no cost, only while its answer describes no sound, and at most DESCRIBED_MORE_ASKS times after the first. Pure.
+ */
+export const DESCRIBED_MORE_ASKS = 2;
+export const NO_DESCRIPTION_LINE = "The listening tool gave no description of this piece.";
+export const describedOf = (said) => {
+  const answers = Array.isArray(said.answers) && said.answers.length ? said.answers.map((a) => ({ words: a.words, when: a.when, describesASound: a.describesASound === true })) : [{ words: said.words, when: said.when, describesASound: said.describesASound === true }];
+  const last = answers[answers.length - 1];
+  const describesASound = last.describesASound;
+  return {
+    words: last.words,
+    tool: said.tool,
+    when: last.when,
+    sha16: said.sha16,
+    describesASound,
+    // The name agreed with the tools' owner (Dec 2, 2026, 3:49 PM MT): its cards read this field and never the words.
+    describesNoSound: !describesASound,
+    asks: answers.length,
+    answers,
+    mayBeAskedAgain: !describesASound && answers.length < 1 + DESCRIBED_MORE_ASKS,
+    cardLine: describesASound ? `A tool said, and no one has heard it: "${last.words}"` : NO_DESCRIPTION_LINE,
+  };
+};

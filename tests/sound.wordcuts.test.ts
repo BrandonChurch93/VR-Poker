@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { ASH_FILTER, ASH_OLD, ASH_LEVEL_DB, ASH_UNDER_OLD_DB, WORD_CUTS, allWordCuts, wordCutOf, highPass2, highPass2Db, kLevelDb, makeWordCut, wordCutWav, sliceSpreadDb } from "../pipeline/sound/lib/wordcuts.mjs";
+import { describedOf, DESCRIBED_MORE_ASKS, NO_DESCRIPTION_LINE, ASH_FILTER, ASH_OLD, ASH_LEVEL_DB, ASH_UNDER_OLD_DB, WORD_CUTS, allWordCuts, wordCutOf, highPass2, highPass2Db, kLevelDb, makeWordCut, wordCutWav, sliceSpreadDb } from "../pipeline/sound/lib/wordcuts.mjs";
 // @ts-expect-error a plain module with no types
 import { decode, wavHeader } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
@@ -308,5 +308,39 @@ describe("on disk: the seven cuts as they are made from the takes, and as they s
       }
       expect(ships).toContain("How it sounds: UNKNOWN until Brandon has heard it.");
     }
+  });
+});
+
+describe("the blind tool's words on the seven cuts, as the manager's call M76 has them", () => {
+  it("keeps every answer, counts the asks, and says whether the answer in force describes a sound", () => {
+    const said = JSON.parse(readFileSync("pipeline/sound/word-cut-described.json", "utf8")).cuts;
+    const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).record.sfx;
+    const ids = allWordCuts().map((c: { row: string; piece: number }) => `${c.row}.${c.piece}`);
+    expect(ids).toHaveLength(7);
+    for (const id of ids) {
+      const d = describedOf(said[id]);
+      expect(typeof d.describesASound).toBe("boolean");
+      expect(d.asks).toBe(d.answers.length);
+      expect(d.asks).toBeLessThanOrEqual(1 + DESCRIBED_MORE_ASKS);
+      expect(d.words).toBe(d.answers[d.answers.length - 1].words);
+      // What ships says the same as the file of the answers.
+      const shipped = list.find((e: { id: string }) => e.id === id).wordCut.described;
+      expect(shipped.describesASound).toBe(d.describesASound);
+      expect(shipped.describesNoSound).toBe(!d.describesASound);
+      expect(shipped.asks).toBe(d.asks);
+      expect(shipped.answers.map((a: { words: string }) => a.words)).toEqual(d.answers.map((a: { words: string }) => a.words));
+      expect(shipped.cardLine === NO_DESCRIPTION_LINE).toBe(!d.describesASound);
+    }
+    // An answer that says no audio was given, or silence, describes no sound.
+    expect(describedOf(said["watch.button.2"]).describesASound).toBe(false);
+    expect(describedOf(said["cigar.ash.1"]).answers[0].describesASound).toBe(false);
+    expect(describedOf(said["cigar.ash.1"]).describesASound).toBe(true);
+  });
+  it("lets a piece be asked again only while its answer describes no sound, and at most twice after the first ask", () => {
+    const a = (words: string, describesASound: boolean) => ({ words, when: "then", describesASound });
+    expect(describedOf({ tool: "t", sha16: "x", answers: [a("Silence.", false)] }).mayBeAskedAgain).toBe(true);
+    expect(describedOf({ tool: "t", sha16: "x", answers: [a("Silence.", false), a("Silence.", false)] }).mayBeAskedAgain).toBe(true);
+    expect(describedOf({ tool: "t", sha16: "x", answers: [a("Silence.", false), a("Silence.", false), a("Silence.", false)] }).mayBeAskedAgain).toBe(false);
+    expect(describedOf({ tool: "t", sha16: "x", answers: [a("Silence.", false), a("A tick.", true)] }).mayBeAskedAgain).toBe(false);
   });
 });

@@ -18,7 +18,7 @@ import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
 import { TIMING } from "./retime.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEVEL, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
-import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop } from "./wordcuts.mjs";
+import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop, describedOf } from "./wordcuts.mjs";
 import { checkLoopEven, loopEvenness, crossfadeLevel } from "../../../tools/lib/audiochecks.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
@@ -561,7 +561,8 @@ const shipWordCut = (row, ctx, p, cut, ek, entries, lines) => {
     level: cut.level,
     ...(kOfPieceDb !== null ? { kOfPieceDb } : {}),
     shipped: { kDb: r3(m.after.kDb), peakDb: r3(m.after.peakDb), peakAnyChannelDb: r3(m.after.peakAnyDb) },
-    described: heard ? { words: heard.words, tool: heard.tool, when: heard.when, sha16: heard.sha16 } : null,
+    // The manager's call M76: every answer word for word, the count of asks, and whether the answer in force describes a sound.
+    described: heard ? describedOf(heard) : null,
   };
   const gainDb = Math.round((first.gainDb + made.extraDb) * 100) / 100;
   // The card's line (kit/addenda/013, section 3.6: "Each card says the piece is cut from a longer take, and the ash's cards name the filter").
@@ -570,7 +571,7 @@ const shipWordCut = (row, ctx, p, cut, ek, entries, lines) => {
   lines.push(`- \`${id}\`: A CUT BY THE MANAGER'S WORD, at no cost (${cut.by}), in place of the old piece. From the take \`${path.relative(ctx.root, src)}\` (sha256 ${cut.sha16}, bought on Brandon's note of Dec 2, 2026, about 12:30 PM MT). How: ${cut.how}. The stretch ${cut.start} to ${cut.end} s of the take (${seconds.toFixed(3)} s), faded in over ${cut.fadeIn} s and out over ${cut.fadeOut} s.`);
   lines.push(`- \`${id}\`: the marks of kit/addenda/012 on the cut, MEASURED before its fades on the mean of the two channels: ${first.marks.map((k) => `${k.pass ? "PASS" : "MISS"}: ${k.name}: ${k.detail}`).join("; ")}. The kit's own lines on the cut as it ships: ${first.kit.map((k) => `${k.pass ? "PASS" : "FAIL"}: ${k.name}: ${k.detail}`).join("; ")}. Its 10 ms slices spread by ${f2(first.before.spreadDb)} dB (standard deviation).`);
   lines.push(`- \`${id}\`: the level, a starting number: ${levelWords}. As cut it read ${f2(first.before.kDb)} dB by that measure with a peak of ${f2(first.before.peakDb)} dBFS; it is turned ${gainDb >= 0 ? "up" : "down"} ${f2(Math.abs(gainDb))} dB; as it ships the cut reads ${f2(m.after.kDb)} dB with a peak of ${f2(m.after.peakDb)} dBFS (the louder channel ${f2(m.after.peakAnyDb)} dBFS). MEASURED. ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s, loudest decoded sample ${files[st.name].peakDb} dB; ${readBackWords(files[st.name])})`).join("; ")}.`);
-  lines.push(`- \`${id}\`: ${heard ? `described blind by a tool, at no cost (STATED by ${heard.tool}, ${heard.when}; not a hearing; it fails nothing): a copy of the cut, byte for byte (sha256 ${heard.sha16}), under a name that says nothing, with the one question "${heard.question}". Its words: "${heard.words}"` : `no blind description of this cut is on file (pipeline/sound/word-cut-described.json holds none for sha256 ${ownSha})`}. How it sounds: UNKNOWN until Brandon has heard it.`);
+  lines.push(`- \`${id}\`: ${heard ? `described blind by a tool, with no ElevenLabs credit and no ledger row; what the listening tool itself costs the account is UNKNOWN (STATED by ${heard.tool}, ${heard.when}; not a hearing; it fails nothing): a copy of the cut, byte for byte (sha256 ${heard.sha16}), under a name that says nothing, with the one question "${heard.question}". Its words: "${heard.words}". Asked ${describedOf(heard).asks} time${describedOf(heard).asks === 1 ? "" : "s"}; every answer in the order asked: ${describedOf(heard).answers.map((a) => `"${a.words}" (${a.when})`).join("; ")}. The answer in force ${describedOf(heard).describesASound ? "describes a sound" : "describes NO sound: a card says the listening tool gave no description of this piece"} (the manager's call M76)` : `no blind description of this cut is on file (pipeline/sound/word-cut-described.json holds none for sha256 ${ownSha})`}. How it sounds: UNKNOWN until Brandon has heard it.`);
   lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the filter where the row has one, the stretch, the two fades, the level")}`);
   lines.push(`- \`${id}\`: the card's line (the list's field \`cardLine\`): ${cardLine}`);
   if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
