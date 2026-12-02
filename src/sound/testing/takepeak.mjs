@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard]
+// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard] [--guard curve|limiter]
 // The peak of the live mix over a take, as the live player's own graph sums it: the take's sound
 // rows go through the real player (src/sound/player.ts) on the browser's own graph, rendered offline
 // in the build's headless browser (src/sound/testing/offline.ts), and the true peak of the samples is
@@ -25,7 +25,10 @@ const base = resolve(flag("base", root));
 const takeFile = resolve(flag("take", join(root, "out/work/takes/hand.whole.s1987.take.json")));
 const room = !process.argv.includes("--no-room");
 // --no-guard: the master straight to the output (decision B74), to set the guard against no guard.
-const guard = !process.argv.includes("--no-guard");
+// --guard curve: the fixed curve alone (the guard before M41's limiter). --guard limiter: the limiter alone.
+// Neither: the guard as the page has it (the limiter, then the fixed curve).
+const guardFlag = flag("guard", null);
+const guard = process.argv.includes("--no-guard") ? false : guardFlag === "curve" || guardFlag === "limiter" ? guardFlag : true;
 if (!existsSync(takeFile)) {
   console.error(`No take at ${takeFile}. Make it first: npm run take -- --preset hand.whole`);
   process.exit(2);
@@ -65,11 +68,12 @@ try {
       note: "MEASURED. Every file loaded before the render; the master open from the first sample; rows whose id the list does not hold are silent (notOnList). Nobody in the build can hear.",
     };
     mkdirSync(join(root, "out/work/sound"), { recursive: true });
-    const out = join(root, "out/work/sound", `takepeak.${a.preset}.s${a.seed}.json`);
+    const out = join(root, "out/work/sound", `takepeak.${a.preset}.s${a.seed}${guard === true ? "" : guard === false ? ".noguard" : `.${guard}`}.json`);
     writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");
     console.log(`Take ${a.preset}, seed ${a.seed}, ${a.ticks} ticks, ${a.rows} sound rows, ${a.files} files loaded, ${a.notOnList.length} ids not on the list, ${a.notFetched.length} files not fetched.`);
     console.log(`The player: ${a.stats.started} started, ${a.stats.late} too late to start, ${a.stats.unknown} rows of ids not on the list, ${a.stats.notLoaded} skipped, ${a.stats.noLevel} played with no listed level.`);
     console.log(`Highest sample: left ${a.samplePeakDb[0].toFixed(2)} dB, right ${a.samplePeakDb[1].toFixed(2)} dB of full scale, in tick ${a.peakTick} of the take, while these sounded: ${a.soundingAtPeak.join(", ") || "nothing keyed"}.`);
+    console.log(`The guard: ${guard === true ? "as the page has it (the limiter, then the fixed curve)" : guard === false ? "none" : guard === "curve" ? "the fixed curve alone" : "the limiter alone"}; the limiter is ${a.stats.limiter}${a.stats.limiterWhy ? ` (${a.stats.limiterWhy})` : ""}. The count (M37): ${a.stats.guardHolds} holds, ${(a.stats.guardHeldSeconds * 1000).toFixed(0)} ms, deepest ${a.stats.guardDeepestDb.toFixed(2)} dB.`);
     console.log(`True peak ${answer.truePeakDb} dB; mix.truePeakMaxDb ${mix.truePeakMaxDb} dB: ${answer.over ? `OVER by ${(-answer.underBy).toFixed(2)} dB` : `under by ${answer.underBy} dB`}. Loudness of the whole render ${answer.lufs} LUFS (${loud.measure}).`);
     console.log(`Record: ${out}. ${((Date.now() - started) / 1000).toFixed(1)} s.`);
     code = answer.over ? 1 : 0;

@@ -59,6 +59,17 @@ export const TUNING = {
   guardCeilingDb: -0.8,
   /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
   guardReachDb: 12,
+  /**
+   * THE LIMITER in front of the fixed curve (the manager's call M41, point 4; src/sound/limiter.ts).
+   * The manager's starting numbers: "look-ahead and attack about 5 ms, release about 100 ms".
+   * `limiterLookSeconds`: how far it looks ahead, which is its attack and its delay (240 frames at
+   * 48000 Hz). `limiterReleaseSeconds`: the time constant of the way back (about two thirds of the
+   * way in that time). `limiterLandOver`: the way back aims this far over 1 and stops at 1, so the
+   * gain gets back to exactly 1 and the samples leave bit for bit again (0.01 is 0.09 dB).
+   */
+  limiterLookSeconds: 0.005,
+  limiterReleaseSeconds: 0.1,
+  limiterLandOver: 0.01,
   /** The points of the curve's table. Odd, so that silence is exactly one of them. */
   guardPoints: 16385,
   /**

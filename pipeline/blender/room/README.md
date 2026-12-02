@@ -198,6 +198,15 @@ fell by only 8 to 20 percent in linear light: a part of that wall's light in the
 group (the fill, the neon, the live lights). Which is UNKNOWN: a still of V3 with the lamp off says it
 (`node src/world/bench/still.mjs --view room.v3 --lamp 0 ...`) and comes before the next number is changed.
 
+That still was made (Dec 2 2026). MEASURED on V3's left wall, L* of r1c1/r1c2/r1c3: look 6 56.1/57.1/59.0; lamp
+off 19.4/22.3/24.4; the fill alone 16.0/18.6/19.7; the picture 36.2/38.8/38.0. The lamp's baked group holds that
+wall up, and in it the wide light. Looks 7 and 8 lowered it in the bake: `sides.left` 0.55 -> 0.1 -> 0.0, with
+`sides.leftPower` (new; the power of the fall towards the left wall alone, `power` when it is absent) 1.5 -> 1.0.
+Look 8 reads 40.7/39.4/40.5. Patch means look 6 -> 7 -> 8: V1 18.777 -> 18.293 -> 18.012, V2 16.385 -> 16.363 ->
+16.355, V3 24.298 -> 21.576 -> 20.573. The four crops at look 8: wall beside the door 0.252, top strip 0.075, wall
+upper right 0.122, door's pink 0.130, the pass line 3.345. Minutes, MEASURED: the lamp's group whole, film 481 s
+(stills beside it), rough 524 s; the wide light's two parts alone (`--lamp-lights wide`), film 230 s.
+
 Where two approved pictures disagree (written down, nothing built for it):
 
 - The painted band. V1 shows a band on the back wall (top edge 1.01 m up) and on the left wall (1.09 m). V2 shows

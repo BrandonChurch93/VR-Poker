@@ -11,7 +11,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { ShowcaseConfig } from "../src/core/config";
-import { MEN, faceAt, shippedHeadUrl } from "../src/faces";
+import { LIVE_KEYS, MEN, faceAt, liveOf, shippedHeadUrl } from "../src/faces";
 import type { Face } from "../src/faces";
 import { SEAT, row, worldWith } from "./faces.helpers";
 
@@ -69,10 +69,13 @@ export const LIVE_OF_DEC_2 = {
   smileMix: { mouthSmileLeft: 0.7, mouthSmileRight: 0.7, cheekSquintLeft: 0.4, cheekSquintRight: 0.4 },
   browUpMix: { browInnerUp: 0.6, browOuterUpLeft: 0.6, browOuterUpRight: 0.6 },
   browDownMix: { browDownLeft: 0.7, browDownRight: 0.7 },
+  // Not one of the 37: Decision B96's first value, added when the key came to main (join 27). It is read by
+  // `bodyOf`, not by `faceAt`, so the bytes of the faces below are the same with it and without it.
+  neckShare: 0.4,
 };
 
-/** The 37 names that left `LIVE`. The four before them were the config's already. */
-const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4);
+/** The 37 names that left `LIVE`. The four before them were the config's already; `neckShare` came after them (Decision B96). */
+const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4).filter((name) => name !== "neckShare");
 
 const withLive = (live: Record<string, unknown>): ShowcaseConfig => {
   const c = structuredClone(config) as ShowcaseConfig;
@@ -183,6 +186,29 @@ describe("the live layer's numbers come from config.faces.live", () => {
       delete live[name];
       expect(() => broad(withLive(live), [1947], 200), name).toThrow(`faces.live.${name}`);
     }
+  });
+});
+
+// faces.live.neckShare (Decision B96): how much of the head's turn the bone `neck` takes. `bodyOf` reads it.
+describe("faces.live.neckShare", () => {
+  it("is in the config of today, a number from 0 to 1, and is one of LIVE_KEYS", () => {
+    const share = (config.faces.live as unknown as { neckShare?: number }).neckShare;
+    expect(typeof share).toBe("number");
+    expect(share).toBeGreaterThanOrEqual(0);
+    expect(share).toBeLessThanOrEqual(1);
+    expect(LIVE_KEYS).toContain("neckShare");
+    expect(LIVE_KEYS.length).toBe(38);
+    expect(liveOf(config).neckShare).toBe(share);
+  });
+  it("a config without it fails at the first face and names the key", () => {
+    const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
+    delete live.neckShare;
+    expect(() => broad(withLive(live), [1947], 200)).toThrow("faces.live.neckShare");
+  });
+  it("changes no face: it is the body's number (bodyOf reads it), not faceAt's", () => {
+    const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
+    live.neckShare = 0.9;
+    expect(sha(JSON.stringify(broad(withLive(live), [1947], 600, [false])))).toBe(sha(JSON.stringify(broad(withLive(LIVE_OF_DEC_2), [1947], 600, [false]))));
   });
 });
 
