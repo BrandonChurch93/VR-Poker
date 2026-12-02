@@ -13,6 +13,12 @@ import { firstNightMemory, writeMemory } from "../src/talk";
 import { nightHook } from "../src/talk/hook";
 
 const text = (v: unknown) => JSON.stringify(v);
+/** What a man's eyes write of his slice: where he looks, and the places that follow his head. */
+const LOOKS = ["lookAt", "lookPoint", "lookFromPoint", "lookSince", "lookUntil", "lookVariant", "head", "mouth", "handL", "handR"];
+/** A test that steps a whole night, or to a late preset, only counts ticks and waits on nothing. With the real
+ *  men, room, sound and ui in the list that is several seconds of stepping (MEASURED 7 to 12 s beside the other
+ *  test files on the shared machine, Dec 2, 2026), so these get their own limit, well clear of it. */
+const LONG = 180_000;
 const night = (seed: number, autoplay = true) => {
   const set = makeSystems();
   return { set, engine: createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay }) };
@@ -93,8 +99,20 @@ describe("the engine", () => {
     const again = startNight({ preset: "night.first", seed: 2, script: rows, autoplay: false });
     expect(again.autoplay).toBe(false);
     again.engine.step(ended);
-    const strip = (w: typeof again.engine.world) => text({ ...w, hands: { ...w.hands, autoplay: false, reading: [] } });
+    // A night told by named moves has no move reading: world.hands.reading stays empty, because nothing was
+    // read off a hand. The men look at the player while a move is being read (src/scenes/sal/puppet/system.ts),
+    // so in such a night a man's eyes may be elsewhere. Where each man looks, and the places of his head, mouth
+    // and hands that follow his eyes, are left out here. Everything else of each man (what he does, until when,
+    // his temper, his tells, his line) and every other slice of the world must be the same to the byte.
+    const strip = (w: typeof again.engine.world) =>
+      text({
+        ...w,
+        hands: { ...w.hands, autoplay: false, reading: [] },
+        men: Object.fromEntries(Object.entries(w.men).map(([name, man]) => [name, Object.fromEntries(Object.entries(man).filter(([key]) => !LOOKS.includes(key)))])),
+      });
     expect(strip(again.engine.world)).toBe(strip(first.engine.world));
+    // The game itself is the same, happening for happening.
+    expect(text(again.set.game.night()!.events)).toBe(text(first.set.game.night()!.events));
   });
 
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
@@ -112,7 +130,7 @@ describe("the engine", () => {
       expect(text(set.game.night()!.events)).toBe(text(paper));
       expect(engine.world.talk.said).toBe(paper.filter((e) => e.kind === "line_said").length);
     }
-  });
+  }, LONG);
 });
 
 describe("takes", () => {
@@ -122,7 +140,7 @@ describe("takes", () => {
     expect(b).toBe(a);
     expect(worldTakeText(parseWorldTake(a))).toBe(a);
     expect(worldTakeText(makeWorldTake({ preset: "hand.whole", seed: 1988, ticks: 3000 }))).not.toBe(a);
-  });
+  }, LONG);
 
   it("a frame read alone from the take is the frame of a run", () => {
     const take = makeWorldTake({ preset: "hand.whole", seed: 1987, ticks: 3000 });
@@ -167,7 +185,7 @@ describe("takes", () => {
     const odd = startNight({ preset: "hand.nothing" });
     expect(odd.preset).toBe("night.first");
     expect(odd.notes.length).toBe(1);
-  });
+  }, LONG);
 
   it("deals the player the cards the address names", () => {
     const cards = readCards("As,Ks,Qs,Js,10s").cards;
@@ -213,7 +231,7 @@ describe("the modes and the review menu's line", () => {
     const other = startNight({ preset: "keys.offer", seed: 1987 });
     expect(other.notes.length + (other.seed === 1987 ? 1 : 0)).toBeGreaterThan(0);
     expect(gamePresets["keys.offer"].reached!(other.engine.world)).toBe(true);
-  });
+  }, LONG);
 
   it("says a chosen line at the preset's start, with its sound row and its caption", () => {
     const started = startNight({ preset: "hand.deal", seed: 11, line: "E2.02" });
@@ -274,7 +292,7 @@ describe("what is remembered across nights", () => {
     let ticks = 0;
     while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
     expect(engine.world.talk.memory.nightsPlayed).toBe(1);
-  });
+  }, LONG);
 });
 
 describe("the address", () => {
