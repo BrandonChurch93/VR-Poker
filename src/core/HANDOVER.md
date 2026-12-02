@@ -1,7 +1,7 @@
 # Hand-over of the engine's owner (the sixth one)
 
 Started Dec 2, 2026, 11:32 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
-sixth owner's; it is brought up to date at the end of his time. The fifth owner's hand-over stands below it,
+sixth owner's, brought up to date at 12:46 PM MT, at the end of his time. The fifth owner's hand-over stands below it,
 unchanged, then the fourth's, and each is right where this part does not say otherwise.
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. "The browser" is headless Chromium on the build machine,
@@ -41,7 +41,260 @@ read; the same 20 stand in the run before the first deal: 388 to 408.)
 This is what it does before the first deal too (the fifth owner's run, and mine again today: hand 0, tick 388,
 stacks 20 each, pot 0; after "Sit down" tick 408; 30 frames later tick 536): the night goes on in both cases.
 The whole file: 3 tests passed, 185 s (the two older tests 56 s and 49 s, the new one 64 s).
-On a real headset: UNKNOWN. In the emulator: see the next part.
+On a real headset: UNKNOWN. In the emulator: see the part "M45 IN THE EMULATOR" below.
+
+## HAND 11 (the lead's ruling B198: no mend)
+
+The cause, MEASURED by reading and by three seeds: the round opens later when Sal is saying a line on the tick
+`open_round` is due (src/game/night.ts lines 64, 355 to 356, 373; src/game/system.ts lines 59 to 62).
+Two facts for the record:
+1. B162's sentence "the round opens on the very tick it opened on before" holds for the night on paper with no
+   hook only. The three seeds' end ticks, at 320a385b and at the tip: seed 2, 67102 and 67059; seed 1987,
+   114456 and 113921; seed 3, 96461 and 96524. MEASURED.
+2. The other way round (finish_deal waiting on a line that sounds on deal_started's tick): MEASURED over the
+   same three seeds, 51 hands (12, 23 and 16): deal_started to deal_done is 1 tick in 51 of 51; finish_deal
+   waited 0 times; Sal's earliest line after deal_started is 29 ticks later. deal_done to the round is 389
+   ticks in 48 hands, 439 in seed 2's hand 11, 402 and 404 in seed 1987's hands 11 and 17.
+Commands: `npx tsx out/work/scratch/hand11c.ts <seed>` (scratch on the sixth owner's machine, git-ignored,
+not in the repo; under a minute each).
+
+## SAL'S FOUR PLACES, AND THE MEND (the lead's rulings B205 and B208)
+
+Before the mend, MEASURED: the puppet's live head -0.0405, 1.2914, -0.8801 (written at puppet/system.ts lines
+126 to 132); the look point of `seatedHead` -0.002, 1.19, -0.859; the sound's stand-in place 0, 0.926, -0.9
+(src/sound/places.ts lines 22 to 29; `setPlaces` was never called); the built man's eye point, STATED by its
+owner then, -0.001, 1.281, -0.670.
+
+BUILT, commit de3358a1 (B205 b and c), no switch:
+- src/scenes/sal/puppet/rest.ts. `seatedHead(man, config, pinned)`: Sal's is `eyes` of the scene's
+  src/scenes/sal/built/places.json (-0.0014, 1.2768, -0.6590); Vince's and Donnie's is the stand-in's eye point
+  at rest, until their built men exist. `soundPlaces(config, pinned)`: Sal's is `mouth` of the same file
+  (-0.0050, 1.2031, -0.6048); the other two are the stand-in's mouths at rest.
+- src/core/systems.ts `makeSystems` calls `setPlaces(soundPlaces(config))` once, before any night. Page, take
+  and tests all go through it.
+- The pinned file came onto this branch BY MERGING origin/agent/scene-sal's commit 23d7831d (merge 2532f671):
+  it is the scene's own blob.
+- tests/men.rest.test.ts, 5 tests, 5 s. The test that computes a night has 120 s as the runner's limit (it
+  took 5.1 s inside a whole run, against the runner's 5 s default); it reads no clock, like
+  tests/men.seconds.test.ts. MEASURED: night seed 2, 20,000 ticks, 20,576 man-ticks of looks at a
+  man, 8,124 at Sal, 0 not at the pinned or rest eye point; 114 lines, 0 not at the speaker's pinned or rest
+  mouth; with and without four made-up files in public/assets/men/, 38 looks and 25 lines, the same text.
+- MEASURED: the puppet's eye point at rest is 79 mm from the pinned eyes, its mouth at rest 122 mm from the
+  pinned mouth.
+
+Where each man's voice is from the player's head at 0, 1.2, 0.9 (MEASURED by arithmetic):
+
+| Man | Before (the sound's stand-in) | After |
+| --- | --- | --- |
+| Sal | 1.821 m, 8.7 degrees below | 1.505 m, 0.1 degrees above, 0.2 degrees left (pinned mouth); +1.66 dB by distance alone |
+| Vince | 1.275 m, 3.1 below, 45.0 to one side | 1.116 m, 3.1 above, 36.0 to that side; +1.15 dB |
+| Donnie | 1.279 m, 5.8 below, 45.0 to the other | 1.120 m, 0.3 above, 36.4 to that side; +1.15 dB |
+
+NOT RULED, (d): the captions' box and the table keep the puppet's live places. The two ways as given to the
+lead: (1) re-shape the puppet's Sal so that his rest points fall on the built man's; (2) bake the built man's
+moving head into a table by performance and step, read by `places()`.
+
+BUILT for B208, each a commit of its own:
+- 3(a), ca49a61e. src/scenes/sal/puppet/limit.ts: `MEN_FILES_LIMIT_SECONDS = 30`. The puppet's build waits for
+  a given drawer within the page's one limit, then builds the stand-in and keeps the reason (`menDrawn`); what
+  a late drawer adds to its stage is not let into the scene. tests/men.limit.test.ts 6 tests, the timer fired
+  by the test. `puppet/actions.ts` not touched.
+  MENDED in af6f1bfb: tests/men.test.ts holds that no file of the men's folders names a timer, and a whole run
+  found the limit's `setTimeout`. The timer is now GIVEN: src/capture/gamescene.ts calls `useFilesTimer` before
+  it builds the systems; with none given (a build outside a page) there is no limit. The test is not touched.
+- 4(c), e1adfa2c. src/capture/meninfo.ts and `info().men = { Sal: { drawn, why, set } }`. THE LINES THAT JOIN
+  THE TWO BRANCHES: src/capture/api.ts reads `builtState()` of src/scenes/sal/built (drawn, why, man) right
+  after each build of the scene, and `man.root.userData.set`. tests/engine.meninfo.test.ts with made-up states.
+- 2(b), 3fc35dcb. `info().assets` is the set the men were really loaded from; with no built man, the tier's set.
+- 2(a), 61b3d108. After `setTier` the game's scene is BUILT AGAIN at that tier (src/capture/tierscenes.ts).
+  Not one scene kept for each tier: the room's and the table's systems keep the drawer of their last build for
+  the whole page (src/scenes/room/index.ts `drawing`, src/scenes/table/index.ts `drawer`). MEASURED with one
+  kept for each tier: film, rough, film again drew other bytes (sha256 99f25944…) than film at first
+  (b5076287…). MEASURED as built (tests/page.settier.test.ts, 64 s, headless desktop browser in software,
+  hand.ante, seed 2, 640 by 360, room.v1): a page opened at rough and moved to film draws b5076287…, the bytes
+  of a page opened at film; the other way round 255bb7da…; going back gives the first bytes again; 104 shapes
+  held on the card each time. `info().sceneTier` says the tier the scene was built at.
+  On this machine no built file is there: the men compared are the stand-ins. With the built files: UNKNOWN.
+
+THE SECONDS OF SAL'S OWN-PICKED ACTIONS (B191), a1b0d97f on the scene's 558cbf8c (merged, 043633f8): the one
+caller, `start` in src/scenes/sal/puppet/system.ts, says `def.seconds(args, { unit: ch.unit, variant: v })`.
+tests/men.seconds.test.ts, 2 tests, 4 s. MEASURED, night seed 2, 20,000 ticks: own-picked actions Sal 25,
+Vince 17, Donnie 40; 0 with other ticks than the scene's seconds.json (Sal) or the stand-in's (Vince, Donnie);
+all 25 of Sal's last other ticks than the stand-in's would (square the deck 176 ticks, was 72; puff his cigar
+#1 272, was 120; sip #1 288, was 132).
+
+OPEN from the same readings, not mine to build: the four files and `BUILT_FILES_ON_MAIN` in one commit named by
+the lead; the samples of one frame and `setStepped` (the scene's); the note's sentence on the page (asked of
+the manager); the `sal.action.*` flags (the scene's).
+
+## ROW 3 OF kit/REQUESTS.md, MEASURED BY SHORT RUNS
+
+tests/men.asked.test.ts 2 of 2; tests/ui.faceview.test.ts 5 of 5; `lastLineId` written on 99, 39 and 53 lines
+(seed 2); `startledAt` null all night; the take review.hand made in 26 s. `?mode=face` in a real browser: not
+measured.
+
+## M45 IN THE EMULATOR (the fifth owner's open point 2), commit 17ae3222
+
+Built on join 30's tools/emulator (main 02c76266): a second test in tests/engine.headset.test.ts.
+src/capture/emulated.ts passes the pump's `expectLoss`, `handOnLost` and `held` to the test. The test calls
+`expectLoss(true)` before the loss, the README's own other spelling of
+`installEmulator({ expectContextLoss: true })`: the page installs the emulator itself, so a test cannot give
+that option. The context is taken away with WEBGL_lose_context in a task of its own and given back in another.
+MEASURED (the emulator is not a headset; headless Chromium in software; the whole file 6 tests, 135 s):
+- The pump's hold on: 4 steps on the lost context ran 0 callbacks each and threw nothing; tick 1915 before
+  and during; the session's frames 6 and 6; the game's hold lost, its timer waiting, losses 1, ends 0. After
+  the restore 10 steps ran 2 callbacks each; the session's frames 16; the pump's record restores 1, faults 0,
+  `handedOnFaults` 0; still presenting and seated; then 5 ticks played by the emulated hands, 1915 to 1920,
+  0 lost ticks. (The tick stands through the 10 steps because this test steps the ticks by `play`.)
+- The frames handed on to the lost context: 4 handed on, 0 faults written by the page's frame, tick 1920
+  and 1920, the session's frame count 21 and 21; after the restore 10 steps ran 2 each; 5 more ticks, 0 lost.
+- No error and no warning on the console.
+NOT measured in the emulator: a loss that lasts the hold's 5 seconds (measured at the desktop page only,
+tests/page.contextlost.test.ts). On a real headset: UNKNOWN.
+
+## THE TAKES, MADE ANEW (they move with B205 and with the seconds line)
+
+No test pins a take's hash; the hashes live in this file and in kit/PROGRESS.md.
+
+| | Determinism hand.whole, seed 1987, 6840 ticks | The take review.hand, seed 27, 9600 ticks |
+| --- | --- | --- |
+| at b9e4a1ad | 2ded72df6b21… (85,392,440 characters) | dc066ff591b4… |
+| the tip without the seconds line (B205 and join 30 in) | c06614e856d2… (85,398,236) | 8125ed5838be… (188,398,910) |
+| the tip 17ae3222 | 76fe866b0323e9780cd63c3af0dafaee6b0ddeb68fed99d17c546ebf9fd61c60 (85,653,789) | 6daa537614d83d346fa71d87d7d8d9d796ba84b9efaf896bf3accb04b40a6d46 (188,567,183) |
+
+MEASURED at the tip: determinism, every check passed, the take the same on two fresh loads.
+What the seconds line does to a night, seed 2, the same tree with and without the line: end tick 67059 and
+67059, hand 13, 385 lines started (Sal's 237) both times; Sal's own-picked actions 70 then 66, their ticks
+8,052 then 14,360; lines that start while an own-picked action of his runs 27 then 47 (his own lines 19 then
+34); during his game actions 151 and 151; during his reactions 5 and 3.
+(`npx tsx out/work/scratch/night2.ts 2`, 15 s: scratch on the sixth owner's machine, git-ignored, NOT in the
+repo. It steps `startNight({ preset: "night.first", seed, mode: "capture", autoplay: true })` to the night's
+end and counts `world.talk.started` against `world.men.Sal`'s action of that tick.)
+Not mine, and they may hold a number that read the sound's old place 0, 0.926, -0.9: the sound's mouthguard,
+nightguard and takepeak records, and tools/places.mjs. UNKNOWN which; their owners' commands.
+
+## A LINE OF SAL'S THAT STARTS WHILE AN ACTION HE PICKED HIMSELF STILL RUNS (the lead's mail of 12:33 PM MT)
+
+Nothing is changed for it: the lead rules it with the scene's owner. By the code:
+- src/scenes/sal/puppet/system.ts lines 179 to 189: the puppet step reads the line he is saying and writes
+  `lineId`, `lineSince`, `lineUntil`. Nothing there touches his action.
+- Lines 227 to 229: only a line with an act in his folder's table (src/scenes/sal/parts.ts lines 50 to 57: six
+  lines, C9.03, D2.10, D2.34, D2.38, E8.06, H1.04) starts an action of its own; lines 244 to 245 start it in
+  the place of an own-picked one (`free`, line 230, is true for every action that is not the game's).
+  MEASURED, night seed 2: 0 times, with and without the seconds line.
+- Every other line: THE OWN-PICKED ACTION PLAYS ON UNDER THE LINE, to its `actionUntil`. No code stops it for
+  a line. It stops early only for an action of the game (lines 231 to 243) or a reaction (lines 244 to 245).
+  MEASURED, seed 2: without the seconds line 40 own-picked actions ran whole and 30 were stopped early (27 by
+  the game, 3 by a reaction); with it 30 ran whole and 36 were stopped early (34 by the game, 2 by a reaction).
+- Line 306: he starts no new own-picked action while he holds a line. Line 274: he turns to the one he speaks
+  to only when no action runs.
+- The talk does not read his action when it starts a line (no read of `world.men` in src/talk; an own-picked
+  action has `busyUntil` null, src/core/world.ts line 235).
+- The stand-in's body, src/scenes/sal/puppet/pose.ts lines 490 to 501: the mouth's opening is the larger of the
+  action's own `open` and the line's opening, so the mouth moves with the line while the hands go on with the
+  action. Line 505: the cigar sits in his teeth unless his right hand holds it.
+- The built body (the scene's code, read only): src/scenes/sal/built/man.ts lines 247 to 250, the action's
+  performance writes every bone; lines 266 to 279, the face player lays the line's face performance on the
+  head. A line has a body performance of its own only when its act started the action
+  (src/scenes/sal/built/played.ts lines 110 to 117, `sal.act.<line>.1`). What the built face does round a cigar
+  or a glass at the lips: UNKNOWN (no built file on this machine).
+
+The three kinds, by the stand-in's keys (src/scenes/sal/puppet/actions.ts, read only, the file is lent):
+- Sip (lines 598 to 626): the right hand takes the glass at 0.15 or 0.2 of the action's length, is at his
+  mouth at 0.55 (variant 1), 0.42 (variant 2) or 0.45 to 0.62 (variant 0), and puts it down at 0.8, 0.62 or
+  0.85. The keys are shares of the length: a longer action holds the glass at the mouth longer.
+- Puff (lines 628 to 650): variant 1 uses no hand, the cigar stays in his teeth; variants 0 and 2: the hand is
+  at his mouth at 0.2, holds the cigar away from it from 0.4 or 0.42, and is back at the mouth at 0.8 or 0.82.
+- Square the deck (lines 651 to 660): both hands at the deck, nothing at his mouth.
+- The built body by its tables (src/scenes/sal/built/played.ts line 41 and cigar.json): a puff plays
+  `sal.action.idle-at-the-table.<variant + 1>`, and only `.2` (the puppet's variant 1) takes the cigar into
+  the right hand, steps 5 to 49 of 68. So the stand-in and the built body take the cigar in hand on DIFFERENT
+  variants. For the glass in the built body the repo has no table: UNKNOWN.
+
+MEASURED, Sal's own lines, night seed 2, the same tree without the seconds line and with it:
+
+| | Without the line | With it (the tip) |
+| --- | --- | --- |
+| His own lines that start while an own-picked action of his runs | 19 | 34 (33 with a caption, 1 cue) |
+| Of them during a puff, a sip, square the deck | 12, 6, 1 | 20, 7, 7 |
+| At the line's start, the stand-in's right hand holds the glass | 5 | 3 |
+| At the line's start, the stand-in's right hand holds the cigar | 5 | 2 |
+| At the line's start, the right hand within 0.05 m of his mouth point | 1 (a puff) | 2 (1 sip, 1 puff) |
+| At the line's start, the glass in the hand and within 0.05 m of his mouth | 0 | 1 (line A3.07, tick 23900, sip variant 2) |
+| While the line is said, the glass within 0.05 m of his mouth at some tick | 0 lines | 2 lines, 35 ticks in all |
+| While the line is said, the right hand within 0.05 m of his mouth at some tick | 2 lines (puffs), 33 ticks | 4 lines (2 puffs, 2 sips), 41 ticks |
+| The built body by cigar.json: lines that start while the cigar is in his hand | 2 | 5 |
+
+"Within 0.05 m" is the sixth owner's own number for this count only (the keys aim the hand 0.02 m under the
+mouth point); it is in no kit page and in no config. The built body's glass at his mouth is not counted.
+(`npx tsx out/work/scratch/sipline.ts 2`, 12 s: scratch on the sixth owner's machine, git-ignored, not in the
+repo. It steps the same night, and for each of Sal's lines of `world.talk.started` that falls inside an action
+of kind "business" it reads `manPose(world, "Sal")`: `holdsR`, and the distance of `handR` to `mouth`, at the
+start and on every tick the line and the action both still run.)
+
+## THE WHOLE RUN OF RECORD, AND WHAT IS PUSHED
+
+MEASURED: `npx vitest run` on 17ae3222, alone on the machine (0 other runs, 0 browsers of the owner's), 12:30:47
+to 12:42:30 PM MT: 150 test files passed, 3 skipped (153); 1575 tests passed, 38 skipped, 0 failed (1613);
+702.97 s; exit 0. The 38 skipped, by what was not there:
+- tests/faces.body.sal.test.ts 8, tests/faces.head.test.ts 8, tests/look.winding.test.ts 4 (the three skipped
+  files): no built head or body file on this machine.
+- tests/scene.sal.joined.test.ts 13, tests/scene.sal.loading.test.ts 1, tests/scene.sal.places.test.ts 1,
+  tests/scene.sal.played.test.ts 1: no built file of Sal on this machine.
+- tests/pipeline-faces.test.ts 2: the pinned dictionary and Sal's built head are not on this machine.
+A check run before it (12:10 to 12:20 PM MT, 617 s) failed 2 tests, both the sixth owner's, both mended in
+af6f1bfb (above: the limit's timer, and the 120 s). After the run of record only main's d93f8f5d was merged
+(kit/ and out/host/ files), then this file.
+
+PUSHED on `agent/core`, on top of b9e4a1ad (step 2, the loss in the middle of a hand), in order:
+2532f671 (merge of the scene's 23d7831d, its places.json), de3358a1 (B205 b and c), ca49a61e (B208 3a),
+e1adfa2c (B208 4c), 3fc35dcb (B208 2b), 61b3d108 (B208 2a), 3b99b8d1 (merge of main 5613a334), af6f1bfb (the
+limit's timer given by the page; 120 s), 043633f8 (merge of the scene's 558cbf8c), a1b0d97f (the seconds
+line), 365b494d (merge of main 02c76266, join 30), 17ae3222 (M45 in the emulator), 76db676a (merge of main
+d93f8f5d), then the commit of this file.
+NOT PUSHED: nothing of the work. Not in the repo: the scratch scripts named above, the logs in out/work/logs/
+and the takes in out/work/takes/ (all git-ignored, on the sixth owner's machine).
+NOT JOINED BY RULE: the places commit de3358a1 is named to the manager by the lead before it is joined, with
+the seat's change measured by the sound's owner (M35, M36, M41). The +1.66 dB at Sal's pinned mouth is
+arithmetic by distance, logged by the lead as STATED: nobody measured the sound at the seat.
+
+## OPEN POINTS, AND THE EXACT NEXT STEPS FOR A FRESH OWNER
+
+1. Read kit/PROGRESS.md for the lead's rulings after B208 and for the join that takes `agent/core`. Then
+   `git fetch origin`, `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"
+   origin/main` as a command of its own, `git log -1`, `npx tsc --noEmit` (10 s), the five quick files of the
+   table below (under 10 s), then push.
+2. The line under an own-picked action (the part above) waits for the lead's ruling with the scene's owner.
+   Change nothing in src/scenes/sal/puppet/ for it before that ruling. `puppet/actions.ts` stays lent.
+3. (d) of B205 is not ruled: the captions' box and the table keep the puppet's live places (the two ways are
+   written above).
+4. When the four built files of Sal are on main with `BUILT_FILES_ON_MAIN` (the lead names that commit): run
+   tests/page.settier.test.ts and read `info().men.Sal` (drawn, why, set) and `info().assets` at both tiers;
+   run tests/scene.sal.*.test.ts; make the two takes anew and write their sha256 here. Until then every
+   number of this part with a man in it is of the stand-ins.
+5. The takes' other readers are not the engine's: the sound's mouthguard, nightguard and takepeak records and
+   tools/places.mjs may hold a number read at the sound's old place 0, 0.926, -0.9. UNKNOWN which. Ask their
+   owners through the lead.
+6. M45 on a real headset: UNKNOWN. In the emulator the hold's end after 5 seconds is not tested (it is at the
+   desktop page). Adding it needs the page's hold timer fired from the test as tests/page.contextlost.test.ts
+   does; about 50 s more in tests/engine.headset.test.ts.
+7. Hand 11 (B198): no mend. If the lead rules one, the place is src/game/night.ts lines 355 to 373.
+8. Before any hand-over: the whole `npx vitest run` once, alone (count the `bin/vitest run` processes first),
+   about 12 minutes now.
+
+## COMMANDS AND THEIR MINUTES (this machine, alone)
+
+| Command | Time |
+| --- | --- |
+| `npx tsc --noEmit` | 10 s |
+| `npx vitest run` (the whole) | 703 s (617 s in the check run before the emulator test) |
+| `npx vitest run tests/engine.headset.test.ts` | 135 s alone (327 s inside the whole run) |
+| `npx vitest run tests/page.contextlost.test.ts` | 185 s alone (380 s inside the whole run) |
+| `npx vitest run tests/page.settier.test.ts` | 64 s |
+| `npx vitest run tests/men.test.ts` | 130 to 160 s |
+| `npx vitest run tests/men.rest.test.ts tests/men.seconds.test.ts tests/men.limit.test.ts tests/engine.meninfo.test.ts tests/engine.tierscenes.test.ts` | under 10 s |
+| `npm run -s determinism -- --preset hand.whole` | 42 s |
+| `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json` | 27 s |
 
 ---
 
