@@ -39,6 +39,7 @@ class Sculpt:
         self.ops = spec["ops"]
         self.scale = np.array(spec["scale"], dtype=np.float64)
         self.eyes = []          # (centre in the common frame, inner radius, outer radius, scale)
+        self.dome = None        # (from z, factor): the skull above the brows brought to one height before the ops
 
     def _disp(self, P):
         D = np.zeros_like(P)
@@ -74,6 +75,11 @@ class Sculpt:
         return D
 
     def raw(self, P):
+        if self.dome:
+            z0, f = self.dome
+            P = P.copy()
+            up = P[:, 2] > z0
+            P[up, 2] = z0 + (P[up, 2] - z0) * f
         return (P + self._disp(P)) * self.scale
 
     def warp(self, P):

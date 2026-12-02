@@ -119,6 +119,14 @@
           0.034
         ],
         "frontCutY": -0.012
+      },
+      "mouthPartsShiftM": {
+        "note": "the base mesh hides its upper teeth behind the lip; after the sculpt they are set this much lower so that a laugh shows them",
+        "teeth_upper": [
+          0,
+          0,
+          -0.004
+        ]
       }
     }
   },
@@ -148,8 +156,8 @@
       300,
       300
     ],
-    "keyWatts": 70,
-    "world": 0.4,
+    "keyWatts": 50,
+    "world": 0.3,
     "backdrop": 0.86
   },
   "roughParts": {

@@ -37,6 +37,8 @@ LOOK = json.load(open(os.path.join(HERE, "look.json")))
 SPEECH = json.load(open(os.path.join(HERE, "speech_from_units.json")))
 MAN_PATH = os.path.join(HERE, "..", MAN.lower(), MAN.lower() + ".json")
 MANCFG = json.load(open(MAN_PATH))
+for _name, _own in MANCFG.get("presetTuning", {}).get(sys.argv[sys.argv.index("--") + 3], {}).items():
+    MANCFG["presets"][_name].update(_own)      # this template's own weights for a preset
 TOOLS = os.path.join(HERE, "..", "..", "..", ".tools", "templates")
 NAMES = TP.shape_names(CFG, MAN)
 FACES = CFG["faces"]
@@ -44,7 +46,7 @@ os.makedirs(OUT, exist_ok=True)
 REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
 SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
-CLAY = {"skin": (0.74, 0.43, 0.34), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
         "gums": (0.55, 0.25, 0.25), "tongue": (0.62, 0.3, 0.3), "teeth_upper": (0.86, 0.82, 0.70),
         "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.10, 0.06, 0.04),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
@@ -164,8 +166,10 @@ def reduce(H, budget, keep_names):
     Vn, Pn, Un, partn, coln = [], [], [], [], []
     Sn = {k: [] for k in keep_names}
     off = 0
-    for p in counts:
-        ev, done, order, sel = with_modifier(H, [p], "DECIMATE", ratio=min(1.0, want[p] / counts[p]))
+    groups = [[p for p in SOFT if p in counts]] + [[p] for p in counts if p not in SOFT]   # skin and socket are one piece
+    for grp in groups:
+        have, aim = sum(counts[p] for p in grp), sum(want[p] for p in grp)
+        ev, done, order, sel = with_modifier(H, grp, "DECIMATE", ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
         old = H["verts"][sel]
@@ -213,7 +217,7 @@ def reduce(H, budget, keep_names):
         Vn.append(V)
         Pn += [tuple(int(i) + off for i in q) for q in polys]
         Un += uvs if uvs else []
-        partn += [p] * len(V)
+        partn += list(H["part"][sel][idx[np.arange(len(V)), wts.argmax(1)]])
         off += len(V)
     return dict(verts=np.vstack(Vn), polys=Pn, uvs=Un if H["uvs"] else None, part=np.array(partn, dtype=object),
                 shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln),
@@ -256,6 +260,11 @@ def make(levels):
     P0 = H["verts"]
     part = H["part"]
     S = SC.Sculpt(MANCFG["sculpt"])
+    dm = MANCFG["sculpt"].get("dome")
+    if dm:                      # templates differ in how high the skull is; both are brought to the man's own
+        top0 = float(P0[part == "skin"][:, 2].max())
+        S.dome = (dm["fromM"], (dm["topM"] - dm["fromM"]) / (top0 - dm["fromM"]))
+        REC["dome"] = dict(template_top_m=round(top0, 4), factor=round(S.dome[1], 3))
     er = MANCFG["sculpt"]["eyeRigid"]
     for e in eyes.values():
         S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"]))
@@ -268,6 +277,9 @@ def make(levels):
     W = np.empty_like(P0)
     W[soft] = S.warp(P0[soft])
     W[~soft] = Wc + (P0[~soft] - cm) * J
+    for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
+        if pname != "note":
+            W[part == pname] += np.array(mv)
     shapes = {}
     for k, d in H["shapes"].items():
         nd = np.zeros_like(d)
@@ -426,12 +438,19 @@ def clear_eyes(H, gap=0.0003):
     REC["eye_clearance_points_moved_at_rest"] = moved
 
 
-def build_objects(H, names):
+def build_objects(H, names, one_material=False):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
+    for m in list(bpy.data.meshes):            # so that the head's mesh keeps the plain name the game looks for
+        if m.users == 0:
+            bpy.data.meshes.remove(m)
     order = [p for p in ("skin", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower") if (H["part"] == p).any()]
-    mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin")) for p in order]
-    head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [order.index(H["part"][p[0]]) for p in H["polys"]])
+    if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
+        order = ["head"]
+        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True)]
+    else:
+        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin")) for p in order]
+    head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
     head.shape_key_add(name="Basis", from_mix=False)
@@ -592,23 +611,27 @@ def shoot(cam, path, centre, height, size, direction=(0, -1, 0)):
     bpy.ops.render.render(write_still=True)
 
 
-def stills(H, objs, table, which):
+def stills(H, objs, table, which, prefix=""):
     cam = studio()
     V, skin = H["verts"], H["part"] == "skin"
-    P0 = H["rest0"]
-    top = V[skin][:, 2].max()
-    mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
-    chin = V[mid][:, 2].min()
     fr = MANCFG["frame"]
+    if prefix:                      # the rough head is framed exactly as the film head was
+        top, chin = REC["frame"]["top_z"], REC["frame"]["chin_z"]
+    else:
+        P0 = H["rest0"]
+        top = V[skin][:, 2].max()
+        mid = skin & (np.abs(P0[:, 0]) < 0.006) & (P0[:, 1] < 0.0) & (P0[:, 2] > -0.135)
+        chin = V[mid][:, 2].min()
     hf = (top - chin) / (fr["chinShare"] - fr["topShare"])
     cz = top + fr["topShare"] * hf - hf / 2
-    REC["frame"] = dict(top_z=round(float(top), 4), chin_z=round(float(chin), 4), frame_height_m=round(float(hf), 4))
+    if not prefix:
+        REC["frame"] = dict(top_z=round(float(top), 4), chin_z=round(float(chin), 4), frame_height_m=round(float(hf), 4))
     R = LOOK["render"]
     os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
     st = MANCFG.get("stand")
     if st:
         sm = clay("clay_stand", CLAY["stand"])
-        for nm, loc, sca in (("stand_neck", (0, st["neckBackM"], chin - 0.03), (st["neckRadiusM"][0], st["neckRadiusM"][1], 0.13)),
+        for nm, loc, sca in (("stand_neck", (0, st["neckBackM"], chin - st["neckHalfHeightM"] + st["neckTopAboveChinM"]), (st["neckRadiusM"][0], st["neckRadiusM"][1], st["neckHalfHeightM"])),
                              ("stand_shoulders", (0, st["neckBackM"], chin - st["dropM"]), tuple(st["shouldersM"]))):
             bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1, location=loc)
             o = bpy.context.object
@@ -620,14 +643,18 @@ def stills(H, objs, table, which):
         shoot(cam, os.path.join(OUT, "stills", "profile.png"), (0, 0.06, cz), hf, R["panel"], (1, -0.05, 0))
     for i, name in enumerate(FACES["expressions"]["order"] if "presets" in which else []):
         pose(H, objs, MANCFG["presets"][name])
-        shoot(cam, os.path.join(OUT, "stills", f"preset_{i + 1}.png"), (0, 0, cz), hf, R["panel"])
-    lap("stills_presets")
-    lipc = V[np.argmax(np.linalg.norm(H["shapes"]["mouthClose"], axis=1))]
+        shoot(cam, os.path.join(OUT, "stills", f"{prefix}preset_{i + 1}.png"), (0, 0, cz), hf, R["panel"])
+    lap(prefix + "stills_presets")
+    if prefix:
+        return
     for name in FACES["shapes"]["visemes"] if "speech" in which else []:
         pose(H, objs, {name: 1.0}, carried=False)
-        shoot(cam, os.path.join(OUT, "stills", f"speech_{name}.png"), (0, 0, lipc[2] + 0.012), 0.21, R["mouth"])
+        shoot(cam, os.path.join(OUT, "stills", f"speech_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
     lap("stills_speech")
     rank = sorted([r for r in table if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[: LOOK["stretch"]["worstCrops"] if "stretch" in which else 0]
+    for o in bpy.data.objects:
+        if o.name.startswith("stand_") and rank:
+            o.hide_render = True          # the crops show the head only
     for n, r in enumerate(rank):
         nrm = np.array(r["worst_normal"])
         d = nrm * 0.5 + np.array([0, -1, 0]) * 0.5
@@ -653,13 +680,13 @@ def glb_points(path):
 
 
 def export(H, names, path):
-    objs = build_objects(H, names)
+    objs = build_objects(H, names, one_material=True)
     pose(H, objs, {})
     t = time.perf_counter()
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,
                               export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
                               export_morph=True, export_morph_normal=False, export_morph_tangent=False,
-                              export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False,
+                              export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
                               export_skins=False, export_cameras=False, export_lights=False, export_extras=False)
     pts = glb_points(path)
     return dict(file=os.path.basename(path), bytes=os.path.getsize(path), mb=round(os.path.getsize(path) / 1e6, 2),
@@ -714,6 +741,8 @@ def main():
         REC["exports"].append(e)
         REC["rough_shape_names"] = rn
         lap("export_rough")
+        if WHICH and "rough" in WHICH[0]:      # the four presets again on the rough head, to see what the reduction costs
+            stills(HR, build_objects(HR, rn), table, ["presets"], prefix="rough_")
     REC["blender"] = bpy.app.version_string
     REC["machine"] = dict(cores=os.cpu_count(), platform=platform.platform())
     REC["scripts_sha256"] = {os.path.relpath(p, os.path.join(HERE, "..", "..", "..")): hashlib.sha256(open(p, "rb").read()).hexdigest()
