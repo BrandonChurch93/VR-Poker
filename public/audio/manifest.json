@@ -2933,6 +2933,51 @@
     }
    ]
   },
+  "ball.floor": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/ball.floor.1",
+     "seconds": 0.62,
+     "loop": null,
+     "peakDb": -5.4,
+     "index": 0,
+     "id": "ball.floor.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.floor.piece1.wav"
+    },
+    {
+     "file": "sfx/ball.floor.2",
+     "seconds": 0.44,
+     "loop": null,
+     "peakDb": -6.4,
+     "index": 1,
+     "id": "ball.floor.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.floor.piece2.wav"
+    },
+    {
+     "file": "sfx/ball.floor.3",
+     "seconds": 0.48,
+     "loop": null,
+     "peakDb": -4.1,
+     "index": 2,
+     "id": "ball.floor.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.floor.piece3.wav"
+    },
+    {
+     "file": "sfx/ball.floor.4",
+     "seconds": 0.46,
+     "loop": null,
+     "peakDb": -4,
+     "index": 3,
+     "id": "ball.floor.4",
+     "take": 1,
+     "source": "audio/sfx/cuts/ball.floor.piece4.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7288,11 +7333,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "ball.floor",
-   "take": 1,
-   "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -24435,6 +24475,254 @@
       }
      }
     }
+   },
+   {
+    "id": "ball.floor.1",
+    "row": "ball.floor",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.floor.piece1.wav",
+    "take_file": "ball.floor.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -2.9,
+    "cut": {
+     "start": 0.01,
+     "end": 0.63
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.59
+    },
+    "seconds": 0.62,
+    "held": 1,
+    "loudDb": -13.3,
+    "brightHz": 355,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.floor.1.ogg",
+      "bytes": 10401,
+      "sha256": "7338117abb11437b",
+      "seconds": 0.62,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.620 s on disk against 0.620 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.floor.1.mp3",
+      "bytes": 16148,
+      "sha256": "3e5ec358b605448a",
+      "seconds": 0.62,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.620 s on disk against 0.620 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "ball.floor.2",
+    "row": "ball.floor",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.floor.piece2.wav",
+    "take_file": "ball.floor.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -3.1,
+    "cut": {
+     "start": 0.01,
+     "end": 0.45
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.41
+    },
+    "seconds": 0.44,
+    "held": 1,
+    "loudDb": -13.1,
+    "brightHz": 387,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.floor.2.ogg",
+      "bytes": 7742,
+      "sha256": "da9980ff8e5febc7",
+      "seconds": 0.44,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.440 s on disk against 0.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.8 dB against -6.8 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.floor.2.mp3",
+      "bytes": 12116,
+      "sha256": "7afd4abee3302e61",
+      "seconds": 0.44,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 21120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.440 s on disk against 0.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.8 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "ball.floor.3",
+    "row": "ball.floor",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.floor.piece3.wav",
+    "take_file": "ball.floor.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.01,
+     "end": 0.49
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.45
+    },
+    "seconds": 0.48,
+    "held": 1,
+    "loudDb": -16.2,
+    "brightHz": 491,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.floor.3.ogg",
+      "bytes": 8407,
+      "sha256": "168307278ddd6dd6",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.5 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.floor.3.mp3",
+      "bytes": 12692,
+      "sha256": "a5d729510b40ee47",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.8 dB against -4.5 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "ball.floor.4",
+    "row": "ball.floor",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 4,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/ball.floor.piece4.wav",
+    "take_file": "ball.floor.piece4.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.4,
+    "cut": {
+     "start": 0.1,
+     "end": 0.56
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.43
+    },
+    "seconds": 0.46,
+    "held": 1,
+    "loudDb": -16.6,
+    "brightHz": 571,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/ball.floor.4.ogg",
+      "bytes": 8337,
+      "sha256": "2b483d4c24a2af56",
+      "seconds": 0.46,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/ball.floor.4.mp3",
+      "bytes": 12692,
+      "sha256": "39b640bbb2ad05d4",
+      "seconds": 0.46,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 22080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.460 s on disk against 0.460 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -32768,11 +33056,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "ball.floor",
-    "take": 1,
-    "why": "3 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
