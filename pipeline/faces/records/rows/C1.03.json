@@ -1,0 +1,127 @@
+{
+ "id": "C1.03",
+ "man": "Vince",
+ "route": "letters",
+ "silent": true,
+ "seconds": 1.2,
+ "frames": 73,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Pace",
+   "sounds": "P EY1 S",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.329
+  },
+  {
+   "word": "yourself",
+   "sounds": "Y ER0 S EH1 L F",
+   "from": "dictionary",
+   "start": 0.391,
+   "end": 0.888
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.128
+  },
+  {
+   "word": 0,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.128,
+   "end": 0.26
+  },
+  {
+   "word": 0,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.26,
+   "end": 0.329
+  },
+  {
+   "word": 1,
+   "sound": "Y",
+   "closed": false,
+   "teeth": false,
+   "start": 0.391,
+   "end": 0.442
+  },
+  {
+   "word": 1,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.442,
+   "end": 0.531
+  },
+  {
+   "word": 1,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.531,
+   "end": 0.616
+  },
+  {
+   "word": 1,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.616,
+   "end": 0.743
+  },
+  {
+   "word": 1,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 0.743,
+   "end": 0.803
+  },
+  {
+   "word": 1,
+   "sound": "F",
+   "closed": false,
+   "teeth": true,
+   "start": 0.803,
+   "end": 0.888
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "yourself"
+ ],
+ "mood": [
+  [
+   0,
+   "flat",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

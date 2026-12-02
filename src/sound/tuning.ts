@@ -45,8 +45,6 @@ export const TUNING = {
   radioBandHz: [300, 3400] as [number, number],
   tapeBandHz: [90, 9000] as [number, number],
   tapeAboveRadioDb: 8,
-  /** bed.radio_static under the radio's music, and tape.hiss under the tape, in decibels under it. */
-  staticUnderMusicDb: 14,
   /** How much of every dry sound is sent to the one short room (mix.roomReverbSeconds). */
   roomSendDb: -14,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */

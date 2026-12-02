@@ -1,0 +1,65 @@
+{
+ "id": "D2.76",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": false,
+ "seconds": 0.97,
+ "frames": 59,
+ "timing": {
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.76.timing.passed",
+  "file": "public/audio/opus/voice/D2.76.json",
+  "sha": "3cee43a886a3e869"
+ },
+ "lead": {
+  "seconds": 0.062,
+  "wordsLed": 1,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "No",
+   "sounds": "N OW1",
+   "from": "dictionary",
+   "start": 0.222,
+   "end": 0.485
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.16,
+   "end": 0.3
+  },
+  {
+   "word": 0,
+   "sound": "OW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.3,
+   "end": 0.485
+  }
+ ],
+ "closures": 0,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "No"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.4
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.76.wav"
+}

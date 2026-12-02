@@ -126,9 +126,12 @@ export const lineSecondsFrom = (manifest: Manifest) => (lineId: string): number 
 
 /**
  * The pieces that ship, for choosing one (src/sound/log.ts, useBook). Where every piece of a sound
- * carries its measured loudness they run from the quietest to the loudest; otherwise in the order
- * they were cut. A sound with no shipped file keeps the planner's count, so the log of a night does
- * not change when a file arrives late.
+ * carries its measured peak (`peakDb`) they run from the lowest peak to the highest; otherwise in the
+ * order they were cut. The order is by `peakDb` and by nothing else: a piece's `lufs` sets its level
+ * (src/sound/levels.ts) and never its place in this order, so the piece a night chooses, and with it
+ * the log of the night, is the same before and after the list gains `lufs` on its pieces
+ * (tests/livesound.ranking.test.ts). A sound with no shipped file keeps the planner's count, so the
+ * log of a night does not change when a file arrives late.
  */
 export const bookFromManifest = (manifest: Manifest): Book => {
   const made = new Map<string, readonly number[]>();
@@ -140,7 +143,7 @@ export const bookFromManifest = (manifest: Manifest): Book => {
       if (!item || item.kind === "line" || item.kind === "music") r = plannedBook.ranked(id);
       else {
         const order = item.pieces.map((_, i) => i);
-        const level = (i: number) => item.pieces[i].lufs ?? item.pieces[i].peakDb;
+        const level = (i: number) => item.pieces[i].peakDb;
         if (order.every((i) => level(i) !== undefined)) order.sort((a, b) => (level(a) as number) - (level(b) as number) || a - b);
         r = order;
       }

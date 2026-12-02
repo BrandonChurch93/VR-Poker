@@ -1,0 +1,239 @@
+{
+ "id": "B9.01",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.067,
+ "frames": 125,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "Hey",
+   "sounds": "HH EY1",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.248
+  },
+  {
+   "word": "hey",
+   "sounds": "HH EY1",
+   "from": "dictionary",
+   "start": 0.36,
+   "end": 0.528
+  },
+  {
+   "word": "Hands",
+   "sounds": "HH AE1 N D Z",
+   "from": "dictionary",
+   "start": 0.64,
+   "end": 0.92
+  },
+  {
+   "word": "out",
+   "sounds": "AW1 T",
+   "from": "dictionary",
+   "start": 0.976,
+   "end": 1.144
+  },
+  {
+   "word": "of",
+   "sounds": "AH1 V",
+   "from": "dictionary",
+   "start": 1.2,
+   "end": 1.312
+  },
+  {
+   "word": "the",
+   "sounds": "DH AH0",
+   "from": "dictionary",
+   "start": 1.368,
+   "end": 1.537
+  },
+  {
+   "word": "pot",
+   "sounds": "P AA1 T",
+   "from": "dictionary",
+   "start": 1.593,
+   "end": 1.761
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.109
+  },
+  {
+   "word": 0,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.109,
+   "end": 0.248
+  },
+  {
+   "word": 1,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.36,
+   "end": 0.389
+  },
+  {
+   "word": 1,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.389,
+   "end": 0.528
+  },
+  {
+   "word": 2,
+   "sound": "HH",
+   "closed": false,
+   "teeth": false,
+   "start": 0.64,
+   "end": 0.666
+  },
+  {
+   "word": 2,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.666,
+   "end": 0.761
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.761,
+   "end": 0.812
+  },
+  {
+   "word": 2,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.812,
+   "end": 0.857
+  },
+  {
+   "word": 2,
+   "sound": "Z",
+   "closed": false,
+   "teeth": false,
+   "start": 0.857,
+   "end": 0.92
+  },
+  {
+   "word": 3,
+   "sound": "AW1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.976,
+   "end": 1.099
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.099,
+   "end": 1.144
+  },
+  {
+   "word": 4,
+   "sound": "AH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.2,
+   "end": 1.268
+  },
+  {
+   "word": 4,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 1.268,
+   "end": 1.312
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.368,
+   "end": 1.45
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.45,
+   "end": 1.537
+  },
+  {
+   "word": 6,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 1.593,
+   "end": 1.633
+  },
+  {
+   "word": 6,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.633,
+   "end": 1.72
+  },
+  {
+   "word": 6,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.72,
+   "end": 1.761
+  }
+ ],
+ "closures": 1,
+ "lipToTeeth": 1,
+ "pastTop": 36,
+ "wordless": [],
+ "leanedOn": [
+  "Hey",
+  "hey",
+  "Hands",
+  "out"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.9
+  ]
+ ],
+ "warnings": [
+  "36 values were past the top of a shape's range before they were kept inside it"
+ ],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}
