@@ -4,7 +4,7 @@
 // never in step with another man, close the lids fully and always go through; the eyes lead the head.
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
-import { HEAD_NUMBERS_STATED, LIVE, MEN, blinkAt, blinkStarts, blinkTicks, dartAt, faceAt, lookBlinkStart, turnTo } from "../src/faces";
+import { HEAD_NUMBERS_STATED, MEN, blinkAt, blinkStarts, blinkTicks, dartAt, faceAt, lookBlinkStart, turnTo } from "../src/faces";
 import type { Face } from "../src/faces";
 import { SEAT, TICKS_PER_STEP, row, seededRow, worldWith } from "./faces.helpers";
 
@@ -152,7 +152,7 @@ describe("blinks", () => {
           }
         }
         if (stepped) expect([...shutSteps.values()].some((n) => n === TICKS_PER_STEP), `blink at ${start}`).toBe(true);
-        else expect(shutTicks).toBeGreaterThanOrEqual(LIVE.blinkShutTicks);
+        else expect(shutTicks).toBeGreaterThanOrEqual(config.faces.live.blinkShutTicks);
       }
       // Between blinks the line's wide eyes are on the face.
       const between = starts[0]! + B + 2 * TICKS_PER_STEP;
@@ -171,7 +171,7 @@ describe("the eyes, the head and the shoulders", () => {
     m.lookSince = 600;
     const goal = turnTo(SEAT, m.lookPoint).yaw;
     const at = (tick: number) => faceAt({ man: "Vince", world, tick, config, seat: SEAT, stepped: false });
-    const early = at(600 + Math.round(LIVE.eyeSeconds * TICK_HZ));
+    const early = at(600 + Math.round(config.faces.live.eyeSeconds * TICK_HZ));
     const done = at(600 + 5 * TICK_HZ);
     expect(goal).toBeGreaterThan(1);
     // His left is +x: a look to his left turns the left eye out and the right eye in.

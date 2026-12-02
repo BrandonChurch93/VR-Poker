@@ -22,13 +22,13 @@
   "letters": 598,
   "pulses": 59
  },
- "withWarnings": 66,
+ "withWarnings": 65,
  "indexBytes": 53494,
  "meanBytes": 4143,
  "presets": {
   "Sal": {
    "from": "pipeline/blender/sal/sal.json",
-   "sha": "b285c170a338cdcc"
+   "sha": "69c03ce6dc1dc8fc"
   },
   "Vince": {
    "from": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",

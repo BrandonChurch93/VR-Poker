@@ -16,7 +16,7 @@ Labels: MEASURED (run here and read), STATED (a page or a person says so), UNKNO
 | `pickSteps`, `shownFrame`, `phaseOf`, `digitsOf`, `framesOfDigits`, `stepCount`, `stepSpan` | `step.ts` | Node and browser | The stepping of section 5: which frame each step shows, from the file's digits or from the rule |
 | `readPerformance(json, note?)` | `performance.ts` | Node and browser | Checks one performance file and gives it as typed data, or null with a note when it is not format 1 |
 | `valuesAt`, `curveAt`, `closedAt`, `moodAt`, `lookMarkedAt` | `performance.ts` | Node and browser | Reads of a `Performance` at a frame: all values, one curve, the closure, the mood, whether a look is marked |
-| `LIVE`, `HEAD_NUMBERS_STATED`, `manSeed`, `blinkStarts`, `blinkAt`, `lookBlinkStart`, `dartAt`, `lookAtTick`, `turnTo`, `eyeShapes`, `listenAt`, `breathAt`, `accentAt` | `live.ts` | Node and browser | The live layer in parts (section 7), each a plain function of the seed and the tick |
+| `liveOf(config)`, `LIVE_KEYS`, `HEAD_NUMBERS_STATED`, `manSeed`, `blinkStarts`, `blinkAt`, `lookBlinkStart`, `dartAt`, `lookAtTick`, `turnTo`, `eyeShapes`, `listenAt`, `breathAt`, `accentAt` | `live.ts` | Node and browser | The live layer in parts (section 7), each a plain function of the seed and the tick |
 | `MEN`, `PARTS`, `ownShapes`, `isMouthShape`, `isEyeLook`, `emptyShapes` | `names.ts` | Node and browser | The names this folder depends on: the men, the head's parts, which shapes are the mouth's |
 | `restOf(man, config)` | `rest.ts` | Node and browser | The man's face between lines. Sal: `presets.neutral` of `pipeline/blender/sal/sal.json`. Vince, Donnie: all 0 until their sheets exist (STATED) |
 | `readGlb(bytes)`, `posed(primitive, shapes)`, `eyeShowing(skin, indices, eye)` | `glb.ts` | Node and browser | Reads a head file with no three.js, by names: parts, points, shapes. For tests and measures |
@@ -79,7 +79,7 @@ interface Face {
 }
 ```
 
-The scene keeps the head, the neck and the chest: this folder gives the numbers and never moves a bone. The eyes lead, the head follows, the shoulders last, in ticks counted from `lookSince`; the times are in `live.ts` (`LIVE`), starting numbers.
+The scene keeps the head, the neck and the chest: this folder gives the numbers and never moves a bone. The eyes lead, the head follows, the shoulders last, in ticks counted from `lookSince`; the times are in `faces.live` of the config, starting numbers.
 
 ## 4. How a man's scene calls it
 
@@ -88,12 +88,12 @@ In `build` (browser):
 ```ts
 import { loadHead, applyFace } from "../../faces/head";
 import { loadPerformances } from "../../faces/store";
-const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}models/sal/sal-head` });   // adds ".film.glb" or ".rough.glb"
+const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}assets/men/sal-head` });   // adds ".film.glb" or ".rough.glb"
 neck.add(head.root);                                 // the scene places and sizes head.root
 const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
 
-The shipped head file is to live at `public/models/sal/sal-head.film.glb` and `.rough.glb`, written by the head's one command at the Look lock and not before (STATED by the lead, Dec 2, 5:13 AM MT); the path above is the viewer's default and one argument.
+The shipped head files live at `public/assets/men/<man>-head.film.glb` and `public/assets/men/<man>-head.rough.glb` (sal, vince, donnie), written by the head's one command at the Look lock and not before (kit/14, section 3; ruling B91, the lead, Dec 2, 6:50 AM MT, which withdraws the answer of 5:13 AM, `public/models/sal/`). The path above is the viewer's default (`shippedHeadUrl` in `viewer.ts`) and stays one argument, `headUrl`. `public/models/test/` holds the Phase 0 test heads and is no man's head.
 
 In `draw(world, frame)`:
 
@@ -121,7 +121,7 @@ The file of a row is `public/faces/<row id>.json`, as `pipeline/faces/FORMAT.md`
 - Stepped: the face changes only on a face step. The steps sit on the night's own tick grid (`faceStep` of `src/core/tick.ts`), not on the line's start, so that every change lands on a whole drawn frame (`clock.note`). A line may begin part way through a step: `phase` is the count of frames from the last grid line to the line's frame 0, 0 to 3. Inside a step everything the face shows is read at the step's first tick, so nothing changes between grid lines; a blink is the one thing looked for over the whole step (the most shut tick wins), so a blink is never stepped over. A stepped line is first on the face at the first grid line at or after `lineSince`: the part-step before it is never shown (request 7, last point).
 - Which frame a step shows is the file's to say: `steps.picks[phase]`, one digit a step, and the WHOLE face comes from that one frame, every curve alike. The player reads the digit. It never takes the step's first instant as a rule.
 - The player also holds the same rule in code (`pickSteps` in `step.ts`): closures first, each a step of its own, then lip-to-teeth, then the widest moment, then a rest; a free step shows its middle; the last step shows the last frame. It is used when the file's `steps.hz` is not `faces.stepHz` (with a console note that the files are stale), and the tests hold it against the digits of every file there is, both ways.
-- Cut off: when `lineId` is null, the next step shows the LAST frame of the file (a resting mouth, FORMAT section 5), holds it until `lineUntil` if that is still ahead, and from there the face eases to the live layer over `LIVE.lineEaseSeconds`. That is one step at most to a resting mouth, never frozen open. MEASURED in `src/scenes/sal/puppet/system.ts`: the scene clears `lineId` on its next puppet step after a cut and leaves `lineSince` and `lineUntil` as they were. To ease out, the scene hands the line's performance as `lastPerformance`; with none in hand the mouth is the resting mouth at once. `face.line.state` is `"cut"` or `"over"` while the last frame shows.
+- Cut off: when `lineId` is null, the next step shows the LAST frame of the file (a resting mouth, FORMAT section 5), holds it until `lineUntil` if that is still ahead, and from there the face eases to the live layer over `faces.live.lineEaseSeconds`. That is one step at most to a resting mouth, never frozen open. MEASURED in `src/scenes/sal/puppet/system.ts`: the scene clears `lineId` on its next puppet step after a cut and leaves `lineSince` and `lineUntil` as they were. To ease out, the scene hands the line's performance as `lastPerformance`; with none in hand the mouth is the resting mouth at once. `face.line.state` is `"cut"` or `"over"` while the last frame shows.
 - Over: past the file's last frame the same thing happens: the last frame, then the ease.
 - A row with no performance file, or with a file this player cannot read: nothing is made up at run time. The live layer plays in full (eyes, lids, blinks, the look, the temper, the tell), the mouth rests (with the man's own shape at its hold: Sal's clench), and `face.line.state` is `"no-file"` so that the view `shapes`, the viewer and the gate can count such rows. The silent mouth made from the letters is a file the pipeline makes (`silent: true`); it plays like any other.
 - Nothing in this folder reads a letter time or a word time. `words` of the file is passed through for a caption and for the viewer, and is not used to move anything.
@@ -139,7 +139,7 @@ The file's values are final and absolute (FORMAT section 3): mouth, jaw, laugh, 
 
 ## 7. The live layer
 
-Every man, every tick, with or without a line. Numbers from `faces.live`; the numbers the config does not hold are in `LIVE` in `live.ts`, each a starting number with its reason (request 4 below).
+Every man, every tick, with or without a line. Every number is from `faces.live` of the config: `liveOf(config)` in `live.ts` reads them and holds none itself. A config that lacks one is refused at the first face with the key's name.
 
 - Blinks: gaps drawn evenly from inside `faces.live.blinkEverySeconds`, a blink lasts `faces.live.blinkSeconds`. Never in step with another man: a blink that would begin within one blink's length of an earlier-named man's blink is moved later by that length (order Sal, Vince, Donnie; the gap range is narrowed by the same length so a moved blink stays inside the range). One more blink at a big change of look. In stepped play the lids are shut for every step that holds an instant of full closure.
 - Darts: every `faces.live.eyeDartEverySeconds`, a small turn of the eyes only.
@@ -149,9 +149,11 @@ Every man, every tick, with or without a line. Numbers from `faces.live`; the nu
 - The tell (`world.men[man].tells`): `sal_puffs_faster` shortens the time between the face's puff beats; `vince_toothpick_stops` holds the toothpick still; `donnie_grins` is a grin that stays; `donnie_goes_quiet` takes his smile and his brow accents down.
 - The temper (`world.men[man].temper`, 0 up to `shop.tempers.steps`): a share of each man's scowl mix between lines.
 
-### The live numbers this folder holds until the config has them
+### The 37 live numbers that came from this folder
 
-They live in `LIVE` in `live.ts`. Each key below is the name it would have in the config, so the move is a copy. All are starting numbers: STATED by this folder's builder, none judged by a reviewer.
+Until Dec 2, 2026 they stood in `LIVE` in `live.ts`. They are now in `faces.live` of `config/showcase.json` under the same names (Decision B76; main 81120be), and `LIVE` is gone. The table below is the list as it was moved; the config is the one place a value is read from, and its `faces.live.notes` holds each unit and reason. All are starting numbers: STATED by this folder's first builder, none judged by a reviewer.
+
+MEASURED Dec 2, 2026, 6:42 AM MT (`tests/faces.config.test.ts`): a broad run of the player (3 men, 2 seeds, stepped and smooth, 32,400 faces, 61,807,703 bytes of JSON) gives the same bytes before the move (main fc1750a) and after it, sha256 1543c946a9efbe2a...; the config of that hour equals the old table value for value (41 keys, 0 differ); changing any one of the 37 in the config changes a face (37 of 37).
 
 | Key | Value | Unit | Reason |
 | --- | --- | --- | --- |
@@ -220,7 +222,7 @@ const viewer = mountFaceViewer({ container, renderer?, config, man, lineId, step
 ```
 
 - `container`: the element the viewer fills. `renderer`: the engine's, if it has one; left out, the viewer makes its own on a canvas inside the container and draws on its own loop. With the engine's renderer the engine calls `viewer.draw()` once a drawn frame and keeps the size of its canvas itself.
-- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>models/<man>/<man>-head.film.glb`.
+- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>assets/men/<man>-head.film.glb` (the rough tier: `.rough.glb`).
 - Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` shows the rough head file; left out, the film one).
 - It gives back `{ ready, setMan, setLine, setStepped, setShape, at, play, stop, face, draw, dispose }`.
 - What it shows: the head of the man; any row by its id (a list from the index); stepped or smooth; every shape of the man on a slider, where moving a slider holds that shape by hand until "let go"; a scrub over the row's length; the row's state in words (playing, cut, no file; silent; which timing; the mood; LIPS CLOSED on a closure frame; who has the mouth and the lids; which shapes the loaded head lacks; whether the eye numbers come from the head file; how far the man's own thing has ridden from its place).
@@ -238,7 +240,7 @@ State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/RE
 1. Head builder: write into the head file how far each eyeball turns at `eyeLook*` = 1 (four numbers, degrees), as `extras` on the node `head` (`eyeTurnDegrees: { in, out, up, down }`). Why: the eyeballs are turned by code, and the lids' shapes must agree with them. BUILT at blender-look 8a77c1c and read here (MEASURED: found on both heads). `HEAD_NUMBERS_STATED` in `live.ts` is now only the fall-back for a head file with no such numbers.
 2. Head builder: write the value of `eyeBlinkLeft` and `eyeBlinkRight` at which the lids meet (`extras.blinkShutAt: { left, right }`), or make it 1. BUILT at 8a77c1c: the file says left 1, right 1, and the player reads it. MEASURED at 8a77c1c: one point of the right eyeball (number 46 of `eyeball_R`, the inner lower corner) still showed on both heads. MENDED by the head's builder as a shape; MEASURED at 2aa71f1: 0 of 240 front points of either eyeball show in a blink, on both heads. `tests/faces.head.test.ts` passes on it, as strict as before.
 3. Head builder: name what the own thing rides on, and keep `teeth_upper`, `teeth_lower`, `tongue` findable. BUILT at 8a77c1c and read here (MEASURED: `ridesOn`, `rideM` and `_PART` found on both heads). With a head file that has no `rideM` the cigar keeps its place in the head. MEASURED at 8a77c1c: the rough head's ride was a tenth of its lip's move (24.5 mm apart at `jawOpen` 1). MENDED by the head's builder; MEASURED at 2aa71f1: 6.2 mm apart (rough), 3.8 mm (film). The test for it allows half of the lip's move; that half is the test's own starting number, STATED there and logged by the lead.
-4. Lead (config): the numbers of `LIVE` in `live.ts` belong in `faces.live`. ANSWERED: they stay in `LIVE` with their names as `faces.live.*`; the table in section 7 is the list, so the move is a copy.
+4. Lead (config): the numbers of `LIVE` in `live.ts` belong in `faces.live`. DONE: the lead put them in the config (main 81120be, Decision B76); the player reads them from there since Dec 2, 2026, 6:45 AM MT, and `LIVE` is gone (section 7).
 5. Lead (kit, `faces.budgets.rough.shapes`): the rough head needs the eight `eyeLook*` shapes too, or its lids cannot follow the eye. BUILT at 8a77c1c (MEASURED: the rough head carries all eight).
 6. Men's scenes: two fields in their own slice, both optional here: `startledAt` (the tick of a loud noise near him: a blink follows) and `lastLineId` (the line he said last: the ease out of a cut line, deeper breaths after a laugh). GOES TO the engine's owner. The player plays without them. One more, small: on a cut the scene may set `lineUntil` to the cut tick; today it leaves it, and the player then holds the last frame (a resting mouth) until the old `lineUntil` before it eases.
 7. Pipeline of faces, settled with its owner by message (4:46 AM) and written in both files:
@@ -246,4 +248,4 @@ State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/RE
    - Rule 4 stays: the last step shows the last frame; the bake keeps every `closed` mark a whole step clear of it.
    - Rule 3 stays: a free step shows its middle frame.
    - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
-8. Where the shipped head file lives: ANSWERED by the lead (5:13 AM): `public/models/sal/sal-head.film.glb` and `.rough.glb`, written at the Look lock and not before. That is the viewer's default (`<url>models/<man>/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.
+8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and not before. (The answer of 5:13 AM, `public/models/sal/`, went against kit/14, section 3, and is withdrawn.) That is the viewer's default (`<url>assets/men/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.

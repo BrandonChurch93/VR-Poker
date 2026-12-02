@@ -13,7 +13,8 @@ import { fileText, closuresKeptAfterStepping, decodeCurve, FORMAT_VERSION } from
 import { prepareHead, scoreFile } from "./lib/score.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const at = (...p) => path.join(ROOT, ...p);
+// path.resolve, not path.join: a head or a checkout named by its whole path (--look-from /tmp/look) is kept as it is.
+const at = (...p) => path.resolve(ROOT, ...p);
 const readJson = (...p) => JSON.parse(fs.readFileSync(at(...p), "utf8"));
 const sha16 = (data) => crypto.createHash("sha256").update(data).digest("hex").slice(0, 16);
 const writeIfChanged = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text) fs.writeFileSync(file, text); };
@@ -253,6 +254,7 @@ export function runChecks(all, { heads = all.heads || HEADS, dir = OUT } = {}) {
     say("closures reached", state(t.closures.share === null || t.closures.share >= c.closuresHitShareMin), `${t.closures.reached} of ${t.closures.wanted} = ${t.closures.share} (min ${c.closuresHitShareMin}); ${on}${also(`${n.closures.reached} of ${n.closures.wanted}`)}`);
     say("lip-to-teeth sounds reached, by height on the mesh", state(t.lipToTeeth.share === null || t.lipToTeeth.share >= c.lipToTeethHitShareMin), `${t.lipToTeeth.reached} of ${t.lipToTeeth.wanted} = ${t.lipToTeeth.share} (min ${c.lipToTeethHitShareMin}); on ${t.lipToTeeth.lipsAlsoShut} of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth${t.lipToTeeth.pointDistanceMm ? `: point to point the lower lip was ${t.lipToTeeth.pointDistanceMm.smallest} to ${t.lipToTeeth.pointDistanceMm.largest} mm from the upper teeth at those sounds (median ${t.lipToTeeth.pointDistanceMm.median})` : ""}. Whether the head's F shape touches the teeth is the head's check${also(`${n.lipToTeeth.reached} of ${n.lipToTeeth.wanted}`)}`);
     say("the jaw follows the loudness", state(t.jaw.linesAtOrOverMin === t.jaw.lines), `${t.jaw.linesAtOrOverMin} of ${t.jaw.lines} lines at or over ${c.jawLoudnessCorrelationMin} = ${t.jaw.share}; lowest ${t.jaw.lowest}, median ${t.jaw.median}${also(`${n.jaw.linesAtOrOverMin} of ${n.jaw.lines} lines, lowest ${n.jaw.lowest}`)}`);
+    for (const [man, p] of Object.entries(prepared)) if (p.chinAt) say(`where the jaw is read on ${man}'s head (for knowing)`, "INFO", `point ${p.chinAt.point} of the middle column, the one jawOpen moves most (${p.chinAt.jawOpenMovesItMm} mm, of it ${p.chinAt.jawOpenDropsItMm} mm down), ${p.chinAt.underTheLowerLipMm} mm under the lowest point of the lower lip${p.chinAt.theShapeThatLiftsItMost ? `; the shape that lifts it most is ${p.chinAt.theShapeThatLiftsItMost.shape}, ${p.chinAt.theShapeThatLiftsItMost.upMm} mm` : ""}. A point close under the lip is moved by the lips' shapes too, and the jaw's number reads lower`);
     say("nothing past the top of a shape's range", state(t.range.linesPastTop === 0), `top value ${t.range.topValue} (max ${c.maxShapeValue})${also(`top value ${n.range.topValue}`)}`);
     if (score.worst.length) say("the worst twenty lines (for knowing)", "INFO", score.worst.map((w) => `${w.id} closures ${w.closures} teeth ${w.lipToTeeth} jaw ${w.jaw}${w.timing === "checked" ? "" : " (not final)"}`).join("; "));
   } else say("closures, lip to teeth, jaw and range over every voiced line", "NOT RUN", `the dictionary is not at ${DICT.file}; run: npm run faces -- fetch`);

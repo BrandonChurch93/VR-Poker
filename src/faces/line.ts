@@ -3,7 +3,7 @@
 // It reads world.men[man] (lineId, lineSince, lineUntil), the tick and the file. Nothing else.
 import type { ShowcaseConfig } from "../core/config";
 import { closedAt, moodAt, valuesAt } from "./performance";
-import { LIVE } from "./live";
+import { liveOf } from "./live";
 import { phaseOf, shownFrame } from "./step";
 import type { FaceInput, LineState, Performance } from "./types";
 
@@ -57,7 +57,7 @@ export const lineAt = (input: Pick<FaceInput, "man" | "world" | "tick" | "perfor
   // frame (a resting mouth): held until the tick the line would have ended on, then eased away.
   const last = input.lastPerformance;
   if (!last || !(until > since) || tick < since) return NONE;
-  const easeTicks = Math.max(1, LIVE.lineEaseSeconds * tickHz);
+  const easeTicks = Math.max(1, liveOf(c).lineEaseSeconds * tickHz);
   const k = (tick - until) / easeTicks;
   if (k >= 1) return NONE;
   const cut = tick < until;
