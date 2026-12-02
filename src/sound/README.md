@@ -131,8 +131,17 @@ Every card dealt, at the deal and at the draw, sounds once, at the place where i
 steps on every tick, after the things (`SYSTEM_ORDER`), and calls `takeDealt` on each step, so the
 row is read on the tick it is written. A row left in the list for a second tick is still one card.
 
-- The piece: drawn by `pieceOfForce` at plain force from the stream `sound.piece.cards.deal`, as any
-  sound of today. The row's `speed` is 0 and is never read as a force. "Never the one before" is
+- The force: by the length of the card's flight (the manager's call M52, step 2). The map is the
+  config's group `mix.dealForce`, four starting numbers: `shortForce` (0.45) for a flight of
+  `shortFlightSeconds` (0.5 s) or under, `longForce` (0.55) for one of `longFlightSeconds` (0.7 s)
+  or over, even between (`forceOfFlight`). With the group absent, or one that cannot be read, every
+  card has plain force (`TUNING.plainForce`, 0.5), to the digit as before step 2; a test holds that.
+  The force sets the level. It aims the draw too, and these numbers move no draw: the aim is
+  `round(force x 4)` and stays 2 from force 0.375 up to 0.625 (STATED by the arithmetic; the count
+  of changed pieces is MEASURED by `sound:drawdiff`). The row's `speed` is 0 and is never read as a
+  force. `npm run sound:dealtable` logs the map's ends and the force of each flight in `DEALT.md`.
+- The piece: drawn by `pieceOfForce` at the card's force from the stream `sound.piece.cards.deal`, as any
+  sound of today. "Never the one before" is
   the piece of the card that RESTS before this one. The log is in the order the pieces start, and
   two cards can change places there, because the marks of the pieces differ.
 - The start: the rest tick less the piece's mark in whole ticks. THE MARK is the piece's loudest
