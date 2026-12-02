@@ -3,6 +3,7 @@
 // sample (draw). The engine owns the scene, the camera, the renderer and the grade; the folders own
 // what is in it. Every shape is a flagged stand-in in Phase 2. The Phase 0 test scene is not used here.
 import * as THREE from "three";
+import { INSTANCES_ROW, forInstances, normalRows } from "../core/instances";
 import { buildSystems, drawSystems } from "../core/engine";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../core/parts";
 import { HAND_SIDES, type Ctx, type FrameInfo, type Stage, type System, type World } from "../core/world";
@@ -67,7 +68,11 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   const handsAreStandIns = !systems.some((s) => s.slot === "hands" && s.draw);
 
   const flagged = new THREE.MeshBasicMaterial({ color: STAND_IN_COLOUR });
+  // The same colour for the shapes that draw many things at once (src/core/instances.ts): their places come by the row.
+  const flaggedMany = forInstances(flagged);
   const normals = new THREE.MeshNormalMaterial();
+  const normalsMany = forInstances(normals, true);
+  normalsMany.allowOverride = false;
   const v1 = gameViews["room.v1"];
 
   return {
@@ -108,8 +113,22 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
     },
     paint(diagnostic) {
       if (diagnostic === "normals") {
+        // One material over everything; a shape that draws many things at once takes the copy that reads
+        // its rows (three.js lets a material say no to the one laid over it).
+        const many: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+        scene.traverse((o) => {
+          const mesh = o as THREE.Mesh;
+          if (!mesh.material || !mesh.geometry?.getAttribute(INSTANCES_ROW)) return;
+          many.push([mesh, mesh.material]);
+          mesh.material = Array.isArray(mesh.material) ? mesh.material.map(() => normalsMany) : normalsMany;
+        });
+        normalRows(true);
         scene.overrideMaterial = normals;
-        return () => void (scene.overrideMaterial = null);
+        return () => {
+          scene.overrideMaterial = null;
+          normalRows(false);
+          for (const [mesh, material] of many) mesh.material = material;
+        };
       }
       if (diagnostic !== "standins") return () => {};
       // Every flagged shape in the one colour of src/core/parts.ts; what is not flagged keeps its own.
@@ -118,7 +137,7 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
         const mesh = o as THREE.Mesh;
         if (!mesh.material || o.userData[STAND_IN_MARK] === undefined) return;
         was.push([mesh, mesh.material]);
-        mesh.material = flagged;
+        mesh.material = mesh.geometry?.getAttribute(INSTANCES_ROW) ? flaggedMany : flagged;
       });
       return () => {
         for (const [mesh, material] of was) mesh.material = material;

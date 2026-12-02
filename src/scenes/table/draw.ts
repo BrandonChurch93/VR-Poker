@@ -10,6 +10,7 @@ import { KINDS, kindOf } from "./kinds";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { rankingCardTexture } from "../../ui/words3d";
+import { forInstances, instancesOf, type Instances } from "../../core/instances";
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -234,9 +235,34 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     return m;
   };
   const shapes = new Map<string, THREE.Mesh>();
-  const liquids = new Map<string, THREE.Mesh>();
   const liquidGeometry = new THREE.CylinderGeometry(1, 1, 1, 20);
   const liquidMaterial = plain(COLOUR.liquid);
+  /**
+   * The things of one kind share a shape and never differ but in where they are: they are drawn together,
+   * one draw for a kind (three for the cards), each at its own place (src/core/instances.ts). A kind is
+   * made at its first thing, with room for as many as the world holds of it.
+   */
+  const many = new Map<string, Instances>();
+  const manyOf = (name: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
+    let m = many.get(name);
+    if (!m) {
+      const given = material();
+      m = instancesOf({ name, geometry: geometry(), material: Array.isArray(given) ? given.map((m) => forInstances(m)) : forInstances(given), room: room(), scene: stage.scene });
+      // Which thing each row is, this frame: the picture's own record of what it drew where.
+      m.mesh.userData.rows = [] as string[];
+      m.mesh.userData.place = m.place;
+      root.add(m.mesh);
+      const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
+      if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
+      flag(stage, m.mesh);
+      many.set(name, m);
+    }
+    return m;
+  };
+  /** The name of the one shape that draws every thing of a kind. */
+  const kindShape = (kindName: string): string => `every ${kindName}`;
+  /** A kind with something of its own hung on it is drawn one by one. */
+  const ALONE: readonly string[] = ["ranking_card"];
   const shapeOf = (t: Thing): THREE.Mesh => {
     let mesh = shapes.get(t.id);
     if (!mesh) {
@@ -269,28 +295,27 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     stage.standIn("table.words.ranking-card", face);
     return face;
   };
-  const liquidShapeOf = (t: Thing): THREE.Mesh => {
-    let mesh = liquids.get(t.id);
-    if (!mesh) {
-      mesh = new THREE.Mesh(liquidGeometry, liquidMaterial);
-      mesh.name = `${t.id} liquid`;
-      root.add(mesh);
-      stage.standIn("table.thing.liquid", mesh);
-      liquids.set(t.id, mesh);
-    }
-    return mesh;
-  };
-
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     guides.visible = frame.diagnostic !== "none";
     for (const mesh of shapes.values()) mesh.visible = false;
-    for (const mesh of liquids.values()) mesh.visible = false;
-    for (const t of world.things.list) {
+    for (const m of many.values()) {
+      m.clear();
+      (m.mesh.userData.rows as string[]).length = 0;
+    }
+    const list = world.things.list;
+    const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
+    for (const t of list) {
       if (t.where === "away") continue;
-      const mesh = shapeOf(t);
-      mesh.visible = true;
-      mesh.position.set(t.p[0], t.p[1], t.p[2]);
-      mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+      if (ALONE.includes(t.kind)) {
+        const mesh = shapeOf(t);
+        mesh.visible = true;
+        mesh.position.set(t.p[0], t.p[1], t.p[2]);
+        mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+      } else {
+        // A geometry of its own for the kind's one shape: the rows are written into it.
+        const m = manyOf(kindShape(t.kind), roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
+        (m.mesh.userData.rows as string[])[m.put(t.p, t.q)] = t.id;
+      }
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.
       const liquid = liquidOf(t);
@@ -299,13 +324,13 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       const lean = Math.cos(liquid.tilt);
       const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt);
       const tall = Math.max(0.001, liquid.topY - bottomY);
-      const shape = liquidShapeOf(t);
-      shape.visible = true;
-      shape.scale.set(kind.size[0] * 0.42, tall, kind.size[0] * 0.42);
-      shape.position.set(t.p[0], bottomY + tall / 2, t.p[2]);
+      const m = manyOf("every liquid", () => list.reduce((n, x) => n + (holdsLiquid(x) ? 1 : 0), 0), () => liquidGeometry, () => liquidMaterial, "table.thing.liquid");
+      (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
     }
   });
 };
+
+const UPRIGHT: readonly number[] = [0, 0, 0, 1];
 
 /** The walls this folder steps against, for a scene that wants to show them in a diagnostic view. */
 export const ROOM_OF_THE_SOLVER = ROOM;

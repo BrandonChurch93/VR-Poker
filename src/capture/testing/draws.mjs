@@ -1,13 +1,18 @@
 #!/usr/bin/env node
-// npm run draws -- [--stills <folder>] [--against <folder>] [--tiers rough,film] [--format preview] [--seed 2]
+// npm run draws -- [--stills <folder>] [--against <folder>] [--moments rest,turn,...] [--tiers rough,film] [--format preview] [--seed 2]
 //
 // The count of draws by part, and the stills that prove a cut of them changed nothing that is seen
 // (the lead's ruling B109: the count against budgets.rough.drawCalls is a record, not a gate).
 //
-// Two moments of the game, both from the seat (the player's eyes), in capture, in the workspace's headless
+// Six moments of the game, all from the seat (the player's eyes), in capture, in the workspace's headless
 // desktop browser drawing in software. It is not a headset and says nothing of one.
 //   rest: the preset night.first at its first tick, the player seated, hands at rest.
 //   turn: the preset hand.before-draw, stepped 30 ticks at a time until the game waits on the player's turn.
+//   aside: the turn again, the head turned down and to the left, so part of the table's things is outside the picture.
+//   flight: the preset hand.whole (the made-up player's hands), stepped 5 ticks at a time until two cards are in the air (the deal).
+//   cards: the same hand, on by 20 ticks at a time until a card is in a hand, a card lies face up on the
+//          table and a card lies face down on it, all at once.
+//   show: the same hand, on until a card is in a hand and ten lie face up on the table.
 //
 // With no flag: prints the count by part at both moments at the rough tier, and writes it to
 // out/work/draws/draws.json. Each row is the renderer's own count with only that row's shapes in the scene
@@ -15,6 +20,7 @@
 // --stills <folder>: also writes a still of each moment at each tier (rest.rough.png, turn.film.png, ...).
 // --against <folder>: compares the stills just written with those of another folder, pixel for pixel:
 //   the same bytes, or how many pixels differ and the worst difference of a channel in 255ths.
+//   At the player's turn, rough tier, the diagnostic views `standins` and `normals` are kept and compared as well.
 //   The exit code is 1 when a still differs.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -29,6 +35,9 @@ const seed = Number(a.flag("seed", "2"));
 const format = formatOf(a.flag("format", "preview"), cfg);
 const stillsDir = a.flag("stills") ? resolve(a.flag("stills")) : null;
 const againstDir = a.flag("against") ? resolve(a.flag("against")) : null;
+const MOMENTS = ["rest", "turn", "aside", "flight", "cards", "show"];
+const moments = a.flag("moments") ? MOMENTS.filter((m) => a.flag("moments").split(",").includes(m)) : MOMENTS;
+const PRESET = { rest: "night.first", turn: "hand.before-draw", aside: "hand.before-draw", flight: "hand.whole", cards: "hand.whole", show: "hand.whole" };
 const tiers = stillsDir ? a.flag("tiers", "rough,film").split(",") : ["rough"];
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 
@@ -106,38 +115,69 @@ try {
     const opened = await openPage({ width: format.width, height: format.height, tier, seed, query: { preset: "night.first" } });
     pages.push(opened);
     const { page } = opened;
-    for (const moment of ["rest", "turn"]) {
-      const at = await page.evaluate(async ({ moment, seed }) => {
+    let preset = "";
+    for (const moment of moments) {
+      const at = await page.evaluate(async ({ moment, seed, preset, fresh }) => {
         const v = window.vrPoker;
-        v.reset(seed, moment === "rest" ? "night.first" : "hand.before-draw");
-        await v.ready;
+        // The moments of one hand follow each other in it: the hand is started once.
+        if (fresh) {
+          v.reset(seed, preset);
+          await v.ready;
+        }
         const look = () => {
           const w = v.state();
           const p = w.game.pending;
-          return { tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, things: w.things.list.filter((t) => t.where !== "away").length };
+          const cards = w.things.list.filter((t) => t.kind === "card" && t.where !== "away" && t.data.spot !== "deck");
+          const lying = cards.filter((t) => t.where === "table");
+          return {
+            tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, things: w.things.list.filter((t) => t.where !== "away").length,
+            cardsInAHand: cards.filter((t) => t.where === "hand").length, cardsInTheAir: cards.filter((t) => t.where === "air").length,
+            cardsFaceUp: lying.filter((t) => t.data.faceUp === true).length, cardsFaceDown: lying.filter((t) => t.data.faceUp !== true).length, head: w.hands.head.p,
+          };
         };
+        const reached = { rest: () => true, turn: (s) => s.actor === "You" && s.what === "turn", aside: (s) => s.actor === "You" && s.what === "turn", flight: (s) => s.cardsInTheAir >= 2, cards: (s) => s.cardsInAHand > 0 && s.cardsFaceUp > 0 && s.cardsFaceDown > 0, show: (s) => s.cardsInAHand > 0 && s.cardsFaceUp >= 10 }[moment];
+        const by = moment === "flight" ? 5 : moment === "turn" || moment === "aside" ? 30 : 20;
         let s = look();
-        if (moment === "turn") for (let i = 0; i < 400 && !(s.actor === "You" && s.what === "turn"); i++) (v.step(30), (s = look()));
-        return s;
-      }, { moment, seed });
-      if (moment === "turn" && !(at.actor === "You" && at.what === "turn")) throw new Error(`The game never waited on the player's turn (tick ${at.tick}, waits on ${at.actor} for ${at.what}).`);
+        for (let i = 0; i < 4000 && !reached(s); i++) (v.step(by), (s = look()));
+        // The head turned: the camera at the player's eyes, aimed down and to the left of straight ahead.
+        v.setCamera(moment === "aside" ? s.head : null, moment === "aside" ? [s.head[0] - 0.9, s.head[1] - 0.55, s.head[2] - 0.9] : undefined);
+        return { ...s, reached: reached(s) };
+      }, { moment, seed, preset: PRESET[moment], fresh: PRESET[moment] !== preset || moment === "rest" });
+      preset = PRESET[moment];
+      if (!at.reached) throw new Error(`The moment "${moment}" was never reached (tick ${at.tick}, the game waits on ${at.actor} for ${at.what}).`);
       const png = pngOf(await page.evaluate(() => window.vrPoker.still("eyes")));
       const stats = await page.evaluate(() => window.vrPoker.stats());
       if (tier === "rough") {
-        const rows = await page.evaluate(() => window.vrPoker.measure.draws());
+        // A page from before the count existed gives its stills only.
+        const rows = await page.evaluate(() => (window.vrPoker.measure.draws ? window.vrPoker.measure.draws() : null));
+        if (!rows) {
+          out.moments[moment] = { ...at, page: { draws: stats.perSample.calls, triangles: stats.perSample.triangles, samples: stats.samples }, rows: [] };
+        }
+        else {
         out.moments[moment] = { ...at, page: { draws: stats.perSample.calls, triangles: stats.perSample.triangles, samples: stats.samples }, rows };
         // The drawing after the count must be the drawing before it.
         const again = pngOf(await page.evaluate(() => window.vrPoker.png()));
         if (!again.equals(png)) throw new Error(`After the count the picture of ${moment} is not the picture before it.`);
+        }
       }
       if (stillsDir) {
         mkdirSync(stillsDir, { recursive: true });
-        const name = `${moment}.${tier}.png`;
-        writeFileSync(join(stillsDir, name), png);
-        out.stills[name] = { sha256: sha(png), bytes: png.length, tick: at.tick, samples: stats.samples };
-        if (againstDir) {
-          const other = join(againstDir, name);
-          out.compared[name] = existsSync(other) ? compare(readFileSync(other), png) : { sameBytes: false, differ: -1, worst: 255, note: `no ${relative(root, other)}` };
+        const keep = (name, bytes) => {
+          writeFileSync(join(stillsDir, name), bytes);
+          out.stills[name] = { sha256: sha(bytes), bytes: bytes.length, tick: at.tick, samples: stats.samples };
+          if (againstDir) {
+            const other = join(againstDir, name);
+            out.compared[name] = existsSync(other) ? compare(readFileSync(other), bytes) : { sameBytes: false, differ: -1, worst: 255, note: `no ${relative(root, other)}` };
+          }
+        };
+        keep(`${moment}.${tier}.png`, png);
+        // The two diagnostic views that paint the shapes with a material of their own, at the player's turn.
+        if (moment === "turn" && tier === "rough") {
+          for (const view of ["standins", "normals"]) {
+            await page.evaluate((view) => window.vrPoker.setDiagnostic(view), view);
+            keep(`${moment}.${tier}.${view}.png`, pngOf(await page.evaluate(() => window.vrPoker.still("eyes"))));
+          }
+          await page.evaluate(() => window.vrPoker.setDiagnostic("none"));
         }
       }
     }
@@ -145,7 +185,7 @@ try {
   }
 
   for (const [moment, m] of Object.entries(out.moments)) {
-    console.log(`\n${moment}: tick ${m.tick}${m.actor ? `, the game waits on ${m.actor} for ${m.what}` : ""}, ${m.things} things on show; the page drew ${m.page.draws} draws and ${m.page.triangles.toLocaleString("en-US")} triangles for one sample (rough tier, ${format.width}x${format.height}).`);
+    console.log(`\n${moment}: tick ${m.tick}${m.actor ? `, the game waits on ${m.actor} for ${m.what}` : ""}, ${m.things} things on show${m.cardsInAHand + m.cardsInTheAir + m.cardsFaceUp + m.cardsFaceDown > 0 ? ` (cards: ${m.cardsInAHand} in a hand, ${m.cardsInTheAir} in the air, ${m.cardsFaceUp} face up and ${m.cardsFaceDown} face down on the table)` : ""}; the page drew ${m.page.draws} draws and ${m.page.triangles.toLocaleString("en-US")} triangles for one sample (rough tier, ${format.width}x${format.height}).`);
     const parts = new Map();
     for (const r of m.rows) {
       const p = parts.get(r.part) ?? { shapes: 0, draws: 0, triangles: 0 };
@@ -160,6 +200,7 @@ try {
   for (const [name, s] of Object.entries(out.stills)) {
     const c = out.compared[name];
     const versus = !c ? "" : c.sameBytes ? "  the same bytes as before" : c.differ < 0 ? `  NOT COMPARED: ${c.note}` : `  DIFFERS: ${c.differ} of ${c.pixels} pixels, worst ${c.worst} of 255 at (${c.worstAt[0]}, ${c.worstAt[1]}), mean ${c.mean.toFixed(2)} over those; box x ${c.box.left} to ${c.box.right}, y ${c.box.top} to ${c.box.bottom}`;
+    if (/DIFFERS/.test(versus)) for (const p of pages) for (const l of p.consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-4)) console.log("  page " + l.slice(0, 600));
     console.log(`still ${name}: sha256 ${s.sha256.slice(0, 16)}, tick ${s.tick}, ${s.samples} samples.${versus}`);
     if (c && !c.sameBytes) code = 1;
   }

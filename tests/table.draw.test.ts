@@ -35,14 +35,40 @@ describe("the table drawn as stand-ins", () => {
   it("draws every thing of the world as one plain unlit shape at its place, flagged as a stand-in", async () => {
     const { world, root } = await build();
     const meshes = meshesOf(root);
+    let alone = 0;
+    let together = 0;
     for (const t of world.things.list) {
-      const mesh = meshes.find((m) => m.name === t.id)!;
-      expect(mesh, t.id).toBeTruthy();
-      expect(mesh.visible).toBe(true);
-      expect(mesh.position.toArray()).toEqual(t.p);
-      expect(mesh.quaternion.toArray()).toEqual(t.q);
-      expect(mesh.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
+      const mesh = meshes.find((m) => m.name === t.id);
+      if (mesh) {
+        // A shape of its own.
+        alone++;
+        expect(mesh.visible).toBe(true);
+        expect(mesh.position.toArray()).toEqual(t.p);
+        expect(mesh.quaternion.toArray()).toEqual(t.q);
+        expect(mesh.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
+        continue;
+      }
+      // One of the many of its kind, drawn together (src/core/instances.ts): it has one row of that shape,
+      // the row is drawn, and the row's place is the thing's own, to the last bit.
+      together++;
+      const many = meshes.find((m) => m.name === `every ${t.kind}`) as THREE.InstancedMesh;
+      expect(many, t.id).toBeTruthy();
+      expect(many.isInstancedMesh).toBe(true);
+      expect(many.visible).toBe(true);
+      const rows = many.userData.rows as string[];
+      expect(rows.filter((id) => id === t.id), t.id).toHaveLength(1);
+      const row = rows.indexOf(t.id);
+      expect(row).toBeLessThan(many.count);
+      const place = (many.userData.place as (row: number) => number[])(row);
+      expect(place.slice(12, 15)).toEqual(t.p);
+      expect(place).toEqual(new THREE.Matrix4().compose(new THREE.Vector3(...t.p), new THREE.Quaternion(...t.q), new THREE.Vector3(1, 1, 1)).elements);
+      // three.js's own row (what a diagnostic view's material draws by) is the same place, rounded to 32 bits.
+      expect(Array.from(many.instanceMatrix.array.slice(row * 16, row * 16 + 16))).toEqual(place.map(Math.fround));
+      expect(many.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
     }
+    expect(alone + together).toBe(world.things.list.length);
+    // No shape draws more rows than there are things of its kind.
+    for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => `every ${t.kind}` === m.name).length);
     // Every drawn shape but T's reach guide is flagged, and none of them takes light.
     for (const m of meshes) {
       const guide = m.parent?.name.startsWith("reach line") ?? false;
@@ -50,6 +76,79 @@ describe("the table drawn as stand-ins", () => {
       for (const material of [m.material].flat()) expect((material as THREE.MeshBasicMaterial).isMeshBasicMaterial).toBe(true);
     }
     for (const id of ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate", "table.thing.liquid", "table.thing.cards"]) expect(standInsSeen()).toContain(id);
+  });
+
+  it("keeps a thing's row at the thing's place in the very draw after it moves (in a hand, in flight), and draws a thing that goes away or comes back once or not at all, never twice", async () => {
+    const { world, root, frame } = await build();
+    const things = world.things.list;
+    /** How many times a thing is drawn: its own shape if it is on show, and every drawn row that names it. */
+    const timesDrawn = (id: string): number => {
+      let n = 0;
+      for (const m of meshesOf(root)) {
+        if (m.name === id && m.visible) n++;
+        const many = m as THREE.InstancedMesh;
+        if (many.isInstancedMesh && many.visible) n += (many.userData.rows as string[]).filter((row, i) => row === id && i < many.count).length;
+      }
+      return n;
+    };
+    const placeOf = (t: (typeof things)[number]): number[] => {
+      const many = meshesOf(root).find((m) => m.name === `every ${t.kind}`) as THREE.InstancedMesh;
+      return (many.userData.place as (row: number) => number[])((many.userData.rows as string[]).indexOf(t.id));
+    };
+    const matrixOf = (t: (typeof things)[number]): number[] => new THREE.Matrix4().compose(new THREE.Vector3(...t.p), new THREE.Quaternion(...t.q), new THREE.Vector3(1, 1, 1)).elements;
+    const everyOneOnce = () => {
+      for (const t of things) expect(timesDrawn(t.id), `${t.id} (${t.where})`).toBe(t.where === "away" ? 0 : 1);
+      // No row is left over from an earlier draw: the rows drawn are the things on show, kind by kind.
+      for (const m of meshesOf(root)) {
+        const many = m as THREE.InstancedMesh;
+        if (!many.isInstancedMesh || m.name === "every liquid") continue;
+        expect(many.count, m.name).toBe(things.filter((t) => `every ${t.kind}` === m.name && t.where !== "away").length);
+        expect((many.userData.rows as string[]).length, m.name).toBe(many.count);
+      }
+    };
+    everyOneOnce();
+    const card = things.find((t) => t.kind === "card")!;
+    const stack = things.find((t) => t.kind === "stack")!;
+    const lastCard = [...things].reverse().find((t) => t.kind === "card")!;
+    // A card taken in the hand and a stack thrown: each is somewhere new and turned, in the same tick.
+    const turned = (x: number, y: number, z: number, w: number): [number, number, number, number] => {
+      const n = Math.hypot(x, y, z, w);
+      return [x / n, y / n, z / n, w / n];
+    };
+    card.where = "hand";
+    card.p = [0.1234567891, 0.9876543211, 0.3141592653];
+    card.q = turned(0.3, -0.2, 0.1, 0.9);
+    stack.where = "air";
+    stack.p = [-0.2718281828, 1.0471975512, -0.1618033988];
+    stack.q = turned(-0.5, 0.4, 0.7, 0.2);
+    system.draw!(world, frame);
+    everyOneOnce();
+    for (const t of [card, stack]) {
+      expect(placeOf(t).slice(12, 15), t.id).toEqual(t.p);
+      expect(placeOf(t), t.id).toEqual(matrixOf(t));
+    }
+    // The first card of its kind goes away: it is not drawn at all, every other thing still once, and the
+    // cards after it have moved up a row without losing their places.
+    card.where = "away";
+    system.draw!(world, frame);
+    everyOneOnce();
+    expect(timesDrawn(card.id)).toBe(0);
+    expect(placeOf(lastCard)).toEqual(matrixOf(lastCard));
+    expect(placeOf(stack)).toEqual(matrixOf(stack));
+    // It comes back, somewhere else again: drawn once, there.
+    card.where = "table";
+    card.p = [0.05, TABLE.feltY + 0.01, 0.07];
+    system.draw!(world, frame);
+    everyOneOnce();
+    expect(placeOf(card)).toEqual(matrixOf(card));
+    // Everything away: nothing of any kind is drawn; and back.
+    const was = things.map((t) => t.where);
+    for (const t of things) t.where = "away";
+    system.draw!(world, frame);
+    everyOneOnce();
+    things.forEach((t, i) => (t.where = was[i]));
+    system.draw!(world, frame);
+    everyOneOnce();
   });
 
   it("lays the page's ranking card picture on the ranking card, whole and unstretched, inside the card's box", async () => {
