@@ -1,0 +1,179 @@
+{
+ "what": "Phase 0: coverage of the game's spoken words by the CMU Pronouncing Dictionary. MEASURED by pipeline/faces/dict_coverage.py; exact entries only, no rules applied.",
+ "measured_at_mountain_time": "2026-12-01 09:34 PM MST",
+ "dictionary": {
+  "address": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+  "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+  "sha256_is_the_pinned_one": true,
+  "bytes": 3618488,
+  "entries_lines": 135166,
+  "distinct_words": 126052,
+  "words_with_more_than_one_pronunciation": 8447,
+  "phonemes_stress_stripped": [
+   "AA",
+   "AE",
+   "AH",
+   "AO",
+   "AW",
+   "AY",
+   "B",
+   "CH",
+   "D",
+   "DH",
+   "EH",
+   "ER",
+   "EY",
+   "F",
+   "G",
+   "HH",
+   "IH",
+   "IY",
+   "JH",
+   "K",
+   "L",
+   "M",
+   "N",
+   "NG",
+   "OW",
+   "OY",
+   "P",
+   "R",
+   "S",
+   "SH",
+   "T",
+   "TH",
+   "UH",
+   "UW",
+   "V",
+   "W",
+   "Y",
+   "Z",
+   "ZH"
+  ],
+  "phoneme_count": 39
+ },
+ "script": {
+  "file": "script/lines.json",
+  "rows": 555,
+  "rows_with_speech": 498,
+  "rows_without_speech": 57
+ },
+ "counts": {
+  "total_words": 2690,
+  "distinct_words": 692,
+  "distinct_words_found": 686,
+  "distinct_words_missing": 6,
+  "distinct_share_found": 0.9913,
+  "word_uses_missing": 6,
+  "word_uses_share_found": 0.9978,
+  "rows_with_a_missing_word": 5
+ },
+ "splitting": "lower case; curly apostrophes straightened; dashes and ellipses separate words; apostrophes kept inside, at the end and at the start of a word; a hyphenated word is found when the whole or every part has an entry",
+ "missing_by_group": {
+  "names": [],
+  "dropped g": [],
+  "slang": [],
+  "numbers and money": [
+   {
+    "word": "'74",
+    "times": 1,
+    "rows": [
+     "C2.05"
+    ]
+   }
+  ],
+  "other": [
+   {
+    "word": "felt's",
+    "times": 1,
+    "rows": [
+     "C2.04"
+    ]
+   },
+   {
+    "word": "jag",
+    "times": 1,
+    "rows": [
+     "D1.157"
+    ]
+   },
+   {
+    "word": "lskar",
+    "times": 1,
+    "rows": [
+     "D1.157"
+    ]
+   },
+   {
+    "word": "opener's",
+    "times": 1,
+    "rows": [
+     "C4.04"
+    ]
+   },
+   {
+    "word": "psst",
+    "times": 1,
+    "rows": [
+     "E8.01"
+    ]
+   }
+  ]
+ },
+ "missing_group_counts": {
+  "names": 0,
+  "dropped g": 0,
+  "slang": 0,
+  "numbers and money": 1,
+  "other": 5
+ },
+ "rows_with_a_missing_word": [
+  "C2.04",
+  "C2.05",
+  "C4.04",
+  "D1.157",
+  "E8.01"
+ ],
+ "hyphenated_words": {
+  "co-signed": {
+   "whole_in_dictionary": false,
+   "parts": {
+    "co": true,
+    "signed": true
+   },
+   "rows": [
+    "D2.65"
+   ]
+  },
+  "five-card": {
+   "whole_in_dictionary": false,
+   "parts": {
+    "five": true,
+    "card": true
+   },
+   "rows": [
+    "A2.01",
+    "E1.14"
+   ]
+  },
+  "three-dollar": {
+   "whole_in_dictionary": false,
+   "parts": {
+    "three": true,
+    "dollar": true
+   },
+   "rows": [
+    "C6.20"
+   ]
+  }
+ },
+ "dropped_g_words_found_as_spelled": [],
+ "names_check": {
+  "donnie": true,
+  "donnie's": false,
+  "sal": true,
+  "sal's": true,
+  "vince": true,
+  "vince's": true
+ }
+}
