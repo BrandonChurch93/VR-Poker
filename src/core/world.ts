@@ -200,6 +200,33 @@ export interface ManState {
   /** Mood and temper as numbers the acting reads; tells showing now. */
   temper: number;
   tells: string[];
+  // ---- added by the owner of world.men (src/scenes/sal/puppet), Dec 2, 2026. Additive. ----
+  // A man's state changes only on a puppet step (clock.puppetStepHz), so that his pose, which is a
+  // function of this state, the seed and the tick alone, changes only there.
+  /** What the action is aimed at: seat names, counts. Plain strings and numbers. */
+  args: (string | number)[];
+  /** The tick the action ends. Always set; busyUntil is the same tick for an action of the game and null for idle business. */
+  actionUntil: number;
+  /** Where his hands and trunk were when the action began (two points in room space, then six angles): every action starts from there. */
+  from: number[];
+  /** His cards: "none", "down" (lying in front of him), "held" (in his hand) or "shown" (face up on the felt). */
+  cards: string;
+  /** The tick the line he is saying ends on. Copied from world.talk. */
+  lineUntil: number;
+  /** The point he looks at and the point he looked at before, room space; the tick the look changed; the tick it may wander again; how he turns (0 to 2). */
+  lookPoint: Vec3;
+  lookFromPoint: Vec3;
+  lookSince: number;
+  lookUntil: number;
+  lookVariant: number;
+  /** The variant used last for each action, so that none comes twice running. */
+  lastVariant: Record<string, number>;
+  /** The tick his next idle business may start. */
+  nextBusinessAt: number;
+  /** What happened since the last puppet step and has not been answered yet. */
+  inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
+  /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
+  queue: { action: string; args: (string | number)[]; ticks: number }[];
 }
 export type MenSlice = Record<ManName, ManState>;
 
@@ -489,7 +516,31 @@ const stillHand = (side: HandSide, tableY: number): HandState => ({
   grip: null,
   gripBlend: 0,
 });
-const stillMan = (): ManState => ({ action: "idle", variant: 0, actionSince: 0, busyUntil: null, lookAt: null, lineId: null, lineSince: 0, temper: 0, tells: [] });
+const stillMan = (): ManState => ({
+  action: "idle",
+  variant: 0,
+  actionSince: 0,
+  busyUntil: null,
+  lookAt: null,
+  lineId: null,
+  lineSince: 0,
+  temper: 0,
+  tells: [],
+  args: [],
+  actionUntil: 0,
+  from: [],
+  cards: "none",
+  lineUntil: 0,
+  lookPoint: [0, 0, 0],
+  lookFromPoint: [0, 0, 0],
+  lookSince: 0,
+  lookUntil: 0,
+  lookVariant: 0,
+  lastVariant: {},
+  nextBusinessAt: 0,
+  inbox: [],
+  queue: [],
+});
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */
 export const stillInputs = (tick: number, c: ShowcaseConfig): Inputs => {
