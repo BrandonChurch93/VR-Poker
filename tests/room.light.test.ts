@@ -87,8 +87,24 @@ describe("the room's light map", () => {
     const worn: Record<string, string> = {};
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
-      if (mesh.isMesh && SHAPE_NAMES.includes(mesh.name)) worn[mesh.name] = (mesh.material as THREE.Material).name;
+      if (!mesh.isMesh) return;
+      // What wears one material is drawn as one mesh, named after every object joined in it ("a+b+c").
+      const names = mesh.name.split("+");
+      if (!names.every((name) => SHAPE_NAMES.includes(name))) return;
+      for (const name of names) {
+        expect(worn[name], `${name} is drawn once`).toBeUndefined();
+        worn[name] = (mesh.material as THREE.Material).name;
+      }
+      // A joined mesh holds every point of its objects, no more and no fewer.
+      if (names.length > 1) expect(mesh.geometry.getAttribute("position").count, mesh.name).toBe(names.reduce((n, name) => n + (shapes.meshes.get(name) as THREE.Mesh).geometry.getAttribute("position").count, 0));
     });
+    // One draw for each material of what stands still: no two still meshes wear the same material.
+    const stillMeshes: THREE.Mesh[] = [];
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh && mesh.name.split("+").every((name) => LIGHT_MAPPED.includes(name))) stillMeshes.push(mesh);
+    });
+    expect(new Set(stillMeshes.map((m) => m.material)).size).toBe(stillMeshes.length);
     for (const name of LIGHT_MAPPED) expect(worn[name], name).toBe("room.stand-in.baked");
     for (const name of ["room.lamp", "room.lamp-chain", "room.fan.rotor"]) expect(worn[name], name).toBe("room.stand-in.plain");
     const world = emptyWorld(config, config.seed);
