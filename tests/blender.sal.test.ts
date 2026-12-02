@@ -298,11 +298,38 @@ describe("Sal's laugh: the action holds the posture, the shoulders' beat is ONE 
     expect(Math.abs(rise - beat.shoulderRiseAtBeat1M), `the bone is ${bone.toFixed(4)} m: the rise is ${rise.toFixed(4)} m`).toBeLessThan(0.0005);
   });
 
-  it("laugh 1 holds one shrug through all its laugh poses: no shoulder pulse of its own", () => {
-    const first = acts.performances.filter((p) => p.id === "sal.action.laugh")[0];
-    const held = first.beats.map((b) => b[0]).filter((n) => n.startsWith("laugh_"));
-    expect(held.length, "laugh 1 holds laugh poses").toBeGreaterThan(1);
-    const shrugs = new Set(held.map((n) => shrugOf(n).join(",")));
-    expect([...shrugs], `the shrug of ${[...new Set(held)].join(", ")}`).toHaveLength(1);
+  it("every laughing row holds one shrug through all its laugh poses: no shoulder pulse of its own (the slap's lift is the arm's)", () => {
+    // The lead, Dec 2, 2026, 3:25 PM MT: laugh 2, laugh 3 and the acts D2.10 and D2.38 the same way as laugh 1.
+    const rows = acts.performances.filter((p) => ["sal.action.laugh", "sal.act.D2.10", "sal.act.D2.38"].includes(p.id));
+    expect(rows.length, "three laughs and two acts").toBe(5);
+    for (const row of rows) {
+      const held = row.beats.map((b) => b[0]).filter((n) => n.startsWith("laugh_"));
+      expect(held.length, `${row.id} holds laugh poses`).toBeGreaterThan(1);
+      const shrugs = new Set(held.map((n) => shrugOf(n).join(",")));
+      expect([...shrugs], `${row.id}: the shrug of ${[...new Set(held)].join(", ")}`).toHaveLength(1);
+    }
+  });
+});
+
+describe("the pat on his head: he sinks under the hand from the first moving step, not toward it", () => {
+  // The row's own words: "he sinks under the hand at once". The record states where the head's mount stands at each
+  // step against step 0 (mm down, mm forward). Until the sink is held it never stands higher or further back than at
+  // step 0, it never comes up again by more than the ease's own overshoot, and it stays within 2 mm fore and aft.
+  type Sink = Row & { held: number[]; mountDownForwardMm?: [number, number][] };
+  it.skipIf(!existsSync(RECORD))("`sal.answer.hands.head.sal`: the mount goes down, never up or back first", () => {
+    const row = rowsOf().find((r) => r.id === "sal.answer.hands.head.sal") as Sink | undefined;
+    expect(row, "the row is built").toBeDefined();
+    const at = row!.mountDownForwardMm;
+    expect(at, "the record states the mount at each step").toBeDefined();
+    const sunk = row!.held[1];
+    expect(at![sunk][0], "mm down at the held sink").toBeGreaterThan(10);
+    let moved = false;
+    for (let i = 1; i <= sunk; i++) {
+      const [down, forward] = at![i];
+      expect(down, `step ${i}: never higher than at step 0`).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(forward), `step ${i}: mm fore or aft`).toBeLessThan(2);
+      if (down > 0) moved = true;
+      if (moved) expect(down, `step ${i}: down once it has begun`).toBeGreaterThan(0);
+    }
   });
 });

@@ -24,8 +24,9 @@ from mathutils import Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
 FINGERS = ['index', 'middle', 'ring', 'little', 'thumb']
-NV = 7 + 2 * 27 + 3      # the last three: the hips' move forward (m), up (m) and the tip of the pelvis forward (degrees)
-HIPS = slice(61, 64)
+NV = 7 + 2 * 27 + 3 + 1  # then one more, the slump of the trunk in degrees (pose key `slump`); before it the last three: the hips' move forward (m), up (m) and the tip of the pelvis forward (degrees)
+HIPS = slice(61, 65)      # the hips' three numbers and the slump, handed to _spine together
+HIPS_ONLY = slice(61, 64)
 S = {}      # the state shared by the calls
 
 
@@ -104,7 +105,7 @@ def _hand_spec(name, side, seen):
 
 def _spine_spec(name):
     P = S['A']['poses'][name]
-    out = _spine_spec(P['base']) if 'base' in P else {'lean': 0, 'side': 0, 'twist': 0, 'shrug': [0, 0], 'fwd': [0, 0], 'hips': [0, 0, 0]}
+    out = _spine_spec(P['base']) if 'base' in P else {'lean': 0, 'side': 0, 'twist': 0, 'shrug': [0, 0], 'fwd': [0, 0], 'hips': [0, 0, 0], 'slump': 0}
     for k in out:
         if k in P:
             out[k] = P[k]
@@ -117,7 +118,7 @@ def pose_vec(name):
     v = np.zeros(NV)
     sp = _spine_spec(name)
     v[0:7] = [sp['lean'], sp['side'], sp['twist'], sp['shrug'][0], sp['shrug'][1], sp['fwd'][0], sp['fwd'][1]]
-    v[HIPS] = sp['hips']
+    v[HIPS] = list(sp['hips']) + [sp['slump']]
     hd, hp = S['A']['rules']['holdPointM']
     for k, side in enumerate('LR'):
         h = _hand_spec(name, side, set())
@@ -128,7 +129,7 @@ def pose_vec(name):
             t = h['hold']
             t = S['places'][t].copy() if isinstance(t, str) else np.asarray(t, float)
             if isinstance(h['hold'], str) and h['hold'] in ON_THE_HEAD:
-                t = _on_head(t, sp['lean'], sp['side'], sp['twist'], sp['hips'])
+                t = _on_head(t, sp['lean'], sp['side'], sp['twist'], list(sp['hips']) + [sp['slump']])
             if isinstance(h['hold'], str) and side == 'R' and S['A']['poses'][name].get('R') == 'mirror':
                 t[0] = -t[0] if h['hold'] in ('@pot', '@betline') else t[0]
             t = t + np.asarray(h.get('off', [0, 0, 0]), float)
@@ -190,8 +191,9 @@ def _spine(lean, side, twist, hips=None):
     rest, loc = S['rest'], S['loc']
     M['root'] = rest['root'].copy()
     M['hips'] = rest['hips'].copy()
-    if hips is not None and any(abs(float(x)) > 1e-9 for x in hips):
-        f, u, tip = (float(x) for x in hips)
+    slump = math.radians(float(hips[3])) if hips is not None and len(hips) > 3 else 0.0
+    if hips is not None and any(abs(float(x)) > 1e-9 for x in hips[:3]):
+        f, u, tip = (float(x) for x in hips[:3])
         q = Quaternion((1, 0, 0), math.radians(tip))
         M['hips'] = Matrix.Translation(Vector((0.0, -f, u))) @ rest['hips'] @ q.to_matrix().to_4x4()
         Q['hips'] = q
@@ -207,6 +209,11 @@ def _spine(lean, side, twist, hips=None):
             if leans[n] > most:
                 leans['chest'] += leans[n] - most
                 leans[n] = most
+    # the slump (pose key `slump`, degrees): the low back rounds BACK and the chest folds FORWARD over it, so the
+    # head comes down with little move forward (rules.slumpShares: what each joint turns for one degree of slump)
+    if slump:
+        for n in ('spine_1', 'spine_2', 'chest'):
+            leans[n] += slump * R['slumpShares'][n]
     for n in ('spine_1', 'spine_2', 'chest'):
         s = R['spineShares'][n]
         q = (Quaternion((0, 1, 0), twist * s) @ Quaternion((0, 0, 1), -side * s) @ Quaternion((1, 0, 0), leans[n]))
@@ -1237,7 +1244,7 @@ def run(G):
         count[perf['id']] = count.get(perf['id'], 0) + 1
         name = f"{perf['id']}.{count[perf['id']]}"
         steps = timeline(perf)
-        if any(np.abs(v[HIPS]).max() > 1e-9 for v, _ in steps):
+        if any(np.abs(v[HIPS_ONLY]).max() > 1e-9 for v, _ in steps):
             raise SystemExit(f"STOP: the performance {name} holds a pose with a move of the hips. That move is for the reach pictures only (the lead, B108).")
         qs, rec = [], {'name': name, 'id': perf['id'], 'what': perf['what'], 'steps': len(steps), 'seconds': round(len(steps) / S['hz'], 3),
                        'layersWorstM': 0.0, 'layerPointsThrough': 0, 'tableWorstM': 0.0, 'tablePointsIn': 0, 'reachShortM': 0.0, 'wristMovedByTrunkRuleM': 0.0}
@@ -1344,7 +1351,11 @@ def run(G):
             if max(info['moved']) > 0:                             # which steps, how far, and whether a pose is held there
                 rec.setdefault('wristMovedSteps', []).append([istep, round(max(info['moved']), 4), held or 'between two poses'])
         # the move's own mark: the same letters for two performances mean every step of the one is every step of the other
-        rec['moveSha'] = hashlib.sha256(b''.join(np.asarray(v, dtype=np.float64).tobytes() for v, _ in steps)).hexdigest()[:12]
+        slumped = any(abs(v[64]) > 1e-12 for v, _ in steps)      # a row with no slump keeps the moveSha it had before the key
+        rec['moveSha'] = hashlib.sha256(b''.join(np.asarray(v if slumped else v[:64], dtype=np.float64).tobytes() for v, _ in steps)).hexdigest()[:12]
+        if slumped:      # where the head's mount stands at each step against step 0 (mm down, mm forward), for a row that sinks
+            h0 = _on_head(G['EYE'], *steps[0][0][0:3], steps[0][0][HIPS])
+            rec['mountDownForwardMm'] = [[round(float(h0[2] - h[2]) * 1000, 1), round(float(h0[1] - h[1]) * 1000, 1)] for h in (_on_head(G['EYE'], *v[0:3], v[HIPS]) for v, _ in steps)]
         rec['held'] = [i for i, (v, held) in enumerate(steps) if held and (i == 0 or steps[i - 1][1] != held)]
         rec['heldNames'] = [steps[i][1] for i in rec['held']]
         # the step at which his hands meet the pile's edge (the lead, B108): from there the pile's own move is the engine's
