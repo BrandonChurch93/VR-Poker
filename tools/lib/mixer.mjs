@@ -10,6 +10,49 @@ export const RATE = 48000;
 export const OWN = {
   edgeFadeSeconds: 0.005, // the least fade at a start, a stop and a loop's cut, so that nothing clicks
   endFadeSeconds: 0.01, // the fade at the end of the take
+  // M40 (b), the mixer follows the page. The page places a sound with the browser's head model; the mixer
+  // splits it between the ears by equal power, which gives less to the two ears together. `placedDb` is the
+  // one gain on every placed row, left and right alike, that brings a tone straight ahead (Sal's mouth) to the
+  // page's figure, both ears together. `placeTrims` holds one more gain for each fixed place that still stood
+  // more than 1.0 dB from the page after it; a trim holds at that place only (within `placeReachM` of `at`).
+  // MEASURED by `npm run places` against the page's column (tools/places.mjs), Dec 2, 2026, one tone at
+  // 1000 Hz: with no gain the mixer read 0.00 dB at Sal's mouth where the page reads +1.55 (STATED), so the
+  // one gain is 1.55. With it alone the page less the mixer read: Sal 0.00, Donnie -0.18, Vince -0.18, the
+  // radio's shelf -1.07, the tape at the shelf -1.06, the fan -4.53, the neon -2.78, the street -0.07, the
+  // middle of the felt +0.97. So three places have a trim, and each then reads within 0.01 dB of the page.
+  // Nobody has heard either player. tests/tools.places.test.ts holds every figure here.
+  placedDb: 1.55,
+  placeReachM: 0.02,
+  placeTrims: [
+    { place: "the radio's shelf", at: [-0.99, 0.98, -0.89], db: -1.07 },
+    { place: "the fan", at: [-0.8, 2.1, -1.45], db: -4.53 },
+    { place: "the neon", at: [1.27, 1.83, -2.77], db: -2.78 },
+  ],
+};
+
+/**
+ * The gain, in dB, the mixer lays on a placed row, both ears alike, so that the two ears together read what
+ * the page's do (M40 (b)): OWN.placedDb, and the trim of the fixed place the row is at, if it is at one.
+ * A row with no place gets none. Pure.
+ */
+export const placedDbOf = (at, own = OWN) => {
+  if (!at) return 0;
+  const trim = own.placeTrims.find((t) => Math.hypot(at[0] - t.at[0], at[1] - t.at[1], at[2] - t.at[2]) <= own.placeReachM);
+  return own.placedDb + (trim ? trim.db : 0);
+};
+
+/**
+ * The two ways a row with no place is played (M40 (a), and the lead's ruling B101).
+ * "middle": the caller took the place away (a sampler, a dry file of test talking): the one channel sits in
+ *   the middle at 0.7071 a side, so the two ears together hold the file's own level.
+ * "page": the row has no place in the take, and the page plays its file as it is, each channel at 1. The
+ *   mixer has one channel of every file (the mean of the file's two), so it gives that mean at 1 a side:
+ *   the fold M40 (a) allows. What it costs against the page is in `NO_PLACE.foldUnderThePage`.
+ */
+export const NO_PLACE = {
+  middle: { each: Math.SQRT1_2, words: "the caller took the place away: one channel in the middle at 0.7071 a side (the lead's ruling B101)" },
+  page: { each: 1, words: "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)" },
+  foldUnderThePage: { db: -0.15, on: "bed.room_tone, the one row of the take review.hand that has no place", words: "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))." },
 };
 
 /** A row of the log with the plain values filled in: play, sound, no place, gain 1, take 0, rate 1. */
@@ -260,9 +303,15 @@ export const foldOne = (feed, answer) => {
 /** The feed folded with the room's two ears: { left, right }, each of the feed's length (M36). Pure. */
 export const foldOf = (feed, ears) => ({ left: foldOne(feed, ears.left), right: foldOne(feed, ears.right) });
 
-/** Where a placed sound sits between the ears of a listener facing -z, and how far it is. Equal power. */
-export const placeOf = (at, listener, referenceM = null) => {
-  if (!at) return { left: Math.SQRT1_2, right: Math.SQRT1_2, distanceM: null, fall: 1 };
+/**
+ * Where a placed sound sits between the ears of a listener facing -z, and how far it is. Equal power.
+ * A sound with no place: `noPlace` says which of the two ways it is played (NO_PLACE, above).
+ */
+export const placeOf = (at, listener, referenceM = null, noPlace = "middle") => {
+  if (!at) {
+    if (noPlace !== "middle" && noPlace !== "page") throw new Error(`A row with no place is played "middle" or "page" (NO_PLACE of tools/lib/mixer.mjs), never "${noPlace}".`);
+    return { left: NO_PLACE[noPlace].each, right: NO_PLACE[noPlace].each, distanceM: null, fall: 1 };
+  }
   // A placed sound is as loud as its file at the reference distance and falls as 1/distance beyond it. The
   // distance is the game's own, TUNING.pannerRefDistanceM of src/sound/tuning.ts: never a number of tools/.
   if (!Number.isFinite(referenceM)) throw new Error("A placed sound needs its reference distance: referenceDistanceM, the game's own TUNING.pannerRefDistanceM of src/sound/tuning.ts. It is never a number of tools/.");
@@ -456,7 +505,19 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf }) => {
+  // `noPlace` is how a row with no place is played: "middle" or "page" (NO_PLACE, above). `placedDb(at)` is the
+  // gain in dB on a placed row, both ears alike (M40 (b)); it is laid on after the room is fed, as the page's
+  // head model sits after the room's feed. The split between the ears stays equal power.
+  if (noPlace !== "middle" && noPlace !== "page") throw new Error(`A row with no place is played "middle" or "page" (NO_PLACE of tools/lib/mixer.mjs), never "${noPlace}".`);
+  const placedAt = (at, tick) => {
+    const p = placeOf(at, listener(tick), referenceDistanceM, noPlace);
+    const db = at ? placedDb(at) : 0;
+    if (!Number.isFinite(db)) throw new Error("The gain on a placed row is a number of decibels: placedDbOf of tools/lib/mixer.mjs.");
+    const lift = Math.pow(10, db / 20);
+    return { ...p, left: p.left * lift, right: p.right * lift, placedDb: db };
+  };
+  let rowsWithNoPlace = 0;
   // `room` is the room of M36 (kit/addenda/010, section 3.6): { ears: { left, right }, fold(feed, ears) }, the
   // game's own roomEars and roomFold of src/sound/room.ts. With it a sound is sent to the room BEFORE it is
   // placed and before its fall with distance, and the room gives back its two ears, added at 1: no send.
@@ -517,7 +578,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const beforeFall = room !== null && wet !== null && fallsWithDistance(cls);
     const alone = band && end > n0 ? { s: new Float64Array(end - n0), fed: beforeFall ? new Float64Array(end - n0) : null, left: new Float32Array(end - n0), right: new Float32Array(end - n0) } : null;
     let change = 0;
-    let place = placeOf(v.changes[0].at, listener(v.changes[0].tick), referenceDistanceM);
+    let place = placedAt(v.changes[0].at, v.changes[0].tick);
+    if (!v.changes[0].at) rowsWithNoPlace++;
     let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
     if (end <= 0) continue; // it ran out before the stretch began
     // A voice's own highest sample in the mix and when it is, for the record of what holds a file by its peak.
@@ -526,7 +588,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     for (let n = Math.max(0, start); n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
-        place = placeOf(v.changes[change].at, listener(v.changes[change].tick), referenceDistanceM);
+        place = placedAt(v.changes[change].at, v.changes[change].tick);
         level = v.changes[change].gain * (fallsWithDistance(cls) ? place.fall : 1);
       }
       let pos = r.offsetTicks * perTick + (n - start) * r.rate;
@@ -566,7 +628,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     if (turned) turnedRows++;
     if (cls === "voice" && ownTopAt >= 0) ownTops.set(`${r.tick}|${r.id}`, { value: ownTop, at: ownTopAt });
-    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
+    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(place.placedDb ? { placedDb: Number(place.placedDb.toFixed(2)) } : {}), ...(band ? { bandHz: band } : {}) });
   }
   // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
   const ducked = duck ? duckOf({ spans: lines, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds }) : null;
@@ -741,6 +803,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       truePeakDb: num(peak),
       highest,
       room: !(reverb && mix.roomReverbSeconds > 0) ? { on: false } : room ? { on: true, kind: "two ears (M36, kit/addenda/010)", earSamples: room.ears.left.length, feed: "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice", back: "the two ears added at 1, the same wherever the sound is; no send" } : { on: true, kind: "one channel for both ears (before M36)", feed: "each sound after its fall with distance", sendDb: roomSendDb },
+      place: {
+        placed: placedDb === placedDbOf ? { placedDb: OWN.placedDb, trims: OWN.placeTrims.map((t) => ({ place: t.place, db: t.db })), words: "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))" } : { words: "the caller gave its own gain for a placed row" },
+        noPlace: { how: noPlace, words: NO_PLACE[noPlace].words, rows: rowsWithNoPlace, ...(noPlace === "page" ? { foldUnderThePage: NO_PLACE.foldUnderThePage } : {}) },
+      },
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,

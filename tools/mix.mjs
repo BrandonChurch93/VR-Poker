@@ -357,7 +357,7 @@ export const roomOf = (mix) => {
  * (room off), sample by sample; tailOverDryDb is the two tails' energy together over the energy of the click's
  * own samples before its place. Null where src/sound/room.ts gives no roomEars.
  */
-export const mixerRoomOf = ({ mix = config().mix, at: where = null, listener = [0, 0, 0], tickHz = config().clock.tickHz } = {}) => {
+export const mixerRoomOf = ({ mix = config().mix, at: where = null, listener = [0, 0, 0], tickHz = config().clock.tickHz, noPlace = "middle" } = {}) => {
   if (!LIVE_ROOM || typeof liveRoom.roomClick !== "function") return null;
   const click = Float32Array.from(liveRoom.roomClick(RATE));
   // Silence before and after the click, so that the mixer's short fades at a sound's two ends fall on silence.
@@ -367,7 +367,7 @@ export const mixerRoomOf = ({ mix = config().mix, at: where = null, listener = [
   const file = new Float32Array(Math.round((ticks / tickHz) * RATE));
   file.set(click, lead);
   const row = { tick: 0, id: "room.click", kind: "line", key: "line:room.click", ...(where ? { at: where } : {}) };
-  const base = { events: [row], ticks, tickHz, mix, load: () => file, listener: () => listener, referenceDistanceM, fallsWithDistance, gainOf: () => 0 };
+  const base = { events: [row], ticks, tickHz, mix, load: () => file, listener: () => listener, referenceDistanceM, fallsWithDistance, gainOf: () => 0, noPlace };
   const off = renderMix({ ...base, reverb: false });
   const on = renderMix({ ...base, room: { ears: roomArgsOf(mix).room.ears, fold: foldOf } });
   const energy = (f) => { let e = 0; for (let n = 0; n < file.length; n++) e += f(n) ** 2; return e; };
@@ -436,7 +436,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
