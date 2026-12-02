@@ -3,6 +3,7 @@
 // It hears each happening as the night's hook (inside the game's step, exactly as in the night on paper);
 // this system then writes what it answered with into world.talk as plain data.
 import type { ManName, NightHook } from "../../game/events";
+import { sound } from "../../sound";
 import { silentSeconds, talkForANight, type NightTalk } from "../../talk";
 import { LINE } from "../../talk/data";
 import type { Ctx, SpokenLine, System, World } from "../world";
@@ -34,7 +35,9 @@ export const talkJoin = (): TalkJoin => {
     },
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
-      talk = talkForANight({ seed: world.seed, memory: { ...world.talk.memory, heard: [...world.talk.memory.heard] }, config: ctx.config });
+      // A line lasts what its voice file lasts, once the sound folder has read the list of sounds (the page
+      // reads it before the night starts, in capture too); with no list a line is timed by its words.
+      talk = talkForANight({ seed: world.seed, memory: { ...world.talk.memory, heard: [...world.talk.memory.heard] }, config: ctx.config, lineSeconds: (lineId) => sound.lineSeconds(lineId) });
       return talk;
     },
     system: {

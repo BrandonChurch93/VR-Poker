@@ -13,7 +13,8 @@ import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
 import { stillInputs, type InputSource, type Mode, type World } from "../core/world";
 import type { Card } from "../game/events";
-import { createGameView, type GameView } from "./gameview";
+import { buildGameScene, type GameScene } from "./gamescene";
+import type { ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
@@ -47,6 +48,8 @@ export interface StageOptions {
   line?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene). */
   onDrawn?: (world: World | null) => void;
+  /** Called once, before the page's scene is built (a capture reads the list of sounds here, so a line lasts what it lasts in live play). */
+  beforeBuild?: () => Promise<unknown>;
 }
 
 const note = (text: string) => console.warn(`VR Poker: ${text}`);
@@ -73,14 +76,16 @@ export const createStage = (o: StageOptions) => {
   if (presets[preset]) sim.setScript(presets[preset].hands(clock));
   let take: Take | null = null;
 
-  // ---- the game (Phase 2): the engine's world, drawn as stand-ins into the test scene ----
-  // A game preset runs the engine; a phase0 preset runs the test scene's own small sim, as before.
+  // ---- the game (Phase 2): the engine's world, drawn by every system's own build() and draw() ----
+  // A game preset runs the engine and is drawn in the game's scene (src/capture/gamescene.ts). A phase0
+  // preset runs the test scene's own small sim and is drawn in the Phase 0 test scene, as before.
   let night: StartedNight | null = null;
   let worldTake: WorldTake | null = null;
   let remembered = false;
-  const gameViews = new Map<Phase0Scene, GameView>();
-  // The test scene's own moving parts (its hands and chip) stay at rest under the game.
-  const restTake = makeTake({ preset: "phase0.still", seed: 0, ticks: 1, hands: [] }, clock);
+  let gameScene: GameScene | null = null;
+  let gameBuilding: Promise<GameScene> | null = null;
+  /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
+  let seated = o.mode !== "live";
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
@@ -120,25 +125,77 @@ export const createStage = (o: StageOptions) => {
       built.set(set, s);
     }
     s.setDiagnostic(diagnostic);
-    if (!gameViews.has(s)) gameViews.set(s, createGameView(s.scene, config));
     stage = s;
     return s;
+  };
+  /** Builds the game's scene once for the page: build() of every system, in the fixed order. */
+  const useGame = (): Promise<GameScene> => {
+    if (!gameBuilding) {
+      // The systems draw from the world they are given, so one set serves every night and every take of the page.
+      const from = night ?? startNight({ preset: defaultGamePreset, seed, mode: engineMode, captions });
+      gameBuilding = buildGameScene(from.engine.systems, from.engine.ctx, tier).then((g) => (gameScene = g));
+    }
+    return gameBuilding;
+  };
+  const grade = () => ({ exposure: look.exposure, gain: look.grade.gain as [number, number, number], lift: look.grade.lift as [number, number, number], saturation: look.grade.saturation, toneCurve: diagnostic === "linear" ? "none" : look.toneCurve });
+  const count = (samples: number) => {
+    // Reading one pixel back makes the call wait until the frame is really drawn.
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    const r = renderer.info.render;
+    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+  };
+
+  /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
+  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number }, viewName: string | null) => {
+    const g = gameScene;
+    if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
+    const world = game.world;
+    const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
+    g.aim(named, world, width / height);
+    const samples = config.tiers[tier].samples;
+    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+    g.draw(world, info);
+    let unpaint = g.paint(diagnostic);
+    const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+    sampler.setSize(width, height);
+    renderer.info.reset();
+    sampler.render({
+      scene: g.scene,
+      camera: g.camera,
+      samples,
+      grade: grade(),
+      lens: look.lens,
+      rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
+      beforeSample:
+        samples > 1
+          ? ({ shutter }) => {
+              unpaint();
+              g.draw(world, { ...info, shutter });
+              unpaint = g.paint(diagnostic);
+            }
+          : undefined,
+    });
+    unpaint();
+    count(samples);
   };
 
   /** Draws one frame: the men at the whole tick, everything else spread over the open shutter. */
   const draw = (tick: number, viewName: string | null) => {
+    const game = gameAt(tick);
+    if (game) {
+      // A capture's frame has a number; a live or autopilot frame has -1 (src/core/world.ts, FrameInfo).
+      const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : o.mode === "capture" ? Math.floor(game.world.tick / ticksPerFrame(clock)) : -1;
+      const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
+      drawGame({ ...game, next, frame }, viewName);
+      return;
+    }
     const s = stage;
     if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
-    const game = gameAt(tick);
-    const source = game ? restTake : (take ?? sim.asTake(preset));
-    const useSeed = game ? game.world.seed : take ? take.seed : seed;
-    if (game) tick = game.sceneTick;
+    const source = take ?? sim.asTake(preset);
+    const useSeed = take ? take.seed : seed;
     const whole = Math.floor(tick);
     s.applyStepped(useSeed, whole);
     s.applyMoving(useSeed, source, tick);
-    const gameView = gameViews.get(s)!;
-    gameView.group.visible = game !== null;
-    if (game) gameView.apply(game.world);
     const camera = s.camera;
     const v = free ? null : viewName && s.views[viewName] ? s.views[viewName] : s.views["eyes"] ?? s.views["room.v1"];
     if (free) {
@@ -161,27 +218,29 @@ export const createStage = (o: StageOptions) => {
       scene: s.scene,
       camera,
       samples,
-      grade: { exposure: look.exposure, gain: look.grade.gain as [number, number, number], lift: look.grade.lift as [number, number, number], saturation: look.grade.saturation, toneCurve: diagnostic === "linear" ? "none" : look.toneCurve },
+      grade: grade(),
       lens: look.lens,
       rotate: [valueAt(useSeed, 31, frame), valueAt(useSeed, 32, frame), valueAt(useSeed, 33, frame)],
       // The shutter: hands, loose things, smoke, the fan and the light move within the frame. The men do not.
       beforeSample: samples > 1 ? ({ shutter }) => s.applyMoving(useSeed, source, tick + shutter * open) : undefined,
     });
-    // Reading one pixel back makes the call wait until the frame is really drawn.
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    const r = renderer.info.render;
-    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+    count(samples);
   };
 
   const currentTick = () => (take || worldTake ? tickOfFrame(clock, frameIndex) : night ? night.engine.world.tick : sim.tick);
 
-  const ready = useSet(setOf(tier)).then(() => {
+  /** Builds the scene the page needs now: the game's for a game preset or a take of the game, the Phase 0 test scene otherwise. */
+  const useNeeded = async () => {
+    if (night || worldTake) await useGame();
+    else await useSet(setOf(tier));
+  };
+  let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
       const loop = (ms: number) => {
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
         if (night) {
-          if (!stepped && before !== null) night.engine.follow(ms - before);
+          if (!stepped && seated && before !== null) night.engine.follow(ms - before);
           // The night's end is remembered once, in the browser's storage (never in capture).
           if (night.engine.world.game.over && !remembered) {
             remembered = true;
@@ -206,7 +265,10 @@ export const createStage = (o: StageOptions) => {
   });
 
   const api = {
-    ready,
+    /** Resolves when the scene the page needs is built. After reset() to the other kind of preset it is a new promise. */
+    get ready() {
+      return ready;
+    },
     info: () => ({
       name: config.name,
       page: night || worldTake ? "game-stand-ins" : "phase0-test",
@@ -232,8 +294,8 @@ export const createStage = (o: StageOptions) => {
       diagnostics,
       versions: { three: THREE.REVISION, sdk: facts.sdk },
       hashes: { commit: facts.commit, config: facts.configSha256, look: facts.lookSha256 },
-      standIns: stage?.standIns ?? Object.keys(config.units),
-      views: stage ? Object.keys(stage.views) : [],
+      standIns: (night || worldTake) && gameScene ? gameScene.standIns() : (stage?.standIns ?? Object.keys(config.units)),
+      views: (night || worldTake) && gameScene ? Object.keys(gameScene.views) : stage ? Object.keys(stage.views) : [],
       headFile: stage?.headFile,
       shapes: stage?.shapes,
       built: stage?.built,
@@ -262,7 +324,8 @@ export const createStage = (o: StageOptions) => {
         return tier;
       }
       tier = t;
-      await useSet(setOf(t));
+      // The game's stand-ins are the same shapes on every tier; the tier still sets the samples of a frame.
+      if (stage) await useSet(setOf(t));
       return tier;
     },
     setDiagnostic: (name: string) => {
@@ -286,11 +349,13 @@ export const createStage = (o: StageOptions) => {
         worldTake = parseWorldTake(JSON.stringify(given));
         take = null;
         await ready;
+        await useGame();
         return { preset: worldTake.preset, seed: worldTake.seed, ticks: worldTake.ticks, frames: framesOf(worldTake.ticks) };
       }
       worldTake = null;
       take = parseTake(JSON.stringify(given));
       await ready;
+      await useSet(setOf(tier));
       return { preset: take.preset, seed: take.seed, ticks: take.ticks, frames: Math.floor(take.ticks / ticksPerFrame(clock)) + 1 };
     },
     /** Draws one clean frame of the loaded take and resolves when it is drawn. */
@@ -312,7 +377,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** Draws a fixed view at the current tick and returns it as a PNG data address. */
     still: (viewName: string, index?: number) => {
-      const s = stage;
+      const s = night || worldTake ? gameScene : stage;
       const loaded = worldTake ?? take;
       if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
       if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
@@ -350,12 +415,14 @@ export const createStage = (o: StageOptions) => {
       const wanted = newPreset && (presets[newPreset] || isGamePreset(newPreset)) ? newPreset : preset;
       if (isGamePreset(wanted)) {
         startGame(wanted, Number.isInteger(newSeed) || !gamePresets[wanted].seed || wanted === preset ? seed : null);
+        if (!gameScene) ready = ready.then(useNeeded).then(() => true);
         return night!.engine.world;
       }
       night = null;
       preset = wanted;
       sim = new Phase0Sim(seed, clock);
       sim.setScript(presets[preset].hands(clock));
+      if (!stage) ready = ready.then(useNeeded).then(() => true);
       return sim.state();
     },
     /** The whole state as data: the game's world, or the test scene's small state. */
@@ -378,6 +445,15 @@ export const createStage = (o: StageOptions) => {
       pressed.push(String(name));
       return pressed.length;
     },
+    /** "Sit down" was pressed: live play steps from the next drawn frame. Before it the first view stands still at the night's first tick. */
+    sit: () => {
+      seated = true;
+      return night ? night.engine.world.tick : 0;
+    },
+    /** The night is over or the player left the table: the ticks stop. */
+    stand: () => void (seated = o.mode !== "live"),
+    /** Has "Sit down" been pressed (always true outside live play). */
+    seated: () => seated,
     /** True: the made-up player plays the player's moves from the next tick. */
     setAutoplay: (on: boolean) => {
       if (night) night.engine.world.hands.autoplay = !!on;

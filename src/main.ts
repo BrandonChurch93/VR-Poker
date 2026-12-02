@@ -1,6 +1,12 @@
-// The page. In Phase 2 it shows the whole game on plain stand-in shapes, laid into the Phase 0 test scene
-// (three test heads, as heavy as the game's heaviest), behind the frame interface the helper commands
-// drive (kit/05-ARCHITECTURE.md). A phase0 preset still shows the test scene alone.
+// The page. In Phase 2 it shows the whole game as the folders' own flagged stand-ins (the room, the men,
+// the table, the hands, the lettering), behind the frame interface the helper commands drive
+// (kit/05-ARCHITECTURE.md). A phase0 preset still shows the Phase 0 test scene alone.
+// The start, in order (kit/02-SUBJECT.md; kit/addenda/005, road A):
+//   1. the page of src/ui is mounted at once: the picture of the room, the words, "Sit down";
+//   2. the sound's start is asked (no sound plays): a browser that decodes neither set gets the picture
+//      and one sentence, and no game; a capture reads only the list of sounds;
+//   3. the first view is drawn and stands still at the night's first tick;
+//   4. the night starts when "Sit down" is pressed, and the sound with it, from that press.
 // Nothing here reads a wall clock or an unseeded random number on the way to a pixel or a decision;
 // the one outside draw is the night's seed.
 import config from "../config/showcase.json";
@@ -12,9 +18,11 @@ import { createStage, defaultGamePreset, defaultPreset, diagnostics, modeNames, 
 import { pageWords, tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { readAddress } from "./core/address";
-import type { World } from "./core/world";
+import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
+import { NoSoundError, sound } from "./sound";
 import { LINE } from "./talk/data";
+import { mountPage, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 
 const noteBox = document.getElementById("note") as HTMLDivElement;
 const fail = (text: string, error: unknown) => {
@@ -95,7 +103,11 @@ const moveOf = (key: string): PlayerInput | "help" | "leave" | null => {
 };
 
 const canvas = document.getElementById("view") as HTMLCanvasElement;
-try {
+type Api = ReturnType<typeof createStage>;
+let shown = false;
+
+/** Makes the stage and the frame interface. The sound's start has answered before this is called. */
+const makeStage = (): Api => {
   const api = createStage({
     canvas,
     mode,
@@ -114,32 +126,101 @@ try {
     onDrawn: (w) => {
       world = w;
       if (!w) return;
+      // The first view is drawn: the page's stand-in picture gives way to the game's own.
+      if (!shown) {
+        shown = true;
+        showGameFrame();
+      }
       const lines = [stubModeNames.includes(mode) ? pageWords.stub(mode) : pageWords.gameNote, tableLine(w, config.game.stackValue, marked)];
       lines.push(w.game.over ? pageWords.over : w.hands.autoplay ? pageWords.autopilot : pageWords.keys);
       if (address.stats) {
         const cost = api.stats();
         lines.push(`tick ${w.tick}, seed ${w.seed}, ${cost.calls} draws, ${cost.triangles} triangles, ${cost.samples} samples`);
+        lines.push(sound.statsLine());
       }
       const text = lines.join("\n");
       if (noteBox.textContent !== text) noteBox.textContent = text;
     },
   });
-  (window as unknown as { vrPoker: typeof api }).vrPoker = api;
+  (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
     noteBox.style.whiteSpace = "pre-line";
     noteBox.textContent = isGamePreset(preset) ? pageWords.gameNote : copy.phase0Note;
     if (isGamePreset(preset))
       window.addEventListener("keydown", (e) => {
-        if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || !api.seated()) return;
         const move = moveOf(e.key);
         if (move === "help") api.press("watch.help");
         else if (move === "leave") api.press("watch.leave");
         else if (move) api.press(`move:${JSON.stringify(move)}`);
       });
   }
-  api.ready.catch((e) => {
-    noteBox.textContent = `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
-  });
-} catch (e) {
-  fail(e instanceof Error && e.message === "no-webgl2" ? copy.noWebgl2 : String(e), e);
-}
+  return api;
+};
+
+/** The start. Resolves with the frame interface once the first view can be drawn; rejects when no game may run here. */
+const start = async (): Promise<Api> => {
+  if (mode === "capture") {
+    // A capture plays no sound and makes no audio context; it reads the list so a line lasts what it lasts in live play.
+    await sound.prepareList();
+  } else {
+    // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
+    const began = await sound.prepare();
+    if (sound.mustFail(began)) {
+      if (began.state === "cannot-decode") showNoSound();
+      else showFailedStart();
+      throw new NoSoundError(began);
+    }
+  }
+  let api: Api;
+  try {
+    api = makeStage();
+  } catch (e) {
+    if (e instanceof Error && e.message === "no-webgl2") showNoWebgl();
+    throw e;
+  }
+  await api.ready;
+  return api;
+};
+
+const started = start();
+started.catch((e) => {
+  const text = e instanceof Error && e.message === "no-webgl2" ? copy.noWebgl2 : e instanceof NoSoundError ? e.message : `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
+  if (noteBox) noteBox.textContent = text;
+  // A helper command waits for window.vrPoker: it gets the failure and its words, not a page that never answers.
+  const w = window as unknown as { vrPoker?: { ready: Promise<unknown>; failed?: string } };
+  if (!w.vrPoker) {
+    const ready = Promise.reject(new Error(text));
+    ready.catch(() => {});
+    w.vrPoker = { ready, failed: text };
+  }
+  console.error(`VR Poker: ${text}`);
+});
+
+// The page of src/ui (in capture, autopilot and face modes it stays the bare picture).
+const page: Page = {
+  mode,
+  ready: started,
+  // The headset session is not joined in this phase: the game plays on the page. FOR NOW.
+  canHeadset: async () => false,
+  async sitDown() {
+    // In the press itself, before anything is awaited: a browser lets sound start only from a press.
+    let sounds = sound.sitDown();
+    const api = await started;
+    // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
+    if (!sounds) sounds = sound.sitDown();
+    if (!sounds && mode !== "capture") throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
+    api.sit();
+    const w = api.state() as World;
+    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1 };
+  },
+  standUp() {
+    sound.standUp();
+    void started.then((api) => api.stand(), () => {});
+  },
+  world: () => {
+    if (!world) throw new Error("VR Poker: the night has not been drawn yet.");
+    return world;
+  },
+};
+mountPage(page);
