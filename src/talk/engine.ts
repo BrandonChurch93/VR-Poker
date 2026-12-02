@@ -144,6 +144,8 @@ export const createTalk = (options: TalkOptions): Talk => {
 
   // The night's memory (kit/11-TALK.md, section 5). Cleared when a new night starts.
   let inNight = false;
+  // A talk is made for one night. A second "night.start" is not a new night and changes nothing.
+  let nightStarted = false;
   let nightNumber = memoryIn.nightsPlayed + 1;
   let lastNightBust = memoryIn.lastNightBust;
   let saidTonight = new Set<string>();
@@ -840,6 +842,13 @@ export const createTalk = (options: TalkOptions): Talk => {
 
   const handle = (h: Happening) => {
     if (h.kind !== "night.start" && !inNight) return;
+    if (h.kind === "night.start") {
+      if (nightStarted) {
+        note("", "a second night.start was told to a talk that is made for one night, and nothing was done");
+        return;
+      }
+      nightStarted = true;
+    }
     current = h;
     before(h);
     const rows = ROWS_BY_KIND.get(h.kind) ?? [];

@@ -48,6 +48,8 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
   let last: Said | null = null;
   let lastFiller: Said | null = null;
   const saidOnce = new Set<string>();
+  const lastStartOf = new Map<string, number>();
+  const lockout = Math.round(cfg.talk.lockoutSeconds * hz);
   const cutMoments = new Set<string>();
   const startedInHand = new Map<string, string>();
   const startedMoments = new Set<string>();
@@ -63,6 +65,11 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
     if (v.what === "line") {
       if (lastLine && lastLine.lineId === v.lineId && nightOf(lastLine.tick) === night) broken.push(`${at(v.tick)}: ${v.lineId} twice back to back`);
       lastLine = v;
+      // Rule 4: a line just said is locked out for talk.lockoutSeconds. The game's own calls of
+      // level 1 are the one exception (rule 1: level 1 always plays), and only where no other line is left.
+      const before = lastStartOf.get(`${night}|${v.lineId}`);
+      if (before !== undefined && v.tick - before < lockout && v.level > 1) broken.push(`${at(v.tick)}: ${v.lineId} said again ${at(v.tick - before)} after it was last said, inside the lockout`);
+      lastStartOf.set(`${night}|${v.lineId}`, v.tick);
     }
     if (ONCE.has(v.lineId as string)) {
       const key = `${night}|${v.lineId}`;
