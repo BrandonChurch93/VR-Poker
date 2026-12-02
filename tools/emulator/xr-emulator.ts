@@ -27,6 +27,23 @@
 //      seconds. A clock that must run on while the pump holds (the game's about 5 s to the session's end)
 //      cannot be a frame's: the pump gives none.
 //
+//   6. hands the frames ON to a lost context, when it is told to (the lead's word of Dec 2, 2026, 9:58 AM
+//      MT), so that a test can show the game's own frame being called on a lost context. Off by default,
+//      and a way of its own beside 5: `installEmulator({ handOnLostContext: true })` or
+//      `pump.handOnLost()`. While it is on and the session's context is lost, the pump turns the emulated
+//      session's clear of the picture off (iwer's `device.frameClearEnabled = false`: that clear's read of
+//      the clear colour is what throws on a lost context) and runs the queue as on any frame. It sets the
+//      switch back as it was at the first step that finds the context whole, at the session's end, or when
+//      the way is turned off. `pump.held()` counts these frames apart (`handedOnLost`). A frame that throws
+//      on the lost context is NOT dropped here: the pump throws LOST_CONTEXT with the frame's own words
+//      and the fault as its cause, because such a frame's fault is what the test is there to see. That
+//      reaches only a plain window.requestAnimationFrame of the page: the emulated session catches a
+//      fault of a session's frame callback itself and writes it with console.error (iwer 2.9.2,
+//      lib/session/XRSession.js), so the pump never sees it thrown. For those the pump listens to
+//      console.error while it runs a frame handed on to a lost context and counts what is written
+//      (`handedOnFaults`, `lastHandedOnFault`); the words still go to the console. With 5 and 6 both on,
+//      6 goes first: the frames are handed on.
+//
 // The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.
 import { XRDevice, metaQuest3 } from "iwer";
 
@@ -41,6 +58,9 @@ export type Watched = {
   beganMs: number;
   /** Frames of this session handed on so far. */
   frames: number;
+  /** The emulated session's clear of the picture at each frame's start, read and set (iwer's
+   *  `device.frameClearEnabled`). Only the pump's hand-on of a lost context uses it (6 at the top). */
+  frameClear?: { get: () => boolean; set: (on: boolean) => void };
 };
 
 /** What the pump held back while a loss was expected (see 5 at the top of this file). */
@@ -65,6 +85,19 @@ export type Held = {
   faults: number;
   /** The words of the last such fault (the emulated session's own TypeError), else null. */
   lastFault: string | null;
+  /** True while the pump is told to hand frames on to a lost context (6 at the top). */
+  handOn: boolean;
+  /** Frames handed on while the context was lost. They are not in `frames`, which counts the steps held back. */
+  handedOnLost: number;
+  /** Seconds of handing on to a lost context, all stretches summed; the wall's clock, never game time. */
+  handedOnSeconds: number;
+  /** True while it hands frames on to a lost context now. */
+  handingOn: boolean;
+  /** What was written with console.error while a frame handed on to a lost context ran: the emulated
+   *  session writes a fault of a session's frame callback there and does not throw it. */
+  handedOnFaults: number;
+  /** The words of the last of them, else null. */
+  lastHandedOnFault: string | null;
 };
 
 export type FramePump = {
@@ -79,6 +112,9 @@ export type FramePump = {
   /** Tells the pump that a lost context is expected (true, the default of the call) or not (false). Off
    *  until it is called: a lost context is then thrown as LOST_CONTEXT. */
   expectLoss: (on?: boolean) => void;
+  /** Tells the pump to hand frames on to a lost context (true, the default of the call) or not (false).
+   *  Off until it is called. It goes before `expectLoss` when both are on. */
+  handOnLost: (on?: boolean) => void;
   /** What the pump held back so far. A copy: read it again for newer numbers. */
   held: () => Held;
 };
@@ -116,6 +152,26 @@ export const installFramePump = (): FramePump => {
     holdBeganMs = null;
     if (restored) record.restores += 1;
   };
+  let handingWay = false;
+  let handedOnLost = 0;
+  let handMs = 0; // the stretches of handing on that are over
+  let handBeganMs: number | null = null; // the stretch that runs now
+  let handedOnFaults = 0;
+  let lastHandedOnFault: string | null = null;
+  let clearWas = true; // the session's frame clear as it stood before the pump turned it off
+  const beginHandOn = () => {
+    if (handBeganMs !== null) return;
+    handBeganMs = performance.now();
+    clearWas = watched?.frameClear?.get() ?? true;
+    watched?.frameClear?.set(false);
+  };
+  /** The stretch of handing on is over: its seconds are added and the session's frame clear is set back. */
+  const endHandOn = () => {
+    if (handBeganMs === null) return;
+    handMs += performance.now() - handBeganMs;
+    handBeganMs = null;
+    watched?.frameClear?.set(clearWas);
+  };
   /** True when the watched session's context is lost now. */
   const gone = (): boolean => {
     if (!watched) return false;
@@ -135,24 +191,45 @@ export const installFramePump = (): FramePump => {
   return {
     step: () => {
       const frame = watched ? watched.frames + 1 : 0;
-      if (expecting && gone()) {
-        // An expected loss (see 5 at the top): nothing is handed on, nothing is thrown, the queue waits.
-        hold(frame);
-        return 0;
+      // 6 at the top: the frame is handed on to the lost context, with the session's frame clear off.
+      const handed = handingWay && gone();
+      if (handed) beginHandOn();
+      else {
+        endHandOn();
+        if (expecting && gone()) {
+          // An expected loss (see 5 at the top): nothing is handed on, nothing is thrown, the queue waits.
+          hold(frame);
+          return 0;
+        }
+        const before = lost(frame, "seen before the frame was handed on");
+        if (before) throw new Error(before);
+        release(true); // the context is whole: a hold, if one ran, is over
       }
-      const before = lost(frame, "seen before the frame was handed on");
-      if (before) throw new Error(before);
-      release(true); // the context is whole: a hold, if one ran, is over
       const run = queue;
       queue = [];
       // The emulator stamps its XRFrame with performance.now() itself; the number passed here is not used
       // by it. A test must never read game time from either: it counts frames.
       const now = performance.now();
       let ran = 0;
+      // A frame handed on to a lost context: what the emulated session writes with console.error is counted.
+      const realError = console.error;
+      if (handed) {
+        console.error = (...words: unknown[]) => {
+          handedOnFaults += 1;
+          lastHandedOnFault = words.map((w) => String((w as Error)?.message ?? w)).join(" ");
+          realError.apply(console, words);
+        };
+      }
       try {
         for (; ran < run.length; ran++) run[ran].callback(now);
       } catch (fault) {
+        console.error = realError;
         // A context lost in the middle of a frame shows first as the session's own TypeError.
+        if (handed) {
+          // Handed on as asked, and the frame threw: this fault is what the test is there to see.
+          const seconds = watched ? ((performance.now() - watched.beganMs) / 1000).toFixed(2) : "0.00";
+          throw new Error(`${LOST_CONTEXT}: frame ${frame} of the session, ${seconds} s after it began (handed on to the lost context as asked, and the frame threw): ${String((fault as Error)?.message ?? fault)}`, { cause: fault });
+        }
         if (expecting && gone()) {
           // Expected: the fault is dropped and kept in the record. The callbacks that did not run wait for
           // the next frame that is handed on. The one that threw is not asked again: the emulated session
@@ -167,7 +244,9 @@ export const installFramePump = (): FramePump => {
         if (during) throw new Error(during, { cause: fault });
         throw fault;
       }
+      console.error = realError;
       if (watched) watched.frames = frame;
+      if (handed) handedOnLost += 1;
       return run.length;
     },
     pending: () => queue.length,
@@ -176,11 +255,18 @@ export const installFramePump = (): FramePump => {
       window.cancelAnimationFrame = realCancel;
     },
     watch: (session) => {
-      if (session !== watched) release(false); // the session whose context was lost is over: so is the hold
+      if (session !== watched) {
+        release(false); // the session whose context was lost is over: so is the hold
+        endHandOn(); // and the handing on; the old session's frame clear is set back
+      }
       watched = session;
     },
     expectLoss: (on = true) => {
       expecting = on;
+    },
+    handOnLost: (on = true) => {
+      handingWay = on;
+      if (!on) endHandOn();
     },
     held: () => ({
       expected: expecting,
@@ -192,6 +278,12 @@ export const installFramePump = (): FramePump => {
       sinceFrame: record.sinceFrame,
       faults: record.faults,
       lastFault: record.lastFault,
+      handOn: handingWay,
+      handedOnLost,
+      handedOnSeconds: (handMs + (handBeganMs === null ? 0 : performance.now() - handBeganMs)) / 1000,
+      handingOn: handBeganMs !== null,
+      handedOnFaults,
+      lastHandedOnFault,
     }),
   };
 };
@@ -203,10 +295,12 @@ export type Emulator = {
   version: string;
 };
 
-export const installEmulator = (options: { ipd?: number; fovyRadians?: number; expectContextLoss?: boolean } = {}): Emulator => {
+export const installEmulator = (options: { ipd?: number; fovyRadians?: number; expectContextLoss?: boolean; handOnLostContext?: boolean } = {}): Emulator => {
   const pump = installFramePump();
   // Off unless asked for: a lost context is thrown (4 at the top); with it on the pump holds (5).
   if (options.expectContextLoss === true) pump.expectLoss(true);
+  // Off unless asked for: the frames are handed on to a lost context, the session's frame clear off (6).
+  if (options.handOnLostContext === true) pump.handOnLost(true);
   const device = new XRDevice(metaQuest3, {
     stereoEnabled: true, // the default is one view
     ...(options.ipd !== undefined ? { ipd: options.ipd } : {}),
@@ -222,7 +316,13 @@ export const installEmulator = (options: { ipd?: number; fovyRadians?: number; e
   const ask = xr.requestSession.bind(xr);
   xr.requestSession = async (mode, init) => {
     const session = await ask(mode, init);
-    const watched: Watched = { context: () => session.renderState.baseLayer?.context ?? null, beganMs: performance.now(), frames: 0 };
+    const watched: Watched = {
+      context: () => session.renderState.baseLayer?.context ?? null,
+      beganMs: performance.now(),
+      frames: 0,
+      // iwer's switch for the clear at each frame's start (lib/device/XRDeviceBase.d.ts, iwer 2.9.2).
+      frameClear: { get: () => device.frameClearEnabled !== false, set: (on) => { device.frameClearEnabled = on; } },
+    };
     pump.watch(watched);
     session.addEventListener("end", () => pump.watch(null));
     return session;

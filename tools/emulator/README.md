@@ -326,6 +326,34 @@ To run it again: `npm install --no-save iwer@2.9.2`, then `node tools/emulator/m
       task as `loseContext()` brought no `webglcontextrestored` in 5 s.
     - A context lost before the session's first frame is seen only when that frame throws; with the hold on
       that fault is dropped (`faults` 1) and the frames go on after the restore.
+
+    **When a test wants the frames handed on to the lost context (the lead's word, Dec 2, 2026).** A third
+    way, off by default, of its own beside the hold: `installEmulator({ handOnLostContext: true })` or
+    `pump.handOnLost()` (`pump.handOnLost(false)` turns it off). While it is on and the session's context is
+    lost:
+    - the pump turns the emulated session's clear of the picture off (`device.frameClearEnabled = false`;
+      that clear's read of the clear colour is what throws) and runs the queue as on any frame, so the
+      page's own frame is called on the lost context;
+    - it sets the switch back as it was at the first step that finds the context whole, at the session's
+      end, or when the way is turned off;
+    - `pump.held()` counts these frames apart: `handedOnLost`, `handedOnSeconds`, `handingOn`. They are not
+      in `frames`, which counts the steps held back;
+    - a fault of the page's frame is not dropped. The emulated session catches a session's frame callback
+      that throws and writes it with `console.error` (it never reaches `pump.step()`), so the pump listens
+      to `console.error` during such a frame and counts what is written: `handedOnFaults`,
+      `lastHandedOnFault`. A plain `window.requestAnimationFrame` callback that throws is thrown by
+      `pump.step()` as `The WebGL context is lost: frame N ... (handed on to the lost context as asked, and
+      the frame threw): <its words>`, with the fault as its `cause`;
+    - with the hold and this way both on, this way goes first.
+
+    MEASURED in `tests/tools.emulator.test.ts`: 6 steps on a lost context called the session's frame 6
+    times, each with a viewer's pose, nothing thrown, `frameClearEnabled` false for that time and true again
+    after the restore, `handedOnLost` 6 and `frames` 0. A session's frame that read the clear colour's first
+    number on the lost context: `step()` threw nothing and `handedOnFaults` went to 1. NOT MEASURED: what
+    three.js or the game does inside such a frame. A context lost before the session's first frame is not
+    seen by the pump before that frame; this way does not cover it (the default's throw or the hold's drop
+    apply).
+
     What a real headset does on a lost context stays UNKNOWN.
 
 ## What stays UNKNOWN
