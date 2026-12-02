@@ -159,6 +159,9 @@ export const visit = async (dir, feature) => {
       return route.abort();
     });
     await page.goto(site.address, { waitUntil: "load", timeout: 600000 });
+    // The game sets window.vrPoker once its start has asked which sound set this browser decodes (src/main.ts), which is
+    // after the page's load: wait for it as tools/lib/frozen.mjs does, and say so when it never comes.
+    await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 120000 }).catch(() => {});
     const state = await page.evaluate(async () => {
       const game = window.vrPoker;
       if (!game || !game.ready) return { ready: false, why: "the page has no vrPoker.ready" };

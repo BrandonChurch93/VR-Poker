@@ -1,0 +1,199 @@
+{
+ "id": "D1.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "debt",
+ "take": "debt.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[breezy on top, nervous under it] Vince, about that forty I owe you.",
+ "scene": {
+  "file": "audio/voice/source/debt.take1.wav",
+  "start": 0.03,
+  "end": 3.505
+ },
+ "seconds": 3.475,
+ "words": {
+  "start": 0.21,
+  "end": 3.181
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.13,
+   "end": 0.21
+  },
+  {
+   "c": "V",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": "i",
+   "start": 0.29,
+   "end": 0.39
+  },
+  {
+   "c": "n",
+   "start": 0.39,
+   "end": 0.49
+  },
+  {
+   "c": "c",
+   "start": 0.49,
+   "end": 0.59
+  },
+  {
+   "c": "e",
+   "start": 0.59,
+   "end": 0.69
+  },
+  {
+   "c": ",",
+   "start": 0.69,
+   "end": 0.85
+  },
+  {
+   "c": " ",
+   "start": 0.85,
+   "end": 1.01
+  },
+  {
+   "c": "a",
+   "start": 1.01,
+   "end": 1.074
+  },
+  {
+   "c": "b",
+   "start": 1.074,
+   "end": 1.138
+  },
+  {
+   "c": "o",
+   "start": 1.138,
+   "end": 1.202
+  },
+  {
+   "c": "u",
+   "start": 1.202,
+   "end": 1.266
+  },
+  {
+   "c": "t",
+   "start": 1.266,
+   "end": 1.33
+  },
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.41
+  },
+  {
+   "c": "t",
+   "start": 1.41,
+   "end": 1.47
+  },
+  {
+   "c": "h",
+   "start": 1.47,
+   "end": 1.53
+  },
+  {
+   "c": "a",
+   "start": 1.53,
+   "end": 1.59
+  },
+  {
+   "c": "t",
+   "start": 1.59,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.81
+  },
+  {
+   "c": "f",
+   "start": 1.81,
+   "end": 1.87
+  },
+  {
+   "c": "o",
+   "start": 1.87,
+   "end": 1.93
+  },
+  {
+   "c": "r",
+   "start": 1.93,
+   "end": 1.99
+  },
+  {
+   "c": "t",
+   "start": 1.99,
+   "end": 2.05
+  },
+  {
+   "c": "y",
+   "start": 2.05,
+   "end": 2.13
+  },
+  {
+   "c": " ",
+   "start": 2.13,
+   "end": 2.29
+  },
+  {
+   "c": "I",
+   "start": 2.29,
+   "end": 2.37
+  },
+  {
+   "c": " ",
+   "start": 2.37,
+   "end": 2.45
+  },
+  {
+   "c": "o",
+   "start": 2.45,
+   "end": 2.477
+  },
+  {
+   "c": "w",
+   "start": 2.477,
+   "end": 2.503
+  },
+  {
+   "c": "e",
+   "start": 2.503,
+   "end": 2.53
+  },
+  {
+   "c": " ",
+   "start": 2.53,
+   "end": 2.61
+  },
+  {
+   "c": "y",
+   "start": 2.61,
+   "end": 2.797
+  },
+  {
+   "c": "o",
+   "start": 2.797,
+   "end": 2.983
+  },
+  {
+   "c": "u",
+   "start": 2.983,
+   "end": 3.17
+  },
+  {
+   "c": ".",
+   "start": 3.17,
+   "end": 3.181
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

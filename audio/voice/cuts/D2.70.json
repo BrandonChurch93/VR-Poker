@@ -1,0 +1,379 @@
+{
+ "id": "D2.70",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[fond, proud] I ever tell you about my horse? Sal's Pride. I owned a quarter of him.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 0.07,
+  "end": 4.955
+ },
+ "seconds": 4.885,
+ "words": {
+  "start": 0.01,
+  "end": 5.05
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.001,
+   "end": 0.01
+  },
+  {
+   "c": "I",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": " ",
+   "start": 0.09,
+   "end": 0.17
+  },
+  {
+   "c": "e",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": "v",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "e",
+   "start": 0.25,
+   "end": 0.29
+  },
+  {
+   "c": "r",
+   "start": 0.29,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "t",
+   "start": 0.41,
+   "end": 0.45
+  },
+  {
+   "c": "e",
+   "start": 0.45,
+   "end": 0.49
+  },
+  {
+   "c": "l",
+   "start": 0.49,
+   "end": 0.53
+  },
+  {
+   "c": "l",
+   "start": 0.53,
+   "end": 0.57
+  },
+  {
+   "c": " ",
+   "start": 0.57,
+   "end": 0.61
+  },
+  {
+   "c": "y",
+   "start": 0.61,
+   "end": 0.623
+  },
+  {
+   "c": "o",
+   "start": 0.623,
+   "end": 0.637
+  },
+  {
+   "c": "u",
+   "start": 0.637,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "c": "a",
+   "start": 0.73,
+   "end": 0.778
+  },
+  {
+   "c": "b",
+   "start": 0.778,
+   "end": 0.826
+  },
+  {
+   "c": "o",
+   "start": 0.826,
+   "end": 0.874
+  },
+  {
+   "c": "u",
+   "start": 0.874,
+   "end": 0.922
+  },
+  {
+   "c": "t",
+   "start": 0.922,
+   "end": 0.97
+  },
+  {
+   "c": " ",
+   "start": 0.97,
+   "end": 1.09
+  },
+  {
+   "c": "m",
+   "start": 1.09,
+   "end": 1.15
+  },
+  {
+   "c": "y",
+   "start": 1.15,
+   "end": 1.21
+  },
+  {
+   "c": " ",
+   "start": 1.21,
+   "end": 1.41
+  },
+  {
+   "c": "h",
+   "start": 1.41,
+   "end": 1.45
+  },
+  {
+   "c": "o",
+   "start": 1.45,
+   "end": 1.49
+  },
+  {
+   "c": "r",
+   "start": 1.49,
+   "end": 1.53
+  },
+  {
+   "c": "s",
+   "start": 1.53,
+   "end": 1.57
+  },
+  {
+   "c": "e",
+   "start": 1.57,
+   "end": 1.61
+  },
+  {
+   "c": "?",
+   "start": 1.61,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 2.09
+  },
+  {
+   "c": "S",
+   "start": 2.09,
+   "end": 2.197
+  },
+  {
+   "c": "a",
+   "start": 2.197,
+   "end": 2.303
+  },
+  {
+   "c": "l",
+   "start": 2.303,
+   "end": 2.41
+  },
+  {
+   "c": "'",
+   "start": 2.41,
+   "end": 2.49
+  },
+  {
+   "c": "s",
+   "start": 2.49,
+   "end": 2.57
+  },
+  {
+   "c": " ",
+   "start": 2.57,
+   "end": 2.65
+  },
+  {
+   "c": "P",
+   "start": 2.65,
+   "end": 2.73
+  },
+  {
+   "c": "r",
+   "start": 2.73,
+   "end": 2.83
+  },
+  {
+   "c": "i",
+   "start": 2.83,
+   "end": 2.93
+  },
+  {
+   "c": "d",
+   "start": 2.93,
+   "end": 3.03
+  },
+  {
+   "c": "e",
+   "start": 3.03,
+   "end": 3.13
+  },
+  {
+   "c": ".",
+   "start": 3.13,
+   "end": 3.53
+  },
+  {
+   "c": " ",
+   "start": 3.53,
+   "end": 3.69
+  },
+  {
+   "c": "I",
+   "start": 3.69,
+   "end": 3.743
+  },
+  {
+   "c": " ",
+   "start": 3.743,
+   "end": 3.797
+  },
+  {
+   "c": "o",
+   "start": 3.797,
+   "end": 3.807
+  },
+  {
+   "c": "w",
+   "start": 3.807,
+   "end": 3.818
+  },
+  {
+   "c": "n",
+   "start": 3.818,
+   "end": 3.829
+  },
+  {
+   "c": "e",
+   "start": 3.829,
+   "end": 3.839
+  },
+  {
+   "c": "d",
+   "start": 3.839,
+   "end": 3.85
+  },
+  {
+   "c": " ",
+   "start": 3.85,
+   "end": 3.93
+  },
+  {
+   "c": "a",
+   "start": 3.93,
+   "end": 4.01
+  },
+  {
+   "c": " ",
+   "start": 4.01,
+   "end": 4.21
+  },
+  {
+   "c": "q",
+   "start": 4.21,
+   "end": 4.239
+  },
+  {
+   "c": "u",
+   "start": 4.239,
+   "end": 4.267
+  },
+  {
+   "c": "a",
+   "start": 4.267,
+   "end": 4.296
+  },
+  {
+   "c": "r",
+   "start": 4.296,
+   "end": 4.324
+  },
+  {
+   "c": "t",
+   "start": 4.324,
+   "end": 4.353
+  },
+  {
+   "c": "e",
+   "start": 4.353,
+   "end": 4.381
+  },
+  {
+   "c": "r",
+   "start": 4.381,
+   "end": 4.41
+  },
+  {
+   "c": " ",
+   "start": 4.41,
+   "end": 4.49
+  },
+  {
+   "c": "o",
+   "start": 4.49,
+   "end": 4.53
+  },
+  {
+   "c": "f",
+   "start": 4.53,
+   "end": 4.57
+  },
+  {
+   "c": " ",
+   "start": 4.57,
+   "end": 4.65
+  },
+  {
+   "c": "h",
+   "start": 4.65,
+   "end": 4.677
+  },
+  {
+   "c": "i",
+   "start": 4.677,
+   "end": 4.703
+  },
+  {
+   "c": "m",
+   "start": 4.703,
+   "end": 4.73
+  },
+  {
+   "c": ".",
+   "start": 4.73,
+   "end": 5.05
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

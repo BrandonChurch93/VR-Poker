@@ -1694,6 +1694,16 @@
      }
     }
    ]
+  },
+  {
+   "when": "Dec 2, 2026, 1:00:50 AM MT",
+   "reason": "The files of the cuts were written wrong, not cut wrong: with ffmpeg's -ss after -i the 5 ms fade-out counted in the scene's time, so every row after a scene's first was written silent (MEASURED on origin/main at 31d62dd: D1.81, D1.82, D1.12, D1.r03, D1.13, D1.14 at -91 dB; D1.80 at -20.4 dB). The cut times do not move. Fixed in pipeline/sound/sound.mjs; each written file is now read back and checked",
+   "moved": []
+  },
+  {
+   "when": "Dec 2, 2026, 1:04:00 AM MT",
+   "reason": "The ninth check now also fails a written file whose loudest sample is under the silence line of kit/12-SOUND.md, section 6, where its stretch of the scene is not (the lead, Dec 2, 2026, 1:04 AM MT). No cut moves",
+   "moved": []
   }
  ]
 }

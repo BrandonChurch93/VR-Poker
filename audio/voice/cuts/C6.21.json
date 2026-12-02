@@ -1,0 +1,54 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[one short laugh, it escapes him] [chuckles] Heh.",
+ "scene": {
+  "file": "audio/voice/source/peanut.take1.wav",
+  "start": 9.41,
+  "end": 10.088
+ },
+ "seconds": 0.678,
+ "words": {
+  "start": 0.11,
+  "end": 0.678
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.73,
+   "end": -0.61
+  },
+  {
+   "c": " ",
+   "start": -0.13,
+   "end": 0.11
+  },
+  {
+   "c": "H",
+   "start": 0.11,
+   "end": 0.15
+  },
+  {
+   "c": "e",
+   "start": 0.15,
+   "end": 0.19
+  },
+  {
+   "c": "h",
+   "start": 0.19,
+   "end": 0.67
+  },
+  {
+   "c": ".",
+   "start": 0.67,
+   "end": 0.678
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

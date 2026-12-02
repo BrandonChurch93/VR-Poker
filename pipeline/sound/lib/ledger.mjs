@@ -131,7 +131,7 @@ export const measuredPrice = (rows, kind) => {
   for (const r of rows) {
     const charged = num(r.credits_charged);
     const n = num(r.seconds_or_characters);
-    if (r.kind !== kind || charged === null || charged <= 0 || !n || /failed|refused|cut off/i.test(r.note)) continue;
+    if (r.kind !== kind || charged === null || charged <= 0 || !n || /failed call:|cut off:|thrown away:/i.test(r.note)) continue; // a call that gave no kept take; the buyer's own reasons (a retry's "was refused") do not count
     credits += charged;
     amount += n;
   }

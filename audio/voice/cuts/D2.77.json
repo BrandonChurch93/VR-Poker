@@ -1,0 +1,204 @@
+{
+ "id": "D2.77",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, three plain facts] He stops. Walks over. Eats the hat.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 21.385,
+  "end": 25.27
+ },
+ "seconds": 3.885,
+ "words": {
+  "start": 0.044,
+  "end": 3.523
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.031,
+   "end": 0.044
+  },
+  {
+   "c": "H",
+   "start": 0.044,
+   "end": 0.05
+  },
+  {
+   "c": "e",
+   "start": 0.05,
+   "end": 0.056
+  },
+  {
+   "c": " ",
+   "start": 0.056,
+   "end": 0.136
+  },
+  {
+   "c": "s",
+   "start": 0.136,
+   "end": 0.248
+  },
+  {
+   "c": "t",
+   "start": 0.248,
+   "end": 0.36
+  },
+  {
+   "c": "o",
+   "start": 0.36,
+   "end": 0.472
+  },
+  {
+   "c": "p",
+   "start": 0.472,
+   "end": 0.584
+  },
+  {
+   "c": "s",
+   "start": 0.584,
+   "end": 0.696
+  },
+  {
+   "c": ".",
+   "start": 0.696,
+   "end": 0.936
+  },
+  {
+   "c": " ",
+   "start": 0.936,
+   "end": 1.176
+  },
+  {
+   "c": "W",
+   "start": 1.176,
+   "end": 1.236
+  },
+  {
+   "c": "a",
+   "start": 1.236,
+   "end": 1.296
+  },
+  {
+   "c": "l",
+   "start": 1.296,
+   "end": 1.356
+  },
+  {
+   "c": "k",
+   "start": 1.356,
+   "end": 1.416
+  },
+  {
+   "c": "s",
+   "start": 1.416,
+   "end": 1.496
+  },
+  {
+   "c": " ",
+   "start": 1.496,
+   "end": 1.576
+  },
+  {
+   "c": "o",
+   "start": 1.576,
+   "end": 1.656
+  },
+  {
+   "c": "v",
+   "start": 1.656,
+   "end": 1.736
+  },
+  {
+   "c": "e",
+   "start": 1.736,
+   "end": 1.816
+  },
+  {
+   "c": "r",
+   "start": 1.816,
+   "end": 1.896
+  },
+  {
+   "c": ".",
+   "start": 1.896,
+   "end": 2.176
+  },
+  {
+   "c": " ",
+   "start": 2.176,
+   "end": 2.456
+  },
+  {
+   "c": "E",
+   "start": 2.456,
+   "end": 2.576
+  },
+  {
+   "c": "a",
+   "start": 2.576,
+   "end": 2.616
+  },
+  {
+   "c": "t",
+   "start": 2.616,
+   "end": 2.656
+  },
+  {
+   "c": "s",
+   "start": 2.656,
+   "end": 2.696
+  },
+  {
+   "c": " ",
+   "start": 2.696,
+   "end": 2.776
+  },
+  {
+   "c": "t",
+   "start": 2.776,
+   "end": 2.803
+  },
+  {
+   "c": "h",
+   "start": 2.803,
+   "end": 2.829
+  },
+  {
+   "c": "e",
+   "start": 2.829,
+   "end": 2.856
+  },
+  {
+   "c": " ",
+   "start": 2.856,
+   "end": 2.936
+  },
+  {
+   "c": "h",
+   "start": 2.936,
+   "end": 3.123
+  },
+  {
+   "c": "a",
+   "start": 3.123,
+   "end": 3.309
+  },
+  {
+   "c": "t",
+   "start": 3.309,
+   "end": 3.496
+  },
+  {
+   "c": ".",
+   "start": 3.496,
+   "end": 3.523
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

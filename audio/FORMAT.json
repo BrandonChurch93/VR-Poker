@@ -36,6 +36,33 @@
   "measurement": "pipeline/format/ (the helper sandbox_tester, branch agent/format at 771113a; run of Dec 2, 2026, 12:16 AM MT in Chrome for Testing 159; its report is printed by `node pipeline/format/measure.mjs`)",
   "measured": "MEASURED twice: by the helper (Dec 2, 2026, 12:19 AM MT, commit 771113a, 4 cores) and again by the lead (Dec 2, 2026, 12:40 AM MT, commit 8ca2674, 2 cores). The two reports are the same line for line but for the header and the machine line. The 10 tests of pipeline/format/ pass.",
   "unknown": "decoding in the Meta Quest browser and in Safari; how any format sounds (nobody listened)",
-  "rule": "A loop is proven on the file that ships, not on the source (kit/12-SOUND.md, section 4). The 13 loop rows have no take yet. The source WAV of every kept take stays in the repo."
+  "rule": "A loop is proven on the file that ships, not on the source (kit/12-SOUND.md, section 4). The 13 loop rows have no take yet. The source WAV of every kept take stays in the repo.",
+  "road": {
+   "road": "A",
+   "by": "lead (Decision B14)",
+   "when": "Dec 2, 2026, 12:54 AM MT",
+   "rule": "kit/addenda/005-sound-that-does-not-decode.md (the manager's call M11)",
+   "what": "The second-choice set ships beside the first and is loaded in its place when the first does not decode at the start; if the second does not decode either, it is a failed start (road B).",
+   "why": "Both sets together are far under budgets.site.totalMb (counted by `npm run sound -- plan`); a player downloads one set only; the second encode costs no credits; the headset is where the game must play."
+  },
+  "sets": {
+   "first": {
+    "folder": "opus",
+    "path": "public/audio/opus",
+    "extension": "ogg"
+   },
+   "second": {
+    "folder": "mp3",
+    "path": "public/audio/mp3",
+    "extension": "mp3"
+   },
+   "layout": "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/manifest.json lists every file of both",
+   "loops": "Each loop is proven on both files that ship: the loop check on the decoded file (ffmpeg's decoder). The first set ships a loop as it is when that passes and wrapped when it does not; the second set ships every loop wrapped. A wrapped loop's `start` and `end` in the manifest are the stretch the game repeats."
+  },
+  "decodeTest": {
+   "first": "public/audio/opus/decode-test.ogg",
+   "second": "public/audio/mp3/decode-test.mp3",
+   "note": "One short shipped file a set for the decode at the start (kit/addenda/005, section 2): a copy of a kept piece, made with no call."
+  }
  }
 }
