@@ -2,121 +2,123 @@
  "id": "A6.79",
  "speaker": "Donnie",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.79",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.79.take1",
  "model": "eleven_v4",
  "voice_id": "WnFy9dfFzwMz87nythQR",
  "text_sent": "[whining, blaming the cards] [groans] Aw, come on — out.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 29.69,
-  "end": 32.465
+  "file": "audio/voice/source/A6.79.take1.wav",
+  "start": 0.07,
+  "end": 3.52
  },
- "seconds": 2.775,
+ "seconds": 3.45,
  "words": {
-  "start": 0.311,
-  "end": 2.648
+  "start": 1.05,
+  "end": 3.45
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.031,
-   "end": 0.044
+   "start": 0.15,
+   "end": 0.17
   },
   {
    "c": " ",
-   "start": 0.271,
-   "end": 0.311
+   "start": 0.93,
+   "end": 1.05
   },
   {
    "c": "A",
-   "start": 0.311,
-   "end": 0.471
+   "start": 1.05,
+   "end": 1.17
   },
   {
    "c": "w",
-   "start": 0.471,
-   "end": 0.631
+   "start": 1.17,
+   "end": 1.29
   },
   {
    "c": ",",
-   "start": 0.631,
-   "end": 0.671
+   "start": 1.29,
+   "end": 1.41
   },
   {
    "c": " ",
-   "start": 0.671,
-   "end": 0.711
+   "start": 1.41,
+   "end": 1.53
   },
   {
    "c": "c",
-   "start": 0.711,
-   "end": 0.771
+   "start": 1.53,
+   "end": 1.59
   },
   {
    "c": "o",
-   "start": 0.771,
-   "end": 0.831
+   "start": 1.59,
+   "end": 1.65
   },
   {
    "c": "m",
-   "start": 0.831,
-   "end": 0.891
+   "start": 1.65,
+   "end": 1.71
   },
   {
    "c": "e",
-   "start": 0.891,
-   "end": 0.951
+   "start": 1.71,
+   "end": 1.77
   },
   {
    "c": " ",
-   "start": 0.951,
-   "end": 1.111
+   "start": 1.77,
+   "end": 1.93
   },
   {
    "c": "o",
-   "start": 1.111,
-   "end": 1.311
+   "start": 1.93,
+   "end": 2.13
   },
   {
    "c": "n",
-   "start": 1.311,
-   "end": 1.511
+   "start": 2.13,
+   "end": 2.33
   },
   {
    "c": " ",
-   "start": 1.511,
-   "end": 1.911
+   "start": 2.33,
+   "end": 2.57
   },
   {
    "c": "—",
-   "start": 1.911,
-   "end": 1.951
+   "start": 2.57,
+   "end": 2.65
   },
   {
    "c": " ",
-   "start": 1.951,
-   "end": 1.991
+   "start": 2.65,
+   "end": 2.73
   },
   {
    "c": "o",
-   "start": 1.991,
-   "end": 2.204
+   "start": 2.73,
+   "end": 2.89
   },
   {
    "c": "u",
-   "start": 2.204,
-   "end": 2.418
+   "start": 2.89,
+   "end": 3.05
   },
   {
    "c": "t",
-   "start": 2.418,
-   "end": 2.631
+   "start": 3.05,
+   "end": 3.21
   },
   {
    "c": ".",
-   "start": 2.631,
-   "end": 2.648
+   "start": 3.21,
+   "end": 3.45
   }
  ],
  "matched": "letter for letter",
