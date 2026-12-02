@@ -116,10 +116,12 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     const l = len(way);
     return l < d ? to : add(from, mul(way, d / l));
   };
-  const deckhand = toward(fr.tableR - 0.12, -0.06, 0.1);
+  const deckhand = (): V3 => toward(fr.tableR - 0.12, -0.06, 0.1);
   // Where the table helper holds a man's fan (its holdPointOf): his left hand is under it, at the cards' lower edge.
-  const hold = holdPointOf(ch.name);
-  const fan: V3 = [hold[0], hold[1] - FAN_HAND_BELOW_M, hold[2]];
+  const fan = (): V3 => {
+    const hold = holdPointOf(ch.name);
+    return [hold[0], hold[1] - FAN_HAND_BELOW_M, hold[2]];
+  };
   if (name.startsWith("seat:")) {
     const seat = name.slice(5);
     return isSeat(seat) ? seatCards(seat) : toward(0.1);
@@ -130,9 +132,9 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
   }
   if (name.startsWith("toss:")) {
     const what = name.slice(5);
-    if (what === "discards") return short(fan, onFelt("discards", y + 0.05), 0.24);
+    if (what === "discards") return short(fan(), onFelt("discards", y + 0.05), 0.24);
     const to = isSeat(what) ? seatCards(what) : toward(0.1);
-    const p = short(deckhand, to, 0.2);
+    const p = short(deckhand(), to, 0.2);
     return [p[0], y + 0.05, p[2]];
   }
   switch (name) {
@@ -144,10 +146,10 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "cards":
       return seatCards(ch.name);
     case "fan":
-      return fan;
+      return fan();
     case "fanUp":
       // Lifted to his eyes for a look: a little nearer to him and higher.
-      return add(fan, add(mul(fr.f, -0.03), [0, 0.13, 0]));
+      return add(fan(), add(mul(fr.f, -0.03), [0, 0.13, 0]));
     case "line":
       // Past his line: inside the ring, a little to the side of the pot's middle.
       return toward(LINE.radius - 0.07, 0.04, 0.01);
@@ -161,7 +163,7 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "deck":
       return onFelt("deck", y + 0.02);
     case "deckhand":
-      return deckhand;
+      return deckhand();
     case "discards":
       return onFelt("discards", y + 0.02);
     case "glass":
