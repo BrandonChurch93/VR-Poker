@@ -137,6 +137,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
     }
+    // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
+    // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
+    for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -147,6 +150,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.lineId = mine.lineId;
       s.lineSince = mine.startTick;
       s.lineUntil = mine.endTick;
+      // Kept after the line ends or is cut: the face player eases out of it and breathes deeper after a laugh.
+      s.lastLineId = mine.lineId;
     } else {
       s.lineId = null;
     }

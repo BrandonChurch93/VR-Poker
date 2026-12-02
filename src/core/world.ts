@@ -241,6 +241,11 @@ export interface ManState {
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
   queue: { action: string; args: (string | number)[]; ticks: number }[];
+  // ---- asked by the face player (src/faces/CONTRACT.md, section 10, point 6), Dec 2, 2026. Both optional. ----
+  /** The tick he was last startled on: a thrown or dropped thing hit him. Null until it happens. The face player blinks on it. */
+  startledAt?: number | null;
+  /** The line he said last (a row of script/lines.json), kept after it ends or is cut. Null until he has said one. */
+  lastLineId?: string | null;
 }
 export type MenSlice = Record<ManName, ManState>;
 
@@ -556,6 +561,8 @@ const stillMan = (): ManState => ({
   playerMovedAt: null,
   inbox: [],
   queue: [],
+  startledAt: null,
+  lastLineId: null,
 });
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */

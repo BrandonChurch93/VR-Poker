@@ -9,6 +9,7 @@
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
 import { talkForANight, type NightTalk } from "./adapter";
+import type { TalkPicks } from "./engine";
 import { isLineId } from "./ids";
 
 /** What the sound gives the talk. Both may be left out: every line then lasts its silent length and is ready. */
@@ -20,6 +21,8 @@ export interface TalkJoinOptions {
    * Never asked in a capture, whatever is given here: a take never depends on loading.
    */
   lineReady?: (lineId: string) => boolean;
+  /** For the take of a review piece only (src/talk/engine.ts, TalkPicks). Never given in live play: the hook below drops it outside a capture. */
+  picks?: TalkPicks;
 }
 
 export interface TalkJoin {
@@ -70,6 +73,8 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         // In a capture everything a take needs is loaded before a frame is drawn (kit/05-ARCHITECTURE.md),
         // and nothing about loading may decide a line: the question is never asked there.
         lineReady: world.mode === "capture" ? undefined : options.lineReady,
+        // The picked rows of a review piece are for a take alone: a live night never has them.
+        picks: world.mode === "capture" ? options.picks : undefined,
       });
       return talk;
     },
