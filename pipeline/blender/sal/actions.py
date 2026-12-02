@@ -1315,6 +1315,27 @@ def run(G):
         if down:
             rec['cardsDown'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_L', 'pose': nxt(i)} for i in down]
             rec['cardsUp'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_L', 'pose': nxt(i)} for i in up]
+        # the cigar (the lead, Dec 2, 2026; agreed with the scene's owner, 12:33 PM MT): the file carries no cigar; the scene
+        # hangs the head's cigar on the hold node between the take and the return. A held pose takes the cigar when its
+        # right hand holds at '@cigar'. A performance that takes it out has two runs of such poses: the take and the return.
+        #   close: the first step of the take (the fingers close on it at his mouth)
+        #   away:  the first step of the held pose after the take (the hand is away with it)
+        #   back:  the first step of the return (the hand is back at the mouth)
+        #   leaves: the first step of the held pose after the return (the hand has left again)
+        # No number here is typed by hand: all four are read from the beats.
+        atc = [_hand_spec(n, 'R', set()).get('hold') == '@cigar' for n in rec['heldNames']]
+        runs = [k for k in range(len(atc)) if atc[k] and (k == 0 or not atc[k - 1])]
+        if runs:
+            after = [next((j for j in range(k, len(atc)) if not atc[j]), None) for k in runs]
+            if len(runs) != 2 or None in after:
+                raise SystemExit(f"STOP: in {name} the right hand is at the cigar in {len(runs)} runs of held poses; the key 'cigar' needs a take and a return, each followed by a held pose.")
+            mark = lambda k: {'step': int(rec['held'][k]), 'seconds': round(rec['held'][k] / S['hz'], 4), 'pose': rec['heldNames'][k]}
+            rec['cigar'] = {'node': 'sal_hold_R', 'close': mark(runs[0]), 'away': mark(after[0]), 'back': mark(runs[1]), 'leaves': mark(after[1])}
+        # which asked action of the game the performance shows (src/scenes/sal/character.ts, business), in the game's own
+        # words, so that the scene picks by the word and never by a number; [] where it shows none of them
+        rec['shows'] = list(perf.get('shows', []))
+        if not all(isinstance(w, str) and w for w in rec['shows']):
+            raise SystemExit(f"STOP: 'shows' of {name} must be a list of words.")
         for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
             rec[k] = round(rec[k], 4)
         perfs.append((rec, qs, steps))
