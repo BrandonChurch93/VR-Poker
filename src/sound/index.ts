@@ -1,0 +1,253 @@
+// THE SOUND OF THE GAME, as the rest of the build sees it (kit/12-SOUND.md, section 8).
+//
+//   the event log    world.sound.events is the one truth, in live play and in capture alike. Other
+//                    systems add what they see happen with `sounding`; the system below adds what
+//                    follows from the state of the world (the beds, the fan, the radio, the lines).
+//   live playing     the browser's audio plays the log's rows. Silent until "Sit down".
+//   capture          nothing plays: no audio context is ever made. `npm run mix` reads the log.
+//   the loader       the order of kit/02-SUBJECT.md; the talk engine asks `lineReady`.
+//   the start        kit/addenda/005, road A (Decision B14): the first set's probe, then the second
+//                    set's, then the failed start. No game runs without its sound and without a word
+//                    about it.
+//
+// How the page uses it (src/main.ts and src/core, which this folder does not edit):
+//   0. at load in a capture:   await sound.prepareList();   (the list only: a line's measured length)
+//   1. at load, in every mode but capture:   const start = await sound.prepare();
+//      if (sound.mustFail(start)) the page takes the failed start of kit/02: the picture of the room
+//      and copy's sentence, and no "Sit down" button.
+//   2. in the press of "Sit down", before anything is awaited:   sound.sitDown();
+//   3. `system` is registered in the slot "sound". Its draw plays the log in a live night.
+//   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
+import format from "../../audio/FORMAT.json";
+import { clockNumbers, config as theConfig } from "../core/config";
+import type { FrameInfo, System, World } from "../core/world";
+import type { AudioLike } from "./audio-types";
+import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { lineSecondsFrom, readManifest, type Manifest } from "./manifest";
+import { createPlayer, type Player } from "./player";
+import { radioAt } from "./radio";
+import { createSoundSystem } from "./system";
+import { SOUND_IS_SHIPPED, TUNING } from "./tuning";
+
+export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
+export { radioAt, radioRound } from "./radio";
+export { setPlaces, clearPlaces, placeOf } from "./places";
+export { bookFromManifest, lineSecondsFrom, readManifest, type Manifest } from "./manifest";
+export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
+export { createPlayer, busOf, type Player } from "./player";
+export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
+export { SOUND, plannedBook } from "./book";
+export { SOUND_IS_SHIPPED } from "./tuning";
+
+export class NoSoundError extends Error {
+  constructor(readonly start: SoundStart) {
+    super(`VR Poker: no game runs without its sound (kit/addenda/005): ${start.reason}`);
+    this.name = "NoSoundError";
+  }
+}
+
+export interface SoundDeps extends LoaderDeps {
+  /** Makes the browser's audio context. Null when the browser has none. */
+  makeAudio(): AudioLike | null;
+}
+export interface SoundOptions {
+  manifestUrl?: string;
+  /** Are the buyer's files on main yet (src/sound/tuning.ts, SOUND_IS_SHIPPED). */
+  shipped?: boolean;
+  /** How much memory the decoded lines may take; TUNING.decodedLinesMb when not given. */
+  decodedLinesMb?: number;
+}
+
+/**
+ * The sound of one page. The page has one (`sound`, below); a test makes its own with a made-up
+ * audio context and a made-up site.
+ */
+export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions = {}) => {
+  const c = theConfig;
+  const clock = clockNumbers(c);
+  const shipped = options.shipped ?? SOUND_IS_SHIPPED;
+  let audio: AudioLike | null = null;
+  let loader: Loader | null = null;
+  let player: Player | null = null;
+  let start: SoundStart | null = null;
+  let preparing: Promise<SoundStart> | null = null;
+  let sat = false;
+  let list: Manifest | null = null;
+  let listing: Promise<Manifest | null> | null = null;
+
+  /**
+   * For a capture: reads the list of sounds and nothing else, so that a line lasts in a capture what
+   * it lasts in live play. No audio context is made and no sound file is fetched.
+   */
+  const prepareList = (): Promise<Manifest | null> => {
+    if (listing) return listing;
+    listing = (async () => {
+      try {
+        const bytes = await (deps.fetchBytes ?? browserFetch)(options.manifestUrl ?? MANIFEST_URL);
+        list = bytes ? readManifest(JSON.parse(new TextDecoder().decode(bytes))).manifest : null;
+      } catch {
+        list = null;
+      }
+      return list;
+    })();
+    return listing;
+  };
+
+  /**
+   * True when the page must take the failed start and run no game:
+   *   "cannot-decode"    this browser decoded neither set's probe (kit/addenda/005);
+   *   "nothing-shipped"  the site has no list of sounds or no probe: a fault of the build. Until the
+   *                      buyer's files are on main it runs silent with the stats line saying so (the
+   *                      lead, Dec 2, 2026, 1:07 AM MT); from then on it is a failed start too.
+   * Before `prepare` has answered it is true: nothing is known to play yet.
+   */
+  const mustFail = (s: SoundStart | null = start): boolean => !s || s.state === "cannot-decode" || (s.state === "nothing-shipped" && shipped);
+
+  const prepare = (): Promise<SoundStart> => {
+    if (preparing) return preparing;
+    preparing = (async () => {
+      try {
+        audio = deps.makeAudio ? deps.makeAudio() : browserAudio();
+      } catch {
+        audio = null;
+      }
+      if (!audio) {
+        start = { state: "cannot-decode", set: null, reason: "this browser gave no audio context: the game's sound cannot be decoded or played", probes: [] };
+        (deps.log ?? ((t: string) => console.warn(`VR Poker sound: ${t}`)))(start.reason);
+        return start;
+      }
+      const context = audio;
+      // Silent until "Sit down": a browser that lets a page's audio run without a press is held all the same.
+      if (context.state === "running") await context.suspend().catch(() => {});
+      loader = createLoader(
+        {
+          fetchBytes: deps.fetchBytes ?? browserFetch,
+          decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
+          log: deps.log,
+        },
+        {
+          manifestUrl: options.manifestUrl,
+          decodedLinesMb: options.decodedLinesMb,
+          // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
+          decodedLineBytesPerSecond: context.sampleRate * ((format as { game?: { talk?: { channels?: number } } }).game?.talk?.channels ?? 1) * 4,
+        },
+      );
+      start = await loader.start();
+      if (start.state === "ready") {
+        // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
+        player = createPlayer({ audio: context, loader, config: c, clock });
+        loader.begin();
+      }
+      return start;
+    })();
+    return preparing;
+  };
+
+  const draw = (world: Readonly<World>, frame: FrameInfo) => {
+    // In capture nothing plays (kit/12-SOUND.md, section 8). A capture's frame has a number; a live one has -1.
+    if (world.mode === "capture" || frame.frame >= 0 || !player || !loader) return;
+    // The radio's piece is fetched a little before the radio comes to it.
+    const now = world.room.radio.pieceId;
+    const soon = radioAt(world.seed, world.tick + Math.round(TUNING.musicAheadSeconds * clock.tickHz), clock, c).pieceId;
+    const wanted = [now, soon].filter((id): id is string => id !== null && loader?.fileState(id) === "waiting");
+    // A line the talk has answered with and that starts on a later tick is decoded before it starts.
+    for (const line of world.talk.coming ?? []) if (loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);
+    if (wanted.length) loader.want(wanted);
+    player.sync(world);
+  };
+
+  const system: System = {
+    ...createSoundSystem({
+      guard(world) {
+        // No game runs without its sound and without a word about it. A capture needs no sound to run:
+        // nothing plays in it, and its log is the same with or without the files.
+        if (world.mode === "capture") return;
+        // A page that never asked for the sound at all (a test of another folder) is let through; its
+        // stats line says "sound: not started".
+        if (preparing && mustFail(start)) throw new NoSoundError(start ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered yet", probes: [] });
+      },
+    }),
+    draw,
+  };
+
+  return {
+    system,
+    /** At load, in every mode but capture. Decodes the probes, picks the set, starts the loading. Asked twice, it answers the same. */
+    prepare,
+    mustFail,
+    /** What `prepare` found; null before it has answered. */
+    started: () => start,
+    /**
+     * "Sit down" was pressed. Call it from the press itself, before anything is awaited: a browser
+     * lets sound start only from a press. False when no game may run: the failed start, or the
+     * start has not answered yet (the page shows the button only after `prepare` has).
+     */
+    sitDown(): boolean {
+      if (mustFail(start)) return false;
+      sat = true;
+      if (player) void player.resume();
+      return true;
+    },
+    /** The night ended or the player left: silent again. */
+    standUp() {
+      sat = false;
+      player?.standUp();
+    },
+    /** Resolves when the button's share of the files is loaded (kit/02-SUBJECT.md, Progressive loading). */
+    buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),
+    /** True only when the line's sound is decoded and can start on this tick. */
+    isLineLoaded: (lineId: string): boolean => loader?.isLineLoaded(lineId) ?? false,
+    /** May the talk engine call this line now. False only while its voice file is still on the way. */
+    lineReady: (lineId: string): boolean => loader?.lineReady(lineId) ?? true,
+    /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
+    lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
+    prepareList,
+    /** A thing was just bought, or is about to sound: its files first. */
+    want: (ids: readonly string[]) => loader?.want(ids),
+    stats: () => ({ start, loader: loader?.stats() ?? null, player: player?.stats() ?? null, sat }),
+    /** The one line for `?stats=1` and for the text of `?mode=probe`: which set was loaded. */
+    statsLine: (): string => {
+      if (!start) return preparing ? "sound: finding which set this browser decodes" : "sound: not started";
+      const line = loader ? lineOf(loader.stats(), start) : `sound: NONE (${start.state}): ${start.reason}`;
+      if (start.state === "nothing-shipped" && !shipped) return `${line} [the game runs silent: the sound files are not on main yet]`;
+      const p = player?.stats();
+      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded` : ""}` : line;
+    },
+    /** For tests. */
+    parts: () => ({ audio, loader, player }),
+  };
+};
+export type Sound = ReturnType<typeof createSound>;
+
+const browserFetch = async (url: string): Promise<ArrayBuffer | null> => {
+  const answer = await fetch(url);
+  if (!answer.ok) return null;
+  // A site that answers a missing file with its own page is "not on the site" too.
+  if ((answer.headers.get("content-type") ?? "").startsWith("text/html")) return null;
+  return answer.arrayBuffer();
+};
+
+const browserAudio = (): AudioLike | null => {
+  const w = globalThis as unknown as { AudioContext?: new (o?: object) => unknown; webkitAudioContext?: new (o?: object) => unknown };
+  const Make = w.AudioContext ?? w.webkitAudioContext;
+  if (!Make) return null;
+  // The files are decoded in a context of their own rate where the browser allows one (pipeline/format:
+  // a loop then keeps its length to the sample). The rate is read from audio/FORMAT.json, never repeated.
+  const rate = (format as { game?: { effectsAndLoops?: { sampleRate?: number } } }).game?.effectsAndLoops?.sampleRate;
+  let made: unknown;
+  try {
+    made = rate ? new Make({ sampleRate: rate, latencyHint: "interactive" }) : new Make();
+  } catch {
+    made = new Make();
+  }
+  return made as AudioLike;
+};
+
+/** The page's own sound. Nothing is made, fetched or played until `sound.prepare()` is called. */
+export const sound = createSound();
+/** The system for the slot "sound" (src/core/systems.ts). */
+export const system: System = sound.system;
+/** The same three, by the names the page and the talk engine may import alone. */
+export const prepareSound = () => sound.prepare();
+export const sitDownSound = () => sound.sitDown();
+export const isLineLoaded = (lineId: string) => sound.isLineLoaded(lineId);

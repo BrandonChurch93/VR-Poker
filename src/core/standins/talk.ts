@@ -3,7 +3,8 @@
 // It hears each happening as the night's hook (inside the game's step, exactly as in the night on paper);
 // this system then writes what it answered with into world.talk as plain data.
 import type { ManName, NightHook } from "../../game/events";
-import { talkForANight, type NightTalk } from "../../talk";
+import { silentSeconds, talkForANight, type NightTalk } from "../../talk";
+import { LINE } from "../../talk/data";
 import type { Ctx, SpokenLine, System, World } from "../world";
 
 export interface TalkJoin {
@@ -11,12 +12,26 @@ export interface TalkJoin {
   /** The hook the game's night takes. */
   hook: (world: World, ctx: Ctx) => NightHook | null;
   talk(): NightTalk | null;
+  /**
+   * STAND-IN for the review menu's `line`: has a row of the script said from the next tick, by its own speaker,
+   * for as long as it lasts with no voice file. The talk engine is not told, so it may talk over it; a real
+   * way to ask for a line belongs in src/talk. Returns false for a row that is not in the script.
+   */
+  say(world: World, ctx: Ctx, lineId: string): boolean;
 }
 
 export const talkJoin = (): TalkJoin => {
   let talk: NightTalk | null = null;
   return {
     talk: () => talk,
+    say: (world, ctx, lineId) => {
+      const row = LINE.get(lineId);
+      if (!row || !(row.speaker in world.men)) return false;
+      const what = row.kind === "line" || row.kind === "sound" || row.kind === "cue" ? row.kind : "line";
+      const length = Math.max(1, Math.round(silentSeconds(lineId, ctx.config) * ctx.clock.tickHz));
+      world.talk.coming.push({ lineId, speaker: row.speaker as ManName, what, startTick: world.tick, endTick: world.tick + length, cutTick: null, momentId: null });
+      return true;
+    },
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       talk = talkForANight({ seed: world.seed, memory: { ...world.talk.memory, heard: [...world.talk.memory.heard] }, config: ctx.config });
