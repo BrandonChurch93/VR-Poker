@@ -65,7 +65,7 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
   const heldR = block(0xe9e2cf, 0.064, 0.03, 0.064);
 
   stage.root.add(group);
-  stage.standIn(`${ch.unit}.body`, group);
+  ch.flags.shapes(stage, { body: group, head, own: thing.visible ? thing : null });
 
   const v = (p: V3) => new THREE.Vector3(p[0], p[1], p[2]);
   const between = (m: THREE.Mesh, a: V3, c: V3): void => {
