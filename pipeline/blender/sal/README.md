@@ -149,3 +149,24 @@ python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and t
 - The stills and their key are copied to `pipeline/blender/sal/reach/` so they can be read at a commit. The lines that
   begin SEEN in the key are the builder's words about those pictures (`reach_roads.py` SEEN): write them again when a
   pose changes.
+
+## A hand before his face, one row alone, one step alone (added Dec 2, 2026, 9:06 AM MT, the third builder)
+
+- The measure (`actions.py`, `_face_setup` and `_measure_face`; the lead's job 1 and B134). From the player's eye of
+  room.v1, a point of a hand stands before his face when it is within the head's half width of his middle line, more
+  than 0.002 m over his chin's line and under the line of the top of his head. The chin, the top and the width are read
+  on the head builder's file at build time. Each performance's record carries `handOverChinLineM`, `handBeforeFaceM`
+  and `handBeforeFaceSteps` for the left and the right hand; `RESULTS.md` shows them in the last column of the table.
+- `--only=<part of an id>` builds and measures only the performances whose id holds that text (a quick run of one row;
+  `make_body.sh` never uses it). With `--stills --strips` it draws that row's held poses from the player's eye.
+- `--stepStills=<performance>:<step, deep or moved>[,...]` (with `--stills --strips`) draws one step larger: room.v1's
+  own frame and a near one. `deep` is the step at which the upper sleeve stands deepest in the trunk
+  (`upperSleeveDeepestStep` in the record); `moved` is the step at which the trunk rule moved a wrist the most, with the
+  step before and the step after (`wristMovedSteps` in the record).
+- `--poses` prints one line of checks for every pose held on its own, and now ends with `before his face L R`.
+- The deal's round (`round` in the record of the three `sal.action.deal` performances, beside `cardLeaves`, whose shape
+  is not changed): `firstStep`, `endStep`, `steps`, `seconds`, `times` (5). The steps `firstStep` to `endStep - 1` are
+  one round of four cards; the pose at `endStep` is the pose at `firstStep`, and the build STOPS if it is not.
+- `job1/` and `job2/` hold the stills sent to the lead on Dec 2: the frames of C6.20 and E8.06 before and after, G5.04
+  at the step its upper sleeve is deepest in the trunk, and the steps of G5.07 and G5.13 at which the trunk rule moved a
+  wrist (before those two were given a way up round the outside).

@@ -779,7 +779,8 @@ def _face_setup(G):
 def _measure_face(v, ev):
     """For each hand: how far its highest point stands OVER the line of his chin as the player's eye sees it, in metres
     at the chin's own distance (0 when all of the hand is under the line), and the same for the points of the hand that
-    are also within the head's width (those stand before his face)."""
+    are also within the head's width and under the line of the top of his head (those stand before his face; a hand
+    held over his head does not)."""
     F = S['face']
     out = {'L': [0.0, 0.0], 'R': [0.0, 0.0]}
     if F is None:
@@ -787,6 +788,8 @@ def _measure_face(v, ev):
     E = F['eye']
     chin = _on_head(F['chin'], *v[0:3], v[HIPS])
     dc = chin[1] - E[1]
+    top = _on_head(F['top'], *v[0:3], v[HIPS])
+    ztop = E[2] + (top[2] - E[2]) * dc / max(top[1] - E[1], 1e-6)   # the line of the top of his head, at the chin's distance
     for name, sides in F['pick'].items():
         for sd, i in sides.items():
             co = ev[name][0][i]
@@ -795,7 +798,7 @@ def _measure_face(v, ev):
             z = E[2] + (co[:, 2] - E[2]) * t
             over = z - chin[2]
             out[sd][0] = max(out[sd][0], float(over.max()))
-            face = np.abs(x - chin[0]) < F['half']
+            face = (np.abs(x - chin[0]) < F['half']) & (z < ztop)      # beside his middle line and under the top of his head
             if face.any():
                 out[sd][1] = max(out[sd][1], float(over[face].max()))
     return out
@@ -840,6 +843,7 @@ def run(G):
                   '| legs %s, feet off floor %.3f, knee off seat %.3f, knee y %s' % (info['legs']['how'].replace(' ', '-'), info['legs']['feetOffFloorM'], info['legs']['kneeOffSeatM'],
                                                                                         'none' if info['legs']['kneeY'] is None else '%.3f' % info['legs']['kneeY']),
                   '| trunk over the table: points %d, lowest %.4f over the top' % _over_table(ev),
+                  '| before his face L %.4f R %.4f' % tuple(_measure_face(pose_vec(name), ev)[sd][1] for sd in ('L', 'R')),
                   '| table by part ' + ' '.join('%s %.4f' % (k[4:], d) for k, (d, n) in m['table'].items() if d > 0.0005))
         _rest_pose(G)
     perfs, count = [], {}
@@ -942,6 +946,15 @@ def run(G):
             rec['dealsToSeats'] = len({n.split('_')[-1] for _, n in leaves})
             rec['cardLeaves'] = [{'card': k, 'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_R',
                                   'to': seats[n.split('_')[-1]], 'pose': n} for k, (i, n) in enumerate(leaves)]
+        if leaves and perf['id'] == 'sal.action.deal':
+            # the round of four cards that the game plays five times (the engine's question, B112/B133): from the first step
+            # of the held pose before the first card to the first step of the same pose after the last card; the steps
+            # firstStep .. endStep - 1 are played `times` times, and the pose at endStep is the pose at firstStep
+            first = max(i for i, n in zip(rec['held'], rec['heldNames']) if n == 'deck_hold' and i < leaves[0][0])
+            end = min(i for i, n in zip(rec['held'], rec['heldNames']) if n == 'deck_hold' and i > leaves[-1][0])
+            if steps[first][0].tobytes() != steps[end][0].tobytes():
+                raise SystemExit(f"STOP: the round of {name} does not end in the pose it starts in (steps {first} and {end}); it cannot be played again from its start.")
+            rec['round'] = {'firstStep': int(first), 'endStep': int(end), 'steps': int(end - first), 'seconds': round((end - first) / S['hz'], 4), 'times': 5}
         for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
             rec[k] = round(rec[k], 4)
         perfs.append((rec, qs, steps))
