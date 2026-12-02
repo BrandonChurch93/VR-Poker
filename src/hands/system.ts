@@ -70,8 +70,29 @@ const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
+const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+const samePose = (a: Pose, b: Pose) => same3(a.p, b.p) && a.q[0] === b.q[0] && a.q[1] === b.q[1] && a.q[2] === b.q[2] && a.q[3] === b.q[3];
+const still3 = (v: Vec3) => v[0] === 0 && v[1] === 0 && v[2] === 0;
+/** One number for where the solids are: when it is the same as the tick before, none of them has moved. */
+const solidsSum = (solids: Solid[]): number => {
+  let sum = 0;
+  let k = 1;
+  for (const s of solids) {
+    const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
+    for (const x of v) sum += x * (k += 0.61803398875);
+  }
+  return sum;
+};
+export interface HandsOptions {
+  /** False: every hand is stepped whole on every tick (for the test that the skip changes nothing). */
+  skipStill?: boolean;
+  /** Told each time a hand's step is skipped. */
+  onSkip?: (side: HandSide, tick: number) => void;
+}
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
-export const handsSystem = (port: TablePort): System => {
+export const handsSystem = (port: TablePort, options: HandsOptions = {}): System => {
+  const skipStill = options.skipStill !== false;
   /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
   const grips = new Map<string, Grip>();
   const gripOf = (side: HandSide, shape: ThingShape): Grip => {
@@ -81,16 +102,41 @@ export const handsSystem = (port: TablePort): System => {
     return g;
   };
 
-  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx) => {
+  /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
+  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
+    const wasTracked = st.tracked;
     st.tracked = input.tracked;
     if (!input.tracked) {
       // The source lost the hand: the last pose stays and nothing is let go.
       m.v = [0, 0, 0];
       m.w = [0, 0, 0];
-      return;
+      return false;
     }
+    const solids = port.solids(world);
+    const solidsNow = solidsSum(solids);
+    // An empty hand given exactly what its last whole step was given, with no solid moved, when that step
+    // left the hand exactly as it found it (settled: at rest, or held back by the table at the same place):
+    // stepping it again would write the same numbers.
+    const seen = m.seen;
+    if (
+      skipStill &&
+      seen !== undefined &&
+      wasTracked &&
+      st.holds === null &&
+      typeof input.holds !== "string" &&
+      input.holds === seen.holds &&
+      seen.settled &&
+      samePose(input.wrist, m.real) &&
+      input.pinch === seen.pinch &&
+      input.curl.every((c, i) => c === seen.curl[i]) &&
+      solidsNow === seen.solids
+    ) {
+      options.onSkip?.(side, tick);
+      return true;
+    }
+    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt };
     const hz = ctx.clock.tickHz;
     const layout = port.layout(world);
     const before = m.real;
@@ -196,7 +242,7 @@ export const handsSystem = (port: TablePort): System => {
     const gap = sub(m.real.p, st.wrist.p);
     const most = T.catchUpMetresPerSecond / hz;
     const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, port.solids(world));
+    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     m.blocked = kept.moved;
@@ -224,6 +270,23 @@ export const handsSystem = (port: TablePort): System => {
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
     }
     m.heightBefore = tidy(height);
+    const settled =
+      was.holds === null &&
+      st.holds === null &&
+      !closed &&
+      !was.closed &&
+      still3(m.v) &&
+      still3(m.w) &&
+      samePose(was.real, m.real) &&
+      samePose(was.wrist, st.wrist) &&
+      was.pinch === st.pinch &&
+      was.curl.every((c, i) => c === st.curl[i]) &&
+      was.lag === m.lag &&
+      was.blocked === m.blocked &&
+      was.height === m.heightBefore &&
+      was.knockAt === m.knockAt;
+    m.seen = { pinch: input.pinch, curl: [...input.curl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
+    return false;
   };
 
   /** The watch on the left wrist: up when its back faces the eyes; a fingertip of the right hand presses it. */
@@ -239,6 +302,7 @@ export const handsSystem = (port: TablePort): System => {
     if (w.up) {
       touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen);
     }
+    w.helpOpen = world.ui.helpOpen;
     if (touching !== w.touching) {
       w.touching = touching;
       w.touchingSince = tick;
@@ -267,9 +331,14 @@ export const handsSystem = (port: TablePort): System => {
       const more = moreOf(world);
       more.knocks = [];
       world.hands.presses = inputs.presses.filter((name) => !name.startsWith("move:"));
-      world.hands.head = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
-      for (const side of HAND_SIDES) stepHand(world, side, inputs.hands[side], tick, ctx);
-      stepWatch(world, tick, ctx);
+      const head: Pose = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
+      const headStill = samePose(head, world.hands.head);
+      world.hands.head = head;
+      let allSkipped = true;
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], tick, ctx)) allSkipped = false;
+      // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
+      const w = more.watch;
+      if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, tick, ctx);
     },
     // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
     async build(stage) {

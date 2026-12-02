@@ -1,6 +1,6 @@
 // What the hands keep in their own slice of the world besides the contract's fields (src/core/world.ts,
 // HandsSlice.more). Plain data only: a take writes it down and state() returns it.
-import type { HandSide, Pose, Vec3 } from "../core/world";
+import type { HandSide, Pose, Vec3, FiveFingers } from "../core/world";
 
 /** One hand's own working state. */
 export interface HandMore {
@@ -36,6 +36,8 @@ export interface HandMore {
   heightBefore: number;
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
+  /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
+  seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
 /** The watch on the left wrist and its help. */
 export interface WatchMore {
@@ -46,6 +48,8 @@ export interface WatchMore {
   touchingSince: number;
   /** A held item has already been given for this touch. */
   given: boolean;
+  /** Whether the help was open at the watch's last whole step. */
+  helpOpen?: boolean;
 }
 /** What the move reader remembers between ticks. */
 export interface ReaderMore {
