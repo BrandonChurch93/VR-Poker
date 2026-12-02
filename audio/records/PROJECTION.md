@@ -1,6 +1,6 @@
 # The projection in parts, and the takes not kept
 
-Written Dec 2, 2026, 2:45 AM MT by the buyer from `node pipeline/sound/sound.mjs plan` and `audio/LEDGER.csv`. Every number is MEASURED from the ledger unless it says otherwise. Nobody in the build can hear: nothing here says how a sound sounds.
+Written Dec 2, 2026, 2:47 AM MT by the buyer from `node pipeline/sound/sound.mjs plan` and `audio/LEDGER.csv`. Every number is MEASURED from the ledger unless it says otherwise. Nobody in the build can hear: nothing here says how a sound sounds.
 
 ## Bought so far
 
@@ -96,5 +96,6 @@ A take is kept if a file cut from it ships (kit/addenda/007, section 3.5).
 | 23 | `A5.16` | `A5.16.take1.remake.wav` | the one remake of the line; failed the same way (the full stop ends 0.080 s past the take's 3.440 s) |
 | 9 | `A5.07` | `A5.07.take1.wav` | a line voiced alone; failed "no bracketed direction is spoken aloud, as far as timing can tell" (sound before the first word) |
 | 9 | `A5.07` | `A5.07.take1.remake.wav` | the one remake of the line; failed the same check, and the full stop ends 0.080 s past the take's 2.240 s |
+| 28 | `glass.smash` | `no file` | the call was charged and no file was kept: the buyer's fault at 1:28 AM MT (HTTP 429 on the account read stopped the command after the call) |
 
-Sum of the rows above: 2944 credits in 31 rows.
+Sum of the rows above: 2972 credits in 32 rows.
