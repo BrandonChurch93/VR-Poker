@@ -1,6 +1,6 @@
 # HAND-OVER of src/sound (the sound engine's fifth owner, sound_engine_five)
 
-Written Dec 2, 2026, 11:05 AM to 11:48 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+Written Dec 2, 2026, 11:05 AM to 11:50 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
 Nobody in the build can hear: nothing here says how anything sounds. Every number is marked
 MEASURED (I ran it and read it), STATED (someone else said it, or it follows from reading code and
 was not run) or UNKNOWN. The fourth owner's hand-over is this file at commit 60658d12 (`git show
@@ -28,7 +28,8 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 | 0c9962cd | Merge of `origin/main` c073e4ad. PUSHED at 11:24 AM MT (push mail 2) |
 | a531e3f4 | `testing/offline.ts` (`overLast` names where) and `testing/nightguard.mjs` (the "over" lines of `--page`); this file |
 | c7fbc118 | Merge of `origin/main` b821403e. PUSHED at 11:40 AM MT |
-| the commit after it | `testing/played.mjs`: the last column of PLAYED.md (what the kit and the script state); tests; this file |
+| 98648c53 | `testing/played.mjs`: the last column of PLAYED.md (what the kit and the script state); tests; this file. PUSHED at 11:46 AM MT (`origin/main` was still b821403e) |
+| the commit after it | This file: B199 and the 45 ids as the lead ruled them |
 
 ## What was asked and what stands
 
@@ -197,6 +198,10 @@ RUN WAS NOT MADE AGAIN AFTER THOSE EDITS. After the edit, MEASURED: `npx tsc --n
    -1 dB" after the curve, and none was added. Nothing of the guard was changed (the lead's word is
    needed for that). If the lead wants the line held after the curve too, the smallest way I see is
    to let the limiter aim one step lower; that is a change of the guard and is NOT made.
+   RULED by the lead at 11:42 AM MT, in the record as B199 (STATED): the guard is not changed and
+   the limiter keeps its aim. The fact goes to the manager as measured (1 render of 5, one sample
+   at -0.99999971 dB after the fixed curve, the limiter's own highest -1.00000029 dB, the ceiling
+   of -0.8 dB holds). The line the night guard prints for such a sample is kept.
 2. "45 ids not on the list" in hand.whole seed 2. MEASURED from the take
    (out/work/takes/hand.whole.s2.take.json, read by a script): 45 ids, 45 rows, each id once, every
    row a "play" of kind "line" (a spoken line of the script, in script/lines.json), with no row on
@@ -211,6 +216,8 @@ RUN WAS NOT MADE AGAIN AFTER THOSE EDITS. After the edit, MEASURED: `npx tsc --n
    so they were there before the deal's sound. Why those lines have no file on the list is not mine
    to say (the voice files are the sound files' owner's). The measure renders nothing for a row that
    is not on the list. review.hand seed 27 has 0 such ids.
+   ACCEPTED by the lead at 11:42 AM MT (STATED): the 45 are spoken lines with no file on the
+   shipped list, and that goes to the sound files' owner. Nothing is to be done here.
 
 ## Requests in other folders
 
@@ -281,8 +288,8 @@ Every command I ran, with its time (MEASURED on this machine):
 5. If the engine's owner changes when a `dealt` row is written (today: once, on the tick the
    card's way is written, before it leaves), read `deal.ts` at its head first: a row that comes
    after its own start tick is started at once and counted in `noneLeft`.
-6. The one sample over -1 dB after the page's guard (above, "Two numbers"): nothing is to be done
-   unless the lead rules. The command that shows it is there; run it up to five times, it does not
-   show in every render.
+6. The one sample over -1 dB after the page's guard (above, "Two numbers"): ruled, B199. Change
+   nothing of the guard for it and keep the line the night guard prints. The command that shows
+   it is there; run it up to five times, it does not show in every render.
 7. Three worktrees of mine may still stand in /tmp (`before`, `trial`, `core`). `git worktree list`
    shows them; I remove them at my hand-over if no rerun is asked before it.
