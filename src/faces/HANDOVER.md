@@ -1,6 +1,6 @@
 # Hand-over of the faces' code: `src/faces/` and `pipeline/faces/`
 
-One file for both folders. Written by `faces_owner_three` (the third owner), Dec 2, 2026, 9:02 AM MT.
+One file for both folders. Written by `faces_owner_three` (the third owner), Dec 2, 2026, 9:07 AM MT.
 Branch: `agent/faces` (both folders live on it). Read first: `src/faces/CONTRACT.md` (the law of the
 face player), `pipeline/faces/FORMAT.md` (the file format), `pipeline/faces/README.md` (part "The cigar
 in the stills") and `kit/14-FACES.md` with its addenda. The second owner's record of the earlier heads
@@ -38,7 +38,8 @@ Nothing outside `src/faces/`, `pipeline/faces/`, `public/faces/`, `tests/faces*`
   sheets, the clips, the four faces. All of it went to the lead as attachments. Every one can be made
   again with the commands of section 9. Scratch worktrees on this machine, gone with it: `/tmp/look_new`
   (blender-look 7e4cad5), `/tmp/look_old` (1db259f), `/tmp/look_main` (main f7d299f), `/tmp/join27`
-  (scratch/join27, never pushed to). `out/work/look/ict_facekit/` of the clone holds the head built
+  (scratch/join27, never pushed to), `/tmp/look_collar` (blender-look c2997c4f, its head inside), `/tmp/head_1a5d7a5`
+  (the built head of 1a5d7a5e). `out/work/look/ict_facekit/` of the clone holds the head built
   from `main` c9eda71; `out/work/sal/` holds Sal's body built from it.
 - THE HEAD OF JOIN 27 IS THE HEAD OF `origin/agent/blender-look` 7e4cad5 (MEASURED: the same bytes,
   film sha256 c625a318819a752b). The reviewers of sets K and R named, on that head, an opening over
@@ -111,8 +112,17 @@ f139ec3aa7fb162c. MEASURED beside 7e4cad5 (= 5700592e = `main`), a worse number 
 - Film cigar rides on 47 shapes (46), longest 24.8 mm at `mouthRight` (24.7 at `jawOpen`); at `jawOpen`
   1 it moves -0.6, -13.9, -10.7 mm (0, -20.8, -13.3). Rough: 33 shapes, longest 17.5 mm at `jawOpen`.
 - The bake: 0 of 657 row files differ. Check and choice: the same numbers, line for line.
-The ten frames on it are in section 4. The builder pushed c2997c4f after it (the collar fades from 2
-to 14 mm, was 6 to 12; STATED by him, 8:58 AM MT): not built here, no frame drawn on it.
+The ten frames on it are in section 4.
+
+THE SECOND COLLAR HEAD, c2997c4f (the collar fades from 2 to 14 mm, was 6 to 12; STATED by the
+builder, 8:58 AM MT; not joined). Built by me unasked at 9:03 to 9:05 AM MT, 2 min 40 s: film sha256
+83e3de3a0af50348 (7,292,600 bytes), rough f923ae9102f3bd30. MEASURED: head gate 8 of 8; film at
+`jawOpen` 1 the cigar ends 7.5 mm from the 24 nearest skin points, rough 5.3; `cigar_skin.py`:
+`jawOpen` 0.25: 3 of 260 under the skin, deepest 11.25 mm; `viseme_U`: 6 under, deepest 9.04 mm,
+nearest outside 0.57 mm; `viseme_O`: 0 under; `jawOpen` 1: nearest 3.54 mm; the bake: 0 of 657 row
+files differ; check: no FAIL, closures 31 of 31, lip to teeth 25 of 25, jaw 30 of 30, lowest 0.66,
+median 0.782. Choice not run on it. Its ten frames are in section 4. The builder asked that the
+reviewers' pair stay 1a5d7a5e beside 5700592e.
 
 ## 4. The cigar in the stills, and what the ten frames show (item 2)
 
@@ -182,7 +192,19 @@ MEASURED at 8 pixels a millimetre, 5700592e to 1a5d7a5e:
 | 174 | 118 | 321 | 2,833 | 760 | 6.89 to 6.68 |
 | 178 | 1,621 | 1,712 | 10,814 | 1,295 | 6.55 to 6.37 |
 
-Pale pixels under the cigar on the collar head: 0 on every frame. The cigar's move at frame 49: 5.9
+THE SAME TEN FRAMES ON THE SECOND COLLAR HEAD, c2997c4f, drawn unasked at 8 pixels a millimetre
+(`out/work/faces/mouth9c/`, with sheets set-P, upper picture 5700592e, and set-Y, upper picture
+c2997c4f, and `key-P-Y.json`; not sent to reviewers). MEASURED, 5700592e / 1a5d7a5e / c2997c4f:
+under the cigar: 49: 933 / 1,122 / 806; 52: 45 / 76 / 115; 63: 57 / 199 / 151; 68: 117 / 338 / 274;
+87: 84 / 218 / 252; 131: 1,657 / 1,649 / 1,015; 167: 36 / 69 / 63; 170: 24 / 49 / 45; 174: 118 /
+321 / 229; 178: 1,621 / 1,712 / 1,090. So against 5700592e it is LARGER on 7 of 10 (52, 63, 68, 87,
+167, 170, 174) and smaller at 49, 131, 178; against 1a5d7a5e it is LARGER at 52 and 87.
+Over the cigar: 49: 8,709 / 1,213 / 1,107; 52: 613 / 224 / 245; 63: 1,404 / 545 / 488; 68: 249 / 55
+/ 37; 87: 2,067 / 461 / 467; 131: 10,837 / 1,350 / 1,069; 167: 161 / 64 / 61; 170: 131 / 49 / 46;
+174: 2,833 / 760 / 662; 178: 10,814 / 1,295 / 1,051. The groove's steepest side on c2997c4f: 6.99,
+7.42, 6.95, 2.17, 7.39, 6.50, 6.69, 5.30, 6.92, 6.40 (frames in order). Frame 68's opening: 390 pixels.
+
+Pale pixels under the cigar on the collar heads: 0 on every frame. The cigar's move at frame 49: 5.9
 mm down, 6.7 back, 2.4 sideways (before: 9.6 down, 7.5 back). At 8.4 pixels a millimetre every frame
 goes the same direction (`mouth9b/numbers.txt`). What the reviewers say of it: not told to me yet.
 
@@ -293,7 +315,7 @@ UNKNOWN from this machine (it answered 403 with a "Just a moment..." check page)
    with no `--look-from`, and commit `pipeline/faces/records/` and `public/faces/` if a byte changed.
    If the jaw tests of `tests/pipeline-faces.test.ts` fail on that head, the head is at fault (the
    lead's ruling of 6:57 AM MT); nothing is to be loosened.
-3. WHEN THE HEAD'S BUILDER SENDS ANOTHER CHANGED HEAD (B125; c2997c4f is pushed and not drawn) and
+3. WHEN THE HEAD'S BUILDER SENDS ANOTHER CHANGED HEAD (B125; c2997c4f is the newest drawn here) and
    the lead asks: build it in a worktree (section 9), then the gate, the bake, the check, the choice,
    `python3 pipeline/blender/look/cigar_skin.py <film.glb>`; then the ten frames the game's way on it
    and on the head it is set beside (on a fresh machine build both; one head's ten stills take 1 min 5 s
