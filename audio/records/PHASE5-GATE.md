@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 10:13 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 10:16 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -9,22 +9,20 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Sounds, every group but `shop` | 88 | 88 | 87 | 1 | 0 |
 | Review talking, rows of the 8 pieces | 76 | 76 | 76 | 0 | 0 |
 
-- Shipped files a set: 219 sound files, 76 voice files, 5 music files.
+- Shipped files a set: 221 sound files, 76 voice files, 5 music files.
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Named not shipped by the manifest: `menu.pick` take 1: 1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then
 
 ## 2. Rows that wait, with their planned cost
 
-- The buy menu's sounds (group `shop`): 44 rows of 44, 86 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 179.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.04 credits a second (the ledger): 2041 credits. Projection: 8573 + 2041 = 10614 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 7160 credits. Projection: 8573 + 7160 = 15733 of 25000.
+- The buy menu's sounds (group `shop`): 43 rows of 44, 85 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 177.5 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- At the measured price, 11.04 credits a second (the ledger): 2024 credits. Projection: 8590 + 2024 = 10614 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 7100 credits. Projection: 8590 + 7100 = 15690 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
-| `menu.pick` | perf | 1 | 1.5 | 17 | 60 |
 | `menu.tap` | perf | 4 | 2 | 24 | 80 |
 | `shop.under` | one | 2 | 5 | 56 | 200 |
 | `shop.slide` | perf | 3 | 4.5 | 51 | 180 |
@@ -74,18 +72,18 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 
 ## 3. The checks of kit/12, section 6, recorded for each kept file
 
-Kept takes that ship: 215 source files of 88 rows; shipped files read: 590 (two sets).
+Kept takes that ship: 217 source files of 89 rows; shipped files read: 594 (two sets).
 
 | Check | Recorded | Not recorded or not passed |
 | --- | --- | --- |
-| The take has its ledger row | 215 of 215 | none |
-| The row has its record `audio/records/<id>.md` | 88 of 88 | none |
-| The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 88 of 88 | none |
-| The manifest says the shipped piece's machine checks are passed | 219 of 219 | none |
-| The file that ships is read back from disk (decodes, length, sounds where its source does) | 590 of 590 | none |
+| The take has its ledger row | 217 of 217 | none |
+| The row has its record `audio/records/<id>.md` | 89 of 89 | none |
+| The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 89 of 89 | none |
+| The manifest says the shipped piece's machine checks are passed | 221 of 221 | none |
+| The file that ships is read back from disk (decodes, length, sounds where its source does) | 594 of 594 | none |
 | Loops: the join passes on the take | 7 of 7 | none |
 | Loops: the join is proven on the file that ships, in both sets | 7 of 7 | none |
-| Blind description by a tool on the record (`sounds-heard.json`) | 214 of 215 | fan.tick.take1.remake.wav |
+| Blind description by a tool on the record (`sounds-heard.json`) | 214 of 217 | fan.tick.take1.remake.wav, menu.pick.piece1.wav, menu.pick.piece2.wav |
 | Voice: the speech-to-text check on the record (`words-heard.json`) | 76 of 76 | none |
 | Voice: the timing check on the record | 76 of 76 recorded; 73 passed | not passed, shipped as they came (Decision B48): A5.07, C6.21, D1.13 |
 
@@ -102,9 +100,9 @@ Kept takes that ship: 215 source files of 88 rows; shipped files read: 590 (two 
 
 ## 4. The ledger
 
-- Rows (calls): 275. Credits charged, summed row by row: 8573. The last row's running total: 8573. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 273. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1912 of the 8573 spent, in 29 ledger rows.
+- Rows (calls): 276. Credits charged, summed row by row: 8590. The last row's running total: 8590. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 274. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 1895 of the 8590 spent, in 28 ledger rows.
 
 ## 5. The music lines
 

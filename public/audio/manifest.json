@@ -2698,6 +2698,31 @@
     }
    ]
   },
+  "menu.pick": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/menu.pick.1",
+     "seconds": 0.57,
+     "loop": null,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "menu.pick.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.pick.piece1.wav"
+    },
+    {
+     "file": "sfx/menu.pick.2",
+     "seconds": 0.37,
+     "loop": null,
+     "peakDb": -5.5,
+     "index": 1,
+     "id": "menu.pick.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/menu.pick.piece2.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7053,11 +7078,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "menu.pick",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -22938,6 +22958,130 @@
       }
      }
     }
+   },
+   {
+    "id": "menu.pick.1",
+    "row": "menu.pick",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/menu.pick.piece1.wav",
+    "take_file": "menu.pick.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.01,
+     "end": 0.58
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.54
+    },
+    "seconds": 0.57,
+    "held": 1,
+    "loudDb": -15.7,
+    "brightHz": 2014,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.pick.1.ogg",
+      "bytes": 8423,
+      "sha256": "b517b6ddcb43ef46",
+      "seconds": 0.57,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 27360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.570 s on disk against 0.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.pick.1.mp3",
+      "bytes": 14996,
+      "sha256": "16262a96dcb85af2",
+      "seconds": 0.57,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 27360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.570 s on disk against 0.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "menu.pick.2",
+    "row": "menu.pick",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/menu.pick.piece2.wav",
+    "take_file": "menu.pick.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.1,
+    "cut": {
+     "start": 0.05,
+     "end": 0.42
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.34
+    },
+    "seconds": 0.37,
+    "held": 1,
+    "loudDb": -15.6,
+    "brightHz": 2505,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/menu.pick.2.ogg",
+      "bytes": 5559,
+      "sha256": "889ad66f11072812",
+      "seconds": 0.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.5 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/menu.pick.2.mp3",
+      "bytes": 10388,
+      "sha256": "fe13bbdab1250cef",
+      "seconds": 0.37,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.370 s on disk against 0.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.5 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -31271,11 +31415,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "menu.pick",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
