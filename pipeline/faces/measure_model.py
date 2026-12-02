@@ -203,6 +203,25 @@ def describe_io(args):
     n = min(len(piece), len(span))
     diff = np.abs(piece[:n] - span[:n])
 
+    # does the jaw follow the loudness? (raw model output, not the mesh the build's check uses)
+    jaw_loudness = None
+    if model_names:
+        hop = RATE / 30.0
+        rms = np.array([np.sqrt(np.mean(long[0, int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12)
+                        for i in range(full.shape[0])])
+        jaw = full[:, model_names.index("jawOpen")]
+        best = max(((float(np.corrcoef(jaw[max(0, k):len(jaw) + min(0, k)],
+                                        rms[max(0, -k):len(rms) - max(0, k)])[0, 1]), k)
+                    for k in range(-6, 7)))
+        jaw_loudness = {
+            "what": "Pearson correlation of jawOpen with the loudness (RMS of each 1/30 s) over the 30 s clip; "
+                    "raw model output, not measured on a mesh",
+            "at_zero_shift": round(float(np.corrcoef(jaw, rms)[0, 1]), 4),
+            "best": round(best[0], 4),
+            "best_shift_frames_jaw_later_than_sound": best[1],
+            "jawOpen_max": round(float(jaw.max()), 4),
+        }
+
     # loud and quiet input, silence and noise: do values stay inside 0..1?
     ranges = {}
     rng = np.random.default_rng(0)
@@ -217,6 +236,18 @@ def describe_io(args):
         o = sess.run(None, {"audio_waveform": sig.astype(np.float32)})[0]
         ranges[label] = {"min": float(o.min()), "max": float(o.max()),
                          "all_within_0_and_1": bool(o.min() >= 0 and o.max() <= 1)}
+
+    # does the input level matter? (the same speech at a tenth of the level, and scaled to unit variance)
+    quiet = sess.run(None, {"audio_waveform": (long * 0.1).astype(np.float32)})[0][0]
+    unit = sess.run(None, {"audio_waveform": ((long - long.mean()) / long.std()).astype(np.float32)})[0][0]
+    level = {
+        "what": "the 30 s clip against itself at a tenth of the level, and scaled to zero mean and unit variance",
+        "input_peak": round(float(np.abs(long).max()), 4), "input_rms": round(float(long.std()), 4),
+        "tenth_level_mean_abs_difference": round(float(np.abs(quiet - full).mean()), 5),
+        "tenth_level_max_abs_difference": round(float(np.abs(quiet - full).max()), 5),
+        "unit_variance_mean_abs_difference": round(float(np.abs(unit - full).mean()), 5),
+        "unit_variance_max_abs_difference": round(float(np.abs(unit - full).max()), 5),
+    }
 
     per_shape = None
     names_cmp = None
@@ -266,6 +297,8 @@ def describe_io(args):
             "jawOpen_max_abs_difference": (round(float(diff[:, model_names.index("jawOpen")].max()), 5)
                                            if model_names else None),
         },
+        "jaw_against_loudness": jaw_loudness,
+        "input_level": level,
         "value_ranges": ranges,
         "shapes_that_move_on_speech_30s": (
             {"rule": "max minus min at least 0.02 over the 30 s of speech",

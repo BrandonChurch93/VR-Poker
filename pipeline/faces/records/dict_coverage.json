@@ -1,6 +1,6 @@
 {
  "what": "Phase 0: coverage of the game's spoken words by the CMU Pronouncing Dictionary. MEASURED by pipeline/faces/dict_coverage.py; exact entries only, no rules applied.",
- "measured_at_mountain_time": "2026-12-01 09:34 PM MST",
+ "measured_at_mountain_time": "2026-12-01 09:37 PM MST",
  "dictionary": {
   "address": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
   "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
@@ -61,18 +61,29 @@
  "counts": {
   "total_words": 2690,
   "distinct_words": 692,
-  "distinct_words_found": 686,
-  "distinct_words_missing": 6,
-  "distinct_share_found": 0.9913,
-  "word_uses_missing": 6,
-  "word_uses_share_found": 0.9978,
+  "distinct_words_found": 685,
+  "distinct_words_missing": 7,
+  "distinct_words_missing_by_exact_entry_alone": 6,
+  "distinct_words_found_only_through_hyphen_parts": 3,
+  "note": "distinct_words_missing counts a word spoken only in another language as missing even when an English entry has the same spelling (see FOREIGN_ROWS); the 'exact entry alone' count does not",
+  "distinct_share_found": 0.9899,
+  "word_uses_missing": 7,
+  "word_uses_share_found": 0.9974,
   "rows_with_a_missing_word": 5
  },
  "splitting": "lower case; curly apostrophes straightened; dashes and ellipses separate words; apostrophes kept inside, at the end and at the start of a word; a hyphenated word is found when the whole or every part has an entry",
  "missing_by_group": {
   "names": [],
   "dropped g": [],
-  "slang": [],
+  "slang": [
+   {
+    "word": "psst",
+    "times": 1,
+    "rows": [
+     "E8.01"
+    ]
+   }
+  ],
   "numbers and money": [
    {
     "word": "'74",
@@ -84,46 +95,51 @@
   ],
   "other": [
    {
+    "word": "dig",
+    "times": 1,
+    "rows": [
+     "D1.157"
+    ],
+    "kind": "foreign word: Swedish ('Jag älskar dig.'); an English entry with this spelling exists but is the wrong sound"
+   },
+   {
     "word": "felt's",
     "times": 1,
     "rows": [
      "C2.04"
-    ]
+    ],
+    "kind": "possessive or contraction of a word that is in the dictionary (felt)"
    },
    {
     "word": "jag",
     "times": 1,
     "rows": [
      "D1.157"
-    ]
-   },
-   {
-    "word": "lskar",
-    "times": 1,
-    "rows": [
-     "D1.157"
-    ]
+    ],
+    "kind": "foreign word: Swedish ('Jag älskar dig.')"
    },
    {
     "word": "opener's",
     "times": 1,
     "rows": [
      "C4.04"
-    ]
+    ],
+    "kind": "possessive or contraction of a word that is in the dictionary (opener)"
    },
    {
-    "word": "psst",
+    "word": "älskar",
     "times": 1,
     "rows": [
-     "E8.01"
-    ]
+     "D1.157"
+    ],
+    "kind": "foreign word: Swedish ('Jag älskar dig.')"
    }
   ]
  },
  "missing_group_counts": {
   "names": 0,
   "dropped g": 0,
-  "slang": 0,
+  "slang": 1,
   "numbers and money": 1,
   "other": 5
  },
@@ -169,11 +185,643 @@
  },
  "dropped_g_words_found_as_spelled": [],
  "names_check": {
-  "donnie": true,
-  "donnie's": false,
-  "sal": true,
-  "sal's": true,
-  "vince": true,
-  "vince's": true
+  "donnie": {
+   "in_dictionary": true,
+   "in_script": false
+  },
+  "donnie's": {
+   "in_dictionary": false,
+   "in_script": false
+  },
+  "sal": {
+   "in_dictionary": true,
+   "in_script": true
+  },
+  "sal's": {
+   "in_dictionary": true,
+   "in_script": true
+  },
+  "vince": {
+   "in_dictionary": true,
+   "in_script": true
+  },
+  "vince's": {
+   "in_dictionary": true,
+   "in_script": true
+  }
+ },
+ "capitalised_words_away_from_a_sentence_start": {
+  "florida": {
+   "in_dictionary": true,
+   "rows": [
+    "B9.06",
+    "D1.20",
+    "D4.05"
+   ]
+  },
+  "friday": {
+   "in_dictionary": true,
+   "rows": [
+    "B9.11"
+   ]
+  },
+  "grandma": {
+   "in_dictionary": true,
+   "rows": [
+    "D2.66"
+   ]
+  },
+  "hammer": {
+   "in_dictionary": true,
+   "rows": [
+    "D2.29"
+   ]
+  },
+  "lou": {
+   "in_dictionary": true,
+   "rows": [
+    "D1.19"
+   ]
+  },
+  "pride": {
+   "in_dictionary": true,
+   "rows": [
+    "D2.70"
+   ]
+  },
+  "sal": {
+   "in_dictionary": true,
+   "rows": [
+    "A13.08",
+    "B13.02",
+    "C10.13",
+    "E1.04",
+    "E1.08"
+   ]
+  },
+  "swedish": {
+   "in_dictionary": true,
+   "rows": [
+    "D1.154"
+   ]
+  },
+  "thursday": {
+   "in_dictionary": true,
+   "rows": [
+    "D1.42"
+   ]
+  },
+  "velvet": {
+   "in_dictionary": true,
+   "rows": [
+    "D2.29"
+   ]
+  },
+  "vince": {
+   "in_dictionary": true,
+   "rows": [
+    "C6.22",
+    "D2.107",
+    "E1.05",
+    "E5.08",
+    "E8.07"
+   ]
+  },
+  "vince's": {
+   "in_dictionary": true,
+   "rows": [
+    "E8.02"
+   ]
+  },
+  "you": {
+   "in_dictionary": true,
+   "rows": [
+    "E9.04"
+   ]
+  }
+ },
+ "found_words_with_more_than_one_pronunciation": {
+  "count": 135,
+  "count_where_the_sounds_differ_not_only_the_stress": 122,
+  "note": "the letters route has to pick one; the first entry is the dictionary's main one",
+  "words": {
+   "a": [
+    "AH0",
+    "EY1"
+   ],
+   "actually": [
+    "AE1 K CH UW2 AH0 L IY0",
+    "AE1 K CH L IY0",
+    "AE1 K SH AH0 L IY0"
+   ],
+   "again": [
+    "AH0 G EH1 N",
+    "AH0 G EY1 N"
+   ],
+   "already": [
+    "AO0 L R EH1 D IY0",
+    "AO0 R EH1 D IY0"
+   ],
+   "always": [
+    "AO1 L W EY2 Z",
+    "AO1 L W IY0 Z"
+   ],
+   "am": [
+    "AE1 M",
+    "EY1 EH1 M"
+   ],
+   "an": [
+    "AE1 N",
+    "AH0 N"
+   ],
+   "and": [
+    "AH0 N D",
+    "AE1 N D"
+   ],
+   "are": [
+    "AA1 R",
+    "ER0"
+   ],
+   "aren't": [
+    "AA1 R AH0 N T",
+    "AA1 R N T"
+   ],
+   "asked": [
+    "AE1 S K T",
+    "AE1 S T"
+   ],
+   "because": [
+    "B IH0 K AO1 Z",
+    "B IH0 K AH1 Z",
+    "B IH0 K AA1 Z",
+    "B IH0 K AH0 Z"
+   ],
+   "been": [
+    "B IH1 N",
+    "B AH0 N",
+    "B IH0 N"
+   ],
+   "bought": [
+    "B AA1 T",
+    "B AO1 T"
+   ],
+   "business": [
+    "B IH1 Z N AH0 S",
+    "B IH1 Z N IH0 S"
+   ],
+   "can": [
+    "K AE1 N",
+    "K AH0 N"
+   ],
+   "color": [
+    "K AH1 L ER0",
+    "K AO1 L ER0"
+   ],
+   "contest": [
+    "K AA1 N T EH0 S T",
+    "K AH0 N T EH1 S T"
+   ],
+   "cost": [
+    "K AA1 S T",
+    "K AO1 S T"
+   ],
+   "counted": [
+    "K AW1 N T IH0 D",
+    "K AW1 N IH0 D",
+    "K AW1 N AH0 D"
+   ],
+   "counting": [
+    "K AW1 N T IH0 NG",
+    "K AW1 N IH0 NG"
+   ],
+   "didn't": [
+    "D IH1 D AH0 N T",
+    "D IH1 D N T",
+    "D IH1 D AH0 N",
+    "D IH1 N T"
+   ],
+   "doctor": [
+    "D AA1 K T ER0",
+    "D AO1 K T ER0"
+   ],
+   "does": [
+    "D AH1 Z",
+    "D IH0 Z"
+   ],
+   "doesn't": [
+    "D AH1 Z AH0 N T",
+    "D AH1 Z AH0 N"
+   ],
+   "dogs": [
+    "D AA1 G Z",
+    "D AO1 G Z"
+   ],
+   "don't": [
+    "D OW1 N T",
+    "D OW1 N"
+   ],
+   "due": [
+    "D UW1",
+    "D Y UW1"
+   ],
+   "eventually": [
+    "IH0 V EH1 N CH AH0 W AH0 L IY0",
+    "IH0 V EH1 N SH AH0 L IY0",
+    "IY0 V EH1 N CH AH0 W AH0 L IY0",
+    "IY0 V EH1 N SH AH0 L IY0"
+   ],
+   "every": [
+    "EH1 V ER0 IY0",
+    "EH1 V R IY0"
+   ],
+   "family": [
+    "F AE1 M AH0 L IY0",
+    "F AE1 M L IY0"
+   ],
+   "fine": [
+    "F AY1 N",
+    "F IH1 N AH0"
+   ],
+   "florida": [
+    "F L AO1 R AH0 D AH0",
+    "F L AO1 R IH0 D AH0",
+    "F L AA1 R AH0 D AH0",
+    "F L AA1 R IH0 D AH0"
+   ],
+   "folded": [
+    "F OW1 L D AH0 D",
+    "F OW1 L D IH0 D"
+   ],
+   "for": [
+    "F AO1 R",
+    "F ER0",
+    "F R ER0"
+   ],
+   "forget": [
+    "F ER0 G EH1 T",
+    "F AO0 R G EH1 T"
+   ],
+   "friday": [
+    "F R AY1 D IY0",
+    "F R AY1 D EY2"
+   ],
+   "gentlemen": [
+    "JH EH1 N T AH0 L M IH0 N",
+    "JH EH1 N AH0 L M IH0 N"
+   ],
+   "get": [
+    "G EH1 T",
+    "G IH1 T"
+   ],
+   "gets": [
+    "G EH1 T S",
+    "G IH1 T S"
+   ],
+   "getting": [
+    "G EH1 T IH0 NG",
+    "G IH1 T IH0 NG"
+   ],
+   "going": [
+    "G OW1 IH0 NG",
+    "G OW1 IH0 N"
+   ],
+   "good": [
+    "G UH1 D",
+    "G IH0 D"
+   ],
+   "hands": [
+    "HH AE1 N D Z",
+    "HH AE1 N Z"
+   ],
+   "hero": [
+    "HH IH1 R OW0",
+    "HH IY1 R OW0"
+   ],
+   "him": [
+    "HH IH1 M",
+    "IH0 M"
+   ],
+   "hire": [
+    "HH AY1 ER0",
+    "HH AY1 R"
+   ],
+   "hundred": [
+    "HH AH1 N D R AH0 D",
+    "HH AH1 N D R IH0 D",
+    "HH AH1 N ER0 D",
+    "HH AH1 N D ER0 D"
+   ],
+   "i'm": [
+    "AY1 M",
+    "AH0 M"
+   ],
+   "interest": [
+    "IH1 N T R AH0 S T",
+    "IH1 N T R IH0 S T",
+    "IH1 N T ER0 AH0 S T",
+    "IH1 N T ER0 IH0 S T"
+   ],
+   "into": [
+    "IH1 N T UW0",
+    "IH0 N T UW1",
+    "IH0 N T AH0"
+   ],
+   "invented": [
+    "IH2 N V EH1 N T AH0 D",
+    "IH2 N V EH1 N T IH0 D"
+   ],
+   "isn't": [
+    "IH1 Z AH0 N T",
+    "IH0 Z AH0 N T",
+    "IH1 Z AH0 N"
+   ],
+   "jacket": [
+    "JH AE1 K AH0 T",
+    "JH AE1 K IH0 T"
+   ],
+   "just": [
+    "JH AH1 S T",
+    "JH IH0 S T"
+   ],
+   "last": [
+    "L AE1 S T",
+    "L AE1 S"
+   ],
+   "lengths": [
+    "L EH1 NG K TH S",
+    "L EH1 NG TH S"
+   ],
+   "listening": [
+    "L IH1 S AH0 N IH0 NG",
+    "L IH1 S N IH0 NG"
+   ],
+   "lot": [
+    "L AA1 T",
+    "L AO1 T"
+   ],
+   "mature": [
+    "M AH0 CH UH1 R",
+    "M AH0 T Y UH1 R"
+   ],
+   "mostly": [
+    "M OW1 S T L IY0",
+    "M OW1 S L IY0"
+   ],
+   "new": [
+    "N UW1",
+    "N Y UW1"
+   ],
+   "next": [
+    "N EH1 K S T",
+    "N EH1 K S"
+   ],
+   "nice": [
+    "N AY1 S",
+    "N IY1 S"
+   ],
+   "nobody": [
+    "N OW1 B AA2 D IY2",
+    "N OW1 B AH0 D IY0"
+   ],
+   "nobody's": [
+    "N OW1 B AA2 D IY2 Z",
+    "N OW1 B AH0 D IY0 Z"
+   ],
+   "on": [
+    "AA1 N",
+    "AO1 N"
+   ],
+   "or": [
+    "AO1 R",
+    "ER0"
+   ],
+   "our": [
+    "AW1 ER0",
+    "AW1 R",
+    "AA1 R"
+   ],
+   "pointed": [
+    "P OY1 N T IH0 D",
+    "P OY1 N AH0 D"
+   ],
+   "postcard": [
+    "P OW1 S T K AA2 R D",
+    "P OW1 S K AA2 R D"
+   ],
+   "practice": [
+    "P R AE1 K T AH0 S",
+    "P R AE1 K T IH0 S"
+   ],
+   "question": [
+    "K W EH1 S CH AH0 N",
+    "K W EH1 SH AH0 N"
+   ],
+   "raises": [
+    "R EY1 Z AH0 Z",
+    "R EY1 Z IH0 Z"
+   ],
+   "remember": [
+    "R IH0 M EH1 M B ER0",
+    "R IY0 M EH1 M B ER0"
+   ],
+   "respect": [
+    "R IH0 S P EH1 K T",
+    "R IY0 S P EH1 K T"
+   ],
+   "ruin": [
+    "R UW1 AH0 N",
+    "R UW1 IH0 N"
+   ],
+   "ruined": [
+    "R UW1 AH0 N D",
+    "R UW1 IH0 N D"
+   ],
+   "says": [
+    "S EH1 Z",
+    "S IH1 Z"
+   ],
+   "somebody": [
+    "S AH1 M B AA2 D IY0",
+    "S AH1 M B AH0 D IY2"
+   ],
+   "spirit": [
+    "S P IH1 R AH0 T",
+    "S P IH1 R IH0 T"
+   ],
+   "than": [
+    "DH AE1 N",
+    "DH AH0 N"
+   ],
+   "that": [
+    "DH AE1 T",
+    "DH AH0 T"
+   ],
+   "the": [
+    "DH AH0",
+    "DH AH1",
+    "DH IY0"
+   ],
+   "them": [
+    "DH EH1 M",
+    "DH AH0 M"
+   ],
+   "thirty": [
+    "TH ER1 D IY2",
+    "TH ER1 T IY2"
+   ],
+   "thursday": [
+    "TH ER1 Z D EY2",
+    "TH ER1 Z D IY0"
+   ],
+   "to": [
+    "T UW1",
+    "T IH0",
+    "T AH0"
+   ],
+   "today": [
+    "T AH0 D EY1",
+    "T UW0 D EY1"
+   ],
+   "touches": [
+    "T AH1 CH AH0 Z",
+    "T AH1 CH IH0 Z"
+   ],
+   "tourists": [
+    "T UH1 R AH0 S T S",
+    "T UH1 R IH0 S T S"
+   ],
+   "trying": [
+    "T R AY1 IH0 NG",
+    "T R AY1 NG"
+   ],
+   "tv": [
+    "T IY1 V IY1",
+    "T EH2 L AH0 V IH1 ZH AH0 N"
+   ],
+   "twenty": [
+    "T W EH1 N T IY0",
+    "T W EH1 N IY0"
+   ],
+   "twenty's": [
+    "T W EH1 N T IY0 Z",
+    "T W EH1 N IY0 Z"
+   ],
+   "use": [
+    "Y UW1 S",
+    "Y UW1 Z"
+   ],
+   "walk": [
+    "W AO1 K",
+    "W AA1 K"
+   ],
+   "want": [
+    "W AA1 N T",
+    "W AO1 N T"
+   ],
+   "was": [
+    "W AA1 Z",
+    "W AH0 Z"
+   ],
+   "wasn't": [
+    "W AA1 Z AH0 N T",
+    "W AH1 Z AH0 N T"
+   ],
+   "watch": [
+    "W AA1 CH",
+    "W AO1 CH"
+   ],
+   "we're": [
+    "W IY1 R",
+    "W IH1 R",
+    "W ER1"
+   ],
+   "what": [
+    "W AH1 T",
+    "HH W AH1 T"
+   ],
+   "what'd": [
+    "W AH1 T IH0 D",
+    "HH W AH1 T IH0 D"
+   ],
+   "what's": [
+    "W AH1 T S",
+    "HH W AH1 T S"
+   ],
+   "whatever": [
+    "W AH2 T EH1 V ER0",
+    "HH W AH2 T EH1 V ER0"
+   ],
+   "when": [
+    "W EH1 N",
+    "HH W EH1 N",
+    "W IH1 N",
+    "HH W IH1 N"
+   ],
+   "where": [
+    "W EH1 R",
+    "HH W EH1 R"
+   ],
+   "which": [
+    "W IH1 CH",
+    "HH W IH1 CH"
+   ],
+   "while": [
+    "W AY1 L",
+    "HH W AY1 L"
+   ],
+   "whiskey": [
+    "W IH1 S K IY0",
+    "HH W IH1 S K IY0"
+   ],
+   "whoa": [
+    "W OW1",
+    "HH W OW1",
+    "HH OW1"
+   ],
+   "why": [
+    "W AY1",
+    "HH W AY1"
+   ],
+   "why'd": [
+    "W AY1 D",
+    "HH W AY1 D"
+   ],
+   "with": [
+    "W IH1 DH",
+    "W IH1 TH",
+    "W IH0 TH",
+    "W IH0 DH"
+   ],
+   "won": [
+    "W AH1 N",
+    "W AA1 N"
+   ],
+   "wrestler": [
+    "R EH1 S AH0 L ER0",
+    "R EH1 S L ER0"
+   ],
+   "years": [
+    "Y IH1 R Z",
+    "Y ER0 Z"
+   ],
+   "you're": [
+    "Y UH1 R",
+    "Y UW1 R"
+   ],
+   "your": [
+    "Y AO1 R",
+    "Y UH1 R"
+   ],
+   "yours": [
+    "Y UH1 R Z",
+    "Y AO1 R Z",
+    "Y ER0 Z"
+   ],
+   "yourself": [
+    "Y ER0 S EH1 L F",
+    "Y UH0 R S EH1 L F",
+    "Y AO1 R S EH0 L F"
+   ]
+  }
  }
 }

@@ -1,0 +1,503 @@
+{
+ "what": "Starting table from the CMU Pronouncing Dictionary's 39 phonemes (ARPAbet, stress marks stripped) to the 15 speech shapes in faces.shapes.visemes. A starting point for the letters route, to be tuned on Sal's head; not yet tried on a mesh.",
+ "made": "Dec 1, 2026 (Mountain Time), Phase 0, by the faces helper",
+ "sources": {
+  "visemes": "https://developers.meta.com/vr/documentation/native/audio-ovrlipsync-viseme-reference/ (read Dec 1, 2026; the page carries an end-of-life notice and says it may be removed)",
+  "phonemes": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.phones (the 39 names and the class of each)"
+ },
+ "basis": {
+  "STATED": "Meta's page lists this sound in that viseme's row, or gives an example word there whose CMUdict pronunciation contains this phoneme (checked against the dictionary: MEASURED). meta_row quotes the row: name, phonemes, example words.",
+  "OWN": "Meta's page lists only a subset of sounds for each viseme ('Only a subset of phonemes are shown for each viseme', STATED there). This row is the helper's own reading of where the sound belongs; the note says why."
+ },
+ "fields": {
+  "viseme": "the shape to reach at the middle of the sound",
+  "glide_to": "diphthongs only: the shape the sound ends on; blend from viseme to glide_to across the sound. OWN reading on every row that has it.",
+  "lips_closed": "true where the build's check needs the lips to meet (faces.checks.lipsClosedOn)",
+  "lip_to_teeth": "true where the build's check needs the lower lip to meet the upper teeth (faces.checks.lipToTeethOn)"
+ },
+ "silence": {
+  "viseme": "viseme_sil",
+  "basis": "STATED",
+  "meta_row": "sil: neutral; (none - silence)",
+  "use": "between words where the timing shows a gap, and at the start and end of a line"
+ },
+ "checks": {
+  "lips_closed": [
+   "B",
+   "M",
+   "P"
+  ],
+  "lip_to_teeth": [
+   "F",
+   "V"
+  ],
+  "agrees_with": "config/showcase.json faces.checks.lipsClosedOn and lipToTeethOn"
+ },
+ "counts": {
+  "phonemes": 39,
+  "stated": 24,
+  "own": 15,
+  "visemes_used": [
+   "viseme_sil",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "visemes_unused": []
+ },
+ "open_points": [
+  "HH is better as a rule than a row (see its note).",
+  "AH0 (the unstressed 'uh') is the commonest vowel in speech; at full aa weight the men would over-open. Read the stress mark before stripping it and scale the weight.",
+  "ER, NG, AE and AO each have a second defensible choice, given in their notes; settle them on the head by the reviewers' 'which sound is it' test.",
+  "Flapped T and D between vowels ('better', 'little') are quick; DD at full length will look over-pronounced. A timing matter, not a table matter."
+ ],
+ "table": [
+  {
+   "phoneme": "AA",
+   "class": "vowel",
+   "example": "car",
+   "example_pronunciation": "K AA R",
+   "viseme": "viseme_aa",
+   "basis": "STATED",
+   "meta_row": "aa: A:, car",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "AE",
+   "class": "vowel",
+   "example": "bat",
+   "example_pronunciation": "B AE T",
+   "viseme": "viseme_aa",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Open front vowel; Meta lists no row for it. The open jaw of aa is the nearest of the 15. A wider, flatter aa (some E mixed in) is worth trying on the head."
+  },
+  {
+   "phoneme": "AH",
+   "class": "vowel",
+   "example": "but",
+   "example_pronunciation": "B AH T",
+   "viseme": "viseme_aa",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Covers both the stressed vowel of 'but' and the unstressed schwa (AH0). For AH0 use aa at reduced weight: the stress mark is stripped here, so the build should read it before stripping."
+  },
+  {
+   "phoneme": "AO",
+   "class": "vowel",
+   "example": "call",
+   "example_pronunciation": "K AO L",
+   "viseme": "viseme_O",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Open rounded back vowel ('call', 'four'). Rounded, so O rather than aa."
+  },
+  {
+   "phoneme": "AW",
+   "class": "vowel",
+   "example": "how",
+   "example_pronunciation": "HH AW",
+   "viseme": "viseme_aa",
+   "glide_to": "viseme_U",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Diphthong: starts open (aa), closes to rounded (U)."
+  },
+  {
+   "phoneme": "AY",
+   "class": "vowel",
+   "example": "my",
+   "example_pronunciation": "M AY",
+   "viseme": "viseme_aa",
+   "glide_to": "viseme_I",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Diphthong: starts open (aa), closes toward I."
+  },
+  {
+   "phoneme": "B",
+   "class": "stop",
+   "example": "bat",
+   "example_pronunciation": "B AE T",
+   "viseme": "viseme_PP",
+   "basis": "STATED",
+   "meta_row": "PP: p, b, m; put, bat, mat",
+   "lips_closed": true,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "CH",
+   "class": "affricate",
+   "example": "chair",
+   "example_pronunciation": "CH EH R",
+   "viseme": "viseme_CH",
+   "basis": "STATED",
+   "meta_row": "CH: tS, dZ, S; chair, join, she",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "D",
+   "class": "stop",
+   "example": "doll",
+   "example_pronunciation": "D AA L",
+   "viseme": "viseme_DD",
+   "basis": "STATED",
+   "meta_row": "DD: t, d; tip, doll",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "DH",
+   "class": "fricative",
+   "example": "that",
+   "example_pronunciation": "DH AE T",
+   "viseme": "viseme_TH",
+   "basis": "STATED",
+   "meta_row": "TH: th; think, that",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Meta's row names only 'th' but gives 'that' as an example word, whose first sound is DH."
+  },
+  {
+   "phoneme": "EH",
+   "class": "vowel",
+   "example": "bed",
+   "example_pronunciation": "B EH D",
+   "viseme": "viseme_E",
+   "basis": "STATED",
+   "meta_row": "E: e, bed",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "ER",
+   "class": "vowel",
+   "example": "sir",
+   "example_pronunciation": "S ER",
+   "viseme": "viseme_RR",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "R-coloured vowel ('sir', 'opener'). Lips as for R. When stressed, a short E before the RR may read better."
+  },
+  {
+   "phoneme": "EY",
+   "class": "vowel",
+   "example": "say",
+   "example_pronunciation": "S EY",
+   "viseme": "viseme_E",
+   "glide_to": "viseme_I",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Diphthong: E closing toward I."
+  },
+  {
+   "phoneme": "F",
+   "class": "fricative",
+   "example": "fat",
+   "example_pronunciation": "F AE T",
+   "viseme": "viseme_FF",
+   "basis": "STATED",
+   "meta_row": "FF: f, v; fat, vat",
+   "lips_closed": false,
+   "lip_to_teeth": true
+  },
+  {
+   "phoneme": "G",
+   "class": "stop",
+   "example": "gas",
+   "example_pronunciation": "G AE S",
+   "viseme": "viseme_kk",
+   "basis": "STATED",
+   "meta_row": "kk: k, g; call, gas",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "HH",
+   "class": "aspirate",
+   "example": "hand",
+   "example_pronunciation": "HH AE N D",
+   "viseme": "viseme_kk",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "A breath with no mouth shape of its own: the mouth is already in the shape of the vowel that follows. Best handled as a rule (take the next sound's shape at low weight); kk is only the table's fallback because it is the open-lipped, back-of-mouth shape."
+  },
+  {
+   "phoneme": "IH",
+   "class": "vowel",
+   "example": "tip",
+   "example_pronunciation": "T IH P",
+   "viseme": "viseme_I",
+   "basis": "STATED",
+   "meta_row": "I: ih, tip",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "IY",
+   "class": "vowel",
+   "example": "she",
+   "example_pronunciation": "SH IY",
+   "viseme": "viseme_I",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "The longer, tenser partner of IH; same spread lips."
+  },
+  {
+   "phoneme": "JH",
+   "class": "affricate",
+   "example": "join",
+   "example_pronunciation": "JH OY N",
+   "viseme": "viseme_CH",
+   "basis": "STATED",
+   "meta_row": "CH: tS, dZ, S; chair, join, she",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "K",
+   "class": "stop",
+   "example": "call",
+   "example_pronunciation": "K AO L",
+   "viseme": "viseme_kk",
+   "basis": "STATED",
+   "meta_row": "kk: k, g; call, gas",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "L",
+   "class": "liquid",
+   "example": "lot",
+   "example_pronunciation": "L AA T",
+   "viseme": "viseme_nn",
+   "basis": "STATED",
+   "meta_row": "nn: n, l; lot, not",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "M",
+   "class": "nasal",
+   "example": "mat",
+   "example_pronunciation": "M AE T",
+   "viseme": "viseme_PP",
+   "basis": "STATED",
+   "meta_row": "PP: p, b, m; put, bat, mat",
+   "lips_closed": true,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "N",
+   "class": "nasal",
+   "example": "not",
+   "example_pronunciation": "N AA T",
+   "viseme": "viseme_nn",
+   "basis": "STATED",
+   "meta_row": "nn: n, l; lot, not",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "NG",
+   "class": "nasal",
+   "example": "king",
+   "example_pronunciation": "K IH NG",
+   "viseme": "viseme_nn",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Nasal made at the back of the mouth (where kk is made). From outside it reads as a nasal with open lips, so nn; kk is the other defensible choice."
+  },
+  {
+   "phoneme": "OW",
+   "class": "vowel",
+   "example": "toe",
+   "example_pronunciation": "T OW",
+   "viseme": "viseme_O",
+   "glide_to": "viseme_U",
+   "basis": "STATED",
+   "meta_row": "O: oh, toe",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "The viseme is STATED. The glide toward U at the end is OWN reading."
+  },
+  {
+   "phoneme": "OY",
+   "class": "vowel",
+   "example": "join",
+   "example_pronunciation": "JH OY N",
+   "viseme": "viseme_O",
+   "glide_to": "viseme_I",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Diphthong: rounded O closing toward I."
+  },
+  {
+   "phoneme": "P",
+   "class": "stop",
+   "example": "put",
+   "example_pronunciation": "P UH T",
+   "viseme": "viseme_PP",
+   "basis": "STATED",
+   "meta_row": "PP: p, b, m; put, bat, mat",
+   "lips_closed": true,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "R",
+   "class": "liquid",
+   "example": "red",
+   "example_pronunciation": "R EH D",
+   "viseme": "viseme_RR",
+   "basis": "STATED",
+   "meta_row": "RR: r, red",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "S",
+   "class": "fricative",
+   "example": "sir",
+   "example_pronunciation": "S ER",
+   "viseme": "viseme_SS",
+   "basis": "STATED",
+   "meta_row": "SS: s, z; sir, zeal",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "SH",
+   "class": "fricative",
+   "example": "she",
+   "example_pronunciation": "SH IY",
+   "viseme": "viseme_CH",
+   "basis": "STATED",
+   "meta_row": "CH: tS, dZ, S; chair, join, she",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "T",
+   "class": "stop",
+   "example": "tip",
+   "example_pronunciation": "T IH P",
+   "viseme": "viseme_DD",
+   "basis": "STATED",
+   "meta_row": "DD: t, d; tip, doll",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "TH",
+   "class": "fricative",
+   "example": "think",
+   "example_pronunciation": "TH IH NG K",
+   "viseme": "viseme_TH",
+   "basis": "STATED",
+   "meta_row": "TH: th; think, that",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "UH",
+   "class": "vowel",
+   "example": "book",
+   "example_pronunciation": "B UH K",
+   "viseme": "viseme_U",
+   "basis": "STATED",
+   "meta_row": "U: ou, book",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "UW",
+   "class": "vowel",
+   "example": "you",
+   "example_pronunciation": "Y UW",
+   "viseme": "viseme_U",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "The longer, tenser partner of UH; same rounded lips, tighter."
+  },
+  {
+   "phoneme": "V",
+   "class": "fricative",
+   "example": "vat",
+   "example_pronunciation": "V AE T",
+   "viseme": "viseme_FF",
+   "basis": "STATED",
+   "meta_row": "FF: f, v; fat, vat",
+   "lips_closed": false,
+   "lip_to_teeth": true
+  },
+  {
+   "phoneme": "W",
+   "class": "semivowel",
+   "example": "watch",
+   "example_pronunciation": "W AA CH",
+   "viseme": "viseme_U",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Glide made with rounded lips; a short, tight U."
+  },
+  {
+   "phoneme": "Y",
+   "class": "semivowel",
+   "example": "you",
+   "example_pronunciation": "Y UW",
+   "viseme": "viseme_I",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "Glide made with spread lips; a short I."
+  },
+  {
+   "phoneme": "Z",
+   "class": "fricative",
+   "example": "zeal",
+   "example_pronunciation": "Z IY L",
+   "viseme": "viseme_SS",
+   "basis": "STATED",
+   "meta_row": "SS: s, z; sir, zeal",
+   "lips_closed": false,
+   "lip_to_teeth": false
+  },
+  {
+   "phoneme": "ZH",
+   "class": "fricative",
+   "example": "measure",
+   "example_pronunciation": "M EH ZH ER",
+   "viseme": "viseme_CH",
+   "basis": "OWN",
+   "lips_closed": false,
+   "lip_to_teeth": false,
+   "note": "The voiced partner of SH, which Meta puts in CH."
+  }
+ ]
+}

@@ -42,9 +42,13 @@ DICT_SHA256 = "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
 # checked against the list the first run printed. A missing word not named here falls to the rules
 # below (digits -> numbers and money; ends in in' -> dropped g; else "other").
 NAMES = {"sal", "sal's", "vince", "vince's", "donnie", "donnie's"}
-SLANG = set()
+SLANG = {"psst"}
+# Rows spoken in another language (own reading of the row). Their words are listed as missing even
+# when an English entry with the same spelling exists, because that entry is the wrong sound.
+FOREIGN_ROWS = {"D1.157": "Swedish ('Jag \u00e4lskar dig.')"}
 
-TOKEN = re.compile(r"[a-z0-9']+(?:-[a-z0-9']+)*")
+# letters (any alphabet, so \u00e4 stays in its word), digits and apostrophes; hyphens join parts
+TOKEN = re.compile(r"[^\W_']*(?:'[^\W_']*)*(?:-[^\W_']*(?:'[^\W_']*)*)*")
 
 
 def load_dict(path):
@@ -67,8 +71,7 @@ def words_of(text):
     out = []
     for tok in TOKEN.findall(t):
         tok = tok.strip("-")
-        tok = re.sub(r"^'+(?=$)", "", tok)
-        if tok and tok != "'":
+        if tok.strip("'"):
             out.append(tok)
     return out
 
@@ -82,6 +85,15 @@ def lookup(word, d):
         miss = [p for p in parts if p not in d]
         return (not miss), ("parts" if not miss else "missing"), miss
     return False, "missing", [word]
+
+
+def kind_of_other(word, d, foreign_words):
+    if word in foreign_words:
+        return "foreign word: " + FOREIGN_ROWS[foreign_words[word][0]] + (
+            "; an English entry with this spelling exists but is the wrong sound" if word in d else "")
+    if word.endswith("'s") and word[:-2] in d:
+        return "possessive or contraction of a word that is in the dictionary (" + word[:-2] + ")"
+    return "no entry"
 
 
 def group_of(word, d):
@@ -115,16 +127,25 @@ def main():
     count = Counter()
     where = defaultdict(list)
     hyphenated = {}
+    foreign_words = defaultdict(list)
+    capitalised = defaultdict(set)      # words written with a capital away from a sentence start
     for r in spoken_rows:
         for w in words_of(r["spoken"]):
             total += 1
             count[w] += 1
             if r["id"] not in where[w]:
                 where[w].append(r["id"])
+            if r["id"] in FOREIGN_ROWS and r["id"] not in foreign_words[w]:
+                foreign_words[w].append(r["id"])
+        for m in re.finditer(r"(?<![.!?\u2014\u2026\"] )(?<!^)\b([A-Z][a-z]+(?:'s)?)\b", r["spoken"]):
+            if m.group(1) != "I":
+                capitalised[m.group(1).lower()].add(r["id"])
 
     found, missing = [], []
     for w in sorted(count):
         ok, how, miss = lookup(w, d)
+        if w in foreign_words and set(where[w]) <= set(foreign_words[w]):
+            ok = False                   # only ever spoken in the other language
         if "-" in w:
             hyphenated[w] = {"whole_in_dictionary": w in d,
                              "parts": {p: (p in d) for p in w.split("-")}, "rows": where[w]}
@@ -137,7 +158,15 @@ def main():
             entry["full_form_in_dictionary"] = w[:-1] + "g"
         if "-" in w:
             entry["parts_missing"] = [p for p in w.split("-") if p not in d]
-        groups[group_of(w, d)].append(entry)
+        g = group_of(w, d)
+        if g == "other":
+            entry["kind"] = kind_of_other(w, d, foreign_words)
+        groups[g].append(entry)
+
+    several = {w: [" ".join(p) for p in d[w]] for w in found if w in d and len(d[w]) > 1}
+    # same spelling, different sound AND the vowels or consonants differ (not only the stress marks)
+    several_real = {w: v for w, v in several.items()
+                    if len({re.sub(r"\d", "", x) for x in v}) > 1}
 
     # dropped-g words that ARE in the dictionary, for the record (the dictionary lists many)
     dropped_g_found = sorted(w for w in found if w.endswith("in'"))
@@ -166,6 +195,10 @@ def main():
             "distinct_words": len(count),
             "distinct_words_found": len(found),
             "distinct_words_missing": len(missing),
+            "distinct_words_missing_by_exact_entry_alone": len([w for w in missing if w not in d]),
+            "distinct_words_found_only_through_hyphen_parts": len([w for w in found if w not in d]),
+            "note": "distinct_words_missing counts a word spoken only in another language as missing even when an "
+                    "English entry has the same spelling (see FOREIGN_ROWS); the 'exact entry alone' count does not",
             "distinct_share_found": round(len(found) / len(count), 4),
             "word_uses_missing": missing_tokens,
             "word_uses_share_found": round(1 - missing_tokens / total, 4),
@@ -181,7 +214,15 @@ def main():
         "rows_with_a_missing_word": rows_touched,
         "hyphenated_words": hyphenated,
         "dropped_g_words_found_as_spelled": dropped_g_found,
-        "names_check": {n: (n in d) for n in sorted(NAMES)},
+        "names_check": {n: {"in_dictionary": n in d, "in_script": n in count} for n in sorted(NAMES)},
+        "capitalised_words_away_from_a_sentence_start": {
+            w: {"in_dictionary": w in d, "rows": sorted(ids)} for w, ids in sorted(capitalised.items())},
+        "found_words_with_more_than_one_pronunciation": {
+            "count": len(several),
+            "count_where_the_sounds_differ_not_only_the_stress": len(several_real),
+            "note": "the letters route has to pick one; the first entry is the dictionary's main one",
+            "words": several_real,
+        },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -190,6 +231,8 @@ def main():
         print(g, len(items), [(e["word"], e["rows"]) for e in items])
     print("hyphenated", hyphenated)
     print("dropped g found as spelled", dropped_g_found)
+    print("capitalised", {w: v["in_dictionary"] for w, v in record["capitalised_words_away_from_a_sentence_start"].items()})
+    print("several pronunciations", len(several), len(several_real))
 
 
 if __name__ == "__main__":
