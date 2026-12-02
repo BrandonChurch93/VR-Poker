@@ -2032,5 +2032,12 @@
     "dialogue_input_index": 5
    }
   ]
- }
+ },
+ "recuts": [
+  {
+   "when": "Dec 2, 2026, 2:36:02 AM MT",
+   "reason": "the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of",
+   "moved": []
+  }
+ ]
 }

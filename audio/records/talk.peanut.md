@@ -41,3 +41,31 @@
 - The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence, kept under `audio/voice/cuts/` (they do not ship). `npm run sound -- ship` encodes each into the two sets the game loads (`audio/FORMAT.json`, key `game`)
 - Wrong words by a speech-to-text check: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Take 1, cut again (Dec 2, 2026, 2:36:02 AM MT)
+
+- Why: the lead's Decision B23: cut, then cut again at no cost (kit/addenda/004) before the scene's one remake is thought of
+- No call was made and no credits were spent. The kept scene and its kept timing data were measured and cut again: `npm run sound -- scene --piece peanut --recut "<why>"`
+- Scene: `audio/voice/source/peanut.take1.wav` (1482284 bytes, sha256 8d30b242763bcd43), 15.440 s
+- Rows cut again, with their times before and after (seconds in the scene; `kit/addenda/004-voice-cuts.md`): none
+- Rows whose cut did not move: C6.19, C6.20, C6.21, C6.22, C6.23, C6.24
+- The cuts as they are now (seconds in the scene): 
+  - C6.19 (Donnie): cut 0.000 to 2.969 (2.969 s); words 0.080 to 2.969; then a silence of 0.120 s, cut at 2.970; file `audio/voice/cuts/C6.19.wav`
+  - C6.20 (Sal): cut 2.970 to 9.100 (6.130 s); words 3.120 to 7.400; then a silence of 0.460 s, cut at 9.210; file `audio/voice/cuts/C6.20.wav`
+  - C6.21 (Vince): cut 9.410 to 10.088 (0.678 s); words 9.520 to 10.088; then a silence of 0.170 s, cut at 10.115; file `audio/voice/cuts/C6.21.wav`
+  - C6.22 (Sal): cut 10.120 to 11.845 (1.725 s); words 10.160 to 11.848; then a silence of 0.110 s, cut at 11.845; file `audio/voice/cuts/C6.22.wav`
+  - C6.23 (Donnie): cut 11.845 to 14.565 (2.720 s); words 11.920 to 14.568; then NO SILENCE, cut at the quietest slice, 14.565: that slice (0.01 s) is 39.5 dB under the scene's peak (silence is 40 dB under it), and the gap between the two rows' words by the timing data is 0.080 s; file `audio/voice/cuts/C6.23.wav`
+  - C6.24 (Vince): cut 14.565 to 15.440 (0.875 s); words 14.640 to 15.520; file `audio/voice/cuts/C6.24.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -0.9 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 6 of 6 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - FAIL: each cut is placed in silence: 4 of 5 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: after C6.23; the shortest silence that was cut in is 0.000 s; a file that starts or ends on sound: C6.24
+  - FAIL: no word is clipped: by the timing data every word of 6 of 6 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 53.3 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (C6.24)
+  - FAIL: the timing data covers the words that are said: 139 of 139 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a time outside the scene's 15.440 s: C6.24; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 6 of 6 rows (another voice named: none)
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): C6.19 0.05 s against 1.20 s; C6.20 0.14 s against 2.07 s; C6.21 0.00 s against 2.20 s; C6.22 0.01 s against 1.13 s; C6.23 0.07 s against 1.33 s; C6.24 0.08 s against 1.07 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 6 of 6 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-40.9 dB: 40 dB under the scene's peak) where the scene is not (C6.19 -1.0 dB against -1.0 dB; C6.20 -0.9 dB against -0.9 dB; C6.21 -6.2 dB against -6.2 dB; C6.22 -4.6 dB against -4.6 dB; C6.23 -1.3 dB against -1.3 dB; C6.24 -1.6 dB against -1.6 dB); files that do not: none
+- Rows that failed a check: C6.23, C6.24
+- Wrong words by a speech-to-text check: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
