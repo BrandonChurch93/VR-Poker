@@ -193,6 +193,14 @@
      "peakDb": -10.5,
      "id": "money.rake.1",
      "take": 1
+    },
+    {
+     "file": "sfx/money.rake.2",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -1,
+     "id": "money.rake.2",
+     "take": 2
     }
    ]
   },
@@ -1421,6 +1429,57 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.2 dB against -11.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "money.rake.2",
+    "row": "money.rake",
+    "kind": "one",
+    "group": "cards",
+    "take": 2,
+    "source": "audio/sfx/source/money.rake.take2.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "sounding": {
+     "start": 0.05,
+     "end": 2.61
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/money.rake.2.ogg",
+      "bytes": 45411,
+      "sha256": "47e4fa0eadc94388",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/money.rake.2.mp3",
+      "bytes": 73172,
+      "sha256": "c1aedf123aefb4f1",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
        ]
       }
      }
