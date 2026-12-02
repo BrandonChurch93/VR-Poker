@@ -55,6 +55,10 @@ export interface ConvolverLike extends NodeLike {
   buffer: BufferLike | null;
   normalize: boolean;
 }
+export interface ShaperLike extends NodeLike {
+  curve: Float32Array | null;
+  oversample: string;
+}
 export interface ListenerLike {
   readonly positionX?: ParamLike;
   readonly positionY?: ParamLike;
@@ -83,4 +87,5 @@ export interface AudioLike {
   createPanner(): PannerLike;
   createBiquadFilter(): FilterLike;
   createConvolver(): ConvolverLike;
+  createWaveShaper(): ShaperLike;
 }
