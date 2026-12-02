@@ -5,10 +5,44 @@
   "shutterFraction": 0.5,
   "shutterNote": "The share of a drawn frame's time the film shutter is open (0.5 is the usual half-open film shutter). The tier's samples are spread over it for hands, loose things, smoke and light. The men are stepped and get no blur.",
   "lightGroups": {
-    "lamp": { "colour": "#ffd9a0", "strength": 9.0, "angleDegrees": 58, "softness": 0.55, "shadowMapPx": 2048 },
-    "neon": { "colour": "#ff3b5c", "strength": 1.2 },
-    "fill": { "sky": "#6a5a4a", "ground": "#120c08", "strength": 0.5 }
+    "lamp": {
+      "colour": "#ffd9a0",
+      "strength": 9.0,
+      "angleDegrees": 58,
+      "softness": 0.55,
+      "shadowMapPx": 2048
+    },
+    "neon": {
+      "colour": "#ff3b5c",
+      "strength": 1.2
+    },
+    "fill": {
+      "sky": "#6a5a4a",
+      "ground": "#120c08",
+      "strength": 0.5
+    }
   },
-  "smoke": { "amount": 0.35, "layers": 24 },
-  "background": "#0b0806"
+  "smoke": {
+    "amount": 0.35,
+    "layers": 24
+  },
+  "background": "#0b0806",
+  "grade": {
+    "gain": [
+      1,
+      1,
+      1
+    ],
+    "lift": [
+      0,
+      0,
+      0
+    ],
+    "saturation": 1
+  },
+  "lens": {
+    "radiusM": 0.0015,
+    "focusM": 1.25,
+    "note": "A thin lens for the sampler: the radius of the opening in metres and the distance in focus from the seat. Starting numbers for the test scene; 0 is a pinhole."
+  }
 }
