@@ -15,7 +15,7 @@ import { gainOfForce, pieceOfForce, poolOfForce, rankedOf, sounding } from "../s
 import { createSoundSystem, soundOfHappening } from "../src/sound/system";
 import { TUNING } from "../src/sound/tuning";
 // @ts-expect-error a plain script of node, with no types of its own
-import { dealTable, tableText } from "../src/sound/testing/dealtable.mjs";
+import { dealTable, offValues, summaryText, tableText } from "../src/sound/testing/dealtable.mjs";
 
 const HZ = clockNumbers(config).tickHz;
 const ctxOf = (seed: number): Ctx => ({ config, random: createRandom(seed), clock: clockNumbers(config) });
@@ -157,6 +157,24 @@ describe("the deal: the table of the proof (npm run sound:dealtable)", () => {
     const text = tableText("a made-up hand", t, dealCounts(world));
     expect(text).toContain("Cards: 26. Sounds of cards.deal in the log: 26. EQUAL.");
     expect(text.split("\n").filter((l: string) => l.startsWith("| card."))).toHaveLength(26);
+  });
+  it("the counts of every kept take stand in one place, one line a take, made from the records (the lead, 11:18 AM MT)", () => {
+    const hand = handPlan(4068);
+    const { world } = playHand(2, hand);
+    const t = dealTable({ cards: hand.rows, sound: world.sound.events, hz: HZ, markSeconds: TUNING.dealMarkSeconds, pieceSeconds });
+    const plan = dealCounts(world);
+    const record = { preset: "made.up", seed: 2, tree: "abc1234", made: "now", counts: t.counts, plan, rows: t.rows, text: tableText("a made-up hand", t, plan) };
+    const short = { ...record, preset: "made.short", counts: { ...t.counts, sounds: 25 } };
+    const text = summaryText([record, short]);
+    const lines = text.split("\n").filter((l: string) => l.startsWith("| made."));
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain(`| made.up, seed 2 | abc1234 | 26 | 26 | yes, one a card | 0, ${t.counts.sameAsBeforeInLog} | 0 | `);
+    expect(lines[0]).toContain(`| ${plan.shutOut} | ${plan.noneLeft} |`);
+    expect(lines[1]).toContain("| 26 | 25 | NO |");
+    // Every value the marks take is named with its count, and the counts add up to the cards.
+    const values = offValues(t.rows);
+    expect([...values.matchAll(/\((\d+)\)/g)].reduce((n, m) => n + Number(m[1]), 0)).toBe(26);
+    expect(text.split("\n").filter((l: string) => l.startsWith("## The cards dealt"))).toHaveLength(2);
   });
 
   it("says so when a card has no sound, when a sound has no card, and when two cards in a row share a piece", () => {
