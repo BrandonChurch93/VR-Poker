@@ -265,6 +265,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
 
   // ---- the graph that never changes ----
   const master = gainNode(0);
+  // THE MASTER'S LEVEL (the manager's call M41, point 2): mix.pageMasterDb, 0 dB today. It is the one
+  // number by which everything the page plays can be tried lower at Review stop 2. No level is moved by it now.
+  const masterLevel = gainOfDb(config.mix.pageMasterDb);
   // The guard (decision B74): a fixed curve between the master and the output. Under
   // mix.truePeakMaxDb it changes nothing; over it, it holds the sum of many sounds under full scale.
   const shaper = guard ? audio.createWaveShaper() : null;
@@ -584,7 +587,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     async resume() {
       running = true;
       if (audio.state !== "running") await audio.resume();
-      ramp(master.gain, 1, TUNING.bedFadeSeconds);
+      ramp(master.gain, masterLevel, TUNING.bedFadeSeconds);
     },
     /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
     standUp() {
@@ -638,6 +641,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
     master,
+    /** What the master opens to at "Sit down": mix.pageMasterDb as a plain factor. 1 at 0 dB. */
+    masterLevel,
     /** For tests and measures: the room's feeds (taken before the place), the room itself, and its return (at 0 the room is out and the mix is dry). */
     room: { feeds, node: room, back: roomReturn },
     /** For tests and measures: the guard at the master, or null when it was left out. */

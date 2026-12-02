@@ -2,12 +2,12 @@
 // time. These tests say what was built, connected and started; nobody here can hear, and none of
 // them says how anything sounds.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { addSound, type FrameInfo, type SoundEvent, type World } from "../src/core/world";
 import { busOf, createSound, levelClassOf, SOUND } from "../src/sound/index";
 import { radioRound } from "../src/sound/radio";
 import { roomEars, roomTailOverDryDb } from "../src/sound/room";
-import { guardCounter, guardCurve, guardOut } from "../src/sound/player";
+import { createPlayer, guardCounter, guardCurve, guardOut } from "../src/sound/player";
 import { FakeAnalyser, FakeAudio, FakeConvolver, FakeFilter, FakeGain, FakeNode, FakePanner, FakeShaper, FakeSource, settle, type FakeBuffer } from "../src/sound/testing/fake-audio";
 import { madeUpSite, stepNight, type NightOptions, type SiteOptions } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
@@ -77,6 +77,22 @@ describe("silent until Sit down", () => {
     expect(audio.starts.length).toBeGreaterThan(4);
     expect((sound.parts().player?.master as FakeGain).gain.value).toBe(1);
     expect((sound.parts().player?.master as FakeGain).reaches(audio.destination)).toBe(true);
+  });
+  it("opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2)", async () => {
+    expect(config.mix.pageMasterDb).toBe(0);
+    const { sound } = await page({}, false);
+    expect(sound.parts().player?.masterLevel).toBe(1);
+    // The player reads the config's number and nothing else: with another number the master opens to it.
+    const loader = sound.parts().loader as NonNullable<ReturnType<typeof sound.parts>["loader"]>;
+    for (const db of [-3.5, 0, -6]) {
+      const audio = new FakeAudio();
+      const player = createPlayer({ audio, loader, config: { ...config, mix: { ...config.mix, pageMasterDb: db } }, clock: clockNumbers(config) });
+      expect((player.master as FakeGain).gain.value).toBe(0);
+      await player.resume();
+      audio.advance(1);
+      expect(player.masterLevel).toBeCloseTo(Math.pow(10, db / 20), 12);
+      expect((player.master as FakeGain).gain.value).toBeCloseTo(Math.pow(10, db / 20), 9);
+    }
   });
   it("is silent again when the player stands up, and plays again at the next press", async () => {
     const { audio, sound, night } = await page();

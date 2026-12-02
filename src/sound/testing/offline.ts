@@ -110,7 +110,7 @@ export const renderRow = async (job: RowJob, keep = false): Promise<RowAnswer> =
   await player.resume();
   // The master is open from the first sample: the fade of the press is not what is measured.
   player.master.gain.cancelScheduledValues(0);
-  player.master.gain.setValueAtTime(1, 0);
+  player.master.gain.setValueAtTime(player.masterLevel, 0);
   if (!job.room) {
     player.room.back.gain.cancelScheduledValues(0);
     player.room.back.gain.setValueAtTime(0, 0);
@@ -286,7 +286,7 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   const player = createPlayer({ audio: asAudio(ctx), loader: held(pieces, buffers), config, clock, guard: options.guard !== false });
   await player.resume();
   player.master.gain.cancelScheduledValues(0);
-  player.master.gain.setValueAtTime(1, 0);
+  player.master.gain.setValueAtTime(player.masterLevel, 0);
   if (options.room === false) {
     player.room.back.gain.cancelScheduledValues(0);
     player.room.back.gain.setValueAtTime(0, 0);
