@@ -49,6 +49,15 @@ export function loadAll({ dict = null, needDict = true, soundFrom = null, lookFr
   return { config, rows, manifest, data, rowMoods, own, presets, dict, soundRoot, soundFrom, lookFrom, heads };
 }
 
+/**
+ * Whether a row's timing record carries no word (kit/addenda/013, section 3.5: a line sent as a sound, "[...] ...").
+ * So when the record's `words` is empty and none of its timed characters is a letter or a digit. Such a row is
+ * baked as a wordless sound over its whole cut: no mouth shape is hung on a letter time, whatever its caption says.
+ */
+export function recordHasNoWord(t) {
+  return !t.words && !(t.characters || []).some((c) => /[\p{L}\p{N}]/u.test(c.c || ""));
+}
+
 /** The voice of a row, or null when it has none yet. */
 export function voiceOf(all, row) {
   const item = all.manifest.items && all.manifest.items[row.id];
@@ -62,18 +71,20 @@ export function voiceOf(all, row) {
   const t = JSON.parse(timingText), wav = readWav(inSound(wavFile));
   // the checked timing (kit/addenda/009, section 4): the manifest's items.<row>.timing, the same in the timing file
   const timing = item.timing || t.timing || null;
-  return { ...wav, wavFile, wavPath: inSound(wavFile), wavSeconds: wav.seconds, seconds: piece.seconds, characters: t.characters || [], wordTimes: (timing && timing.words) || t.wordTimes || null, timing, timingFile, timingSha: sha16(timingText), soundSha: sha16(wavBytes) };
+  return { ...wav, wavFile, wavPath: inSound(wavFile), wavSeconds: wav.seconds, seconds: piece.seconds, characters: t.characters || [], wordTimes: (timing && timing.words) || t.wordTimes || null, timing, timingFile, timingSha: sha16(timingText), soundSha: sha16(wavBytes), noWord: recordHasNoWord(t) };
 }
 
 /** Make one row's file and record in memory. `voice` false forces the silent way (a test uses it). */
 export function makeRow(all, row, { route = "letters", model = null, voice = undefined } = {}) {
   if (!all.rowMoods || !all.rowMoods.rows[row.id]) throw new Error(`row ${row.id} has no mood in pipeline/faces/row_moods.json; run: npm run faces -- moods`);
   const v = voice === undefined ? voiceOf(all, row) : voice;
-  const words = pronounce(row, all.dict, all.own);
-  const made = perform({ row, config: all.config, data: { ...all.data, rowMood: all.rowMoods.rows[row.id], presets: all.presets[row.speaker].presets, ownSheet: all.presets[row.speaker].sha !== null }, words, voice: v, route, model, wordsSha: row.spoken ? sha16(row.spoken) : null });
+  const noWord = !!(v && v.noWord);
+  const words = noWord ? [] : pronounce(row, all.dict, all.own);
+  const made = perform({ noWord, row, config: all.config, data: { ...all.data, rowMood: all.rowMoods.rows[row.id], presets: all.presets[row.speaker].presets, ownSheet: all.presets[row.speaker].sha !== null }, words, voice: v, route, model, wordsSha: row.spoken ? sha16(row.spoken) : null });
   if (v && Math.abs(v.wavSeconds - v.seconds) > 0.03) made.record.warnings.push(`the sound read is ${v.wavSeconds.toFixed(3)} s long, the manifest says ${v.seconds} s`);
   made.record.presets = all.presets[row.speaker].from;
   made.record.rules = RULES;
+  if (noWord && row.spoken) made.record.timingRecordHasNoWord = true;
   if (v) made.record.sound = v.wavFile;
   return { ...made, text: fileText(made.file), voice: v };
 }

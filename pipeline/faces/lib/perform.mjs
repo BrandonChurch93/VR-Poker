@@ -217,7 +217,9 @@ export function perform(inp) {
   // 5. laughs and other wordless sounds, from the pulses of the sound
   const marks = mouth.marks.slice(), accents = [], looks = [], pulseNotes = [];
   const stretches = [];
-  if (wordless) stretches.push({ from: 1, to: last - 1, text: row.text || row.tag || "" });
+  // A line whose timing record carries no word (kit/addenda/013, section 3.5) is the sound its `sound_lead` and its
+  // direction name, not its caption ("Heh." names no sound): the laugh is sought and worn over the whole cut.
+  if (wordless) stretches.push({ from: 1, to: last - 1, text: inp.noWord && row.spoken ? [row.sound_lead, row.tag || row.how].filter(Boolean).join(" ") : row.text || row.tag || "" });
   else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
   for (const st of stretches) {
     const { kind, size } = wordlessKind(data.wordless, st.text);
