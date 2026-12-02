@@ -7,13 +7,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import beforeM8 from "./repeats-before-m8.json";
+import firstReading from "./repeats-first-reading.json";
 import { nudgeRepeats, playRulesNights, repeatsInsideLockout, repeatsMarkdown, RULES_HANDS, RULES_SEEDS, type BeforeM8 } from "./repeats";
 
 export const REPEATS_FILE = "out/work/talk/VR Poker - Lines Repeated Inside The Lockout.md";
 
 export const writeRepeats = (head: { commit: string; when: string }, file = REPEATS_FILE): string => {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, repeatsMarkdown({ ...head, before: beforeM8 as BeforeM8 }));
+  writeFileSync(file, repeatsMarkdown({ ...head, before: beforeM8 as BeforeM8, firstReading }));
   return file;
 };
 
