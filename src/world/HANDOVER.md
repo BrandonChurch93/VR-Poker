@@ -6,7 +6,7 @@ what was MEASURED, what is STATED, and what is UNKNOWN. The first owner's hand-o
 
 ## What is pushed
 
-Branch `agent/world`, last commit: the one that carries this file (the pushed one before it was `2828c3d`).
+Branch `agent/world`, last commit: the one that carries this file. Before it: `b17fec1` (look 6 and the merge of `origin/main` c31e17d), and before that `2828c3d`.
 
 - `pipeline/blender/room/bake_light.py`: the lamp's group is baked as four parts (the cone straight on a surface, the
   wide light straight on a surface, what comes back from each) and mixed by `bake.lamp` of `config/look.json`. The
@@ -159,7 +159,7 @@ scene's, not the room's.)
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/room tests/world` | 2.4 to 4.2 s (56 tests in 7 files) |
 | `npm run -s determinism -- --preset hand.whole` | 38 s |
-| `npx vitest run` (alone) | 5 min 33 s (332 s). Run at 8:01 AM MT on 2828c3d with look 6's changes in the tree (before `cost.mjs`, `census.sh` and the READMEs' last words were added): 1,181 passed, 0 failed, 10 skipped (1,191 tests in 99 files; 98 files passed, 1 skipped). |
+| `npx vitest run` (alone) | 5 min 33 s (332 s). Run at 8:01 AM MT on 2828c3d with look 6's changes in the tree (before `cost.mjs`, `census.sh` and the READMEs' last words were added): 1,181 passed, 0 failed, 10 skipped (1,191 tests in 99 files; 98 files passed, 1 skipped). Again at 8:09 AM MT on the pushed b17fec1 (origin/main c31e17d merged in), alone: 6 min 12 s (371 s), 1,252 passed, 0 failed, 10 skipped (1,262 tests in 110 files; 109 files passed, 1 skipped). |
 
 At most two render processes at a time (a bake is one). A still builds its own frozen copy of the site when it
 starts: do not change `src/` or `config/` while stills are starting. The approved pictures: copies only

@@ -1146,6 +1146,29 @@ if OPT.get('stills'):
         shot(f'{st}/{tag}.front.png', (0, -6, mid), (0, 0, mid), ortho=o)
         shot(f'{st}/{tag}.side.png', (-6, 0, mid), (0, 0, mid), ortho=o)
         shot(f'{st}/{tag}.back.png', (0, 6, mid), (0, 0, mid), ortho=o)
+    elif OPT.get('reachStills'):
+        # pictures for Brandon's choice of Sal's reach (the lead, B108): the poses named in a list, each from room.v1's eye,
+        # with the pile's place, the two places his hands are sent to on its far edge, the ashtray's place and the
+        # player's money's place marked flat on the table stand-in. Nothing of this is exported or joined to the game.
+        ey = -(S['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
+        for o in cards:
+            o.hide_render = True
+        y0 = B['sources']['seatPlaceRoom'][1]
+        top = TABLE_Z + B['sources']['railRiseM']
+        RS = json.load(open(OPT['reachStills']))
+        for name, r, x, z, col in RS['marks']:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r, depth=0.002, location=(x, -(z - y0), top + (0.003 if r < 0.05 else 0.001)))
+            bpy.context.object.name = 'mark_' + name
+            bpy.context.object.data.materials.append(make_material('mark_' + name, tuple(col)))
+        pv = math.radians(S['v1PitchDeg'])
+        fs = C['formats']['seatStill']
+        hfov = math.degrees(2 * math.atan(math.tan(math.radians(C['formats']['seatFovDegrees']) / 2) * fs['width'] / fs['height']))
+        for name, file in RS['shots']:
+            actions.pose_home(globals(), name)
+            shot(os.path.join(os.path.dirname(OPT['reachStills']), file), (0, ey, C['seat']['eyeHeightM']),
+                 (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)), fov=hfov, size=(RS['width'], round(RS['width'] * fs['height'] / fs['width'])))
+            if RS.get('side'):
+                shot(os.path.join(os.path.dirname(OPT['reachStills']), file.replace('.png', '.side.png')), (-6, -0.5, 0.8), (0, -0.5, 0.8), ortho=2.0, size=(860, 700))
     else:
         ey = -(S['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
         shot(f'{st}/{tag}.seat.png', (0, ey, C['seat']['eyeHeightM']), (0, -0.1, 1.02), fov=34, size=(860, 860))

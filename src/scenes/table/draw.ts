@@ -10,6 +10,7 @@ import { KINDS, kindOf } from "./kinds";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { rankingCardTexture } from "../../ui/words3d";
+import { forInstances, instancesOf, type Instances } from "../../core/instances";
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -29,7 +30,56 @@ const COLOUR = {
   wood: 0x4a2f1c, felt: 0x1f5a3a, rail: 0x2a1a12, line: 0xf4e7b0, potDisc: 0x2a6b47, reach: 0xe23b2e,
   box: 0x6b5236, chair: 0x3a2a20, cardFace: 0xf3ead8, cardBack: 0x7a1f1f, cardEdge: 0xd8d2c4, liquid: 0xc8842a,
 } as const;
-const plain = (color: number, more: THREE.MeshBasicMaterialParameters = {}) => new THREE.MeshBasicMaterial({ color, ...more });
+/**
+ * A plain unlit material of one colour. One material serves every shape that asks for the same colour and
+ * the same sides: the chairs, the two boxes, the card's four edges (the lead's ruling B109: one material
+ * where several are the same).
+ */
+const plains = new Map<string, THREE.MeshBasicMaterial>();
+const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
+  const key = `${color}/${more.side ?? THREE.FrontSide}`;
+  let m = plains.get(key);
+  if (!m) plains.set(key, (m = new THREE.MeshBasicMaterial({ color, ...more })));
+  return m;
+};
+
+/**
+ * A card's box with three runs of triangles in place of six: its four edges (one material) in one run,
+ * then its face (+y, cards.ts, faceOf), then its back. The same points and the same triangles as the box
+ * three.js makes; only their order in the list and the runs change, so a card is 3 draws and not 6.
+ * `CARD_MATERIALS` names the run each material of a card's list is for.
+ */
+export const CARD_MATERIALS = ["edge", "face", "back"] as const;
+const cardBox = (wide: number, tall: number, deep: number): THREE.BufferGeometry => {
+  const g = new THREE.BoxGeometry(wide, tall, deep);
+  const index = g.getIndex()!;
+  // The box's six sides, six numbers each, in three.js's order: +x, -x, +y, -y, +z, -z.
+  const side = (i: number): number[] => Array.from({ length: 6 }, (_, k) => index.getX(i * 6 + k));
+  g.setIndex([...side(0), ...side(1), ...side(4), ...side(5), ...side(2), ...side(3)]);
+  g.clearGroups();
+  g.addGroup(0, 24, 0);
+  g.addGroup(24, 6, 1);
+  g.addGroup(30, 6, 2);
+  return g;
+};
+
+/** Several shapes that never move apart, as one: their points and triangles one after another, unchanged. Each must have only points and an index, and stand where the group stands. */
+const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry => {
+  const points: number[] = [];
+  const index: number[] = [];
+  for (const part of parts) {
+    const at = part.getAttribute("position");
+    const first = points.length / 3;
+    for (let i = 0; i < at.count; i++) points.push(at.getX(i), at.getY(i), at.getZ(i));
+    const list = part.getIndex()!;
+    for (let i = 0; i < list.count; i++) index.push(first + list.getX(i));
+    part.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  g.setIndex(index);
+  return g;
+};
 
 /**
  * Flags a loose thing's shape by the part it stands in for. Each id is written out in its own call:
@@ -61,7 +111,7 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
 
 /** A thin flat piece of a ring lying on the felt, between two room angles (0 is toward the player, +z; turning toward +x). */
-const arc = (radius: number, width: number, from: number, to: number, y: number, material: THREE.Material): THREE.Mesh => {
+const arc = (radius: number, width: number, from: number, to: number, y: number): THREE.BufferGeometry => {
   const steps = 6;
   const points: number[] = [];
   const index: number[] = [];
@@ -73,7 +123,7 @@ const arc = (radius: number, width: number, from: number, to: number, y: number,
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
-  return new THREE.Mesh(g, material);
+  return g;
 };
 
 export const buildTable = (stage: Stage, ctx: Ctx): void => {
@@ -108,7 +158,8 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   root.add(railGroup);
   stage.standIn("table.rail", railGroup);
 
-  // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as stitches.
+  // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as
+  // stitches. A seat's stitches never move apart, so they are one shape: 4 draws for the line, not 36.
   const line = new THREE.Group();
   const lineMaterial = plain(COLOUR.line, { side: THREE.DoubleSide });
   const STITCHES = 9;
@@ -116,10 +167,14 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     const f = SEATS[name].facing;
     const middle = Math.atan2(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
     const span = (LINE.halfAngle * 2) / STITCHES;
+    const stitches: THREE.BufferGeometry[] = [];
     for (let i = 0; i < STITCHES; i++) {
       const from = middle - LINE.halfAngle + span * (i + 0.12);
-      line.add(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012, lineMaterial));
+      stitches.push(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012));
     }
+    const arcOfSeat = new THREE.Mesh(joined(stitches), lineMaterial);
+    arcOfSeat.name = `the line before ${name}`;
+    line.add(arcOfSeat);
   }
   root.add(line);
   stage.standIn("table.the-line", line);
@@ -165,7 +220,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       const kind = kindOf(kindName);
       // A sheet thinner than a millimetre is drawn a millimetre thick, so it does not flicker against the felt.
       const tall = Math.max(kind.size[1], 0.001);
-      g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
+      g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : kindName === "card" ? cardBox(kind.size[0], tall, kind.size[2]) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
       geometries.set(kindName, g);
     }
     return g;
@@ -173,17 +228,41 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const materialOf = (kindName: string): THREE.Material | THREE.Material[] => {
     let m = materials.get(kindName);
     if (!m) {
-      const edge = plain(COLOUR.cardEdge);
-      // A card's face is its own +y side (cards.ts, faceOf): the box's third material; its back is the fourth.
-      m = kindName === "card" ? [edge, edge, plain(COLOUR.cardFace), plain(COLOUR.cardBack), edge, edge] : plain(KINDS[kindName].colour);
+      // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
+      m = kindName === "card" ? [plain(COLOUR.cardEdge), plain(COLOUR.cardFace), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
       materials.set(kindName, m);
     }
     return m;
   };
   const shapes = new Map<string, THREE.Mesh>();
-  const liquids = new Map<string, THREE.Mesh>();
   const liquidGeometry = new THREE.CylinderGeometry(1, 1, 1, 20);
   const liquidMaterial = plain(COLOUR.liquid);
+  /**
+   * The things of one kind share a shape and never differ but in where they are: they are drawn together,
+   * one draw for a kind (three for the cards), each at its own place (src/core/instances.ts). A kind is
+   * made at its first thing, with room for as many as the world holds of it.
+   */
+  const many = new Map<string, Instances>();
+  const manyOf = (name: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
+    let m = many.get(name);
+    if (!m) {
+      const given = material();
+      m = instancesOf({ name, geometry: geometry(), material: Array.isArray(given) ? given.map((m) => forInstances(m)) : forInstances(given), room: room(), scene: stage.scene });
+      // Which thing each row is, this frame: the picture's own record of what it drew where.
+      m.mesh.userData.rows = [] as string[];
+      m.mesh.userData.place = m.place;
+      root.add(m.mesh);
+      const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
+      if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
+      flag(stage, m.mesh);
+      many.set(name, m);
+    }
+    return m;
+  };
+  /** The name of the one shape that draws every thing of a kind. */
+  const kindShape = (kindName: string): string => `every ${kindName}`;
+  /** A kind with something of its own hung on it is drawn one by one. */
+  const ALONE: readonly string[] = ["ranking_card"];
   const shapeOf = (t: Thing): THREE.Mesh => {
     let mesh = shapes.get(t.id);
     if (!mesh) {
@@ -216,28 +295,27 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     stage.standIn("table.words.ranking-card", face);
     return face;
   };
-  const liquidShapeOf = (t: Thing): THREE.Mesh => {
-    let mesh = liquids.get(t.id);
-    if (!mesh) {
-      mesh = new THREE.Mesh(liquidGeometry, liquidMaterial);
-      mesh.name = `${t.id} liquid`;
-      root.add(mesh);
-      stage.standIn("table.thing.liquid", mesh);
-      liquids.set(t.id, mesh);
-    }
-    return mesh;
-  };
-
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     guides.visible = frame.diagnostic !== "none";
     for (const mesh of shapes.values()) mesh.visible = false;
-    for (const mesh of liquids.values()) mesh.visible = false;
-    for (const t of world.things.list) {
+    for (const m of many.values()) {
+      m.clear();
+      (m.mesh.userData.rows as string[]).length = 0;
+    }
+    const list = world.things.list;
+    const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
+    for (const t of list) {
       if (t.where === "away") continue;
-      const mesh = shapeOf(t);
-      mesh.visible = true;
-      mesh.position.set(t.p[0], t.p[1], t.p[2]);
-      mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+      if (ALONE.includes(t.kind)) {
+        const mesh = shapeOf(t);
+        mesh.visible = true;
+        mesh.position.set(t.p[0], t.p[1], t.p[2]);
+        mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+      } else {
+        // A geometry of its own for the kind's one shape: the rows are written into it.
+        const m = manyOf(kindShape(t.kind), roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
+        (m.mesh.userData.rows as string[])[m.put(t.p, t.q)] = t.id;
+      }
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.
       const liquid = liquidOf(t);
@@ -246,13 +324,13 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       const lean = Math.cos(liquid.tilt);
       const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt);
       const tall = Math.max(0.001, liquid.topY - bottomY);
-      const shape = liquidShapeOf(t);
-      shape.visible = true;
-      shape.scale.set(kind.size[0] * 0.42, tall, kind.size[0] * 0.42);
-      shape.position.set(t.p[0], bottomY + tall / 2, t.p[2]);
+      const m = manyOf("every liquid", () => list.reduce((n, x) => n + (holdsLiquid(x) ? 1 : 0), 0), () => liquidGeometry, () => liquidMaterial, "table.thing.liquid");
+      (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
     }
   });
 };
+
+const UPRIGHT: readonly number[] = [0, 0, 0, 1];
 
 /** The walls this folder steps against, for a scene that wants to show them in a diagnostic view. */
 export const ROOM_OF_THE_SOLVER = ROOM;
