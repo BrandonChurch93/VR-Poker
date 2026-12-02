@@ -1,11 +1,564 @@
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
-PART ONE is the scene's second owner's (Dec 2, 2026, 12:34 PM to 2:00 PM MT). PART TWO is the first owner's,
-kept as it was written at 12:12 PM. Where the two differ, PART ONE holds. Every claim is MEASURED (I ran it and
-read the number), STATED (another's word or a file's, not checked by me) or UNKNOWN. Nothing here says how a
-picture, a face or a sound looks or sounds. No paid service was called and no credential was used.
+PART ONE is the scene's third owner's (Dec 2, 2026, 2:06 PM to 3:51 PM MT). PART TWO is the second owner's
+(12:34 PM to 2:00 PM MT) and PART THREE the first owner's (as written at 12:12 PM MT), both kept as they were
+written. Where they differ, the lower part number holds. Every claim is MEASURED (I ran it and read the
+number), STATED (another's word or a file's, not checked by me) or UNKNOWN. Nothing here says how a picture, a
+face or a sound looks or sounds. No paid service was called and no credential was used.
 
-# PART ONE: the second owner
+# PART ONE: the third owner
+
+## 0. Read this first
+
+THE WHOLE RUN (`npx vitest run`, alone on the machine), made once:
+
+MEASURED, 3:25:35 PM to 3:38:12 PM MT (757 s by the tool; 12 min 37 s by the clock), on this branch at `6e11de5e`
+with the tables of the files below (committed after it as `5bf320fb`), main `9012fed4` merged:
+
+- A WORSE NUMBER FIRST: 4 test files failed of 168; 4 tests failed of 1,749. 164 files and 1,743 tests passed;
+  2 tests skipped. Exit 1.
+- THE FOUR THAT FAILED. None is a test of this folder; the nine files of this folder's (eight `tests/scene.sal.*` and
+  `tests/men.test.ts`, 82 tests) passed in the same run.
+  1. `tests/sound.notebuy.test.ts`, "the laugh's string is the script's, and the two rows are in the scene's
+     order": expected "[laughing, caught off guard, quick] [laughs] Heh.", received "[a real laugh, caught off
+     guard, three beats] ...". The lead named it at 2:45 PM MT as failing on main `fd119af6`: the sound's.
+  2. `tests/faces.test.ts`, "nothing past faces.checks.maxShapeValue, and nothing under 0, in any mix the
+     moods use": "Test timed out in 5000ms". A time-out, not a number.
+  3. `tests/faces.look.night.test.ts`, seed 1987, "no tick turns the head or the shoulders further than the
+     config's seconds allow, and no aim point outruns its seconds": expected 0.000007624834076482272 to be
+     less than or equal to 0.000001 (line 121). The faces' and the engine's.
+  4. `tests/men.sipcut.test.ts`, "in a night: after the puppet step that sees his line none of them runs and
+     his hand holds no glass, cigar or peanut": expected 1 to be +0. The engine's.
+  RUN AGAIN at 3:39 PM MT, these three with this folder's nine, after the merge of main `7c7f3f10` (12 files, 145
+  s): 2 failed, 10 passed; 101 of 103 tests passed. 3 and 4 failed again with the same numbers; 2 passed.
+- `tests/pipeline-faces.test.ts`, which the lead named at 2:45 PM MT as failing on main `fd119af6`, passed.
+- This branch holds `agent/core` `58e3bfe0` and `agent/faces` `41c3cdfd`, merged here by the lead's rulings
+  before main has them. UNKNOWN: whether 3 and 4 fail on main, on `agent/core` or on `agent/faces` alone.
+- The last owner's whole run was 148 files and 1,597 passed (STATED in PART TWO).
+
+THE FILES THESE NUMBERS ARE OF (the four sha256, MEASURED here and the same as the builders' own):
+
+| File | Builder's commit | sha256 |
+|---|---|---|
+| `out/work/sal/sal-body.film.glb` | `d0eed555` (`agent/blender-sal` `8f5a3509`): the head's mount at 1.18 (`ad2bc7af`) and laugh 1 without its fixed shoulder pulses | `78cb00f3786bfad7fe9c6ce774b85a5abbc9b0cf33929b456b042525cfc044bb` |
+| `out/work/sal/sal-body.rough.glb` | the same | `c78cc69ae06e7f0a637428386296d72bbff0a55bc11672e39ccbe25feea775ab` |
+| `out/work/look/ict_facekit/sal-head.film.glb` | `28079a79` (`agent/blender-look` `733d4ec4`; a TRIAL of the brows on top of a trial of the cheek, by the lead's ruling: not joined to main) | `8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0` |
+| `out/work/look/ict_facekit/sal-head.rough.glb` | the same | `f1c72820b8a5675d0acfadc36753a663ce135b90db3fa89d76b6538e817eb92d` |
+
+The engine in this branch: `agent/core` `58e3bfe0` (merged by the lead's rulings of 2:14 PM and 2:45 PM MT).
+Main in this branch: `7c7f3f10` (merged after the whole run; it changed `kit/CLOCK.json` and `kit/PROGRESS.md`
+only). `agent/faces` `41c3cdfd` is merged too (the lead, 3:04 PM MT), for
+`body.thingOut`. `agent/core` `291395bb` (`tellSince`) is NOT merged.
+
+`BUILT_FILES_ON_MAIN` is false. I never turned it on. The built files are not on main: the game draws the
+stand-in Sal until the lead joins them.
+
+FIVE THINGS A FRESH OWNER MUST NOT MISS:
+
+1. THE IDLE'S OWN ROWS ARE BUILT AND OFF (`IDLE_ROWS_DRAWN = false` in `played.ts`). With them on, the check of
+   the ease fails (section 3.2). The lead ruled at 2:46 PM MT: they stay off until (a) the engine's list of the
+   starts of the last 0.6 s is on the slice and (b) idle 2's step 6 is mended here, and the check passes with them
+   on. Until then "Three idle variants" of the kit is NOT met by the built man: he holds the home pose when idle.
+2. THE TELL'S ROW (`sal.action.his-tell.1`, 37 steps, 2.467 s) IS DRAWN BY NOTHING. The slice has no tick for
+   the start of a tell in this branch. The engine built `tellSince` at 3:16 PM MT (`agent/core` `291395bb`): not
+   merged, read by nothing. Section 5, step 2.
+3. HIS EYES: the switch `eyesFromBulb` is OFF by the lead's ruling of 2:45 PM MT. The built Sal's eyes hold no
+   point of the bulb with it off or on (section 3.6).
+4. THE HEAD AT 1.18 (section 3.4): JOINED in this branch. The tables are of a body whose node `sal_head_mount` holds 1.18. The 2 mm check
+   failed on it (2.13 mm) until the hand took the cigar from where it rides (the lead's ruling of 3:10 PM MT;
+   section 3.4). The engine's pinned mouth and eye point follow `places.json`; `headTop` does not (section 3.4).
+5. THE LAUGH HAS NO SHOULDER PULSE WHERE THE BODY TOOK ITS FIXED ONE OUT, until the scene's shoulder beat is
+   built: laugh 1 in body `8f5a3509`; laugh 2, laugh 3, act D2.10 and act D2.38 as the body's builder pushes
+   them (the lead, 3:25 PM MT). The beat is the fourth owner's FIRST job and `tellSince` its second (section 5).
+
+## 1. What is pushed
+
+Branch `agent/scene-sal`, tip the commit that holds this file (`git log -1 -- src/scenes/sal/built/HANDOVER.md`), on top of `351350b8` (on `origin`). Merged, never rebased, never forced. My commits, oldest
+first (each ends with the one `Co-authored-by` line):
+
+| Commit | What |
+|---|---|
+| `5ae8f349` | The ease out of a cut: `easeAt` in `played.ts`, the bones and the cigar carried over `CUT_MOVE_MOST_SECONDS` (0.6 s, 9 puppet steps, read by its name from the puppet); `tests/scene.sal.cut.test.ts`. |
+| `9939dffd` | `tests/scene.sal.mount.test.ts`: the drawn head takes the scale of the body's node `sal_head_mount`; `sal:places` follows it. |
+| `cf9822df` | Merge of `agent/core` `c0aeb333`: the engine's `before`, `cut`, `cutOf` (the lead's ruling). |
+| `27dd24cf` | Eased out of any performance left with steps to go (`before`); `builtPlays` called in `src/scenes/sal/parts.ts` (the one line the lead gave me outside my folder); the eyes' switch (`wear.ts`, `load.ts`), off; `tests/scene.sal.eyes.test.ts`. |
+| `10857c0b` | The idle's own rows (`idleRows`, `idleAt`, the engine's `idlePick`), tested, OFF in the game; `PLAYED.md` remade. |
+| `6c6e9cda` | The tables on the head of `a87657c4`. |
+| `58b55159` | `bench.over.py`: the sheets of a line started in the middle of an action. |
+| `3a59cd76` | Merge of `agent/core` `58e3bfe0`: the look's from-points (the lead, 2:45 PM MT). |
+| `35bb9448`, `6cc1910f` | Merges of main `1432b70c` and `9012fed4`. |
+| `91f43561` | Merge of `agent/faces` `41c3cdfd`: `body.thingOut` (the lead, 3:04 PM MT). |
+| `80d0afbf` | The hand takes the cigar from where it rides and puts it back there (`RIDE_IN_HAND`); `body.thingOut` set and held by a test; the look's ceiling gone, the change's lowered to 0.78 mm; the tables on body `ad2bc7af` (1.18) and head `3948d417`. |
+| `6e11de5e` | The cigar's kept place in a hand is made again when the mount's scale changes. |
+| `5bf320fb` | The tables on body `8f5a3509` and head `733d4ec4`. |
+| `351350b8` | Merge of main `7c7f3f10`. |
+| the one after it, the tip | This file. |
+
+Files of this folder, new or changed by me:
+
+| File | What |
+|---|---|
+| `played.ts` | `Before`, `CutSlice`, `easeAt(slice, tick, k, names, shows, steps, stepsOf?, idles?)`: reads `before` (or `cutOf` at a cut); eases over 9 puppet steps at a cut and wherever the row he left had steps to go. ONE LEVEL ONLY: it eases from the one row before, not from an ease that was itself running. `IDLE_ROWS_DRAWN` (false), `idleRows`, `idleAt`, `performanceAt(..., stepsOf?, idles?)`. `BUSINESS()` is a function now (it was a constant): `character.ts` loads `parts.ts`, which loads this folder, which loads `character.ts`. |
+| `man.ts` | Passes the rows' steps and the idle's switch (`options.idleRows ?? IDLE_ROWS_DRAWN`) to the player; the ease's length is read by name from the puppet's pose. |
+| `man.ts` (3:12 PM MT) | `RIDE_IN_HAND`, `rideWeight`: in his hand the cigar keeps the lips' ride near the take and the return (section 3.4); `thingOut` passed to `faceAt` as `body.thingOut` and returned in `Shown`; the kept place of the cigar in a hand is made again when the mount's scale changes. |
+| `wear.ts` | `EYES`, `EYE_FROM_BULB` (the world's word, by its name), `eyesFromBulbAsked()`, `eyesTakeBulb(root, on)`. |
+| `load.ts` | The option `eyesFromBulb: true` lays the world's word on the three eyeball materials. Default: the file's eyes untouched (RULED). |
+| `table.ts`, `played.tool.ts`, `PLAYED.md` | The paragraph "THE IDLE'S OWN ROWS ... NOT DRAWN IN THE GAME TODAY"; the table remade on the engine and the files above. |
+| `bench.page.ts`, `bench.shots.mjs` | The word `eyes=file` and the set `--only eyes [--eyes file]`: one close still of his two eyes, 1280 x 1280, with each eye's box. |
+| `bench.over.py` | Lays the set `over` (a line started in the middle of an action) into one sheet a row, with the counts from the reading picture. |
+| `places.json`, `bounds.json`, `cigar.json`, `seconds.json`, `shows.json` | Written by `npm run sal:played` and `npm run sal:places` on the files above. Never by hand. |
+| `src/scenes/sal/parts.ts` (not my folder; the lead's ruling of 2:14 PM MT) | `action: (name, variant) => void (builtPlays(name, variant) ? undefined : ACTION[name]?.())`: the stand-in's own business is not drawn when the built man plays the row. |
+| `tests/scene.sal.cut.test.ts` | 9 tests: THE CHECK (section 3.1), with `body.thingOut` (its 8th). |
+| `tests/scene.sal.mount.test.ts` | 2 tests: the head's mount and its scale. |
+| `tests/scene.sal.eyes.test.ts` | 3 tests: the word is the world's own; off touches nothing; on touches the three eyeball materials and no other. |
+| `tests/scene.sal.played.test.ts` | 1 more test: the idle's own rows. |
+
+## 2. What is not pushed, and what is not done
+
+NOT PUSHED: no change of this folder: `git status --short` showed no changed tracked file after the last push. Not
+in git at all, on this machine only: the built files under `out/work/` (never committed, by the kit); `out/work/before/` (body
+`6be2518d` and head `a87657c4`), `out/work/b118files/` (body `ad2bc7af`); the pictures sent to the lead
+(`out/work/sal-*.jpg`); `out/work/scratch/shown.ts` and `shown.md`.
+
+Trial trees on this machine, never pushed and not to be: `../trial` (the bench's tree, at this branch) and
+`../eyes` (branch `trial-eyes`: this branch with `origin/agent/world` `4dce027a` merged, and two address words
+`eyeRough` and `eyeShadow` in the bench page that exist nowhere else). `eyes.py` is only on `agent/world`.
+
+NOT DONE, a worse one first:
+
+- THE IDLE'S OWN ROWS in the game (OFF; section 3.2). Two things are needed: the engine's `befores` (section
+  3.8, request 1) and a mend here of idle 2's step 6 (the cigar goes to his hand at step 6, inside the 9 steps
+  of an ease from the action before).
+- THE TELL'S ROW (drawn by nothing; section 3.8, request 2).
+- JOB 6 (the idle's rows through the look's `casters.mjs` with the cut shadow): NOT RUN. The lead ruled the
+  rows stay off, so there is nothing new to run it with. When they are on: run `casters.mjs` (on `agent/world`)
+  with the built Sal and `bounds.json` and send the numbers to the look's owner and the lead.
+- THE SHOULDER BEAT, LATER WORD (3:20 PM MT, STATED by the body's builder): the number is in a pushed file,
+  `pipeline/blender/sal/body.json`, key `laughBeat`: `shoulderTurnDegAtBeat1` 9, `shoulderRiseAtBeat1M`
+  0.0271, `bones` { "shoulder_L": 1.0, "shoulder_R": 1.0 }: at beat b each of the two bones turns 9 x b
+  degrees about its own X axis on top of the action's pose (27.1 mm at the shoulder's joint at beat 1). The
+  lead ruled yes to the shape at 3:04 PM MT. It came as my whole run began: NOT BUILT (section 5, step 1). The
+  bullet below is as I wrote it before that word.
+- THE SHOULDER BEAT OF A LAUGH (the faces' owner's ask of 3:00 PM MT, copy to the lead): the scene to add a
+  shoulder beat from `face.breath.beat` at each tick, by one number of the body's. NOT BUILT. It needs the
+  body's number (how far the shoulders rise at beat 1) and the lead's word. The scene already calls `faceAt`
+  each tick and applies `breath.chest` and `breath.depth`; `beat` is read by nothing in this folder.
+- THE EASE IS ONE LEVEL: a start inside the ease of the start before it eases from the row, not from where the
+  ease had brought him. With the idle's rows off this never goes over the bound in three nights (section 3.1);
+  with them on it does (section 3.2).
+- THE GLASS in the sips and the other things PART TWO lists (its sections 2 and 3.5) are as they were.
+- NOT READ IN FULL by me: `kit/02-SUBJECT.md` beyond Sal's tell and idle lines, the rest of
+  `kit/shared/quality-bar.md`, `src/capture/views.ts`.
+- THE SHARE OF THE MOUTH'S BOX A HAND COVERS on sheets 7 and 8: not remade (section 3.7).
+
+## 3. What was measured (the numbers, with the files they are of)
+
+Three nights everywhere below: seeds 1987, 2 and 3, 14,400 ticks each, `playMenNight`. K = 4 ticks a puppet
+step. The ease is 9 puppet steps (0.6 s).
+
+### 3.1 The ease out of a cut, and THE CHECK (job 1)
+
+THE CHECK (`tests/scene.sal.cut.test.ts`): no point of four (the cigar's tip, each wrist, the head's mount)
+moves further in one tick than the same man's largest one-step move of that point inside a whole performance
+of the body's file. No check that stood before was changed; the 2 mm check at the cigar's eight changes is as
+it was.
+
+MEASURED in the whole run above (the test's own lines, on the files of section 0), 9 tests, 9 pass:
+
+- MEASURED the bound, over 133 performances played alone with a face that moves nothing: cigar's tip 226.94 mm (sal.action.sip.2 step 11 to 12); left wrist 333.11 mm (sal.act.G5.13.1 step 17 to 18); right wrist 341.48 mm (sal.answer.use.ball.head.sal.1 step 8 to 9); head's mount 181.72 mm (sal.act.H1.04.1 step 1 to 2)
+- MEASURED over 3 nights: 77 starts with no cut left a performance with steps to go; with the ease and a face that moves nothing 0 ticks are over the bound
+- MEASURED over 3 nights: 3134 ticks inside an ease, 0 of them over the bound; 0 ticks over the bound at a turn of the look
+- MEASURED over 3 nights: thingOut is 0 at 42784 ticks with the cigar in his mouth, 1 at 272 ticks in his hand, between at 144 ticks within 6 steps of a take or a return; its largest change in one tick outside an ease out of a cut is 0.241 (seed 1987 tick 3528: sal.action.sip.2 step 13 (action "sip"))
+- MEASURED over 3 nights: the cigar changed between his mouth and a hand 8 times; 2 of them at a cut, carried over the ease. At the other 6 its tip moved at most 0.78 mm in the tick of the change with the live face (seed 1987 tick 3516: sal.action.sip.2 step 9 (action "sip") to sal.action.sip.2 step 10 (action "sip")): the place in his hand is the performance's own, the place in his mouth rides the lips
+- MEASURED the case by name, seed 1987, tick 7116: sal.action.sip.1 step 20 (action "sip") to the home pose, easing from sal.action.sip.1 step 21 at 0.000 (action "take a fold"). The cigar's tip in that one tick: 459.97 mm with no ease, 0.86 mm with it; the most in one tick over the ease's 9 steps 60.62 mm (tick 7132); the bound 226.94 mm
+
+TWO THAT STOOD ARE MENDED: the look's turn (247.49 mm at seed 2 tick 4784 on engine `c0aeb333`; the engine's
+`lookFromEyes`, `lookFromPoint`, `lookFromShoulders` on `58e3bfe0`) has no ceiling any more and is held at the
+bound; the cigar's change with the live face was 6.16 mm (engine `c0aeb333`), 2.06 mm (engine `58e3bfe0`, body
+`6be2518d`), 2.36 mm on the 1.18 body before the mend of section 3.4. ONE NUMBER IS HELD AS A CEILING, not a
+bound: `STANDS.change` = 0.78 mm, the cigar's tip in the tick it changes hands with the live face. The test
+fails if it grows (the lead, 2:22 PM MT). No bound was loosened.
+
+EARLIER, on engine `c0aeb333` and body `6be2518d` (scale 1), MEASURED: the bound tip 227.56 mm (sip.2 11 to
+12), wrists 336.40 mm (act.H1.15.1 7 to 8), mount 181.11 mm (act.H1.04.1 1 to 2); 3,023 ticks in an ease, 0
+over. The case by name on engine `58e3bfe0`, body `6be2518d`: 447.69 mm with no ease, 0.86 mm with it.
+
+How it works: the engine writes `before` at every start (the action, variant and tick of what he did until
+then; `idlePick` names an idle's row and is read only when `before.action` is "idle"). `easeAt` finds the row
+and step he was at, and for 9 puppet steps `man.ts` blends every bone from that pose to the new row's pose;
+the cigar stays with the holder it had until the blend is half done only at a cut ("carried"); see the
+comments at `easeAt` in `played.ts`.
+
+### 3.2 The idle's own rows (job 6's first half), OFF
+
+The rows: the file's `sal.action.idle-at-the-table.N` that no asked action shows: idle 2 (71 steps) and idle 3
+(53 steps). Idle 1 is the home pose; idles 4, 5, 6 are shown by "puff his cigar" and "square the deck". The
+tell's row is never an idle's row (kit/02-SUBJECT.md line 56; the lead, 2:46 PM MT).
+
+MEASURED at 2:42 PM MT with them ON (engine `c0aeb333`, body `6be2518d`, head `1755c4ee`), a worse number
+first:
+
+- 8 ticks inside an ease over the bound; the largest 375.06 mm (seed 1987 tick 7780: idle 2 at step 16, then
+  "puff his cigar", then "read a hand" one step later).
+- With the face still: 3 ticks over (284.70 mm, seed 1987 tick 7780; 253.82 mm, seed 3 tick 10804).
+- 172 starts with no cut left a row with steps to go (77 with the rows off).
+- The cigar changed holder 128 times; 72 fault lines, for one 180.10 mm at seed 2 tick 4548 (idle 2 from step
+  5 to 6 while easing from `sal.action.lean-back.1`).
+
+The two causes: (a) a start inside the ease of the start before it (the scene needs the engine's list, section
+3.8); (b) idle 2 takes the cigar at its step 6, inside the 9 steps of an ease. NOT MEASURED again on engine
+`58e3bfe0` or on the 1.18 body.
+
+### 3.3 The tell
+
+MEASURED in the code: `world.men.Sal.tells: string[]` is set at `src/scenes/sal/puppet/system.ts` lines 261 to
+265 (`r.tellOn` adds the word, `r.tellOff` takes it away). There is no tick of its start on the slice, so a
+row cannot be played from its step 0 (in this branch; the engine's `tellSince` of 3:16 PM MT is on
+`agent/core` `291395bb`, not merged here). `sal.action.his-tell.1` is in the body's file, in `seconds.json` (37
+steps) and in no `shows` list. It is drawn by nothing. STATED, not hidden (the lead, 2:46 PM MT).
+
+### 3.4 The head's mount at 1.18 (job 2), and every place that holds a size or place of his head
+
+JOINED IN THIS BRANCH at 3:13 (body `ad2bc7af`, pushed 3:19 as `6e11de5e`) and 3:25 (body `8f5a3509`) PM MT: the tables are of body `ad2bc7af`, whose node `sal_head_mount` holds
+the scale 1.1799999475479126, 1.179999828338623, 1.179999828338623 (the body's builder's number; the scene
+adds none; `tests/scene.sal.mount.test.ts` holds that the drawn head takes the node's scale and that the cigar
+has one size in his mouth and in his hand at 1, at the file's scale and at two trial scales).
+
+MEASURED at the home pose, from `places.json` (metres; before is body `6be2518d`, scale 1, with head
+`a87657c4`; after is body `ad2bc7af` with the head of section 0):
+
+| Place | Before (scale 1) | After (1.18) |
+|---|---|---|
+| his eyes (the point between them) | [-0.0014, 1.2768, -0.6590] | [-0.0014, 1.2770, -0.6604] |
+| his mouth | [-0.0049, 1.2034, -0.6047] | [-0.0055, 1.1905, -0.5964] |
+| the head's centre | [-0.0014, 1.2501, -0.7186] | [-0.0014, 1.2456, -0.7308] |
+| the head's radius | 0.1832 | 0.2162 |
+| the cigar's tip | [0.0547, 1.1868, -0.5375] | [0.0648, 1.1708, -0.5171] |
+| the mount | [-0.0013, 1.2756, -0.6509] | [-0.0013, 1.2756, -0.6509] |
+
+The lead's numbers (3:10 PM MT): his mouth 12.9 mm lower and 8.3 mm nearer the player; the head's ball 0.1832
+to 0.2162 m. The same here.
+
+The bound of THE CHECK on the 1.18 body (each point's largest one-step move inside a performance):
+
+- MEASURED the bound, over 133 performances played alone with a face that moves nothing: cigar's tip 226.94 mm (sal.action.sip.2 step 11 to 12); left wrist 333.11 mm (sal.act.G5.13.1 step 17 to 18); right wrist 341.48 mm (sal.answer.use.ball.head.sal.1 step 8 to 9); head's mount 181.72 mm (sal.act.H1.04.1 step 1 to 2)
+
+WHICH OF THE ENGINE'S PINNED PLACES MUST BE READ AGAIN AT THE JOIN, AND BY WHICH COMMAND (the lead, 3:10 PM MT):
+
+- THE MOUTH EVERY LINE SOUNDS FROM (`soundPlaces`, `Sal.mouth`) and THE EYE POINT THE MEN LOOK AT
+  (`seatedHead`): both are read from `src/scenes/sal/built/places.json` through `PINNED` in
+  `src/scenes/sal/puppet/rest.ts` (lines 16, 37, 51, 58). They hold no number of their own. They follow when
+  `places.json` is made again: with the four built files copied to `out/work/sal/` and
+  `out/work/look/ict_facekit/`, run `npm run sal:places` (6 s), then commit `places.json` and `bounds.json`.
+  `tests/scene.sal.places.test.ts` fails if the file is not of the built files on the machine. In this branch
+  it is made again and committed: main gets it with this branch.
+- `headTop: 0.095` (`src/scenes/sal/character.ts` line 10) is the stand-in's own number. `sal:places` does not
+  write it and nothing reads it from `places.json`. It DOES NOT FOLLOW the 1.18. It is the engine's owner's; so
+  is every row of the second table below.
+- MEASURED by a search of the tree for the old numbers (1.2034, 1.2768, 0.6047): no test and no source file
+  pins them outside `places.json`. They stand in `src/core/HANDOVER.md`, `kit/PROGRESS.md` and this file as
+  words.
+
+THE 2 MM CHECK AND THE MEND (the lead's ruling of 3:10 PM MT: the check stands as it is and the mend is the
+scene's). With a still face the cigar's tip stepped at the take and at the return, because the hand took the
+cigar from its rest place while in his mouth it rides the lips: MEASURED 1.81 mm at scale 1 (body `6be2518d`)
+and 2.13 mm at 1.18 (body `ad2bc7af`; `tests/scene.sal.joined.test.ts` failed at 2.1346 mm and the cut's
+held-thing test with 6 lines of 2.13 mm). The eight steps of the four rows: idle 2, steps 5 to 6 and 49 to 50;
+sip 1, 9 to 10 and 42 to 43; sip 2, 9 to 10 and 54 to 55; sip 3, 9 to 10 and 25 to 26.
+
+THE MEND (`man.ts`: `RIDE_IN_HAND`, `rideWeight`, and the lines after `applyFace` in `drawAt`): in his hand the
+cigar sits at the hand's place for it times (its rest place + weight x this frame's ride of the lips). The
+weight is 1 at the step of the take and at the last step before the return, and falls to 0 by a smooth curve
+over 6 steps (`RIDE_IN_HAND.easeSteps`; the one number I added, a count of steps, not a length). No length of
+the head or of the faces is changed and nothing is scaled down. MEASURED after it, on the 1.18 body: the tip
+frame to frame at the eight steps with a still face 0.00 mm; with the live face at most 0.78 mm in three
+nights; the 2 mm check and the cut's 9 tests pass. (The line the joined test prints, "the return adds 2.13
+mm", is the size of `moveOwnThing`'s own step, not the tip frame to frame.)
+
+`body.thingOut` (the lead, 3:04 PM MT; the faces' `BodyFace.thingOut`, merged from `agent/faces` `41c3cdfd`):
+SET. `man.ts` passes `thingOut = 0` with the cigar in his mouth and `1 - rideWeight(step, row)` in his hand,
+and returns it as `Shown.thingOut`. THE HOLDER IS KNOWN at `const want = own ? cigarWanted(now) : "head"` in
+`drawAt`. IT DIFFERS FROM THE LEAD'S WORDS IN ONE THING: it is not 1 at every tick in his hand; it is 0 at the
+step of the take and rises to 1 over the 6 steps after it (and falls over the 6 before the return), because
+the clench and the ride must go together: a clench that jumped at the take would step the lips the cigar still
+rides. The test (`tests/scene.sal.cut.test.ts`, its 8th): MEASURED over 3 nights: thingOut is 0 at 42784 ticks with the cigar in his mouth, 1 at 272 ticks in his hand, between at 144 ticks within 6 steps of a take or a return; its largest change in one tick outside an ease out of a cut is 0.241 (seed 1987 tick 3528: sal.action.sip.2 step 13 (action "sip"))
+
+EVERY PLACE THAT HOLDS A SIZE OR A PLACE OF SAL'S HEAD AS ITS OWN NUMBER (job 2(b); the lead, 2:45 PM MT: this
+list is the engine's, the sound's, the tools' and the look's owners' list). Line numbers are of `d56b6bc7`.
+
+THEY FOLLOW THE FILE (remade or read from the built files; no number of their own):
+
+| Place | What | Whose |
+|---|---|---|
+| `src/scenes/sal/built/places.json` lines 8, 13, 18, 38, 43 | his eyes, mouth, the head's centre and radius, the cigar's tip, the mount; written by `npm run sal:places` | the scene's |
+| `src/scenes/sal/puppet/rest.ts` lines 16, 37, 51, 58 (`PINNED`, `seatedHead`, `soundPlaces`; set at `src/core/systems.ts` line 33) | the head and mouth the engine and the sound read when the built man is drawn | the engine's |
+| `src/scenes/sal/built/bounds.json` (read at `built/load.ts` lines 9, 54) | each body mesh's ball; the body only, no head | the scene's |
+| `src/scenes/sal/built/bench.shots.mjs` lines 177, 247, 299, 320 | the bench's cameras, from `places.json` | the scene's |
+
+THEY DO NOT FOLLOW (a number of their own; the stand-in's head, or a fixed one):
+
+| Place | The number | Whose |
+|---|---|---|
+| `src/scenes/sal/character.ts` line 10 | `headTop: 0.095`, used at `src/scenes/sal/puppet/pose.ts` lines 52, 57, 554, 564 | the engine's (puppet) |
+| `src/scenes/sal/puppet/api.ts` line 29 | `mouthPoint` | the engine's |
+| `src/scenes/sal/puppet/api.ts` lines 36 to 38 | `headBox` (the stand-in's head times 1.2) | the engine's |
+| `src/scenes/sal/puppet/api.ts` lines 84 to 87 | `manSolids`: the head's ball; a thrown thing (the peanut) meets his head only through it | the engine's |
+| `src/ui/system.ts` line 27 | `faceBox` | the page's owner's |
+| `src/sound/tuning.ts` line 129 | `STAND_IN_MOUTH {0.3, 0.07}`, used at `src/sound/places.ts` lines 25 and 26 | the sound's |
+| `src/core/standins/layout.ts` line 16 | `mouthOf` | the engine's |
+| `src/faces/live.ts` line 401 | `seat.eyeHalfM ?? 0.04` (the faces' owner, 2:35 PM MT: the scene should pass `seat.eyes` and `seat.eyeHalfM` from the mounted head's `eyeball_L` and `eyeball_R`; NOT DONE here, the faces' test for 1 and 1.18 did not reach me) | the faces' |
+| `tools/places.mjs` line 38 | `[0, 0.926, -0.9]` | the tools' |
+| `src/sound/testing/offline.ts` line 743 | a head's place | the sound's |
+| `tools/emulator/harness.ts` line 307 | `headY = 0.78 + 0.62 x scale` | the tools' |
+| `src/world/bench/men.mjs` lines 56, 59, 183 (on `agent/world`) | `HEAD {...}`, `EYES_Y {sal: 1.302}` | the look's |
+
+NOT FOUND: an own number of the peanut's for his head. NOT READ: `src/capture/views.ts`.
+
+### 3.5 The actions where the game shows only part of the built row (the lead, 2:45 PM MT)
+
+COUNTED at 2:47 PM MT on engine `c0aeb333` (body `6be2518d`), three nights: for every start of an action of
+Sal's that plays a built row, the puppet steps between its start and the earlier of its end and the next
+start. 33 action-and-variant rows started. The body's and the engine's owners are ruled from this table. NOT
+COUNTED again on engine `58e3bfe0`, where a line of his own cuts a puff (cuts per night 8, 4, 6; were 7, 3, 5).
+
+| Action and variant | Built row | Steps built | Starts counted | Steps shown, fewest | Steps shown, most | Starts shown whole |
+|---|---|---|---|---|---|---|
+| puff his cigar #1 | `sal.action.idle-at-the-table.4` | 54 | 7 | 1 | 54 | 6 |
+| square the deck #0 | `sal.action.idle-at-the-table.6` | 58 | 10 | 3 | 58 | 6 |
+| lean back #1 | `sal.action.lean-back.2` | 49 | 1 | 3 | 3 | 0 |
+| sip #2 | `sal.action.sip.3` | 42 | 2 | 6 | 28 | 0 |
+| puff his cigar #0 | `sal.action.idle-at-the-table.1` | 44 | 7 | 8 | 44 | 5 |
+| call the ante #0 | `sal.action.call-the-ante.1` | 33 | 8 | 6 | 6 | 0 |
+| raise #1 | `sal.action.raise.2` | 55 | 1 | 14 | 14 | 0 |
+| raise #0 | `sal.action.raise.1` | 46 | 1 | 14 | 14 | 0 |
+| call #1 | `sal.action.call.2` | 42 | 2 | 13 | 13 | 0 |
+| fold #2 | `sal.action.fold.3` | 38 | 2 | 12 | 12 | 0 |
+| deal the draw #0 | `sal.action.deal-the-draw.1` | 62 | 17 | 20 | 20 | 0 |
+| dealer draws #0 | `sal.action.deal-the-draw.1` | 62 | 7 | 20 | 20 | 0 |
+| push the pot #0 | `sal.action.push-the-pot.1` | 37 | 6 | 12 | 34 | 0 |
+| call #2 | `sal.action.call.3` | 39 | 3 | 13 | 13 | 0 |
+| sip #0 | `sal.action.sip.1` | 60 | 1 | 21 | 21 | 0 |
+| call #0 | `sal.action.call.1` | 36 | 2 | 13 | 13 | 0 |
+| fold #0 | `sal.action.fold.1` | 33 | 1 | 12 | 12 | 0 |
+| look at his cards #2 | `sal.action.look-at-his-cards.3` | 53 | 3 | 20 | 20 | 0 |
+| look at his cards #0 | `sal.action.look-at-his-cards.1` | 53 | 2 | 20 | 20 | 0 |
+| ante #1 | `sal.action.ante.2` | 33 | 3 | 13 | 13 | 0 |
+| ante #0 | `sal.action.ante.1` | 33 | 3 | 13 | 13 | 0 |
+| ante #2 | `sal.action.ante.3` | 31 | 2 | 13 | 13 | 0 |
+| puff his cigar #2 | `sal.action.idle-at-the-table.5` | 46 | 4 | 20 | 46 | 2 |
+| look at his cards #1 | `sal.action.look-at-his-cards.2` | 40 | 3 | 20 | 20 | 0 |
+| lean back #2 | `sal.action.lean-back.3` | 44 | 1 | 22 | 22 | 0 |
+| lean back #0 | `sal.action.lean-back.1` | 42 | 2 | 22 | 22 | 0 |
+| sip #1 | `sal.action.sip.2` | 72 | 2 | 42 | 56 | 0 |
+| shuffle #1 | `sal.action.shuffle.2` | 74 | 2 | 57 | 57 | 0 |
+| shuffle #0 | `sal.action.shuffle.1` | 60 | 4 | 57 | 57 | 0 |
+| deal #1 | `sal.action.deal.2` | 73 | 3 | 72 | 72 | 0 |
+| shuffle #2 | `sal.action.shuffle.3` | 53 | 2 | 53 | 53 | 2 |
+| deal #2 | `sal.action.deal.3` | 57 | 3 | 57 | 57 | 3 |
+| deal #0 | `sal.action.deal.1` | 63 | 2 | 63 | 63 | 2 |
+
+Not counted: any action or variant that did not start in these three nights (for one, "fold" #1 and "raise"
+#2), the rows of the acts and the answers (`sal.act.*`, `sal.answer.*`), and the idle's own rows (off).
+
+The script: `out/work/scratch/shown.ts` on this machine (not committed; 40 lines: `playMenNight` with `each`,
+`playedFor`, `seconds.json`'s `steps`). To count again, write it again from this paragraph; it runs in 8 s.
+
+### 3.6 His eyes under the wide light (job 3)
+
+RULED by the lead at 2:45 PM MT: the built Sal's eyeballs stay as the file has them; the switch stays off; the
+head's builder changes the file's materials only after the numbers below.
+
+MEASURED in the trial tree `../eyes` (this branch with `agent/world` `4dce027a`), the bench's close still 1280
+x 1280, lamp on, the wide light as the look's config has it, each eye's box 116 x 45 = 5,220 pixels, read by
+`python3 src/world/bench/eyes.py box STILL.png left 762,618,116,45 right 402,618,116,45`. The file's three eye
+materials: `clay_eye.001`, `clay_iris.001`, `clay_pupil.001`, roughness 0.03, no clearcoat. Body `6be2518d`,
+head `1755c4ee`. Left / right:
+
+| The eyeballs | Pixels at 255 | Largest joined spot of L* 90 and more | Lightest L* | Lightest L* within 20 px of the ball's centre |
+|---|---|---|---|---|
+| as the file has them (roughness 0.03) | 0 / 0 | 0 / 0 | 85.5 / 87.6 | 36.3 / 37.3 |
+| roughness 0.1 in memory | 0 / 0 | 0 / 0 | 85.5 / 87.6 | 36.3 / 37.3 |
+| roughness 0.2 in memory | 0 / 0 | 0 / 0 | 85.5 / 87.6 | 37.4 / 37.3 |
+| roughness 0.35 in memory | 0 / 0 | 0 / 0 | 85.6 / 87.6 | 42.2 / 41.4 |
+| the file's, taking no shadow (in memory) | 0 / 0 | 13 px (5 x 4) / 15 px (5 x 5) | 90.3 / 90.4 | 45.4 / 45.4 |
+| with the world's word (`eyesFromBulb` on) | 0 / 0 | 335 px (22 x 25) / 337 px (22 x 25) | 91.8 / 91.8 | 49.3 / 49.3 |
+| the word and roughness 0.35 | 0 / 0 | 338 px (22 x 25) / 338 px | 91.8 / 92.1 | 57.5 / 57.5 |
+
+The lightest pixel is 43 px to the side of the ball's centre in every row (as the file has them: 863, 636
+against the centre 820, 640; rgb 222, 213, 193): the white of the eye, not a point of the bulb. So the point
+is not lost by being smaller than a pixel. The stand-in's eyes, STATED by the look's builder (2:09 PM MT): with
+the word on 4 pixels at 255 and a spot of 26 px (7 x 6) left, 23 px right; off 0 at 255 and a spot of 4 px and
+3 px. UNKNOWN: why no point of the bulb reaches the built eye from the player's eye (the bulb's place against
+his lids and brow was not measured).
+
+### 3.7 The colour read and sheets 7 and 8 (job 5)
+
+On body `6be2518d` and head `a87657c4`, the page's grade, film, 2:56 PM MT. NOT MEASURED again on the 1.18 body or on a later head.
+
+| Picture | Cheek (pixels; L*, a*, b*) | Hand (pixels; L*, a*, b*) | Hand less cheek L*, a*, b* | dE76 |
+|---|---|---|---|---|
+| at rest, body view | 775; 82.81, 8.16, 20.92 | 1,833; 92.94, 3.12, 10.53 | +10.13, -5.04, -10.39 | 15.36 |
+| idle 2 step 6 (the hand beside the cheek), head view | 279; 87.48, 5.82, 17.13 | 7,396; 67.35, 6.04, 18.08 | -20.13, +0.22, +0.95 | 20.15 |
+
+0 pixels at 255 in every box. The numbers at rest are the same as the last owner's.
+
+WHY THE HAND AND THE CHEEK DIFFER, by the files' own material numbers (MEASURED from the two `.glb`):
+
+| | Material | Base colour (linear) | Roughness | Paint on its points |
+|---|---|---|---|---|
+| The body's skin | `sal_clay_skin` | 0.6939, 0.3515, 0.2705 | 0.85 | none |
+| The head's skin | `clay_head` | 1, 1, 1 | 0.80 | 0.6939, 0.3515, 0.2705 on 9,217 of 17,777 points; the rest are the mouth's inside (0.55, 0.25, 0.25; 3,362), its dark (2,046), the teeth (560), the brows and 600 odd blends |
+| The world's `clay` both wear in the scene (`wear.ts`) | `config/look.json`, `colourA` `#d9a08e` | 0.6939, 0.3515, 0.2705 | the world's | the head keeps its paint in place of `colourA` |
+
+The three colours are one number. The difference at rest is the light's: the hand lies on the table under the
+lamp (rgb 249, 232, 215), and with the hand beside the cheek a* and b* differ by 0.22 and 0.95. WHAT ONE
+CHANGE BRINGS ONE CLAY: none in the colour. The one number that differs between the files is roughness (0.85
+against 0.80); the game draws neither. If the files are to agree with no help from the scene, it is one number
+in one file, the head's builder's or the body's builder's; the lead says which. A smaller difference at rest is
+a change of the lamp over the table: the look's owner's (`config/look.json`). UNKNOWN: whether the world's clay
+mixes its `colourB` under the painted points as it does under the plain colour (that shader was not read).
+
+SHEETS 7 AND 8 (the line D1.79 started in the middle of an action, from the player's eye, 8 pictures each, 390
+x 390 = 152,100 pixels). I took sheet 7 as idle 2 from step 20 and sheet 8 as sip 1 from step 18, the two rows
+of the old strip; the folder names neither sheet. MEASURED from the reading pictures:
+
+| Sheet | Row | Steps | The cigar's pixels seen | The head's skin's pixels seen | jawOpen at its most |
+|---|---|---|---|---|---|
+| 7 | `sal.action.idle-at-the-table.2` | 20 to 41 | 0 in 8 of 8 (under `sal_hold_R`) | 33,835 to 38,095 | 0.271 (line frame 48) |
+| 8 | `sal.action.sip.1` | 18 to 39 | 0 in 8 of 8 (under `sal_hold_R`) | 23,773; 19,136; 18,848; 18,908 at steps 18 to 27; 29,548 to 30,742 at steps 30 to 39 | 0.271 (line frame 48) |
+
+NOT MEASURED: the share of the mouth's box that a hand covers (the bench gives no pixel of the mouth). The
+lead's ruling on a line in the middle of an action is still open.
+
+### 3.8 The requests to other owners, word for word
+
+REQUEST 1 (NOT BUILT; STATED by the engine's owner at 3:07 and 3:16 PM MT: it stands word for word in
+`src/core/HANDOVER.md` on `agent/core`, "START HERE", step 2 (a), for the engine's next owner: `befores:
+Before[]` written in `start` of `puppet/system.ts` beside the line that writes `s.before`), to the engine's owner (sent 2:45 PM MT; STATED by `/root/engine_owner_seven` at 2:58 PM MT: read,
+not built, it goes to its successor "word for word in my hand-over, step 2"). The lead (2:46 PM MT) made it
+condition (a) of the idle's rows:
+
+> File: `src/core/world.ts`, the man's slice (`world.men.<name>`), beside `before`; written in
+> `src/scenes/sal/puppet/system.ts` where `before` is written. A new field `befores: Before[]`, default `[]`,
+> in `before`'s own shape (`{ action: string; variant: number; since: number; line?: string | null;
+> lineSince?: number }`, with `idlePick` readable for an entry whose `action` is "idle" as it is for `before`
+> today, so each idle entry needs its own pick: add `idlePick?: number` to the entry). At every start it holds,
+> newest first, every earlier start whose `since` is less than `CUT_MOVE_MOST_SECONDS` (0.6 s, 9 puppet steps,
+> 36 ticks) before the new `actionSince`, and the one start before those. `befores[0]` is today's `before`.
+> Why: the scene eases from the row he left. When an action starts inside the ease of the action before it
+> (for one: idle 2 at step 16, then "puff his cigar", then "read a hand" one step later, seed 1987 tick 7780),
+> the scene must know where the first ease had brought him, and for that it needs the starts of the last 0.6 s.
+> With the idle's own rows on, the scene's check measures 375.06 mm in one tick there against a bound of 227.56
+> mm. Determinism: the list is made only from the starts the puppet system already writes; no clock, no
+> random.
+
+When it is on `agent/core`: merge with both messages; in `easeAt` walk `befores` from the oldest to the newest
+and blend each ease on top of the one before it; mend idle 2's step 6 (hold the cigar in his mouth, or carry
+it, while an ease runs); set `IDLE_ROWS_DRAWN` true in a trial; run `tests/scene.sal.cut.test.ts`; only if it
+passes with no ceiling raised, ask the lead to turn them on.
+
+REQUEST 2 (BUILT by the engine at 3:16 PM MT, STATED: `agent/core` `291395bb`, code `dbf2e9fc`,
+`world.men[man].tellSince`, CONTRACT.md section M, `tests/men.tells.test.ts`; NOT merged here), to the engine's owner (sent 2:46 PM MT; my message was stamped 2:48 PM by a slip of mine. STATED by
+the engine's owner at 2:58 PM MT: "`tellSince` I build if minutes are left after my hand-over"):
+
+> File: `src/core/world.ts`, the man's slice; written at `src/scenes/sal/puppet/system.ts` lines 261 to 265. A
+> new field `tellSince: Record<string, number>`, default `{}`: where `r.tellOn` adds a word to `tells`, set
+> `tellSince[word]` to the tick; where `r.tellOff` takes the word away, delete it. Why: kit/02-SUBJECT.md
+> line 56, "A man's tell is in his face and hands, small and honest, so a player who watches can learn it."
+> The body's file holds the row `sal.action.his-tell.1` (37 steps, 2.467 s); the scene can play it from its
+> step 0 only if it knows the tick the tell began. With the field the scene plays the row at step
+> floor((tick - tellSince.sal_puffs_faster) / 4) while `tells` holds the word and his action is idle, eased
+> in, and a test holds that the row is never drawn when the word is absent.
+
+REQUEST 3, from the faces' owner to the scene (2:35 PM MT, not done): pass `seat.eyes` and `seat.eyeHalfM` from
+the mounted head's `eyeball_L` and `eyeball_R`. Its test for scale 1 and 1.18 was to be sent; it did not
+reach me.
+
+## 4. Every command, with its minutes (MEASURED here unless marked)
+
+| Command | Time |
+|---|---|
+| `npx tsc --noEmit` | 2 to 20 s |
+| `npm run sal:played` | 0.8 s |
+| `npm run sal:places` | 6 s |
+| `npx vitest run tests/scene.sal.cut.test.ts` | 23 s |
+| `npx vitest run tests/scene.sal tests/men.test.ts` (before every push) | 135 to 151 s (9 files, 82 tests) |
+| `npx vitest run` (the whole, alone) | 12 min 37 s (168 files, 1,749 tests), 3:25 to 3:38 PM MT; the last owner's 9 min 15 s (STATED) |
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (in `../wt-look`) | 2 min 30 s (`a87657c4`); 3 min 15 s beside the tests (`733d4ec4`) |
+| `bash pipeline/blender/sal/make_body.sh quick` (in `../wt-sal`) | 4 min 41 s (`8f5a3509`); 4 min 57 s (`ad2bc7af`) |
+| `node src/scenes/sal/built/bench.shots.mjs --files out/work --to <dir> --only skin` | 33 s alone; 52 s beside the tests |
+| the same, `--only rest` | 5 s |
+| the same, `--only eyes [--eyes file]` (the tree needs `agent/world` for the wide light's key) | 23 to 30 s |
+| the same, `--only cigar,over --cigarRows "sal.action.idle-at-the-table.2:5,6,7,28,49,50,58;sal.action.sip.1:9,10,11,26,42,43,50"` | 3 min 27 s (44 pictures) |
+| `python3 src/scenes/sal/built/bench.colour.py <out> "<label>"=<folder>` | 2 s |
+| `python3 src/scenes/sal/built/bench.over.py <folder> <out> 7` | 2 s (sheets 7 and 8) |
+| `python3 src/world/bench/eyes.py box STILL.png left x,y,w,h right x,y,w,h` (on `agent/world` only) | 1 s |
+
+The bench starts its own dev server (port 5197) and its own browser and closes them itself. Do not save a file
+under `src/` of the tree it runs in while it runs: run it in a second tree (`../trial`, whose `out/work/sal`
+and `out/work/look` are links to this tree's). A job left in the background needs `(set -m; cmd >log 2>&1 &)`.
+
+SECTION 4'S ONE LINE (job 4: after every push of the body's or the head's builder), from this tree:
+
+```
+git fetch origin && (cd ../wt-look && git checkout --detach origin/agent/blender-look && bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit) && (cd ../wt-sal && git checkout --detach origin/agent/blender-sal && bash pipeline/blender/sal/make_body.sh quick) && cp ../wt-look/out/work/look/ict_facekit/sal-head.film.glb ../wt-look/out/work/look/ict_facekit/sal-head.rough.glb ../wt-look/out/work/look/ict_facekit/record.json out/work/look/ict_facekit/ && cp ../wt-sal/out/work/sal/sal-body.film.glb ../wt-sal/out/work/sal/sal-body.rough.glb ../wt-sal/out/work/sal/record.seated.film.json ../wt-sal/out/work/sal/record.seated.rough.json out/work/sal/ && npm run sal:played && npm run sal:places && npx vitest run tests/scene.sal tests/men.test.ts
+```
+
+Then `sha256sum` the four `.glb` against the builders' messages, commit the tables, and push as below. Tips
+never to join at: `63996fe1` and `a6e8f595`.
+
+BEFORE EVERY PUSH: `git status --short references/approved` prints nothing; `git fetch origin`; `git merge
+--no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`; `npx tsc --noEmit`;
+`npx vitest run tests/scene.sal tests/men.test.ts`; `git push origin agent/scene-sal`.
+
+## 5. The next steps for a fresh owner, in order
+
+1. THE SHOULDER BEAT OF A LAUGH: THE FOURTH OWNER'S FIRST JOB (the lead, 3:04 and 3:25 PM MT; kit/14-FACES.md
+   line 64). NOT BUILT. Until it is built, the rows whose fixed shoulder pulses the body's builder takes out
+   (laugh 1 in body `8f5a3509`; laugh 2, laugh 3, act D2.10 and act D2.38 as the lead ruled, as many as fit
+   before the body's hand-over) HAVE NO SHOULDER PULSE in the game. The number, STATED by the body's builder
+   at 3:20 PM MT: `pipeline/blender/sal/body.json`, key `laughBeat`: `shoulderTurnDegAtBeat1` 9,
+   `shoulderRiseAtBeat1M` 0.0271, `bones` { "shoulder_L": 1.0, "shoulder_R": 1.0 }: at beat b each of the
+   bones `shoulder_L` and `shoulder_R` turns 9 x b degrees about its own X axis, on top of the action's pose.
+   Where it goes: `man.ts`, `drawAt`, step 5, beside `yawOnTop` and `riseOnTop` (after `applyBody`, before
+   `root.updateMatrixWorld`): turn the two bones by `face.breath.beat` x 9 degrees x the bone's share. The
+   scene must read the number from the body's file or record by its name and add none of its own: ask the
+   body's builder where the built files carry `laughBeat` (UNKNOWN to me: `body.json` is the builder's source,
+   not one of the two `.glb`). It must hold the cut's bound at every tick: `npx vitest run
+   tests/scene.sal.cut.test.ts` (the wrists are two of its four points and hang from these bones). The body's
+   builder asked my bound at the shoulder: there is none; the four points' bounds are in section 3.4.
+2. THE TELL'S ROW: THE SECOND JOB (the lead, 3:25 PM MT). The engine built the field at 3:16 PM MT (STATED by `/root/engine_owner_seven`):
+   `origin/agent/core` `291395bb` (code `dbf2e9fc`; the branch's tip was `3fb8cd44` at 3:25 PM MT), `world.men[man].tellSince: Record<string, number>`, the
+   tick each word of `tells` was put on. NOT MERGED here and nothing reads it. Merge it with both messages
+   when the lead says so; in `played.ts` play `sal.action.his-tell.1` at step floor((tick -
+   tellSince.sal_puffs_faster) / 4) while `tells` holds the word and his action is idle, eased in and out
+   like any row; add a test that the row is never drawn when the word is absent and that THE CHECK holds.
+3. THE IDLE'S OWN ROWS (off). Needs the engine's `befores` (section 3.8, request 1; STATED to stand word for
+   word in `src/core/HANDOVER.md` on `agent/core`, "START HERE", step 2 (a); not built) and the mend of idle
+   2's step 6 here. Then the steps under request 1.
+4. `seat.eyes` and `seat.eyeHalfM` from the mounted head's `eyeball_L` and `eyeball_R` (section 3.8, request
+   3): the faces' test did not reach me. `src/faces/live.ts` line 401 still falls back to 0.04.
+5. AFTER EVERY PUSH OF THE BODY'S OR THE HEAD'S BUILDER (two wait now: step 9): section 4's one line, the four sha256, the tables,
+   the tests, the push. The head's branch holds TRIALS by the lead's ruling (not joined to main): the tables
+   here are of the newest trial head. If the lead drops a trial, make the tables again on the head he names.
+6. THE ROUGHNESS NOTE for the lead's colour answer: the body's skin 0.85, the head's 0.80 (section 3.7). The
+   game draws neither.
+7. JOB 6 (`casters.mjs` with the idle's rows) when the rows are on.
+8. Count section 3.5's table again on the engine in this branch if the lead still rules from it.
+9. TWO PUSHES I DID NOT TAKE (they came during and after my one whole run; no minutes were left for a build,
+   the tests and a push): the body's `3cb414af` on `agent/blender-sal` (3:33 PM MT; STATED: film sha256
+   `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60`, rough
+   `cfd8418e37d6866e09a218b6607bd27c6e4d02728e9ba8893269b67d5dd17016`; laugh 2, laugh 3, act D2.10, act D2.38
+   without their fixed shoulder pulses, `sal.answer.hands.head.sal` moved, one new key `mountDownForwardMm`
+   in one row of the record) and the head's branch tip `eb597495` (NOT READ: I do not know if a head file
+   changed in it). Run section 4's one line, check the four sha256, the tables, the tests, push. STATED by the
+   lead through the body's builder: the laughing rows are joined only together with the scene's shoulder
+   beat.
+10. Three tests of other folders failed in my whole run (section 0). Send each owner its line if the lead has
+    not: the faces' (`tests/faces.look.night.test.ts`, `tests/faces.test.ts`), the engine's
+    (`tests/men.sipcut.test.ts`).
+
+# PART TWO: the second owner (kept as written; where it says PART ONE it means itself, and its PART TWO is PART THREE here)
 
 ## 0. Read this first
 
@@ -424,7 +977,7 @@ time; one heavy thing at a time; the bench in
 the page's grade takes about 2 s a picture on film; `git status --short references/approved` must print nothing
 before every commit.
 
-# PART TWO: the first owner's hand-over, as written at 12:12 PM MT
+# PART THREE: the first owner's hand-over, as written at 12:12 PM MT
 
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
