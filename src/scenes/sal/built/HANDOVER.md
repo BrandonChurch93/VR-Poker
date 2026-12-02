@@ -62,12 +62,13 @@ A CIGAR THAT CROSSES 358 mm IN ONE TICK, NOT MENDED, FOR THE LEAD TO RULE. MEASU
 (the first owner's line in `tests/scene.sal.joined.test.ts`, "In the night, with the live face"), body
 `b90f161a`: at tick 7300 the cigar goes back to his mouth and its tip moves 358.45 mm in that one tick. The
 frame before is `sal.action.sip.2` step 21 of 72 (the cigar is in his right hand from step 10 to step 55); the
-frame of it is the home pose, HOLD: the puppet's action was over, 88 ticks (1.47 s) after it began. With body
-`0488fe0a` and head `e4126a14` the same tick read 325.14 mm (the same row and step), so it is older than today's
-bodies. By the code: `performanceAt` in `played.ts` holds the home pose once `tick >= actionUntil`, and
-`cigarWanted` in `man.ts` then wants the cigar in his mouth. `PLAYED.md`'s table of cuts says the puppet's sip
-lasts 2.20 s and the three sips last 4.00, 4.80 and 2.80 s. The other three changes of that night read 1.98,
-1.80 and 1.83 mm. WHAT CUT IT (MEASURED, section 3.7): the game. Vince folded at tick 7296 and Sal, the dealer, started
+frame of it is the home pose, HOLD, 88 ticks (1.47 s) after the sip began. With body `0488fe0a` and head
+`e4126a14` the same tick read 325.14 mm (the same row and step), so it is older than today's bodies. By the
+code: `performanceAt` in `played.ts` holds the home pose when the action is over, is "idle", or has no
+performance of his own, and `cigarWanted` in `man.ts` then wants the cigar in his mouth. A sip can also run
+out: `PLAYED.md`'s table of cuts says the puppet's sip lasts 2.20 s and the three sips last 4.00, 4.80 and
+2.80 s (this tree does not hold the engine's `a1b0d97f`, which gives a picked action its performance's
+seconds). The other three changes of that night read 1.98, 1.80 and 1.83 mm. WHAT CUT IT (MEASURED, section 3.7): the game. Vince folded at tick 7296 and Sal, the dealer, started
 "take a fold" at tick 7300, over a sip he had picked himself at tick 7212; the built man has no performance for
 "take a fold" and shows the home pose. Whose mend (the engine's: no move of the game starts over a row whose
 cigar is out; or this folder's: the cigar is carried back over some steps): not ruled. No check holds it. The
