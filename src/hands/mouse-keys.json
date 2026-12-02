@@ -1,0 +1,31 @@
+{
+  "note": "The mouse hands of the desktop page (kit/05-ARCHITECTURE.md, Modes). One data file: the page's How to play imports it, src/hands/sources/mouse.ts reads the same codes. Codes are KeyboardEvent.code values.",
+  "mouse": [
+    { "do": "aim", "input": "Move the mouse", "says": "The hand goes to what the mouse points to." },
+    { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table." },
+    { "do": "release", "input": "Let the button go", "says": "Slowly: the thing is put down. While moving fast: it is thrown." },
+    { "do": "lift", "input": "Wheel", "says": "Lifts and lowers what the hand holds." },
+    { "do": "turn", "input": "Shift and wheel", "says": "Turns what the hand holds: face down, facing you, facing the men, face up." },
+    { "do": "look", "input": "Drag on empty space", "says": "Looks around from the seat." }
+  ],
+  "keys": [
+    { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switches hands. A hand that holds something keeps holding it." },
+    { "do": "knock", "codes": ["Space", "KeyK"], "label": "Space or K", "says": "Knocks on the felt with a free hand: check, or keep all five." },
+    { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does." },
+    { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },
+    { "do": "lower", "codes": ["ArrowDown"], "label": "Down arrow", "says": "Lowers what the hand holds." },
+    { "do": "watch", "codes": ["KeyW"], "label": "W", "says": "Brings the watch up, and down again." },
+    { "do": "help", "codes": ["KeyH"], "label": "H", "says": "With the watch up: presses it. The help opens or closes." },
+    { "do": "seat", "codes": ["KeyR"], "label": "Hold R", "says": "With the help open: Set my seat again. Hold for a second." },
+    { "do": "leave", "codes": ["KeyL"], "label": "Hold L", "says": "With the help open: Leave the table. Hold for a second." }
+  ],
+  "numbers": {
+    "wheelMetresPerNotch": 0.04,
+    "wheelUnitsPerNotch": 100,
+    "liftMaxM": 0.35,
+    "lookYawDegrees": 60,
+    "lookPitchDegrees": 30,
+    "fovDegrees": 60,
+    "aspect": 1.7777778
+  }
+}
