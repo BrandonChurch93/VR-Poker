@@ -1633,21 +1633,21 @@
     "cheekSquint*": [
       {
         "op": "blob",
-        "why": "the cheek lifts",
+        "why": "the cheek lifts: more forward than up, over a wider patch, so the skin under the eye is not stretched in a band (10 mm up inside 20 mm was)",
         "at": [
           0.04,
           -0.015,
           -0.03
         ],
         "radius": [
-          0.028,
           0.03,
-          0.02
+          0.03,
+          0.028
         ],
         "move": [
           0,
-          -0.004,
-          0.01
+          -0.007,
+          0.005
         ]
       },
       {
@@ -1775,9 +1775,10 @@
     ]
   },
   "templateShare": {
-    "note": "how much of the template's own move a unit keeps under Sal's correction (shapeOps); 1 where not named. The brows: with the brow strip 2 mm off the skin the stretch of the skin between the lid and the brow is counted in full, and the template's move is where it is sharpest.",
+    "note": "how much of the template's own move a unit keeps under Sal's correction (shapeOps); 1 where not named. The brows: with the brow strip 2 mm off the skin the stretch of the skin between the lid and the brow is counted in full, and the template's move is where it is sharpest. The cheeks: the template's own cheekSquint folds the pocket at the eye's outer corner flat (179 degrees); at 0.55 it reads 164.",
     "browOuterUp*": 0.55,
-    "browInnerUp": 0.25
+    "browInnerUp": 0.25,
+    "cheekSquint*": 0.55
   },
   "tongue": {
     "note": "for a template without a tongue of its own (the same rule as the mouth bag): size and place of the builder's tongue, from the lower front teeth",
