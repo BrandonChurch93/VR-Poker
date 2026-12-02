@@ -238,11 +238,11 @@
     "leg": ["thigh", "shin", "foot"]
   },
   "names": {
-    "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview (the look's own materials are put on by slot name in the browser)]",
+    "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview as screen values (the look's own materials are put on by slot name in the browser); the skin has ONE number, the head's and the hands' alike, so its entry names the key of config/look.json where it is read (the lead, Dec 2, 2026, 12:57 PM MT)]",
     "sal_body": [
       "sal_clay_skin",
       "clay skin: his hands, wrists and the neck inside the collar",
-      [0.8, 0.52, 0.42]
+      "config/look.json materials.clay.colourA"
     ],
     "sal_shirt": [
       "sal_cloth_shirt",

@@ -874,6 +874,18 @@ def to_linear(colour):
     return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in colour)
 
 
+def look_colour(where):
+    """'config/look.json materials.clay.colourA' -> that key's colour as screen values (0 to 1). The file stands beside
+    the config that was given; the key holds '#rrggbb'. A missing file or key stops the build: no second number is kept."""
+    file, _, key = where.partition(' ')
+    v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(CONFIG)), os.path.basename(file))))
+    for k in key.split('.'):
+        v = v[k]
+    if not (isinstance(v, str) and len(v) == 7 and v[0] == '#'):
+        raise SystemExit(f'STOP: {where} is {v!r}, not a colour written as #rrggbb')
+    return tuple(int(v[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
 def make_material(slot, colour):
     """colour: three numbers of LINEAR light. The body's own 8 materials come here through to_linear (make_objects);
     the stand-ins and the marks of the stills are in no built file and keep the numbers they always had."""
@@ -902,6 +914,8 @@ def make_objects():
                 uvl.data[li].uv = uvs[c]
         for poly in me.polygons:
             poly.use_smooth = True
+        if isinstance(colour, str):                                      # the skin: one number, the head's (the lead, Dec 2, 2026)
+            colour = look_colour(colour)
         me.materials.append(make_material(slot, to_linear(colour)))      # body.json holds screen values
         me.update()
         ob = bpy.data.objects.new(name, me)
@@ -1082,6 +1096,25 @@ def cards_standin():
     return out
 
 
+def cards_laid_standin():
+    """The same three plain cards lying on the table before his left hand, backs up, for the action strips only: drawn
+    at the steps where the record says his cards are down (between `cardsDown` and `cardsUp`), so that the one who
+    looks at a strip sees where his cards are. Never exported."""
+    S = B['stills']['cards']
+    out = []
+    m = [x for x in bpy.data.materials if x.name == 'standin_card'][0]
+    z = TABLE_Z + B['sources']['railRiseM'] + 0.002
+    for i, deg in enumerate(S['fanDeg']):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.13 + 0.012 * i, -0.47, z + 0.0014 * i), rotation=(0, 0, math.radians(deg / 2)))
+        o = bpy.context.object
+        o.name = f'standin_card_laid_{i}'
+        o.scale = (S['sizeM'][0], S['sizeM'][1], 0.0012)
+        o.data.materials.append(m)
+        o.hide_render = True
+        out.append(o)
+    return out
+
+
 # ---------------------------------------------------------------- run
 build_trunk_clothes()
 build_legs()
@@ -1198,7 +1231,7 @@ if OPT.get('stills'):
                 o.parent = hold
                 o.matrix_parent_inverse = hold.matrix_world.inverted()
                 o.matrix_world = mw
-            actions.stills(globals(), shot, st, cards=cards)
+            actions.stills(globals(), shot, st, cards=cards, laid=cards_laid_standin())
 
 REC['seconds'] = round(time.time() - T0, 1)
 json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)
