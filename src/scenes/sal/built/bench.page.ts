@@ -8,7 +8,7 @@ import { config, type Tier } from "../../../core/config";
 import { emptyWorld, type FrameInfo, type World } from "../../../core/world";
 import type { Performances } from "../../../faces/store";
 import type { Face } from "../../../faces/types";
-import { buildLights } from "../../../world";
+import { buildLights, gradeNumbers, worldMaterial } from "../../../world";
 import { lampPlaces, neonAt } from "../../room/room";
 import { VIEW_FROM_SEAT } from "../../table/layout";
 import { shippedFiles } from "./index";
@@ -28,6 +28,12 @@ renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+// Address word `grade=aces`, for a reading: three.js's own ACES curve at the look's exposure. It is NOT the
+// page's own grade (src/core/sampler.ts: its curve, gain, lift and saturation); left out, no tone curve at all.
+if (ask.get("grade") === "aces") {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = gradeNumbers().exposure;
+}
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -195,6 +201,19 @@ bench.ready = (async () => {
   const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
   lines = await loadPerformances({ url: "/faces", ids });
   man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false });
+  // Address word `cloth=world`, for a reading and not for the game: the suit's material of the file is
+  // changed for the world's wool and the skin's for the world's clay, the two the stand-in Sal wears
+  // (src/scenes/sal/puppet/draw.ts). Left out: the file's own materials, as the game draws him.
+  if (ask.get("cloth") === "world") {
+    const wool = worldMaterial("wool", tier, { name: "bench.wool" });
+    const clay = worldMaterial("clay", tier, { name: "bench.clay" });
+    man.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      const name = (mesh.material as THREE.Material | undefined)?.name;
+      if (name === "sal_cloth_pinstripe") mesh.material = wool;
+      else if (name === "sal_clay_skin") mesh.material = clay;
+    });
+  }
   seatSal(man, config);
   scene.add(man.root);
   tip = cigarTipOf(man.head);

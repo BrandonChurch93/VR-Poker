@@ -218,6 +218,34 @@ export const tableText = (input: TableInput): string => {
   list("No word says which row plays it", "NO WORD WHICH", (f) => cell(f.unknown.join("; ")));
   out.push(`All three: ${state("NEVER").length + state("BUILT, NEVER STARTED").length + state("NO WORD WHICH").length} of ${files.length} performances are started by no code today.`);
   out.push("");
+  out.push("## F. The lengths: the file's performance against the puppet's action");
+  out.push("");
+  out.push("Every row of the game that plays a performance and whose two lengths differ by a puppet step or more. Kind is the");
+  out.push("puppet's own word (src/scenes/sal/puppet/actions.ts): `game` is paced by the game; `react`, `business` and `rest` are");
+  out.push("his own. Today the puppet's seconds rule: a longer performance is cut where the action ends (he goes to the home");
+  out.push("pose, and a cigar in his hand is back in his mouth in one frame); a shorter one holds its last step. The steps of every");
+  out.push("performance are in seconds.json beside this file, for the puppet to read (the lead, B191: not done yet).");
+  out.push("");
+  for (const kind of ["game", "react", "business", "rest"]) {
+    const these = rows.filter((r) => r.name !== null && r.id.startsWith("action ") && ACTIONS[nameOfRow(r.id)]?.kind === kind);
+    const lines: string[] = [];
+    for (const r of these) {
+      const steps = stepsOf.get(r.name!);
+      const puppet = Number(secondsOf(nameOfRow(r.id)));
+      if (steps === undefined || !Number.isFinite(puppet)) continue;
+      const file = steps / input.stepHz;
+      if (Math.abs(file - puppet) < 1 / input.stepHz) continue;
+      lines.push(`| ${cell(r.id)} | \`${r.name}\` | ${file.toFixed(2)} | ${puppet.toFixed(2)} | ${file > puppet ? `cut ${(file - puppet).toFixed(2)} s before its end` : `its last step holds ${(puppet - file).toFixed(2)} s`} |`);
+    }
+    out.push(`### Kind \`${kind}\`: ${lines.length} of ${these.length} rows differ`);
+    out.push("");
+    if (lines.length > 0) {
+      out.push("| Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |");
+      out.push("| --- | --- | --- | --- | --- |");
+      out.push(...lines);
+      out.push("");
+    }
+  }
   out.push("## E. The rows that stay UNKNOWN: what the tool looked for and did not find");
   out.push("");
   for (const r of rows.filter((x) => x.kind === "UNKNOWN")) out.push(`- ${r.id}: ${cell(r.why)}`);

@@ -75,7 +75,7 @@ describe("the table from the game to Sal's body file", () => {
   });
 
   it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md and cigar.json are what the tool gives for this file`, () => {
-    const { input, cigarText } = readInput(BODY, RECORD);
+    const { input, cigarText, secondsText } = readInput(BODY, RECORD);
     const rows = firstCells(sectionB).map((c) => c.replace(/`/g, ""));
     expect(input.performances.length).toBeGreaterThan(0);
     for (const p of input.performances) expect(rows.filter((r) => r === p.name), p.name).toHaveLength(1);
@@ -84,6 +84,7 @@ describe("the table from the game to Sal's body file", () => {
     const noLines = (text: string): string => text.replace(/(\.(?:ts|md)):\d+/g, "$1:n");
     expect(noLines(tableText(input)) === noLines(table), `${TABLE} is not what this body file gives: run npm run sal:played`).toBe(true);
     for (const [key, at] of Object.entries(input.where)) expect(at, `the line the table names for ${key}`).toMatch(/:\d+$/);
+    expect(readFileSync("src/scenes/sal/built/seconds.json", "utf8") === secondsText, "src/scenes/sal/built/seconds.json is not what this body file gives: run npm run sal:played").toBe(true);
     expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:played`).toBe(true);
     const game = gameRows(input);
     const count = (k: string) => game.filter((r) => r.kind === k).length;

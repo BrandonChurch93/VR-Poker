@@ -98,12 +98,12 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action play with his chain #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 1.60 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 3 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
 | action drum the rail #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 1.20 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 3 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
 | action eat a peanut #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 1.80 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 3 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
-| look look at the player #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
-| look look at the player #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
-| look look at the player #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
-| look look at another man #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
-| look look at another man #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
-| look look at another man #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:246, applyFace (the eyes) src/scenes/sal/built/man.ts:261, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:263, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:266. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
+| look look at the player #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
+| look look at the player #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
+| look look at the player #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
+| look look at another man #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
+| look look at another man #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
+| look look at another man #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:73); faceAt reads them (src/faces/live.ts:359) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:266, applyFace (the eyes) src/scenes/sal/built/man.ts:299, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:301, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:304. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
 | tell sal_puffs_faster | UNKNOWN |  |  |  |  |  | a tell starts no action. The kit's word (kit/02-SUBJECT.md:51): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (src/game/game.ts:1170), which makes his business come sooner (src/scenes/sal/puppet/system.ts:271, src/scenes/sal/character.ts:16) and the face's puff beats shorter (src/faces/CONTRACT.md:151). The file has 1 of sal.action.his-tell. Performances whose own words have "bluff" or "tell": sal.action.his-tell.1: "his tell (he puffs faster when he is bluffing): the body's share is the small rise of his shoulders with each of four quick puffs; the puff itself is the face's". Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today |
 | act A9.13 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
 | act A11.07 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
@@ -414,6 +414,92 @@ not thereby the same thing.
 - `sal.action.his-tell.1`: flagged when a tell shows (parts.ts, tell)
 
 All three: 76 of 126 performances are started by no code today.
+
+## F. The lengths: the file's performance against the puppet's action
+
+Every row of the game that plays a performance and whose two lengths differ by a puppet step or more. Kind is the
+puppet's own word (src/scenes/sal/puppet/actions.ts): `game` is paced by the game; `react`, `business` and `rest` are
+his own. Today the puppet's seconds rule: a longer performance is cut where the action ends (he goes to the home
+pose, and a cigar in his hand is back in his mouth in one frame); a shorter one holds its last step. The steps of every
+performance are in seconds.json beside this file, for the puppet to read (the lead, B191: not done yet).
+
+### Kind `game`: 35 of 36 rows differ
+
+| Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
+| --- | --- | --- | --- | --- |
+| action call the ante #0 | `sal.action.call-the-ante.1` | 1.73 | 0.45 | cut 1.28 s before its end |
+| action shuffle #0 | `sal.action.shuffle.1` | 4.00 | 3.80 | cut 0.20 s before its end |
+| action shuffle #1 | `sal.action.shuffle.2` | 3.93 | 3.80 | cut 0.13 s before its end |
+| action shuffle #2 | `sal.action.shuffle.3` | 3.53 | 3.80 | its last step holds 0.27 s |
+| action deal #0 | `sal.action.deal.1` | 4.20 | 4.80 | its last step holds 0.60 s |
+| action deal #2 | `sal.action.deal.3` | 3.80 | 4.80 | its last step holds 1.00 s |
+| action deal the draw #0 | `sal.action.deal-the-draw.1` | 4.13 | 1.35 | cut 2.78 s before its end |
+| action dealer draws #0 | `sal.action.deal-the-draw.1` | 4.13 | 1.35 | cut 2.78 s before its end |
+| action push the pot #0 | `sal.action.push-the-pot.1` | 2.47 | 2.30 | cut 0.17 s before its end |
+| action ante #0 | `sal.action.push-a-bet.1` | 2.60 | 0.90 | cut 1.70 s before its end |
+| action ante #1 | `sal.action.push-a-bet.2` | 2.33 | 0.90 | cut 1.43 s before its end |
+| action ante #2 | `sal.action.push-a-bet.3` | 3.47 | 0.90 | cut 2.57 s before its end |
+| action push a bet #0 | `sal.action.push-a-bet.1` | 2.60 | 0.90 | cut 1.70 s before its end |
+| action push a bet #1 | `sal.action.push-a-bet.2` | 2.33 | 0.90 | cut 1.43 s before its end |
+| action push a bet #2 | `sal.action.push-a-bet.3` | 3.47 | 0.90 | cut 2.57 s before its end |
+| action call #0 | `sal.action.call.1` | 2.40 | 0.90 | cut 1.50 s before its end |
+| action call #1 | `sal.action.call.2` | 2.80 | 0.90 | cut 1.90 s before its end |
+| action call #2 | `sal.action.call.3` | 2.60 | 0.90 | cut 1.70 s before its end |
+| action raise #0 | `sal.action.raise.1` | 3.07 | 0.95 | cut 2.12 s before its end |
+| action raise #1 | `sal.action.raise.2` | 3.67 | 0.95 | cut 2.72 s before its end |
+| action raise #2 | `sal.action.raise.3` | 3.20 | 0.95 | cut 2.25 s before its end |
+| action match the keys #0 | `sal.action.push-a-bet.1` | 2.60 | 0.90 | cut 1.70 s before its end |
+| action top up #0 | `sal.action.top-up-his-money.1` | 2.67 | 0.90 | cut 1.77 s before its end |
+| action look at his cards #0 | `sal.action.look-at-his-cards.1` | 3.53 | 1.35 | cut 2.18 s before its end |
+| action look at his cards #1 | `sal.action.look-at-his-cards.2` | 2.67 | 1.35 | cut 1.32 s before its end |
+| action look at his cards #2 | `sal.action.look-at-his-cards.3` | 3.53 | 1.35 | cut 2.18 s before its end |
+| action fold #0 | `sal.action.fold.1` | 2.20 | 0.85 | cut 1.35 s before its end |
+| action fold #1 | `sal.action.fold.2` | 2.40 | 0.85 | cut 1.55 s before its end |
+| action fold #2 | `sal.action.fold.3` | 2.53 | 0.85 | cut 1.68 s before its end |
+| action ask for cards #0 | `sal.action.ask-for-cards.1` | 2.67 | 0.90 | cut 1.77 s before its end |
+| action ask for cards #1 | `sal.action.ask-for-cards.2` | 2.67 | 0.90 | cut 1.77 s before its end |
+| action ask for cards #2 | `sal.action.ask-for-cards.3` | 2.93 | 0.90 | cut 2.03 s before its end |
+| action pull in the pot #0 | `sal.action.pull-in-the-pot.1` | 2.27 | 1.80 | cut 0.47 s before its end |
+| action pull in the pot #1 | `sal.action.pull-in-the-pot.2` | 2.87 | 1.80 | cut 1.07 s before its end |
+| action pull in the pot #2 | `sal.action.pull-in-the-pot.3` | 2.93 | 1.80 | cut 1.13 s before its end |
+
+### Kind `react`: 7 of 7 rows differ
+
+| Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
+| --- | --- | --- | --- | --- |
+| action laugh #0 | `sal.action.laugh.1` | 2.87 | 1.60 | cut 1.27 s before its end |
+| action laugh #1 | `sal.action.laugh.2` | 3.27 | 1.60 | cut 1.67 s before its end |
+| action laugh #2 | `sal.action.laugh.3` | 2.60 | 1.60 | cut 1.00 s before its end |
+| action lean back #0 | `sal.action.lean-back.1` | 2.80 | 1.50 | cut 1.30 s before its end |
+| action lean back #1 | `sal.action.lean-back.2` | 3.27 | 1.50 | cut 1.77 s before its end |
+| action lean back #2 | `sal.action.lean-back.3` | 2.93 | 1.50 | cut 1.43 s before its end |
+| action lean in #0 | `sal.action.look-at-the-player.1` | 2.40 | 1.00 | cut 1.40 s before its end |
+
+### Kind `business`: 15 of 15 rows differ
+
+| Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
+| --- | --- | --- | --- | --- |
+| action sip #0 | `sal.action.sip.1` | 3.67 | 2.20 | cut 1.47 s before its end |
+| action sip #1 | `sal.action.sip.2` | 4.80 | 2.20 | cut 2.60 s before its end |
+| action sip #2 | `sal.action.sip.3` | 2.73 | 2.20 | cut 0.53 s before its end |
+| action puff his cigar #0 | `sal.action.idle-at-the-table.1` | 2.93 | 2.00 | cut 0.93 s before its end |
+| action puff his cigar #1 | `sal.action.idle-at-the-table.2` | 4.53 | 2.00 | cut 2.53 s before its end |
+| action puff his cigar #2 | `sal.action.idle-at-the-table.3` | 3.53 | 2.00 | cut 1.53 s before its end |
+| action square the deck #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.20 | cut 1.73 s before its end |
+| action shoot his cuffs #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.60 | cut 1.33 s before its end |
+| action smooth his jacket #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.60 | cut 1.33 s before its end |
+| action fix his hair #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.40 | cut 1.53 s before its end |
+| action fix his hair #1 | `sal.action.idle-at-the-table.2` | 4.53 | 1.40 | cut 3.13 s before its end |
+| action fix his hair #2 | `sal.action.idle-at-the-table.3` | 3.53 | 1.40 | cut 2.13 s before its end |
+| action play with his chain #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.60 | cut 1.33 s before its end |
+| action drum the rail #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.20 | cut 1.73 s before its end |
+| action eat a peanut #0 | `sal.action.idle-at-the-table.1` | 2.93 | 1.80 | cut 1.13 s before its end |
+
+### Kind `rest`: 1 of 1 rows differ
+
+| Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
+| --- | --- | --- | --- | --- |
+| action idle #0 | `sal.action.idle-at-the-table.1` | 2.93 | 0.30 | cut 2.63 s before its end |
 
 ## E. The rows that stay UNKNOWN: what the tool looked for and did not find
 

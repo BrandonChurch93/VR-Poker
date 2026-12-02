@@ -1,4 +1,4 @@
-// `npm run sal:played`: reads the body's built file and its record and writes PLAYED.md and cigar.json
+// `npm run sal:played`: reads the body's built file and its record and writes PLAYED.md, cigar.json and seconds.json
 // beside this file. `--body <glb>` and `--record <json>` name other files than the ones under out/work/sal/;
 // `--check` writes nothing and fails when the two files on disk are not what it would write.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -70,7 +70,7 @@ export const whereNow = (): Record<string, string> => {
   return out;
 };
 
-export const readInput = (bodyFile: string, recordFile: string): { input: TableInput; cigarText: string } => {
+export const readInput = (bodyFile: string, recordFile: string): { input: TableInput; cigarText: string; secondsText: string } => {
   const gltf = glbJson(bodyFile);
   const stepHz = config.clock.puppetStepHz;
   const record = existsSync(recordFile) ? (JSON.parse(readFileSync(recordFile, "utf8")) as { actions: { performances: RecordRow[] } }) : null;
@@ -100,7 +100,16 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
     null,
     2,
   )}\n`;
-  return { input, cigarText };
+  const secondsText = `${JSON.stringify(
+    {
+      about: "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
+      stepHz,
+      steps: Object.fromEntries(performances.map((p) => [p.name, p.steps])),
+    },
+    null,
+    1,
+  )}\n`;
+  return { input, cigarText, secondsText };
 };
 
 const main = (): void => {
@@ -115,17 +124,19 @@ const main = (): void => {
     console.error(`sal:played: no body file at ${body}. Build it first (bash pipeline/blender/sal/make_body.sh) or name one with --body.`);
     process.exit(2);
   }
-  const { input, cigarText } = readInput(body, record);
+  const { input, cigarText, secondsText } = readInput(body, record);
   const text = tableText(input);
   const table = join(here, "PLAYED.md");
   const cigar = join(here, "cigar.json");
+  const seconds = join(here, "seconds.json");
   if (args.includes("--check")) {
-    const same = existsSync(table) && readFileSync(table, "utf8") === text && existsSync(cigar) && readFileSync(cigar, "utf8") === cigarText;
+    const same = existsSync(table) && readFileSync(table, "utf8") === text && existsSync(cigar) && readFileSync(cigar, "utf8") === cigarText && existsSync(seconds) && readFileSync(seconds, "utf8") === secondsText;
     console.log(same ? "sal:played: PLAYED.md and cigar.json are what this body file gives" : "sal:played: PLAYED.md or cigar.json is NOT what this body file gives; run npm run sal:played");
     process.exit(same ? 0 : 1);
   }
   writeFileSync(table, text);
   writeFileSync(cigar, cigarText);
+  writeFileSync(seconds, secondsText);
   console.log(`sal:played: wrote ${table} (${text.split("\n").length} lines) and ${cigar} (${Object.keys(input.cigar).length} performances move the cigar)`);
 };
 

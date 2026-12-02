@@ -2,7 +2,7 @@
 // STILLS OF THE BUILT SAL FROM THE BENCH PAGE (bench.html), for the lead. Not for Brandon.
 //
 //   node src/scenes/sal/built/bench.shots.mjs [--files out/work] [--to out/work/sal_bench] [--port 5197]
-//        [--only d179,d179rest,rest,hands,look] [--note "head of <commit>"]
+//        [--only d179,d179rest,rest,hands,look] [--cloth world] [--grade aces] [--note "head of <commit>"]
 //
 // It starts the dev server, opens the bench page in the workspace's own browser (launch, with the
 // frame limit left on: tools/lib/browser.mjs) and asks it for pictures:
@@ -32,7 +32,7 @@ const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cw
 const stop = () => { try { process.kill(-vite.pid); } catch { /* gone already */ } };
 process.on("exit", stop);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1`;
+const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1${args.cloth ? `&cloth=${args.cloth}` : ""}${args.grade ? `&grade=${args.grade}` : ""}`;
 let up = false;
 for (let i = 0; i < 120 && !up; i++) { try { up = (await fetch(url)).ok; } catch { /* not up yet */ } if (!up) await wait(250); }
 if (!up) { console.error("bench.shots: the dev server did not come up"); process.exit(1); }
