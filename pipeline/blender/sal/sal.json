@@ -407,15 +407,15 @@
         "mirror": true,
         "line": [
           [
-            0.014,
-            0.025
+            0.024,
+            0.026
           ],
           [
-            0.034,
+            0.036,
             0.036
           ],
           [
-            0.06,
+            0.061,
             0.027
           ]
         ],
@@ -476,10 +476,11 @@
     }
   },
   "shapeGain": {
-    "browDownLeft": 1.35,
-    "browDownRight": 1.35,
-    "browOuterUpLeft": 1.2,
-    "browOuterUpRight": 1.2
+    "browDownLeft": 2.0,
+    "browDownRight": 2.0,
+    "browOuterUpLeft": 2.4,
+    "browOuterUpRight": 2.4,
+    "browInnerUp": 1.6
   },
   "cigar": {
     "shape": "sal_cigarClench",
@@ -500,27 +501,27 @@
   "presets": {
     "neutral": {
       "sal_cigarClench": 1,
-      "mouthFrownLeft": 0.45,
-      "mouthFrownRight": 0.45,
-      "browDownLeft": 0.2,
-      "browDownRight": 0.2,
-      "eyeSquintLeft": 0.15,
-      "eyeSquintRight": 0.15,
+      "mouthFrownLeft": 0.25,
+      "mouthFrownRight": 0.25,
+      "browDownLeft": 0.1,
+      "browDownRight": 0.1,
       "mouthPressLeft": 0.2,
-      "mouthPressRight": 0.2
+      "mouthPressRight": 0.2,
+      "eyeWideLeft": 0.35,
+      "eyeWideRight": 0.35
     },
     "open laugh": {
       "sal_cigarClench": 1,
-      "jawOpen": 0.42,
+      "jawOpen": 0.5,
       "mouthSmileLeft": 0.95,
       "mouthSmileRight": 0.95,
       "cheekSquintLeft": 0.9,
       "cheekSquintRight": 0.9,
-      "eyeSquintLeft": 0.7,
-      "eyeSquintRight": 0.7,
-      "browOuterUpLeft": 0.5,
-      "browOuterUpRight": 0.5,
-      "browInnerUp": 0.3,
+      "eyeSquintLeft": 0.45,
+      "eyeSquintRight": 0.45,
+      "browOuterUpLeft": 0.6,
+      "browOuterUpRight": 0.6,
+      "browInnerUp": 0.5,
       "mouthUpperUpLeft": 0.35,
       "mouthUpperUpRight": 0.35,
       "mouthLowerDownLeft": 0.2,
@@ -530,30 +531,35 @@
       "sal_cigarClench": 1,
       "browDownLeft": 1.0,
       "browDownRight": 1.0,
-      "eyeSquintLeft": 0.55,
-      "eyeSquintRight": 0.55,
-      "noseSneerLeft": 0.55,
-      "noseSneerRight": 0.55,
-      "mouthFrownLeft": 0.9,
-      "mouthFrownRight": 0.9,
-      "mouthShrugLower": 0.5,
+      "eyeSquintLeft": 0.3,
+      "eyeSquintRight": 0.3,
+      "noseSneerLeft": 0.85,
+      "noseSneerRight": 0.85,
+      "mouthFrownLeft": 1.0,
+      "mouthFrownRight": 1.0,
+      "mouthShrugLower": 0.7,
       "mouthPressLeft": 0.4,
-      "mouthPressRight": 0.4
+      "mouthPressRight": 0.4,
+      "mouthShrugUpper": 0.35,
+      "eyeWideLeft": 0.3,
+      "eyeWideRight": 0.3
     },
     "sceptical side-eye": {
       "sal_cigarClench": 1,
       "eyeLookOutLeft": 0.85,
       "eyeLookInRight": 0.85,
-      "browDownRight": 0.8,
-      "browOuterUpLeft": 0.9,
-      "eyeSquintRight": 0.6,
-      "eyeSquintLeft": 0.25,
+      "browDownRight": 0.9,
+      "browOuterUpLeft": 1.0,
+      "eyeSquintRight": 0.4,
       "mouthFrownLeft": 0.5,
       "mouthFrownRight": 0.6,
       "mouthUpperUpLeft": 0.45,
       "noseSneerLeft": 0.4,
       "jawOpen": 0.12,
-      "mouthLeft": 0.3
+      "mouthLeft": 0.3,
+      "browInnerUp": 0.25,
+      "eyeWideLeft": 0.7,
+      "eyeWideRight": 0.2
     }
   },
   "frame": {
@@ -563,7 +569,7 @@
     "mouthShare": 0.36,
     "mouthHeightM": 0.21
   },
-  "irisHalfAngleDeg": 26,
+  "irisHalfAngleDeg": 30,
   "stand": {
     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
     "neckRadiusM": [
@@ -578,7 +584,7 @@
     ],
     "dropM": 0.19,
     "neckHalfHeightM": 0.1,
-    "neckTopAboveChinM": 0.012
+    "neckTopAboveChinM": 0.03
   },
   "presetTuning": {
     "note": "where the same weights give a different mouth on one template, that template's own weights for a preset; counted in that candidate's hours",
@@ -588,6 +594,19 @@
         "mouthUpperUpRight": 0.85,
         "jawOpen": 0.5
       }
+    },
+    "ict_facekit": {
+      "neutral": {
+        "mouthFrownLeft": 0.12,
+        "mouthFrownRight": 0.12
+      }
+    }
+  },
+  "shapeGainByTemplate": {
+    "note": "corrections one template needs and the other does not; counted in that candidate's hours",
+    "ict_facekit": {
+      "eyeBlinkLeft": 1.12,
+      "eyeBlinkRight": 1.12
     }
   }
 }

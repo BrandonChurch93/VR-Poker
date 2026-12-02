@@ -12,6 +12,7 @@ into <work>/sheets:
   <letter>_speech.png          the 15 mouth shapes, shuffled, numbered 1 to 15
   <letter>_stretch_worst.png   the worst stretch cases, at rest and at full value
   <letter>_rough_vs_film.png   the presets on the film head and on the rough head
+  <letter>_eyes.png            open, closed, up, down, to his left, wide
   <letter>_stretch.md          the stretch measure for every shape
   numbers.md                   sizes, points, seconds and the stretch summary
 
@@ -119,8 +120,12 @@ def main():
             top = [tag(still(template, f"stretch_{c['rank']}_rest.png", (cw, ch)), f"{letter} {c['rank']} rest", 18) for c in crops]
             bot = [tag(still(template, f"stretch_{c['rank']}_full.png", (cw, ch)), f"{c['shape']} {c['stretch_p99']}", 14) for c in crops]
             grid([top, bot]).save(os.path.join(OUT, f"{letter}_stretch_worst.png"))
+        ep = sorted(LOOK["render"].get("eyePoses", {}))
+        if ep and os.path.exists(os.path.join(WORK, template, "stills", f"eyes_{ep[0]}.png")):
+            ew, eh = LOOK["render"]["eyes"]
+            cells = [tag(still(template, f"eyes_{e}.png", (ew, eh)), f"{letter} {e.split('_', 1)[1].replace('_', ' ')}", 20) for e in ep]
+            grid([cells[i:i + 2] for i in range(0, len(cells), 2)]).save(os.path.join(OUT, f"{letter}_eyes.png"))
         if os.path.exists(os.path.join(WORK, template, "stills", "rough_preset_1.png")):
-            half = (PW // 2 * 2 // 2, PH)
             film = [tag(still(template, f"preset_{i + 1}.png", (PW, PH)), f"{letter} film") for i in range(len(ORDER))]
             rough = [tag(still(template, f"rough_preset_{i + 1}.png", (PW, PH)), f"{letter} rough") for i in range(len(ORDER))]
             grid([film, rough]).save(os.path.join(OUT, f"{letter}_rough_vs_film.png"))
@@ -141,10 +146,17 @@ def main():
     host = CFG["repo"]["hostedFileMaxMb"]
     with open(os.path.join(OUT, "numbers.md"), "w") as f:
         f.write(f"# {MAN}: the two starting heads in numbers (letters only; the key is in key.json)\n\n")
-        f.write("## Exports (sparse shapes, no shape normals)\n\n| head | file | head points | budget | shapes | MB | limit MB | how |\n| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |\n")
+        f.write("## Exports (sparse shapes, no shape normals)\n\n"
+                "| head | file | head points | budget | shapes | came with the starting head | made by the builder | MB | limit MB | how |\n"
+                "| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |\n")
         for letter, rec in recs.items():
+            # a shape is the builder's when its note in the record starts with "builder"
+            made = [n for n, why in rec["shapes_made_by_builder"].items() if why.startswith("builder")]
             for e in rec.get("exports", []):
-                f.write(f"| {letter} | {e['file']} | {e['head_points']} | {e['budget']} | {e['shapes']} | {e['mb']} | {host} | {e.get('how', rec['film_layout'])} |\n")
+                names = rec["rough_shape_names"] if e["shapes"] == len(rec["rough_shape_names"]) else None
+                mine = [n for n in made if names is None or n in names]
+                f.write(f"| {letter} | {e['file']} | {e['head_points']} | {e['budget']} | {e['shapes']} | {e['shapes'] - len(mine)} | "
+                        f"{len(mine)}: {', '.join(mine)} | {e['mb']} | {host} | {e.get('how', rec['film_layout'])} |\n")
         f.write("\n## Surface stretch, summed over every shape (film head)\n\n"
                 "| head | shapes | median p99 | worst p99 (shape) | shapes with p99 over the limit | stretched cm2, all shapes | squeezed cm2, all shapes |\n| --- | ---: | ---: | --- | ---: | ---: | ---: |\n")
         for letter, rec in recs.items():
@@ -154,6 +166,10 @@ def main():
             f.write(f"| {letter} | {len(rows)} | {p[len(p) // 2]} | {w['stretch_p99']} ({w['shape']}) | "
                     f"{sum(r['stretch_p99'] > LOOK['stretch']['stretchedOver'] for r in rows)} | "
                     f"{round(sum(r['area_stretched_cm2'] for r in rows), 1)} | {round(sum(r['area_squeezed_cm2'] for r in rows), 1)} |\n")
+        f.write("\n## How far each speech shape moves the skin (farthest point, mm, at value 1)\n\n| shape | " + " | ".join(recs) + " |\n| --- |" + " ---: |" * len(recs) + "\n")
+        far = {l: {r["shape"]: r.get("farthest_mm", 0) for r in rec["stretch"]} for l, rec in recs.items()}
+        for v in VISEMES:
+            f.write(f"| {v} | " + " | ".join(str(far[l].get(v, "")) for l in recs) + " |\n")
         f.write("\n## Seconds (one run, both heads building side by side)\n\n| head | " + " | ".join(next(iter(recs.values()))["seconds"]) + " |\n")
         f.write("| --- |" + " ---: |" * len(next(iter(recs.values()))["seconds"]) + "\n")
         for letter, rec in recs.items():

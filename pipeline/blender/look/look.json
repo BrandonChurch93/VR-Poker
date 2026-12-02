@@ -158,7 +158,35 @@
     ],
     "keyWatts": 50,
     "world": 0.3,
-    "backdrop": 0.86
+    "backdrop": 0.86,
+    "eyes": [
+      600,
+      270
+    ],
+    "eyeHeightM": 0.085,
+    "eyePoses": {
+      "1_open": {},
+      "2_closed": {
+        "eyeBlinkLeft": 1,
+        "eyeBlinkRight": 1
+      },
+      "3_up": {
+        "eyeLookUpLeft": 1,
+        "eyeLookUpRight": 1
+      },
+      "4_down": {
+        "eyeLookDownLeft": 1,
+        "eyeLookDownRight": 1
+      },
+      "5_his_left": {
+        "eyeLookOutLeft": 1,
+        "eyeLookInRight": 1
+      },
+      "6_wide": {
+        "eyeWideLeft": 1,
+        "eyeWideRight": 1
+      }
+    }
   },
   "roughParts": {
     "teeth_upper": 300,

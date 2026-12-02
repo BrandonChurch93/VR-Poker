@@ -306,6 +306,8 @@ def make(levels):
     builder_shapes(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
+    for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
+        H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
@@ -549,7 +551,8 @@ def stretch_table(H, names):
         smin = np.sqrt(np.maximum((-B - disc) / (2 * A), 0))[mv]
         ar = area[mv]
         worst = np.where(mv)[0][np.argmax(np.where(ar > np.percentile(ar, 20), smax, 0))]
-        rows.append(dict(shape=k, triangles_moved=int(mv.sum()), moved_area_cm2=round(float(ar.sum()) * 1e4, 2),
+        rows.append(dict(shape=k, farthest_mm=round(float(np.linalg.norm(d[skin], axis=1).max()) * 1000, 1),
+                         triangles_moved=int(mv.sum()), moved_area_cm2=round(float(ar.sum()) * 1e4, 2),
                          stretch_max=round(float(smax.max()), 3), stretch_p99=round(float(np.percentile(smax, 99)), 3),
                          squeeze_min=round(float(smin.min()), 3), squeeze_p01=round(float(np.percentile(smin, 1)), 3),
                          area_stretched_cm2=round(float(ar[smax > lim["stretchedOver"]].sum()) * 1e4, 2),
@@ -647,6 +650,10 @@ def stills(H, objs, table, which, prefix=""):
     lap(prefix + "stills_presets")
     if prefix:
         return
+    for tag, wts in (LOOK["render"]["eyePoses"].items() if "eyes" in which else []):
+        pose(H, objs, wts, carried=False)
+        shoot(cam, os.path.join(OUT, "stills", f"eyes_{tag}.png"), (0, 0, 0.004), LOOK["render"]["eyeHeightM"], LOOK["render"]["eyes"])
+    lap("stills_eyes")
     for name in FACES["shapes"]["visemes"] if "speech" in which else []:
         pose(H, objs, {name: 1.0}, carried=False)
         shoot(cam, os.path.join(OUT, "stills", f"speech_{name}.png"), (0, 0, chin + fr["mouthShare"] * (top - chin)), fr["mouthHeightM"], R["mouth"])
