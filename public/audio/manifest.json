@@ -529,6 +529,19 @@
     }
    ]
   },
+  "lamp.swing": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/lamp.swing",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -4.3,
+     "id": "lamp.swing",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -3325,6 +3338,57 @@
         "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
         "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lamp.swing",
+    "row": "lamp.swing",
+    "kind": "one",
+    "group": "small",
+    "take": 1,
+    "source": "audio/sfx/source/lamp.swing.take1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "sounding": {
+     "start": 0.1,
+     "end": 2.16
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lamp.swing.ogg",
+      "bytes": 48461,
+      "sha256": "f33d42c43edcbdc0",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -5.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lamp.swing.mp3",
+      "bytes": 73172,
+      "sha256": "57ebacf32ba1d90c",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
