@@ -1,0 +1,381 @@
+// The loader of the game's sound files.
+//
+// 1. The start (kit/addenda/005, the manager's call M11; road A by the lead's Decision B14). Before the
+//    first sound is needed it decodes the first set's short probe file. If that decodes, the first set
+//    is loaded. If not, it decodes the second set's probe and loads the second set in its place. If
+//    that fails too it is a failed start by kit/02-SUBJECT.md: the page shows the picture of the room
+//    and one sentence, and no game runs.
+// 2. The order (kit/02-SUBJECT.md, Progressive loading): the beds, the first night's lines and the
+//    game's own sounds while the player reads the button, up to budgets.site.firstLoadMb; then the
+//    radio, the rest of the lines, the stories and the bought things as the night goes on. Music is
+//    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
+// 3. "Is this line loaded": the talk engine asks before it calls a line, and picks another when it is not.
+// 4. A file that is not on the site, or that does not decode, is logged once and the game goes on
+//    without that sound.
+//
+// Nothing here times the game: a line's length is the measured length in the list, whether or not
+// its file has arrived.
+import { config as theConfig, type ShowcaseConfig } from "../core/config";
+import { LINE } from "../talk/data";
+import type { BufferLike } from "./audio-types";
+import { SOUND } from "./book";
+import { readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
+import { TUNING } from "./tuning";
+
+export type StartState = "ready" | "cannot-decode" | "nothing-shipped";
+export type ProbeResult = "decoded" | "not decoded" | "not on the site" | "not named";
+export interface SoundStart {
+  /**
+   * "ready": a set decodes and is being loaded.
+   * "cannot-decode": this browser decoded neither set's probe. The page takes the failed start.
+   * "nothing-shipped": the site holds no list of sounds, or no probe file of either set. That is a
+   *   fault of the build and not of the browser; nothing was found that could fail to decode.
+   */
+  state: StartState;
+  set: SetName | null;
+  /** One plain sentence for the console, the stats line and the probe text. */
+  reason: string;
+  probes: { set: SetName; url: string | null; result: ProbeResult }[];
+}
+
+export interface LoaderDeps {
+  /** The bytes of a file of the site; null when the site does not have it. */
+  fetchBytes(url: string): Promise<ArrayBuffer | null>;
+  /** The browser's own decoder. Rejects when it cannot decode the bytes. */
+  decode(bytes: ArrayBuffer): Promise<BufferLike>;
+  log?(text: string): void;
+}
+export interface LoaderOptions {
+  /** Where the list lies, from the page. */
+  manifestUrl?: string;
+  config?: ShowcaseConfig;
+}
+
+export type FileState = "absent" | "waiting" | "loaded" | "missing" | "undecodable";
+export type Stage = "button" | "night";
+export interface LoaderStats {
+  state: StartState | "not started";
+  set: SetName | null;
+  format: string;
+  files: number;
+  loaded: number;
+  missing: number;
+  undecodable: number;
+  waiting: number;
+  /** Music not asked for yet: it is fetched when the radio or the tape comes to it. */
+  onShelf: number;
+  megabytes: number;
+  buttonMegabytes: number;
+  buttonDone: boolean;
+}
+
+interface Job {
+  id: string;
+  piece: number;
+  file: string;
+  rank: number;
+  stage: Stage;
+}
+
+export const MANIFEST_URL = "audio/manifest.json";
+const keyOf = (id: string, piece: number) => `${id}#${piece}`;
+
+/** kit/02-SUBJECT.md, Progressive loading: is this row one of "the first night's lines". */
+export const isFirstNightLine = (lineId: string): boolean => {
+  const row = LINE.get(lineId);
+  return !!row && (TUNING.firstNightParts.includes(row.part) || TUNING.firstNightBlocks.includes(row.block));
+};
+
+/** The place of an item in the order of loading: its stage and its rank inside the whole order. */
+export const loadRank = (id: string, kind: string): { stage: Stage; rank: number } => {
+  const row = SOUND.get(id);
+  if (kind === "line") {
+    const line = LINE.get(id);
+    if (isFirstNightLine(id)) return { stage: "button", rank: 1 };
+    return line && (line.part === "G" || line.part === "H") ? { stage: "night", rank: 7 } : { stage: "night", rank: 5 };
+  }
+  if (kind === "music") return id.startsWith("tape.") ? { stage: "night", rank: 7 } : { stage: "night", rank: 4 };
+  if (row?.group === "shop") return { stage: "night", rank: 6 };
+  if (!row) return { stage: "night", rank: 6 };
+  return { stage: "button", rank: row.order <= 1 ? 0 : row.order === 2 ? 2 : 3 };
+};
+
+export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
+  const c = options.config ?? theConfig;
+  const manifestUrl = options.manifestUrl ?? MANIFEST_URL;
+  const said = new Set<string>();
+  const log = (text: string) => {
+    if (said.has(text)) return;
+    said.add(text);
+    (deps.log ?? ((t: string) => console.warn(`VR Poker sound: ${t}`)))(text);
+  };
+
+  let manifest: Manifest = { version: 0, sets: {}, items: {} };
+  let started: Promise<SoundStart> | null = null;
+  let result: SoundStart | null = null;
+  const state = new Map<string, FileState>();
+  const buffers = new Map<string, BufferLike>();
+  let queue: Job[] = [];
+  /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
+   *  comes back here when it is let go. */
+  let shelf: Job[] = [];
+  let running = 0;
+  let begun = false;
+  let bytes = 0;
+  let buttonBytes = 0;
+  let buttonLeft = 0;
+  let buttonOver = false;
+  let buttonDone: () => void = () => {};
+  const buttonReady = new Promise<void>((resolve) => (buttonDone = resolve));
+  let idleWaiters: (() => void)[] = [];
+
+  const start = (): Promise<SoundStart> => {
+    if (!started) started = run();
+    return started;
+  };
+
+  const run = async (): Promise<SoundStart> => {
+    const done = (r: SoundStart) => {
+      result = r;
+      if (r.state !== "ready") {
+        log(r.reason);
+        buttonDone();
+      }
+      return r;
+    };
+    let listBytes: ArrayBuffer | null = null;
+    try {
+      listBytes = await deps.fetchBytes(manifestUrl);
+    } catch {
+      listBytes = null;
+    }
+    if (!listBytes) return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, is not on the site: the game has no sound to load`, probes: [] });
+    let raw: unknown;
+    try {
+      raw = JSON.parse(new TextDecoder().decode(listBytes));
+    } catch {
+      return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, cannot be read: the game has no sound to load`, probes: [] });
+    }
+    const read = readManifest(raw);
+    manifest = read.manifest;
+    for (const p of read.problems) log(`${manifestUrl}: ${p}`);
+
+    const probes: SoundStart["probes"] = [];
+    let chosen: SetName | null = null;
+    for (const name of SET_NAMES) {
+      const url = urlOfProbe(manifest, name, manifestUrl);
+      if (!url) {
+        probes.push({ set: name, url: null, result: "not named" });
+        continue;
+      }
+      let probe: ArrayBuffer | null = null;
+      try {
+        probe = await deps.fetchBytes(url);
+      } catch {
+        probe = null;
+      }
+      if (!probe) {
+        probes.push({ set: name, url, result: "not on the site" });
+        continue;
+      }
+      try {
+        const buffer = await deps.decode(probe);
+        if (!(buffer.length > 0)) throw new Error("empty");
+        probes.push({ set: name, url, result: "decoded" });
+        chosen = name;
+        break;
+      } catch {
+        probes.push({ set: name, url, result: "not decoded" });
+      }
+    }
+    const told = probes.map((p) => `the ${p.set} set's probe ${p.url ?? ""} ${p.result}`.replace("  ", " ")).join("; ");
+    if (chosen) {
+      plan();
+      const set = manifest.sets[chosen];
+      return done({ state: "ready", set: chosen, reason: `the ${chosen} set is loaded (${set?.ext}${chosen === "second" ? `; ${told}` : ""})`, probes });
+    }
+    if (probes.some((p) => p.result === "not decoded")) return done({ state: "cannot-decode", set: null, reason: `this browser cannot decode the game's sound: ${told}`, probes });
+    return done({ state: "nothing-shipped", set: null, reason: `no probe file of either set is on the site: ${told}`, probes });
+  };
+
+  /** Lays out the whole order once the set is known. */
+  const plan = () => {
+    const jobs: (Job & { n: number })[] = [];
+    let n = 0;
+    for (const [id, item] of Object.entries(manifest.items)) {
+      const { stage, rank } = loadRank(id, item.kind);
+      item.pieces.forEach((piece: Piece, i: number) => {
+        state.set(keyOf(id, i), "waiting");
+        jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++ });
+      });
+    }
+    jobs.sort((a, b) => a.rank - b.rank || a.n - b.n);
+    queue = jobs.filter((j) => manifest.items[j.id].kind !== "music");
+    shelf = jobs.filter((j) => manifest.items[j.id].kind === "music");
+    buttonLeft = jobs.filter((j) => j.stage === "button").length;
+    if (!buttonLeft) buttonDone();
+    if (begun) pump();
+  };
+
+  const settle = () => {
+    if (running === 0 && (!queue.length || !begun)) {
+      const waiters = idleWaiters;
+      idleWaiters = [];
+      for (const w of waiters) w();
+    }
+  };
+
+  const finishButton = (job: Job) => {
+    if (job.stage !== "button") return;
+    buttonLeft--;
+    if (buttonLeft <= 0) buttonDone();
+  };
+
+  const pump = () => {
+    if (!result || result.state !== "ready" || !result.set) return;
+    const set = result.set;
+    while (running < TUNING.loaderParallel && queue.length) {
+      const job = queue.shift() as Job;
+      running++;
+      void load(job, set).then(() => {
+        running--;
+        pump();
+        settle();
+      });
+    }
+    settle();
+  };
+
+  const load = async (job: Job, set: SetName) => {
+    const key = keyOf(job.id, job.piece);
+    const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
+    let data: ArrayBuffer | null = null;
+    try {
+      data = await deps.fetchBytes(url);
+    } catch {
+      data = null;
+    }
+    if (!data) {
+      state.set(key, "missing");
+      log(`${url} is not on the site: the game goes on without ${job.id}`);
+      finishButton(job);
+      return;
+    }
+    const size = data.byteLength;
+    bytes += size;
+    if (job.stage === "button") {
+      buttonBytes += size;
+      // Past the first-load budget, what is left of the button's share waits its turn in the night's.
+      if (!buttonOver && buttonBytes >= c.budgets.site.firstLoadMb * 1024 * 1024) {
+        buttonOver = true;
+        for (const j of queue) {
+          if (j.stage !== "button") continue;
+          j.stage = "night";
+          buttonLeft--;
+        }
+      }
+    }
+    try {
+      const buffer = await deps.decode(data);
+      if (!(buffer.length > 0)) throw new Error("empty");
+      buffers.set(key, buffer);
+      state.set(key, "loaded");
+    } catch {
+      state.set(key, "undecodable");
+      log(`${url} does not decode: the game goes on without ${job.id}`);
+    }
+    finishButton(job);
+  };
+
+  const fileState = (id: string, piece = 0): FileState => state.get(keyOf(id, piece)) ?? "absent";
+
+  return {
+    /** Decodes the probes and picks the set. Asked twice, it answers the same. */
+    start,
+    /** What `start` found, or null while it has not ended. */
+    started: () => result,
+    /** Starts the loading itself, in order. The page calls it once its own first view is shown. */
+    begin() {
+      begun = true;
+      void start().then(pump);
+    },
+    /** Resolves when the button's share is loaded (or given up). */
+    buttonReady,
+    /** Resolves when nothing is being loaded or waiting. For tests and for a capture, which loads all before a frame. */
+    idle(): Promise<void> {
+      return start().then(
+        () =>
+          new Promise<void>((resolve) => {
+            idleWaiters.push(resolve);
+            settle();
+          }),
+      );
+    },
+    manifest: () => manifest,
+    fileState,
+    buffer: (id: string, piece = 0): BufferLike | undefined => buffers.get(keyOf(id, piece)),
+    pieces: (id: string): readonly Piece[] => manifest.items[id]?.pieces ?? [],
+    /** True only when the line's sound is decoded and can start on this tick. */
+    isLineLoaded: (lineId: string): boolean => manifest.items[lineId]?.kind === "line" && fileState(lineId) === "loaded",
+    /**
+     * May the talk engine call this line now. False only while the line has a voice file that has not
+     * arrived yet: the talk engine then picks another (kit/02-SUBJECT.md). A line with no voice file,
+     * or whose file is not on the site, plays silent with its caption (kit/11-TALK.md, section 6).
+     */
+    lineReady: (lineId: string): boolean => fileState(lineId) !== "waiting",
+    /** The measured length of a line's voice file, from the list. Undefined: the line plays silent. */
+    lineSeconds: (lineId: string): number | undefined => {
+      const item = manifest.items[lineId];
+      const s = fileState(lineId);
+      return item && item.kind === "line" && (s === "loaded" || s === "waiting") ? item.pieces[0].seconds : undefined;
+    },
+    /** Brings these ids to the front of the order: a thing just bought, the radio's piece. */
+    want(ids: readonly string[]) {
+      const front = [...shelf, ...queue].filter((j) => ids.includes(j.id));
+      if (!front.length) return;
+      shelf = shelf.filter((j) => !ids.includes(j.id));
+      queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
+      if (begun) pump();
+    },
+    /** Lets a long decoded file go (a piece of music that has ended). It is fetched again when wanted. */
+    release(id: string) {
+      const item = manifest.items[id];
+      if (!item) return;
+      item.pieces.forEach((piece, i) => {
+        const key = keyOf(id, i);
+        if (state.get(key) !== "loaded") return;
+        buffers.delete(key);
+        state.set(key, "waiting");
+        const { rank } = loadRank(id, item.kind);
+        (item.kind === "music" ? shelf : queue).push({ id, piece: i, file: piece.file, rank, stage: "night" });
+      });
+    },
+    stats(): LoaderStats {
+      const all = [...state.values()];
+      const count = (s: FileState) => all.filter((v) => v === s).length;
+      const set = result?.set ?? null;
+      return {
+        state: result?.state ?? "not started",
+        set,
+        format: set ? `${manifest.sets[set]?.ext ?? ""}${manifest.sets[set]?.mime ? ` ${manifest.sets[set]?.mime}` : ""}` : "",
+        files: all.length,
+        loaded: count("loaded"),
+        missing: count("missing"),
+        undecodable: count("undecodable"),
+        waiting: count("waiting") - shelf.length,
+        onShelf: shelf.length,
+        megabytes: bytes / (1024 * 1024),
+        buttonMegabytes: buttonBytes / (1024 * 1024),
+        buttonDone: buttonLeft <= 0 && result !== null,
+      };
+    },
+  };
+};
+export type Loader = ReturnType<typeof createLoader>;
+
+/** The one line for `?stats=1` and for the text of `?mode=probe`: which set was loaded, and how much of it. */
+export const statsLine = (s: LoaderStats, start: SoundStart | null): string => {
+  if (!start) return "sound: not started";
+  if (start.state !== "ready") return `sound: NONE (${start.state}): ${start.reason}`;
+  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB`;
+};
