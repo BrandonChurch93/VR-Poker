@@ -6,9 +6,15 @@ video's source; kit/PROGRESS.md, Workspace record, on colour range).
 Run by tools/lib/cardvideo.mjs as: python3 tools/lib/cards.py SPEC.json
 SPEC.json: { "width", "height", "cards": [ { "out", "header", "counter", "badge", "title",
 "blocks": [ { "text", "style" } ], "footer" } ] }. Every field but "out" may be left out.
+"dry": true beside "cards" lays every card out and writes no picture (to learn what fits).
 Styles: "body" (wrapped), "small" (wrapped, may shrink to fit), "caption" (the rows are given,
 one a line of the text, and are never wrapped again), "speaker", "dim".
-It prints one JSON line: the fonts used and, for each card, whether any text was shortened.
+A wrapped block with "runOn": true is never shortened: when it does not fit at its smallest size
+the card holds whole rows of it up to a last row that says it goes on, and what is left is given
+back to the caller, who puts it on a next card (tools/lib/cardvideo.mjs, drawCardsWhole).
+It prints one JSON line: the fonts used and, for each card, whether any text was shortened and,
+where a block ran on, "runOn": [ { "block", "shown", "rest" } ] (the words on this card and the
+words still to be shown; together they are the block's text, word for word).
 Nothing here reads a clock or a random number: the same spec gives the same pictures.
 """
 import json
@@ -71,7 +77,31 @@ def wrap(draw, text, fnt, width):
     return rows
 
 
-def draw_card(card, width, height):
+RUN_ON = "(goes on, on the next card)"
+
+
+def wrap_paras(draw, text, fnt, width):
+    """As wrap, with the number of each row's paragraph, so that rows can be put together again as they were."""
+    rows = []
+    for n, para in enumerate(str(text).split("\n")):
+        for r in wrap(draw, para, fnt, width):
+            rows.append((r, n))
+    return rows
+
+
+def joined(rows):
+    """The text of rows of wrap_paras: a space between two rows of a paragraph, a line break between paragraphs."""
+    out, last = "", None
+    for r, n in rows:
+        out += r if last is None else ("\n" if n != last else " ") + r
+        last = n
+    return out
+
+
+def draw_card(card, width, height, dry=False):
+    """Draws one card. Returns (shortened, ran_on): whether any text was cut, and the blocks that go on.
+    `dry`: the card is laid out and measured as ever, and no file is written."""
+    ran_on = []
     img = Image.new("RGB", (width, height), GROUND)
     d = ImageDraw.Draw(img)
     s = height / 720.0  # every size below is for a card 720 high
@@ -163,7 +193,15 @@ def draw_card(card, width, height):
         f = font(kind, px(size))
         step = px(size) + px(lead)
         fit = max(1, room // step)
-        if len(rows) > fit:
+        goes_on = False
+        if len(rows) > fit and b.get("runOn"):
+            # No word is dropped: whole rows, then a row that says it goes on; the rest goes back to the caller.
+            marked = wrap_paras(d, text, f, inner)
+            keep = fit - 1
+            ran_on.append({"block": i, "shown": joined(marked[:keep]), "rest": joined(marked[keep:])})
+            rows = rows[:keep]
+            goes_on = True
+        elif len(rows) > fit:
             rows = rows[:fit]
             last = rows[-1]
             tail = " ... (the rest is in the record)"
@@ -174,11 +212,15 @@ def draw_card(card, width, height):
         for r in rows:
             d.text((margin, y), r, font=f, fill=colour)
             y += step
+        if goes_on:
+            d.text((margin, y), RUN_ON, font=f, fill=DIM)
+            y += step
         y += px(16)
 
-    os.makedirs(os.path.dirname(os.path.abspath(card["out"])), exist_ok=True)
-    img.save(card["out"], format="PNG", optimize=False)
-    return shortened
+    if not dry:
+        os.makedirs(os.path.dirname(os.path.abspath(card["out"])), exist_ok=True)
+        img.save(card["out"], format="PNG", optimize=False)
+    return shortened, ran_on
 
 
 def main():
@@ -189,7 +231,8 @@ def main():
     width, height = int(spec["width"]), int(spec["height"])
     out = []
     for card in spec["cards"]:
-        out.append({"out": card["out"], "shortened": draw_card(card, width, height)})
+        shortened, ran_on = draw_card(card, width, height, dry=bool(spec.get("dry")))
+        out.append({"out": card["out"], "shortened": shortened, **({"runOn": ran_on} if ran_on else {})})
     print(json.dumps({"fonts": {k: font_file(k) for k in FONTS}, "cards": out}))
 
 
