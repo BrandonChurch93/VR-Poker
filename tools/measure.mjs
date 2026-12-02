@@ -87,7 +87,11 @@ const stepping = async (o) => {
   const file = resolve(o.take);
   if (!existsSync(file)) throw new Error(`Take not found: ${o.take}`);
   const take = JSON.parse(readFileSync(file, "utf8"));
-  if (take.format !== "vr-poker-take" || !take.clock || !take.tracks) throw new Error("Not a take this command can read.");
+  const world = take.format === "vr-poker-world-take";
+  if ((take.format !== "vr-poker-take" && !world) || !take.clock || (!world && !take.tracks)) throw new Error("Not a take this command can read.");
+  // A take of the game keeps what each man is doing when it changes (slices.men), not his pose at each tick:
+  // there is no pose to read until the men's systems write one, so it is not measured, and says so.
+  if (world) take.tracks = take.tracks ?? {};
   const hz = o.step === "face" ? take.clock.faceStepHz : take.clock.puppetStepHz;
   const per = take.clock.tickHz / hz;
   const perFrame = take.clock.tickHz / take.clock.captureFps;
@@ -98,8 +102,8 @@ const stepping = async (o) => {
   const measured = tracks.length > 0;
   const pass = measured ? tracks.every((t) => t.pass) && Number.isInteger(per / perFrame) : null;
   const out = join(dirOut(), `stepping.${safeName(basename(file).replace(/\.take\.json$/, ""))}.${o.step ?? "puppet"}.json`);
-  writeJson(out, await recordOf(import.meta.url, { what: "measure.stepping", passLine: "every pose change of a man lands on a whole drawn frame (clock.note)", take: { file: shown(file), sha256: sha256Of(file), preset: take.preset, seed: take.seed, ticks: take.ticks }, clock: take.clock, step: o.step ?? "puppet", stepHz: hz, ticksPerStep: per, ticksPerFrame: perFrame, measured, pass, tracks }));
-  if (!measured) console.log(`NOT MEASURED  stepping: the take ${shown(file)} holds no track of a man (its tracks: ${Object.keys(take.tracks).join(", ")}). Name tracks with --tracks.`);
+  writeJson(out, await recordOf(import.meta.url, { what: "measure.stepping", passLine: "every pose change of a man lands on a whole drawn frame (clock.note)", take: { file: shown(file), sha256: sha256Of(file), format: take.format, preset: take.preset, seed: take.seed, ticks: take.ticks }, clock: take.clock, step: o.step ?? "puppet", stepHz: hz, ticksPerStep: per, ticksPerFrame: perFrame, measured, pass, tracks }));
+  if (!measured) console.log(world ? `NOT MEASURED  stepping: the take ${shown(file)} is a take of the game, which keeps what each man is doing and not his pose at each tick; there is no pose change to read yet.` : `NOT MEASURED  stepping: the take ${shown(file)} holds no track of a man (its tracks: ${Object.keys(take.tracks).join(", ")}). Name tracks with --tracks.`);
   for (const t of tracks) console.log(`${t.pass ? "PASS" : "FAIL"}  stepping, ${t.track}: ${t.changes} pose changes in ${t.ticks} ticks, ${t.offStep} off a step of ${per} ticks (${hz} a second)${t.offStep ? `, first at ticks ${t.firstOffStepTicks.join(", ")}` : ""}`);
   console.log(`Record: ${shown(out)}`);
   return pass === false ? 1 : 0;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
 //                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions] [--sounds DIR] [--chunk N]
-//                 [--name NAME] [--attached | --detached] [--max-chunks N]
+//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
 // A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
@@ -18,18 +18,20 @@
 //     the take, the view, the tier, the size, the stretch and the code are the same (else it starts over);
 //   - when the second frame's time says the whole clip will outrun one step (work.stepMinutes) it carries on detached,
 //     with a log, and says so; --attached keeps it here, --detached sends it off at once;
+//   - no more clips are drawn at once on one machine than work.renderProcessesPerMachine;
 //     --status NAME says how far a clip is; --max-chunks N draws at most N chunks in this run and stops.
-// The clip is out/work/clips/<name>.mp4 with its record; its working folder is out/work/clips/<name>/.
+// The clip is out/work/clips/<name>.mp4 with its record; its working folder is out/work/clips/<name>/
+// (--dir DIR puts both somewhere else).
 // Only `keep` writes to a tracked folder.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { UsageError, main, parse, whole, ffmpeg, probe, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
+import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { mixTake } from "./mix.mjs";
 import { RATE, wavBytes } from "./lib/mixer.mjs";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--attached | --detached] [--max-chunks N]\n       node tools/clip.mjs --status NAME";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -65,7 +67,8 @@ export const signatureOf = (parts) => sha256(JSON.stringify(parts));
 
 const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
 const chunkName = (c) => `chunk-${String(c.index).padStart(4, "0")}`;
-const clipsDir = () => at("out", "work", "clips");
+let clipsAt = at("out", "work", "clips");
+const clipsDir = () => clipsAt;
 const alive = (pid) => {
   try {
     process.kill(pid, 0);
@@ -80,6 +83,15 @@ const readState = (dir) => {
   } catch {
     return null;
   }
+};
+
+/** The clips other than this one that a living process is drawing now. */
+export const busyClips = (dir, but = null, isAlive = alive) => {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => n !== but).filter((n) => {
+    const s = readState(join(dir, n));
+    return !!s && !s.finished && Number.isInteger(s.pid) && isAlive(s.pid);
+  });
 };
 
 const status = (name) => {
@@ -99,8 +111,10 @@ const status = (name) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks"], switches: ["captions", "attached", "detached"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
+  // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
+  if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
   if (o.status) return status(o.status);
   if (o.take && (o.preset || o.seed)) throw new UsageError("Give --take, or --preset with --seed, not both.");
   if (o.attached && o.detached) throw new UsageError("Give --attached or --detached, not both.");
@@ -137,7 +151,7 @@ const run = async (argv) => {
     child.unref();
     console.log(`Clip ${name}: ${why}; it carries on detached as process ${child.pid}.`);
     console.log(`Log: ${shown(log)}`);
-    console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}`);
+    console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}${o.dir ? ` --dir ${o.dir}` : ""}`);
     return 0;
   };
   // --detached with a name sends it off before a page is opened.
@@ -189,6 +203,9 @@ const run = async (argv) => {
       console.log(`Clip: ${shown(out)} is already made from the same take, view, tier, size, stretch and code (${plan.frames} frames).`);
       return 0;
     }
+    // No more clips at once on one machine than work.renderProcessesPerMachine.
+    const others = busyClips(clipsDir(), name);
+    if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
     Object.assign(state, { pid: process.pid, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
     writeFileSync(join(dir, "take.json"), made.text);
     save();
