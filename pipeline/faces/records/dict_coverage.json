@@ -1,6 +1,6 @@
 {
  "what": "Phase 0: coverage of the game's spoken words by the CMU Pronouncing Dictionary. MEASURED by pipeline/faces/dict_coverage.py; exact entries only, no rules applied.",
- "measured_at_mountain_time": "2026-12-01 09:37 PM MST",
+ "measured_at_mountain_time": "2026-12-01 10:52 PM MST",
  "dictionary": {
   "address": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
   "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
@@ -54,24 +54,84 @@
  },
  "script": {
   "file": "script/lines.json",
-  "rows": 555,
-  "rows_with_speech": 498,
-  "rows_without_speech": 57
+  "rows": 657,
+  "rows_with_speech": 598,
+  "rows_without_speech": 59
  },
  "counts": {
-  "total_words": 2690,
-  "distinct_words": 692,
-  "distinct_words_found": 685,
-  "distinct_words_missing": 7,
-  "distinct_words_missing_by_exact_entry_alone": 6,
+  "total_words": 3489,
+  "distinct_words": 790,
+  "distinct_words_found": 782,
+  "distinct_words_missing": 8,
+  "distinct_words_missing_by_exact_entry_alone": 7,
   "distinct_words_found_only_through_hyphen_parts": 3,
   "note": "distinct_words_missing counts a word spoken only in another language as missing even when an English entry has the same spelling (see FOREIGN_ROWS); the 'exact entry alone' count does not",
   "distinct_share_found": 0.9899,
-  "word_uses_missing": 7,
-  "word_uses_share_found": 0.9974,
-  "rows_with_a_missing_word": 5
+  "word_uses_missing": 8,
+  "word_uses_share_found": 0.9977,
+  "rows_with_a_missing_word": 6
  },
- "splitting": "lower case; curly apostrophes straightened; dashes and ellipses separate words; apostrophes kept inside, at the end and at the start of a word; a hyphenated word is found when the whole or every part has an entry",
+ "splitting": "lower case; curly apostrophes straightened; dashes and ellipses separate words; apostrophes kept inside, at the end and at the start of a word; a hyphenated word is found when the whole or every part has an entry; a stutter (single letters joined by hyphens to a word that starts with the same letter) counts as one use of that word",
+ "stutters": {
+  "rule": "One or more single letters joined by hyphens to a word that starts with the same letter. The mouth makes the word's first sound once for each single letter, then the word; never the name of the letter. The first sound is the first phoneme of the word's main dictionary entry.",
+  "rows_with_a_stutter": 1,
+  "row_ids": [
+   "G4.24"
+  ],
+  "found": [
+   {
+    "row": "G4.24",
+    "speaker": "Donnie",
+    "written": "w-w-what",
+    "word": "what",
+    "repeats_before_the_word": 2,
+    "word_in_dictionary": true,
+    "word_pronunciation": "W AH1 T",
+    "first_sound": "W",
+    "sounds_the_mouth_makes": "W | W | W AH1 T",
+    "spoken": "W-w-what did I do? I didn't do anything!"
+   }
+  ]
+ },
+ "previous_record": {
+  "measured_at_mountain_time": "2026-12-01 09:37 PM MST",
+  "script": {
+   "file": "script/lines.json",
+   "rows": 555,
+   "rows_with_speech": 498,
+   "rows_without_speech": 57
+  },
+  "counts": {
+   "total_words": 2690,
+   "distinct_words": 692,
+   "distinct_words_found": 685,
+   "distinct_words_missing": 7,
+   "distinct_words_missing_by_exact_entry_alone": 6,
+   "distinct_words_found_only_through_hyphen_parts": 3,
+   "distinct_share_found": 0.9899,
+   "word_uses_missing": 7,
+   "word_uses_share_found": 0.9974,
+   "rows_with_a_missing_word": 5
+  },
+  "missing_words": [
+   "'74",
+   "dig",
+   "felt's",
+   "jag",
+   "opener's",
+   "psst",
+   "älskar"
+  ],
+  "note": "the record this one replaced, made by this script before the stutter rule existed; none of those rows has a stutter, so the rule changes none of its numbers"
+ },
+ "missing_words_new_since_previous_record": [
+  {
+   "word": "flamethrower",
+   "rows": [
+    "G4.06"
+   ]
+  }
+ ],
  "missing_by_group": {
   "names": [],
   "dropped g": [],
@@ -111,6 +171,14 @@
     "kind": "possessive or contraction of a word that is in the dictionary (felt)"
    },
    {
+    "word": "flamethrower",
+    "times": 1,
+    "rows": [
+     "G4.06"
+    ],
+    "kind": "no entry; written as one word, and both halves are in the dictionary (flame + thrower)"
+   },
+   {
     "word": "jag",
     "times": 1,
     "rows": [
@@ -141,14 +209,15 @@
   "dropped g": 0,
   "slang": 1,
   "numbers and money": 1,
-  "other": 5
+  "other": 6
  },
  "rows_with_a_missing_word": [
   "C2.04",
   "C2.05",
   "C4.04",
   "D1.157",
-  "E8.01"
+  "E8.01",
+  "G4.06"
  ],
  "hyphenated_words": {
   "co-signed": {
@@ -256,7 +325,12 @@
     "B13.02",
     "C10.13",
     "E1.04",
-    "E1.08"
+    "E1.08",
+    "G2.04",
+    "G4.18",
+    "G5.02",
+    "G5.14",
+    "G5.16"
    ]
   },
   "swedish": {
@@ -284,7 +358,10 @@
     "D2.107",
     "E1.05",
     "E5.08",
-    "E8.07"
+    "E8.07",
+    "G3.03",
+    "G3.13",
+    "H2.01"
    ]
   },
   "vince's": {
@@ -301,8 +378,8 @@
   }
  },
  "found_words_with_more_than_one_pronunciation": {
-  "count": 135,
-  "count_where_the_sounds_differ_not_only_the_stress": 122,
+  "count": 148,
+  "count_where_the_sounds_differ_not_only_the_stress": 135,
   "note": "the letters route has to pick one; the first entry is the dictionary's main one",
   "words": {
    "a": [
@@ -361,6 +438,10 @@
     "B AH0 N",
     "B IH0 N"
    ],
+   "before": [
+    "B IH0 F AO1 R",
+    "B IY2 F AO1 R"
+   ],
    "bought": [
     "B AA1 T",
     "B AO1 T"
@@ -385,6 +466,10 @@
     "K AA1 S T",
     "K AO1 S T"
    ],
+   "couldn't": [
+    "K UH1 D AH0 N T",
+    "K UH1 D AH0 N"
+   ],
    "counted": [
     "K AW1 N T IH0 D",
     "K AW1 N IH0 D",
@@ -393,6 +478,10 @@
    "counting": [
     "K AW1 N T IH0 NG",
     "K AW1 N IH0 NG"
+   ],
+   "credit": [
+    "K R EH1 D AH0 T",
+    "K R EH1 D IH0 T"
    ],
    "didn't": [
     "D IH1 D AH0 N T",
@@ -441,6 +530,10 @@
    "fine": [
     "F AY1 N",
     "F IH1 N AH0"
+   ],
+   "fire": [
+    "F AY1 ER0",
+    "F AY1 R"
    ],
    "florida": [
     "F L AO1 R AH0 D AH0",
@@ -567,6 +660,10 @@
     "M OW1 S T L IY0",
     "M OW1 S L IY0"
    ],
+   "needed": [
+    "N IY1 D AH0 D",
+    "N IY1 D IH0 D"
+   ],
    "new": [
     "N UW1",
     "N Y UW1"
@@ -600,6 +697,14 @@
     "AW1 R",
     "AA1 R"
    ],
+   "ow": [
+    "OW1",
+    "AW1"
+   ],
+   "perfect": [
+    "P ER0 F EH1 K T",
+    "P ER1 F IH2 K T"
+   ],
    "pointed": [
     "P OY1 N T IH0 D",
     "P OY1 N AH0 D"
@@ -612,6 +717,10 @@
     "P R AE1 K T AH0 S",
     "P R AE1 K T IH0 S"
    ],
+   "probably": [
+    "P R AA1 B AH0 B L IY2",
+    "P R AA1 B L IY0"
+   ],
    "question": [
     "K W EH1 S CH AH0 N",
     "K W EH1 SH AH0 N"
@@ -619,6 +728,18 @@
    "raises": [
     "R EY1 Z AH0 Z",
     "R EY1 Z IH0 Z"
+   ],
+   "receipts": [
+    "R IH0 S IY1 T S",
+    "R IY0 S IY1 T S"
+   ],
+   "recess": [
+    "R IH0 S EH1 S",
+    "R IY1 S EH0 S"
+   ],
+   "refunds": [
+    "R IH0 F AH1 N D Z",
+    "R IY1 F AH2 N D Z"
    ],
    "remember": [
     "R IH0 M EH1 M B ER0",
@@ -689,6 +810,10 @@
    "tourists": [
     "T UH1 R AH0 S T S",
     "T UH1 R IH0 S T S"
+   ],
+   "towel": [
+    "T AW1 AH0 L",
+    "T AW1 L"
    ],
    "trying": [
     "T R AY1 IH0 NG",
@@ -785,6 +910,10 @@
    "why'd": [
     "W AY1 D",
     "HH W AY1 D"
+   ],
+   "why's": [
+    "W AY1 Z",
+    "HH W AY1 Z"
    ],
    "with": [
     "W IH1 DH",
