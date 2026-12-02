@@ -1,4 +1,178 @@
-# src/world and the room's light: hand-over from the third builder of the look
+# src/world and the room's light: hand-over from the fourth builder of the look
+
+Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at the end of this part. Branch `agent/world`. My start
+was 9:59 AM, my limit 11:59 AM. Read first: `pipeline/look/bench/MEN-LIGHT-BUILT.md` (the whole record of this
+part, every table), then `src/world/README.md` ("Lights", the men's light). Nothing here has been judged: every line
+says what was MEASURED (on my machine: 4 cores, software drawing, no headset), what is STATED, and what is UNKNOWN.
+The third owner's hand-over (9:47 AM), the second's (8:08 AM) and the first's (6:26 AM) are kept below this one,
+as written; I only put "(third owner)" in front of the third's first heading.
+
+## What is pushed
+
+- `b981c52e`, then the merges `14f938e3` (main 1af50601) and `adf7c048` (main c5438246), pushed 10:43 AM: the
+  men's light, M46, by the lead's word B167.
+  - `config/look.json`: the new key `lightGroups.lamp.wide` (strength 3.0, angleDegrees 89, softness 0.1, decay 0)
+    and `lightGroups.lamp.bounce.strength` 4.0 -> 1.0. `lightGroups.fill.live` stays 1.5 (M46: not raised).
+  - `src/world/look.ts`: `liveStrengths` gives `wide` = the lamp's level times the key.
+  - `src/world/lights.ts`: a second spot `world.light.lamp-wide` at the lamp's place and aim, NO shadow; it goes out
+    with the lamp. No second live shadow was built.
+  - `src/world/bench.ts`, `src/scenes/room/shapes.ts`: the bench word `men` (ruling B157): the game's room stays
+    drawn, no grey card; read only from a still's address.
+  - `src/world/bench/men.mjs` (stands the head's file at the three places and draws tries), `boxes.py` (L* a* b* of
+    boxes, the table), `sheet.py` (stills side by side for a mail).
+  - Tests: `tests/world.lights.test.ts` (5), `tests/world.bench.test.ts` (4). The baked groups' test is untouched.
+  - The record `pipeline/look/bench/MEN-LIGHT-BUILT.md` and its files in `pipeline/look/bench/m46/`.
+- The last push of this part (see "Last words" for its commit): `insideOut()` out of `src/world/bench.ts`, the
+  record's two added parts, `m46/eyes.lamp-on.jpg`, this file.
+
+## What was measured (a worse number first; the whole tables are in the record)
+
+1. WORSE: one line of M46 holds in no try. M46 wants the boxes under the brow, the nose and the chin darker than
+   the lit boxes. Only the chin is. At 3.0 / 1.0, lamp on: under the brow 66.2, 65.5, 66.9 against the forehead
+   67.7, 67.5, 68.2 (Sal, Vince, Donnie). MEASURED cause: the bulb is 0.25 to 0.31 m above the eyes and 0.83 to
+   0.87 m away, so its light comes 17 to 21 degrees above level, and the wide light has no shadow. The lead took
+   this to the manager at 10:27 AM. No answer had reached me when I wrote this.
+2. WORSE: the wide light puts pixels at 255 into the EYE boxes (close film stills, 1280 x 1280). Sal 0 -> 4 in
+   each eye; Vince 5 -> 12; Donnie 16 -> 13. The skin boxes hold 0 at 255 in every try. Whether a spot of a light
+   in an eye counts under M46's "nothing clipping" is UNKNOWN: the manager's reading (sent to the lead at 10:58 AM
+   with `m46/eyes.lamp-on.jpg`).
+3. WORSE: the head throws no shadow on the table or the wall today (kit/03's check). V1 with the head at the three
+   places against V1 with no head: 6.28 % of the pixels change, all inside the three heads. The lamp's shadow
+   picture covers about 50 degrees from straight down; the heads sit about 71 degrees out. NOT MEASURED: the shadow
+   of a body, an arm or a hand; V2; V3. A second shadow's cost on each tier: UNKNOWN (none built).
+4. The lit side against the wall, lamp on, L* forehead / cheek / wall: before 32.8 / 49.9 / 60.8 (Sal), 37.1 /
+   39.4 / 28.4 (Vince), 35.6 / 56.9 / 52.9 (Donnie); in the game now 67.7 / 72.0 / 60.8, 67.5 / 66.2 / 28.4,
+   68.2 / 73.3 / 52.9. Under the chin 47 to 50 before, 34.1, 42.9, 34.5 now. The next pair (2.3 / 1.0) left Sal's
+   forehead 0.8 over the wall; twice the bench's amount (1.528) left it under the wall.
+5. Lamp off: the same picture to the pixel before and after. Sal forehead 3.7, wall 17.5. The eyes' lightest
+   twentieth: 5.8, 12.0, 6.6 against the skin round them 2.4, 4.6, 2.7. M46 gives no number for "found"; the still
+   went to the lead for the manager (10:25 AM). If he says they are not found, M46 says it is the head's to mend.
+6. The game's seat stills with the stand-in men, patches' mean before -> after: V1 14.686 -> 16.053, V2 15.333 ->
+   15.873, V3 18.859 -> 19.145. Every patch that rose lies on a stand-in man (V1 r1c1 15.6 -> 26.9, r1c5 12.0 ->
+   18.4); no patch of the room moved. With the built heads standing in V1: 14.032 -> 13.761.
+7. The frame's cost, `cost.mjs`, alone: film 12.51 -> 12.44 s, preview 4.42 -> 4.41 s, rough 1.92 and 1.93 -> 2.03
+   and 1.88 s; draws, triangles, textures and programs the same before and after. No change can be read from
+   these seconds (two rough stills of one run differ by 0.15 s). On the merged tree: 234 draws a sample (main's
+   work on the table; 638 before), film 12.35 s, rough 2.07 and 1.97 s. A headset: UNKNOWN.
+8. A FACT outside M46's words, not built, not proposed: the same wide light 0.5 m above the bulb gives under the
+   brow 58.0, 56.0, 58.0 with the forehead unchanged (`m46/fact.light-0.5m-higher.jpg`). The manager's call.
+
+Eye heights, with their source: Sal 1.302 m (STATED by the lead); Vince 1.368 m and Donnie 1.305 m (MEASURED:
+the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these rounded).
+
+## Seen, and not this folder's to mend
+
+- The dark block on the side of the head by the ear is the head's relief "fringe" (STATED by the head's builder
+  through the lead, B169). Not lit for, not hidden, in no box.
+- In V1 with the lamp off the table's stand-in things (the felt, the chips, the cards, the papers) stay light.
+  SEEN; cause UNKNOWN; the lead said at 10:27 AM that it is not this folder's to mend.
+
+## The third owner's next steps, from step 2 on: what I did
+
+- Step 2, the two looks left: NOT DONE. No look was spent (2 of 12 left; look 9 is the kept one). A look needs a
+  bake or a mix, and Blender (`.tools/blender/blender`) and the kept parts (`out/work/room-bake/`) are not on this
+  machine. It also needs the lead's word on which look (V2's floor makes V3 pay).
+- Step 3, why a mix does not give the bake's picture back: NOT SOLVED. One fact more, MEASURED from git with PIL:
+  between look 8's picture (`ffba554b:public/models/room/room.film.light.png`) and look 9's (`36d4f373`) the lamp's
+  and the fill's channels are the same texel for texel; the neon's channel differs on 952,545 texels; the set of
+  texels with any channel above 0 differs on 1,214 texels (1,062 only at look 8, 152 only at look 9). `finish` in
+  `bake_light.py` smooths every group over that set (`held`), 5 texels each way (`SMOOTH_TEXELS` 2.0). 5,060 held
+  texels lie in reach of a changed one, 4,044 of them with the lamp above 0. The third owner counted 7,450 texels
+  that differ. STATED, not proven: the lamp's channel was last written with look 8's neon beside it, and a mix
+  after look 9 smooths over look 9's set, so it cannot give the same edges back; the rest may come from the
+  0.999 `top` moving a little with the set. THE TEST: with Blender and the kept parts, check out look 8's picture
+  and json, run `mix_light.py` at the same weights, and count the lamp's texels that differ from the file. 0 says
+  this is the whole cause. If so, the honest "before" of any look by a mix is a mix at today's weights, not the
+  file in git.
+- Step 4, V1's wall upper right: NOT DONE (needs bakes).
+- Step 5, the first owner's steps 3 to 9: only its step 4, the eye. The head the lead gave has its eyeballs facing
+  out (696 of 696 triangles and every normal, each eye, both files; MEASURED), 54bcf06 is in main, and
+  `tests/look.winding.test.ts` holds it. So `insideOut()` is out of `src/world/bench.ts`: three close stills before
+  and after, 0 pixels differ. "Check the lamp's highlight from a seat": it is seen from the seat on the built
+  head at Sal's place (point 2 above). The other steps: not started.
+- Step 6, `npm run draws` is on main: I ran it (47 s, exit 0). At the player's turn the page drew 236 draws at the
+  rough tier; the six moments give 202 to 236; the room's own parts are 16 of them (walls 1, floor 1, door 1,
+  kegs 1, lamp 3, chain 1, fan 2, beads 1, neon 1, smoke 4). `src/world/bench/census.sh` still runs (9 s; 234
+  draws at room.v1), but it gives nothing by part that `npm run draws` does not, and it puts a patch into
+  `src/capture/gamescene.ts` for its run, which is not this folder's. I asked the lead at 10:58 AM whether
+  `census.sh` and `census.patch` may go, and left them in place.
+
+## The whole test run (`npx vitest run`, alone on the machine)
+
+MEASURED on `adf7c048` (the pushed tip, a clean tree), started 10:45:27 AM, nothing else running: 0 failed, 1,424
+passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 430 s. After it I changed `src/world/bench.ts`
+(`insideOut()` out), words, and one JPEG; then `tsc` and the look's 65 tests again, no whole run again.
+
+## Commands, with their minutes (MEASURED on this machine unless said)
+
+| Command | Time |
+| --- | --- |
+| `node src/world/bench/men.mjs --head out/work/sal-head.film.glb --trials pipeline/look/bench/m46/tries1.json --out out/work/world/m46` (13 tries, lamp on, three close film stills a try) | 460 s for 39 stills: 10 to 13 s a still after the page's load |
+| the same with `--trials pipeline/look/bench/m46/built.json --lamp 1 --views close` (the game's own lights, three close stills) | 64 to 65 s |
+| the same with `--views v1` (the seat's V1, 2720 x 1530, built heads) | 34 to 36 s a still; a run of one still 84 s, of two 169 s, of six 308 s |
+| `--heads 0` (no head stood), `--standins 1` (today's page), `--lamp 1,0`, `--tier rough --head out/work/sal-head.rough.glb` | as above; the rough tier was not timed |
+| `python3 src/world/bench/boxes.py table out/work/world/m46 on TRIAL ...` (also `read`, `box`, `draw`) | a few seconds |
+| `python3 src/world/bench/sheet.py OUT.jpg --cols N STILL=words ...` | a few seconds |
+| `bash pipeline/look/bench/m46/game.sh NAME` (V1 to V3 film stills, patches against the copies in `out/work/world/refs/`, then `cost.mjs`) | 2 min 40 s alone |
+| `python3 pipeline/look/bench/m46/patches.py out/work/world/m46/game` (the patches of two names side by side) | a few seconds |
+| `node src/world/bench/cost.mjs` | about 54 s (read from the clock of `game.sh merged`: 10:43:58 to 10:44:52 AM) |
+| `npm run -s draws` | 47 s |
+| `bash src/world/bench/census.sh` | 9 s |
+| `npx tsc --noEmit` | about 10 s |
+| `npx vitest run tests/world tests/room` | 2.6 s (65 tests in 9 files) |
+| `npx vitest run` (alone) | 430 s: 1,424 passed, 22 skipped, 0 failed |
+
+Before the stills: copy the approved pictures once (`mkdir -p out/work/world/refs; cp references/approved/V1.png
+out/work/world/refs/` and so on) and hand tools only the copies. `tools/measure.mjs patches --key V1` opens the
+approved file itself: use `--picture` with the copy. The two head files stay in `out/work/` (git ignores them).
+
+## What differed from the brief or the hand-over, and faults of mine (said, not hidden)
+
+- My first fetch and merge ran at the same moment in one step, so the merge took the main of before the fetch
+  (1af50601). I merged again (c5438246). Two merge commits stand where one would do. Run `git fetch origin`, wait,
+  then the merge as a command of its own.
+- The "after" cost was first drawn with a small copy and a short script beside it (film 12.93 s). I drew it again
+  alone (12.44 s) and kept both in the record.
+- My tables said "0 pixels at 255" and meant the skin boxes. The eye boxes hold pixels at 255 (point 2 above). I
+  found it at 10:57 AM, after the push, and told the lead at 10:58 AM. That mail carries "10:59 AM" at its head:
+  the clock read 10:58.
+- A still freezes its own copy of the site when it starts: I changed nothing in `src/` or `config/` while a stills
+  job was starting (the third owner's lesson; it held).
+- The third owner's minutes for "one try of a pair on built heads, about 5 minutes" (STATED there): MEASURED here,
+  one close film still takes 10 to 13 s after the load, so a try with lamp on and off (six stills) is about 66 s
+  (STATED from those seconds), and 13 tries with the lamp on took 460 s in one run, because a run loads the page
+  once.
+
+## Next steps for a fresh owner, in order
+
+1. Wait for the manager's words through the lead on three things, and change no number before them: the line no
+   try holds (point 1), the eyes with the lamp off (point 5), the spot at 255 in the eyes (point 2). If he lets
+   the wide light's place move, the try is ready: `"wide": { "strength": 3, "decay": 0, "up": 0.5 }` in a trials
+   file for `men.mjs`; in the game it is a new number beside `lightGroups.lamp.wide` and one line in
+   `src/world/lights.ts` where the wide light takes the lamp's place, with a test.
+2. When the men are built (bodies, arms, hands): the same boxes and V1 to V3 again with the real men
+   (`men.mjs --standins 1` draws the page as it is), and kit/03's shadow check again with a body. If a shadow of
+   a man is still not there, the cost of a second live shadow on each tier first, as numbers to the lead (M46).
+3. The third owner's steps 2 to 4, with Blender and the kept parts on the machine: bake all four parts once (film
+   481 s), run the test of step 3 above before any mix is kept, then the looks by the lead's word (2 of 12 left).
+4. The first owner's steps 3 and 5 to 9 (below, as written).
+5. `census.sh` and `census.patch`: take them out if the lead says so (asked 10:58 AM).
+6. Before every push: `git fetch origin`; then `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity
+   <noreply@perplexity.ai>" origin/main` as a command of its own; `npx tsc --noEmit`; `npx vitest run tests/world
+   tests/room`; `git status --short references/approved` prints nothing; read `git log -1`; then the push as a
+   command of its own.
+
+## Last words
+
+Written 11:00 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
+src/world/HANDOVER.md`. Its mail to the lead says the commit, the whole test count and what is not done. The work
+files of this part (`out/work/world/m46/`, `out/work/world/eye/`, `out/work/world/mixwhy/`, the logs) are local
+and go with this machine; every still that a table rests on has its sheet in `pipeline/look/bench/m46/`, and
+every still can be drawn again with the commands above and the lead's two head files.
+
+---
+
+# (third owner) src/world and the room's light: hand-over from the third builder of the look
 
 Written 9:47 AM, last words 9:55 AM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. Read `src/world/README.md` ("Looks 7 and 8",
 "Look 9"), `pipeline/blender/room/README.md` and `pipeline/look/bench/MEN-LIGHT.md` first. Nothing here has been

@@ -221,3 +221,33 @@ box of this record lies on it.
 ## SEEN, cause UNKNOWN, not this folder's
 
 In V1 with the lamp off the table's stand-in things (the felt, the chips, the cards, the papers) stay light.
+
+## Added 10:58 AM: WORSE FIRST, the eyes with the lamp on (pixels at 255)
+
+The tables above count pixels at 255 in the SKIN boxes only (0 in every row). The eye boxes were not counted
+there. MEASURED on the close film stills (1280 x 1280, about 0.23 mm a pixel), lamp on, each eye box as above:
+
+| man, eye | before: at 255 | before: over L* 90 | before: lightest hundredth | 3.0 / 1.0: at 255 | 3.0 / 1.0: over L* 90 | 3.0 / 1.0: lightest hundredth |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sal, his left | 0 of 5,220 | 4 | 70.8 | 4 | 26 | 89.9 |
+| Sal, his right | 0 of 5,220 | 5 | 71.1 | 4 | 23 | 89.3 |
+| Vince, the seen eye | 5 of 5,428 | 4 | 65.1 | 12 | 19 | 87.3 |
+| Donnie, the seen eye | 16 of 5,474 | 11 | 77.0 | 13 | 11 | 86.5 |
+
+SEEN on the sheet `m46/eyes.lamp-on.jpg` (left column before, right column 3.0 / 1.0; rows Sal's two eyes, Vince,
+Donnie): on Sal a white spot at the top edge of each iris, there before and larger after; on Vince and Donnie a
+pink spot in the pupil before and after (the neon's colour), and on Vince a white spot more after. Whether a
+spot of a light in an eye counts under M46's "nothing clipping" is UNKNOWN here: it is the manager's reading.
+No number was changed for it. In V1 (2720 x 1530) the eyes are far smaller; the spot was not read there.
+
+The first owner's step 4 asked: "check the lamp's highlight from a seat once Sal sits under the lamp". This is
+that check for the built head at Sal's place: seen from the seat, numbers above.
+
+## Added 10:58 AM: the same stills on the merged tree
+
+After the push the branch held main's c5438246 (tip adf7c048). `bash pipeline/look/bench/m46/game.sh merged`
+(10:42 AM, 2 min 40 s): V1, V2 and V3 are the same as "after" pixel for pixel (0 of 4,161,600 pixels differ in
+each), the patches the same (16.053, 15.873, 19.145). The cost moved by main's work on the table's draws, not by
+the light: draws a sample 638 -> 234, triangles 391,606 -> 391,986 (film) and 55,291 -> 55,671 (rough), programs
+17 -> 18, geometries 132 -> 107; drawn in: film 12.35 s, rough 2.07 and 1.97 s. The three close stills of the
+built heads are also the same as before the merges, pixel for pixel.

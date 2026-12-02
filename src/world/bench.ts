@@ -31,14 +31,6 @@ const ball = (radius: number): THREE.SphereGeometry => {
   return g;
 };
 
-/** Whether a closed shape about its own origin has its first triangle facing the middle. */
-const insideOut = (g: THREE.BufferGeometry): boolean => {
-  const p = g.getAttribute("position");
-  const at = (i: number) => new THREE.Vector3().fromBufferAttribute(p, g.index ? g.index.getX(i) : i);
-  const [a, b, c] = [at(0), at(1), at(2)];
-  return b.clone().sub(a).cross(c.clone().sub(a)).dot(a.clone().add(b).add(c)) < 0;
-};
-
 export const buildBench = (parent: THREE.Object3D, tier: Tier, things: readonly string[]): Bench => {
   const b = look.bench;
   const group = new THREE.Group();
@@ -92,10 +84,8 @@ export const buildBench = (parent: THREE.Object3D, tier: Tier, things: readonly 
           box.union(g.boundingBox!);
         }
         const made = eyeMaterial();
-        // Sal's file has its eyeballs inside out today (triangles and normals face the middle): the bench then draws
-        // their backs turned, so the eye is seen as it will be once the file is put right. It never changes the file.
-        const first = (ball === mesh ? mesh : (ball.children[0] as THREE.Mesh)).geometry;
-        if (first && insideOut(first)) made.side = THREE.BackSide;
+        // The head's file has its eyeballs facing out (main holds it: tests/look.winding.test.ts), so the bench
+        // draws them as they are. The turn it once made for an inside-out file is gone.
         box.getCenter((made as unknown as { uniforms: { wMiddle: { value: THREE.Vector3 } } }).uniforms.wMiddle.value);
         eye = made;
         eyes.set(ball, eye);
