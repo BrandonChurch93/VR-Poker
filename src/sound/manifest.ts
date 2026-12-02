@@ -8,7 +8,8 @@
 //                pieces: [ { file, seconds, loop: null | { start, end } } ] } } }
 // `file` and `probe` are paths inside a set's folder, without the extension. `seconds` is the measured
 // length: the game times a line by it and never by the audio clock (kit/12-SOUND.md, section 8).
-// A piece may also carry `lufs` (its measured loudness) and `peakDb`; both are optional.
+// A piece may also carry `lufs` (its measured loudness) and `peakDb`; both are optional. A piece that
+// plays through a speaker's band carries `lufsAfterBand` too (addendum 011).
 // An item may carry `firstLoad: false` (the music does): it is never fetched in the first load, the
 // one the player waits for at the button (src/sound/loader.ts).
 import { plannedBook, type Book } from "./book";
@@ -28,6 +29,8 @@ export interface Piece {
   loop: { start: number; end: number } | null;
   lufs?: number;
   peakDb?: number;
+  /** The loudness after the speaker's band the piece plays through (addendum 011); only such a piece has it. */
+  lufsAfterBand?: number;
 }
 /** One word of a line: when it starts and ends, in seconds from the top of the line's file. */
 export interface WordTime {
@@ -125,6 +128,7 @@ export const readManifest = (raw: unknown): { manifest: Manifest; problems: stri
       const piece: Piece = { file: p.file, seconds: p.seconds, loop };
       if (typeof p.lufs === "number") piece.lufs = p.lufs;
       if (typeof p.peakDb === "number") piece.peakDb = p.peakDb;
+      if (typeof p.lufsAfterBand === "number") piece.lufsAfterBand = p.lufsAfterBand;
       pieces.push(piece);
     }
     const timing = item.kind === "line" && item.timing !== undefined ? readTiming(id, item.timing, problems) : null;

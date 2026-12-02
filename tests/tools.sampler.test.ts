@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { RATE, MEASURES, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
+import { RATE, MEASURES, FROM, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper
 import { PEAK_MARGIN_DB, nextTrimDb, holdPeak } from "../tools/lib/cardvideo.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -184,6 +184,57 @@ describe("the samplers: the cards' times and the levels", () => {
     expect(bed.pieces[0].decodedSeconds).toBe(2);
     expect(bed.stats.levels["sound|bed.hum|0"].targetLufs).toBe(cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb);
     expect(bed.pieces[0].classMeasure).toBe(MEASURES.gated);
+  });
+
+  it("a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named", () => {
+    const tone = (db: number, seconds: number) => {
+      const x = new Float32Array(Math.round(seconds * RATE));
+      const a = 10 ** (db / 20);
+      for (let n = 0; n < x.length; n++) x[n] = a * Math.sin((2 * Math.PI * 440 * n) / RATE);
+      return x;
+    };
+    const target = cfg.mix.voiceLufs - cfg.mix.bedsBelowVoiceDb;
+    // The plan carries what the list says of each piece: its loudness, its peak and how the loudness was measured.
+    const listedPlan = planOf(tinySounds, { ...tinyManifest, items: { ...tinyManifest.items, "bed.hum": { kind: "loop", pieces: [{ ...tinyManifest.items["bed.hum"].pieces[0], lufs: -15.5, measure: MEASURES.gated }] } } });
+    expect(listedPlan[0].items[0].listed).toEqual({ lufs: -15.5, peakDb: -6, measure: MEASURES.gated });
+    expect(plan[0].items[0].listed).toEqual({ peakDb: -6 });
+    const play = (says: object | null) => {
+      const items = plan[0].items.map((i: any) => ({ ...i, ...(says ? { listed: says } : {}) }));
+      return soundOf(timelineOf(items, fps), cfg, { fps, bedIds: new Set(["bed.hum"]), read: () => tone(-12, 3) });
+    };
+    // With no loudness on the list the sound is measured here, as before.
+    const measured = play(null);
+    const level = measured.stats.levels["sound|bed.hum|0"];
+    expect(level.lufsFrom).toBe(FROM.measured);
+    expect(measured.pieces[0].classLufsFrom).toBe(FROM.measured);
+    expect(measured.listNotUsed).toEqual([]);
+    const own: number = level.fileLufs;
+    expect(level.gainDb).toBeCloseTo(target - own, 1);
+    // The list's loudness sets the level: a list that says 1 dB more gives 1 dB less gain.
+    const byList = play({ lufs: own + 1, measure: MEASURES.gated });
+    expect(byList.stats.levels["sound|bed.hum|0"]).toMatchObject({ lufsFrom: FROM.listed, fileLufs: own + 1 });
+    expect(byList.stats.levels["sound|bed.hum|0"].gainDb).toBeCloseTo(target - own - 1, 1);
+    expect(byList.pieces[0].classLufsFrom).toBe(FROM.listed);
+    expect(byList.listNotUsed).toEqual([]);
+    // Just inside the bound the list's number is still used (`own` is read to a hundredth, so 0.1 dB inside);
+    // beyond it, it is not, and the record names the row and both numbers.
+    expect(play({ lufs: own + OWN.listApartMaxDb - 0.1 }).listNotUsed).toEqual([]);
+    expect(play({ lufs: own - OWN.listApartMaxDb + 0.1 }).listNotUsed).toEqual([]);
+    expect(play({ lufs: own - OWN.listApartMaxDb - 0.1 }).listNotUsed).toHaveLength(1);
+    const apart = play({ lufs: own + 3.13, measure: MEASURES.gated });
+    expect(apart.stats.levels["sound|bed.hum|0"].lufsFrom).toBe(FROM.measured);
+    expect(apart.stats.levels["sound|bed.hum|0"].gainDb).toBeCloseTo(target - own, 1);
+    expect(apart.listNotUsed).toHaveLength(1);
+    expect(apart.listNotUsed[0]).toMatchObject({ id: "bed.hum", listLufs: own + 3.13, maxDb: OWN.listApartMaxDb });
+    expect(apart.listNotUsed[0].apartDb).toBeCloseTo(3.13, 1);
+    expect(apart.listNotUsed[0].why).toContain("MEASURED");
+    // The bound is M31's, and it is this command's own number, said in OWN.
+    expect(OWN.listApartMaxDb).toBe(1.5);
+    // A plain sound has no level to set: whatever the list says of its loudness changes nothing and is not named.
+    const plain = soundOf(timelineOf(plan[0].items.map((i: any) => ({ ...i, listed: { lufs: 0 } })), fps), cfg, { fps, bedIds: new Set(), read: () => tone(-12, 3) });
+    expect(plain.pieces[0].class).toBe("sound");
+    expect(plain.listNotUsed).toEqual([]);
+    expect(plain.stats.levels["sound|bed.hum|0"].gainDb).toBe(0);
   });
 
   it("the opening card and the record say what was reached: the loudness, the gain, held by the peak, the beds", () => {
