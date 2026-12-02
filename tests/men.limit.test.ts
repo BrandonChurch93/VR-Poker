@@ -2,11 +2,12 @@
 // build of the puppet's system): a request that never answers gives the stand-in when the limit ends, with
 // the reason kept, and what that drawer adds afterwards is not let into the scene. The timer is stepped by
 // the test: nothing here waits by the wall's clock.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { buildGameScene } from "../src/capture/gamescene";
 import { config } from "../src/core/config";
-import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import type { Ctx, FrameInfo, Stage, System, World } from "../src/core/world";
 import { SAL } from "../src/scenes/sal/character";
-import { lateWhy, limitOf, menDrawn, MEN_FILES_LIMIT_SECONDS, startLimit, within, type Timer } from "../src/scenes/sal/puppet/limit";
+import { lateWhy, limitOf, menDrawn, MEN_FILES_LIMIT_SECONDS, startLimit, useFilesTimer, within, type Timer } from "../src/scenes/sal/puppet/limit";
 import { makeManSystem } from "../src/scenes/sal/puppet/system";
 import { VINCE } from "../src/scenes/vince/character";
 
@@ -34,6 +35,30 @@ describe("the limit on the men's built files of one page (B208, 3a)", () => {
     const t = handTimer();
     expect(startLimit(undefined, t.timer).seconds).toBe(30);
     expect(t.waiting.map((w) => w.ms)).toEqual([30000]);
+  });
+
+  it("the men's code holds no wall clock: the page's scene gives the timer, and with none given there is no limit", async () => {
+    // none given (a build outside a page): the limit never ends, and a work is waited for as before
+    useFilesTimer(null);
+    const none = startLimit();
+    expect(none.over).toBe(false);
+    expect(await within(Promise.resolve(7), none)).toEqual({ value: 7 });
+    // the page's scene gives the wall's timer before it builds the systems: here the test's clock stands in for the wall's
+    vi.useFakeTimers();
+    try {
+      let limit: ReturnType<typeof limitOf> | null = null;
+      const asks = { name: "made-up", slot: "men", init: () => {}, step: () => {}, build: (stage: Stage) => void (limit = limitOf(stage)) } as unknown as System;
+      await buildGameScene([asks], ctx, "rough");
+      expect(limit!.seconds).toBe(MEN_FILES_LIMIT_SECONDS);
+      expect(vi.getTimerCount()).toBe(1);
+      vi.advanceTimersByTime(MEN_FILES_LIMIT_SECONDS * 1000 - 1);
+      expect(limit!.over).toBe(false);
+      vi.advanceTimersByTime(1);
+      expect(limit!.over).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      useFilesTimer(null);
+    }
   });
 
   it("a request that never answers: the build waits, and when the limit ends the stand-in is drawn and the reason kept", async () => {

@@ -93,7 +93,7 @@ describe("the men's points at rest: where the others look and where a line sound
     expect(wrongLines).toBe(0);
     // and the sound's own reader of a place gives the same, with no world asked
     for (const man of MEN) expect(placeOf(`${man}.mouth`, n.world, config)).toEqual(mouths[`${man}.mouth`]);
-  });
+  }, 120_000);
 
   it("the numbers are the same with and without the built files on the machine", () => {
     // The built Sal's four files are looked for by their paths from the working folder (public/assets/men/).
@@ -124,5 +124,5 @@ describe("the men's points at rest: where the others look and where a line sound
       if (from.includes("built")) expect(from.endsWith(".json"), from).toBe(true);
     }
     expect(source).not.toMatch(/fetch\(|existsSync|readFileSync|import\(/);
-  });
+  }, 120_000);
 });

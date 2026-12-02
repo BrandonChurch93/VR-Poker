@@ -4,7 +4,10 @@
 // man's drawer is asked for, and a man whose drawer has not come when it ends is drawn as the stand-in, with
 // the reason kept (menDrawn, below). A drawer that comes after the limit is not let into the scene.
 //
-// The timer is given, so a test steps it by hand and no test waits by the wall's clock.
+// The men's code reads no wall clock (tests/men.test.ts holds it): the timer is GIVEN. The page's scene gives
+// the wall's (src/capture/gamescene.ts calls useFilesTimer before it builds the systems); a test gives one it
+// steps by hand, so no test waits by the wall's clock. Where none is given (a build outside a page) there is
+// no limit and a build waits as it did before.
 import type { ManName } from "../../../game/events";
 
 /** TUNING, not in the config: seconds a page waits for the men's built files before it draws the stand-ins. The lead's ruling B208. */
@@ -12,7 +15,9 @@ export const MEN_FILES_LIMIT_SECONDS = 30;
 
 /** Starts a timer that calls `fire` once after `ms` milliseconds. */
 export type Timer = (ms: number, fire: () => void) => void;
-const wallTimer: Timer = (ms, fire) => void setTimeout(fire, ms);
+let given: Timer | null = null;
+/** The page's own timer for the limit, or null for none. Called by whoever builds the page's scene. */
+export const useFilesTimer = (timer: Timer | null): void => void (given = timer);
 
 /** One limit: `over` turns true when the time is up, and `ended` then resolves. */
 export interface Limit {
@@ -20,10 +25,11 @@ export interface Limit {
   over: boolean;
   readonly ended: Promise<void>;
 }
-export const startLimit = (seconds: number = MEN_FILES_LIMIT_SECONDS, timer: Timer = wallTimer): Limit => {
+export const startLimit = (seconds: number = MEN_FILES_LIMIT_SECONDS, timer: Timer | null = given): Limit => {
   let end!: () => void;
   const limit: { seconds: number; over: boolean; ended: Promise<void> } = { seconds, over: false, ended: new Promise<void>((r) => (end = r)) };
-  timer(seconds * 1000, () => {
+  // With no timer the limit never ends.
+  timer?.(seconds * 1000, () => {
     limit.over = true;
     end();
   });
@@ -32,7 +38,7 @@ export const startLimit = (seconds: number = MEN_FILES_LIMIT_SECONDS, timer: Tim
 
 const limits = new WeakMap<object, Limit>();
 /** The one limit of a stage: started by the first who asks. */
-export const limitOf = (stage: object, timer?: Timer, seconds?: number): Limit => {
+export const limitOf = (stage: object, timer?: Timer | null, seconds?: number): Limit => {
   let l = limits.get(stage);
   if (!l) {
     l = startLimit(seconds, timer);
