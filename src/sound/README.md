@@ -12,12 +12,16 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
-| `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read |
-| `radio.ts` | The radio's seeded order, as a function of the seed and the tick |
+| `levels.ts` | The one rule of levels (M31): the gain of a row from its class, the list's `lufs` and `peakDb`, and config `mix`. Pure. The mixer reads it too |
+| `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read: pieces, `firstLoad`, a line's `timing` |
+| `radio.ts` | The radio's order for this folder's tests and its fetch ahead. The game's order is the room's queue (B65) |
 | `places.ts` | Where a named source is: the room's own places are read from src/scenes/room; `setPlaces` hands in others (a mouth) |
 | `book.ts` | sound/sounds.json by id |
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
+| `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
+| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph, its true peak against `mix.truePeakMaxDb` |
+| `HAND-OVER.md` | What is done, what is not, every number with MEASURED, STATED or UNKNOWN |
 
 ## The log, for whoever reads it (`npm run mix`, the live player)
 
@@ -43,8 +47,40 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 - A `source` of `thing:<id>`, `hand:left` or `hand:right` moves: `at` is where it was on the row's
   tick, and the live player follows it after that (`placeOf`). The player's head is not in the log:
   a mix that places sounds reads the head from the world of each tick.
-- Which level a row belongs to: `busOf(row)` (voice, effects, beds, radio). The levels themselves
-  are config `mix`; what the config does not hold is in `tuning.ts`.
+- Which level a row belongs to: `levelClassOf(row)` (voice, bed, radio, sound) and its gain
+  `liveLevelOf(row, piece, mix)`, both from `levels.ts`. `busOf(row)` (voice, effects, beds, radio)
+  only says which bus carries it; a bus sets no level.
+
+## The one rule of levels (`levels.ts`, the manager's call M31)
+
+| Class | Which rows | The gain |
+|---|---|---|
+| voice | `kind: "line"` | to `mix.voiceLufs`, held under it by the piece's own peak so the peak stays at or under `mix.truePeakMaxDb` (B50) |
+| bed | the rows of group `beds` of sound/sounds.json, ten ids (B60) | to `mix.voiceLufs - mix.bedsBelowVoiceDb` |
+| radio | `kind: "music"` | to `mix.voiceLufs - mix.radioBelowVoiceDb`; the tape in the boombox `TUNING.tapeAboveRadioDb` over that, in the live player only (see HAND-OVER.md) |
+| sound | every other row, the eight other loops among them | as loud as its file |
+
+- The numbers of a piece are the list's: `lufs` (the mixer's `levelLufs` of the shipped file; a
+  two-channel file as the mean of its two channels, B64) and `peakDb`. A piece with no `lufs` plays
+  at its file's level and is counted (`noLevel`, "played with no listed level" in the stats line).
+- A row of a class with a level keeps it at any distance; only a plain sound falls with distance
+  (B61). A row with no listed loudness falls as before.
+- The mixer (`tools/mix.mjs`, `mixerGainOf`) reads `levels.ts` through tsx.
+  tests/livesound.levels.test.ts fails when the two differ on a row by more than 1.5 dB.
+- The live player ducks the table's sounds `mix.voiceOverRestMinDb` under a voice; the mixer does
+  not. That is a known difference (HAND-OVER.md).
+
+## The radio
+
+- The game's order is the room's queue (`stepRadio` of src/scenes/room/room.ts, B65).
+  `system.ts` follows `world.room.radio`. `radioAt` of `radio.ts` is only for this folder's made-up
+  night and for the fetch `TUNING.musicAheadSeconds` ahead; its gap is the low end of the room's
+  span (`radioGapSeconds()`), never a number of its own.
+- A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
+  "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
+- `bed.radio_static` runs under the music and through the gaps.
+- Music is never in the first load: the list marks it `firstLoad: false`, and the loader starts no
+  such item while any of the button's share is still to come.
 
 ## What the piece and the level follow
 
@@ -81,3 +117,28 @@ the talk comes to it (`world.talk.coming`, or the row itself); a played line is 
 that is not decoded when its row comes is held and starts at the place in its file the night has
 come to. `lineReady` is true for a fetched line; `isLineLoaded` is true only for a decoded one.
 
+## A row that could not play
+
+A one-shot whose file is not loaded on its tick is skipped and counted. The player keeps the first
+`TUNING.skippedKept` of them (id, piece, tick, the state of the file) and the stats line names them.
+A loop, a line or a piece of music waits for its file and starts at the place the night has come to.
+
+## The list's timing of a line
+
+`readManifest` keeps a line's `timing` as the list carries it: `{ passed, state, by, sound: { from,
+to } | null, firstWordAfterSound, words: [{ w, start, end }] }`, seconds from the top of the file.
+Read it with `lineTimingFrom(manifest)(lineId)` or `sound.lineTiming(lineId)`. Nothing is worked
+out here and `passed` is handed on as it is.
+
+## Measures on the browser's own graph
+
+Nobody in the build can hear. What the made-up graph of the tests cannot tell is measured on the
+real one, rendered offline (OfflineAudioContext) in the build's headless browser:
+
+- tests/livesound.browser.test.ts: how two channels become one before the radio's band, and the
+  room's tail against the dry sound for one test click.
+- `npm run take -- --preset hand.whole`, then `npm run -s sound:takepeak`: the true peak of a take
+  through the player's own graph against `mix.truePeakMaxDb`. `--base DIR` reads another tree's list
+  and files; `--no-room` shuts the room. The record goes to out/work/sound/.
+
+The numbers measured so far are in HAND-OVER.md.

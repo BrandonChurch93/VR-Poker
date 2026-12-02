@@ -36,6 +36,7 @@
     "parts": "node tools/parts.mjs",
     "parts:made": "node parts/make-parts.mjs --check",
     "mix": "node tools/mix.mjs",
+    "sound:takepeak": "node src/sound/testing/takepeak.mjs",
     "clip": "node tools/clip.mjs",
     "sampler": "node tools/sampler.mjs",
     "talkreview": "node tools/talkreview.mjs",
