@@ -2873,6 +2873,41 @@
     }
    ]
   },
+  "darts.wall": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/darts.wall.1",
+     "seconds": 0.3,
+     "loop": null,
+     "peakDb": -4.2,
+     "index": 0,
+     "id": "darts.wall.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/darts.wall.piece1.wav"
+    },
+    {
+     "file": "sfx/darts.wall.2",
+     "seconds": 0.28,
+     "loop": null,
+     "peakDb": -4.4,
+     "index": 1,
+     "id": "darts.wall.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/darts.wall.piece2.wav"
+    },
+    {
+     "file": "sfx/darts.wall.3",
+     "seconds": 0.41,
+     "loop": null,
+     "peakDb": -1.1,
+     "index": 2,
+     "id": "darts.wall.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/darts.wall.piece3.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7228,11 +7263,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "darts.wall",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -24051,6 +24081,206 @@
       }
      }
     }
+   },
+   {
+    "id": "darts.wall.1",
+    "row": "darts.wall",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/darts.wall.piece1.wav",
+    "take_file": "darts.wall.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.6,
+    "cut": {
+     "start": 0.17,
+     "end": 0.47
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.27
+    },
+    "seconds": 0.3,
+    "held": 1,
+    "loudDb": -17.4,
+    "brightHz": 752,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/darts.wall.1.ogg",
+      "bytes": 5592,
+      "sha256": "4fb3e8eeb21dc92d",
+      "seconds": 0.3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 14400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.300 s on disk against 0.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.5 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/darts.wall.1.mp3",
+      "bytes": 8660,
+      "sha256": "2eca79d6c73b8446",
+      "seconds": 0.3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 14400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.300 s on disk against 0.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.5 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "darts.wall.2",
+    "row": "darts.wall",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/darts.wall.piece2.wav",
+    "take_file": "darts.wall.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.16,
+     "end": 0.44
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.25
+    },
+    "seconds": 0.28,
+    "held": 1,
+    "loudDb": -19,
+    "brightHz": 735,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/darts.wall.2.ogg",
+      "bytes": 5734,
+      "sha256": "42e303bbf1432ccf",
+      "seconds": 0.28,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 13440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.280 s on disk against 0.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.4 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/darts.wall.2.mp3",
+      "bytes": 8084,
+      "sha256": "de4ca2fb9d612b60",
+      "seconds": 0.28,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 13440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.280 s on disk against 0.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.4 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "darts.wall.3",
+    "row": "darts.wall",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/cuts/darts.wall.piece3.wav",
+    "take_file": "darts.wall.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.4,
+    "cut": {
+     "start": 0.25,
+     "end": 0.66
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.38
+    },
+    "seconds": 0.41,
+    "held": 1,
+    "loudDb": -20.3,
+    "brightHz": 691,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/darts.wall.3.ogg",
+      "bytes": 7743,
+      "sha256": "33d1eae5a65ac624",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.1 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/darts.wall.3.mp3",
+      "bytes": 11540,
+      "sha256": "c6696a04524c4bef",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.2 dB against -5.1 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.1,
+      "mp3": -0.2
+     },
+     "turnedDownDb": 1.7,
+     "after": {
+      "opus": -1.1,
+      "mp3": -1.1
+     },
+     "steps": 2,
+     "held": true
+    }
    }
   ],
   "voice": [
@@ -32384,11 +32614,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "darts.wall",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
