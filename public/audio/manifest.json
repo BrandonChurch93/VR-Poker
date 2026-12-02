@@ -1006,6 +1006,35 @@
     }
    ]
   },
+  "drop.felt": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/drop.felt.1",
+     "seconds": 0.41,
+     "loop": null,
+     "peakDb": -5.6,
+     "id": "drop.felt.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/drop.felt.2",
+     "seconds": 0.4,
+     "loop": null,
+     "peakDb": -5.6,
+     "id": "drop.felt.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/drop.felt.3",
+     "seconds": 0.36,
+     "loop": null,
+     "peakDb": -6.1,
+     "id": "drop.felt.3",
+     "take": 1
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -1151,11 +1180,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "drop.felt",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -6892,6 +6916,189 @@
       }
      }
     }
+   },
+   {
+    "id": "drop.felt.1",
+    "row": "drop.felt",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/drop.felt.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 1.2,
+    "cut": {
+     "start": 0,
+     "end": 0.41
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.38
+    },
+    "seconds": 0.41,
+    "held": 1,
+    "loudDb": -15.3,
+    "brightHz": 125,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.felt.1.ogg",
+      "bytes": 8485,
+      "sha256": "4fb092a0ebde08d4",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -6.1 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.felt.1.mp3",
+      "bytes": 11540,
+      "sha256": "32763cc91afc7317",
+      "seconds": 0.41,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.410 s on disk against 0.410 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.3 dB against -6.1 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "drop.felt.2",
+    "row": "drop.felt",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/drop.felt.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.4
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.37
+    },
+    "seconds": 0.4,
+    "held": 1,
+    "loudDb": -14.1,
+    "brightHz": 146,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.felt.2.ogg",
+      "bytes": 7230,
+      "sha256": "fb05754d18017ca1",
+      "seconds": 0.4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.400 s on disk against 0.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.8 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.felt.2.mp3",
+      "bytes": 10964,
+      "sha256": "8bd58ffbee9b5476",
+      "seconds": 0.4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 19200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.400 s on disk against 0.400 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -5.8 dB in the source (allowed 3 dB under); read in 8 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "drop.felt.3",
+    "row": "drop.felt",
+    "kind": "perf",
+    "group": "room",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/drop.felt.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.2,
+    "cut": {
+     "start": 0,
+     "end": 0.36
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.33
+    },
+    "seconds": 0.36,
+    "held": 1,
+    "loudDb": -13.9,
+    "brightHz": 137,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/drop.felt.3.ogg",
+      "bytes": 6694,
+      "sha256": "5baa81fa21c9dd26",
+      "seconds": 0.36,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.360 s on disk against 0.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -6.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/drop.felt.3.mp3",
+      "bytes": 9812,
+      "sha256": "207980a18d318bc6",
+      "seconds": 0.36,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -6.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 17280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.360 s on disk against 0.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.0 dB in the source (allowed 3 dB under); read in 7 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -7364,11 +7571,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "drop.felt",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
