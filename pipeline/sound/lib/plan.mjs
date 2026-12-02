@@ -369,4 +369,4 @@ export const keptTake = (stems, ledger) => {
 };
 
 /** The row a kept source file belongs to, from its name: "<id>.take2.remake.wav", "<id>.piece3.wav", "<id>.take1.json". */
-export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.remake)?)?\.[a-z0-9]+$/i, "");
+export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake)?)?\.[a-z0-9]+$/i, "");

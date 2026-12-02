@@ -16,7 +16,8 @@ const J = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"))
 const list = J("sound/sounds.json").sounds as { id: string; group: string; kind: string }[];
 const shopIds = new Set(list.filter((r) => r.group === "shop").map((r) => r.id));
 // The ledger as it stood before the shop: the paper reads that, so it does not change while the shop is bought.
-const before = (readLedger(path.join(root, "audio/LEDGER.csv")) as { kind: string; row_id: string }[]).filter((r) => !shopIds.has(r.row_id));
+// A new take bought on a note from Brandon (kit/addenda/012, M56) is left out as well: it is held to pass marks of its own.
+const before = (readLedger(path.join(root, "audio/LEDGER.csv")) as { kind: string; row_id: string; note: string }[]).filter((r) => !shopIds.has(r.row_id) && !/^on a note, /.test(r.note));
 const d = shopRisk();
 
 describe("the buy menu's rows on paper", () => {
