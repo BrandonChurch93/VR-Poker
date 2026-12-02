@@ -3415,6 +3415,24 @@
     }
    ]
   },
+  "flare.burn": {
+   "kind": "loop",
+   "pieces": [
+    {
+     "file": "sfx/flare.burn",
+     "seconds": 11,
+     "loop": {
+      "start": 0.5,
+      "end": 10.5
+     },
+     "peakDb": -23.3,
+     "index": 0,
+     "id": "flare.burn",
+     "take": 1,
+     "source": "audio/sfx/cuts/flare.burn.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -27447,6 +27465,104 @@
         "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
         "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.6 dB against -17.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "flare.burn",
+    "row": "flare.burn",
+    "kind": "loop",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/flare.burn.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "flare.burn.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 10
+    },
+    "seconds": 10,
+    "loop": {
+     "seconds": 10,
+     "source": {
+      "pass": true,
+      "lines": [
+       "PASS: the loop's join: the step from the last sample to the first is 0.00302; the largest step between neighbours within 0.05 s of the join is 0.01625 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -41.6 dB and the last -42.0 dB (0.44 dB apart; allowed 1 dB)"
+      ]
+     },
+     "sets": {
+      "opus": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 10.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 528000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00260; the largest step between neighbours within 0.05 s of the join is 0.01476 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -41.6 dB and the last -42.0 dB (0.43 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      },
+      "mp3": {
+       "wrapped": true,
+       "start": 0.5,
+       "end": 10.5,
+       "proven": true,
+       "tried": [
+        {
+         "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+         "pass": true,
+         "decodedSamples": 528000,
+         "lines": [
+          "PASS: the loop's join: the step from the last sample to the first is 0.00345; the largest step between neighbours within 0.05 s of the join is 0.01560 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -41.8 dB and the last -42.3 dB (0.43 dB apart; allowed 1 dB)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/flare.burn.ogg",
+      "bytes": 159484,
+      "sha256": "139c13a54b24a4f0",
+      "seconds": 11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -23.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.6 dB against -25.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/flare.burn.mp3",
+      "bytes": 265556,
+      "sha256": "86e66d9eadaded46",
+      "seconds": 11,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -24.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.3 dB against -25.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
