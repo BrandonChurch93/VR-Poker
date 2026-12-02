@@ -8,7 +8,7 @@ import { brokenRules } from "../src/talk/check";
 import { LINE, MOMENT } from "../src/talk/data";
 import { firstNightMemory, type Said, type TalkMemory } from "../src/talk/facts";
 import { playPaperNight, type PaperNight } from "../src/talk/paper-night";
-import { nudgeRepeats, playRulesNights, repeatsInsideLockout, repeatsMarkdown, RULES_HANDS, RULES_SEEDS } from "../src/talk/repeats";
+import { leftOutNudges, nudgeRepeats, playRulesNights, repeatsInsideLockout, repeatsMarkdown, RULES_HANDS, RULES_SEEDS } from "../src/talk/repeats";
 import beforeM8 from "../src/talk/repeats-before-m8.json";
 import { NUDGES_BETWEEN_MEN } from "../src/talk/triggers";
 
@@ -125,7 +125,7 @@ describe("the checker itself catches a broken rule when one is planted", () => {
   });
 });
 
-describe("the manager's call M8: the lockout and the calls of level 1", () => {
+describe("the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1", () => {
   const lockoutTicks = Math.round(config.talk.lockoutSeconds * hz);
   const repeats = repeatsInsideLockout(nights);
   const NUDGE_LINES = ["A4.03", "A4.07"];
@@ -159,18 +159,52 @@ describe("the manager's call M8: the lockout and the calls of level 1", () => {
     }
   });
 
+  // The manager's call M9 (kit/addenda/003-nudges-between-the-men.md, sections 3 and 4).
+  const left = leftOutNudges(nights);
+
+  test("over the 240 hands, at a nudge that is left out the line being said is not stopped, and the man does not move before that entry has ended (addendum 003, section 4)", () => {
+    expect(left.length).toBeGreaterThan(20);
+    expect(left.some((r) => r.moment === "A4.m01")).toBe(true);
+    expect(left.some((r) => r.moment === "A4.m02")).toBe(true);
+    let toTheLastWord = 0;
+    for (const r of left) {
+      const where = `seed ${r.seed}, hand ${r.hand}, tick ${r.tick}, ${r.moment}`;
+      // The game asked because the man was saying a line of level 3 or 4.
+      expect(r.lineId, where).not.toBeNull();
+      expect(r.lineEndTick, where).toBeGreaterThan(r.tick);
+      if (r.stoppedBy === null) toTheLastWord++;
+      else {
+        // The nudge stops nothing. A line may still be stopped by the rule of Interruption as it
+        // always was: a line of level 1 or 2 of another cause, which starts as the line stops.
+        expect(r.stoppedBy, where).toMatch(/for a line of level [12] \(/);
+        expect(r.stoppedBy, where).not.toMatch(/\(A4\./);
+        const night = nights[SEEDS.indexOf(r.seed)];
+        expect(night.said.some((s) => s.what !== "stop" && s.level <= 2 && s.tick === r.endedTick && MOMENT.get(s.moment)?.block !== "A4"), where).toBe(true);
+      }
+      // He does nothing (his turn, his move, his draw) before the entry has ended.
+      expect(r.nextTick, where).toBeGreaterThanOrEqual(r.endedTick);
+      // Nothing of block A4 is given out between the nudge that was left out and his move.
+      const night = nights[SEEDS.indexOf(r.seed)];
+      expect(night.said.filter((s) => MOMENT.get(s.moment)?.block === "A4" && s.tick >= r.tick && s.tick <= r.nextTick), where).toEqual([]);
+      // The talk he is in is not dropped by the nudge.
+      expect(night.notes.filter((x) => x.tick === r.tick && x.note.includes("dropped for the night")), where).toEqual([]);
+    }
+    // Nearly every one of them is said to its last word.
+    expect(toTheLastWord).toBeGreaterThanOrEqual(left.length - 3);
+  });
+
   // A scripted table: each hand the player is asked to move, and once the man is a second or more
   // from the end of a line of level 3 or 4 the player checks and the game asks the man to move.
   // The first two times this happens are kept: when the game asked, and when it was let through.
-  const scripted = (seed: number, man: "Donnie" | "Sal", cfg: ShowcaseConfig = config): { b: Bench; asks: { asked: number; moved: number }[] } => {
+  const scripted = (seed: number, man: "Donnie" | "Sal", cfg: ShowcaseConfig = config): { b: Bench; asks: { asked: number; moved: number; lineId: string; lineEnd: number }[] } => {
     const b = createBench({ seed, config: cfg });
-    const midLine = (): boolean => {
+    const midLine = (): { lineId: string; endTick: number } | null => {
       for (let i = 0; i < 600; i++) {
         b.run(0.05);
         const v = b.talk.saying().find((x) => x.level >= 3 && x.speaker === man);
-        if (v && v.endTick - b.tick() >= hz) return true;
+        if (v && v.endTick - b.tick() >= hz) return v;
       }
-      return false;
+      return null;
     };
     const untilHeMayMove = (): number => {
       for (let i = 0; i < 60 * hz; i++) {
@@ -179,62 +213,69 @@ describe("the manager's call M8: the lockout and the calls of level 1", () => {
       }
       return -1;
     };
-    const asks: { asked: number; moved: number }[] = [];
+    const asks: { asked: number; moved: number; lineId: string; lineEnd: number }[] = [];
     for (let hand = 1; hand <= 8 && asks.length < 2; hand++) {
       b.dealHand(hand);
       b.tell("turn.start", { who: "You", toCall: 0 });
       const talking = midLine();
-      b.tell("move", { who: "You", move: "check" });
       if (talking) {
-        b.tell("turn.start", { who: man, toCall: 0 });
-        asks.push({ asked: b.tick(), moved: untilHeMayMove() });
-        b.tell("move", { who: man, move: "check" });
+        // The game asks the man to move while he is in the middle of his line.
+        const asked = b.tick();
+        asks.push({ asked, moved: untilHeMayMove(), lineId: talking.lineId, lineEnd: talking.endTick });
       }
+      b.tell("move", { who: "You", move: "check" });
       b.run(2);
       b.endHand({ winners: ["Vince"], by: "fold" });
     }
     return { b, asks };
   };
-  const rowKey = (s: Said) => `${s.what}|${s.lineId}|${s.speaker}|${s.tick}|${s.endTick}|${s.moment}`;
 
   for (const [man, lineId] of [
     ["Donnie", "A4.03"],
     ["Sal", "A4.07"],
   ] as const)
-    test(`a scripted case, ${man}: the nudge ${lineId} comes due inside the lockout, nothing is said, and he moves at the same tick as in the same case with the line said`, () => {
-      let compared = 0;
-      for (let seed = 1; seed <= 40 && compared < 3; seed++) {
-        const quiet = scripted(seed, man);
-        if (quiet.asks.length < 2) continue;
-        const first = quiet.b.said.find((s) => s.what === "line" && s.lineId === lineId);
-        const second = quiet.asks[1];
-        if (!first || first.tick < quiet.asks[0].asked || first.tick > quiet.asks[0].moved || second.asked - first.tick >= lockoutTicks) continue;
-        // The same case with the line said: the same table and seed, with the lockout set to end at
-        // the very tick of the second nudge. It is the same case only if everything up to that tick
-        // was said the same; a seed where the shorter lockout changed an earlier choice is passed over.
-        const loud = JSON.parse(JSON.stringify(config)) as ShowcaseConfig;
-        loud.talk.lockoutSeconds = (second.asked - first.tick) / hz;
-        const said = scripted(seed, man, loud);
-        const upTo = (b: Bench, tick: number) => b.said.filter((s) => s.tick < tick).map(rowKey);
-        if (said.asks.length < 2 || said.asks[1].asked !== second.asked || JSON.stringify(upTo(said.b, second.asked)) !== JSON.stringify(upTo(quiet.b, second.asked))) continue;
-        compared++;
-        // With the line said: the nudge is heard, and the man is let through when it ends.
-        const nudge = said.b.said.filter((s) => s.what === "line" && s.lineId === lineId && s.tick >= second.asked);
-        expect(nudge.length, `seed ${seed}`).toBe(1);
-        expect(said.asks[1].moved, `seed ${seed}`).toBe(nudge[0].endTick);
-        // Inside the lockout: nothing of block A4 is given out, in any form, and nothing else in its place.
-        const within = (b: Bench) => b.said.filter((s) => s.tick >= second.asked && s.tick <= second.moved);
-        expect(within(quiet.b).filter((s) => MOMENT.get(s.moment)?.block === "A4"), `seed ${seed}`).toEqual([]);
-        expect(within(quiet.b).map(rowKey), `seed ${seed}`).toEqual(within(said.b).filter((s) => MOMENT.get(s.moment)?.block !== "A4").map(rowKey));
-        expect(quiet.b.talk.takeNotes().some((x) => x.moment === MOMENT.get(first.moment)?.id && x.note.startsWith("left out")), `seed ${seed}`).toBe(true);
-        // The timing is kept: he is let through at the same tick, and his own line stops at the same tick.
-        expect(second.moved, `seed ${seed}`).toBe(said.asks[1].moved);
-        expect(second.moved).toBeGreaterThan(second.asked);
-        const stops = (b: Bench) => b.said.filter((s) => s.what === "stop" && s.tick >= second.asked && s.tick <= second.moved).map((s) => `${s.lineId}|${s.tick}`);
-        expect(stops(quiet.b), `seed ${seed}`).toEqual(stops(said.b));
-        expect(brokenRules(quiet.b.said, quiet.b.happenings), `seed ${seed}`).toEqual([]);
+    test(`a scripted case, ${man}: the first nudge ${lineId} is said and stops his line; the second comes due inside the lockout, nothing is said, his line is said to its last word, and he is let through at the tick it ends`, () => {
+      let cases = 0;
+      let stoppedByTheSaidNudge = 0;
+      let toTheLastWord = 0;
+      for (let seed = 1; seed <= 40 && cases < 8; seed++) {
+        const { b, asks } = scripted(seed, man);
+        if (asks.length < 2) continue;
+        const [one, two] = asks;
+        const nudges = b.said.filter((s) => s.what === "line" && s.lineId === lineId);
+        if (nudges.length !== 1 || nudges[0].tick < one.asked || two.asked - nudges[0].tick >= lockoutTicks) continue;
+        cases++;
+        const where = `seed ${seed}`;
+        // Outside the lockout nothing changes: the nudge is said by the rule of Interruption (his line
+        // is stopped at the end of a word, unless it was a story's entry or had ended by then), and he
+        // is let through when the nudge has been said.
+        const stopOne = b.said.find((s) => s.what === "stop" && s.lineId === one.lineId && s.tick >= one.asked && s.tick <= one.lineEnd);
+        expect(nudges[0].tick, where).toBeGreaterThanOrEqual(stopOne ? stopOne.tick : Math.min(one.lineEnd, nudges[0].tick));
+        if (stopOne) stoppedByTheSaidNudge++;
+        expect(one.moved, where).toBeGreaterThanOrEqual(nudges[0].endTick);
+        // Inside the lockout: nothing of block A4 in any form, and nothing else is set off in its place.
+        const within = b.said.filter((s) => s.tick >= two.asked && s.tick <= two.moved);
+        expect(within.filter((s) => MOMENT.get(s.moment)?.block === "A4"), where).toEqual([]);
+        // The line he is saying is not stopped by the nudge. (If a line of level 1 or 2 of another
+        // cause comes due meanwhile, that is Interruption as it always was, and it is not this case.)
+        const stopTwo = b.said.find((s) => s.what === "stop" && s.lineId === two.lineId && s.tick >= two.asked && s.tick <= two.lineEnd);
+        if (stopTwo) {
+          expect(stopTwo.reason, where).toMatch(/for a line of level [12] \(/);
+          expect(stopTwo.reason, where).not.toMatch(/\(A4\./);
+          expect(two.moved, where).toBeGreaterThanOrEqual(stopTwo.tick);
+        } else {
+          // He is not let through before that entry has ended, and no silence stands for the nudge:
+          // he is let through at the very tick the entry ends, its last word said.
+          toTheLastWord++;
+          expect(two.moved, where).toBe(two.lineEnd);
+        }
+        expect(b.talk.takeNotes().some((x) => NUDGES_BETWEEN_MEN.has(x.moment) && x.tick === two.asked && x.note.startsWith("left out")), where).toBe(true);
+        expect(brokenRules(b.said, b.happenings), where).toEqual([]);
       }
-      expect(compared, "seeds of forty where the two cases are the same up to the second nudge").toBeGreaterThanOrEqual(1);
+      expect(cases, "seeds of forty with a second nudge inside the lockout").toBeGreaterThanOrEqual(3);
+      expect(toTheLastWord, "cases where his line was said to its last word and he was let through as it ended").toBeGreaterThanOrEqual(3);
+      // The said nudge does stop a line in some of these cases; the left-out one never does.
+      expect(stoppedByTheSaidNudge, "cases where the said nudge stopped his line").toBeGreaterThanOrEqual(1);
     });
 
   test("the calls of level 1 about the game are still said every time, inside the lockout too, and never back to back", () => {

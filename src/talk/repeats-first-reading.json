@@ -1,0 +1,11 @@
+{
+  "commit": "1d851c5",
+  "measured": "Dec 2, 2026, about 12:26 AM MT",
+  "how": "The first reading of M8 (the left-out nudge kept its time as an unsaid stretch and broke the man's line off). Measured over the same nights in a scratch copy of the repo at that commit, with two words added to the engine's own notes there so that a line broken off or a talk dropped at a left-out nudge could be told from any other; nothing else was changed.",
+  "leftOut": 61,
+  "linesBrokenOff": 11,
+  "brokenOffLastLineOfAnExchange": 6,
+  "droppedForTheNightWithLinesUnsaid": 5,
+  "droppedMoments": "D3.m06 four times (Donnie turns to you, after one of his stories), D4.m01 once (Lou comes up)",
+  "storiesPaused": 3
+}

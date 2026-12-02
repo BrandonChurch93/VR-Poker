@@ -36,12 +36,6 @@ interface Planned {
   mode: "starts" | "cuts" | "under" | "gap";
   gap: number;
   actOnly: boolean;
-  /**
-   * The manager's call M8: a nudge between the men that is left out inside the lockout. Nothing is
-   * said and nothing is given out, but it keeps its place in time, so the man moves at the tick he
-   * would have moved at after the line.
-   */
-  unsaid?: boolean;
 }
 
 interface Play {
@@ -79,8 +73,6 @@ interface Voice {
   cut: boolean;
   /** The game has already been told to wait for this line (block A4). */
   nudged: boolean;
-  /** Not a voice at all: the time a left-out nudge would have taken (the manager's call M8). */
-  unsaid: boolean;
 }
 
 interface Timer {
@@ -290,6 +282,8 @@ export const createTalk = (options: TalkOptions): Talk => {
     }
   };
 
+  /** Set by plan() when a nudge between the men is left out inside the lockout: the note that says so. */
+  let leftOut = "";
   const plan = (m: Moment, fire: Fire, count: number, level: number): Planned[] => {
     const items: Planned[] = [];
     if (m.play === "sequence") {
@@ -343,13 +337,14 @@ export const createTalk = (options: TalkOptions): Talk => {
       const waived = can.filter((e) => lineFor(e) !== lastLine && !reserved.has(lineFor(e) as string));
       if (!NUDGES_BETWEEN_MEN.has(m.id)) allowed = waived;
       else if (waived.length) {
-        // The manager's call M8: the two nudges between the men do not have that waiver. Inside the
-        // lockout the nudge is left out: no line, no other line, no act. Its time is kept, so the
-        // man moves at the tick he would have moved at after the line.
-        const e = waived[0];
-        const id = lineFor(e) as string;
-        note(m.id, `left out: ${id} was said ${((now - (saidAt.get(id) as number)) / hz).toFixed(1)} s ago, inside the lockout of ${T.lockoutSeconds} s; nothing is said in its place and the man moves when he would have after the line (the manager's call M8)`);
-        return [{ ...planned(e, m, id), unsaid: true }];
+        // The manager's calls M8 and M9 (kit/addenda/003-nudges-between-the-men.md): the two nudges
+        // between the men do not have that waiver. Inside the lockout the nudge is left out: no
+        // line, no other line, no act, and no silence in its place. No line of level 1 or 2 has
+        // come due, so nothing is interrupted: the man says his entry to its last word and then
+        // moves, and the exchange or story he is in goes on by its own rules.
+        const id = lineFor(waived[0]) as string;
+        leftOut = `left out: ${id} was said ${((now - (saidAt.get(id) as number)) / hz).toFixed(1)} s ago, inside the lockout of ${T.lockoutSeconds} s; nothing is said in its place, the line the man is saying is not stopped, and he moves when that entry has ended (the manager's calls M8 and M9)`;
+        return [];
       }
     }
     if (!allowed.length) return wordless();
@@ -382,10 +377,15 @@ export const createTalk = (options: TalkOptions): Talk => {
     const count = (counts.get(m.id) ?? 0) + 1;
     counts.set(m.id, count);
     const level = m.level;
+    leftOut = "";
     const items = plan(m, fire, count, level);
+    if (leftOut) {
+      note(m.id, leftOut);
+      return null;
+    }
     // The lines that answer one of these lines in another moment (a reply chain) follow in the same play.
     for (const p of [...items]) {
-      if (p.actOnly || p.unsaid) continue;
+      if (p.actOnly) continue;
       for (const reply of REPLIES.get(p.lineId) ?? []) {
         const replyRow = (ROWS_BY_KIND.get("talk.reply") ?? []).find((r) => r.moment === reply.id);
         const replyFire = replyRow?.when ? replyRow.when(ctx(current)) : {};
@@ -471,16 +471,13 @@ export const createTalk = (options: TalkOptions): Talk => {
     if (!row) throw new Error(`talk: moment ${item.moment.id} names a line that is not in script/lines.json: ${item.lineId}`);
     if (row.speaker !== item.entry.speaker && item.lineId === item.entry.id) throw new Error(`talk: ${item.lineId} is ${row.speaker}'s line, not ${item.entry.speaker}'s`);
     const end = now + lengthTicks(item.lineId);
-    const unsaid = !!item.unsaid;
-    speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false, unsaid });
+    speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
+    emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
+    out[out.length - 1].speaker = row.speaker as Man;
     reserved.delete(item.lineId);
-    if (!unsaid) {
-      emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
-      out[out.length - 1].speaker = row.speaker as Man;
-      saidTonight.add(item.lineId);
-      saidAt.set(item.lineId, now);
-      if (row.kind === "line") lastLine = item.lineId;
-    }
+    saidTonight.add(item.lineId);
+    saidAt.set(item.lineId, now);
+    if (row.kind === "line") lastLine = item.lineId;
     if (!under) {
       lastStart = { tick: now, cause: play.cause };
       play.lastStart = now;
@@ -567,7 +564,7 @@ export const createTalk = (options: TalkOptions): Talk => {
             if (!main.cut) {
               main.cut = true;
               main.end = endOfWordTick(main.lineId, main.start, main.end, now);
-              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: item.unsaid ? `stopped at the end of the word: the game wants the man to move (the nudge ${head.moment.id} is left out inside the lockout)` : `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
+              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
               if (queue.includes(main.play)) drop(main.play, "cut by a line of level 1 or 2 and dropped for the night");
             }
             if (now < main.end) return;
@@ -1013,7 +1010,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       return true;
     },
     calm: calmNow,
-    saying: () => liveVoices().filter((v) => !v.unsaid).map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
+    saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
     memory: () => ({

@@ -112,10 +112,11 @@ const winnerBluffing = (c: Ctx, w: Seat) => c.h.winnerBluffing ?? bluffing(c, w)
 
 /** Block A6, the tells: the lines Donnie keeps to while bluffing, and the big lines Sal says only while bluffing. */
 /**
- * The manager's call M8 (Dec 1, 2026): the two nudges between the men. Every other call of level 1
- * is said every time (never back to back) even while its line is locked out. These two are not:
- * while the nudge's line is locked out the nudge is left out, nothing is said in its place, and the
- * man takes his turn when he would have after the line. They are told apart by these ids alone.
+ * The manager's calls M8 and M9 (kit/addenda/003-nudges-between-the-men.md): the two nudges between
+ * the men. Every other call of level 1 is said every time (never back to back) even while its line
+ * is locked out. These two are not: while the nudge's line is locked out the nudge is left out and
+ * nothing is said in its place. The line the man is saying is not stopped: he says that entry to
+ * its last word and then moves. They are told apart by these ids alone.
  */
 export const NUDGES_BETWEEN_MEN: ReadonlySet<string> = new Set(["A4.m01", "A4.m02"]);
 export const DONNIE_PLAIN = ["A6.08", "A6.23", "A6.39", "A6.54", "A6.76"];
@@ -187,8 +188,8 @@ const TABLE: TriggerRow[] = [
   row("E2.m03", ["turn.start"], "First night: the first time it costs one stack to call before the draw. Said in place of A3.m02", (c) => you(c) && c.h.toCall === c.game.stackValue * c.game.betStacksBeforeDraw && c.firstNight && c.round === "before_draw" && !c.said("E2.03")),
 
   // A man who is slow because he is talking (block A4).
-  row("A4.m01", ["talk.turn_waits"], "The game wants Donnie to move and he is saying a line of level 3 or 4. Left out, with nothing in its place, while line A4.03 was last said less than talk.lockoutSeconds ago (the manager's call M8); Donnie then moves when he would have after the line", (c) => c.h.man === "Donnie"),
-  row("A4.m02", ["talk.turn_waits"], "The game wants Sal to move and he is saying a line of level 3 or 4. Sal's answer A4.09 follows once a night. Left out, with nothing in its place and no answer, while line A4.07 was last said less than talk.lockoutSeconds ago (the manager's call M8); Sal then moves when he would have after the line", (c) => c.h.man === "Sal"),
+  row("A4.m01", ["talk.turn_waits"], "The game wants Donnie to move and he is saying a line of level 3 or 4. Left out while line A4.03 was last said less than talk.lockoutSeconds ago (the manager's calls M8 and M9, kit/addenda/003): nothing is said in its place, no silence stands for it, Donnie's line is not stopped, and he moves when that entry has ended; the exchange or story he is in is not dropped", (c) => c.h.man === "Donnie"),
+  row("A4.m02", ["talk.turn_waits"], "The game wants Sal to move and he is saying a line of level 3 or 4. Sal's answer A4.09 follows once a night. Left out, with no answer, while line A4.07 was last said less than talk.lockoutSeconds ago (the manager's calls M8 and M9, kit/addenda/003): nothing is said in its place, no silence stands for it, Sal's line is not stopped, and he moves when that entry has ended; the exchange or story he is in is not dropped", (c) => c.h.man === "Sal"),
   row("A4.m03", ["talk.reply"], "Line A4.07 has just been chosen"),
 
   // The draw.
