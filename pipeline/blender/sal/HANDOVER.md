@@ -17,6 +17,111 @@ strips), 144722e6 (the reviewers' rows; the ante; match the keys), de980a1b and 
 4739e234 (hands to the head), and the commit that holds this file. Where a line of sections 0 to 8 gives a number of
 an older build, today's number is here and in `RESULTS.md`. Nothing here says a move or a picture is good or finished.
 
+### A.0 THE SUCCESSOR'S FIRST JOB: B258, the head larger by 1.18 at its mount. A TRIAL WAS RUN (2:03 to 2:07 PM MT), NOTHING OF IT IS PUSHED AS THE BUILD
+
+B258, the lead, 2:05 PM MT, word for word: "RULED, B258: the whole head larger by ONE number, 1.18, at its mount; the
+head's files keep their bytes; the number lives in YOUR build (`body.json`, written as the scale of the node
+`sal_head_mount` in both files), because your poses reach the mouth, the cigar and the crown and must be solved
+against the head at its drawn size; the scene mounts under that node (`src/faces/body.ts` 60 to 65: place 0, no
+turn, scale 1 under your node) and adds no number of its own. The shoulders stay (0.947, under the manager's "about
+a tenth"); road 2 is not built. `shares.py` (the smoke out, the chin and not the neck row) goes to your successor as
+you wrote."
+
+DO THE SOLVES READ THE HEAD THROUGH THE MOUNT? NO, with one exception. They read the head's FILE by itself, as
+offsets from the file's own root, and add them to the eye's place (STATED by the code, read by me):
+- `build_body.py` 81 to 98 (`read_head`): the top, bottom, neck cut, the neck's half widths and the width, from the
+  file's points. Line 112: the eye's height is the standing height minus the head's top, so THE CROWN IS HELD and a
+  larger head lowers the eyes. Line 113 the neck's middle. Lines 493 to 495 the collar, 862 to 865 the neck plug, 959
+  the skull bone: all from those numbers.
+- `actions.py` 49 to 56: `@cigar`, `@mouth`, `@cigarEnd` = eye + (the cigar's points minus the file's root). 764 to
+  769: the face's box and the chin. 853 to 858: the head's solid for "hand in head" and "cloth in head".
+- THE EXCEPTION: `actions.py` 1411 to 1414 carries the cigar's places with the mount node's matrix
+  (`hm @ (place - eye0)`). `read_built.py` 37 to 46 hangs the head under the node, as the browser does.
+- So a scale written ONLY on the node is seen by lines 1411 to 1414, by `read_built.py` and by the browser, and by
+  NOTHING ELSE: every pose would be solved against the small head. The number has to be read in `read_head` as well.
+  And once the places are measured on the larger head, lines 1411 to 1414 must not scale them a second time.
+
+THE TRIAL. A scratch copy of this folder under `out/u/sal/` (not in git), two changes in its `build_body.py`, a key
+`headMount.scale` (absent = 1, so off by default) and for the trial a key `headMount.hold`:
+```
+# in read_head, after  new = [o for o in bpy.data.objects if o not in before]
+HK = float(B['headMount'].get('scale', 1.0))
+if HK != 1.0:
+    for o in new:
+        if o.parent is None:
+            o.scale = [c * HK for c in o.scale]
+    bpy.context.view_layer.update()
+# line 112, trial B only: the eyes held, not the crown
+EYE = np.array([0.0, -B['eyeForwardOfHipsM'], H - HEAD['top'] / (HK if B['headMount'].get('hold') == 'eyes' else 1.0) + DZ])
+```
+In the trial the scale sits on the head file's root under the node, NOT on the node, so the built files' node still
+has scale 1: writing it on the node (and taking it off the root in `place_head`, 1053 to 1060) is not done.
+Run: `.tools/blender/blender --background --factory-startup --python out/u/sal/build_body.py -- config/showcase.json
+out/u/sal/bodyA.json out/u/outA --pose=seated --level=film --export --actions=out/u/sal/actions.json` (film level
+only, no pictures, built once: 104 s for A, 96 s for B, the two side by side). Trial A: the crown held (the code as
+it stands). Trial B: the eyes held. Measures: the build's own record, and `/tmp/tr.py` (not kept) on the built file.
+
+ALL MEASURED. "Before" is build 3 (b90f161a). Millimetres unless said.
+
+| What | Before | Trial A: 1.18, crown held | Trial B: 1.18, eyes held |
+| --- | --- | --- | --- |
+| Counts line, of 133: layer fault; in the table; reach short; wrist moved by the trunk rule; hand in trunk; lower sleeve in trunk; hand or sleeve in a thigh | 0; 0; 0; 0; 0; 0; 0 | 0; 0; 0; 0; 0; 0; 0 | 0; 0; 0; 0; 0; 0; 0 |
+| Rows with a hand point in the head | 0 | 6, deepest 19.0 | 6, deepest 18.5 |
+| Rows with shirt points in the head (the build's own check, at every step) | 0 | 133, deepest 22.5, most 82 points | 133, deepest 23.0, most 61 points |
+| Rows with tie points in the head | 0 | 133, deepest 26.7, most 17 points | 133, deepest 7.0, most 10 points |
+| Rows with jacket points in the head | 0 | 0 (nearest 2.0 in) | 0 (nearest 1.6 in) |
+| Rows with a new `moveSha` | - | 13 | 13 |
+| Head: width; top over the eyes; cut under the eyes | 219.0; 105.0; 169.4 | 258.4; 123.9; 202.1 | 258.4; 123.9; 202.1 |
+| The collar: half width; covers the head's cut by | 88.0; 11.4 | 102.5; 44.1 | 102.5; 44.1 |
+| Build's rest pose, seated: eyes over the floor; crown | 1.3020 m; 1.4070 m | 1.2831 m; 1.4070 m | 1.3020 m; 1.4259 m |
+| Seated at home (laugh 2 step 0): eyes; crown | 1.2756 m; 1.3980 m | 1.2569 m; 1.4015 m | 1.2756 m; 1.4201 m |
+| Chin (lower front of the head) at rest: to the tie; shirt; jacket | 36.1; 37.7; 80.8 | 16.1; 32.4; 57.3 | 23.8; 34.4; 68.8 |
+| Chin at lean-back 2 step 14: to the tie; shirt; jacket | 17.5; 2.2; 37.3 | 0.1 (14 points behind the tie's face); 0.0 (27 behind); 0.7 | 0.4 (13 behind); 0.0 (13 behind); 12.0 |
+| Jowls (sides, low) at rest: to the jacket | 17.7 | 0.7 (1 point behind a face) | 5.8 (3 behind) |
+| Head's back at rest: to the jacket | 17.7 | 1.2 (1 behind) | 1.5 (3 behind) |
+| Jowls and back to the shirt at rest | 0.0 (the collar wraps the neck by the build) | 0.1; 2.7 | 0.1; 2.3 |
+| Sip 1 and 3: the glass hand to the head; its hold node to the head | 29.6; 69.9 | 23.6; 63.7 | 23.9; 63.9 |
+| Sip 2: the same | 24.7; 67.8 | 19.6; 61.9 | 19.4; 61.7 |
+| Sips, idle 2: the cigar hand to the cigar (he holds it) | 0.0 to 0.4 | 0.0 to 0.1 | 0.0 to 0.1 |
+| Idle 2: the right hand to the head | 49.0 | 56.7 | 57.1 |
+| Look at his cards 3: the left hand to the head; to the cigar | 32.2; 38.6 | 21.7; 7.3 | 20.7; 25.9 |
+| G5.04 (wiping his eyes): right hand to the head; to the cigar | 36.3; 32.4 | 26.7; 30.0 | 26.7; 30.0 |
+| G5.07 and clippers.sides: right hand to the head | gap 2.4 | IN by 18.3, 37 points, steps 6 to 14 | IN by 18.4, 35 points, steps 6 to 14 |
+| G5.13 and tonic.grow: left; right hand to the head | gap 8.6; 8.8 | IN by 14.2; 13.9, 18 and 18 points, steps 9 to 17 | IN by 13.3; 13.1, 18 and 17 points |
+| clippers.newhair: left; right | gap 2.8; 3.3 | IN by 19.0; 18.2, 34 and 34 points, steps 12 to 21 | IN by 18.5; 17.7, 32 and 32 points |
+| ball.head: right | gap 14.0 | IN by 9.7, 26 points, steps 10 to 16 | IN by 9.2, 26 points |
+| H1.15 (both hands shielding): left; right | 70.3; 70.7 | 48.8; 49.6 | 48.8; 49.6 |
+| Ask for cards 1: right hand to the head | 120.3 | 110.3 | 111.0 |
+| hands.head 1 (his hands stay down): nearest hand to the head | 194.7 | 157.2 | 170.4 |
+
+WHAT BREAKS, by the numbers:
+1. EVERY ROW, at rest already: the shirt's collar stands inside the larger head (22.5 to 23.0 mm deep) and the tie's
+   knot too (26.7 mm with the crown held, 7.0 mm with the eyes held). Cause, MEASURED: the collar's top stays at its
+   height while the head's cut goes down 32.7 mm, so the collar covers the head's cut by 44.1 mm and not 11.4.
+2. LEAN-BACK 2 step 14: the chin is on the shirt and the tie (0.0 to 0.4 mm, 13 to 27 points behind their faces).
+3. SIX ROWS with a hand in the head by 9.2 to 19.0 mm: G5.07, G5.13, ball.head, clippers.sides, clippers.newhair,
+   tonic.grow. Their hands go "round the outside" of the head at places that do not follow the head's size.
+4. NOT broken by the numbers: the three sips (the glass hand 19.4 to 23.9 mm off the head), idle 2's take and return
+   (the hand follows the cigar: 0.0 to 0.1 mm), G5.04, H1.15, ask for cards. The puffs (idle 1, 4, 5, E8.06, his
+   tell) have no hand at the mouth; only point 1 touches them. Look at his cards 3 with the crown held: the left
+   hand 7.3 mm off the cigar.
+5. UNKNOWN: a mustache (no row names one; it would be the head's); hands.head 2 (one row of that name is in the
+   file); the rough level; every picture (none was made); the scene's own tests on these files (not run).
+
+ASKED OF THE LEAD, not decided by me: CROWN HELD OR EYES HELD. With the code as it stands (crown held, his standing
+height stays 1.494 m) the eyes come down 18.9 mm (seated 1.3020 to 1.2831 m, against B72's seated eye line). With
+the eyes held the crown goes up 18.9 mm and he stands 1.513 m. The tie is 19.7 mm deeper in the head with the crown
+held. If no word comes: the eyes held (B72's number is the kit's, and it is the smaller break), and say so.
+
+THE WORK, in order, with my minutes (a guess but for the builds): (1) the key `headMount.scale` in `body.json`, read
+in `read_head`, written on the node, taken off the root in `place_head`, lines 1411 to 1414 not scaled twice, and
+`read_built.py` and `results.py` 504 to 510 saying the node's scale: 20. (2) the collar and the tie's knot against
+the larger neck (`body.json` shirt collar, the opening at the neck of A.3 point 9, the knot's place): 30, UNKNOWN
+until tried. (3) the six rows' hands round the larger head (`actions.json`, the poses those rows hold): 20. (4) the
+chin at lean-back 2: 10. (5) a quick build after each (104 s at film level alone; `make_body.sh quick` builds film,
+rough and film again), then one full build 9 to 10, the strips of the 13 rows and of every row at rest, the scene's
+owner told. About 110 in all.
+
 ### A.1 What is pushed, and the last full build (all MEASURED)
 
 - Branch `agent/blender-sal`, pushed at the commit that holds this file (this file only changed after b90f161a,
