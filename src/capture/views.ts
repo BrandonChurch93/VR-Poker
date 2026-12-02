@@ -38,10 +38,11 @@ export const gameViews: Readonly<Record<string, ViewNumbers>> = {
 export const gameViewNames = (): string[] => Object.keys(gameViews);
 
 /**
- * THE ONE PLACE the angle of the player's eyes is read from, for the capture and the page: the camera's
- * vertical angle in degrees, as three.js takes it. TODAY it is formats.seatFovDegrees as it stands (70 as the
- * vertical angle). kit/04-LOOK.md, line 48, reads the same number as the WIDTH of the view, and
- * src/ui/placer.ts places the captions by that reading; which of the two is kept is the lead's to settle, and
- * the settlement is this one line. `aspect` is the frame's width over its height.
+ * THE ONE PLACE the angle of the player's eyes is read from, for the capture, the page, the mouse hands and
+ * the caption placer (src/ui/placer.ts, seatView): the camera's UPRIGHT angle in degrees, as three.js takes it.
+ * Settled by the lead (Decision B29, Dec 2, 2026): formats.seatFovDegrees (70) is the upright angle of the
+ * capture camera; the view is then 102.4 degrees wide at 16:9. Picture T seats Vince and Donnie 43.7 degrees
+ * off the line to Sal as seen from the seat, so the framing check of kit/02-SUBJECT.md (all three heads in
+ * the frame, in thirds) can only pass at that angle. `aspect` is the frame's width over its height.
  */
 export const eyesFovDegrees = (c: { formats: { seatFovDegrees: number } }, _aspect: number): number => c.formats.seatFovDegrees;

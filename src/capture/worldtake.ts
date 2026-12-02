@@ -37,6 +37,8 @@ export interface NightOptions {
   captions?: boolean;
   /** A row of script/lines.json said at the preset's start (the address's `line`). Said through the talk (src/talk, say). */
   line?: string | null;
+  /** True: the night is played by hands whatever the preset says (the page's live night: mouse hands, or the headset's). */
+  byHands?: boolean;
 }
 
 export interface StartedNight {
@@ -84,10 +86,11 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   const preset: GamePreset = gamePresets[name];
   const mode: Mode = o.mode ?? "capture";
   const autoplay = mode === "autopilot" ? true : (o.autoplay ?? preset.autoplay);
+  const playedByHands = o.byHands ?? preset.byHands === true;
 
   const make = (seed: number) => {
     const cards = o.cards && o.cards.length ? o.cards : null;
-    const set = makeSystems({ stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : undefined, playerByHands: preset.byHands === true });
+    const set = makeSystems({ stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : undefined, playerByHands: playedByHands });
     const memory = o.memory ?? preset.memory;
     const engine = createEngine({
       seed,
@@ -105,7 +108,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     // A night played by hands: while autoplay is on, the made-up player's scripted hands are the inputs;
     // while it is off, whatever source is given (the script's rows, the page's).
     let other: InputSource = scriptedSource([], config);
-    const byHands = preset.byHands ? autoplayHands(playerHands(config, tablePort, engine.ctx.random), { name: "scripted", at: (tick, world) => other.at(tick, world) }) : null;
+    const byHands = playedByHands ? autoplayHands(playerHands(config, tablePort, engine.ctx.random), { name: "scripted", at: (tick, world) => other.at(tick, world) }) : null;
     if (byHands) engine.setSource(byHands);
     const setSource = (source: InputSource) => {
       if (byHands) other = source;

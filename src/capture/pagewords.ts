@@ -4,7 +4,8 @@ import type { World } from "../core/world";
 
 export const pageWords = {
   gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
-  keys: "Keys: A ante or call, B bet or raise, K knock, F fold, 1 to 5 mark cards, D draw, S show, Y stake the keys, L leave, H help.",
+  keys: "Mouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.",
+  noSession: "The headset session did not start; the game plays on the page.",
   autopilot: "A made-up player is playing.",
   stub: (mode: string) => `mode=${mode} is not built yet (it comes in a later phase). Showing the game instead.`,
   over: "The night is over.",
