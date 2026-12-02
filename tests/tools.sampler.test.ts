@@ -5,11 +5,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, MEASURES, FROM, integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper
-import { PEAK_MARGIN_DB, nextTrimDb, holdPeak } from "../tools/lib/cardvideo.mjs";
+import { PEAK_MARGIN_DB, nextTrimDb, holdPeak, drawCardsWhole, nextCardOf, runOnFile, RUN_ON_HEAD } from "../tools/lib/cardvideo.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 
@@ -316,4 +316,132 @@ describe("the peak limit is held on the finished file's sound, not on what is ha
       rmSync(dir, { recursive: true, force: true });
     }
   });
+});
+
+// The lead's B145 (Dec 2, 2026): "a long note gets its room or runs on to a second card; no word of a note is
+// dropped; a test that fails when a note is cut". The render of join 28 cut four notes (Beds 001, Cards 003,
+// Drinks 001 and 002): each card ended "... (the rest is in the record)".
+describe("a long note is never cut: it runs on to a next card (the lead's B145)", () => {
+  const { width, height, fps } = cfg.formats.preview;
+  const wordsOf = (text: string) => text.split(/\s+/).filter(Boolean);
+  const longNote = Array.from({ length: 520 }, (_, i) => `word${i}`).join(" ");
+  /** The second tiny group, its first sound with the note `why`. */
+  const withNote = (why: string[]) => {
+    const g = planOf(tinySounds, tinyManifest)[1];
+    return { ...g, items: g.items.map((item: any, i: number) => (i === 0 ? { ...item, listenFirst: { ...item.listenFirst, why } } : item)) };
+  };
+
+  it("the tool's words are the block that runs on, and the next card says whose words it carries on", () => {
+    const g = planOf(tinySounds, tinyManifest)[1];
+    const cards = cardsOf(g, timelineOf(g.items, fps), "x");
+    expect(cards[1].blocks[1]).toMatchObject({ runOn: true, runOnHead: WHY_GOES_ON });
+    // No other block of a sampler runs on: the opening card and a sound's own line are one card's.
+    expect(cards[0].blocks.some((b: any) => b.runOn)).toBe(false);
+    expect(cards[1].blocks[0].runOn).toBeUndefined();
+    const next = nextCardOf(cards[1], cards[1].blocks[1], "the rest", runOnFile(cards[1].out, 2));
+    expect(next.out).toBe(cards[1].out.replace(/\.png$/, ".2.png"));
+    expect(next).toMatchObject({ header: cards[1].header, counter: cards[1].counter, badge: cards[1].badge, title: cards[1].title, footer: cards[1].footer });
+    expect(next.blocks).toEqual([{ style: "dim", text: WHY_GOES_ON }, { ...cards[1].blocks[1], text: "the rest" }]);
+    expect(nextCardOf({ out: "a.png" }, { style: "small", runOn: true }, "x", "a.2.png").blocks[0].text).toBe(RUN_ON_HEAD);
+  });
+
+  it("the cards after the first take what the first could not hold, in order, until nothing is left", () => {
+    const hold = 5; // the words of a running block that one card of this made-up drawer holds
+    const draw = (spec: any) => ({
+      fonts: {},
+      cards: spec.cards.map((c: any) => {
+        const i = c.blocks.findIndex((b: any) => b.runOn);
+        const w = i < 0 ? [] : wordsOf(c.blocks[i].text);
+        return w.length <= hold ? { out: c.out, shortened: false } : { out: c.out, shortened: false, runOn: [{ block: i, shown: w.slice(0, hold).join(" "), rest: w.slice(hold).join(" ") }] };
+      }),
+    });
+    const spec = {
+      width, height,
+      cards: [
+        { out: "a/001.png", title: "one", blocks: [{ style: "body", text: "x" }, { style: "small", runOn: true, text: "1 2 3 4 5 6 7 8 9 10 11 12" }] },
+        { out: "a/002.png", title: "two", blocks: [{ style: "small", runOn: true, text: "1 2 3" }] },
+      ],
+    };
+    const got = drawCardsWhole(spec, "a/cards.json", { draw });
+    expect(got.cards[0].parts).toEqual(["a/001.png", "a/001.2.png", "a/001.3.png"]);
+    expect(got.cards[0].ranOn).toEqual({ block: 1, texts: ["1 2 3 4 5", "6 7 8 9 10", "11 12"] });
+    expect(got.cards[1]).toEqual({ out: "a/002.png", shortened: false, parts: ["a/002.png"], ranOn: null });
+    // Words that never fit are a failure said aloud, not a cut card.
+    expect(() => drawCardsWhole(spec, "a/cards.json", { draw, most: 2 })).toThrow(/still do not fit/);
+  });
+
+  it("a sound with more cards is up for the least time of each of them; its time is shared among them to the frame", () => {
+    const items = planOf(tinySounds, tinyManifest)[1].items;
+    const least = Math.round(OWN.listenFirstCardMinSeconds * fps);
+    const one = timelineOf(items, fps);
+    expect(timelineOf(items, fps, OWN, items.map(() => 1))).toEqual(one);
+    const three = timelineOf(items, fps, OWN, items.map((_: any, i: number) => (i === 0 ? 3 : 1)));
+    expect(one.items[0].cards).toBeUndefined();
+    expect(three.items[0].cards).toBe(3);
+    expect(three.items[0].cardFrames).toBe(3 * least);
+    // The sound itself starts where it did; every later sound starts later by what the first card's time grew.
+    expect(three.items[0].startFrame).toBe(one.items[0].startFrame);
+    const more = three.items[0].cardFrames - one.items[0].cardFrames;
+    expect(more).toBeGreaterThan(0);
+    for (let i = 1; i < items.length; i++) expect(three.items[i].startFrame - one.items[i].startFrame).toBe(more);
+    expect(three.frames - one.frames).toBe(more);
+    expect(shareFrames(135, 1)).toEqual([135]);
+    expect(shareFrames(271, 3)).toEqual([90, 90, 91]);
+    for (const [frames, cards] of [[405, 3], [1000, 7], [9, 2]]) expect(shareFrames(frames, cards).reduce((a: number, b: number) => a + b, 0)).toBe(frames);
+  });
+
+  it("drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened", () => {
+    const dir = mkdtempSync(join(tmpdir(), "vrp-cards-"));
+    try {
+      const group = withNote([longNote, "a second paragraph of the note, which ends it"]);
+      const { timeline, counts } = settledTimelineOf(group, { width, height, fps, dir });
+      const cards = cardsOf(group, timeline, dir);
+      const drawn = drawCardsWhole({ width, height, cards }, join(dir, "cards.json"));
+      const first = drawn.cards[1];
+      expect(first.shortened).toBe(false);
+      expect(first.parts.length).toBeGreaterThan(1);
+      expect(counts[0]).toBe(first.parts.length);
+      for (const file of first.parts) expect(existsSync(file), file).toBe(true);
+      expect(wordsOf(first.ranOn.texts.join(" "))).toEqual(wordsOf(cards[1].blocks[1].text));
+      expect(timeline.items[0].cardFrames).toBe(counts[0] * Math.round(OWN.listenFirstCardMinSeconds * fps));
+      // Every other card is one card, and none is shortened.
+      expect(drawn.cards.every((c: any) => !c.shortened)).toBe(true);
+      expect(drawn.cards.filter((c: any) => c.parts.length > 1)).toHaveLength(1);
+      // The same note on a card that may not run on is cut, and the drawer says so: that is what the
+      // sampler's check `cardsWhole` fails on.
+      const cut = drawCardsWhole({ width, height, cards: [{ ...cards[1], out: join(dir, "cut.png"), blocks: cards[1].blocks.map((b: any) => ({ ...b, runOn: false })) }] }, join(dir, "cut.json"));
+      expect(cut.cards[0].shortened).toBe(true);
+      expect(cut.cards[0].parts).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  it("the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards", () => {
+    const dir = mkdtempSync(join(tmpdir(), "vrp-cards-"));
+    try {
+      // The opening card as full as a render makes it: held by the peak, with beds, and the mark of the render of join 28.
+      const level = levelOf({ lufs: -19.79, truePeakDb: -1.18, programGainDb: 23.27, heldByPeak: true }, [{ class: "bed" }, { class: "bed" }, { class: "sound" }], cfg.mix);
+      const mark = "The sound of this video is the mixer's: one gain, held by the peak limit. The page's guard is not in it";
+      let notes = 0;
+      for (const group of planOf(sounds, manifest)) {
+        const work = join(dir, group.key);
+        const { timeline, counts } = settledTimelineOf(group, { width, height, fps, dir: work });
+        const cards = cardsOf(group, timeline, work, level, mark);
+        const drawn = drawCardsWhole({ width, height, dry: true, cards }, join(work, "cards.json")); // laid out as ever; no picture is written
+        expect(drawn.cards.slice(1).map((c: any) => c.parts.length), group.key).toEqual(counts);
+        drawn.cards.forEach((c: any, i: number) => {
+          expect(c.shortened, `${group.key}: ${cards[i].title}`).toBe(false);
+          const why = cards[i].blocks.findIndex((b: any) => b.runOn);
+          if (why < 0) return;
+          notes += 1;
+          if (c.ranOn) expect(wordsOf(c.ranOn.texts.join(" ")), `${group.key}: ${cards[i].title}`).toEqual(wordsOf(cards[i].blocks[why].text));
+          else expect(c.parts).toHaveLength(1);
+        });
+      }
+      expect(notes).toBe(planOf(sounds, manifest).reduce((n: number, g: any) => n + g.items.filter((i: any) => i.listenFirst).length, 0));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
 });

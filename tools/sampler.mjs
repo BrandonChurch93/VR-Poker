@@ -9,7 +9,9 @@
 //   its stretch loop.start to loop.end is played once.
 // - Order: the pieces the list names in `listenFirst` come first, in the list's own order (kit/addenda/009,
 //   section 6), each with the tool's words on its card; then every other piece, by the row's place in
-//   sound/sounds.json and the piece's index.
+//   sound/sounds.json and the piece's index. The tool's words are never cut (the lead's B145): what one card
+//   cannot hold goes on, on a next card of the same sound, and the sound is up for the least time of each
+//   of its cards. The check `cardsWhole` of the record fails when any card of a sampler was shortened.
 // - Levels: the game's own mix does the work (renderMix of tools/lib/mixer.mjs, called, not copied): a bed is
 //   set mix.bedsBelowVoiceDb under mix.voiceLufs, every other sound plays as its file, nothing is placed and
 //   no room is added, and the whole video is brought to mix.programLufs and held under mix.truePeakMaxDb.
@@ -25,7 +27,7 @@ import { RATE, OWN as MIX_OWN, integratedLufs, levelLufs, listedAsPlayed, truePe
 import { decode } from "./lib/loader.mjs";
 import { bedIdsOf, classOf, fallsWithDistance, gainDbOf } from "./mix.mjs"; // which rows are beds and which rule a row falls under: the one rule the mix uses
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { drawCardsWhole, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 import { heldVoicesOf } from "./lib/levels.mjs";
 
 export { twoChannels };
@@ -104,21 +106,32 @@ export const nameOf = (cfg, group) => exportName(cfg, { key: "soundSampler", nn:
  * When each card is up and each sound starts, in whole frames. Pure.
  * Returns { frames, open, items: [{ ...item, cardFrame, cardFrames, startFrame, startSeconds }] }.
  */
-export const timelineOf = (items, fps, own = OWN) => {
+export const timelineOf = (items, fps, own = OWN, counts = null) => {
   const f = (seconds) => Math.round(seconds * fps);
   let frame = f(own.openSeconds);
   const out = [];
-  for (const item of items) {
+  items.forEach((item, i) => {
     const need = Math.ceil((own.leadSeconds + item.seconds + own.tailSeconds) * fps - 1e-9);
-    const cardFrames = Math.max(need, f(item.listenFirst ? own.listenFirstCardMinSeconds : own.cardMinSeconds));
+    // A sound whose words run on to more cards (`counts`, one number for each item) is up for the least time of each of them.
+    const cards = Math.max(1, counts?.[i] ?? 1);
+    const cardFrames = Math.max(need, cards * f(item.listenFirst ? own.listenFirstCardMinSeconds : own.cardMinSeconds));
     const startFrame = frame + f(own.leadSeconds);
-    out.push({ ...item, cardFrame: frame, cardFrames, startFrame, startSeconds: Number((startFrame / fps).toFixed(4)) });
+    out.push({ ...item, cardFrame: frame, cardFrames, startFrame, startSeconds: Number((startFrame / fps).toFixed(4)), ...(cards > 1 ? { cards } : {}) });
     frame += cardFrames;
-  }
+  });
   const end = f(own.endSeconds);
   if (out.length) out[out.length - 1].cardFrames += end;
   return { frames: frame + end, open: f(own.openSeconds), items: out };
 };
+
+/** The frames of each of a sound's cards: its time shared evenly, the frames left over to the last. Pure. */
+export const shareFrames = (frames, cards) => {
+  const each = Math.floor(frames / cards);
+  return Array.from({ length: cards }, (_, i) => (i === cards - 1 ? frames - each * (cards - 1) : each));
+};
+
+/** What heads a card that carries on the tool's words of the card before. */
+export const WHY_GOES_ON = "Why first, going on from the card before (a tool's words, not a hearing):";
 
 const num = (v, places = 2) => (Number.isFinite(v) ? Number(v.toFixed(places)) : null);
 const seconds = (s) => `${s < 10 ? s.toFixed(2) : s.toFixed(1)} s`;
@@ -169,12 +182,34 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
       badge: lf ? `LISTEN FIRST  ${lf.n} of ${lf.of}` : "", title: item.id,
       blocks: [
         { style: "body", text: item.soundsLike },
-        ...(lf ? [{ style: "small", accent: true, text: `Why first (a tool's words, not a hearing; place ${lf.place} of ${lf.places} in the list): ${lf.order}.\n${lf.why.join("\n")}` }] : []),
+        // The tool's words are never cut (the lead's B145): what the card cannot hold goes on, on a next card.
+        ...(lf ? [{ style: "small", accent: true, runOn: true, runOnHead: WHY_GOES_ON, text: `Why first (a tool's words, not a hearing; place ${lf.place} of ${lf.places} in the list): ${lf.order}.\n${lf.why.join("\n")}` }] : []),
       ],
       footer: `${item.file}  |  ${item.loop ? `a loop, its stretch of ${seconds(item.seconds)} played once` : seconds(item.seconds)}  |  starts at ${item.startSeconds.toFixed(2)} s`,
     });
   }
   return cards;
+};
+
+/**
+ * The times of a group with the count of cards each sound needs. How many cards a sound needs is known only
+ * from the drawing (a long note runs on to a next card, the lead's B145), and the times follow from the count.
+ * So the sounds' cards are drawn first, until the count and the times agree (a card's foot holds its start,
+ * so new times are drawn again). The opening card needs the levels and is not drawn here; no picture is
+ * written here (`dry`), only what fits is learnt.
+ * Returns { timeline, counts: [the cards of each sound, in the group's order] }. `draw` is drawCardsWhole's own.
+ */
+export const settledTimelineOf = (group, { width, height, fps, dir, own = OWN, draw = undefined, most = 4 }) => {
+  let counts = group.items.map(() => 1);
+  let timeline = timelineOf(group.items, fps, own, counts);
+  for (let round = 1; ; round++) {
+    const trial = drawCardsWhole({ width, height, dry: true, cards: cardsOf(group, timeline, dir).slice(1) }, join(dir, "cards.plan.json"), draw ? { draw } : {});
+    const got = trial.cards.map((c) => c.parts.length);
+    if (got.every((n, i) => n === counts[i])) return { timeline, counts };
+    if (round >= most) throw new Error(`Sampler ${group.key}: the count of cards does not settle after ${round} drawings.`);
+    counts = got;
+    timeline = timelineOf(group.items, fps, own, counts);
+  }
 };
 
 /**
@@ -234,7 +269,7 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, m
   const name = nameOf(cfg, group);
   const out = join(dir, `${name}.mp4`);
   const work = join(dir, "work", safeName(group.key));
-  const timeline = timelineOf(group.items, fps);
+  const { timeline, counts } = settledTimelineOf(group, { width, height, fps, dir: work });
   for (const item of timeline.items) if (!existsSync(at(...item.file.split("/")))) throw new Error(`${item.file} is in the list of what ships and is not on disk.`);
   const sound = soundOf(timeline, cfg, { fps, bedIds, read: (file) => decode(at(...file.split("/"))) });
   const wav = join(work, "sound.wav");
@@ -245,8 +280,10 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, m
   const less = (v) => (v === null ? null : num(v - held.trimDb));
   const level = levelOf(stats, sound.pieces, cfg.mix);
   const cards = cardsOf(group, timeline, work, level, mark);
-  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
-  const frames = [{ png: cards[0].out, frames: timeline.open }, ...timeline.items.map((item, i) => ({ png: cards[i + 1].out, frames: item.cardFrames }))];
+  const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
+  const parts = drawn.cards.slice(1).map((c) => c.parts);
+  if (drawn.cards[0].parts.length !== 1 || parts.some((p, i) => p.length !== counts[i])) throw new Error(`${name}: the cards drawn are not those the times were made for.`);
+  const frames = [{ png: cards[0].out, frames: timeline.open }, ...timeline.items.flatMap((item, i) => { const share = shareFrames(item.cardFrames, parts[i].length); return parts[i].map((png, j) => ({ png, frames: share[j] })); })];
   const video = await encodeCards({ cards: frames, wav, out, width, height, fps });
   const p = video.probe;
   const checks = {
@@ -260,6 +297,8 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, m
   const backPeak = truePeakDb(back);
   const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
   checks.truePeak = Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb;
+  // No card of a sampler is cut (the lead's B145): the tool's words run on, and any other block that was shortened fails here.
+  checks.cardsWhole = drawn.cards.every((c) => !c.shortened);
   const record = await recordOf(import.meta.url, {
     what: "sound sampler", ...(mark ? { mark } : {}), group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
@@ -270,12 +309,14 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, m
     beds: { count: level.beds, gameLufs: level.bedGameLufs, aboveGameDb: level.bedsAboveGameDb, note: "How far from the level the game's own mix sets a bed (mix.voiceLufs - mix.bedsBelowVoiceDb) the beds play in this video: the one gain of the video. MEASURED." },
     classLevels: Object.fromEntries(Object.entries(sound.stats.levels).map(([k, v]) => [k.replace(/^sound\|/, ""), v])),
     listNotUsed: sound.listNotUsed,
-    readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
+    readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)),
+    cardsRunOn: drawn.cards.filter((c) => c.parts.length > 1).map((c) => ({ cards: c.parts.map((p) => shown(p)), note: "the tool's words of this sound did not fit one card: they go on, on the next; no word is dropped" })),
+    fonts: drawn.fonts,
     listenFirst: { count: group.items.filter((i) => i.listenFirst).length, note: "They are the first cards of the video, in the order of `listenFirst` in the list of what ships (kit/addenda/009, section 6). The words in `why` are a tool's (STATED by a tool), not a hearing." },
     order: timeline.items.map((item, i) => ({
       n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, kind: item.kind,
       file: item.file, sha256: sha256Of(at(...item.file.split("/"))),
-      startSeconds: item.startSeconds, seconds: item.seconds, loop: item.loop, cardFromSeconds: num(item.cardFrame / fps, 4), cardSeconds: num(item.cardFrames / fps, 4),
+      startSeconds: item.startSeconds, seconds: item.seconds, loop: item.loop, cardFromSeconds: num(item.cardFrame / fps, 4), cardSeconds: num(item.cardFrames / fps, 4), ...(parts[i].length > 1 ? { cards: parts[i].length, eachCardSeconds: shareFrames(item.cardFrames, parts[i].length).map((n) => num(n / fps, 4)) } : {}),
       class: sound.pieces[i].class, classGainDb: sound.pieces[i].classGainDb, classMeasure: sound.pieces[i].classMeasure, classLufsFrom: sound.pieces[i].classLufsFrom,
       measured: { fileTruePeakDb: sound.pieces[i].file.truePeakDb, fileLufs: sound.pieces[i].file.lufs, inVideoTruePeakDb: less(sound.pieces[i].inVideo.truePeakDb), inVideoLufs: less(sound.pieces[i].inVideo.lufs), note: "MEASURED on the sound handed to the coder; a loudness of null is a sound under 0.4 s, too short for the measure" },
       listPeakDb: item.listPeakDb, soundsLike: item.soundsLike, listenFirst: item.listenFirst,
@@ -286,7 +327,8 @@ const make = async (group, cfg, { dir, manifestFile, bedIds, deliver, replace, m
   writeJson(`${out}.record.json`, record);
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
   console.log(`Sampler ${String(group.nn).padStart(2, "0")} ${group.name}: ${shown(out)}, ${group.items.length} sounds (${record.listenFirst.count} to listen to first), ${record.format.seconds} s, ${timeline.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB${held.trimDb ? ` (${held.trimDb.toFixed(2)} dB of it taken off to hold the peak after the coder)` : ""}${stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
-  if (record.cardsShortened.length) console.log(`  ${record.cardsShortened.length} card(s) could not hold all of the tool's words; the whole of them is in the record.`);
+  if (record.cardsRunOn.length) console.log(`  ${record.cardsRunOn.length} sound(s) have the tool's words on more than one card: ${record.cardsRunOn.map((c) => c.cards.length).join(", ")} cards.`);
+  if (record.cardsShortened.length) console.log(`  ${record.cardsShortened.length} card(s) could not hold all of their words: ${record.cardsShortened.join(", ")}. The check cardsWhole fails.`);
   if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
   if (deliver) {
     const target = join(root, "deliver", `${name}.mp4`);

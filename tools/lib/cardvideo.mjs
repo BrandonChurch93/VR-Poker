@@ -20,6 +20,54 @@ export const drawCards = (spec, specFile) => {
   return JSON.parse(text.trim().split("\n").pop());
 };
 
+/** The words that head a card which carries on a block of the card before, where the block names none (`runOnHead`). */
+export const RUN_ON_HEAD = "Going on from the card before:";
+
+/** The file of a card's k-th card (k from 2): 003.png gives 003.2.png. Pure. */
+export const runOnFile = (out, k) => `${out.replace(/\.png$/i, "")}.${k}.png`;
+
+/**
+ * The card that carries on the block `block` of `card` with the words `rest`: the same head, counter, badge,
+ * title and foot, one line that says it goes on, then the rest, which may run on again. Pure.
+ */
+export const nextCardOf = (card, block, rest, out) => ({
+  out, header: card.header, counter: card.counter, badge: card.badge, title: card.title, footer: card.footer,
+  blocks: [{ style: "dim", text: block.runOnHead ?? RUN_ON_HEAD }, { ...block, text: rest }],
+});
+
+/**
+ * Draws the cards of `spec` so that no word of a block marked `runOn: true` is dropped: where such a block does
+ * not fit, cards.py gives back what is left and it is drawn on a next card, and so on (at most `most` cards for
+ * one card of the spec). `draw` is drawCards; a test hands its own. `dry: true` in the spec: nothing is written
+ * but the spec, the answer is the same (cards.py).
+ * Returns { fonts, cards: [{ out, shortened, parts: [the card's files, in order], ranOn: null | { block, texts:
+ * [the block's words on each of its cards, in order] } }] }: one entry for each card of the spec.
+ */
+export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = {}) => {
+  const first = draw(spec, specFile);
+  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, parts: [card.out], ranOn: null }));
+  let open = spec.cards.map((card, i) => ({ i, card, drawn: first.cards[i] })).filter((o) => o.drawn.runOn?.length);
+  for (let k = 2; open.length; k++) {
+    if (k > most) throw new Error(`A card's words still do not fit after ${most} cards: ${open.map((o) => spec.cards[o.i].out).join(", ")}.`);
+    const next = open.map(({ i, card, drawn }) => {
+      if (drawn.runOn.length > 1) throw new Error(`${card.out}: more than one block of a card runs on; a card has room for one such block.`);
+      const { block, shown: words, rest } = drawn.runOn[0];
+      cards[i].ranOn ??= { block, texts: [] };
+      cards[i].ranOn.texts.push(words);
+      return { i, rest, card: nextCardOf(card, card.blocks[block], rest, runOnFile(spec.cards[i].out, k)) };
+    });
+    const res = draw({ width: spec.width, height: spec.height, ...(spec.dry ? { dry: true } : {}), cards: next.map((n) => n.card) }, `${specFile.replace(/\.json$/i, "")}.${k}.json`);
+    next.forEach((n, j) => {
+      n.drawn = res.cards[j]; // its `block` is the block's place on the next card (after the line that says it goes on)
+      cards[n.i].parts.push(n.card.out);
+      cards[n.i].shortened ||= !!n.drawn.shortened;
+      if (!n.drawn.runOn?.length) cards[n.i].ranOn.texts.push(n.rest);
+    });
+    open = next.filter((n) => n.drawn.runOn?.length);
+  }
+  return { fonts: first.fonts, cards };
+};
+
 /** The sound coder of every card video: one place, so a trial of the sound alone meets the same coder as the finished file. */
 export const AUDIO = { codec: "aac", kbps: 192 };
 const audioArgs = (kbps = AUDIO.kbps) => ["-c:a", AUDIO.codec, "-b:a", `${kbps}k`, "-ar", String(RATE), "-ac", "2"];
