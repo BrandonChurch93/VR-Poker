@@ -136,7 +136,7 @@ describe("plannedBook reads the file: the page and the takes draw from one order
     expect(Object.isFrozen(plannedBook.ranked("cards.deal"))).toBe(true);
   });
 
-  it("ONE FILE OF src/ READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only", () => {
+  it("ONE FILE OF THE GAME READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only", () => {
     const reads: string[] = [];
     const swaps: string[] = [];
     const walk = (dir: string) => {
@@ -153,8 +153,9 @@ describe("plannedBook reads the file: the page and the takes draw from one order
     };
     walk("src");
     walk("tools");
-    // book.ts reads it; ranked.mjs writes it; dealmark.mjs and the rest never name it.
-    expect(reads.sort()).toEqual(["src/sound/book.ts", "src/sound/testing/ranked.mjs"]);
+    // book.ts reads it for the game; ranked.mjs writes it; drawdiff.mjs reads the orders to label the
+    // rows it prints, and draws nothing. No other file of src/ or tools/ names it.
+    expect(reads.sort()).toEqual(["src/sound/book.ts", "src/sound/testing/drawdiff.mjs", "src/sound/testing/ranked.mjs"]);
     expect(swaps).toEqual([]);
     expect(readFileSync("src/sound/book.ts", "utf8")).toContain('import rankedRaw from "./ranked.json"');
   });
