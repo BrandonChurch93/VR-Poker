@@ -1,0 +1,173 @@
+// THE REAL TABLE BEHIND THE HANDS' PORT: src/scenes/table's own functions over world.things, fitted to
+// TablePort (src/hands/port.ts) in this one place. Nothing here writes a thing.
+//
+// Two conventions meet here.
+//   1. The player's five cards. The table has 52 card things and a name, FAN_ID, for the player's row
+//      taken up as one fan; the hands hold "the fan" as one flat thing whose face is its +y and whose
+//      cards stand out along its -z. `fanThing` and `holdOf` turn one into the other.
+//   2. Where a held thing is. The hands own the grips: world.hands.more[side].thing is where the grip
+//      puts the thing. The table (Dec 2, 2026) carries a held thing at a stand-in point in front of
+//      the wrist instead (queries.ts, HAND.gripOffset), "until the hands give the grip point of each
+//      grip". `tableGripOf` is that grip point, in the table's own terms; `tableFollowingHands` makes
+//      the table's system use it without a change to the table's files. The table's own line for it:
+//      in src/scenes/table/index.ts, `const grip = tableGripOf(world, side) ?? gripPoseOf(hand.wrist)`.
+import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
+import { HAND_SIDES } from "../core/world";
+import { FAN as TABLE_FAN, cardsOf, faceOf, spotOf } from "../scenes/table/cards";
+import { LINE, ROOM, TABLE, eyesOf } from "../scenes/table/layout";
+import { isMoney, isPastTheLine, moneyOf, stacksWorth } from "../scenes/table/money";
+import { FAN_ID, HAND as TABLE_HAND, gripPointOf, gripPoseOf } from "../scenes/table/queries";
+import { halfOf, isFlat, isFree, radiusOf } from "../scenes/table/things";
+import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
+import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
+import { moreOf } from "./system";
+
+/** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
+const FAN_OUT_M = 0.05;
+/** The stand-in size of the fan as the hand grips it: the same numbers the grips were tested with. */
+const FAN_SIZE = { radius: 0.06, halfHeight: 0.002 } as const;
+/** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
+const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
+const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
+
+const side = (t: Thing): HandSide | null => (t.heldBy === "left" || t.heldBy === "right" ? t.heldBy : null);
+const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && spotOf(t) !== "deck" && spotOf(t) !== "discards";
+const playersCards = (world: Readonly<World>) => cardsOf(world.things).filter(mine).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "row" && !t.data.path && t.heldBy === null);
+const heldFan = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "fan" && side(t) !== null);
+const flat = (p: Vec3): [number, number] => [p[0], p[2]];
+const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+
+/** The table's hold of a fan or of a single card, from where the hands' grip has the thing. */
+const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
+/** The hands' fan thing from the table's hold of the fan. */
+const fanThing = (hold: Pose): Pose => {
+  const q = qMul(hold.q, TO_THING);
+  return { p: add(hold.p, rot(q, [0, 0, FAN_OUT_M - TABLE_FAN.pivotM])), q };
+};
+
+/** Where the table is to hold what this hand holds, by the hand's grip: the pose the table's carry() takes. Null: the hand holds nothing. */
+export const tableGripOf = (world: Readonly<World>, hand: HandSide): Pose | null => {
+  const holds = world.hands[hand].holds;
+  const thing = moreOf(world)[hand]?.thing;
+  if (holds === null || !thing) return null;
+  if (holds === FAN_ID) return holdOf(thing, TABLE_FAN.pivotM - FAN_OUT_M);
+  const t = world.things.list.find((x) => x.id === holds);
+  if (t?.kind === "card") return holdOf(thing, TABLE_FAN.pivotM);
+  return thing;
+};
+
+/**
+ * The table's system, carrying what a hand holds where the hand's grip has it. For each hand that holds
+ * (or lets go this tick) the wrist the table reads is set, for the length of the table's own step, to the
+ * wrist whose stand-in grip point is the hands' grip; then it is put back. On the tick a hand lets go the
+ * table throws the thing with the speed the real hand had (world.hands.more[side].v).
+ */
+export const tableFollowingHands = (table: System): System => ({
+  ...table,
+  step(world, inputs, tick, ctx) {
+    const real: Record<HandSide, Pose> = { left: world.hands.left.wrist, right: world.hands.right.wrist };
+    const moved: HandSide[] = [];
+    for (const hand of HAND_SIDES) {
+      const grip = tableGripOf(world, hand);
+      const was = world.things.handWas[hand];
+      if (grip) world.hands[hand].wrist = { p: sub(grip.p, rot(grip.q, TABLE_HAND.gripOffset)), q: grip.q };
+      else if (was.holds !== null) {
+        const at = add(was.p, scale(moreOf(world)[hand].v, 1 / ctx.clock.tickHz));
+        world.hands[hand].wrist = { p: sub(at, rot(real[hand].q, TABLE_HAND.gripOffset)), q: real[hand].q };
+        moved.push(hand);
+      }
+    }
+    table.step?.(world, inputs, tick, ctx);
+    for (const hand of HAND_SIDES) world.hands[hand].wrist = real[hand];
+    // the empty hand is where it really is again: no knock and no push is read from the step between the two
+    for (const hand of moved) world.things.handWas[hand] = { p: gripPointOf(real[hand]), holds: null };
+  },
+});
+
+export const realTablePort = (): TablePort => {
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), flat: isFlat(t), where: t.where });
+  const fanShape = (world: Readonly<World>): ThingShape | null => {
+    const held = heldFan(world);
+    if (held.length > 0) {
+      const hand = side(held[0])!;
+      const thing = world.hands[hand].holds === FAN_ID ? moreOf(world)[hand]?.thing : null;
+      const pose = thing ?? fanThing(gripPoseOf(world.hands[hand].wrist));
+      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand" };
+    }
+    const row = lyingRow(world);
+    // the row is taken up when every card dealt to him has landed
+    if (row.length === 0 || playersCards(world).some((t) => t.data.path)) return null;
+    const q = row[Math.floor(row.length / 2)].q;
+    const mid: Vec3 = [0, 0, 0];
+    for (const t of row) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / row.length;
+    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table" };
+  };
+  const cardOf = (t: Thing): PlayerCard => ({
+    id: t.id,
+    place: Number(t.data.slot),
+    faceUp: t.data.faceUp === true,
+    faceNormal: faceOf(t),
+    heldBy: side(t),
+    inFan: spotOf(t) === "fan" || spotOf(t) === "row",
+    onFelt: lies(t),
+    pastLine: isPastTheLine(flat(t.p)),
+    atRest: t.asleep && !t.data.path,
+  });
+  const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
+    const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
+    const out: ThingShape[] = [];
+    const fan = fanShape(world);
+    if (fan && fan.where === "table") out.push(fan);
+    for (const t of world.things.list) {
+      if (mine(t) && (spotOf(t) === "row" || spotOf(t) === "fan")) {
+        // a single card is pinched out of a fan the other hand holds; the row lying down is the fan above
+        if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
+        continue;
+      }
+      if (isFree(t) || (t.data.path && t.where === "air")) out.push(shapeOf(t));
+    }
+    return out;
+  };
+  const port: TablePort = {
+    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
+    shape: (world, id) => {
+      if (id === FAN_ID) return fanShape(world);
+      const t = world.things.list.find((x) => x.id === id);
+      return t && t.where !== "away" && t.where !== "man" ? shapeOf(t) : null;
+    },
+    near: (world, point, reach, hand) =>
+      grabbableBy(world, hand)
+        .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
+        .filter((x) => x.d <= reach)
+        .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
+        .map((x) => x.s),
+    all: (world) => grabbableBy(world, null),
+    pastTheLine: (world): PastTheLine => ({
+      money: moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep && isPastTheLine(flat(t.p))).map((t) => ({ id: t.id, units: stacksWorth(t) })),
+      cards: playersCards(world).map(cardOf).filter((c) => c.onFelt && c.pastLine && c.atRest && c.heldBy === null),
+      keys: world.things.list.some((t) => t.kind === "keys" && lies(t) && t.asleep && isPastTheLine(flat(t.p))),
+    }),
+    playerMoney: (world) => moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep).map((t) => ({ id: t.id, units: stacksWorth(t), pastLine: isPastTheLine(flat(t.p)), p: t.p })),
+    playerCards: (world) => playersCards(world).map(cardOf),
+    playerThingsBusy: (world, what) =>
+      world.things.list.some((t) => {
+        const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
+        return is && (t.heldBy === "left" || t.heldBy === "right" || t.where === "air");
+      }),
+    solids: (): Solid[] => [
+      ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
+        const e = eyesOf(name);
+        return [
+          { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+          { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
+        ];
+      }),
+      { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
+    ],
+  };
+  return port;
+};
+
+/** The one port over the real table: `handsSystem(tablePort)`, `movesSystem(tablePort)`. It keeps nothing of its own. */
+export const tablePort: TablePort = realTablePort();
