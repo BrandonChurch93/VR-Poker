@@ -1,0 +1,540 @@
+{
+ "note": "MEASURED by `node pipeline/sound/second-cut.mjs`. Slices of elevenlabs.checks.levelWindowSeconds; silence is elevenlabs.checks.silenceBelowPeakDb under the take's own peak. Levels are in dB under the take's peak. A bump is a slice that is the loudest between two dips of 6 dB or more; that 6 dB is a way to look and nothing passes or fails on it. Nothing here says how the take sounds.",
+ "row": "money.drop",
+ "take": 1,
+ "file": "audio/sfx/source/money.drop.take1.remake.wav",
+ "seconds": 5,
+ "takePeakDb": -4.4,
+ "stretchesBySilence": {
+  "0.3": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.56,
+    "seconds": 0.95,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -33.6
+   },
+   {
+    "start": 3.39,
+    "end": 4.48,
+    "seconds": 1.09,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -37.2
+   }
+  ],
+  "0.25": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.56,
+    "seconds": 0.95,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -33.6
+   },
+   {
+    "start": 3.39,
+    "end": 4.48,
+    "seconds": 1.09,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -37.2
+   }
+  ],
+  "0.2": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.56,
+    "seconds": 0.95,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -33.6
+   },
+   {
+    "start": 3.39,
+    "end": 4.48,
+    "seconds": 1.09,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -37.2
+   }
+  ],
+  "0.15": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.21,
+    "seconds": 0.6,
+    "blip": false,
+    "peakUnderTakeDb": -20.4,
+    "peakAt": 1.92,
+    "rmsDb": -48.3
+   },
+   {
+    "start": 2.37,
+    "end": 2.56,
+    "seconds": 0.19,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -26.7
+   },
+   {
+    "start": 3.39,
+    "end": 3.86,
+    "seconds": 0.47,
+    "blip": false,
+    "peakUnderTakeDb": -14.5,
+    "peakAt": 3.43,
+    "rmsDb": -39.4
+   },
+   {
+    "start": 4.02,
+    "end": 4.48,
+    "seconds": 0.46,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -34.7
+   }
+  ],
+  "0.1": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.21,
+    "seconds": 0.6,
+    "blip": false,
+    "peakUnderTakeDb": -20.4,
+    "peakAt": 1.92,
+    "rmsDb": -48.3
+   },
+   {
+    "start": 2.37,
+    "end": 2.56,
+    "seconds": 0.19,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -26.7
+   },
+   {
+    "start": 3.39,
+    "end": 3.68,
+    "seconds": 0.29,
+    "blip": false,
+    "peakUnderTakeDb": -14.5,
+    "peakAt": 3.43,
+    "rmsDb": -37.3
+   },
+   {
+    "start": 3.82,
+    "end": 3.86,
+    "seconds": 0.04,
+    "blip": true,
+    "peakUnderTakeDb": -29.3,
+    "peakAt": 3.84,
+    "rmsDb": -50.3
+   },
+   {
+    "start": 4.02,
+    "end": 4.13,
+    "seconds": 0.11,
+    "blip": false,
+    "peakUnderTakeDb": -27.4,
+    "peakAt": 4.12,
+    "rmsDb": -49
+   },
+   {
+    "start": 4.27,
+    "end": 4.48,
+    "seconds": 0.21,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -31.4
+   }
+  ],
+  "0.09": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.21,
+    "seconds": 0.6,
+    "blip": false,
+    "peakUnderTakeDb": -20.4,
+    "peakAt": 1.92,
+    "rmsDb": -48.3
+   },
+   {
+    "start": 2.37,
+    "end": 2.56,
+    "seconds": 0.19,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -26.7
+   },
+   {
+    "start": 3.39,
+    "end": 3.68,
+    "seconds": 0.29,
+    "blip": false,
+    "peakUnderTakeDb": -14.5,
+    "peakAt": 3.43,
+    "rmsDb": -37.3
+   },
+   {
+    "start": 3.82,
+    "end": 3.86,
+    "seconds": 0.04,
+    "blip": true,
+    "peakUnderTakeDb": -29.3,
+    "peakAt": 3.84,
+    "rmsDb": -50.3
+   },
+   {
+    "start": 4.02,
+    "end": 4.13,
+    "seconds": 0.11,
+    "blip": false,
+    "peakUnderTakeDb": -27.4,
+    "peakAt": 4.12,
+    "rmsDb": -49
+   },
+   {
+    "start": 4.27,
+    "end": 4.48,
+    "seconds": 0.21,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -31.4
+   }
+  ],
+  "0.08": [
+   {
+    "start": 0.09,
+    "end": 1.28,
+    "seconds": 1.19,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -32.2
+   },
+   {
+    "start": 1.61,
+    "end": 2.21,
+    "seconds": 0.6,
+    "blip": false,
+    "peakUnderTakeDb": -20.4,
+    "peakAt": 1.92,
+    "rmsDb": -48.3
+   },
+   {
+    "start": 2.37,
+    "end": 2.56,
+    "seconds": 0.19,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -26.7
+   },
+   {
+    "start": 3.39,
+    "end": 3.68,
+    "seconds": 0.29,
+    "blip": false,
+    "peakUnderTakeDb": -14.5,
+    "peakAt": 3.43,
+    "rmsDb": -37.3
+   },
+   {
+    "start": 3.82,
+    "end": 3.86,
+    "seconds": 0.04,
+    "blip": true,
+    "peakUnderTakeDb": -29.3,
+    "peakAt": 3.84,
+    "rmsDb": -50.3
+   },
+   {
+    "start": 4.02,
+    "end": 4.13,
+    "seconds": 0.11,
+    "blip": false,
+    "peakUnderTakeDb": -27.4,
+    "peakAt": 4.12,
+    "rmsDb": -49
+   },
+   {
+    "start": 4.27,
+    "end": 4.48,
+    "seconds": 0.21,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -31.4
+   }
+  ],
+  "0.05": [
+   {
+    "start": 0.09,
+    "end": 0.23,
+    "seconds": 0.14,
+    "blip": false,
+    "peakUnderTakeDb": 0,
+    "peakAt": 0.13,
+    "rmsDb": -23.2
+   },
+   {
+    "start": 0.28,
+    "end": 1.28,
+    "seconds": 1,
+    "blip": false,
+    "peakUnderTakeDb": -11.8,
+    "peakAt": 0.31,
+    "rmsDb": -43.4
+   },
+   {
+    "start": 1.61,
+    "end": 1.67,
+    "seconds": 0.06,
+    "blip": false,
+    "peakUnderTakeDb": -38.1,
+    "peakAt": 1.63,
+    "rmsDb": -53.4
+   },
+   {
+    "start": 1.74,
+    "end": 2.21,
+    "seconds": 0.47,
+    "blip": false,
+    "peakUnderTakeDb": -20.4,
+    "peakAt": 1.92,
+    "rmsDb": -47.5
+   },
+   {
+    "start": 2.37,
+    "end": 2.56,
+    "seconds": 0.19,
+    "blip": false,
+    "peakUnderTakeDb": -1.5,
+    "peakAt": 2.42,
+    "rmsDb": -26.7
+   },
+   {
+    "start": 3.39,
+    "end": 3.68,
+    "seconds": 0.29,
+    "blip": false,
+    "peakUnderTakeDb": -14.5,
+    "peakAt": 3.43,
+    "rmsDb": -37.3
+   },
+   {
+    "start": 3.82,
+    "end": 3.86,
+    "seconds": 0.04,
+    "blip": true,
+    "peakUnderTakeDb": -29.3,
+    "peakAt": 3.84,
+    "rmsDb": -50.3
+   },
+   {
+    "start": 4.02,
+    "end": 4.13,
+    "seconds": 0.11,
+    "blip": false,
+    "peakUnderTakeDb": -27.4,
+    "peakAt": 4.12,
+    "rmsDb": -49
+   },
+   {
+    "start": 4.27,
+    "end": 4.48,
+    "seconds": 0.21,
+    "blip": false,
+    "peakUnderTakeDb": -5.5,
+    "peakAt": 4.32,
+    "rmsDb": -31.4
+   }
+  ]
+ },
+ "firstCut": [
+  {
+   "piece": 1,
+   "main": {
+    "at": 0.13,
+    "underTakeDb": 0
+   },
+   "later": [
+    {
+     "at": 0.31,
+     "underTakeDb": -11.8,
+     "afterMain": 0.18,
+     "underMainDb": 11.8
+    },
+    {
+     "at": 0.36,
+     "underTakeDb": -17.4,
+     "afterMain": 0.23,
+     "underMainDb": 17.4
+    },
+    {
+     "at": 0.44,
+     "underTakeDb": -28.6,
+     "afterMain": 0.31,
+     "underMainDb": 28.6
+    },
+    {
+     "at": 0.48,
+     "underTakeDb": -27.6,
+     "afterMain": 0.35,
+     "underMainDb": 27.6
+    },
+    {
+     "at": 0.55,
+     "underTakeDb": -22.7,
+     "afterMain": 0.42,
+     "underMainDb": 22.7
+    },
+    {
+     "at": 0.61,
+     "underTakeDb": -25.2,
+     "afterMain": 0.48,
+     "underMainDb": 25.2
+    },
+    {
+     "at": 0.64,
+     "underTakeDb": -14,
+     "afterMain": 0.51,
+     "underMainDb": 14
+    },
+    {
+     "at": 0.7,
+     "underTakeDb": -23.5,
+     "afterMain": 0.57,
+     "underMainDb": 23.5
+    },
+    {
+     "at": 0.77,
+     "underTakeDb": -37.1,
+     "afterMain": 0.64,
+     "underMainDb": 37.1
+    },
+    {
+     "at": 0.84,
+     "underTakeDb": -33.3,
+     "afterMain": 0.71,
+     "underMainDb": 33.3
+    },
+    {
+     "at": 0.87,
+     "underTakeDb": -34,
+     "afterMain": 0.74,
+     "underMainDb": 34
+    },
+    {
+     "at": 0.96,
+     "underTakeDb": -32.4,
+     "afterMain": 0.83,
+     "underMainDb": 32.4
+    },
+    {
+     "at": 1.1,
+     "underTakeDb": -29.7,
+     "afterMain": 0.97,
+     "underMainDb": 29.7
+    },
+    {
+     "at": 1.2,
+     "underTakeDb": -29.8,
+     "afterMain": 1.07,
+     "underMainDb": 29.8
+    }
+   ]
+  },
+  {
+   "piece": 2,
+   "main": {
+    "at": 2.42,
+    "underTakeDb": -1.5
+   },
+   "later": []
+  },
+  {
+   "piece": 3,
+   "main": {
+    "at": 4.31,
+    "underTakeDb": -5.5
+   },
+   "later": [
+    {
+     "at": 4.42,
+     "underTakeDb": -29.5,
+     "afterMain": 0.11,
+     "underMainDb": 24.1
+    }
+   ]
+  }
+ ]
+}

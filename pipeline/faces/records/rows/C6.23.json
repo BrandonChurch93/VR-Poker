@@ -268,5 +268,5 @@
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,
- "sound": "audio/voice/cuts/C6.23.wav"
+ "sound": "audio/voice/cuts/levelled/C6.23.wav"
 }

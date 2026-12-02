@@ -78,6 +78,22 @@ export const copy = {
     ],
   },
 
+  /** The note under the picture while the game is played on the page on plain stand-in shapes (Phase 2). */
+  seated: {
+    gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
+    keys: "Mouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.",
+    noSession: "The headset session did not start; the game plays on the page.",
+    autopilot: "A made-up player is playing.",
+    stub: (mode: string) => `mode=${mode} is not built yet (it comes in a later phase). Showing the game instead.`,
+    over: "The night is over.",
+    /** The parts of the one line that says where the game stands (src/capture/pagewords.ts joins them). */
+    hand: (number: number, stage: string) => `Hand ${number}, ${stage}`,
+    pot: (money: string) => `pot ${money}`,
+    you: (money: string) => `you ${money}`,
+    /** The letters of the jack, the queen, the king and the ace. */
+    faceCards: "JQKA",
+  },
+
   stats: {
     name: "Frame time",
     line: (ms: string, worst: string, fps: string, tier: string) => `${ms} ms a frame, worst ${worst} ms, ${fps} frames a second, tier ${tier}`,
