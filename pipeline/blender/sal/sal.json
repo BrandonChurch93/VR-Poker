@@ -761,25 +761,25 @@
         "mirror": true,
         "line": [
           [
-            0.0155,
-            0.021
+            0.027,
+            0.029
           ],
           [
-            0.029,
-            0.0265
+            0.033,
+            0.0275
           ],
           [
             0.046,
             0.0265
           ],
           [
-            0.061,
+            0.072,
             0.019
           ]
         ],
-        "halfWidth": 0.0065,
+        "halfWidth": 0.0068,
         "frontUntilY": 0.012,
-        "heightM": 0.0085,
+        "heightM": 0.002,
         "clay": "hair",
         "edgeShare": 0.8
       },
@@ -1526,7 +1526,7 @@
         "move": [
           0,
           0,
-          0.011
+          0.0095
         ]
       },
       {
@@ -1773,6 +1773,11 @@
         ]
       }
     ]
+  },
+  "templateShare": {
+    "note": "how much of the template's own move a unit keeps under Sal's correction (shapeOps); 1 where not named. The brows: with the brow strip 2 mm off the skin the stretch of the skin between the lid and the brow is counted in full, and the template's move is where it is sharpest.",
+    "browOuterUp*": 0.55,
+    "browInnerUp": 0.25
   },
   "tongue": {
     "note": "for a template without a tongue of its own (the same rule as the mouth bag): size and place of the builder's tongue, from the lower front teeth",

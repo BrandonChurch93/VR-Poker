@@ -303,9 +303,16 @@ def _inside_dist(Y, Z, pts):
 
 def strokes(P, spec):
     """the grooves a tool leaves in a strip of clay hair: 0 on a ridge, 1 in a groove, per point (common frame).
-    The strokes run back from the face and `angleDeg` down; they bend by `bendM` over every `bendLengthM` of their run."""
+    The strokes run back from the face and `angleDeg` down; they bend by `bendM` over every `bendLengthM` of their run.
+    With `plane` "front" they lie on the face instead (x across, z up). A stroke is `lengthM` wide: the mesh has to carry
+    at least two points across one, or the strokes come out as scattered spots."""
     a = np.radians(spec["angleDeg"])
-    run = P[:, 1] * np.cos(a) - P[:, 2] * np.sin(a)
-    across = P[:, 1] * np.sin(a) + P[:, 2] * np.cos(a)
+    if spec.get("plane") == "front":          # a strip on the face (a brow): the strokes run out from the middle line and `angleDeg` up, the same on both sides
+        u = np.abs(P[:, 0])
+        run = u * np.cos(a) + P[:, 2] * np.sin(a)
+        across = -u * np.sin(a) + P[:, 2] * np.cos(a)
+    else:
+        run = P[:, 1] * np.cos(a) - P[:, 2] * np.sin(a)
+        across = P[:, 1] * np.sin(a) + P[:, 2] * np.cos(a)
     across = across + spec.get("bendM", 0.0) * np.sin(run * (2 * np.pi / spec.get("bendLengthM", 0.08)))
     return 0.5 - 0.5 * np.cos(across * (2 * np.pi / spec["lengthM"]))
