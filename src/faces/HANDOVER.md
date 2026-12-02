@@ -68,8 +68,24 @@ has a voice; a laughing face with no sound is not built. kit/14: the row "is re-
 A11.01, E2.05 and the 12 silent lines with a laugh lead (0.3) are not work owed: `npm run faces -- --all` laughs them
 when their voices exist.
 
+A QUESTION FOR THE HEAD'S TENTH OWNER AND THE FIFTH FACES' OWNER (the lead, 3:41 PM MT): the laugh's sheet number
+`sal_cigarClench` 0.7 against clench 1 at the pulse (14 cigar points under the skin against 17, measures above). To be
+TRIED AND SHOWN TO A FRESH REVIEWER, not decided by the count alone. The count is the tool's; nobody has said the
+count is what a reviewer sees as the ragged edge. How to try it: a poses file with D1.r03's biggest pulse at clench
+0.7 and at 1 (`out/work/faces/strips/jaw/cig.poses.json` has both), `strip.ts --poses`, the stills, one sheet by letter.
+
+WHERE IT STANDS AT 3:55 PM MT (the lead): sheet12 is with a fresh reviewer (r24); the head's sheet E with another
+(r23). Until both are read `agent/faces` is NOT joined, and nothing more is built on the voice's jaw. The lead passes
+the `required-keys.json` line to the engine's owner. The notes line of the new key is in (the lead's yes).
+
 Own tests on this state, alone: `npx vitest run tests/faces tests/pipeline-faces`: 13 files, 114 tests: 106 passed,
-8 skipped (the body file, no body built), 0 failed. The whole suite was NOT run again after e0dbc169.
+8 skipped (the body file, no body built), 0 failed.
+THE WHOLE SUITE A SECOND TIME, alone, on 8f87be33 (`main` 7c7f3f10 merged in), 3:38 to 3:51 PM MT, 743.81 s (12 min
+24 s): 162 files: 160 passed, 1 failed, 1 skipped; 1,723 tests: 1,698 passed, 1 FAILED, 24 skipped. The one failure
+is not this owner's: `tests/sound.notebuy.test.ts`, "the laugh's string is the script's": it expects C6.21's old
+string "[laughing, caught off guard, quick] [laughs] Heh." and the script has "[a real laugh, caught off guard, three
+beats] ...". The faces test that timed out in the first run passed (its limit is 20,000 ms now). Log: `/tmp/whole2.log`.
+The commits after 8f87be33 change one note line of the config and this file; own tests were run on them, the whole suite not.
 
 ### 0.1 What is on `agent/faces` from this afternoon, in order
 
