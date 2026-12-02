@@ -8,6 +8,8 @@ import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
 import { capPxFor, captionCard, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
 import type { Pixels } from "./lettering/lettering";
+import { handsTuning } from "../hands/tuning";
+import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
@@ -103,7 +105,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
 
   const wristTurn = new THREE.Quaternion();
   // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.
-  const onWrist = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0)));
+  const axes = helpOnWrist(c);
+  const onWrist = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...axes.right), new THREE.Vector3(...axes.up), new THREE.Vector3(...axes.facing)));
   const offset = new THREE.Vector3();
   const mid = new THREE.Vector3();
   const sight = new THREE.Vector3();
@@ -135,23 +138,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const open = u.helpOpen ? since : 1 - since;
     helpSheet.visible = false;
     if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
-      const holdTicks = Math.max(1, Math.round(ui.help.holdSeconds * ctx.clock.tickHz));
+      const holdTicks = Math.max(1, Math.round(handsTuning.watchHoldSeconds * ctx.clock.tickHz));
       // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
       const share = u.hold ? Math.min(1, Math.round(((frame.tick - u.hold.fromTick) / holdTicks) * 8) / 8) : 0;
-      const { texture, card } = cardOf(`help|${u.hold ? u.hold.item : ""}|${share}`, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
-      const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, c.captions.textHeightDegrees);
-      const widthM = card.widthCaps * capM;
-      const heightM = card.heightCaps * capM;
+      const { texture } = cardOf(`help|${u.hold ? u.hold.item : ""}|${share}`, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
+      const on = helpOnWrist(c);
       const wrist = world.hands.left.wrist;
       wristTurn.fromArray(wrist.q);
       show(helpSheet, texture);
       helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
       // It unfolds from its lower edge, which stays at the watch.
-      offset.set(ui.watch.cardOffsetM[0], ui.watch.cardOffsetM[1], ui.watch.cardOffsetM[2]).applyQuaternion(wristTurn);
+      offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
       helpSheet.position.fromArray(wrist.p).add(offset);
-      offset.set(0, (heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
+      offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
       helpSheet.position.add(offset);
-      helpSheet.scale.set(widthM, heightM * open, 1);
+      helpSheet.scale.set(on.widthM, on.heightM * open, 1);
     }
 
     // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned to the eyes,

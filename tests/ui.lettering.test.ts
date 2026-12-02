@@ -118,7 +118,9 @@ describe("the lettering", () => {
       expect(spot.x1).toBeLessThan(1);
       expect(spot.y1).toBeGreaterThan(spot.y0);
     }
-    expect(card.spots.leave.y0).toBeGreaterThanOrEqual(card.spots.setSeat.y1);
+    // Side by side, "Set my seat again" on the left, with room between them.
+    expect(card.spots.leave.x0).toBeGreaterThan(card.spots.setSeat.x1);
+    expect(card.spots.leave.y0).toBe(card.spots.setSeat.y0);
     // A hold shows: the held item's picture differs from the card at rest.
     expect(sha(helpCard({ capPx: 30, hold: { item: "leave", share: 0.5 } }).pixels.data)).not.toBe(sha(card.pixels.data));
   });

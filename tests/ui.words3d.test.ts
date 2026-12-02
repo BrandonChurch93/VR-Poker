@@ -16,7 +16,8 @@ import { stillInputs } from "../src/core/world";
 import { LINES } from "../src/talk/data";
 import { captionSize, capPxFor, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
 import { capMetresFor, seatView } from "../src/ui/placer";
-import { PRESS_HELP, PRESS_HOLD_LEAVE } from "../src/ui/system";
+import { PRESS_HELP } from "../src/ui/system";
+import { handsTuning } from "../src/hands/tuning";
 import { ui } from "../src/ui/tuning";
 import type { BenchSpec, makeBench } from "../src/ui/words3d.harness";
 
@@ -178,7 +179,7 @@ describe("the words in the room, as drawn", () => {
     // His cards are in his other hand, to the right of the card of words.
     const cardsAt = eye.clone().addScaledVector(gaze, 0.45).addScaledVector(right, 0.2).addScaledVector(up, 0.04).toArray() as [number, number, number];
     const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * hz));
-    const base: BenchSpec = { cards: true, cardsAt, handName: "Two pair", wrist: { p, q }, headQ, presses: { 1: [PRESS_HELP] }, toTick: 1 + foldTicks };
+    const base: BenchSpec = { cards: true, cardsAt, handName: "Two pair", wrist: { p, q }, headQ, watch: { up: true, touching: null, touchingSince: 0 }, presses: { 1: [PRESS_HELP] }, toTick: 1 + foldTicks };
     const bare = await show({ ...base, hideWords: true });
     const open = await show(base, "help-open");
     const help = sheet(open, "ui.help");
@@ -210,13 +211,15 @@ describe("the words in the room, as drawn", () => {
     expect(shut.sheets.filter((x) => x.visible).length).toBe(0);
 
     // A held item fills: the picture changes while "Leave the table" is held.
-    const holdTicks = Math.round(ui.help.holdSeconds * hz);
-    const presses: Record<number, string[]> = { 1: [PRESS_HELP] };
-    for (let t = 2 + foldTicks; t <= 2 + foldTicks + holdTicks; t++) presses[t] = [PRESS_HOLD_LEAVE];
-    const held = await show({ ...base, presses, toTick: 2 + foldTicks + Math.round(holdTicks / 2) }, "help-hold");
-    expect(held.ui.hold?.item).toBe("leave");
-    const still = await show({ ...base, toTick: 2 + foldTicks + Math.round(holdTicks / 2) });
+    const holdTicks = Math.round(handsTuning.watchHoldSeconds * hz);
+    const halfWay = 2 + foldTicks + Math.round(holdTicks / 2);
+    const held = await show({ ...base, watch: { up: true, touching: "leave", touchingSince: 2 + foldTicks }, toTick: halfWay }, "help-hold");
+    expect(held.ui.hold).toEqual({ item: "leave", fromTick: 2 + foldTicks });
+    const still = await show({ ...base, toTick: halfWay });
     expect(held.png).not.toBe(still.png);
+    const other = await show({ ...base, watch: { up: true, touching: "seat", touchingSince: 2 + foldTicks }, toTick: halfWay });
+    expect(other.ui.hold?.item).toBe("setSeat");
+    expect(other.png).not.toBe(held.png);
 
     // Pressed again, it folds back in and the name goes.
     const closed = await show({ ...base, presses: { 1: [PRESS_HELP], [5 + foldTicks]: [PRESS_HELP] }, toTick: 5 + 2 * foldTicks + 1 });

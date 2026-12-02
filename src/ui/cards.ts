@@ -113,11 +113,30 @@ export const helpCard = (spec: HelpSpec): WordCard => {
     ["setSeat", h.setSeat],
     ["leave", h.leave],
   ];
-  const textW = Math.ceil(Math.max(measureText(h.title, capPx), measureText(h.holdHint, capPx), ...h.lines.map((l) => measureText(l, capPx)), ...items.map(([, t]) => measureText(t, capPx) + capPx)));
-  // Rows: the title, a rule, the lines, a rule with the hint, then each item in a taller row of its own.
-  const itemH = Math.round(pitch * 1.35);
+  const textW = Math.ceil(Math.max(measureText(h.title, capPx), measureText(h.holdHint, capPx), ...h.lines.map((l) => measureText(l, capPx))));
+  // The two items lie side by side, far enough apart for a fingertip to tell them apart; each one's
+  // words break over as many rows as its half of the card needs.
+  const gap = Math.round(capPx * 0.8);
+  const boxW = Math.floor((textW - gap) / 2);
+  const rowsOf = (text: string): string[] => {
+    const rows: string[] = [];
+    let row = "";
+    for (const word of text.split(" ").filter(Boolean)) {
+      const longer = row ? `${row} ${word}` : word;
+      if (row && measureText(longer, capPx) > boxW - capPx) {
+        rows.push(row);
+        row = word;
+      } else row = longer;
+    }
+    if (row) rows.push(row);
+    return rows;
+  };
+  const itemRows = items.map(([, text]) => rowsOf(text));
+  const mostRows = Math.max(...itemRows.map((rows) => rows.length));
+  // Rows: the title, a rule, the lines, a rule with the hint, then the two items in one taller row.
+  const itemH = mostRows * pitch + Math.round(capPx * 0.9);
   const ruleH = Math.round(capPx * 0.5);
-  const height = edge * 2 + pitch + ruleH + h.lines.length * pitch + ruleH + pitch + items.length * itemH;
+  const height = edge * 2 + pitch + ruleH + h.lines.length * pitch + ruleH + pitch + itemH;
   const pixels = makePixels(edge * 2 + textW, height);
   drawBacking(pixels, "soft", capPx, spec.standIn ?? false);
   let y = edge;
@@ -132,17 +151,19 @@ export const helpCard = (spec: HelpSpec): WordCard => {
   drawText(pixels, h.holdHint, edge, baselineOf(y, 0, capPx), capPx, soft.dim);
   y += pitch;
   const spots: WordCard["spots"] = {};
-  for (const [id, text] of items) {
-    const boxTop = y + Math.round(capPx * 0.12);
-    const boxH = itemH - Math.round(capPx * 0.24);
+  const boxTop = y + Math.round(capPx * 0.12);
+  const boxH = itemH - Math.round(capPx * 0.24);
+  items.forEach(([id], i) => {
+    const left = edge + i * (boxW + gap);
     // The item's own field: a faint bar that fills from the left while it is held.
-    drawBar(pixels, edge, boxTop, textW, boxH, soft.dim, 0.22);
+    drawBar(pixels, left, boxTop, boxW, boxH, soft.dim, 0.22);
     const share = spec.hold && spec.hold.item === id ? Math.min(1, Math.max(0, spec.hold.share)) : 0;
-    if (share > 0) drawBar(pixels, edge, boxTop, textW * share, boxH, soft.ink, 0.42);
-    drawText(pixels, text, edge + capPx / 2, y + Math.round((itemH + capPx) / 2), capPx, soft.ink);
-    spots[id] = { x0: edge / pixels.width, y0: boxTop / pixels.height, x1: (edge + textW) / pixels.width, y1: (boxTop + boxH) / pixels.height };
-    y += itemH;
-  }
+    if (share > 0) drawBar(pixels, left, boxTop, boxW * share, boxH, soft.ink, 0.42);
+    const rows = itemRows[i];
+    const top = boxTop + Math.round((boxH - rows.length * pitch) / 2);
+    rows.forEach((row, r) => drawText(pixels, row, left + capPx / 2, baselineOf(top, r, capPx), capPx, soft.ink));
+    spots[id] = { x0: left / pixels.width, y0: boxTop / pixels.height, x1: (left + boxW) / pixels.width, y1: (boxTop + boxH) / pixels.height };
+  });
   return finish(pixels, capPx, spots);
 };
 

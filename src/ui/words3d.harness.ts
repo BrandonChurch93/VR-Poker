@@ -26,6 +26,8 @@ export interface BenchSpec {
   handName?: string | null;
   /** The left wrist, when the test wants it somewhere. */
   wrist?: { p: [number, number, number]; q: Quat };
+  /** What the hands say of the watch, as src/hands writes it: raised, and what a fingertip rests on from which tick. */
+  watch?: { up: boolean; touching: string | null; touchingSince: number };
   /** Step from tick 0 up to and including this tick, then draw. */
   toTick: number;
   /** The capture switch. */
@@ -109,6 +111,7 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
       world.tick = tick;
       world.hands.head = inputs.head;
       world.hands.presses = spec.presses?.[tick] ?? [];
+      if (spec.watch) world.hands.more.watch = spec.watch.touching !== null && tick < spec.watch.touchingSince ? { up: spec.watch.up, touching: null, touchingSince: 0, given: false } : { ...spec.watch, given: false };
       system.step(world, inputs, tick, ctx);
     }
     const frame: FrameInfo = { tick: spec.toTick, shutter: 0, next: null, frame: -1, seed: config.seed, tier: "rough", diagnostic: "none", captions: spec.captions !== false };

@@ -66,8 +66,6 @@ export const ui = {
   help: {
     /** The watch card is read at the wrist: this far from the eyes, in metres. */
     readingDistanceM: 0.38,
-    /** A press-and-hold item fills over this many seconds ("for a second", kit/02-SUBJECT.md, Help). */
-    holdSeconds: 1,
   },
   ranking: {
     /** The ranking card is read in the hand, a little farther than the wrist. */
