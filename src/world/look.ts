@@ -22,7 +22,7 @@ export interface MaterialNumbers {
   bandColour?: string;
   layer: LayerRecipe;
 }
-export type MaterialName = "clay" | "plaster" | "wood" | "steel" | "floor" | "wool" | "leather" | "satin" | "knit" | "denim" | "backdrop";
+export type MaterialName = "clay" | "plaster" | "wood" | "steel" | "floor" | "wool" | "leather" | "satin" | "knit" | "denim" | "backdrop" | "plain" | "enamel";
 export const materialNumbers = (name: MaterialName): MaterialNumbers => (look.materials as unknown as Record<string, MaterialNumbers>)[name];
 export const layerPixels = (tier: "rough" | "preview" | "film"): number => look.materials.pixels[tier];
 

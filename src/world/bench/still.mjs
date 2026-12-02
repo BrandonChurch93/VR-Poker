@@ -61,7 +61,7 @@ try {
   const stats = await page.evaluate(() => window.vrPoker.stats());
   const world = await page.evaluate(() => (window.vrPokerWorld ? window.vrPokerWorld.cost() : null));
   let layers = null;
-  if (a.flag("timing") !== undefined) {
+  if (a.flag("timing") !== undefined && world) {
     layers = await page.evaluate(() => {
       const made = [];
       for (const name of window.vrPokerWorld.names()) {

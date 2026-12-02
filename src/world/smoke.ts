@@ -109,6 +109,22 @@ void main() {
   gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.6 * across, flagged));
 }`;
 
+/**
+ * A smoke material: a plain three.js material whose whole program is the smoke's (set as it compiles), so that it draws
+ * through the same path as every other material of the look and takes its numbers from the uniforms given.
+ */
+const smokeMaterial = (name: string, uniforms: Record<string, THREE.IUniform>, vertex: string, fragment: string): THREE.MeshBasicMaterial => {
+  const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  material.name = name;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = vertex;
+    shader.fragmentShader = fragment;
+  };
+  material.customProgramCacheKey = () => name;
+  return material;
+};
+
 export interface Smoke {
   group: THREE.Group;
   set(now: LightsNow, frame: FrameInfo, tickHz: number): void;
@@ -152,7 +168,7 @@ export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly 
     uSheet: { value: new THREE.Vector4(s.sheet.density, 1 / s.sheet.cellM, s.sheet.wisp, s.sheet.acrossM / 2) },
     uTime: { value: new THREE.Vector4() },
   };
-  const sheets = new THREE.Mesh(sheetsGeometry, new THREE.ShaderMaterial({ name: "world.smoke.sheets", uniforms: sheetUniforms, vertexShader: SHEET_VERTEX, fragmentShader: SHEET_FRAGMENT, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  const sheets = new THREE.Mesh(sheetsGeometry, smokeMaterial("world.smoke.sheets", sheetUniforms, SHEET_VERTEX, SHEET_FRAGMENT));
   sheets.name = "world.smoke.sheets";
   sheets.position.set(middle[0], 0, middle[2]);
   sheets.frustumCulled = false;
@@ -174,7 +190,7 @@ export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly 
     uWave: { value: new THREE.Vector4(s.thread.wavesPerM, 0, 0, 0) },
     uThick: { value: s.thread.density },
   };
-  const threads = new THREE.Mesh(threadsGeometry, new THREE.ShaderMaterial({ name: "world.smoke.threads", uniforms: threadUniforms, vertexShader: THREAD_VERTEX, fragmentShader: THREAD_FRAGMENT, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  const threads = new THREE.Mesh(threadsGeometry, smokeMaterial("world.smoke.threads", threadUniforms, THREAD_VERTEX, THREAD_FRAGMENT));
   threads.name = "world.smoke.threads";
   threads.frustumCulled = false;
   threads.renderOrder = 6;

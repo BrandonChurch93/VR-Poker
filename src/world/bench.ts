@@ -23,6 +23,14 @@ const ball = (radius: number): THREE.SphereGeometry => {
   return g;
 };
 
+/** Whether a closed shape about its own origin has its first triangle facing the middle. */
+const insideOut = (g: THREE.BufferGeometry): boolean => {
+  const p = g.getAttribute("position");
+  const at = (i: number) => new THREE.Vector3().fromBufferAttribute(p, g.index ? g.index.getX(i) : i);
+  const [a, b, c] = [at(0), at(1), at(2)];
+  return b.clone().sub(a).cross(c.clone().sub(a)).dot(a.clone().add(b).add(c)) < 0;
+};
+
 export const buildBench = (parent: THREE.Object3D, tier: Tier, things: readonly string[]): Bench => {
   const b = look.bench;
   const group = new THREE.Group();
@@ -58,7 +66,30 @@ export const buildBench = (parent: THREE.Object3D, tier: Tier, things: readonly 
     const meshes: string[] = [];
     let triangles = 0;
     const clay = worldMaterial("clay", tier, { name: "world.bench.head" });
-    const eye = eyeMaterial();
+    // One eye material for each eyeball, painted about that ball's own middle (the file's eyeballs are not at their own origin).
+    const eyes = new Map<THREE.Object3D, THREE.Material>();
+    const eyeOf = (mesh: THREE.Mesh): THREE.Material => {
+      const ball = mesh.parent ?? mesh;
+      let eye = eyes.get(ball);
+      if (!eye) {
+        const box = new THREE.Box3();
+        for (const child of ball === mesh ? [mesh] : ball.children) {
+          const g = (child as THREE.Mesh).geometry;
+          if (!g) continue;
+          g.computeBoundingBox();
+          box.union(g.boundingBox!);
+        }
+        const made = eyeMaterial();
+        // Sal's file has its eyeballs inside out today (triangles and normals face the middle): the bench then draws
+        // their backs turned, so the eye is seen as it will be once the file is put right. It never changes the file.
+        const first = (ball === mesh ? mesh : (ball.children[0] as THREE.Mesh)).geometry;
+        if (first && insideOut(first)) made.side = THREE.BackSide;
+        box.getCenter((made as unknown as { uniforms: { wMiddle: { value: THREE.Vector3 } } }).uniforms.wMiddle.value);
+        eye = made;
+        eyes.set(ball, eye);
+      }
+      return eye;
+    };
     gltf.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
@@ -66,7 +97,7 @@ export const buildBench = (parent: THREE.Object3D, tier: Tier, things: readonly 
       meshes.push(mesh.name);
       const g = mesh.geometry;
       triangles += (g.index ? g.index.count : g.getAttribute("position").count) / 3;
-      if (under.includes("eyeball")) mesh.material = eye;
+      if (under.includes("eyeball")) mesh.material = eyeOf(mesh);
       else if (under.includes("head")) {
         // The head's painted colours (brows, lips) are the file's; the clay goes over them.
         if (g.getAttribute("color")) {

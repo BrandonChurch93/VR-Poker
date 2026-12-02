@@ -12,6 +12,7 @@ export * from "./look";
 export * from "./lights";
 export * from "./materials";
 export { buildBench, CLOTHS, type Bench } from "./bench";
+export { buildSmoke, smokeSeconds, smokeShift, type Smoke } from "./smoke";
 export { makeLayer, type Layer, type LayerRecipe, type LayerStep } from "./textures";
 
 /** What the page's address asks of the bench: `bench=ball,head,...` and `lamp=0..1`. Nothing outside a browser. */

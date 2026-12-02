@@ -51,8 +51,9 @@ export interface BakedLight {
   uFillColour: { value: THREE.Color };
   lampLevel: { value: number };
   neonLevel: { value: number };
-  /** The bulb in room space. */
+  /** The bulb and the neon's tube in room space. */
   uBulb: { value: THREE.Vector3 };
+  uTube: { value: THREE.Vector3 };
   uRelight: { value: THREE.Vector3 };
   flagged: { value: number };
   uFlagColour: { value: THREE.Color };
@@ -69,6 +70,7 @@ export const bakedLight = (map: THREE.Texture | null, tops: readonly [number, nu
     lampLevel: { value: 1 },
     neonLevel: { value: 1 },
     uBulb: { value: new THREE.Vector3() },
+    uTube: { value: new THREE.Vector3() },
     uRelight: { value: new THREE.Vector3(look.bake.relight, look.bake.relightSoft, look.bake.shine) },
     flagged: { value: 0 },
     uFlagColour: { value: new THREE.Color(STAND_IN_COLOUR) },
@@ -113,6 +115,7 @@ uniform vec3 uFillColour;
 uniform float lampLevel;
 uniform float neonLevel;
 uniform vec3 uBulb;
+uniform vec3 uTube;
 uniform vec3 uRelight;
 uniform float flagged;
 uniform vec3 uFlagColour;
@@ -145,9 +148,13 @@ const AT_COLOUR = /* glsl */ `
     vec3 w = pow(abs(normalize(wNormal)), vec3(6.0));
     w /= (w.x + w.y + w.z);
     vec3 p = wAt * wDetail.x;
-    vec4 sx = texture2D(wLayer, p.zy);
-    vec4 sy = texture2D(wLayer, p.xz);
-    vec4 sz = texture2D(wLayer, p.xy);
+    // Only the faces that count are read: on a flat wall that is one of the three.
+    vec4 sx = vec4(0.5, 0.5, 0.0, 0.0);
+    vec4 sy = sx;
+    vec4 sz = sx;
+    if (w.x > 0.004) sx = texture2D(wLayer, p.zy);
+    if (w.y > 0.004) sy = texture2D(wLayer, p.xz);
+    if (w.z > 0.004) sz = texture2D(wLayer, p.xy);
     vec3 g = w.x * vec3(0.0, sx.g - 0.5, sx.r - 0.5) + w.y * vec3(sy.r - 0.5, 0.0, sy.g - 0.5) + w.z * vec3(sz.r - 0.5, sz.g - 0.5, 0.0);
     g *= wDetail.y;
     wDH = vec2(dot(g, dFdx(wAt)), dot(g, dFdy(wAt)));
@@ -155,7 +162,7 @@ const AT_COLOUR = /* glsl */ `
     wTone = dot(w, vec3(sx.a, sy.a, sz.a));
 #endif
     vec3 q = wAt * wStain.x;
-    float slow = texture2D(wLayer, vec2(q.x + q.z * 0.61, q.y + q.z * 0.37)).b + texture2D(wLayer, vec2(q.z * 0.53 - q.y * 0.4, q.x * 0.47 + 0.3)).b - 1.0;
+    float slow = 2.0 * texture2D(wLayer, vec2(q.x + q.z * 0.61, q.y + q.z * 0.37 + q.x * 0.23)).b - 1.0;
     diffuseColor.rgb = mix(diffuseColor.rgb, wColourB, clamp(wTone, 0.0, 1.0));
 #ifdef W_BAND
     // The painted band: the wall's second coat below a line, where the top coat is not gone.
@@ -173,31 +180,34 @@ const AT_NORMAL = /* glsl */ `
   normal = wTurned(-vViewPosition, normal, wDH, faceDirection);
 `;
 // What stands still takes its matte light from the bake: the three groups added, each with its colour and level.
-// The live lights still give it their shine, and what moves still throws the lamp's shadow on it.
-const AT_LIGHTS_END = /* glsl */ `
-#ifdef W_BAKED
+// It does not run the live lights at all (that is the cost of a lit material, for nothing it shows): it reads the
+// bake, the shadow of what moves, and a simple shine from the bulb and the tube, which the bake lets through.
+const BAKED_LIGHTS = /* glsl */ `
   {
     vec3 kept = texture2D(uBake, wUv).rgb;
     vec3 value = kept * kept * uTops;
+    vec3 toEye = normalize(vViewPosition);
     vec3 toBulb = normalize((viewMatrix * vec4(uBulb, 1.0)).xyz + vViewPosition);
+    vec3 toTube = normalize((viewMatrix * vec4(uTube, 1.0)).xyz + vViewPosition);
     float turn = mix(1.0, (max(dot(normal, toBulb), 0.0) + uRelight.y) / (max(dot(wFlat, toBulb), 0.0) + uRelight.y), uRelight.x);
     float shade = 1.0;
 #if defined( USE_SHADOWMAP ) && NUM_SPOT_LIGHT_SHADOWS > 0
     shade = getShadow(spotShadowMap[0], spotLightShadows[0].shadowMapSize, spotLightShadows[0].shadowIntensity, spotLightShadows[0].shadowBias, spotLightShadows[0].shadowRadius, vSpotLightCoord[0]);
 #endif
-    vec3 sum = uLampColour * (lampLevel * uGain.x * value.r * turn * shade) + uNeonColour * (neonLevel * uGain.y * value.g) + uFillColour * (uGain.z * value.b);
-    reflectedLight.directDiffuse = vec3(0.0);
+    vec3 fromLamp = uLampColour * (lampLevel * uGain.x * value.r * shade);
+    vec3 fromNeon = uNeonColour * (neonLevel * uGain.y * value.g);
+    vec3 sum = fromLamp * turn + fromNeon + uFillColour * (uGain.z * value.b);
     reflectedLight.indirectDiffuse = sum * material.diffuseColor;
-    // A light the bake says does not reach here gives no shine here either.
-    reflectedLight.directSpecular *= uRelight.z * clamp((value.r + value.g) * 8.0, 0.0, 1.0);
-    reflectedLight.indirectSpecular = sum * material.specularColor * (1.0 - material.roughness) * uRelight.z;
+    // The shine: tighter and stronger the smoother the surface.
+    float tight = 2.0 / max(material.roughness * material.roughness * material.roughness * material.roughness, 0.002);
+    float shineLamp = pow(max(dot(normal, normalize(toBulb + toEye)), 0.0), tight);
+    float shineNeon = pow(max(dot(normal, normalize(toTube + toEye)), 0.0), tight);
+    reflectedLight.directSpecular = material.specularColor * uRelight.z * (tight * 0.04) * (fromLamp * shineLamp + fromNeon * shineNeon);
     if (flagged > 0.5) {
       reflectedLight.directSpecular = vec3(0.0);
-      reflectedLight.indirectSpecular = vec3(0.0);
       reflectedLight.indirectDiffuse = uFlagColour;
     }
   }
-#endif
 `;
 
 export interface WorldMaterialOptions {
@@ -247,7 +257,8 @@ export const worldMaterial = (name: MaterialName, tier: Tier, options: WorldMate
       .replace("#include <color_fragment>", `#include <color_fragment>\n${AT_COLOUR}`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${AT_ROUGH}`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${AT_NORMAL}`)
-      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${AT_LIGHTS_END}`);
+      .replace("#include <lights_fragment_begin>", `#ifdef W_BAKED\n${BAKED_LIGHTS}\n#else\n#include <lights_fragment_begin>`)
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n#endif");
   };
   material.customProgramCacheKey = () => `world.${Object.keys(defines).sort().join(".")}`;
   return material;

@@ -28,6 +28,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   lamp.castShadow = true;
   lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
   lamp.shadow.bias = g.lamp.shadowBias;
+  lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+  lamp.shadow.focus = g.lamp.shadowFocus;
   lamp.shadow.radius = g.lamp.shadowRadius;
   lamp.shadow.camera.near = 0.05;
   lamp.shadow.camera.far = g.lamp.reachM;

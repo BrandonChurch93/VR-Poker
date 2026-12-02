@@ -15,31 +15,34 @@
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
-      "shadowBias": -0.0008,
-      "shadowRadius": 3,
+      "shadowBias": -0.002,
+      "shadowRadius": 1.5,
       "bounce": {
-        "sky": "#3a2a1c",
-        "ground": "#4a5a36",
-        "strength": 0.5,
-        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp."
-      }
+        "sky": "#4a382a",
+        "ground": "#5d6e48",
+        "strength": 4.0,
+        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp. STATED from the lamp's own numbers: the table under the bulb throws back about a ninth of the bulb's candela as light from below."
+      },
+      "shadowNormalBias": 0.012,
+      "shadowFocus": 0.7,
+      "shadeInside": "#fff0c8"
     },
     "neon": {
-      "colour": "#ff3b5c",
+      "colour": "#ff3d8c",
       "strength": 1.2,
-      "baked": 2.6,
+      "baked": 3.0,
       "candelaPerBaked": 3.98,
       "reachM": 6,
-      "tube": "#ff4fa8"
+      "tube": "#ff58b4"
     },
     "fill": {
       "sky": "#6a5a4a",
       "ground": "#120c08",
       "strength": 0.5,
       "baked": 1.0,
-      "live": 0.35
+      "live": 1.5
     },
-    "note": "Each group has one number, `baked`, that sets both how strong its baked light is on the room and how strong its live light is on what moves (live = baked times candelaPerBaked), so the two stay together. `strength` is read only by the Phase 0 test scene. STATED by the room's second owner: a baked gain of 1 on the 100 W bake of grey 0.5 is 3.98 candela of a three.js lamp. Starting numbers; none judged."
+    "note": "Each group has one number, `baked`, that sets both how strong its baked light is on the room and how strong its live light is on what moves (live = baked times candelaPerBaked), so the two stay together. `strength` is read only by the Phase 0 test scene. STATED by the room's second owner: a baked gain of 1 on the 100 W bake of grey 0.5 is 3.98 candela of a three.js lamp. Starting numbers; none judged. `shadowFocus`: the share of the lamp's cone its shadow picture covers (outside it the lamp lights without a shadow), so the picture's points are small enough for a face."
   },
   "smoke": {
     "amount": 0.35,
@@ -51,18 +54,18 @@
       "fromY": 1.18,
       "toY": 1.5,
       "acrossM": 2.6,
-      "density": 0.11,
+      "density": 0.045,
       "cellM": 0.9,
       "driftMPerS": 0.012,
       "turnPerS": 0.006,
       "wisp": 0.6
     },
     "light": {
-      "lamp": 0.55,
+      "lamp": 0.04,
       "lampSoftM": 0.35,
-      "neon": 0.35,
+      "neon": 0.04,
       "neonSoftM": 0.5,
-      "fill": 0.3
+      "fill": 0.12
     },
     "thread": {
       "note": "Where a thread starts is a stand-in place read from V1 (Sal's cigar, the ashtray); the real place is the cigar's own tip, which is the men's.",
@@ -122,9 +125,9 @@
       "preview": 1024,
       "film": 1024
     },
-    "anisotropy": 4,
+    "anisotropy": 1,
     "clay": {
-      "colourA": "#d79a7e",
+      "colourA": "#d9a08e",
       "colourB": "#a8604c",
       "roughness": [
         0.74,
@@ -132,10 +135,10 @@
       ],
       "metalness": 0,
       "tileM": 0.08,
-      "depthM": 0.00045,
-      "cavity": 0.3,
+      "depthM": 0.0004,
+      "cavity": 0.22,
       "stainTileM": 0.37,
-      "stain": 0.1,
+      "stain": 0.08,
       "sheen": 0.25,
       "sheenColour": "#ffd8c0",
       "layer": {
@@ -146,48 +149,48 @@
             "cellsU": 5,
             "cellsV": 5,
             "octaves": 3,
-            "amount": 0.3
+            "amount": 0.35
           },
           {
             "kind": "dots",
-            "cells": 110,
-            "share": 0.85,
+            "cells": 140,
+            "share": 0.8,
             "radius": [
-              0.35,
+              0.3,
               0.7
             ],
-            "amount": -0.16,
-            "tone": 0.25,
+            "amount": -0.1,
+            "tone": 0.12,
             "maskCells": 4,
-            "maskLow": 0.25,
-            "maskHigh": 0.6
+            "maskLow": 0.3,
+            "maskHigh": 0.65
           },
           {
             "kind": "dots",
-            "cells": 7,
-            "share": 0.4,
+            "cells": 5,
+            "share": 0.3,
             "radius": [
-              0.12,
-              0.34
+              0.1,
+              0.26
             ],
-            "amount": -0.55,
-            "tone": 0.2
+            "amount": -0.45,
+            "tone": 0.12
           },
           {
             "kind": "strokes",
-            "count": 16,
+            "count": 7,
             "length": [
-              0.08,
-              0.3
+              0.1,
+              0.35
             ],
             "width": [
-              0.004,
-              0.009
+              0.006,
+              0.014
             ],
             "turn": 0.05,
             "spread": 0.5,
-            "amount": -0.5,
-            "tone": 0.3
+            "amount": -0.3,
+            "tone": 0.12
           }
         ]
       }
@@ -393,11 +396,11 @@
       }
     },
     "floor": {
-      "colourA": "#857a72",
-      "colourB": "#3a322e",
+      "colourA": "#5e4636",
+      "colourB": "#2a1e18",
       "roughness": [
-        0.8,
-        0.92
+        0.42,
+        0.7
       ],
       "metalness": 0,
       "tileM": 1.1,
@@ -732,14 +735,41 @@
           }
         ]
       }
+    },
+    "enamel": {
+      "colourA": "#1d5a37",
+      "colourB": "#174a2d",
+      "roughness": [
+        0.28,
+        0.4
+      ],
+      "metalness": 0,
+      "tileM": 0.4,
+      "depthM": 0.0005,
+      "cavity": 0.1,
+      "stainTileM": 1.1,
+      "stain": 0.1,
+      "layer": {
+        "seed": 9102,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 30,
+            "cellsV": 30,
+            "octaves": 3,
+            "amount": 0.3,
+            "tone": 0.2
+          }
+        ]
+      }
     }
   },
   "bench": {
-    "note": "The look builder's bench: test things hung under the lamp's live light for stills (src/world/bench.ts). Drawn only when the page's address asks for it (bench=...); never in play.",
+    "note": "The look builder's bench: test things hung under the lamp's live light for stills (src/world/bench.ts). Drawn only when the page's address asks for it (bench=...); never in play. While the bench is shown, everything that is not the room or the bench is hidden, so a test reads the material alone.",
     "at": [
       0,
-      1.02,
-      0.45
+      1.12,
+      -0.6
     ],
     "ballRadiusM": 0.09,
     "clothRadiusM": 0.055,
