@@ -32,7 +32,10 @@ some page says so) or UNKNOWN. Nobody in this build has heard a sound or watched
 | `npx vitest run tests/pipeline-faces.test.ts` | my tests | 4 s |
 
 Flags: `--route letters|model|hybrid`, `--out <folder>`, `--dir <folder>` (check or score another bake),
-`--sound-from <checkout>` (read the sound, its manifest and its timing from another checkout).
+`--sound-from <checkout>` (read the sound, its manifest and its timing from another checkout),
+`--look-from <checkout>` (read the men's rest and mood faces and their built heads from another
+checkout: for scoring a head before it is joined; bake into a scratch folder with `--out`, then
+`check --look-from <checkout> --dir <that folder>`).
 
 ## When the head changes
 
