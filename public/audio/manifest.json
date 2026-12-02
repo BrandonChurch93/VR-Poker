@@ -17983,7 +17983,24 @@
       "words": "Bullet ricochet followed by an explosion.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:29 PM MT",
-      "sha16": "dfe73443ad6a6adb"
+      "sha16": "dfe73443ad6a6adb",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "I cannot hear any audio. Please provide or attach the recording so I can tell you what is heard.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "Bullet ricochet followed by an explosion.",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"Bullet ricochet followed by an explosion.\""
      }
     }
    },
@@ -18110,7 +18127,24 @@
       "words": "A ping pong ball bouncing",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:29 PM MT",
-      "sha16": "ee88b4feffe7c2e8"
+      "sha16": "ee88b4feffe7c2e8",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "No audio was provided.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "A ping pong ball bouncing",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A ping pong ball bouncing\""
      }
     }
    },
@@ -18237,7 +18271,19 @@
       "words": "Someone shushing.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:00 PM MT",
-      "sha16": "c25116d7984b6475"
+      "sha16": "c25116d7984b6475",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "Someone shushing.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"Someone shushing.\""
      }
     }
    },
@@ -19721,7 +19767,19 @@
       "words": "A person speaking.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:00 PM MT",
-      "sha16": "7ff19600dea09704"
+      "sha16": "7ff19600dea09704",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "A person speaking.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A person speaking.\""
      }
     }
    },
@@ -20801,7 +20859,19 @@
       "words": "A person speaking.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:00 PM MT",
-      "sha16": "7a3349fe99754778"
+      "sha16": "7a3349fe99754778",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "A person speaking.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A person speaking.\""
      }
     }
    },
@@ -20928,7 +20998,24 @@
       "words": "Silence.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:29 PM MT",
-      "sha16": "655efea3d8286d58"
+      "sha16": "655efea3d8286d58",
+      "describesASound": false,
+      "describesNoSound": true,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "No audio was provided.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "Silence.",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": false
+       }
+      ],
+      "mayBeAskedAgain": true,
+      "cardLine": "The listening tool gave no description of this piece."
      }
     }
    },
@@ -21055,7 +21142,19 @@
       "words": "An engine is idling.",
       "tool": "evaluate_audio",
       "when": "Dec 2, 2026, 3:00 PM MT",
-      "sha16": "803c63bd0a43ed11"
+      "sha16": "803c63bd0a43ed11",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "An engine is idling.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"An engine is idling.\""
      }
     }
    },
