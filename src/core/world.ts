@@ -212,6 +212,14 @@ export interface HandsSlice {
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
+/**
+ * The men whose built rows gate the game while `config.game.orderedRowsWhole` is true (the lead's ruling of
+ * Dec 2, 2026, 3:38 PM MT): an action the game orders of one of them runs its built row whole. Only Sal has
+ * rows. When Vince and Donnie get rows of their own, the same measure (seconds a hand, before and after) goes
+ * to the manager before their names are written here (the manager's M78).
+ */
+export const ROWS_WHOLE_MEN: readonly ManName[] = ["Sal"];
+
 export interface ManState {
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
@@ -234,6 +242,13 @@ export interface ManState {
   args: (string | number)[];
   /** The tick the action ends. Always set; busyUntil is the same tick for an action of the game and null for idle business. */
   actionUntil: number;
+  /**
+   * Written only while `config.game.orderedRowsWhole` is true (absent while it is false, so nothing of today's
+   * slice moves): the tick the action he is doing would end by the engine's own seconds. Where his built row
+   * is longer, `actionUntil` and `busyUntil` are later than this, and a step that waits between the two waits
+   * at the gate of the rows (src/game/system.ts counts those ticks).
+   */
+  engineUntil?: number;
   /** Where his hands and trunk were when the action began (two points in room space, then six angles): every action starts from there. */
   from: number[];
   /**

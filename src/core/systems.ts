@@ -26,7 +26,6 @@ export interface SystemSet {
   standIns: string[];
 }
 
-/** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
 /**
  * How long a shipped sound sounds: the sound's `soundingSpanOf` (src/sound/book.ts; agreed with the sound
  * engine's owner Dec 2, 2026, 3:41 PM MT; on agent/sound-limiter at b06bdb84). The talk reads the siren's
@@ -36,6 +35,7 @@ export interface SystemSet {
  */
 const soundingSpanOf = (soundBook as unknown as { soundingSpanOf?: NonNullable<TalkJoinOptions["soundingSpan"]> }).soundingSpanOf;
 
+/** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
 export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {
   // Ruling B205: where each man's lines sound from is given to the sound here, before the night starts, the
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else

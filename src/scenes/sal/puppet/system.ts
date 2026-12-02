@@ -6,12 +6,12 @@
 // His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
 // his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
 // changes only there too: a stepped puppet, never a still one.
-import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
+import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -114,6 +114,8 @@ export interface ManSystemOptions {
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
   const writesPlaces = options.places ?? true;
   const me = ch.name;
+  /** His built rows gate the game while config.game.orderedRowsWhole is true (src/core/world.ts, ROWS_WHOLE_MEN). */
+  const gatesByRows = ROWS_WHOLE_MEN.includes(me);
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
     const point = lookPointOf(target, ch, s, world, ctx);
@@ -197,7 +199,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // An action ends on a puppet step.
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    s.actionUntil = T + engineTicks;
+    if (ctx.config.game.orderedRowsWhole === true) {
+      // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
+      // action the game orders of a man who has a built row lasts the row's own length where that is longer
+      // (the scene's seconds.json, through `drawnSeconds`); where the built row is shorter, the engine's
+      // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
+      s.engineUntil = T + engineTicks;
+      const built = def.kind === "game" && gatesByRows ? drawnSeconds(ch.unit, name, v) : null;
+      if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+    }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -311,8 +323,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
       const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
       const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
-      s.queue = run.slice(1);
-      start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
+      // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
+      // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
+      // And an order that waits there is never thrown away by a later one: what waited goes first.
+      const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
+      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds(ch.unit, s.action, s.variant) !== null;
+      if (inRow) {
+        s.queue = [...s.queue, ...run];
+      } else {
+        const all = keeps ? [...s.queue, ...run] : run;
+        s.queue = all.slice(1);
+        start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+      }
       if (cards) s.cards = cards;
     } else if (T >= s.actionUntil && s.queue.length > 0) {
       const next = s.queue[0];

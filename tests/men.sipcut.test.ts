@@ -35,7 +35,10 @@ describe("a line of a man's own cuts the sip, the puff with the hand and the pea
       const t = world.tick - 1;
       for (const man of MEN) {
         const s = world.men[man];
-        const running = s.action !== "idle" && t < s.actionUntil ? s.action : null;
+        // An action that begins on the tick after `t` (his pick on the puppet step his line ends) has not begun at `t`
+        // and does not run under that line (found by the scene's fourth owner, Dec 2, 2026, 3:59 PM MT, with the
+        // scene's own seconds.json: seed 2, Sal's puff of tick 19464 against his line A5.20 that ends on 19464).
+        const running = s.action !== "idle" && t >= s.actionSince && t < s.actionUntil ? s.action : null;
         for (const l of world.talk.started) {
           if (l.speaker !== man) continue;
           if (isCut(running, s.variant)) {
