@@ -12,6 +12,7 @@ Owner of this folder: the body builder. One file here is NOT the body's: `sal.js
 bash pipeline/blender/install.sh            # Blender with no window, once
 bash pipeline/blender/sal/make_body.sh      # everything: both levels, stills, action strips, sheets
 bash pipeline/blender/sal/make_body.sh quick   # the two files and the checks only, no pictures
+npm run sal:body                            # the same as the second line
 ```
 
 It writes `out/work/sal/` (git-ignored):
@@ -20,8 +21,9 @@ It writes `out/work/sal/` (git-ignored):
 | --- | --- |
 | `sal-body.film.glb`, `sal-body.rough.glb` | the body at the two levels, with the skeleton and every action |
 | `record.seated.film.json`, `record.seated.rough.json`, `record.standing.film.json` | every MEASURED number of a build |
-| `outline.json`, `eyes_v1.json` | the outline against P1, the head's place in the view room.v1 |
+| `outline.json`, `eyes_v1.json`, `frame_v1.json` | the outline against P1, the head's place in the view room.v1, sizes in the frame beside V1 |
 | `stills/`, `sheets/` | pictures for the reviewers |
+| `same.json` | the sha256 of the film file built twice from the same input |
 
 ## The files here
 
@@ -33,8 +35,10 @@ It writes `out/work/sal/` (git-ignored):
 | `actions.py` | poses the puppet from `actions.json`, runs the checks, writes the actions into the glb as step keys |
 | `outline.py` | the silhouette of the build against a copy of P1, at each twentieth of the height |
 | `eyes_v1.py` | where his head lands in the view room.v1 for two seat numbers, beside V1 |
+| `frame_v1.py` | how big he and the table stand in V1 and in the build from V1's camera (shares of the frame) |
 | `make_sheets.py` | the sheets (copies of P1 and V1 beside the build; the strips of each action) |
 | `make_body.sh` | the one command |
+| `results.py` | writes `RESULTS.md` from the records of the last build (no number is typed by hand) |
 | `RESULTS.md`, `HANDOVER.md` | what was measured; what is next |
 
 ## Names (for the helper who puts the look's materials on by name)

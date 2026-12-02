@@ -28,7 +28,8 @@
     "film": 1.0,
     "rough": 0.5
   },
-  "hipAboveSeatM": 0.1,
+  "hipAboveSeatM": 0.023,
+  "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md.",
   "eyeForwardOfHipsM": 0.125,
   "headMount": {
     "node": "sal_head_mount",

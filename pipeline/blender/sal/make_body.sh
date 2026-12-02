@@ -2,7 +2,7 @@
 # Sal's body, everything from text, with one command (from the repo's root):
 #
 #   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets
-#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 20 s)
+#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 35 s)
 #
 # Reads config/showcase.json, pipeline/blender/sal/body.json, actions.json, and (read only) sal.json and the head's
 # file. Writes out/work/sal/ (git-ignored). Needs Blender: bash pipeline/blender/install.sh
@@ -14,7 +14,7 @@ HERE=pipeline/blender/sal
 OUT=out/work/sal
 HEAD=out/work/look/ict_facekit
 MODE="${1:-all}"
-run() { "$BL" --background --factory-startup --python "$HERE/build_body.py" -- config/showcase.json "$HERE/body.json" "$OUT" "$@" 2>&1 | grep -E "RECORD|Error|Traceback|  File|CARDS" || true; }
+run() { "$BL" --background --factory-startup --python "$HERE/build_body.py" -- config/showcase.json "$HERE/body.json" "$OUT" "$@" 2>&1 | grep -E "RECORD|Error|Traceback|  File" || true; }
 
 mkdir -p "$OUT/ref"
 # the head (the head builder's script): built only when its file is missing; the body measures it, never changes it
@@ -31,17 +31,32 @@ for k in ('P1', 'L', 'V1', 'T', 'F1'):
     if os.path.exists(src) and not os.path.exists(dst):
         shutil.copyfile(src, dst)
 PY
+# the same input must give the same file: the film file is built a second time and the two sha256 are kept
+same() {
+  local first second
+  first=$(sha256sum "$OUT/sal-body.film.glb" | cut -d' ' -f1)
+  run --pose=seated --level=film --export --actions=$HERE/actions.json > /dev/null
+  second=$(sha256sum "$OUT/sal-body.film.glb" | cut -d' ' -f1)
+  echo "{\"first\": \"$first\", \"second\": \"$second\"}" > "$OUT/same.json"
+  cat "$OUT/same.json"
+}
 if [ "$MODE" = quick ]; then
   run --pose=seated --level=film --export --actions=$HERE/actions.json
   run --pose=seated --level=rough --export --actions=$HERE/actions.json
+  same
   exit 0
 fi
 run --pose=standing --level=film --stills
 run --pose=seated --level=film --export --stills --strips --samples=12 --actions=$HERE/actions.json
 run --pose=seated --level=rough --export --actions=$HERE/actions.json
-run --pose=seated --level=film --stills --hipAboveSeat=0.023 --actions=$HERE/actions.json
+# the other seat number (0.10, the first try), for the six numbers of the V1 measure: stills only, no file
+run --pose=seated --level=film --stills --hipAboveSeat=0.1 --actions=$HERE/actions.json
 python3 $HERE/outline.py $OUT | head -8
 python3 $HERE/eyes_v1.py $OUT > /dev/null
+python3 $HERE/frame_v1.py $OUT > /dev/null
 python3 $HERE/make_sheets.py $OUT body
 python3 $HERE/make_sheets.py $OUT actions
+same
+# the record of what was measured, written from the records of this build
+python3 $HERE/results.py $OUT
 ls -la $OUT/*.glb $OUT/sheets

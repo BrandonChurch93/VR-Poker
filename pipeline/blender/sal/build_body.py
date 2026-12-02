@@ -1037,7 +1037,6 @@ def cards_standin():
     bpy.context.view_layer.update()
     h = [o for o in bpy.data.objects if o.name == 'sal_hold_L'][0].matrix_world.translation
     S = B['stills']['cards']
-    print('CARDS at', [round(x, 3) for x in h])
     out = []
     m = make_material('standin_card', tuple(S['colour']))
     for i, deg in enumerate(S['fanDeg']):
