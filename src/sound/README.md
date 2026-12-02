@@ -193,8 +193,11 @@ A piece that plays through a band is levelled by its loudness after that band. T
   `bed.radio_static` play through `TUNING.radioBandHz` (300 to 3400 Hz). `tape.donnie` plays through
   `TUNING.tapeBandHz` (90 to 9000 Hz). The graph and the level read this one answer.
 - `gainDbOf(cls, piece, mix, through)` (`levels.ts`) reads `lufsAfterBand` when `through` names a band.
-  A piece with `lufs` and no `lufsAfterBand` is an error that names the row. The live player throws it
-  when the row is started. A piece with no loudness at all is the row with no level, as before (M31).
+  A piece with `lufs` and no `lufsAfterBand` is an error that names the row and the band. A piece with
+  no loudness at all is the row with no level, as before (M31).
+- The check at load: `checkBands(manifest, mix)` (`player.ts`) runs in `sound.prepare()` once the list
+  is read. It throws that error before a night starts; `prepare()` rejects and the error goes to the
+  log. The same error is thrown when such a row is started, should a list change after load.
 - A plain sound is set by no loudness. A band changes nothing for it (`tape.hiss`).
 - MEASURED from the list on 2 December 2026 (`tests/livesound.levels.test.ts`): the four songs after
   the band and the gain all stand at -37.00 LUFS, 0.00 dB apart. By the rule before M39 they stood

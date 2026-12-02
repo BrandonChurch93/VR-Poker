@@ -5,7 +5,10 @@ import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 import { config } from "../src/core/config";
 import { BED_IDS } from "../src/sound/book";
-import { bandOf, liveLevelOf } from "../src/sound/player";
+import { createSound } from "../src/sound/index";
+import { bandOf, checkBands, liveLevelOf } from "../src/sound/player";
+import { FakeAudio } from "../src/sound/testing/fake-audio";
+import { madeUpSite } from "../src/sound/testing/night";
 import { TUNING } from "../src/sound/tuning";
 import { readManifest, type Manifest } from "../src/sound/manifest";
 import { bedIdsFrom, classOf, fallsWithDistance, gainDbOf, isBedRow, plainDbOf, targetLufsOf, type LevelClass } from "../src/sound/levels";
@@ -302,6 +305,29 @@ describe("levelled as heard: a piece that plays through a band (M39)", () => {
     expect(through.length).toBeGreaterThanOrEqual(config.music.radio.length + 1);
     expect(without, "pieces that play through a band with no lufsAfterBand on the list").toEqual([]);
     for (const r of through) expect(() => liveLevelOf(r, { lufs: r.lufs, peakDb: r.peakDb, lufsAfterBand: r.lufsAfterBand }, mix), r.id).not.toThrow();
+  });
+  it("the check at load: the real list passes; a list with a song, the static or the tape through a band and no lufsAfterBand stops with the error that names the row", () => {
+    expect(() => checkBands(shippedList(), mix)).not.toThrow();
+    const listOf = (id: string, kind: string, piece: Record<string, number>) => ({ version: 2, sets: {}, items: { "cards.deal": { kind: "sound", pieces: [{ file: "sfx/cards.deal", seconds: 1, lufs: -30 }] }, "A1.01": { kind: "line", pieces: [{ file: "voice/A1.01", seconds: 2, lufs: -20, peakDb: -3 }] }, [id]: { kind, pieces: [{ file: `x/${id}`, seconds: 9, ...piece }] } } }) as unknown as Manifest;
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { lufs: -22 }), mix)).toThrow(/radio\.apero_hour.*300 to 3400 Hz.*lufsAfterBand/s);
+    expect(() => checkBands(listOf("bed.radio_static", "loop", { lufs: -43.2 }), mix)).toThrow(/bed\.radio_static.*300 to 3400 Hz.*lufsAfterBand/s);
+    expect(() => checkBands(listOf("tape.donnie", "music", { lufs: -23.4 }), mix)).toThrow(/tape\.donnie.*90 to 9000 Hz.*lufsAfterBand/s);
+    // With the number: no error. With no loudness at all: no error either, it is M31's row with no level.
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { lufs: -22, lufsAfterBand: -27.59 }), mix)).not.toThrow();
+    expect(() => checkBands(listOf("radio.apero_hour", "music", { peakDb: -2 }), mix)).not.toThrow();
+    // A bed that plays through no band needs no such number.
+    expect(() => checkBands(listOf("bed.street", "loop", { lufs: -31.5 }), mix)).not.toThrow();
+  });
+  it("the check at load, in the page's own start: prepare() stops with that error and says it to the log; with the number it is ready", async () => {
+    const song = config.music.radio[0].id;
+    const said: string[] = [];
+    const bad = madeUpSite({ listed: { [song]: [{ lufs: -22, peakDb: -2 }] } });
+    const stopped = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: bad.fetchBytes, log: (t) => said.push(t) }, { shipped: true });
+    await expect(stopped.prepare()).rejects.toThrow(new RegExp(`${song.replace(".", "\\.")}.*300 to 3400 Hz.*lufsAfterBand`, "s"));
+    expect(said.some((t) => t.includes(song) && t.includes("lufsAfterBand"))).toBe(true);
+    const good = madeUpSite({ listed: { [song]: [{ lufs: -22, lufsAfterBand: -27.59, peakDb: -2 }] } });
+    const ready = createSound({ makeAudio: () => new FakeAudio(), fetchBytes: good.fetchBytes, log: () => {} }, { shipped: true });
+    expect((await ready.prepare()).state).toBe("ready");
   });
   it("the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices", () => {
     const list = shippedList();

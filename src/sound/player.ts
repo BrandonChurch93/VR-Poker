@@ -26,6 +26,7 @@ import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLik
 import { BED_IDS } from "./book";
 import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
+import type { Manifest } from "./manifest";
 import { placeOf } from "./places";
 import { roomEars } from "./room";
 import { TUNING } from "./tuning";
@@ -134,6 +135,22 @@ export const liveLevelOf = (row: Pick<SoundEvent, "id" | "kind" | "source">, pie
   // Levelled as heard (addendum 011, M39): a row that plays through a band is set by the list's lufsAfterBand.
   const answer = gainDbOf(levelClassOf(row), piece, mix, { band: bandOf(row), id: row.id });
   return answer.class === "radio" && isTape(row) ? { ...answer, gainDb: answer.gainDb + TUNING.tapeAboveRadioDb, targetLufs: (answer.targetLufs as number) + TUNING.tapeAboveRadioDb } : answer;
+};
+
+/**
+ * THE CHECK AT LOAD (the lead's word, 2 December 2026; M39): every piece of the list that plays
+ * through a band and has a loudness has its loudness after the band too. Else it throws the error
+ * of `gainDbOf`, which names the row and the band, before a night starts and not in the middle of
+ * one. The list tells the band by the item's id and kind alone: what goes out of the small speaker.
+ * A piece with no loudness at all is not this error (M31: the row with no level, named and counted).
+ */
+export const checkBands = (manifest: Manifest, mix: MixLevels): void => {
+  for (const [id, item] of Object.entries(manifest.items)) {
+    if (item.kind === "line") continue;
+    const row = { id, kind: item.kind === "music" ? ("music" as const) : ("sound" as const), source: null };
+    if (bandOf(row) === null) continue;
+    for (const piece of item.pieces) liveLevelOf(row, piece, mix);
+  }
 };
 
 /**
