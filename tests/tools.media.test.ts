@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, OWN, plainRow, integratedLufs, truePeakDb, placeOf, classOf, voicesOf, renderMix, wavBytes } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { candidates, listenerOf, mixTake, soundLogOf } from "../tools/mix.mjs";
+import { CUT_FADE, candidates, decode, listenerOf, mixTake, pieceOf, readManifest, soundLogOf, whyNot } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { chunksOf, planOf, whereOf, signatureOf, busyClips } from "../tools/clip.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -154,15 +154,116 @@ describe("the mixer", () => {
 
 describe("mix", () => {
   const take = (events: unknown[], ticks = 120) => ({ format: "vr-poker-take", version: 1, preset: "test.sound", seed: 7, ticks, hands: [], clock: { tickHz: 60, physicsSubsteps: 2, captureFps: 30, puppetStepHz: 15, faceStepHz: 15 }, tracks: {}, events, disturbances: [] });
-  it("reads the WAV sources under audio/, the remake of a take first, never the files that ship", () => {
-    const base = "/repo";
-    expect(candidates(plainRow({ tick: 0, id: "chip.felt", take: 2 }), cfg, { base })).toEqual(["/repo/audio/sfx/source/chip.felt.take3.remake.wav", "/repo/audio/sfx/source/chip.felt.take3.wav"]);
-    expect(candidates(plainRow({ tick: 0, id: "sal.hello", kind: "line" }), cfg, { base })[0]).toBe("/repo/audio/voice/source/sal.hello.take1.wav");
-    const piece = cfg.music.radio[0];
-    expect(candidates(plainRow({ tick: 0, id: piece.id, kind: "music" }), cfg, { base })).toEqual([join(base, cfg.music.sourceDir, piece.file)]);
-    expect(candidates(plainRow({ tick: 0, id: "chip.felt" }), cfg, { base, sounds: "/s" }).slice(0, 2)).toEqual(["/s/chip.felt.take1.wav", "/s/chip.felt.wav"]);
-    for (const row of [{ tick: 0, id: "a" }, { tick: 0, id: "b", kind: "line" }, { tick: 0, id: piece.id, kind: "music" }]) for (const f of candidates(plainRow(row), cfg, { base })) expect(f).not.toContain("public/");
+  // A made-up repo: a list of what ships whose two pieces of one sound lie in one source file, one line the list
+  // holds and one it does not hold yet, and files under the old built names that must never be read.
+  const madeUp = () => {
+    const base = join(dir, "repo");
+    const put = (path: string, bytes: Buffer | string) => {
+      mkdirSync(dirname(join(base, path)), { recursive: true });
+      writeFileSync(join(base, path), bytes);
+    };
+    const wav = (parts: Array<[number, number, number, number]>, seconds: number) => {
+      const x = new Float32Array(Math.round(seconds * RATE));
+      for (const [from, to, hz, db] of parts) x.set(sine(hz, to - from, db), Math.round(from * RATE));
+      return wavBytes(x, x);
+    };
+    put("audio/sfx/source/tick.x.take1.remake.wav", wav([[0.5, 0.7, 440, -12], [1.5, 1.8, 880, -12]], 2.5));
+    put("audio/sfx/source/tail.x.take1.wav", wav([[0, 1, 300, -12]], 1));
+    put("audio/sfx/source/tick.y.take1.wav", wav([[0, 0.2, 500, -12]], 0.2));
+    put("audio/voice/cuts/L1.01.wav", wav([[0, 0.5, 200, -12]], 0.5));
+    put("audio/voice/cuts/L2.02.wav", wav([[0, 0.4, 250, -12]], 0.4));
+    put("audio/voice/source/L3.03.take1.wav", wav([[0, 0.4, 250, -12]], 0.4));
+    put("outside.wav", wav([[0, 0.2, 500, -12]], 0.2));
+    const piece = (id: string, index: number, source: string) => ({ file: `sfx/${id}`, seconds: 0.2, loop: null, index, id, take: 1, source });
+    put("public/audio/manifest.json", JSON.stringify({
+      version: 1,
+      items: {
+        "tick.x": { kind: "sound", pieces: [piece("tick.x.1", 0, "audio/sfx/source/tick.x.take1.remake.wav"), piece("tick.x.2", 1, "audio/sfx/source/tick.x.take1.remake.wav")] },
+        "tail.x": { kind: "sound", pieces: [piece("tail.x", 0, "audio/sfx/source/tail.x.take1.wav")] },
+        "gone.x": { kind: "sound", pieces: [piece("gone.x", 0, "audio/sfx/source/gone.x.take1.wav")] },
+        "out.x": { kind: "sound", pieces: [piece("out.x.1", 0, "../outside.wav"), piece("out.x.2", 1, join(base, "outside.wav"))] },
+        "L1.01": { kind: "line", pieces: [{ file: "voice/L1.01", seconds: 0.5, loop: null, index: 0, id: "L1.01", take: 1, source: "audio/voice/cuts/L1.01.wav" }] },
+      },
+      record: {
+        sfx: [
+          { id: "tick.x.1", gainDb: 0, cut: { start: 0.5, end: 0.7 }, seconds: 0.2 },
+          { id: "tick.x.2", gainDb: -6, cut: { start: 1.5, end: 1.8 }, seconds: 0.3 },
+          { id: "tail.x", gainDb: 0, seconds: 0.25 },
+        ],
+        voice: [{ id: "L1.01", gainDb: 0, seconds: 0.5 }],
+      },
+    }));
+    return base;
+  };
+  it("reads each piece's source from the list of what ships and never builds its path; a line's cut from audio/voice/cuts; never the files that ship", () => {
+    const base = madeUp();
+    const manifest = readManifest(base);
+    expect(readManifest(join(dir, "no-repo"))).toBeNull();
+    const of = (row: Record<string, unknown>, o: Record<string, unknown> = {}) => candidates(plainRow({ tick: 0, ...row }), cfg, { base, manifest, ...o });
+    // The row's `take` is the piece's `index`; the record says which stretch of the source the piece is.
+    expect(of({ id: "tick.x", take: 1 })).toEqual([{ file: join(base, "audio/sfx/source/tick.x.take1.remake.wav"), cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3, by: "the list's source" }]);
+    expect(of({ id: "tick.x" })[0]).toMatchObject({ cut: { start: 0.5, end: 0.7 }, gainDb: 0 });
+    // A sound the list does not hold has no file, though one lies under the name the mix used to build.
+    expect(existsSync(join(base, "audio/sfx/source/tick.y.take1.wav"))).toBe(true);
+    expect(of({ id: "tick.y" })).toEqual([]);
+    expect(of({ id: "tick.x", take: 5 })).toEqual([]);
+    expect(candidates(plainRow({ tick: 0, id: "tick.x" }), cfg, { base })).toEqual([]);
+    // A source that is not a path inside the repo is not read.
+    expect(of({ id: "out.x" })).toEqual([]);
+    expect(of({ id: "out.x", take: 1 })).toEqual([]);
+    // A line: the list's source; a line the list does not hold yet: its cut, and never audio/voice/source.
+    expect(of({ id: "L1.01", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L1.01.wav"), cut: null, gainDb: 0, seconds: 0.5, by: "the list's source" }]);
+    expect(of({ id: "L2.02", kind: "line" })).toEqual([{ file: join(base, "audio/voice/cuts/L2.02.wav"), cut: null, gainDb: 0, seconds: null, by: "audio/voice/cuts" }]);
+    expect(of({ id: "L3.03", kind: "line" }).map((c: { file: string }) => c.file)).toEqual([join(base, "audio/voice/cuts/L3.03.wav")]);
+    const music = cfg.music.radio[0];
+    expect(of({ id: music.id, kind: "music" })).toEqual([{ file: join(base, cfg.music.sourceDir, music.file), cut: null, gainDb: 0, seconds: null, by: "music in the config" }]);
+    // --sounds DIR is looked in first.
+    expect(of({ id: "tick.x" }, { sounds: "/s" }).map((c: { file: string }) => c.file)).toEqual(["/s/tick.x.take1.wav", "/s/tick.x.wav", join(base, "audio/sfx/source/tick.x.take1.remake.wav")]);
+    for (const row of [{ id: "tick.x" }, { id: "L1.01", kind: "line" }, { id: "L2.02", kind: "line" }, { id: music.id, kind: "music" }]) for (const c of of(row)) expect(c.file).not.toContain("public/");
+    expect(whyNot(plainRow({ tick: 0, id: "tick.y" }), { manifest })).toContain("does not hold this sound");
+    expect(whyNot(plainRow({ tick: 0, id: "tick.x", take: 5 }), { manifest })).toContain("none with index 5");
+    expect(whyNot(plainRow({ tick: 0, id: "tick.y" }))).toContain("no list of what ships");
+    expect(whyNot(plainRow({ tick: 0, id: "L3.03", kind: "line" }), { manifest })).toContain("audio/voice/cuts has no cut of it");
   });
+  it("plays the piece and not the whole source: the stretch the record names, at the level it ships at, when the row says and not later", () => {
+    const base = madeUp();
+    const source = decode(join(base, "audio/sfx/source/tick.x.take1.remake.wav"));
+    expect(source).toHaveLength(2.5 * RATE);
+    // A file of two channels that are the same is read at the level of either, not 3 dB over it.
+    expect(20 * Math.log10(source.reduce((m: number, v: number) => Math.max(m, Math.abs(v)), 0))).toBeCloseTo(-12, 1);
+    const piece = pieceOf(source, { cut: { start: 1.5, end: 1.8 }, gainDb: -6 });
+    expect(piece).toHaveLength(0.3 * RATE);
+    const mid = (x: Float32Array) => 20 * Math.log10(rms(x, Math.round(0.05 * RATE), x.length - Math.round(0.05 * RATE)));
+    // 6 dB under the same stretch of the source as it was decoded.
+    expect(mid(piece)).toBeCloseTo(mid(source.slice(1.5 * RATE, 1.8 * RATE)) - 6, 1);
+    expect(mid(piece)).toBeGreaterThan(-40);
+    expect(piece[0]).toBe(0);
+    expect(Math.abs(piece[piece.length - 1])).toBeLessThan(1e-3);
+    expect(CUT_FADE).toEqual({ in: 0.005, out: 0.02 });
+    // No cut and no gain: the file as it is. A length the record names shorter than the file: it stops there.
+    expect(pieceOf(source)).toBe(source);
+    expect(pieceOf(source, { seconds: 0.25 })).toHaveLength(0.25 * RATE);
+    const take2 = take([{ tick: 6, id: "tick.x", take: 1 }, { tick: 6, id: "tick.y" }, { tick: 6, id: "gone.x" }, { tick: 6, id: "L3.03", kind: "line" }, { tick: 60, id: "L2.02", kind: "line" }, { tick: 90, id: "tail.x" }], 180);
+    const m = mixTake(take2, cfg, { base, reverb: false });
+    expect(m.list).toContain("manifest.json");
+    expect(m.stats).toMatchObject({ played: 3, skipped: 3, silent: false });
+    expect(m.used["sound|tick.x|1"]).toMatchObject({ by: "the list's source", cut: { start: 1.5, end: 1.8 }, gainDb: -6, seconds: 0.3 });
+    expect(m.used["sound|tick.x|1"].file).toContain("audio/sfx/source/tick.x.take1.remake.wav");
+    expect(m.used["line|L2.02|0"]).toMatchObject({ by: "audio/voice/cuts", cut: null, seconds: 0.4 });
+    expect(m.used["sound|tail.x|0"]).toMatchObject({ cut: null, seconds: 0.25 });
+    expect(Object.keys(m.missing).sort()).toEqual(["line|L3.03|0", "sound|gone.x|0", "sound|tick.y|0"]);
+    expect(m.missing["sound|gone.x|0"]).toContain("the list's source of this piece is not there");
+    // The piece is 0.3 s long and starts at tick 6 (0.1 s): heard from 0.1 to 0.4 s and silent after, where the
+    // whole source (2.5 s, its two sounds at 0.5 and 1.5 s) would still be sounding at 0.6 to 0.8 s.
+    const at = (from: number, to: number) => rms(m.left, Math.round(from * RATE), Math.round(to * RATE));
+    expect(at(0.15, 0.35)).toBeGreaterThan(0.001);
+    expect(at(0.45, 0.95)).toBe(0);
+    expect(at(1.0, 1.35)).toBeGreaterThan(0.001); // the line, 1.0 to 1.4 s
+    expect(at(1.55, 1.7)).toBeGreaterThan(0.001); // tail.x, 1.5 to 1.75 s
+    expect(at(1.8, 3.0)).toBe(0);
+    const again = mixTake(take2, cfg, { base, reverb: false });
+    expect(sha256(wavBytes(again.left, again.right))).toBe(sha256(wavBytes(m.left, m.right)));
+  }, slow);
   it("hears from the take's head when it has one, else from the seat", () => {
     const t = { ...take([]), ticks: 2, tracks: { head: { width: 6, rows: [0, 1, 2, 0, 0, 0, 3, 4, 5, 0, 0, 0, 6, 7, 8, 0, 0, 0] } } };
     expect(listenerOf(t, cfg)(1)).toEqual([3, 4, 5]);
