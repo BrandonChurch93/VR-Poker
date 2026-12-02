@@ -464,6 +464,7 @@ def make(levels):
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
     even_under_the_lip(H)
+    lips_out_of_the_cigar(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
     for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
@@ -751,7 +752,7 @@ def builder_shapes(H):
         # the film cigar then ended 4.1 mm from the skin beside it (10.4 before) but the rough one 15.1 mm (1.7 before)
         # and the face player's test failed on the rough head. The ride is read by ride_ring() below instead.
         ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
-        H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
+        H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner, hz=hz, up=up, side=side, clench=d)
         hold = cg.get("lipsHold")
         if hold:
             # the lips keep hold of it: in a small collar round the cigar every other shape moves the lips as one piece,
@@ -1007,6 +1008,58 @@ def stretch_table(H, names):
                          worst_normal=[round(float(x), 3) for x in np.cross(V[tris[worst, 1]] - V[tris[worst, 0]], V[tris[worst, 2]] - V[tris[worst, 0]])
                                        / (2 * area[worst])]))
     return rows
+
+
+def lips_out_of_the_cigar(H):
+    """the fold at frame 68 (the notch at the cigar's upper inner rim). The collar lets the lips go on the side of the
+    cigar that faces the middle of the face, and a shape that brings a lip toward it there (viseme_U) took the lip
+    into the cigar: the cigar's rim stood through the lip as a small point. Here, shape by shape, with the clench on
+    and the cigar at its ride for that shape, no skin point lies deeper in the cigar than the clench alone left it,
+    and a point the clench left outside stays outside by a margin: it is pushed straight out from the cigar's middle
+    line. cigar.lipsHold.neverDeeper: marginM; anglesDeg [from, to] round the cigar (0 toward the corner, 90 up or
+    down, 180 toward the middle of the face): nothing below the first, whole from the second; without it all round.
+    SWITCHED OFF on 2 December (ruling B219): sal.json carries no neverDeeper key, the numbers tried are under
+    neverDeeperTried and in HANDOVER.md. It is not put on without a ruling: the open jaw's rows got worse."""
+    c = MANCFG.get("cigar") or {}
+    spec, cg = (c.get("lipsHold") or {}).get("neverDeeper"), H.get("cigar")
+    if not spec or not cg or "hold_ride" not in cg:
+        return
+    V, sh, ax, a0, hz, up = H["verts"], H["shapes"], cg["axis"], cg["a0"], cg["hz"], cg["up"]
+    r, ins = c["radiusM"] * 0.96, c["insideM"]
+    st_t = np.array([-ins, -ins + c.get("endTaperM", 0.006), 1.0])
+    st_r = np.array([0.45 * r, r, r])
+    dcl = cg["clench"]
+
+    def depth(P, a):
+        rel = P - a
+        t = rel @ ax
+        q = rel - t[:, None] * ax[None]
+        rho = np.linalg.norm(q, axis=1)
+        dep = np.where((t > -ins) & (t < c["lengthM"] * 0.4), np.interp(t, st_t, st_r) - rho, -1.0)
+        return dep, q, rho
+
+    pts = np.where((H["part"] == "skin") & (np.linalg.norm((V + dcl - a0) - ((V + dcl - a0) @ ax)[:, None] * ax[None], axis=1) < 2.5 * r) & (np.abs((V + dcl - a0) @ ax) < 0.03))[0]
+    dep0 = depth(V[pts] + dcl[pts], a0)[0]
+    aim = np.maximum(dep0, -spec["marginM"])
+    rec, total = {}, 0
+    for k in list(sh):
+        if k == c["shape"] or not sh[k][pts].any():
+            continue
+        dep1, q, rho = depth(V[pts] + dcl[pts] + sh[k][pts], a0 + ride_vec(H, k))
+        w = np.ones(len(pts))
+        if "anglesDeg" in spec:
+            phi = np.degrees(np.arctan2(np.abs(q @ up), -cg["side"] * (q @ hz)))
+            w = SC.smooth(spec["anglesDeg"][0], spec["anglesDeg"][1], phi)
+        push = np.maximum(dep1 - aim, 0.0) * w
+        hit = push > 1e-5
+        if not hit.any():
+            continue
+        out = np.where(rho[:, None] > 1e-6, q / np.maximum(rho, 1e-9)[:, None], up[None])
+        sh[k][pts[hit]] += out[hit] * push[hit][:, None]
+        rec[k] = [int(hit.sum()), round(float(push.max()) * 1000, 2)]
+        total += int(hit.sum())
+    REC["lips_out_of_the_cigar"] = dict(points_read=int(len(pts)), margin_mm=spec["marginM"] * 1000, shapes_changed=len(rec), points_pushed_in_all=total,
+                                        by_shape_points_and_furthest_mm=dict(sorted(rec.items(), key=lambda kv: -kv[1][1])))
 
 
 def even_under_the_lip(H):
