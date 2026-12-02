@@ -35,6 +35,8 @@
     "parts:made": "node parts/make-parts.mjs --check",
     "mix": "node tools/mix.mjs",
     "clip": "node tools/clip.mjs",
+    "sampler": "node tools/sampler.mjs",
+    "talkreview": "node tools/talkreview.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
