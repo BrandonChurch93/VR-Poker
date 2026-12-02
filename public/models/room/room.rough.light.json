@@ -1,0 +1,47 @@
+{
+ "set": "rough",
+ "size": 2048,
+ "samples": 48,
+ "smoothTexels": 2.0,
+ "unwrapSeconds": 0.2,
+ "channels": {
+  "lamp": "r",
+  "neon": "g",
+  "fill": "b"
+ },
+ "encoding": "channel = sqrt(value / top)",
+ "objects": [
+  "room.walls",
+  "room.floor",
+  "room.door",
+  "room.kegs",
+  "room.crates",
+  "room.shelf",
+  "room.fan",
+  "room.neon-sign",
+  "room.dartboard",
+  "room.radio",
+  "room.phone",
+  "room.calendar"
+ ],
+ "uv": "TEXCOORD_0",
+ "groups": {
+  "lamp": {
+   "seconds": 161.2,
+   "top": 1.503481,
+   "mean": 0.153713
+  },
+  "neon": {
+   "seconds": 217.2,
+   "top": 4.759099,
+   "mean": 0.038995
+  },
+  "fill": {
+   "seconds": 74.6,
+   "top": 1.0,
+   "mean": 0.424595
+  }
+ },
+ "heldShare": 0.4544,
+ "bytes": 2056626
+}

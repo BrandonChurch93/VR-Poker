@@ -1,0 +1,47 @@
+{
+ "set": "film",
+ "size": 2048,
+ "samples": 48,
+ "smoothTexels": 2.0,
+ "unwrapSeconds": 0.5,
+ "channels": {
+  "lamp": "r",
+  "neon": "g",
+  "fill": "b"
+ },
+ "encoding": "channel = sqrt(value / top)",
+ "objects": [
+  "room.walls",
+  "room.floor",
+  "room.door",
+  "room.kegs",
+  "room.crates",
+  "room.shelf",
+  "room.fan",
+  "room.neon-sign",
+  "room.dartboard",
+  "room.radio",
+  "room.phone",
+  "room.calendar"
+ ],
+ "uv": "TEXCOORD_0",
+ "groups": {
+  "lamp": {
+   "seconds": 176.4,
+   "top": 1.465805,
+   "mean": 0.148987
+  },
+  "neon": {
+   "seconds": 233.3,
+   "top": 5.457541,
+   "mean": 0.041376
+  },
+  "fill": {
+   "seconds": 77.1,
+   "top": 0.999938,
+   "mean": 0.411674
+  }
+ },
+ "heldShare": 0.4201,
+ "bytes": 2117567
+}
