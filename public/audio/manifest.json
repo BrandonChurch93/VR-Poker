@@ -93,6 +93,27 @@
     }
    ]
   },
+  "neon.flicker": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/neon.flicker.1",
+     "seconds": 1.39,
+     "loop": null,
+     "peakDb": -11,
+     "id": "neon.flicker.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/neon.flicker.2",
+     "seconds": 1.16,
+     "loop": null,
+     "peakDb": -11.1,
+     "id": "neon.flicker.2",
+     "take": 1
+    }
+   ]
+  },
   "bed.street": {
    "kind": "loop",
    "pieces": [
@@ -1325,11 +1346,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "neon.flicker",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -1891,6 +1907,128 @@
         "PASS: the shipped file decodes: 768000 samples at 48000 Hz",
         "PASS: the shipped file's length: 16.000 s on disk against 16.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -29.6 dB against -29.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "neon.flicker.1",
+    "row": "neon.flicker",
+    "kind": "perf",
+    "group": "beds",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/neon.flicker.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.05,
+     "end": 1.44
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.36
+    },
+    "seconds": 1.39,
+    "held": 1,
+    "loudDb": -24.1,
+    "brightHz": 6963,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/neon.flicker.1.ogg",
+      "bytes": 26750,
+      "sha256": "4b6f03d351336049",
+      "seconds": 1.39,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -11,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.390 s on disk against 1.390 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.1 dB against -11.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/neon.flicker.1.mp3",
+      "bytes": 34580,
+      "sha256": "7c1968fb1fddffdf",
+      "seconds": 1.39,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.390 s on disk against 1.390 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.8 dB against -11.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "neon.flicker.2",
+    "row": "neon.flicker",
+    "kind": "perf",
+    "group": "beds",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/source/neon.flicker.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -10.4,
+    "cut": {
+     "start": 0,
+     "end": 1.16
+    },
+    "sounding": {
+     "start": 0,
+     "end": 1.13
+    },
+    "seconds": 1.16,
+    "held": 1,
+    "loudDb": -13.7,
+    "brightHz": 5530,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/neon.flicker.2.ogg",
+      "bytes": 20606,
+      "sha256": "2d09c9dad67cb2b8",
+      "seconds": 1.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -11.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.2 dB against -11.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/neon.flicker.2.mp3",
+      "bytes": 29396,
+      "sha256": "a65922636e188b37",
+      "seconds": 1.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -11.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.3 dB against -11.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
        ]
       }
      }
@@ -8636,11 +8774,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "neon.flicker",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
