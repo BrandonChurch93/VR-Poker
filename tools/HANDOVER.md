@@ -34,6 +34,8 @@ None of these is on main when this is written. They wait for the sound join, whi
 
 The whole `npx vitest run`, alone on the machine, 8:39:47 to 8:46:15 AM MT, on this branch's code as pushed (808c53d with the browser's option and its test; main's join 27 not yet merged in): 122 files: 120 pass, 1 skipped, 1 FAILED. 1,361 tests: 1,350 pass, 10 skipped, 1 FAILED. 387.0 s.
 
+The same once more on 3734577 (the same code with main's join 27, c9eda71, merged in), alone, 8:47:59 to 8:54:49 AM MT: 125 files: 122 pass, 2 skipped, 1 FAILED. 1,375 tests: 1,360 pass, 14 skipped, 1 FAILED. 408.9 s. The same one test.
+
 The one failure is not a tools test and is not mended by me: tests/livesound.levels.test.ts (the sound engine's), "gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's". Three radio songs stand apart: radio.last_kiss_goodnight 2.61 dB, radio.apero_hour 5.59 dB, radio.niles_blues 5.22 dB. Cause, MEASURED by the join: this branch has the mixer's side of M39 (a song levelled after its band) and not the page's, which is on agent/sound-m39. On the second scratch join, with agent/sound-m39 in, the same test passed and the whole run had no failure (next paragraph). So this branch is whole only together with agent/sound-m39 and agent/pipeline-sound: the one sound join. Nothing was relaxed and no test was weakened.
 
 tsc: exit 0 at every push.
