@@ -3173,6 +3173,21 @@
     }
    ]
   },
+  "camera.charge": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/camera.charge",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -3.7,
+     "index": 0,
+     "id": "camera.charge",
+     "take": 1,
+     "source": "audio/sfx/cuts/camera.charge.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -25912,6 +25927,58 @@
      },
      "steps": 1,
      "held": true
+    }
+   },
+   {
+    "id": "camera.charge",
+    "row": "camera.charge",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/camera.charge.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "camera.charge.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 3
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/camera.charge.ogg",
+      "bytes": 62029,
+      "sha256": "766a3c6ec151c435",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.3 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/camera.charge.mp3",
+      "bytes": 73172,
+      "sha256": "09a7a1117bf653de",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
     }
    }
   ],
