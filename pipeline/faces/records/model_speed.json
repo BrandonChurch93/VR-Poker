@@ -1,0 +1,793 @@
+{
+ "what": "Phase 0: speed and inputs/outputs of the 'model' mouth candidate. Every number here is MEASURED on this machine by pipeline/faces/measure_model.py unless a field says STATED.",
+ "measured_at_mountain_time": "2026-12-01 09:39 PM MST",
+ "model": {
+  "repo": "https://huggingface.co/myned-ai/wav2arkit_cpu",
+  "file": ".tools/models/wav2arkit_cpu/wav2arkit_cpu.onnx",
+  "bytes": {
+   "wav2arkit_cpu.onnx": 1862753,
+   "wav2arkit_cpu.onnx.data": 402063360
+  }
+ },
+ "machine": {
+  "processor": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "logical_cores": 4,
+  "cores_usable_by_this_process": 4,
+  "platform": "Linux-6.1.155-x86_64-with-glibc2.43"
+ },
+ "runtime": {
+  "name": "onnxruntime (Python), CPUExecutionProvider only",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.5.5",
+  "python": "3.12.15",
+  "available_providers": [
+   "AzureExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "threads": {
+   "intra_op_num_threads_asked": 0,
+   "meaning": "0 = onnxruntime's default, one thread per physical core (4 here)"
+  }
+ },
+ "unit": "seconds of computing per second of sound (lower is faster; 1.0 is real time)",
+ "speed": {
+  "long": {
+   "cold_disk": {
+    "clip": ".tools/speech/long_30s_16k.wav",
+    "sound_seconds": 30.0,
+    "samples": 480000,
+    "output_shape": [
+     1,
+     900,
+     52
+    ],
+    "frames_per_second_of_sound": 30.0,
+    "cold": {
+     "import_seconds": 0.0932,
+     "load_model_seconds": 0.8121,
+     "first_run_seconds": 1.2932,
+     "total_seconds": 2.1984,
+     "seconds_per_second_of_sound": 0.0733,
+     "first_run_only_seconds_per_second_of_sound": 0.0431
+    },
+    "warm": null,
+    "values": {
+     "min": 0.00010067224502563477,
+     "max": 0.6888962984085083,
+     "all_within_0_and_1": true
+    },
+    "peak_memory_mb": 1051.7,
+    "note": "operating system file cache emptied first, so the 402 MB of weights are read from disk"
+   },
+   "fresh_process": {
+    "clip": ".tools/speech/long_30s_16k.wav",
+    "sound_seconds": 30.0,
+    "samples": 480000,
+    "output_shape": [
+     1,
+     900,
+     52
+    ],
+    "frames_per_second_of_sound": 30.0,
+    "cold": {
+     "import_seconds": 0.0706,
+     "load_model_seconds": 0.3934,
+     "first_run_seconds": 1.0818,
+     "total_seconds": 1.5457,
+     "seconds_per_second_of_sound": 0.0515,
+     "first_run_only_seconds_per_second_of_sound": 0.0361
+    },
+    "warm": {
+     "runs_seconds": [
+      1.3331,
+      0.9822,
+      0.9895,
+      1.0008,
+      1.1308
+     ],
+     "runs_seconds_per_second_of_sound": [
+      0.0444,
+      0.0327,
+      0.033,
+      0.0334,
+      0.0377
+     ],
+     "median_seconds": 1.0008,
+     "median_seconds_per_second_of_sound": 0.0334
+    },
+    "values": {
+     "min": 0.00010067224502563477,
+     "max": 0.6888962984085083,
+     "all_within_0_and_1": true
+    },
+    "peak_memory_mb": 1646.6,
+    "note": "new process, model files already in the operating system's file cache"
+   }
+  },
+  "short": {
+   "cold_disk": {
+    "clip": ".tools/speech/short_3s_16k.wav",
+    "sound_seconds": 3.0,
+    "samples": 48000,
+    "output_shape": [
+     1,
+     90,
+     52
+    ],
+    "frames_per_second_of_sound": 30.0,
+    "cold": {
+     "import_seconds": 0.0899,
+     "load_model_seconds": 0.569,
+     "first_run_seconds": 0.1438,
+     "total_seconds": 0.8027,
+     "seconds_per_second_of_sound": 0.2676,
+     "first_run_only_seconds_per_second_of_sound": 0.0479
+    },
+    "warm": null,
+    "values": {
+     "min": 0.00010833144187927246,
+     "max": 0.5882596373558044,
+     "all_within_0_and_1": true
+    },
+    "peak_memory_mb": 521.4,
+    "note": "operating system file cache emptied first, so the 402 MB of weights are read from disk"
+   },
+   "fresh_process": {
+    "clip": ".tools/speech/short_3s_16k.wav",
+    "sound_seconds": 3.0,
+    "samples": 48000,
+    "output_shape": [
+     1,
+     90,
+     52
+    ],
+    "frames_per_second_of_sound": 30.0,
+    "cold": {
+     "import_seconds": 0.073,
+     "load_model_seconds": 0.4392,
+     "first_run_seconds": 0.118,
+     "total_seconds": 0.6302,
+     "seconds_per_second_of_sound": 0.2101,
+     "first_run_only_seconds_per_second_of_sound": 0.0393
+    },
+    "warm": {
+     "runs_seconds": [
+      0.1013,
+      0.0938,
+      0.1042,
+      0.0968,
+      0.0919
+     ],
+     "runs_seconds_per_second_of_sound": [
+      0.0338,
+      0.0313,
+      0.0347,
+      0.0323,
+      0.0306
+     ],
+     "median_seconds": 0.0968,
+     "median_seconds_per_second_of_sound": 0.0323
+    },
+    "values": {
+     "min": 0.00010833144187927246,
+     "max": 0.5882596373558044,
+     "all_within_0_and_1": true
+    },
+    "peak_memory_mb": 560.7,
+    "note": "new process, model files already in the operating system's file cache"
+   }
+  }
+ },
+ "threads_scaling_long_clip": {
+  "1": {
+   "warm_runs_seconds_per_second_of_sound": [
+    0.1365,
+    0.1245,
+    0.1241
+   ],
+   "median": 0.1245
+  },
+  "2": {
+   "warm_runs_seconds_per_second_of_sound": [
+    0.0712,
+    0.0629,
+    0.0607
+   ],
+   "median": 0.0629
+  },
+  "4": {
+   "warm_runs_seconds_per_second_of_sound": [
+    0.0357,
+    0.0324,
+    0.0368
+   ],
+   "median": 0.0357
+  }
+ },
+ "io": {
+  "inputs": [
+   {
+    "name": "audio_waveform",
+    "type": "tensor(float)",
+    "shape": [
+     "s33",
+     "s45"
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "blendshapes",
+    "type": "tensor(float)",
+    "shape": [
+     "1",
+     "CeilToInt(30.0*(IntTrueDiv(s45, 16000)))",
+     "52"
+    ]
+   }
+  ],
+  "sample_rate_hz": {
+   "value": 16000,
+   "label": "STATED (config.json preprocessing.sample_rate, README); the graph's own output-length formula divides by 16000 (MEASURED from the output shape)"
+  },
+  "channels": "one: a float32 tensor [batch, samples], samples in -1..1, no normalising (STATED config.json normalize=false)",
+  "length": {
+   "tried_samples": {
+    "1": {
+     "error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running Conv node. Name:'node_Conv_1001' Status Message: Invalid input shape: {1"
+    },
+    "399": {
+     "error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running Conv node. Name:'node_Conv_1007' Status Message: Invalid input shape: {1"
+    },
+    "400": {
+     "error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running GatherND node. Name:'node_GatherND_149' Status Message: invalid index fo"
+    },
+    "533": {
+     "error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running GatherND node. Name:'node_GatherND_149' Status Message: invalid index fo"
+    },
+    "534": {
+     "frames": 2,
+     "ceil_30n_over_16000": 2
+    },
+    "1600": {
+     "frames": 3,
+     "ceil_30n_over_16000": 3
+    },
+    "8000": {
+     "frames": 15,
+     "ceil_30n_over_16000": 15
+    },
+    "16000": {
+     "frames": 30,
+     "ceil_30n_over_16000": 30
+    },
+    "16001": {
+     "frames": 31,
+     "ceil_30n_over_16000": 31
+    },
+    "23456": {
+     "frames": 44,
+     "ceil_30n_over_16000": 44
+    },
+    "48000": {
+     "frames": 90,
+     "ceil_30n_over_16000": 90
+    },
+    "100000": {
+     "frames": 188,
+     "ceil_30n_over_16000": 188
+    }
+   },
+   "frames_equal_ceil_30_times_samples_over_16000": true,
+   "fixed_length_chunks_needed": false,
+   "shortest_input_that_runs_samples": 534,
+   "shortest_input_that_runs_seconds": 0.0334
+  },
+  "output_frames_per_second": 30,
+  "other_layouts": {
+   "batch_of_2": {
+    "error": "[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running MatMul node. Name:'node_MatMul_226' Status Message: matmul_helper.h:59 Compute MatMul dimension mismatch"
+   }
+  },
+  "deterministic_same_input_twice": true,
+  "context": {
+   "what": "seconds 10-13 of the long clip run alone, against frames 300-389 of the whole 30 s run",
+   "mean_abs_difference": 0.00293,
+   "max_abs_difference": 0.1367,
+   "jawOpen_max_abs_difference": 0.01347
+  },
+  "jaw_against_loudness": {
+   "what": "Pearson correlation of jawOpen with the loudness (RMS of each 1/30 s) over the 30 s clip; raw model output, not measured on a mesh",
+   "at_zero_shift": 0.0282,
+   "best": 0.2326,
+   "best_shift_frames_jaw_later_than_sound": -3,
+   "jawOpen_max": 0.2382
+  },
+  "input_level": {
+   "what": "the 30 s clip against itself at a tenth of the level, and scaled to zero mean and unit variance",
+   "input_peak": 0.9211,
+   "input_rms": 0.0765,
+   "tenth_level_mean_abs_difference": 0.00221,
+   "tenth_level_max_abs_difference": 0.10471,
+   "unit_variance_mean_abs_difference": 0.00031,
+   "unit_variance_max_abs_difference": 0.01675
+  },
+  "value_ranges": {
+   "speech_30s": {
+    "min": 0.00010067224502563477,
+    "max": 0.6888962984085083,
+    "all_within_0_and_1": true
+   },
+   "speech_3s": {
+    "min": 0.00010833144187927246,
+    "max": 0.5882596373558044,
+    "all_within_0_and_1": true
+   },
+   "speech_30s_gain_x4_clipped": {
+    "min": 0.00010150671005249023,
+    "max": 0.6875362396240234,
+    "all_within_0_and_1": true
+   },
+   "speech_30s_gain_x0.1": {
+    "min": 0.00010091066360473633,
+    "max": 0.6802924871444702,
+    "all_within_0_and_1": true
+   },
+   "silence_3s": {
+    "min": 0.00011527538299560547,
+    "max": 0.09364709258079529,
+    "all_within_0_and_1": true
+   },
+   "white_noise_3s_amplitude_1": {
+    "min": 0.00025656819343566895,
+    "max": 0.25204044580459595,
+    "all_within_0_and_1": true
+   }
+  },
+  "shapes_that_move_on_speech_30s": {
+   "rule": "max minus min at least 0.02 over the 30 s of speech",
+   "moving": {
+    "mouthLowerDownLeft": 0.6889,
+    "mouthLowerDownRight": 0.679,
+    "mouthShrugUpper": 0.419,
+    "mouthUpperUpLeft": 0.3615,
+    "mouthUpperUpRight": 0.3495,
+    "jawOpen": 0.2382,
+    "mouthPucker": 0.2046,
+    "mouthStretchRight": 0.1923,
+    "mouthStretchLeft": 0.1886,
+    "mouthClose": 0.1621,
+    "mouthRollUpper": 0.139,
+    "cheekPuff": 0.109,
+    "mouthFrownLeft": 0.0808,
+    "mouthFrownRight": 0.0761,
+    "noseSneerLeft": 0.0675,
+    "noseSneerRight": 0.0605,
+    "mouthRollLower": 0.0558,
+    "mouthSmileRight": 0.0488,
+    "mouthSmileLeft": 0.0467,
+    "mouthPressLeft": 0.0449,
+    "mouthRight": 0.0396,
+    "mouthShrugLower": 0.0395,
+    "mouthLeft": 0.0386,
+    "mouthPressRight": 0.0366,
+    "mouthDimpleLeft": 0.0317,
+    "mouthDimpleRight": 0.0315,
+    "mouthFunnel": 0.0305
+   },
+   "still": [
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "tongueOut"
+   ]
+  },
+  "per_shape_on_speech_30s": {
+   "browDownLeft": {
+    "min": 0.0001,
+    "max": 0.001,
+    "mean": 0.0004
+   },
+   "browDownRight": {
+    "min": 0.0002,
+    "max": 0.001,
+    "mean": 0.0004
+   },
+   "browInnerUp": {
+    "min": 0.0002,
+    "max": 0.0016,
+    "mean": 0.0007
+   },
+   "browOuterUpLeft": {
+    "min": 0.0002,
+    "max": 0.0019,
+    "mean": 0.0007
+   },
+   "browOuterUpRight": {
+    "min": 0.0001,
+    "max": 0.0013,
+    "mean": 0.0005
+   },
+   "cheekPuff": {
+    "min": 0.0023,
+    "max": 0.109,
+    "mean": 0.0098
+   },
+   "cheekSquintLeft": {
+    "min": 0.0009,
+    "max": 0.0135,
+    "mean": 0.0046
+   },
+   "cheekSquintRight": {
+    "min": 0.0009,
+    "max": 0.0131,
+    "mean": 0.0045
+   },
+   "eyeBlinkLeft": {
+    "min": 0.0002,
+    "max": 0.001,
+    "mean": 0.0004
+   },
+   "eyeBlinkRight": {
+    "min": 0.0001,
+    "max": 0.0012,
+    "mean": 0.0005
+   },
+   "eyeLookDownLeft": {
+    "min": 0.0002,
+    "max": 0.0011,
+    "mean": 0.0004
+   },
+   "eyeLookDownRight": {
+    "min": 0.0002,
+    "max": 0.0009,
+    "mean": 0.0003
+   },
+   "eyeLookInLeft": {
+    "min": 0.0001,
+    "max": 0.0009,
+    "mean": 0.0003
+   },
+   "eyeLookInRight": {
+    "min": 0.0002,
+    "max": 0.0009,
+    "mean": 0.0004
+   },
+   "eyeLookOutLeft": {
+    "min": 0.0001,
+    "max": 0.0009,
+    "mean": 0.0004
+   },
+   "eyeLookOutRight": {
+    "min": 0.0001,
+    "max": 0.0007,
+    "mean": 0.0003
+   },
+   "eyeLookUpLeft": {
+    "min": 0.0002,
+    "max": 0.0011,
+    "mean": 0.0004
+   },
+   "eyeLookUpRight": {
+    "min": 0.0001,
+    "max": 0.0008,
+    "mean": 0.0003
+   },
+   "eyeSquintLeft": {
+    "min": 0.0002,
+    "max": 0.0011,
+    "mean": 0.0005
+   },
+   "eyeSquintRight": {
+    "min": 0.0001,
+    "max": 0.001,
+    "mean": 0.0004
+   },
+   "eyeWideLeft": {
+    "min": 0.0001,
+    "max": 0.0015,
+    "mean": 0.0004
+   },
+   "eyeWideRight": {
+    "min": 0.0002,
+    "max": 0.001,
+    "mean": 0.0004
+   },
+   "jawForward": {
+    "min": 0.0001,
+    "max": 0.0011,
+    "mean": 0.0003
+   },
+   "jawLeft": {
+    "min": 0.0002,
+    "max": 0.0011,
+    "mean": 0.0006
+   },
+   "jawOpen": {
+    "min": 0.0171,
+    "max": 0.2382,
+    "mean": 0.0737
+   },
+   "jawRight": {
+    "min": 0.0001,
+    "max": 0.0007,
+    "mean": 0.0003
+   },
+   "mouthClose": {
+    "min": 0.0047,
+    "max": 0.1621,
+    "mean": 0.0321
+   },
+   "mouthDimpleLeft": {
+    "min": 0.001,
+    "max": 0.0317,
+    "mean": 0.0083
+   },
+   "mouthDimpleRight": {
+    "min": 0.0009,
+    "max": 0.0315,
+    "mean": 0.0079
+   },
+   "mouthFrownLeft": {
+    "min": 0.0045,
+    "max": 0.0808,
+    "mean": 0.0203
+   },
+   "mouthFrownRight": {
+    "min": 0.0045,
+    "max": 0.0761,
+    "mean": 0.0184
+   },
+   "mouthFunnel": {
+    "min": 0.0011,
+    "max": 0.0305,
+    "mean": 0.0043
+   },
+   "mouthLeft": {
+    "min": 0.0014,
+    "max": 0.0386,
+    "mean": 0.0118
+   },
+   "mouthLowerDownLeft": {
+    "min": 0.0712,
+    "max": 0.6889,
+    "mean": 0.3122
+   },
+   "mouthLowerDownRight": {
+    "min": 0.0707,
+    "max": 0.679,
+    "mean": 0.3076
+   },
+   "mouthPressLeft": {
+    "min": 0.0018,
+    "max": 0.0449,
+    "mean": 0.005
+   },
+   "mouthPressRight": {
+    "min": 0.0018,
+    "max": 0.0366,
+    "mean": 0.0054
+   },
+   "mouthPucker": {
+    "min": 0.0071,
+    "max": 0.2046,
+    "mean": 0.0544
+   },
+   "mouthRight": {
+    "min": 0.0015,
+    "max": 0.0396,
+    "mean": 0.0119
+   },
+   "mouthRollLower": {
+    "min": 0.0022,
+    "max": 0.0558,
+    "mean": 0.0177
+   },
+   "mouthRollUpper": {
+    "min": 0.0014,
+    "max": 0.139,
+    "mean": 0.0323
+   },
+   "mouthShrugLower": {
+    "min": 0.0014,
+    "max": 0.0395,
+    "mean": 0.0046
+   },
+   "mouthShrugUpper": {
+    "min": 0.0034,
+    "max": 0.419,
+    "mean": 0.0764
+   },
+   "mouthSmileLeft": {
+    "min": 0.0013,
+    "max": 0.0467,
+    "mean": 0.0107
+   },
+   "mouthSmileRight": {
+    "min": 0.0008,
+    "max": 0.0488,
+    "mean": 0.011
+   },
+   "mouthStretchLeft": {
+    "min": 0.0106,
+    "max": 0.1886,
+    "mean": 0.0613
+   },
+   "mouthStretchRight": {
+    "min": 0.009,
+    "max": 0.1923,
+    "mean": 0.0594
+   },
+   "mouthUpperUpLeft": {
+    "min": 0.0188,
+    "max": 0.3615,
+    "mean": 0.1501
+   },
+   "mouthUpperUpRight": {
+    "min": 0.0187,
+    "max": 0.3495,
+    "mean": 0.1543
+   },
+   "noseSneerLeft": {
+    "min": 0.0095,
+    "max": 0.0675,
+    "mean": 0.0192
+   },
+   "noseSneerRight": {
+    "min": 0.0097,
+    "max": 0.0605,
+    "mean": 0.0197
+   },
+   "tongueOut": {
+    "min": 0.0002,
+    "max": 0.0013,
+    "mean": 0.0006
+   }
+  },
+  "output_names_in_model_order": [
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekPuff",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "eyeLookDownLeft",
+   "eyeLookDownRight",
+   "eyeLookInLeft",
+   "eyeLookInRight",
+   "eyeLookOutLeft",
+   "eyeLookOutRight",
+   "eyeLookUpLeft",
+   "eyeLookUpRight",
+   "eyeSquintLeft",
+   "eyeSquintRight",
+   "eyeWideLeft",
+   "eyeWideRight",
+   "jawForward",
+   "jawLeft",
+   "jawOpen",
+   "jawRight",
+   "mouthClose",
+   "mouthDimpleLeft",
+   "mouthDimpleRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthFunnel",
+   "mouthLeft",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthPucker",
+   "mouthRight",
+   "mouthRollLower",
+   "mouthRollUpper",
+   "mouthShrugLower",
+   "mouthShrugUpper",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "tongueOut"
+  ],
+  "names_against_config_faces_shapes_arkit": {
+   "model_count": 52,
+   "config_count": 52,
+   "missing_from_model": [],
+   "extra_in_model": [],
+   "differ_only_in_capitals": [],
+   "same_set": true,
+   "same_order": false,
+   "positions_that_differ": 45,
+   "model_index_for_each_config_name": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    22,
+    23,
+    25,
+    24,
+    26,
+    31,
+    37,
+    32,
+    38,
+    43,
+    44,
+    29,
+    30,
+    27,
+    28,
+    45,
+    46,
+    39,
+    40,
+    41,
+    42,
+    35,
+    36,
+    33,
+    34,
+    47,
+    48,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    49,
+    50,
+    51
+   ],
+   "note": "The model file itself carries no names (one tensor, last axis 52). The names and their order are STATED in the model repo's config.json and README. Map by name, never by position."
+  }
+ },
+ "speech_used": {
+  "source": "LibriVox, 'The Gettysburg Address' by Abraham Lincoln, https://archive.org/details/gettysburg_address_librivox",
+  "licence": "public domain (STATED: the item's licence link is http://creativecommons.org/licenses/publicdomain/ ; LibriVox recordings are dedicated to the public domain)",
+  "kept": "out of the repo, under .tools/speech/ (git-ignored)"
+ }
+}
