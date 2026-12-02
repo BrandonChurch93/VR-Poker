@@ -4,22 +4,24 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- Build: not started
-- Phase: none
+- Build: in progress (started Dec 1, 2026, 8:59 PM MT, by the BUILD MODE opener from the manager's chat)
+- Phase: 0 (Ground truth), in progress
 - Review stop 1 (Phase 3, holds the finished heads and faces of Vince and Donnie): not reached
 - Review stop 2 (Phase 5, holds every further paid ElevenLabs call): not reached
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
-- Wake-up: not set
+- Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. It notifies Brandon's phone only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1).
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: f3d58b2, by the planner on Dec 1, 2026. Phase 0 copies it again and writes its own commit here.
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
 - Live address: none
-- Repo is private: no. Public, MEASURED by the planner on Dec 1, 2026. Phase 0 measures it again.
+- Repo is private: no. Public, MEASURED by the Builder on Dec 1, 2026, 9:07 PM MT (GitHub reports visibility PUBLIC). It stays public while the build runs (HOUSE-RULES, Repos).
 
 ## Opener
 
 The first opener of this build, recorded by the planner. Phase 0 checks it against the message that started the chat and corrects it if they differ.
+
+Checked by the Builder, Dec 1, 2026, 9:07 PM MT. MEASURED: the opener that arrived in this chat at 8:59 PM MT, as mail from the manager's chat, is the same twelve lines as the record below, compared line by line by a script. No field is missing. Mode: Multi-agent, and this chat can start agents (MEASURED: the agent tools are present; the first agent is started in step 7).
 
 ```
 BUILD MODE
@@ -120,7 +122,8 @@ none
 
 ## Decisions made by the Builder
 
-none
+- B1 (Dec 1, 2026, 9:07 PM MT). The wake-up delivers its status in this chat every time, and sends a phone or web notification only when that status carries a decision for Brandon, a review stop, a finished phase or a blocker. Why: one notification every 30 minutes would bury the ones that matter. Brandon or the manager can change it in one line.
+- B2 (Dec 1, 2026, 9:07 PM MT). Brandon's go for the build is taken as given. MEASURED in the manager's chat: his own message of Dec 1, about 4:43 PM MT ("send the instructions to our VR poker chat and get them to work"), and his message in this chat the same day ("you are about to recieve new instructions"). STATED, from the manager chat's own record and the kit: his words of about 4:49, 4:58, 5:01, 5:08, 5:48, 6:10 and 7:09 PM MT; the manager's chat was mid-turn and its export stopped at 4:43 PM, so those could not be read word for word. Nothing in them is disputed.
 
 ## Calls by the manager
 
@@ -132,7 +135,7 @@ none
 
 His words, with the date and where they came from: this chat, or the manager quoting him with a link.
 
-none
+- Dec 1, 2026, this chat, before the opener: "you are about to recieve new instructions."
 
 ## Probe results
 
@@ -188,4 +191,4 @@ none
 
 ## Session log
 
-none
+- Task 1, Dec 1, 2026. 8:59 PM MT: the opener arrived. Stop condition 1 checked: `MANIFEST.sha256` present, all 14 pictures of `keys` present, all 15 hashes match (MEASURED). Read `AGENTS.md`, `kit/00-README.md`, `kit/PROGRESS.md`, `kit/08-BUILD-ORDER.md`, `kit/shared/`, `config/showcase.json`, `kit/01-BRIEF.md`, `kit/05-ARCHITECTURE.md`. 9:07 PM: Phase 0 steps 1 to 3: opener checked, wake-up set, shared rules copied, first push.
