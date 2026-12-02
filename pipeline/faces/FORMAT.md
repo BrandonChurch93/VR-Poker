@@ -146,7 +146,7 @@ A file with no accent has `"accents": []`.
 
 ## 9. Size
 
-- MEASURED on the bake of Dec 2, 2026, 5:17 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,772,287 bytes in all (2.77 MB), 4,220 bytes a row on average, the largest `E2.04.json` at 19,599 bytes; `index.json` 53,499 bytes. 76 rows voiced, 581 silent. Before the host's compression.
+- MEASURED on the bake of Dec 2, 2026, 5:39 AM MT (`npm run faces -- --all`, 2 seconds on 4 cores; `pipeline/faces/records/bake.json` holds the bytes of every row): 657 files, 2,721,832 bytes in all (2.72 MB), 4,143 bytes a row on average, the largest `E2.04.json` at 18,566 bytes; `index.json` 53,494 bytes. 76 rows voiced, 581 silent. Before the host's compression.
 - Against `budgets.site` (400 MB in all, 10 MB the largest file, 25 MB the first load): the files are 0.7% of the site's total; the largest is 0.2% of the largest-file cap. The rows are fetched one at a time and are not part of the first load; only `index.json` is.
 
 ## 10. What the player's builder can test against
