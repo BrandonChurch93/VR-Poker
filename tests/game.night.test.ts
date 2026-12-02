@@ -68,6 +68,14 @@ describe("the night as a program", () => {
     expect(hands).toBeGreaterThan(600);
   });
 
+  it("the night in words never prints a hole: no undefined, null, NaN or unnamed thing, in 40 nights", () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const { text } = words(seed);
+      const holes = text.split("\n").filter((line) => /undefined|\bnull\b|NaN|\[object/.test(line));
+      expect(holes, `seed ${seed}`).toEqual([]);
+    }
+  });
+
   it("the three kept nights in out/night/ are what their seeds give today", () => {
     const record = JSON.parse(readFileSync("out/night/nights.json", "utf8")) as { nights: { file: string; seed: number }[] };
     expect(record.nights.length).toBe(3);
