@@ -23,6 +23,7 @@ Labels: MEASURED (run here and read), STATED (a page or a person says so), UNKNO
 | `loadHead({ man, tier, url })`, `headOf(man, set, root)` | `head.ts` | browser | Loads a man's head (`<url>.film.glb` or `<url>.rough.glb` by the tier), finds every shape by name and every part by name |
 | `applyFace(head, face)` | `head.ts` | browser | Sets the head's shapes and turns its eyeballs from a `Face`. Changes nothing else |
 | `loadPerformances({ url, ids })`, `loadPerformance(url, id)`, `loadFaceIndex(url)` | `store.ts` | browser | Fetches the performance files a scene asks for and keeps them by row id; a row with no file gives null |
+| `bodyOf`, `mountHead`, `applyBody`, `moveOwnThing` | `body.ts` | Node and browser (three.js, no drawing) | The head on a man's built body: the neck and head bones, the mount, the cigar in a hand (section 11) |
 | `shapesView(face)`, `gazeView(face, seat)` | `views.ts` | Node and browser | The data of the two diagnostic views (section 9) |
 | `mountFaceViewer(options)` | `viewer.ts` | browser | The inside of `?mode=face` (section 9) |
 
@@ -79,7 +80,7 @@ interface Face {
 }
 ```
 
-The scene keeps the head, the neck and the chest: this folder gives the numbers and never moves a bone. The eyes lead, the head follows, the shoulders last, in ticks counted from `lookSince`; the times are in `faces.live` of the config, starting numbers.
+The scene keeps the chest and the shoulders: this folder gives the numbers. It turns two bones only, `neck` and `head`, and only when the scene calls `applyBody` (section 11). The eyes lead, the head follows, the shoulders last, in ticks counted from `lookSince`; the times are in `faces.live` of the config, starting numbers.
 
 ## 4. How a man's scene calls it
 
@@ -89,7 +90,7 @@ In `build` (browser):
 import { loadHead, applyFace } from "../../faces/head";
 import { loadPerformances } from "../../faces/store";
 const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}assets/men/sal-head` });   // adds ".film.glb" or ".rough.glb"
-neck.add(head.root);                                 // the scene places and sizes head.root
+neck.add(head.root);                                 // a stand-in body: the scene places and sizes head.root. A built body: mountHead(body, head), section 11
 const lines = await loadPerformances({ url: `${base}faces`, ids });   // ids: the rows this night or take may say
 ```
 
@@ -103,7 +104,8 @@ const face = faceAt({ man: "Sal", world, tick: frame.tick, config: ctx.config,
   performance: lines.get(world.men.Sal.lineId), lastPerformance: lines.get(lastLineId),
   seat: seatOf(pose), body: { puff: pose.puff }, head: head.numbers });
 applyFace(head, face);                               // shapes and eyeballs
-// then the scene turns its own head by face.head, its shoulders by face.shoulders, its chest by face.breath
+// then, with a built body: applyBody(body, face) turns `neck` and `head` on top of the action (section 11);
+// the scene turns its shoulders by face.shoulders and its chest by face.breath
 ```
 
 `lines.get(id)` gives the `Performance`, or null for a row with no file and for a null id. `lastPerformance` is the file of the line he said last: with it a cut or ended line shows its last frame and eases out; without it the mouth goes to rest at once (both stop within one step). `lastLineId` is the scene's to keep (request 6).
@@ -212,6 +214,8 @@ Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_
 | How the own thing rides the lip (the cigar follows the mean move of a ring of lip points in the head's stills) | `extras.ridesOn` "head" and `extras.rideM` of `cigar`: 47 shapes (film), 34 (rough), metres. Read by `rideMOf`. At `jawOpen` 1 the cigar ends 3.8 mm (film) and 6.2 mm (rough) from the skin that was beside it | there |
 | On the rough head: the eight `eyeLook*` shapes | all eight, and both `eyeBlink*` | there |
 
+The two heads after that one, built and read on Dec 2, 2026, between 6:38 and 7:00 AM MT (MEASURED; the whole table is `HANDOVER.md`, section 3): `origin/agent/blender-look` ad65ac4 and f18dc06 carry every name of the table above; `tests/faces.head.test.ts` passes 8 of 8 on both, nothing loosened; in a blink 0 of 240 front points of either eyeball show on film and rough. On f18dc06: film 68 names and 17,777 points, the cigar rides 49 shapes and ends 2.2 mm from the skin beside it at `jawOpen` 1; rough 7,897 points, 35 shapes, 1.8 mm. The cigar's node stands (21.2, -66.1, 46.3) mm from the head's origin with no turn. The player reads all of it by name with no change. The bake's own check of the jaw fails on both of those heads (29 of 30 lines; the lead ruled the check stays): that is the head's to mend, not this folder's.
+
 A shape named in a `Face` that the loaded head does not carry is left out and listed in `head.missing`; nothing fails at run time. The gate's check "every file's shapes exist on its man's head" is for the film head.
 
 ## 9. The viewer and the two views
@@ -249,3 +253,60 @@ State on Dec 2, 2026, 5:41 AM MT. Requests go through the lead; he keeps `kit/RE
    - Rule 3 stays: a free step shows its middle frame.
    - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the face. MEASURED on the bake of `origin/agent/pipeline-faces` 31aface: 2 closures of 653 start before frame 4, and all 653 still get a whole step at all four starts through `faceAt`, because their span reaches into step 1.
 8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and not before. (The answer of 5:13 AM, `public/models/sal/`, went against kit/14, section 3, and is withdrawn.) That is the viewer's default (`<url>assets/men/<man>-head.{film|rough}.glb`); until then `headUrl` names the bench's file.
+9. Lead (config), asked Dec 2, 2026, 7:07 AM MT: one key, `faces.live.neckShare` (0 to 1): how much of the head's turn the bone `neck` takes; the bone `head` takes what is left. Why: the body's builder named two bones for the player to turn, and neither the kit nor the config says how the turn is shared. Until the key is there the scene gives the number to `bodyOf` (section 11); this folder holds none. The test uses 0.4, made up for the test.
+10. Body's builder (through the lead), asked the same hour: (a) `<man>_head_mount` hangs under the bone `head` and stands where the head file's own origin goes, with the head file's axes: +z the way he faces, +y up, +x his left (so `mountHead` adds nothing of its own). (b) `<man>_hold_L` and `_R` hang under the hands. With `atTheHold` a thing sits at the hold node's own place and turn: say which point of the thing that is (the cigar's node stands at its mouth end in the head file: 21.2 mm to his left, 66.1 mm under and 46.3 mm in front of the head's origin, MEASURED on the head of f18dc06). (c) An action writes `neck` and `head` every drawn frame, also when it does not move them; if it cannot, say so and `applyBody` will keep the pose it was given.
+11. Men's scenes: while the cigar is out of the mouth the lips still hold the clench the rest face carries (`sal_cigarClench`): this folder has no input for "the thing is out" yet. UNKNOWN whether the rest face without the clench exists on the head's side. Until it is settled the scene may pass `rest` (section 2) without that shape while the cigar is in a hand.
+
+## 11. The head on a man's body
+
+For the day Sal's body is joined. Code: `body.ts` (browser and Node; three.js, no drawing). Test: `tests/faces.body.test.ts`, with a made-up body whose bones lie at odd turns on purpose: 12 of 12 pass (MEASURED Dec 2, 2026). No real body has been tried: UNKNOWN until one is built.
+
+The names this folder looks for (STATED by the lead, Dec 2, 6:34 AM MT; `BODY_PARTS`):
+
+| What | Name | What this folder does with it |
+| --- | --- | --- |
+| The neck's bone | `neck` | turned by `applyBody` |
+| The head's bone, under `neck` | `head` | turned by `applyBody` |
+| The node the head file hangs from, under the bone `head` | `sal_head_mount` (`<man>_head_mount`) | `mountHead` adds the head file's root to it, at its own place |
+| The nodes a held thing hangs from | `sal_hold_L`, `sal_hold_R` | `moveOwnThing` moves the cigar to one of them and back |
+
+A missing name fails at `bodyOf` with the name. So does a `head` that does not hang under `neck`, and a mount that does not hang under `head`. The body's bone `head` and the head file's node `head` share a name: `bodyOf` searches the body before the head is hung on it, so call `bodyOf` first, then `mountHead`.
+
+In `build`:
+
+```ts
+import { bodyOf, mountHead, applyBody, moveOwnThing } from "../../faces/body";
+const body = bodyOf("Sal", bodyRoot, { neckShare });   // neckShare: request 9
+mountHead(body, head);                                  // head from loadHead (section 4)
+```
+
+In `draw`, in this order, once a drawn frame:
+
+```ts
+action.write(pose);              // the body's action writes every bone, `neck` and `head` too
+const face = faceAt({ ... });    // section 4
+applyFace(head, face);           // shapes, eyeballs, the cigar's ride
+applyBody(body, face);           // lays face.head on top of the action's `neck` and `head`
+// the scene: shoulders by face.shoulders.yaw, chest by face.breath
+```
+
+What `applyBody` holds to (each line is a test):
+
+- The turn is `face.head` (yaw, pitch, roll, radians, in that order) in the man's own axes, which are those of the body's root: he faces +z, +y is up, +x is his left. Yaw to his left, pitch down. The bones' own axes may lie any way.
+- After it the bone `head` stands, in the room, at that turn laid on the pose the action gave it, whatever the share. The bone `neck` takes `neckShare` of the turn along the shortest way.
+- A face that looks straight leaves both bones as the action left them.
+- It lays the turn on the pose it finds. Called once a frame after the action, nothing builds up (five frames, the same result). Called twice on one pose, the turn is laid on twice: so the action writes first, every frame (request 10c).
+- No other bone, the mount or a hold node is touched.
+
+"Takes the cigar out" (the body's action brings the hand to the mouth; this folder moves the thing):
+
+```ts
+moveOwnThing(body, head, "R");      // at the frame the fingers close: the cigar leaves the head for sal_hold_R
+moveOwnThing(body, head, "head");   // at the frame the fingers open at the mouth: back in the mouth
+```
+
+- Into a hand the cigar keeps the place and the turn it has in the room at that frame, then rides the hold node: nothing jumps (MEASURED in the test: under a billionth of a metre). With `{ atTheHold: true }` it sits at the hold node's own place and turn instead (request 10b).
+- While it is in a hand `applyFace` leaves it alone: the lip moves, the cigar does not (`head.own.heldBy` is "L" or "R").
+- Back in the head it stands where the head file had it, with its turn and size, and rides the lip again from the next `applyFace`. If the hand is not at the mouth at that frame, the cigar jumps: bringing the hand there is the action's.
+- The lips' clench while the cigar is out: request 11.
+- Vince's toothpick and Donnie: no own thing is named for them in `OWN_THING` yet; `moveOwnThing` then says false and moves nothing.
