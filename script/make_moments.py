@@ -193,6 +193,7 @@ MOMENT_NEEDS = {
     "D2.m01": ["donnie_not_bluffing"], "D2.m02": ["donnie_not_bluffing"],
     "E4.m01": ["phase=middle"], "E4.m02": ["phase=late"],
     "E8.m01": ["phase=late"], "E8.m02": ["phase=late"],
+    "E8.m03": ["phase=late"], "E8.m04": ["phase=late"],
 }
 # A moment that only ever fires as the answer to a line in another moment.
 REPLY_MOMENTS = {
@@ -261,14 +262,14 @@ A7.01 A7.05 A7.06 A7.08 A7.09 A7.10 A7.11 A7.12 A7.14 A7.19 A7.21
 A8.01 A8.03 A8.05 A8.07 A8.09 A8.10 A8.11
 A9.03 A9.07 A9.09 A9.11 A9.13 A9.17 A9.20 A9.22 A9.24 A9.26 A9.28 A9.29 A9.30 A9.32
 A10.01 A10.06 A10.08 A10.23 A10.27 A10.30 A10.34 A10.38 A10.39
-A12.04 A13.01 A13.04 A13.06
+A13.01 A13.04 A13.06
 B1.01 B1.04 B1.07 B1.09 B1.10 B1.11 B1.13
 """.split())
 ONCE_IN_GAME_WORDS = set("""
 A1.06 A2.07 A4.09 A5.16 A6.04 A6.11 A6.15 A6.16 A6.27 A6.33 A6.43 A6.48 A6.53 A6.56
 A6.63 A6.66 A6.82 A7.07 A7.13 A8.12 A8.13 A9.01 A9.05 A9.16 A9.25 A9.27 A9.31 A9.33
 A9.34 A9.35 A9.36 A10.13 A10.18 A10.20 A10.22 A10.22a A10.35 A10.37 A10.41
-A11.01 A11.04 A11.05 A11.07 A11.11 A12.02 A12.09 A12.10 A13.08 A13.08a A13.08b
+A11.01 A11.04 A11.05 A11.07 A11.11 A12.02 A12.04 A12.09 A12.10 A13.08 A13.08a A13.08b
 B1.03 B1.06 B1.15
 """.split())
 

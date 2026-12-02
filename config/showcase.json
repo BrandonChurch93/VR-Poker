@@ -5,12 +5,15 @@
   "kind": "game",
   "plan": "Plan 1 of 3: the full-quality game, finished and ready to be filmed. Plan 2 is the trailer. Plan 3 is the lighter version people play.",
   "seed": 1987,
+  "seedNote": "The seed of a test or a take that names none. A live night draws its own seed when Sit down is pressed, and a seed named in the address is used instead (kit/05-ARCHITECTURE.md, Determinism).",
   "repo": {
     "url": "https://github.com/BrandonChurch93/VR-Poker",
     "branch": "main",
     "maxFileMb": 50,
     "hostedFileMaxMb": 10,
-    "public": true
+    "public": true,
+    "sharedRulesUrl": "https://github.com/BrandonChurch93/studio-workflow",
+    "sharedRulesNote": "The studio's shared rules. The repo is private: the lead reads it with Brandon's sign-in. kit/shared/ is a copy of its HOUSE-RULES.md, its PERPLEXITY-FACTS.md and its shared/ folder, taken at planning from commit f3d58b2; Phase 0 copies them again and records the commit."
   },
   "host": {
     "whileBuilding": "the build chat's own app hosting",
@@ -36,23 +39,24 @@
       {
         "id": 1,
         "phase": 3,
-        "shows": "Sal finished at the table beside his sheet, talking, laughing and looking at the player, and a still of the room from the seat",
-        "holds": "the finish of Vince and Donnie"
+        "shows": "Sal finished at the table beside his sheet; the room from the seat; a clip of Sal talking in his real voice, laughing and looking at the player, stepped and smooth side by side, with the build's pick named; his four faces beside F1; the address of the face viewer",
+        "holds": "the finished heads and faces of Vince and Donnie"
       },
       {
         "id": 2,
         "phase": 5,
-        "shows": "every game sound that is not talking, and the eight pieces of test talking",
+        "shows": "every sound of the game's own (every group but shop), one sampler a group; the radio sampler; the nine files of test talking; the credits spent of the cap",
         "holds": "every further paid ElevenLabs call"
       },
       {
         "id": 3,
         "phase": 7,
-        "shows": "a preview video of one whole hand with banter and several gags",
-        "holds": "BUILD COMPLETE"
+        "shows": "the preview of one whole hand with banter and several gags; the live address; one still of every unit, its fixed test view, beside its approved picture (the buy menu has none and is shown alone), each with its number",
+        "holds": "BUILD COMPLETE",
+        "accepts": "Approving this stop accepts every unit it shows: each is recorded Accepted by Brandon with his words and the date, and quality work on it ends (kit/07-QUALITY-BAR.md, The critics)"
       }
     ],
-    "note": "A stop holds only what it names. Everything else is built while it waits."
+    "note": "A stop holds only what it names. Everything else is built while it waits. That there are three stops, and that other work continues, is in words. What each stop shows and holds is the planner's call (Dec 1, 2026). The one hold the manager may release is stop 1's (kit/08-BUILD-ORDER.md, The three review stops)."
   },
   "manager": {
     "name": "VR Poker manager",
@@ -94,7 +98,8 @@
       "keys": [
         "P1",
         "F1",
-        "L"
+        "L",
+        "V1"
       ]
     },
     "room": {
@@ -131,7 +136,8 @@
       "keys": [
         "P2",
         "F2",
-        "L"
+        "L",
+        "V3"
       ]
     },
     "donnie": {
@@ -140,7 +146,8 @@
       "keys": [
         "P3",
         "F3",
-        "L"
+        "L",
+        "V2"
       ]
     },
     "shop": {
@@ -264,14 +271,17 @@
     "files": {
       "previewWholeHand": "VR Poker - Preview <NN> - One Whole Hand - <Resolution>",
       "previewOther": "VR Poker - Preview <NN> - <Plain description> - <Resolution>",
-      "lookSampleStill": "VR Poker - Sal Beside His Sheet - <Resolution>",
-      "roomStill": "VR Poker - The Room From The Seat - <Resolution>",
+      "lookSampleStill": "VR Poker - Sal Beside His Sheet <NN> - <Resolution>",
+      "roomStill": "VR Poker - The Room From The Seat <NN> - <Resolution>",
+      "unitStill": "VR Poker - <Unit> Beside Its Picture <NN> - <Resolution>",
+      "facesStill": "VR Poker - <Man> Four Faces <NN> - <Resolution>",
       "reviewTalk": "VR Poker - Test Talk <NN> - <Piece name> - <Resolution>",
+      "reviewTalkInRoom": "VR Poker - Test Talk <NN> - One Hand At The Table In The Room - <Resolution>",
       "soundSampler": "VR Poker - Sound Sampler <NN> - <Group> - <Resolution>",
       "radioSampler": "VR Poker - Sound Sampler <NN> - The Radio - <Resolution>",
       "nightTranscript": "VR Poker - A Night On Paper <NN>",
       "salTalking": "VR Poker - Preview <NN> - Sal Talking - <Resolution>",
-      "shopSheet": "VR Poker - The Buy Menu And Its Things - <Resolution>"
+      "shopSheet": "VR Poker - The Buy Menu And Its Things <NN> - <Resolution>"
     }
   },
   "formats": {
@@ -289,7 +299,7 @@
       "height": 1792
     },
     "seatFovDegrees": 70,
-    "note": "Preview videos and status clips are made at preview. Judged stills are made at the size of the approved picture they sit beside. No final render is part of this plan: the final resolution is asked before the trailer's final render, in the trailer's plan."
+    "note": "Preview videos, status clips and judged clips are made at preview (tiers.note says at which tier a judged clip is drawn). A judged still is made at the size of the approved picture it sits beside, read from that picture's file; a still with no picture beside it is made at seatStill. seatStill and sheetStill record the sizes of the approved seat views and sheets. No final render is part of this plan: the final resolution is asked before the trailer's final render, in the trailer's plan."
   },
   "elevenlabs": {
     "cap": 25000,
@@ -311,14 +321,21 @@
         "id": "WnFy9dfFzwMz87nythQR"
       }
     },
+    "priceTest": {
+      "sound": "fan.tick",
+      "seconds": 4,
+      "plannedCredits": 160,
+      "note": "The first paid call of the build. It is that sound's own take, so nothing is bought only to be measured. The two early talk pieces follow. After each, the charge is compared with statedPrices; if either differs, the whole list is counted again at the measured price and the manager gets the numbers at once (kit/12-SOUND.md)."
+    },
     "order": [
+      "the price test: the sound fan.tick (elevenlabs.priceTest), which is also that sound's own take",
       "the two early talk pieces (faces.earlyPieces), so Sal's face is built on his real voice",
-      "beds (sounds of order 1)",
+      "beds: the rest of the sounds of order 1",
       "key events of the game (order 2, every group but shop)",
       "secondary sounds of the game (order 3, every group but shop)",
       "the rest of the review talking (talk.reviewSet)",
       "stop: Review stop 2. Nothing below is bought until Brandon says what is next",
-      "second takes of the game's sounds",
+      "extra takes of the game's sounds, where Brandon asks for them",
       "the buy menu's sounds (group shop)",
       "the rest of the script"
     ],
@@ -331,11 +348,25 @@
       "soundCreditsPerSecond": 40,
       "voiceCreditsPerCharacter": 1
     },
+    "paidRetries": 1,
+    "checks": {
+      "lengthToleranceFraction": 0.1,
+      "peakMinDb": -30,
+      "levelWindowSeconds": 0.01,
+      "silenceBelowPeakDb": 40,
+      "perfGapMinSeconds": 0.3,
+      "oneSilenceMaxSeconds": 0.75,
+      "loopEndsLoudnessMaxDb": 1,
+      "loopJoinWindowSeconds": 0.05,
+      "loopJoinStepMaxRatio": 1.0,
+      "clipRunSamples": 3,
+      "note": "The planner's starting numbers (Dec 1, 2026) for the machine checks of kit/12-SOUND.md, section 6. Nobody in the build can hear. The builder may tune them, each change logged with the reason."
+    },
     "musicGenerated": false,
-    "capNote": "A ceiling, not a target. Quality is never trimmed to fit it: no fewer takes, no shorter versions, no dropped sounds. If the list will not fit, Brandon is told the number before the cap is reached.",
+    "capNote": "A ceiling, not a target. Quality is never trimmed to fit it: no fewer takes, no shorter versions, no dropped sounds, no cheaper settings. If the list will not fit, Brandon is told the number before the cap is reached.",
     "capNoteWords": "Brandon, Dec 1, 2026, about 5:08 PM MT: \"It's 25K isn't enough to make all the sounds that don't include talking don't sacrifice the sound quality to make it work. Just let me know. Only reason I put that safeguard there so we don't burn all of our tokens randomly I'm working on a handful of projects that are all used token so I wanna make sure that nothing gets blocked.\"",
     "directionWords": "Brandon, Dec 1, 2026, about 5:01 PM MT: \"I'll leave it to you to specify what the sound should sound like we should definitely go in with something in mind and pass projects. I've let the AI kinda just do whatever they want and they did not do it right. Remember, this is a very like mature game for older people so it should have like a field to it not like Arcadia, a retro, feel premium and realistic, not silly.\"",
-    "takesPerSound": "the Takes column of sound/sounds.json; a second take only after every first take of the game's own sounds exists"
+    "takesPerSound": "the takes field of each row of sound/sounds.json. Every take a row names is a first take, bought at the row's turn. Extra takes are only those Brandon asks for at Review stop 2 (kit/12-SOUND.md, section 4)."
   },
   "music": {
     "generated": false,
@@ -400,7 +431,7 @@
       "seconds": 192.1,
       "measuredLufs": -10.4,
       "sha256": "0d673da8539cf8fea221593b9d4d1bab63f0f245f4bf43f63ea81a67fb7e61ce",
-      "what": "a home-keyboard tune on auto-accompaniment, eager and clumsy: Donnie's own tape",
+      "what": "a home-keyboard tune on auto-accompaniment, eager and clumsy",
       "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500004"
     },
     "swap": "Brandon may swap any track for a file he supplies; a supplied file is treated as cleared. Change the row here and the credit lines; nothing else."
@@ -413,7 +444,7 @@
     "radioBelowVoiceDb": 18,
     "voiceOverRestMinDb": 10,
     "roomReverbSeconds": 0.5,
-    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2."
+    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking."
   },
   "game": {
     "startMoney": 200,
@@ -447,6 +478,8 @@
     "keysMatchStacks": 5,
     "stareSeconds": 5,
     "stareDuringHandSeconds": 10,
+    "cardsSeenSeconds": 1,
+    "cardsSeenNote": "A man notices the player's cards when their faces are turned to him for longer than this. The script's own number (block B7: 'for more than a second'), so it is not tuned.",
     "phases": {
       "earlyHands": [
         1,
@@ -476,6 +509,9 @@
         "tell": "he cannot stop grinning with good cards and goes quiet when he is bluffing"
       }
     },
+    "menStartMoney": 200,
+    "menTopUp": 200,
+    "menNote": "looseness, bluff and tell are defined in kit/02-SUBJECT.md. menStartMoney is what each man has on the table when a night starts; menTopUp is what he pulls out when he runs low (script block A12). The planner's starting numbers (Dec 1, 2026), open to tuning inside each man's stated character until the freeze of Phase 7 (kit/08-BUILD-ORDER.md), each change logged.",
     "triggers": {
       "sipsInAMinute": 4,
       "foldsInARow": [
@@ -487,7 +523,8 @@
       "note": "the counts named in the script's When column; the script and these agree, and a change is made in both"
     },
     "pourTellHands": 2,
-    "splitNote": "A pot that cannot be split evenly leaves the odd stack in the middle for the next hand."
+    "splitNote": "A pot that cannot be split evenly leaves the odd stack in the middle for the next hand.",
+    "allInNote": "A player who cannot cover a bet may fold, or push in all he has: no side pot, no more betting in that hand, and anything a man put in beyond the player's amount goes back to him. The planner's call (Dec 1, 2026); kit/02-SUBJECT.md."
   },
   "seat": {
     "tableDiameterM": 1.2,
@@ -509,7 +546,8 @@
     "physicsSubsteps": 2,
     "puppetStepHz": 15,
     "captureFps": 30,
-    "note": "The men's bodies change pose puppetStepHz times a second, like stop-motion puppets shot on twos. Rule checked at startup: tickHz divides evenly by captureFps, and captureFps divides evenly by puppetStepHz and by faces.stepHz, so every pose change lands on a whole drawn frame. The player's hands, loose things, smoke and light are never stepped. The planner's numbers (Dec 1, 2026); the quality team may tune puppetStepHz and faces.stepHz inside the rule until the Look lock, logged."
+    "maxCatchUpTicks": 4,
+    "note": "The men's bodies change pose puppetStepHz times a second, like stop-motion puppets shot on twos. Rule checked at startup: tickHz divides evenly by captureFps, and captureFps divides evenly by puppetStepHz and by faces.stepHz, so every pose change lands on a whole drawn frame. The player's hands, loose things, smoke and light are never stepped. The planner's numbers (Dec 1, 2026); the quality team may tune puppetStepHz and faces.stepHz inside the rule until the Look lock, logged. maxCatchUpTicks is for live play only: at most that many ticks are stepped for one drawn frame, so a slow machine runs slow and never skips. In capture and in tests the program steps the clock; nothing waits on wall time (kit/05-ARCHITECTURE.md)."
   },
   "talk": {
     "levels": {
@@ -536,7 +574,15 @@
     "silentCharactersPerSecond": 15,
     "silentMinimumSeconds": 1.2,
     "reviewSet": "script/review_set.json",
+    "reviewBetweenCallsSeconds": 1.5,
+    "reviewNote": "reviewBetweenCallsSeconds: in a dry test-talk file, the silence that stands for an action the game would wait for between two lines (a deal, a bet). The planner's starting number (Dec 1, 2026); kit/11-TALK.md, section 8.",
     "fillerAfterSeconds": 20,
+    "chances": {
+      "shuffleLine": 0.5,
+      "vinceSilent": 0.6,
+      "sometimes": 0.4,
+      "note": "How often a thing the script leaves to chance happens, each drawn from the seeded generator's talk stream (kit/11-TALK.md, section 4). shuffleLine is the script's own 'about half the hands' (block A2). vinceSilent stands for its 'often' (block A6) and sometimes for every 'sometimes' in a block note; the script gives no number for those two, so they are the planner's starting numbers (Dec 1, 2026), open to tuning until the freeze of Phase 7, each change logged."
+    },
     "gapNote": "Seconds from the end of the line before (or from the thing that set the line off) to the start of this one. 'cuts in' is negative: the line starts that long before the line before ends. 'starts it' has no gap: it waits for a calm table. 'under the line' is a reaction sound that plays during the line it sits on. script/lines.json carries the same numbers in gap_seconds; a test fails when the two differ, and this file wins. Starting points to tune by ear at Review stop 2."
   },
   "captions": {
@@ -544,9 +590,10 @@
     "maxLines": 2,
     "charactersPerLine": 38,
     "textHeightDegrees": 1.4,
+    "readingPixelsPerDegree": 25,
     "facePicture": true,
     "captureSwitch": "captions=0",
-    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice."
+    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice. readingPixelsPerDegree is the size of a reading-test frame, in pixels for each degree of view. STATED: Meta gives the Quest 3 display as 25 pixels per degree (https://www.meta.com/quest/quest-3/). The planner's starting number (Dec 1, 2026)."
   },
   "faces": {
     "words": "Brandon, Dec 1, 2026, about 6:10 PM MT: \"I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking. If we need to build this in blender, that's totally OK. I'm gonna let you research and figure out the best way to do this whether we do it with code or blender first\"",
@@ -785,7 +832,7 @@
       "thumbSeatMm": 8,
       "blendInSeconds": 0.12,
       "returnToleranceMm": 2,
-      "note": "The planner's starting numbers (Dec 1, 2026), set beside what the Metal Cabin test measured (its REPORT.md): overlaps it called skin-deep were 3.5 to 4.6 mm, its wrench thumb sat 13 to 19 mm from its seat and was logged as an open issue, and its props came back to rest within 1 mm. A grip passes when, at every tick of its reach, grab, use and put-down, no finger is deeper than skinDeepMm in the thing it holds, no part of the hand is inside the table or another thing, the thumb is within thumbSeatMm of its seat, and a thing put down rests within returnToleranceMm of where the grip says. The build may tune these until Review stop 1, logged."
+      "note": "The planner's starting numbers (Dec 1, 2026), set beside what the Metal Cabin test measured (its REPORT.md): overlaps it called skin-deep were 3.5 to 4.6 mm, its wrench thumb sat 13 to 19 mm from its seat and was logged as an open issue, and its props came back to rest within 1 mm. A grip passes when, at every tick of its reach, grab, use and put-down, no finger is deeper than skinDeepMm in the thing it holds, no part of the hand is inside the table or another thing, the thumb is within thumbSeatMm of its seat, and a thing put down rests within returnToleranceMm of where the grip says. The build may tune these until the Phase 4 gate, logged."
     },
     "motion": {
       "reachSecondsPerMetre": [
@@ -940,16 +987,17 @@
   "tiers": {
     "rough": {
       "samples": 1,
-      "what": "plain materials, no baked light, runs live; for testing the poker and the reactions"
+      "what": "one sample, with the smaller set of assets: the same scene, materials and code as the film tier; the tier that runs live in a headset and in tests"
     },
     "preview": {
       "samples": 4,
-      "what": "the film look at low cost, for stills in statuses and preview videos"
+      "what": "the film look at low cost: status stills, preview videos, and judged clips in working rounds"
     },
     "film": {
       "samples": 16,
-      "what": "the full look; every judged still and clip"
-    }
+      "what": "the full look: every judged still, and the judged clips of the Look lock, the record round and the review stops"
+    },
+    "note": "Tiers for judging (the planner's call, Dec 1, 2026): a judged still is always made at the film tier. A judged clip is made at the preview tier in working rounds, and at the film tier for the Look lock, for the record round and for a clip shown at a review stop. The view whole.hand is always made at the preview tier and at formats.preview. Full text: kit/07-QUALITY-BAR.md, Judged views. tiers.film is never lowered for speed."
   },
   "look": {
     "file": "config/look.json",
@@ -973,7 +1021,8 @@
     "site": {
       "totalMb": 400,
       "largestFileMb": 10,
-      "firstLoadMb": 25
+      "firstLoadMb": 25,
+      "note": "largestFileMb is the same number as repo.hostedFileMaxMb; the startup check fails if they differ. totalMb and firstLoadMb are the planner's starting numbers (Dec 1, 2026)."
     }
   }
 }

@@ -1,12 +1,12 @@
 # VR Poker: every sound that is not a voice
 
-Written 2026-12-01 17:54 MT by the planner. The direction these follow is `kit/12-SOUND.md`. Data for the build: `sound/sounds.json` (same rows).
+Written 2026-12-01 20:27 MT by the planner. The direction these follow is `kit/12-SOUND.md`. Data for the build: `sound/sounds.json` (same rows).
 
 Kinds: loop = seamless bed; one = a single event; perf = a short performance of several separate events, cut apart at the silences (Keep is how many usable pieces it must give).
 
-Order: 1 = beds, 2 = key events, 3 = life and secondary. One take of everything in order 1, then 2, then 3, before any second take.
+Order: 1 = beds, 2 = key events, 3 = life and secondary. Every take a row names is bought at the row's turn: order 1, then 2, then 3. Extra takes come only after Review stop 2, where Brandon asks for them.
 
-## Count, first takes only (by program)
+## Count, every take a row names (by program)
 
 | Group | Sounds | Calls | Seconds | Credits |
 |---|---|---|---|---|

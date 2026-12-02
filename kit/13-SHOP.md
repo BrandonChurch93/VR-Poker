@@ -21,7 +21,7 @@ The list of things below is the planner's list as Brandon answered it on Dec 1, 
 ## 2. Three rules over everything here
 
 1. Nothing the player does wrecks the game for good. The hand in play is never lost, the pot is safe, and the table can always be played on within a few seconds.
-2. The men are never hurt. They are startled, soaked, sooty, frosted, shorn, insulted or delighted. Nobody bleeds, falls, leaves or fights, and there are no guns or blades. It is a comedy with the mouth of the script (`kit/11-TALK.md`, section 1).
+2. The men are never hurt. They are startled, soaked, sooty, frosted, shorn, insulted or delighted. Nobody bleeds, falls, leaves or fights, and there are no guns or blades. The clippers, the darts and the cigar cutter are the only things with an edge or a point, and none of them can hurt a man (section 6). It is a comedy with the mouth of the script (`kit/11-TALK.md`, section 1).
 3. Every touch gets an answer, and the answer grows. A man who is bothered again and again does not repeat himself: he goes up a step (section 6).
 
 ## 3. The menu
@@ -34,10 +34,10 @@ The list of things below is the planner's list as Brandon answered it on Dec 1, 
 
 ## 4. Buying
 
-- Buy takes the price from the player's money on the table, in stacks (`game.stackValue`). Sal reaches over and takes them, breaks a roll and gives change when he has to, reaches under his side of the table (`shop.under`) and slides the thing across the felt (`shop.slide`) to where the player can take it.
+- Buy takes the price from the player's money on the table, in stacks (`game.stackValue`). Sal reaches over and takes them, breaks a roll and gives change when he has to, reaches under his side of the table (the sound `shop.under`) and slides the thing across the felt (the sound `shop.slide`) to where the player can take it.
 - Money in the pot cannot be spent. With too little money the Buy button is struck through and Sal answers a tap on it.
 - Buying is allowed at any time. Sal serves at the next gap in the game's own talk (level 1) and never while he is dealing. Buying never takes or skips the player's turn.
-- Money that runs out by spending is the same as money lost at cards: at the next ante the car keys rule applies (`kit/02-SUBJECT.md`, The game).
+- Money that runs out by spending is the same as money lost at cards: at the next ante the car keys rule applies, and in the middle of a hand the player is all in (`kit/02-SUBJECT.md`, The game: All in, Running out).
 - Stock never runs out. At most `shop.maxLooseOfAKind` of one kind of thing is loose in the room; past that the oldest one that is out of view is gone.
 - Money cannot be bought, and neither can cards. The car keys are not for sale and come back like the rest of `shop.alwaysComeBack`.
 
@@ -54,7 +54,9 @@ Ids and prices are `shop.items`. Sounds are the rows of group `shop` in `sound/s
 | `glass` | A new glass for whoever's was broken or thrown, the player's or a man's |
 | `beer` | Another bottle of beer |
 | `dice` | A new pair when the dice have been thrown out of reach |
-| `peanuts` | A full bowl when the bowl is empty or gone |
+| `peanuts` | A full bowl when a bowl is empty or gone |
+
+The peanut bowls (the planner's call, Dec 1, 2026). The room's bowl stands on the side table at the player's right, out of Vince's reach (`kit/02-SUBJECT.md`, Core parts and behaviour, the row of the two side spots). Script line E4.08 has Vince slide "the peanut bowl" over to the player, so Vince has a bowl of his own, kept out of sight on his side below the table edge. At E4.08 he brings it up and slides it across the felt to the player's left hand, with the sound `shop.slide`. It is the same bowl model, it appears only then, and from then on it is the player's and works like the other bowl. The bowl on the side table is not touched by this. A bought `peanuts` is one more full bowl of the same model, slid over by Sal like any bought thing, whichever bowl ran out.
 
 ### Fun and games
 
@@ -62,7 +64,7 @@ Ids and prices are `shop.items`. Sounds are the rows of group `shop` in `sound/s
 | --- | --- | --- |
 | `darts` | Throw them, `shop.dartsPerBuy` to a purchase | They stick in the dartboard, the plaster, a crate or the rail, or bounce out to the floor. A dart thrown at a man never sticks in him: he catches it, or it bounces off his jacket |
 | `ball` | Bounce or throw the pink rubber ball | It bounces off floor, felt, wall and men. A man it reaches may catch it and throw it back |
-| `quarters` | Crack the paper roll on the table edge | Loose quarters: flick them, drop them in glasses, throw a handful |
+| `quarters` | Crack the paper roll on the table edge | Loose quarters: flick them, drop them in glasses, throw a handful. They are made-up coins with no real face (section 9) |
 | `camera` | Point the instant camera and press | Flash, a print slides out and comes up over a few seconds into what the camera saw. The flash has to recharge. At most `shop.printsKept` prints are kept |
 | `boombox` | Press play, stop, eject | It plays Donnie's tape (`music.tape`). While it plays the radio is down. Donnie is proud of it |
 
@@ -97,10 +99,17 @@ Seated, the player reaches the two men beside him easily and Sal by leaning (pic
 | Takes hold of a man's own things: cigar, toothpick, chain, glass, cards, money | none | He holds on, pulls back or covers them. They cannot be taken. Cards and money are already in the script (blocks B8, B9) |
 | Uses a bought thing on him | section 5 | |
 
-- Each man takes it in `shop.tempers.steps` steps and cools off by one step after `shop.tempers.coolAfterHands` hand without being bothered. First he is surprised or amused. Then he warns. At the last step he answers back in his own way: Sal fines the player `shop.fineStacks` stack and takes it himself; Vince takes the thing out of the player's hand and keeps it until the hand is over; Donnie does the same thing back to the player.
+- Each man takes it in `shop.tempers.steps` steps and cools off by one step after `shop.tempers.coolAfterHands` hand without being bothered. Every row of the table above counts toward a man's temper. First he is surprised or amused. Then he warns. At the last step he answers back in his own way: Sal fines the player `shop.fineStacks` stack and takes it himself; Vince takes the thing out of the player's hand and keeps it until the hand is over; Donnie does the same thing back to the player.
+- The last step, where the words above do not fit (the planner's calls, Dec 1, 2026). Nothing a man does may hold, move or stop the player's own hand for longer than a block, and the player's view never moves.
+- Vince, when there is nothing to take (a bare hand, or a thing already thrown or poured): until the hand is over he dodges or blocks every reach toward him, as the first row of the table has a man do with a fast fist. He says nothing. He never takes a thing of `shop.alwaysComeBack` (rule 1 of section 2): there he dodges and blocks too.
+- Donnie, to a bare hand: he gives it back lightly. His hand stops at the player's cheek or shoulder, the same sound plays there (the sound `hit.slap` or `hit.pat`), and the view does not move.
+- Donnie, to a thrown thing: he throws a peanut back, as he does in script line C6.11. It flies past the player or lands in front of him (the sound `peanut.land`). It never hits his face.
+- Donnie, to anything that cannot be done back (a drink, a bought thing, taking hold of his things, his hair): a thrown peanut, the same way.
+- Where a script moment and a temper step both answer one act (blocks B9, C6, C10 and C14 hold such moments), the moment gives the line, and the temper gives the step and the act. An act that both name is done once.
+- Things with an edge or a point, aimed at a man (rule 2 of section 2; the planner's calls, Dec 1, 2026). The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark. A dart never sticks in a man: he catches it (the sound `catch.palm`), or it bounces off his jacket and falls (the sound `darts.bounce`). The cigar cutter closes on the player's own cigar and on nothing else: held to a man's finger, cigar or toothpick it stays open, and he pulls back or pushes it away. Each counts toward his temper like any other row.
 - Money the player throws at a man is the man's to keep. Money thrown anywhere else comes back to the player's pile.
 - A man's glass, cigar or toothpick knocked away is replaced by the man himself, in his own time.
-- Hitting never changes the cards or the bets. A man in the middle of a line finishes the word, answers, and the talk engine carries on by its levels (`kit/11-TALK.md`, section 4).
+- Hitting never changes the cards or the bets. The man flinches at once. What happens to a line that is being said, and when his answer comes, is the rule of interruption in `kit/11-TALK.md`, section 4.
 
 ## 7. Coming back
 
@@ -112,11 +121,11 @@ Seated, the player reaches the two men beside him easily and Sal by leaning (pic
 
 - The lines for buying (script part G) and for hands on the men (part H) are not in `script/lines.json` yet. They arrive as `kit/addenda/001-shop-lines.md` with their rows and moments, at level 2 like the other answers to what the player does.
 - Until then every event here is built with its act and no line: the look, the flinch, the duck, the hand that takes the money. The acts are what the lines will sit on, so they are built first and are not placeholders.
-- Events are named `buy.<id>`, `use.<id>.<what>`, `hands.<what>.<man>` and `temper.<man>.<step>`. The addendum uses these names. An event the addendum names that the game does not raise is added.
+- Events are named `buy.<id>`, `use.<id>.<what>`, `hands.<what>.<man>` and `temper.<man>.<step>`. These names are the build's until the addendum lands: the build picks each `<what>` and keeps the list of the events it raises with the trigger table (`kit/11-TALK.md`, section 3). When `kit/addenda/001-shop-lines.md` arrives, an event takes the addendum's name where the two differ, and an event the addendum names that the game does not raise is added.
 
 ## 9. The look and the scores
 
-- The unit `shop` has no approved picture. The card and the eighteen things are designed by the build to belong on the approved table: 1980s objects, worn, with made-up labels and no real brand, in the same clay-and-miniature make as the props in T, V1 to V3 and H3 to H5.
+- The unit `shop` has no approved picture. The card and the eighteen things are designed by the build to belong on the approved table: 1980s objects, worn, with made-up labels and no real brand, the quarters of the roll and any other coin made-up coins with no real face, in the same clay-and-miniature make as the props in T, V1 to V3 and H3 to H5.
 - Before they are modelled, one working sheet of all eighteen and the card (front and big view) goes to Brandon attached to a status. It is not a stop. His notes are applied; silence means carry on.
 - New grips for bought things are authored like the core grips (`kit/03-METHOD.md`, The hands) or use `hands.genericGrips` where a thing is only pinched or held in a fist.
 - Judged views for the unit are in `kit/07-QUALITY-BAR.md`.

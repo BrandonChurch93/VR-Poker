@@ -55,7 +55,21 @@ The three men were described to Brandon in recommendation 6 (liked by Brandon No
 
 A man's tell is in his face and hands, small and honest, so a player who watches can learn it. Late in the night the men tip you off about each other's tells in words (script block E8). A man you pour a drink for shows his tell more plainly for the next `game.pourTellHands` hands.
 
-The men never go broke. A man who runs out pulls more cash from somewhere, with a line (block A12).
+The tells are in the talk too (rule 12 of the script, and the note of script block E8). Donnie starts a story only when he is not bluffing, and drops to one-word calls when he is. Sal's biggest lines come when he has nothing, and his plain ones when he has it. How the engine keeps this: `kit/11-TALK.md`, section 4, rule 12.
+
+### How the men play
+
+The planner's call (Dec 1, 2026): this block is starting rules and starting numbers, open to tuning inside each man's stated character (the row "How he plays" above; `kit/01-BRIEF.md`, Open to tuning). The numbers are in `game.men`. Every choice a man makes comes from the seeded generator (`kit/05-ARCHITECTURE.md`).
+
+- Strong and weak. A strong hand is two pair or better. A weak hand is less than a pair. A man is bluffing when he bets or raises with less than a pair, from that move until the hand ends or the draw gives him a pair or better. A good hand, in the tells, is a strong hand. The tells and the conditions of the talk (`kit/11-TALK.md`, section 3) use these words in this meaning.
+- `looseness`: how often a man stays in with a weak hand. It is the share of his hands below a pair with which he calls a bet before the draw.
+- `bluff`: how often he bets or raises with less than a pair. It is the chance that he does, each time he holds less than a pair and a bet or a raise is open to him. Facing a bet with less than a pair, the bluff is drawn first and the call second.
+- The draw. Every man keeps what he has made and swaps the rest: three cards to a pair, two to three of a kind, one to two pair, none to a straight or better. With less than a pair each man does it his own way.
+- Sal with less than a pair: if he is bluffing he takes one card, to look like two pair. If not, he keeps his two highest cards and takes three.
+- Vince with less than a pair: by the book. Holding four cards of one suit, or four in a row that can be finished at either end, he takes one. If not, he keeps his two highest cards and takes three.
+- Donnie with less than a pair: he chases. Holding four cards of one suit, or four toward any straight, he takes one. Holding three of one suit, he takes two. If not, he keeps his two highest cards and takes three.
+- The rest of a man's choices (when he bets a made hand, when he raises, what he calls after the draw) are set by the build inside the same row, and logged.
+- Money. Each man starts a night with `game.menStartMoney` dollars. The men never go broke. A man who cannot cover what he is about to pay (an ante, a bet, a call, a raise, his stacks against the keys) first pulls out `game.menTopUp` dollars more, with his line the first time in a night and without a word after that (block A12). So a man is never all in.
 
 ### The game
 
@@ -66,15 +80,24 @@ Five-card draw, for cash, with one deck of 52 cards (settled S8). The numbers ar
 3. The deal. Sal shuffles and deals five cards to each player, face down. The player's five lie in a row at his edge and pick up as one fan.
 4. First round of betting, in the order `game.order`. A bet is `game.betStacksBeforeDraw` stack. With no bet in front of him a player may check or bet. Facing a bet he may call, raise by one bet, or fold. At most `game.maxRaisesPerRound` raises a round. Anyone may open; no pair is needed.
 5. The draw, in the same order. Each player still in gives up to `game.maxSwap` cards and Sal deals him new ones. Sal draws last and says what the dealer takes.
-6. Second round of betting. A bet is now `game.betStacksAfterDraw` stacks.
-7. The showdown. The players still in show their cards. Sal reads each hand out loud, the player's included, and the best poker hand takes the pot: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, a pair, high card, with ties broken the usual way down to the last card. A dead-even tie splits the pot (`game.splitNote`). If everyone else folds, the last player takes the pot without showing.
+6. Second round of betting, in the same order. A bet is now `game.betStacksAfterDraw` stacks, one grab a stack.
+7. The showdown. The players still in show their cards. Each man names his own hand (block A9) and Sal reads the player's (block A8). The best poker hand takes the pot: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, a pair, high card, with ties broken the usual way down to the last card. The ace plays high, and low only in the straight A-2-3-4-5. A dead-even tie splits the pot, and a stack that cannot be shared evenly stays in the middle for the next hand (`game.splitNote`). If everyone else folds, the last player takes the pot and does not have to show. A man who wins that way may show a bluff (block A11), and so may the player (block B13).
 8. Sal pushes the pot to the winner, gathers the cards, and calls the next ante. The players' own cards are never left over from the hand before.
 
-Running out. When the player cannot pay an ante or call a bet, he is out of money. Sal offers one last hand for his car keys (block B12).
+All in (the planner's call, Dec 1, 2026). The player is all in when he is in a hand and has no money left on the table. He gets there by paying with his last stacks, an ante included. Facing a bet he cannot cover, he may fold, or push in all he has, and that puts him all in too. From then on, in that hand:
+
+- No side pot is made.
+- Nobody bets or raises again. A man who has not yet answered the player's amount calls it or folds.
+- Whatever a man put in beyond the player's amount in that round is returned to him.
+- The hand is dealt out: the draw, if it has not happened, and then the showdown. Sal does not ask the player for another bet.
+- The first time in a night, Donnie has a line for it (block B5).
+
+Running out. The player is out of money when an ante comes and he cannot pay it. It is never called in the middle of a hand: there he is all in. Sal offers one last hand for his car keys (block B12).
 
 - If the player puts the keys past the line, he is dealt in. Nobody bets on this hand: each man puts `game.keysMatchStacks` stacks in the middle against the keys, then come the deal, the draw and the showdown.
 - If he wins, he takes the pot and the keys and the night goes on.
 - If he loses, the night is over.
+- If his hand ties for the best, dead even, the hand is dealt again with the stacks and the keys still in the middle (the planner's call, Dec 1, 2026).
 - If he keeps the keys for `game.keysHoldSeconds`, the night is over too: Sal says good night.
 - The keys can only be staked when the player is out of money. Thrown or dropped at any other time they come back (`shop.alwaysComeBack`).
 
@@ -91,12 +114,15 @@ All with the hands (recommendation 9, liked by Brandon Nov 30, 2026, 2:32 PM MT)
 | Ante | Pushes one stack past the line | Sal moves on |
 | Look at his cards | Picks up the row of five; they come up as one fan, faces to him | The name of the hand shows under the fan while the help is open |
 | Check | Knocks on the table with knuckles or fingertips | Sal says it (block B1) |
-| Bet, call, raise | Pushes stacks past the line. What crossed the line is counted when the move commits | Sal says what it was. Stacks beyond what the round allows are slid back to him; too few, and Sal waits and then asks |
+| Bet, call, raise | Pushes stacks past the line. What crossed the line is counted when the move commits | Sal says what it was. Stacks beyond what the round allows are slid back to him. With too few, the stacks stay where they are, the turn is not over, and the nudges of `game.turnNudgeSeconds` run as for a slow turn (block B6): the script has no line of its own for it |
+| All in | Facing a bet he cannot cover, pushes all he has past the line | It is not too few: he is all in (The game, All in). Sal says it as a call (block B1) |
 | Fold | Tosses his cards past the line, or lays them face down there | Sal says it and takes them |
 | Draw | Slides the cards he does not want, face down, toward Sal, up to `game.maxSwap`. Keeping all five: knocks | Sal deals him that many |
 | Show down | Lays his cards face up on the felt, or turns the fan to face the men | Sal reads the hand (block A8) |
 | Out of turn | Does any of these before his turn | Nothing counts; Sal says so (block B10) and the things go back |
 | Takes too long | Nothing | The men say so at `game.turnNudgeSeconds`. The game never moves for him |
+
+Fold or swap (the planner's call, Dec 1, 2026). Cards laid face down past the line are a fold in a betting round and a swap at the draw: the phase of the hand tells them apart.
 
 The men say what is happening and what it costs, so the player never needs a panel to follow the hand.
 
@@ -154,7 +180,7 @@ A night has a shape (part E of the script; `game.phases`).
 
 1. The first night ever: the men are mid-hand when the player sits down. About a minute of introduction (block E1), with the joke that nobody knows the player's name. Then the first ante.
 2. Every later night: a line or two of welcome back (block E3), then the ante.
-3. Early hands: the men size the player up. Middle hands: they loosen. Late: they treat the player as one of them, bring up what he did earlier (block E5), and give away each other's tells (block E8).
+3. Early hands: the men size the player up. Middle hands: they loosen. Late: they treat the player as one of them, bring up what he did earlier (block E5), and give away each other's tells (block E8). Late, Vince slides the player a bowl of peanuts of his own (line E4.08; `kit/13-SHOP.md`, section 5, The peanut bowls).
 4. The end: bust on the keys hand, no keys, or leaving by the watch.
 
 - Transition rules: nothing fades to black inside a night, and nothing pops into place. A thing that comes back is brought back in the world: Sal deals the cards again, slides the thing over, or it is simply there when the player next looks (`kit/13-SHOP.md`, section 7). Between nights the lamp goes down and comes up. A man is never seen frozen while something loads.

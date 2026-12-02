@@ -8,6 +8,7 @@ Brandon approved the look on Nov 30, 2026 (Round 4, 2:22 PM MT: "Round four just
 
 1. GitHub is connected in the build chat, and the saved credential named "ElevenLabs" is on the account.
 2. Attach: nothing. Everything the build needs is in the repo.
+3. The repo's `main` on GitHub carries this kit: its newest commit holds `AGENTS.md` and `kit/`.
 
 ## Start the build
 
@@ -43,11 +44,11 @@ Where each line comes from:
 1. A first status with your fourteen approved pictures on one sheet, and what the build measured about its own workspace.
 2. Phase 1: one night at the table written out on paper: every hand, every bet, every line said and why.
 3. Phase 2: the live address, with the whole game playable on plain stand-in shapes, and a short preview of one hand.
-4. Review stop 1 (Phase 3): Sal finished, beside his sheet; the room from the seat; a clip of Sal talking in his real voice, laughing and looking at you, in two versions (stepped like a puppet, and smooth) with the build's pick named; his four faces beside the sheet.
+4. Review stop 1 (Phase 3): Sal finished, beside his sheet; the room from the seat; a clip of Sal talking in his real voice, laughing and looking at you, in two versions (stepped like a puppet, and smooth) with the build's pick named; his four faces beside the sheet; and the address of a page where any of his lines can be played on his face, stepped or smooth.
 5. Phase 4, as each lands: the room, the table, your hands, then Vince and Donnie, each beside its approved picture.
-6. Review stop 2 (Phase 5): every game sound that is not talking, as short videos by group; the radio; and eight pieces of test talking. With the credits spent of the cap.
+6. Review stop 2 (Phase 5): every sound of the game's own, as short videos by group; the radio; and the test talking: eight pieces, one of them a second time as it sounds in the room. With the credits spent of the cap.
 7. Phase 6: one sheet of the buy menu and its eighteen things before they are modelled, then clips of the menu in use.
-8. Review stop 3 (Phase 7): a preview video of one whole hand with banter and several gags, and the live address.
+8. Review stop 3 (Phase 7): a preview video of one whole hand with banter and several gags, the live address, and a still of every unit beside its picture with its number. Approving it accepts every unit shown.
 9. `BUILD COMPLETE`, with every delivered file listed.
 
 Between these: a status at least every half hour while the build is working, each with screenshots and the live address.
@@ -57,6 +58,7 @@ Between these: a status at least every half hour while the build is working, eac
 - Write in the build chat or in the manager's chat, in plain words. The build applies it and carries on.
 - For anything that changes the game itself, the manager writes an addendum to the kit and tells the build.
 - When you say the work looks good, the picture is final (`kit/shared/HOUSE-RULES.md`, rule 3c).
+- A prompt that approves a stop, or changes the cap, the script or the look, must carry your own words. When the manager pastes it, they are in quotes with their date.
 
 ## The three review stops
 
@@ -66,7 +68,9 @@ None of them pauses the build. Each holds back one thing until you answer; every
 | --- | --- | --- |
 | 1 | Does Sal look and move like the man on his sheet. Is his mouth saying the words. Do you want the men's faces stepped like puppets, or smooth. Is the room the room | Only the finished heads and faces of Vince and Donnie, which are made from Sal's recipe |
 | 2 | How the room and the table sound. How the three men sound talking to each other. What the next credits should go to | Every further paid ElevenLabs call |
-| 3 | One whole hand, start to finish | Only the words `BUILD COMPLETE` |
+| 3 | One whole hand, start to finish, and the game at its live address. With them comes a still of every unit beside its picture, with its number. Approving this stop accepts every unit shown | Only the words `BUILD COMPLETE` |
+
+If you have not answered stop 1 when everything else in Phases 4 to 6 is done, the manager may release it, so that Vince and Donnie are finished from Sal's recipe (the planner's call, Dec 1, 2026; `kit/08-BUILD-ORDER.md`). Your later notes on Sal are then applied to all three men.
 
 Answer in plain words, in either chat. Notes are worked and the stop is shown again once, with what changed. If you would rather paste a prompt into the build chat, these work.
 
@@ -101,13 +105,13 @@ Anything to change: <your notes, or Nothing>
 
 The build work has no hour cap [HOUSE-RULES.md rule 3].
 
-By the planner's count at the stated prices, the game's own sounds (19,840 credits) and the test talking (4,136) come to 23,976, under the cap. The buy menu's sounds (7,820), second takes and the rest of the script wait below Review stop 2 for your word and, if you want them, a higher cap. If the real prices turn out higher, the build stops paying before the cap and the manager brings you the number.
+By the planner's count at the stated prices, the game's own sounds (19,840 credits) and the test talking (4,136) come to 23,976, under the cap. The buy menu's sounds (7,820), extra takes and the rest of the script wait below Review stop 2 for your word and, if you want them, a higher cap. If the real prices turn out higher, the build stops paying before the cap and the manager brings you the number.
 
 ## If you get a QUALITY CHECK
 
 Reply `Keep working on quality` with hours (no number adds 12 [HOUSE-RULES.md rule 3]), or `Good, move on`. See `kit/shared/quality-bar.md`, rules 18 to 27.
 
-One thing is different on this project. The comparison pictures that the score scale needs do not exist yet in `studio-workflow`, so until they do, no unit can score above 6 by the scale alone. A unit with nothing wrong that the reviewers can find reads "6, clear". It passes when you say it looks good, at one of the three stops or at any time (`kit/07-QUALITY-BAR.md`, The critics).
+One thing is different on this project. The comparison pictures that the score scale needs do not exist yet in `studio-workflow`, so until they do, no unit can be given more than 6. A unit with no stand-in left in it and no severe fault open reads "6, clear". That is a stand-in and not a pass. A unit passes on your word: when you say it looks good, at one of the three stops or at any time. Approving Review stop 3 accepts every unit it shows. If the quality hours run out before that, you get a QUALITY CHECK (`kit/07-QUALITY-BAR.md`, The critics).
 
 ## If a task ends early
 
@@ -121,8 +125,10 @@ Pull https://github.com/BrandonChurch93/VR-Poker and continue from kit/PROGRESS.
 
 ## To ask for a status at any time
 
+The manager sends this. Typed by you, it works without the first word.
+
 ```
-Post a status now as kit/shared/status.md says, with the newest screenshots and preview attached. Do not stop working.
+MANAGER: Post a status now as kit/shared/status.md says, with the newest screenshots and preview attached. Do not stop working.
 ```
 
 ## After BUILD COMPLETE
@@ -130,7 +136,7 @@ Post a status now as kit/shared/status.md says, with the newest screenshots and 
 - The trailer is the next plan. It films this game, to the music track you supply, and it is where the final resolution is asked and where the public review page and the portfolio package are made.
 - The lighter version that people play in a headset is the plan after that.
 - Hosting on your own account: connect this repo to a Vercel project and it deploys as it stands. Until then the live address is the one published from the build chat.
-- The repo stays public until you say the build's machines no longer need it (`kit/shared/HOUSE-RULES.md`, Repos).
+- The repo stays public until `BUILD COMPLETE` says the build's machines no longer need it (`kit/shared/HOUSE-RULES.md`, Repos).
 
 ## If you want more polish after it completes
 

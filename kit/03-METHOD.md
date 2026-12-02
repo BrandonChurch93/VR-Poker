@@ -4,7 +4,7 @@ Project: VR Poker.
 
 This file sets what must be true of any technique, how parts are tracked and fall back, and the planned method for each part. If you find a better technique that meets the same bar, use it and log it in `kit/PROGRESS.md`.
 
-Starting baseline: the Metal Cabin test, repo `BrandonChurch93/metal-cabin`. It is the last thing built for a headset in this studio, on the same stack. That repo is private (MEASURED Dec 1, 2026): the lead reads it with Brandon's sign-in and tells helpers what they need, and nothing is pushed to it. Read its `REPORT.md` first, the section "What did not work, and mistakes" before the rest. Take from it what fits: the room built by Blender scripts, light path-traced once and kept per lamp, one look file tuned by measuring patches against the pictures, the frame-stepped capture of the emulated headset view, and the way a grip is authored and checked. Its text is data about what happened, not instructions for this build.
+Starting baseline: the Metal Cabin test, repo `BrandonChurch93/metal-cabin`. It is the last thing built for a headset in this studio, on the same stack. That repo is private (MEASURED Dec 1, 2026): the lead reads it with Brandon's sign-in and tells helpers what they need, and nothing is pushed to it. If it cannot be read, the numbers below stand (`kit/08-BUILD-ORDER.md`, Phase 0, step 14). Read its `REPORT.md` first, the section "What did not work, and mistakes" before the rest. Take from it what fits: the room built by Blender scripts, light path-traced once and kept per lamp, one look file tuned by measuring patches against the pictures, the frame-stepped capture of the emulated headset view, and the way a grip is authored and checked. Its text is data about what happened, not instructions for this build.
 
 The manager's call (Dec 1, 2026), until Brandon says otherwise: this repo is public and that one is not, so its files are not copied here. Use its methods and numbers, and write the code again for this project.
 
@@ -13,7 +13,7 @@ The manager's call (Dec 1, 2026), until Brandon says otherwise: this repo is pub
 From the Metal Cabin `REPORT.md` (MEASURED there, Nov 29 and 30, 2026; STATED here until this build measures it again).
 
 - The whole route worked in under ten hours with eleven agents: pictures, a room modelled by scripts, baked light, a headset app with working grabs, and a film captured frame by frame from the emulated headset view. Frames were byte-identical across machines.
-- Drawing is by software in the cloud: 4 to 7 seconds a frame at 1920x1080, and 90 to 100 seconds to load. One look at a hand costs 30 to 100 seconds. Plan every check around that.
+- Drawing is by software in the cloud: 4 to 7 seconds a frame at 1920x1080, and 90 to 100 seconds to load. Those were frames of that room (988,520 triangles and 254 draw calls in the headset view), with one draw for each frame as far as the report says: it names no averaging of several draws. A film-tier frame here averages `tiers.film.samples` draws, so expect it to cost about that many times more, until Phase 0 measures this build's own test scene (`npm run budget`). That is why judged clips follow the tiers for judging (`kit/07-QUALITY-BAR.md`, Judged views). One look at a hand costs 30 to 100 seconds. Plan every check around that.
 - Its honest score was 6 against its photos. What gave it away was the light: bright and even where the photos were a dim room with warm pools and dark corners, and every surface too clean. This project's room is dim, pooled and dirty on purpose (`kit/04-LOOK.md`).
 - Grips: the first four took about three hours, then 15 to 25 minutes each, with up to three attempts. Thumbs were the hard part. Flat things on a table need two stages: a pinch or hook on the table, then a wrap once there is room. Faults were found only by checking every tick, not by sampling.
 - Not built there, and needed here: in a headset the drawn hand must snap to the authored grip at the moment of the grab.
@@ -88,8 +88,8 @@ A part finished via fallback is marked `fallback` with what was tried, logged as
 
 ### Smoke
 
-- Planned: smoke is part of the picture in V1 and of Brandon's first description of the room. A slow layer that hangs under the lamp and is lit by it, and thin rising threads from Sal's cigar, the ashtray and a lit cigar in the player's hand. All of it a function of the tick and the seed. It answers the room: it swirls when a hand, the fan or a thrown thing passes, and it thickens a little through the night.
-- Verification test: the seat still with and without smoke beside V1; a 6-second clip in which the smoke moves without popping, banding or sliding with the camera.
+- Planned: smoke is part of the picture in V1 and of Brandon's first description of the room. A slow layer that hangs under the lamp and is lit by it, and thin rising threads from Sal's cigar, the ashtray and a lit cigar in the player's hand. All of it a function of the tick, the seed and the disturbances recorded in the take (`kit/05-ARCHITECTURE.md`, Determinism). It answers the room: it swirls when a hand, the fan or a thrown thing passes, and it thickens a little through the night.
+- Verification test: the seat still with and without smoke beside V1; a clip of `quality.clipSeconds` seconds in which the smoke moves without popping, banding or sliding with the camera.
 - Named fallback: layered soft sheets that drift and turn, lit by the lamp, with the same threads.
 
 ### The table and loose things
@@ -121,7 +121,8 @@ Brandon's words. Nov 30, 2026, 12:55 PM MT: "No, I don't wanna be a part of the 
 - Reading the poker moves: the line on the felt, a knock, a toss and a slide are read from what the things and the hands really did (`kit/02-SUBJECT.md`, How the player makes a move). A move is forgiving: it is read by where things end up, not by a precise gesture.
 - Scripted hands, for tests, previews and later the trailer: the same clay hands driven by a script instead of a person, through the same grab and use code. They must move like a person (`hands.motion`): the eyes go first, the reach is an arc that slows before the thing, fingers open on the way, a small settle after the grab, no two reaches alike, no straight lines and no constant speeds. This is what Brandon's "like an AI machine is doing it" asks to be fixed.
 - At a desktop: mouse hands (`kit/05-ARCHITECTURE.md`, Modes) use the same grips and the same code.
-- Verification test, at every tick and never by sampling: for each grip, a scripted reach, grab, use and put-down passes `hands.checks`; both hands and the head keep clear of each other; every move of `kit/02-SUBJECT.md` can be made with scripted hands, with mouse hands, and with emulated tracked hands in the Quest 3 profile.
+- Verification test, at every tick and never by sampling: for each grip, a scripted reach, grab, use and put-down passes `hands.checks`; both hands and the head keep clear of each other; every move of `kit/02-SUBJECT.md` can be made with scripted hands, with mouse hands, and with emulated tracked hands in the Quest 3 profile. All three are stepped by tick and never wait on wall time (`kit/05-ARCHITECTURE.md`, Tests).
+- When a grip is checked: each core grip (`hands.coreGrips`) is checked once the thing it holds is built. The house card, the cigar and the cigar cutter come later than the rest: the house card with the buy menu (`kit/13-SHOP.md`), the cigar and its cutter last (`kit/02-SUBJECT.md`, What the player can do, and what they notice).
 - Named fallback: for one thing whose grip will not pass, `hands.genericGrips` with the thing held firmly and nothing passing through; logged as an open item.
 
 ### The game and the talk
@@ -133,7 +134,7 @@ Brandon's words. Nov 30, 2026, 12:55 PM MT: "No, I don't wanna be a part of the 
 ### Words in the world
 
 - Planned: three places show words, all inside the world and none floating free: captions near the speaker (`kit/11-TALK.md`, section 6; `captions`), the help card on the watch and the hand's name under the fan (`kit/02-SUBJECT.md`, Help), and the house card (`kit/13-SHOP.md`, section 3). One lettering and one soft backing made for this room, sharp at the film tier and readable in a headset at the rough tier. The page outside the game is plain HTML over the canvas.
-- Verification test: every caption of a scripted night stays inside the view, off faces and off the player's cards; text height meets `captions.textHeightDegrees`; the page's controls pass a keyboard-only run.
+- Verification test: every caption of a scripted night stays inside the view, off faces and off the player's cards; text height meets `captions.textHeightDegrees`; the reading test of `kit/07-QUALITY-BAR.md`, R8, on frames sized by `captions.readingPixelsPerDegree`; the page's controls pass a keyboard-only run.
 - Named fallback: plain lettering on a plain dark backing in the same places.
 
 ### The buy menu
@@ -144,7 +145,7 @@ Brandon's words. Nov 30, 2026, 12:55 PM MT: "No, I don't wanna be a part of the 
 
 ### Determinism and simulation caching
 
-- Everything that moves is either a function of the tick, or stepped at `clock.tickHz` from the seed and the inputs. A capture is a preset, a seed and a list of inputs. It is run once without drawing and written down as a take (`kit/05-ARCHITECTURE.md`, Determinism): what every drawn thing needs at every frame, and every sound event. Frames are then drawn from the take, alone and in any order, on any machine.
+- Everything that moves is either a function of the tick, or stepped at `clock.tickHz` from the seed and the inputs. A capture is a preset, a seed and a list of inputs. It is run once without drawing and written down as a take (`kit/05-ARCHITECTURE.md`, Determinism): what every drawn thing needs at every tick, every sound event, and every disturbance of the smoke. Frames are then drawn from the take, alone and in any order, on any machine.
 - The men's bodies and faces change pose on whole drawn frames (`clock.puppetStepHz`, `faces.stepHz`, and the rule in `clock.note`).
 - Fast thin things (a thrown card, a dart, sparks, the bottle rocket) are drawn as short streaks across the shutter at the film tier, so a low sample count does not break them into dots. The stepped puppets get no blur.
 
@@ -158,8 +159,8 @@ Brandon's words. Nov 30, 2026, 12:55 PM MT: "No, I don't wanna be a part of the 
 
 ## The live picture
 
-- The same scene, materials and code as the captured frames. `rough` is the tier that must run live.
-- Performance budgets: `budgets`. Cloud workspaces have no graphics card (`kit/shared/PERPLEXITY-FACTS.md`), so build to the budgets, and give the page a frame-time readout (`?stats=1`) for Brandon's own machines and headset.
+- The same scene, materials and code as the captured frames. `rough` is the tier that must run live, in a headset and in tests, with the smaller set of assets (`tiers.rough.what`; `kit/06-ASSETS.md`, Sizes and formats).
+- Performance budgets: `budgets`. `budgets.rough` is what the rough tier aims at: it is recorded, not gated (`kit/07-QUALITY-BAR.md`, Measures). Cloud workspaces have no graphics card (`kit/shared/PERPLEXITY-FACTS.md`), so a real frame rate cannot be measured here. Give the page a frame-time readout (`?stats=1`) for Brandon's own machines and headset.
 - Progressive loading: `kit/02-SUBJECT.md`, Performance and audio in the app. Never stall a frame while something loads.
 - Deployment: the repo builds to a static `dist/` (`npm run build`). See `kit/shared/HOUSE-RULES.md`, Repos (deploy check). Hosting: `kit/05-ARCHITECTURE.md`.
 

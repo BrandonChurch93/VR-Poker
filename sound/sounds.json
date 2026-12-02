@@ -1,9 +1,9 @@
 {
  "project": "VR Poker",
- "written": "2026-12-01 17:54 MT",
+ "written": "2026-12-01 20:27 MT",
  "credits_per_second": 40,
  "model": "eleven_text_to_sound_v3",
- "note": "Every sound in the game that is not a man's voice. Costs are first takes only, counted by program: seconds x credits_per_second x takes.",
+ "note": "Every sound in the game that is not a man's voice. Costs count every take a row names, by program: seconds x credits_per_second x takes.",
  "groups": {
   "beds": "Always there",
   "cards": "Cards and money",

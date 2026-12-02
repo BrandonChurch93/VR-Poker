@@ -3085,7 +3085,7 @@
      "kind": "line",
      "speaker": "Vince",
      "lands": "right away",
-     "repeat": "plain",
+     "repeat": "once",
      "nth": null,
      "needs": [],
      "after": [],
@@ -10487,7 +10487,9 @@
    "level": 3,
    "play": "sequence",
    "optional": false,
-   "needs": [],
+   "needs": [
+    "phase=late"
+   ],
    "reply_to": null,
    "speakers": [
     "Vince",
@@ -10532,7 +10534,9 @@
    "level": 3,
    "play": "sequence",
    "optional": false,
-   "needs": [],
+   "needs": [
+    "phase=late"
+   ],
    "reply_to": null,
    "speakers": [
     "Sal",

@@ -40,7 +40,7 @@ Three men who are alive. If a person watching ten seconds of Sal, Vince and Donn
 
 - In play, the camera is the player's head, seated. The player never walks, and the game never moves the player's view.
 - In `capture` mode the camera is free: the seat with a scripted head, or any placed camera, including a close-up of a face or a hand at the film tier. `kit/05-ARCHITECTURE.md` gives the interface. The trailer will use it, so it is tested here.
-- Previews: the whole-hand preview is seen from the seat with a gently moving head, with cut-ins only where a gag would otherwise be missed. Clips of a face are close-ups.
+- Previews: the whole-hand preview is seen from the seat with a gently moving head, start to finish. It has no cut-ins: a cut-in would need a second camera and is the trailer's. Clips of a face are close-ups.
 
 ## The soundtrack
 
@@ -54,19 +54,19 @@ Three men who are alive. If a person watching ten seconds of Sal, Vince and Donn
 ## What Brandon receives
 
 - See `kit/shared/HOUSE-RULES.md`, File names. Every file is named from `export` in the config.
-- Along the way: statuses with the live address, screenshots and the newest finished preview [HOUSE-RULES 2 to 7, 5a], and the three review stops (`kit/08-BUILD-ORDER.md`).
+- Along the way: statuses with the live address and screenshots [HOUSE-RULES 2 to 7, 5a], with the newest finished preview as well (the planner's call, Dec 1, 2026; `AGENTS.md`, Showing the work), and the three review stops (`kit/08-BUILD-ORDER.md`).
 
 At the end:
 
 1. The game at its live address: a whole night at the table, playable in a desktop browser with mouse hands and in a headset, with every reaction of the script, the buy menu, captions, and the sound that the credit cap has paid for.
-2. A preview video of one whole hand with banter and several gags, and the stills of Sal, Vince, Donnie, the room, the table, the hands and the buy menu, each beside its approved picture where it has one.
-3. The sound: every kept file, the samplers, the eight pieces of test talking, and the ledger of credits.
+2. A preview video of one whole hand with banter and several gags, and one still of every unit (Sal, Vince, Donnie, the room, the table, the hands and the buy menu), each beside its approved picture where it has one, with its number.
+3. The sound: every kept file, the samplers, one a group, the radio sampler, the nine files of test talking (the eight pieces, one of them a second time as it sounds in the room), and the ledger of credits.
 4. `FILMING.md`, for the plan that films it: how to run `capture` at the film tier; the camera interface; every event the game can be told to play (a line, a gag, a hand of chosen cards, a thing bought and used); the measured cost of a frame at 1920x1080 and 3840x2160; and what is MEASURED and what is UNKNOWN.
 5. `README.md` and the repo at its final commit.
 
 ## Not in this project
 
-- The trailer. No final film render, no With Prompt or Without Prompt cut, no public review page and no portfolio package (card loop and screenshot) are made here. They belong to the trailer's plan. The final resolution is asked there; Brandon (Nov 30, 2026, 2:27 PM MT): "For the final resolution asked me before final render".
+- The trailer. No final film render and no With Prompt or Without Prompt cut are made here. No public review page and no portfolio package (card loop and screenshot) are made here either. That follows from recommendation 15 (three plans in a row), liked by Brandon Nov 30, 2026, 2:32 PM MT, together with the manager's call (Dec 1, 2026) that both belong to the trailer's plan. The final resolution is asked there; Brandon (Nov 30, 2026, 2:27 PM MT): "For the final resolution asked me before final render".
 - The lighter version for headsets and browsers. Nothing here is cut down to make a headset run faster. Smooth play is asked only of the rough tier, which exists for testing.
 - Online play, other players, accounts, saved progress beyond what `kit/11-TALK.md` section 5 keeps, scores, achievements.
 - Walking or moving the player. The player stays in the seat.
@@ -79,7 +79,7 @@ At the end:
 
 ## What the Builder may tune
 
-- Open to tuning: every number the config marks as a starting number; the timing and easing of every action; how the men's actions vary; how each man plays his cards inside his stated character (`game.men`); where things sit inside the layout of picture T; preview cameras; the choice between measured alternatives the kit asks to be measured.
-- Not open to tuning: the words of the script; who the three men are; the rules and stakes of the game; the approved pictures and the settled points; the things the buy menu sells and what the men do about them; the credit cap, the voice model and the order of spending; the three review stops.
+- Open to tuning: every number the config marks as a starting number; the timing and easing of every action; how the men's actions vary; how each man plays his cards inside his stated character (`game.men`: looseness and bluff; `game.menStartMoney` and `game.menTopUp`; and the starting rules in `kit/02-SUBJECT.md`); where things sit inside the layout of picture T; preview cameras; the choice between measured alternatives the kit asks to be measured.
+- Not open to tuning: the words of the script; who the three men are; the rules and stakes of the game; the numbers the script itself names, which are tied to it (in `game` the nudges, the stare, the keys hold and `game.cardsSeenSeconds`; `talk.chances.shuffleLine`); the approved pictures and the settled points; the things the buy menu sells and what the men do about them; the credit cap, the voice model and the order of spending; the three review stops.
 - Anything that would change what the player sees, hears or does beyond what this kit says goes to the manager first (`AGENTS.md`, The manager). The build does not wait for the answer; it works on something else.
 - Log every tuning decision in `kit/PROGRESS.md`.

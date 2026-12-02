@@ -9,7 +9,7 @@ Brandon's words:
 - Nov 30, 2026, on the setup form: "Everyone has like whiskey glasses and they're smoke in the air. It's a little grimy"
 - Nov 30, 2026, 12:12 PM MT: "The atmosphere is also super important. First we need to settle on the art direction and style and then we really need to make sure it's like super refined intensely texture so it looks beautiful."
 - Nov 30, 2026, 12:49 PM MT: "we record framed by frame so no matter what it's beautiful crisp 1080 P or even 4K quality and it will look insanely good."
-- Nov 30, 2026, 2:22 PM MT, on the fourteen pictures in `keys`: "Round four just finished and it looks great!"
+- Nov 30, 2026, 2:22 PM MT, on the eleven Round 4 pictures (the fourteen in `keys` are those eleven and H3 to H5 of Round 5, which the planner locked): "Round four just finished and it looks great!"
 
 How these are read: the look is stop-motion puppets on a miniature set, filmed for real: three clay men at a card table in the back room of a bar, in the 1980s, under one low lamp, in smoke. It is finished to the level of a puppet feature film, not a web demo of one.
 
@@ -67,7 +67,7 @@ Study references: photographs and frames of real stop-motion puppets, miniature 
 
 ## 8. Samples (computed frames)
 
-- Each computed frame averages its tier's samples in `tiers`, jittered across pixel, lens and shutter. Never lower `tiers.film` for speed; fix the technique instead.
+- Each computed frame averages its tier's samples in `tiers`, jittered across pixel, lens and shutter. Never lower `tiers.film` for speed; fix the technique instead. Which tier a judged still or clip is made at: `kit/07-QUALITY-BAR.md`, Judged views.
 
 ## 9. Diagnostic views
 
@@ -88,7 +88,7 @@ Study references: photographs and frames of real stop-motion puppets, miniature 
 
 ## 10. The ladder
 
-After 2 rounds in a row with no gain on a scene (no higher score and no fewer open severe faults), stop tuning and change how it is made [quality-bar.md, rule 16]. After 2 more rounds with no gain following that change, flag it on line 1 of the next status beside the approved picture, ask the quality check question for that scene alone, and move to the next lowest scene [quality-bar.md, rule 17]. Log every rung.
+After 2 rounds in a row with no gain on a scene, stop tuning and change how it is made [quality-bar.md, rule 16]. A gain means what `kit/07-QUALITY-BAR.md`, The critics, Until the sets exist, says. After 2 more rounds with no gain following that change, flag it in the `Decision needed:` line of the next status, show it beside the approved picture, ask the quality check question for that scene alone, and move to the next lowest scene [quality-bar.md, rule 17]. Nothing waits for the answer, and the unit is then `parked`. Log every rung.
 
 1. Fix camera/framing fit, light rig, or grade against the approved image.
 2. Change the technique for the failing part (`kit/03-METHOD.md`).

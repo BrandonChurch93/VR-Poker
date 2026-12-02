@@ -463,7 +463,7 @@ def main():
     music_credits = 0  # nothing is generated
     now = subprocess.run(["date", "+%Y-%m-%d %H:%M MT"], env={"TZ": "America/Boise"}, capture_output=True, text=True).stdout.strip()
     out = dict(project="VR Poker", written=now, credits_per_second=CPS, model="eleven_text_to_sound_v3",
-               note="Every sound in the game that is not a man's voice. Costs are first takes only, counted by program: seconds x credits_per_second x takes.",
+               note="Every sound in the game that is not a man's voice. Costs count every take a row names, by program: seconds x credits_per_second x takes.",
                groups=GROUPS, totals=dict(all=total, by_group=by_group, by_order={str(k): v for k, v in by_order.items()}),
                music=dict(generated=False, artist=MUSIC_ARTIST, licence=MUSIC_LICENCE, source_dir="audio/music/source", pieces=MUSIC, credits=music_credits), sounds=R)
     json.dump(out, open("sounds.json", "w"), indent=1)
@@ -471,8 +471,8 @@ def main():
     L.append("# VR Poker: every sound that is not a voice\n")
     L.append(f"Written {now} by the planner. The direction these follow is `kit/12-SOUND.md`. Data for the build: `sound/sounds.json` (same rows).\n")
     L.append("Kinds: loop = seamless bed; one = a single event; perf = a short performance of several separate events, cut apart at the silences (Keep is how many usable pieces it must give).\n")
-    L.append("Order: 1 = beds, 2 = key events, 3 = life and secondary. One take of everything in order 1, then 2, then 3, before any second take.\n")
-    L.append("## Count, first takes only (by program)\n")
+    L.append("Order: 1 = beds, 2 = key events, 3 = life and secondary. Every take a row names is bought at the row's turn: order 1, then 2, then 3. Extra takes come only after Review stop 2, where Brandon asks for them.\n")
+    L.append("## Count, every take a row names (by program)\n")
     L.append("| Group | Sounds | Calls | Seconds | Credits |\n|---|---|---|---|---|")
     for g, d in by_group.items():
         L.append(f"| {GROUPS[g]} | {d['count']} | {d['calls']} | {d['seconds']:.1f} | {d['credits']:,} |")

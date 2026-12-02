@@ -27,9 +27,10 @@ Whether faces built in Blender run in a headset browser was his question. STATED
 ## 3. The heads
 
 - Built by script under `pipeline/blender/`, so any head is rebuilt from text. Exported to `public/assets/men/` as binary glTF, one film head and one rough head per man (`faces.budgets`).
+- A head file over `repo.hostedFileMaxMb`: first store the shapes sparsely, then split the file, then use fewer points. Never fewer shapes.
 - The likeness is the sheet: P1 and F1 for Sal, P2 and F2 for Vince, P3 and F3 for Donnie, L for their sizes. What makes each man himself is listed in `kit/02-SUBJECT.md`.
 - They are clay. Thumb marks, tool marks and the slight unevenness of a hand-made puppet stay on the surface when the face moves. A shape that smears the surface, or makes clay look like rubber or skin, is a fault. Measure the stretch of the surface for every shape and keep the worst cases as crops.
-- A ready-made human head looks like wax when it is only re-shaped a little. STATED from Brandon's earlier projects: faces from the same family of tools were sent back for that. So the template's face is sculpted over completely, and its shapes are corrected by hand for each man where his sheet needs it: Sal's heavy brows and jowls, Vince's hooded lids, Donnie's wide grin.
+- A ready-made human head looks like wax when it is only re-shaped a little. STATED from Brandon's earlier projects: faces from the same family of tools were sent back for that. So the template's face is sculpted over completely, and its shapes are corrected for each man in that man's script (under `pipeline/blender/`, so the correction is rebuilt from text) where his sheet needs it: Sal's heavy brows and jowls, Vince's hooded lids, Donnie's wide grin.
 - Inside the mouth: upper and lower teeth, tongue, and a dark mouth interior. They follow the jaw, show in the open laugh, and never pass through lips or cheeks.
 - Eyes: two eyeballs that turn, lids that close fully, and lids that follow the eye when it looks up or down.
 - What each man carries on his face:
@@ -101,6 +102,7 @@ Both are made on Sal in Phase 3, before Vince and Donnie are built, and written 
 
 - Candidates: `faces.curveSources.candidates` (`letters`, `model`, `hybrid`).
 - Run all three on the same voiced Sal line from the early pieces (`faces.earlyPieces`), on the same head.
+- If no voiced Sal line exists when the choice is due, nothing waits: the letters route is used on silent timing (`talk.silentCharactersPerSecond`), the Look lock says so, and the choice is run again when a voiced line exists.
 - Score on the mesh, with no camera, by `faces.checks`: the share of closures reached (the gap between the lips at its smallest, as a share of the open gap, measured at the middle of the mouth, away from the cigar); the share of lip-to-teeth sounds reached; how well the jaw follows the loudness; nothing past the top of a shape's range.
 - Then fresh reviewers who can watch video with sound judge the three clips for whether the mouth says the words. If none can, they get sheets of frames with the word under each frame, and the status says the motion was not watched.
 - The winner makes every line. If none passes the checks, the letters route is kept and worked on, because it is the only one whose closures can be guaranteed.
@@ -109,9 +111,9 @@ Both are made on Sal in Phase 3, before Vince and Donnie are built, and written 
 
 Each is logged MEASURED in `kit/PROGRESS.md`, with what was tried when it fails.
 
-- Blender runs with no window in the workspace; its version; a test head with every name in `faces.shapes` exported to glTF, its size, and the same file with sparse storage.
+- The build installs Blender itself (the official release, or the `bpy` wheel) and, if the workspace has none, a browser for the driver, into a git-ignored folder, and records the versions (`kit/08-BUILD-ORDER.md`, Phase 0). Then: Blender runs with no window in the workspace; a test head with every name in `faces.shapes` exported to glTF, its size, and the same file with sparse storage.
 - three.js loads that head, finds every shape by name, and moves them; three heads at `faces.budgets.film.headPoints` morphing at once in the workspace browser and in the headset emulator (Quest 3 profile), in milliseconds a frame.
-- The voice calls on the two early pieces: whether timing data comes back for every character, how the bracketed directions and the wordless sounds appear in it, and whether a scene can be cut cleanly into rows (`kit/11-TALK.md`, section 7).
+- The voice calls on the two early pieces, made after the price test (`elevenlabs.priceTest`; `kit/12-SOUND.md`, section 5): whether timing data comes back for every character, how the bracketed directions and the wordless sounds appear in it, and whether a scene can be cut cleanly into rows (`kit/11-TALK.md`, section 7).
 - The speed of the model candidate on the workspace's processor, in seconds per second of sound, and its licence file saved.
 - The pronouncing dictionary the letters route uses, and its licence.
 
