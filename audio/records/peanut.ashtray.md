@@ -128,7 +128,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:02:42 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:31:34 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Bought one event a call (Decision B19). Kind of event: one sound (one event is one sound; the buyer's reading, the manager's too). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest 0.05 s (a whole-file loudness does not hold for a sound this short); every piece is set to -18.3 dB by that measure (the middle piece's, or lower where a peak would pass -2 dB), so they are within 1 dB of each other
 - `peanut.ashtray.1`: A CUT BY THE MANAGER'S WORD, at no cost (kit/addenda/013, section 3.3 (M63)), in place of the old piece. From the take `audio/sfx/source/peanut.ashtray.piece1.note.remake.wav` (sha256 0f7b511a542f54d2, bought on Brandon's note of Dec 2, 2026, about 12:30 PM MT). How: the first hit alone, from 0.02 to 0.29 s of the take, the last 0.03 s faded out; the second sound is left out; no filter. The stretch 0.02 to 0.29 s of the take (0.270 s), faded in over 0.005 s and out over 0.03 s.

@@ -213,9 +213,18 @@ export const wordCutWav = (chans, rate, wavHeader) => {
  * (equal power suits noise)". The crossfade is made inside the stretch, as that road makes it (`crossfadeLoop`):
  * the stretch's last 0.25 s fade out over its first 0.25 s fading in, so the loop is 0.25 s shorter than the
  * stretch and holds nothing of the take from outside the stretch.
+ *
+ * THE STRETCH THAT SHIPS (the manager's call M74, Dec 2, 2026, 3:19 PM MT). MEASURED Dec 2, 2026, 3:08 PM MT: the
+ * loop of the stretch above (7.150 s) misses the kit's check of the two ends (1.40 dB apart with equal power,
+ * 1.11 dB with equal gain; 1 dB allowed). His word: "THE KIT'S CHECKS HOLD. No check is waived and the old loop does
+ * not stay. Of the two loops that pass, the 6.300 s one ships." "5.50 s through the take's join to 2.05 s, crossfade
+ * 0.25 s, equal power, a loop of 6.300 s." "Addendum 008 names 'the longest stretch'. By this call the next longest
+ * is taken for this row" (the longest that passes, 5.55 to 2.15 s, a loop of 6.350 s, passes only with equal gain,
+ * and its deepest 0.1 s window lies in that crossfade; "equal power suits noise"). "If one of them fails there, the
+ * 6.350 s loop ships in its place, and you tell me."
  */
 export const WORD_LOOPS = Object.freeze({
-  "tape.hiss": Object.freeze({ take: "tape.hiss.take1.wav", sha16: "23eec8cc098748b6", from: 5.45, to: 2.85, fadeSeconds: LOOP_FADE_MAX_SECONDS, by: "kit/addenda/013, section 3.4 (M64)" }),
+  "tape.hiss": Object.freeze({ take: "tape.hiss.take1.wav", sha16: "23eec8cc098748b6", from: 5.5, to: 2.05, fadeSeconds: LOOP_FADE_MAX_SECONDS, laws: Object.freeze(["equal power"]), by: "kit/addenda/013, section 3.4 (M64), and the manager's call M74", why: "the manager's call M74 (Dec 2, 2026, 3:19 PM MT): the stretch M64 names, 5.45 to 2.85 s, gives a loop whose two ends are 1.40 dB apart (1 dB allowed); of the stretches inside it that pass every check, the longest (5.55 to 2.15 s) passes only with equal gain, so by his call the next longest is taken for this row, with equal power" }),
 });
 export const wordLoopOf = (rowId) => (WORD_LOOPS[rowId] ? { ...WORD_LOOPS[rowId], row: rowId } : null);
 
@@ -241,13 +250,13 @@ export const makeWordLoop = (take, def, checks) => {
   const monoStretch = throughTheJoin(take.mono, rate, def.from, def.to);
   const x = Math.round(def.fadeSeconds * rate);
   let last = null;
-  for (const law of FADE_LAWS) {
+  for (const law of def.laws ?? FADE_LAWS) {
     const mono = crossfadeLoop(monoStretch, 0, monoStretch.length, x, law);
     const lines = checkLoop(mono, rate, checks);
     const crossfade = crossfadeLevel(mono, x);
     const even = checkLoopEven(mono, rate);
     const why = [...lines.filter((l) => !l.pass).map((l) => `${l.name}: ${l.detail}`), ...(crossfade.pass ? [] : [`${CROSSFADE_CHECK}: the level across the crossfade is ${crossfade.db.toFixed(1)} dB; stretches of the same length elsewhere in the loop run from ${crossfade.lo.toFixed(1)} to ${crossfade.hi.toFixed(1)} dB`]), ...even.filter((l) => !l.pass).map((l) => `${l.name}: ${l.detail}`)];
-    last = { ok: why.length === 0, why, chans: stretch.map((c) => crossfadeLoop(c, 0, c.length, x, law)), mono, seconds: mono.length / rate, stretchSeconds: monoStretch.length / rate, x, law, lawsTried: FADE_LAWS.slice(0, FADE_LAWS.indexOf(law) + 1), lines, crossfade, even, evenness: loopEvenness(mono, rate) };
+    last = { ok: why.length === 0, why, chans: stretch.map((c) => crossfadeLoop(c, 0, c.length, x, law)), mono, seconds: mono.length / rate, stretchSeconds: monoStretch.length / rate, x, law, lawsTried: (def.laws ?? FADE_LAWS).slice(0, (def.laws ?? FADE_LAWS).indexOf(law) + 1), lines, crossfade, even, evenness: loopEvenness(mono, rate) };
     if (last.ok) return last;
   }
   return last;

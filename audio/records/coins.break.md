@@ -26,7 +26,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:00:21 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:32:30 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `coins.break`: take 1, the whole take (3.000 s; its sound runs 0.19 to 3 s); not turned down or up (true peak -11.1 dB); `public/audio/opus/sfx/coins.break.ogg` (46537 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/coins.break.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `coins.break`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/coins.break.piece1.wav` (576044 bytes, sha256 d3123664f616a76e); both sets are encoded from it with no filter added

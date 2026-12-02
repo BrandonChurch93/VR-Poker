@@ -79,7 +79,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:00:28 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:32:36 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `camera.shot.1`: take 1, the whole take (3.000 s; its sound runs 0.03 to 2.35 s); turned down 0.4 dB (true peak -0.7 dB, over -1 dB); `public/audio/opus/sfx/camera.shot.1.ogg` (47232 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/camera.shot.1.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `camera.shot.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/camera.shot.piece1.wav` (576044 bytes, sha256 4746804e86c6a6dc); both sets are encoded from it with no filter added

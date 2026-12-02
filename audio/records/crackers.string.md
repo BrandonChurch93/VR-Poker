@@ -46,7 +46,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:00:44 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:32:52 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `crackers.string.1`: take 1, the whole take (4.000 s; its sound runs 0.18 to 2.82 s); not turned down or up (true peak -1.5 dB); `public/audio/opus/sfx/crackers.string.1.ogg` (61167 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/crackers.string.1.mp3` (97364 bytes, decodes to 4 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `crackers.string.1`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/crackers.string.piece1.wav` (768044 bytes, sha256 cb38ffaa58d19567); both sets are encoded from it with no filter added

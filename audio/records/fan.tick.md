@@ -55,7 +55,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:57:44 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:29:59 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Take 1, piece 1 (0.00 to 0.13 s): not kept, it begins with the file, so its start may be cut off
 - `fan.tick.1`: its own lossless cut, holding what ships (the stretch, the two fades, the level): `audio/sfx/cuts/fan.tick.piece1.wav` (36524 bytes, sha256 0c555fe595d3bf89); both sets are encoded from it with no filter added

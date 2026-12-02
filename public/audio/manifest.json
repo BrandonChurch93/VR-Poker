@@ -3263,13 +3263,13 @@
    "pieces": [
     {
      "file": "sfx/tape.hiss",
-     "seconds": 11,
+     "seconds": 7.3,
      "loop": {
       "start": 0.5,
-      "end": 10.5
+      "end": 6.8
      },
-     "lufsAfterBand": -37.71,
-     "peakDb": -0.6,
+     "lufsAfterBand": -49.89,
+     "peakDb": -34.4,
      "index": 0,
      "id": "tape.hiss",
      "take": 1,
@@ -8405,6 +8405,14 @@
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its length 0.90 s against the row's middle 0.26 s"
+   ]
+  },
+  {
+   "row": "tape.hiss",
+   "id": "tape.hiss",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
+   "why": [
+    "cut again at no cost for a fault inside the loop (kit/addenda/013, section 3.4 (M64), and the manager's call M74): from the take `audio/sfx/source/tape.hiss.take1.wav` (sha256 23eec8cc098748b6, 10.000 s), whose 10 ms slices stand up to 34.9 dB over the median slice (2.90 to 2.93 s, 19.6 dB; 3.23 to 3.25 s, 12.0 dB; 3.26 to 3.27 s, 7.1 dB; 4.83 to 4.89 s, 24.6 dB; 4.95 to 5.06 s, 34.9 dB; 5.35 to 5.41 s, 17.6 dB), a sound that would come round every 10 s; kept is the stretch from 5.5 s on through the take's own join (10.000 s is 0 s) to 2.05 s, 6.55 s in all; its two new ends are joined by a crossfade of 0.25 s made inside the stretch (equal power; fade laws tried: equal power; kit/addenda/008, section 3.3), so the loop is 6.300 s long and holds nothing of the take from 2.05 to 5.5 s; the level across the crossfade is -51.1 dB, and stretches of the same length elsewhere in the loop run from -51.5 to -49.6 dB"
    ]
   },
   {
@@ -17972,9 +17980,9 @@
       "peakAnyChannelDb": -22.216
      },
      "described": {
-      "words": "I cannot hear any audio. Please provide or attach the recording so I can tell you what is heard.",
+      "words": "Bullet ricochet followed by an explosion.",
       "tool": "evaluate_audio",
-      "when": "Dec 2, 2026, 3:00 PM MT",
+      "when": "Dec 2, 2026, 3:29 PM MT",
       "sha16": "dfe73443ad6a6adb"
      }
     }
@@ -18099,9 +18107,9 @@
       "peakAnyChannelDb": -19.251
      },
      "described": {
-      "words": "No audio was provided.",
+      "words": "A ping pong ball bouncing",
       "tool": "evaluate_audio",
-      "when": "Dec 2, 2026, 3:00 PM MT",
+      "when": "Dec 2, 2026, 3:29 PM MT",
       "sha16": "ee88b4feffe7c2e8"
      }
     }
@@ -20917,9 +20925,9 @@
       "peakAnyChannelDb": -19.997
      },
      "described": {
-      "words": "No audio was provided.",
+      "words": "Silence.",
       "tool": "evaluate_audio",
-      "when": "Dec 2, 2026, 3:00 PM MT",
+      "when": "Dec 2, 2026, 3:29 PM MT",
       "sha16": "655efea3d8286d58"
      }
     }
@@ -27355,32 +27363,32 @@
     "take_file": "tape.hiss.take1.wav",
     "sounding": {
      "start": 0,
-     "end": 10
+     "end": 6.3
     },
-    "seconds": 10,
+    "seconds": 6.3,
     "loop": {
-     "seconds": 10,
+     "seconds": 6.3,
      "source": {
       "pass": true,
       "lines": [
-       "PASS: the loop's join: the step from the last sample to the first is 0.00050; the largest step between neighbours within 0.05 s of the join is 0.00404 (allowed 1 times that)",
-       "PASS: the loop's two ends: the first second is -49.8 dB and the last -50.1 dB (0.37 dB apart; allowed 1 dB)"
+       "PASS: the loop's join: the step from the last sample to the first is 0.00058; the largest step between neighbours within 0.05 s of the join is 0.00365 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -51.0 dB and the last -50.1 dB (0.93 dB apart; allowed 1 dB)"
       ]
      },
      "sets": {
       "opus": {
        "wrapped": true,
        "start": 0.5,
-       "end": 10.5,
+       "end": 6.8,
        "proven": true,
        "tried": [
         {
          "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
          "pass": true,
-         "decodedSamples": 528000,
+         "decodedSamples": 350400,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00046; the largest step between neighbours within 0.05 s of the join is 0.00448 (allowed 1 times that)",
-          "PASS: the loop's two ends: the first second is -49.7 dB and the last -50.1 dB (0.38 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00135; the largest step between neighbours within 0.05 s of the join is 0.00358 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -51.0 dB and the last -50.0 dB (0.93 dB apart; allowed 1 dB)"
          ]
         }
        ]
@@ -27388,81 +27396,213 @@
       "mp3": {
        "wrapped": true,
        "start": 0.5,
-       "end": 10.5,
+       "end": 6.8,
        "proven": true,
        "tried": [
         {
          "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
          "pass": true,
-         "decodedSamples": 528000,
+         "decodedSamples": 350400,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00039; the largest step between neighbours within 0.05 s of the join is 0.00400 (allowed 1 times that)",
-          "PASS: the loop's two ends: the first second is -50.0 dB and the last -50.4 dB (0.37 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00061; the largest step between neighbours within 0.05 s of the join is 0.00349 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -51.3 dB and the last -50.3 dB (0.95 dB apart; allowed 1 dB)"
          ]
         }
        ]
       }
      }
     },
+    "wordLoop": {
+     "by": "kit/addenda/013, section 3.4 (M64), and the manager's call M74",
+     "why": "the manager's call M74 (Dec 2, 2026, 3:19 PM MT): the stretch M64 names, 5.45 to 2.85 s, gives a loop whose two ends are 1.40 dB apart (1 dB allowed); of the stretches inside it that pass every check, the longest (5.55 to 2.15 s) passes only with equal gain, so by his call the next longest is taken for this row, with equal power",
+     "take": "audio/sfx/source/tape.hiss.take1.wav",
+     "takeSha16": "23eec8cc098748b6",
+     "takeSeconds": 10,
+     "from": 5.5,
+     "to": 2.05,
+     "stretchSeconds": 6.55,
+     "fadeSeconds": 0.25,
+     "law": "equal power",
+     "lawsTried": [
+      "equal power"
+     ],
+     "seconds": 6.3,
+     "crossfade": {
+      "db": -51.1,
+      "lo": -51.5,
+      "hi": -49.6,
+      "pass": true
+     },
+     "marks": [
+      {
+       "name": "an even loop: no slice stands out",
+       "pass": true,
+       "detail": "the loudest 0.01 s slice stands 3.8 dB over the median slice (-50.5 dB); no more than 6 dB asked"
+      },
+      {
+       "name": "an even loop: no window stands out",
+       "pass": true,
+       "detail": "the 0.1 s windows lie between 0.87 dB over and 2.22 dB under their median (-50.2 dB); no more than 2 dB over asked"
+      },
+      {
+       "name": "an even loop: its seconds are alike",
+       "pass": true,
+       "detail": "the 6 windows of 1 s spread by 1.37 dB; within 2.5 dB asked"
+      }
+     ],
+     "wholeTake": {
+      "sliceMaxOverDb": 34.9,
+      "sliceMedianDb": -50.4,
+      "over": [
+       {
+        "start": 2.9,
+        "end": 2.93,
+        "overDb": 19.6
+       },
+       {
+        "start": 3.23,
+        "end": 3.25,
+        "overDb": 12
+       },
+       {
+        "start": 3.26,
+        "end": 3.27,
+        "overDb": 7.1
+       },
+       {
+        "start": 4.83,
+        "end": 4.89,
+        "overDb": 24.6
+       },
+       {
+        "start": 4.95,
+        "end": 5.06,
+        "overDb": 34.9
+       },
+       {
+        "start": 5.35,
+        "end": 5.41,
+        "overDb": 17.6
+       }
+      ]
+     },
+     "sets": {
+      "opus": {
+       "pass": true,
+       "crossfade": {
+        "db": -51.1,
+        "lo": -51.5,
+        "hi": -49.5,
+        "pass": true
+       },
+       "marks": [
+        {
+         "name": "an even loop: no slice stands out",
+         "pass": true,
+         "detail": "the loudest 0.01 s slice stands 3.7 dB over the median slice (-50.4 dB); no more than 6 dB asked"
+        },
+        {
+         "name": "an even loop: no window stands out",
+         "pass": true,
+         "detail": "the 0.1 s windows lie between 0.86 dB over and 2.19 dB under their median (-50.1 dB); no more than 2 dB over asked"
+        },
+        {
+         "name": "an even loop: its seconds are alike",
+         "pass": true,
+         "detail": "the 6 windows of 1 s spread by 1.41 dB; within 2.5 dB asked"
+        }
+       ]
+      },
+      "mp3": {
+       "pass": true,
+       "crossfade": {
+        "db": -51.4,
+        "lo": -51.8,
+        "hi": -49.8,
+        "pass": true
+       },
+       "marks": [
+        {
+         "name": "an even loop: no slice stands out",
+         "pass": true,
+         "detail": "the loudest 0.01 s slice stands 3.8 dB over the median slice (-50.7 dB); no more than 6 dB asked"
+        },
+        {
+         "name": "an even loop: no window stands out",
+         "pass": true,
+         "detail": "the 0.1 s windows lie between 0.86 dB over and 2.23 dB under their median (-50.4 dB); no more than 2 dB over asked"
+        },
+        {
+         "name": "an even loop: its seconds are alike",
+         "pass": true,
+         "detail": "the 6 windows of 1 s spread by 1.38 dB; within 2.5 dB asked"
+        }
+       ]
+      }
+     }
+    },
+    "listenFirst": [
+     "cut again at no cost for a fault inside the loop (kit/addenda/013, section 3.4 (M64), and the manager's call M74): from the take `audio/sfx/source/tape.hiss.take1.wav` (sha256 23eec8cc098748b6, 10.000 s), whose 10 ms slices stand up to 34.9 dB over the median slice (2.90 to 2.93 s, 19.6 dB; 3.23 to 3.25 s, 12.0 dB; 3.26 to 3.27 s, 7.1 dB; 4.83 to 4.89 s, 24.6 dB; 4.95 to 5.06 s, 34.9 dB; 5.35 to 5.41 s, 17.6 dB), a sound that would come round every 10 s; kept is the stretch from 5.5 s on through the take's own join (10.000 s is 0 s) to 2.05 s, 6.55 s in all; its two new ends are joined by a crossfade of 0.25 s made inside the stretch (equal power; fade laws tried: equal power; kit/addenda/008, section 3.3), so the loop is 6.300 s long and holds nothing of the take from 2.05 to 5.5 s; the level across the crossfade is -51.1 dB, and stretches of the same length elsewhere in the loop run from -51.5 to -49.6 dB"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/tape.hiss.ogg",
-      "bytes": 154904,
-      "sha256": "dc6258f055a1b6d2",
-      "seconds": 11,
+      "bytes": 107356,
+      "sha256": "bf617b91c1016b11",
+      "seconds": 7.3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.6,
+      "peakDb": -34.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+        "PASS: the shipped file decodes: 350400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.300 s on disk against 7.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -35.0 dB against -34.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       },
-      "lufsAfterBand": -37.71,
+      "lufsAfterBand": -49.89,
       "bandHz": [
        90,
        9000
       ],
-      "lufsBeforeBand": -37.64,
-      "bandChangesDb": -0.07
+      "lufsBeforeBand": -50.21,
+      "bandChangesDb": 0.33
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.hiss.mp3",
-      "bytes": 265556,
-      "sha256": "8310eb2cc9ff6a54",
-      "seconds": 11,
+      "bytes": 176852,
+      "sha256": "c2d8ff1bc87f7a05",
+      "seconds": 7.3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.7,
+      "peakDb": -34.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 350400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.300 s on disk against 7.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -35.0 dB against -34.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       },
-      "lufsAfterBand": -37.21,
+      "lufsAfterBand": -50.19,
       "bandHz": [
        90,
        9000
       ],
-      "lufsBeforeBand": -37.23,
-      "bandChangesDb": 0.01
+      "lufsBeforeBand": -50.54,
+      "bandChangesDb": 0.35
      }
     },
     "sourceAfterBand": {
      "file": "audio/sfx/cuts/tape.hiss.piece1.wav",
-     "lufsAfterBand": -35.49,
+     "lufsAfterBand": -49.87,
      "bandHz": [
       90,
       9000
      ],
-     "lufsBeforeBand": -35.04,
-     "bandChangesDb": -0.45
+     "lufsBeforeBand": -50.21,
+     "bandChangesDb": 0.34
     }
    },
    {

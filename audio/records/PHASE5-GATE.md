@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 3:22 PM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 3:35 PM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -81,12 +81,12 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 758 (two
 
 ## 6. The list of things to listen to first, as the manifest has it
 
-136 entries. By their order:
+137 entries. By their order:
 
 - 3: a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43): `glass.tip.1`, `glass.tip.2`, `liquid.thrown.1`
 - 1: a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26): `beer.cap.1`
 - 8: a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50): `C6.21`, `D1.81`, `D1.82`, `D1.r01`, `D1.r03`, `D2.06`, `D2.75`, `D2.81`
-- 20: a row passed by a no-cost road, or a piece flagged by a measure: `cards.deal.5`, `cards.slide.4`, `money.drop.4`, `money.roll.2`, `money.roll.3`, `table.knock.2`, `table.knock.3`, `table.knock.4`, `pour.stream`, `pour.glug.2`, `beer.down.2`, `lighter.strike.1`, `lighter.miss.2`, `cigar.draw.1`, `peanut.bowl.2`, `dice.floor.1`, `dice.floor.2`, `coins.single.3`, `crackers.single.1`, `crackers.single.2`
+- 21: a row passed by a no-cost road, or a piece flagged by a measure: `cards.deal.5`, `cards.slide.4`, `money.drop.4`, `money.roll.2`, `money.roll.3`, `table.knock.2`, `table.knock.3`, `table.knock.4`, `pour.stream`, `pour.glug.2`, `beer.down.2`, `lighter.strike.1`, `lighter.miss.2`, `cigar.draw.1`, `peanut.bowl.2`, `dice.floor.1`, `dice.floor.2`, `coins.single.3`, `tape.hiss`, `crackers.single.1`, `crackers.single.2`
 - 3: two of three blind descriptions name something in must_not: `cards.pickup.2`, `cards.pickup.3`, `money.jacket.1`
 - 5: a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24): `A1.02`, `A5.07`, `D2.02`, `D2.04`, `D2.10`
 - 1: a bed listed for its level: the list's number for it changed by the manager's call M42; no file changed: `bed.room_tone`

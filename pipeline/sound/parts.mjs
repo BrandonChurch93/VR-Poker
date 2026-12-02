@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readLedger, measuredPrice } from "./lib/ledger.mjs";
 import { wavHeader } from "./lib/files.mjs";
-import { PART_ROWS, PART_ROW_IDS, partsPlan, partsMayBuy, joinParts, pitchRise } from "./lib/parts.mjs";
+import { PART_ROWS, PART_ROW_IDS, partsPlan, partsMayBuy, joinParts, pitchRise, partLength } from "./lib/parts.mjs";
 import { checkSound, peak, db } from "../../tools/lib/audiochecks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -66,6 +66,13 @@ const dry = () => {
     console.log(`${id} (${row.seconds} s, kind ${row.kind}):`);
     PART_ROWS[id].parts.forEach((p, i) => {
       console.log(`  ${p.key} made up: ${f(parts[i].samples.length / rate, 3)} s, peak ${f(db(peak(parts[i].samples)), 1)} dB`);
+      // M66 (a): the kit's 10% is asked of the part's TAKE against its own call. A take of the call's length stands in
+      // here for the take that would come back; the made-up part above is that take trimmed at its head and tail.
+      const asCalled = partLength(p, p.seconds, E.checks.lengthToleranceFraction);
+      const tooShort = partLength(p, p.seconds * 0.85, E.checks.lengthToleranceFraction);
+      console.log(`    ${asCalled.pass ? "PASS" : "FAIL"}: ${asCalled.name}, a take as long as its call: ${asCalled.detail}`);
+      console.log(`    the same check on a take 15% short: ${tooShort.pass === false ? "FAIL, as it must" : "NOT AS EXPECTED"} (${tooShort.detail})`);
+      ok = ok && asCalled.pass && tooShort.pass === false;
       if (p.rise) {
         const r = pitchRise(parts[i].samples, rate);
         console.log(`    ${r.pass === null ? "NOT MEASURED" : r.pass ? "PASS" : "FAIL"}: ${r.name}: ${r.detail}`);
@@ -77,14 +84,17 @@ const dry = () => {
     });
     const j = joinParts(id, parts, { rowSeconds: row.seconds });
     for (const l of j.lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
-    const checks = checkSound(j.samples, j.rate, row, E.checks);
+    // M66 (a): "For the joined file only M50's own line holds: no longer than the row's 3 s." The kit's 10% length
+    // check is not asked of the joined file; every other check of the row is.
+    const checks = checkSound(j.samples, j.rate, row, E.checks).filter((l) => l.name !== "length");
+    console.log(`  NOT ASKED of the joined file (M66): the kit's check of 10% on the length; a joined file of ${f(j.seconds, 3)} s passes by "no longer than the row's ${row.seconds} s"`);
     for (const l of checks) console.log(`  ${l.pass ? "PASS" : "FAIL"}: the row's own check, ${l.name}: ${String(l.detail).slice(0, 200)}`);
     const file = path.join(out, `${id}.joined.wav`);
     writeWav(file, j.samples);
     console.log(`  written ${path.relative(root, file)}: ${f(j.seconds, 3)} s, peak ${f(db(peak(j.samples)), 1)} dB`);
     ok = ok && j.pass;
   }
-  console.log(ok ? "The dry run ran to its end: the join, the levels and R2's measure answer as written. No call was made." : "The dry run did NOT answer as written. No call was made.");
+  console.log(ok ? "The dry run ran to its end: the join, the levels, M66's lengths and mark and R2's measure answer as written. No call was made." : "The dry run did NOT answer as written. No call was made.");
   process.exit(ok ? 0 : 3);
 };
 

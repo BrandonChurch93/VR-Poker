@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper of the sound pipeline
-import { PART_ROWS, PART_ROW_IDS, PARTS_CLOSING, PARTS_TOP_DB, M50_OPEN, partPrompt, partsPlan, partsMayBuy, joinParts, pitchRise } from "../pipeline/sound/lib/parts.mjs";
+import { PART_ROWS, PART_ROW_IDS, PARTS_CLOSING, PARTS_TOP_DB, M50_OPEN, M66, partPrompt, partsPlan, partsMayBuy, joinParts, pitchRise, partLength, firstSounding } from "../pipeline/sound/lib/parts.mjs";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { peak, db } from "../tools/lib/audiochecks.mjs";
 
@@ -92,8 +92,10 @@ describe("M50, the join at no cost", () => {
     expect(peaks[2]).toBeCloseTo(PARTS_TOP_DB, 3);
     expect(peaks[2] - peaks[1]).toBeCloseTo(6, 3);
     expect(peaks[2] - peaks[0]).toBeCloseTo(12, 3);
-    // Where two parts cross they add, so the joined file's peak may stand over the loudest part's; it stays under full scale.
-    expect(db(peak(j.samples))).toBeLessThan(0);
+    // Where two parts cross they add (M66: the part after starts whole under the fading end of the part before), so
+    // the joined file's loudest sample may stand over the loudest part's own peak. It is measured and said, not hidden.
+    expect(db(peak(j.samples))).toBeGreaterThanOrEqual(PARTS_TOP_DB - 1e-6);
+    expect(j.inJoined.map((q: { sumDb: number }) => Number.isFinite(q.sumDb))).toEqual([true, true, true]);
   });
   it("fails a join outside the manager's range, a level outside his range and a whole longer than the row", () => {
     const tape = [part(burst(0.2, 0.9, 1)), part(burst(0.3, 0.3, 2)), part(burst(0.15, 0.5, 3))];
@@ -102,6 +104,89 @@ describe("M50, the join at no cost", () => {
     expect(joinParts("tape.load", tape, { rowSeconds: 1 }).pass).toBe(false);
     expect(joinParts("rocket.launch", tape, { rowSeconds: 3, joinSeconds: 0.1 }).pass).toBe(false);
     expect(() => joinParts("tape.load", tape.slice(0, 2), { rowSeconds: 3 })).toThrow();
+  });
+});
+
+describe("M66, into M50's plan: the lengths, the joins of the rocket and the mark", () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8"));
+  const tol = config.elevenlabs.checks.lengthToleranceFraction;
+  const rocket = PART_ROWS["rocket.launch"].parts;
+  it("(a) the kit's 10% holds for each part's take against the seconds of its own call: 1 s, 1.5 s, 0.5 s", () => {
+    expect(tol).toBe(0.1); // the kit's number, read from the config, never written into the code
+    expect(rocket.map((p: { seconds: number }) => p.seconds)).toEqual([1, 1.5, 0.5]);
+    expect(partLength(rocket[0], 1.0, tol).pass).toBe(true);
+    expect(partLength(rocket[0], 1.1, tol).pass).toBe(true);
+    expect(partLength(rocket[0], 1.11, tol).pass).toBe(false);
+    expect(partLength(rocket[1], 1.36, tol).pass).toBe(true); // 1.5 s: 1.35 to 1.65 s
+    expect(partLength(rocket[1], 1.34, tol).pass).toBe(false);
+    expect(partLength(rocket[1], 1.66, tol).pass).toBe(false);
+    expect(partLength(rocket[2], 0.45, tol).pass).toBe(true); // 0.5 s: 0.45 to 0.55 s
+    expect(partLength(rocket[2], 0.44, tol).pass).toBe(false);
+    expect(partLength(rocket[2], 0.3, tol).detail).toContain("0.5 s of its own call");
+  });
+  it("(a) for the joined file only M50's own line holds: a joined file of 1.23 s or of 2.34 s passes, one over 3 s does not", () => {
+    const tape = joinParts("tape.load", [part(burst(0.18, 0.5, 1)), part(burst(0.3, 0.7, 2)), part(burst(0.15, 0.4, 3))], { rowSeconds: 3 });
+    expect(tape.seconds).toBeCloseTo(1.23, 3);
+    expect(tape.pass).toBe(true);
+    const rock = joinParts("rocket.launch", [part(noise(0.9, 0.2)), part(glide(1.2, 1800, 2600)), part(burst(0.3, 0.8, 5))], { rowSeconds: 3 });
+    expect(rock.seconds).toBeCloseTo(2.34, 3);
+    expect(rock.pass).toBe(true);
+    // No line of the join asks 10% of the row's 3 s; only "no longer than the row".
+    expect(rock.lines.map((l: { name: string }) => l.name)).not.toContain("length");
+    const long = joinParts("rocket.launch", [part(noise(1.1, 0.2)), part(glide(1.65, 1800, 2600)), part(burst(0.55, 0.8, 5))], { rowSeconds: 3 });
+    expect(long.seconds).toBeCloseTo(3.24, 3);
+    expect(long.lines.find((l: { name: string }) => l.name === "the whole is no longer than the row").pass).toBe(false);
+  });
+  it("(b) at the rocket's two joins the part before fades out under the part after it, and the part after it starts whole", () => {
+    const x = Math.round(0.03 * rate);
+    const fuse = noise(0.9, 0.2);
+    const pop = burst(0.3, 0.8, 5); // its loudest sample is among its first: the sound a fade-in would turn down
+    const whistle = new Float32Array(Math.round(1.2 * rate)); // a silent part between, so each neighbour can be read alone
+    whistle[1000] = 0.5;
+    const j = joinParts("rocket.launch", [part(fuse), part(whistle), part(pop)], { rowSeconds: 3 });
+    const g1 = 10 ** (j.gains[0].gainDb / 20);
+    const g3 = 10 ** (j.gains[2].gainDb / 20);
+    // The fuse's end fades out over the 30 ms: its last sample is all but gone, and before the fade it is as levelled.
+    const end1 = fuse.length;
+    expect(Math.abs(j.samples[end1 - 1])).toBeLessThan(Math.abs(fuse[end1 - 1]) * g1 * 0.03 + 1e-9);
+    expect(j.samples[end1 - x - 1]).toBeCloseTo(fuse[end1 - x - 1] * g1, 6);
+    // The pop starts whole: from its first sounding sample on, every sample of it stands in the joined file as levelled.
+    const at3 = Math.round(j.places[2].start * rate);
+    const first = firstSounding(pop);
+    for (const n of [first, first + 1, first + 10, first + 100, x - 1, x + 5]) expect(j.samples[at3 + n]).toBeCloseTo(pop[n] * g3, 6);
+    expect(j.fades.map((q: { fadeOutSeconds: number }) => q.fadeOutSeconds)).toEqual([0.03, 0.03, 0]);
+    for (const q of j.fades) expect(q.fadeInSeconds).toBeLessThanOrEqual(M66.fadeInMaxSeconds);
+    expect(j.lines.find((l: { name: string }) => l.name === "no part's first sound is faded").pass).toBe(true);
+    // The join's own number still holds: 20 to 50 ms.
+    expect(joinParts("rocket.launch", [part(fuse), part(whistle), part(pop)], { rowSeconds: 3, joinSeconds: 0.06 }).pass).toBe(false);
+    expect(joinParts("rocket.launch", [part(fuse), part(whistle), part(pop)], { rowSeconds: 3, joinSeconds: 0.02 }).pass).toBe(true);
+  });
+  it("a fade-in is laid only before the first sounding sample, and over no more than 2 ms", () => {
+    const lead = Math.round(0.01 * rate); // 10 ms of near silence before the pop
+    const pop = new Float32Array(lead + 4800);
+    for (let i = 0; i < lead; i++) pop[i] = 0.0005 * (i % 2 ? 1 : -1); // more than 40 dB under the peak
+    for (let i = lead; i < pop.length; i++) pop[i] = 0.8 * Math.exp(-(i - lead) / 500) * (i % 2 ? 1 : -1);
+    expect(firstSounding(pop)).toBe(lead);
+    const j = joinParts("rocket.launch", [part(noise(0.9, 0.2)), part(glide(1.2, 1800, 2600)), part(pop)], { rowSeconds: 3 });
+    expect(j.fades[2].fadeInSeconds).toBeCloseTo(0.002, 6);
+    expect(j.inJoined[2].offDb).toBeCloseTo(0, 6);
+  });
+  it("the mark: each part's peak in the joined file within 0.2 dB of its own after levelling; a peak in a fading end misses", () => {
+    const ok = joinParts("rocket.launch", [part(noise(0.9, 0.2)), part(glide(1.2, 1800, 2600)), part(burst(0.3, 0.8, 5))], { rowSeconds: 3 });
+    const mark = (j: { lines: { name: string; pass: boolean; detail: string }[] }) => j.lines.find((l) => l.name === "each part's peak in the joined file")!;
+    expect(mark(ok).pass).toBe(true);
+    for (const q of ok.inJoined) expect(Math.abs(q.offDb)).toBeLessThanOrEqual(M66.peakWithinDb);
+    // A fuse whose one loud sample lies in its last 30 ms: the fade out turns its peak down, and the mark says so.
+    const fuse = noise(0.9, 0.05);
+    fuse[fuse.length - 100] = 0.9;
+    const bad = joinParts("rocket.launch", [part(fuse), part(glide(1.2, 1800, 2600)), part(burst(0.3, 0.8, 5))], { rowSeconds: 3 });
+    expect(mark(bad).pass).toBe(false);
+    expect(bad.inJoined[0].offDb).toBeLessThan(-M66.peakWithinDb);
+    expect(bad.pass).toBe(false);
+    // The tape's parts stand in silence: each keeps its peak to the sample.
+    const tape = joinParts("tape.load", [part(burst(0.2, 0.9, 1)), part(burst(0.3, 0.3, 2)), part(burst(0.15, 0.5, 3))], { rowSeconds: 3 });
+    expect(mark(tape).pass).toBe(true);
+    for (const q of tape.inJoined) expect(q.offDb).toBeCloseTo(0, 6);
   });
 });
 

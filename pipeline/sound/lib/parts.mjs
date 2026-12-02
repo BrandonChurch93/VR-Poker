@@ -4,8 +4,9 @@
 // manager's mail that says M50's calls are open (the buy is Brandon's to allow). Nothing here calls the service.
 //
 // What is here: the six parts as the manager wrote them, the six calls in the plan at the ledger's price, the join
-// (silence between the tape's parts; a crossfade between the rocket's), the levels at the join, and the one measure
-// more on R2 (its strongest pitch rises). What is NOT here yet: the buying road itself (`sound.mjs buy --part`).
+// (silence between the tape's parts; at the rocket's joins the part before fades out under the part after, which
+// starts whole: M66), the levels at the join, M66's two length rules and its mark, and the one measure more on R2
+// (its strongest pitch rises). What is NOT here yet: the buying road itself (`sound.mjs buy --part`).
 import { callCost } from "./plan.mjs";
 import { peak, db } from "../../../tools/lib/audiochecks.mjs";
 
@@ -49,6 +50,36 @@ export const PART_ROW_IDS = Object.keys(PART_ROWS);
 export const PARTS_TOP_DB = -3;
 /** R2's rise: "its strongest pitch stands higher in its last third than in its first by about a semitone or more (a starting number, the buyer's to tune, logged)". */
 export const RISE = { minSemitones: 1, fromHz: 200, frame: 4096, clearDb: 10 };
+
+/**
+ * The manager's call M66 (Dec 2, 2026), into M50's plan.
+ * (a) "The kit's check of 10% holds for each part's take against the seconds of its own call (1 s, 1.5 s, 0.5 s).
+ * For the joined file only M50's own line holds: no longer than the row's 3 s. A joined file of 1.23 s or of
+ * 2.34 s passes."
+ * (b) "No part's first sound is faded. At rocket.launch's two joins the part before fades out over 20 to 50 ms
+ * under the part after it, and the part after it starts whole (a fade-in of no more than 2 ms before its first
+ * sounding sample). The mark: each part's peak in the joined file stands within 0.2 dB of its own peak after
+ * levelling."
+ */
+export const M66 = Object.freeze({ fadeInMaxSeconds: 0.002, peakWithinDb: 0.2, soundingUnderPeakDb: 40 });
+
+/**
+ * M66 (a): one part's take against the seconds of its own call, by the kit's own tolerance (`lengthTolerance` of
+ * elevenlabs.checks in config/showcase.json, 10%: never a number written here).
+ */
+export const partLength = (part, takeSeconds, lengthTolerance) => {
+  const off = Math.abs(takeSeconds - part.seconds);
+  const allowed = part.seconds * lengthTolerance;
+  return { name: "the part's length", pass: off <= allowed + 1e-9, detail: `${part.key}: the take is ${takeSeconds.toFixed(3)} s against the ${part.seconds} s of its own call (off by ${off.toFixed(3)} s; allowed ${allowed.toFixed(3)} s, ${(lengthTolerance * 100).toFixed(0)}%; M66)` };
+};
+
+/** The first sounding sample of a part: the first that stands within M66.soundingUnderPeakDb of the part's own peak. */
+export const firstSounding = (samples) => {
+  const line = peak(samples) * Math.pow(10, -M66.soundingUnderPeakDb / 20);
+  if (!(line > 0)) return 0;
+  for (let i = 0; i < samples.length; i++) if (Math.abs(samples[i]) >= line) return i;
+  return 0;
+};
 
 /** The words one part's call sends: the part's sentence, then the rows' own closing sentence. */
 export const partPrompt = (part) => `${part.sentence} ${PARTS_CLOSING}`;
@@ -107,29 +138,51 @@ export const joinParts = (id, parts, { rowSeconds, joinSeconds = PART_ROWS[id].j
   const total = lev.reduce((t, s) => t + s.length, 0) + (cross ? -x : x) * (lev.length - 1);
   const out = new Float32Array(Math.max(0, total));
   const places = [];
+  const fades = [];
   let at = 0;
   lev.forEach((s, i) => {
     places.push({ key: spec.parts[i].key, what: spec.parts[i].what, start: at / rate, seconds: s.length / rate, gainDb: gains[i].gainDb, peakDb: db(peak(s)) });
+    // M66 (b): the part after starts whole. Only what lies before its first sounding sample is faded in, over no
+    // more than 2 ms; no sounding sample of it is turned down.
+    const lead = i > 0 && cross ? Math.min(firstSounding(s), Math.round(M66.fadeInMaxSeconds * rate)) : 0;
+    const leadFrom = i > 0 && cross ? firstSounding(s) - lead : 0;
+    fades.push({ key: spec.parts[i].key, fadeInSeconds: lead / rate, fadeOutSeconds: cross && i < lev.length - 1 ? x / rate : 0 });
+    let laid = 0;
     for (let n = 0; n < s.length; n++) {
       let v = s[n];
       if (cross) {
-        // Equal power: the part before fades out as this one fades in, over the same stretch.
-        if (i > 0 && n < x) v *= Math.sin(((n + 0.5) / x) * (Math.PI / 2));
+        if (i > 0 && n < leadFrom) v = 0;
+        else if (i > 0 && n < leadFrom + lead) v *= (n - leadFrom + 0.5) / lead;
+        // The part before fades out under the part after it, over the join's stretch.
         if (i < lev.length - 1 && n >= s.length - x) v *= Math.cos(((n - (s.length - x) + 0.5) / x) * (Math.PI / 2));
       }
+      if (Math.abs(v) > laid) laid = Math.abs(v);
       if (at + n < out.length) out[at + n] += v;
     }
+    places[places.length - 1].laidPeakDb = db(laid);
     at += s.length + (cross ? -x : x);
   });
   const seconds = out.length / rate;
   const f = (v, n = 2) => v.toFixed(n);
   const top = gains.find((g) => g.underLoudestDb === 0);
+  // M66's mark: each part's peak in the joined file against its own peak after levelling. A joined file is a sum,
+  // so a part's own share of it cannot be read back from the file where two parts cross. The mark is therefore read
+  // on the part as it is laid into the joined file, after the join's fades and before the sum: a first sound that
+  // was faded, or a peak that lies in the part's fading end, reads low and misses. What the SUM reads over each
+  // part's stretch is given beside it as a measure (no mark of M50 or M66 asks it): where two parts cross they add.
+  const inJoined = places.map((p) => {
+    const a = Math.round(p.start * rate);
+    const b = Math.min(out.length, a + Math.round(p.seconds * rate));
+    return { key: p.key, ownDb: p.peakDb, joinedDb: p.laidPeakDb, offDb: p.laidPeakDb - p.peakDb, sumDb: db(peak(out.subarray(a, b))) };
+  });
   const lines = [
     { name: "the join's own number", pass: joinSeconds >= spec.join.minSeconds - 1e-9 && joinSeconds <= spec.join.maxSeconds + 1e-9, detail: `${cross ? "a crossfade" : "silence"} of ${f(joinSeconds, 3)} s between the parts (${spec.join.minSeconds} to ${spec.join.maxSeconds} s asked, M50)` },
     { name: "the levels at the join", pass: gains.every((g) => g.key === top.key || (g.underLoudestDb >= spec.levels.under[g.key].minDb - 1e-9 && g.underLoudestDb <= spec.levels.under[g.key].maxDb + 1e-9)), detail: `${top.key} the loudest at ${f(top.targetPeakDb, 1)} dB; ${gains.filter((g) => g.key !== top.key).map((g) => `${g.key} ${f(g.underLoudestDb, 1)} dB under it (${spec.levels.under[g.key].minDb} to ${spec.levels.under[g.key].maxDb} asked)`).join("; ")}; the parts' own peaks before: ${gains.map((g) => `${g.key} ${f(g.ownPeakDb, 1)} dB`).join(", ")}` },
+    { name: "each part's peak in the joined file", pass: inJoined.every((q) => Math.abs(q.offDb) <= M66.peakWithinDb + 1e-9), detail: `${inJoined.map((q) => `${q.key} ${f(q.joinedDb)} dB as laid into the joined file against ${f(q.ownDb)} dB of its own after levelling (${q.offDb >= 0 ? "+" : ""}${f(q.offDb)} dB)`).join("; ")}; within ${M66.peakWithinDb} dB asked (M66). MEASURED beside it, asked by no mark: the joined file's loudest sample over each part's stretch, where the parts that cross add: ${inJoined.map((q) => `${q.key} ${f(q.sumDb)} dB`).join(", ")}; the whole file ${f(db(peak(out)))} dB` },
+    ...(cross ? [{ name: "no part's first sound is faded", pass: fades.every((q) => q.fadeInSeconds <= M66.fadeInMaxSeconds + 1e-9), detail: `${fades.slice(0, -1).map((q) => `${q.key} fades out over ${f(q.fadeOutSeconds, 3)} s under the part after it`).join("; ")}; ${fades.slice(1).map((q) => `${q.key} starts whole (a fade-in of ${f(q.fadeInSeconds * 1000, 1)} ms before its first sounding sample; no more than ${M66.fadeInMaxSeconds * 1000} ms asked)`).join("; ")} (M66)` }] : []),
     ...(rowSeconds ? [{ name: "the whole is no longer than the row", pass: seconds <= rowSeconds + 1e-9, detail: `the joined file is ${f(seconds, 3)} s (no longer than the row's ${rowSeconds} s asked); the parts: ${places.map((p) => `${p.key} from ${f(p.start, 3)} s for ${f(p.seconds, 3)} s`).join(", ")}` }] : []),
   ];
-  return { samples: out, rate, seconds, places, gains, lines, pass: lines.every((l) => l.pass) };
+  return { samples: out, rate, seconds, places, gains, fades, inJoined, lines, pass: lines.every((l) => l.pass) };
 };
 
 // A plain radix-2 FFT, in place, for the one measure of pitch below.

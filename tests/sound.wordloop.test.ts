@@ -93,18 +93,21 @@ describe("the cut through the take's own join", () => {
 describe("tape.hiss on the take that was bought (MEASURED here)", () => {
   const def = wordLoopOf("tape.hiss");
   const d = decode(join(root, "audio/sfx/source", def.take));
-  it("the table names the manager's stretch: 5.45 s through the take's own join to 2.85 s, 7.40 s", () => {
+  const M64 = { from: 5.45, to: 2.85, fadeSeconds: 0.25 }; // the stretch M64 names
+  const all = { chans: d.chans, mono: d.mono, rate: d.rate };
+  it("the table names the stretch of the manager's call M74: 5.50 s through the take's own join to 2.05 s, equal power", () => {
     expect(Object.keys(WORD_LOOPS)).toEqual(["tape.hiss"]);
-    expect(def).toMatchObject({ take: "tape.hiss.take1.wav", from: 5.45, to: 2.85, fadeSeconds: 0.25 });
+    expect(def).toMatchObject({ take: "tape.hiss.take1.wav", from: 5.5, to: 2.05, fadeSeconds: 0.25, laws: ["equal power"] });
+    expect(def.why).toContain("M74");
     expect(d.seconds).toBeCloseTo(10, 3);
   });
-  it("the whole take fails the first mark where the manager found the faults; his stretch passes all three, by his numbers", () => {
+  it("the whole take fails the first mark where the manager found the faults; the stretch M64 names passes all three, by his numbers", () => {
     const whole = loopEvenness(d.mono, d.rate);
     expect(whole.sliceMedianDb).toBeCloseTo(-50.4, 1);
     expect(whole.sliceMaxOverDb).toBeCloseTo(34.9, 1);
-    expect(whole.over.map((o: { start: number }) => Math.round(o.start * 10) / 10)).toEqual([2.9, 3.2, 3.3, 4.8, 5, 5.4]); // 2.90, 3.23, 3.26, 4.83, 4.95 and 5.35 s: all inside 2.85 to 5.45 s, which the stretch leaves out
+    expect(whole.over.map((o: { start: number }) => Math.round(o.start * 10) / 10)).toEqual([2.9, 3.2, 3.3, 4.8, 5, 5.4]); // 2.90, 3.23, 3.26, 4.83, 4.95 and 5.35 s: all inside 2.85 to 5.45 s, which both stretches leave out
     expect(whole.over.every((o: { start: number; end: number }) => o.start >= 2.85 && o.end <= 5.45)).toBe(true);
-    const stretch: Float32Array = throughTheJoin(d.mono, d.rate, def.from, def.to);
+    const stretch: Float32Array = throughTheJoin(d.mono, d.rate, M64.from, M64.to);
     const e = loopEvenness(stretch, d.rate);
     expect(e.sliceMaxOverDb).toBeCloseTo(4.8, 1); // his 4.8 dB
     expect(e.windowMaxOverDb).toBeCloseTo(1.04, 2); // his 1.04 dB over
@@ -112,17 +115,47 @@ describe("tape.hiss on the take that was bought (MEASURED here)", () => {
     expect(e.longSpreadDb).toBeCloseTo(1.92, 2); // his 1.92 dB
     expect(failed(checkLoopEven(stretch, d.rate))).toEqual([]);
   });
-  it("but the loop of that stretch misses the kit's check of the loop's two ends (1 dB), with both laws: the row keeps its old loop", () => {
-    const r = makeWordLoop({ chans: d.chans, mono: d.mono, rate: d.rate }, def, checks);
+  it("but the loop of M64's stretch misses the kit's check of the loop's two ends (1 dB), with both laws", () => {
+    const r = makeWordLoop(all, M64, checks);
     expect(r.ok).toBe(false);
     expect(r.seconds).toBeCloseTo(7.15, 3);
     expect(r.lawsTried).toEqual(["equal power", "equal gain"]);
     expect(r.why.some((w: string) => w.startsWith("the loop's two ends"))).toBe(true);
     expect(failed(r.even)).toEqual([]); // the three marks of M64 pass on the loop
-    // What passes every check inside his stretch, found on the 0.05 s grid of kit/addenda/008, section 3.3: 5.55 s to 2.15 s.
-    const other = makeWordLoop({ chans: d.chans, mono: d.mono, rate: d.rate }, { ...def, from: 5.55, to: 2.15 }, checks);
+  });
+  it("the longest stretch inside it that passes every check (5.55 to 2.15 s, 6.350 s) passes only with equal gain", () => {
+    const other = makeWordLoop(all, { ...M64, from: 5.55, to: 2.15 }, checks);
     expect(other.why).toEqual([]);
     expect(other.seconds).toBeCloseTo(6.35, 3);
     expect(other.law).toBe("equal gain");
+  });
+  it("the loop that ships (M74): 6.300 s, equal power, both loop checks, the crossfade's check and the three marks pass", () => {
+    const r = makeWordLoop(all, def, checks);
+    expect(r.why).toEqual([]);
+    expect(r.ok).toBe(true);
+    expect(r.law).toBe("equal power");
+    expect(r.lawsTried).toEqual(["equal power"]);
+    expect(r.stretchSeconds).toBeCloseTo(6.55, 3);
+    expect(r.seconds).toBeCloseTo(6.3, 3);
+    expect(r.crossfade.pass).toBe(true);
+    expect(r.evenness.sliceMaxOverDb).toBeCloseTo(3.8, 1);
+    expect(r.evenness.windowMaxOverDb).toBeCloseTo(0.87, 2);
+    expect(r.evenness.windowMinUnderDb).toBeCloseTo(2.22, 2);
+    expect(r.evenness.longSpreadDb).toBeCloseTo(1.37, 2);
+    expect(r.lines.find((l: { name: string }) => l.name.startsWith("the loop's two ends")).detail).toContain("0.93 dB apart");
+  });
+  it("the cut that ships is that loop, and the shipped list carries its length and its checks on both sets", () => {
+    const cut = decode(join(root, "audio/sfx/cuts/tape.hiss.piece1.wav"));
+    expect(cut.seconds).toBeCloseTo(6.3, 3);
+    const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
+    const e = manifest.record.sfx.find((x: { id: string }) => x.id === "tape.hiss");
+    expect(e.seconds).toBeCloseTo(6.3, 3);
+    expect(e.wordLoop).toMatchObject({ from: 5.5, to: 2.05, law: "equal power", seconds: 6.3 });
+    for (const set of Object.keys(e.wordLoop.sets)) {
+      expect(e.wordLoop.sets[set].pass, set).toBe(true);
+      expect(e.wordLoop.sets[set].crossfade.pass, set).toBe(true);
+      expect(e.loop.sets[set].proven, set).toBe(true);
+    }
+    expect(Object.keys(e.wordLoop.sets).sort()).toEqual(["mp3", "opus"]);
   });
 });

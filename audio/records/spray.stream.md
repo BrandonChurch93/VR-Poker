@@ -27,7 +27,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 2:00:36 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:32:45 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `spray.stream`: take 1, a loop of 4.000 s; not turned down or up (true peak -8.9 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.04977; the largest step between neighbours within 0.05 s of the join is 0.20587 (allowed 1 times that); PASS: the loop's two ends: the first second is -26.4 dB and the last -26.5 dB (0.09 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/spray.stream.ogg` (75082 bytes, decodes to 5 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 4.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
