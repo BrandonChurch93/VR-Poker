@@ -15,6 +15,9 @@ import { freshDeck } from "../game/cards";
 import type { Card } from "../game/events";
 import { gameNumbers } from "../game/numbers";
 import type { TalkMemory } from "../talk";
+import { playerHands, tablePort } from "../hands";
+import { autoplayHands } from "../hands/player-script";
+import type { InputSource } from "../core/world";
 import { defaultGamePreset, gamePresets, type GamePreset } from "./presets";
 
 export interface NightOptions {
@@ -45,6 +48,8 @@ export interface StartedNight {
   startTick: number;
   autoplay: boolean;
   notes: string[];
+  /** Gives the night its inputs. In a night played by hands these are the inputs while autoplay is off. */
+  setSource(source: InputSource): void;
 }
 
 /** A deck that deals the player the given cards on the first deal; the other cards come from the night's seed. */
@@ -82,7 +87,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
 
   const make = (seed: number) => {
     const cards = o.cards && o.cards.length ? o.cards : null;
-    const set = makeSystems({ stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : undefined });
+    const set = makeSystems({ stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : undefined, playerByHands: preset.byHands === true });
     const memory = o.memory ?? preset.memory;
     const engine = createEngine({
       seed,
@@ -97,12 +102,21 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
         if (o.captions !== undefined) world.ui.captionsOn = o.captions;
       },
     });
+    // A night played by hands: while autoplay is on, the made-up player's scripted hands are the inputs;
+    // while it is off, whatever source is given (the script's rows, the page's).
+    let other: InputSource = scriptedSource([], config);
+    const byHands = preset.byHands ? autoplayHands(playerHands(config, tablePort, engine.ctx.random), { name: "scripted", at: (tick, world) => other.at(tick, world) }) : null;
+    if (byHands) engine.setSource(byHands);
+    const setSource = (source: InputSource) => {
+      if (byHands) other = source;
+      else engine.setSource(source);
+    };
     let reached = !preset.reached;
     while (!reached && !engine.world.game.over && engine.world.tick < REACH_LIMIT_TICKS) {
       engine.step(1);
       reached = preset.reached!(engine.world);
     }
-    return { engine, set, reached };
+    return { engine, set, reached, setSource };
   };
 
   let seed = o.seed ?? preset.seed ?? config.seed;
@@ -113,14 +127,14 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     made = make(seed);
   }
   if (!made.reached) notes.push(`VR Poker: the night of seed ${seed} never comes to ${name}; it stands at the night's end.`);
-  const { engine, set } = made;
+  const { engine, set, setSource } = made;
   engine.world.hands.autoplay = autoplay;
   const startTick = engine.world.tick;
   if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
   const script = cleanScript(o.script ?? []);
   // The script counts its ticks from the preset's start.
-  engine.setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
-  return { engine, set, preset: name, seed, startTick, autoplay, notes };
+  setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
+  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource };
 };
 
 // ---- the take ----

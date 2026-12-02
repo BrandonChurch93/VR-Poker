@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { buildSystems, drawSystems } from "../core/engine";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../core/parts";
 import { HAND_SIDES, type Ctx, type FrameInfo, type Stage, type System, type World } from "../core/world";
-import { gameViews, type ViewNumbers } from "./views";
+import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 
 export interface GameScene {
   readonly scene: THREE.Scene;
@@ -32,7 +32,7 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   const root = new THREE.Group();
   root.name = "the game";
   scene.add(root);
-  const camera = new THREE.PerspectiveCamera(ctx.config.formats.seatFovDegrees, 1, NEAR, FAR);
+  const camera = new THREE.PerspectiveCamera(eyesFovDegrees(ctx.config, 1), 1, NEAR, FAR);
   const stage: Stage = { root, scene, camera, tier, standIn: (partId, object) => markStandIn(partId, object) };
   await buildSystems(systems, stage, ctx);
 
@@ -76,7 +76,7 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
         // The player's eyes: the head of the world at this tick. A head that is not turned (no headset, no
         // script) looks the way of room.v1, the view straight ahead from the seat.
         const head = world.hands.head;
-        camera.fov = ctx.config.formats.seatFovDegrees;
+        camera.fov = eyesFovDegrees(ctx.config, aspect);
         camera.near = NEAR;
         camera.up.set(0, 1, 0);
         camera.position.set(head.p[0], head.p[1], head.p[2]);

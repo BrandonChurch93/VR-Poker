@@ -20,7 +20,7 @@ import { allPresetNames, isGamePreset } from "./capture/presets";
 import { readAddress } from "./core/address";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
-import { NoSoundError, sound } from "./sound";
+import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
 import { LINE } from "./talk/data";
 import { mountPage, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 
@@ -136,7 +136,7 @@ const makeStage = (): Api => {
       if (address.stats) {
         const cost = api.stats();
         lines.push(`tick ${w.tick}, seed ${w.seed}, ${cost.calls} draws, ${cost.triangles} triangles, ${cost.samples} samples`);
-        lines.push(sound.statsLine());
+        lines.push(SOUND_IS_SHIPPED ? sound.statsLine() : `${sound.statsLine()} [the game runs silent: the sound files are not on main yet, so none is asked for]`);
       }
       const text = lines.join("\n");
       if (noteBox.textContent !== text) noteBox.textContent = text;
@@ -167,7 +167,10 @@ const start = async (): Promise<Api> => {
     throw new Error("no-webgl2");
   }
   probe.getExtension("WEBGL_lose_context")?.loseContext();
-  if (mode === "capture") {
+  if (!SOUND_IS_SHIPPED) {
+    // The buyer's sound files are not on main yet (src/sound/tuning.ts): the site holds no list of sounds, and
+    // the page asks for no file that is not there. The game runs silent; the stats line says so.
+  } else if (mode === "capture") {
     // A capture plays no sound and makes no audio context; it reads the list so a line lasts what it lasts in live play.
     await sound.prepareList();
   } else {
@@ -216,7 +219,8 @@ const page: Page = {
     const api = await started;
     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
     if (!sounds) sounds = sound.sitDown();
-    if (!sounds && mode !== "capture") throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
+    // With no sound files on main nothing was asked of the sound, and the game runs silent.
+    if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
     api.sit();
     const w = api.state() as World;
     return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1 };

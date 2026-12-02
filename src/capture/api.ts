@@ -14,7 +14,7 @@ import { browserStore, loadMemory, saveMemory } from "../core/storage";
 import { stillInputs, type InputSource, type Mode, type World } from "../core/world";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import type { ViewNumbers } from "./views";
+import { eyesFovDegrees, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
@@ -95,7 +95,7 @@ export const createStage = (o: StageOptions) => {
     const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
     night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory });
     for (const line of night.notes) console.warn(line);
-    if (engineMode !== "capture") night.engine.setSource(keysSource);
+    if (engineMode !== "capture") night.setSource(keysSource);
     preset = night.preset;
     seed = night.seed;
     worldTake = null;
@@ -204,7 +204,7 @@ export const createStage = (o: StageOptions) => {
       camera.position.set(...free.place);
       camera.lookAt(...free.aim);
     } else if (v) {
-      camera.fov = config.formats.seatFovDegrees;
+      camera.fov = eyesFovDegrees(config, camera.aspect);
       camera.up.copy(v.up ?? new THREE.Vector3(0, 1, 0));
       camera.position.copy(v.from);
       camera.lookAt(v.to);
@@ -394,7 +394,7 @@ export const createStage = (o: StageOptions) => {
     png: () => o.canvas.toDataURL("image/png"),
     /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
     setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
-      free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? config.formats.seatFovDegrees } : null;
+      free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? eyesFovDegrees(config, o.canvas.width / Math.max(1, o.canvas.height)) } : null;
       return free;
     },
     /** For tests: the clock stops following real time and is stepped that many ticks. */
@@ -434,7 +434,7 @@ export const createStage = (o: StageOptions) => {
       if (night) {
         const rows = cleanScript(script as ScriptRow[]);
         const from = night.startTick;
-        night.engine.setSource(scriptedSource(rows.map((row) => ({ ...row, tick: row.tick + from })), config));
+        night.setSource(scriptedSource(rows.map((row) => ({ ...row, tick: row.tick + from })), config));
         return rows.length;
       }
       sim.setScript(script as HandMove[]);

@@ -133,6 +133,25 @@ describe("the engine", () => {
     }
   });
 
+  it("the preset hand.whole holds one whole hand, played by the real hands, and its end", () => {
+    const run = startNight({ preset: "hand.whole", seed: config.seed });
+    expect(run.set.standIns).toEqual([]);
+    const ticks = gamePresets["hand.whole"].seconds * 60;
+    const seen: string[] = [];
+    let ended = -1;
+    for (let t = 1; t <= ticks; t++) {
+      run.engine.step(1);
+      for (const e of run.engine.world.game.happenings) {
+        seen.push(e.kind);
+        if (e.kind === "hand_ended" && ended < 0) ended = t;
+      }
+    }
+    expect(seen).not.toContain("move_refused");
+    expect(ended).toBeGreaterThan(0);
+    // A short tail after the hand's end is in the take.
+    expect(ticks - ended).toBeGreaterThanOrEqual(120);
+  });
+
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
     for (const seed of [2, 3]) {
       const { engine, set } = night(seed);
