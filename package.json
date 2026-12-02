@@ -26,6 +26,7 @@
     "sound:timing": "node pipeline/sound/timing.mjs",
     "faces": "node pipeline/faces/faces.mjs",
     "determinism": "node tools/determinism.mjs",
+    "draws": "node src/capture/testing/draws.mjs",
     "budget": "node tools/budget.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "crops": "node tools/crops.mjs",

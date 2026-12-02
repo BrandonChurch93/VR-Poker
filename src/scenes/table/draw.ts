@@ -29,7 +29,56 @@ const COLOUR = {
   wood: 0x4a2f1c, felt: 0x1f5a3a, rail: 0x2a1a12, line: 0xf4e7b0, potDisc: 0x2a6b47, reach: 0xe23b2e,
   box: 0x6b5236, chair: 0x3a2a20, cardFace: 0xf3ead8, cardBack: 0x7a1f1f, cardEdge: 0xd8d2c4, liquid: 0xc8842a,
 } as const;
-const plain = (color: number, more: THREE.MeshBasicMaterialParameters = {}) => new THREE.MeshBasicMaterial({ color, ...more });
+/**
+ * A plain unlit material of one colour. One material serves every shape that asks for the same colour and
+ * the same sides: the chairs, the two boxes, the card's four edges (the lead's ruling B109: one material
+ * where several are the same).
+ */
+const plains = new Map<string, THREE.MeshBasicMaterial>();
+const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
+  const key = `${color}/${more.side ?? THREE.FrontSide}`;
+  let m = plains.get(key);
+  if (!m) plains.set(key, (m = new THREE.MeshBasicMaterial({ color, ...more })));
+  return m;
+};
+
+/**
+ * A card's box with three runs of triangles in place of six: its four edges (one material) in one run,
+ * then its face (+y, cards.ts, faceOf), then its back. The same points and the same triangles as the box
+ * three.js makes; only their order in the list and the runs change, so a card is 3 draws and not 6.
+ * `CARD_MATERIALS` names the run each material of a card's list is for.
+ */
+export const CARD_MATERIALS = ["edge", "face", "back"] as const;
+const cardBox = (wide: number, tall: number, deep: number): THREE.BufferGeometry => {
+  const g = new THREE.BoxGeometry(wide, tall, deep);
+  const index = g.getIndex()!;
+  // The box's six sides, six numbers each, in three.js's order: +x, -x, +y, -y, +z, -z.
+  const side = (i: number): number[] => Array.from({ length: 6 }, (_, k) => index.getX(i * 6 + k));
+  g.setIndex([...side(0), ...side(1), ...side(4), ...side(5), ...side(2), ...side(3)]);
+  g.clearGroups();
+  g.addGroup(0, 24, 0);
+  g.addGroup(24, 6, 1);
+  g.addGroup(30, 6, 2);
+  return g;
+};
+
+/** Several shapes that never move apart, as one: their points and triangles one after another, unchanged. Each must have only points and an index, and stand where the group stands. */
+const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry => {
+  const points: number[] = [];
+  const index: number[] = [];
+  for (const part of parts) {
+    const at = part.getAttribute("position");
+    const first = points.length / 3;
+    for (let i = 0; i < at.count; i++) points.push(at.getX(i), at.getY(i), at.getZ(i));
+    const list = part.getIndex()!;
+    for (let i = 0; i < list.count; i++) index.push(first + list.getX(i));
+    part.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  g.setIndex(index);
+  return g;
+};
 
 /**
  * Flags a loose thing's shape by the part it stands in for. Each id is written out in its own call:
@@ -61,7 +110,7 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
 
 /** A thin flat piece of a ring lying on the felt, between two room angles (0 is toward the player, +z; turning toward +x). */
-const arc = (radius: number, width: number, from: number, to: number, y: number, material: THREE.Material): THREE.Mesh => {
+const arc = (radius: number, width: number, from: number, to: number, y: number): THREE.BufferGeometry => {
   const steps = 6;
   const points: number[] = [];
   const index: number[] = [];
@@ -73,7 +122,7 @@ const arc = (radius: number, width: number, from: number, to: number, y: number,
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
-  return new THREE.Mesh(g, material);
+  return g;
 };
 
 export const buildTable = (stage: Stage, ctx: Ctx): void => {
@@ -108,7 +157,8 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   root.add(railGroup);
   stage.standIn("table.rail", railGroup);
 
-  // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as stitches.
+  // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as
+  // stitches. A seat's stitches never move apart, so they are one shape: 4 draws for the line, not 36.
   const line = new THREE.Group();
   const lineMaterial = plain(COLOUR.line, { side: THREE.DoubleSide });
   const STITCHES = 9;
@@ -116,10 +166,14 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     const f = SEATS[name].facing;
     const middle = Math.atan2(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
     const span = (LINE.halfAngle * 2) / STITCHES;
+    const stitches: THREE.BufferGeometry[] = [];
     for (let i = 0; i < STITCHES; i++) {
       const from = middle - LINE.halfAngle + span * (i + 0.12);
-      line.add(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012, lineMaterial));
+      stitches.push(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012));
     }
+    const arcOfSeat = new THREE.Mesh(joined(stitches), lineMaterial);
+    arcOfSeat.name = `the line before ${name}`;
+    line.add(arcOfSeat);
   }
   root.add(line);
   stage.standIn("table.the-line", line);
@@ -165,7 +219,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       const kind = kindOf(kindName);
       // A sheet thinner than a millimetre is drawn a millimetre thick, so it does not flicker against the felt.
       const tall = Math.max(kind.size[1], 0.001);
-      g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
+      g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : kindName === "card" ? cardBox(kind.size[0], tall, kind.size[2]) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
       geometries.set(kindName, g);
     }
     return g;
@@ -173,9 +227,8 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const materialOf = (kindName: string): THREE.Material | THREE.Material[] => {
     let m = materials.get(kindName);
     if (!m) {
-      const edge = plain(COLOUR.cardEdge);
-      // A card's face is its own +y side (cards.ts, faceOf): the box's third material; its back is the fourth.
-      m = kindName === "card" ? [edge, edge, plain(COLOUR.cardFace), plain(COLOUR.cardBack), edge, edge] : plain(KINDS[kindName].colour);
+      // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
+      m = kindName === "card" ? [plain(COLOUR.cardEdge), plain(COLOUR.cardFace), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
       materials.set(kindName, m);
     }
     return m;
