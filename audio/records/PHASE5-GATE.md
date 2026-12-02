@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 2, 2026, 10:25 AM MT)
+# The Phase 5 gate, measured (Dec 2, 2026, 10:26 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -82,7 +82,7 @@ Kept takes that ship: 258 source files of 105 rows; shipped files read: 676 (two
   - `beer.cap.take1.wav`: check not passed: the blind description (two of three fail, descriptions 2 and 3 name a can and the row must not be a can tab (before these three, three asked at once came back run together and unreadable past the words Opening a glass bottle and were asked ag
   - `dice.floor.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96553; charged by the API's header; the account dropped 309; kept dice.floor.take1.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/
   - `dice.floor.take2.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 96244; charged by the API's header; the account dropped 0; kept dice.floor.take2.remake.wav; check not passed: one sound, no hole; checked again with no call (Dec 2, 2026, 1:48:13 AM MT: kit/ad
-  - `camera.shot.take1.wav`: check not passed: one sound, no hole
+  - `camera.shot.take1.wav`: check not passed: one sound, no hole; the roads at no cost tried with no call (Dec 2, 2026, 10:26:06 AM MT: the blind descriptions miss two of the three sounds the row names (the flash pop and the motor pushing the print out): two of three say only a camera sh
 - Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
 
 ## 4. The ledger

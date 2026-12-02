@@ -43,6 +43,18 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `camera.shot.take1.wav`: the roads at no cost, tried with no call (Dec 2, 2026, 10:26:06 AM MT)
+
+- The rule: `kit/addenda/008-no-cost-roads-before-a-remake.md`, section 3.2; the manager's calls M16, M44 and M47 (the row: M47); the lead's Decisions B22 and B141
+- The row: its words name sounds that come apart in time (the manager's call M47). Sounds like (the spec, not edited): an instant camera firing: shutter clack, flash pop, then the motor pushing the print out. Must not: a phone camera sound, a digital beep
+- MEASURED: 8 sounding parts; one silence over 0.75 s, of 1.06 s; the last sound stands at 2.18 s for 0.080 s. The config's oneSilenceMaxSeconds is 0.75 s; a row's own number may be 1.5 s at the most
+  - FAIL: one sound, no hole, as the take came back: 8 sounding parts; the longest silence between two is 1.060 s (allowed 0.75 s)
+- The first road (the row's own number): open by the measure; closed by the blind description. The take is not cut inside
+- The blind descriptions, word for word (STATED by a tool, not a hearing): Camera shutter clicking.
+- Why no road passes: the blind descriptions miss two of the three sounds the row names (the flash pop and the motor pushing the print out): two of three say only a camera shutter clicking, and the third names beeping, which must_not forbids (a digital beep). Three asks, made together, Dec 2, 2026, 10:25 AM MT; all three answers: "Camera shutter clicking."; "Camera shutter clicking."; "A camera taking a picture and beeping."
+- Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. Its one remake is due now. No call was made and no credits were spent
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
