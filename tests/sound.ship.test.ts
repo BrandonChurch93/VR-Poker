@@ -65,6 +65,41 @@ describe("every file written under public/audio/ is read back from disk", () => 
     expect(entries.map((e) => e.id)).toEqual(["test.perf.1", "test.perf.2", "test.perf.3"]);
     for (const e of entries) for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
   });
+  it("a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)", () => {
+    writeWav(join(ctx.sourceDir, "test.failed.take1.wav"), noise(1, 0.3, 4), 2);
+    writeWav(join(ctx.sourceDir, "test.failed.take2.remake.wav"), noise(1, 0.3, 5), 2);
+    const failing = { ...ctx, state: (_id: string, take: number) => (take === 2 ? "failed" : "bought") };
+    const got = shipSound({ id: "test.failed", kind: "one", group: "test", takes: 2, keep: 1, seconds: 1 }, failing) as { entries: Entry[]; notShipped: { row: string; take: number; why: string }[]; lines: string[] };
+    expect(got.entries.map((e) => e.id)).toEqual(["test.failed.1"]);
+    expect(got.notShipped.map((n) => n.take)).toEqual([2]);
+    expect(got.notShipped[0].why).toContain("ships nothing");
+    for (const set of ctx.sets) expect(readdirSync(join(ctx.shipDir, set.name, "sfx")).filter((f) => f.startsWith("test.failed.")).length).toBe(1);
+  });
+  it("a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)", () => {
+    const row = { id: "test.events", kind: "perf", group: "test", takes: 1, keep: 3, seconds: 3, prompt: "A tap.", sounds_like: "a tap" };
+    const levels = [0.05, 0.4, 0.15];
+    const piece = (n: number) => {
+      const call = new Float32Array(rate);
+      call.set(noise(0.25, levels[n - 1], n), Math.round(0.2 * rate));
+      writeWav(join(ctx.sourceDir, `test.events.piece${n}.wav`), call, 2);
+    };
+    piece(1);
+    piece(2);
+    const short = shipSound(row, ctx) as { entries: Entry[]; notShipped: { why: string }[] };
+    expect(short.entries.length).toBe(0);
+    expect(short.notShipped[0].why).toContain("2 of the 3 pieces");
+    piece(3);
+    const got = shipSound(row, ctx) as { entries: (Entry & { loudDb: number; gainDb: number; brightHz: number; seconds: number })[] };
+    expect(got.entries.map((e) => e.id)).toEqual(["test.events.1", "test.events.2", "test.events.3"]);
+    const after = got.entries.map((e) => e.loudDb + e.gainDb);
+    expect(Math.max(...after) - Math.min(...after)).toBeLessThanOrEqual(1.01);
+    for (const e of got.entries) {
+      expect(e.brightHz).toBeGreaterThan(0);
+      expect(e.seconds).toBeGreaterThan(0.2);
+      expect(e.seconds).toBeLessThan(0.4);
+      for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
+    }
+  });
   it("a loop: the file that ships, wrapped or not, is read back against what it should hold", () => {
     const n = 3 * rate;
     const loop = new Float32Array(n);

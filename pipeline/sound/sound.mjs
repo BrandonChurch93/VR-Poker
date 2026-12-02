@@ -37,6 +37,8 @@ import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../.
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
+import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
+import { checksFor } from "./lib/shape.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept } from "./lib/plan.mjs";
 import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
@@ -273,30 +275,36 @@ const noteChecks = (rows, index, lines) => {
 const cmdBuy = () => {
   needWrapper();
   const id = flag("id");
-  const row = sounds().find((s) => s.id === id);
-  if (!row) fail(`No sound row "${id}" in sound/sounds.json. Nothing was bought.`);
+  const baseRow = sounds().find((s) => s.id === id);
+  if (!baseRow) fail(`No sound row "${id}" in sound/sounds.json. Nothing was bought.`);
   let rows = closeCutOff(readLedger(P.ledger));
+  // One event a call (Decision B19): --piece <n> buys piece n of a row of several pieces, with the row's own
+  // words made to ask for one event (pipeline/sound/lib/pieces.mjs). sound/sounds.json is not edited.
+  const pieceN = Number(flag("piece", 0)) || 0;
+  if (pieceN && !(baseRow.kind === "perf" && baseRow.keep > 1 && pieceN <= baseRow.keep)) fail(`"${id}" has no piece ${pieceN}: --piece is for a row that keeps several pieces. Nothing was bought.`);
+  const row = pieceN ? pieceRow(baseRow, pieceN, soundPrice(rows)) : baseRow;
+  const label = pieceN ? "piece" : "take";
 
   // Which take this is, and whether it may be bought (kit/12-SOUND.md, sections 4 and 5).
   const mine = rows.filter((r) => r.row_id === id);
-  const good = mine.filter((r) => num(r.credits_charged) > 0 && !/failed call|refused/i.test(r.note));
+  const good = mine.filter((r) => new RegExp(`\\b${label} \\d+ of\\b`).test(r.note) && num(r.credits_charged) > 0 && !/failed call|refused/i.test(r.note));
   const remake = flag("remake");
   const retry = flag("retry");
-  let take = Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
-  let why = `take ${take} of ${row.takes}`;
+  let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
+  let why = `${label} ${take} of ${row.takes}`;
   if (remake) {
-    take = Number(flag("take", 0)) || Math.max(1, good.filter((r) => !/remake/i.test(r.note)).length);
+    take = pieceN || Number(flag("take", 0)) || Math.max(1, good.filter((r) => !/remake/i.test(r.note)).length);
     if (remake === true) fail('A remake needs its reason: --remake "<which check failed>". Nothing was bought.');
-    if (mine.some((r) => new RegExp(`remake of take ${take}\\b`).test(r.note) && !/failed call|refused|cut off/i.test(r.note))) fail(`Take ${take} of ${id} has had its one remake. It is marked failed and the manager is told (kit/12-SOUND.md, section 4). Nothing was bought.`);
-    why = `remake of take ${take} of ${row.takes}: ${remake}`;
+    if (mine.some((r) => new RegExp(`remake of ${label} ${take}\\b`).test(r.note) && !/failed call|refused|cut off/i.test(r.note))) fail(`Take ${take} of ${id} has had its one remake. It is marked failed and the manager is told (kit/12-SOUND.md, section 4). Nothing was bought.`);
+    why = `remake of ${label} ${take} of ${row.takes}: ${remake}`;
   } else if (retry) {
     if (retry === true) fail('A retry needs its reason: --retry "<what failed>". Nothing was bought.');
-    const tries = mine.filter((r) => new RegExp(`retry of take ${take}\\b`).test(r.note)).length;
+    const tries = mine.filter((r) => new RegExp(`retry of ${label} ${take}\\b`).test(r.note)).length;
     if (tries >= E.paidRetries) fail(`Take ${take} of ${id} has had its ${E.paidRetries} retry. The manager is told (kit/12-SOUND.md, section 5). Nothing was bought.`);
-    why = `retry of take ${take} of ${row.takes}: ${retry}`;
+    why = `retry of ${label} ${take} of ${row.takes}: ${retry}`;
   }
   if (!remake && !retry && take > row.takes) fail(`${id} names ${row.takes} take(s) and the ledger has them. Extra takes are only the ones Brandon asks for at Review stop 2. Nothing was bought.`);
-  orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake) });
+  orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -309,7 +317,7 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const ownWords = remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
+    const ownWords = !pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
     const promptSent = ownWords ?? row.prompt;
     const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
@@ -328,7 +336,7 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    if (res.status === 200) unkept = { file: raw, name: `${id}.take${take}${remake ? ".remake" : ""}` };
+    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${remake ? ".remake" : ""}` };
     // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
     let after = readAccountAfter(before, headerCost === null ? 5 : 1);
     for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
@@ -350,7 +358,7 @@ const cmdBuy = () => {
         fs.mkdirSync(path.dirname(P.format), { recursive: true });
         fs.writeFileSync(P.format, JSON.stringify({ soundFormat: next, measured: true, when: mtNow(), note: `The account (tier ${after.tier}) refused ${format}: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format}; nothing was charged. Asking once more with ${next} (the one retry).`);
-        why = `retry of take ${take} of ${row.takes}: the account refused the format ${format}`;
+        why = `retry of ${label} ${take} of ${row.takes}: the account refused the format ${format}`;
         format = next;
         continue;
       }
@@ -368,10 +376,10 @@ const cmdBuy = () => {
       const channels = Math.abs(monoSeconds - 2 * row.seconds) < Math.abs(monoSeconds - row.seconds) ? 2 : 1;
       const ratio = channelRatio(bytes);
       shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""} (${f(monoSeconds / channels, 3)} s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): ${ratioSays(ratio)}`;
-      kept = path.join(P.source, `${id}.take${take}${remake ? ".remake" : ""}.wav`);
+      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
-      kept = path.join(P.source, `${id}.take${take}${remake ? ".remake" : ""}.${ext}`);
+      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.${ext}`);
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
@@ -386,7 +394,7 @@ const cmdBuy = () => {
     }
 
     const d = decode(kept);
-    const lines = checkSound(d.mono, d.rate, row, E.checks);
+    const lines = pieceN ? checkPiece(d.mono, d.rate, row, E.checks) : checkSound(d.mono, d.rate, row, E.checks);
     if (d.channels > 1) {
       const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
       const i = lines.findIndex((l) => l.name === "no clipping");
@@ -395,6 +403,16 @@ const cmdBuy = () => {
     const top = Math.max(...d.chans.map((c) => peak(c)));
     const loud = loudness(kept);
     const pieces = row.kind === "perf" ? cutPerf(d.mono, d.rate, E.checks) : [];
+    const keptPart = pieceN ? keptOf(d.mono, d.rate, E.checks, row.eventKind) : null;
+    const keptSamples = keptPart ? d.mono.subarray(Math.round(keptPart.start * d.rate), Math.round(keptPart.end * d.rate)) : null;
+    const ek = pieceN ? eventKind(baseRow) : null;
+    const pieceLines = pieceN
+      ? [
+          `- One event a call (Decision B19; \`kit/addenda/007\`, sections 3.3 to 3.6). The row's planned take is ${row.wholeSeconds} s; this call asks for ${row.seconds} s and one event: "${row.event}". The words are the row's own made to ask for one event; \`sound/sounds.json\` is not edited`,
+          `- Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). ${ek.kind === "one sound" ? "Where a call holds more than one stretch, the loudest whole stretch is kept" : "Nothing is cut at a silence inside the call: only its head and tail are trimmed, and it is checked as a `one` take"}`,
+          keptPart ? `- The piece: starts ${f(keptPart.start, 3)} s, length ${f(keptPart.end - keptPart.start, 3)} s; the call held ${keptPart.held} whole stretch${keptPart.held === 1 ? "" : "es"}; loudness ${f(loudDb(keptSamples, d.rate), 1)} dB (the RMS of its loudest ${LOUD_WINDOW_SECONDS} s); brightness ${Math.round(brightHz(keptSamples, d.rate))} Hz (spectral centroid)` : "- The piece: the call holds no whole stretch",
+        ]
+      : [];
     const passed = lines.every((l) => l.pass);
     rows = noteChecks(rows, planned_.index, lines);
     const perSecond = charged / d.seconds;
@@ -408,7 +426,7 @@ const cmdBuy = () => {
       : [`# ${id}`, "", `- Row: \`sound/sounds.json\`, \`${id}\` (group ${row.group}, order ${row.order}, kind ${row.kind}, ${row.seconds} s, takes ${row.takes}${row.keep ? `, keep ${row.keep}` : ""})`, `- Source: ${row.source}. When: ${row.when}`, `- Sounds like (the spec, not edited in the build): ${row.sounds_like}`, `- Must not: ${row.must_not}`, ""].join("\n");
     const section = [
       "",
-      `## Take ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
+      `## ${pieceN ? "Piece" : "Take"} ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
@@ -421,6 +439,7 @@ const cmdBuy = () => {
       "- Checks that need no ears (`kit/12-SOUND.md`, section 6):",
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       ...(pieces.length ? [`- Pieces (cut at silences of ${E.checks.perfGapMinSeconds} s or longer): ${pieces.map((p, i) => `${i + 1}: ${f(p.start, 2)} to ${f(p.end, 2)} s`).join("; ")}`] : []),
+      ...pieceLines,
       "- Blind description by a tool: not run",
       "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
       "",
@@ -820,7 +839,7 @@ const shipContext = () => {
   const format = formatNow();
   if (!format.game) fail("audio/FORMAT.json has no key `game`: the format the game loads is not chosen yet. Nothing was shipped.");
   const ledger = readLedger(P.ledger);
-  return { state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+  return { state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
 };
 
 /** The credits that went to takes not kept, from the ledger and the list of what ships. */
@@ -933,7 +952,7 @@ const cmdRecheck = () => {
     if (r.kind !== "sound" || !kept || !row || !fs.existsSync(path.join(P.source, kept[1]))) continue;
     looked++;
     const d = decode(path.join(P.source, kept[1]));
-    const lines = checkSound(d.mono, d.rate, row, E.checks);
+    const lines = checkSound(d.mono, d.rate, row, checksFor(row, E.checks, kept[1]));
     if (d.channels > 1) {
       const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
       const i = lines.findIndex((l) => l.name === "no clipping");
@@ -965,7 +984,7 @@ const cmdShip = () => {
   m.note = "The sound files that ship, written by `npm run sound -- ship` (pipeline/sound/lib/ship.mjs). Two sets (kit/addenda/005, road A): the game loads the first and, if its decode test fails at the start, the second. Sources are the WAV files under audio/, which do not ship. Seconds are measured on the shipped file decoded by ffmpeg. A loop's `start` and `end` are the stretch the game repeats; `proven` is the loop check of kit/12-SOUND.md, section 6, on the decoded shipped file.";
   m.sets = Object.fromEntries(ctx.sets.map((s, i) => [s.name, { choice: i === 0 ? "first" : "second", folder: `public/audio/${s.name}`, extension: s.ext, encoder: s.codec[1], sampleRate: s.rate, effectsAndLoops: s.sfx, talk: s.talk, loops: s.wrapLoops ? "always wrapped" : "as they are when the loop check passes on the decoded file; wrapped when it does not" }]));
   const all = sounds();
-  const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`))));
+  const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.piece${t}.wav`))));
   const loopFaults = [];
   const readFaults = [];
   const readBackOf = (id, files) => {

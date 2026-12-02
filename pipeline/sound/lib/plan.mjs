@@ -3,6 +3,8 @@
 // costs out. A row of elevenlabs.order is named by its words, never by a number.
 import { num, runningTotal, measuredPrice } from "./ledger.mjs";
 import { wordlessFiller } from "./scene.mjs";
+import { waitsOnNoCostRoads } from "./shape.mjs";
+import { THIRD_BUY_ROWS, THIRD_BUY_CAP, THIRD_BUY_READY, callSecondsAt } from "./pieces.mjs";
 
 /**
  * The manager's call M7 (Dec 1, 2026, 11:47 PM MT; kit/addenda/002): no shop sound is bought before
@@ -19,7 +21,27 @@ export const SHOP_NOT_BEFORE = { utc: "2026-12-02T17:00:00Z", words: "Dec 2, 202
  * A held take is not bought, not remade and not counted as failed; it waits on the lead. To lift the hold, the
  * lead says so and this list is emptied.
  */
-export const HOLDS = [{ decision: "B17", words: "a row that keeps more than one piece is not bought and not remade until the cause of the failed \"separate pieces\" checks is settled (Decision B17, Dec 2, 2026, 1:09 AM MT)", holds: (sound) => sound.kind === "perf" && sound.keep > 1 }];
+export const B17 = { decision: "B17", words: "a row that keeps more than one piece is not bought and not remade until the cause of the failed \"separate pieces\" checks is settled (Decision B17, Dec 2, 2026, 1:09 AM MT)", holds: (sound) => sound.kind === "perf" && sound.keep > 1 };
+/**
+ * The holds in force. Decision B19 (the lead, Dec 2, 2026, 1:19 AM MT; kit/addenda/007, sections 3.3 to 3.6):
+ * "Hold B17 until C, D, E and this are in the code with tests; then the hold is off by road (b)." They are, so
+ * B17 is off: a `perf` row not yet bought is bought one event a call (pipeline/sound/lib/pieces.mjs).
+ */
+export const HOLDS = [];
+/**
+ * The manager's call M16 (Dec 2, 2026, 1:40 AM MT; the lead's Decisions B20 and B22): no remake is bought for a
+ * take that failed only a shape check until the take already bought was tried again at no cost. The take is held
+ * and the order moves on. The hold ends when the take's ledger note says the checks passed (a cut at no cost
+ * passed) or says "no cut of the take passes" (then the one remake is due).
+ */
+export const M16 = { decision: "M16", words: "the take failed only a shape check: no remake is bought until the take already bought was tried again at no cost (the manager's call M16, Dec 2, 2026, 1:40 AM MT)" };
+/**
+ * A voice scene that failed a machine check is held: the buyer looks at it, and a fault of the cut is mended by
+ * a second cut at no cost (kit/addenda/004). A scene is named here, with the reason, only when the lead has said
+ * its fault is the scene's: then its one remake is due.
+ */
+export const VOICE_HOLD = { decision: "004", words: "a voice scene that failed a machine check is not remade unattended: a fault of the cut is mended by a second cut at no cost (kit/addenda/004), and only a fault of the scene, named by the lead, buys its one remake" };
+export const VOICE_REMAKE_OK = {};
 export const holdOf = (sound, holds = HOLDS) => holds.find((h) => h.holds(sound)) ?? null;
 
 /** What a row of the order holds, told from its words. Anything not known here is never bought. */
@@ -49,12 +71,12 @@ export const checksSay = (note) => (lastIndex(note, "check not passed") > lastIn
  * The state of one thing to buy (one take of a sound row, or one scene), from the ledger alone:
  * waiting, retry due (one failed call), remake due (a take that failed a check), bought, failed.
  */
-export const unitState = (ledger, id, kind, take, paidRetries = 1) => {
-  const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && new RegExp(`\\btake ${take} of\\b`).test(r.note));
+export const unitState = (ledger, id, kind, take, paidRetries = 1, label = "take") => {
+  const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && new RegExp(`\\b${label} ${take} of\\b`).test(r.note));
   const spent = mine.reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
   const good = mine.filter((r) => num(r.credits_charged) > 0 && !BAD.test(r.note));
   const badCalls = mine.filter((r) => num(r.credits_charged) !== null && BAD.test(r.note));
-  const isRemake = (r) => /^remake of take/.test(r.note);
+  const isRemake = (r) => /^remake of (take|piece)/.test(r.note);
   const first = good.filter((r) => !isRemake(r)).pop();
   const remade = good.filter(isRemake).pop();
   const badFirst = badCalls.filter((r) => !isRemake(r)).length;
@@ -89,8 +111,9 @@ export const pieceCharacters = (piece, lines) => {
 /**
  * The whole plan: every row of the order with its units, their states, what is spent and what is left.
  * `data`: { config, sounds, pieces, lines, ledger, holds }. `holds` is HOLDS unless a test gives its own.
+ * `oneEventACall` is true in the build; the tests of the order as the kit counted it (whole takes) pass false.
  */
-export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS }) => {
+export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY }) => {
   const E = config.elevenlabs;
   const prices = {
     sound: measuredPrice(ledger, "sound") ?? E.statedPrices.soundCreditsPerSecond,
@@ -99,20 +122,70 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS 
     voiceMeasured: measuredPrice(ledger, "voice") !== null,
   };
   const early = config.faces.earlyPieces;
+  // The credits of every one-event call of the six rows of kit/addenda/007, section 3.4 (their third buys).
+  const isPieceCall = (r) => r.kind === "sound" && /\bpiece \d+ of\b/.test(r.note);
+  const thirdSpent = ledger.filter((r) => THIRD_BUY_ROWS.includes(r.row_id) && isPieceCall(r)).reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
+  /** The note of a take's own ledger row (not its remake's): the last one that was answered. */
+  const firstNote = (id, kind, take, label = "take") => {
+    const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && new RegExp(`\\b${label} ${take} of\\b`).test(r.note) && num(r.credits_charged) > 0 && !BAD.test(r.note) && !/^remake of (take|piece)/.test(r.note));
+    return mine.length ? mine[mine.length - 1].note : "";
+  };
+  const wholeUnit = (s, i) => {
+    const st = unitState(ledger, s.id, "sound", i + 1, E.paidRetries);
+    // A hold stops what is still to buy: a take that is bought or failed stays what it is.
+    let hold = st.state === "bought" || st.state === "failed" ? null : holdOf(s, holds);
+    // M16: a first take that failed only a shape check buys no remake until it was tried again at no cost.
+    if (!hold && st.state === "remake due" && waitsOnNoCostRoads(firstNote(s.id, "sound", i + 1))) hold = M16;
+    return { kind: "sound", id: s.id, take: i + 1, takes: s.takes, amount: s.seconds, cost: callCost(s.seconds, prices.sound), ...st, ...(hold ? { was: st.state, state: "held", why: hold.words, decision: hold.decision } : {}) };
+  };
+  /**
+   * The road of a `perf` row (kit/addenda/007): "whole" where a whole take of it is in the ledger (it stays what
+   * it is: bought, or failed twice and brought to the manager); "third" for the six rows of section 3.4, bought
+   * once more one event a call; "pieces" for every row not yet bought (Decision B19).
+   */
+  const roadOf = (s) => {
+    if (!oneEventACall || s.kind !== "perf" || !(s.keep > 1)) return "whole";
+    const whole = ledger.some((r) => r.row_id === s.id && r.kind === "sound" && /\btake \d+ of\b/.test(r.note));
+    if (!whole) return "pieces";
+    const st = unitState(ledger, s.id, "sound", 1, E.paidRetries);
+    return st.state === "failed" && THIRD_BUY_ROWS.includes(s.id) ? "third" : "whole";
+  };
+  const pieceUnits = (s, road) => {
+    const seconds = callSecondsAt(s, prices.sound);
+    const cost = callCost(seconds, prices.sound);
+    const rowPlanned = callCost(s.seconds, prices.sound);
+    const rowSpent = ledger.filter((r) => r.row_id === s.id && isPieceCall(r)).reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
+    return Array.from({ length: s.keep }, (_, i) => {
+      const st = unitState(ledger, s.id, "sound", i + 1, E.paidRetries, "piece");
+      const u = { kind: "sound", id: s.id, take: i + 1, takes: s.keep, piece: true, road, amount: seconds, cost, ...st };
+      const due = st.state === "waiting" || st.state === "retry due" || st.state === "remake due";
+      const hold = due ? holdOf(s, holds) : null;
+      if (hold) return { ...u, was: st.state, state: "held", why: hold.words, decision: hold.decision };
+      if (road === "third" && due) {
+        // kit/addenda/007, section 3.4: only after road (a) was tried and the cause is in the row's record; at no
+        // more than the row's planned price; all third buys together at or under 500 credits.
+        if (!thirdReady[s.id]) return { ...u, was: st.state, state: "held", why: "its third buy waits until a second cut at no cost was tried and the cause is in the row's record (kit/addenda/007, section 3.4)", decision: "M14" };
+        if (rowSpent + cost > rowPlanned) return { ...u, state: "failed", why: `its third buy has cost ${rowSpent} and one more call (${cost}) would pass the row's planned price of ${rowPlanned}: it comes back to the manager and nothing more is bought for it (kit/addenda/007, section 3.4)` };
+        if (thirdSpent + cost > THIRD_BUY_CAP) return { ...u, state: "failed", why: `the third buys have cost ${thirdSpent} together and one more call (${cost}) would pass ${THIRD_BUY_CAP} credits: it comes back to the manager and nothing more is bought for it (kit/addenda/007, section 3.4)` };
+      }
+      return u;
+    });
+  };
   const soundUnits = (list) =>
-    list.flatMap((s) =>
-      Array.from({ length: s.takes }, (_, i) => {
-        const st = unitState(ledger, s.id, "sound", i + 1, E.paidRetries);
-        // A hold stops what is still to buy: a take that is bought or failed stays what it is.
-        const hold = st.state === "bought" || st.state === "failed" ? null : holdOf(s, holds);
-        return { kind: "sound", id: s.id, take: i + 1, takes: s.takes, amount: s.seconds, cost: callCost(s.seconds, prices.sound), ...st, ...(hold ? { was: st.state, state: "held", why: hold.words, decision: hold.decision } : {}) };
-      }),
-    );
+    list.flatMap((s) => {
+      const road = roadOf(s);
+      if (road === "whole") return Array.from({ length: s.takes }, (_, i) => wholeUnit(s, i));
+      if (road === "pieces") return pieceUnits(s, road);
+      // The whole take and its remake both failed: they stay in the ledger, and the row is bought once more by pieces.
+      return [...Array.from({ length: s.takes }, (_, i) => ({ ...wholeUnit(s, i), state: "replaced", why: "the whole take and its one remake failed; the row is bought once more, one event a call (kit/addenda/007, section 3.4)" })), ...pieceUnits(s, road)];
+    });
   const voiceUnits = (list) =>
     list.map((p) => {
       const { characters, wordless } = pieceCharacters(p, lines);
       const st = unitState(ledger, p.key, "voice", 1, E.paidRetries);
-      return { kind: "voice", id: p.key, take: 1, takes: 1, amount: characters, wordless, cost: callCost(characters, prices.voice), ...st };
+      // A voice scene's remake is never bought unattended (kit/addenda/004: a fault of the cut is mended by a second cut).
+      const hold = st.state === "remake due" && !VOICE_REMAKE_OK[p.key] ? VOICE_HOLD : null;
+      return { kind: "voice", id: p.key, take: 1, takes: 1, amount: characters, wordless, cost: callCost(characters, prices.voice), ...st, ...(hold ? { was: st.state, state: "held", why: hold.words, decision: hold.decision } : {}) };
     });
   const notShop = (s) => s.group !== "shop";
   const stopAt = E.order.findIndex((w) => rowKey(w) === "stop");
@@ -191,11 +264,12 @@ export const guard = (plan, ask, now = new Date()) => {
   const row = plan.rows.find((r) => r.units.some((u) => u.kind === ask.kind && u.id === ask.id));
   if (!row) return no(`The order (elevenlabs.order): "${ask.id}" is in no row of the order, and nothing outside it is bought`);
   if (!row.above) return no(`The order (elevenlabs.order): "${ask.id}" is in the row "${row.words}", below the stop row. Nothing below the stop is bought until Brandon says what is next`);
-  const unit = row.units.find((u) => u.kind === ask.kind && u.id === ask.id && u.take === (ask.take ?? 1));
-  if (!unit) return no(`"${ask.id}" has no take ${ask.take} in the row "${row.words}"`);
+  const unit = row.units.find((u) => u.kind === ask.kind && u.id === ask.id && u.take === (ask.take ?? 1) && Boolean(u.piece) === Boolean(ask.piece));
+  if (!unit) return no(`"${ask.id}" has no ${ask.piece ? "piece" : "take"} ${ask.take} in the row "${row.words}"${ask.piece ? "" : " (a row of several pieces not yet bought is bought one event a call: --piece <n>)"}`);
+  if (unit.state === "replaced") return no(`"${ask.id}", take ${unit.take}: ${unit.why}. A whole take of it is not bought again`);
   if (unit.state === "held") return no(`"${ask.id}", take ${unit.take}, is held: ${unit.why}`);
   const due = plan.remakeDue[0];
-  if (due && !(due.kind === ask.kind && due.id === ask.id && due.take === unit.take && ask.remake)) return no(`A take that failed a machine check is remade at once, once (kit/12-SOUND.md, section 4): ${due.id}, take ${due.take}, is due its remake (or, for a voice scene whose cut is at fault, its second cut) before anything else is bought`);
+  if (due && !(due.kind === ask.kind && due.id === ask.id && due.take === unit.take && Boolean(due.piece) === Boolean(ask.piece) && ask.remake)) return no(`A take that failed a machine check is remade at once, once (kit/12-SOUND.md, section 4): ${due.id}, take ${due.take}, is due its remake (or, for a voice scene whose cut is at fault, its second cut) before anything else is bought`);
   const next = plan.nextOpen;
   if (!next) return no("The order (elevenlabs.order): every row above the stop row is bought. The stop: Review stop 2");
   if (!due && next !== row) return no(`The order (elevenlabs.order): the next open row is "${next.words}" (${next.waiting} of its ${next.calls} calls still to make); "${ask.id}" is in the row "${row.words}"`);

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, holdOf, notKept } from "../pipeline/sound/lib/plan.mjs";
+import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, B17, holdOf, notKept } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
 import { descriptionVerdict, descriptionNote, mayDescribe, ASKS } from "../pipeline/sound/lib/described.mjs";
 // @ts-expect-error a plain module with no types
@@ -37,8 +37,10 @@ const start = (): Ledger => {
   return l;
 };
 // The order and the guard are tested with no hold; Decision B17 has its own tests at the end.
-const planOf = (ledger: Ledger, cfg = config) => makePlan({ config: cfg, sounds, pieces, lines, ledger, holds: [] });
-const planHeld = (ledger: Ledger) => makePlan({ config, sounds, pieces, lines, ledger });
+// They count whole takes, as the kit and the manager's hand count do; rows bought one event a call (Decision B19)
+// have their own tests in tests/sound.pieces.test.ts.
+const planOf = (ledger: Ledger, cfg = config) => makePlan({ config: cfg, sounds, pieces, lines, ledger, holds: [], oneEventACall: false });
+const planHeld = (ledger: Ledger) => makePlan({ config, sounds, pieces, lines, ledger, holds: [B17], oneEventACall: false });
 const row = (plan: { rows: PlanRow[] }, key: string) => plan.rows.find((r) => r.key === key) as PlanRow;
 /** Buys every unit of the rows named, each passing its checks. */
 const buyRows = (ledger: Ledger, keys: string[]): Ledger => {
@@ -193,8 +195,9 @@ describe("Decision B17: a row that keeps more than one piece is held", () => {
   type Sound = { id: string; kind: string; keep: number; group: string; order: number; takes: number; seconds: number };
   const many = (s: Sound) => s.kind === "perf" && s.keep > 1;
   it("holds every `perf` row that keeps more than one piece, and no other", () => {
-    expect(HOLDS.length).toBe(1);
-    for (const s of sounds as Sound[]) expect(holdOf(s) !== null).toBe(many(s));
+    // The hold is off in the build since road (b) is in the code (kit/addenda/007, section 3.5); it is still tested as a hold.
+    expect(HOLDS.length).toBe(0);
+    for (const s of sounds as Sound[]) expect(holdOf(s, [B17]) !== null).toBe(many(s));
     expect((sounds as Sound[]).some(many)).toBe(true);
     expect((sounds as Sound[]).some((s) => !many(s))).toBe(true);
   });
@@ -228,7 +231,7 @@ describe("Decision B17: a row that keeps more than one piece is held", () => {
     let l = buyRows(start(), ["order1"]);
     const id = row(planHeld(l), "order2").units.find((u) => u.state === "held")!.id;
     const s = (sounds as Sound[]).find((x) => x.id === id) as Sound;
-    l = add(l, id, "sound", s.seconds, 55, `take 1 of ${s.takes}; format pcm_48000`, "kept the file; check not passed: separate pieces");
+    l = add(l, id, "sound", s.seconds, 55, `take 1 of ${s.takes}; format pcm_48000`, "kept the file; check not passed: length + separate pieces");
     const plan = planHeld(l);
     const u = row(plan, "order2").units.find((x) => x.id === id && x.take === 1) as Unit;
     expect(u.state).toBe("held");
