@@ -779,6 +779,26 @@
         "width": 0.003,
         "depth": 0.0014,
         "frontUntilY": 0.0
+      },
+      {
+        "op": "blob",
+        "mirror": true,
+        "at": [
+          0.032,
+          -0.02,
+          0.008
+        ],
+        "radius": [
+          0.03,
+          0.06,
+          0.022
+        ],
+        "move": [
+          0.0045,
+          0,
+          0
+        ],
+        "why": "by measure_face.py against F1's rest panel: the gap between the eyes' inner corners is 0.277 of the face's width on F1 and was 0.227 on the build; each eye and its lids move out together. The push is kept short in height (22 mm): with 40 mm its far edge moved the lips by a tenth of a millimetre, and the cigar then found another lip line (3.6 mm lower) and left the lip at jawOpen"
       }
     ],
     "eyeScale": 1.45,

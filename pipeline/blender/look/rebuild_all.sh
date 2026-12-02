@@ -69,6 +69,11 @@ for t in $templates; do
   [ -f "$W/$t/record.json" ] && [ -f "$W/$t/sal-head.film.glb" ] && [ -f "$W/$t/sal-head.rough.glb" ] || { echo "FAIL: $t did not build; see $W/$t.log"; bad=1; }
 done
 [ "$bad" = 0 ] || exit 1
+# which way the eyeballs face (and, as a report, the teeth, the tongue and what he carries)
+for t in $templates; do
+  python3 "$here/check_winding.py" "$W/$t/sal-head.film.glb" "$W/$t/sal-head.rough.glb" || bad=1
+done
+[ "$bad" = 0 ] || exit 1
 
 have_three=0
 if command -v node >/dev/null && command -v npm >/dev/null; then

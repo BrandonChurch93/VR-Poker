@@ -51,7 +51,7 @@ SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
 CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.045, 0.024, 0.016), "pupil": (0.008, 0.008, 0.008),
+        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
 
 
@@ -484,6 +484,7 @@ def builder_teeth(H, spec):
             src += [int(ii[np.argmin(np.linalg.norm(T - c, axis=1))])] * len(pts)
         deltas = {k: d[src] for k, d in H["shapes"].items()}
         H["part"][ii] = "gone"
+        P = [q[::-1] for q in P]          # each tooth faces out (check_winding.py found all 28 wound toward their middles)
         add_points(H, np.array(V), P, jaw, deltas)
     drop_points(H, H["part"] == "gone")
     REC["notes"].append(f"teeth: the builder's own row of {spec['perJaw']} separate teeth a jaw, fitted to the template's arch; the template's teeth are left out")
@@ -745,7 +746,12 @@ def build_objects(H, names, one_material=False, extra=None):
                 V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
         for i in range(rows):
             for j in range(cols):
-                P.append((i * cols + j, i * cols + (j + 1) % cols, (i + 1) * cols + (j + 1) % cols, (i + 1) * cols + j))
+                # wound so that every face looks away from the ball's middle (check_winding.py); the other way round the
+                # eye takes no light from the front in a viewer that hides back faces or lights by the stored normals
+                if i == 0:      # the first ring is the pole itself: a triangle, not a four-sided face with one side of no length
+                    P.append((j, cols + j, cols + (j + 1) % cols))
+                else:
+                    P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
                 M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
         ob = new_object("eyeball_" + side, V, P, None, em, M)
         ob.location = e["c"]
@@ -1167,6 +1173,9 @@ def fit_speech(H, tier):
                 P = base + d
                 top = float(P[lower][:, 2].max()) - edge
                 clear = float(P[upper][:, 2].min()) - edge
+                # tried in round 7 and taken out again: adding the lip's distance to the teeth to this score (0.5 and
+                # 0.15 of it) chose more roll, which closed the touch to 0.81 mm but put the lower teeth 4 to 8 mm
+                # inside the lower lip (52 and 101 points through). The touch has to come from the rest shape.
                 score = abs(top) + (0.01 if clear < 0.0016 else 0.0) + 0.0004 * roll
                 if best is None or score < best[0] - 1e-6:
                     best = (score, roll, jaw, float(shrug), top, clear, d)
