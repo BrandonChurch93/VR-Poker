@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const config = read("config/showcase.json");
 type Piece = { loudDb: number; peakDb: number };
-type Entry = { id: string; row: string; gainDb: number; loudDb: number; source: string; files: Record<string, { file: string; readBack: { pass: boolean } }> };
+type Entry = { id: string; row: string; gainDb: number; loudDb: number; source: string; cut: { start: number; end: number }; wordCut?: { take: string; level: { peak?: number }; shipped: { peakAnyChannelDb: number } }; files: Record<string, { file: string; readBack: { pass: boolean } }> };
 /** The three pieces as their takes lie on disk (MEASURED by the ship step, in audio/records/watch.button.md). */
 const TODAY: Piece[] = [{ loudDb: -25.6, peakDb: -7.6 }, { loudDb: -24.6, peakDb: -10.2 }, { loudDb: -23.3, peakDb: -7.0 }];
 /** What the encoders may add to a peak (MEASURED on these six files: 0.2 dB at most; the read-back's own rule allows more). */
@@ -60,21 +60,38 @@ describe("the watch button plays 14 dB lower, and the 14 dB is taken once, in th
     expect(rowLevelGains(TODAY, level)).toEqual(rowLevelGains(TODAY, level));
     expect(rowLevelGains(TODAY, level).targetDb).toBe(level.loudDb);
   });
-  it("on disk: the list's three pieces carry those gains, and every shipped file and every cut peaks at or under -20 dBFS as it is decoded", () => {
+  it("on disk: the three pieces that ship are the cuts of addendum 013, so the row's fixed loudness turns none of them down, and every shipped file and every cut still peaks at or under -20 dBFS as it is decoded", () => {
+    // kit/addenda/013, section 3.2 (M62): "Once the three cuts above are in ..., they take the old three's place and
+    // nothing is turned down twice." A piece that is a cut by the manager's word never passes through ROW_LEVEL
+    // (lib/ship.mjs, `shipPieces`): its one gain is its own, from its take's peak to -20 dBFS. A piece of the row
+    // that is not such a cut (none today) would still get the row's gain, once.
     const entries = (read("public/audio/manifest.json").record.sfx as Entry[]).filter((e) => e.row === "watch.button");
     expect(entries.map((e) => e.id)).toEqual(["watch.button.1", "watch.button.2", "watch.button.3"]);
     for (const e of entries) {
-      expect(e.gainDb, e.id).toBe((rowLevelGains([{ loudDb: e.loudDb, peakDb: -99 }], level).gains as number[])[0]);
+      if (e.wordCut) {
+        // One gain, from the take's own loudest sample to -20 dBFS: never the row's 14 dB on top.
+        expect(e.wordCut.level, e.id).toEqual({ peak: level.peakMaxDb });
+        expect(e.wordCut.shipped.peakAnyChannelDb, e.id).toBeLessThanOrEqual(level.peakMaxDb + 0.005);
+        expect(e.wordCut.shipped.peakAnyChannelDb, e.id).toBeGreaterThan(level.peakMaxDb - 0.05);
+        const take = decode(join(root, e.wordCut.take));
+        const a = Math.round(e.cut.start * take.rate);
+        const b = Math.round(e.cut.end * take.rate);
+        const takePeak = Math.max(...(take.chans as Float32Array[]).map((c) => db(peak(c.subarray(a, b)))));
+        expect(takePeak + e.gainDb, e.id).toBeCloseTo(level.peakMaxDb, 1);
+      } else expect(e.gainDb, e.id).toBe((rowLevelGains([{ loudDb: e.loudDb, peakDb: -99 }], level).gains as number[])[0]);
       const cut = decode(join(root, e.source));
       expect(db(peak(cut.mono)), `${e.id} cut`).toBeLessThanOrEqual(level.peakMaxDb);
       expect(db(peak(cut.mono)), `${e.id} cut`).toBeGreaterThan(level.peakMaxDb - 5);
+      for (const c of cut.chans as Float32Array[]) expect(db(peak(c)), `${e.id} cut, one channel`).toBeLessThanOrEqual(level.peakMaxDb + 0.005);
       expect(Object.keys(e.files).sort()).toEqual(["mp3", "opus"]);
       for (const [set, f] of Object.entries(e.files)) {
         const d = decode(join(root, f.file));
         expect(db(peak(d.mono)), `${e.id} ${set}`).toBeLessThanOrEqual(level.peakMaxDb + ENCODER_DB);
         expect(db(peak(d.mono)), `${e.id} ${set}`).toBeGreaterThan(level.peakMaxDb - 5 - ENCODER_DB);
+        for (const c of d.chans as Float32Array[]) expect(db(peak(c)), `${e.id} ${set}, one channel`).toBeLessThanOrEqual(level.peakMaxDb + ENCODER_DB);
         expect(f.readBack.pass, `${e.id} ${set}`).toBe(true);
       }
     }
+    expect(entries.every((e) => e.wordCut)).toBe(true);
   });
 });

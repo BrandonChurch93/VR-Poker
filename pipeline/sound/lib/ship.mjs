@@ -18,6 +18,7 @@ import { joinByLevel, JOIN_BY_LEVEL } from "./joins.mjs";
 import { TIMING } from "./retime.mjs";
 import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEVEL, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
+import { wordCutOf, makeWordCut, wordCutWav, kLevelDb } from "./wordcuts.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -424,7 +425,13 @@ const shipPieces = (row, ctx) => {
   const far = farFromOthers(found);
   if (rowLevel) lines.push(`- THE ROW'S LEVEL IS THE MANAGER'S NUMBER (${rowLevel.by}: "in the game a piece plays 14 dB lower than the pieces do now (a shipped peak of about -20 dBFS)"): every piece is brought to ${rowLevel.loudDb} dB by the measure of the next line, which is ${rowLevel.wasDb} dB (the loudness the row's pieces shipped at before, MEASURED) less ${rowLevel.downDb} dB, and no piece's loudest sample in its cut is above ${rowLevel.peakMaxDb} dB. The number is fixed: a piece bought later is brought to the same number, and shipping again turns nothing down twice. The game and the offline mixer play the file as loud as it is.`);
   lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (${rowLevel ? `the row's own number, the line above; a piece whose peak would pass ${rowLevel.peakMaxDb} dB comes down alone by the rest` : `the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB`}), so they are within ${LEVEL_WITHIN_DB} dB of each other${rowLevel ? " where no peak is held" : ""}`);
-  found.forEach((p, i) => {
+  // A piece cut by the manager's word (kit/addenda/013, sections 3.1 to 3.3; lib/wordcuts.mjs) ships from its own
+  // take by its own cut and level; the rule above does not touch it, so nothing is turned down twice. A piece whose
+  // cut misses a mark keeps its old file: it goes the old way below. The other pieces of the row go first, since a
+  // cut may be levelled to one of them.
+  const byWord = found.map((p) => wordCutOf(row.id, p.n));
+  const out = found.map(() => ({ entries: [], lines: [] }));
+  const oldWay = (p, i, entries, lines) => {
     const gainDb = level.gains[i];
     const start = p.k.two ? p.k.two.start : Math.max(0, p.k.start - PIECE.lead);
     const end = p.k.two ? p.k.two.end : Math.min(p.d.seconds, p.k.end + PIECE.tail);
@@ -471,8 +478,102 @@ const shipPieces = (row, ctx) => {
     if (p.k.two) lines.push(`- \`${id}\`: ${p.k.two.decision}, cut at a silence at no cost: the call holds ${p.k.two.events.length} events (${p.k.two.events.map((e) => `${t3(e.start)} to ${t3(e.end)}`).join(", ")} s; silence is ${ctx.checks.silenceBelowPeakDb} dB under the piece's own peak, a gap of ${EVENT_GAP_SECONDS} s or longer parts two events), the row asks for ${p.k.two.asked}. Kept: the ${p.k.two.which} ${p.k.two.asked}${p.k.two.firstBeginsWithFile ? ` (the first event begins ${t3(p.k.two.events[0].start)} s into the call's file, with no silence before it)` : ""}; cut ${t3(start)} to ${t3(end)} s${p.k.two.silenceAfter ? `, ending in the silence ${t3(p.k.two.silenceAfter.from)} to ${t3(p.k.two.silenceAfter.to)} s` : ""}${p.k.two.silenceBefore ? `, starting in the silence ${t3(p.k.two.silenceBefore.from)} to ${t3(p.k.two.silenceBefore.to)} s` : ""}. The whole piece is kept for Brandon: \`${path.relative(ctx.root, p.src)}\``);
     lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
     if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
+  };
+  found.forEach((p, i) => {
+    if (!byWord[i]) oldWay(p, i, out[i].entries, out[i].lines);
   });
+  found.forEach((p, i) => {
+    if (!byWord[i]) return;
+    const missed = shipWordCut(row, ctx, p, byWord[i], ek, out[i].entries, out[i].lines);
+    if (!missed) return;
+    out[i].lines.push(`- \`${row.id}.${p.n}\`: THE CUT BY THE MANAGER'S WORD IS NOT MADE (${byWord[i].by}), and the piece keeps its old file: ${missed.join("; ")}`);
+    oldWay(p, i, out[i].entries, out[i].lines);
+  });
+  const oldOnes = found.filter((p, i) => !out[i].entries.some((e) => e.wordCut));
+  if (rowLevel && !oldOnes.length) lines.splice(lines.findIndex((l) => l.startsWith("- THE ROW'S LEVEL IS THE MANAGER'S NUMBER")), 1, `- The row's fixed loudness of addendum 012 (\`ROW_LEVEL\` of pipeline/sound/lib/pieces.mjs: ${rowLevel.loudDb} dB, the old pieces turned down ${rowLevel.downDb} dB) is used by no piece that ships now: every piece of the row is a cut by the manager's word (kit/addenda/013), levelled by its own line below, once.`);
+  if (!oldOnes.length) lines.splice(lines.findIndex((l) => l.startsWith("- Bought one event a call")), 1, `- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). Every piece of the row that ships is a cut by the manager's word (kit/addenda/013) from a take bought on Brandon's note; each is levelled as its own line says, and the rule of one loudness for the old pieces is used by none of them.`);
+  for (const o of out) {
+    entries.push(...o.entries);
+    lines.push(...o.lines);
+  }
   return { entries, lines, notShipped };
+};
+
+/**
+ * Ships one piece by the manager's word (kit/addenda/013; the table of lib/wordcuts.mjs), at no cost: the filter
+ * over the whole take where the row has one, the trim, the marks of addendum 012 on the cut before its fades, the
+ * fades, the level; then its own lossless cut and both sets, as every piece. Returns null when it shipped, or the
+ * reasons why the cut is not made (then the caller ships the piece's old file).
+ */
+const shipWordCut = (row, ctx, p, cut, ek, entries, lines) => {
+  const src = path.join(ctx.sourceDir, cut.take);
+  if (!fs.existsSync(src)) return [`its take \`${cut.take}\` is not on disk`];
+  if (sha(src).slice(0, 16) !== cut.sha16) return [`its take \`${cut.take}\` has other bytes (sha256 ${sha(src).slice(0, 16)}) than the addendum names (${cut.sha16})`];
+  const d = decode(src);
+  const id = `${row.id}.${p.n}`;
+  let kOfPieceDb = null;
+  if (cut.level.kOfPiece) {
+    const other = cutFile(ctx, row.id, cut.level.kOfPiece);
+    if (!fs.existsSync(other)) return [`piece ${cut.level.kOfPiece}, which it is levelled to, has no cut on disk`];
+    const o = decode(other);
+    kOfPieceDb = Math.round(kLevelDb(o.mono, o.rate) * 100) / 100;
+  }
+  const first = makeWordCut(d, cut, ctx.checks, kOfPieceDb);
+  if (!first.ok) return first.why;
+  const f2 = (x) => x.toFixed(2);
+  const made = holdPeak(id, ctx.truePeakMaxDb, (x) => {
+    const m = x ? makeWordCut(d, { ...cut, level: "peak" in cut.level ? { peak: cut.level.peak + x } : { k: (cut.level.k ?? kOfPieceDb) + x } }, ctx.checks, null) : first;
+    const own = cutFile(ctx, row.id, p.n);
+    fs.mkdirSync(path.dirname(own), { recursive: true });
+    fs.writeFileSync(own, wordCutWav(m.chans, d.rate, wavHeader));
+    const fl = {};
+    for (const set of ctx.sets) {
+      const file = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+      encode(own, file, set, set.sfx);
+      fl[set.name] = fileFacts(ctx.root, file, { mono: m.mono, rate: d.rate, gainDb: 0 }, ctx.checks);
+    }
+    return { files: fl, own, m };
+  });
+  const m = made.m;
+  const files = made.files;
+  const own = made.own;
+  const seconds = first.before.seconds;
+  const said = ctx.wordCutWords?.[id];
+  const ownSha = sha(own).slice(0, 16);
+  const heard = said && said.sha16 === ownSha ? said : null;
+  const readBackFlag = ctx.sets.filter((set) => files[set.name] && files[set.name].readBack && !files[set.name].readBack.pass).map((set) => `the read-back of its ${set.name} file from disk did not pass (${files[set.name].readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ").slice(0, 400)})`);
+  const stretch = d.mono.subarray(Math.round(cut.start * d.rate), Math.round(cut.end * d.rate));
+  const levelWords = "peak" in cut.level ? `its loudest sample of either channel, after the fades, is brought to ${cut.level.peak} dBFS` : cut.level.kOfPiece ? `it is brought to the level piece ${cut.level.kOfPiece} of the row ships at, ${f2(kOfPieceDb)} dB by the K-weighted mean level over the whole cut with no gate (MEASURED on \`${path.relative(ctx.root, cutFile(ctx, row.id, cut.level.kOfPiece))}\`)` : `it is brought to ${f2(cut.level.k)} dB by the K-weighted mean level over the whole cut with no gate`;
+  const wordCut = {
+    by: cut.by,
+    take: path.relative(ctx.root, src),
+    takeSha16: cut.sha16,
+    how: cut.how,
+    filter: cut.filter ? `high-pass, order ${cut.filter.order}, ${cut.filter.hz} Hz, Q ${cut.filter.q}, over the whole take before the trim` : null,
+    start: cut.start,
+    end: cut.end,
+    fadeIn: cut.fadeIn,
+    fadeOut: cut.fadeOut,
+    marks: first.marks.map((k) => ({ name: k.name, pass: k.pass, detail: k.detail })),
+    kit: first.kit.map((k) => ({ name: k.name, pass: k.pass, detail: k.detail })),
+    beforeFades: { kDb: r3(first.before.kDb), peakDb: r3(first.before.peakDb), sliceSpreadDb: r3(first.before.spreadDb) },
+    level: cut.level,
+    ...(kOfPieceDb !== null ? { kOfPieceDb } : {}),
+    shipped: { kDb: r3(m.after.kDb), peakDb: r3(m.after.peakDb), peakAnyChannelDb: r3(m.after.peakAnyDb) },
+    described: heard ? { words: heard.words, tool: heard.tool, when: heard.when, sha16: heard.sha16 } : null,
+  };
+  const gainDb = Math.round((first.gainDb + made.extraDb) * 100) / 100;
+  // The card's line (kit/addenda/013, section 3.6: "Each card says the piece is cut from a longer take, and the ash's cards name the filter").
+  const cardLine = `Cut from a longer take (${cut.take}, ${cut.start} to ${cut.end} s of ${d.seconds.toFixed(2)} s)${cut.filter ? `, after one high-pass filter over the whole take (second order, ${cut.filter.hz} Hz, Q ${cut.filter.q})` : ""}. ${cut.by}.`;
+  entries.push({ id, cardLine, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "a cut by the manager's word (kit/addenda/013)", eventKind: ek.kind, source: path.relative(ctx.root, own), take_file: cut.take, machineChecks: "passed", gainDb, cut: { start: r3(cut.start), end: r3(cut.end) }, sounding: { start: r3(m.sounding.start), end: r3(m.sounding.end) }, seconds: r3(seconds), held: 1, loudDb: r1(loudDb(stretch, d.rate)), brightHz: Math.round(brightHz(m.mono, d.rate)), ...(readBackFlag.length ? { listenFirst: readBackFlag } : {}), files, wordCut, ...(made.peakHold ? { peakHold: made.peakHold } : {}) });
+  lines.push(`- \`${id}\`: A CUT BY THE MANAGER'S WORD, at no cost (${cut.by}), in place of the old piece. From the take \`${path.relative(ctx.root, src)}\` (sha256 ${cut.sha16}, bought on Brandon's note of Dec 2, 2026, about 12:30 PM MT). How: ${cut.how}. The stretch ${cut.start} to ${cut.end} s of the take (${seconds.toFixed(3)} s), faded in over ${cut.fadeIn} s and out over ${cut.fadeOut} s.`);
+  lines.push(`- \`${id}\`: the marks of kit/addenda/012 on the cut, MEASURED before its fades on the mean of the two channels: ${first.marks.map((k) => `${k.pass ? "PASS" : "MISS"}: ${k.name}: ${k.detail}`).join("; ")}. The kit's own lines on the cut as it ships: ${first.kit.map((k) => `${k.pass ? "PASS" : "FAIL"}: ${k.name}: ${k.detail}`).join("; ")}. Its 10 ms slices spread by ${f2(first.before.spreadDb)} dB (standard deviation).`);
+  lines.push(`- \`${id}\`: the level, a starting number: ${levelWords}. As cut it read ${f2(first.before.kDb)} dB by that measure with a peak of ${f2(first.before.peakDb)} dBFS; it is turned ${gainDb >= 0 ? "up" : "down"} ${f2(Math.abs(gainDb))} dB; as it ships the cut reads ${f2(m.after.kDb)} dB with a peak of ${f2(m.after.peakDb)} dBFS (the louder channel ${f2(m.after.peakAnyDb)} dBFS). MEASURED. ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s, loudest decoded sample ${files[st.name].peakDb} dB; ${readBackWords(files[st.name])})`).join("; ")}.`);
+  lines.push(`- \`${id}\`: ${heard ? `described blind by a tool, at no cost (STATED by ${heard.tool}, ${heard.when}; not a hearing; it fails nothing): a copy of the cut, byte for byte (sha256 ${heard.sha16}), under a name that says nothing, with the one question "${heard.question}". Its words: "${heard.words}"` : `no blind description of this cut is on file (pipeline/sound/word-cut-described.json holds none for sha256 ${ownSha})`}. How it sounds: UNKNOWN until Brandon has heard it.`);
+  lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the filter where the row has one, the stretch, the two fades, the level")}`);
+  lines.push(`- \`${id}\`: the card's line (the list's field \`cardLine\`): ${cardLine}`);
+  if (made.peakHold) lines.push(peakHoldWords(id, made.peakHold));
+  return null;
 };
 
 /**

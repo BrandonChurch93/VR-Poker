@@ -1,6 +1,6 @@
 # Shipped files held to the peak (Decision B59)
 
-Written by `node pipeline/sound/sound.mjs ship`, Dec 2, 2026, 2:09:44 PM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
+Written by `node pipeline/sound/sound.mjs ship`, Dec 2, 2026, 3:02:42 PM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
 
 - The rule (the lead, Dec 2, 2026, 5:11 AM MT): a shipped sound or line is held to `mix.truePeakMaxDb` (-1 dB) on the file that ships. Where a set's file reads back over it, the lossless cut is turned down by the overshoot and 0.1 dB and both sets are encoded again; that is done again, up to three times, while a file is still over. The list's `peakDb` and `lufs` are read on the new files.
 - Never edited (the manager's call M30): `glass.tip.1`, `glass.tip.2`.

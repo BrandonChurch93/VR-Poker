@@ -1,6 +1,6 @@
 # The rows the page plays with no place (M42)
 
-Written Dec 2, 2026, 2:09:44 PM MT by `node pipeline/sound/sound.mjs ship`. No call was made and no sound file was changed. Nobody in the build can hear: these are numbers, not a claim about how anything sounds.
+Written Dec 2, 2026, 3:02:42 PM MT by `node pipeline/sound/sound.mjs ship`. No call was made and no sound file was changed. Nobody in the build can hear: these are numbers, not a claim about how anything sounds.
 
 - The manager's call M42 (Dec 2, 2026, 7:53 AM MT): "For a row the page plays with no place and two channels (today `bed.room_tone`) the list's loudness is the two-channel one (BS.1770 over both channels)." A placed row keeps the one-channel number.
 - Why: the page folds a placed row to one channel before it places it, and the list's `lufs` was read that way for every bed (the mean of the two channels). A row with no place is not folded: each channel plays at 1. So for such a row the one-channel number is not the loudness of what plays.
@@ -17,7 +17,6 @@ The sound log's rows in the first ticks (MEASURED by stepping the game's code):
 | `bed.neon` | sound | neon | 1.27, 1.83, -2.77 |
 | `bed.street` | sound | street | 0, 1.2, 2.2 |
 | `radio.apero_hour` | music | radio | -0.99, 0.98, -0.89 |
-| `bed.radio_static` | sound | radio | -0.99, 0.98, -0.89 |
 
 The rows that carry the two-channel number (MEASURED on the shipped files):
 
