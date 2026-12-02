@@ -51,7 +51,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [01:07.28 tick   4037] The showdown between Donnie, Sal.
 [01:09.28 tick   4157] Donnie shows 9♥ 8♥ 7♠ 5♣ 5♠: pair of fives.
 [01:11.28 tick   4277] Sal shows A♠ 9♦ 9♠ 6♦ 3♦: pair of nines.
-[01:12.78 tick   4367] The pot of $120 goes to Sal (the best hand, undefined). Shares: Sal $120.
+[01:12.78 tick   4367] The pot of $120 goes to Sal (the best hand, one pair). Shares: Sal $120.
 [01:15.28 tick   4517] Sal pushes the pot to Sal.
 [01:17.28 tick   4637] The hand is over. Money: Donnie $160, the player $180, Vince $180, Sal $280.
 
@@ -255,7 +255,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [06:03.18 tick  21791] Donnie shows A♦ J♣ J♦ 10♦ 4♦: pair of jacks.
 [06:05.12 tick  21907] The player shows A♥ K♦ Q♠ J♥ J♠: pair of jacks.
 [06:07.12 tick  22027] Vince shows K♥ 6♣ 4♣ 4♠ 3♦: pair of fours.
-[06:08.62 tick  22117] The pot of $130 goes to the player (the best hand, undefined). The hands were the same kind; the side cards decided it. Shares: the player $130.
+[06:08.62 tick  22117] The pot of $130 goes to the player (the best hand, one pair). The hands were the same kind; the side cards decided it. Shares: the player $130.
 [06:11.12 tick  22267] Sal pushes the pot to the player.
 [06:13.12 tick  22387] The hand is over. Money: Donnie $60, the player $150, Vince $310, Sal $280.
 
@@ -441,7 +441,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [10:51.37 tick  39082] Donnie shows A♥ K♠ 4♣ 4♠ 2♣: pair of fours.
 [10:53.52 tick  39211] The player shows K♦ Q♦ J♦ 2♦ 2♠: pair of twos.
 [10:55.52 tick  39331] Sal shows K♥ J♥ 10♦ 9♥ 6♥: king high.
-[10:57.02 tick  39421] The pot of $240 goes to Donnie (the best hand, undefined). Shares: Donnie $240.
+[10:57.02 tick  39421] The pot of $240 goes to Donnie (the best hand, one pair). Shares: Donnie $240.
 [10:59.52 tick  39571] Sal pushes the pot to Donnie.
 [11:01.52 tick  39691] Tell over: Sal puffs faster on his cigar no longer.
 [11:01.52 tick  39691] The hand is over. Money: Donnie $400, the player $290, Vince $160, Sal $150.
@@ -763,7 +763,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [19:20.35 tick  69621] The player shows K♣ K♥ 8♣ 7♠ 4♦: pair of kings.
 [19:22.35 tick  69741] Vince shows Q♣ Q♠ J♠ 9♦ 7♥: pair of queens.
 [19:24.35 tick  69861] Sal shows Q♥ 8♦ 3♣ 3♦ 2♠: pair of threes.
-[19:25.85 tick  69951] The pot of $160 goes to the player (the best hand, undefined). Shares: the player $160.
+[19:25.85 tick  69951] The pot of $160 goes to the player (the best hand, one pair). Shares: the player $160.
 [19:28.35 tick  70101] Sal pushes the pot to the player.
 [19:30.35 tick  70221] The hand is over. Money: Donnie $480, the player $840, Vince $110, Sal $170.
 
@@ -862,7 +862,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [21:36.02 tick  77761] Donnie shows K♠ Q♥ J♣ 10♠ 8♣: king high.
 [21:37.12 tick  77827] The player shows A♦ A♠ K♥ J♥ 10♣: pair of aces.
 [21:39.12 tick  77947] Vince shows K♦ Q♠ J♦ 5♣ 5♠: pair of fives.
-[21:40.62 tick  78037] The pot of $100 goes to the player (the best hand, undefined). Shares: the player $100.
+[21:40.62 tick  78037] The pot of $100 goes to the player (the best hand, one pair). Shares: the player $100.
 [21:43.12 tick  78187] Sal pushes the pot to the player.
 [21:45.12 tick  78307] Tell over: Donnie goes quiet no longer.
 [21:45.12 tick  78307] The hand is over. Money: Donnie $570, the player $890, Vince $190, Sal $150.
@@ -959,7 +959,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [23:45.22 tick  85513] Donnie shows 10♣ 6♥ 5♣ 4♣ 3♣: ten high.
 [23:47.22 tick  85633] Vince shows K♦ 7♥ 5♦ 3♥ 3♠: pair of threes.
 [23:49.22 tick  85753] Sal shows K♠ J♠ 9♣ 8♣ 8♥: pair of eights.
-[23:50.72 tick  85843] The pot of $190 goes to Sal (the best hand, undefined). Shares: Sal $190.
+[23:50.72 tick  85843] The pot of $190 goes to Sal (the best hand, one pair). Shares: Sal $190.
 [23:53.22 tick  85993] Sal pushes the pot to Sal.
 [23:55.22 tick  86113] Tell over: Donnie goes quiet no longer.
 [23:55.22 tick  86113] The hand is over. Money: Donnie $570, the player $860, Vince $120, Sal $250.
@@ -998,7 +998,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [24:44.38 tick  89063] The showdown between Donnie, the player.
 [24:46.38 tick  89183] Donnie shows 9♣ 8♣ 5♥ 4♣ 4♠: pair of fours.
 [24:48.87 tick  89332] The player shows Q♥ 9♥ 6♦ 6♠ 5♦: pair of sixes.
-[24:50.37 tick  89422] The pot of $100 goes to the player (the best hand, undefined). Shares: the player $100.
+[24:50.37 tick  89422] The pot of $100 goes to the player (the best hand, one pair). Shares: the player $100.
 [24:52.87 tick  89572] Sal pushes the pot to the player.
 [24:54.87 tick  89692] The hand is over. Money: Donnie $530, the player $920, Vince $110, Sal $240.
 
@@ -1043,7 +1043,7 @@ The talk is not joined in this night: no hook was given, so no line is said. The
 [25:51.10 tick  93066] The showdown between Donnie, Sal.
 [25:53.10 tick  93186] Donnie shows A♦ Q♦ Q♥ J♥ 2♥: pair of queens.
 [25:55.10 tick  93306] Sal shows K♠ 5♠ 4♦ 4♥ 3♦: pair of fours.
-[25:56.60 tick  93396] The pot of $130 goes to Donnie (the best hand, undefined). Shares: Donnie $130.
+[25:56.60 tick  93396] The pot of $130 goes to Donnie (the best hand, one pair). Shares: Donnie $130.
 [25:59.10 tick  93546] Sal pushes the pot to Donnie.
 [26:01.10 tick  93666] The hand is over. Money: Donnie $610, the player $900, Vince $100, Sal $190.
 
